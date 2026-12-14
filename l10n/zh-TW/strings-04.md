@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove due date | 移除截止日期 | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Remove every stored header | 移除所有已儲存的標頭 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Remove folder | 移除資料夾 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove from bb | 從 bb 中移除 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Remove instance | 移除執行個體 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | Remove instances | 移除執行個體 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
@@ -1003,8 +1006,5 @@
 | Thread not running | 對話未在執行 | index (title) | `src/bb-0.51-07.json` |
 | Thread outline | 對話大綱 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
-| Thread restored | 已還原對話 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Thread starting | 對話正在啟動 | index (title) | `src/bb-0.51-07.json` |
-| Thread stopping | 對話正在停止 | index (title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

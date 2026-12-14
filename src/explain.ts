@@ -20,7 +20,7 @@ import {
   usagePanelFor,
 } from "./engine.js";
 import { compilePluginNames, type PluginNameEntry } from "./plugin-names.js";
-import { describePlace, namesIn, type NamePlace } from "./name-hints.js";
+import { ADJACENT_NAMES, describePlace, namesIn, readingsIn, type NamePlace } from "./name-hints.js";
 import { resolveValue, TRAILING_PUNCTUATION } from "./translate.js";
 import { longUsageNames, usageHintReadings, type UsageHint, type UsageText } from "./usage-panel.js";
 
@@ -320,19 +320,24 @@ function nameHintsOf(
   if (rules === null) return [];
   const found: NameHintExplanation[] = [];
   for (const entry of rules.entries()) {
-    const names = namesIn(entry.en, text);
-    if (names === null) continue;
-    const shown = entry.place === "plugin" ? names.map(shownPlugin) : names;
-    const translation = rules.translate(entry.place, text, names, shown);
-    if (translation === null) continue;
-    found.push({
-      translation,
-      place: entry.place,
-      name: names[0]!,
-      ...(names.length > 1 ? { names } : {}),
-      template: entry.en,
-      file: `dict/${locale}/patterns.json`,
-    });
+    // Where two names stand side by side, only the page tells where one
+    // ends: every reading is listed ("Server Claude Code usage").
+    const readings = ADJACENT_NAMES.has(entry.place)
+      ? readingsIn(entry.en, text)
+      : [namesIn(entry.en, text)].filter((names) => names !== null);
+    for (const names of readings) {
+      const shown = entry.place === "plugin" ? names.map(shownPlugin) : names;
+      const translation = rules.translate(entry.place, text, names, shown);
+      if (translation === null) continue;
+      found.push({
+        translation,
+        place: entry.place,
+        name: names[0]!,
+        ...(names.length > 1 ? { names } : {}),
+        template: entry.en,
+        file: `dict/${locale}/patterns.json`,
+      });
+    }
   }
   return found;
 }

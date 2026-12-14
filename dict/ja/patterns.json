@@ -125,7 +125,6 @@
   { "en": "Showing the first {n} rows and {n2} columns.", "ja": "最初の{n}行と{n2}列を表示しています。" },
   { "en": "{name} CSV preview", "ja": "「{name}」の CSV プレビュー", "place": "csv" },
   { "en": "Show {name} panel", "ja": "「{name}」パネルを表示" },
-  { "en": "{label} Showing last update.", "ja": "{label}前回の更新内容を表示しています。" },
   { "en": "{name} is offline. Showing last update.", "ja": "{name} はオフラインです。前回の更新内容を表示しています。" },
   { "en": "{name} is offline. Usage will refresh when it reconnects.", "ja": "{name} はオフラインです。再接続すると使用量が更新されます。" },
   { "en": "{n}h", "ja": "{n}時間", "place": "usage-window" },

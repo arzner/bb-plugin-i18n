@@ -406,6 +406,29 @@ describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) =
     ]);
   });
 
+  it("names every reading of a usage panel's hint whose machine and provider stand side by side", () => {
+    const text = "Server Claude Code usage";
+    const usage = explain(locale, text).nameHints?.filter((found) => found.place === "usage-machine");
+    expect(usage).toEqual([
+      {
+        translation: hints.translate("usage-machine", text, ["Server Claude", "Code"]),
+        place: "usage-machine",
+        name: "Server Claude",
+        names: ["Server Claude", "Code"],
+        template: "{name} {name2} usage",
+        file,
+      },
+      {
+        translation: hints.translate("usage-machine", text, ["Server", "Claude Code"]),
+        place: "usage-machine",
+        name: "Server",
+        names: ["Server", "Claude Code"],
+        template: "{name} {name2} usage",
+        file,
+      },
+    ]);
+  });
+
   it("takes a title over two lines, as the page does", () => {
     const text = "Open First\nSecond";
     expect(explain(locale, text).nameHints).toEqual([

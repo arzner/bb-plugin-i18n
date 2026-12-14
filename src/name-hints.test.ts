@@ -20,6 +20,7 @@ import {
   MAX_NAME_HINT_LENGTH,
   NAME_PLACES,
   namesIn,
+  readingsIn,
   type NameHintEntry,
   type NameHintRules,
 } from "./name-hints.js";
@@ -240,6 +241,38 @@ describe("a name hint with its place's name", () => {
     expect(namesIn("{name} warm worktrees on {name2}", "A warm worktrees on B warm worktrees on C")).toEqual(["A warm worktrees on B", "C"]);
     expect(namesIn("Machine: {name}", "Machine: Machine: Box")).toEqual(["Machine: Box"]);
     expect(namesIn("{name} warm worktrees on {name2}", "Atlas warm worktrees")).toBeNull();
+  });
+
+  it("lists every reading of two names side by side, the first slot taking the most first", () => {
+    expect(readingsIn("{name} {name2} usage", "Server Claude Code usage")).toEqual([
+      ["Server Claude", "Code"],
+      ["Server", "Claude Code"],
+    ]);
+    expect(readingsIn("{name} {name2} usage", "East  coast Codex usage")).toEqual([
+      ["East  coast", "Codex"],
+      ["East ", "coast Codex"],
+      ["East", " coast Codex"],
+    ]);
+    expect(readingsIn("{name} {name2} usage", "Server usage")).toEqual([]);
+    expect(readingsIn("{name} {name2} usage", "Server Codex")).toEqual([]);
+    expect(readingsIn("Usage machine: {name}", "Usage machine: Server")).toEqual([["Server"]]);
+    expect(readingsIn("{name} {name2} usage", "a b c d e f g h i j k usage", 3)).toHaveLength(3);
+  });
+
+  it("tells whether a text has an entry's words in one pass, a long one too", () => {
+    const rules = compileNameHints([
+      { en: "{name} {name2} usage", text: "{name2} — {name}", place: "usage-machine" },
+      { en: "Remove {name}?", text: "Убрать {name}?", place: "account" },
+    ])!;
+    for (const hint of ["Server Codex usage", "A  B usage", "Remove x?", "Remove ??"]) expect(rules.fits(hint), hint).toBe(true);
+    for (const hint of ["Server usage", " usage", "Remove ?", "Remove x", "Server Codex usage "]) expect(rules.fits(hint), hint).toBe(false);
+    // A long text of spaces neither matches nor takes long (a regex of
+    // `[\s\S]+` slots backtracks over it).
+    const long = `${" ".repeat(50_000)}x`;
+    const started = performance.now();
+    expect(rules.fits(long)).toBe(false);
+    expect(rules.fits(`${long} usage`)).toBe(true);
+    expect(performance.now() - started).toBeLessThan(200);
   });
 
   it("translates a group's hint around the group's whole name", () => {

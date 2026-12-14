@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6113 |
+| translated | 6117 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 133 |
+| templates | 132 |
 | hints with the name their place shows | 36 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 4 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex authorization returned an invalid… |
-| [2](strings-02.md) | Codex authorization was declined. Start… | Failed to merge pull request |
-| [3](strings-03.md) | Failed to move thread. | Memory kind |
-| [4](strings-04.md) | Memory plugin details | Project checkouts stay on its disk, but… |
-| [5](strings-05.md) | Project commands | Show Mermaid source |
-| [6](strings-06.md) | Show messages from before a context clea… | Usage resources could not be listed. Sho… |
-| [7](strings-07.md) | Usage source | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex account could not be saved. Start… |
+| [2](strings-02.md) | Codex and Claude Code updates available | Failed to mark thread unread. |
+| [3](strings-03.md) | Failed to mark threads read | Memory details |
+| [4](strings-04.md) | Memory files | Project |
+| [5](strings-05.md) | Project (Off) | Show keyboard hints when holding CMD / C… |
+| [6](strings-06.md) | Show less | Usage not reported. |
+| [7](strings-07.md) | Usage provider | 🧠 Extended |
 
 ## Templates
 
@@ -212,7 +212,6 @@ examples of the numbers it is used for.
 | Showing the first `{n}` columns. | Показаны первые столбцы (`{n}`). |
 | Showing the first `{n}` rows and `{n2}` columns. | Показаны первые строки (`{n}`) и столбцы (`{n2}`). |
 | Show `{name}` panel | Показать панель «`{name}`» |
-| {label} Showing last update. | {label} Показано последнее обновление. |
 | `{name}` is offline. Showing last update. | `{name}` не в сети. Показано последнее обновление. |
 | `{name}` is offline. Usage will refresh when it reconnects. | `{name}` не в сети. Расход обновится, когда машина снова подключится. |
 | `{n}` processor<br>`{n}` processors | **1, 21, 31:** `{n}` процессор<br>**2, 3, 4:** `{n}` процессора<br>**0, 5, 6, 0.5:** `{n}` процессоров |

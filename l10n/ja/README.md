@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4825 |
+| translated | 4829 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 134 |
+| templates | 133 |
 | hints with the name their place shows | 36 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 1 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't cancel the scheduled bb update. |
-| [2](strings-02.md) | Couldn't change automatic bb updates. | Interrupt (Control C) |
-| [3](strings-03.md) | Interrupted fetch: | Plugin RPC request failed |
-| [4](strings-04.md) | Plugin safe mode is off | Started background command |
-| [5](strings-05.md) | Started workflow | → rendering first cut |
+| [1](strings-01.md) | % left | Could not start the download. |
+| [2](strings-02.md) | Could not stop this turn. Try again. | IntelliJ IDEA |
+| [3](strings-03.md) | Inter, sans-serif | Plugin removal failed |
+| [4](strings-04.md) | Plugin removed from bb | Start voice input · Right-click for voic… |
+| [5](strings-05.md) | Start writing… | → rendering first cut |
 
 ## Templates
 
@@ -209,7 +209,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Showing the first `{n}` columns. | 最初の`{n}`列を表示しています。 |
 | Showing the first `{n}` rows and `{n2}` columns. | 最初の`{n}`行と`{n2}`列を表示しています。 |
 | Show `{name}` panel | 「`{name}`」パネルを表示 |
-| {label} Showing last update. | {label}前回の更新内容を表示しています。 |
 | `{name}` is offline. Showing last update. | `{name}` はオフラインです。前回の更新内容を表示しています。 |
 | `{name}` is offline. Usage will refresh when it reconnects. | `{name}` はオフラインです。再接続すると使用量が更新されます。 |
 | `{n}` processor<br>`{n}` processors | プロセッサー`{n}`個 |

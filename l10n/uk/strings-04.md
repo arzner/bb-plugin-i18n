@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remove checkout | Видалити робочу копію | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
+| Remove due date | Прибрати термін | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Remove every stored header | Видалити всі збережені заголовки | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | Прибрати теку | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 | Remove from bb | Прибрати з bb | ToolsView (text) | `src/bb-0.51-05.json` |
 | Remove instance | Видалити екземпляр | plugin storage-retention (label) | `src/bb-0.51-10.json` |
@@ -1003,8 +1006,5 @@
 | Thread nesting is limited to 4 levels. | Вкладеність тредів обмежено 4 рівнями. | index (body) | `src/bb-0.51-07.json` |
 | Thread not running | Тред не виконується | index (title) | `src/bb-0.51-07.json` |
 | Thread outline | Зміст треду | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-07.json` |
-| Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
-| Thread restored | Тред відновлено | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Thread starting | Запуск треду | index (title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

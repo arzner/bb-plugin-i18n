@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Customize actions | Personalizar ações | plugin thread-list (label) | `src/bb-0.51-08.json` |
+| Customize almost everything in bb with plugins. Turn on a few, change them anytime. | Personalize quase tudo no bb com plugins. Ative alguns e mude quando quiser. | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
+| Customize footer | Personalizar rodapé | index (text) | `src/bb-0.51-02.json` |
 | Customize list | Personalizar lista | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
 | Customize navigation | Personalizar navegação | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
 | Cycle model backward | Modelo anterior | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -1003,8 +1006,5 @@
 | Loading models from the selected machine... | Carregando modelos da máquina selecionada... | root-compose (text) | `src/bb-0.51-04.json` |
 | Loading models... | Carregando modelos... | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading more… | Carregando mais… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
-| Loading new tab | Carregando nova aba | workspace-route (aria-label) | `src/bb-0.51-04.json` |
-| Loading older messages... | Carregando mensagens anteriores... | thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading older messages… | Carregando mensagens anteriores… | thread-detail (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

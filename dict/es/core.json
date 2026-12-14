@@ -282,5 +282,21 @@
   {
     "en": "Usage resources could not be listed. Showing last update.",
     "es": "No se pudieron listar los recursos de uso. Se muestra la última actualización."
+  },
+  {
+    "en": "Usage could not be collected. Showing last update.",
+    "es": "No se pudo recoger el uso. Se muestra la última actualización."
+  },
+  {
+    "en": "Claude Code could not read this account's plan usage. Showing last update.",
+    "es": "Claude Code no pudo leer el uso del plan de esta cuenta. Se muestra la última actualización."
+  },
+  {
+    "en": "Claude Code is signed in with an API key, a cloud provider or a `claude setup-token` token, which cannot read plan usage. Showing last update.",
+    "es": "Claude Code inició sesión con una clave de API, un proveedor en la nube o un token de `claude setup-token`, con lo que no puede leer el uso del plan. Se muestra la última actualización."
+  },
+  {
+    "en": "Codex is authenticated with an API key, which has no subscription usage limits. Showing last update.",
+    "es": "Codex está autenticado con una clave de API, que no tiene límites de uso de suscripción. Se muestra la última actualización."
   }
 ]

@@ -7,15 +7,18 @@
  * - The usage panel's picker of a machine or a usage source (its button,
  *   "Usage machine: <name>", its menu, a phone's drawer "Usage source") and
  *   the panel's tab panel ("<machine> usage for all accounts", "<machine>
- *   <provider> usage"); Settings → Usage's picker ("Usage source"). A name
- *   stays as written, a hint is translated around it, and the same markup
- *   with another label is translated as before.
+ *   <provider> usage"), in bb 0.43's panel too; Settings → Usage's picker
+ *   ("Usage source"). A name stays as written, a hint is translated around
+ *   it, and the same markup with another label is translated as before.
  * - The notes of the usage panel and Settings → Usage: the plugin's own
- *   messages, "<message> Showing last update.", and "<machine> is offline.
- *   …" with the machine's name kept.
+ *   messages, bb's "<message> Showing last update." by exact entries (a
+ *   provider's own message stays English), and "<machine> is offline. …"
+ *   with the machine's name kept.
  * - The Account Pooler's dialogs: the details dialog titled by the
- *   account's label alone, "Remove <label>?", "Sign in again to <label>";
- *   bb's own titles ("Sign in to Claude", "Set priority") translated.
+ *   account's label alone (told by its facts, whenever they come),
+ *   "Remove <label>?", "Sign in again to <label>" (the label read from the
+ *   title); bb's own titles ("Sign in to Claude", "Set priority")
+ *   translated.
  */
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -86,6 +89,27 @@ const usagePanel = (machine: string | null, panelLabel: string, body = "", provi
   `<button type="button" aria-label="Reload provider usage">${icon("RotateCcw")}</button>` +
   `<button type="button" aria-label="Collapse provider usage">${icon("ChevronDown")}</button></div>` +
   `<div id="panel" role="tabpanel" aria-label="${escape(panelLabel)}" class="min-h-0 overflow-y-auto p-2.5">${body}</div></div>`;
+
+/**
+ * bb 0.43's usage panel: the providers' `w-8` tabs, the picker right in the
+ * header with the name a span deeper, and the tab panel always "<machine>
+ * <provider> usage".
+ */
+const usagePanel043 = (machine: string, providers: readonly string[], selected: number) =>
+  `<div class="flex min-h-0 flex-col"><div data-provider-usage-header="" class="flex h-9 min-w-0 shrink-0 items-center gap-1 px-1.5">` +
+  `<div role="tablist" aria-label="Usage provider" class="flex min-w-0 flex-1 items-center gap-0.5">` +
+  providers
+    .map(
+      (name, index) =>
+        `<button id="tab-${index}" type="button" role="tab" aria-label="${escape(name)}" aria-selected="${selected === index}"` +
+        ` class="relative flex h-6 shrink-0 items-center justify-center rounded-md w-8">${icon("Bot")}</button>`,
+    )
+    .join("") +
+  `</div><button type="button" id="picker" aria-label="Usage machine: ${escape(machine)}" aria-haspopup="menu" aria-expanded="false"` +
+  ` data-state="closed" class="h-6 max-w-32 px-1.5 text-2xs"><span class="flex min-w-0 items-center gap-1">` +
+  `<span id="picker-name" class="min-w-0 truncate">${escape(machine)}</span></span></button>` +
+  `<button type="button" aria-label="Reload provider usage">${icon("RotateCcw")}</button></div>` +
+  `<div id="panel" role="tabpanel" aria-label="${escape(`${machine} ${providers[selected]!} usage`)}" class="min-h-0 overflow-y-auto p-2.5"></div></div>`;
 
 /** A location of a usage picker: a machine (Laptop) or a usage source (Layers). */
 interface Location {
@@ -337,6 +361,27 @@ describe.each(REGISTRY)("usage pickers, usage notes and the Account Pooler's dia
       expectPlaced("picker", "usage-machine", "Usage machine: Usage", "Usage");
     });
 
+    it.each(NAMES)("keeps the machine %j in bb 0.43's panel, and translates its hints around it", (name) => {
+      start(usagePanel043(name, ["Claude Code", "Codex"], 1));
+      expect(byId("picker-name").textContent).toBe(name);
+      expectPlaced("picker", "usage-machine", `Usage machine: ${name}`, name);
+      expectPlaced("panel", "usage-machine", `${name} Codex usage`, [name, "Codex"]);
+    });
+
+    it("reads the tab panel's hint again where it reads the same for another machine and provider", async () => {
+      // "East Coast Codex usage": the machine "East" and the provider "Coast Codex" …
+      start(usagePanel("East", "East Coast Codex usage", "", ["Coast Codex", "Codex"], 0));
+      expectPlaced("panel", "usage-machine", "East Coast Codex usage", ["East", "Coast Codex"]);
+      // … then "East Coast" and "Codex": React leaves the hint as it was.
+      byId("picker").setAttribute("aria-label", "Usage machine: East Coast");
+      byId("picker-name").firstChild!.nodeValue = "East Coast";
+      byId("tab-0").setAttribute("aria-selected", "false");
+      byId("tab-1").setAttribute("aria-selected", "true");
+      await settle();
+      // (Korean keeps the English order, so both pairs read the same there.)
+      expectPlaced("panel", "usage-machine", "East Coast Codex usage", ["East Coast", "Codex"]);
+    });
+
     it("keeps a menu opened later", async () => {
       start(usagePanel("Server", "Provider usage"));
       document.body.insertAdjacentHTML("beforeend", desktopMenu("picker", panelItem({ name: "Settings" }, 0, true)));
@@ -378,15 +423,28 @@ describe.each(REGISTRY)("usage pickers, usage notes and the Account Pooler's dia
       expect(exact(stale)).not.toBeNull();
     });
 
-    it("translates bb's message before \"Showing last update.\", and leaves a provider's own message English", () => {
-      const collected = "Usage could not be collected. Showing last update.";
-      start(usagePanel("Server", "Provider usage", panelNote(collected)));
-      expect(byId("note").textContent).toBe(general(collected));
-      expect(byId("note").textContent).not.toBe(collected);
-      expect(byId("note").textContent).toContain(exact("Usage could not be collected.")!.replace(/[.。]$/u, ""));
-      const own = "Codex quota endpoint returned 503. Showing last update.";
-      start(usagePanel("Server", "Provider usage", panelNote(own)));
-      expect(byId("note").textContent).toBe(own);
+    it.each([
+      "Usage could not be collected.",
+      "Claude Code could not read this account's plan usage.",
+      "Claude Code is signed in with an API key, a cloud provider or a `claude setup-token` token, which cannot read plan usage.",
+      "Codex is authenticated with an API key, which has no subscription usage limits.",
+    ])("translates bb's %j before \"Showing last update.\" by its own entry", (message) => {
+      const stale = `${message} Showing last update.`;
+      expect(exact(stale)).not.toBeNull();
+      start(usagePanel("Server", "Provider usage", panelNote(stale)));
+      expect(byId("note").textContent).toBe(exact(stale));
+      expect(byId("note").textContent).not.toBe(stale);
+    });
+
+    it("leaves a provider's own message English before \"Showing last update.\", behind bb's \"Error ·\" too", () => {
+      for (const own of [
+        "Codex quota endpoint returned 503. Showing last update.",
+        "Error · Codex quota endpoint returned 503. Showing last update.",
+        "Error · Usage could not be collected. Showing last update.",
+      ]) {
+        start(usagePanel("Server", "Provider usage", panelNote(own)));
+        expect(byId("note").textContent, own).toBe(own);
+      }
       // bb's own sentence keeps its entry.
       start(usagePanel("Server", "Provider usage", notice("Couldn’t refresh. Showing last update.")));
       expect(byId("notice").textContent).toBe(exact("Couldn’t refresh. Showing last update."));
@@ -428,12 +486,31 @@ describe.each(REGISTRY)("usage pickers, usage notes and the Account Pooler's dia
       expect(byId("fact-priority").textContent).toBe(usual("Priority"));
     });
 
-    it("translates a title that is no account's label, a dialog without the facts, and another plugin's dialog", () => {
+    it("keeps the title by the dialog's facts alone, whatever rows the page shows", () => {
+      // Opened from a row the list no longer shows, or with no list at all.
       start(accountRow("Personal") + accountDialog("Settings", accountFacts));
-      expect(byId("dialog-title").textContent).toBe(usual("Settings"));
+      expect(byId("dialog-title").textContent).toBe("Settings");
+      start(accountDrawer("QA section", accountFacts));
+      expect(byId("dialog-title").textContent).toBe("QA section");
+    });
+
+    it("translates a title in a dialog without the facts, and in another plugin's dialog", () => {
       start(accountRow("Settings") + accountDialog("Settings", priorityBody));
       expect(byId("dialog-title").textContent).toBe(usual("Settings"));
       start(accountRow("Settings") + accountDialog("Settings", accountFacts, "acme"));
+      expect(byId("dialog-title").textContent).toBe(usual("Settings"));
+    });
+
+    it("gives the title its English back when the facts come after it, and translates it again when they go", async () => {
+      start(accountDialog("Settings", ""));
+      expect(byId("dialog-title").textContent).toBe(usual("Settings"));
+      const body = byId("dialog").lastElementChild!;
+      body.insertAdjacentHTML("beforeend", accountFacts);
+      await settle();
+      expect(byId("dialog-title").textContent).toBe("Settings");
+      expect(byId("fact-priority").textContent).toBe(usual("Priority"));
+      body.innerHTML = priorityBody;
+      await settle();
       expect(byId("dialog-title").textContent).toBe(usual("Settings"));
     });
 
@@ -474,8 +551,15 @@ describe.each(REGISTRY)("usage pickers, usage notes and the Account Pooler's dia
       expectPlacedText("dialog-title", "Remove Settings?", "Settings");
     });
 
-    it("goes the usual way where the title names no account on the page", () => {
+    it("reads the label from the title itself, whatever rows the page shows", () => {
       start(accountRow("Personal") + accountDialog("Remove project?", "<p>Body</p>"));
+      expectPlacedText("dialog-title", "Remove project?", "project");
+      start(accountDrawer("Sign in again to QA section", "<p>Body</p>"));
+      expectPlacedText("dialog-title", "Sign in again to QA section", "QA section");
+    });
+
+    it("goes the usual way for the same words outside the plugin's dialogs", () => {
+      start(accountRow("project") + accountDialog("Remove project?", "<p>Body</p>", "acme"));
       expect(byId("dialog-title").textContent).toBe(usual("Remove project?"));
     });
 

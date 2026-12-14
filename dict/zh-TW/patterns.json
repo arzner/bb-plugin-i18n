@@ -125,7 +125,6 @@
   { "en": "Showing the first {n} rows and {n2} columns.", "zh-TW": "僅顯示前 {n} 列和前 {n2} 欄。" },
   { "en": "{name} CSV preview", "zh-TW": "「{name}」的 CSV 預覽", "place": "csv" },
   { "en": "Show {name} panel", "zh-TW": "顯示「{name}」面板" },
-  { "en": "{label} Showing last update.", "zh-TW": "{label}顯示上次更新的資料。" },
   { "en": "{name} is offline. Showing last update.", "zh-TW": "{name} 已離線，顯示上次更新的資料。" },
   { "en": "{name} is offline. Usage will refresh when it reconnects.", "zh-TW": "{name} 已離線，重新連線後將重新整理用量。" },
   { "en": "{n}h", "zh-TW": "{n} 小時", "place": "usage-window" },

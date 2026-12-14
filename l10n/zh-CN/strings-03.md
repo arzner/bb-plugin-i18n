@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Fetched | 已获取 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
+| Fetched page | 已获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-09.json` |
+| Fetched: | 已获取： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Fetching | 正在获取 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
 | Fetching page | 正在获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-09.json` |
 | Fetching URL | 正在获取 URL |  | `src/bb-0.51-02.json` |
@@ -1003,8 +1006,5 @@
 | Native Windows support, service tiers, and faster conversations | 原生 Windows 支持、服务等级和更快的对话 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | Navigate to threads on creation | 创建后跳转到对话 | SettingsView, thread-detail (text, title) | `src/bb-0.51-12.json` |
 | Navigation | 导航 | PluginChoiceSettings, SettingsSidebar, marketplace +5 (text, displayName, label +2) | `src/bb-0.51-11.json` |
-| Navigation couldn't load. | 无法加载导航。 | index (text) | `src/bb-0.51-06.json` |
-| Navigation rail, reusable prompts, and notification controls | 导航侧轨、可复用的提示词和通知控制 | SettingsView (headline) | `src/bb-0.51-12.json` |
-| Needs a key | 需要密钥 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

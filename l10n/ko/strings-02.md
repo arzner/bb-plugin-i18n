@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Customize actions | 작업 사용자 지정 | plugin thread-list (label) | `src/bb-0.51-08.json` |
+| Customize almost everything in bb with plugins. Turn on a few, change them anytime. | 플러그인으로 bb의 거의 모든 것을 사용자 지정할 수 있습니다. 몇 개를 켜고 언제든지 바꾸세요. | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
+| Customize footer | 바닥글 사용자 지정 | index (text) | `src/bb-0.51-02.json` |
 | Customize list | 목록 사용자 지정 | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
 | Customize navigation | 탐색 사용자 지정 | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
 | Cycle model backward | 이전 모델로 전환 | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -1003,8 +1006,5 @@
 | Loading models from the selected machine... | 선택한 머신에서 모델 불러오는 중… | root-compose (text) | `src/bb-0.51-04.json` |
 | Loading models... | 모델 불러오는 중… | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading more… | 더 불러오는 중… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
-| Loading new tab | 새 탭 불러오는 중 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
-| Loading older messages... | 이전 메시지 불러오는 중… | thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading older messages… | 이전 메시지 불러오는 중… | thread-detail (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

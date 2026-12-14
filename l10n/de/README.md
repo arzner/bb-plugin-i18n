@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5979 |
+| translated | 5983 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 132 |
+| templates | 131 |
 | hints with the name their place shows | 36 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command expired |
-| [2](strings-02.md) | Command expires in | Failed to update project. |
-| [3](strings-03.md) | Failed to update pull request | Move pane |
-| [4](strings-04.md) | Move right | Quit the browser first so its cookie dat… |
-| [5](strings-05.md) | Quota switch threshold | Split |
-| [6](strings-06.md) | Split diff view | Work on host |
-| [7](strings-07.md) | Work remotely | 🧠 Extended |
+| [1](strings-01.md) | % left | Comma-separated "owner/repo" list to tra… |
+| [2](strings-02.md) | Command | Failed to update merge base |
+| [3](strings-03.md) | Failed to update merge base branch | Move archived threads to cold storage |
+| [4](strings-04.md) | Move bottom | Quick open file |
+| [5](strings-05.md) | Quick palette | Specific hosts |
+| [6](strings-06.md) | Speed | Work in a project checkout on this machi… |
+| [7](strings-07.md) | Work in checkout | 🧠 Extended |
 
 ## Templates
 
@@ -211,7 +211,6 @@ examples of the numbers it is used for.
 | Showing the first `{n}` columns. | Die ersten `{n}` Spalten werden angezeigt. |
 | Showing the first `{n}` rows and `{n2}` columns. | Die ersten `{n}` Zeilen und `{n2}` Spalten werden angezeigt. |
 | Show `{name}` panel | Bereich „`{name}`“ anzeigen |
-| {label} Showing last update. | {label} Der letzte Stand wird angezeigt. |
 | `{name}` is offline. Showing last update. | `{name}` ist offline. Der letzte Stand wird angezeigt. |
 | `{name}` is offline. Usage will refresh when it reconnects. | `{name}` ist offline. Die Nutzung wird aktualisiert, sobald der Rechner wieder verbunden ist. |
 | `{n}` processor<br>`{n}` processors | **1:** `{n}` Prozessor<br>**0, 2, 3:** `{n}` Prozessoren |

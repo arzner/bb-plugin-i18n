@@ -611,15 +611,16 @@ of the section above, the frame is the language's.
 | &lt;window&gt;: &lt;usage&gt;. &lt;reset&gt; (its aria-label) | the frame as in English |
 
 The notes of the usage panel and Settings → Usage (#219) are bb's sentences: the
-plugin's own messages, the same with "Showing last update." after them, a frame
-around one of bb's messages (`{label}`; a provider's own message keeps the whole
-note English), and the offline notes, the machine's name kept as written.
+plugin's own messages; the same and bb's other messages with "Showing last
+update." after them, each an exact entry of the whole note in `core.json` (a
+provider's own message keeps the whole note English); and the offline notes,
+the machine's name kept as written.
 
 | English | Korean |
 |---|---|
 | Usage could not be refreshed. | 사용량을 새로 고칠 수 없습니다. |
 | Usage resources could not be listed. | 사용량 리소스 목록을 가져올 수 없습니다. |
-| &lt;message&gt; Showing last update. | &lt;message&gt; 마지막 업데이트를 표시합니다. |
+| Usage could not be refreshed. Showing last update. (an exact entry per message) | 사용량을 새로 고칠 수 없습니다. 마지막 업데이트를 표시합니다. |
 | &lt;machine&gt; is offline. Showing last update. | “Server” 머신이 오프라인입니다. 마지막 업데이트를 표시합니다. |
 | &lt;machine&gt; is offline. Usage will refresh when it reconnects. | “Server” 머신이 오프라인입니다. 다시 연결되면 사용량을 새로 고칩니다. |
 

@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4384 |
+| translated | 4388 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 134 |
+| templates | 133 |
 | hints with the name their place shows | 36 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Customize footer |
-| [2](strings-02.md) | Customize list | Loading older messages… |
-| [3](strings-03.md) | Loading page | Remove folder |
-| [4](strings-04.md) | Remove from bb | Thread stopping |
-| [5](strings-05.md) | Thread storage | → rendering first cut |
+| [1](strings-01.md) | % left | Customizable navigation, new and improve… |
+| [2](strings-02.md) | Customize actions | Loading more… |
+| [3](strings-03.md) | Loading new tab | Remove checkout |
+| [4](strings-04.md) | Remove due date | Thread requests are unavailable outside… |
+| [5](strings-05.md) | Thread restored | → rendering first cut |
 
 ## Templates
 
@@ -209,7 +209,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Showing the first `{n}` columns. | 열 `{n}`개까지만 표시합니다. |
 | Showing the first `{n}` rows and `{n2}` columns. | 행 `{n}`개, 열 `{n2}`개까지만 표시합니다. |
 | Show `{name}` panel | ‘`{name}`’ 패널 표시 |
-| {label} Showing last update. | {label} 마지막 업데이트를 표시합니다. |
 | `{name}` is offline. Showing last update. | “`{name}`” 머신이 오프라인입니다. 마지막 업데이트를 표시합니다. |
 | `{name}` is offline. Usage will refresh when it reconnects. | “`{name}`” 머신이 오프라인입니다. 다시 연결되면 사용량을 새로 고칩니다. |
 | `{n}` processor<br>`{n}` processors | 프로세서 `{n}`개 |

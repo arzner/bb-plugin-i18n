@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Customize actions | Налаштувати дії | plugin thread-list (label) | `src/bb-0.51-08.json` |
+| Customize almost everything in bb with plugins. Turn on a few, change them anytime. | Налаштовуй майже все в bb за допомогою плагінів. Увімкни кілька й змінюй їх будь-коли. | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
+| Customize footer | Налаштувати нижню панель | index (text) | `src/bb-0.51-02.json` |
 | Customize list | Налаштувати список | plugin thread-list (customizeLabel, label, title) | `src/bb-0.51-08.json` |
 | Customize navigation | Налаштувати навігацію | index, plugin navigation (aria-label, text, mobileTitle +1) | `src/bb-0.51-02.json` |
 | Cycle model backward | Попередня модель | app-command-metadata (text) | `src/bb-0.51-02.json` |
@@ -1003,8 +1006,5 @@
 | Loading models | Завантаження моделей | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
 | Loading models from the selected machine... | Завантаження моделей з вибраної машини... | root-compose (text) | `src/bb-0.51-04.json` |
 | Loading models... | Завантаження моделей... | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
-| Loading more… | Завантаження ще… | ToolsView, plugin skills (text) | `src/bb-0.51-04.json` |
-| Loading new tab | Завантаження нової вкладки | workspace-route (aria-label) | `src/bb-0.51-04.json` |
-| Loading older messages... | Завантаження старіших повідомлень... | thread-detail (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

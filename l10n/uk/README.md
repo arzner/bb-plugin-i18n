@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4383 |
+| translated | 4387 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 133 |
+| templates | 132 |
 | hints with the name their place shows | 36 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Customize footer |
-| [2](strings-02.md) | Customize list | Loading older messages... |
-| [3](strings-03.md) | Loading older messages… | Remove every stored header |
-| [4](strings-04.md) | Remove folder | Thread starting |
-| [5](strings-05.md) | Thread stopping | → rendering first cut |
+| [1](strings-01.md) | % left | Customizable navigation, new and improve… |
+| [2](strings-02.md) | Customize actions | Loading models... |
+| [3](strings-03.md) | Loading more… | Remove attachments over the 25 MB limit… |
+| [4](strings-04.md) | Remove checkout | Thread outline |
+| [5](strings-05.md) | Thread requests are unavailable outside… | → rendering first cut |
 
 ## Templates
 
@@ -210,7 +210,6 @@ examples of the numbers it is used for.
 | Showing the first `{n}` columns. | Показано перші стовпці (`{n}`). |
 | Showing the first `{n}` rows and `{n2}` columns. | Показано перші рядки (`{n}`) і стовпці (`{n2}`). |
 | Show `{name}` panel | Показати панель «`{name}`» |
-| {label} Showing last update. | {label} Показано останнє оновлення. |
 | `{name}` is offline. Showing last update. | `{name}` не в мережі. Показано останнє оновлення. |
 | `{name}` is offline. Usage will refresh when it reconnects. | `{name}` не в мережі. Дані про використання оновляться, коли машина знову під’єднається. |
 | `{n}` processor<br>`{n}` processors | **1, 21, 31:** `{n}` процесор<br>**2, 3, 4:** `{n}` процесори<br>**0, 5, 6:** `{n}` процесорів<br>**0.5:** `{n}` процесора |

@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4341 |
+| translated | 4345 |
 | kept in English on purpose | 53 |
 | same as English | 35 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 137 |
+| templates | 136 |
 | hints with the name their place shows | 36 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Customize footer |
-| [2](strings-02.md) | Customize list | Loading older messages… |
-| [3](strings-03.md) | Loading page | Remove from bb |
-| [4](strings-04.md) | Remove instance | Thread storage |
-| [5](strings-05.md) | Thread table of contents | → rendering first cut |
+| [1](strings-01.md) | % left | Customizable navigation, new and improve… |
+| [2](strings-02.md) | Customize actions | Loading more… |
+| [3](strings-03.md) | Loading new tab | Remove due date |
+| [4](strings-04.md) | Remove every stored header | Thread restored |
+| [5](strings-05.md) | Thread starting | → rendering first cut |
 
 ## Templates
 
@@ -214,7 +214,6 @@ examples of the numbers it is used for.
 | Showing the first `{n}` columns. | Mostrando las primeras `{n}` columnas. |
 | Showing the first `{n}` rows and `{n2}` columns. | Mostrando las primeras `{n}` filas y `{n2}` columnas. |
 | Show `{name}` panel | Mostrar panel «`{name}`» |
-| {label} Showing last update. | {label} Se muestra la última actualización. |
 | `{name}` is offline. Showing last update. | `{name}` está sin conexión. Se muestra la última actualización. |
 | `{name}` is offline. Usage will refresh when it reconnects. | `{name}` está sin conexión. El uso se actualizará cuando se vuelva a conectar. |
 | `{n}` processor<br>`{n}` processors | **1:** `{n}` procesador<br>**1000000, 0, 2, 3:** `{n}` procesadores |

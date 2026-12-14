@@ -873,7 +873,9 @@
 | Claude Code and Codex updates available | Доступны обновления Claude Code и Codex |  | `src/wave5.json` |
 | Claude Code and Pi updates available | Доступны обновления Claude Code и Pi |  | `src/wave6.json` |
 | Claude Code could not read this account's plan usage. | Claude Code не смог прочитать расход по тарифу этого аккаунта. | plugin provider-claude-code (message) | `src/bb-0.50-plugins.json` |
+| Claude Code could not read this account's plan usage. Showing last update. | Claude Code не смог прочитать расход по тарифу этого аккаунта. Показано последнее обновление. |  | `core.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code вошёл с API-ключом, через облачного провайдера или с токеном \`claude setup-token\`, а так расход по тарифу прочитать нельзя. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
+| Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code вошёл с API-ключом, через облачного провайдера или с токеном \`claude setup-token\`, а так расход по тарифу прочитать нельзя. Показано последнее обновление. |  | `core.json` |
 | Claude Code memory | Память Claude Code | plugin provider-claude-code (label) | `src/bb-0.50-plugins.json` |
 | Claude Code permissions changed | Изменились разрешения Claude Code | plugin provider-claude-code (reason) | `src/bb-0.50-plugins.json` |
 | Claude Code provider | Провайдер Claude Code | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `core.json` |
@@ -1004,7 +1006,5 @@
 | Codex 0.145.0 → 0.146.0 | *same as English* |  | `src/wave2-08.json` |
 | Codex account | Аккаунт Codex | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
 | Codex account could not be saved. Start again. | Не удалось сохранить аккаунт Codex. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
-| Codex and Claude Code updates available | Доступны обновления Codex и Claude Code |  | `src/wave5.json` |
-| Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

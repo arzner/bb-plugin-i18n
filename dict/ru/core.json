@@ -1490,5 +1490,21 @@
   {
     "en": "Usage resources could not be listed. Showing last update.",
     "ru": "Не удалось получить список ресурсов расхода. Показано последнее обновление."
+  },
+  {
+    "en": "Usage could not be collected. Showing last update.",
+    "ru": "Не удалось собрать данные о расходе. Показано последнее обновление."
+  },
+  {
+    "en": "Claude Code could not read this account's plan usage. Showing last update.",
+    "ru": "Claude Code не смог прочитать расход по тарифу этого аккаунта. Показано последнее обновление."
+  },
+  {
+    "en": "Claude Code is signed in with an API key, a cloud provider or a `claude setup-token` token, which cannot read plan usage. Showing last update.",
+    "ru": "Claude Code вошёл с API-ключом, через облачного провайдера или с токеном `claude setup-token`, а так расход по тарифу прочитать нельзя. Показано последнее обновление."
+  },
+  {
+    "en": "Codex is authenticated with an API key, which has no subscription usage limits. Showing last update.",
+    "ru": "Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. Показано последнее обновление."
   }
 ]

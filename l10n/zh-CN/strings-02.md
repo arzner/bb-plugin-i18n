@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Comments and blank lines are ignored. | 注释和空行会被忽略。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
+| Commit | 提交 | plugin git (label, title) | `src/bb-0.51-09.json` |
+| Commit + squash merge | 提交 + Squash 合并 |  | `src/bb-0.51-01.json` |
 | Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
 | Commit changes | 提交更改 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit created | 提交已创建 | plugin git (text) | `src/bb-0.51-01.json` |
@@ -1003,8 +1006,5 @@
 | Favorite Models | 收藏的模型 |  | `src/bb-0.51-02.json` |
 | Favorite Models settings | 收藏模型设置 |  | `src/bb-0.51-02.json` |
 | February | 二月 | plugin automations (text) | `src/bb-0.51-02.json` |
-| Fetched | 已获取 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
-| Fetched page | 已获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-09.json` |
-| Fetched: | 已获取： | thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

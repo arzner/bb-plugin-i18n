@@ -633,15 +633,16 @@ const USAGE_LOCATION_ICONS = ["Laptop", "Layers"].map((icon) => `[data-icon="${i
  * (`USAGE_MACHINE_LABEL`, `USAGE_SOURCE_LABEL`):
  *
  * - the usage panel's button (`provider-usage/dist/app.js` `gt`), in the
- *   panel's header: its one span, the name or bb's "Usage", the button's
- *   `aria-label` "Usage machine: <name>" with a name;
+ *   panel's header: its `truncate` span, the name or bb's "Usage", the
+ *   button's `aria-label` "Usage machine: <name>" with a name (bb 0.43
+ *   nests the span one deeper, its button right in the header);
  * - Settings → Usage's button (the settings chunk `Q`): the location's icon,
  *   the name in a `truncate` span, bb's chevron;
  * - an item of either menu (a portal: a Radix menu labelled by its button,
  *   on a phone a drawer labelled by its heading): the location's icon, the
  *   name in a `truncate` span, then bb's check mark.
  */
-export const USAGE_PICKER_BUTTON_NAME_SELECTOR = '[data-provider-usage-header] > div > button[aria-haspopup="menu"] > span[class~="truncate"]:only-child';
+export const USAGE_PICKER_BUTTON_NAME_SELECTOR = '[data-provider-usage-header] button[aria-haspopup="menu"] span[class~="truncate"]';
 export const USAGE_SOURCE_BUTTON_NAME_SELECTOR = USAGE_LOCATION_ICONS.map(
   (icon) => `button[aria-haspopup="menu"] > ${icon} + span[class~="truncate"]`,
 ).join(",");

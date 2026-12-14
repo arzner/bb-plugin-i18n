@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread restored | 已還原對話 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Thread starting | 對話正在啟動 | index (title) | `src/bb-0.51-07.json` |
+| Thread stopping | 對話正在停止 | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | 對話儲存 | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
 | Thread table of contents | 對話目錄 | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
 | Thread timeline renderer context is missing | 缺少對話時間軸渲染器的上下文 | thread-detail (text) | `src/bb-0.51-07.json` |
@@ -209,6 +212,7 @@
 | Urgent | 緊急 | plugin tasks (urgent) | `src/bb-0.51-10.json` |
 | Usage | 用量 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage could not be collected. | 無法收集用量。 | plugin provider-usage (message) | `src/bb-0.51-11.json` |
+| Usage could not be collected. Showing last update. | 無法收集用量，顯示上次更新的資料。 |  | `core.json` |
 | Usage could not be refreshed. | 無法重新整理用量。 |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | 無法重新整理用量，顯示上次更新的資料。 |  | `core.json` |
 | Usage limits | 用量限額 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |

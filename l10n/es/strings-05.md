@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread starting | Iniciando el hilo | index (title) | `src/bb-0.51-07.json` |
+| Thread stopping | Deteniendo el hilo | index (title) | `src/bb-0.51-07.json` |
+| Thread storage | Almacenamiento del hilo | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
 | Thread table of contents | Tabla de contenido del hilo | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
 | Thread timeline renderer context is missing | Falta el contexto del renderizador del historial del hilo | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread timeline turn-state context is missing | Falta el contexto del estado de turno del historial del hilo | thread-detail (text) | `src/bb-0.51-07.json` |
@@ -208,6 +211,7 @@
 | Urgent | Urgente | plugin tasks (urgent) | `src/bb-0.51-10.json` |
 | Usage | Uso | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage could not be collected. | No se pudo recoger el uso. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
+| Usage could not be collected. Showing last update. | No se pudo recoger el uso. Se muestra la última actualización. |  | `core.json` |
 | Usage could not be refreshed. | No se pudo actualizar el uso. |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | No se pudo actualizar el uso. Se muestra la última actualización. |  | `core.json` |
 | Usage limits | Límites de uso | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |

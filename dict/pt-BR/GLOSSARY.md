@@ -624,15 +624,16 @@ of the section above, the frame is the language's.
 | &lt;window&gt;: &lt;usage&gt;. &lt;reset&gt; (its aria-label) | the frame as in English |
 
 The notes of the usage panel and Settings → Usage (#219) are bb's sentences: the
-plugin's own messages, the same with "Showing last update." after them, a frame
-around one of bb's messages (`{label}`; a provider's own message keeps the whole
-note English), and the offline notes, the machine's name kept as written.
+plugin's own messages; the same and bb's other messages with "Showing last
+update." after them, each an exact entry of the whole note in `core.json` (a
+provider's own message keeps the whole note English); and the offline notes,
+the machine's name kept as written.
 
 | English | Portuguese |
 |---|---|
 | Usage could not be refreshed. | Não foi possível atualizar o uso. |
 | Usage resources could not be listed. | Não foi possível listar os recursos de uso. |
-| &lt;message&gt; Showing last update. | &lt;message&gt; Mostrando a última atualização. |
+| Usage could not be refreshed. Showing last update. (an exact entry per message) | Não foi possível atualizar o uso. Mostrando a última atualização. |
 | &lt;machine&gt; is offline. Showing last update. | Server está offline. Mostrando a última atualização. |
 | &lt;machine&gt; is offline. Usage will refresh when it reconnects. | Server está offline. O uso será atualizado quando a máquina se reconectar. |
 

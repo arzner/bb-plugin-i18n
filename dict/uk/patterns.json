@@ -124,7 +124,6 @@
   { "en": "Showing the first {n} rows and {n2} columns.", "uk": "Показано перші рядки ({n}) і стовпці ({n2})." },
   { "en": "{name} CSV preview", "uk": "Перегляд CSV-файлу «{name}»", "place": "csv" },
   { "en": "Show {name} panel", "uk": "Показати панель «{name}»" },
-  { "en": "{label} Showing last update.", "uk": "{label} Показано останнє оновлення." },
   { "en": "{name} is offline. Showing last update.", "uk": "{name} не в мережі. Показано останнє оновлення." },
   { "en": "{name} is offline. Usage will refresh when it reconnects.", "uk": "{name} не в мережі. Дані про використання оновляться, коли машина знову під’єднається." },
   { "en": "{n}h", "uk": "{n} год", "place": "usage-window" },

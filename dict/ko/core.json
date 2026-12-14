@@ -286,5 +286,21 @@
   {
     "en": "Usage resources could not be listed. Showing last update.",
     "ko": "사용량 리소스 목록을 가져올 수 없습니다. 마지막 업데이트를 표시합니다."
+  },
+  {
+    "en": "Usage could not be collected. Showing last update.",
+    "ko": "사용량을 수집할 수 없습니다. 마지막 업데이트를 표시합니다."
+  },
+  {
+    "en": "Claude Code could not read this account's plan usage. Showing last update.",
+    "ko": "Claude Code가 이 계정의 요금제 사용량을 읽을 수 없습니다. 마지막 업데이트를 표시합니다."
+  },
+  {
+    "en": "Claude Code is signed in with an API key, a cloud provider or a `claude setup-token` token, which cannot read plan usage. Showing last update.",
+    "ko": "Claude Code가 API 키, 클라우드 공급자 또는 `claude setup-token` 토큰으로 로그인되어 있어 요금제 사용량을 읽을 수 없습니다. 마지막 업데이트를 표시합니다."
+  },
+  {
+    "en": "Codex is authenticated with an API key, which has no subscription usage limits. Showing last update.",
+    "ko": "Codex가 API 키로 인증되어 있어 구독 사용 한도가 없습니다. 마지막 업데이트를 표시합니다."
   }
 ]

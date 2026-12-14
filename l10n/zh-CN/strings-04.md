@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Navigation couldn't load. | 无法加载导航。 | index (text) | `src/bb-0.51-06.json` |
+| Navigation rail, reusable prompts, and notification controls | 导航侧轨、可复用的提示词和通知控制 | SettingsView (headline) | `src/bb-0.51-12.json` |
+| Needs a key | 需要密钥 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Needs attention | 需要关注 | ToolsView (label) | `src/bb-0.51-06.json` |
 | needs attention | 需要关注 |  | `core.json` |
 | Needs configuration | 需要配置 | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-06.json` |
@@ -1004,8 +1007,5 @@
 | Read | 已读取 | thread-detail, workspace-route (prefix, text) | `src/bb-0.51-13.json` |
 | Read 1 path | 已读取 1 个路径 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Read aloud | 朗读 |  | `src/bb-0.51-04.json` |
-| Read applyPromo.ts | 已读取 applyPromo.ts |  | `src/bb-0.51-04.json` |
-| Read file | 已读取文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
-| Read from | 读取自 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

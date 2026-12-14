@@ -274,5 +274,21 @@
   {
     "en": "Usage resources could not be listed. Showing last update.",
     "ja": "使用量のリソースを一覧表示できませんでした。前回の更新内容を表示しています。"
+  },
+  {
+    "en": "Usage could not be collected. Showing last update.",
+    "ja": "使用量を収集できませんでした。前回の更新内容を表示しています。"
+  },
+  {
+    "en": "Claude Code could not read this account's plan usage. Showing last update.",
+    "ja": "Claude Code はこのアカウントのプランの使用量を読み取れませんでした。前回の更新内容を表示しています。"
+  },
+  {
+    "en": "Claude Code is signed in with an API key, a cloud provider or a `claude setup-token` token, which cannot read plan usage. Showing last update.",
+    "ja": "Claude Code は API キー、クラウドプロバイダー、または `claude setup-token` のトークンでサインインしているため、プランの使用量を読み取れません。前回の更新内容を表示しています。"
+  },
+  {
+    "en": "Codex is authenticated with an API key, which has no subscription usage limits. Showing last update.",
+    "ja": "Codex は API キーで認証されているため、サブスクリプションの使用量の上限はありません。前回の更新内容を表示しています。"
   }
 ]

@@ -125,7 +125,6 @@
   { "en": "Showing the first {n} rows and {n2} columns.", "zh-CN": "仅显示前 {n} 行和前 {n2} 列。" },
   { "en": "{name} CSV preview", "zh-CN": "“{name}”的 CSV 预览", "place": "csv" },
   { "en": "Show {name} panel", "zh-CN": "显示“{name}”面板" },
-  { "en": "{label} Showing last update.", "zh-CN": "{label}显示上次更新的数据。" },
   { "en": "{name} is offline. Showing last update.", "zh-CN": "{name} 已离线，显示上次更新的数据。" },
   { "en": "{name} is offline. Usage will refresh when it reconnects.", "zh-CN": "{name} 已离线，重新连接后将刷新用量。" },
   { "en": "{n}h", "zh-CN": "{n} 小时", "place": "usage-window" },

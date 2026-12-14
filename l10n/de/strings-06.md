@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Speed | Geschwindigkeit | ModelReasoningMenu (aria-label, text) | `src/bb-0.50-16.json` |
+| Spend control | Ausgabenkontrolle | plugin provider-codex (label) | `src/bb-0.50-36.json` |
+| Split | Geteilt | plugin git, plugin theme-preview (text, label) | `src/bb-0.50-30.json` |
 | Split diff view | Geteilte Diff-Ansicht |  | `src/bb-0.50-13.json` |
 | Split sizes must match its child count | Die Größen der Aufteilung müssen der Anzahl ihrer Elemente entsprechen | index (message) | `src/bb-0.50-04.json` |
 | Split sizes must sum to 1 | Die Größen der Aufteilung müssen zusammen 1 ergeben | index (message) | `src/bb-0.50-04.json` |
@@ -792,6 +795,7 @@
 | Usability | Bedienbarkeit |  | `src/bb-0.50-14.json` |
 | Usage | Nutzung | plugin provider-usage (text) | `src/bb-0.50-32.json` |
 | Usage could not be collected. | Die Nutzung konnte nicht erfasst werden. | plugin provider-usage (message) | `src/bb-0.50-37.json` |
+| Usage could not be collected. Showing last update. | Die Nutzung konnte nicht erfasst werden. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Usage could not be refreshed. | Die Nutzung konnte nicht aktualisiert werden. |  | `core.json` |
 | Usage could not be refreshed. Showing last update. | Die Nutzung konnte nicht aktualisiert werden. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Usage limit | Nutzungslimit | plugin account-pool (text) | `src/bb-0.50-27.json` |
@@ -1002,9 +1006,5 @@
 | Won't fix | Wird nicht behoben |  | `src/bb-0.50-15.json` |
 | Work in a project | In einem Projekt arbeiten | root-compose (text) | `src/bb-0.50-17.json` |
 | Work in a project checkout on this machine. | In einem Projekt-Checkout auf diesem Rechner arbeiten. | plugin environment-project-checkout (description) | `src/bb-0.50-35.json` |
-| Work in checkout | Im Checkout arbeiten |  | `src/bb-0.50-15.json` |
-| Work in: | Arbeiten in: | plugin environment-git-worktree (label, mobileTitle) | `src/bb-0.50-30.json` |
-| Work locally | Lokal arbeiten |  | `src/bb-0.50-15.json` |
-| Work on host | Auf dem Host arbeiten |  | `src/bb-0.50-15.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

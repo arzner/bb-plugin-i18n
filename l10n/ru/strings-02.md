@@ -6,8 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex and Claude Code updates available | Доступны обновления Codex и Claude Code |  | `src/wave5.json` |
+| Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Codex authorization was declined. Start again. | Авторизация Codex отклонена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. | plugin provider-codex (message) | `src/bb-0.50-plugins.json` |
+| Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. Показано последнее обновление. |  | `core.json` |
 | Codex memory | Память Codex | plugin provider-codex (label) | `src/bb-0.50-plugins.json` |
 | Codex Parent | Родительский Codex |  | `src/wave2-01.json` |
 | Codex provider | Провайдер Codex | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `core.json` |
@@ -1004,8 +1007,5 @@
 | Failed to mark thread read. | Не удалось отметить тред прочитанным. | index (errorMessage) | `src/wave2-08.json` |
 | Failed to mark thread unread | Не удалось отметить тред непрочитанным | index (fallbackMessage) | `src/wave2-08.json` |
 | Failed to mark thread unread. | Не удалось отметить тред непрочитанным. | index (errorMessage) | `src/wave2-08.json` |
-| Failed to mark threads read | Не удалось отметить треды прочитанными | index (text) | `src/bb-0.50.json` |
-| Failed to mark threads unread | Не удалось отметить треды непрочитанными | index (text) | `src/bb-0.50.json` |
-| Failed to merge pull request | Не удалось влить пул-реквест | plugin github-pr-status (failure) | `src/wave2-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

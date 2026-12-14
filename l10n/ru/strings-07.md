@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage provider | Расход провайдера | plugin provider-usage (aria-label) | `src/wave5.json` |
+| Usage refreshed | Расход обновлён | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
+| Usage resources could not be listed. | Не удалось получить список ресурсов расхода. |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | Не удалось получить список ресурсов расхода. Показано последнее обновление. |  | `core.json` |
 | Usage source | Источник расхода | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.50-plugins.json` |
 | Usage Tracker | *kept in English on purpose* |  | `src/wave4-plugins.json` |
 | Usage Tracker plugin details | Сведения о плагине Usage Tracker |  | `src/wave2-02.json` |

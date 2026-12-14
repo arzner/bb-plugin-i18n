@@ -286,5 +286,21 @@
   {
     "en": "Usage resources could not be listed. Showing last update.",
     "zh-TW": "無法列出用量資源，顯示上次更新的資料。"
+  },
+  {
+    "en": "Usage could not be collected. Showing last update.",
+    "zh-TW": "無法收集用量，顯示上次更新的資料。"
+  },
+  {
+    "en": "Claude Code could not read this account's plan usage. Showing last update.",
+    "zh-TW": "Claude Code 無法讀取此帳號的方案用量，顯示上次更新的資料。"
+  },
+  {
+    "en": "Claude Code is signed in with an API key, a cloud provider or a `claude setup-token` token, which cannot read plan usage. Showing last update.",
+    "zh-TW": "Claude Code 使用 API 金鑰、雲端提供者或 `claude setup-token` 權杖登入，無法讀取方案用量，顯示上次更新的資料。"
+  },
+  {
+    "en": "Codex is authenticated with an API key, which has no subscription usage limits. Showing last update.",
+    "zh-TW": "Codex 使用 API 金鑰進行身分驗證，沒有訂閱用量限額，顯示上次更新的資料。"
   }
 ]

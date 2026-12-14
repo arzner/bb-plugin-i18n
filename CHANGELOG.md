@@ -15,26 +15,39 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   another label are translated. The panel's hints "Usage machine:
   <name>", "<machine> usage for all accounts" and "<machine> <provider>
   usage" are name hints of a new place, `usage-machine`, in all nine
-  languages, the names kept whole; bb's "Provider usage" is translated as
-  before.
+  languages, the names kept whole, in bb 0.43's panel too (the button
+  right in the header, the name a span deeper, `w-8` tabs); bb's
+  "Provider usage" is translated as before. The tab panel's hint is read
+  again when the picker or the selected tab changes, so a hint that reads
+  the same for another pair ("East Coast Codex usage" of "East" and "Coast
+  Codex", then of "East Coast" and "Codex") follows the names.
 - The usage notes are translated (#219): the plugin's own "Usage could
-  not be refreshed." and "Usage resources could not be listed.", also
-  with "Showing last update." after them, "<message> Showing last
-  update." around one of bb's messages (a provider's own message keeps
-  the whole note English), and the offline notes "<machine> is offline.
-  Showing last update." and "<machine> is offline. Usage will refresh
-  when it reconnects." with the machine's name kept as written. The two
-  messages are literals the strings snapshot does not collect (a call
-  argument and an `error` field of the plugin's server); the extractor is
-  left as it is (#198).
+  not be refreshed." and "Usage resources could not be listed.", and bb's
+  messages the panel shows with "Showing last update." after them ("Usage
+  could not be collected.", Claude Code's two messages about plan usage,
+  Codex's about an API key), each by an exact entry of the whole note; a
+  provider's own message keeps the whole note English. The offline notes
+  "<machine> is offline. Showing last update." and "<machine> is offline.
+  Usage will refresh when it reconnects." keep the machine's name as
+  written. The two messages are literals the strings snapshot does not
+  collect (a call argument and an `error` field of the plugin's server);
+  the extractor is left as it is (#198).
 - The Account Pooler's dialogs keep an account's label (#209): the
   details dialog, titled by the label alone, keeps it as written while
-  the dialog holds the account's facts and the title is the label of an
-  account a row shows ("Settings" no longer becomes the translation of
-  "Settings"); "Remove <label>?" and "Sign in again to <label>" are
-  `account` name hints, never read by an exact key ("Remove project?" of
-  an account labelled "project"). bb's own titles ("Sign in to Claude",
-  "Set priority") are translated as before.
+  the dialog holds the account's facts (`dl`), which no other dialog of
+  the plugin has, and reads the title again when they come after it
+  ("Settings" no longer becomes the translation of "Settings"); "Remove
+  <label>?" and "Sign in again to <label>" are `account` name hints
+  around the label the title holds, never read by an exact key ("Remove
+  project?" of an account labelled "project"), on a phone's drawer too.
+  bb's own titles ("Sign in to Claude", "Set priority") are translated as
+  before.
+- A name hint's words are found in one pass over a text (no regex with a
+  slot per name, which backtracks over a long text with the new two-name
+  entry), and `bb i18n translate` lists every reading of a hint whose two
+  names stand side by side ("Server Claude Code usage": "Server" and
+  "Claude Code", or "Server Claude" and "Code").
+
 ## 0.12.32 (bb 0.52.0)
 
 - A CSV file's preview reads bb's own words in all nine languages (#218):

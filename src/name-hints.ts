@@ -136,7 +136,7 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
  * hint is read with it (`translate`) and never split. Only `namesIn`, which
  * explains a hint without the page, takes one of the readings.
  */
-const ADJACENT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["usage-machine"]);
+export const ADJACENT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["usage-machine"]);
 
 /**
  * The names a place shows, in the order of its hints' `{name}`, `{name2}`,
@@ -299,14 +299,13 @@ export function compileNameHints(entries: readonly NameHintEntry[]): NameHintRul
   if (entries.length === 0) return null;
   /**
    * The words between the names (`pieces`, one more than the names), which
-   * name stands in each slot (`slots`, 0 for `{name}`), the translation, and
-   * a regex of the words around any names, for `fits`.
+   * name stands in each slot (`slots`, 0 for `{name}`), and the
+   * translation; `fits` reads the pieces (`holdsPieces`).
    */
   type Shape = {
     readonly pieces: readonly string[];
     readonly slots: readonly number[];
     readonly text: string;
-    readonly around: RegExp;
   };
   const byPlace = new Map<NamePlace, Shape[]>();
   const seen = new Set<string>();
@@ -318,9 +317,8 @@ export function compileNameHints(entries: readonly NameHintEntry[]): NameHintRul
     const slots = [...entry.en.matchAll(PLACEHOLDER)].map((match) =>
       match[1] === "name" ? 0 : Number(match[1]!.slice("name".length)) - 1,
     );
-    const around = new RegExp(`^${pieces.map(escapeRegExp).join("[\\s\\S]+")}$`);
     const shapes = byPlace.get(entry.place) ?? [];
-    shapes.push({ pieces, slots, text: entry.text, around });
+    shapes.push({ pieces, slots, text: entry.text });
     byPlace.set(entry.place, shapes);
   }
   const all = [...byPlace.values()].flat();
@@ -353,8 +351,65 @@ export function compileNameHints(entries: readonly NameHintEntry[]): NameHintRul
       }
       return found;
     },
-    fits: (hint) => all.some((shape) => shape.around.test(hint)),
+    fits: (hint) => all.some((shape) => holdsPieces(shape.pieces, hint)),
   };
+}
+
+/**
+ * Whether `hint` reads as `pieces` with at least one character in each slot
+ * between them: the first piece starts it, the last ends it, the others
+ * come in order. Each middle piece is taken where it first fits, which
+ * leaves the most room after it, so one pass decides (a regex of
+ * `[\s\S]+` slots backtracks over long texts, and every text and hint is
+ * looked at).
+ */
+function holdsPieces(pieces: readonly string[], hint: string): boolean {
+  const first = pieces[0]!;
+  const last = pieces[pieces.length - 1]!;
+  if (!hint.startsWith(first) || !hint.endsWith(last)) return false;
+  let at = first.length;
+  for (let index = 1; index < pieces.length - 1; index += 1) {
+    const found = hint.indexOf(pieces[index]!, at + 1);
+    if (found < 0) return false;
+    at = found + pieces[index]!.length;
+  }
+  return hint.length - last.length >= at + 1;
+}
+
+/**
+ * Every reading of `hint` in the slots of `en` (`namesIn`), up to `limit`:
+ * where two names stand side by side (`ADJACENT_NAMES`), only the page
+ * tells where one ends ("Server Claude Code usage": "Server" and "Claude
+ * Code", or "Server Claude" and "Code"). In the order of `namesIn`'s
+ * reading, the first slot taking the most.
+ */
+export function readingsIn(en: string, hint: string, limit = 8): readonly (readonly string[])[] {
+  const pieces = en.split(PLACEHOLDER).filter((_, index) => index % 2 === 0);
+  const slots = [...en.matchAll(PLACEHOLDER)].map((match) =>
+    match[1] === "name" ? 0 : Number(match[1]!.slice("name".length)) - 1,
+  );
+  if (!holdsPieces(pieces, hint)) return [];
+  const readings: string[][] = [];
+  const end = hint.length - pieces[pieces.length - 1]!.length;
+  const walk = (index: number, at: number, values: string[]) => {
+    if (readings.length >= limit) return;
+    if (index === pieces.length - 1) {
+      if (end - at < 1) return;
+      const all = [...values, hint.slice(at, end)];
+      const names: string[] = [];
+      slots.forEach((slot, position) => {
+        names[slot] = all[position]!;
+      });
+      readings.push(names);
+      return;
+    }
+    const piece = pieces[index]!;
+    const starts: number[] = [];
+    for (let found = hint.indexOf(piece, at + 1); found >= 0 && found <= end; found = hint.indexOf(piece, found + 1)) starts.push(found);
+    for (const start of starts.reverse()) walk(index + 1, start + piece.length, [...values, hint.slice(at, start)]);
+  };
+  walk(1, pieces[0]!.length, []);
+  return readings;
 }
 
 /**

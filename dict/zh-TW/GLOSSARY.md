@@ -699,15 +699,16 @@ of the section above, the frame is the language's.
 | &lt;window&gt;: &lt;usage&gt;. &lt;reset&gt; (its aria-label) | 每週限額：42% 已用。2 小時後重設 (full-width colon and 。) |
 
 The notes of the usage panel and Settings → Usage (#219) are bb's sentences: the
-plugin's own messages, the same with "Showing last update." after them, a frame
-around one of bb's messages (`{label}`; a provider's own message keeps the whole
-note English), and the offline notes, the machine's name kept as written.
+plugin's own messages; the same and bb's other messages with "Showing last
+update." after them, each an exact entry of the whole note in `core.json` (a
+provider's own message keeps the whole note English); and the offline notes,
+the machine's name kept as written.
 
 | English | Chinese |
 |---|---|
 | Usage could not be refreshed. | 無法重新整理用量。 |
 | Usage resources could not be listed. | 無法列出用量資源。 |
-| &lt;message&gt; Showing last update. | &lt;message&gt;顯示上次更新的資料。 |
+| Usage could not be refreshed. Showing last update. (an exact entry per message) | 無法重新整理用量，顯示上次更新的資料。 |
 | &lt;machine&gt; is offline. Showing last update. | Server 已離線，顯示上次更新的資料。 |
 | &lt;machine&gt; is offline. Usage will refresh when it reconnects. | Server 已離線，重新連線後將重新整理用量。 |
 

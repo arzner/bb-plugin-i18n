@@ -548,15 +548,16 @@ of the section above, the frame is the language's.
 | &lt;window&gt;: &lt;usage&gt;. &lt;reset&gt; (its aria-label) | the frame as in English |
 
 The notes of the usage panel and Settings → Usage (#219) are bb's sentences: the
-plugin's own messages, the same with "Showing last update." after them, a frame
-around one of bb's messages (`{label}`; a provider's own message keeps the whole
-note English), and the offline notes, the machine's name kept as written.
+plugin's own messages; the same and bb's other messages with "Showing last
+update." after them, each an exact entry of the whole note in `core.json` (a
+provider's own message keeps the whole note English); and the offline notes,
+the machine's name kept as written.
 
 | English | Ukrainian |
 |---|---|
 | Usage could not be refreshed. | Не вдалося оновити дані про використання. |
 | Usage resources could not be listed. | Не вдалося отримати список ресурсів використання. |
-| &lt;message&gt; Showing last update. | &lt;message&gt; Показано останнє оновлення. |
+| Usage could not be refreshed. Showing last update. (an exact entry per message) | Не вдалося оновити дані про використання. Показано останнє оновлення. |
 | &lt;machine&gt; is offline. Showing last update. | Server не в мережі. Показано останнє оновлення. |
 | &lt;machine&gt; is offline. Usage will refresh when it reconnects. | Server не в мережі. Дані про використання оновляться, коли машина знову під’єднається. |
 

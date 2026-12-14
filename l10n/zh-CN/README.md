@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6046 |
+| translated | 6050 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 134 |
+| templates | 133 |
 | hints with the name their place shows | 36 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 1 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Commit + squash merge |
-| [2](strings-02.md) | Commit and squash merge | Fetched: |
-| [3](strings-03.md) | Fetching | Needs a key |
-| [4](strings-04.md) | Needs attention | Read from |
-| [5](strings-05.md) | Read from a command — never stored by bb | Starting sign-in… |
-| [6](strings-06.md) | Starting terminal | Write a header as "Name: value", for exa… |
-| [7](strings-07.md) | Write it back | 🧠 Extended |
+| [1](strings-01.md) | % left | Comment body cannot be empty |
+| [2](strings-02.md) | Comments and blank lines are ignored. | February |
+| [3](strings-03.md) | Fetched | Navigation |
+| [4](strings-04.md) | Navigation couldn't load. | Read aloud |
+| [5](strings-05.md) | Read applyPromo.ts | Starting |
+| [6](strings-06.md) | Starting background command | Wrap lines |
+| [7](strings-07.md) | Wrap long lines | 🧠 Extended |
 
 ## Templates
 
@@ -211,7 +211,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Showing the first `{n}` columns. | 仅显示前 `{n}` 列。 |
 | Showing the first `{n}` rows and `{n2}` columns. | 仅显示前 `{n}` 行和前 `{n2}` 列。 |
 | Show `{name}` panel | 显示“`{name}`”面板 |
-| {label} Showing last update. | {label}显示上次更新的数据。 |
 | `{name}` is offline. Showing last update. | `{name}` 已离线，显示上次更新的数据。 |
 | `{name}` is offline. Usage will refresh when it reconnects. | `{name}` 已离线，重新连接后将刷新用量。 |
 | `{n}` processor<br>`{n}` processors | `{n}` 个处理器 |

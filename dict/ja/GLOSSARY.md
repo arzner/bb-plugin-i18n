@@ -568,15 +568,16 @@ of the section above, the frame is the language's.
 | &lt;window&gt;: &lt;usage&gt;. &lt;reset&gt; (its aria-label) | 週間上限：42%使用済み。2時間後にリセット (full-width colon and 。) |
 
 The notes of the usage panel and Settings → Usage (#219) are bb's sentences: the
-plugin's own messages, the same with "Showing last update." after them, a frame
-around one of bb's messages (`{label}`; a provider's own message keeps the whole
-note English), and the offline notes, the machine's name kept as written.
+plugin's own messages; the same and bb's other messages with "Showing last
+update." after them, each an exact entry of the whole note in `core.json` (a
+provider's own message keeps the whole note English); and the offline notes,
+the machine's name kept as written.
 
 | English | Japanese |
 |---|---|
 | Usage could not be refreshed. | 使用量を更新できませんでした。 |
 | Usage resources could not be listed. | 使用量のリソースを一覧表示できませんでした。 |
-| &lt;message&gt; Showing last update. | &lt;message&gt;前回の更新内容を表示しています。 |
+| Usage could not be refreshed. Showing last update. (an exact entry per message) | 使用量を更新できませんでした。前回の更新内容を表示しています。 |
 | &lt;machine&gt; is offline. Showing last update. | Server はオフラインです。前回の更新内容を表示しています。 |
 | &lt;machine&gt; is offline. Usage will refresh when it reconnects. | Server はオフラインです。再接続すると使用量が更新されます。 |
 

@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Wrap long lines | 长行自动换行 |  | `src/bb-0.51-05.json` |
+| Write 1 path | 写入 1 个路径 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Write a follow-up | 写一条追问 | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
+| Write a header as "Name: value", for example --header "X-Api-Key: abc". | 请将请求头写成 "Name: value"，例如 --header "X-Api-Key: abc"。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Write it back | 写回 |  | `src/bb-0.51-05.json` |
 | Write release notes | 撰写发布说明 |  | `src/bb-0.51-05.json` |
 | Write something … | 写点什么… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-08.json` |

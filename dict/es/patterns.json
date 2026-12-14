@@ -128,7 +128,6 @@
   { "en": "Showing the first {n} rows and {n2} columns.", "es": "Mostrando las primeras {n} filas y {n2} columnas." },
   { "en": "{name} CSV preview", "es": "Vista previa CSV de «{name}»", "place": "csv" },
   { "en": "Show {name} panel", "es": "Mostrar panel «{name}»" },
-  { "en": "{label} Showing last update.", "es": "{label} Se muestra la última actualización." },
   { "en": "{name} is offline. Showing last update.", "es": "{name} está sin conexión. Se muestra la última actualización." },
   { "en": "{name} is offline. Usage will refresh when it reconnects.", "es": "{name} está sin conexión. El uso se actualizará cuando se vuelva a conectar." },
   { "en": "{n}h", "es": "{n} h", "place": "usage-window" },

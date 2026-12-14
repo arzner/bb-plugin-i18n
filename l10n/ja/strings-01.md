@@ -674,7 +674,9 @@
 | Claude Code | *kept in English on purpose* | plugin account-pool, plugin provider-claude-code (label, title) | `src/bb-0.51-09.json` |
 | Claude Code 1M context setting changed | Claude Code の 1M コンテキストの設定が変更されました | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude Code could not read this account's plan usage. | Claude Code はこのアカウントのプランの使用量を読み取れませんでした。 | plugin provider-claude-code (message) | `src/bb-0.51-09.json` |
+| Claude Code could not read this account's plan usage. Showing last update. | Claude Code はこのアカウントのプランの使用量を読み取れませんでした。前回の更新内容を表示しています。 |  | `core.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code は API キー、クラウドプロバイダー、または \`claude setup-token\` のトークンでサインインしているため、プランの使用量を読み取れません。 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
+| Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code は API キー、クラウドプロバイダー、または \`claude setup-token\` のトークンでサインインしているため、プランの使用量を読み取れません。前回の更新内容を表示しています。 |  | `core.json` |
 | Claude Code memory | Claude Code のメモリ | plugin provider-claude-code (label) | `src/bb-0.51-09.json` |
 | Claude Code permissions changed | Claude Code の権限が変更されました | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude Code provider | Claude Code プロバイダー | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.51-07.json` |
@@ -796,6 +798,7 @@
 | Codex authorization returned an invalid response. Start again. | Codex の認可から無効な応答が返されました。最初からやり直してください。 | plugin account-pool (message) | `src/bb-0.51-09.json` |
 | Codex authorization was declined. Start again. | Codex の認可が拒否されました。最初からやり直してください。 | plugin account-pool (message) | `src/bb-0.51-09.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex は API キーで認証されているため、サブスクリプションの使用量の上限はありません。 | plugin provider-codex (message) | `src/bb-0.51-09.json` |
+| Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex は API キーで認証されているため、サブスクリプションの使用量の上限はありません。前回の更新内容を表示しています。 |  | `core.json` |
 | Codex memory | Codex のメモリ | plugin provider-codex (label) | `src/bb-0.51-09.json` |
 | Codex provider | Codex プロバイダー | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Codex provider routing changed; conversation history was preserved. | Codex プロバイダーのルーティングが変更されました。会話の履歴は保持されています。 | plugin provider-codex (reason) | `src/bb-0.51-09.json` |
@@ -1003,8 +1006,5 @@
 | Could not scan this machine. | このマシンをスキャンできませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | この応答を送信できませんでした。もう一度試すか、ターンを停止してください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
 | Could not start the download. | ダウンロードを開始できませんでした。 | plugin-frontend (description) | `src/bb-0.51-02.json` |
-| Could not stop this turn. Try again. | このターンを停止できませんでした。もう一度お試しください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
-| Couldn't cancel the move. | 移行をキャンセルできませんでした。 | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
-| Couldn't cancel the scheduled bb update. | 予定されていた bb のアップデートをキャンセルできませんでした。 | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

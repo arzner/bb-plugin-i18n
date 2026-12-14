@@ -605,7 +605,9 @@
 | Claude Code | *kept in English on purpose* | plugin account-pool, plugin provider-claude-code (label, title) | `src/bb-0.51-11.json` |
 | Claude Code 1M context setting changed | Ajuste de contexto de 1M do Claude Code alterado | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. | O Claude Code não conseguiu ler o uso do plano desta conta. | plugin provider-claude-code (message) | `src/bb-0.51-11.json` |
+| Claude Code could not read this account's plan usage. Showing last update. | O Claude Code não conseguiu ler o uso do plano desta conta. Mostrando a última atualização. |  | `core.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | O Claude Code está conectado com uma chave de API, um provedor de nuvem ou um token de \`claude setup-token\`, o que não permite ler o uso do plano. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
+| Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | O Claude Code está conectado com uma chave de API, um provedor de nuvem ou um token de \`claude setup-token\`, o que não permite ler o uso do plano. Mostrando a última atualização. |  | `core.json` |
 | Claude Code memory | Memória do Claude Code | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Code permissions changed | Permissões do Claude Code alteradas | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code provider | Provedor Claude Code | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.51-08.json` |
@@ -692,6 +694,7 @@
 | Codex authorization returned an invalid response. Start again. | A autorização do Codex retornou uma resposta inválida. Comece de novo. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex authorization was declined. Start again. | A autorização do Codex foi recusada. Comece de novo. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | O Codex está autenticado com uma chave de API, que não tem limites de uso de assinatura. | plugin provider-codex (message) | `src/bb-0.51-11.json` |
+| Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | O Codex está autenticado com uma chave de API, que não tem limites de uso de assinatura. Mostrando a última atualização. |  | `core.json` |
 | Codex memory | Memória do Codex | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Codex provider | Provedor Codex | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Codex provider routing changed; conversation history was preserved. | O roteamento do provedor Codex mudou; o histórico da conversa foi preservado. | plugin provider-codex (reason) | `src/bb-0.51-11.json` |
@@ -1003,8 +1006,5 @@
 | Custom theme name collides with a built-in palette id | O nome do tema personalizado coincide com o id de uma paleta integrada | index (text) | `src/bb-0.51-02.json` |
 | Custom theme names may use letters, digits, '.', '\_', and '-' and cannot start with '.' | Nomes de temas personalizados podem usar letras, dígitos, '.', '\_' e '-' e não podem começar com '.' | index (text) | `src/bb-0.51-02.json` |
 | Customizable navigation, new and improved ACP support, and diff review | Navegação personalizável, suporte ACP novo e melhorado e revisão de diffs | SettingsView (headline) | `src/bb-0.51-02.json` |
-| Customize actions | Personalizar ações | plugin thread-list (label) | `src/bb-0.51-08.json` |
-| Customize almost everything in bb with plugins. Turn on a few, change them anytime. | Personalize quase tudo no bb com plugins. Ative alguns e mude quando quiser. | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
-| Customize footer | Personalizar rodapé | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

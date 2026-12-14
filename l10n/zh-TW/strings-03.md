@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading new tab | 正在載入新分頁 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
+| Loading older messages... | 正在載入更早的訊息… | thread-detail (text) | `src/bb-0.51-04.json` |
+| Loading older messages… | 正在載入更早的訊息… | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading page | 正在載入頁面 | index (aria-label) | `src/bb-0.51-04.json` |
 | Loading PDF… | 正在載入 PDF… | plugin pdf-preview (text) | `src/bb-0.51-09.json` |
 | Loading plugin | 正在載入外掛 | ToolsView (message) | `src/bb-0.51-04.json` |
@@ -1005,8 +1008,5 @@
 | Remove attachment? | 移除附件？ | plugin tasks (title) | `src/bb-0.51-10.json` |
 | Remove attachments over the 25 MB limit before creating the task. | 建立任務前，請移除超過 25 MB 限制的附件。 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove checkout | 移除工作副本 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
-| Remove due date | 移除截止日期 | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Remove every stored header | 移除所有已儲存的標頭 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Remove folder | 移除資料夾 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

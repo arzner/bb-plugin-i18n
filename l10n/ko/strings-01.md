@@ -605,7 +605,9 @@
 | Claude Code | *kept in English on purpose* | plugin account-pool, plugin provider-claude-code (label, title) | `src/bb-0.51-11.json` |
 | Claude Code 1M context setting changed | Claude Code 1M 컨텍스트 설정 변경됨 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. | Claude Code가 이 계정의 요금제 사용량을 읽을 수 없습니다. | plugin provider-claude-code (message) | `src/bb-0.51-11.json` |
+| Claude Code could not read this account's plan usage. Showing last update. | Claude Code가 이 계정의 요금제 사용량을 읽을 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code가 API 키, 클라우드 공급자 또는 \`claude setup-token\` 토큰으로 로그인되어 있어 요금제 사용량을 읽을 수 없습니다. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
+| Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code가 API 키, 클라우드 공급자 또는 \`claude setup-token\` 토큰으로 로그인되어 있어 요금제 사용량을 읽을 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Claude Code memory | Claude Code 메모리 | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Code permissions changed | Claude Code 권한 변경됨 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code provider | Claude Code 공급자 | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.51-08.json` |
@@ -692,6 +694,7 @@
 | Codex authorization returned an invalid response. Start again. | Codex 인증에서 잘못된 응답이 반환되었습니다. 다시 시작하세요. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex authorization was declined. Start again. | Codex 인증이 거부되었습니다. 다시 시작하세요. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. | Codex가 API 키로 인증되어 있어 구독 사용 한도가 없습니다. | plugin provider-codex (message) | `src/bb-0.51-11.json` |
+| Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex가 API 키로 인증되어 있어 구독 사용 한도가 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | Codex memory | Codex 메모리 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Codex provider | Codex 공급자 | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Codex provider routing changed; conversation history was preserved. | Codex 공급자 라우팅이 변경되었습니다. 대화 기록은 보존되었습니다. | plugin provider-codex (reason) | `src/bb-0.51-11.json` |
@@ -1003,8 +1006,5 @@
 | Custom theme name collides with a built-in palette id | 사용자 지정 테마 이름이 기본 제공 팔레트 ID와 겹칩니다 | index (text) | `src/bb-0.51-02.json` |
 | Custom theme names may use letters, digits, '.', '\_', and '-' and cannot start with '.' | 사용자 지정 테마 이름에는 문자, 숫자, '.', '\_', '-'를 쓸 수 있으며 '.'으로 시작할 수 없습니다 | index (text) | `src/bb-0.51-02.json` |
 | Customizable navigation, new and improved ACP support, and diff review | 사용자 지정 가능한 탐색, 새롭게 개선된 ACP 지원, diff 검토 | SettingsView (headline) | `src/bb-0.51-02.json` |
-| Customize actions | 작업 사용자 지정 | plugin thread-list (label) | `src/bb-0.51-08.json` |
-| Customize almost everything in bb with plugins. Turn on a few, change them anytime. | 플러그인으로 bb의 거의 모든 것을 사용자 지정할 수 있습니다. 몇 개를 켜고 언제든지 바꾸세요. | OnboardingFirstRun (description) | `src/bb-0.51-02.json` |
-| Customize footer | 바닥글 사용자 지정 | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)
