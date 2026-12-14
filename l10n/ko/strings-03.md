@@ -519,6 +519,7 @@
 | Only threads whose title contains this text | 제목에 이 텍스트가 포함된 스레드만 | plugin storage-retention (description) | `src/bb-0.51-11.json` |
 | OPEN | 열림 | plugin github (open) | `src/bb-0.51-09.json` |
 | Open | 열기 | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-04.json` |
+| open | 열기<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase "open" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | GitHub에서 이슈를 열어 버그를 신고하거나 기능을 요청하세요. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | 이 머신이나 연결된 호스트의 메모 폴더를 엽니다. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Open a tab in the secondary panel. | 보조 패널에서 탭을 엽니다. | app-command-metadata (text) | `src/bb-0.51-04.json` |
@@ -531,6 +532,7 @@
 | Open diff | diff 열기 | plugin git (label) | `src/bb-0.51-09.json` |
 | Open DNS settings | DNS 설정 열기 | plugin tailscale (text) | `src/bb-0.51-09.json` |
 | Open externally | 외부에서 열기 | BrowserTabDeck, ExperimentalFileLinkMenu (text) | `src/bb-0.51-04.json` |
+| Open file | 파일 열기 |  | `core.json` |
 | Open file externally | 파일을 외부에서 열기 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Open file in tab | 탭에서 파일 열기 | ThreadInfoEntries, plugin git (label) | `src/bb-0.51-04.json` |
 | Open Folder | 폴더 열기 | thread-detail (mobileTitle) | `src/bb-0.52-01.json` |
@@ -1006,6 +1008,5 @@
 | Remove due date | 마감일 제거 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Remove every stored header | 저장된 헤더 모두 제거 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Remove folder | 폴더 제거 | ProjectDetailSettingsView (label) | `src/bb-0.51-05.json` |
-| Remove from bb | bb에서 제거 | ToolsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

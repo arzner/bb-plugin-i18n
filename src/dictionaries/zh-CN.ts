@@ -6237,7 +6237,9 @@ export const usageWindow: readonly UsageWindowEntry[] = [
   { en: "{label}: {label2}. {label3}", text: "{label}：{label2}。{label3}" },
 ];
 
-export const context: readonly ContextEntry[] = [];
+export const context: readonly ContextEntry[] = [
+  { en: "open", text: "打开", condition: "siblingIcon", value: "ArrowUpRight", note: "the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase \"open\" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it" },
+];
 
 export const titles: readonly TitleEntry[] = [
   { en: "Settings", text: "设置", path: "/settings/*", note: "every settings page up to bb 0.51; bb 0.52 names the section, plugin, project or machine first (the entries below)" },
@@ -6327,4 +6329,7 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__{n}__BB_NODE_B__of__BB_NODE_C__{n2}", text: "__BB_NODE_A__{n} __BB_NODE_B__/ __BB_NODE_C__{n2}", note: "question card with several questions: the counter next to the tabs (\"1 of 3\"); bb renders the position, \" of \" and the count as three text nodes" },
   { en: "__BB_NODE_A__Sent to__BB_FIXED_B__", text: "__BB_NODE_A__已发送到 __BB_FIXED_B__", note: "thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders \"Sent to\" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is", trailingSibling: true },
   { en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to edit__BB_FIXED_C__", text: "__BB_NODE_A__正在等待批准__BB_NODE_B__以编辑 __BB_FIXED_C__", note: "timeline: a file change waiting for approval; the path follows and stays as it is" },
+  { en: "__BB_FIXED_A____BB_NODE_B__assigned to__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__已分配给父对话__BB_NODE_C__", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; bb spaces a timeline row's pieces with CSS, so the whole phrase sits in the verb's piece and the last piece stays empty" },
+  { en: "__BB_FIXED_A____BB_NODE_B__released from__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__已脱离父对话__BB_NODE_C__", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; bb spaces a timeline row's pieces with CSS, so the whole phrase sits in the verb's piece and the last piece stays empty" },
+  { en: "__BB_FIXED_A____BB_NODE_B__transferred to__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__已转移给父对话__BB_NODE_C__", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; bb spaces a timeline row's pieces with CSS, so the whole phrase sits in the verb's piece and the last piece stays empty" },
 ];

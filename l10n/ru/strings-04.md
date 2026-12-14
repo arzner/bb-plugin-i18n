@@ -518,6 +518,7 @@
 | Only whitespace changes. | Изменены только пробелы. | plugin git (text) | `src/bb-0.50-plugins.json` |
 | OPEN | ОТКРЫТ | plugin github (open) | `src/bb-0.50-plugins.json` |
 | Open | Открыть | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `core.json` |
+| open | открыть<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase "open" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | Создай issue на GitHub, чтобы сообщить об ошибке или предложить функцию. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | Открой папку заметок с этой машины или подключённого хоста. | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | Open a tab in the secondary panel. | Открыть вкладку во вторичной панели. | app-command-metadata (text) | `src/wave2-03.json` |

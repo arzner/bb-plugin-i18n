@@ -115,6 +115,12 @@ describe("extract", () => {
         "export const d=mode===`Compact view`;",
         "export const e=`${count} files changed`;",
         "export const f={displayName:`CarouselNext`,label:`Usage limits`};",
+        // bb 0.52's hover hint of a recent file: an icon and a lowercase word.
+        "export const h=(0,$.jsxs)(`span`,{\"aria-hidden\":!0,children:[icon,`open`]});",
+        // Lowercase words that are values, not text beside an element.
+        "export const i=(0,$.jsx)(`div`,{\"data-state\":open?`open`:`closed`,children:[`draft`,`merged`]});",
+        "export const j={state:`pending`,children:[`queued`]};",
+        "export const k=(0,$.jsxs)(`span`,{children:[icon,`x`]});",
       ].join("\n"),
     );
     file(
@@ -183,6 +189,15 @@ describe("extract", () => {
     expect(byText.get("Show Commit button")?.where).toEqual(["plugin:git/server"]);
     expect(byText.get("Git status and diffs.")?.as).toEqual(["manifest.description"]);
     expect(byText.get("Protect credentials.")?.where).toEqual(["marketplace"]);
+  });
+
+  it("keeps a lowercase word that is a JSX child next to an element", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    expect(byText.get("open")).toEqual({ en: "open", where: ["SettingsView"], as: ["children"] });
+    // A state, an array of words alone, a single letter: no text beside an element.
+    for (const absent of ["closed", "draft", "merged", "pending", "queued", "x"]) {
+      expect(byText.has(absent), absent).toBe(false);
+    }
   });
 
   it("skips class names, comparisons, templates, vendors and backend noise", () => {

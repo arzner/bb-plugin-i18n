@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread timeline turn-state context is missing | Falta el contexto del estado de turno del historial del hilo | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread titles | Títulos de hilos | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |
 | Thread titles, commit messages, and voice input from bb cloud, included with your bb account. | Títulos de hilos, mensajes de commit y entrada de voz de bb cloud, incluidos con tu cuenta de bb. | marketplace, plugin bb-ai (description, manifest.description) | `src/bb-0.51-10.json` |
 | Thread working | El hilo está trabajando | plugin-frontend (runtime) | `src/bb-0.51-07.json` |
 | Thread working with unsubmitted draft | El hilo trabaja y tiene un borrador sin enviar | plugin-frontend (working-draft) | `src/bb-0.51-07.json` |

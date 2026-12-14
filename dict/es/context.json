@@ -4,5 +4,11 @@
     "es": "Nuevos",
     "ancestorAriaLabel": "New messages",
     "note": "the divider above unread messages in a thread; elsewhere \"New\" is a file or a plugin"
+  },
+  {
+    "en": "open",
+    "es": "abrir",
+    "siblingIcon": "ArrowUpRight",
+    "note": "the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase \"open\" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it"
   }
 ]

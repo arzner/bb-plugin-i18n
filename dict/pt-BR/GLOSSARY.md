@@ -634,5 +634,13 @@ of the section above, the frame is the language's.
 | Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | Aguardando aprovação para editar &lt;path&gt; |
 | file changes, web search | alterações de arquivos, busca na web |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | atribuída a, liberada de, transferida para |
+| &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | atribuída à conversa mãe, liberada da conversa mãe, transferida para a conversa mãe |
 
-The verbs of a parent change agree with «conversa» (feminine). bb's fallback "parent" (a change that names no parent) stays English (#213).
+The verbs of a parent change agree with «conversa» (feminine). bb's fallback "parent" (a change that names no parent) is a row entry per verb (#213); «a» and «de» contract with the article, so they move to the parent's piece: «atribuída» + «à conversa mãe», «liberada» + «da conversa mãe», «transferida para» + «a conversa mãe».
+
+## bb's small labels (#212, #215)
+
+| English | Brazilian Portuguese |
+|---|---|
+| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | abrir |
+| Open file / Show full diff (the Diff tab's links after its notices, #215) | Abrir arquivo / Mostrar diff completo |

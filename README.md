@@ -238,7 +238,7 @@ in every language:
 |---|---|---|
 | a thread's title | sidebar rows, the thread header, the command palette, the phone's recent threads, child and archived threads | `.bb-thread-title` (bb's ThreadTitle), its `title` hint too |
 | | a child thread's title above its card in the parent ("<title>: <prompt>", bb 0.52), a plain link, whatever the card (a plugin's form too) | the first link to a thread in the line's paragraph, `p[class~="max-h-[calc(5lh+0.125rem)]"]` (that height limit is the line's alone in bb 0.52) |
-| | a thread's title in a timeline row (bb 0.52): a parent change ("<thread> assigned to <parent>", "released from", "transferred to", both threads) and a notice that leads with a thread ("<thread> needs attention"), with the row's `title` hint, which holds the titles too | a link to a thread (`a[href*="/threads/"]`) right in a row's title span (`[data-timeline-row-id] span[title]`); bb links a row's piece only to a thread, and its fallback "parent" (a change that names no parent) is no link |
+| | a thread's title in a timeline row (bb 0.52): a parent change ("<thread> assigned to <parent>", "released from", "transferred to", both threads) and a notice that leads with a thread ("<thread> needs attention"), with the row's `title` hint, which holds the titles too | a link to a thread (`a[href*="/threads/"]`) right in a row's title span (`[data-timeline-row-id] span[title]`); bb links a row's piece only to a thread, and its fallback "parent" (a change that names no parent) is no link: a [row](#sentences-split-into-pieces) per verb translates it with the verb, the thread's link a fixed slot (#213) |
 | a thread's title in bb's labels | the link over a sidebar row (`Open <title>` for screen readers), translated only around the title its row shows (see below) and never collected as missing; the "Thread archived" notification and its entry in the notification center, with the hint | `a[data-sidebar-thread-id]`; `button:has(> .bb-thread-title)` in `[data-testid="app-toast-description"]` and `[data-testid="notification-row"]` |
 | a section's name | the section's header in the sidebar, also nested in a project | `span[title]` in `[data-sidebar-section-id] > [data-sidebar="group-label"]`; `span.truncate` in `[data-sidebar-section-id] > [data-sidebar-rename-row]` (bb 0.52) |
 | a project's name | the project's header in the sidebar (organized by project), the composer's project picker, the last crumb of a project's settings page (bb 0.52) | `span[title]` in the `group-label` of `[data-sidebar-project-id]`; `[role="option"][data-value^="proj_"]`; `[aria-current="page"]` after the crumb `a[href$="/settings/projects"]` |
@@ -280,6 +280,22 @@ two marks): the Diff tab's and the timeline's diff headers, a renamed
 file's old path, also on the button that shows bb's "Open file" there.
 The places with no marker of their own are in
 [Known limitations](#known-limitations).
+
+The Git plugin's Diff tab writes two labels of bb's own through the same
+component, as a link after its notices ("Too large to display (…)", "No
+renderable diff for this file.", "This diff was truncated for display."):
+"Open file" and "Show full diff" (`PATH_COMPONENT_LABELS`), between the
+same two marks. Such a label is translated inside the marks only in the
+component's own shape, its span the only child of the button that opens
+the path (`PATH_LABEL_SELECTOR`, `button[title] > span[dir="rtl"]`), and
+only while the last part of the button's `title`, the path, is no file
+called like the label (`pathComponentLabel`): the same component heads a
+file's diff with the file's name or path, so a file "Open file", or
+"docs/Open file", shows its own name there and keeps it, while the link
+below a file in a folder "Open file" is translated. An entry for the text
+as bb writes it, marks included, applies as anywhere else (a user's
+translation, or English kept). Any other text between the marks is a path
+and stays as written.
 
 The rules are those of `translate="no"`: the element, its hints and what it
 holds are never translated, a label of ours that bb moves into one gets its
@@ -1169,7 +1185,8 @@ holds such entries, each with exactly one condition:
     "note": "the divider above unread messages in a thread" },
   { "en": "Clean", "ru": "Без конфликтов", "siblingText": "Mergeability" },
   { "en": "Default", "ru": "По умолчанию", "settingsSection": "Providers" },
-  { "en": "Read", "ru": "Прочитано", "timelineRow": "lead" }
+  { "en": "Read", "ru": "Прочитано", "timelineRow": "lead" },
+  { "en": "open", "ru": "открыть", "siblingIcon": "ArrowUpRight" }
 ]
 ```
 
@@ -1185,6 +1202,16 @@ holds such entries, each with exactly one condition:
   not a link to a thread). "Read" before the path of a file the agent has
   read is a participle in Russian and German («Прочитано», "Gelesen"); the
   same "Read" anywhere else keeps the general entry («Читать», "Lesen").
+- `siblingIcon`: an icon of bb's next to the label's text, in the same
+  element, has this name, bb's `data-icon` on the icon's root; a text in
+  an element of its own beside the icon is not next to it (the Tasks
+  plugin writes a linked project's name so after the same arrow). bb
+  0.52 writes the hover hint "open" of a recent file (a new tab's file
+  search) and of a recent page (a browser tab's start page) beside its
+  arrow `ArrowUpRight`, in place of the time; every language translates
+  it there only, with no general entry, since the GitHub plugin writes a
+  lowercase "open" as a state ("open", "draft", "merged", "closed") and
+  as the value of its search qualifier `is:open`, which stay as written.
 
 Every condition compares with bb's English, never with a translation: the
 divider's aria-label already reads «Новые сообщения» when its "New" is
@@ -1657,6 +1684,21 @@ section.
   window there that does not read as bb's in exactly one way stays as bb
   wrote it, whole, and so do the panel's plan badge and the account's
   name.
+- bb's labels in its path component ("Open file", "Show full diff" in the
+  Diff tab, #215) are translated only where the path their button opens
+  is no file called like the label: for a file "Open file" the link reads
+  "Open file". A label bb
+  writes through the component in a later version stays English until
+  `PATH_COMPONENT_LABELS` lists it. The notice before them, "Too large to
+  display (N changed lines).", is three text nodes, which no language
+  translates yet (#222).
+- The hover hint "open" (#212) is translated beside bb's arrow icon only.
+  The GitHub plugin's lowercase states of a pull request or an issue
+  ("open", "draft", "merged", "closed", "approved") stay English (#221);
+  its search qualifier `is:open` stays what one types.
+- A parent change that names no parent reads as one sentence (#213), but
+  its hover hint (`title`) stays bb's English ("Docs assigned to parent"),
+  like the hint of every row that holds a thread's title.
 - The translation lives in the DOM, so on a window reload it disappears for a
   moment before it is applied again.
 - The [window title](#window-title) is translated only on the screens listed
@@ -1752,9 +1794,7 @@ section.
   file changes, in the same markup as an agent's piece there: a query
   that reads exactly "web search", or a denied tool whose description
   reads exactly "file changes", is translated as bb's (a file the agent
-  changed carries the timeline's accent and is kept). A parent change that names no parent thread
-  reads "<thread> assigned to parent": bb's word "parent" stays English,
-  since its case depends on the verb before it (#213). The count after a row's lead ("Answered", "Asked", "Waiting for
+  changed carries the timeline's accent and is kept). The count after a row's lead ("Answered", "Asked", "Waiting for
   answers to") is a piece of its own, translated on its own: a lead that
   needs another word order or case with a count after it reads awkwardly
   in some languages until a row entry reorders the pieces.

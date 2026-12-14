@@ -35,7 +35,8 @@
  * ("{label} · {label2}"). Any other field of a template is an error.
  *
  * Context entries carry one condition each, `ancestorAriaLabel`,
- * `siblingText`, `settingsSection` or `timelineRow`, e.g. `{"en": "New", "ru": "Новые",
+ * `siblingText`, `settingsSection`, `timelineRow` or `siblingIcon`, e.g.
+ * `{"en": "New", "ru": "Новые",
  * "ancestorAriaLabel": "New messages"}`; see src/context.ts. An unknown
  * field, an empty translation, a placeholder, no or two conditions, a key of
  * dict/exclude.json, and the same key with the same condition twice fail the
@@ -383,8 +384,8 @@ for (const lang of languages) {
   // the general translation shows. Strings seen only at runtime are missing
   // from the snapshot too, so this warns instead of failing.
   for (const { en, condition, value } of contextEntries) {
-    // A timeline row's part ("lead") is no text of bb's.
-    for (const text of condition === "timelineRow" ? [en] : [en, value]) {
+    // A timeline row's part ("lead") and an icon's name are no text of bb's.
+    for (const text of condition === "timelineRow" || condition === "siblingIcon" ? [en] : [en, value]) {
       if (!contexts.has(text)) {
         console.warn(
           `warning: dict/${lang}/context.json: "${en}" (${condition} ${JSON.stringify(value)}): ` +

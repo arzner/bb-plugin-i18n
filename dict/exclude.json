@@ -718,5 +718,13 @@
  {
   "en": "· the start of every tool name, as in",
   "why": "Piece of the MCP connection form's short-name hint, between a name and an example tool name."
+ },
+ {
+  "en": "updated",
+  "why": "Fragment of the Memory plugin's line \"updated <date>\" (three text nodes), like \"importance\"; translated alone it gives a half-English line."
+ },
+ {
+  "en": "roadmap",
+  "why": "A page name in the API docs' mockup of a plugin's sidebar, next to \"release-notes\": an example of a name a plugin gives, not bb's word."
  }
 ]

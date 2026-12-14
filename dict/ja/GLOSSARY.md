@@ -578,5 +578,12 @@ of the section above, the frame is the language's.
 | Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | 編集の承認を待っています：&lt;path&gt; |
 | file changes, web search | ファイルの変更, Web 検索 |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | を親スレッドに割り当て： / を親スレッドから解除： / を親スレッドに移動： |
+| &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | を親スレッドに割り当て, を親スレッドから解除, を親スレッドに移動 (the last piece empty) |
 
-The verb of a parent change follows the child thread's title and ends in a full-width colon before the parent's, so the sentence reads in Japanese order without moving the links. bb's fallback "parent" (a change that names no parent) stays English (#213).
+The verb of a parent change follows the child thread's title and ends in a full-width colon before the parent's, so the sentence reads in Japanese order without moving the links. bb's fallback "parent" (a change that names no parent) is a row entry per verb (#213): the verb names the parent thread already, so it drops its colon and the piece of "parent" stays empty («を親スレッドに割り当て»).
+
+## bb's small labels (#212, #215)
+
+| English | Japanese |
+|---|---|
+| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | 開く |

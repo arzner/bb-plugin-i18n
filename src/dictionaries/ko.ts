@@ -2454,6 +2454,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Open data directory": "데이터 디렉터리 열기",
   "Open diff": "diff 열기",
   "Open externally": "외부에서 열기",
+  "Open file": "파일 열기",
   "Open file externally": "파일을 외부에서 열기",
   "Open file in tab": "탭에서 파일 열기",
   "Open folder in…": "폴더 열기 앱…",
@@ -3370,6 +3371,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Show fewer machines": "머신 적게 표시",
   "Show footer": "바닥글 표시",
   "Show full description": "전체 설명 표시",
+  "Show full diff": "전체 diff 표시",
   "Show full message": "전체 메시지 표시",
   "Show images in remote inline visualizations": "원격 인라인 시각화에 이미지 표시",
   "Show in files": "파일에서 표시",
@@ -4573,6 +4575,7 @@ export const usageWindow: readonly UsageWindowEntry[] = [
 
 export const context: readonly ContextEntry[] = [
   { en: "New", text: "새 메시지", condition: "ancestorAriaLabel", value: "New messages", note: "the divider above unread messages in a thread; elsewhere \"New\" is a file or a plugin (신규)" },
+  { en: "open", text: "열기", condition: "siblingIcon", value: "ArrowUpRight", note: "the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase \"open\" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it" },
 ];
 
 export const titles: readonly TitleEntry[] = [
@@ -4663,4 +4666,7 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__{n}__BB_NODE_B__of__BB_NODE_C__{n2}", text: "__BB_NODE_A__{n} __BB_NODE_B__/ __BB_NODE_C__{n2}", note: "question card with several questions: the counter next to the tabs (\"1 of 3\"); bb renders the position, \" of \" and the count as three text nodes" },
   { en: "__BB_NODE_A__Sent to__BB_FIXED_B__", text: "__BB_NODE_A__받는 사람: __BB_FIXED_B__", note: "thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders \"Sent to\" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is", trailingSibling: true },
   { en: "__BB_NODE_A__Waiting for approval__BB_NODE_B__to edit__BB_FIXED_C__", text: "__BB_NODE_A__편집 승인 __BB_NODE_B__기다리는 중: __BB_FIXED_C__", note: "timeline: a file change waiting for approval; the path follows and stays as it is" },
+  { en: "__BB_FIXED_A____BB_NODE_B__assigned to__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__상위 스레드에 __BB_NODE_C__할당됨", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is" },
+  { en: "__BB_FIXED_A____BB_NODE_B__released from__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__상위 스레드에서 __BB_NODE_C__해제됨", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is" },
+  { en: "__BB_FIXED_A____BB_NODE_B__transferred to__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__상위 스레드로 __BB_NODE_C__이동됨", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is" },
 ];

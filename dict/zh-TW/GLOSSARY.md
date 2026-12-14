@@ -709,5 +709,13 @@ of the section above, the frame is the language's.
 | Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | 正在等待核准以編輯 &lt;path&gt; |
 | file changes, web search | 檔案變更, 網頁搜尋 |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | 已指派給, 已脫離, 已轉移給 |
+| &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | 已指派給父對話, 已脫離父對話, 已轉移給父對話 (the last piece empty) |
 
-bb's fallback "parent" (a change that names no parent) stays English (#213).
+bb's fallback "parent" (a change that names no parent) is a row entry per verb (#213), the whole phrase in the verb's piece and the piece of "parent" empty, since bb spaces a timeline row's pieces with CSS: «已指派給父對話», «已脫離父對話», «已轉移給父對話».
+
+## bb's small labels (#212, #215)
+
+| English | Traditional Chinese |
+|---|---|
+| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | 開啟 |
+| Open file / Show full diff (the Diff tab's links after its notices, #215) | 開啟檔案 / 顯示完整差異 |

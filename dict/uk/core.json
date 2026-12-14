@@ -258,5 +258,13 @@
   {
     "en": "Not found on this machine. Pick another machine above.",
     "uk": "Не знайдено на цій машині. Вибери іншу машину вище."
+  },
+  {
+    "en": "Open file",
+    "uk": "Відкрити файл"
+  },
+  {
+    "en": "Show full diff",
+    "uk": "Показати повний диф"
   }
 ]

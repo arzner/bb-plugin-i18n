@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4376 |
+| translated | 4378 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -58,8 +58,8 @@ generated from the dictionary files named in the column File by
 | templates | 128 |
 | hints with the name their place shows | 30 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 1 |
-| sentences translated as one unit | 44 |
+| context-dependent translations | 2 |
+| sentences translated as one unit | 47 |
 | window titles | 40 |
 
 ## Strings
@@ -70,9 +70,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Customize footer |
 | [2](strings-02.md) | Customize list | Loading older messages… |
-| [3](strings-03.md) | Loading page | Remove from bb |
-| [4](strings-04.md) | Remove instance | Thread timeline turn-state context is mi… |
-| [5](strings-05.md) | Thread titles | → rendering first cut |
+| [3](strings-03.md) | Loading page | Remove folder |
+| [4](strings-04.md) | Remove from bb | Thread table of contents |
+| [5](strings-05.md) | Thread timeline renderer context is miss… | → rendering first cut |
 
 ## Templates
 
@@ -294,6 +294,7 @@ else the string's own row applies.
 | English | Where | Translation | Note |
 |---|---|---|---|
 | New | inside an element with aria-label "New messages" | 新訊息 | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin (新) |
+| open | next to the icon "ArrowUpRight" | 開啟 | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase "open" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it |
 
 ## Sentences translated as one unit
 
@@ -350,6 +351,9 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` │ of │ `{n2}` | `{n}` │ / │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 | Sent to │ \[…\] | 已傳送到 │ \[…\] | thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders "Sent to" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is |
 | Waiting for approval │ to edit │ \[…\] | 正在等待核准 │ 以編輯 │ \[…\] | timeline: a file change waiting for approval; the path follows and stays as it is |
+| \[…\] │ assigned to │ parent | \[…\] │ 已指派給父對話 │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; bb spaces a timeline row's pieces with CSS, so the whole phrase sits in the verb's piece and the last piece stays empty |
+| \[…\] │ released from │ parent | \[…\] │ 已脫離父對話 │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; bb spaces a timeline row's pieces with CSS, so the whole phrase sits in the verb's piece and the last piece stays empty |
+| \[…\] │ transferred to │ parent | \[…\] │ 已轉移給父對話 │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; bb spaces a timeline row's pieces with CSS, so the whole phrase sits in the verb's piece and the last piece stays empty |
 
 ## Window titles
 

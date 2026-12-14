@@ -7086,6 +7086,7 @@
 {"en":"only the connect plugin can read the server credential","where":["plugin:bb-account/server"],"as":["message"]}
 {"en":"only the connect plugin can report a refused server credential","where":["plugin:bb-account/server"],"as":["message"]}
 {"en":"only; no agent sees it.","where":["plugin:mcp-gateway/app"],"as":["children"]}
+{"en":"open","where":["launcherRow"],"as":["children"]}
 {"en":"opened by","where":["plugin:github/app"],"as":["hint"]}
 {"en":"opened this issue · updated","where":["plugin:github/app"],"as":["children"]}
 {"en":"opened this pull request · updated","where":["plugin:github/app"],"as":["children"]}
@@ -7140,6 +7141,7 @@
 {"en":"review requested","where":["plugin:github/app"],"as":["PENDING"]}
 {"en":"review required","where":["plugin:github/app"],"as":["children"]}
 {"en":"reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first","where":["plugin:skills/app"],"as":["description"]}
+{"en":"roadmap","where":["plugin:plugin-api-docs/app"],"as":["children"]}
 {"en":"runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures","where":["plugin:automations/app"],"as":["description"]}
 {"en":"s timeout","where":["plugin:automations/app"],"as":["children"]}
 {"en":"same env","where":["plugin:composer/app"],"as":["same-environment"]}
@@ -7215,6 +7217,7 @@
 {"en":"unknown field","where":["plugin:bb-harness/server"],"as":["message"]}
 {"en":"unknown reason","where":["plugin:connect/app"],"as":["children"]}
 {"en":"untracked local file differs from the vault","where":["plugin:docs/server"],"as":["reason"]}
+{"en":"updated","where":["plugin:memory/app"],"as":["children"]}
 {"en":"url is too long","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"en":"use an http or https address","where":["plugin:mcp-gateway/server"],"as":["message"]}
 {"en":"used","where":["plugin:account-pool/app"],"as":["children"]}

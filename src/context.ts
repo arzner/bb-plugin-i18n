@@ -21,6 +21,11 @@
  *   (`TIMELINE_ROW_PARTS`): `"lead"`, the row's first piece, bb's verb
  *   before what the agent did ("Read" before a path). bb marks a row with
  *   `data-timeline-row-id`; the value names a part, it is no English text.
+ * - `siblingIcon`: an icon of bb's next to the label's text, in the same
+ *   element (a text in an element of its own beside it is not), has this
+ *   name, its `data-icon` ("open"
+ *   after the arrow `ArrowUpRight` of a recent file's hover hint). The
+ *   name is bb's, no English text.
  *
  * A matching entry wins over the exact key, so `core.json` keeps the general
  * translation; where no entry matches, everything works as without
@@ -37,7 +42,10 @@ export const MAX_CONTEXT_KEY_LENGTH = 240;
 const normalizeKey = (raw: string): string => raw.replace(/\s+/g, " ").trim();
 
 /** The conditions an entry can have, in the order the docs list them. */
-export const CONDITIONS = ["ancestorAriaLabel", "siblingText", "settingsSection", "timelineRow"] as const;
+export const CONDITIONS = ["ancestorAriaLabel", "siblingText", "settingsSection", "timelineRow", "siblingIcon"] as const;
+
+/** An icon's name as bb writes it in `data-icon`: no whitespace (`ArrowUpRight`, `machine:linux`). */
+const ICON_NAME = /^\S+$/;
 
 /**
  * The parts of a timeline row that a `timelineRow` condition names: the
@@ -74,6 +82,8 @@ export interface ContextProbe {
   settingsSection(): string | null;
   /** The part of a timeline row the label is (`TIMELINE_ROW_PARTS`), or `null` outside one. */
   timelineRowPart(): TimelineRowPart | null;
+  /** The names (`data-icon`) of bb's icons next to the label and next to its element. */
+  siblingIcons(): Iterable<string>;
 }
 
 function holds(entry: ContextEntry, probe: ContextProbe): boolean {
@@ -92,6 +102,11 @@ function holds(entry: ContextEntry, probe: ContextProbe): boolean {
       return probe.settingsSection() === entry.value;
     case "timelineRow":
       return probe.timelineRowPart() === entry.value;
+    case "siblingIcon":
+      for (const icon of probe.siblingIcons()) {
+        if (icon === entry.value) return true;
+      }
+      return false;
   }
 }
 
@@ -157,6 +172,8 @@ export function describeCondition(entry: Pick<ContextEntry, "condition" | "value
       return `in the settings section ${value}`;
     case "timelineRow":
       return `as the ${entry.value} of a timeline row`;
+    case "siblingIcon":
+      return `next to the icon ${value}`;
   }
 }
 
@@ -181,6 +198,7 @@ const PLACEHOLDER = /\{(?:n|name)\d*\}/;
  * - No key from `excluded` (dict/exclude.json): a sentence fragment stays
  *   English in every place.
  * - A `timelineRow` condition names one of `TIMELINE_ROW_PARTS`.
+ * - A `siblingIcon` condition is an icon's name, without whitespace.
  * - The same key and condition twice fails, whatever the translations.
  */
 export interface ParseContextOptions {
@@ -260,6 +278,9 @@ export function parseContextEntries(
     }
     if (condition === "timelineRow" && !(TIMELINE_ROW_PARTS as readonly string[]).includes(value)) {
       throw new Error(`${where}: "${en}": timelineRow must be one of ${TIMELINE_ROW_PARTS.join(", ")}, not ${JSON.stringify(value)}`);
+    }
+    if (condition === "siblingIcon" && !ICON_NAME.test(value)) {
+      throw new Error(`${where}: "${en}": siblingIcon is an icon's name (data-icon) without spaces, not ${JSON.stringify(value)}`);
     }
     if (entry.note !== undefined && typeof entry.note !== "string") {
       throw new Error(`${where}: "note" must be a string`);

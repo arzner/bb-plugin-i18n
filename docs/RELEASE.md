@@ -247,7 +247,19 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   panel, the file search and the file's preview tab; a new place that
   shows a path without bb's path component (the left-to-right marks
   around it) belongs there too, and so does a new `title` on the path
-  component that is not the path (`PATH_TITLE_SELECTOR`). A file the
+  component that is not the path (`PATH_TITLE_SELECTOR`). bb's own labels
+  that the component shows in place of a path (#215) are the literal
+  `displayName`s passed to it: grep every bundle for `displayName:"` next
+  to `path:` (bb 0.52: "Open file" twice and "Show full diff" in the Git
+  plugin's shared chunk) and keep `PATH_COMPONENT_LABELS` in
+  `src/translate.ts` equal to that list; the shape is the component's
+  button (`title` = the path) around its `span[dir="rtl"]`
+  (`PATH_LABEL_SELECTOR`). The hover hint "open" of a recent file and a
+  recent page (#212) is a context entry beside bb's arrow icon
+  (`siblingIcon: "ArrowUpRight"`, `launcherRow-*.js`); a new icon there
+  needs the new name in every `context.json`. A parent change's fallback
+  "parent" (#213, `Dp` in `thread-detail-*.js`, after the verbs of `rf`)
+  is a row entry per verb in every `rows.json`. A file the
   agent changed in a timeline row is told by the timeline's accent
   (`.text-timeline-accent`, `accent: "file"` in `thread-detail-*.js`).
   A commit's subject (#210) is anchored the same way: the commit row's dot

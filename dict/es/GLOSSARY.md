@@ -585,5 +585,13 @@ of the section above, the frame is the language's.
 | Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | Esperando aprobación para editar &lt;path&gt; |
 | file changes, web search | cambios de archivos, búsqueda web |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | asignado a, liberado de, transferido a |
+| &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | asignado al hilo padre, liberado del hilo padre, transferido al hilo padre |
 
-The verbs of a parent change agree with «hilo» (masculine). bb's fallback "parent" (a change that names no parent) stays English (#213).
+The verbs of a parent change agree with «hilo» (masculine). bb's fallback "parent" (a change that names no parent) is a row entry per verb (#213); the preposition contracts with the article, so it moves to the parent's piece: «asignado» + «al hilo padre», «liberado» + «del hilo padre», «transferido» + «al hilo padre».
+
+## bb's small labels (#212, #215)
+
+| English | Spanish |
+|---|---|
+| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | abrir |
+| Open file / Show full diff (the Diff tab's links after its notices, #215) | Abrir archivo / Mostrar diff completo |

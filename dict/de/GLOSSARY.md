@@ -463,5 +463,12 @@ of the section above, the frame is the language's.
 | Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | Warte auf Freigabe zum Bearbeiten von &lt;path&gt; |
 | file changes (after "Permission denied:"), web search (a search without queries) | Dateiänderungen, Websuche |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | zugewiesen an, freigegeben von, übertragen an |
+| &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | zugewiesen an den übergeordneten Thread, freigegeben vom übergeordneten Thread, übertragen an den übergeordneten Thread |
 
-The leads are participles like „Bearbeitet“, „Erstellt“: „Gelesen“. bb's fallback "parent" (a change that names no parent) stays English (#213).
+The leads are participles like „Bearbeitet“, „Erstellt“: „Gelesen“. bb's fallback "parent" (a change that names no parent) takes its case from the verb, so each verb has a row entry with it (#213): „zugewiesen an den übergeordneten Thread“, „freigegeben vom übergeordneten Thread“ (von + dem → vom, so the verb's piece drops „von“), „übertragen an den übergeordneten Thread“.
+
+## bb's small labels (#212, #215)
+
+| English | German |
+|---|---|
+| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | öffnen |

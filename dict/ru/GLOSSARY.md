@@ -466,5 +466,12 @@ The lead "Delivering answers to" reads «Передача ответов на»,
 | Waiting for approval to edit &lt;path&gt; (a row entry, the path kept) | Ожидание одобрения на изменение &lt;path&gt; |
 | file changes (after "Permission denied:"), web search (a search without queries) | изменения файлов, веб-поиск |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | назначено, освобождено от, передано |
+| &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | назначено родительскому треду, освобождено от родительского треда, передано родительскому треду |
 
-The leads report what happened in the neuter, like «Изменено», «Создано» and the status words after a thread («назначено тебе»): «Прочитано», «Прервано», «освобождено от». bb's fallback "parent" (a change that names no parent) stays English (#213): its case would depend on the verb before it.
+The leads report what happened in the neuter, like «Изменено», «Создано» and the status words after a thread («назначено тебе»): «Прочитано», «Прервано», «освобождено от». bb's fallback "parent" (a change that names no parent) takes its case from the verb, so each verb has a row entry with it (#213): «назначено родительскому треду», «освобождено от родительского треда», «передано родительскому треду».
+
+## bb's small labels (#212, #215)
+
+| English | Russian |
+|---|---|
+| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | открыть |
