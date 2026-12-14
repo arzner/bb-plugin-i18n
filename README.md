@@ -1564,7 +1564,8 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   ours, and a piece bb moves out of its row takes the row apart, also
   where bb took the row's element off the page first; a row word where the
   piece lands may take it then (a mention bb moves on to another
-  "Sent to"). The element of a row taken apart is read again whole, so
+  "Sent to", or one that stayed where bb rendered the row's words anew off
+  the page). The element of a row taken apart is read again whole, so
   words bb adds around a row make the longer row ("Showing the first " and
   " lines." around "1 of 2"). Each row word looks for its row first
   without writing anything: a row that holds a piece it would take is
@@ -1588,10 +1589,12 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   change of the text too. Only the elements above bb's change are looked
   at, once per update, each element read once, and only where a row stands
   or waits: a list of labels, an agent's streamed words or a count that
-  ticks read no row, a timer after a row writes nothing, and a long
-  message bb streams costs no copy of its old text, also where it follows
-  a row in the row's element or bb empties it, nor a read through a run of
-  whitespace it starts and ends with for each change.
+  ticks read no row, a timer after a row writes nothing and keeps one row
+  however often bb renders the row anew, and a long message bb streams
+  costs no copy of its old text, also where it follows a row in the row's
+  element or bb adds it or empties it, nor a read through a run of
+  whitespace it starts and ends with for each change, for each move of
+  bb's, or each time a row word beside it reads its element again.
 - A user translation of a piece of a row ([your own
   translations](#your-own-translations)), a literal one ("Open") or the
   whole text a placeholder piece reads ("files in src"), wins over the

@@ -1088,6 +1088,36 @@ describe.each(REGISTRY)("a long file's note bb fills in another order in %s", (l
 });
 
 /**
+ * A space between a row's pieces longer than any piece (961 spaces), which
+ * the languages that glue their slots empty: bb writes a word into it and
+ * empties it again. The row reads as a first render of the page, in every
+ * language (review 6).
+ */
+describe.each(REGISTRY)("a long space bb fills and empties between a row's pieces in %s", (locale) => {
+  describe.each(USERS)("%s", (_, user) => {
+    it("makes the row a first render shows", async () => {
+      const markup = (space: string) =>
+        `<div><span id="row"><span>Waiting for approval</span><i>${space}</i><span>to run</span> <span>Settings</span></span></div>`;
+      document.body.innerHTML = markup(" ".repeat(961));
+      const tr = begin(locale, user);
+      const space = document.querySelector("#row i")!.firstChild as Text;
+      space.data = "other";
+      await settle(tr);
+      space.data = "";
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(
+        firstRender(locale, user, () => {
+          document.body.innerHTML = markup("");
+          document.querySelector("#row i")!.append("");
+        }),
+      );
+    });
+  });
+});
+
+/**
  * The issue's row (#228): "Waiting for approval" + `<span> </span>` + "to
  * run" + a command, then bb writes a word into the span. The row dissolves
  * in every language, with the user's word for a piece and without it: the

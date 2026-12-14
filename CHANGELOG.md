@@ -23,7 +23,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   and a piece bb moves out of its row reads as a label again, also after
   bb took the row's element off the page, or joins the row it lands in (a
   mention bb moves on to another "Sent to", whatever order the browser
-  gives the row it left), and a row bb moves back after it changed it off
+  gives the row it left, or one that stayed where bb rendered "Sent to"
+  anew off the page), and a row bb moves back after it changed it off
   the page (a file name emptied, a mention's mark dropped, a space
   unlocked) reads as a first render of it. Every row word looks for its
   row first without writing, a row word bb adds takes the pieces of a row
@@ -38,8 +39,11 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   above a change are looked at, once per update, each read once: a list of
   labels, an agent's streamed words or a count that ticks read no row, and
   a long message bb streams costs no copy of its old text, also after a
-  row's last piece, in a row bb adds or when bb empties it, nor a read
-  through a run of whitespace it starts and ends with for each change. A
+  row's last piece, in a row bb adds, when bb adds it or empties it, nor a
+  read through a run of whitespace it starts and ends with for each
+  change, each move or each time a row word beside it reads its element
+  again (a terminal's escape code after it counts as a word); a timer
+  keeps one row however often bb renders the row anew. A
   list of row words that wait (fifteen "Open" buttons) is read once when
   bb adds a label to it, and eighty "Open" buttons bb adds at once take a
   fifth of the time they did: an element larger than a row (more than 64

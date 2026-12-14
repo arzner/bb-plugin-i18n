@@ -1479,6 +1479,55 @@ describe("a value that comes after its row's words (#227)", () => {
     expect(late).toEqual(first);
   });
 
+  it("reads a message beside a row word that waits once, whatever bb adds next to it", async () => {
+    // 131,072 spaces, then a word and a space: what is known of the text is
+    // used when the row word reads its element again (review 6).
+    const box = document.createElement("div");
+    box.innerHTML = `<button>Open</button><div data-message-column=""><p></p></div><div id="next"></div>`;
+    box.querySelector("p")!.append(" ".repeat(131072) + "x ");
+    root.append(box);
+    const tr = begin()();
+    const exec = vi.spyOn(RegExp.prototype, "exec");
+    for (let index = 0; index < 8; index += 1) {
+      const button = document.createElement("button");
+      button.textContent = "Settings";
+      document.getElementById("next")!.append(button);
+      await settle(tr);
+    }
+    const long = exec.mock.calls.filter(([value]) => typeof value === "string" && value.length > 100000);
+    expect(long.length).toBeLessThanOrEqual(1);
+    expect(box.querySelector("button")!.textContent).toBe("Открыть");
+  });
+
+  it.each(ORDERS)("takes the mention of a row whose words bb replaced off the page (the old words read %s)", async (_, order) => {
+    // bb took the row out, rendered "Sent to" anew and put the row back:
+    // the mention still holds the row of the old words (review 6).
+    const markup = `<div><span id="row"><span>Sent to</span> <a data-prompt-mention="true" href="/t"><span>Support</span></a></span></div>`;
+    root.innerHTML = markup;
+    const tr = begin()();
+    const row = document.getElementById("row")!;
+    expect(row.textContent).toBe("Отправлено в тред Support");
+    row.remove();
+    await settle(tr);
+    const words = document.createElement("span");
+    words.append("Sent to");
+    row.replaceChild(words, row.firstElementChild!);
+    await withDetachedOrder(order, async () => {
+      root.firstElementChild!.append(row);
+      await settle(tr);
+      await settle(tr);
+    });
+    const late = row.textContent;
+    tr.stop();
+    translator = null;
+    root.innerHTML = markup;
+    const again = begin()();
+    const first = document.getElementById("row")!.textContent;
+    again.stop();
+    translator = null;
+    expect(late).toBe(first);
+  });
+
   it("writes nothing when bb moves two standing rows together", async () => {
     // "branch" reads "New branch" with the first row's "New", which that
     // row holds: the second row stands as it was (review 5).
@@ -1909,6 +1958,89 @@ describe("bb's changes outside rows", () => {
     }
     const long = test.mock.calls.filter(([value]) => typeof value === "string" && value.length > 100000);
     expect(long.length).toBeLessThanOrEqual(4);
+  });
+
+  it("keep one row for a timer when bb renders its row's pieces anew off the page, again and again", async () => {
+    // The row's element and the timer come back each time (review 6).
+    const row = document.createElement("span");
+    const pieces = () => `<span>Waiting for approval</span> <span>to run</span> <span>ls</span> `;
+    row.innerHTML = `${pieces()}<i>0m</i>`;
+    root.append(row);
+    const tr = start();
+    const timer = row.querySelector("i")!;
+    for (let index = 0; index < 12; index += 1) {
+      row.remove();
+      await settle(tr);
+      row.replaceChildren();
+      row.insertAdjacentHTML("afterbegin", pieces());
+      row.append(timer);
+      root.append(row);
+      await settle(tr);
+    }
+    expect(row.textContent).toBe("Ожидание одобрения на запуск ls 0m");
+    const internals = tr as unknown as { rowReads: WeakMap<Text, Set<unknown>>; rowsIn: WeakMap<Element, Set<unknown>> };
+    expect(internals.rowReads.get(timer.firstChild as Text)?.size ?? 0).toBeLessThanOrEqual(1);
+    expect(internals.rowsIn.get(row)?.size ?? 0).toBeLessThanOrEqual(1);
+  });
+
+  it("read no old value of a long message bb adds and empties at once", async () => {
+    // (review 6)
+    timelineRow("Waiting for approval", "to run", "ls");
+    const tr = start();
+    const message = document.createElement("div");
+    message.setAttribute("data-message-column", "");
+    message.innerHTML = "<p></p>";
+    const text = document.createTextNode("Я".repeat(4096));
+    message.firstElementChild!.append(text);
+    root.append(message);
+    await settle(tr);
+    const reads = await oldValueReads(async () => {
+      text.data = "";
+      await settle(tr);
+    });
+    expect(reads).toBe(0);
+  });
+
+  it("read no long whitespace bb moves from place to place", async () => {
+    // A message of 131,072 spaces, changed once, then moved (review 6).
+    timelineRow("Waiting for approval", "to run", "ls");
+    const places = [document.createElement("div"), document.createElement("div")];
+    root.append(...places);
+    const message = document.createElement("p");
+    message.setAttribute("data-message-column", "");
+    message.append(" ".repeat(131072));
+    places[0]!.append(message);
+    const tr = start();
+    (message.firstChild as Text).appendData(" ");
+    await settle(tr);
+    const exec = vi.spyOn(RegExp.prototype, "exec");
+    for (let index = 1; index <= 8; index += 1) {
+      places[index % 2]!.append(message);
+      await settle(tr);
+    }
+    const long = exec.mock.calls.filter(([value]) => typeof value === "string" && value.length > 100000);
+    expect(long.length).toBe(0);
+  });
+
+  it("read a message's long whitespace once when a control character follows it", async () => {
+    // 131,072 spaces, then a terminal's colour code: ESC is no whitespace
+    // (review 6).
+    timelineRow("Waiting for approval", "to run", "ls");
+    const message = document.createElement("div");
+    message.setAttribute("data-message-column", "");
+    const p = document.createElement("p");
+    p.append(" ".repeat(131072) + "\u001b[0m ");
+    message.append(p);
+    root.append(message);
+    const tr = start();
+    const exec = vi.spyOn(RegExp.prototype, "exec");
+    const text = p.firstChild as Text;
+    for (let index = 0; index < 8; index += 1) {
+      text.appendData("x ");
+      await settle(tr);
+    }
+    const long = exec.mock.calls.filter(([value]) => typeof value === "string" && value.length > 100000);
+    expect(long.length).toBeLessThanOrEqual(2);
   });
 
   /** How often `run` reads a change's old value (`MutationRecord.oldValue`). */
