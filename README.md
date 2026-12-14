@@ -1571,12 +1571,15 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   bb adds would take a piece of, in whatever element bb adds it. A fixed
   piece of a row is such a word too where it reads as a word of another
   row (a thread named "branch" when bb adds "New" before it, even where
-  "New" is too deep to reach it). Then the pieces of the rows taken apart
+  "New" is too deep to reach it), and a row a word finds waits for a
+  piece before that word that shows a row of its own first (bb filled
+  "assigned to" before "branch"). Then the pieces of the rows taken apart
   and the words that found a row are read in document order: the page
   reads as a first render of it would. A row bb moves is read again where
   it reads otherwise than when it was found, or is no longer found as it
-  was (a mention that lost its mark): bb changed it off the page, where
-  the plugin sees nothing. A text that shows a translation of ours stands
+  was (a mention that lost its mark, a space no longer locked, a piece
+  before it that shows a row of its own): bb changed it off the page,
+  where the plugin sees nothing. A text that shows a translation of ours stands
   for its English, so bb writing the user's word for a label ("branch" for
   "Settings") as its new English is a change of the text too. Only the
   elements above bb's change are looked at, once per update, each element

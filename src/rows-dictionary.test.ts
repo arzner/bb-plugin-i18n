@@ -958,6 +958,44 @@ describe.each(REGISTRY)("a row's value that comes after its words (#227) in %s",
 });
 
 /**
+ * A row's fixed value that is a word of another row (#227): a thread named
+ * "branch" in "branch assigned to parent" next to "New" three elements
+ * down, which does not reach it. On a first render "branch" comes first
+ * and makes "New branch"; so it does when bb adds "New" later, fills the
+ * row's texts in another order, or moves the standing row next to "New",
+ * in every language.
+ */
+describe.each(REGISTRY)("a row's fixed value that starts another row (#227) in %s", (locale) => {
+  const NEW = "<em><em><em>New</em></em></em>";
+  const ROW = (branch: string, assigned: string, parent: string) =>
+    `<span id="row"><span>${branch}</span> <span>${assigned}</span> <span>${parent}</span></span>`;
+
+  describe.each([...USERS, ["with the user's word for \"New\"", { New: "[new]" }] as const])("%s", (_, user) => {
+    it.each([
+      ["bb adds \"New\" before the standing row", () => (document.body.innerHTML = `<div id="box">${ROW("branch", "assigned to", "parent")}</div>`), () => document.getElementById("box")!.insertAdjacentHTML("afterbegin", NEW)],
+      [
+        "bb fills the row's texts in another order",
+        () => (document.body.innerHTML = `<div id="box">${NEW}${ROW("", "", "")}</div>`),
+        () => {
+          const spans = document.querySelectorAll("#row > span");
+          spans[1]!.append("assigned to");
+          spans[2]!.append("parent");
+          spans[0]!.append("branch");
+        },
+      ],
+      [
+        "bb moves the standing row next to \"New\"",
+        () => (document.body.innerHTML = `<div id="box">${NEW}</div><div id="away">${ROW("branch", "assigned to", "parent")}</div>`),
+        () => document.getElementById("box")!.append(document.getElementById("row")!),
+      ],
+    ])("reads as a first render when %s", async (_, build, change) => {
+      const { late, first } = await lateAndFirst(locale, user, build, change);
+      expect(late).toEqual(first);
+    });
+  });
+});
+
+/**
  * Words bb adds around a row that stands (#227): the file preview's "1 of
  * 2" turns into "Showing the first 1 of 2 lines." in one change. The row
  * the new words start takes the counts first, as on a first render, in
