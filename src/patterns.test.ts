@@ -129,7 +129,7 @@ describe("counts a browser groups with a space or an apostrophe (#230)", () => {
   it("keeps a name that reads like a grouped count with the template that reads it as a name", () => {
     // A single machine named "all 1’000 machines" on the updates screen:
     // "Nothing to update on {name}." reads it before "Nothing to update on
-    // all {n} machines." would read a count (the Codex review of #238).
+    // all {n} machines." would read a count (#238).
     const shipped = patternsFor("ru");
     for (const name of ["all 1’000 machines", "all 1'000 machines", `all 1${NBSP}000 machines`]) {
       const label = `Nothing to update on ${name}.`;

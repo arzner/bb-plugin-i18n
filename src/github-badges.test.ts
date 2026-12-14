@@ -109,6 +109,11 @@ const suggestion = (id: string, value: string, colour = "bg-green-500") =>
   `<button class="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm text-popover-foreground">` +
   `${dot(colour)}<span id="${id}" class="min-w-0 truncate font-medium">${value}</span></button>`;
 
+/** A suggestion of a person (`assignee:`, `author:`): the avatar (`ml` → `ce`), the login. */
+const personSuggestion = (id: string, login: string) =>
+  `<button class="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm text-popover-foreground">` +
+  `${avatar(login, "size-4").replace("<img ", `<img id="${id}-avatar" `)}<span id="${id}" class="min-w-0 truncate font-medium">${login}</span></button>`;
+
 /** A suggestion without an icon (a qualifier, a label), with bb's hint beside it. */
 const plainSuggestion = (id: string, value: string, hint?: string) =>
   `<button class="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm text-popover-foreground">` +
@@ -308,6 +313,29 @@ describe.each(REGISTRY)("the GitHub plugin's state badges in %s (#221)", (locale
     expect(textOf("late-decision")).toBe("approved");
   });
 
+  it("keeps a login named like a key in an avatar's hints, the user's entries included", () => {
+    for (const user of [undefined, { Settings: "[settings]" }]) {
+      start(
+        locale,
+        root(
+          suggestions(personSuggestion("person", "Settings")) +
+            activityReview("activity", "Settings", "commented") +
+            reviewer("reviewer", "Settings", "approved"),
+        ),
+        user,
+      );
+      expect(textOf("person")).toBe("Settings");
+      const images = [...document.querySelectorAll("img")];
+      expect(images).toHaveLength(3);
+      for (const image of images) {
+        expect(image.getAttribute("alt")).toBe("Settings");
+        expect(image.getAttribute("title")).toBe("Settings");
+      }
+      translator!.stop();
+      translator = null;
+    }
+  });
+
   it("applies the user's entry for a word to the badges, never to a suggestion's value", () => {
     start(
       locale,
@@ -317,7 +345,7 @@ describe.each(REGISTRY)("the GitHub plugin's state badges in %s (#221)", (locale
     );
     // A user entry is an exact key: it applies wherever the word stands as a
     // label, like it wins over a shipped exact key (#212); a suggestion's
-    // value is what the query gets (the Codex review of #238).
+    // value is what the query gets (#238).
     expect(textOf("state")).toBe("[open]");
     expect(textOf("issue")).toBe("[open]");
     expect(textOf("elsewhere")).toBe("[open]");

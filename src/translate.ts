@@ -846,11 +846,21 @@ export const GITHUB_PR_STATE_SELECTOR = `${GITHUB_PLUGIN} div.rounded-md:has(> $
  * "closed", "merged"), a person ("@me", a login), a label, a repository,
  * each what the query gets as typed (#221). The span's classes `min-w-0
  * truncate font-medium` are the plugin's only ones; the hint beside it
- * ("state — open, closed, merged") is bb's and translated. Part of
+ * ("state — open, closed, merged") is bb's label. Part of
  * `USER_CONTENT_SELECTOR`, so no entry translates a value, the user's
  * included.
  */
 export const GITHUB_SUGGESTION_SELECTOR = `${GITHUB_PLUGIN} button > span[class~="min-w-0"][class~="truncate"][class~="font-medium"]`;
+
+/**
+ * Every image of the GitHub plugin: a person's avatar (bb 0.52 `ce`, the
+ * login as its `alt` and `title`; in a search suggestion of `assignee:` or
+ * `author:`, in Activity, in Reviewers, in a list's row) and an image of a
+ * body's Markdown (its author's `alt`). The plugin draws no image of bb's
+ * own. Part of `USER_CONTENT_SELECTOR`: a login named like a key keeps its
+ * hint.
+ */
+export const GITHUB_IMAGE_SELECTOR = `${GITHUB_PLUGIN} img`;
 
 /**
  * The shapes a context entry's `markup` condition names (context.ts,
@@ -1015,8 +1025,10 @@ export const USER_CONTENT_SELECTOR = [
   COMMIT_SELECTOR,
   // A CSV file's cells in its preview.
   CSV_CELL_SELECTOR,
-  // The GitHub plugin's search suggestions: what the query gets.
+  // The GitHub plugin's search suggestions: what the query gets; its
+  // avatars and Markdown images, whose hints are logins or an author's.
   GITHUB_SUGGESTION_SELECTOR,
+  GITHUB_IMAGE_SELECTOR,
   MACHINE_NAME_SELECTOR,
   AGENT_CONTENT_SELECTOR,
   PROVIDER_PLAN_SELECTOR,

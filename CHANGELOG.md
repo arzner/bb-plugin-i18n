@@ -16,7 +16,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   label named "open". The values of the plugin's search suggestions
   ("open" after `is:`, a person, a label, a repository) go into the query
   and are kept as written against any entry, the user's included
-  (`GITHUB_SUGGESTION_SELECTOR`). A pull request and an issue keep their
+  (`GITHUB_SUGGESTION_SELECTOR`); so is a login in an avatar's `alt` and
+  `title` anywhere in the plugin (`GITHUB_IMAGE_SELECTOR`), which a login
+  named like a key ("Settings") used to lose. A pull request and an issue keep their
   own gender («PR открыт», «задача открыта»; «abierta», «aberto» /
   «aberta»).
 - The Monaco editor's file list keeps the names of files and folders as
