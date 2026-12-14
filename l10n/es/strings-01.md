@@ -95,6 +95,7 @@
 | Add a persistent machine in Settings → Machines to inspect its storage. | Añade una máquina persistente en Ajustes → Máquinas para inspeccionar su almacenamiento. | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Add a preset… | Añadir un preajuste… | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Add a project | Añadir un proyecto | ProjectsSettingsSection (text) | `src/bb-0.51-01.json` |
+| Add a prompt before changing this automation. | Añade un prompt antes de cambiar esta automatización. | plugin automations (text) | `src/bb-0.52-02.json` |
 | Add a route | Añadir una ruta | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add address | Añadir dirección | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add another machine | Añadir otra máquina | OnboardingFirstRun (title) | `src/bb-0.51-01.json` |
@@ -213,6 +214,7 @@
 | Already connected | Ya conectado | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Already connected. | Ya conectado. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Already open — focus pane | Ya abierto: enfocar panel | index (label) | `src/bb-0.51-01.json` |
+| Already ran. Edit to reschedule. | Ya se ejecutó. Edítala para reprogramarla. | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
 | Also from the CLI: | También desde la CLI: | SettingsView (text) | `src/bb-0.51-01.json` |
 | Also linked to | También vinculado a | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Also look in this absolute project directory on that machine | Buscar también en este directorio absoluto del proyecto en esa máquina | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1009,7 +1011,5 @@
 | Custom | Personalizado | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | Agentes personalizados | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Custom date and time | Fecha y hora personalizadas | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
-| Custom environments, machine plugins, and browser control | Entornos personalizados, plugins de máquina y control del navegador | SettingsView (headline) | `src/bb-0.51-02.json` |
-| Custom instructions | Instrucciones propias | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

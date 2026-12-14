@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| comma, separated | durch Kommas getrennt | plugin memory (placeholder) | `src/bb-0.50-31.json` |
-| Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Kommagetrennte Liste „owner/repo“, die zusätzlich zu den aus BB-Projekten erkannten Repositorys verfolgt wird. | plugin github (description) | `src/bb-0.50-35.json` |
-| Command | Befehl | index (text) | `src/bb-0.50-02.json` |
-| Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 | Command expired | Befehl abgelaufen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Command expires in | Befehl läuft ab in | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Command finished without reporting success. | Der Befehl wurde beendet, ohne Erfolg zu melden. | root-compose (text) | `src/bb-0.50-02.json` |
@@ -68,7 +64,6 @@
 | Compressed live updates: | Komprimierte Live-Updates: |  | `src/bb-0.50-07.json` |
 | Computers that can run your tasks. Pair a machine to run projects and threads on it. | Computer, die deine Aufgaben ausführen können. Koppel einen Rechner, um Projekte und Threads darauf auszuführen. |  | `src/bb-0.50-07.json` |
 | Concurrency limit | Parallelitätslimit | marketplace, plugin concurrency-limit, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.50-26.json` |
-| Concurrency limit settings | Einstellungen für das Parallelitätslimit |  | `src/bb-0.50-07.json` |
 | Concurrent workflow runs across the plugin (1-32). | Gleichzeitige Workflow-Läufe im gesamten Plugin (1–32). | plugin workflows (description) | `src/bb-0.50-37.json` |
 | Configuration | Konfiguration | SettingsView, ToolsView, plugin plugin-api-docs (anchor, text, label +1) | `src/bb-0.50-22.json` |
 | Configuration warning | Konfigurationswarnung |  | `src/bb-0.50-07.json` |
@@ -1009,5 +1004,10 @@
 | Failed to update appearance. | Darstellung konnte nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update environment. | Umgebung konnte nicht aktualisiert werden. |  | `src/bb-0.50-08.json` |
 | Failed to update experiments. | Experimente konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to update general settings. | Allgemeine Einstellungen konnten nicht aktualisiert werden. | sortable-settings-rows (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to update keyboard shortcuts. | Tastenkürzel konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to update local source. | Lokale Quelle konnte nicht aktualisiert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to update merge base | Merge-Basis konnte nicht aktualisiert werden | index, plugin git (text) | `src/bb-0.50-04.json` |
+| Failed to update merge base branch | Branch der Merge-Basis konnte nicht aktualisiert werden | plugin git (text) | `src/bb-0.50-30.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

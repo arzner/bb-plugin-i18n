@@ -360,10 +360,6 @@
   "ru": "Пользовательские дата и время"
  },
  {
-  "en": "Custom instructions settings",
-  "ru": "Настройки «Свои инструкции»"
- },
- {
   "en": "Default thread followup behavior",
   "ru": "Поведение уточнений треда по умолчанию"
  },
@@ -1034,10 +1030,6 @@
  {
   "en": "Provider rate limit reached (error)",
   "ru": "Лимит провайдера исчерпан (ошибка)"
- },
- {
-  "en": "Provider retry settings",
-  "ru": "Настройки «Повтор у провайдера»"
  },
  {
   "en": "Provider session was replaced; provider-side context was lost.",

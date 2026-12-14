@@ -878,5 +878,17 @@
  {
   "en": "Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on.",
   "zh-TW": "此機器離線時在側邊欄顯示警告。未知類型的機器預設：開。"
+ },
+ {
+  "en": "Already ran. Edit to reschedule.",
+  "zh-TW": "已執行過。編輯以重新排程。"
+ },
+ {
+  "en": "Missed its run time. Edit to reschedule.",
+  "zh-TW": "已錯過執行時間。編輯以重新排程。"
+ },
+ {
+  "en": "Add a prompt before changing this automation.",
+  "zh-TW": "變更此自動化前請先新增提示詞。"
  }
 ]

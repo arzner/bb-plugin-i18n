@@ -680,11 +680,6 @@
   "context": "components/dialogs/EnvironmentRenameDialog.tsx"
  },
  {
-  "en": "ACP providers plugin details",
-  "ru": "Сведения о плагине «Провайдеры ACP»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Active child thread:",
   "ru": "Активный дочерний тред:",
   "context": "components/promptbox/banner/ThreadPromptContextBanner.test.tsx"
@@ -703,16 +698,6 @@
   "en": "Already open — focus pane",
   "ru": "Уже открыто — переключиться на область",
   "context": "lib/split-drag/zones.test.ts"
- },
- {
-  "en": "Ask User Question plugin details",
-  "ru": "Сведения о плагине «Вопрос пользователю»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Automations plugin details",
-  "ru": "Сведения о плагине «Автоматизации»",
-  "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "Blog",
@@ -768,11 +753,6 @@
   "en": "Claude",
   "ru": "Claude",
   "context": "components/pickers/ModelReasoningPicker.test.tsx"
- },
- {
-  "en": "Claude Code provider plugin details",
-  "ru": "Сведения о плагине «Провайдер Claude Code»",
-  "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "Click a shortcut, then press its new keys. Changes sync to every bb window.",

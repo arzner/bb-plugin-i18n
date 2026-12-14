@@ -6,23 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Queued | In der Warteschlange | ToolsView, plugin github-pr-status, plugin workflows (label, queued, text) | `src/bb-0.50-26.json` |
-| Queued message | Nachricht in der Warteschlange | thread-detail (text) | `src/bb-0.50-23.json` |
-| Queued message failed to send | Nachricht aus der Warteschlange konnte nicht gesendet werden | plugin-frontend (queued-failed) | `src/bb-0.50-17.json` |
-| Queued message not found | Nachricht in der Warteschlange nicht gefunden |  | `src/bb-0.50-12.json` |
-| Queued messages | Nachrichten in der Warteschlange | QueuedMessagesList, thread-detail (ariaLabel) | `src/bb-0.50-19.json` |
-| Queued to merge | Zum Mergen eingereiht | plugin github-pr-status (text) | `src/bb-0.50-31.json` |
-| Queued — goes to the agent with your next message | Eingereiht – geht mit deiner nächsten Nachricht an den Agent |  | `src/bb-0.50-12.json` |
-| Quick open file | Datei schnell öffnen | app-command-metadata (text) | `src/bb-0.50-03.json` |
-| Quick palette | Schnellpalette | CommandPaletteDialog, plugin plugin-api-docs (anchor, text) | `src/bb-0.50-05.json` |
-| Quieter updates and safer approvals | Leisere Updates und sicherere Freigaben | SettingsView (headline) | `src/bb-0.50-20.json` |
-| Quit the browser first so its cookie database can be read. | Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann. | plugin-frontend (browserRunning) | `src/bb-0.50-22.json` |
-| Quota switch threshold | Schwelle für den Kontingentwechsel | plugin account-pool (aria-label, label) | `src/bb-0.50-27.json` |
-| Quota used | Kontingent genutzt | plugin provider-usage (text) | `src/bb-0.52-01.json` |
-| Quote | Zitat | plugin tasks, thread-detail (label, text) | `src/bb-0.50-18.json` |
-| Rail | Leiste | plugin navigation (title) | `src/bb-0.50-31.json` |
-| Ran | Ausgeführt | thread-detail (text) | `src/bb-0.50-23.json` |
-| Ran ... | Ausgeführt … |  | `src/bb-0.50-12.json` |
 | Ran 12 tests | 12 Tests ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran 48 tests | 48 Tests ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran advisor\_review | advisor\_review ausgeführt |  | `src/bb-0.50-12.json` |
@@ -258,11 +241,6 @@
 | Reopen closed panel tab | Geschlossenen Tab im Seitenbereich wieder öffnen | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Reopen issue | Issue wieder öffnen | plugin github (text) | `src/bb-0.50-31.json` |
 | Reopen the most recently closed secondary panel tab. | Den zuletzt geschlossenen Tab im Seitenbereich wieder öffnen. | app-command-metadata (text) | `src/bb-0.50-03.json` |
-| Reorder Mobile apps | „Mobile Apps“ verschieben |  | `src/bb-0.50-12.json` |
-| Reorder Provider usage | „Anbieter-Nutzung“ verschieben |  | `src/bb-0.50-12.json` |
-| Reorder Report a bug | „Fehler melden“ verschieben |  | `src/bb-0.50-12.json` |
-| Reorder Servers | „Server“ verschieben |  | `src/bb-0.50-12.json` |
-| Reorder Settings | „Einstellungen“ verschieben |  | `src/bb-0.50-12.json` |
 | Replace | Ersetzen | plugin mcp-gateway (text) | `src/bb-0.50-12.json` |
 | Replace binding | Belegung ersetzen | SettingsView (text) | `src/bb-0.50-20.json` |
 | Replace the saved file with your edits | Die gespeicherte Datei durch deine Bearbeitungen ersetzen | plugin monaco-editor (title) | `src/bb-0.50-31.json` |
@@ -1007,5 +985,27 @@
 | spawn a thread to fix the failing CI on main | starte einen Thread, um das fehlschlagende CI auf main zu reparieren |  | `src/bb-0.50-13.json` |
 | Spawned 1 worker | 1 Worker gestartet |  | `src/bb-0.50-13.json` |
 | Spawned 2 workers | 2 Worker gestartet |  | `src/bb-0.50-13.json` |
+| Spawned a subagent: | Subagent gestartet: |  | `src/bb-0.50-13.json` |
+| Spawned agent | Agent erzeugt | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
+| Spawning agent | Erzeugt Agent | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
+| Spawns a new worktree | Erzeugt einen neuen Worktree | plugin tasks (aria-label, text) | `src/bb-0.50-34.json` |
+| Speak settings | Einstellungen für Sprachausgabe |  | `src/bb-0.50-13.json` |
+| Speak to check your microphone. | Sprich, um dein Mikrofon zu testen. | MicrophonePreferences (text) | `src/bb-0.50-16.json` |
+| Special Case Handling | Behandlung von Sonderfällen |  | `src/bb-0.50-13.json` |
+| Specific hosts | Bestimmte Hosts | plugin keep-awake (aria-label, text) | `src/bb-0.50-31.json` |
+| Speed | Geschwindigkeit | ModelReasoningMenu (aria-label, text) | `src/bb-0.50-16.json` |
+| Spend control | Ausgabenkontrolle | plugin provider-codex (label) | `src/bb-0.50-36.json` |
+| Split | Geteilt | plugin git, plugin theme-preview (text, label) | `src/bb-0.50-30.json` |
+| Split diff view | Geteilte Diff-Ansicht |  | `src/bb-0.50-13.json` |
+| Split sizes must match its child count | Die Größen der Aufteilung müssen der Anzahl ihrer Elemente entsprechen | index (message) | `src/bb-0.50-04.json` |
+| Split sizes must sum to 1 | Die Größen der Aufteilung müssen zusammen 1 ergeben | index (message) | `src/bb-0.50-04.json` |
+| Splits for everyone | Geteilte Ansichten für alle | SettingsView (headline) | `src/bb-0.50-21.json` |
+| Squash merge | Squash-Merge | plugin github-pr-status (label) | `src/bb-0.50-31.json` |
+| Squash merge completed | Squash-Merge abgeschlossen |  | `src/bb-0.50-13.json` |
+| Squash merge failed | Squash-Merge fehlgeschlagen |  | `src/bb-0.50-13.json` |
+| Squash merge queued | Squash-Merge in der Warteschlange |  | `src/bb-0.50-13.json` |
+| Squash merge requires a local target branch. | Ein Squash-Merge braucht einen lokalen Ziel-Branch. |  | `src/bb-0.50-13.json` |
+| Squash merge requires an existing local target branch. | Ein Squash-Merge braucht einen vorhandenen lokalen Ziel-Branch. |  | `src/bb-0.50-13.json` |
+| Squash merge this branch into the selected merge base. | Diesen Branch per Squash in die gewählte Merge-Basis mergen. |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

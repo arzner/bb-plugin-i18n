@@ -6,15 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Comment | 评论 | plugin github, plugin tasks (aria-label, text) | `src/bb-0.51-09.json` |
-| Comment body cannot be empty | 评论内容不能为空 | plugin tasks (message) | `src/bb-0.51-11.json` |
-| commented | 发表了评论<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) | `context.json` |
-| Comments and blank lines are ignored. | 注释和空行会被忽略。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
-| Commit | 提交 | plugin git (label, title) | `src/bb-0.51-09.json` |
-| Commit + squash merge | 提交 + Squash 合并 |  | `src/bb-0.51-01.json` |
-| Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
-| Commit changes | 提交更改 | plugin git (text) | `src/bb-0.51-01.json` |
-| Commit created | 提交已创建 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit failed | 提交失败 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit messages | 提交信息 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
 | Commit or stash the uncommitted changes in this checkout to create or switch branches. | 请提交或贮藏此工作副本中未提交的更改，以创建或切换分支。 | plugin environment-project-checkout (guidance) | `src/bb-0.51-09.json` |
@@ -53,7 +44,6 @@
 | Compressed live updates: | 压缩的实时更新： |  | `src/bb-0.51-01.json` |
 | Computers that can run your tasks. Pair a machine to run projects and threads on it. | 可以运行你的任务的计算机。配对一台机器，即可在其上运行项目和对话。 |  | `src/bb-0.51-01.json` |
 | Concurrency limit | 并发上限 | marketplace, plugin concurrency-limit, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| Concurrency limit settings | 并发上限设置 |  | `src/bb-0.51-01.json` |
 | Concurrent workflow runs across the plugin (1-32). | 整个插件中可同时进行的工作流运行数（1–32）。 | plugin workflows (description) | `src/bb-0.51-11.json` |
 | Configuration | 配置 | SettingsView, ToolsView, plugin plugin-api-docs (anchor, text, label +1) | `src/bb-0.51-12.json` |
 | Configuration warning | 配置警告 |  | `src/bb-0.51-01.json` |
@@ -370,8 +360,6 @@
 | Custom endpoint… | 自定义端点… |  | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | 自定义环境、机器插件和浏览器控制 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | Custom instructions | 自定义指令 | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-07.json` |
-| Custom instructions plugin details | “自定义指令”插件详情 |  | `src/bb-0.51-02.json` |
-| Custom instructions settings | “自定义指令”设置 |  | `src/bb-0.51-02.json` |
 | Custom schedule | 自定义计划 | plugin automations (text) | `src/bb-0.51-02.json` |
 | Custom section ids that are collapsed. | 已折叠的自定义分区 ID。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Custom theme name collides with a built-in palette id | 自定义主题名称与内置配色 ID 冲突 | index (text) | `src/bb-0.51-06.json` |
@@ -634,7 +622,6 @@
 | Draft Pull Request | 草稿 Pull Request |  | `src/bb-0.51-02.json` |
 | Draft saved | 草稿已保存 | plugin drafts (text) | `src/bb-0.51-08.json` |
 | Drafts | 草稿 | marketplace, plugin drafts, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| Drafts plugin details | “草稿”插件详情 |  | `src/bb-0.51-02.json` |
 | Drag down to dock the queue | 向下拖动以停靠队列 |  | `src/bb-0.51-02.json` |
 | Drag to reorder. | 拖动以重新排序。 | SettingsView (description) | `src/bb-0.51-12.json` |
 | Drag up to open the queue workspace | 向上拖动以打开队列工作区 |  | `src/bb-0.51-02.json` |
@@ -1009,5 +996,17 @@
 | Faster loading, lighter live updates, and a long list of fixes | 更快的加载、更轻量的实时更新和一长串修复 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | Faster responses on supported Opus models at a higher cost per token. | 在受支持的 Opus 模型上更快响应，每 token 成本更高。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
 | Faster styles inside plugins | 插件内更快的样式 |  | `src/bb-0.51-02.json` |
+| Favicon color | 网站图标颜色 | SettingsView, plugin theme-preview, thread-detail (aria-label, label, text +1) | `src/bb-0.51-12.json` |
+| Favorite Models | 收藏的模型 |  | `src/bb-0.51-02.json` |
+| Favorite Models settings | 收藏模型设置 |  | `src/bb-0.51-02.json` |
+| February | 二月 | plugin automations (text) | `src/bb-0.51-02.json` |
+| Fetched | 已获取 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
+| Fetched page | 已获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-09.json` |
+| Fetched: | 已获取： | thread-detail (text) | `src/bb-0.51-13.json` |
+| Fetching | 正在获取 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
+| Fetching page | 正在获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-09.json` |
+| Fetching URL | 正在获取 URL |  | `src/bb-0.51-02.json` |
+| Fetching: | 正在获取： | thread-detail (text) | `src/bb-0.51-13.json` |
+| Fewer models | 更少模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

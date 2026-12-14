@@ -386,6 +386,28 @@ format is described in the README ("Templates with numbers and names").
    アカウント「{name}」にもう一度サインイン (`{name}` is the account's label). The details
    dialog's title is the label alone and stays as written.
 
+10. **Install buttons, banners, skill cards, marketplaces, drag handles and
+    shortcuts** (#208, #162): a plugin's card in the catalog
+    プラグイン「{name}」をインストール, プラグイン「{name}」をインストール（{label}）,
+    プラグイン「{name}」はインストール済み（{label}）, プラグイン「{name}」のインストールをキャンセル, its tooltip
+    プラグイン「{name}」をインストールしています。クリックするとキャンセルします。; an installed plugin's card
+    プラグイン「{name}」の詳細を開く; the banner of plugins that are not running
+    プラグイン「{name}」の詳細を見る. `{name}` is a built-in plugin's name as this glossary
+    words it, a third-party plugin's as written; `{label}` is bb's count or
+    state after the name ({n}件のインストール, New, Built in), translated as that label
+    is elsewhere. A skill's card スキル「{name}」の詳細を見る, 「{name}」を新しい bb スキルとしてフォーク,
+    its tooltip 「{name}」をフォーク (the skill's name as written). The handle of a row
+    in a list sorted by dragging 「{name}」を並べ替え (`{name}` is the row's label as
+    the row shows it). Templates around bb's labels: the shortcut recorder
+    「{label}」のショートカットを記録、現在のショートカットは {name} (`{label}` is bb's action in this
+    language's words, `{name}` the person's keys as written),
+    「{label}」のショートカットを記録、現在は未割り当て, 「{label}」のショートカットを記録しています。キーを押すか、Escape
+    でキャンセルします。, 「{label}」のショートカットをクリア, 「{label}」のショートカットをリセット; the sort menus
+    並べ替え：{label}, 並べ替え：{label}、昇順, 並べ替え：{label}、降順; a provider's notice {name}
+    のアップデートがあります. A plugin marketplace's row in Settings → Plugin marketplaces
+    マーケットプレイス「{name}」を有効にする, マーケットプレイス「{name}」を更新, マーケットプレイス「{name}」を削除
+    (`{name}` is the marketplace's display name as written).
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/ja/rows.json`;
@@ -450,8 +472,11 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     names stay bare: GitHub の詳細を開く. Not so around a plugin's name
     ("Open Memory details", "Memory plugin details", "Memory settings"): a
     third-party plugin may carry the same name, which stays English on its
-    card, and an exact key cannot tell whose it is. Those wait for templates
-    that can (#162).
+    card, and an exact key cannot tell whose it is. Those are name hints of
+    the place `plugin` (#162, #208): the page or the card tells whose name
+    it is, and the hint writes it as the card shows it. The footer items'
+    drag handles ("Reorder Settings") are name hints of the place
+    `sortable`: the row shows the label.
 
 ## Approval card and editor prompt (#135, #136)
 

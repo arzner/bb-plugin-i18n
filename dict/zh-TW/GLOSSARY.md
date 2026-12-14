@@ -447,6 +447,26 @@ format is described in the README ("Templates with numbers and names").
    account's label). The details dialog's title is the label alone and stays as
    written.
 
+10. **Install buttons, banners, skill cards, marketplaces, drag handles and
+    shortcuts** (#208, #162): a plugin's card in the catalog 安裝外掛「{name}」,
+    安裝外掛「{name}」（{label}）, 外掛「{name}」已安裝（{label}）, 取消安裝外掛「{name}」, its tooltip
+    正在安裝外掛「{name}」。按一下即可取消。; an installed plugin's card 開啟外掛「{name}」的詳細資訊; the
+    banner of plugins that are not running 檢視外掛「{name}」的詳細資訊. `{name}` is a
+    built-in plugin's name as this glossary words it, a third-party plugin's as
+    written; `{label}` is bb's count or state after the name ({n} 次安裝, New,
+    Built in), translated as that label is elsewhere. A skill's card
+    檢視技能「{name}」的詳細資訊, 將「{name}」分叉為新的 bb 技能, its tooltip 分叉「{name}」 (the skill's
+    name as written). The handle of a row in a list sorted by dragging
+    調整「{name}」的順序 (`{name}` is the row's label as the row shows it). Templates
+    around bb's labels: the shortcut recorder 為「{label}」錄製快速鍵，目前為 {name}
+    (`{label}` is bb's action in this language's words, `{name}` the person's
+    keys as written), 為「{label}」錄製快速鍵，目前未指派, 正在為「{label}」錄製快速鍵。按下按鍵，或按 Escape
+    取消。, 清除「{label}」的快速鍵, 重設「{label}」的快速鍵; the sort menus 排序：{label},
+    排序：{label}，遞增, 排序：{label}，遞減; a provider's notice {name} 有可用更新. A plugin
+    marketplace's row in Settings → Plugin marketplaces 啟用外掛市集「{name}」,
+    重新整理外掛市集「{name}」, 移除外掛市集「{name}」 (`{name}` is the marketplace's display name
+    as written).
+
 ## Context-dependent entries (context.json)
 
 | English | Where | Chinese | Elsewhere |

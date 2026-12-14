@@ -16,6 +16,7 @@ import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import { CONTEXT_MARKUPS, type ContextMarkup, type ContextProbe, type ContextRules } from "./context.js";
 import type { RowMatch, RowPiece, RowRules } from "./rows.js";
 import type { NamePlace, NameHintRules, PlaceNames } from "./name-hints.js";
+import { LABEL_SEPARATOR } from "./patterns.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
 import type { TitleRules } from "./titles.js";
@@ -57,6 +58,7 @@ import {
   FILE_PATH_TITLE_SELECTOR,
   MACHINE_CHECKBOX_NAME,
   MACHINE_CHECKBOX_SELECTOR,
+  MACHINE_CUSTOMIZE_NAME_SELECTOR,
   MACHINE_GROUP_NAME_SELECTOR,
   MACHINE_NAME_FALLBACKS,
   MACHINE_NAME_LABEL_SELECTOR,
@@ -288,6 +290,10 @@ const PAGE_CRUMBS: readonly (readonly ["machine" | "project", string])[] = [
 ];
 /** A project's settings page, where its folders are listed by machine. */
 const PROJECT_SETTINGS_PATH = /\/settings\/projects\/[^/]+\/?$/;
+/** Settings → Plugin marketplaces (bb 0.52 SettingsView). */
+const MARKETPLACES_PATH = /\/settings\/marketplaces\/?$/;
+/** The marketplace's id after its display name in its row's title line (bb 0.52). */
+const MARKETPLACE_ID = "span.font-mono";
 /** A settings row, its controls, and the path a folder's row shows under its name. */
 const LIST_ITEM = '[role="listitem"]';
 const SETTINGS_CONTROL = "[data-settings-control]";
@@ -309,6 +315,10 @@ const PROJECT_ROW_NAME = ':scope > a[href*="/settings/projects/"] > div > div:fi
  * <label>").
  */
 const SORT_HANDLE = 'button[aria-roledescription="sortable"]';
+/** bb's words before the label of the row a sortable handle moves (`Translator.sortableLabel`). */
+const REORDER_HINT = "Reorder ";
+/** The footer's own icons in its customize mode (bb 0.52 SidebarFooterCustomize): their label is in a tooltip only. */
+const FOOTER_ICON = "button[data-footer-icon]";
 /**
  * A machine's name in its row on a project's settings page (the rows of
  * its checkout and its folders nested in it): its link to the machine's
@@ -353,6 +363,14 @@ const MCP_GATEWAY = '[data-bb-plugin="bb--mcp-gateway"]';
 const AUTOMATIONS = '[data-bb-plugin="automations"]';
 const SKILLS = '[data-bb-plugin="bb--skills"]';
 /**
+ * A skill's card in the skills registry (the skills plugin's resource card
+ * of bb 0.52, `skillCardOf`): the empty button over the card first, its
+ * title in the span after it, the button that forks the skill in the
+ * card's corner (`[data-row-action]`).
+ */
+const SKILL_CARD_NAME = ":scope > button:first-child + span > span:first-child";
+const ROW_ACTION = "[data-row-action]";
+/**
  * An account's label in its row of the Account Pooler: the first span in
  * the row's button ("Open <label>"), before the email and the plan.
  */
@@ -378,6 +396,7 @@ const ONLY_NAME_HINTS: ReadonlySet<NamePlace> = new Set<NamePlace>([
   "skill",
   "automation",
   "csv",
+  "marketplace",
 ]);
 /**
  * The end of the `aria-label` bb 0.52's file preview gives a CSV file's
@@ -551,6 +570,12 @@ interface NamedPlace {
   readonly place: NamePlace;
   readonly names: readonly PlaceNames[];
   readonly shown?: (name: string) => string;
+  /**
+   * What the hint may hold as an entry's `{label}`, where the place tells
+   * it: that value only, or `null` for none (an entry with a label does not
+   * hold there); without it any of bb's labels.
+   */
+  readonly label?: string | null;
 }
 
 /**
@@ -1065,6 +1090,8 @@ export class Translator {
       for (const hint of container.querySelectorAll(selector)) this.queue.add(hint);
     }
     for (const element of places.own) this.queue.add(element);
+    for (const row of places.rows) this.queue.add(row);
+    this.queueSortableHandles(places.changed);
     for (const content of places.tooltips) this.requeueTexts(content);
     const document = this.root.ownerDocument ?? globalThis.document;
     const sheets = new Set(places.sheets);
@@ -1074,6 +1101,30 @@ export class Translator {
       const heading = title === null || title.length === 0 ? null : document.getElementById(title);
       if (heading !== null && sheet.contains(heading)) this.requeueTexts(heading);
       for (const menu of sheet.querySelectorAll(":scope > [aria-label]")) this.queue.add(menu);
+    }
+  }
+
+  /**
+   * The handles of the rows of lists sorted by dragging that hold one of
+   * `changed`, bb's changes of one batch: a handle reads its row's label
+   * (`sortableLabel`), which bb may write after the hint, at any depth of
+   * the row. The page's handles are looked up once a batch, and each
+   * element above a change once, however many changes share it.
+   */
+  private queueSortableHandles(changed: ReadonlySet<Element>): void {
+    if (changed.size === 0) return;
+    const rows = new Map<Element, Element[]>();
+    for (const handle of this.root.querySelectorAll(SORT_HANDLE)) {
+      const row = handle.parentElement;
+      if (row !== null) rows.set(row, [...(rows.get(row) ?? []), handle]);
+    }
+    if (rows.size === 0) return;
+    const seen = new Set<Element>();
+    for (const element of changed) {
+      for (let at: Element | null = element; at !== null && !seen.has(at); at = at.parentElement) {
+        seen.add(at);
+        for (const handle of rows.get(at) ?? []) this.queue.add(handle);
+      }
     }
   }
 
@@ -1299,6 +1350,7 @@ export class Translator {
     this.releaseAgentPieces(node);
     if (
       this.keptAsWritten(node.parentElement) ||
+      isMarketplaceTitle(node) ||
       sentence?.names[sentence.at] === true ||
       (tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null) ||
       this.providerTitle(node.parentElement, english) ||
@@ -1653,7 +1705,7 @@ export class Translator {
     if (place === null) return undefined;
     for (const names of place.names) {
       const shown = place.shown === undefined ? names : typeof names === "string" ? place.shown(names) : names.map(place.shown);
-      const output = this.nameHints.translate(place.place, english, names, shown);
+      const output = this.nameHints.translate(place.place, english, names, shown, this.placeLabel(place));
       if (output !== null) return output;
     }
     // A hint of a place whose hints all hold its name (a terminal's
@@ -1663,13 +1715,43 @@ export class Translator {
   }
 
   /**
+   * The `{label}` a hint of `place` may hold, translated (`labelValue`):
+   * the one the place tells (`NamedPlace.label`), or none, or any.
+   */
+  private placeLabel(place: NamedPlace): (value: string) => string | null {
+    const expected = place.label;
+    if (expected === undefined) return this.labelValue;
+    return (value) => (value === expected ? this.labelValue(value) : null);
+  }
+
+  /**
+   * bb's own label that a name hint holds in its `{label}` ("41 installs",
+   * "Built in" after a plugin's name on its install button), translated
+   * like a template's `{label}` (patterns.ts): each piece between bb's
+   * separators by an exact key or a template, a piece nothing translates
+   * as bb wrote it.
+   */
+  private readonly labelValue = (value: string): string =>
+    value
+      .split(LABEL_SEPARATOR)
+      .map((piece) => {
+        const resolved = resolveValue(this.dictionary, piece, this.templates);
+        return resolved.output ?? piece;
+      })
+      .join(LABEL_SEPARATOR);
+
+  /**
    * The translation of `english`, a text of a tooltip (Radix's, in its
    * portal: the visible text and its copy for screen readers), when the
    * tooltip repeats the `aria-label` of its trigger and that hint holds the
    * name of its place (`nameHint`): the trigger's translation, or `null`
-   * (English) where the hint stays English. `undefined` for any other text.
-   * The trigger is the element whose `aria-describedby` names the
-   * tooltip's id, which Radix sets while the tooltip is open.
+   * (English) where the hint stays English. A tooltip that says less than
+   * its trigger ("Install <plugin>" over "Install <plugin> — 41 installs",
+   * "Fork <skill>" over "Fork <skill> into a new bb skill") is a hint of
+   * the trigger's place too, around the same name (`placeTooltip`).
+   * `undefined` for any other text. The trigger is the element whose
+   * `aria-describedby` names the tooltip's id, which Radix sets while the
+   * tooltip is open.
    */
   private tooltipHint(node: Text, english: string): string | null | undefined {
     if (this.nameHints === null || !this.nameHints.fits(english)) return undefined;
@@ -1681,7 +1763,11 @@ export class Translator {
     );
     if (trigger === null || content!.contains(trigger)) return undefined;
     const hint = this.englishAttribute(trigger, "aria-label");
-    if (hint === null || hint !== english) return undefined;
+    if (hint === null) return undefined;
+    if (hint !== english) {
+      // The user's own entry for the tooltip's text is theirs (#191).
+      return this.userLabel(node, node.parentElement, english) ? undefined : this.placeTooltip(trigger, hint, english);
+    }
     // The tooltip reads as its button: English where the button's hints
     // stay English (translate="no", a protected area, a name), even before
     // the button gets its English back in this pass; else a translation the
@@ -1696,6 +1782,35 @@ export class Translator {
     const shown = trigger.getAttribute("aria-label");
     if (shown !== hint) return shown;
     return this.nameHint(trigger, "aria-label", hint);
+  }
+
+  /**
+   * The translation of `english`, the text of a tooltip whose trigger's
+   * hint `hint` holds the name of its place, when the place's entries give
+   * the tooltip around the same name: "Install <plugin>" over a catalog
+   * card's install button ("Install <plugin> — 41 installs"), "Fork
+   * <skill>" over a skill card's button. `null` (English) where the
+   * trigger's hints stay as bb wrote them (a protected area, a name);
+   * `undefined` for a tooltip no entry of the place gives, which goes the
+   * usual way.
+   */
+  private placeTooltip(trigger: Element, hint: string, english: string): string | null | undefined {
+    if (
+      trigger.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null ||
+      this.keptAsWritten(trigger) ||
+      this.keptHint(trigger, "aria-label", hint)
+    ) {
+      return null;
+    }
+    if (!this.nameHints!.fits(hint)) return undefined;
+    const place = this.namePlace(trigger, "aria-label", hint);
+    if (place === null) return undefined;
+    for (const names of place.names) {
+      const shown = place.shown === undefined ? names : typeof names === "string" ? place.shown(names) : names.map(place.shown);
+      const output = this.nameHints!.translate(place.place, english, names, shown, this.placeLabel(place));
+      if (output !== null) return output;
+    }
+    return undefined;
   }
 
   /**
@@ -1826,7 +1941,8 @@ export class Translator {
    *   page, "<machine> checkout actions" (`checkoutMachine`); the row's
    *   badge tells it from a folder's (`CHECKOUT_BADGE`).
    * - `plugin`: the header of a plugin's page (`pluginPageName`), a plugin's
-   *   card in the catalog and its row among an author's plugins
+   *   card in the catalog (any of its buttons), its row among an author's
+   *   plugins and its row in the banner of plugins that are not running
    *   (`pluginItemName`); `shown` gives the plugin's name as the page shows
    *   it.
    * - `terminal`: the `title` of the machine a terminal starts on, its
@@ -1836,11 +1952,18 @@ export class Translator {
    *   machine's and the folder's.
    * - `account`: an account's row in the Account Pooler (`accountRowName`).
    * - `connection`: an MCP connection's row (`connectionRowName`).
-   * - `skill`: the menu in the header of a skill's page (`resourcePageName`).
+   * - `skill`: the menu in the header of a skill's page (`resourcePageName`)
+   *   and the buttons of a skill's card in the registry (`skillCardName`).
    * - `automation`: an automation's row and the menu in the header of its
    *   page (`automationName`).
    * - `csv`: the `aria-label` of a CSV file's table in its preview
    *   (`CSV_TABLE`, `CSV_TABLE_HINT`), the file's name read from the hint.
+   * - `marketplace`: a plugin marketplace's row in Settings → Plugin
+   *   marketplaces (`marketplaceRowName`).
+   * - `sortable`: the handle of a row in a list sorted by dragging
+   *   (`sortableLabel`), its label read from the row, or from the hint for
+   *   the footer's own icons; `shown` gives the label as the row shows it
+   *   (`shownLabel`).
    *
    * `names` lists what the hint may hold, each a name or the names of a
    * hint with several, in order.
@@ -1883,10 +2006,16 @@ export class Translator {
     if (account !== null) return { place: "account", names: [account] };
     const connection = this.connectionRowName(element);
     if (connection !== null) return { place: "connection", names: [connection] };
-    const skill = this.resourcePageName(element, SKILLS);
+    const skill = this.resourcePageName(element, SKILLS) ?? this.skillCardName(element);
     if (skill !== null) return { place: "skill", names: [skill] };
     const automation = this.automationName(element);
-    if (automation !== null) return { place: "automation", names: [automation] };
+    if (automation !== null) return { place: "automation", names: [automation], label: this.lifecycleReason(element, english) };
+    const marketplace = this.marketplaceRowName(element);
+    if (marketplace !== null) return { place: "marketplace", names: [marketplace] };
+    const sortable = this.sortableLabel(element, english);
+    if (sortable !== null) {
+      return { place: "sortable", names: [sortable.name], shown: (name) => this.shownLabel(name, sortable.label) };
+    }
     return null;
   }
 
@@ -2289,13 +2418,17 @@ export class Translator {
 
   /**
    * A plugin's item that holds `element` with its name: the card of the
-   * plugin catalog (its button "Open <plugin> details", its switch
-   * "Enable <plugin>" or "Disable <plugin>", `CATALOG_CARD_NAME`) or a row
-   * of the plugins an author also made (its button "Open <plugin>
-   * details", `PLUGIN_ROW_NAME`, in bb's section "More from this author",
-   * `inAuthorSection`); the element with the name and the names bb may
-   * write into `hint`, as `pluginPageName` gives them. `null` anywhere
-   * else.
+   * plugin catalog (its button "Open <plugin> details", or "<plugin> plugin
+   * details" among the installed plugins; its switch "Enable <plugin>" or
+   * "Disable <plugin>"; its install button "Install <plugin> — 41
+   * installs", "<plugin> installed — Built in", "Cancel installing
+   * <plugin>"; `CATALOG_CARD_NAME`), a row of the plugins an author also
+   * made (its button "Open <plugin> details", `PLUGIN_ROW_NAME`, in bb's
+   * section "More from this author", `inAuthorSection`) or a row of the
+   * banner of plugins that are not running (its button "View details for
+   * <plugin>", `notRunningName`); the element with the name and the names
+   * bb may write into `hint`, as `pluginPageName` gives them. `null`
+   * anywhere else.
    */
   private pluginItemName(
     element: Element,
@@ -2305,18 +2438,47 @@ export class Translator {
     const holder = element.parentElement;
     const catalog = element.closest(CATALOG_RESULTS) !== null;
     let name: Element | null = null;
+    // Any other button of a card names the card's plugin: its switch, its
+    // install button (also while it installs), in the card's footer. The
+    // banner of plugins that are not running stands in the same list, above
+    // the cards.
+    const card = catalog ? catalogCardOf(element) : null;
     if (catalog && holder !== null && holder.querySelector(CATALOG_CARD_OPEN) === element) {
       name = holder.querySelector(CATALOG_CARD_NAME);
-    } else if (catalog && element.matches('[role="switch"]')) {
-      const card = catalogCardOf(element);
-      name = card === null ? null : card.querySelector(CATALOG_CARD_NAME);
+    } else if (card !== null) {
+      name = card.querySelector(CATALOG_CARD_NAME);
     } else if (holder?.parentElement?.matches(RESOURCE_ROW) === true && holder.firstElementChild === element) {
       // Only in bb's section "More from this author" (a plugin's page, its
       // pane among the installed plugins): a plugin's own panel or settings
       // may list its own records in the same rows.
       name = this.inAuthorSection(holder.parentElement) ? element.querySelector(PLUGIN_ROW_NAME) : null;
+    } else {
+      // The banner's row shows the name with no tag beside it: the
+      // condition after the name is no tag.
+      const banner = this.notRunningName(element);
+      if (banner !== null) {
+        const text = this.englishTextOf(banner, true, NAME_TEXT_LENGTH);
+        return text.trim().length === 0 ? null : { heading: banner, names: [text] };
+      }
     }
     return name === null ? null : this.pluginNamesAt(name, hint);
+  }
+
+  /**
+   * The name in the row of the banner of plugins that are not running
+   * (ToolsView of bb 0.52, `inPluginSlot`) whose button is `element`
+   * ("View details for <plugin>"): the row (`li`) holds the details (the
+   * name, then the condition) and the button last, under the banner's
+   * heading, one of bb's captions ("1 plugin isn’t running"). `null`
+   * anywhere else.
+   */
+  private notRunningName(element: Element): Element | null {
+    const item = element.parentElement;
+    if (item?.localName !== "li" || item.lastElementChild !== element || item.childElementCount !== 2) return null;
+    const name = item.firstElementChild!.firstElementChild;
+    if (name?.localName !== "p") return null;
+    const heading = item.parentElement?.closest("section")?.querySelector(":scope > h2");
+    return heading != null && isPluginCaption(this.englishTextOf(heading)) ? name : null;
   }
 
   /**
@@ -2388,13 +2550,31 @@ export class Translator {
   private automationName(element: Element): string | null {
     const page = this.resourcePageName(element, AUTOMATIONS);
     if (page !== null) return page;
-    if (!element.matches("button") || automationRowAction(element) === null) return null;
+    if (!(element.matches("button") || lifecycleWrapper(element)) || automationRowAction(element) === null) return null;
     const row = element.closest(RESOURCE_ROW);
     if (row === null || row.closest(AUTOMATIONS) === null) return null;
     const label = row.querySelector(AUTOMATION_ROW_NAME);
     if (label === null) return null;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
+  }
+
+  /**
+   * The reason in the hint of the wrapper around an automation's switch
+   * that bb turned off with one (`lifecycleWrapper`): what follows the
+   * switch's own hint and ". " ("Disable Studio. Already ran. Edit to
+   * reschedule." around the switch "Disable Studio"), the `{label}` of the
+   * place's entries for the wrapper. `null` on any other element and where
+   * the wrapper's hint is not the switch's with a reason: no label there,
+   * so a name with ". " in it is never split ("Disable QA. Settings" of an
+   * automation "QA. Settings" while the row still shows "QA").
+   */
+  private lifecycleReason(element: Element, english: string): string | null {
+    if (!lifecycleWrapper(element)) return null;
+    const own = this.englishAttribute(element.firstElementChild!, "aria-label");
+    if (own === null || !english.startsWith(`${own}. `)) return null;
+    const reason = english.slice(own.length + 2);
+    return reason.length === 0 ? null : reason;
   }
 
   /**
@@ -2417,6 +2597,87 @@ export class Translator {
     const headings = header.querySelectorAll("h1");
     if (headings.length !== 1 || !header.firstElementChild!.contains(headings[0]!)) return null;
     const name = this.englishTextOf(headings[0]!, true, NAME_TEXT_LENGTH);
+    return name.trim().length === 0 ? null : name;
+  }
+
+  /**
+   * The display name of the plugin marketplace whose row in Settings →
+   * Plugin marketplaces holds `element`, a control at the row's end (its
+   * switch "Enable <marketplace>", "Refresh <marketplace>", "Remove
+   * <marketplace>"): the first text of the row's title line, right before
+   * the marketplace's id in monospace, exactly as bb wrote it (bb 0.52
+   * SettingsView: a `li` of the details, then the controls). `null`
+   * anywhere else.
+   */
+  private marketplaceRowName(element: Element): string | null {
+    if (!element.matches("button")) return null;
+    const controls = element.parentElement;
+    const row = controls?.parentElement;
+    if (row == null || row.localName !== "li" || row.childElementCount !== 2 || row.lastElementChild !== controls) return null;
+    const text = row.firstElementChild!.firstElementChild?.firstChild;
+    if (text == null || !isMarketplaceTitle(text)) return null;
+    const name = this.englishOf(text as Text);
+    return name.trim().length === 0 || name.length > NAME_TEXT_LENGTH ? null : name;
+  }
+
+  /**
+   * The label of the row that `element`, the handle of a list sorted by
+   * dragging (dnd-kit's sortable, `SORT_HANDLE`), moves ("Reorder
+   * <label>"): the label as the row beside the handle shows it, exactly as
+   * bb wrote it, an element of the row with nothing but that text; in
+   * bb 0.52 the sidebar's customize lists (its navigation and the thread
+   * list's groups), the footer's customize list, the new tab page's
+   * actions, Settings → Sidebar footer and the providers. The footer's own
+   * icons, which show their label only in a tooltip, name it in the hint
+   * alone (`FOOTER_ICON`): `label` is `null`. `null` anywhere else, and
+   * where the row shows no such label. A project's handle and an account's
+   * are their rows' (`projectRowName`, `accountRowName`).
+   */
+  private sortableLabel(element: Element, english: string): { readonly name: string; readonly label: Element | null } | null {
+    if (!element.matches(SORT_HANDLE) || !english.startsWith(REORDER_HINT)) return null;
+    const name = english.slice(REORDER_HINT.length);
+    if (name.trim().length === 0) return null;
+    if (element.matches(FOOTER_ICON)) return { name, label: null };
+    const row = element.parentElement;
+    if (row === null) return null;
+    for (const candidate of row.querySelectorAll("span,p")) {
+      if (candidate.childElementCount > 0 || element.contains(candidate)) continue;
+      if (this.englishTextOf(candidate, true, NAME_TEXT_LENGTH) === name) return { name, label: candidate };
+    }
+    return null;
+  }
+
+  /**
+   * `name`, a label of bb's or a name as bb wrote it into a hint, as
+   * `label`, the element of the place that shows it, shows it: as written
+   * where it keeps its text (a name a person gave, a protected area), else
+   * as the translator writes its text there (`labelText`: bb's own label in
+   * the language's words). Without the element, as a label of its own.
+   */
+  private shownLabel(name: string, label: Element | null): string {
+    if (label === null) return resolveValue(this.dictionary, name, this.templates).output ?? name;
+    if (label.closest(PROTECTED_SELECTOR) !== null || this.keptAsWritten(label)) return name;
+    const text = label.firstChild;
+    if (text === null || text.nodeType !== Node.TEXT_NODE || label.childNodes.length !== 1) return name;
+    return this.labelText(text as Text, name).output ?? name;
+  }
+
+  /**
+   * The name of the skill whose card in the skills registry holds
+   * `element` (the skills plugin's resource card of bb 0.52,
+   * `skillCardOf`): its button over the card ("View details for <skill>")
+   * or the button in its corner that forks the skill ("Fork <skill> into a
+   * new bb skill", its tooltip "Fork <skill>"), as the card's title shows
+   * it, exactly as bb wrote it; `null` anywhere else.
+   */
+  private skillCardName(element: Element): string | null {
+    if (!element.matches("button")) return null;
+    const holder = element.parentElement;
+    const card = holder?.matches(ROW_ACTION) === true ? holder.parentElement : holder;
+    if (card == null || skillCardOf(element) !== card) return null;
+    const title = card.querySelector(SKILL_CARD_NAME);
+    if (title === null) return null;
+    const name = this.englishTextOf(title, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
   }
 
@@ -2587,7 +2848,7 @@ export class Translator {
     if (parent.closest(PROTECTED_SELECTOR) !== null || parent.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) {
       return true;
     }
-    if (this.keptAsWritten(parent)) return true;
+    if (this.keptAsWritten(parent) || isMarketplaceTitle(text)) return true;
     const english = this.englishOf(text);
     if (this.approvalLine(parent) || this.providerTitle(parent, english) || this.agentWords(parent, english)) return true;
     const sentence = this.sentenceOf(text);
@@ -2658,7 +2919,7 @@ export class Translator {
       const sha = element.parentElement?.firstElementChild;
       return sha == null || !SHORT_SHA.test(this.englishTextOf(sha, true));
     }
-    if (element.matches(MACHINE_GROUP_NAME_SELECTOR)) {
+    if (element.matches(MACHINE_GROUP_NAME_SELECTOR) || element.matches(MACHINE_CUSTOMIZE_NAME_SELECTOR)) {
       return MACHINE_NAME_FALLBACKS.includes(this.englishTextOf(element, true));
     }
     if (element.closest(TERMINAL_HOST_SELECTOR) !== null) {
@@ -3824,6 +4085,14 @@ class NamedPlaces {
   readonly sheets = new Set<Element>();
   /** Elements whose own hint reads a name inside them (a machine picker's `title`). */
   readonly own = new Set<Element>();
+  /** Rows read again whole: a marketplace's in Settings → Plugin marketplaces. */
+  readonly rows = new Set<Element>();
+  /**
+   * The elements bb changed, any of which may hold the label of a row in a
+   * list sorted by dragging (`Translator.sortableLabel`, at any depth of
+   * the row): its handle is read again (`queueNamedPlaces`).
+   */
+  readonly changed = new Set<Element>();
   groups = false;
   private readonly seen = new Set<Element>();
   private readonly seenAdded = new Set<Element>();
@@ -3911,11 +4180,30 @@ class NamedPlaces {
     // first. A row holds a handful of hints.
     const item = namedItemOf(element);
     if (item !== null) this.hints.set(item.container, item.read);
+    // A marketplace's row in Settings → Plugin marketplaces, the banner's
+    // row of a plugin that is not running, a row of a list sorted by
+    // dragging: the hints of their controls read the name or the label the
+    // row shows, which bb may write before or after them.
+    // A marketplace's row is read again whole: its title is kept as
+    // written only once its id stands beside it (`isMarketplaceTitle`).
+    if (MARKETPLACES_PATH.test(this.path)) {
+      const row = element.closest("li");
+      if (row !== null) this.rows.add(row);
+    }
+    const banner = notRunningRowOf(element);
+    if (banner !== null) this.read(banner, ":scope > button[aria-label]");
+    this.changed.add(element);
     const section = element.closest(AUTHOR_SECTION);
     if (section?.firstElementChild?.contains(element) === true) this.hints.set(section, `${RESOURCE_ROW} [aria-label]`);
     const heading = element.closest("h1") ?? (deep ? element.querySelector("h1") : null);
     const controls = heading === null ? null : resourceHeaderControls(heading);
     if (controls !== null) this.hints.set(controls, "[aria-label]");
+  }
+
+  /** `selector`'s hints in `container` are read again, besides what else is read there. */
+  private read(container: Element, selector: string): void {
+    const prior = this.hints.get(container);
+    this.hints.set(container, prior === undefined || prior === selector ? selector : `${prior},${selector}`);
   }
 
   /**
@@ -3973,7 +4261,7 @@ const SHEET_NAMERS = `${PROJECT_GROUP_NAME},${MACHINE_SHEET_NAMERS}`;
  * elsewhere.
  */
 function namedItemOf(element: Element): { readonly container: Element; readonly read: string } | null {
-  const row = element.closest(RESOURCE_ROW) ?? element.closest(`${MCP_GATEWAY} li`) ?? accountRowOf(element);
+  const row = element.closest(RESOURCE_ROW) ?? element.closest(`${MCP_GATEWAY} li`) ?? accountRowOf(element) ?? skillCardOf(element);
   if (row !== null) return { container: row, read: "[aria-label]" };
   const card = element.closest(CATALOG_RESULTS) === null ? null : catalogCardOf(element);
   return card === null ? null : { container: card, read: `[aria-label],${CATALOG_CARD_NAME}` };
@@ -4059,6 +4347,22 @@ function splitPluginDisplayName(display: string): { readonly name: string; reado
 
 
 /**
+ * Whether `element` is the focusable wrapper bb puts around an
+ * automation's switch that it turned off with a reason (bb 0.52
+ * automations, `LifecycleSwitch`: a one-time automation that ran or
+ * expired): a `span[tabindex]` around the switch alone, its hint the
+ * switch's and the reason, "Disable <name>. Already ran. Edit to
+ * reschedule.", which keyboard focus announces.
+ */
+function lifecycleWrapper(element: Element): boolean {
+  return (
+    element.matches("span[tabindex]") &&
+    element.childElementCount === 1 &&
+    element.firstElementChild!.matches('button[role="switch"]')
+  );
+}
+
+/**
  * The action slot (`[data-row-action]`) of an automation's row that holds
  * `element`, a control at the row's end: its parent, or, for a switch bb
  * turned off with a reason (a one-time automation that ran or expired), the
@@ -4116,6 +4420,55 @@ function catalogCardOf(element: Element): Element | null {
     if (card.firstElementChild?.matches(CATALOG_CARD_OPEN_SELF) === true && card.querySelector(CATALOG_CARD_NAME) !== null) {
       return card;
     }
+  }
+  return null;
+}
+
+/**
+ * Whether `node` is a plugin marketplace's display name in its row of
+ * Settings → Plugin marketplaces (bb 0.52 SettingsView): the first text of
+ * the row's title line, right before the marketplace's id in monospace,
+ * the row (`li`) its details and then its controls. A name as written: the
+ * hints of the row's controls hold it so (`Translator.marketplaceRowName`),
+ * a badge beside it ("Official") is bb's.
+ */
+function isMarketplaceTitle(node: Node): boolean {
+  if (node.nodeType !== Node.TEXT_NODE) return false;
+  const title = node.parentElement;
+  const details = title?.parentElement;
+  const row = details?.parentElement;
+  if (title == null || details == null || row == null || title.firstChild !== node || details.firstElementChild !== title) return false;
+  if (row.localName !== "li" || row.childElementCount !== 2 || row.firstElementChild !== details) return false;
+  const next = node.nextSibling;
+  if (next === null || next.nodeType !== Node.ELEMENT_NODE || !(next as Element).matches(MARKETPLACE_ID)) return false;
+  return MARKETPLACES_PATH.test(node.ownerDocument?.defaultView?.location.pathname ?? "");
+}
+
+/**
+ * The row of the banner of plugins that are not running that holds
+ * `element` (`Translator.notRunningName`): a `li` of the banner's list,
+ * among the installed plugins, the details first and the button last.
+ * `null` elsewhere.
+ */
+function notRunningRowOf(element: Element): Element | null {
+  const item = element.closest("section > ul > li");
+  if (item === null || item.childElementCount !== 2 || !item.lastElementChild!.matches("button")) return null;
+  return item.closest(CATALOG_RESULTS) === null ? null : item;
+}
+
+/**
+ * The card of the skills registry that holds `element` (or is it): within
+ * the skills plugin, the nearest of its ancestors, up to three, whose
+ * first child is the empty button over the card and which has the corner
+ * of the card's actions (`[data-row-action]`) as a child. `null` anywhere
+ * else.
+ */
+function skillCardOf(element: Element): Element | null {
+  let card: Element | null = element;
+  for (let depth = 0; card !== null && depth < 4; depth += 1, card = card.parentElement) {
+    if (card.firstElementChild?.matches(CATALOG_CARD_OPEN_SELF) !== true) continue;
+    if (card.querySelector(`:scope > ${ROW_ACTION}`) === null || card.closest(SKILLS) === null) return null;
+    return card;
   }
   return null;
 }

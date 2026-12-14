@@ -137,6 +137,40 @@ describe("counts a browser groups with a space or an apostrophe (#230)", () => {
     }
   });
 
+  it("reads a count grouped with dots where the browser's number format groups so", () => {
+    // bb's `toLocaleString` in a German browser: "1.000 installs" is a
+    // thousand, "1.000.000 installs" a million (#208).
+    const entries = [{ en: "{n} install|{n} installs", text: "{n} установка|{n} установки|{n} установок" }];
+    const german = compilePatterns("ru", entries, { numberLocale: "de-DE" });
+    expect(translateValue({}, "1.000 installs", german)).toBe("1.000 установок");
+    expect(translateValue({}, "1.001 installs", german)).toBe("1.001 установка");
+    expect(translateValue({}, "1.000.000 installs", german)).toBe("1.000.000 установок");
+    expect(translateValue({}, "1 install", german)).toBe("1 установка");
+    expect(translateValue({}, "614 installs", german)).toBe("614 установок");
+    // One separator per count, groups of three.
+    expect(translateValue({}, "1.000,000 installs", german)).toBeNull();
+    expect(translateValue({}, "1.00.000 installs", german)).toBeNull();
+    // Where the browser groups with commas, a dot is a decimal point.
+    const english = compilePatterns("ru", entries, { numberLocale: "en-US" });
+    expect(translateValue({}, "1,000 installs", english)).toBe("1,000 установок");
+    expect(translateValue({}, "1.000.000 installs", english)).toBeNull();
+    expect(translateValue({}, "1.001 installs", english)).toBe("1.001 установок");
+    // A count in the browser's own format in every language of the registry.
+    for (const locale of REGISTRY) {
+      const forms = pluralCategories(locale).map((category) => `{n} ${category}`);
+      const rules = new Intl.PluralRules(locale);
+      for (const numberLocale of ["de-DE", "pt-BR", "en-US"]) {
+        const matcher = compilePatterns(locale, [{ en: "{n} file|{n} files", text: forms.join("|") }], { numberLocale });
+        for (const count of [1000, 1001, 21000, 1000000]) {
+          const written = count.toLocaleString(numberLocale);
+          const category = rules.select(count);
+          const expected = pluralCategories(locale).includes(category) ? `${written} ${category}` : null;
+          expect(translateValue({}, `${written} files`, matcher), `${locale} ${numberLocale} ${count}`).toBe(expected);
+        }
+      }
+    }
+  });
+
   it("picks the plural form from the grouped count in every language of the registry", () => {
     for (const locale of REGISTRY) {
       const forms = pluralCategories(locale).map((category) => `{n} ${category}`);

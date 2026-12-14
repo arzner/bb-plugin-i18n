@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remote access and hosted services start once it does. | O acesso remoto e os serviços hospedados começam quando isso acontecer. | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Remote access and hosted services use this account. | O acesso remoto e os serviços hospedados usam esta conta. | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | Acesso remoto via getbb.app — este bb fica acessível em https://\<handle\>.getbb.app. Desative para cortar todo o acesso remoto. | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
 | Remote server | Servidor remoto | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Remove | Remover | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
 | Remove a connection and its stored headers | Remover uma conexão e os cabeçalhos guardados dela | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
@@ -1003,8 +1006,5 @@
 | Thread ids whose child threads are collapsed. | IDs das conversas cujas conversas filhas estão recolhidas. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread info | Info da conversa | index (tooltip) | `src/bb-0.51-07.json` |
 | Thread is archived | A conversa está arquivada | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread lifecycles shown in the list: active, archived, or both. At least one is required. | Ciclos de vida de conversas mostrados na lista: ativas, arquivadas ou ambas. Pelo menos um é obrigatório. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Thread link copied | Link da conversa copiado | index (text) | `src/bb-0.51-07.json` |
-| Thread list | Lista de conversas | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

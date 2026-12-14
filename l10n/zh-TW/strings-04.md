@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remote access and hosted services start once it does. | 完成後，遠端存取和託管服務即會啟動。 | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Remote access and hosted services use this account. | 遠端存取和託管服務使用此帳號。 | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | 透過 getbb.app 遠端存取 — 此 bb 可透過 https://\<handle\>.getbb.app 連線。停用即可切斷所有遠端存取。 | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
 | Remote server | 遠端伺服器 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Remove | 移除 | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
 | Remove a connection and its stored headers | 移除連線及其已儲存的標頭 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
@@ -1003,8 +1006,5 @@
 | Thread ids whose child threads are collapsed. | 已摺疊子對話的對話 ID。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread info | 對話資訊 | index (tooltip) | `src/bb-0.51-07.json` |
 | Thread is archived | 對話已封存 | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread lifecycles shown in the list: active, archived, or both. At least one is required. | 清單中顯示的對話狀態：使用中、已封存或兩者。至少選擇一種。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Thread link copied | 對話連結已複製 | index (text) | `src/bb-0.51-07.json` |
-| Thread list | 對話清單 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

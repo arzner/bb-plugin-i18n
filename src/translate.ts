@@ -64,6 +64,24 @@ export const MACHINE_GROUP_NAME_SELECTOR =
   '[data-sidebar-visibility-group^="machine:"]:not([data-sidebar-visibility-group="machine:no-machine"]) > [data-sidebar-rename-row] > [data-sidebar="group-label"] span[title]';
 
 /**
+ * A group's name in the thread list's customize list ("Customize list",
+ * bb 0.52 SidebarVisibilityCustomize; each row keyed by its group, as the
+ * sidebar keys it, `data-sidebar-visibility-group`): the title in the
+ * row's button. A machine's, a custom section's and a project's are
+ * names, which the row's drag handle ("Reorder <name>", name-hints.ts,
+ * place `sortable`) holds as written; Personal, "No machine" and bb's
+ * other rows there ("Pinned", "Threads": keys of their own) are bb's. A
+ * machine's row may hold bb's "Unknown machine" as the group's header
+ * does (`MACHINE_NAME_FALLBACKS`).
+ */
+const CUSTOMIZE_ROW_NAME = "> button[data-sidebar-customize-launch] > span.truncate";
+export const MACHINE_CUSTOMIZE_NAME_SELECTOR = `[data-sidebar-customize-item^="machine:"]:not([data-sidebar-customize-item="machine:no-machine"]) ${CUSTOMIZE_ROW_NAME}`;
+const GROUP_CUSTOMIZE_NAME_SELECTOR = [
+  `[data-sidebar-customize-item^="section:"] ${CUSTOMIZE_ROW_NAME}`,
+  `[data-sidebar-customize-item^="project:"]:not([data-sidebar-customize-item="project:proj_personal"]) ${CUSTOMIZE_ROW_NAME}`,
+].join(",");
+
+/**
  * A machine's row of the concurrency limit's settings (Settings → Plugins
  * → Concurrency limit, bb 0.52): the rows of its second section, "Host
  * limits", whose heading the first section ("Overall limit") lacks. A row
@@ -162,6 +180,7 @@ export const MACHINE_NAME_SELECTOR = [
   // machine" and "last seen …" after it.
   '[cmdk-group-heading] > span > span[aria-hidden="true"]:empty:first-child + span',
   MACHINE_GROUP_NAME_SELECTOR,
+  MACHINE_CUSTOMIZE_NAME_SELECTOR,
   // The last crumb of a machine's settings page: Settings › Machines › name.
   'li:has(> a[href$="/settings/machines"]) + li > [aria-current="page"]',
   // A project's folders by machine (Settings → a project): a settings row
@@ -246,7 +265,9 @@ export const MACHINE_NAME_LABEL_SELECTOR = '[role="option"][data-value^="machine
 
 /**
  * What bb itself writes in the header of a machine's group
- * (`MACHINE_GROUP_NAME_SELECTOR`) when it no longer knows the machine: a
+ * (`MACHINE_GROUP_NAME_SELECTOR`, and its row in the thread list's
+ * customize list, `MACHINE_CUSTOMIZE_NAME_SELECTOR`) when it no longer
+ * knows the machine: a
  * label of bb's, translated as one. A machine a person named exactly so
  * reads as bb's label there, and only there.
  */
@@ -917,7 +938,8 @@ export const ACCOUNT_DIALOG_SELECTOR = '[role="dialog"][data-bb-plugin="account-
  * its row (the row's button), and the heading of an automation's or a
  * skill's page: each of the two plugins renders an `h1` in one place only,
  * its resource page's header, whose title is the automation's or the
- * skill's name (the badge after it, "BB Official", is a span). Each is a
+ * skill's name (the badge after it, "BB Official", is a span), and the
+ * title of a skill's card in the skills registry. Each is a
  * key-like word as often as any name ("Settings"). Part of
  * `USER_CONTENT_SELECTOR`.
  */
@@ -927,6 +949,9 @@ export const PLUGIN_RESOURCE_NAME_SELECTOR = [
   '[data-bb-plugin="automations"] [data-resource-row] > span:nth-child(2) > button:first-child > span > span:first-child',
   '[data-bb-plugin="automations"] h1.truncate:first-child',
   '[data-bb-plugin="bb--skills"] h1.truncate:first-child',
+  // A skill's card in the registry (the skills plugin's resource card): the
+  // empty button over it, then the title, the skill's name (#208).
+  '[data-bb-plugin="bb--skills"] div.group > button:first-child:empty + span.pointer-events-none > span.truncate:first-child',
 ].join(",");
 
 /**
@@ -972,6 +997,9 @@ export const USER_CONTENT_SELECTOR = [
   // The name in the header of a project in the sidebar (organized by
   // project). Personal is bb's own project, named by bb, and stays a label.
   '[data-sidebar-project-id]:not([data-sidebar-project-id="proj_personal"]) > [data-sidebar-sticky-group] > [data-sidebar="group-label"] span[title]',
+  // A custom section's and a project's name in the thread list's
+  // customize list. Personal is bb's, as above.
+  GROUP_CUSTOMIZE_NAME_SELECTOR,
   // The name in a project's row in Settings → Projects: the project's icon,
   // then the name; its hints "Open <name> settings" and "<name> actions"
   // hold it as written (name-hints.ts). Personal is bb's, as above.

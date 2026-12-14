@@ -476,16 +476,8 @@
   "ru": "🧠 Расширенное"
  },
  {
-  "en": "Drafts plugin details",
-  "ru": "Сведения о плагине «Черновики»"
- },
- {
   "en": "Run bb threads with agy, the Antigravity CLI.",
   "ru": "Запуск тредов bb через agy, CLI Antigravity."
- },
- {
-  "en": "ACP providers settings",
-  "ru": "Настройки провайдеров ACP"
  },
  {
   "en": "Antigravity provider settings",
@@ -494,18 +486,6 @@
  {
   "en": "Archived threads settings",
   "ru": "Настройки архивных тредов"
- },
- {
-  "en": "Claude Code provider settings",
-  "ru": "Настройки провайдера Claude Code"
- },
- {
-  "en": "Codex provider settings",
-  "ru": "Настройки провайдера Codex"
- },
- {
-  "en": "Concurrency limit settings",
-  "ru": "Настройки лимита параллелизма"
  },
  {
   "en": "Diff settings",
@@ -540,10 +520,6 @@
   "ru": "Настройки провайдеров"
  },
  {
-  "en": "Push notifications settings",
-  "ru": "Настройки пуш-уведомлений"
- },
- {
   "en": "Security Guidance settings",
   "ru": "Настройки рекомендаций по безопасности"
  },
@@ -562,10 +538,6 @@
  {
   "en": "Web Push Notify settings",
   "ru": "Настройки веб-пуш уведомлений"
- },
- {
-  "en": "Workflows settings",
-  "ru": "Настройки воркфлоу"
  },
  {
   "en": "Worktree Setup settings",
@@ -606,26 +578,6 @@
  {
   "en": "Remove Provider usage from footer",
   "ru": "Убрать «Расход провайдеров» из подвала"
- },
- {
-  "en": "Reorder Mobile apps",
-  "ru": "Изменить порядок мобильных приложений"
- },
- {
-  "en": "Reorder Provider usage",
-  "ru": "Изменить порядок расхода провайдеров"
- },
- {
-  "en": "Reorder Report a bug",
-  "ru": "Изменить порядок «Сообщить об ошибке»"
- },
- {
-  "en": "Reorder Servers",
-  "ru": "Изменить порядок серверов"
- },
- {
-  "en": "Reorder Settings",
-  "ru": "Изменить порядок настроек"
  },
  {
   "en": "More menu",

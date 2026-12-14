@@ -24,10 +24,6 @@
   "de": "Details zum Plugin Codex provider"
  },
  {
-  "en": "Codex provider settings",
-  "de": "Einstellungen des Codex-Anbieters"
- },
- {
   "en": "Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon.",
   "de": "Codex erhält die von dir gewählten Skills als Skills, ACP-Agents erhalten zusätzliche beschreibbare Ordner, Modelle von omp und opencode zeigen, welcher Dienst sie ausführt, und die Ultrafast-Stufe von Codex hat ein eigenes Symbol."
  },
@@ -110,10 +106,6 @@
  {
   "en": "Computers that can run your tasks. Pair a machine to run projects and threads on it.",
   "de": "Computer, die deine Aufgaben ausführen können. Koppel einen Rechner, um Projekte und Threads darauf auszuführen."
- },
- {
-  "en": "Concurrency limit settings",
-  "de": "Einstellungen für das Parallelitätslimit"
  },
  {
   "en": "Configuration warning",

@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6062 |
+| translated | 6014 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 133 |
-| hints with the name their place shows | 38 |
+| templates | 144 |
+| hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 11 |
 | sentences translated as one unit | 51 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Commands without the wait: |
-| [2](strings-02.md) | Comment | Faster styles inside plugins |
-| [3](strings-03.md) | Favicon color | My skills |
-| [4](strings-04.md) | Name | Reach machines over several routes |
-| [5](strings-05.md) | Reach this bb at its next address (beta) | Start thread |
-| [6](strings-06.md) | Start using bb | Worktree group |
-| [7](strings-07.md) | Worktree removal started. | 🧠 Extended |
+| [1](strings-01.md) | % left | Commit created |
+| [2](strings-02.md) | Commit failed | Fewer models |
+| [3](strings-03.md) | Fewest first | needs setup |
+| [4](strings-04.md) | Needs sign-in | Recent |
+| [5](strings-05.md) | Recently visited | Stop turn |
+| [6](strings-06.md) | Stop workflow | You've already claimed an address on thi… |
+| [7](strings-07.md) | Your bb will be reachable again at: | 🧠 Extended |
 
 ## Templates
 
@@ -219,6 +219,17 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Not found on `{name}`. Pick another machine above. | 在机器“`{name}`”上未找到。请在上方选择其他机器。 |
 | `{n}` changed lines. | `{n}` 行已更改。 |
 | Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletions | 仅显示前 `{n}` 个已更改的文件；显示部分：`{n2}` 处插入，`{n3}` 处删除 |
+| Fork `{name}` into a new bb skill | 将“`{name}`”分叉为新的 bb 技能 |
+| `{n}` install<br>`{n}` installs | `{n}` 次安装 |
+| Record shortcut for {label}, current shortcut `{name}` | 为“{label}”录制快捷键，当前为 `{name}` |
+| Record shortcut for {label}, current shortcut unassigned | 为“{label}”录制快捷键，当前未分配 |
+| Recording shortcut for {label}. Press keys or Escape to cancel. | 正在为“{label}”录制快捷键。按下按键，或按 Escape 取消。 |
+| Clear shortcut for {label} | 清除“{label}”的快捷键 |
+| Reset shortcut for {label} | 重置“{label}”的快捷键 |
+| Sort: {label} | 排序：{label} |
+| Sort: {label}, ascending | 排序：{label}，升序 |
+| Sort: {label}, descending | 排序：{label}，降序 |
+| `{name}` update available | `{name}` 有可用更新 |
 
 ## Hints with the name their place shows
 
@@ -246,11 +257,11 @@ in its place, never for another label of the same shape.
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | 调整项目“`{name}`”的顺序 |
 | `{name}` actions | a folder's row on a project's settings page | 文件夹“`{name}`”的操作 |
 | `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | 机器“`{name}`”上工作副本的操作 |
-| `{name}` actions | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 插件“`{name}`”的操作 |
-| Enable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 启用插件“`{name}`” |
-| Disable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 停用插件“`{name}`” |
-| `{name}` settings | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 插件“`{name}`”的设置 |
-| Open `{name}` details | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 打开插件“`{name}`”的详情 |
+| `{name}` actions | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 插件“`{name}`”的操作 |
+| Enable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 启用插件“`{name}`” |
+| Disable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 停用插件“`{name}`” |
+| `{name}` settings | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 插件“`{name}`”的设置 |
+| Open `{name}` details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 打开插件“`{name}`”的详情 |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | 机器：`{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”的预热工作树 |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”在机器“`{name2}`”上的预热工作树 |
@@ -266,10 +277,29 @@ in its place, never for another label of the same shape.
 | Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | 移除账号“`{name}`”？ |
 | Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | 重新登录账号“`{name}`” |
 | Open `{name}` | an MCP connection's row | 打开 MCP 连接“`{name}`” |
-| `{name}` actions | the header of a skill's page | 技能“`{name}`”的操作 |
+| `{name}` actions | the header of a skill's page and its card in the skills registry | 技能“`{name}`”的操作 |
 | Enable `{name}` | an automation's row and the header of its page | 启用自动化“`{name}`” |
 | Disable `{name}` | an automation's row and the header of its page | 停用自动化“`{name}`” |
+| Enable `{name}`. {label} | an automation's row and the header of its page | 启用自动化“`{name}`”。{label} |
+| Disable `{name}`. {label} | an automation's row and the header of its page | 停用自动化“`{name}`”。{label} |
 | `{name}` actions | an automation's row and the header of its page | 自动化“`{name}`”的操作 |
+| `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 打开插件“`{name}`”的详情 |
+| View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 查看插件“`{name}`”的详情 |
+| Install `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 安装插件“`{name}`” |
+| Install `{name}` — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 安装插件“`{name}`”（{label}） |
+| `{name}` installed | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 插件“`{name}`”已安装 |
+| `{name}` installed — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 插件“`{name}`”已安装（{label}） |
+| Cancel installing `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 取消安装插件“`{name}`” |
+| Cancelling `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 正在取消安装插件“`{name}`” |
+| Installing `{name}`. Click to cancel. | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 正在安装插件“`{name}`”。点击即可取消。 |
+| Cancelling the `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 正在取消安装插件“`{name}`” |
+| View details for `{name}` | the header of a skill's page and its card in the skills registry | 查看技能“`{name}`”的详情 |
+| Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | 将“`{name}`”分叉为新的 bb 技能 |
+| Fork `{name}` | the header of a skill's page and its card in the skills registry | 分叉“`{name}`” |
+| Reorder `{name}` | the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 调整“`{name}`”的顺序 |
+| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 启用插件市场“`{name}`” |
+| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 刷新插件市场“`{name}`” |
+| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 移除插件市场“`{name}`” |
 
 ## The sidebar's usage panel
 

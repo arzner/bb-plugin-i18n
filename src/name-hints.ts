@@ -40,9 +40,12 @@
  * - `checkout`: the menu of a machine's checkout on a project's settings
  *   page ("<machine> checkout actions"); `{name}` is the machine's name.
  * - `plugin`: the header of a plugin's page, its card in the plugin catalog
- *   and its row among the plugins its author made; `{name}` is the plugin's
- *   name as the page shows it: a built-in plugin's in the language's words,
- *   a third-party plugin's as its author wrote it (plugin-names.ts).
+ *   (the button over it, its switch, its install button and that button's
+ *   tooltip, also among the installed plugins), its row among the plugins
+ *   its author made, and its row in the banner of plugins that are not
+ *   running; `{name}` is the plugin's name as the page shows it: a built-in
+ *   plugin's in the language's words, a third-party plugin's as its author
+ *   wrote it (plugin-names.ts).
  * - `terminal`: the machine a terminal starts on (bb's TerminalHostSelector:
  *   a new tab's "Start terminal", a file preview's header), the `title` of
  *   its value or of its menu's button; `{name}` is the machine's name.
@@ -67,7 +70,9 @@
  *   its dialogs that name it ("Remove <label>?", "Sign in again to
  *   <label>"); `{name}` is the account's label.
  * - `connection`: an MCP connection's row (MCP gateway).
- * - `skill`: the menu in the header of a skill's page.
+ * - `skill`: the menu in the header of a skill's page, and a skill's card in
+ *   the skills registry (the button over it, the button that forks the
+ *   skill and its tooltip).
  * - `automation`: an automation's row (its switch and its menu) and the
  *   menu in the header of its page.
  * - `csv`: the table of a CSV file's preview, its `aria-label` ("<file>
@@ -77,17 +82,34 @@
  *   hint elsewhere that ends the same way ("Project: Sales CSV preview"),
  *   and that no other template reads the table's hint ("Open workspace in
  *   {name}" on a file "Open workspace in Rome.csv").
+ * - `marketplace`: a plugin marketplace's row in Settings → Plugin
+ *   marketplaces, its switch and its buttons ("Enable <marketplace>",
+ *   "Refresh <marketplace>", "Remove <marketplace>"); `{name}` is the
+ *   marketplace's display name, as its manifest gives it.
+ * - `sortable`: the handle of a row in a list sorted by dragging ("Reorder
+ *   <label>"): the sidebar's and the footer's customize lists, the new tab
+ *   page's actions, Settings → Sidebar footer, the providers, and the
+ *   project Personal; `{name}` is the row's label as the row shows it, bb's
+ *   own in the language's words, a name a person gave as written. A
+ *   project's handle and an account's are their places'.
  *
  * In the places of a checkout, an account, a connection, a skill, an
- * automation, a CSV table, a terminal, the warm worktrees and the usage
- * panel's machine, every hint the translator reads holds the name: one that
- * no entry of the place gives stays English.
+ * automation, a CSV table, a marketplace, a terminal, the warm worktrees and
+ * the usage panel's machine, every hint the translator reads holds the
+ * name: one that no entry of the place gives stays English.
  *
  * An entry has `{name}`, and in a place with several names `{name2}` and
- * `{name3}` in turn, each once, no other placeholder, one English spelling
- * and one form; its translation holds each of them exactly once: a name is
- * never dropped or doubled. No runtime imports, like patterns.ts: the build
- * (scripts/build-dictionary.mjs) loads it straight into Node.
+ * `{name3}` in turn, each once, one English spelling and one form; its
+ * translation holds each of them exactly once: a name is never dropped or
+ * doubled. Besides the names an entry may have one `{label}`, bb's own words
+ * the hint holds beside the name with something of bb's between them (the
+ * catalog's "Install <plugin> — 41 installs", "<plugin> installed — Built
+ * in"): the hint still holds the place's name, and the label is what is
+ * left between the entry's words, one line without a blank edge, which the
+ * translator gives in the language's words like a template's `{label}`
+ * (patterns.ts). An entry without a label that holds goes before every one
+ * with. No other placeholder. No runtime imports, like patterns.ts: the
+ * build (scripts/build-dictionary.mjs) loads it straight into Node.
  */
 
 /** The places whose hints hold their name, in the order the docs list them. */
@@ -107,6 +129,8 @@ export const NAME_PLACES = [
   "skill",
   "automation",
   "csv",
+  "marketplace",
+  "sortable",
 ] as const;
 
 export type NamePlace = (typeof NAME_PLACES)[number];
@@ -128,6 +152,8 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
   skill: 1,
   automation: 1,
   csv: 1,
+  marketplace: 1,
+  sortable: 1,
 };
 
 /**
@@ -166,9 +192,20 @@ export interface NameHintRules {
    * wrote it: the hint is not one of the place's entries around those
    * names. `{name}` becomes `shown`, the name as the place shows it (a
    * built-in plugin's name in the language's words); `name` by default.
-   * An entry holds only with as many names as it has slots.
+   * An entry holds only with as many names as it has slots. An entry's
+   * `{label}` is what the hint holds there, bb's own label, as `label`
+   * translates it (as written without it); `null` from `label`: the place
+   * holds no such label, and the entry does not hold. An entry without one
+   * that holds goes first ("Install {name} — New" before "Install {name}
+   * — {label}").
    */
-  translate(place: NamePlace, hint: string, name: PlaceNames, shown?: PlaceNames): string | null;
+  translate(
+    place: NamePlace,
+    hint: string,
+    name: PlaceNames,
+    shown?: PlaceNames,
+    label?: (value: string) => string | null,
+  ): string | null;
   /**
    * Whether `hint` has the words of an entry around some name. A hint the
    * translator gave such a translation is looked at again where bb puts it:
@@ -183,7 +220,17 @@ export interface NameHintRules {
 export const MAX_NAME_HINT_LENGTH = 240;
 
 const SLOT = "{name}";
+/**
+ * bb's own label that a hint holds after a name, the one `{label}` an entry
+ * may have: "Install <plugin> — 41 installs", "<plugin> installed — Built
+ * in". The place gives the names, so the label is what the hint holds
+ * between the words around it; it is translated like a template's
+ * `{label}` (patterns.ts), by the caller.
+ */
+const LABEL_SLOT = "{label}";
 const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
+/** A `{label}` value: one line that starts and ends with a non-space. */
+const LABEL_VALUE = /^\S(?:[^\n\r]*\S)?$/;
 
 /** The slot of the `index`-th name (0 for the first): `{name}`, `{name2}`, … */
 const slotOf = (index: number): string => (index === 0 ? SLOT : `{name${index + 1}}`);
@@ -192,6 +239,16 @@ const slotOf = (index: number): string => (index === 0 ? SLOT : `{name${index + 
 const listOf = (names: PlaceNames): readonly string[] => (typeof names === "string" ? [names] : names);
 
 const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * What stands in each placeholder of an entry's English, in order: the
+ * index of the name (0 for `{name}`), or `LABEL` for its `{label}`.
+ */
+const LABEL = -1;
+const slotsOf = (en: string): number[] =>
+  [...en.matchAll(PLACEHOLDER)].map((match) =>
+    match[1] === "label" ? LABEL : match[1] === "name" ? 0 : Number(match[1]!.slice("name".length)) - 1,
+  );
 
 function isNamePlace(value: unknown): value is NamePlace {
   return typeof value === "string" && (NAME_PLACES as readonly string[]).includes(value);
@@ -216,7 +273,7 @@ export function describePlace(place: NamePlace): string {
     case "checkout":
       return "the menu of a machine's checkout on a project's settings page (the machine's name)";
     case "plugin":
-      return "the header of a plugin's page, its card in the catalog and its row among an author's plugins";
+      return "the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running";
     case "terminal":
       return "the machine a terminal starts on: a new tab's \"Start terminal\" and a file preview's header";
     case "warm-worktrees":
@@ -234,11 +291,18 @@ export function describePlace(place: NamePlace): string {
     case "connection":
       return "an MCP connection's row";
     case "skill":
-      return "the header of a skill's page";
+      return "the header of a skill's page and its card in the skills registry";
     case "automation":
       return "an automation's row and the header of its page";
     case "csv":
       return "the table of a CSV file's preview (the file's name)";
+    case "marketplace":
+      return "a plugin marketplace's row in Settings → Plugin marketplaces (its display name)";
+    case "sortable":
+      return (
+        "the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, " +
+        "the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it)"
+      );
   }
 }
 
@@ -255,7 +319,12 @@ export function checkNameHintEntry(
     throw new Error(`${where}: "${en}": place must be one of ${NAME_PLACES.join(", ")}`);
   }
   if (en.includes("|")) throw new Error(`${where}: "${en}": a name hint has one English spelling`);
-  const slots = [...en.matchAll(PLACEHOLDER)].map((match) => match[0]);
+  const all = [...en.matchAll(PLACEHOLDER)].map((match) => match[0]);
+  // At most one `{label}`, apart from the names: the names are the place's,
+  // so the label is what is left between the words around it.
+  const labels = all.filter((slot) => slot === LABEL_SLOT).length;
+  if (labels > 1) throw new Error(`${where}: "${en}": a name hint has at most one ${LABEL_SLOT}`);
+  const slots = all.filter((slot) => slot !== LABEL_SLOT);
   const most = PLACE_NAMES[place];
   const expected = slots.map((_, index) => slotOf(index));
   // In the English the names come in bb's order: `{name}`, then `{name2}`, …
@@ -273,8 +342,16 @@ export function checkNameHintEntry(
   // could split "Pool A B C" two ways. Where the page gives the first name
   // (`ADJACENT_NAMES`), something between them is enough, a space.
   const between = ADJACENT_NAMES.has(place) ? /\S|^ $/ : /[A-Za-z]{2}/;
-  if (en.split(PLACEHOLDER).some((piece, index, all) => index % 2 === 0 && index > 0 && index < all.length - 1 && !between.test(piece))) {
+  const named = en.replace(LABEL_SLOT, "\u0000");
+  if (
+    named.split(PLACEHOLDER).some((piece, index, parts) => index % 2 === 0 && index > 0 && index < parts.length - 1 && !between.test(piece))
+  ) {
     throw new Error(`${where}: "${en}": two names without English words between them`);
+  }
+  // The label stands apart from a name: something of bb's between them
+  // (" — "), so the hint never reads a name's end as the label's start.
+  if (labels === 1 && /\{name\d*\}\{label\}|\{label\}\{name\d*\}/.test(en)) {
+    throw new Error(`${where}: "${en}": ${LABEL_SLOT} right beside a name`);
   }
   if (en.length > MAX_NAME_HINT_LENGTH) {
     throw new Error(`${where}: "${en}" is longer than ${MAX_NAME_HINT_LENGTH} characters`);
@@ -284,11 +361,19 @@ export function checkNameHintEntry(
   }
   if (text.includes("|")) throw new Error(`${where}: "${en}": a name hint has no plural forms`);
   const used = [...text.matchAll(PLACEHOLDER)].map((match) => match[0]);
-  if (used.length !== slots.length || [...used].sort().join() !== [...expected].sort().join()) {
+  const usedNames = used.filter((slot) => slot !== LABEL_SLOT);
+  if (usedNames.length !== slots.length || [...usedNames].sort().join() !== [...expected].sort().join()) {
     throw new Error(
       slots.length === 1
         ? `${where}: "${en}": the translation must hold ${SLOT} exactly once, the place's name`
         : `${where}: "${en}": the translation must hold ${expected.join(", ")} exactly once each, the place's names`,
+    );
+  }
+  if (used.length - usedNames.length !== labels) {
+    throw new Error(
+      labels === 1
+        ? `${where}: "${en}": the translation must hold ${LABEL_SLOT} exactly once, bb's label`
+        : `${where}: "${en}": a translation holds ${LABEL_SLOT} only where the English has it`,
     );
   }
   return { en, text, place };
@@ -301,13 +386,15 @@ export function checkNameHintEntry(
 export function compileNameHints(entries: readonly NameHintEntry[]): NameHintRules | null {
   if (entries.length === 0) return null;
   /**
-   * The words between the names (`pieces`, one more than the names), which
-   * name stands in each slot (`slots`, 0 for `{name}`), and the
-   * translation; `fits` reads the pieces (`holdsPieces`).
+   * The words between the slots (`pieces`, one more than the slots), what
+   * stands in each slot (`slots`: the name's index, 0 for `{name}`, or
+   * `LABEL`), how many names (`names`), and the translation; `fits` reads
+   * the pieces (`holdsPieces`).
    */
   type Shape = {
     readonly pieces: readonly string[];
     readonly slots: readonly number[];
+    readonly names: number;
     readonly text: string;
   };
   const byPlace = new Map<NamePlace, Shape[]>();
@@ -317,18 +404,18 @@ export function compileNameHints(entries: readonly NameHintEntry[]): NameHintRul
     if (seen.has(key)) throw new Error(`"${entry.en}" is listed twice for place ${entry.place}`);
     seen.add(key);
     const pieces = entry.en.split(PLACEHOLDER).filter((_, index) => index % 2 === 0);
-    const slots = [...entry.en.matchAll(PLACEHOLDER)].map((match) =>
-      match[1] === "name" ? 0 : Number(match[1]!.slice("name".length)) - 1,
-    );
+    const slots = slotsOf(entry.en);
     const shapes = byPlace.get(entry.place) ?? [];
-    shapes.push({ pieces, slots, text: entry.text });
+    shapes.push({ pieces, slots, names: slots.filter((slot) => slot !== LABEL).length, text: entry.text });
     byPlace.set(entry.place, shapes);
   }
+  // An entry without a `{label}` goes first: it spells the whole hint.
+  for (const shapes of byPlace.values()) shapes.sort((left, right) => Number(left.slots.includes(LABEL)) - Number(right.slots.includes(LABEL)));
   const all = [...byPlace.values()].flat();
   return {
     size: entries.length,
     entries: () => entries,
-    translate(place, hint, name, shown = name) {
+    translate(place, hint, name, shown = name, label = (value) => value) {
       const names = listOf(name);
       const shownNames = listOf(shown);
       if (shownNames.length !== names.length) return null;
@@ -336,21 +423,46 @@ export function compileNameHints(entries: readonly NameHintEntry[]): NameHintRul
       // The hint is the entry's English with the names in their places, as
       // bb builds it: no split to guess ("Open Open" of a thread titled
       // "Open"; a title that ends in "(unsubmitted draft)"; a project named
-      // "QA warm worktrees on Atlas").
+      // "QA warm worktrees on Atlas"). A `{label}` is what is left between
+      // the words before it and after it.
       let found: string | null = null;
+      let labelled = false;
       for (const shape of byPlace.get(place) ?? []) {
-        if (shape.slots.length !== names.length) continue;
-        let english = shape.pieces[0]!;
+        if (shape.names !== names.length) continue;
+        const hasLabel = shape.slots.includes(LABEL);
+        // An entry without a label that holds goes before every one with.
+        if (found !== null && hasLabel && !labelled) break;
+        let before = shape.pieces[0]!;
+        let after: string | null = null;
         shape.slots.forEach((slot, index) => {
-          english += names[slot]! + shape.pieces[index + 1]!;
+          const piece = shape.pieces[index + 1]!;
+          if (slot === LABEL) {
+            after = piece;
+          } else if (after === null) {
+            before += names[slot]! + piece;
+          } else {
+            after += names[slot]! + piece;
+          }
         });
-        if (english !== hint) continue;
+        let value: string | null = null;
+        if (after === null) {
+          if (before !== hint) continue;
+        } else {
+          const rest: string = after;
+          if (hint.length - before.length - rest.length < 1 || !hint.startsWith(before) || !hint.endsWith(rest)) continue;
+          value = hint.slice(before.length, hint.length - rest.length);
+          if (!LABEL_VALUE.test(value) || value.length > MAX_NAME_HINT_LENGTH) continue;
+        }
+        const translated = value === null ? null : label(value);
+        if (value !== null && translated === null) continue;
         const output = shape.text.replace(PLACEHOLDER, (whole, slot: string) => {
+          if (slot === "label") return translated ?? whole;
           const index = slot === "name" ? 0 : Number(slot.slice("name".length)) - 1;
           return shownNames[index] ?? whole;
         });
         if (found !== null && found !== output) return null;
         found = output;
+        labelled = hasLabel;
       }
       return found;
     },
@@ -390,9 +502,7 @@ function holdsPieces(pieces: readonly string[], hint: string): boolean {
  */
 export function readingsIn(en: string, hint: string): readonly (readonly string[])[] {
   const pieces = en.split(PLACEHOLDER).filter((_, index) => index % 2 === 0);
-  const slots = [...en.matchAll(PLACEHOLDER)].map((match) =>
-    match[1] === "name" ? 0 : Number(match[1]!.slice("name".length)) - 1,
-  );
+  const slots = slotsOf(en);
   if (!holdsPieces(pieces, hint)) return [];
   const readings: string[][] = [];
   const end = hint.length - pieces[pieces.length - 1]!.length;
@@ -402,7 +512,7 @@ export function readingsIn(en: string, hint: string): readonly (readonly string[
       const all = [...values, hint.slice(at, end)];
       const names: string[] = [];
       slots.forEach((slot, position) => {
-        names[slot] = all[position]!;
+        if (slot !== LABEL) names[slot] = all[position]!;
       });
       readings.push(names);
       return;
@@ -425,14 +535,12 @@ export function readingsIn(en: string, hint: string): readonly (readonly string[
  */
 export function namesIn(en: string, hint: string): readonly string[] | null {
   const pieces = en.split(PLACEHOLDER).filter((_, index) => index % 2 === 0);
-  const slots = [...en.matchAll(PLACEHOLDER)].map((match) =>
-    match[1] === "name" ? 0 : Number(match[1]!.slice("name".length)) - 1,
-  );
+  const slots = slotsOf(en);
   const found = new RegExp(`^${pieces.map(escapeRegExp).join("([\\s\\S]+)")}$`).exec(hint);
   if (found === null) return null;
   const names: string[] = [];
   slots.forEach((slot, index) => {
-    names[slot] = found[index + 1]!;
+    if (slot !== LABEL) names[slot] = found[index + 1]!;
   });
   return names;
 }

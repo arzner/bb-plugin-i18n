@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5995 |
+| translated | 5973 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 131 |
-| hints with the name their place shows | 38 |
+| templates | 142 |
+| hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 12 |
 | sentences translated as one unit | 51 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Color |
-| [2](strings-02.md) | comma, separated | Failed to update experiments. |
-| [3](strings-03.md) | Failed to update general settings. | Most first |
-| [4](strings-04.md) | Mount only nearby rows in long timelines… | Queue for when the host is back |
-| [5](strings-05.md) | Queued | Spawned 2 workers |
-| [6](strings-06.md) | Spawned a subagent: | Which profile's cookies should be copied… |
-| [7](strings-07.md) | While it's on, older mobile apps connect… | 🧠 Extended |
+| [1](strings-01.md) | % left | Command descriptions |
+| [2](strings-02.md) | Command expired | Failed to update merge base branch |
+| [3](strings-03.md) | Failed to update notifications | Move left |
+| [4](strings-04.md) | Move pane | Ran ... |
+| [5](strings-05.md) | Ran 12 tests | Squash merge this branch into the select… |
+| [6](strings-06.md) | Squash merging | Worked for |
+| [7](strings-07.md) | Worked for (8m 14s) | 🧠 Extended |
 
 ## Templates
 
@@ -219,6 +219,17 @@ examples of the numbers it is used for.
 | Not found on `{name}`. Pick another machine above. | Auf Rechner „`{name}`“ nicht gefunden. Wähle oben einen anderen Rechner. |
 | `{n}` changed lines. | `{n}` geänderte Zeilen. |
 | Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletions | Die ersten geänderten Dateien werden angezeigt: `{n}`; im angezeigten Teil eingefügt: `{n2}`, gelöscht: `{n3}` |
+| Fork `{name}` into a new bb skill | „`{name}`“ als neuen bb-Skill forken |
+| `{n}` install<br>`{n}` installs | **1:** `{n}` Installation<br>**0, 2, 3:** `{n}` Installationen |
+| Record shortcut for {label}, current shortcut `{name}` | Tastenkürzel für „{label}“ aufnehmen, aktuell `{name}` |
+| Record shortcut for {label}, current shortcut unassigned | Tastenkürzel für „{label}“ aufnehmen, aktuell nicht zugewiesen |
+| Recording shortcut for {label}. Press keys or Escape to cancel. | Tastenkürzel für „{label}“ wird aufgenommen. Tasten drücken oder Escape zum Abbrechen. |
+| Clear shortcut for {label} | Tastenkürzel für „{label}“ entfernen |
+| Reset shortcut for {label} | Tastenkürzel für „{label}“ zurücksetzen |
+| Sort: {label} | Sortierung: {label} |
+| Sort: {label}, ascending | Sortierung: {label}, aufsteigend |
+| Sort: {label}, descending | Sortierung: {label}, absteigend |
+| `{name}` update available | Update für `{name}` verfügbar |
 
 ## Hints with the name their place shows
 
@@ -246,11 +257,11 @@ in its place, never for another label of the same shape.
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Projekt „`{name}`“ verschieben |
 | `{name}` actions | a folder's row on a project's settings page | Aktionen für Ordner „`{name}`“ |
 | `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | Aktionen für den Checkout auf Rechner „`{name}`“ |
-| `{name}` actions | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Aktionen für Plugin „`{name}`“ |
-| Enable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Plugin „`{name}`“ aktivieren |
-| Disable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Plugin „`{name}`“ deaktivieren |
-| `{name}` settings | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Einstellungen des Plugins „`{name}`“ |
-| Open `{name}` details | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Details zum Plugin „`{name}`“ öffnen |
+| `{name}` actions | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Aktionen für Plugin „`{name}`“ |
+| Enable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Plugin „`{name}`“ aktivieren |
+| Disable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Plugin „`{name}`“ deaktivieren |
+| `{name}` settings | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Einstellungen des Plugins „`{name}`“ |
+| Open `{name}` details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Details zum Plugin „`{name}`“ öffnen |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | Rechner: `{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“ |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“ auf Rechner „`{name2}`“ |
@@ -266,10 +277,29 @@ in its place, never for another label of the same shape.
 | Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | Konto „`{name}`“ entfernen? |
 | Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Erneut bei Konto „`{name}`“ anmelden |
 | Open `{name}` | an MCP connection's row | MCP-Verbindung „`{name}`“ öffnen |
-| `{name}` actions | the header of a skill's page | Aktionen für Skill „`{name}`“ |
+| `{name}` actions | the header of a skill's page and its card in the skills registry | Aktionen für Skill „`{name}`“ |
 | Enable `{name}` | an automation's row and the header of its page | Automatisierung „`{name}`“ aktivieren |
 | Disable `{name}` | an automation's row and the header of its page | Automatisierung „`{name}`“ deaktivieren |
+| Enable `{name}`. {label} | an automation's row and the header of its page | Automatisierung „`{name}`“ aktivieren. {label} |
+| Disable `{name}`. {label} | an automation's row and the header of its page | Automatisierung „`{name}`“ deaktivieren. {label} |
 | `{name}` actions | an automation's row and the header of its page | Aktionen für Automatisierung „`{name}`“ |
+| `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Details zum Plugin „`{name}`“ öffnen |
+| View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Details zum Plugin „`{name}`“ ansehen |
+| Install `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Plugin „`{name}`“ installieren |
+| Install `{name}` — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Plugin „`{name}`“ installieren – {label} |
+| `{name}` installed | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Plugin „`{name}`“ installiert |
+| `{name}` installed — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Plugin „`{name}`“ installiert – {label} |
+| Cancel installing `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Installation des Plugins „`{name}`“ abbrechen |
+| Cancelling `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Installation des Plugins „`{name}`“ wird abgebrochen |
+| Installing `{name}`. Click to cancel. | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Plugin „`{name}`“ wird installiert. Zum Abbrechen klicken. |
+| Cancelling the `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Installation des Plugins „`{name}`“ wird abgebrochen |
+| View details for `{name}` | the header of a skill's page and its card in the skills registry | Details zum Skill „`{name}`“ ansehen |
+| Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | „`{name}`“ als neuen bb-Skill forken |
+| Fork `{name}` | the header of a skill's page and its card in the skills registry | „`{name}`“ forken |
+| Reorder `{name}` | the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | „`{name}`“ verschieben |
+| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Marktplatz „`{name}`“ aktivieren |
+| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Marktplatz „`{name}`“ aktualisieren |
+| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Marktplatz „`{name}`“ entfernen |
 
 ## The sidebar's usage panel
 

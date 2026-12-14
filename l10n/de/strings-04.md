@@ -6,13 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Mount only nearby rows in long timelines and expanded timeline details. | In langen Verläufen und aufgeklappten Verlaufsdetails nur Zeilen in der Nähe rendern. |  | `src/bb-0.50-10.json` |
-| Move | Verschieben | workspace-route (text) | `src/bb-0.50-26.json` |
-| Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread. | Eine Sitzung zwischen Agents und Rechnern verschieben, in beide Richtungen – einen bb-Thread an einen anderen Anbieter übergeben (optional auch an einen anderen registrierten Rechner, samt nicht committeter Arbeit) oder eine externe Sitzung von Claude Code / Codex / Gemini CLI / OpenCode, lokal oder remote, als bb-Thread übernehmen. |  | `src/bb-0.50-10.json` |
-| Move an archived thread to cold storage: write it to a file and remove it from bb's database | Einen archivierten Thread in den Kaltspeicher verschieben: in eine Datei schreiben und aus der Datenbank von bb entfernen | plugin storage-retention (summary) | `src/bb-0.51.json` |
-| Move archived threads to cold storage | Archivierte Threads in den Kaltspeicher verschieben | plugin storage-retention (coldStoreAfterDays, label) | `src/bb-0.51.json` |
-| Move bottom | Nach unten | workspace-route (label) | `src/bb-0.50-26.json` |
-| Move left | Nach links | workspace-route (label) | `src/bb-0.50-26.json` |
 | Move pane | Bereich verschieben | workspace-route (aria-label) | `src/bb-0.50-26.json` |
 | Move right | Nach rechts | workspace-route (label) | `src/bb-0.50-26.json` |
 | Move server here | Server hierher umziehen | MachineRenameDialog, SettingsView (text, label) | `src/bb-0.50-15.json` |
@@ -427,7 +420,6 @@
 | Open another bb desktop window. | Ein weiteres bb-Desktop-Fenster öffnen. | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Open Arc Switcher details | Details zu Arc Switcher öffnen |  | `src/bb-0.50-10.json` |
 | Open as full thread | Als vollständigen Thread öffnen |  | `src/bb-0.50-10.json` |
-| Open Ask User Question details | Details zu „Rückfrage an den Nutzer“ öffnen |  | `src/bb-0.50-10.json` |
 | Open Automations details | Details zu Automations öffnen |  | `src/bb-0.50-10.json` |
 | Open Ayu details | Details zu Ayu öffnen |  | `src/bb-0.50-10.json` |
 | Open bb Monokai details | Details zu bb Monokai öffnen |  | `src/bb-0.50-10.json` |
@@ -439,8 +431,6 @@
 | Open Cascade details | Details zu Cascade öffnen |  | `src/bb-0.50-10.json` |
 | Open Checklists details | Details zu Checklists öffnen |  | `src/bb-0.50-10.json` |
 | Open Chime details | Details zu Chime öffnen |  | `src/bb-0.50-10.json` |
-| Open Claude Code provider details | Details zum Claude-Code-Anbieter öffnen |  | `src/bb-0.50-10.json` |
-| Open Codex provider details | Details zum Codex-Anbieter öffnen |  | `src/bb-0.50-10.json` |
 | Open Context Meter details | Details zu Context Meter öffnen |  | `src/bb-0.50-10.json` |
 | Open Custom instructions details | Details zu Custom instructions öffnen |  | `src/bb-0.50-10.json` |
 | Open data directory | Datenverzeichnis öffnen | app-command-metadata (text) | `src/bb-0.50-03.json` |
@@ -481,7 +471,6 @@
 | Open in tab | In Tab öffnen | plugin docs (label) | `src/bb-0.50-29.json` |
 | open in their apps, after asking first. | werden in ihren Apps geöffnet, nach vorheriger Rückfrage. |  | `src/bb-0.50-10.json` |
 | Open Inline visualizations details | Details zu Inline visualizations öffnen |  | `src/bb-0.50-10.json` |
-| Open Keep Awake details | Details zu „Wach halten“ öffnen |  | `src/bb-0.50-10.json` |
 | Open Lanes details | Details zu Lanes öffnen |  | `src/bb-0.50-10.json` |
 | Open Link | Link öffnen | ThreadTerminalView (text) | `src/bb-0.50-24.json` |
 | Open link again | Link erneut öffnen | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.50-32.json` |
@@ -490,7 +479,6 @@
 | Open local logs | Lokale Protokolle öffnen | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Open machine | Rechner öffnen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Open machines | Rechner öffnen | plugin tailscale (text) | `src/bb-0.51.json` |
-| Open Memory details | Details zu „Erinnerungen“ öffnen |  | `src/bb-0.50-10.json` |
 | open menu | Menü öffnen |  | `src/bb-0.50-10.json` |
 | Open Mermaid diagram | Mermaid-Diagramm öffnen | thread-detail (aria-label) | `src/bb-0.50-23.json` |
 | Open Message Timestamps details | Details zu Message Timestamps öffnen |  | `src/bb-0.50-10.json` |
@@ -506,10 +494,8 @@
 | Open on skills.sh | Auf skills.sh öffnen | plugin skills (text) | `src/bb-0.50-25.json` |
 | Open or close the environment diff. | Den Diff der Umgebung öffnen oder schließen. |  | `src/bb-0.50-10.json` |
 | Open or close the focused composer's model picker. | Die Modellauswahl im aktiven Eingabefeld öffnen oder schließen. | app-command-metadata (text) | `src/bb-0.50-03.json` |
-| Open Pi provider details | Details zum Pi-Anbieter öffnen |  | `src/bb-0.50-10.json` |
 | Open plugin | Plugin öffnen | PluginNotificationDescription (text) | `src/bb-0.50-03.json` |
 | Open preview | Vorschau öffnen | ExperimentalFileLinkMenu (text) | `src/bb-0.50-01.json` |
-| Open Provider retry details | Details zu „Anbieter-Wiederholung“ öffnen |  | `src/bb-0.50-10.json` |
 | Open PRs | Offene PRs | ToolsView (label) | `src/bb-0.50-25.json` |
 | Open Pull Request | Offener Pull Request |  | `src/bb-0.50-10.json` |
 | Open quick palette | Schnellpalette öffnen | app-command-metadata (text) | `src/bb-0.50-03.json` |
@@ -949,8 +935,6 @@
 | Provider rate limit reached (error) | Rate-Limit des Anbieters erreicht (Fehler) |  | `src/bb-0.50-11.json` |
 | Provider rejected request | Anbieter hat die Anfrage abgelehnt |  | `src/bb-0.50-11.json` |
 | Provider retry | Anbieter-Wiederholung | marketplace, plugin plugin-api-docs, plugin provider-retry (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
-| Provider retry plugin details | Details zum Plugin „Anbieter-Wiederholung“ |  | `src/bb-0.50-11.json` |
-| Provider retry settings | Einstellungen für „Anbieter-Wiederholung“ |  | `src/bb-0.50-11.json` |
 | Provider sandbox error | Sandbox-Fehler des Anbieters |  | `src/bb-0.50-11.json` |
 | Provider session was replaced; provider-side context was lost. | Die Anbieter-Sitzung wurde ersetzt; der Kontext auf Anbieterseite ging verloren. |  | `src/bb-0.50-11.json` |
 | Provider stream disconnected | Stream des Anbieters getrennt |  | `src/bb-0.50-11.json` |
@@ -984,7 +968,6 @@
 | Pull requests | Pull Requests | plugin github-pr-status, plugin github (text, label, mobileTitle +1) | `src/bb-0.50-31.json` |
 | Purple | Lila | SettingsView, plugin tasks (label, purple) | `src/bb-0.50-21.json` |
 | Push notifications | Push-Benachrichtigungen | marketplace, plugin plugin-api-docs, plugin push-notifications (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
-| Push notifications settings | Einstellungen für Push-Benachrichtigungen |  | `src/bb-0.50-11.json` |
 | Push to your phone via ntfy.sh when a thread needs your attention. | Per ntfy.sh eine Push-Nachricht ans Handy senden, wenn ein Thread deine Aufmerksamkeit braucht. |  | `src/bb-0.50-11.json` |
 | Pushed the guard and a follow-up. Re-running the suite. | Den Guard und eine Nachfrage gepusht. Testsuite läuft erneut. |  | `src/bb-0.50-11.json` |
 | Pushed timeline updates | Gepushte Verlaufs-Updates |  | `src/bb-0.50-11.json` |
@@ -1009,5 +992,22 @@
 | Queue for after the stop | Für nach dem Stopp einreihen | thread-detail (text) | `src/bb-0.50-23.json` |
 | Queue for after the stop (Enter) | Für nach dem Stopp einreihen (Enter) | thread-detail (text) | `src/bb-0.50-23.json` |
 | Queue for when the host is back | Einreihen, bis der Host zurück ist | thread-detail (text) | `src/bb-0.50-23.json` |
+| Queued | In der Warteschlange | ToolsView, plugin github-pr-status, plugin workflows (label, queued, text) | `src/bb-0.50-26.json` |
+| Queued message | Nachricht in der Warteschlange | thread-detail (text) | `src/bb-0.50-23.json` |
+| Queued message failed to send | Nachricht aus der Warteschlange konnte nicht gesendet werden | plugin-frontend (queued-failed) | `src/bb-0.50-17.json` |
+| Queued message not found | Nachricht in der Warteschlange nicht gefunden |  | `src/bb-0.50-12.json` |
+| Queued messages | Nachrichten in der Warteschlange | QueuedMessagesList, thread-detail (ariaLabel) | `src/bb-0.50-19.json` |
+| Queued to merge | Zum Mergen eingereiht | plugin github-pr-status (text) | `src/bb-0.50-31.json` |
+| Queued — goes to the agent with your next message | Eingereiht – geht mit deiner nächsten Nachricht an den Agent |  | `src/bb-0.50-12.json` |
+| Quick open file | Datei schnell öffnen | app-command-metadata (text) | `src/bb-0.50-03.json` |
+| Quick palette | Schnellpalette | CommandPaletteDialog, plugin plugin-api-docs (anchor, text) | `src/bb-0.50-05.json` |
+| Quieter updates and safer approvals | Leisere Updates und sicherere Freigaben | SettingsView (headline) | `src/bb-0.50-20.json` |
+| Quit the browser first so its cookie database can be read. | Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann. | plugin-frontend (browserRunning) | `src/bb-0.50-22.json` |
+| Quota switch threshold | Schwelle für den Kontingentwechsel | plugin account-pool (aria-label, label) | `src/bb-0.50-27.json` |
+| Quota used | Kontingent genutzt | plugin provider-usage (text) | `src/bb-0.52-01.json` |
+| Quote | Zitat | plugin tasks, thread-detail (label, text) | `src/bb-0.50-18.json` |
+| Rail | Leiste | plugin navigation (title) | `src/bb-0.50-31.json` |
+| Ran | Ausgeführt | thread-detail (text) | `src/bb-0.50-23.json` |
+| Ran ... | Ausgeführt … |  | `src/bb-0.50-12.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -415,11 +415,6 @@
   "context": "components/plugin/browse-hero/MiniAppScenes.tsx"
  },
  {
-  "en": "Open ACP providers details",
-  "ru": "Сведения о плагине «Провайдеры ACP»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Open Advisor details",
   "ru": "Сведения о плагине Advisor",
   "context": "видно в интерфейсе (собрано копилкой)"
@@ -447,16 +442,6 @@
  {
   "en": "Open Arc Switcher details",
   "ru": "Сведения о плагине Arc Switcher",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Open Ask User Question details",
-  "ru": "Сведения о плагине «Вопрос пользователю»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Open Automations details",
-  "ru": "Сведения о плагине «Автоматизации»",
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
@@ -495,23 +480,8 @@
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
-  "en": "Open Claude Code provider details",
-  "ru": "Сведения о плагине «Провайдер Claude Code»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Open Codex provider details",
-  "ru": "Сведения о плагине «Провайдер Codex»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Open Context Meter details",
   "ru": "Сведения о плагине Context Meter",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Open Custom instructions details",
-  "ru": "Сведения о плагине «Свои инструкции»",
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
@@ -587,56 +557,6 @@
  {
   "en": "Open Image Preview details",
   "ru": "Сведения о плагине Image Preview",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Open Inline visualizations details",
-  "ru": "Сведения о плагине «Встроенные визуализации»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Open Keep Awake details",
-  "ru": "Сведения о плагине «Не давать уснуть»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Open Memory details",
-  "ru": "Сведения о плагине «Память»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Open Pi provider details",
-  "ru": "Сведения о плагине «Провайдер Pi»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Open Provider retry details",
-  "ru": "Сведения о плагине «Повтор у провайдера»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Open Remote access details",
-  "ru": "Сведения о плагине «Удалённый доступ»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Open Secrets details",
-  "ru": "Сведения о плагине «Секреты»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Open Side chat details",
-  "ru": "Сведения о плагине «Сайд-чат»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Open Tasks details",
-  "ru": "Сведения о плагине «Задачи»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Open Workflows details",
-  "ru": "Сведения о плагине «Воркфлоу»",
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {

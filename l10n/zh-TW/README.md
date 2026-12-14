@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4400 |
+| translated | 4403 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 133 |
-| hints with the name their place shows | 38 |
+| templates | 144 |
+| hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 12 |
 | sentences translated as one unit | 51 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom instructions |
-| [2](strings-02.md) | Custom section ids that are collapsed. | Loading model picker |
-| [3](strings-03.md) | Loading models | Remote access via getbb.app — this bb be… |
-| [4](strings-04.md) | Remote server | Thread list |
-| [5](strings-05.md) | Thread list couldn't load. | → rendering first cut |
+| [1](strings-01.md) | % left | Custom date and time |
+| [2](strings-02.md) | Custom environments, machine plugins, an… | Loading microphones |
+| [3](strings-03.md) | Loading microphones. | Remote access |
+| [4](strings-04.md) | Remote access and hosted services start… | Thread is archived |
+| [5](strings-05.md) | Thread lifecycles shown in the list: act… | → rendering first cut |
 
 ## Templates
 
@@ -217,6 +217,17 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Not found on `{name}`. Pick another machine above. | 在機器「`{name}`」上找不到。請在上方選擇其他機器。 |
 | `{n}` changed lines. | `{n}` 行已變更。 |
 | Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletions | 僅顯示前 `{n}` 個已變更的檔案；顯示部分：`{n2}` 處插入，`{n3}` 處刪除 |
+| Fork `{name}` into a new bb skill | 將「`{name}`」分叉為新的 bb 技能 |
+| `{n}` install<br>`{n}` installs | `{n}` 次安裝 |
+| Record shortcut for {label}, current shortcut `{name}` | 為「{label}」錄製快速鍵，目前為 `{name}` |
+| Record shortcut for {label}, current shortcut unassigned | 為「{label}」錄製快速鍵，目前未指派 |
+| Recording shortcut for {label}. Press keys or Escape to cancel. | 正在為「{label}」錄製快速鍵。按下按鍵，或按 Escape 取消。 |
+| Clear shortcut for {label} | 清除「{label}」的快速鍵 |
+| Reset shortcut for {label} | 重設「{label}」的快速鍵 |
+| Sort: {label} | 排序：{label} |
+| Sort: {label}, ascending | 排序：{label}，遞增 |
+| Sort: {label}, descending | 排序：{label}，遞減 |
+| `{name}` update available | `{name}` 有可用更新 |
 
 ## Hints with the name their place shows
 
@@ -244,11 +255,11 @@ in its place, never for another label of the same shape.
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | 調整專案「`{name}`」的順序 |
 | `{name}` actions | a folder's row on a project's settings page | 資料夾「`{name}`」的操作 |
 | `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | 機器「`{name}`」上工作副本的操作 |
-| `{name}` actions | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 外掛「`{name}`」的操作 |
-| Enable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 啟用外掛「`{name}`」 |
-| Disable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 停用外掛「`{name}`」 |
-| `{name}` settings | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 外掛「`{name}`」的設定 |
-| Open `{name}` details | the header of a plugin's page, its card in the catalog and its row among an author's plugins | 開啟外掛「`{name}`」的詳細資訊 |
+| `{name}` actions | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 外掛「`{name}`」的操作 |
+| Enable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 啟用外掛「`{name}`」 |
+| Disable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 停用外掛「`{name}`」 |
+| `{name}` settings | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 外掛「`{name}`」的設定 |
+| Open `{name}` details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 開啟外掛「`{name}`」的詳細資訊 |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | 機器：`{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 專案「`{name}`」的預熱工作樹 |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 專案「`{name}`」在機器「`{name2}`」上的預熱工作樹 |
@@ -264,10 +275,29 @@ in its place, never for another label of the same shape.
 | Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | 移除帳號「`{name}`」？ |
 | Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | 重新登入帳號「`{name}`」 |
 | Open `{name}` | an MCP connection's row | 開啟 MCP 連線「`{name}`」 |
-| `{name}` actions | the header of a skill's page | 技能「`{name}`」的操作 |
+| `{name}` actions | the header of a skill's page and its card in the skills registry | 技能「`{name}`」的操作 |
 | Enable `{name}` | an automation's row and the header of its page | 啟用自動化「`{name}`」 |
 | Disable `{name}` | an automation's row and the header of its page | 停用自動化「`{name}`」 |
+| Enable `{name}`. {label} | an automation's row and the header of its page | 啟用自動化「`{name}`」。{label} |
+| Disable `{name}`. {label} | an automation's row and the header of its page | 停用自動化「`{name}`」。{label} |
 | `{name}` actions | an automation's row and the header of its page | 自動化「`{name}`」的操作 |
+| `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 開啟外掛「`{name}`」的詳細資訊 |
+| View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 檢視外掛「`{name}`」的詳細資訊 |
+| Install `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 安裝外掛「`{name}`」 |
+| Install `{name}` — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 安裝外掛「`{name}`」（{label}） |
+| `{name}` installed | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 外掛「`{name}`」已安裝 |
+| `{name}` installed — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 外掛「`{name}`」已安裝（{label}） |
+| Cancel installing `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 取消安裝外掛「`{name}`」 |
+| Cancelling `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 正在取消安裝外掛「`{name}`」 |
+| Installing `{name}`. Click to cancel. | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 正在安裝外掛「`{name}`」。按一下即可取消。 |
+| Cancelling the `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 正在取消安裝外掛「`{name}`」 |
+| View details for `{name}` | the header of a skill's page and its card in the skills registry | 檢視技能「`{name}`」的詳細資訊 |
+| Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | 將「`{name}`」分叉為新的 bb 技能 |
+| Fork `{name}` | the header of a skill's page and its card in the skills registry | 分叉「`{name}`」 |
+| Reorder `{name}` | the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 調整「`{name}`」的順序 |
+| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 啟用外掛市集「`{name}`」 |
+| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 重新整理外掛市集「`{name}`」 |
+| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 移除外掛市集「`{name}`」 |
 
 ## The sidebar's usage panel
 

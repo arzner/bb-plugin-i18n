@@ -372,9 +372,11 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       expect(document.getElementById("proj_1-name")!.textContent).toBe(name);
     });
 
-    it("leaves a handle as it was before Personal's row, before another project's, and without a row", () => {
+    it("gives Personal's handle bb's name as its row shows it, and leaves a handle before another project's and without a row", () => {
+      // Personal is bb's own project: its handle is a sortable row's (#208).
       start(sortableProject("Personal", "proj_personal"));
-      expectUsual("proj_personal-reorder", "Reorder Personal");
+      const shown = document.getElementById("proj_personal-name")!.textContent!;
+      expectPlaced("proj_personal-reorder", "sortable", "Reorder Personal", "Personal", shown);
       restart(sortableProject("Acme", "proj_1", "Reorder Settings"));
       expectUsual("proj_1-reorder", "Reorder Settings");
       restart(
@@ -488,6 +490,33 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       start(automationRow(name, true, name, "This one-time automation already ran"));
       expectPlaced("auto-switch", "automation", `Disable ${name}`, name);
       expectPlaced("auto-menu", "automation", `${name} actions`, name);
+    });
+
+    it.each(NAMES)("translates the wrapper around that switch around the name %j and bb's reason (#208)", (name) => {
+      window.history.replaceState(null, "", "/plugins/automations/automations");
+      const reasonOf = (value: string) => general(value) ?? value;
+      for (const reason of ["Already ran. Edit to reschedule.", "Missed its run time. Edit to reschedule."]) {
+        for (const enabled of [true, false]) {
+          restart(automationRow(name, enabled, name, reason));
+          const english = `${enabled ? "Disable" : "Enable"} ${name}. ${reason}`;
+          const output = hint("auto-reason");
+          expect(output, english).toBe(hints.translate("automation", english, name, name, reasonOf));
+          expect(output, english).toContain(name);
+          expect(output, english).toContain(exact(reason));
+          expect(output, english).not.toContain("reschedule");
+          expectPlaced("auto-switch", "automation", `${enabled ? "Disable" : "Enable"} ${name}`, name);
+        }
+      }
+      // A wrapper that names another automation keeps its hint.
+      restart(automationRow("QA section", true, "Settings", "Already ran. Edit to reschedule."));
+      expect(hint("auto-reason")).toBe("Disable Settings. Already ran. Edit to reschedule.");
+      // A name with a dot of its own that the row does not show yet is no
+      // name and a reason: only the wrapper holds a reason, the one after
+      // its switch's hint.
+      restart(automationRow("QA", true, "QA. Settings"));
+      expect(hint("auto-switch")).toBe("Disable QA. Settings");
+      restart(automationRow("QA", true, "QA. Settings", "Already ran. Edit to reschedule."));
+      expect(hint("auto-reason")).toBe("Disable QA. Settings. Already ran. Edit to reschedule.");
     });
 
     it.each(NAMES)("translates the menu in an automation's header around the name %j, not the switch", (name) => {

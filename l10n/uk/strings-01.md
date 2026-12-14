@@ -95,6 +95,7 @@
 | Add a persistent machine in Settings → Machines to inspect its storage. | Додай постійну машину в Налаштування → Машини, щоб переглянути її сховище. | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Add a preset… | Додати пресет… | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Add a project | Додати проєкт | ProjectsSettingsSection (text) | `src/bb-0.51-01.json` |
+| Add a prompt before changing this automation. | Додай промпт, перш ніж змінювати цю автоматизацію. | plugin automations (text) | `src/bb-0.52-02.json` |
 | Add a route | Додати маршрут | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add address | Додати адресу | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add another machine | Додати ще одну машину | OnboardingFirstRun (title) | `src/bb-0.51-01.json` |
@@ -213,6 +214,7 @@
 | Already connected | Уже під’єднано | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Already connected. | Уже під’єднано. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Already open — focus pane | Уже відкрито — перейти до області | index (label) | `src/bb-0.51-01.json` |
+| Already ran. Edit to reschedule. | Уже виконано. Відредагуй, щоб запланувати знову. | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
 | Also from the CLI: | Також із CLI: | SettingsView (text) | `src/bb-0.51-01.json` |
 | Also linked to | Також пов’язано з | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Also look in this absolute project directory on that machine | Також шукати в цій абсолютній теці проєкту на тій машині | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1009,7 +1011,5 @@
 | Custom | Власні | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | Власні агенти | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Custom date and time | Власні дата й час | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
-| Custom environments, machine plugins, and browser control | Власні середовища, плагіни машин і керування браузером | SettingsView (headline) | `src/bb-0.51-02.json` |
-| Custom instructions | Власні інструкції | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

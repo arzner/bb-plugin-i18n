@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to update general settings. | Allgemeine Einstellungen konnten nicht aktualisiert werden. | sortable-settings-rows (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update keyboard shortcuts. | Tastenkürzel konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update local source. | Lokale Quelle konnte nicht aktualisiert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update merge base | Merge-Basis konnte nicht aktualisiert werden | index, plugin git (text) | `src/bb-0.50-04.json` |
-| Failed to update merge base branch | Branch der Merge-Basis konnte nicht aktualisiert werden | plugin git (text) | `src/bb-0.50-30.json` |
 | Failed to update notifications | Benachrichtigungen konnten nicht aktualisiert werden | plugin push-notifications (text) | `src/bb-0.50-32.json` |
 | Failed to update project. | Projekt konnte nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update pull request | Pull Request konnte nicht aktualisiert werden | plugin github-pr-status (failure) | `src/bb-0.50-30.json` |
@@ -569,7 +564,6 @@
 | Keep at least one filter selected | Lass mindestens einen Filter ausgewählt | ThreadSearchPaletteMode, plugin thread-list (title) | `src/bb-0.50-24.json` |
 | Keep Awake | Wach halten | marketplace, plugin keep-awake, plugin plugin-api-docs (aria-label, displayName, firstParty +1) | `src/bb-0.50-27.json` |
 | Keep Awake keeps every selected macOS or Windows host from idle-sleeping while bb runs. | „Wach halten“ verhindert, dass ausgewählte macOS- oder Windows-Hosts bei Inaktivität in den Ruhezustand gehen, solange bb läuft. | plugin keep-awake (description) | `src/bb-0.50-35.json` |
-| Keep Awake plugin details | Details zum Plugin „Wach halten“ |  | `src/bb-0.50-09.json` |
 | Keep bb responsive when agents saturate the CPU. Agent processes, setup and teardown scripts, and the builds and tests they launch run at a lower CPU priority; on macOS the bb server and machine daemon also get app-level scheduling. Terminals keep normal priority. Turning it on or off takes effect after restarting bb, including restarts for updates. | bb bleibt reaktionsfähig, auch wenn Agents die CPU auslasten. Agent-Prozesse, Einrichtungs- und Abbauskripte sowie die von ihnen gestarteten Builds und Tests laufen mit niedrigerer CPU-Priorität; unter macOS erhalten bb-Server und Rechner-Daemon zusätzlich App-Scheduling. Terminals behalten die normale Priorität. Ein- oder Ausschalten wirkt nach einem Neustart von bb, auch bei Neustarts für Updates. |  | `src/bb-0.50-20.json` |
 | Keep disk version | Version von der Festplatte behalten | plugin monaco-editor (text) | `src/bb-0.50-31.json` |
 | Keep full history | Vollständigen Verlauf behalten | thread-detail (label) | `src/bb-0.50-23.json` |
@@ -913,7 +907,6 @@
 | Memory files | Erinnerungsdateien |  | `src/bb-0.50-09.json` |
 | Memory importance | Wichtigkeit der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
 | Memory kind | Art der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Memory plugin details | Details zum Plugin „Erinnerungen“ |  | `src/bb-0.50-09.json` |
 | Memory summary | Zusammenfassung der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
 | Memory tags | Tags der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
 | Mention a task or thread | Eine Aufgabe oder einen Thread erwähnen | plugin tasks (aria-label) | `src/bb-0.50-34.json` |
@@ -1007,5 +1000,12 @@
 | More terminal keys | Weitere Terminaltasten | ThreadTerminalView (label) | `src/bb-0.50-24.json` |
 | More update options | Weitere Update-Optionen | SettingsView (triggerLabel) | `src/bb-0.50-20.json` |
 | Most first | Meiste zuerst | ToolsView (desc) | `src/bb-0.50-25.json` |
+| Mount only nearby rows in long timelines and expanded timeline details. | In langen Verläufen und aufgeklappten Verlaufsdetails nur Zeilen in der Nähe rendern. |  | `src/bb-0.50-10.json` |
+| Move | Verschieben | workspace-route (text) | `src/bb-0.50-26.json` |
+| Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread. | Eine Sitzung zwischen Agents und Rechnern verschieben, in beide Richtungen – einen bb-Thread an einen anderen Anbieter übergeben (optional auch an einen anderen registrierten Rechner, samt nicht committeter Arbeit) oder eine externe Sitzung von Claude Code / Codex / Gemini CLI / OpenCode, lokal oder remote, als bb-Thread übernehmen. |  | `src/bb-0.50-10.json` |
+| Move an archived thread to cold storage: write it to a file and remove it from bb's database | Einen archivierten Thread in den Kaltspeicher verschieben: in eine Datei schreiben und aus der Datenbank von bb entfernen | plugin storage-retention (summary) | `src/bb-0.51.json` |
+| Move archived threads to cold storage | Archivierte Threads in den Kaltspeicher verschieben | plugin storage-retention (coldStoreAfterDays, label) | `src/bb-0.51.json` |
+| Move bottom | Nach unten | workspace-route (label) | `src/bb-0.50-26.json` |
+| Move left | Nach links | workspace-route (label) | `src/bb-0.50-26.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

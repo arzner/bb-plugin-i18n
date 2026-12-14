@@ -3,6 +3,70 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.36 (bb 0.52.0)
+
+- The hints around a plugin's, a skill's or a row's name that #195 left
+  English read in all nine languages (#208, #162), the name as its place
+  shows it: a built-in plugin's in the language's words, a third-party
+  plugin's, a skill's and a person's as written.
+  - The plugin catalog card's install button in every state ("Install
+    <plugin> — 41 installs", "… — New", "<plugin> installed — Built in",
+    "Cancel installing <plugin>", "Cancelling <plugin> install") and its
+    tooltip ("Install <plugin>", "Installing <plugin>. Click to cancel.").
+    A name hint may now hold one `{label}`: bb's own words beside the
+    name, here the count or the state after " — ", read piece by piece
+    like a template's `{label}`; the new template "{n} install|{n}
+    installs" gives the count.
+  - An installed plugin's card ("<plugin> plugin details") and the row of
+    the banner of plugins that are not running ("View details for
+    <plugin>"), place `plugin`.
+  - A skill's card in the skills registry ("View details for <skill>",
+    "Fork <skill> into a new bb skill" and its tooltip "Fork <skill>"),
+    place `skill`; the card's title keeps the skill's name as written.
+  - The drag handles of the lists sorted by dragging ("Reorder <label>"):
+    the sidebar's and the footer's customize lists, the new tab page's
+    actions, Settings → Sidebar footer, the providers and the project
+    Personal, a new place `sortable` whose name is the row's label as the
+    row shows it.
+  - A plugin marketplace's row in Settings → Plugin marketplaces ("Enable
+    <marketplace>", "Refresh <marketplace>", "Remove <marketplace>"), a
+    new place `marketplace` whose name is the row's display name, kept as
+    written in the row too.
+  - The focusable wrapper around an automation's switch that bb turned
+    off with a reason ("Disable <automation>. Already ran. Edit to
+    reschedule."): the switch's entry with bb's reason as its `{label}`,
+    the reason after the switch's own hint only (a place may now tell the
+    label its hint holds).
+    uk, es, pt-BR, ko and zh-TW translate the reasons now too ("Already
+    ran. Edit to reschedule.", "Missed its run time. Edit to
+    reschedule.", "Add a prompt before changing this automation.").
+  - A custom section's, a project's or a machine's name in the thread
+    list's customize list ("Customize list") is kept as written, in the
+    row and in its handle; bb's own groups there read in the language's
+    words.
+  - A hint whose name bb writes after it (a marketplace's row, the
+    banner's row, a row of a list sorted by dragging, the label at any
+    depth of the row) is read again when the name comes; a marketplace's
+    title is kept as written once its id comes beside it.
+- Templates read a count grouped with dots ("1.000 installs",
+  "1.000.000 installs") as a whole number where the browser's own number
+  format groups so (German, Brazilian Portuguese, …): bb writes the
+  catalog's install counts with `toLocaleString`.
+- Templates for bb's hints around its own labels and a person's keys
+  (#162): the shortcut recorder ("Record shortcut for <action>, current
+  shortcut <keys>", "… unassigned", "Recording shortcut for <action>. …",
+  "Clear shortcut for <action>", "Reset shortcut for <action>"), the sort
+  menus ("Sort: <column>, ascending"), "<provider> update available" and
+  "Fork <skill> into a new bb skill" on a skill's page.
+- Removed the exact keys that translated a plugin's name inside its hint
+  (ru, de, zh-CN: "Open Memory details", "Memory plugin details",
+  "Workflows settings" and the rest of that class) and the footer items'
+  "Reorder …" keys (ru, de, zh-CN, ja): the places above give them, and a
+  third-party plugin or a section of the same name keeps its name. The ru
+  keys "Sort: Plugin name, ascending" and "Sort: Automation name,
+  ascending" went too: they named the column in other words than its menu
+  item and its descending sort, which the template now gives alike.
+
 ## 0.12.35 (bb 0.52.0)
 
 - The Account Pooler's messages about an account's usage are translated

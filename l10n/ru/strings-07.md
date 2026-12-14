@@ -6,52 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Usage could not be collected. Showing last update. | Не удалось собрать данные о расходе. Показано последнее обновление. |  | `core.json` |
-| Usage could not be refreshed. | Не удалось обновить данные о расходе. |  | `core.json` |
-| Usage could not be refreshed. Showing last update. | Не удалось обновить данные о расходе. Показано последнее обновление. |  | `core.json` |
-| Usage has not been observed for this account. | Данные о расходе этого аккаунта ещё не получены. |  | `core.json` |
-| Usage has not been observed for this account. Showing last update. | Данные о расходе этого аккаунта ещё не получены. Показано последнее обновление. |  | `core.json` |
-| Usage limit | Лимит расхода | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
-| Usage limits | Лимиты расхода | plugin provider-usage, plugin theme-preview (text, label) | `src/batch2.json` |
-| Usage limits machine | Машина лимитов расхода |  | `src/batch2.json` |
-| Usage machine | Машина для расхода | plugin provider-usage (aria-label) | `src/bb-0.50-plugins.json` |
-| Usage machine: | Машина для расхода: | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
-| Usage not provided. | Данные о расходе не предоставлены. | plugin provider-usage (text) | `src/wave2-04.json` |
-| Usage not reported. | Расход не сообщается. | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
-| Usage provider | Расход провайдера | plugin provider-usage (aria-label) | `src/wave5.json` |
-| Usage refreshed | Расход обновлён | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
-| Usage resources could not be listed. | Не удалось получить список ресурсов расхода. |  | `core.json` |
-| Usage resources could not be listed. Showing last update. | Не удалось получить список ресурсов расхода. Показано последнее обновление. |  | `core.json` |
-| Usage source | Источник расхода | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.50-plugins.json` |
-| Usage Tracker | *kept in English on purpose* |  | `src/wave4-plugins.json` |
-| Usage Tracker plugin details | Сведения о плагине Usage Tracker |  | `src/wave2-02.json` |
-| Usage unavailable. | Расход недоступен. | plugin provider-usage (unavailable) | `src/wave5.json` |
-| Use 1–10 uppercase letters and digits, starting with a letter. | Используй 1–10 заглавных латинских букв и цифр, начиная с буквы. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Use a private getbb.app address. | Использовать личный адрес getbb.app. | plugin connect (description) | `src/bb-0.50-plugins.json` |
-| Use a worktree you already have | Использовать уже существующее рабочее дерево | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
-| Use an API key or header | Использовать API-ключ или заголовок | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use bb away from this computer | Пользуйся bb вдали от этого компьютера | OnboardingFirstRun (title) | `src/bb-0.50.json` |
-| Use bb from your phone | Пользуйся bb с телефона |  | `src/bb-0.50.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском или украинском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском или испанском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском или бразильском португальском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском, бразильском португальском или корейском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском, бразильском португальском, корейском или традиционном китайском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
-| Use branch name | Использовать имя ветки |  | `src/batch4.json` |
-| Use Command, Control, or Alt with a key, or a function key | Используй Command, Control или Alt вместе с клавишей либо функциональную клавишу |  | `src/bb-0.50.json` |
-| Use Command, Control, or Alt with a key. | Используй Command, Control или Alt в сочетании с клавишей. | SettingsView (text) | `src/wave2-11.json` |
-| Use Enter to steer the current run and Command+Enter to queue a follow-up. | Нажми Enter для управления текущим запуском и Command+Enter для постановки уточнения в очередь. |  | `src/wave3.json` |
-| Use Escape to close the command palette. | Нажми Escape, чтобы закрыть палитру команд. | PaletteInputBand (description) | `src/bb-0.50.json` |
-| Use Escape to return to commands. | Нажми Escape, чтобы вернуться к командам. | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
-| Use folder \& continue | Использовать папку и продолжить | root-compose (text) | `src/wave2-01.json` |
-| Use my own OAuth app | Использовать своё OAuth-приложение | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use template | Использовать шаблон | plugin automations (tooltipLabel) | `src/wave2-11.json` |
-| Use Test to check this server. | Нажми «Проверить», чтобы проверить этот сервер. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use the collapsed sidebar list | Использовать свёрнутый список боковой панели |  | `src/wave5.json` |
-| Use the parent Account Pooler | Использовать родительский Account Pooler | plugin account-pool (aria-label) | `src/bb-0.50-plugins.json` |
-| Use the repository's default branch | Использовать ветку репозитория по умолчанию | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
-| Use the repository’s default branch | Использовать ветку репозитория по умолчанию | plugin environment-project-checkout (text) | `src/bb-0.50-plugins.json` |
-| Use theirs | Взять их версию | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | Use this bb from any device, anywhere — powered by getbb.app. | Используй этот bb на любом устройстве откуда угодно — благодаря getbb.app. | plugin connect (description) | `src/wave2-11.json` |
 | Use this destination | Использовать это назначение | root-compose (aria-label) | `src/batch2.json` |
 | Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | Использовать приватный адрес этого сервера в tailnet (Tailscale Serve). Машины должны быть в том же tailnet. | plugin tailscale (description) | `src/bb-0.51.json` |
@@ -291,7 +245,6 @@
 | Workflow run not found. | Запуск воркфлоу не найден. | plugin workflows (text) | `src/bb-0.50-plugins.json` |
 | Workflow running | Выполняется воркфлоу | plugin-frontend (workflow) | `src/bb-0.50.json` |
 | Workflows | Воркфлоу | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `core.json` |
-| Workflows settings | Настройки воркфлоу |  | `src/wave6.json` |
 | Working | Работает | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.50.json` |
 | Working directory unavailable | Рабочая папка недоступна | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Working for you | Работает для тебя | ToolsView (text) | `src/batch4.json` |

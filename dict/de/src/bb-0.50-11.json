@@ -516,14 +516,6 @@
   "de": "Anbieter hat die Anfrage abgelehnt"
  },
  {
-  "en": "Provider retry plugin details",
-  "de": "Details zum Plugin „Anbieter-Wiederholung“"
- },
- {
-  "en": "Provider retry settings",
-  "de": "Einstellungen für „Anbieter-Wiederholung“"
- },
- {
   "en": "Provider sandbox error",
   "de": "Sandbox-Fehler des Anbieters"
  },
@@ -578,10 +570,6 @@
  {
   "en": "Provisioning thread...",
   "de": "Thread wird bereitgestellt…"
- },
- {
-  "en": "Push notifications settings",
-  "de": "Einstellungen für Push-Benachrichtigungen"
  },
  {
   "en": "Push to your phone via ntfy.sh when a thread needs your attention.",

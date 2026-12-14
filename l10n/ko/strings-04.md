@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remote access and hosted services start once it does. | 그 작업이 끝나면 원격 액세스와 호스팅 서비스가 시작됩니다. | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Remote access and hosted services use this account. | 원격 액세스와 호스팅 서비스는 이 계정을 사용합니다. | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | getbb.app을 통한 원격 액세스 — 이 bb에 https://\<handle\>.getbb.app으로 접속할 수 있게 됩니다. 모든 원격 액세스를 차단하려면 사용 안 함으로 설정하세요. | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
 | Remote server | 원격 서버 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Remove | 제거 | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
 | Remove a connection and its stored headers | 연결과 저장된 헤더 제거 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
@@ -1003,8 +1006,5 @@
 | Thread ids whose child threads are collapsed. | 하위 스레드가 접혀 있는 스레드 ID입니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread info | 스레드 정보 | index (tooltip) | `src/bb-0.51-07.json` |
 | Thread is archived | 보관된 스레드입니다 | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread lifecycles shown in the list: active, archived, or both. At least one is required. | 목록에 표시할 스레드 상태: 활성, 보관됨 또는 둘 다. 하나 이상 필요합니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Thread link copied | 스레드 링크 복사됨 | index (text) | `src/bb-0.51-07.json` |
-| Thread list | 스레드 목록 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

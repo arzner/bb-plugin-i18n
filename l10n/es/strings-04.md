@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remote access and hosted services use this account. | El acceso remoto y los servicios alojados usan esta cuenta. | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | Acceso remoto mediante getbb.app: este bb pasa a ser accesible en https://\<handle\>.getbb.app. Desactívalo para cortar todo el acceso remoto. | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
+| Remote server | Servidor remoto | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Remove | Quitar | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
 | Remove a connection and its stored headers | Quitar una conexión y sus encabezados guardados | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Remove all | Quitar todo | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -1003,8 +1006,5 @@
 | Thread info | Info del hilo | index (tooltip) | `src/bb-0.51-07.json` |
 | Thread is archived | El hilo está archivado | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread lifecycles shown in the list: active, archived, or both. At least one is required. | Ciclos de vida de hilos que muestra la lista: activos, archivados o ambos. Se necesita al menos uno. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Thread link copied | Enlace del hilo copiado | index (text) | `src/bb-0.51-07.json` |
-| Thread list | Lista de hilos | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
-| Thread list couldn't load. | No se pudo cargar la lista de hilos. | index (message) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

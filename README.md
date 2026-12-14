@@ -394,17 +394,19 @@ is one of the entries for that place with exactly that name in place of
 | `thread`: the link over a thread's row in the sidebar | "Open {name}", "Open {name} (unsubmitted draft)" | the `title` of the `.bb-thread-title` in the link's row |
 | `group`: the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button, and a project's or a machine's group's touch sheet (a phone's long press: its title and menu) | "New thread in {name}", "{name} actions" | the name in the group's header; for a project's sheet, the header of the group whose project its "Project settings" item opens; for a machine's sheet (its items name nothing), the header of the machine's group whose menu button is the sidebar's one open menu and has the sheet's title as its hint |
 | `machine`: a machine's row in Settings → Machines, and the menu of its settings page | "Open {name}", "{name} actions" | the machine's name in the row; the last crumb of the page (Settings › Machines › name) |
-| `project`: a project's row in Settings → Projects (not Personal's) and the drag handle right before it, and the menu of its settings page | "Open {name} settings", "{name} actions", "Reorder {name}" | the name beside the project's icon in the row, kept as written there too; the last crumb of the page |
+| `project`: a project's row in Settings → Projects (not Personal's, whose handle is a `sortable` row's) and the drag handle right before it, and the menu of its settings page | "Open {name} settings", "{name} actions", "Reorder {name}" | the name beside the project's icon in the row, kept as written there too; the last crumb of the page |
 | `folder`: an extra folder's row on a project's settings page (a row without a badge) | "{name} actions" | the folder's path under its name (`span.font-mono`) |
 | `checkout`: the menu of a machine's checkout on a project's settings page (bb's badge "main" after the row's title tells it from an extra folder's row) | "{name} checkout actions" | the machine's name in the row the checkout's row is nested in (its link to the machine's settings) |
-| `plugin`: the header of a plugin's page (`…/plugins/<id>`), a plugin's card in bb's lists of cards (the catalog, also beside a plugin's details, and an author's plugins: `#plugins-browse-results`, `#plugin-author-results`), and its row in bb's section "More from this author" (a plugin's page, its pane among the installed plugins) | "{name} actions", "{name} settings", "Enable {name}", "Disable {name}" (the page's switch, a card's switch), "Open {name} details" (a card's button, a row's button) | the page's heading, the card's or the row's name, with its tag ("Account Pooler [Experimental]"); a built-in plugin's name as the glossary words it, a third-party plugin's as its author wrote it, exactly as the heading, card or row shows it |
+| `plugin`: the header of a plugin's page (`…/plugins/<id>`), a plugin's card in bb's lists of cards (the catalog, also beside a plugin's details, the installed plugins and an author's plugins: `#plugins-browse-results`, `#plugins-installed-results`, `#plugin-author-results`), its row in bb's section "More from this author" (a plugin's page, its pane among the installed plugins), and its row in the banner of plugins that are not running (under bb's heading "1 plugin isn’t running", "{n} plugins aren’t running") | "{name} actions", "{name} settings", "Enable {name}", "Disable {name}" (the page's switch, a card's switch), "Open {name} details" (a card's button, a row's button), "{name} plugin details" (an installed plugin's card); a card's install button "Install {name}", "Install {name} — {label}", "{name} installed", "{name} installed — {label}", "Cancel installing {name}", "Cancelling {name} install", and its tooltip "Install {name}", "Installing {name}. Click to cancel.", "Cancelling the {name} install" (#208); the banner's "View details for {name}" | the page's heading, the card's or the row's name, with its tag ("Account Pooler [Experimental]"); a built-in plugin's name as the glossary words it, a third-party plugin's as its author wrote it, exactly as the heading, card or row shows it. `{label}` is bb's count or state after the name ("41 installs", "New", "Built in"), in the language's words |
 | `terminal`: the `title` of the machine a terminal starts on (a new tab's "Start terminal", a file preview's header), on its value or its menu's button | "Machine: {name}" | the machine's name the value or the button shows, in a picker labelled "Machine" (see the table above); bb's "Loading…" and "No machines" have exact entries ("Machine: Loading…") |
 | `warm-worktrees`: Settings → Plugins → Worktree, a project's count menu, a machine's count menu (a project with checkouts on several machines) and a folder's checkbox | "{name} warm worktrees", "{name} warm worktrees on {name2}", "{name} warm worktrees: worktree of {name2}", "{name} warm worktrees on {name2}: worktree of {name3}" | the titles of the rows from the project's down to the control's own: `{name}` the project, `{name2}` the machine, the folder (its last path segment, as the row shows it) last |
 | `usage-machine`: the sidebar's usage panel, its picker's button and its tab panel (#217); the notices of a machine's state in the panel and on Settings → Usage (#219) | "Usage machine: {name}", "{name} usage for all accounts", "{name} {name2} usage"; "{name} is offline. Showing last update.", "{name} is offline. Usage will refresh when it reconnects." | the machine or the usage source the picker's button shows (see the table above); `{name2}` the provider: what the hint holds between that machine and " usage", so no tab is read. In a notice (the span after the icon of a `[role="status"]` in the panel's tab panel or Settings → Usage's section, `USAGE_NOTICE_SELECTOR`, where bb writes only its own sentences) the name before the sentence, read from the notice. bb's "Usage machine" and "Provider usage" are exact entries |
 | `account`: an account's row in the Account Pooler (Settings → Plugins → Account Pooler) and the titles of its dialogs | "Reorder {name}", "Open {name}", "{name} actions", "Open {name} details"; the dialogs' titles "Remove {name}?", "Sign in again to {name}" (#209) | the account's label, the first span in the row's button, kept as written there too; for a dialog's title (an `h2` that labels a dialog of the plugin, `ACCOUNT_DIALOG_SELECTOR`), the label between the title's words, the title never read by an exact key or an ordinary template ("Remove project?" of an account labelled "project") |
 | `connection`: an MCP connection's row (Settings → Plugins → MCP connections) | "Open {name}" | the connection's name in the row's button, above its address, kept as written there too |
-| `skill`: the menu in the header of a skill's page (the library's or the registry's, on its own address or in a panel beside a thread; told by the plugin's root and the page's header, the plugin's only `h1`) | "{name} actions" | the page's one heading, kept as written there too |
-| `automation`: an automation's row (its switch, also one bb turned off with a reason, and its menu) and the menu in the header of its page (also while it is edited, and in a panel beside a thread) | "Enable {name}", "Disable {name}", "{name} actions" | the name in the row's button; the page's one heading; both kept as written there too |
+| `skill`: the menu in the header of a skill's page (the library's or the registry's, on its own address or in a panel beside a thread; told by the plugin's root and the page's header, the plugin's only `h1`), and a skill's card in the registry (the plugin's resource card: the empty button over it, the corner `[data-row-action]` with the button that forks the skill) | "{name} actions"; the card's "View details for {name}", "Fork {name} into a new bb skill" and the fork button's tooltip "Fork {name}" (#162) | the page's one heading; the card's title; both kept as written there too |
+| `automation`: an automation's row (its switch, also one bb turned off with a reason and the focusable wrapper around that one, and its menu) and the menu in the header of its page (also while it is edited, and in a panel beside a thread) | "Enable {name}", "Disable {name}", "Enable {name}. {label}", "Disable {name}. {label}" (the wrapper, bb's reason as the label, #208), "{name} actions" | the name in the row's button; the page's one heading; both kept as written there too |
+| `marketplace`: a plugin marketplace's row in Settings → Plugin marketplaces (`/settings/marketplaces`: a `li` of the details, then the controls) | "Enable {name}", "Refresh {name}", "Remove {name}" (#208) | the marketplace's display name, the first text of the row's title line, right before its id in monospace, kept as written there too (a badge beside it, "Official", is bb's) |
+| `sortable`: the handle of a row in a list sorted by dragging (`button[aria-roledescription="sortable"]`, #208): the sidebar's customize lists (its navigation, the thread list's groups), the footer's customize list (its icons and its "more" list), the new tab page's actions, Settings → Sidebar footer, the providers in Settings and in the dialog that adds a machine, and the project Personal | "Reorder {name}" | the row's label: an element of the row beside the handle with nothing but that text, as the row shows it (bb's own label in the language's words; a custom section's, a project's or a machine's name in the thread list's customize list as written, its row keyed `section:`, `project:` or `machine:` like the sidebar's group, not Personal or "No machine"); a footer icon shows its label only in a tooltip, so its hint gives it, bb's label in the language's words. A project's and an account's handle are their places' |
 | `csv`: the table of a CSV file's preview (bb's FilePreview: the `table.table-fixed.border-separate.border-spacing-0.font-mono` in its `div.persistent-scrollbar`, an `aria-label` that ends in " CSV preview"; any other table, a plugin's too, is not the place) | "{name} CSV preview" | the file's name, the hint without bb's " CSV preview": bb writes nothing else there, so the name may read like a key ("Settings") or start with another template's words ("Open workspace in Rome.csv"); a hint that ends the same way anywhere else ("Project: Sales CSV preview") is not the place's |
 
 The name goes into the translation byte for byte: a thread titled "Notes
@@ -427,7 +429,7 @@ its portal) that repeats the `aria-label` of the button it belongs to
 reads as that button's translation. Outside these places the entries never
 match, so a menu button "Acme actions" anywhere else stays as it was, also
 one bb moves there from a group's header. In the places of a checkout, an
-account, a connection, a skill, an automation, a CSV table, a terminal and
+account, a connection, a skill, an automation, a CSV table, a marketplace, a terminal and
 the warm worktrees every hint the plugin reads there holds the name, so one that no
 entry gives with the name the place shows (bb wrote another name into it)
 stays English. Left English on purpose (#195): a file's path in the git
@@ -435,12 +437,11 @@ panel and the thread info ("Open <path>": the row shows only the file's
 base name, the hint the whole path), the tooltip of a timeline row from or
 to another thread (`title="Sent to <thread>"`, "Message from <thread>": one
 string around the thread's name, while the row itself is a
-[sentence](#sentences-split-into-pieces) with the name as its slot), and the
-catalog card's install hints ("Install <plugin> — 41 installs", "<plugin>
-installed — Built in", #208), and the hint of the focusable wrapper bb puts
+[sentence](#sentences-split-into-pieces) with the name as its slot). The hint of the focusable wrapper bb puts
 around an automation's switch it turned off with a reason ("Disable
-<name>. Already ran. Edit to reschedule.": a name hint and bb's reason in
-one string, #208; the switch inside it is translated). The project menu "<project> actions" of bb's
+<name>. Already ran. Edit to reschedule.") is the switch's entry with
+bb's reason as its `{label}` ("Disable {name}. {label}", #208; ja and zh
+join the two with 「。」). The project menu "<project> actions" of bb's
 app header is not rendered by bb 0.52: only the archived views show it,
 and bb sends those to Settings → Archived.
 
@@ -1144,9 +1145,13 @@ placeholders:
 - `{n}`, `{n2}`, … match a number only: digits, optionally a decimal part or
   thousands separators (`3`, `1.5`, `1,024`). bb writes some counts with the
   browser's number format (`toLocaleString`): "1,000" in English, "1.000"
-  in German (read as a decimal, which picks the plural form of one, so
-  such a template has a single form), "1 000" in Russian, Ukrainian or
-  French. A count grouped by threes with a no-break space (U+00A0: Russian,
+  in German, "1 000" in Russian, Ukrainian or French. Where the browser's
+  own number format groups digits with a dot (German, Brazilian
+  Portuguese, …), a count grouped by threes with dots is a whole number:
+  "1.000 installs" takes the plural form of a thousand, and "1.000.000"
+  matches too (#208); elsewhere a dot is a decimal point. A decimal that
+  bb writes with JavaScript's own dot ("1.125 hour limit") reads there as
+  a thousand and more for its plural form, its value as written. A count grouped by threes with a no-break space (U+00A0: Russian,
   Ukrainian, Polish, …), a narrow no-break space (U+202F: French) or an
   apostrophe (U+0027 or U+2019: Swiss German) is read too, as the last
   resort where no template reads the label as before (#230), so a name
@@ -1232,6 +1237,29 @@ table, would read "Project: Sales CSV preview" (a project named "Sales
 CSV preview") and lose a file named "Open workspace in Rome.csv" to
 "Open workspace in {name}", so it is a name hint of the place `csv` (#218).
 
+More of bb 0.52's hints are such templates, where the slot is bb's label
+or a name no place has to vouch for (#162):
+
+- "Record shortcut for {label}, current shortcut {name}", its
+  "… current shortcut unassigned", "Recording shortcut for {label}. Press
+  keys or Escape to cancel.", "Clear shortcut for {label}" and "Reset
+  shortcut for {label}" (Settings → Keyboard shortcuts): `{label}` is bb's
+  action, in the language's words, `{name}` the person's binding as bb
+  wrote it ("Ctrl + Alt + D", "⌃ ⌥ ⇧ ⌘ D"). The exact entries for bb's
+  default bindings stay: an exact key goes first.
+- "Sort: {label}", "Sort: {label}, ascending", "Sort: {label}, descending"
+  (the sort menus of the plugin catalog, the skills and the automations):
+  the column is bb's label; the catalog's tooltip joins the column and the
+  direction with " · " ("Sort: Name · A–Z"), each piece read as a label.
+- "{name} update available" (the notice of a provider's CLI, "Pi update
+  available"): the provider's name as bb wrote it.
+- "Fork {name} into a new bb skill" (a skill's page in the registry): a
+  skill's name, which stays as written wherever it stands. The fork
+  button's tooltip "Fork {name}" is a name hint of the skill's card only:
+  "Fork " is also how bb's own "Fork into new thread" starts.
+- "{n} install|{n} installs" (a plugin's or a skill's count of installs),
+  which the catalog card's install button holds as its `{label}`.
+
 A template with a `place` field is a **name hint**: it is not matched
 against labels at all, only used for a hint of that place of bb, around
 the name the place shows (see [Names you gave](#names-you-gave), which
@@ -1262,10 +1290,12 @@ lists the places):
 - `"checkout"`: the menu of a machine's checkout on a project's settings
   page; `{name}` is the machine's name in its row.
 - `"plugin"`: the menu, the switch and the settings in the header of a
-  plugin's page, a card of the plugin catalog (its button and its switch)
-  and a row of an author's other plugins; `{name}` is the plugin's name in
-  the language's words where the page translates it (a built-in plugin),
-  else as written.
+  plugin's page, a card of the plugin catalog (its button, its switch, its
+  install button and that button's tooltip; an installed plugin's card
+  too), a row of an author's other plugins and a row of the banner of
+  plugins that are not running; `{name}` is the plugin's name in the
+  language's words where the page translates it (a built-in plugin), else
+  as written.
 - `"terminal"`: the `title` "Machine: <name>" of the machine a terminal
   starts on; `{name}` is the machine's name the picker shows.
 - `"warm-worktrees"`: the count menus and folder checkboxes of a project's
@@ -1282,16 +1312,38 @@ lists the places):
   the titles of its dialogs (`{name}` is its label), and an MCP
   connection's row.
 - `"skill"`, `"automation"`: the menu in the header of a skill's or an
-  automation's page (`{name}` is the page's heading), and an automation's
-  row (its switch and its menu).
+  automation's page (`{name}` is the page's heading), a skill's card in
+  the registry (its button, its fork button and that button's tooltip;
+  `{name}` is the card's title), and an automation's row (its switch and
+  its menu).
+- `"marketplace"`: a plugin marketplace's row in Settings → Plugin
+  marketplaces (its switch, "Refresh" and "Remove"); `{name}` is the
+  marketplace's display name.
+- `"sortable"`: the handle of a row in a list sorted by dragging
+  ("Reorder {name}"); `{name}` is the row's label as the row shows it.
 
 An entry holds when its English with the place's names in place of
 `{name}` (`{name2}`, …) is the whole hint, character for character, as bb
 builds it. Such an entry has `{name}`, and only in a place with several
 names `{name2}` and `{name3}` in turn, each once, with English words between
-them (in `usage-machine` anything but nothing, one space too); no other placeholder, one English spelling and one form, and its
+them (in `usage-machine` anything but nothing, one space too); one English spelling and one form, and its
 translation holds each of them exactly once, in any order: a name is never
-dropped or doubled. The same English may have an entry for several places ("{name}
+dropped or doubled. Besides the names an entry may hold one `{label}`:
+bb's own words beside the name, with something of bb's between them
+("Install {name} — {label}" of "Install Acme — 41 installs"). The hint
+still holds the place's name, and the label is what is left between the
+entry's words (one line, no blank edge), translated like a template's
+`{label}`, piece by piece; the translation holds `{label}` exactly once.
+Where an entry without a label holds too ("{name} installed — Built in"
+beside "{name} installed — {label}"), it goes first. A place may tell
+the label its hint holds: the wrapper around an automation's switch holds
+the reason after the switch's own hint and nothing else, and the
+automation's other hints hold none, so an automation named "QA. Settings"
+is never read as "QA" and a reason. `bb i18n translate`, without the page,
+reads such a hint where the label is bb's throughout ("Disable QA. Already
+ran. Edit to reschedule.": "QA" and bb's reason), besides the reading of
+the whole name. No other
+placeholder. The same English may have an entry for several places ("{name}
 actions"). An unknown field on any template, an unknown place, another
 placeholder or the same place and English twice fail `npm run dict`. The
 review sheet lists these entries with their place.
@@ -1891,9 +1943,9 @@ section.
   groups with another mark leaves such a label English: the Diff tab's
   "{n} changed lines." of a file whose diff loads on demand, and the CSV
   notes (#218); a `{name}` in their place would keep any count but also
-  read words as one ("Showing the first 10 non-empty rows."). A German
-  "1.000" reads as a decimal and picks the plural form of one, so a
-  template a German browser's count may reach has a single form. A row's
+  read words as one ("Showing the first 10 non-empty rows."). A
+  "1.000" reads as a thousand where the browser's own number format
+  groups with dots (#208), as a decimal elsewhere. A row's
   `{n}` reads bb's raw digits only (bb 0.52 writes every row's count so);
   a count bb writes with the browser's format in a text node of its own
   is a row's fixed slot (the long-file note, "Too large to display (…)",

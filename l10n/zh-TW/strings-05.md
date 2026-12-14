@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread lifecycles shown in the list: active, archived, or both. At least one is required. | 清單中顯示的對話狀態：使用中、已封存或兩者。至少選擇一種。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Thread link copied | 對話連結已複製 | index (text) | `src/bb-0.51-07.json` |
+| Thread list | 對話清單 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | 無法載入對話清單。 | index (message) | `src/bb-0.51-07.json` |
 | Thread Management | 對話管理 | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread name | 對話名稱 | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |

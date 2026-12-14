@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading microphones. | Cargando micrófonos. | SettingsView (text) | `src/bb-0.51-04.json` |
+| Loading model picker | Cargando selector de modelo | thread-and-compose (label) | `src/bb-0.51-04.json` |
 | Loading models | Cargando modelos | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
 | Loading models from the selected machine... | Cargando modelos de la máquina elegida... | root-compose (text) | `src/bb-0.51-04.json` |
 | Loading models... | Cargando modelos... | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
@@ -187,6 +189,7 @@
 | Microphone is unavailable or already in use | El micrófono no está disponible o ya está en uso | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | Microphone permission denied | Permiso de micrófono denegado | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | Microphone warning: open voice preferences | Aviso del micrófono: abrir preferencias de voz | plugin-frontend (text) | `src/bb-0.51-04.json` |
+| Missed its run time. Edit to reschedule. | Se pasó su hora de ejecución. Edítala para reprogramarla. | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
 | Missing | Falta | ToolsView (label) | `src/bb-0.51-04.json` |
 | Missing core segment parent-thread | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-04.json` |
 | Mixed | Mixto | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-04.json` |
@@ -1008,8 +1011,5 @@
 | Remote | Remoto | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Remote access | Acceso remoto | plugin connect (label) | `src/bb-0.51-11.json` |
 | Remote access and hosted services start once it does. | El acceso remoto y los servicios alojados empiezan cuando lo haga. | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Remote access and hosted services use this account. | El acceso remoto y los servicios alojados usan esta cuenta. | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | Acceso remoto mediante getbb.app: este bb pasa a ser accesible en https://\<handle\>.getbb.app. Desactívalo para cortar todo el acceso remoto. | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
-| Remote server | Servidor remoto | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

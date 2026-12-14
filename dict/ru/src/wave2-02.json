@@ -1,10 +1,5 @@
 [
  {
-  "en": "Codex provider plugin details",
-  "ru": "Сведения о плагине «Провайдер Codex»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Commit failed",
   "ru": "Не удалось создать коммит",
   "context": "components/ui/sonner.stories.tsx"
@@ -28,11 +23,6 @@
   "en": "Context cleared",
   "ru": "Контекст очищен",
   "context": "components/thread/timeline/rows/System.stories.tsx"
- },
- {
-  "en": "Custom instructions plugin details",
-  "ru": "Сведения о плагине «Свои инструкции»",
-  "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "Deprecation notice",
@@ -185,16 +175,6 @@
   "context": "lib/lifecycle-errors.test.ts"
  },
  {
-  "en": "Inline visualizations plugin details",
-  "ru": "Сведения о плагине «Встроенные визуализации»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Keep Awake plugin details",
-  "ru": "Сведения о плагине «Не давать уснуть»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Lanes plugin details",
   "ru": "Сведения о плагине Lanes",
   "context": "видно в интерфейсе (собрано копилкой)"
@@ -203,11 +183,6 @@
   "en": "Loading plugins",
   "ru": "Загрузка плагинов",
   "context": "components/plugin/PluginsOverview.tsx"
- },
- {
-  "en": "Memory plugin details",
-  "ru": "Сведения о плагине «Память»",
-  "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place.",
@@ -232,11 +207,6 @@
  {
   "en": "Perspectives plugin details",
   "ru": "Сведения о плагине Perspectives",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
-  "en": "Pi provider plugin details",
-  "ru": "Сведения о плагине «Провайдер Pi»",
   "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
@@ -275,11 +245,6 @@
   "context": "components/promptbox/banner/ThreadPromptModeCard.test.tsx"
  },
  {
-  "en": "Provider retry plugin details",
-  "ru": "Сведения о плагине «Повтор у провайдера»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Push to your phone via ntfy.sh when a thread needs your attention.",
   "ru": "Отправляй уведомления на телефон через ntfy.sh, когда тред требует твоего внимания.",
   "context": "видно в интерфейсе (собрано копилкой)"
@@ -298,11 +263,6 @@
   "en": "Refreshing file",
   "ru": "Обновление файла",
   "context": "components/secondary-panel/FilePreview.test.tsx"
- },
- {
-  "en": "Remote access plugin details",
-  "ru": "Сведения о плагине «Удалённый доступ»",
-  "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "Rename thread",
@@ -340,11 +300,6 @@
   "context": "components/secondary-panel/SecondaryPanelTabStrip.test.ts"
  },
  {
-  "en": "Secrets plugin details",
-  "ru": "Сведения о плагине «Секреты»",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Security Guidance plugin details",
   "ru": "Сведения о плагине Security Guidance",
   "context": "видно в интерфейсе (собрано копилкой)"
@@ -363,11 +318,6 @@
   "en": "Show shortcut badges after holding Command or Control.",
   "ru": "Показывать значки горячих клавиш при удержании Command или Control.",
   "context": "components/settings/KeyboardSettingsSection.tsx"
- },
- {
-  "en": "Side chat plugin details",
-  "ru": "Сведения о плагине «Сайд-чат»",
-  "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "Stay in the loop.",
@@ -398,11 +348,6 @@
   "en": "Swept 4 active threads",
   "ru": "Очищено 4 активных треда",
   "context": "routes/index.tsx"
- },
- {
-  "en": "Tasks plugin details",
-  "ru": "Сведения о плагине «Задачи»",
-  "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "The plugin couldn't start.",

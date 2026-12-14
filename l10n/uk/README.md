@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4399 |
+| translated | 4402 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 132 |
-| hints with the name their place shows | 38 |
+| templates | 143 |
+| hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 12 |
 | sentences translated as one unit | 51 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom instructions |
-| [2](strings-02.md) | Custom section ids that are collapsed. | Loading microphones. |
-| [3](strings-03.md) | Loading model picker | Remote access and hosted services use th… |
-| [4](strings-04.md) | Remote access via getbb.app — this bb be… | Thread link copied |
-| [5](strings-05.md) | Thread list | → rendering first cut |
+| [1](strings-01.md) | % left | Custom date and time |
+| [2](strings-02.md) | Custom environments, machine plugins, an… | Loading memories… |
+| [3](strings-03.md) | Loading microphones | Remote |
+| [4](strings-04.md) | Remote access | Thread info |
+| [5](strings-05.md) | Thread is archived | → rendering first cut |
 
 ## Templates
 
@@ -218,6 +218,17 @@ examples of the numbers it is used for.
 | Not found on `{name}`. Pick another machine above. | Не знайдено на машині «`{name}`». Вибери іншу машину вище. |
 | `{n}` changed lines. | Змінених рядків: `{n}`. |
 | Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletions | Показано перші змінені файли: `{n}`; у показаній частині додано рядків: `{n2}`, видалено: `{n3}` |
+| Fork `{name}` into a new bb skill | Форкнути «`{name}`» у нову навичку bb |
+| `{n}` install<br>`{n}` installs | **1, 21, 31:** `{n}` встановлення<br>**2, 3, 4:** `{n}` встановлення<br>**0, 5, 6:** `{n}` встановлень<br>**0.5:** `{n}` встановлення |
+| Record shortcut for {label}, current shortcut `{name}` | Записати сполучення для «{label}», поточне сполучення `{name}` |
+| Record shortcut for {label}, current shortcut unassigned | Записати сполучення для «{label}», поточне сполучення не призначено |
+| Recording shortcut for {label}. Press keys or Escape to cancel. | Запис сполучення для «{label}». Натисни клавіші або Escape, щоб скасувати. |
+| Clear shortcut for {label} | Очистити сполучення для «{label}» |
+| Reset shortcut for {label} | Скинути сполучення для «{label}» |
+| Sort: {label} | Сортування: {label} |
+| Sort: {label}, ascending | Сортування: {label}, за зростанням |
+| Sort: {label}, descending | Сортування: {label}, за спаданням |
+| `{name}` update available | Доступне оновлення `{name}` |
 
 ## Hints with the name their place shows
 
@@ -245,11 +256,11 @@ in its place, never for another label of the same shape.
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Перемістити проєкт «`{name}`» |
 | `{name}` actions | a folder's row on a project's settings page | Дії з текою «`{name}`» |
 | `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | Дії з робочою копією на машині «`{name}`» |
-| `{name}` actions | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Дії з плагіном «`{name}`» |
-| Enable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Увімкнути плагін «`{name}`» |
-| Disable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Вимкнути плагін «`{name}`» |
-| `{name}` settings | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Налаштування плагіна «`{name}`» |
-| Open `{name}` details | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Подробиці про плагін «`{name}`» |
+| `{name}` actions | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Дії з плагіном «`{name}`» |
+| Enable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Увімкнути плагін «`{name}`» |
+| Disable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Вимкнути плагін «`{name}`» |
+| `{name}` settings | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Налаштування плагіна «`{name}`» |
+| Open `{name}` details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Подробиці про плагін «`{name}`» |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | Машина: `{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готові робочі дерева проєкту «`{name}`» |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готові робочі дерева проєкту «`{name}`» на машині «`{name2}`» |
@@ -265,10 +276,29 @@ in its place, never for another label of the same shape.
 | Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | Видалити обліковий запис «`{name}`»? |
 | Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Увійти знову в обліковий запис «`{name}`» |
 | Open `{name}` | an MCP connection's row | Відкрити MCP-підключення «`{name}`» |
-| `{name}` actions | the header of a skill's page | Дії з навичкою «`{name}`» |
+| `{name}` actions | the header of a skill's page and its card in the skills registry | Дії з навичкою «`{name}`» |
 | Enable `{name}` | an automation's row and the header of its page | Увімкнути автоматизацію «`{name}`» |
 | Disable `{name}` | an automation's row and the header of its page | Вимкнути автоматизацію «`{name}`» |
+| Enable `{name}`. {label} | an automation's row and the header of its page | Увімкнути автоматизацію «`{name}`». {label} |
+| Disable `{name}`. {label} | an automation's row and the header of its page | Вимкнути автоматизацію «`{name}`». {label} |
 | `{name}` actions | an automation's row and the header of its page | Дії з автоматизацією «`{name}`» |
+| `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Подробиці про плагін «`{name}`» |
+| View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Подробиці про плагін «`{name}`» |
+| Install `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Встановити плагін «`{name}`» |
+| Install `{name}` — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Встановити плагін «`{name}`» — {label} |
+| `{name}` installed | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Плагін «`{name}`» встановлено |
+| `{name}` installed — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Плагін «`{name}`» встановлено — {label} |
+| Cancel installing `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Скасувати встановлення плагіна «`{name}`» |
+| Cancelling `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Встановлення плагіна «`{name}`» скасовується |
+| Installing `{name}`. Click to cancel. | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Встановлюється плагін «`{name}`». Натисни, щоб скасувати. |
+| Cancelling the `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Встановлення плагіна «`{name}`» скасовується |
+| View details for `{name}` | the header of a skill's page and its card in the skills registry | Подробиці про навичку «`{name}`» |
+| Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | Форкнути «`{name}`» у нову навичку bb |
+| Fork `{name}` | the header of a skill's page and its card in the skills registry | Форкнути «`{name}`» |
+| Reorder `{name}` | the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Перемістити «`{name}`» |
+| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Увімкнути маркетплейс «`{name}`» |
+| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Оновити маркетплейс «`{name}`» |
+| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Прибрати маркетплейс «`{name}`» |
 
 ## The sidebar's usage panel
 

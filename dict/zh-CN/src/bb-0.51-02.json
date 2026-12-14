@@ -88,14 +88,6 @@
   "zh-CN": "自定义端点…"
  },
  {
-  "en": "Custom instructions plugin details",
-  "zh-CN": "“自定义指令”插件详情"
- },
- {
-  "en": "Custom instructions settings",
-  "zh-CN": "“自定义指令”设置"
- },
- {
   "en": "Custom schedule",
   "zh-CN": "自定义计划"
  },
@@ -434,10 +426,6 @@
  {
   "en": "Draft Pull Request",
   "zh-CN": "草稿 Pull Request"
- },
- {
-  "en": "Drafts plugin details",
-  "zh-CN": "“草稿”插件详情"
  },
  {
   "en": "Drag down to dock the queue",
@@ -1132,10 +1120,6 @@
   "zh-CN": "交接到所选消息为止"
  },
  {
-  "en": "Handoff plugin details",
-  "zh-CN": "“交接”插件详情"
- },
- {
   "en": "Headers",
   "zh-CN": "请求头"
  },
@@ -1218,10 +1202,6 @@
  {
   "en": "Infra › CI",
   "zh-CN": "Infra › CI"
- },
- {
-  "en": "Inline visualizations plugin details",
-  "zh-CN": "“内联可视化”插件详情"
  },
  {
   "en": "inline-vis code blocks",
@@ -1434,10 +1414,6 @@
  {
   "en": "just now",
   "zh-CN": "刚刚"
- },
- {
-  "en": "Keep Awake plugin details",
-  "zh-CN": "“保持唤醒”插件详情"
  },
  {
   "en": "Keep bb responsive when agents saturate the CPU. Agent processes, setup and teardown scripts, and the builds and tests they launch run at a lower CPU priority; on macOS the bb server and machine daemon also get app-level scheduling. Terminals keep normal priority. Turning it on or off takes effect after restarting bb, including restarts for updates.",

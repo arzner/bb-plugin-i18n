@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Custom environments, machine plugins, and browser control | 自訂環境、機器外掛和瀏覽器控制 | SettingsView (headline) | `src/bb-0.51-02.json` |
+| Custom instructions | 自訂指令 | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 | Custom section ids that are collapsed. | 已摺疊的自訂區段 ID。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Custom theme name collides with a built-in palette id | 自訂主題名稱與內建配色 ID 衝突 | index (text) | `src/bb-0.51-02.json` |
 | Custom theme names may use letters, digits, '.', '\_', and '-' and cannot start with '.' | 自訂主題名稱可使用字母、數字、「.」、「\_」和「-」，且不能以「.」開頭 | index (text) | `src/bb-0.51-02.json` |
@@ -1006,7 +1008,5 @@
 | Loading limits… | 正在載入上限… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
 | Loading memories… | 正在載入記憶… | plugin memory (text) | `src/bb-0.51-09.json` |
 | Loading microphones | 正在載入麥克風 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
-| Loading microphones. | 正在載入麥克風。 | SettingsView (text) | `src/bb-0.51-04.json` |
-| Loading model picker | 正在載入模型選擇器 | thread-and-compose (label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -720,11 +720,6 @@
   "context": "components/pickers/model-brand-prefix.ts"
  },
  {
-  "en": "Sort: Automation name, ascending",
-  "ru": "Сортировка: название автоматизации, по возрастанию",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Source",
   "ru": "Исходный код",
   "context": "components/secondary-panel/rightPanelFileVisuals.ts"

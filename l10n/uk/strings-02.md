@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Custom environments, machine plugins, and browser control | Власні середовища, плагіни машин і керування браузером | SettingsView (headline) | `src/bb-0.51-02.json` |
+| Custom instructions | Власні інструкції | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 | Custom section ids that are collapsed. | ID згорнутих власних розділів. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Custom theme name collides with a built-in palette id | Назва власної теми збігається з ID вбудованої палітри | index (text) | `src/bb-0.51-02.json` |
 | Custom theme names may use letters, digits, '.', '\_', and '-' and cannot start with '.' | Назви власних тем можуть містити літери, цифри, «.», «\_» і «-» та не можуть починатися з «.» | index (text) | `src/bb-0.51-02.json` |
@@ -1006,7 +1008,5 @@
 | Loading launch options… | Завантаження параметрів запуску… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Loading limits… | Завантаження лімітів… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
 | Loading memories… | Завантаження спогадів… | plugin memory (text) | `src/bb-0.51-09.json` |
-| Loading microphones | Завантаження мікрофонів | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
-| Loading microphones. | Завантаження мікрофонів. | SettingsView (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

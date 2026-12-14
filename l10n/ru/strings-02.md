@@ -6,19 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Codex account | Аккаунт Codex | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
-| Codex account could not be saved. Start again. | Не удалось сохранить аккаунт Codex. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
-| Codex and Claude Code updates available | Доступны обновления Codex и Claude Code |  | `src/wave5.json` |
-| Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
-| Codex authorization was declined. Start again. | Авторизация Codex отклонена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
-| Codex is authenticated with an API key, which has no subscription usage limits. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. | plugin provider-codex (message) | `src/bb-0.50-plugins.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. Показано последнее обновление. |  | `core.json` |
 | Codex memory | Память Codex | plugin provider-codex (label) | `src/bb-0.50-plugins.json` |
 | Codex Parent | Родительский Codex |  | `src/wave2-01.json` |
 | Codex provider | Провайдер Codex | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `core.json` |
-| Codex provider plugin details | Сведения о плагине «Провайдер Codex» |  | `src/wave2-02.json` |
 | Codex provider routing changed; conversation history was preserved. | Маршрутизация провайдера Codex изменилась; история разговора сохранена. | plugin provider-codex (reason) | `src/bb-0.51.json` |
-| Codex provider settings | Настройки провайдера Codex |  | `src/wave6.json` |
 | Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon. | Codex получает выбранные тобой навыки как навыки, ACP-агенты получают дополнительные записываемые папки, модели omp и opencode показывают, какой сервис их запускает, а уровень Ultrafast у Codex получил собственную иконку. |  | `src/wave5.json` |
 | Codex threads route through these ChatGPT accounts. | Треды Codex идут через эти аккаунты ChatGPT. | plugin account-pool (description) | `src/bb-0.50-plugins.json` |
 | Codex token exchange returned an invalid response. Start again. | Обмен токеном Codex вернул недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
@@ -112,7 +104,6 @@
 | Compressed live updates: | Сжатые живые обновления: |  | `src/wave5.json` |
 | Computers that can run your tasks. Pair a machine to run projects and threads on it. | Компьютеры, которые могут выполнять твои задачи. Подключи машину, чтобы запускать на ней проекты и треды. |  | `src/wave2-08.json` |
 | Concurrency limit | Лимит параллелизма | marketplace, plugin concurrency-limit, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave6.json` |
-| Concurrency limit settings | Настройки лимита параллелизма |  | `src/wave6.json` |
 | Concurrent workflow runs across the plugin (1-32). | Одновременные запуски воркфлоу во всём плагине (1–32). | plugin workflows (description) | `src/bb-0.50-plugins.json` |
 | Configuration | Конфигурация | SettingsView, ToolsView, plugin plugin-api-docs (anchor, text, label +1) | `src/batch1.json` |
 | Configuration warning | Предупреждение конфигурации |  | `src/wave2-08.json` |
@@ -437,8 +428,6 @@
 | Custom endpoint… | Свой адрес… |  | `src/pi-gateways.json` |
 | Custom environments, machine plugins, and browser control | Свои окружения, плагины машин и управление браузером | SettingsView (headline) | `src/bb-0.50.json` |
 | Custom instructions | Свои инструкции | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `core.json` |
-| Custom instructions plugin details | Сведения о плагине «Свои инструкции» |  | `src/wave2-02.json` |
-| Custom instructions settings | Настройки «Свои инструкции» |  | `src/wave5.json` |
 | Custom schedule | Своё расписание | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Custom section ids that are collapsed. | Свёрнутые свои разделы (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Custom theme name collides with a built-in palette id | Имя своей темы совпадает с id встроенной палитры | index (text) | `src/bb-0.50.json` |
@@ -709,7 +698,6 @@
 | Draft Pull Request | Черновик пул-реквеста |  | `src/batch3.json` |
 | Draft saved | Черновик сохранён | plugin drafts (text) | `src/bb-0.50-plugins.json` |
 | Drafts | Черновики | marketplace, plugin drafts, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.50-plugins.json` |
-| Drafts plugin details | Сведения о плагине «Черновики» |  | `src/wave6.json` |
 | Drag down to dock the queue | Потяни вниз, чтобы закрепить очередь |  | `src/wave2-08.json` |
 | Drag to reorder. | Перетащи для изменения порядка. | SettingsView (description) | `src/wave5.json` |
 | Drag up to open the queue workspace | Потяни вверх, чтобы открыть рабочее пространство очереди |  | `src/wave2-02.json` |
@@ -1010,5 +998,17 @@
 | Failed to load turn details. | Не удалось загрузить подробности хода. | thread-detail (label) | `src/batch3.json` |
 | Failed to load turn summary details. | Не удалось загрузить детали сводки хода. | thread-detail (errorMessage) | `src/wave2-08.json` |
 | Failed to load your bb account: | Не удалось загрузить аккаунт bb: | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
+| Failed to mark thread read | Не удалось отметить тред прочитанным | index (fallbackMessage) | `src/wave2-08.json` |
+| Failed to mark thread read. | Не удалось отметить тред прочитанным. | index (errorMessage) | `src/wave2-08.json` |
+| Failed to mark thread unread | Не удалось отметить тред непрочитанным | index (fallbackMessage) | `src/wave2-08.json` |
+| Failed to mark thread unread. | Не удалось отметить тред непрочитанным. | index (errorMessage) | `src/wave2-08.json` |
+| Failed to mark threads read | Не удалось отметить треды прочитанными | index (text) | `src/bb-0.50.json` |
+| Failed to mark threads unread | Не удалось отметить треды непрочитанными | index (text) | `src/bb-0.50.json` |
+| Failed to merge pull request | Не удалось влить пул-реквест | plugin github-pr-status (failure) | `src/wave2-09.json` |
+| Failed to move thread. | Не удалось переместить тред. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Failed to move threads. | Не удалось переместить треды. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Failed to open file externally | Не удалось открыть файл во внешней программе | AppFileExternalNavigationDispatcher (text) | `src/wave2-09.json` |
+| Failed to open file locally | Не удалось открыть файл локально | plugin-frontend, thread-detail (text) | `src/wave2-01.json` |
+| Failed to open terminal | Не удалось открыть терминал | index (text) | `src/wave2-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

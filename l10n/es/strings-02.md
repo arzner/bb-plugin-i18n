@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Custom environments, machine plugins, and browser control | Entornos personalizados, plugins de máquina y control del navegador | SettingsView (headline) | `src/bb-0.51-02.json` |
+| Custom instructions | Instrucciones propias | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 | Custom section ids that are collapsed. | IDs de secciones personalizadas contraídas. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Custom theme name collides with a built-in palette id | El nombre del tema personalizado coincide con el id de una paleta integrada | index (text) | `src/bb-0.51-02.json` |
 | Custom theme names may use letters, digits, '.', '\_', and '-' and cannot start with '.' | Los nombres de temas personalizados pueden usar letras, dígitos, '.', '\_' y '-' y no pueden empezar por '.' | index (text) | `src/bb-0.51-02.json` |
@@ -1006,7 +1008,5 @@
 | Loading limits… | Cargando límites… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
 | Loading memories… | Cargando recuerdos… | plugin memory (text) | `src/bb-0.51-09.json` |
 | Loading microphones | Cargando micrófonos | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
-| Loading microphones. | Cargando micrófonos. | SettingsView (text) | `src/bb-0.51-04.json` |
-| Loading model picker | Cargando selector de modelo | thread-and-compose (label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
