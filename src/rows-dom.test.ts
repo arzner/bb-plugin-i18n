@@ -1017,6 +1017,54 @@ describe("a value that comes after its row's words (#227)", () => {
     expect(late).toEqual(first);
   });
 
+  it.each([
+    ["as a text", (value: string) => [value]],
+    ["in an element", (value: string) => [nested(1, value)]],
+  ])("gives a value bb moves out of a row %s, then removes the row's element, its own label", async (_, shape) => {
+    const build = () => {
+      root.innerHTML = `<div id="bar"></div>`;
+      prompt(...shape("Settings"));
+    };
+    const { late, first } = await lateAndFirst(begin(), build, () => {
+      const p = root.querySelector("p")!;
+      const button = document.createElement("button");
+      button.append(p.querySelector("span")?.firstChild ?? p.childNodes[1]!);
+      document.getElementById("bar")!.append(button);
+      p.remove();
+    });
+    expect(first).toEqual(["Настройки"]);
+    expect(late).toEqual(first);
+  });
+
+  it("gives a value bb moves out of a row's element it took off the page before its own label", async () => {
+    root.innerHTML = `<div id="bar"></div>`;
+    const p = prompt(nested(1, "Settings"));
+    const tr = begin()();
+    expect(p.textContent).toBe("Открыть Settings и отбросить несохранённые изменения?");
+    p.remove();
+    await settle(tr);
+    const button = document.createElement("button");
+    button.append(p.querySelector("span")!.firstChild!);
+    document.getElementById("bar")!.append(button);
+    await settle(tr);
+    expect(button.textContent).toBe("Настройки");
+  });
+
+  it.each([
+    ["the fixed value of another row", `<span>New</span> <span><span><span>Settings</span></span></span> <span>assigned to</span> <span>parent</span>`],
+    ["a text no row takes", `<span>New</span> <span><span><span>foo</span></span></span> <span>2m</span>`],
+  ])("reads a row anew when bb turns %s three elements down into a word that completes it", async (_, markup) => {
+    // "branch" is beyond the reach of its row (`ROW_DEPTH`); "New" is not.
+    const build = () => {
+      root.innerHTML = `<span id="row">${markup}</span>`;
+    };
+    const { late, first } = await lateAndFirst(begin(), build, () => {
+      root.querySelector("span span span span")!.firstChild!.textContent = "branch";
+    });
+    expect(first.slice(0, 3)).toEqual(["Новая", " ", "ветка"]);
+    expect(late).toEqual(first);
+  });
+
   it("holds its fixed value while bb changes it into a text that is no row's word", async () => {
     const row = timelineRow("Waiting for approval", "to run", "ls");
     const tr = begin()();
@@ -1132,7 +1180,7 @@ describe("a text bb changes between a row's pieces, in an element of its own (#2
  * message, and a count that ticks beside a row word reads only its own.
  */
 describe("bb's changes outside rows", () => {
-  type Private = { rowPieces: (...args: unknown[]) => unknown; translateRow: (...args: unknown[]) => unknown };
+  type Private = Record<"rowPieces" | "translateRow" | "readRow" | "locksPiece" | "writeText", (...args: unknown[]) => unknown>;
   const spy = (name: keyof Private) => vi.spyOn(Translator.prototype as unknown as Private, name);
   afterEach(() => {
     vi.restoreAllMocks();
@@ -1183,5 +1231,52 @@ describe("bb's changes outside rows", () => {
     // change; "Listed" beside it is not read again.
     expect(search).toHaveBeenCalledTimes(10);
     expect(search.mock.calls.every(([node]) => node === count)).toBe(true);
+  });
+
+  it("read each element and text once when bb adds a label among row words that wait", async () => {
+    // Fifteen "Open" buttons: each is a row's word ("Open … and discard …")
+    // that found none, and waits in the list. A label added to the list
+    // reads the list once, whatever the number of words that wait there.
+    const OPEN: RowEntry = {
+      en: "__BB_NODE_A__Open __BB_FIXED_B__ __BB_NODE_C__and discard your unsaved changes?",
+      text: "__BB_NODE_A__Открыть __BB_FIXED_B__ __BB_NODE_C__и отбросить несохранённые изменения?",
+    };
+    const list = document.createElement("div");
+    list.innerHTML = "<button>Open</button>".repeat(15);
+    root.append(list);
+    const tr = start({
+      dictionary: { ...DICT, Open: "Открыть", Settings: "Настройки" },
+      rows: compileRows("ru", [OPEN, ...ENTRIES], { onInvalid: (error) => { throw error; } }),
+    });
+    const reads = spy("readRow");
+    const locks = spy("locksPiece");
+    const writes = spy("writeText");
+    const button = document.createElement("button");
+    button.textContent = "Settings";
+    list.append(button);
+    await settle(tr);
+    expect(list.textContent).toBe(`${"Открыть".repeat(15)}Настройки`);
+    const once = (calls: unknown[][]) => new Set(calls.map(([first]) => first)).size === calls.length;
+    expect(once(reads.mock.calls)).toBe(true);
+    expect(once(locks.mock.calls)).toBe(true);
+    // The fifteen buttons, the list and the element it is in.
+    expect(reads.mock.calls.length).toBeLessThanOrEqual(17);
+    // Only the label bb added is written.
+    expect(writes.mock.calls.map(([node]) => node)).toEqual([button.firstChild]);
+  });
+
+  it("write nothing of a row when bb changes a text after it, a timer", async () => {
+    const row = document.createElement("span");
+    row.innerHTML = "<span>Waiting for approval</span> <span>to run</span> <span>ls</span> <span><i>2m</i></span>";
+    root.append(row);
+    const tr = start();
+    const writes = spy("writeText");
+    const timer = row.querySelector("i")!.firstChild as Text;
+    for (const tick of ["3m", "4m", "5m"]) {
+      timer.data = tick;
+      await settle(tr);
+    }
+    expect(row.textContent).toBe("Ожидание одобрения на запуск ls 5m");
+    expect(writes).not.toHaveBeenCalled();
   });
 });

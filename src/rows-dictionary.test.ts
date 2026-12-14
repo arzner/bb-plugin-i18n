@@ -908,6 +908,27 @@ describe.each(REGISTRY)("a row's value that comes after its words (#227) in %s",
 });
 
 /**
+ * Words bb adds around a row that stands (#227): the file preview's "1 of
+ * 2" turns into "Showing the first 1 of 2 lines." in one change. The row
+ * the new words start takes the counts first, as on a first render, in
+ * every language.
+ */
+describe.each(REGISTRY)("words bb adds around a standing row in %s", (locale) => {
+  it.each(USERS)("make the row a first render shows, %s", async (_, user) => {
+    const build = () => {
+      document.body.innerHTML = `<p><span id="note">1<!-- --> of<!-- --> <!-- -->2</span></p>`;
+    };
+    const { late, first } = await lateAndFirst(locale, user, build, () => {
+      const note = document.getElementById("note")!;
+      note.insertBefore(document.createTextNode("Showing the first "), note.firstChild);
+      note.append(" lines.");
+    });
+    expect(late).toEqual(first);
+    expect(late.join("")).not.toMatch(/Showing the first|lines\./);
+  });
+});
+
+/**
  * The issue's row (#228): "Waiting for approval" + `<span> </span>` + "to
  * run" + a command, then bb writes a word into the span. The row dissolves
  * in every language, with the user's word for a piece and without it: the

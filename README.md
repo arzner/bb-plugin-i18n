@@ -1543,27 +1543,37 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   does not count (" at me.getbb.app" for "at {name}").
 - When bb changes a piece of a translated row (the row turns into "Running
   ls"), adds, removes or replaces a node anywhere in the row's element, or
-  changes any other text the row was read from (a word written into a
-  `<span> </span>` between two pieces, in whatever element of the row's it
-  is, #228), the row dissolves: its pieces get their English back and are
-  translated again, alone or as the row anew. A fixed piece bb changes
-  (a command, a thread's title) keeps the row standing, unless bb empties
-  it or it now reads as a row's word, which may start another row. Each
-  piece keeps the English bb last wrote, so turning translation off
-  restores exactly that.
+  changes a text between the row's first piece and its last (a word
+  written into a `<span> </span>` between two pieces, in whatever element
+  of the row's it is, #228), the row dissolves: its pieces get their
+  English back and are translated again, alone or as the row anew. A fixed
+  piece bb changes (a command, a thread's title) and a text before or
+  after the row in its element (a timer) keep the row standing, unless bb
+  empties or fills them, or they now fit other slots of the row entries
+  than before (a value that now reads "branch" after "New" starts a row of
+  its own): the row is then read again. Each piece keeps the English bb
+  last wrote, so turning translation off restores exactly that.
 - A row's value that bb renders after the row's words (#227), a file's
   name filled into an empty text or added between the words later, at any
   depth, translated as a label of its own or not, or the recipient's
   mention after "Sent to", joins the row: when bb adds or removes a node,
-  or turns a text from whitespace into words or back, in an element where
-  a row's word looked for its row and found none, the row's words there
-  look again. So does a word bb moves into its row that shows a
-  translation of ours. Together with the rows bb changed, they are read in
-  document order, and the rows that hold a piece in that element are
-  taken apart first: the page reads as a first render of it would. Only
-  the elements above bb's change are looked at, once per update, and only
-  where a row stands or waits: a list of labels, an agent's streamed words
-  or a count that ticks cost the rows nothing.
+  turns a text from whitespace into words or back, or changes a text so
+  that it fits other slots of the row entries, in an element where a
+  row's word looked for its row and found none, the row's words there look
+  again. So does a word bb moves into its row that shows a translation of
+  ours, and a piece bb moves out of its row takes the row apart, also
+  where bb took the row's element off the page first. The element of a
+  row taken apart is read again whole, so words bb adds around a row make
+  the longer row ("Showing the first " and " lines." around "1 of 2").
+  Each row word looks for its row first without writing anything: a row
+  that holds a piece it would take is taken apart when the word comes
+  before that row's first translated piece. Then the pieces of the rows
+  taken apart and the words that found a row are read in document order:
+  the page reads as a first render of it would. Only the elements above
+  bb's change are looked at, once per update, each element read once, and
+  only where a row stands or waits: a list of labels, an agent's streamed
+  words or a count that ticks read no row, and a timer after a row writes
+  nothing.
 - A user translation of a piece of a row ([your own
   translations](#your-own-translations)), a literal one ("Open") or the
   whole text a placeholder piece reads ("files in src"), wins over the
@@ -1909,7 +1919,9 @@ section.
   they looked through: a row that comes together only because bb removed
   texts from a larger element (one with more than 16 pieces or 64 texts
   when the words were read, a list) is found only when bb renders one of
-  its words again. The hover hint (`title`) of a
+  its words again. So is a row a word of ours completes that bb moves out
+  of an element it had taken off the page in an earlier update, into a
+  place no row word looked through. The hover hint (`title`) of a
   timeline row is bb's whole English sentence in one string; rows do not
   translate it.
 - A timeline search row ("Searched for useState in src") is one sentence

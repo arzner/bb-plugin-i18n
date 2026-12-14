@@ -12,24 +12,33 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "Sent to" that comes later or gets its title later. Before, such a value
   was translated as a label of its own («Открыть Настройки and discard
   your unsaved changes?») or the row stayed English. When bb adds or
-  removes a node, or turns a text from whitespace into words or back, in
-  an element where a row's word looked for its row and found none, the
-  row's words there look again, whether or not the value has a
-  translation, and a word of ours bb moves into its row does too. They
-  are read in document order together with the rows bb changed and the
-  rows that hold a piece there, so the page reads as a first render of
-  it, also where a fixed value bb changes now starts another row. Only the
-  elements above a change are looked at, once per update, and only where
-  a row stands or waits: a list of labels, an agent's streamed words or a
-  count that ticks read no row.
+  removes a node, turns a text from whitespace into words or back, or
+  changes a text so that it fits other row slots ("Settings" three
+  elements down turned into "branch" after "New"), in an element where a
+  row's word looked for its row and found none, the row's words there
+  look again, whether or not the value has a translation, and a word of
+  ours bb moves into its row does too. The element of a row taken apart
+  is read whole, so words bb adds around a row make the longer one
+  («Показаны первые строки: 1 из 2 в файле.», not "Showing the first 1 из
+  2 lines."), and a piece bb moves out of its row reads as a label again,
+  also after bb took the row's element off the page. Every row word looks
+  for its row first without writing; the page then reads as a first
+  render of it. Only the elements above a change are looked at, once per
+  update, each read once: a list of labels, an agent's streamed words or a
+  count that ticks read no row. A list of row words that wait (fifteen
+  "Open" buttons) is read once when bb adds a label to it, and eighty
+  "Open" buttons bb adds at once take a quarter of the time they did: an
+  element larger than a row is left before its pieces are looked at
+  closely, and the slots a text fits are worked out once.
 - A text bb changes between a row's pieces dissolves the row in any
   element of the row's (#228), such as a `<span> </span>` bb writes a word
   into: before, only a text right in the row's element did, so languages
   that keep the spaces between slots (Russian, German, Spanish, …, and
   every language with the user's word for a piece) kept the row around
-  the new text and held its value. A row is read again when any text it
-  was read from changes; a fixed piece bb changes keeps the row standing
-  unless bb empties it or it now reads as a row's word.
+  the new text and held its value. A fixed piece bb changes, and a text
+  before or after the row (a timer), keep the row standing and write
+  nothing, unless bb empties or fills them or they now fit other row
+  slots.
 
 ## 0.12.36 (bb 0.52.0)
 

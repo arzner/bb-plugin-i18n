@@ -139,6 +139,13 @@ export interface RowRules {
   readonly size: number;
   /** Whether a text can be a translated piece of some row: the cheap check before the DOM is read. */
   triggers(key: string): boolean;
+  /**
+   * The translated slots a text fits, `key` its key and `raw` its text as
+   * bb wrote it, as one string: `""` where it fits none (only a fixed slot
+   * takes it). Two texts with the same string make the same rows: the
+   * slots are checked as `match` checks them.
+   */
+  slotsOf(key: string, raw: string): string;
   /** The row around `pieces[at]`, or `null` when no entry matches there. */
   match(pieces: readonly RowPiece[], at: number): RowMatch | null;
 }
@@ -543,6 +550,26 @@ export function compileRows(
     const slot = alternative.slots[index]!;
     return key.includes(slot.hint) && slot.regex!.test(key);
   };
+  /**
+   * The values a slot with placeholders reads from a piece, `key` its key
+   * and `raw` bb's text as written, or `null` where the slot does not take
+   * it. Values come from bb's text as written: a path keeps its spaces. A
+   * slot with a {name} takes bb's text only as it is, single spaces
+   * around the words and none at the edge of a name: a query
+   * "foo\tin\tbar" or " foo " must not turn into a query and a folder or
+   * lose its spaces, so such a piece leaves the row. Whitespace at an edge
+   * where the slot has a word of bb's (" at me.getbb.app" for "at {name}")
+   * is bb's spacing, not the name's, and goes.
+   */
+  const valuesOf = (slot: CompiledSlot, key: string, raw: string | undefined): RegExpExecArray | null => {
+    if (!key.includes(slot.hint)) return null;
+    const found = slot.regex!.exec(key);
+    if (found === null || raw === undefined) return found;
+    return slot.names.some((name) => NAME_SLOT.test(name))
+      ? slot.regex!.exec(edgesOf(raw, slot))
+      : slot.rawRegex!.exec(raw.trim());
+  };
+  const idOf = new Map(alternatives.map((alternative, index) => [alternative, index]));
 
   const rules = new Intl.PluralRules(locale);
   const categories = pluralCategories(locale);
@@ -567,27 +594,12 @@ export function compileRows(
         if (piece.text !== slot.literal) return null;
         continue;
       }
-      if (!piece.text.includes(slot.hint)) return null;
-      const found = slot.regex!.exec(piece.text);
+      const found = valuesOf(slot, piece.text, piece.raw);
       if (found === null) return null;
       // The user's own entry for this very label wins over the row: the
       // row is read piece by piece.
       if (userTranslates(piece.text)) pieceWise = true;
-      // Values come from bb's text as written: a path keeps its spaces. A
-      // slot with a {name} takes bb's text only as it is, single spaces
-      // around the words and none at the edge of a name: a query
-      // "foo\tin\tbar" or " foo " must not turn into a query and a folder
-      // or lose its spaces, so such a piece leaves the row. Whitespace at an
-      // edge where the slot has a word of bb's (" at me.getbb.app" for
-      // "at {name}") is bb's spacing, not the name's, and goes.
-      let raw: RegExpExecArray | null = null;
-      if (piece.raw !== undefined) {
-        raw = slot.names.some((name) => NAME_SLOT.test(name))
-          ? slot.regex!.exec(edgesOf(piece.raw, slot))
-          : slot.rawRegex!.exec(piece.raw.trim());
-        if (raw === null) return null;
-      }
-      slot.names.forEach((name, position) => values.set(name, (raw ?? found)[position + 1]!));
+      slot.names.forEach((name, position) => values.set(name, found[position + 1]!));
     }
     if (pieceWise) {
       return {
@@ -610,6 +622,14 @@ export function compileRows(
   return {
     size: alternatives.length,
     triggers: (key) => byLiteral.has(key) || byPattern.some((candidate) => fits(candidate, key)),
+    slotsOf(key, raw) {
+      const ids: string[] = [];
+      for (const [alternative, index] of byLiteral.get(key) ?? []) ids.push(`${idOf.get(alternative)}.${index}`);
+      for (const [alternative, index] of byPattern) {
+        if (valuesOf(alternative.slots[index]!, key, raw) !== null) ids.push(`${idOf.get(alternative)}.${index}`);
+      }
+      return ids.join(" ");
+    },
     match(pieces, at) {
       const key = pieces[at]?.text;
       if (key === null || key === undefined) return null;
