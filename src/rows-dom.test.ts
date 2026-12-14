@@ -686,12 +686,28 @@ describe("a row with a piece the user translates (#171)", () => {
     expect(texts(p)).toEqual(["Copy ", "Settings", " to ", "Desktop"]);
   });
 
-  it("is no row without a fixed slot: its pieces are labels of their own, as without rows", () => {
-    const p = document.createElement("p");
-    p.append("Its", " ", "1 child thread", " ", "will be deleted too.");
-    root.append(p);
-    startMine({ Its: "Её (моё)" });
-    expect(texts(p)).toEqual(["Её (моё)", " ", "1 child thread", " ", "will be deleted too."]);
+  it("reads a row without a fixed slot piece by piece too: a neighbour row takes none of its pieces", () => {
+    const branch: RowEntry = { en: `${A}New ${B}branch`, text: `${A}Новая ${B}ветка` };
+    const assigned: RowEntry = { en: "__BB_FIXED_A__ __BB_NODE_B__assigned to", text: "__BB_FIXED_A__ __BB_NODE_B__назначена" };
+    const dictionary = { ...COPY_DICT, New: "Новый", branch: "ветвь", "assigned to": "назначено" };
+    const shown = (user: Readonly<Record<string, string>>) => {
+      root.replaceChildren();
+      const p = document.createElement("p");
+      p.append("New", " ", "branch", " ", "assigned to");
+      root.append(p);
+      const tr = start({
+        dictionary: { ...dictionary, ...user },
+        rows: compileRows("ru", [branch, assigned], { overridden: user }),
+        userEntries: user,
+      });
+      const result = texts(p);
+      tr.stop();
+      translator = null;
+      return result;
+    };
+    // Without the user's entry "New branch" holds "branch", so "assigned to" is no row.
+    expect(shown({})).toEqual(["Новая", " ", "ветка", " ", "назначено"]);
+    expect(shown({ New: "Новая (моё)" })).toEqual(["Новая (моё)", " ", "ветвь", " ", "назначено"]);
   });
 
   it("reads a piece again where its translation depends on the place", async () => {

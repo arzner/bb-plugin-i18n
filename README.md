@@ -1357,14 +1357,16 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   as bb wrote them, as in a row translated whole: a file named "Settings"
   in "Open <file> and discard your unsaved changes?" stays "Settings" next
   to the user's word for "Open", and so does a file named "Open", since a
-  value is never a label, not even for the user's entries. A row without a
-  fixed slot is no row then: its pieces are labels of their own. Only the
+  value is never a label, not even for the user's entries. Only the
   spelling of an entry with such a piece is read piece by piece, and a row
   without one is translated whole as before. A row read piece by piece is
   found where and as the row is found without the user's entries (the most
-  specific entry, never a piece already in another row), so rows that
-  share a piece meet as they do without them: "New" after "Waiting for
-  approval" + "to run" stays the command there, also before "branch".
+  specific entry, never a piece already in another row), a row without a
+  fixed slot too, so rows that share a piece meet as they do without them:
+  "New" after "Waiting for approval" + "to run" stays the command there,
+  also before "branch". A user entry that unprotects a label (the name of
+  a [third-party plugin](#third-party-plugin-names) the user translates)
+  lets that label be a translated piece of a row, as anywhere else.
 
 Times are not part of a row: bb writes them with the browser's locale
 (`toLocaleTimeString`), which already matches the language when the switch

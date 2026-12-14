@@ -57,8 +57,8 @@
  * its own, so the user's word wins there, and the fixed slots keep their
  * values as bb wrote them, never translated as labels, not even by the
  * user's entries (#171). Such a row is found where and as the row is found
- * without the user's entries, so rows meet as they do without them; without
- * a fixed slot it is no row at all, its pieces labels as without rows. Pure:
+ * without the user's entries, also one without a fixed slot, so rows meet
+ * as they do without them. Pure:
  * the DOM side (reading pieces, writing slots) is in translator.ts. No
  * runtime imports, like patterns.ts and context.ts: scripts/build-dictionary.mjs
  * loads it straight into Node.
@@ -124,11 +124,11 @@ export interface RowMatch {
   readonly spaces: readonly boolean[];
   /**
    * The user's own entries translate a piece of the row
-   * (`CompileRowsOptions.overridden`) and the row has a fixed slot: the
-   * entry's translation is not shown, each translated piece reads as a
-   * label of its own, so the user's word for it wins, and the row is still
-   * told by the entry, so its fixed slots keep their values as bb wrote
-   * them (#171).
+   * (`CompileRowsOptions.overridden`): the entry's translation is not
+   * shown, each translated piece reads as a label of its own, so the user's
+   * word for it wins, and the row is still told by the entry, so its fixed
+   * slots keep their values as bb wrote them and its pieces are taken as
+   * without the user's entries (#171).
    */
   readonly pieceWise?: true;
 }
@@ -615,14 +615,10 @@ export function compileRows(
         ([left], [right]) => right.literalLength - left.literalLength,
       );
       for (const [alternative, index] of candidates) {
-        const found = lay(alternative, pieces, at - index);
-        if (found === null) continue;
         // A row read piece by piece takes the pieces it takes without the
-        // user's entries, so rows meet as they do without them. Without a
-        // fixed slot it protects nothing: no row, its pieces are labels of
-        // their own, as without rows.
-        if (found.pieceWise === true && found.texts.every((text) => text !== null)) return null;
-        return found;
+        // user's entries, so rows meet as they do without them.
+        const found = lay(alternative, pieces, at - index);
+        if (found !== null) return found;
       }
       return null;
     },

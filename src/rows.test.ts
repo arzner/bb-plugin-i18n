@@ -208,10 +208,16 @@ describe("compileRows and match", () => {
     expect(listed.match(files("files in src "), 0)).toBeNull();
   });
 
-  it("leaves a piece the user translates as a whole to the user: a row without a fixed slot is no row then (#118 review, #171)", () => {
+  it("leaves a piece the user translates as a whole to the user: the row is read piece by piece (#118 review, #171)", () => {
     const mine = compileRows("ru", [LISTED_RU], { overridden: { "files in src": "файлы в src" } })!;
-    expect(mine.match(pieces("Listed", "files in src"), 0)).toBeNull();
-    expect(mine.match(pieces("Listed", "files in src"), 1)).toBeNull();
+    expect(mine.match(pieces("Listed", "files in src"), 0)).toEqual({
+      entry: LISTED_RU,
+      start: 0,
+      texts: ["Listed", "files in src"],
+      spaces: [true],
+      pieceWise: true,
+    });
+    expect(mine.match(pieces("Listed", "files in src"), 1)?.pieceWise).toBe(true);
     expect(mine.match(pieces("Listed", "files in lib"), 0)).toEqual({
       entry: LISTED_RU,
       start: 0,
@@ -322,7 +328,9 @@ describe("compileRows and match", () => {
     const branch: RowEntry = { en: `${A}New ${B}branch`, text: `${A}Новая ${B}ветка` };
     const FA = "__BB_FIXED_A__";
     const deleted: RowEntry = { en: `${FA} ${B}was deleted`, text: `${FA} ${B}удалён` };
-    const entries = [APPROVAL, tail, branch, deleted];
+    // A row without a fixed slot that holds the user's piece.
+    const waiting: RowEntry = { en: `${A}Waiting for approval ${B}to run ${C}now`, text: `${A}a ${B}b ${C}c` };
+    const entries = [APPROVAL, tail, branch, deleted, waiting];
     const plain = compileRows("ru", entries)!;
     const mine = compileRows("ru", entries, { overridden: { "Waiting for approval": "Жду" } })!;
     const shapes = [
@@ -339,7 +347,7 @@ describe("compileRows and match", () => {
           without?.entry,
           without?.start,
         ]);
-        expect(found?.pieceWise).toBe(found?.entry === APPROVAL ? true : undefined);
+        expect(found?.pieceWise).toBe(found?.entry === APPROVAL || found?.entry === waiting ? true : undefined);
       });
     }
   });
