@@ -1335,7 +1335,14 @@ still holds the place's name, and the label is what is left between the
 entry's words (one line, no blank edge), translated like a template's
 `{label}`, piece by piece; the translation holds `{label}` exactly once.
 Where an entry without a label holds too ("{name} installed — Built in"
-beside "{name} installed — {label}"), it goes first. No other
+beside "{name} installed — {label}"), it goes first. A place may tell
+the label its hint holds: the wrapper around an automation's switch holds
+the reason after the switch's own hint and nothing else, and the
+automation's other hints hold none, so an automation named "QA. Settings"
+is never read as "QA" and a reason. `bb i18n translate`, without the page,
+reads such a hint where the label is bb's throughout ("Disable QA. Already
+ran. Edit to reschedule.": "QA" and bb's reason), besides the reading of
+the whole name. No other
 placeholder. The same English may have an entry for several places ("{name}
 actions"). An unknown field on any template, an unknown place, another
 placeholder or the same place and English twice fail `npm run dict`. The

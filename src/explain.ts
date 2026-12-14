@@ -230,7 +230,12 @@ export function explain(
       .split(LABEL_SEPARATOR)
       .map((piece) => resolveValue(dictionary, piece, templates).output ?? piece)
       .join(LABEL_SEPARATOR);
-  const nameHints = userEntry ? [] : nameHintsOf(locale, text, shownPlugin, label);
+  // The same, `null` where a piece is none of bb's strings.
+  const known = (value: string): string | null => {
+    const pieces = value.split(LABEL_SEPARATOR).map((piece) => resolveValue(dictionary, piece, templates).output);
+    return pieces.every((piece) => piece !== null && piece !== undefined) ? pieces.join(LABEL_SEPARATOR) : null;
+  };
+  const nameHints = userEntry ? [] : nameHintsOf(locale, text, shownPlugin, label, known);
   const usagePanel = usagePanelOf(locale, text, overrides);
   if (resolution.skipped !== undefined) {
     return {
@@ -331,18 +336,36 @@ function contextEntriesOf(
  * shows that name (name-hints.ts compares the hint with the entry's English
  * around it), so the same text with the same name is translated here as
  * there; `shownPlugin` gives a plugin's name as its page shows it,
- * `label` bb's label in the language's words.
+ * `label` bb's label in the language's words, `known` the same where bb's
+ * strings give every piece of it (else `null`).
  */
 function nameHintsOf(
   locale: DictionaryLocale,
   text: string,
   shownPlugin: (name: string) => string,
   label: (value: string) => string,
+  known: (value: string) => string | null,
 ): NameHintExplanation[] {
   const rules = nameHintsFor(locale);
   if (rules === null) return [];
   const found: NameHintExplanation[] = [];
   for (const entry of rules.entries()) {
+    const shownOf = (names: readonly string[]) =>
+      entry.place === "plugin" ? names.map(shownPlugin) : entry.place === "sortable" ? names.map(label) : names;
+    // Where bb's label follows a name, the label's words tell where the
+    // name ends: the first reading whose label bb's strings give whole,
+    // piece by piece ("Disable QA. Already ran. Edit to reschedule.": the
+    // automation "QA" and bb's reason), else the longest name.
+    if (!ADJACENT_NAMES.has(entry.place) && entry.en.includes("{label}")) {
+      const names =
+        readingsIn(entry.en, text).find((reading) => rules.translate(entry.place, text, reading, shownOf(reading), known) !== null) ??
+        namesIn(entry.en, text);
+      const translation = names === null ? null : rules.translate(entry.place, text, names, shownOf(names), label);
+      if (names !== null && translation !== null) {
+        found.push({ translation, place: entry.place, name: names[0]!, template: entry.en, file: `dict/${locale}/patterns.json` });
+      }
+      continue;
+    }
     // Where two names stand side by side, only the page tells where one
     // ends: every reading counts ("Server Claude Code usage").
     const readings = ADJACENT_NAMES.has(entry.place)
@@ -361,8 +384,7 @@ function nameHintsOf(
         if (names.every((name) => name.trim().length > 0)) more += 1;
         continue;
       }
-      const shown = entry.place === "plugin" ? names.map(shownPlugin) : entry.place === "sortable" ? names.map(label) : names;
-      const translation = rules.translate(entry.place, text, names, shown, label);
+      const translation = rules.translate(entry.place, text, names, shownOf(names), label);
       if (translation === null) continue;
       found.push({
         translation,

@@ -194,16 +194,17 @@ export interface NameHintRules {
    * built-in plugin's name in the language's words); `name` by default.
    * An entry holds only with as many names as it has slots. An entry's
    * `{label}` is what the hint holds there, bb's own label, as `label`
-   * translates it (as written without it); an entry without one that
-   * holds goes first ("Install {name} — New" before "Install {name} —
-   * {label}").
+   * translates it (as written without it); `null` from `label`: the place
+   * holds no such label, and the entry does not hold. An entry without one
+   * that holds goes first ("Install {name} — New" before "Install {name}
+   * — {label}").
    */
   translate(
     place: NamePlace,
     hint: string,
     name: PlaceNames,
     shown?: PlaceNames,
-    label?: (value: string) => string,
+    label?: (value: string) => string | null,
   ): string | null;
   /**
    * Whether `hint` has the words of an entry around some name. A hint the
@@ -453,6 +454,7 @@ export function compileNameHints(entries: readonly NameHintEntry[]): NameHintRul
           if (!LABEL_VALUE.test(value) || value.length > MAX_NAME_HINT_LENGTH) continue;
         }
         const translated = value === null ? null : label(value);
+        if (value !== null && translated === null) continue;
         const output = shape.text.replace(PLACEHOLDER, (whole, slot: string) => {
           if (slot === "label") return translated ?? whole;
           const index = slot === "name" ? 0 : Number(slot.slice("name".length)) - 1;

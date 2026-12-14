@@ -360,6 +360,23 @@ describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) =
     expect(builtIn?.translation).toContain(shown);
   });
 
+  it("tells where a name ends by bb's label after it (#208)", () => {
+    const general = (value: string) => translateValue(dictionaryFor(locale), value, patternsFor(locale)) ?? value;
+    // bb's reason after an automation's name, which has a dot of its own
+    // before it: the reading whose label bb's strings give.
+    const text = "Disable QA. Already ran. Edit to reschedule.";
+    const found = explain(locale, text).nameHints?.find((hint) => hint.place === "automation" && hint.template.includes("{label}"));
+    expect(found).toMatchObject({ name: "QA", template: "Disable {name}. {label}" });
+    expect(found?.translation).toBe(hints.translate("automation", text, "QA", "QA", general));
+    expect(found?.translation).not.toContain("reschedule");
+    // A count after a plugin's name with bb's dash in it.
+    const install = "Install Acme — Beta — 41 installs";
+    expect(explain(locale, install).nameHints?.find((hint) => hint.place === "plugin" && hint.template.includes("{label}"))).toMatchObject({
+      name: "Acme — Beta",
+      template: "Install {name} — {label}",
+    });
+  });
+
   it("names the hint of a folder's path longer than any key", () => {
     const path = `/srv/${"deep/".repeat(400)}extra`;
     const result = explain(locale, `${path} actions`);

@@ -510,6 +510,13 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       // A wrapper that names another automation keeps its hint.
       restart(automationRow("QA section", true, "Settings", "Already ran. Edit to reschedule."));
       expect(hint("auto-reason")).toBe("Disable Settings. Already ran. Edit to reschedule.");
+      // A name with a dot of its own that the row does not show yet is no
+      // name and a reason: only the wrapper holds a reason, the one after
+      // its switch's hint.
+      restart(automationRow("QA", true, "QA. Settings"));
+      expect(hint("auto-switch")).toBe("Disable QA. Settings");
+      restart(automationRow("QA", true, "QA. Settings", "Already ran. Edit to reschedule."));
+      expect(hint("auto-reason")).toBe("Disable QA. Settings. Already ran. Edit to reschedule.");
     });
 
     it.each(NAMES)("translates the menu in an automation's header around the name %j, not the switch", (name) => {

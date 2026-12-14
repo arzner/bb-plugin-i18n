@@ -570,6 +570,12 @@ interface NamedPlace {
   readonly place: NamePlace;
   readonly names: readonly PlaceNames[];
   readonly shown?: (name: string) => string;
+  /**
+   * What the hint may hold as an entry's `{label}`, where the place tells
+   * it: that value only, or `null` for none (an entry with a label does not
+   * hold there); without it any of bb's labels.
+   */
+  readonly label?: string | null;
 }
 
 /**
@@ -1084,6 +1090,8 @@ export class Translator {
       for (const hint of container.querySelectorAll(selector)) this.queue.add(hint);
     }
     for (const element of places.own) this.queue.add(element);
+    for (const row of places.rows) this.queue.add(row);
+    this.queueSortableHandles(places.changed);
     for (const content of places.tooltips) this.requeueTexts(content);
     const document = this.root.ownerDocument ?? globalThis.document;
     const sheets = new Set(places.sheets);
@@ -1093,6 +1101,30 @@ export class Translator {
       const heading = title === null || title.length === 0 ? null : document.getElementById(title);
       if (heading !== null && sheet.contains(heading)) this.requeueTexts(heading);
       for (const menu of sheet.querySelectorAll(":scope > [aria-label]")) this.queue.add(menu);
+    }
+  }
+
+  /**
+   * The handles of the rows of lists sorted by dragging that hold one of
+   * `changed`, bb's changes of one batch: a handle reads its row's label
+   * (`sortableLabel`), which bb may write after the hint, at any depth of
+   * the row. The page's handles are looked up once a batch, and each
+   * element above a change once, however many changes share it.
+   */
+  private queueSortableHandles(changed: ReadonlySet<Element>): void {
+    if (changed.size === 0) return;
+    const rows = new Map<Element, Element[]>();
+    for (const handle of this.root.querySelectorAll(SORT_HANDLE)) {
+      const row = handle.parentElement;
+      if (row !== null) rows.set(row, [...(rows.get(row) ?? []), handle]);
+    }
+    if (rows.size === 0) return;
+    const seen = new Set<Element>();
+    for (const element of changed) {
+      for (let at: Element | null = element; at !== null && !seen.has(at); at = at.parentElement) {
+        seen.add(at);
+        for (const handle of rows.get(at) ?? []) this.queue.add(handle);
+      }
     }
   }
 
@@ -1673,13 +1705,23 @@ export class Translator {
     if (place === null) return undefined;
     for (const names of place.names) {
       const shown = place.shown === undefined ? names : typeof names === "string" ? place.shown(names) : names.map(place.shown);
-      const output = this.nameHints.translate(place.place, english, names, shown, this.labelValue);
+      const output = this.nameHints.translate(place.place, english, names, shown, this.placeLabel(place));
       if (output !== null) return output;
     }
     // A hint of a place whose hints all hold its name (a terminal's
     // machine, the warm worktrees, an account's row, …) has no other
     // reading: no other entry reads it.
     return ONLY_NAME_HINTS.has(place.place) ? null : undefined;
+  }
+
+  /**
+   * The `{label}` a hint of `place` may hold, translated (`labelValue`):
+   * the one the place tells (`NamedPlace.label`), or none, or any.
+   */
+  private placeLabel(place: NamedPlace): (value: string) => string | null {
+    const expected = place.label;
+    if (expected === undefined) return this.labelValue;
+    return (value) => (value === expected ? this.labelValue(value) : null);
   }
 
   /**
@@ -1765,7 +1807,7 @@ export class Translator {
     if (place === null) return undefined;
     for (const names of place.names) {
       const shown = place.shown === undefined ? names : typeof names === "string" ? place.shown(names) : names.map(place.shown);
-      const output = this.nameHints!.translate(place.place, english, names, shown, this.labelValue);
+      const output = this.nameHints!.translate(place.place, english, names, shown, this.placeLabel(place));
       if (output !== null) return output;
     }
     return undefined;
@@ -1967,7 +2009,7 @@ export class Translator {
     const skill = this.resourcePageName(element, SKILLS) ?? this.skillCardName(element);
     if (skill !== null) return { place: "skill", names: [skill] };
     const automation = this.automationName(element);
-    if (automation !== null) return { place: "automation", names: [automation] };
+    if (automation !== null) return { place: "automation", names: [automation], label: this.lifecycleReason(element, english) };
     const marketplace = this.marketplaceRowName(element);
     if (marketplace !== null) return { place: "marketplace", names: [marketplace] };
     const sortable = this.sortableLabel(element, english);
@@ -2515,6 +2557,24 @@ export class Translator {
     if (label === null) return null;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
+  }
+
+  /**
+   * The reason in the hint of the wrapper around an automation's switch
+   * that bb turned off with one (`lifecycleWrapper`): what follows the
+   * switch's own hint and ". " ("Disable Studio. Already ran. Edit to
+   * reschedule." around the switch "Disable Studio"), the `{label}` of the
+   * place's entries for the wrapper. `null` on any other element and where
+   * the wrapper's hint is not the switch's with a reason: no label there,
+   * so a name with ". " in it is never split ("Disable QA. Settings" of an
+   * automation "QA. Settings" while the row still shows "QA").
+   */
+  private lifecycleReason(element: Element, english: string): string | null {
+    if (!lifecycleWrapper(element)) return null;
+    const own = this.englishAttribute(element.firstElementChild!, "aria-label");
+    if (own === null || !english.startsWith(`${own}. `)) return null;
+    const reason = english.slice(own.length + 2);
+    return reason.length === 0 ? null : reason;
   }
 
   /**
@@ -4025,6 +4085,14 @@ class NamedPlaces {
   readonly sheets = new Set<Element>();
   /** Elements whose own hint reads a name inside them (a machine picker's `title`). */
   readonly own = new Set<Element>();
+  /** Rows read again whole: a marketplace's in Settings → Plugin marketplaces. */
+  readonly rows = new Set<Element>();
+  /**
+   * The elements bb changed, any of which may hold the label of a row in a
+   * list sorted by dragging (`Translator.sortableLabel`, at any depth of
+   * the row): its handle is read again (`queueNamedPlaces`).
+   */
+  readonly changed = new Set<Element>();
   groups = false;
   private readonly seen = new Set<Element>();
   private readonly seenAdded = new Set<Element>();
@@ -4116,14 +4184,15 @@ class NamedPlaces {
     // row of a plugin that is not running, a row of a list sorted by
     // dragging: the hints of their controls read the name or the label the
     // row shows, which bb may write before or after them.
+    // A marketplace's row is read again whole: its title is kept as
+    // written only once its id stands beside it (`isMarketplaceTitle`).
     if (MARKETPLACES_PATH.test(this.path)) {
       const row = element.closest("li");
-      if (row !== null) this.read(row, "button[aria-label]");
+      if (row !== null) this.rows.add(row);
     }
     const banner = notRunningRowOf(element);
     if (banner !== null) this.read(banner, ":scope > button[aria-label]");
-    const sortable = sortableRowOf(element);
-    if (sortable !== null) this.read(sortable, `:scope > ${SORT_HANDLE}[aria-label]`);
+    this.changed.add(element);
     const section = element.closest(AUTHOR_SECTION);
     if (section?.firstElementChild?.contains(element) === true) this.hints.set(section, `${RESOURCE_ROW} [aria-label]`);
     const heading = element.closest("h1") ?? (deep ? element.querySelector("h1") : null);
@@ -4373,20 +4442,6 @@ function isMarketplaceTitle(node: Node): boolean {
   const next = node.nextSibling;
   if (next === null || next.nodeType !== Node.ELEMENT_NODE || !(next as Element).matches(MARKETPLACE_ID)) return false;
   return MARKETPLACES_PATH.test(node.ownerDocument?.defaultView?.location.pathname ?? "");
-}
-
-/**
- * The row of a list sorted by dragging that holds `element`: the nearest
- * of it and its ancestors (up to four) with a handle (`SORT_HANDLE`) among
- * its children; its label is in it (`Translator.sortableLabel`). `null`
- * elsewhere.
- */
-function sortableRowOf(element: Element): Element | null {
-  let row: Element | null = element;
-  for (let depth = 0; row !== null && depth < 4; depth += 1, row = row.parentElement) {
-    for (const child of row.children) if (child.matches(SORT_HANDLE)) return row;
-  }
-  return null;
 }
 
 /**

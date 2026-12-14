@@ -123,6 +123,12 @@ const SORTABLE_LISTS: readonly (readonly [string, (label: string, hint?: string)
       `<kbd>⌘T</kbd>${handle(hint)}<span></span></div>`,
   ],
   [
+    "the dialog that adds a machine (AddMachineDialog), the label deep in the row",
+    (label, hint = `Reorder ${label}`) =>
+      `<div class="items-start">${handle(hint)}<div><div><div><p id="row-label" class="text-sm text-foreground">${escape(label)}</p>` +
+      `<p class="truncate text-xs">Run agents on this machine.</p></div></div></div></div>`,
+  ],
+  [
     "the providers in Settings (sortable-settings-rows)",
     (label, hint = `Reorder ${label}`) =>
       `<div>${handle(hint)}<span><svg></svg></span><span id="row-label" class="min-w-0 flex-1 truncate font-medium">${escape(label)}</span>` +
@@ -489,6 +495,20 @@ describe.each(REGISTRY)("the hints around a runtime name in %s (#208, #162)", (l
       await settle(instance);
       expectPlaced("mp-switch", "marketplace", "Enable New Market", "New Market");
       expectPlaced("mp-refresh", "marketplace", "Refresh New Market", "New Market");
+    });
+
+    it("keeps a marketplace's name as written once its id comes beside it", async () => {
+      window.history.replaceState(null, "", "/settings/marketplaces");
+      const instance = start(marketplaceRow("Settings").replace('<span class="font-mono text-2xs text-subtle-foreground">acme-tools</span>', ""));
+      const title = document.getElementById("mp-title")!;
+      expect(title.firstChild!.textContent).toBe(general("Settings") ?? "Settings");
+      const id = document.createElement("span");
+      id.className = "font-mono text-2xs text-subtle-foreground";
+      id.textContent = "acme-tools";
+      title.appendChild(id);
+      await settle(instance);
+      expect(title.firstChild!.textContent).toBe("Settings");
+      expectPlaced("mp-refresh", "marketplace", "Refresh Settings", "Settings");
     });
 
     it("reads the banner's row again when the plugin's name comes", async () => {
