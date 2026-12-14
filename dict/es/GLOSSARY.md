@@ -595,3 +595,26 @@ The verbs of a parent change agree with «hilo» (masculine). bb's fallback "par
 |---|---|
 | open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | abrir |
 | Open file / Show full diff (the Diff tab's links after its notices, #215) | Abrir archivo / Mostrar diff completo |
+
+## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
+
+| English | Spanish |
+|---|---|
+| row / column (a CSV file's table) | fila / columna |
+| line (of a text file, of a diff) | línea |
+| Column {n} (bb's header of a column the file leaves unnamed) | Columna {n} |
+| Showing the first {n} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | Mostrando las primeras {n} filas. / Mostrando las primeras {n} columnas. / Mostrando las primeras {n} filas y {n2} columnas. |
+| {name} CSV preview (the table's `aria-label`, the file's name) | Vista previa CSV de «{name}» |
+| Showing the first &lt;n&gt; of &lt;total&gt; lines. (a long file's note, a row entry) | Mostrando las primeras líneas: 5000 de 12.000 en total. |
+| Too large to display (&lt;n&gt; changed lines). (the Diff tab, a row entry) | Diff demasiado grande para mostrarlo (20.001 líneas cambiadas). |
+| Show diff panel / Show thread info panel (the right panel's tabs) | Mostrar panel de diff / Mostrar panel de info del hilo |
+| Show {name} panel (the tab of a plugin's panel; bb lowercases the title) | Mostrar panel «{name}» |
+
+bb writes these counts with the browser's number format («5000», «12.000»
+in a Spanish browser). The CSV notes have one form only, the plural:
+bb's caps are 500 rows and 100 columns, and a «1.000» would read as a
+decimal one. In the two row entries the counts are fixed slots without a
+plural form. The Diff tab's count is always above 20,000, so the plural
+fits; a long file's note may read «1 de 1» (a file of one line longer
+than 512 KB), so its words agree with neither count: «Mostrando las
+primeras líneas: 5000 de 12.000 en total.»

@@ -821,6 +821,7 @@
 | Show details | 詳細を表示 | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-05.json` |
 | Show diagnostic events | 診断イベントを表示 | SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Show diff | 差分を表示 | plugin git (text) | `src/bb-0.52-02.json` |
+| Show diff panel | 差分パネルを表示 |  | `core.json` |
 | Show each thread's agent provider icon before its title. | 各スレッドのタイトルの前に、エージェントのプロバイダーのアイコンを表示します。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Show fewer | 表示を減らす | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Show fewer machines | 表示するマシンを減らす | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-05.json` |
@@ -862,6 +863,7 @@
 | Show the next question without submitting. | 送信せずに次の質問を表示します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Show the previous question on a card with several questions. | 複数の質問があるカードで前の質問を表示します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Show the pull request's status, Mark ready and merge above the composer. | 入力欄の上に、プルリクエストのステータス、「準備完了にする」、マージを表示します。 | plugin github-pr-status (description) | `src/bb-0.51-10.json` |
+| Show thread info panel | スレッド情報パネルを表示 |  | `core.json` |
 | Show value | 値を表示 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | Show whether Keep Awake is enabled and which hosts it uses | 「スリープ防止」が有効かどうかと、使用するホストを表示します | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
 | Show whether Tailscale Serve reaches this bb, and its address | Tailscale Serve がこの bb に届いているかと、そのアドレスを表示 | plugin tailscale (summary) | `src/bb-0.51-10.json` |
@@ -1004,7 +1006,5 @@
 | Start writing… | 書き始める… | plugin docs (placeholder) | `src/bb-0.51-09.json` |
 | Started | 開始済み | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Started background command | バックグラウンドコマンドを開始しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Started workflow | ワークフローを開始しました | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-10.json` |
-| Starting | 起動中 | ToolsView, plugin tasks (label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

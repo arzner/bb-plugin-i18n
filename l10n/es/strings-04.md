@@ -460,6 +460,7 @@
 | Show details | Mostrar detalles | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-06.json` |
 | Show diagnostic events | Mostrar eventos de diagnóstico | SettingsView, thread-detail (text, title) | `src/bb-0.51-06.json` |
 | Show diff | Mostrar diff | plugin git (text) | `src/bb-0.52-02.json` |
+| Show diff panel | Mostrar panel de diff |  | `core.json` |
 | Show each thread's agent provider icon before its title. | Muestra el icono del proveedor del agente de cada hilo antes de su título. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Show fewer | Mostrar menos | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Show fewer machines | Mostrar menos máquinas | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
@@ -500,6 +501,7 @@
 | Show the next question without submitting. | Muestra la siguiente pregunta sin enviar. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Show the previous question on a card with several questions. | Muestra la pregunta anterior en una tarjeta con varias preguntas. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Show the pull request's status, Mark ready and merge above the composer. | Muestra el estado de la pull request, Marcar como lista y fusionar encima del cuadro de mensaje. | plugin github-pr-status (description) | `src/bb-0.51-11.json` |
+| Show thread info panel | Mostrar panel de info del hilo |  | `core.json` |
 | Show value | Mostrar valor | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | Show whether Keep Awake is enabled and which hosts it uses | Muestra si Mantener despierto está activado y qué hosts usa | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
 | Show whether Tailscale Serve reaches this bb, and its address | Muestra si Tailscale Serve llega a este bb, y su dirección | plugin tailscale (summary) | `src/bb-0.51-11.json` |
@@ -1004,7 +1006,5 @@
 | Thread starting | Iniciando el hilo | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | Deteniendo el hilo | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | Almacenamiento del hilo | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
-| Thread table of contents | Tabla de contenido del hilo | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
-| Thread timeline renderer context is missing | Falta el contexto del renderizador del historial del hilo | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

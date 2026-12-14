@@ -262,5 +262,13 @@
   {
     "en": "Show full diff",
     "zh-TW": "顯示完整差異"
+  },
+  {
+    "en": "Show diff panel",
+    "zh-TW": "顯示差異面板"
+  },
+  {
+    "en": "Show thread info panel",
+    "zh-TW": "顯示對話資訊面板"
   }
 ]

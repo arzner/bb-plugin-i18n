@@ -461,6 +461,7 @@
 | Show details | Mostrar detalhes | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-06.json` |
 | Show diagnostic events | Mostrar eventos de diagnóstico | SettingsView, thread-detail (text, title) | `src/bb-0.51-06.json` |
 | Show diff | Mostrar diff | plugin git (text) | `src/bb-0.52-02.json` |
+| Show diff panel | Mostrar painel de diff |  | `core.json` |
 | Show each thread's agent provider icon before its title. | Mostrar o ícone do provedor do agente de cada conversa antes do título. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Show fewer | Mostrar menos | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Show fewer machines | Mostrar menos máquinas | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
@@ -501,6 +502,7 @@
 | Show the next question without submitting. | Mostrar a próxima pergunta sem enviar. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Show the previous question on a card with several questions. | Mostrar a pergunta anterior num cartão com várias perguntas. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Show the pull request's status, Mark ready and merge above the composer. | Mostrar o status do pull request, Marcar como pronto e mesclar acima da caixa de mensagem. | plugin github-pr-status (description) | `src/bb-0.51-11.json` |
+| Show thread info panel | Mostrar painel de info da conversa |  | `core.json` |
 | Show value | Mostrar valor | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | Show whether Keep Awake is enabled and which hosts it uses | Mostrar se o Manter acordado está ativado e quais hosts ele usa | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
 | Show whether Tailscale Serve reaches this bb, and its address | Mostrar se o Tailscale Serve alcança este bb, e o endereço dele | plugin tailscale (summary) | `src/bb-0.51-11.json` |
@@ -1004,7 +1006,5 @@
 | Thread restored | Conversa restaurada | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread starting | Conversa iniciando | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | Conversa parando | index (title) | `src/bb-0.51-07.json` |
-| Thread storage | Armazenamento da conversa | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
-| Thread table of contents | Sumário da conversa | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

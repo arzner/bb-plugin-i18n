@@ -274,6 +274,26 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   "Column <n>" (an empty `title`) left out. After a release, commit
   "Settings" in a live check thread's repository and preview a CSV file
   whose cells read "Done" and "Settings".
+- bb's notes around a count and the right panel's tab hints are read in
+  bb's bundles, not in the snapshot (#218, #222, #224): in
+  `FilePreview-*.js` the CSV note (`Te`: "Showing the first <n> rows",
+  "… columns", joined with " and ") with its caps (`Ce(e,501)`, 500 rows;
+  `Z=100` columns), the fallback header "Column <n>" (`Ne`) and the
+  table's `aria-label` "<name> CSV preview" (the name place `csv`: a
+  `table` whose hint ends in " CSV preview", `CSV_TABLE_HINT` in
+  translator.ts); in `BbSourceCode-*.js` the
+  long-file note (`be`: six text nodes, "Showing the first ", the count,
+  " of", " ", the total, " lines."); in the Git plugin's shared chunk the
+  notice "Too large to display (" + count + " changed lines)." (three
+  text nodes); in `thread-detail-*.js` the tab hint
+  `` `Show ${title.toLowerCase()} panel` `` (`R$`). A changed shape
+  needs the templates (`patterns.json`) or rows (`rows.json`) changed in
+  every language; a count in a text node of its own stays a fixed slot.
+  A new built-in tab of a thread's right panel
+  (`experimental_tab({context:{kind:"thread"},availability:"fixed",…})`,
+  bb 0.52: "Diff" and "Info" with the tooltip "Thread info") needs its
+  exact "Show <title> panel" entry in every language; the template
+  "Show {name} panel" would keep its title English.
 
 Then:
 

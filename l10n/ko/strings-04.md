@@ -461,6 +461,7 @@
 | Show details | 세부 정보 표시 | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-06.json` |
 | Show diagnostic events | 진단 이벤트 표시 | SettingsView, thread-detail (text, title) | `src/bb-0.51-06.json` |
 | Show diff | diff 표시 | plugin git (text) | `src/bb-0.52-02.json` |
+| Show diff panel | diff 패널 표시 |  | `core.json` |
 | Show each thread's agent provider icon before its title. | 각 스레드 제목 앞에 에이전트 공급자 아이콘을 표시합니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Show fewer | 적게 표시 | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Show fewer machines | 머신 적게 표시 | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
@@ -501,6 +502,7 @@
 | Show the next question without submitting. | 제출하지 않고 다음 질문을 표시합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Show the previous question on a card with several questions. | 질문이 여러 개인 카드에서 이전 질문을 표시합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Show the pull request's status, Mark ready and merge above the composer. | 입력창 위에 풀 리퀘스트 상태, 준비 완료로 표시, 병합을 표시합니다. | plugin github-pr-status (description) | `src/bb-0.51-11.json` |
+| Show thread info panel | 스레드 정보 패널 표시 |  | `core.json` |
 | Show value | 값 표시 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | Show whether Keep Awake is enabled and which hosts it uses | 절전 방지 사용 여부와 사용하는 호스트 표시 | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
 | Show whether Tailscale Serve reaches this bb, and its address | Tailscale Serve가 이 bb에 연결되는지와 그 주소 표시 | plugin tailscale (summary) | `src/bb-0.51-11.json` |
@@ -1004,7 +1006,5 @@
 | Thread restored | 스레드 복원됨 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread starting | 스레드 시작하는 중 | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | 스레드 중지하는 중 | index (title) | `src/bb-0.51-07.json` |
-| Thread storage | 스레드 저장소 | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
-| Thread table of contents | 스레드 목차 | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

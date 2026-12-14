@@ -587,3 +587,24 @@ The verb of a parent change follows the child thread's title and ends in a full-
 | English | Japanese |
 |---|---|
 | open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | 開く |
+
+## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
+
+| English | Japanese |
+|---|---|
+| row / column (a CSV file's table) | 行 / 列 |
+| line (of a text file, of a diff) | 行 |
+| Column {n} (bb's header of a column the file leaves unnamed) | 列{n} |
+| Showing the first {n} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | 最初の{n}行を表示しています。 / 最初の{n}列を表示しています。 / 最初の{n}行と{n2}列を表示しています。 |
+| {name} CSV preview (the table's `aria-label`, the file's name) | 「{name}」の CSV プレビュー |
+| Showing the first &lt;n&gt; of &lt;total&gt; lines. (a long file's note, a row entry) | 最初の 5,000 行を表示しています（全 12,000 行中）。 |
+| Too large to display (&lt;n&gt; changed lines). (the Diff tab, a row entry) | 差分が大きすぎて表示できません（20,001 行の変更）。 |
+| Show diff panel / Show thread info panel (the right panel's tabs) | 差分パネルを表示 / スレッド情報パネルを表示 |
+| Show {name} panel (the tab of a plugin's panel; bb lowercases the title) | 「{name}」パネルを表示 |
+
+In the two row entries the counts are fixed slots, written in the
+browser's number format, and bb's pieces carry a space before and after
+them ("Showing the first ", " of", " lines."), which a row cannot remove:
+there a counter follows its number after a space (5,000 行), the one
+exception to typography rule 3. "Too large to display (" ends right before
+the count, so the full-width （ is glued to it.

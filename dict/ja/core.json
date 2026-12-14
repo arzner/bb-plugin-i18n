@@ -250,5 +250,13 @@
   {
     "en": "Not found on this machine. Pick another machine above.",
     "ja": "このマシンには見つかりません。上で別のマシンを選んでください。"
+  },
+  {
+    "en": "Show diff panel",
+    "ja": "差分パネルを表示"
+  },
+  {
+    "en": "Show thread info panel",
+    "ja": "スレッド情報パネルを表示"
   }
 ]

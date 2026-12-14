@@ -462,6 +462,7 @@
 | Show details | Показати подробиці | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/bb-0.51-06.json` |
 | Show diagnostic events | Показувати діагностичні події | SettingsView, thread-detail (text, title) | `src/bb-0.51-06.json` |
 | Show diff | Показати диф | plugin git (text) | `src/bb-0.52-02.json` |
+| Show diff panel | Показати панель дифу |  | `core.json` |
 | Show each thread's agent provider icon before its title. | Показувати значок провайдера агента перед назвою кожного треду. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Show fewer | Показати менше | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Show fewer machines | Показати менше машин | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.51-06.json` |
@@ -502,6 +503,7 @@
 | Show the next question without submitting. | Показати наступне запитання без надсилання. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Show the previous question on a card with several questions. | Показати попереднє запитання на картці з кількома запитаннями. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Show the pull request's status, Mark ready and merge above the composer. | Показувати над полем введення статус пул-реквесту, «Позначити готовим» і злиття. | plugin github-pr-status (description) | `src/bb-0.51-11.json` |
+| Show thread info panel | Показати панель відомостей про тред |  | `core.json` |
 | Show value | Показати значення | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | Show whether Keep Awake is enabled and which hosts it uses | Показати, чи ввімкнено «Не засинати» і які хости він використовує | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
 | Show whether Tailscale Serve reaches this bb, and its address | Показати, чи дістається Tailscale Serve до цього bb, і його адресу | plugin tailscale (summary) | `src/bb-0.51-11.json` |
@@ -1004,7 +1006,5 @@
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 | Thread restored | Тред відновлено | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread starting | Запуск треду | index (title) | `src/bb-0.51-07.json` |
-| Thread stopping | Тред зупиняється | index (title) | `src/bb-0.51-07.json` |
-| Thread storage | Сховище треду | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

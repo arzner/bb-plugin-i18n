@@ -631,3 +631,25 @@ The verb of a parent change names the parent thread and ends in a colon before i
 |---|---|
 | open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | 열기 |
 | Open file / Show full diff (the Diff tab's links after its notices, #215) | 파일 열기 / 전체 diff 표시 |
+
+## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
+
+| English | Korean |
+|---|---|
+| row / column (a CSV file's table) | 행 / 열 |
+| line (of a text file, of a diff) | 줄 |
+| Column {n} (bb's header of a column the file leaves unnamed) | 열 {n} |
+| Showing the first {n} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | 행 {n}개까지만 표시합니다. / 열 {n}개까지만 표시합니다. / 행 {n}개, 열 {n2}개까지만 표시합니다. |
+| {name} CSV preview (the table's `aria-label`, the file's name) | “{name}” CSV 미리 보기 |
+| Showing the first &lt;n&gt; of &lt;total&gt; lines. (a long file's note, a row entry) | 처음 5,000 줄만 표시합니다(전체 12,000 줄). |
+| Too large to display (&lt;n&gt; changed lines). (the Diff tab, a row entry) | diff가 너무 커서 표시할 수 없습니다(20,001 줄 변경됨). |
+| Show diff panel / Show thread info panel (the right panel's tabs) | diff 패널 표시 / 스레드 정보 패널 표시 |
+| Show {name} panel (the tab of a plugin's panel; bb lowercases the title) | ‘{name}’ 패널 표시 |
+
+The CSV notes put the counted noun first (templates, rule 2). In the two
+row entries the counts are fixed slots, written in the browser's number
+format, and bb's pieces carry a space after them (" of", " lines.",
+" changed lines)."), which a row cannot remove: there 줄 follows its
+number after a space (5,000 줄), the one exception to typography rule 4.
+A plugin's panel title goes in single quotes, as a plugin's or a menu's
+name (typography rule 5).

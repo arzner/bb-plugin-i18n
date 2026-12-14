@@ -569,3 +569,25 @@ The leads report what happened in the neuter, like «Змінено», «Про�
 |---|---|
 | open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | відкрити |
 | Open file / Show full diff (the Diff tab's links after its notices, #215) | Відкрити файл / Показати повний диф |
+
+## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
+
+| English | Ukrainian |
+|---|---|
+| row / column (a CSV file's table) | рядок / стовпець |
+| line (of a text file, of a diff) | рядок |
+| Column {n} (bb's header of a column the file leaves unnamed) | Стовпець {n} |
+| Showing the first {n} rows. / … columns. / … rows and … columns. (the note under a CSV file's table) | Показано перші рядки ({n}). / Показано перші стовпці ({n}). / Показано перші рядки ({n}) і стовпці ({n2}). |
+| {name} CSV preview (the table's `aria-label`, the file's name) | Перегляд CSV-файлу «{name}» |
+| Showing the first &lt;n&gt; of &lt;total&gt; lines. (a long file's note, a row entry) | Показано перші рядки: 5 000 з 12 000 у файлі. |
+| Too large to display (&lt;n&gt; changed lines). (the Diff tab, a row entry) | Диф завеликий для показу (20 001 — кількість змінених рядків). |
+| Show diff panel / Show thread info panel (the right panel's tabs) | Показати панель дифу / Показати панель відомостей про тред |
+| Show {name} panel (the tab of a plugin's panel; bb lowercases the title) | Показати панель «{name}» |
+
+bb writes these counts with the browser's number format («5 000» in a
+Ukrainian browser), and in the two row entries they are fixed slots, which
+have no plural form: the words around a count never agree with it (rule 2
+of the templates: a colon or parentheses). The CSV notes say the count in
+parentheses for the same reason. A piece's own spaces stay: "Too large to
+display (" ends right before the count, so the words after it follow a
+space, and the long file's note ends with words («… з 12 000 у файлі.»).

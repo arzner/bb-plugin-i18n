@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread storage | Armazenamento da conversa | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
+| Thread table of contents | Sumário da conversa | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
 | Thread timeline renderer context is missing | Falta o contexto do renderizador do histórico da conversa | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread timeline turn-state context is missing | Falta o contexto de estado do turno no histórico da conversa | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread titles | Títulos das conversas | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |

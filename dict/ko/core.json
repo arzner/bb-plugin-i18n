@@ -262,5 +262,13 @@
   {
     "en": "Show full diff",
     "ko": "전체 diff 표시"
+  },
+  {
+    "en": "Show diff panel",
+    "ko": "diff 패널 표시"
+  },
+  {
+    "en": "Show thread info panel",
+    "ko": "스레드 정보 패널 표시"
   }
 ]

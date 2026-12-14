@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread storage | 對話儲存 | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
+| Thread table of contents | 對話目錄 | ThreadOutline, plugin theme-preview (aria-label, text) | `src/bb-0.51-07.json` |
 | Thread timeline renderer context is missing | 缺少對話時間軸渲染器的上下文 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread timeline turn-state context is missing | 缺少對話時間軸回合狀態的上下文 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread titles | 對話標題 | SettingsView, thread-detail (label, title) | `src/bb-0.51-07.json` |

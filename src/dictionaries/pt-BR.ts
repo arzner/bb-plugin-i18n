@@ -3325,6 +3325,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Show details": "Mostrar detalhes",
   "Show diagnostic events": "Mostrar eventos de diagnóstico",
   "Show diff": "Mostrar diff",
+  "Show diff panel": "Mostrar painel de diff",
   "Show each thread's agent provider icon before its title.": "Mostrar o ícone do provedor do agente de cada conversa antes do título.",
   "Show fewer": "Mostrar menos",
   "Show fewer machines": "Mostrar menos máquinas",
@@ -3362,6 +3363,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Show the next question without submitting.": "Mostrar a próxima pergunta sem enviar.",
   "Show the previous question on a card with several questions.": "Mostrar a pergunta anterior num cartão com várias perguntas.",
   "Show the pull request's status, Mark ready and merge above the composer.": "Mostrar o status do pull request, Marcar como pronto e mesclar acima da caixa de mensagem.",
+  "Show thread info panel": "Mostrar painel de info da conversa",
   "Show value": "Mostrar valor",
   "Show whether Keep Awake is enabled and which hosts it uses": "Mostrar se o Manter acordado está ativado e quais hosts ele usa",
   "Show whether Tailscale Serve reaches this bb, and its address": "Mostrar se o Tailscale Serve alcança este bb, e o endereço dele",
@@ -4467,6 +4469,11 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Daily limit · {name}", text: "Limite diário · {name}" },
   { en: "{n} day limit", text: "Limite de {n} dia|Limite de {n} dias" },
   { en: "{n} hour limit", text: "Limite de {n} hora|Limite de {n} horas" },
+  { en: "Column {n}", text: "Coluna {n}" },
+  { en: "Showing the first {n} rows.", text: "Mostrando as primeiras {n} linhas." },
+  { en: "Showing the first {n} columns.", text: "Mostrando as primeiras {n} colunas." },
+  { en: "Showing the first {n} rows and {n2} columns.", text: "Mostrando as primeiras {n} linhas e {n2} colunas." },
+  { en: "Show {name} panel", text: "Mostrar painel “{name}”" },
   { en: "{n} processor|{n} processors", text: "{n} processador|{n} processadores" },
   { en: "Auto ({n})", text: "Auto ({n})" },
   { en: "{n} ready", text: "{n} pronto|{n} prontos" },
@@ -4476,6 +4483,7 @@ export const patterns: readonly PatternEntry[] = [
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
+  { en: "{name} CSV preview", text: "Prévia CSV de “{name}”", place: "csv" },
   { en: "Open {name}", text: "Abrir a conversa “{name}”", place: "thread" },
   { en: "Open {name} (unsubmitted draft)", text: "Abrir a conversa “{name}” (rascunho não enviado)", place: "thread" },
   { en: "New thread in {name}", text: "Nova conversa na seção “{name}”", place: "group" },
@@ -4617,4 +4625,6 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_FIXED_A____BB_NODE_B__assigned to__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__atribuída __BB_NODE_C__à conversa mãe", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is" },
   { en: "__BB_FIXED_A____BB_NODE_B__released from__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__liberada __BB_NODE_C__da conversa mãe", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is" },
   { en: "__BB_FIXED_A____BB_NODE_B__transferred to__BB_NODE_C__parent", text: "__BB_FIXED_A__ __BB_NODE_B__transferida para __BB_NODE_C__a conversa mãe", note: "timeline: a parent change that names no parent thread; bb writes its own \"parent\" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is" },
+  { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__of__BB_FIXED_D____BB_NODE_E__lines.", text: "__BB_NODE_A__Mostrando as primeiras linhas: __BB_FIXED_B__ __BB_NODE_C__de __BB_FIXED_D__ __BB_NODE_E__no total.", note: "file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes \"Showing the first \", the shown count, \" of\", \" \", the total and \" lines.\" as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them: either may be 1, a file of one line longer than 512 KB shows \"1 of 1\" (#218)" },
+  { en: "__BB_NODE_A__Too large to display (__BB_FIXED_B____BB_NODE_C__changed lines).", text: "__BB_NODE_A__Diff grande demais para exibir (__BB_FIXED_B__ __BB_NODE_C__linhas alteradas).", note: "Diff tab: a file with more than 20,000 changed lines; bb writes \"Too large to display (\", the count and \" changed lines).\" as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link \"Open file\" follows outside the span (#222)" },
 ];

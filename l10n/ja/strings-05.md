@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Started workflow | ワークフローを開始しました | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-10.json` |
+| Starting | 起動中 | ToolsView, plugin tasks (label) | `src/bb-0.51-05.json` |
 | Starting background command | バックグラウンドコマンドを開始中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Starting sign in… | サインインを開始しています… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-05.json` |
 | Starting sign-in… | サインインを開始中… | plugin account-pool (text) | `src/bb-0.52-03.json` |

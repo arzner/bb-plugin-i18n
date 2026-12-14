@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 127 |
-| hints with the name their place shows | 30 |
+| templates | 132 |
+| hints with the name their place shows | 31 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 4 |
-| sentences translated as one unit | 47 |
+| sentences translated as one unit | 49 |
 | window titles | 40 |
 
 ## Strings
@@ -209,6 +209,11 @@ examples of the numbers it is used for.
 | Daily limit · `{name}` | Дневной лимит · `{name}` |
 | `{n}` day limit | **1, 21, 31:** Лимит на `{n}` день<br>**2, 3, 4:** Лимит на `{n}` дня<br>**0, 5, 6:** Лимит на `{n}` дней<br>**0.5:** Лимит на `{n}` дня |
 | `{n}` hour limit | **1, 21, 31:** Лимит на `{n}` час<br>**2, 3, 4:** Лимит на `{n}` часа<br>**0, 5, 6:** Лимит на `{n}` часов<br>**0.5:** Лимит на `{n}` часа |
+| Column `{n}` | Столбец `{n}` |
+| Showing the first `{n}` rows. | Показаны первые строки (`{n}`). |
+| Showing the first `{n}` columns. | Показаны первые столбцы (`{n}`). |
+| Showing the first `{n}` rows and `{n2}` columns. | Показаны первые строки (`{n}`) и столбцы (`{n2}`). |
+| Show `{name}` panel | Показать панель «`{name}`» |
 | `{n}` processor<br>`{n}` processors | **1, 21, 31:** `{n}` процессор<br>**2, 3, 4:** `{n}` процессора<br>**0, 5, 6, 0.5:** `{n}` процессоров |
 | Auto (`{n}`) | Авто (`{n}`) |
 | `{n}` ready | готово: `{n}` |
@@ -228,6 +233,7 @@ in its place, never for another label of the same shape.
 
 | English | Place | Translation |
 |---|---|---|
+| `{name}` CSV preview | the table of a CSV file's preview (the file's name) | Предпросмотр CSV-файла «`{name}`» |
 | Open `{name}` | the link over a thread's row in the sidebar | Открыть тред «`{name}`» |
 | Open `{name}` (unsubmitted draft) | the link over a thread's row in the sidebar | Открыть тред «`{name}`» (неотправленный черновик) |
 | New thread in `{name}` | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Новый тред в разделе «`{name}`» |
@@ -359,6 +365,8 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ assigned to │ parent | \[…\] │ назначено │ родительскому треду | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
 | \[…\] │ released from │ parent | \[…\] │ освобождено от │ родительского треда | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
 | \[…\] │ transferred to │ parent | \[…\] │ передано │ родительскому треду | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
+| Showing the first │ \[…\] │ of │ \[…\] │ lines. | Показаны первые строки: │ \[…\] │ из │ \[…\] │ в файле. | file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes "Showing the first ", the shown count, " of", " ", the total and " lines." as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them: either may be 1, a file of one line longer than 512 KB shows "1 of 1" (#218) |
+| Too large to display ( │ \[…\] │ changed lines). | Дифф слишком большой для показа ( │ \[…\] │ — число изменённых строк). | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
 
 ## Window titles
 
