@@ -3,6 +3,38 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.31 (bb 0.52.0)
+
+- The usage pickers keep a machine's name and a usage source's label as
+  written (#217): the sidebar usage panel's picker (its button, the items
+  of its menu with their hints, a phone's drawer "Usage source") and
+  Settings → Usage's picker, told by bb's label of the picker read in
+  English ("Usage machine: <name>", "Usage source") and the location's
+  icon; a machine named "Server" or a source labelled "Main" stays so,
+  while bb's "Usage" beside "Usage machine" and the same markup under
+  another label are translated. The panel's hints "Usage machine:
+  <name>", "<machine> usage for all accounts" and "<machine> <provider>
+  usage" are name hints of a new place, `usage-machine`, in all nine
+  languages, the names kept whole; bb's "Provider usage" is translated as
+  before.
+- The usage notes are translated (#219): the plugin's own "Usage could
+  not be refreshed." and "Usage resources could not be listed.", also
+  with "Showing last update." after them, "<message> Showing last
+  update." around one of bb's messages (a provider's own message keeps
+  the whole note English), and the offline notes "<machine> is offline.
+  Showing last update." and "<machine> is offline. Usage will refresh
+  when it reconnects." with the machine's name kept as written. The two
+  messages are literals the strings snapshot does not collect (a call
+  argument and an `error` field of the plugin's server); the extractor is
+  left as it is (#198).
+- The Account Pooler's dialogs keep an account's label (#209): the
+  details dialog, titled by the label alone, keeps it as written while
+  the dialog holds the account's facts and the title is the label of an
+  account a row shows ("Settings" no longer becomes the translation of
+  "Settings"); "Remove <label>?" and "Sign in again to <label>" are
+  `account` name hints, never read by an exact key ("Remove project?" of
+  an account labelled "project"). bb's own titles ("Sign in to Claude",
+  "Set priority") are translated as before.
 ## 0.12.32 (bb 0.52.0)
 
 - A CSV file's preview reads bb's own words in all nine languages (#218):

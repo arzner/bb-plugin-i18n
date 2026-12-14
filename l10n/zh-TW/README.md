@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4380 |
+| translated | 4384 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 133 |
-| hints with the name their place shows | 31 |
+| templates | 134 |
+| hints with the name their place shows | 36 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 49 |
@@ -176,8 +176,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Nothing to update on `{name}`. | `{name}` 上沒有需要更新的項目。 |
 | Nothing to update on all `{n}` machines. | 所有 `{n}` 台機器上都沒有需要更新的項目。 |
 | `{name}` thread limit | `{name}` 上的對話上限 |
-| Usage machine: `{name}` | 用量所在機器：`{name}` |
-| `{name}` usage for all accounts | `{name}` 所有帳號的用量 |
 | Create a worktree from `{name}` | 從 `{name}` 建立工作樹 |
 | Ran `{name}` | 已執行 `{name}` |
 | Ran `{n}` command<br>Ran `{n}` commands | 已執行 `{n}` 個命令 |
@@ -211,6 +209,9 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Showing the first `{n}` columns. | 僅顯示前 `{n}` 欄。 |
 | Showing the first `{n}` rows and `{n2}` columns. | 僅顯示前 `{n}` 列和前 `{n2}` 欄。 |
 | Show `{name}` panel | 顯示「`{name}`」面板 |
+| {label} Showing last update. | {label}顯示上次更新的資料。 |
+| `{name}` is offline. Showing last update. | `{name}` 已離線，顯示上次更新的資料。 |
+| `{name}` is offline. Usage will refresh when it reconnects. | `{name}` 已離線，重新連線後將重新整理用量。 |
 | `{n}` processor<br>`{n}` processors | `{n}` 個處理器 |
 | Auto (`{n}`) | 自動（`{n}`） |
 | `{n}` ready | `{n}` 個就緒 |
@@ -252,10 +253,15 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 專案「`{name}`」在機器「`{name2}`」上的預熱工作樹 |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 專案「`{name}`」的預熱工作樹：資料夾「`{name2}`」的工作樹 |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 專案「`{name}`」在機器「`{name2}`」上的預熱工作樹：資料夾「`{name3}`」的工作樹 |
-| Reorder `{name}` | an account's row in the Account Pooler (its label) | 調整帳號「`{name}`」的順序 |
-| Open `{name}` | an account's row in the Account Pooler (its label) | 開啟帳號「`{name}`」 |
-| `{name}` actions | an account's row in the Account Pooler (its label) | 帳號「`{name}`」的操作 |
-| Open `{name}` details | an account's row in the Account Pooler (its label) | 開啟帳號「`{name}`」的詳細資訊 |
+| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | 用量所在機器：`{name}` |
+| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | `{name}` 所有帳號的用量 |
+| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | `{name}` 上 `{name2}` 的用量 |
+| Reorder `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | 調整帳號「`{name}`」的順序 |
+| Open `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | 開啟帳號「`{name}`」 |
+| `{name}` actions | an account's row in the Account Pooler and the titles of its dialogs (its label) | 帳號「`{name}`」的操作 |
+| Open `{name}` details | an account's row in the Account Pooler and the titles of its dialogs (its label) | 開啟帳號「`{name}`」的詳細資訊 |
+| Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | 移除帳號「`{name}`」？ |
+| Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | 重新登入帳號「`{name}`」 |
 | Open `{name}` | an MCP connection's row | 開啟 MCP 連線「`{name}`」 |
 | `{name}` actions | the header of a skill's page | 技能「`{name}`」的操作 |
 | Enable `{name}` | an automation's row and the header of its page | 啟用自動化「`{name}`」 |

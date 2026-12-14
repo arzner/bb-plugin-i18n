@@ -330,6 +330,14 @@ format is described in the README ("Templates with numbers and names").
    machine's name as written: 在机器“{name}”上未找到。请在上方选择其他机器。; bb's own "this
    machine" in its place is an exact entry, 在这台机器上未找到。请在上方选择其他机器。.
 
+9. **The usage panel's machine and the Account Pooler's dialogs** (#217, #209):
+   the usage panel's picker 用量所在机器：{name}, its tab panel {name} 所有账号的用量 and
+   {name} 上 {name2} 的用量 (`{name}` is the machine or the usage source the picker
+   shows, `{name2}` the provider; both kept as written); the titles of the
+   Account Pooler's dialogs 移除账号“{name}”？ and 重新登录账号“{name}” (`{name}` is the
+   account's label). The details dialog's title is the label alone and stays as
+   written.
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/zh-CN/rows.json`;
@@ -491,6 +499,19 @@ of the section above, the frame is the language's.
 | {n} day limit, {n} hour limit (the Account Pooler's windows by length; everywhere, the number as bb writes it) | 2 天限额, 3 小时限额 |
 | &lt;window&gt; · &lt;reset&gt; (a window's tooltip) | the frame as in English |
 | &lt;window&gt;: &lt;usage&gt;. &lt;reset&gt; (its aria-label) | 每周限额：42% 已用。2 小时后重置 (full-width colon and 。) |
+
+The notes of the usage panel and Settings → Usage (#219) are bb's sentences: the
+plugin's own messages, the same with "Showing last update." after them, a frame
+around one of bb's messages (`{label}`; a provider's own message keeps the whole
+note English), and the offline notes, the machine's name kept as written.
+
+| English | Chinese |
+|---|---|
+| Usage could not be refreshed. | 无法刷新用量。 |
+| Usage resources could not be listed. | 无法列出用量资源。 |
+| &lt;message&gt; Showing last update. | &lt;message&gt;显示上次更新的数据。 |
+| &lt;machine&gt; is offline. Showing last update. | Server 已离线，显示上次更新的数据。 |
+| &lt;machine&gt; is offline. Usage will refresh when it reconnects. | Server 已离线，重新连接后将刷新用量。 |
 
 ## Question card with several questions (#180)
 

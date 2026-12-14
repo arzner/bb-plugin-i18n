@@ -39,6 +39,8 @@ import {
 import { isAgentRowPiece, isBbChildPrompt, rowHoldsAgentWords, type ChildCardKind } from "./agent-words.js";
 import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
 import {
+  ACCOUNT_DIALOG_SELECTOR,
+  ACCOUNT_LABEL_SELECTOR,
   AGENT_TITLE_SELECTOR,
   APPROVAL_CARD_SELECTOR,
   APPROVAL_COMMAND_SELECTOR,
@@ -86,9 +88,16 @@ import {
   TRANSLATE_NO,
   TRANSLATE_YES,
   UNCOLLECTED_SELECTOR,
+  USAGE_MACHINE_LABEL,
   USAGE_PANEL_ACCOUNT_SELECTOR,
+  USAGE_PANEL_SELECTOR,
   USAGE_PANEL_WINDOW_SELECTOR,
+  USAGE_PICKER_BUTTON_NAME_SELECTOR,
+  USAGE_PICKER_ITEM_NAME_SELECTOR,
+  USAGE_PICKER_NAME_SELECTOR,
   USAGE_PROVIDER_TAB_SELECTOR,
+  USAGE_SOURCE_BUTTON_NAME_SELECTOR,
+  USAGE_SOURCE_LABEL,
   USAGE_WINDOW_LEFT_SELECTOR,
   USAGE_WINDOW_NAME_SELECTOR,
   USER_CONTENT_SELECTOR,
@@ -358,6 +367,7 @@ const OPEN_MENU_TRIGGER = 'button[aria-haspopup="menu"][aria-expanded="true"]';
 const ONLY_NAME_HINTS: ReadonlySet<NamePlace> = new Set<NamePlace>([
   "terminal",
   "warm-worktrees",
+  "usage-machine",
   "checkout",
   "account",
   "connection",
@@ -398,6 +408,31 @@ const LABELLED_MENU = '[role="menu"][aria-labelledby],[role="dialog"][aria-label
 const MENU_LABEL = 'button[aria-haspopup="menu"][id],h2[id]';
 /** Where a machine picker's `title` reads "Machine: <name>": its value, or the span of its menu's button. */
 const PICKER_TITLE = '[data-option-display],button[aria-haspopup="menu"] > span[title]:first-child';
+/** Where a picker shows the name of what it picks, a machine's or a usage location's (`pickerShowsName`). */
+const PICKER_NAMES = `${PICKER_NAME_SELECTOR},${USAGE_PICKER_NAME_SELECTOR}`;
+/** The usage panel's picker of a machine or a usage source: the button in the panel's header. */
+const USAGE_PANEL_PICKER = '[data-provider-usage-header] > div > button[aria-haspopup="menu"]';
+/** The usage panel's header (bb 0.52's `provider-usage`), right before its tab panel. */
+const USAGE_PANEL_HEADER = "[data-provider-usage-header]";
+/** A provider's selected tab in that header (`USAGE_PROVIDER_TAB_SELECTOR`). */
+const USAGE_SELECTED_PROVIDER = ':scope > [role="tablist"] > button[role="tab"][class~="w-7"][aria-selected="true"]';
+/** What a provider's tab panel's `aria-label` ends with: "<machine> <provider> usage". */
+const USAGE_SUFFIX = " usage";
+/** bb's own `aria-label` of the tab panel without a machine and a provider. */
+const PROVIDER_USAGE = "Provider usage";
+/** The name in an item of a usage location's menu, read from the item (`USAGE_PICKER_ITEM_NAME_SELECTOR`). */
+const USAGE_ITEM_NAME = ["Laptop", "Layers"]
+  .map((icon) => `:scope > [data-icon="${icon}"]:first-child + span[class~="truncate"]`)
+  .join(",");
+/**
+ * bb 0.52's titles of the Account Pooler's dialogs around an account's
+ * label, each the words before the label and after it: "Remove <label>?",
+ * "Sign in again to <label>" (`accountDialogTitle`).
+ */
+const ACCOUNT_DIALOG_TITLES: readonly (readonly [string, string])[] = [
+  ["Remove ", "?"],
+  ["Sign in again to ", ""],
+];
 /** The answer field of the question card: its `aria-label` is "<short label> answer". */
 const ANSWER_FIELD = `${QUESTION_CARD_SELECTOR} textarea`;
 /** After the short label in the answer field's `aria-label`. */
@@ -1127,7 +1162,8 @@ export class Translator {
           if (
             (candidateElement.hasAttribute("translate") && translationOffThroughout(candidateElement)) ||
             (candidateElement.matches(USER_CONTENT_SELECTOR) && !this.namedByBb(candidateElement)) ||
-            (candidateElement.matches(PICKER_NAME_SELECTOR) && this.machineInPicker(candidateElement))
+            (candidateElement.matches(PICKER_NAMES) && this.pickerShowsName(candidateElement)) ||
+            this.accountDetailsTitle(candidateElement, false)
           ) {
             this.restoreWithin(candidateElement);
             return NodeFilter.FILTER_REJECT;
@@ -1236,6 +1272,17 @@ export class Translator {
     const tooltip = this.tooltipHint(node, english);
     if (tooltip !== undefined) {
       const next = tooltip ?? (ours ? english : null);
+      if (next !== null) this.writeTranslation(node, english, next);
+      this.placedTexts.add(node);
+      return;
+    }
+    // The title of an Account Pooler's dialog that names an account
+    // ("Remove <label>?"): by the account's name hints only. First: on a
+    // phone the dialog is a drawer labelled by its title, which reads like
+    // a group's touch sheet (`sheetTitle`).
+    const dialogTitle = this.accountDialogTitle(node, english);
+    if (dialogTitle !== undefined) {
+      const next = dialogTitle ?? (ours ? english : null);
       if (next !== null) this.writeTranslation(node, english, next);
       this.placedTexts.add(node);
       return;
@@ -1700,6 +1747,8 @@ export class Translator {
     const pool = this.warmWorktreeNames(element, attribute);
     if (pool !== null) return { place: "warm-worktrees", names: [pool] };
     if (attribute !== "aria-label") return null;
+    const usage = this.usageMachineNames(element, english);
+    if (usage !== null) return { place: "usage-machine", names: usage };
     const account = this.accountRowName(element);
     if (account !== null) return { place: "account", names: [account] };
     const connection = this.connectionRowName(element);
@@ -1789,15 +1838,172 @@ export class Translator {
       const button = element.parentElement!.parentElement!;
       return this.originalAttribute(button, "aria-label") === MACHINE_PICKER_LABEL;
     }
-    if (!element.matches(PICKER_ITEM_NAME_SELECTOR)) return false;
+    return element.matches(PICKER_ITEM_NAME_SELECTOR) && this.menuLabelled(element, (label) => label === MACHINE_PICKER_LABEL);
+  }
+
+  /**
+   * Whether the menu `element` is in is labelled (`aria-labelledby`) by a
+   * label that `test` takes, read in English as bb wrote it: Radix's menu
+   * by its button's `aria-label`, a phone's drawer by its heading.
+   */
+  private menuLabelled(element: Element, test: (label: string) => boolean): boolean {
     const menu = element.closest(LABELLED_MENU);
     const ids = menu?.getAttribute("aria-labelledby")?.split(/\s+/) ?? [];
     return ids.some((id) => {
       const label = id.length === 0 ? null : element.ownerDocument.getElementById(id);
       if (label === null || label.contains(element)) return false;
       const name = label.hasAttribute("aria-label") ? this.originalAttribute(label, "aria-label") : this.englishTextOf(label);
-      return name === MACHINE_PICKER_LABEL;
+      return name !== null && test(name);
     });
+  }
+
+  /**
+   * Whether `element`, a place where a picker shows the name of what it
+   * picks (`PICKER_NAMES`), shows a name there: a machine's
+   * (`machineInPicker`) or a usage location's (`usageLocationShown`).
+   */
+  private pickerShowsName(element: Element): boolean {
+    return (
+      (element.matches(PICKER_NAME_SELECTOR) && this.machineInPicker(element)) ||
+      (element.matches(USAGE_PICKER_NAME_SELECTOR) && this.usageLocationShown(element))
+    );
+  }
+
+  /**
+   * Whether `element`, a place where a picker of a usage location shows a
+   * name (`USAGE_PICKER_NAME_SELECTOR`), shows a machine's name or a usage
+   * source's label (#217), by bb's label of the picker read in English as
+   * bb wrote it: the usage panel's button whose `aria-label` is "Usage
+   * machine: <the name it shows>" (its "Usage" beside "Usage machine" is
+   * bb's), Settings → Usage's button labelled "Usage source", and an item
+   * of a menu either button labels, or of the drawer a phone shows it in,
+   * whose heading reads "Usage source".
+   */
+  private usageLocationShown(element: Element): boolean {
+    const button = element.parentElement;
+    if (button === null) return false;
+    if (element.matches(USAGE_PICKER_BUTTON_NAME_SELECTOR)) {
+      const name = this.englishTextOf(element, true, NAME_TEXT_LENGTH);
+      return name.trim().length > 0 && this.originalAttribute(button, "aria-label") === `${USAGE_MACHINE_LABEL}: ${name}`;
+    }
+    if (element.matches(USAGE_SOURCE_BUTTON_NAME_SELECTOR)) return this.originalAttribute(button, "aria-label") === USAGE_SOURCE_LABEL;
+    return (
+      element.matches(USAGE_PICKER_ITEM_NAME_SELECTOR) &&
+      this.menuLabelled(
+        element,
+        (label) => label === USAGE_SOURCE_LABEL || label === USAGE_MACHINE_LABEL || label.startsWith(`${USAGE_MACHINE_LABEL}: `),
+      )
+    );
+  }
+
+  /**
+   * The machine or usage source the usage panel's picker `button` shows
+   * (`usageLocationShown`), exactly as bb wrote it; `null` while it shows
+   * none (bb's "Usage").
+   */
+  private usagePanelMachine(button: Element): string | null {
+    const name = button.querySelector(':scope > span[class~="truncate"]:only-child');
+    return name !== null && this.usageLocationShown(name) ? this.englishTextOf(name, true, NAME_TEXT_LENGTH) : null;
+  }
+
+  /**
+   * The names an `aria-label` of the sidebar's usage panel holds (#217),
+   * exactly as bb wrote them: the machine or the usage source its picker
+   * shows (`usagePanelMachine`), on the picker's button ("Usage machine:
+   * <name>") and on the tab panel ("<machine> usage for all accounts"), and
+   * with the provider the tab panel shows after it ("<machine> <provider>
+   * usage"): the selected provider's tab in the header, or with a single
+   * provider (no tabs) what the hint holds between the machine's name and
+   * " usage". `null` for any other element, while the picker shows no
+   * machine, and for a hint that does not start with the machine's name
+   * (bb's "Provider usage").
+   */
+  private usageMachineNames(element: Element, english: string): PlaceNames[] | null {
+    if (element.matches(USAGE_PANEL_PICKER)) {
+      const machine = this.usagePanelMachine(element);
+      return machine === null ? null : [machine];
+    }
+    if (!element.matches(USAGE_PANEL_SELECTOR)) return null;
+    const header = element.parentElement?.querySelector(`:scope > ${USAGE_PANEL_HEADER}`);
+    const picker = header?.querySelector(':scope > div > button[aria-haspopup="menu"]');
+    const machine = header == null || picker == null ? null : this.usagePanelMachine(picker);
+    if (machine === null || english === PROVIDER_USAGE || !english.startsWith(`${machine} `)) return null;
+    const tab = header!.querySelector(USAGE_SELECTED_PROVIDER);
+    const provider =
+      tab !== null
+        ? this.originalAttribute(tab, "aria-label")
+        : header!.querySelector(':scope > [role="tablist"]') === null && english.endsWith(USAGE_SUFFIX)
+          ? english.slice(machine.length + 1, english.length - USAGE_SUFFIX.length)
+          : null;
+    return provider === null || provider.trim().length === 0 ? [machine] : [machine, [machine, provider]];
+  }
+
+  /**
+   * The Account Pooler's dialog whose title is `title`: an `h2` that labels
+   * a dialog of the plugin (`ACCOUNT_DIALOG_SELECTOR`); `null` for any other
+   * element.
+   */
+  private accountDialogOf(title: Element): Element | null {
+    if (!title.matches("h2") || title.id.length === 0) return null;
+    const dialog = title.parentElement?.closest(ACCOUNT_DIALOG_SELECTOR) ?? null;
+    const ids = dialog?.getAttribute("aria-labelledby")?.split(/\s+/) ?? [];
+    return ids.includes(title.id) ? dialog : null;
+  }
+
+  /**
+   * The labels of the accounts the Account Pooler's rows show
+   * (`ACCOUNT_LABEL_SELECTOR`), exactly as bb wrote them.
+   */
+  private accountLabels(): string[] {
+    const document = this.root.ownerDocument ?? globalThis.document;
+    return [...document.querySelectorAll(ACCOUNT_LABEL_SELECTOR)]
+      .map((label) => this.englishTextOf(label, true, NAME_TEXT_LENGTH))
+      .filter((label) => label.trim().length > 0);
+  }
+
+  /**
+   * Whether `element` is the title of the Account Pooler's dialog that
+   * shows an account's details (#209), or (with `inside`) a node in it: a
+   * title that is the account's label alone, kept as written. The plugin's
+   * dialogs share one shell, the sign-in dialog the details dialog's width
+   * too, and bb names an account in no marker of the dialog; so the dialog
+   * is told by what it holds, the list of the account's facts (`dl`:
+   * "Kind", "Priority", "Last used"), which no other dialog of the plugin
+   * has, and by its title, the label of one of the accounts the Account
+   * Pooler's rows show, read as bb wrote both. Any other title of the
+   * plugin's is bb's ("Set priority", "Sign in to Claude") or a sentence
+   * around a label (`accountDialogTitle`).
+   */
+  private accountDetailsTitle(element: Element, inside = true): boolean {
+    const title = inside ? element.closest("h2") : element;
+    const dialog = title === null ? null : this.accountDialogOf(title);
+    if (dialog === null || dialog.querySelector("dl") === null) return false;
+    const label = this.englishTextOf(title!, true, NAME_TEXT_LENGTH);
+    return label.trim().length > 0 && this.accountLabels().includes(label);
+  }
+
+  /**
+   * The translation of `english`, the text of an Account Pooler dialog's
+   * title (`accountDialogOf`, a single text), where bb wrote an account's
+   * label into one of its sentences (`ACCOUNT_DIALOG_TITLES`: "Remove
+   * <label>?", "Sign in again to <label>"): the label is that of one of the
+   * accounts the Account Pooler's rows show, and the translation the
+   * `account` name hint's with it, or `null` (English) where no entry gives
+   * the title with that label; never an exact key or an ordinary template
+   * ("Remove project?" of an account labelled "project"). `undefined` for
+   * any other text, bb's own titles ("Sign in to Claude") among them, and
+   * for a title the user's own entries translate as a whole (`userLabel`):
+   * it is theirs, as in every place of the name hints (#191).
+   */
+  private accountDialogTitle(node: Text, english: string): string | null | undefined {
+    const title = node.parentElement;
+    if (title === null || title.childNodes.length !== 1 || this.accountDialogOf(title) === null) return undefined;
+    if (this.userLabel(node, title, english)) return undefined;
+    const label = this.accountLabels().find((name) =>
+      ACCOUNT_DIALOG_TITLES.some(([before, after]) => english === `${before}${name}${after}`),
+    );
+    if (label === undefined) return undefined;
+    return this.nameHints?.translate("account", english, label) ?? null;
   }
 
   /**
@@ -2210,16 +2416,22 @@ export class Translator {
 
   /**
    * Whether `element` is (or is inside) a name a person gave: a place of
-   * `USER_CONTENT_SELECTOR`, or a machine's name in a machine picker
-   * (`machineInPicker`), which only bb's label of the picker tells apart.
+   * `USER_CONTENT_SELECTOR`; a machine's name in a machine picker
+   * (`machineInPicker`) or a usage location's in a picker of the usage
+   * panel or Settings → Usage (`usageLocationShown`), which only bb's label
+   * of the picker tells apart; or the title of an Account Pooler's dialog
+   * that shows an account's details (`accountDetailsTitle`).
    */
   private inPersonsName(element: Element): boolean {
     for (let name = closestOf(element, USER_CONTENT_SELECTOR); name !== null; ) {
       if (!this.namedByBb(name)) return true;
       name = name.parentElement === null ? null : closestOf(name.parentElement, USER_CONTENT_SELECTOR);
     }
-    const picked = closestOf(element, PICKER_NAME_SELECTOR);
-    return picked !== null && this.machineInPicker(picked);
+    for (let picked = closestOf(element, PICKER_NAMES); picked !== null; ) {
+      if (this.pickerShowsName(picked)) return true;
+      picked = picked.parentElement === null ? null : closestOf(picked.parentElement, PICKER_NAMES);
+    }
+    return this.accountDetailsTitle(element);
   }
 
   /**
@@ -2509,7 +2721,8 @@ export class Translator {
         element.matches(MACHINE_NAME_LABEL_SELECTOR) ||
         element.matches(USAGE_PANEL_ACCOUNT_SELECTOR) ||
         element.matches(USAGE_PROVIDER_TAB_SELECTOR) ||
-        this.machineCheckbox(element, english)
+        this.machineCheckbox(element, english) ||
+        this.usageItemHint(element, english)
       );
     }
     if (attribute !== "title") return false;
@@ -2533,6 +2746,17 @@ export class Translator {
     if (element.firstElementChild?.matches(CSV_CELL_SELECTOR) === true) return true;
     const subject = element.lastElementChild;
     return subject !== null && element.matches("span") && subject.matches(COMMIT_SELECTOR) && !this.namedByBb(subject);
+  }
+
+  /**
+   * Whether `english`, the `aria-label` of `element`, an item of a usage
+   * location's menu (the usage panel's, on a desktop), is the name the item
+   * shows (`usageLocationShown`), kept as written.
+   */
+  private usageItemHint(element: Element, english: string): boolean {
+    if (!element.matches('[role="menuitemradio"],[role="menuitem"]')) return false;
+    const name = element.querySelector(USAGE_ITEM_NAME);
+    return name !== null && this.usageLocationShown(name) && this.englishTextOf(name, true, NAME_TEXT_LENGTH) === english;
   }
 
   /**

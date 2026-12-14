@@ -611,6 +611,49 @@ export const USAGE_PANEL_ACCOUNT_SELECTOR = `${USAGE_PANEL_SELECTOR} section[ari
  */
 export const USAGE_PROVIDER_TAB_SELECTOR = '[data-provider-usage-header] > [role="tablist"] > button[role="tab"][class~="w-7"]';
 
+/**
+ * bb's labels of the pickers of a usage location (#217, bb 0.52's
+ * `provider-usage`), read in English as bb wrote them, under a translation
+ * of ours: the usage panel's button reads "Usage machine: <name>" while it
+ * shows a machine or a usage source ("Usage machine" and bb's "Usage"
+ * without one); Settings → Usage's button reads "Usage source", and so does
+ * the heading of the drawer either menu opens in on a phone. No other
+ * picker or menu of bb's has these labels.
+ */
+export const USAGE_MACHINE_LABEL = "Usage machine";
+export const USAGE_SOURCE_LABEL = "Usage source";
+
+/** The leading icon of a usage location: a machine's `Laptop`, a usage source's `Layers` (an Account Pooler). */
+const USAGE_LOCATION_ICONS = ["Laptop", "Layers"].map((icon) => `[data-icon="${icon}"]:first-child`);
+
+/**
+ * Where a picker of a usage location shows a machine's name or a usage
+ * source's label (an Account Pooler's own label, else the plugin's name),
+ * by bb 0.52's markup; the translator checks bb's label of the picker
+ * (`USAGE_MACHINE_LABEL`, `USAGE_SOURCE_LABEL`):
+ *
+ * - the usage panel's button (`provider-usage/dist/app.js` `gt`), in the
+ *   panel's header: its one span, the name or bb's "Usage", the button's
+ *   `aria-label` "Usage machine: <name>" with a name;
+ * - Settings → Usage's button (the settings chunk `Q`): the location's icon,
+ *   the name in a `truncate` span, bb's chevron;
+ * - an item of either menu (a portal: a Radix menu labelled by its button,
+ *   on a phone a drawer labelled by its heading): the location's icon, the
+ *   name in a `truncate` span, then bb's check mark.
+ */
+export const USAGE_PICKER_BUTTON_NAME_SELECTOR = '[data-provider-usage-header] > div > button[aria-haspopup="menu"] > span[class~="truncate"]:only-child';
+export const USAGE_SOURCE_BUTTON_NAME_SELECTOR = USAGE_LOCATION_ICONS.map(
+  (icon) => `button[aria-haspopup="menu"] > ${icon} + span[class~="truncate"]`,
+).join(",");
+export const USAGE_PICKER_ITEM_NAME_SELECTOR = ['[role="menuitemradio"]', '[role="menuitem"]']
+  .flatMap((item) => USAGE_LOCATION_ICONS.map((icon) => `${item} > ${icon} + span[class~="truncate"]`))
+  .join(",");
+export const USAGE_PICKER_NAME_SELECTOR = [
+  USAGE_PICKER_BUTTON_NAME_SELECTOR,
+  USAGE_SOURCE_BUTTON_NAME_SELECTOR,
+  USAGE_PICKER_ITEM_NAME_SELECTOR,
+].join(",");
+
 /** An account's card on Settings → Usage (the `provider-usage` settings chunk `X`), named by its `h3`. */
 const USAGE_SETTINGS_ACCOUNT = 'section[class~="@container/usage-settings"] section[aria-labelledby]';
 
@@ -717,6 +760,26 @@ export const CSV_CELL_SELECTOR = [
 ].join(",");
 
 /**
+ * An account's label in its row of the Account Pooler (Settings → Plugins
+ * → Account Pooler, bb 0.52's `account-pool`): the handle that reorders the
+ * account, then its button, the label first in it.
+ */
+export const ACCOUNT_LABEL_SELECTOR =
+  '[data-bb-plugin="account-pool"] div:has(> button[aria-roledescription="sortable"]:first-child) > div:last-child > button:first-child > div:first-child > div:first-child > span:first-child';
+
+/**
+ * A dialog of the Account Pooler (#209, bb 0.52's `account-pool`, the
+ * plugin's dialog shell `kn`): Radix's dialog on a desktop, bb's drawer on a
+ * phone, each with the plugin's root marker; its title is the `h2` that
+ * labels it (`aria-labelledby`). Every dialog of the plugin has that shell:
+ * an account's details, titled with the account's label alone; "Remove
+ * <label>?"; "Sign in again to <label>"; and bb's own titles ("Sign in to
+ * Claude", "Set priority"). The translator tells them apart
+ * (`accountDialogTitle`).
+ */
+export const ACCOUNT_DIALOG_SELECTOR = '[role="dialog"][data-bb-plugin="account-pool"]';
+
+/**
  * Names a person gives in bb's built-in plugins, where the name hints of
  * #195 read them (translator.ts `namePlace`), in bb 0.52's markup: an
  * account's label in its Account Pooler row (the handle that reorders it,
@@ -730,7 +793,7 @@ export const CSV_CELL_SELECTOR = [
  * `USER_CONTENT_SELECTOR`.
  */
 export const PLUGIN_RESOURCE_NAME_SELECTOR = [
-  '[data-bb-plugin="account-pool"] div:has(> button[aria-roledescription="sortable"]:first-child) > div:last-child > button:first-child > div:first-child > div:first-child > span:first-child',
+  ACCOUNT_LABEL_SELECTOR,
   '[data-bb-plugin="bb--mcp-gateway"] li > button:only-child > span:nth-child(2) > span:first-child',
   '[data-bb-plugin="automations"] [data-resource-row] > span:nth-child(2) > button:first-child > span > span:first-child',
   '[data-bb-plugin="automations"] h1.truncate:first-child',

@@ -253,13 +253,14 @@ in every language:
 | a folder's name | the name above a folder's path on a project's settings page (a machine's checkout of the project and its extra folders, bb 0.52) | the first span of the row's title (`div.break-words`) in a settings row (`[role="listitem"]`) whose description is the path in `span.block.truncate.font-mono`, a shape no other settings row has (`FOLDER_ROW_NAME_SELECTOR`) |
 | a commit's subject (bb 0.52) | the Info panel's "Commits": a commit's row, with its hint | the name's button in a tree row led by the commit's dot (`li:has(> span > span[class~="size-[7px]"])`, a size no other place of bb's uses) in `section[data-info-section]` (`COMMIT_SUBJECT_SELECTOR`) |
 | | the commit chip of the notice "Commit created" ("a1b2c3d · Fix the parser"), with its hint, and a commit in the Diff tab's picker of what to show: its button, and its item in the picker's menu with the hint "<sha> <subject>" | the short sha and the subject after it in an element that holds the two and nothing else of bb's (`COMMIT_SELECTOR`), and that element's `title`: the chip's `span[title]` with a `font-mono` sha, a dot and a `truncate` subject, all `whitespace-pre`; the picker's `span.items-baseline` with a `font-mono text-muted-foreground` sha and a `truncate` subject; each only while the sha reads a short sha (lowercase hex, 4 to 64 characters: git's least with `core.abbrev`, seven by default, a whole SHA-256 sha with `core.abbrev=no`), and read again when bb adds or drops the sha before a label that reads the same. bb's choices of the picker ("All changes", "Uncommitted changes") come without a sha |
-| an account's label, an MCP connection's name, an automation's or a skill's name | their rows in the Account Pooler, the MCP gateway and the automations, and the heading of an automation's or a skill's page (bb 0.52), whose hints hold the names (see the name hints below) | the label first in an account's button after the handle that reorders it (`button[aria-roledescription="sortable"]`) in `[data-bb-plugin="account-pool"]`; the name above the address in a connection's one button (`li > button:only-child`) in `[data-bb-plugin="bb--mcp-gateway"]`; the name in a row's button (`[data-resource-row]`) in `[data-bb-plugin="automations"]`; `h1.truncate` in `[data-bb-plugin="automations"]` and `[data-bb-plugin="bb--skills"]`, whose only `h1` is the page's title (`PLUGIN_RESOURCE_NAME_SELECTOR`) |
+| an account's label, an MCP connection's name, an automation's or a skill's name | their rows in the Account Pooler, the MCP gateway and the automations, and the heading of an automation's or a skill's page (bb 0.52), whose hints hold the names (see the name hints below); the title of the Account Pooler's dialog of an account's details, the label alone (#209) | the label first in an account's button after the handle that reorders it (`button[aria-roledescription="sortable"]`) in `[data-bb-plugin="account-pool"]`; the name above the address in a connection's one button (`li > button:only-child`) in `[data-bb-plugin="bb--mcp-gateway"]`; the name in a row's button (`[data-resource-row]`) in `[data-bb-plugin="automations"]`; `h1.truncate` in `[data-bb-plugin="automations"]` and `[data-bb-plugin="bb--skills"]`, whose only `h1` is the page's title (`PLUGIN_RESOURCE_NAME_SELECTOR`); the `h2` that labels a dialog of the Account Pooler (`[role="dialog"][data-bb-plugin="account-pool"]`, `ACCOUNT_DIALOG_SELECTOR`, a phone's drawer too) that holds the account's facts (`dl`: "Kind", "Priority", "Last used"; no other dialog of the plugin has one), while the title is the label of an account a row of the Account Pooler shows (`ACCOUNT_LABEL_SELECTOR`), both read as bb wrote them; the plugin's other titles ("Set priority", "Sign in to Claude") are bb's, and the two that hold a label are name hints |
 | a branch's name | the branch under a thread's composer, an existing branch in the branch picker of a new thread's workspace | `button[data-promptbox-hide-branch-compact]`; `button[data-branch-picker-row][data-value^="branch:"]` |
 | an account's name (bb 0.52) | the sidebar's usage panel: an account's name over its windows (the label a person gave the account, as the Account Pooler shows it, else the account's e-mail, else the provider's name) with its hint, the e-mail under it, and the account's `aria-label` (its name, after the provider's where the panel shows all providers' accounts) | the `h3` in the header of an account's `section[aria-label]` in `[data-provider-usage-header] ~ [role="tabpanel"]`, and that section's `p[title]`; the section's `aria-label` is kept as bb wrote it (`ACCOUNT_NAME_SELECTOR`) |
 | | the usage panel's tab of a provider where the panel shows more than one: its `aria-label` and `title`, the provider's name | a `button[role="tab"].w-7` (the provider's icon only) in `[data-provider-usage-header] > [role="tablist"]` (`USAGE_PROVIDER_TAB_SELECTOR`); bb's "All accounts" tab (`px-2`, showing "All") is translated |
 | | Settings → Usage: the provider's name over an account's card, and the account's label or e-mail under it | the `h3` in the header of a card's `section[aria-labelledby]` in `section[class~="@container/usage-settings"]`, and the `p.truncate` right after it; bb's note of a failed refresh after the name does not truncate |
 | a machine's name (the one you gave it, or the host name it reported when paired; bb 0.52) | Settings → Machines, the composer's machine picker (its button, a machine's group with "this machine", a machine as an option with its hint, the heading of the only machine when it is not this one), the machine under a thread's composer | bb's MachineLabel, `span > svg[data-icon^="machine:"] + span`, outside the `dt` of the Info panel; `[data-machine-target-content] > [data-machine-target-icon] + span` in a `[role="option"][data-value^="machine:"]` (a provider in line with a machine has the same markup and stays bb's label); the span after the status dot in `[cmdk-group-heading]`; the heading's own text in a `[cmdk-group]` of `provider:host_…` options or bb's `host-unavailable`; the `aria-label` of `[role="option"][data-value^="machine:"]` |
 | | the machine's group in the sidebar organized by machine, with its `title` | `span[title]` in the `group-label` of `[data-sidebar-visibility-group^="machine:"]` |
+| a machine's name or a usage source's label (bb 0.52) | the sidebar's usage panel: its picker's button, the items of its menu (also a phone's drawer "Usage source"), with an item's `aria-label`; Settings → Usage: the picker's button and its menu's items (#217) | the name in the picker's button only while its `aria-label`, read as bb wrote it, is "Usage machine: <that name>" (`[data-provider-usage-header] > div > button[aria-haspopup="menu"] > span.truncate`; bb's "Usage" beside "Usage machine" is translated); the name after the location's icon (`[data-icon="Laptop"]`, a source's `[data-icon="Layers"]`) in the button labelled "Usage source" and in the items (`[role="menuitemradio"]`, `[role="menuitem"]`) of a menu labelled by either button, or of the drawer headed "Usage source" (`USAGE_PICKER_NAME_SELECTOR`); the same markup under another label is translated. The panel's hints with the name are name hints (`usage-machine`, below) |
 | | the last crumb of a machine's settings page, a project's folders by machine, the machine row of a thread's Info panel, a machine's row on the updates page | `[aria-current="page"]` after the crumb `a[href$="/settings/machines"]`; the link after the machine's icon in a settings row; `dd > span[title] > span:first-child` after a `dt` with the machine's icon; the first piece after the icon in `[data-updates-machine]` |
 | | a machine a machine provider made (a cloud machine), whose MachineLabel shows the provider's logo in place of the icon: its row in Settings → Machines, the composer's machine button and list of machines, the machine under a thread's composer next to the project, the Info panel | the span after the logo (`span[aria-hidden="true"]`) in each of these places only, since the same logo span leads an agent's or an environment's label: `[data-machine-row] > a`, the only child of a `button[data-promptbox-shrinkable-control]`'s content, `[role="option"][data-value^="host_"]` after the status dot, the span after a `[data-option-display]`, `dd > span[title$=" (connected)"] > span:first-child` (or "offline", "unavailable") after a `dt` with the logo; a plugin's own icon (`data-icon-root`) is no logo |
 | | Settings → Plugins → Concurrency limit: a machine's row, and its field's hint "<name> thread limit" | the row's title in the rows of the section with a heading ("Host limits") of `[data-bb-plugin="concurrency-limit"]`; the hint by the template `{name} thread limit` only, the name as bb wrote it |
@@ -395,7 +396,8 @@ is one of the entries for that place with exactly that name in place of
 | `plugin`: the header of a plugin's page (`…/plugins/<id>`), a plugin's card in bb's lists of cards (the catalog, also beside a plugin's details, and an author's plugins: `#plugins-browse-results`, `#plugin-author-results`), and its row in bb's section "More from this author" (a plugin's page, its pane among the installed plugins) | "{name} actions", "{name} settings", "Enable {name}", "Disable {name}" (the page's switch, a card's switch), "Open {name} details" (a card's button, a row's button) | the page's heading, the card's or the row's name, with its tag ("Account Pooler [Experimental]"); a built-in plugin's name as the glossary words it, a third-party plugin's as its author wrote it, exactly as the heading, card or row shows it |
 | `terminal`: the `title` of the machine a terminal starts on (a new tab's "Start terminal", a file preview's header), on its value or its menu's button | "Machine: {name}" | the machine's name the value or the button shows, in a picker labelled "Machine" (see the table above); bb's "Loading…" and "No machines" have exact entries ("Machine: Loading…") |
 | `warm-worktrees`: Settings → Plugins → Worktree, a project's count menu, a machine's count menu (a project with checkouts on several machines) and a folder's checkbox | "{name} warm worktrees", "{name} warm worktrees on {name2}", "{name} warm worktrees: worktree of {name2}", "{name} warm worktrees on {name2}: worktree of {name3}" | the titles of the rows from the project's down to the control's own: `{name}` the project, `{name2}` the machine, the folder (its last path segment, as the row shows it) last |
-| `account`: an account's row in the Account Pooler (Settings → Plugins → Account Pooler) | "Reorder {name}", "Open {name}", "{name} actions", "Open {name} details" | the account's label, the first span in the row's button, kept as written there too |
+| `usage-machine`: the sidebar's usage panel, its picker's button and its tab panel (#217) | "Usage machine: {name}", "{name} usage for all accounts", "{name} {name2} usage" | the machine or the usage source the picker's button shows (see the table above); `{name2}` the provider the tab panel shows: the selected provider's tab (its `aria-label`), or with a single provider (no tabs) what the hint holds between the machine and " usage". bb's "Usage machine" and "Provider usage" are exact entries |
+| `account`: an account's row in the Account Pooler (Settings → Plugins → Account Pooler) and the titles of its dialogs | "Reorder {name}", "Open {name}", "{name} actions", "Open {name} details"; the dialogs' titles "Remove {name}?", "Sign in again to {name}" (#209) | the account's label, the first span in the row's button, kept as written there too; for a dialog's title (an `h2` that labels a dialog of the plugin, `ACCOUNT_DIALOG_SELECTOR`), the label of an account a row shows, the title never read by an exact key or an ordinary template ("Remove project?" of an account labelled "project") |
 | `connection`: an MCP connection's row (Settings → Plugins → MCP connections) | "Open {name}" | the connection's name in the row's button, above its address, kept as written there too |
 | `skill`: the menu in the header of a skill's page (the library's or the registry's, on its own address or in a panel beside a thread; told by the plugin's root and the page's header, the plugin's only `h1`) | "{name} actions" | the page's one heading, kept as written there too |
 | `automation`: an automation's row (its switch, also one bb turned off with a reason, and its menu) and the menu in the header of its page (also while it is edited, and in a panel beside a thread) | "Enable {name}", "Disable {name}", "{name} actions" | the name in the row's button; the page's one heading; both kept as written there too |
@@ -744,6 +746,22 @@ under it, and the account's `aria-label` (`ACCOUNT_NAME_SELECTOR`, see
 where the panel shows several (`USAGE_PROVIDER_TAB_SELECTOR`): an Account Pooler account labelled
 "Personal" or "Main" keeps its label, while bb's "Loading usage…" in its
 place is translated.
+
+The picker in the panel's header shows the machine or the usage source
+whose usage the panel shows, its name kept as written, in the button and
+in the menu, as in Settings → Usage's picker (#217, see
+[Names you gave](#names-you-gave)); the button's hint "Usage machine:
+<name>" and the tab panel's "<machine> usage for all accounts", "<machine>
+<provider> usage" are translated around the names by the `usage-machine`
+[name hints](#templates-with-numbers-and-names). The notes the panel and
+Settings → Usage show over an account's windows and in their notices are
+bb's sentences: the plugin's own "Usage could not be refreshed." and
+"Usage resources could not be listed." (exact entries, also with "Showing
+last update." after them), "<message> Showing last update." around one of
+bb's messages (`{label}`: a provider's own message keeps the whole note
+English), and "<machine> is offline. Showing last update.", "<machine> is
+offline. Usage will refresh when it reconnects." with the machine's name
+kept as written (#219).
 
 ### Window title
 
@@ -1198,8 +1216,13 @@ lists the places):
   warm worktrees (Settings → Plugins → Worktree); its hints hold up to three
   names, in the order bb writes them: `{name}` the project, `{name2}` the
   machine or the folder, `{name3}` the folder after a machine.
-- `"account"`, `"connection"`: an account's row in the Account Pooler
-  (`{name}` is its label) and an MCP connection's row.
+- `"usage-machine"`: the sidebar's usage panel; `{name}` is the machine
+  or the usage source its picker shows, `{name2}` the provider its tab
+  panel shows. Two names here may stand side by side ("{name} {name2}
+  usage"): the page gives the first, so a space between them is enough.
+- `"account"`, `"connection"`: an account's row in the Account Pooler and
+  the titles of its dialogs (`{name}` is its label), and an MCP
+  connection's row.
 - `"skill"`, `"automation"`: the menu in the header of a skill's or an
   automation's page (`{name}` is the page's heading), and an automation's
   row (its switch and its menu).
@@ -1208,7 +1231,7 @@ An entry holds when its English with the place's names in place of
 `{name}` (`{name2}`, …) is the whole hint, character for character, as bb
 builds it. Such an entry has `{name}`, and only in a place with several
 names `{name2}` and `{name3}` in turn, each once, with English words between
-them; no other placeholder, one English spelling and one form, and its
+them (in `usage-machine` anything but nothing, one space too); no other placeholder, one English spelling and one form, and its
 translation holds each of them exactly once, in any order: a name is never
 dropped or doubled. The same English may have an entry for several places ("{name}
 actions"). An unknown field on any template, an unknown place, another
@@ -1860,10 +1883,7 @@ section.
   skills go in … on <name>, replacing any copy already there.", which no
   language translates yet (#165). A sentence of bb's that
   holds a machine's name in one string ("Nothing to update on Server.",
-  "Server is offline.") keeps the name only through a template. The
-  machine picker of the usage panel and of Settings → Usage shows a
-  machine's name, or a usage source's label, without a marker of its own
-  either (#217); the account names beside it are kept.
+  "Server is offline.") keeps the name only through a template.
   A file's name (#204) is still translated when it equals a key where bb
   0.52 shows it with nothing that tells a file apart: the label of a file
   preview's tab, with its hint, in the panel's compact strip of tabs

@@ -53,8 +53,17 @@
  *   ("<project> warm worktrees on <machine>"), and the folder last
  *   ("<project> warm worktrees: worktree of <folder>", `{name2}`; with a
  *   machine, `{name3}`).
- * - `account`: an account's row in the Account Pooler; `{name}` is the
- *   account's label.
+ * - `usage-machine`: the sidebar's usage panel, the `aria-label` of its
+ *   machine picker's button ("Usage machine: <name>") and of its tab panel
+ *   ("<machine> usage for all accounts", "<machine> <provider> usage");
+ *   `{name}` is the machine or the usage source the picker shows, `{name2}`
+ *   the provider whose tab is selected (with one provider, what the hint
+ *   holds between the machine's name and " usage"). The two names stand
+ *   side by side with a space between them: the page gives the first, so
+ *   the hint is never split (`ADJACENT_NAMES`).
+ * - `account`: an account's row in the Account Pooler, and the titles of
+ *   its dialogs that name it ("Remove <label>?", "Sign in again to
+ *   <label>"); `{name}` is the account's label.
  * - `connection`: an MCP connection's row (MCP gateway).
  * - `skill`: the menu in the header of a skill's page.
  * - `automation`: an automation's row (its switch and its menu) and the
@@ -68,9 +77,9 @@
  *   {name}" on a file "Open workspace in Rome.csv").
  *
  * In the places of a checkout, an account, a connection, a skill, an
- * automation, a CSV table, a terminal and the warm worktrees, every hint the
- * translator reads holds the name: one that no entry of the place gives
- * stays English.
+ * automation, a CSV table, a terminal, the warm worktrees and the usage
+ * panel's machine, every hint the translator reads holds the name: one that
+ * no entry of the place gives stays English.
  *
  * An entry has `{name}`, and in a place with several names `{name2}` and
  * `{name3}` in turn, each once, no other placeholder, one English spelling
@@ -90,6 +99,7 @@ export const NAME_PLACES = [
   "plugin",
   "terminal",
   "warm-worktrees",
+  "usage-machine",
   "account",
   "connection",
   "skill",
@@ -110,12 +120,23 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
   plugin: 1,
   terminal: 1,
   "warm-worktrees": 3,
+  "usage-machine": 2,
   account: 1,
   connection: 1,
   skill: 1,
   automation: 1,
   csv: 1,
 };
+
+/**
+ * The places whose hints may hold two names with no English word between
+ * them: the usage panel's "<machine> <provider> usage". Elsewhere words
+ * between two names tell where one ends ("Pool {name} {name2}" could split
+ * "Pool A B C" two ways); here the page gives the machine's name, so the
+ * hint is read with it (`translate`) and never split. Only `namesIn`, which
+ * explains a hint without the page, takes one of the readings.
+ */
+const ADJACENT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["usage-machine"]);
 
 /**
  * The names a place shows, in the order of its hints' `{name}`, `{name2}`,
@@ -200,8 +221,13 @@ export function describePlace(place: NamePlace): string {
         "a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes " +
         "(the project's name first, then the machine's, the folder's last)"
       );
+    case "usage-machine":
+      return (
+        "the sidebar's usage panel, its machine picker's button and its tab panel " +
+        "(the machine or the usage source first, then the provider)"
+      );
     case "account":
-      return "an account's row in the Account Pooler (its label)";
+      return "an account's row in the Account Pooler and the titles of its dialogs (its label)";
     case "connection":
       return "an MCP connection's row";
     case "skill":
@@ -241,8 +267,10 @@ export function checkNameHintEntry(
     throw new Error(`${where}: "${en}": a name hint needs English words around ${SLOT}`);
   }
   // Words between two names tell where one ends: "Pool {name} {name2}"
-  // could split "Pool A B C" two ways.
-  if (en.split(PLACEHOLDER).some((piece, index, all) => index % 2 === 0 && index > 0 && index < all.length - 1 && !/[A-Za-z]{2}/.test(piece))) {
+  // could split "Pool A B C" two ways. Where the page gives the first name
+  // (`ADJACENT_NAMES`), something between them is enough, a space.
+  const between = ADJACENT_NAMES.has(place) ? /\S|^ $/ : /[A-Za-z]{2}/;
+  if (en.split(PLACEHOLDER).some((piece, index, all) => index % 2 === 0 && index > 0 && index < all.length - 1 && !between.test(piece))) {
     throw new Error(`${where}: "${en}": two names without English words between them`);
   }
   if (en.length > MAX_NAME_HINT_LENGTH) {

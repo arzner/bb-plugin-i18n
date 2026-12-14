@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5975 |
+| translated | 5979 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 131 |
-| hints with the name their place shows | 31 |
+| templates | 132 |
+| hints with the name their place shows | 36 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 49 |
@@ -73,8 +73,8 @@ In alphabetical order of the English text.
 | [3](strings-03.md) | Failed to update pull request | Move pane |
 | [4](strings-04.md) | Move right | Quit the browser first so its cookie dat… |
 | [5](strings-05.md) | Quota switch threshold | Split |
-| [6](strings-06.md) | Split diff view | Work › Q3 |
-| [7](strings-07.md) | Worked | 🧠 Extended |
+| [6](strings-06.md) | Split diff view | Work on host |
+| [7](strings-07.md) | Work remotely | 🧠 Extended |
 
 ## Templates
 
@@ -175,8 +175,6 @@ examples of the numbers it is used for.
 | Nothing to update on `{name}`. | Nichts zu aktualisieren auf `{name}`. |
 | Nothing to update on all `{n}` machines. | Nichts zu aktualisieren auf allen `{n}` Rechnern. |
 | `{name}` thread limit | Limit für Threads auf `{name}` |
-| Usage machine: `{name}` | Rechner für die Nutzung: `{name}` |
-| `{name}` usage for all accounts | Nutzung von `{name}` für alle Konten |
 | Create a worktree from `{name}` | Worktree aus `{name}` erstellen |
 | Ran `{name}` | `{name}` ausgeführt |
 | Ran `{n}` command<br>Ran `{n}` commands | **1:** Ausgeführt: `{n}` Befehl<br>**0, 2, 3:** Ausgeführt: `{n}` Befehle |
@@ -213,6 +211,9 @@ examples of the numbers it is used for.
 | Showing the first `{n}` columns. | Die ersten `{n}` Spalten werden angezeigt. |
 | Showing the first `{n}` rows and `{n2}` columns. | Die ersten `{n}` Zeilen und `{n2}` Spalten werden angezeigt. |
 | Show `{name}` panel | Bereich „`{name}`“ anzeigen |
+| {label} Showing last update. | {label} Der letzte Stand wird angezeigt. |
+| `{name}` is offline. Showing last update. | `{name}` ist offline. Der letzte Stand wird angezeigt. |
+| `{name}` is offline. Usage will refresh when it reconnects. | `{name}` ist offline. Die Nutzung wird aktualisiert, sobald der Rechner wieder verbunden ist. |
 | `{n}` processor<br>`{n}` processors | **1:** `{n}` Prozessor<br>**0, 2, 3:** `{n}` Prozessoren |
 | Auto (`{n}`) | Auto (`{n}`) |
 | `{n}` ready | `{n}` bereit |
@@ -254,10 +255,15 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“ auf Rechner „`{name2}`“ |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“: Worktree des Ordners „`{name2}`“ |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Vorbereitete Worktrees des Projekts „`{name}`“ auf Rechner „`{name2}`“: Worktree des Ordners „`{name3}`“ |
-| Reorder `{name}` | an account's row in the Account Pooler (its label) | Konto „`{name}`“ verschieben |
-| Open `{name}` | an account's row in the Account Pooler (its label) | Konto „`{name}`“ öffnen |
-| `{name}` actions | an account's row in the Account Pooler (its label) | Aktionen für Konto „`{name}`“ |
-| Open `{name}` details | an account's row in the Account Pooler (its label) | Details zum Konto „`{name}`“ öffnen |
+| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Rechner für die Nutzung: `{name}` |
+| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Nutzung von `{name}` für alle Konten |
+| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Nutzung von `{name2}` auf `{name}` |
+| Reorder `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Konto „`{name}`“ verschieben |
+| Open `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Konto „`{name}`“ öffnen |
+| `{name}` actions | an account's row in the Account Pooler and the titles of its dialogs (its label) | Aktionen für Konto „`{name}`“ |
+| Open `{name}` details | an account's row in the Account Pooler and the titles of its dialogs (its label) | Details zum Konto „`{name}`“ öffnen |
+| Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | Konto „`{name}`“ entfernen? |
+| Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Erneut bei Konto „`{name}`“ anmelden |
 | Open `{name}` | an MCP connection's row | MCP-Verbindung „`{name}`“ öffnen |
 | `{name}` actions | the header of a skill's page | Aktionen für Skill „`{name}`“ |
 | Enable `{name}` | an automation's row and the header of its page | Automatisierung „`{name}`“ aktivieren |

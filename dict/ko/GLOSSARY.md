@@ -418,6 +418,14 @@ format is described in the README ("Templates with numbers and names").
    없습니다. 위에서 다른 머신을 선택하세요.; bb's own "this machine" in its place is an exact
    entry, 이 머신에서 찾을 수 없습니다. 위에서 다른 머신을 선택하세요..
 
+11. **The usage panel's machine and the Account Pooler's dialogs** (#217, #209):
+   the usage panel's picker 사용량 머신: {name}, its tab panel {name} 모든 계정 사용량 and
+   {name} {name2} 사용량 (`{name}` is the machine or the usage source the picker
+   shows, `{name2}` the provider; both kept as written); the titles of the
+   Account Pooler's dialogs “{name}” 계정을 제거하시겠습니까? and “{name}” 계정에 다시 로그인
+   (`{name}` is the account's label). The details dialog's title is the label
+   alone and stays as written.
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/ko/rows.json`;
@@ -601,6 +609,19 @@ of the section above, the frame is the language's.
 | {n} day limit, {n} hour limit (the Account Pooler's windows by length; everywhere, the number as bb writes it) | 2일 한도, 3시간 한도 |
 | &lt;window&gt; · &lt;reset&gt; (a window's tooltip) | the frame as in English |
 | &lt;window&gt;: &lt;usage&gt;. &lt;reset&gt; (its aria-label) | the frame as in English |
+
+The notes of the usage panel and Settings → Usage (#219) are bb's sentences: the
+plugin's own messages, the same with "Showing last update." after them, a frame
+around one of bb's messages (`{label}`; a provider's own message keeps the whole
+note English), and the offline notes, the machine's name kept as written.
+
+| English | Korean |
+|---|---|
+| Usage could not be refreshed. | 사용량을 새로 고칠 수 없습니다. |
+| Usage resources could not be listed. | 사용량 리소스 목록을 가져올 수 없습니다. |
+| &lt;message&gt; Showing last update. | &lt;message&gt; 마지막 업데이트를 표시합니다. |
+| &lt;machine&gt; is offline. Showing last update. | “Server” 머신이 오프라인입니다. 마지막 업데이트를 표시합니다. |
+| &lt;machine&gt; is offline. Usage will refresh when it reconnects. | “Server” 머신이 오프라인입니다. 다시 연결되면 사용량을 새로 고칩니다. |
 
 ## Question card with several questions (#180)
 

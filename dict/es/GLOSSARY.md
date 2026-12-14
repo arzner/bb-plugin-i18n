@@ -387,6 +387,15 @@ format is described in the README ("Templates with numbers and names").
    arriba.»; bb's own "this machine" in its place is an exact entry, «No se
    encontró en esta máquina. Elige otra máquina arriba.».
 
+10. **The usage panel's machine and the Account Pooler's dialogs** (#217, #209):
+   the usage panel's picker «Máquina del uso: {name}», its tab panel «Uso de
+   {name} en todas las cuentas» and «Uso de {name2} en {name}» (`{name}` is the
+   machine or the usage source the picker shows, `{name2}` the provider; both
+   kept as written); the titles of the Account Pooler's dialogs «¿Quitar la
+   cuenta «{name}»?» and «Volver a iniciar sesión en la cuenta «{name}»»
+   (`{name}` is the account's label). The details dialog's title is the label
+   alone and stays as written.
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/es/rows.json`;
@@ -565,6 +574,19 @@ of the section above, the frame is the language's.
 | {n} day limit, {n} hour limit (the Account Pooler's windows by length; everywhere, the number as bb writes it) | Límite de 2 días, Límite de 3 horas |
 | &lt;window&gt; · &lt;reset&gt; (a window's tooltip) | the frame as in English |
 | &lt;window&gt;: &lt;usage&gt;. &lt;reset&gt; (its aria-label) | the frame as in English |
+
+The notes of the usage panel and Settings → Usage (#219) are bb's sentences: the
+plugin's own messages, the same with "Showing last update." after them, a frame
+around one of bb's messages (`{label}`; a provider's own message keeps the whole
+note English), and the offline notes, the machine's name kept as written.
+
+| English | Spanish |
+|---|---|
+| Usage could not be refreshed. | No se pudo actualizar el uso. |
+| Usage resources could not be listed. | No se pudieron listar los recursos de uso. |
+| &lt;message&gt; Showing last update. | &lt;message&gt; Se muestra la última actualización. |
+| &lt;machine&gt; is offline. Showing last update. | Server está sin conexión. Se muestra la última actualización. |
+| &lt;machine&gt; is offline. Usage will refresh when it reconnects. | Server está sin conexión. El uso se actualizará cuando se vuelva a conectar. |
 
 ## Question card with several questions (#180)
 

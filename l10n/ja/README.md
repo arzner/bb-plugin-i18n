@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4821 |
+| translated | 4825 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 133 |
-| hints with the name their place shows | 31 |
+| templates | 134 |
+| hints with the name their place shows | 36 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 1 |
 | sentences translated as one unit | 51 |
@@ -172,8 +172,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Nothing to update on `{name}`. | `{name}` には更新がありません。 |
 | Nothing to update on all `{n}` machines. | `{n}` 台すべてのマシンに更新がありません。 |
 | `{name}` thread limit | `{name}` のスレッド上限 |
-| Usage machine: `{name}` | 使用量を取得するマシン：`{name}` |
-| `{name}` usage for all accounts | `{name}` のすべてのアカウントの使用量 |
 | Create a worktree from `{name}` | `{name}` からワークツリーを作成 |
 | Ran `{name}` | `{name}` を実行しました |
 | Ran `{n}` command<br>Ran `{n}` commands | 実行しました：`{n}`件のコマンド |
@@ -211,6 +209,9 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Showing the first `{n}` columns. | 最初の`{n}`列を表示しています。 |
 | Showing the first `{n}` rows and `{n2}` columns. | 最初の`{n}`行と`{n2}`列を表示しています。 |
 | Show `{name}` panel | 「`{name}`」パネルを表示 |
+| {label} Showing last update. | {label}前回の更新内容を表示しています。 |
+| `{name}` is offline. Showing last update. | `{name}` はオフラインです。前回の更新内容を表示しています。 |
+| `{name}` is offline. Usage will refresh when it reconnects. | `{name}` はオフラインです。再接続すると使用量が更新されます。 |
 | `{n}` processor<br>`{n}` processors | プロセッサー`{n}`個 |
 | Auto (`{n}`) | 自動（`{n}`） |
 | `{n}` ready | `{n}`件準備完了 |
@@ -252,10 +253,15 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | マシン「`{name2}`」上のプロジェクト「`{name}`」の準備済みワークツリー |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | プロジェクト「`{name}`」の準備済みワークツリー：フォルダー「`{name2}`」のワークツリー |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | マシン「`{name2}`」上のプロジェクト「`{name}`」の準備済みワークツリー：フォルダー「`{name3}`」のワークツリー |
-| Reorder `{name}` | an account's row in the Account Pooler (its label) | アカウント「`{name}`」を並べ替え |
-| Open `{name}` | an account's row in the Account Pooler (its label) | アカウント「`{name}`」を開く |
-| `{name}` actions | an account's row in the Account Pooler (its label) | アカウント「`{name}`」の操作 |
-| Open `{name}` details | an account's row in the Account Pooler (its label) | アカウント「`{name}`」の詳細を開く |
+| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | 使用量を取得するマシン：`{name}` |
+| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | `{name}` のすべてのアカウントの使用量 |
+| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | `{name}` の `{name2}` の使用量 |
+| Reorder `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | アカウント「`{name}`」を並べ替え |
+| Open `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | アカウント「`{name}`」を開く |
+| `{name}` actions | an account's row in the Account Pooler and the titles of its dialogs (its label) | アカウント「`{name}`」の操作 |
+| Open `{name}` details | an account's row in the Account Pooler and the titles of its dialogs (its label) | アカウント「`{name}`」の詳細を開く |
+| Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | アカウント「`{name}`」を削除しますか？ |
+| Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | アカウント「`{name}`」にもう一度サインイン |
 | Open `{name}` | an MCP connection's row | MCP 接続「`{name}`」を開く |
 | `{name}` actions | the header of a skill's page | スキル「`{name}`」の操作 |
 | Enable `{name}` | an automation's row and the header of its page | オートメーション「`{name}`」を有効にする |

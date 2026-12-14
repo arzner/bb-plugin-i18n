@@ -266,5 +266,21 @@
   {
     "en": "Show thread info panel",
     "es": "Mostrar panel de info del hilo"
+  },
+  {
+    "en": "Usage could not be refreshed.",
+    "es": "No se pudo actualizar el uso."
+  },
+  {
+    "en": "Usage resources could not be listed.",
+    "es": "No se pudieron listar los recursos de uso."
+  },
+  {
+    "en": "Usage could not be refreshed. Showing last update.",
+    "es": "No se pudo actualizar el uso. Se muestra la última actualización."
+  },
+  {
+    "en": "Usage resources could not be listed. Showing last update.",
+    "es": "No se pudieron listar los recursos de uso. Se muestra la última actualización."
   }
 ]

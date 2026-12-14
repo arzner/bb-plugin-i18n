@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4379 |
+| translated | 4383 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 132 |
-| hints with the name their place shows | 31 |
+| templates | 133 |
+| hints with the name their place shows | 36 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 49 |
@@ -174,8 +174,6 @@ examples of the numbers it is used for.
 | Nothing to update on `{name}`. | На `{name}` нічого оновлювати. |
 | Nothing to update on all `{n}` machines. | На всіх машинах (`{n}`) нічого оновлювати. |
 | `{name}` thread limit | Ліміт тредів на `{name}` |
-| Usage machine: `{name}` | Машина для використання: `{name}` |
-| `{name}` usage for all accounts | Використання `{name}` для всіх облікових записів |
 | Create a worktree from `{name}` | Створити робоче дерево з `{name}` |
 | Ran `{name}` | Виконано: `{name}` |
 | Ran `{n}` command<br>Ran `{n}` commands | **1, 21, 31:** Виконано: `{n}` команда<br>**2, 3, 4:** Виконано: `{n}` команди<br>**0, 5, 6:** Виконано: `{n}` команд<br>**0.5:** Виконано: `{n}` команди |
@@ -212,6 +210,9 @@ examples of the numbers it is used for.
 | Showing the first `{n}` columns. | Показано перші стовпці (`{n}`). |
 | Showing the first `{n}` rows and `{n2}` columns. | Показано перші рядки (`{n}`) і стовпці (`{n2}`). |
 | Show `{name}` panel | Показати панель «`{name}`» |
+| {label} Showing last update. | {label} Показано останнє оновлення. |
+| `{name}` is offline. Showing last update. | `{name}` не в мережі. Показано останнє оновлення. |
+| `{name}` is offline. Usage will refresh when it reconnects. | `{name}` не в мережі. Дані про використання оновляться, коли машина знову під’єднається. |
 | `{n}` processor<br>`{n}` processors | **1, 21, 31:** `{n}` процесор<br>**2, 3, 4:** `{n}` процесори<br>**0, 5, 6:** `{n}` процесорів<br>**0.5:** `{n}` процесора |
 | Auto (`{n}`) | Авто (`{n}`) |
 | `{n}` ready | готово: `{n}` |
@@ -253,10 +254,15 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готові робочі дерева проєкту «`{name}`» на машині «`{name2}`» |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готові робочі дерева проєкту «`{name}`»: робоче дерево теки «`{name2}`» |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готові робочі дерева проєкту «`{name}`» на машині «`{name2}`»: робоче дерево теки «`{name3}`» |
-| Reorder `{name}` | an account's row in the Account Pooler (its label) | Перемістити обліковий запис «`{name}`» |
-| Open `{name}` | an account's row in the Account Pooler (its label) | Відкрити обліковий запис «`{name}`» |
-| `{name}` actions | an account's row in the Account Pooler (its label) | Дії з обліковим записом «`{name}`» |
-| Open `{name}` details | an account's row in the Account Pooler (its label) | Подробиці про обліковий запис «`{name}`» |
+| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Машина для використання: `{name}` |
+| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Використання `{name}` для всіх облікових записів |
+| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Використання `{name2}` на `{name}` |
+| Reorder `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Перемістити обліковий запис «`{name}`» |
+| Open `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Відкрити обліковий запис «`{name}`» |
+| `{name}` actions | an account's row in the Account Pooler and the titles of its dialogs (its label) | Дії з обліковим записом «`{name}`» |
+| Open `{name}` details | an account's row in the Account Pooler and the titles of its dialogs (its label) | Подробиці про обліковий запис «`{name}`» |
+| Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | Видалити обліковий запис «`{name}`»? |
+| Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Увійти знову в обліковий запис «`{name}`» |
 | Open `{name}` | an MCP connection's row | Відкрити MCP-підключення «`{name}`» |
 | `{name}` actions | the header of a skill's page | Дії з навичкою «`{name}`» |
 | Enable `{name}` | an automation's row and the header of its page | Увімкнути автоматизацію «`{name}`» |

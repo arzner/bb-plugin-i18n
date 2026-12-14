@@ -732,6 +732,8 @@
 | Usability | 易用性 |  | `src/bb-0.51-05.json` |
 | Usage | 用量 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage could not be collected. | 无法收集用量。 | plugin provider-usage (message) | `src/bb-0.51-10.json` |
+| Usage could not be refreshed. | 无法刷新用量。 |  | `core.json` |
+| Usage could not be refreshed. Showing last update. | 无法刷新用量，显示上次更新的数据。 |  | `core.json` |
 | Usage limit | 用量限额 | plugin account-pool (text) | `src/bb-0.51-05.json` |
 | Usage limits | 用量限额 | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage limits machine | 用量限额所用机器 |  | `src/bb-0.51-05.json` |
@@ -741,6 +743,8 @@
 | Usage not reported. | 未报告用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage provider | 用量提供商 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Usage refreshed | 用量已刷新 | plugin account-pool (text) | `src/bb-0.51-05.json` |
+| Usage resources could not be listed. | 无法列出用量资源。 |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | 无法列出用量资源，显示上次更新的数据。 |  | `core.json` |
 | Usage source | 用量来源 | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-10.json` |
 | Usage Tracker plugin details | Usage Tracker 插件详情 |  | `src/bb-0.51-05.json` |
 | Usage unavailable. | 用量不可用。 | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
@@ -1002,9 +1006,5 @@
 | Write 1 path | 写入 1 个路径 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Write a follow-up | 写一条追问 | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
 | Write a header as "Name: value", for example --header "X-Api-Key: abc". | 请将请求头写成 "Name: value"，例如 --header "X-Api-Key: abc"。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Write it back | 写回 |  | `src/bb-0.51-05.json` |
-| Write release notes | 撰写发布说明 |  | `src/bb-0.51-05.json` |
-| Write something … | 写点什么… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-08.json` |
-| Write to | 写入到 |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

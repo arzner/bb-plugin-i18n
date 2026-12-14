@@ -222,5 +222,21 @@
   {
     "en": "Not found on this machine. Pick another machine above.",
     "de": "Auf diesem Rechner nicht gefunden. Wähle oben einen anderen Rechner."
+  },
+  {
+    "en": "Usage could not be refreshed.",
+    "de": "Die Nutzung konnte nicht aktualisiert werden."
+  },
+  {
+    "en": "Usage resources could not be listed.",
+    "de": "Die Nutzungsressourcen konnten nicht aufgelistet werden."
+  },
+  {
+    "en": "Usage could not be refreshed. Showing last update.",
+    "de": "Die Nutzung konnte nicht aktualisiert werden. Der letzte Stand wird angezeigt."
+  },
+  {
+    "en": "Usage resources could not be listed. Showing last update.",
+    "de": "Die Nutzungsressourcen konnten nicht aufgelistet werden. Der letzte Stand wird angezeigt."
   }
 ]

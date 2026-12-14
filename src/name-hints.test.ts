@@ -53,6 +53,11 @@ const SHAPES: readonly (readonly [string, NameHintEntry["place"]])[] = [
   ["{name} warm worktrees on {name2}", "warm-worktrees"],
   ["{name} warm worktrees: worktree of {name2}", "warm-worktrees"],
   ["{name} warm worktrees on {name2}: worktree of {name3}", "warm-worktrees"],
+  ["Usage machine: {name}", "usage-machine"],
+  ["{name} usage for all accounts", "usage-machine"],
+  ["{name} {name2} usage", "usage-machine"],
+  ["Remove {name}?", "account"],
+  ["Sign in again to {name}", "account"],
 ];
 
 const RU: readonly NameHintEntry[] = [
@@ -97,6 +102,8 @@ describe("name hint entries", () => {
     ["two names that touch", { en: "{name}{name2} warm worktrees", text: "{name} {name2}", place: "warm-worktrees" }, /without English words/],
     ["two names with a space between", { en: "Pool {name} {name2}", text: "{name} {name2}", place: "warm-worktrees" }, /without English words/],
     ["two names with a mark between", { en: "Pool {name}: {name2}", text: "{name} {name2}", place: "warm-worktrees" }, /without English words/],
+    ["two names that touch where the page gives the first", { en: "{name}{name2} usage", text: "{name} {name2}", place: "usage-machine" }, /without English words/],
+    ["two names with two spaces between where the page gives the first", { en: "{name}  {name2} usage", text: "{name} {name2}", place: "usage-machine" }, /without English words/],
     ["the names out of bb's order", { en: "{name2} warm worktrees on {name}", text: "{name} {name2}", place: "warm-worktrees" }, /up to \{name3\}/],
     [
       "a translation without the second name",
@@ -119,6 +126,12 @@ describe("name hint entries", () => {
       place: "warm-worktrees",
     };
     expect(check(entry)()).toEqual(entry);
+  });
+
+  it("takes a space between two names where the page gives the first (the usage panel's machine)", () => {
+    const entry = { en: "{name} {name2} usage", text: "Расход {name2} на «{name}»", place: "usage-machine" };
+    expect(check(entry)()).toEqual(entry);
+    expect(check({ en: "{name} on {name2} usage", text: "{name} {name2}", place: "usage-machine" })()).toBeDefined();
   });
 
   it("rejects the same place and English twice, and takes the same English for two places", () => {
@@ -261,6 +274,11 @@ describe.each(REGISTRY)("name hint entries of %s", (locale) => {
     "Acme warm worktrees on Box",
     "Acme warm worktrees: worktree of docs",
     "Acme warm worktrees on Box: worktree of docs",
+    "Usage machine: Acme",
+    "Acme usage for all accounts",
+    "Acme Codex usage",
+    "Remove Acme?",
+    "Sign in again to Acme",
   ])(
     "never matches %j as an ordinary template",
     (label) => {

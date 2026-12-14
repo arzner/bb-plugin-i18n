@@ -230,5 +230,21 @@
   {
     "en": "Not found on this machine. Pick another machine above.",
     "zh-CN": "在这台机器上未找到。请在上方选择其他机器。"
+  },
+  {
+    "en": "Usage could not be refreshed.",
+    "zh-CN": "无法刷新用量。"
+  },
+  {
+    "en": "Usage resources could not be listed.",
+    "zh-CN": "无法列出用量资源。"
+  },
+  {
+    "en": "Usage could not be refreshed. Showing last update.",
+    "zh-CN": "无法刷新用量，显示上次更新的数据。"
+  },
+  {
+    "en": "Usage resources could not be listed. Showing last update.",
+    "zh-CN": "无法列出用量资源，显示上次更新的数据。"
   }
 ]

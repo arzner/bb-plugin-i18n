@@ -209,12 +209,16 @@
 | Urgent | Urgente | plugin tasks (urgent) | `src/bb-0.51-10.json` |
 | Usage | Uso | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage could not be collected. | Não foi possível coletar o uso. | plugin provider-usage (message) | `src/bb-0.51-11.json` |
+| Usage could not be refreshed. | Não foi possível atualizar o uso. |  | `core.json` |
+| Usage could not be refreshed. Showing last update. | Não foi possível atualizar o uso. Mostrando a última atualização. |  | `core.json` |
 | Usage limits | Limites de uso | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.51-10.json` |
 | Usage machine | Máquina de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Usage machine: | Máquina de uso: | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage not provided. | Uso não fornecido. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage not reported. | Uso não informado. | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Usage provider | Provedor de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Usage resources could not be listed. | Não foi possível listar os recursos de uso. |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | Não foi possível listar os recursos de uso. Mostrando a última atualização. |  | `core.json` |
 | Usage source | Fonte de uso | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.51-10.json` |
 | Usage unavailable. | Uso indisponível. | plugin provider-usage (unavailable) | `src/bb-0.51-10.json` |
 | Use 1–10 uppercase letters and digits, starting with a letter. | Use de 1 a 10 letras maiúsculas e dígitos, começando com uma letra. | plugin tasks (text) | `src/bb-0.51-10.json` |

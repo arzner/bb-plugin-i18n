@@ -792,6 +792,8 @@
 | Usability | Bedienbarkeit |  | `src/bb-0.50-14.json` |
 | Usage | Nutzung | plugin provider-usage (text) | `src/bb-0.50-32.json` |
 | Usage could not be collected. | Die Nutzung konnte nicht erfasst werden. | plugin provider-usage (message) | `src/bb-0.50-37.json` |
+| Usage could not be refreshed. | Die Nutzung konnte nicht aktualisiert werden. |  | `core.json` |
+| Usage could not be refreshed. Showing last update. | Die Nutzung konnte nicht aktualisiert werden. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Usage limit | Nutzungslimit | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Usage limits | Nutzungslimits | plugin provider-usage, plugin theme-preview (text, label) | `src/bb-0.50-32.json` |
 | Usage limits machine | Rechner für Nutzungslimits |  | `src/bb-0.50-14.json` |
@@ -801,6 +803,8 @@
 | Usage not reported. | Nutzung nicht gemeldet. | plugin provider-usage (text) | `src/bb-0.50-32.json` |
 | Usage provider | Anbieter der Nutzung | plugin provider-usage (aria-label) | `src/bb-0.50-32.json` |
 | Usage refreshed | Nutzung aktualisiert | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Usage resources could not be listed. | Die Nutzungsressourcen konnten nicht aufgelistet werden. |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | Die Nutzungsressourcen konnten nicht aufgelistet werden. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Usage source | Quelle der Nutzung | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.50-32.json` |
 | Usage Tracker plugin details | Details zum Plugin Usage Tracker |  | `src/bb-0.50-14.json` |
 | Usage unavailable. | Nutzung nicht verfügbar. | plugin provider-usage (unavailable) | `src/bb-0.50-32.json` |
@@ -1002,9 +1006,5 @@
 | Work in: | Arbeiten in: | plugin environment-git-worktree (label, mobileTitle) | `src/bb-0.50-30.json` |
 | Work locally | Lokal arbeiten |  | `src/bb-0.50-15.json` |
 | Work on host | Auf dem Host arbeiten |  | `src/bb-0.50-15.json` |
-| Work remotely | Remote arbeiten |  | `src/bb-0.50-15.json` |
-| Work with repositories, builds, changes, pull requests, issues, and reviews. | Mit Repositorys, Builds, Änderungen, Pull Requests, Issues und Reviews arbeiten. | index, marketplace (description) | `src/bb-0.50-04.json` |
-| Work with shells and command-line programs inside bb. | Mit Shells und Kommandozeilenprogrammen in bb arbeiten. | index, marketplace (description) | `src/bb-0.50-04.json` |
-| Work › Q3 | Arbeit › Q3 |  | `src/bb-0.50-15.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

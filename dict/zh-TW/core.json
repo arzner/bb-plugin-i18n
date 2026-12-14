@@ -270,5 +270,21 @@
   {
     "en": "Show thread info panel",
     "zh-TW": "顯示對話資訊面板"
+  },
+  {
+    "en": "Usage could not be refreshed.",
+    "zh-TW": "無法重新整理用量。"
+  },
+  {
+    "en": "Usage resources could not be listed.",
+    "zh-TW": "無法列出用量資源。"
+  },
+  {
+    "en": "Usage could not be refreshed. Showing last update.",
+    "zh-TW": "無法重新整理用量，顯示上次更新的資料。"
+  },
+  {
+    "en": "Usage resources could not be listed. Showing last update.",
+    "zh-TW": "無法列出用量資源，顯示上次更新的資料。"
   }
 ]

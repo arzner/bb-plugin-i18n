@@ -1474,5 +1474,21 @@
   {
     "en": "Not found on this machine. Pick another machine above.",
     "ru": "Не найдено на этой машине. Выбери другую машину выше."
+  },
+  {
+    "en": "Usage could not be refreshed.",
+    "ru": "Не удалось обновить данные о расходе."
+  },
+  {
+    "en": "Usage resources could not be listed.",
+    "ru": "Не удалось получить список ресурсов расхода."
+  },
+  {
+    "en": "Usage could not be refreshed. Showing last update.",
+    "ru": "Не удалось обновить данные о расходе. Показано последнее обновление."
+  },
+  {
+    "en": "Usage resources could not be listed. Showing last update.",
+    "ru": "Не удалось получить список ресурсов расхода. Показано последнее обновление."
   }
 ]

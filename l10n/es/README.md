@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4337 |
+| translated | 4341 |
 | kept in English on purpose | 53 |
 | same as English | 35 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 136 |
-| hints with the name their place shows | 31 |
+| templates | 137 |
+| hints with the name their place shows | 36 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 2 |
 | sentences translated as one unit | 49 |
@@ -180,8 +180,6 @@ examples of the numbers it is used for.
 | Nothing to update on `{name}`. | No hay nada que actualizar en `{name}`. |
 | Nothing to update on all `{n}` machines. | No hay nada que actualizar en las `{n}` máquinas. |
 | `{name}` thread limit | Límite de hilos en `{name}` |
-| Usage machine: `{name}` | Máquina del uso: `{name}` |
-| `{name}` usage for all accounts | Uso de `{name}` en todas las cuentas |
 | Create a worktree from `{name}` | Crear un worktree desde `{name}` |
 | Ran `{name}` | Ejecutado: `{name}` |
 | Ran `{n}` command<br>Ran `{n}` commands | **1:** `{n}` comando ejecutado<br>**1000000, 0, 2, 3:** `{n}` comandos ejecutados |
@@ -216,6 +214,9 @@ examples of the numbers it is used for.
 | Showing the first `{n}` columns. | Mostrando las primeras `{n}` columnas. |
 | Showing the first `{n}` rows and `{n2}` columns. | Mostrando las primeras `{n}` filas y `{n2}` columnas. |
 | Show `{name}` panel | Mostrar panel «`{name}`» |
+| {label} Showing last update. | {label} Se muestra la última actualización. |
+| `{name}` is offline. Showing last update. | `{name}` está sin conexión. Se muestra la última actualización. |
+| `{name}` is offline. Usage will refresh when it reconnects. | `{name}` está sin conexión. El uso se actualizará cuando se vuelva a conectar. |
 | `{n}` processor<br>`{n}` processors | **1:** `{n}` procesador<br>**1000000, 0, 2, 3:** `{n}` procesadores |
 | Auto (`{n}`) | Auto (`{n}`) |
 | `{n}` ready | **1:** `{n}` listo<br>**1000000, 0, 2, 3:** `{n}` listos |
@@ -257,10 +258,15 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees listos del proyecto «`{name}`» en la máquina «`{name2}`» |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees listos del proyecto «`{name}`»: worktree de la carpeta «`{name2}`» |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees listos del proyecto «`{name}`» en la máquina «`{name2}`»: worktree de la carpeta «`{name3}`» |
-| Reorder `{name}` | an account's row in the Account Pooler (its label) | Reordenar la cuenta «`{name}`» |
-| Open `{name}` | an account's row in the Account Pooler (its label) | Abrir la cuenta «`{name}`» |
-| `{name}` actions | an account's row in the Account Pooler (its label) | Acciones de la cuenta «`{name}`» |
-| Open `{name}` details | an account's row in the Account Pooler (its label) | Ver detalles de la cuenta «`{name}`» |
+| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Máquina del uso: `{name}` |
+| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Uso de `{name}` en todas las cuentas |
+| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Uso de `{name2}` en `{name}` |
+| Reorder `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Reordenar la cuenta «`{name}`» |
+| Open `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Abrir la cuenta «`{name}`» |
+| `{name}` actions | an account's row in the Account Pooler and the titles of its dialogs (its label) | Acciones de la cuenta «`{name}`» |
+| Open `{name}` details | an account's row in the Account Pooler and the titles of its dialogs (its label) | Ver detalles de la cuenta «`{name}`» |
+| Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | ¿Quitar la cuenta «`{name}`»? |
+| Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Volver a iniciar sesión en la cuenta «`{name}`» |
 | Open `{name}` | an MCP connection's row | Abrir la conexión MCP «`{name}`» |
 | `{name}` actions | the header of a skill's page | Acciones de la habilidad «`{name}`» |
 | Enable `{name}` | an automation's row and the header of its page | Activar la automatización «`{name}`» |

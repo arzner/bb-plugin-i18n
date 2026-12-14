@@ -274,5 +274,21 @@
   {
     "en": "Show thread info panel",
     "uk": "Показати панель відомостей про тред"
+  },
+  {
+    "en": "Usage could not be refreshed.",
+    "uk": "Не вдалося оновити дані про використання."
+  },
+  {
+    "en": "Usage resources could not be listed.",
+    "uk": "Не вдалося отримати список ресурсів використання."
+  },
+  {
+    "en": "Usage could not be refreshed. Showing last update.",
+    "uk": "Не вдалося оновити дані про використання. Показано останнє оновлення."
+  },
+  {
+    "en": "Usage resources could not be listed. Showing last update.",
+    "uk": "Не вдалося отримати список ресурсів використання. Показано останнє оновлення."
   }
 ]

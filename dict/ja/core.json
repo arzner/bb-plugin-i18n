@@ -258,5 +258,21 @@
   {
     "en": "Show thread info panel",
     "ja": "スレッド情報パネルを表示"
+  },
+  {
+    "en": "Usage could not be refreshed.",
+    "ja": "使用量を更新できませんでした。"
+  },
+  {
+    "en": "Usage resources could not be listed.",
+    "ja": "使用量のリソースを一覧表示できませんでした。"
+  },
+  {
+    "en": "Usage could not be refreshed. Showing last update.",
+    "ja": "使用量を更新できませんでした。前回の更新内容を表示しています。"
+  },
+  {
+    "en": "Usage resources could not be listed. Showing last update.",
+    "ja": "使用量のリソースを一覧表示できませんでした。前回の更新内容を表示しています。"
   }
 ]

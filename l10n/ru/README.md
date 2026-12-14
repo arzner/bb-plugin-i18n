@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6109 |
+| translated | 6113 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 132 |
-| hints with the name their place shows | 31 |
+| templates | 133 |
+| hints with the name their place shows | 36 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 4 |
 | sentences translated as one unit | 49 |
@@ -73,8 +73,8 @@ In alphabetical order of the English text.
 | [3](strings-03.md) | Failed to move thread. | Memory kind |
 | [4](strings-04.md) | Memory plugin details | Project checkouts stay on its disk, but… |
 | [5](strings-05.md) | Project commands | Show Mermaid source |
-| [6](strings-06.md) | Show messages from before a context clea… | Usage unavailable. |
-| [7](strings-07.md) | Use 1–10 uppercase letters and digits, s… | 🧠 Extended |
+| [6](strings-06.md) | Show messages from before a context clea… | Usage resources could not be listed. Sho… |
+| [7](strings-07.md) | Usage source | 🧠 Extended |
 
 ## Templates
 
@@ -176,8 +176,6 @@ examples of the numbers it is used for.
 | Nothing to update on `{name}`. | Нечего обновлять на `{name}`. |
 | Nothing to update on all `{n}` machines. | Нечего обновлять на всех машинах (`{n}`). |
 | `{name}` thread limit | Лимит тредов на `{name}` |
-| Usage machine: `{name}` | Машина для расхода: `{name}` |
-| `{name}` usage for all accounts | Расход `{name}` по всем аккаунтам |
 | Create a worktree from `{name}` | Создать рабочее дерево из `{name}` |
 | Ran `{name}` | Выполнено: `{name}` |
 | Ran `{n}` command<br>Ran `{n}` commands | **1, 21, 31:** Выполнено: `{n}` команда<br>**2, 3, 4:** Выполнено: `{n}` команды<br>**0, 5, 6, 0.5:** Выполнено: `{n}` команд |
@@ -214,6 +212,9 @@ examples of the numbers it is used for.
 | Showing the first `{n}` columns. | Показаны первые столбцы (`{n}`). |
 | Showing the first `{n}` rows and `{n2}` columns. | Показаны первые строки (`{n}`) и столбцы (`{n2}`). |
 | Show `{name}` panel | Показать панель «`{name}`» |
+| {label} Showing last update. | {label} Показано последнее обновление. |
+| `{name}` is offline. Showing last update. | `{name}` не в сети. Показано последнее обновление. |
+| `{name}` is offline. Usage will refresh when it reconnects. | `{name}` не в сети. Расход обновится, когда машина снова подключится. |
 | `{n}` processor<br>`{n}` processors | **1, 21, 31:** `{n}` процессор<br>**2, 3, 4:** `{n}` процессора<br>**0, 5, 6, 0.5:** `{n}` процессоров |
 | Auto (`{n}`) | Авто (`{n}`) |
 | `{n}` ready | готово: `{n}` |
@@ -255,10 +256,15 @@ in its place, never for another label of the same shape.
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готовые рабочие деревья проекта «`{name}`» на машине «`{name2}`» |
 | `{name}` warm worktrees: worktree of `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готовые рабочие деревья проекта «`{name}`»: рабочее дерево папки «`{name2}`» |
 | `{name}` warm worktrees on `{name2}`: worktree of `{name3}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готовые рабочие деревья проекта «`{name}`» на машине «`{name2}`»: рабочее дерево папки «`{name3}`» |
-| Reorder `{name}` | an account's row in the Account Pooler (its label) | Переместить аккаунт «`{name}`» |
-| Open `{name}` | an account's row in the Account Pooler (its label) | Открыть аккаунт «`{name}`» |
-| `{name}` actions | an account's row in the Account Pooler (its label) | Действия с аккаунтом «`{name}`» |
-| Open `{name}` details | an account's row in the Account Pooler (its label) | Подробнее об аккаунте «`{name}`» |
+| Usage machine: `{name}` | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Машина для расхода: `{name}` |
+| `{name}` usage for all accounts | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Расход `{name}` по всем аккаунтам |
+| `{name}` `{name2}` usage | the sidebar's usage panel, its machine picker's button and its tab panel (the machine or the usage source first, then the provider) | Расход `{name2}` на `{name}` |
+| Reorder `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Переместить аккаунт «`{name}`» |
+| Open `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Открыть аккаунт «`{name}`» |
+| `{name}` actions | an account's row in the Account Pooler and the titles of its dialogs (its label) | Действия с аккаунтом «`{name}`» |
+| Open `{name}` details | an account's row in the Account Pooler and the titles of its dialogs (its label) | Подробнее об аккаунте «`{name}`» |
+| Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | Удалить аккаунт «`{name}`»? |
+| Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Снова войти в аккаунт «`{name}`» |
 | Open `{name}` | an MCP connection's row | Открыть MCP-подключение «`{name}`» |
 | `{name}` actions | the header of a skill's page | Действия с навыком «`{name}`» |
 | Enable `{name}` | an automation's row and the header of its page | Включить автоматизацию «`{name}`» |

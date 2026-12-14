@@ -165,6 +165,28 @@ automation's row (`data-row-action`); and a machine group's touch sheet
 (`thread-list`'s `mobileTitle` `${label} actions`, its menu button's
 `aria-expanded`).
 
+The usage pickers and the Account Pooler's dialogs (#217, #209) are read
+by markup and bb's labels too; compare them with
+`src/usage-pickers-pooler-dialogs.test.ts` and follow a change in both: in
+`provider-usage/dist/app.js` the panel's picker (`"Usage machine: " +
+displayName` on the button, the name in its only `span.truncate`, bb's
+"Usage" while it shows none), its items (`menuitemradio` with the
+`aria-label` of the name, the `Laptop` or `Layers` icon first, the name in
+`span.truncate` after it), its `mobileTitle` "Usage source", and the tab
+panel's `aria-label` ("Provider usage", "<machine> usage for all
+accounts", "<machine> <provider> usage"); in its settings chunk the picker
+labelled "Usage source" (icon, `span.truncate`, chevron) and its
+`menuitem`s; in the `account-pool` chunk the dialogs' shell (an `h2` title
+that labels a `[role="dialog"]` marked `data-bb-plugin="account-pool"`,
+also a phone's drawer), the details dialog's `dl` of facts (no other
+dialog of the plugin has one) and the titles `Remove ${label}?` and
+`Sign in again to ${label}`. The usage notes' sentences (`${message}
+Showing last update.`, `${displayName} is offline. …`) and the server's
+messages "Usage could not be refreshed." and "Usage resources could not
+be listed." (`provider-usage/dist/server.js`, not in the snapshot, #198)
+have entries in `core.json` and `patterns.json`; follow a change of their
+words there.
+
 For every language:
 
 ```sh

@@ -430,7 +430,7 @@ describe("formatting name hints", () => {
         'template "Open {name}" (dict/ru/patterns.json)\n' +
         "             Открыть машину «Fix», in a machine's row in Settings → Machines, and its settings page " +
         'when it shows "Fix", template "Open {name}" (dict/ru/patterns.json)\n' +
-        "             Открыть аккаунт «Fix», in an account's row in the Account Pooler (its label) " +
+        "             Открыть аккаунт «Fix», in an account's row in the Account Pooler and the titles of its dialogs (its label) " +
         'when it shows "Fix", template "Open {name}" (dict/ru/patterns.json)\n' +
         "             Открыть MCP-подключение «Fix», in an MCP connection's row " +
         'when it shows "Fix", template "Open {name}" (dict/ru/patterns.json)\n',
