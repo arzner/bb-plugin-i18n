@@ -47,9 +47,11 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
     changed files; shown slice: 12 insertions, 3 deletions": a template
     with each of bb's eight plural spellings.
 - Found on the way, filed: the GitHub plugin's search hints, its issue
-  state button's `aria-label` and state toasts (#235); the Diff toolbar's
-  summary text of a cut-off or filtered diff (#236); the Monaco editor's
-  "No files match “…”" (#237).
+  state button's `aria-label` and menu items, state toasts and other
+  English lines (#235), and its issue list's column header «Исполнитель»
+  running into «Статус» (#240); the Diff toolbar's summary text of a
+  cut-off or filtered diff (#236); the Monaco editor's "No files match
+  “…”" (#237).
 
 ## 0.12.33 (bb 0.52.0)
 
