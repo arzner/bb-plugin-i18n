@@ -396,6 +396,32 @@ format is described in the README ("Templates with numbers and names").
    (`{name}` is the account's label). The details dialog's title is the label
    alone and stays as written.
 
+11. **Install buttons, banners, skill cards, marketplaces, drag handles and
+    shortcuts** (#208, #162): a plugin's card in the catalog «Instalar el plugin
+    «{name}»», «Instalar el plugin «{name}» — {label}», «Plugin «{name}»
+    instalado — {label}», «Cancelar la instalación del plugin «{name}»», its
+    tooltip «Instalando el plugin «{name}». Haz clic para cancelar.»; an
+    installed plugin's card «Ver detalles del plugin «{name}»»; the banner of
+    plugins that are not running «Ver detalles del plugin «{name}»». `{name}` is
+    a built-in plugin's name as this glossary words it, a third-party plugin's
+    as written; `{label}` is bb's count or state after the name («{n}
+    instalación|{n} instalaciones|{n} instalaciones», New, Built in), translated
+    as that label is elsewhere. A skill's card «Ver detalles de la habilidad
+    «{name}»», «Hacer fork de «{name}» en una nueva habilidad de bb», its
+    tooltip «Hacer fork de «{name}»» (the skill's name as written). The handle
+    of a row in a list sorted by dragging «Reordenar «{name}»» (`{name}` is the
+    row's label as the row shows it). Templates around bb's labels: the shortcut
+    recorder «Grabar atajo para «{label}», atajo actual: {name}» (`{label}` is
+    bb's action in this language's words, `{name}` the person's keys as
+    written), «Grabar atajo para «{label}», sin atajo asignado», «Grabando atajo
+    para «{label}». Pulsa las teclas o Escape para cancelar.», «Quitar el atajo
+    de «{label}»», «Restablecer el atajo de «{label}»»; the sort menus «Orden:
+    {label}», «Orden: {label}, ascendente», «Orden: {label}, descendente»; a
+    provider's notice «Actualización disponible de {name}». A plugin
+    marketplace's row in Settings → Plugin marketplaces «Activar el marketplace
+    «{name}»», «Actualizar el marketplace «{name}»», «Quitar el marketplace
+    «{name}»» (`{name}` is the marketplace's display name as written).
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/es/rows.json`;

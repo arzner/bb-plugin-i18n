@@ -208,14 +208,6 @@
   "zh-CN": "账号与用量。"
  },
  {
-  "en": "ACP providers plugin details",
-  "zh-CN": "ACP 提供商插件详情"
- },
- {
-  "en": "ACP providers settings",
-  "zh-CN": "ACP 提供商设置"
- },
- {
   "en": "Active child thread:",
   "zh-CN": "活动子对话："
  },
@@ -524,10 +516,6 @@
   "zh-CN": "随便问。输入 @ 提及文件或文件夹"
  },
  {
-  "en": "Ask User Question plugin details",
-  "zh-CN": "“向用户提问”插件详情"
- },
- {
   "en": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
   "zh-CN": "询问哪个技能或流程适合你的情况。这是本仓库技能的导航。"
  },
@@ -622,10 +610,6 @@
  {
   "en": "Automations panel options",
   "zh-CN": "自动化面板选项"
- },
- {
-  "en": "Automations plugin details",
-  "zh-CN": "“自动化”插件详情"
  },
  {
   "en": "Background database checkpoints",
@@ -1056,14 +1040,6 @@
   "zh-CN": "Claude Code 和 Pi 有可用更新"
  },
  {
-  "en": "Claude Code provider plugin details",
-  "zh-CN": "Claude Code 提供商插件详情"
- },
- {
-  "en": "Claude Code provider settings",
-  "zh-CN": "Claude Code 提供商设置"
- },
- {
   "en": "Claude Code threads on every machine route through these accounts.",
   "zh-CN": "每台机器上的 Claude Code 对话都通过这些账号运行。"
  },
@@ -1252,14 +1228,6 @@
   "zh-CN": "Codex 父级"
  },
  {
-  "en": "Codex provider plugin details",
-  "zh-CN": "Codex 提供商插件详情"
- },
- {
-  "en": "Codex provider settings",
-  "zh-CN": "Codex 提供商设置"
- },
- {
   "en": "Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon.",
   "zh-CN": "Codex 会以技能形式接收你选择的技能，ACP 智能体会获得额外的可写文件夹，omp 和 opencode 模型会显示由哪个服务运行，Codex 的 Ultrafast 档位有了专属图标。"
  },
@@ -1378,10 +1346,6 @@
  {
   "en": "Computers that can run your tasks. Pair a machine to run projects and threads on it.",
   "zh-CN": "可以运行你的任务的计算机。配对一台机器，即可在其上运行项目和对话。"
- },
- {
-  "en": "Concurrency limit settings",
-  "zh-CN": "并发上限设置"
  },
  {
   "en": "Configuration warning",

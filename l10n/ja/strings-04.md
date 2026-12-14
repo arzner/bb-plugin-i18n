@@ -353,11 +353,6 @@
 | Reopen closed panel tab | 閉じたパネルタブを開き直す | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reopen issue | Issue を再オープン | plugin github (text) | `src/bb-0.51-08.json` |
 | Reopen the most recently closed secondary panel tab. | 最後に閉じたサブパネルのタブを開き直します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reorder Mobile apps | 「モバイルアプリ」を並べ替え |  | `src/bb-0.52-04.json` |
-| Reorder Provider usage | 「プロバイダーの使用量」を並べ替え |  | `src/bb-0.52-04.json` |
-| Reorder Report a bug | 「バグを報告」を並べ替え |  | `src/bb-0.52-04.json` |
-| Reorder Servers | 「サーバー」を並べ替え |  | `src/bb-0.52-04.json` |
-| Reorder Settings | 「設定」を並べ替え |  | `src/bb-0.52-04.json` |
 | Replace | 置き換え | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Replace binding | キー割り当てを置き換え | SettingsView (text) | `src/bb-0.51-05.json` |
 | Replace the saved file with your edits | 保存済みのファイルを編集内容で置き換える | plugin monaco-editor (title) | `src/bb-0.51-08.json` |
@@ -1006,5 +1001,10 @@
 | Start fresh context in this thread | このスレッドで新しいコンテキストを開始 |  | `src/bb-0.52-04.json` |
 | Start from an example | 例から始める | ToolsView (text) | `src/bb-0.51-05.json` |
 | Start from: | 起点： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-09.json` |
+| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 週間クォータのリセットが最も早いアカウントから始め、失効する前に使い切ります。リセット時刻が不明なアカウントは最後になります。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | アクティブな会話が最も少ないアカウントから始めます。会話数が同じ場合は、週間クォータの残りが最も多いアカウントを選びます。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Start side chat | サイドチャットを開始 | plugin side-chat (title) | `src/bb-0.51-09.json` |
+| Start terminal | ターミナルを起動 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-05.json` |
+| Start thread | スレッドを開始 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -120,7 +120,6 @@
 | ACP provider | ACP-Anbieter | thread-and-compose (ariaLabel) | `src/bb-0.50-01.json` |
 | ACP providers | ACP-Anbieter | marketplace, plugin plugin-api-docs, plugin provider-acp (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
 | ACP providers plugin details | Details zum Plugin ACP providers |  | `src/bb-0.50-05.json` |
-| ACP providers settings | Einstellungen der ACP-Anbieter |  | `src/bb-0.50-05.json` |
 | Actions | Aktionen | CommandPaletteBody, CommandPaletteDialog, NewTabPage +4 (actions, bucket, text +1) | `src/bb-0.50-01.json` |
 | Active | Aktiv | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.50-24.json` |
 | Active child thread: | Aktiver Unter-Thread: |  | `src/bb-0.50-05.json` |
@@ -393,7 +392,6 @@
 | Ask for a follow-up. @ to mention files, folders, sections, or threads | Stell eine Nachfrage. @, um Dateien, Ordner, Abschnitte oder Threads zu erwähnen | thread-detail (text) | `src/bb-0.50-22.json` |
 | Ask for changes | Änderungen anfordern | plugin docs (label) | `src/bb-0.50-29.json` |
 | Ask User Question | Rückfrage an den Nutzer | marketplace, plugin ask-user-question, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.50-26.json` |
-| Ask User Question plugin details | Details zum Plugin „Rückfrage an den Nutzer“ |  | `src/bb-0.50-06.json` |
 | Ask which skill or flow fits your situation. A router over the skills in this repo. | Frag, welcher Skill oder Ablauf zu deiner Situation passt. Ein Wegweiser durch die Skills in diesem Repo. |  | `src/bb-0.50-06.json` |
 | Asked | Gefragt | plugin ask-user-question, thread-detail (completed, text) | `src/bb-0.50-17.json` |
 | Asked a question | Hat eine Frage gestellt | plugin ask-user-question, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.50-35.json` |
@@ -843,7 +841,6 @@
 | Claude Code permissions changed | Berechtigungen von Claude Code geändert | plugin provider-claude-code (reason) | `src/bb-0.50-36.json` |
 | Claude Code provider | Claude-Code-Anbieter | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.50-27.json` |
 | Claude Code provider plugin details | Details zum Plugin Claude Code provider |  | `src/bb-0.50-06.json` |
-| Claude Code provider settings | Einstellungen des Claude-Code-Anbieters |  | `src/bb-0.50-06.json` |
 | Claude Code sandbox | Sandbox von Claude Code | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 | Claude Code sandbox turned off | Claude-Code-Sandbox ausgeschaltet | plugin provider-claude-code (reason) | `src/bb-0.52-02.json` |
 | Claude Code subagent setting changed | Subagent-Einstellung von Claude Code geändert | plugin provider-claude-code (reason) | `src/bb-0.50-36.json` |
@@ -979,7 +976,6 @@
 | Codex provider | Codex-Anbieter | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
 | Codex provider plugin details | Details zum Plugin Codex provider |  | `src/bb-0.50-07.json` |
 | Codex provider routing changed; conversation history was preserved. | Routing des Codex-Anbieters geändert; der Verlauf der Unterhaltung bleibt erhalten. | plugin provider-codex (reason) | `src/bb-0.51.json` |
-| Codex provider settings | Einstellungen des Codex-Anbieters |  | `src/bb-0.50-07.json` |
 | Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon. | Codex erhält die von dir gewählten Skills als Skills, ACP-Agents erhalten zusätzliche beschreibbare Ordner, Modelle von omp und opencode zeigen, welcher Dienst sie ausführt, und die Ultrafast-Stufe von Codex hat ein eigenes Symbol. |  | `src/bb-0.50-07.json` |
 | Codex threads route through these ChatGPT accounts. | Codex-Threads laufen über diese ChatGPT-Konten. | plugin account-pool (description) | `src/bb-0.50-27.json` |
 | Codex token exchange returned an invalid response. Start again. | Der Codex-Token-Austausch hat eine ungültige Antwort zurückgegeben. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
@@ -1010,5 +1006,9 @@
 | Collect untranslated strings | Nicht übersetzte Texte sammeln |  | `src/bb-0.50-07.json` |
 | collects logs, recent deploys, and failing checks before proposing the smallest fix | sammelt Protokolle, aktuelle Deployments und fehlschlagende Checks, bevor es die kleinste Korrektur vorschlägt | plugin skills (description) | `src/bb-0.50-25.json` |
 | Color | Farbe | plugin tasks, plugin theme-preview (aria-label, label, title) | `src/bb-0.50-34.json` |
+| comma, separated | durch Kommas getrennt | plugin memory (placeholder) | `src/bb-0.50-31.json` |
+| Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Kommagetrennte Liste „owner/repo“, die zusätzlich zu den aus BB-Projekten erkannten Repositorys verfolgt wird. | plugin github (description) | `src/bb-0.50-35.json` |
+| Command | Befehl | index (text) | `src/bb-0.50-02.json` |
+| Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

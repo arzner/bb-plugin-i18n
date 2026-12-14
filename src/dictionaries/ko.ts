@@ -4551,6 +4551,17 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Not found on {name}. Pick another machine above.", text: "“{name}” 머신에서 찾을 수 없습니다. 위에서 다른 머신을 선택하세요." },
   { en: "{n} changed lines.", text: "{n}줄이 변경되었습니다." },
   { en: "Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions", text: "처음 {n}개의 변경된 파일만 표시합니다. 표시된 부분: 추가 {n2}줄, 삭제 {n3}줄" },
+  { en: "Fork {name} into a new bb skill", text: "“{name}” 스킬을 새 bb 스킬로 포크" },
+  { en: "{n} install|{n} installs", text: "설치 {n}회" },
+  { en: "Record shortcut for {label}, current shortcut {name}", text: "“{label}” 바로 가기 키 기록, 현재 바로 가기 키 {name}" },
+  { en: "Record shortcut for {label}, current shortcut unassigned", text: "“{label}” 바로 가기 키 기록, 현재 지정되지 않음" },
+  { en: "Recording shortcut for {label}. Press keys or Escape to cancel.", text: "“{label}” 바로 가기 키를 기록하는 중입니다. 키를 누르거나 Escape를 눌러 취소하세요." },
+  { en: "Clear shortcut for {label}", text: "“{label}” 바로 가기 키 지우기" },
+  { en: "Reset shortcut for {label}", text: "“{label}” 바로 가기 키 재설정" },
+  { en: "Sort: {label}", text: "정렬: {label}" },
+  { en: "Sort: {label}, ascending", text: "정렬: {label}, 오름차순" },
+  { en: "Sort: {label}, descending", text: "정렬: {label}, 내림차순" },
+  { en: "{name} update available", text: "{name} 업데이트 있음" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4592,6 +4603,23 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Enable {name}", text: "“{name}” 자동화 사용", place: "automation" },
   { en: "Disable {name}", text: "“{name}” 자동화 사용 안 함", place: "automation" },
   { en: "{name} actions", text: "“{name}” 자동화 작업", place: "automation" },
+  { en: "{name} plugin details", text: "“{name}” 플러그인 세부 정보 열기", place: "plugin" },
+  { en: "View details for {name}", text: "“{name}” 플러그인 세부 정보 보기", place: "plugin" },
+  { en: "Install {name}", text: "“{name}” 플러그인 설치", place: "plugin" },
+  { en: "Install {name} — {label}", text: "“{name}” 플러그인 설치 ({label})", place: "plugin" },
+  { en: "{name} installed", text: "“{name}” 플러그인 설치됨", place: "plugin" },
+  { en: "{name} installed — {label}", text: "“{name}” 플러그인 설치됨 ({label})", place: "plugin" },
+  { en: "Cancel installing {name}", text: "“{name}” 플러그인 설치 취소", place: "plugin" },
+  { en: "Cancelling {name} install", text: "“{name}” 플러그인 설치 취소 중", place: "plugin" },
+  { en: "Installing {name}. Click to cancel.", text: "“{name}” 플러그인을 설치하는 중입니다. 취소하려면 클릭하세요.", place: "plugin" },
+  { en: "Cancelling the {name} install", text: "“{name}” 플러그인 설치 취소 중", place: "plugin" },
+  { en: "View details for {name}", text: "“{name}” 스킬 세부 정보 보기", place: "skill" },
+  { en: "Fork {name} into a new bb skill", text: "“{name}” 스킬을 새 bb 스킬로 포크", place: "skill" },
+  { en: "Fork {name}", text: "“{name}” 스킬 포크", place: "skill" },
+  { en: "Reorder {name}", text: "“{name}” 순서 변경", place: "sortable" },
+  { en: "Enable {name}", text: "“{name}” 마켓플레이스 사용", place: "marketplace" },
+  { en: "Refresh {name}", text: "“{name}” 마켓플레이스 새로 고침", place: "marketplace" },
+  { en: "Remove {name}", text: "“{name}” 마켓플레이스 제거", place: "marketplace" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

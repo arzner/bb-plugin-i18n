@@ -6,52 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Start using bb | 开始使用 bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
-| Start voice input | 开始语音输入 | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-08.json` |
-| Start voice input · Right-click for voice preferences | 开始语音输入 · 右键单击打开语音偏好设置 | plugin-frontend (text) | `src/bb-0.51-08.json` |
-| Start writing… | 开始写作… | plugin docs (placeholder) | `src/bb-0.51-08.json` |
-| Started | 已开始 | plugin workflows (text) | `src/bb-0.51-11.json` |
-| Started background command | 已启动后台命令 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Started workflow | 已启动工作流 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-10.json` |
-| Starting | 正在启动 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
-| Starting background command | 正在启动后台命令 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Starting sign in… | 正在开始登录… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-07.json` |
-| Starting sign-in… | 正在开始登录… | plugin account-pool (text) | `src/bb-0.51-04.json` |
-| Starting terminal | 正在启动终端 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-14.json` |
-| Starting terminal... | 正在启动终端… |  | `src/bb-0.51-04.json` |
-| Starting terminal… | 正在启动终端… | ThreadTerminalPanel (text) | `src/bb-0.51-14.json` |
-| Starting the new server | 正在启动新服务器 | server-move (text) | `src/bb-0.51-06.json` |
-| Starting thread... | 正在启动对话… | root-compose, thread-detail (text) | `src/bb-0.51-08.json` |
-| Starting workflow | 正在启动工作流 | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-10.json` |
-| Starting... | 正在启动… | thread-detail (text) | `src/bb-0.51-13.json` |
-| Starting… | 正在启动… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-07.json` |
-| Status | 状态 | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-14.json` |
-| Status unavailable | 状态不可用 | MachineSettingsView (text) | `src/bb-0.51-07.json` |
-| Stay in the loop. | 随时了解最新动态。 |  | `src/bb-0.51-04.json` |
-| Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb 停止或此插件关闭后仍会保持开启。点击“删除”可将其关闭。 | plugin tailscale (text) | `src/bb-0.51-11.json` |
-| Steer | 引导 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-13.json` |
-| Steer current run (Enter) | 引导当前运行（Enter） |  | `src/bb-0.51-04.json` |
-| Steer failed | 引导失败 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Steer pending | 引导待处理 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Steer running threads on Enter | 按 Enter 引导正在运行的对话 |  | `src/bb-0.51-04.json` |
-| Steer when ready | 就绪时引导 | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
-| Steer when ready (Enter) | 就绪时引导（Enter） |  | `core.json` |
-| Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-05.json` |
-| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 停止空闲达到此时长的智能体以释放内存。对话会保留历史，并在你发送下一条消息时继续。每 5 分钟检查一次。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| Stop all and move | 全部停止并迁移 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| Stop and add text | 停止并添加文本 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-08.json` |
-| Stop and add to draft | 停止并添加到草稿 | plugin-frontend (text) | `src/bb-0.51-08.json` |
-| Stop and remove | 停止并删除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Stop and transcribe recording | 停止并转写录音 |  | `src/bb-0.51-04.json` |
-| Stop annotating | 停止批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
-| Stop editing queued message | 停止编辑排队的消息 | QueuedMessagesList (cancelLabel) | `src/bb-0.51-12.json` |
-| Stop editing sent message | 停止编辑已发送的消息 | thread-detail (cancelLabel) | `src/bb-0.51-13.json` |
-| Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | 停止你安装的所有插件，并保留每个插件的启用设置。bb 自带的插件会继续运行。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Stop loading | 停止加载 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Stop offering a connection's tools without removing it | 停止提供连接的工具，但不移除连接 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Stop requested | 已请求停止 | thread-detail (title) | `src/bb-0.51-13.json` |
-| Stop run | 停止运行 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
-| Stop turn | 停止轮次 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-09.json` |
 | Stop workflow | 停止工作流 | plugin workflows (text) | `src/bb-0.51-11.json` |
 | Stopped | 已停止 | ToolsView (label) | `src/bb-0.51-14.json` |
 | Stopped manually | 已手动停止 |  | `src/bb-0.51-04.json` |
@@ -134,7 +88,6 @@
 | Tasks | 任务 | marketplace, plugin plugin-api-docs, plugin tasks (text, displayName, firstParty +3) | `src/bb-0.51-07.json` |
 | Tasks \& Workflows | 任务与工作流 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Tasks panel options | 任务面板选项 |  | `src/bb-0.51-04.json` |
-| Tasks plugin details | “任务”插件详情 |  | `src/bb-0.51-04.json` |
 | Tasks Pro | *same as English* |  | `src/bb-0.51-04.json` |
 | Tasks Pro panel options | Tasks Pro 面板选项 |  | `src/bb-0.51-04.json` |
 | Teach bb to … | 教 bb … |  | `src/bb-0.51-04.json` |
@@ -978,7 +931,6 @@
 | Workflow run not found. | 未找到工作流运行记录。 | plugin workflows (text) | `src/bb-0.51-11.json` |
 | Workflow running | 工作流运行中 | plugin-frontend (workflow) | `src/bb-0.51-08.json` |
 | Workflows | 工作流 | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.51-07.json` |
-| Workflows settings | “工作流”设置 |  | `src/bb-0.51-05.json` |
 | Working | 工作中 | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.51-11.json` |
 | Working directory unavailable | 工作目录不可用 | plugin automations (text) | `src/bb-0.51-05.json` |
 | Working for you | 为你工作 | ToolsView (text) | `src/bb-0.51-14.json` |
@@ -1006,5 +958,53 @@
 | Worktree | 工作树 | marketplace, plugin automations, plugin environment-git-worktree +4 (aria-label, displayName, firstParty +3) | `src/bb-0.51-07.json` |
 | Worktree actions | 工作树操作 |  | `src/bb-0.51-05.json` |
 | Worktree group | 工作树分组 | plugin thread-list (text) | `src/bb-0.51-11.json` |
+| Worktree removal started. | 已开始删除工作树。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Worktree removed | 已删除工作树 | plugin storage-retention (completed, text) | `src/bb-0.51-10.json` |
+| Worktree settings | 工作树设置 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
+| Worktree Setup | *same as English* |  | `src/bb-0.51-05.json` |
+| Worktree Setup settings | Worktree Setup 设置 |  | `src/bb-0.51-05.json` |
+| Worktrees | 工作树 | plugin git (text, label, title) | `src/bb-0.52-02.json` |
+| Worktrees by project | 按项目划分的工作树 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees created outside BB | 在 BB 之外创建的工作树 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
+| Worktrees removed | 已删除工作树 | plugin storage-retention (externalWorktrees) | `src/bb-0.51-10.json` |
+| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | 预先设置好的工作树，让默认分支上的新对话立即开始。除非你为某台机器单独设置，否则每台机器都沿用项目的数量。 | plugin environment-git-worktree (description) | `src/bb-0.51-08.json` |
+| Wrap diff lines | 差异自动换行 |  | `src/bb-0.51-05.json` |
+| Wrap lines | 自动换行 | plugin git, thread-detail (text) | `src/bb-0.51-13.json` |
+| Wrap long lines | 长行自动换行 |  | `src/bb-0.51-05.json` |
+| Write 1 path | 写入 1 个路径 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Write a follow-up | 写一条追问 | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
+| Write a header as "Name: value", for example --header "X-Api-Key: abc". | 请将请求头写成 "Name: value"，例如 --header "X-Api-Key: abc"。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Write it back | 写回 |  | `src/bb-0.51-05.json` |
+| Write release notes | 撰写发布说明 |  | `src/bb-0.51-05.json` |
+| Write something … | 写点什么… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-08.json` |
+| Write to | 写入到 |  | `src/bb-0.51-05.json` |
+| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | 将范围写入带有 .bb-docs-state.json 清单的本地目录。用普通工具编辑文件，然后运行 bb docs status 和 bb docs push。 | plugin docs (description) | `src/bb-0.52-02.json` |
+| Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | 为智能体撰写文档。在创建或编辑技能，或修改 AGENTS.md 或 CLAUDE.md 时使用。 |  | `src/bb-0.51-05.json` |
+| Writing file | 正在写入文件 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
+| Writing files | 正在写入文件 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
+| Writing plan | 正在编写计划 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Writing visualization… | 正在编写可视化内容… | plugin inline-vis (text) | `src/bb-0.51-09.json` |
+| Written in models.json | 写在 models.json 中 |  | `src/bb-0.51-05.json` |
+| Written when you use the Commit action. | 在你使用“提交”操作时生成。 | SettingsView (hint) | `src/bb-0.51-13.json` |
+| Wrote | 已写入 |  | `src/bb-0.51-05.json` |
+| Wrote a failing test | 已编写一个失败的测试 |  | `src/bb-0.51-05.json` |
+| Wrote file | 已写入文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
+| Wrote files | 已写入文件 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
+| Wrote plan | 已编写计划 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| wrote plugin: tasks | 已编写插件：tasks |  | `src/bb-0.51-05.json` |
+| XHigh | 极高 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
+| Yellow | 黄色 | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-13.json` |
+| Yes | 是 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-09.json` |
+| Yesterday | 昨天 | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |
+| You | 你 | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-11.json` |
+| You can close this window. | 你可以关闭此窗口。 | index (message) | `src/bb-0.51-07.json` |
+| You can revoke any machine at any time from the connect dashboard. Revoking it ends its address immediately. | 你可以随时在 connect 仪表板中撤销任意机器。撤销后其地址立即失效。 |  | `src/bb-0.51-05.json` |
+| You decided not to fix it | 你决定不修复 |  | `src/bb-0.51-05.json` |
+| You dismissed it | 你已忽略 |  | `src/bb-0.51-05.json` |
+| You do not have permission to rename this item. | 你没有重命名此项目的权限。 | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
+| You marked it fixed | 你已标记为已修复 |  | `src/bb-0.51-05.json` |
+| You said it isn't an issue | 你表示这不是问题 |  | `src/bb-0.51-05.json` |
+| You're all caught up | 你已处理完所有事项 |  | `src/bb-0.51-05.json` |
+| You've already claimed an address on this account. | 你已在此账号上认领了一个地址。 |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

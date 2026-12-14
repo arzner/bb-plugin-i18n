@@ -6,48 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Show full diff | Показать полный дифф |  | `src/wave2-04.json` |
-| Show full message | Показать сообщение полностью | plugin side-chat (title) | `src/bb-0.50-plugins.json` |
-| Show Git changes above the composer | Показывать изменения Git над полем ввода | plugin git (label) | `src/wave5.json` |
-| Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | Показывай HTML-визуализации прямо в сообщениях ассистента — из блока в ответе или из файла рабочего пространства или хранилища треда, — а также Markdown-документы из файла. | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.50-plugins.json` |
-| Show images in remote inline visualizations | Показывать изображения в удалённых встроенных визуализациях | SettingsView (label) | `src/bb-0.52-01.json` |
-| Show in files | Показать в файлах | plugin monaco-editor (label) | `src/bb-0.50-plugins.json` |
-| Show in sidebar | Показать на боковой панели |  | `src/wave2-04.json` |
-| Show keyboard hints when holding CMD / Control | Показывать подсказки клавиш при удержании CMD / Control | SettingsView, thread-detail (aria-label, label, title) | `src/batch1.json` |
-| Show less | Показать меньше | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/batch4.json` |
-| Show machines | Показать машины | SettingsView (text) | `src/wave5.json` |
-| Show Mermaid source | Показать исходный код Mermaid | thread-detail (aria-label) | `src/batch2.json` |
-| Show messages from before a context clear | Показывать сообщения, бывшие до очистки контекста | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
-| Show more | Показать ещё | ThreadSearchPaletteMode, index, plugin automations +6 (text, label) | `core.json` |
-| Show more archived threads | Показать больше тредов из архива | ThreadSearchPaletteMode (aria-label) | `src/bb-0.50.json` |
-| Show more threads | Показать больше тредов | ThreadSearchPaletteMode (aria-label) | `src/bb-0.50.json` |
-| Show N more | Показать ещё N |  | `src/wave2-02.json` |
-| Show or hide keyboard | Показать или скрыть клавиатуру | ThreadTerminalView (label) | `src/bb-0.50.json` |
-| Show or hide the app sidebar. | Показать или скрыть боковую панель приложения. | app-command-metadata (text) | `src/wave2-04.json` |
-| Show or hide the secondary panel. | Показать или скрыть дополнительную панель. | app-command-metadata (text) | `src/wave2-04.json` |
-| Show or replace the Keep Awake host selection | Показать или заменить выбор хостов для «Не давать уснуть» | plugin keep-awake (summary) | `core.json` |
-| Show pairing code | Показать код сопряжения | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Show plugin metadata, such as pull request status, on each thread row. | Показывать метаданные плагинов, например статус пул-реквеста, в каждой строке треда. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Show project groups that have no visible threads when organized by project. | Показывать группы проектов без видимых тредов при организации по проектам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Show projects that keep warm worktrees | Показать проекты с готовыми рабочими деревьями | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
-| Show provider CLI updates in the sidebar | Показывать обновления CLI провайдеров в боковой панели | SettingsView (text) | `src/bb-0.51.json` |
-| Show provider environment resolution and unhandled provider events for troubleshooting. | Показывать разрешение окружения провайдера и необработанные события провайдера для диагностики. | SettingsView (description) | `src/wave5.json` |
-| Show pull request above the composer | Показывать пул-реквест над полем ввода | plugin github-pr-status (label) | `src/wave5.json` |
-| Show QR for phone | Показать QR-код для телефона |  | `src/wave2-07.json` |
-| Show queued messages | Показать сообщения в очереди |  | `src/wave2-01.json` |
-| Show raw provider events bb does not recognize. Development builds always show these events. | Показывать необработанные события провайдера, которые не распознаёт bb. В сборках для разработки такие события показываются всегда. |  | `src/wave2-02.json` |
-| Show right panel | Показать правую панель | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `core.json` |
-| Show right panel (Ctrl + J) | Показать правую панель (Ctrl + J) |  | `core.json` |
-| Show right panel (⌘ J) | Показать правую панель (⌘ J) |  | `src/wave5.json` |
-| Show session cost, plan usage, and what's contributing to your limits | Показывать стоимость сессии, расход по плану и что расходует твои лимиты |  | `src/wave5.json` |
-| Show setup guide | Показать руководство по настройке | SettingsView (text) | `src/wave5.json` |
-| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Показывать краткие сводки команд, которые читают, выводят список или ищут файлы. Отключи, чтобы видеть текст команды и разворачивать каждую для просмотра вывода. | SettingsView (description) | `src/wave5.json` |
-| Show shortcut badges after holding Command or Control. | Показывать значки горячих клавиш при удержании Command или Control. | SettingsView (description) | `src/wave2-02.json` |
-| Show source | Показать исходник | plugin inline-vis (text) | `src/bb-0.50-plugins.json` |
-| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Показывать системные уведомления, пока bb открыт в браузере. Каждому браузеру нужно разрешение на уведомления. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
-| Show system notifications while the bb desktop app is running. | Показывать системные уведомления, пока работает приложение bb для ПК. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
-| Show terminal | Показать терминал | OnboardingFirstRun (text) | `src/bb-0.50.json` |
-| Show the branch's GitHub pull request in the Info tab | Показывать пул-реквест ветки на GitHub во вкладке «Инфо» |  | `src/batch4.json` |
 | Show the chat count next to a project | Показывать число чатов у проекта |  | `src/wave5.json` |
 | Show the git branch in a row | Показывать ветку git в строке |  | `src/wave5.json` |
 | Show the latest release notes as a compact preview on the Updates page. | Показывать свежие примечания к выпуску в виде компактного превью на странице «Обновления». |  | `src/wave2-07.json` |
@@ -71,7 +29,6 @@
 | Side chat and plugin thread chats match the main thread view: interactions, editing and forking messages, context usage, and the cards above the composer. | Сайд-чат и чаты тредов плагинов повторяют вид основного треда: взаимодействия, правка и форк сообщений, использование контекста и карточки над полем ввода. |  | `src/wave5.json` |
 | Side chat of | Сайд-чат для |  | `src/wave2-07.json` |
 | Side chat of … | Сайд-чат для… |  | `src/wave2-07.json` |
-| Side chat plugin details | Сведения о плагине «Сайд-чат» |  | `src/wave2-02.json` |
 | Sidebar | Боковая панель | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/batch1.json` |
 | Sidebar Collapse | Сворачивание боковой панели |  | `src/wave6.json` |
 | Sidebar Collapse settings | Настройки сворачивания боковой панели |  | `src/wave6.json` |
@@ -382,7 +339,6 @@
 | Tasks | Задачи | marketplace, plugin plugin-api-docs, plugin tasks (text, displayName, firstParty +3) | `core.json` |
 | Tasks \& Workflows | Задачи и воркфлоу | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Tasks panel options | Опции панели задач |  | `src/wave5.json` |
-| Tasks plugin details | Сведения о плагине «Задачи» |  | `src/wave2-02.json` |
 | Tasks Pro | Задачи Pro |  | `src/wave6.json` |
 | Tasks Pro panel options | Опции панели Задач Pro |  | `src/wave6.json` |
 | Teach bb to … | Научить bb … |  | `src/wave2-11.json` |
@@ -1006,5 +962,49 @@
 | Usage could not be collected for this account. Try refreshing usage. | Не удалось собрать данные о расходе этого аккаунта. Попробуй обновить расход. |  | `core.json` |
 | Usage could not be collected for this account. Try refreshing usage. Showing last update. | Не удалось собрать данные о расходе этого аккаунта. Попробуй обновить расход. Показано последнее обновление. |  | `core.json` |
 | Usage could not be collected. | Не удалось собрать данные о расходе. | plugin provider-usage (message) | `src/bb-0.50-plugins.json` |
+| Usage could not be collected. Showing last update. | Не удалось собрать данные о расходе. Показано последнее обновление. |  | `core.json` |
+| Usage could not be refreshed. | Не удалось обновить данные о расходе. |  | `core.json` |
+| Usage could not be refreshed. Showing last update. | Не удалось обновить данные о расходе. Показано последнее обновление. |  | `core.json` |
+| Usage has not been observed for this account. | Данные о расходе этого аккаунта ещё не получены. |  | `core.json` |
+| Usage has not been observed for this account. Showing last update. | Данные о расходе этого аккаунта ещё не получены. Показано последнее обновление. |  | `core.json` |
+| Usage limit | Лимит расхода | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
+| Usage limits | Лимиты расхода | plugin provider-usage, plugin theme-preview (text, label) | `src/batch2.json` |
+| Usage limits machine | Машина лимитов расхода |  | `src/batch2.json` |
+| Usage machine | Машина для расхода | plugin provider-usage (aria-label) | `src/bb-0.50-plugins.json` |
+| Usage machine: | Машина для расхода: | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
+| Usage not provided. | Данные о расходе не предоставлены. | plugin provider-usage (text) | `src/wave2-04.json` |
+| Usage not reported. | Расход не сообщается. | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
+| Usage provider | Расход провайдера | plugin provider-usage (aria-label) | `src/wave5.json` |
+| Usage refreshed | Расход обновлён | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
+| Usage resources could not be listed. | Не удалось получить список ресурсов расхода. |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | Не удалось получить список ресурсов расхода. Показано последнее обновление. |  | `core.json` |
+| Usage source | Источник расхода | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.50-plugins.json` |
+| Usage Tracker | *kept in English on purpose* |  | `src/wave4-plugins.json` |
+| Usage Tracker plugin details | Сведения о плагине Usage Tracker |  | `src/wave2-02.json` |
+| Usage unavailable. | Расход недоступен. | plugin provider-usage (unavailable) | `src/wave5.json` |
+| Use 1–10 uppercase letters and digits, starting with a letter. | Используй 1–10 заглавных латинских букв и цифр, начиная с буквы. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| Use a private getbb.app address. | Использовать личный адрес getbb.app. | plugin connect (description) | `src/bb-0.50-plugins.json` |
+| Use a worktree you already have | Использовать уже существующее рабочее дерево | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
+| Use an API key or header | Использовать API-ключ или заголовок | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use bb away from this computer | Пользуйся bb вдали от этого компьютера | OnboardingFirstRun (title) | `src/bb-0.50.json` |
+| Use bb from your phone | Пользуйся bb с телефона |  | `src/bb-0.50.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском или украинском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском или испанском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском или бразильском португальском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском, бразильском португальском или корейском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском, бразильском португальском, корейском или традиционном китайском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
+| Use branch name | Использовать имя ветки |  | `src/batch4.json` |
+| Use Command, Control, or Alt with a key, or a function key | Используй Command, Control или Alt вместе с клавишей либо функциональную клавишу |  | `src/bb-0.50.json` |
+| Use Command, Control, or Alt with a key. | Используй Command, Control или Alt в сочетании с клавишей. | SettingsView (text) | `src/wave2-11.json` |
+| Use Enter to steer the current run and Command+Enter to queue a follow-up. | Нажми Enter для управления текущим запуском и Command+Enter для постановки уточнения в очередь. |  | `src/wave3.json` |
+| Use Escape to close the command palette. | Нажми Escape, чтобы закрыть палитру команд. | PaletteInputBand (description) | `src/bb-0.50.json` |
+| Use Escape to return to commands. | Нажми Escape, чтобы вернуться к командам. | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
+| Use folder \& continue | Использовать папку и продолжить | root-compose (text) | `src/wave2-01.json` |
+| Use my own OAuth app | Использовать своё OAuth-приложение | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use template | Использовать шаблон | plugin automations (tooltipLabel) | `src/wave2-11.json` |
+| Use Test to check this server. | Нажми «Проверить», чтобы проверить этот сервер. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use the collapsed sidebar list | Использовать свёрнутый список боковой панели |  | `src/wave5.json` |
+| Use the parent Account Pooler | Использовать родительский Account Pooler | plugin account-pool (aria-label) | `src/bb-0.50-plugins.json` |
+| Use the repository's default branch | Использовать ветку репозитория по умолчанию | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

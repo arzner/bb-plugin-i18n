@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 44 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 131 |
-| hints with the name their place shows | 38 |
+| templates | 142 |
+| hints with the name their place shows | 55 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 12 |
 | sentences translated as one unit | 51 |
@@ -217,6 +217,17 @@ examples of the numbers it is used for.
 | Not found on `{name}`. Pick another machine above. | Não encontrado na máquina “`{name}`”. Escolha outra máquina acima. |
 | `{n}` changed lines. | `{n}` linhas alteradas. |
 | Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletions | Mostrando os primeiros arquivos alterados: `{n}`; na parte exibida, inserções: `{n2}`, exclusões: `{n3}` |
+| Fork `{name}` into a new bb skill | Fazer fork de “`{name}`” numa nova habilidade do bb |
+| `{n}` install<br>`{n}` installs | **0, 1:** `{n}` instalação<br>**1000000, 2, 3, 4:** `{n}` instalações |
+| Record shortcut for {label}, current shortcut `{name}` | Gravar atalho para “{label}”, atalho atual: `{name}` |
+| Record shortcut for {label}, current shortcut unassigned | Gravar atalho para “{label}”, sem atalho atribuído |
+| Recording shortcut for {label}. Press keys or Escape to cancel. | Gravando atalho para “{label}”. Pressione as teclas ou Escape para cancelar. |
+| Clear shortcut for {label} | Limpar o atalho de “{label}” |
+| Reset shortcut for {label} | Redefinir o atalho de “{label}” |
+| Sort: {label} | Ordem: {label} |
+| Sort: {label}, ascending | Ordem: {label}, crescente |
+| Sort: {label}, descending | Ordem: {label}, decrescente |
+| `{name}` update available | Atualização disponível de `{name}` |
 
 ## Hints with the name their place shows
 
@@ -244,11 +255,11 @@ in its place, never for another label of the same shape.
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Reordenar o projeto “`{name}`” |
 | `{name}` actions | a folder's row on a project's settings page | Ações da pasta “`{name}`” |
 | `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | Ações da cópia local na máquina “`{name}`” |
-| `{name}` actions | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Ações do plugin “`{name}`” |
-| Enable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Ativar o plugin “`{name}`” |
-| Disable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Desativar o plugin “`{name}`” |
-| `{name}` settings | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Ajustes do plugin “`{name}`” |
-| Open `{name}` details | the header of a plugin's page, its card in the catalog and its row among an author's plugins | Ver detalhes do plugin “`{name}`” |
+| `{name}` actions | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Ações do plugin “`{name}`” |
+| Enable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Ativar o plugin “`{name}`” |
+| Disable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Desativar o plugin “`{name}`” |
+| `{name}` settings | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Ajustes do plugin “`{name}`” |
+| Open `{name}` details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Ver detalhes do plugin “`{name}`” |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | Máquina: `{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees prontos do projeto “`{name}`” |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees prontos do projeto “`{name}`” na máquina “`{name2}`” |
@@ -264,10 +275,27 @@ in its place, never for another label of the same shape.
 | Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | Remover a conta “`{name}`”? |
 | Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Entrar de novo na conta “`{name}`” |
 | Open `{name}` | an MCP connection's row | Abrir a conexão MCP “`{name}`” |
-| `{name}` actions | the header of a skill's page | Ações da habilidade “`{name}`” |
+| `{name}` actions | the header of a skill's page and its card in the skills registry | Ações da habilidade “`{name}`” |
 | Enable `{name}` | an automation's row and the header of its page | Ativar a automação “`{name}`” |
 | Disable `{name}` | an automation's row and the header of its page | Desativar a automação “`{name}`” |
 | `{name}` actions | an automation's row and the header of its page | Ações da automação “`{name}`” |
+| `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Ver detalhes do plugin “`{name}`” |
+| View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Ver detalhes do plugin “`{name}`” |
+| Install `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Instalar o plugin “`{name}`” |
+| Install `{name}` — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Instalar o plugin “`{name}`” — {label} |
+| `{name}` installed | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Plugin “`{name}`” instalado |
+| `{name}` installed — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Plugin “`{name}`” instalado — {label} |
+| Cancel installing `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Cancelar a instalação do plugin “`{name}`” |
+| Cancelling `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Cancelando a instalação do plugin “`{name}`” |
+| Installing `{name}`. Click to cancel. | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Instalando o plugin “`{name}`”. Clique para cancelar. |
+| Cancelling the `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Cancelando a instalação do plugin “`{name}`” |
+| View details for `{name}` | the header of a skill's page and its card in the skills registry | Ver detalhes da habilidade “`{name}`” |
+| Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | Fazer fork de “`{name}`” numa nova habilidade do bb |
+| Fork `{name}` | the header of a skill's page and its card in the skills registry | Fazer fork de “`{name}`” |
+| Reorder `{name}` | the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Reordenar “`{name}`” |
+| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Ativar o marketplace “`{name}`” |
+| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Atualizar o marketplace “`{name}`” |
+| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Remover o marketplace “`{name}`” |
 
 ## The sidebar's usage panel
 

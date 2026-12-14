@@ -119,8 +119,6 @@
 | Accounts and usage. | 账号与用量。 |  | `src/bb-0.51-01.json` |
 | ACP provider | ACP 提供商 | thread-and-compose (ariaLabel) | `src/bb-0.51-05.json` |
 | ACP providers | ACP 提供商 | marketplace, plugin plugin-api-docs, plugin provider-acp (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| ACP providers plugin details | ACP 提供商插件详情 |  | `src/bb-0.51-01.json` |
-| ACP providers settings | ACP 提供商设置 |  | `src/bb-0.51-01.json` |
 | Actions | 操作 | CommandPaletteBody, CommandPaletteDialog, NewTabPage +4 (actions, bucket, text +1) | `src/bb-0.51-05.json` |
 | Active | 活跃 | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.51-14.json` |
 | Active child thread: | 活动子对话： |  | `src/bb-0.51-01.json` |
@@ -386,7 +384,6 @@
 | Ask for a follow-up. @ to mention files, folders, sections, or threads | 继续追问。输入 @ 可提及文件、文件夹、分区或对话 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Ask for changes | 请求修改 | plugin docs (label) | `src/bb-0.51-08.json` |
 | Ask User Question | 向用户提问 | marketplace, plugin ask-user-question, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| Ask User Question plugin details | “向用户提问”插件详情 |  | `src/bb-0.51-01.json` |
 | Ask which skill or flow fits your situation. A router over the skills in this repo. | 询问哪个技能或流程适合你的情况。这是本仓库技能的导航。 |  | `src/bb-0.51-01.json` |
 | Asked | 已提问 | plugin ask-user-question, thread-detail (completed, text) | `src/bb-0.51-08.json` |
 | Asked a question | 提了一个问题 | plugin ask-user-question, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.51-08.json` |
@@ -463,7 +460,6 @@
 | Automation updated | 自动化已更新 | plugin automations (text) | `src/bb-0.51-01.json` |
 | Automations | 自动化 | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.51-05.json` |
 | Automations panel options | 自动化面板选项 |  | `src/bb-0.51-01.json` |
-| Automations plugin details | “自动化”插件详情 |  | `src/bb-0.51-01.json` |
 | Available | 可用 | ToolsView, plugin workflows (text) | `src/bb-0.51-14.json` |
 | Available in | 可用范围 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | 按需可用 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -830,8 +826,6 @@
 | Claude Code memory | Claude Code 记忆 | plugin provider-claude-code (label) | `src/bb-0.51-10.json` |
 | Claude Code permissions changed | Claude Code 权限已更改 | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude Code provider | Claude Code 提供商 | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.51-07.json` |
-| Claude Code provider plugin details | Claude Code 提供商插件详情 |  | `src/bb-0.51-01.json` |
-| Claude Code provider settings | Claude Code 提供商设置 |  | `src/bb-0.51-01.json` |
 | Claude Code sandbox | Claude Code 沙箱 | plugin provider-claude-code (label) | `src/bb-0.51-10.json` |
 | Claude Code sandbox turned off | Claude Code 沙箱已关闭 | plugin provider-claude-code (reason) | `src/bb-0.52-02.json` |
 | Claude Code subagent setting changed | Claude Code 子智能体设置已更改 | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
@@ -964,9 +958,7 @@
 | Codex memory | Codex 记忆 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
 | Codex Parent | Codex 父级 |  | `src/bb-0.51-01.json` |
 | Codex provider | Codex 提供商 | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| Codex provider plugin details | Codex 提供商插件详情 |  | `src/bb-0.51-01.json` |
 | Codex provider routing changed; conversation history was preserved. | Codex 提供商路由已更改；对话历史已保留。 | plugin provider-codex (reason) | `src/bb-0.51-10.json` |
-| Codex provider settings | Codex 提供商设置 |  | `src/bb-0.51-01.json` |
 | Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon. | Codex 会以技能形式接收你选择的技能，ACP 智能体会获得额外的可写文件夹，omp 和 opencode 模型会显示由哪个服务运行，Codex 的 Ultrafast 档位有了专属图标。 |  | `src/bb-0.51-01.json` |
 | Codex threads route through these ChatGPT accounts. | Codex 对话通过这些 ChatGPT 账号运行。 | plugin account-pool (description) | `src/bb-0.51-01.json` |
 | Codex token exchange returned an invalid response. Start again. | Codex 令牌交换返回了无效响应，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
@@ -1010,5 +1002,14 @@
 | Commands | 命令 | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.51-05.json` |
 | Commands and shortcuts. | 命令与快捷键。 |  | `src/bb-0.51-01.json` |
 | Commands without the wait: | 无需等待的命令： |  | `src/bb-0.51-01.json` |
+| Comment | 评论 | plugin github, plugin tasks (aria-label, text) | `src/bb-0.51-09.json` |
+| Comment body cannot be empty | 评论内容不能为空 | plugin tasks (message) | `src/bb-0.51-11.json` |
+| commented | 发表了评论<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) | `context.json` |
+| Comments and blank lines are ignored. | 注释和空行会被忽略。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
+| Commit | 提交 | plugin git (label, title) | `src/bb-0.51-09.json` |
+| Commit + squash merge | 提交 + Squash 合并 |  | `src/bb-0.51-01.json` |
+| Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
+| Commit changes | 提交更改 | plugin git (text) | `src/bb-0.51-01.json` |
+| Commit created | 提交已创建 | plugin git (text) | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

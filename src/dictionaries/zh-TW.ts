@@ -4551,6 +4551,17 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Not found on {name}. Pick another machine above.", text: "在機器「{name}」上找不到。請在上方選擇其他機器。" },
   { en: "{n} changed lines.", text: "{n} 行已變更。" },
   { en: "Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions", text: "僅顯示前 {n} 個已變更的檔案；顯示部分：{n2} 處插入，{n3} 處刪除" },
+  { en: "Fork {name} into a new bb skill", text: "將「{name}」分叉為新的 bb 技能" },
+  { en: "{n} install|{n} installs", text: "{n} 次安裝" },
+  { en: "Record shortcut for {label}, current shortcut {name}", text: "為「{label}」錄製快速鍵，目前為 {name}" },
+  { en: "Record shortcut for {label}, current shortcut unassigned", text: "為「{label}」錄製快速鍵，目前未指派" },
+  { en: "Recording shortcut for {label}. Press keys or Escape to cancel.", text: "正在為「{label}」錄製快速鍵。按下按鍵，或按 Escape 取消。" },
+  { en: "Clear shortcut for {label}", text: "清除「{label}」的快速鍵" },
+  { en: "Reset shortcut for {label}", text: "重設「{label}」的快速鍵" },
+  { en: "Sort: {label}", text: "排序：{label}" },
+  { en: "Sort: {label}, ascending", text: "排序：{label}，遞增" },
+  { en: "Sort: {label}, descending", text: "排序：{label}，遞減" },
+  { en: "{name} update available", text: "{name} 有可用更新" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4592,6 +4603,23 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Enable {name}", text: "啟用自動化「{name}」", place: "automation" },
   { en: "Disable {name}", text: "停用自動化「{name}」", place: "automation" },
   { en: "{name} actions", text: "自動化「{name}」的操作", place: "automation" },
+  { en: "{name} plugin details", text: "開啟外掛「{name}」的詳細資訊", place: "plugin" },
+  { en: "View details for {name}", text: "檢視外掛「{name}」的詳細資訊", place: "plugin" },
+  { en: "Install {name}", text: "安裝外掛「{name}」", place: "plugin" },
+  { en: "Install {name} — {label}", text: "安裝外掛「{name}」（{label}）", place: "plugin" },
+  { en: "{name} installed", text: "外掛「{name}」已安裝", place: "plugin" },
+  { en: "{name} installed — {label}", text: "外掛「{name}」已安裝（{label}）", place: "plugin" },
+  { en: "Cancel installing {name}", text: "取消安裝外掛「{name}」", place: "plugin" },
+  { en: "Cancelling {name} install", text: "正在取消安裝外掛「{name}」", place: "plugin" },
+  { en: "Installing {name}. Click to cancel.", text: "正在安裝外掛「{name}」。按一下即可取消。", place: "plugin" },
+  { en: "Cancelling the {name} install", text: "正在取消安裝外掛「{name}」", place: "plugin" },
+  { en: "View details for {name}", text: "檢視技能「{name}」的詳細資訊", place: "skill" },
+  { en: "Fork {name} into a new bb skill", text: "將「{name}」分叉為新的 bb 技能", place: "skill" },
+  { en: "Fork {name}", text: "分叉「{name}」", place: "skill" },
+  { en: "Reorder {name}", text: "調整「{name}」的順序", place: "sortable" },
+  { en: "Enable {name}", text: "啟用外掛市集「{name}」", place: "marketplace" },
+  { en: "Refresh {name}", text: "重新整理外掛市集「{name}」", place: "marketplace" },
+  { en: "Remove {name}", text: "移除外掛市集「{name}」", place: "marketplace" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

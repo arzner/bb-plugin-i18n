@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import EXCLUDED from "../dict/exclude.json";
 import NOT_UI from "../dict/source/not-ui.json";
 import { CONTEXT, DICTIONARIES, DICTIONARY_SIZES, PATTERNS, ROWS } from "./dictionaries/index.js";
-import { patternsFor } from "./engine.js";
+import { nameHintsFor, patternsFor, REGISTRY } from "./engine.js";
 import { compilePatterns } from "./patterns.js";
 import { compileRows } from "./rows.js";
 import { MAX_STRING_LENGTH, normalizeKey, translateValue } from "./translate.js";
@@ -1043,7 +1043,10 @@ describe("Japanese runtime strings of bb 0.52.0 (#78)", () => {
     for (const [item, label] of Object.entries(items)) {
       expect(ja(`Add ${item} to footer`)).toBe(`「${label}」をフッターに追加`);
       expect(ja(`Remove ${item} from footer`)).toBe(`「${label}」をフッターから削除`);
-      expect(ja(`Reorder ${item}`)).toBe(`「${label}」を並べ替え`);
+      // The handle is a name hint of the row's label as the row shows it
+      // (`sortable`, #208): a section named "Settings" keeps its name there.
+      expect(ja(`Reorder ${item}`)).toBeNull();
+      expect(nameHintsFor("ja")!.translate("sortable", `Reorder ${item}`, item, label)).toBe(`「${label}」を並べ替え`);
     }
   });
 
@@ -1670,4 +1673,26 @@ describe("the Provider CLIs badge \"2 to fix\" in Settings → Machines → a ma
       }
     });
   }
+});
+
+describe.each(REGISTRY)("hints around a name in %s (#162, #208)", (locale) => {
+  it("has no exact key that renames a plugin inside its hint, or a row's label inside its handle", () => {
+    // A third-party plugin may share a built-in plugin's name, a section a
+    // footer item's: the name places give these hints around the name as
+    // the page shows it (`plugin`, `sortable`), an exact key could not.
+    // A key that keeps the name as written is safe ("Einstellungen von Workflows").
+    for (const [english, name] of [
+      ["Open Memory details", "Memory"],
+      ["Memory plugin details", "Memory"],
+      ["Workflows settings", "Workflows"],
+      ["Open Workflows details", "Workflows"],
+      ["Open Keep Awake details", "Keep Awake"],
+    ] as const) {
+      const value = DICTIONARIES[locale][normalizeKey(english)];
+      if (value !== undefined) expect(value, english).toContain(name);
+    }
+    for (const english of ["Reorder Settings", "Reorder Servers", "Reorder Mobile apps"]) {
+      expect(DICTIONARIES[locale][normalizeKey(english)], english).toBeUndefined();
+    }
+  });
 });

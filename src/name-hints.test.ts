@@ -59,6 +59,27 @@ const SHAPES: readonly (readonly [string, NameHintEntry["place"]])[] = [
   ["{name} {name2} usage", "usage-machine"],
   ["Remove {name}?", "account"],
   ["Sign in again to {name}", "account"],
+  // #208, #162: the catalog's install button and its tooltip, the
+  // installed plugins' cards, the banner of plugins that are not running,
+  // a skill's card, the handles of the lists sorted by dragging.
+  ["Open {name} details", "plugin"],
+  ["{name} plugin details", "plugin"],
+  ["View details for {name}", "plugin"],
+  ["Install {name}", "plugin"],
+  ["Install {name} — {label}", "plugin"],
+  ["{name} installed", "plugin"],
+  ["{name} installed — {label}", "plugin"],
+  ["Cancel installing {name}", "plugin"],
+  ["Cancelling {name} install", "plugin"],
+  ["Installing {name}. Click to cancel.", "plugin"],
+  ["Cancelling the {name} install", "plugin"],
+  ["View details for {name}", "skill"],
+  ["Fork {name} into a new bb skill", "skill"],
+  ["Fork {name}", "skill"],
+  ["Enable {name}", "marketplace"],
+  ["Refresh {name}", "marketplace"],
+  ["Remove {name}", "marketplace"],
+  ["Reorder {name}", "sortable"],
 ];
 
 const RU: readonly NameHintEntry[] = [
@@ -116,6 +137,13 @@ describe("name hint entries", () => {
       { en: "{name} warm worktrees on {name2}", text: "«{name}» «{name2}» «{name2}»", place: "warm-worktrees" },
       /exactly once each/,
     ],
+    ["two labels", { en: "Install {name} — {label}, {label}", text: "{name} {label}", place: "plugin" }, /at most one \{label\}/],
+    ["a label without a name", { en: "Install {label}", text: "{label}", place: "plugin" }, /exactly one placeholder/],
+    ["a label right after the name", { en: "Install {name}{label}", text: "{name} {label}", place: "plugin" }, /right beside a name/],
+    ["a label right before the name", { en: "Install {label}{name} now", text: "{name} {label}", place: "plugin" }, /right beside a name/],
+    ["a translation without the label", { en: "Install {name} — {label}", text: "«{name}»", place: "plugin" }, /\{label\} exactly once/],
+    ["a translation with the label twice", { en: "Install {name} — {label}", text: "«{name}» {label} {label}", place: "plugin" }, /\{label\} exactly once/],
+    ["a label only in the translation", { en: "Install {name}", text: "«{name}» — {label}", place: "plugin" }, /only where the English has it/],
   ])("rejects %s", (_case, entry, message) => {
     expect(check(entry)).toThrow(message);
   });
@@ -127,6 +155,13 @@ describe("name hint entries", () => {
       place: "warm-worktrees",
     };
     expect(check(entry)()).toEqual(entry);
+  });
+
+  it("accepts bb's label beside the name, once in the English and once in the translation (#208)", () => {
+    const entry = { en: "Install {name} — {label}", text: "Установить «{name}» — {label}", place: "plugin" };
+    expect(check(entry)()).toEqual(entry);
+    const anywhere = { en: "{name} installed — {label}", text: "{label}: «{name}» установлен", place: "plugin" };
+    expect(check(anywhere)()).toEqual(anywhere);
   });
 
   it("takes a space between two names where the page gives the first (the usage panel's machine)", () => {
@@ -276,6 +311,53 @@ describe("a name hint with its place's name", () => {
     expect(rules.fits(long)).toBe(false);
     expect(rules.fits(`${long} usage`)).toBe(true);
     expect(performance.now() - started).toBeLessThan(200);
+  });
+
+  describe("with bb's label beside the name (#208)", () => {
+    const install = compileNameHints([
+      { en: "Install {name}", text: "Установить «{name}»", place: "plugin" },
+      { en: "Install {name} — {label}", text: "Установить «{name}» — {label}", place: "plugin" },
+      { en: "{name} installed — {label}", text: "«{name}» установлен — {label}", place: "plugin" },
+      { en: "{name} installed — Built in", text: "«{name}» встроен", place: "plugin" },
+    ])!;
+    const label = (value: string) => `[${value}]`;
+
+    it("translates the label as the translator gives it, the name as the place shows it", () => {
+      expect(install.translate("plugin", "Install Acme — 41 installs", "Acme", "Acme", label)).toBe("Установить «Acme» — [41 installs]");
+      expect(install.translate("plugin", "Install Memory — New", "Memory", "Память", label)).toBe("Установить «Память» — [New]");
+      expect(install.translate("plugin", "Install Acme", "Acme", "Acme", label)).toBe("Установить «Acme»");
+      // Without a translator the label stays as bb wrote it.
+      expect(install.translate("plugin", "Install Acme — New", "Acme")).toBe("Установить «Acme» — New");
+    });
+
+    it("reads the label after the whole name, whatever the name holds", () => {
+      expect(install.translate("plugin", "Install A — B — New", "A — B", "A — B", label)).toBe("Установить «A — B» — [New]");
+      expect(install.translate("plugin", "Install A — B — New", "A", "A", label)).toBe("Установить «A» — [B — New]");
+      expect(install.translate("plugin", "Install $& — $1", "$&", "$&", () => "$`")).toBe("Установить «$&» — $`");
+    });
+
+    it("takes an entry without a label before one with, where both hold", () => {
+      expect(install.translate("plugin", "Acme installed — Built in", "Acme", "Acme", label)).toBe("«Acme» встроен");
+      expect(install.translate("plugin", "Acme installed — New", "Acme", "Acme", label)).toBe("«Acme» установлен — [New]");
+    });
+
+    it.each([
+      ["no label", "Install Acme — "],
+      ["a label with a blank edge", "Install Acme —  New"],
+      ["a label that ends blank", "Install Acme — New "],
+      ["a label over two lines", "Install Acme — 41\ninstalls"],
+      ["another name", "Install Other — New"],
+    ])("leaves %s English", (_case, hint) => {
+      expect(install.translate("plugin", hint, "Acme", "Acme", label)).toBeNull();
+    });
+
+    it("knows the label's words, and reads a hint's names without its label", () => {
+      expect(install.fits("Install Acme — New")).toBe(true);
+      expect(install.fits("Acme installed — 41 installs")).toBe(true);
+      expect(install.fits("Acme installed")).toBe(false);
+      expect(namesIn("Install {name} — {label}", "Install A — B — 41 installs")).toEqual(["A — B"]);
+      expect(namesIn("{name} installed — {label}", "Acme installed — Built in")).toEqual(["Acme"]);
+    });
   });
 
   it("translates a group's hint around the group's whole name", () => {

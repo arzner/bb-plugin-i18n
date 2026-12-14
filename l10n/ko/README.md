@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 133 |
-| hints with the name their place shows | 38 |
+| templates | 144 |
+| hints with the name their place shows | 55 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 12 |
 | sentences translated as one unit | 51 |
@@ -217,6 +217,17 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Not found on `{name}`. Pick another machine above. | “`{name}`” 머신에서 찾을 수 없습니다. 위에서 다른 머신을 선택하세요. |
 | `{n}` changed lines. | `{n}`줄이 변경되었습니다. |
 | Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletions | 처음 `{n}`개의 변경된 파일만 표시합니다. 표시된 부분: 추가 `{n2}`줄, 삭제 `{n3}`줄 |
+| Fork `{name}` into a new bb skill | “`{name}`” 스킬을 새 bb 스킬로 포크 |
+| `{n}` install<br>`{n}` installs | 설치 `{n}`회 |
+| Record shortcut for {label}, current shortcut `{name}` | “{label}” 바로 가기 키 기록, 현재 바로 가기 키 `{name}` |
+| Record shortcut for {label}, current shortcut unassigned | “{label}” 바로 가기 키 기록, 현재 지정되지 않음 |
+| Recording shortcut for {label}. Press keys or Escape to cancel. | “{label}” 바로 가기 키를 기록하는 중입니다. 키를 누르거나 Escape를 눌러 취소하세요. |
+| Clear shortcut for {label} | “{label}” 바로 가기 키 지우기 |
+| Reset shortcut for {label} | “{label}” 바로 가기 키 재설정 |
+| Sort: {label} | 정렬: {label} |
+| Sort: {label}, ascending | 정렬: {label}, 오름차순 |
+| Sort: {label}, descending | 정렬: {label}, 내림차순 |
+| `{name}` update available | `{name}` 업데이트 있음 |
 
 ## Hints with the name their place shows
 
@@ -244,11 +255,11 @@ in its place, never for another label of the same shape.
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | “`{name}`” 프로젝트 순서 변경 |
 | `{name}` actions | a folder's row on a project's settings page | “`{name}`” 폴더 작업 |
 | `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | “`{name}`” 머신의 작업 사본 작업 |
-| `{name}` actions | the header of a plugin's page, its card in the catalog and its row among an author's plugins | “`{name}`” 플러그인 작업 |
-| Enable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | “`{name}`” 플러그인 사용 |
-| Disable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | “`{name}`” 플러그인 사용 안 함 |
-| `{name}` settings | the header of a plugin's page, its card in the catalog and its row among an author's plugins | “`{name}`” 플러그인 설정 |
-| Open `{name}` details | the header of a plugin's page, its card in the catalog and its row among an author's plugins | “`{name}`” 플러그인 세부 정보 열기 |
+| `{name}` actions | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 작업 |
+| Enable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 사용 |
+| Disable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 사용 안 함 |
+| `{name}` settings | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설정 |
+| Open `{name}` details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 세부 정보 열기 |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | 머신: `{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | “`{name}`” 프로젝트의 준비된 워크트리 |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | “`{name2}`” 머신의 “`{name}`” 프로젝트 준비된 워크트리 |
@@ -264,10 +275,27 @@ in its place, never for another label of the same shape.
 | Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | “`{name}`” 계정을 제거하시겠습니까? |
 | Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | “`{name}`” 계정에 다시 로그인 |
 | Open `{name}` | an MCP connection's row | “`{name}`” MCP 연결 열기 |
-| `{name}` actions | the header of a skill's page | “`{name}`” 스킬 작업 |
+| `{name}` actions | the header of a skill's page and its card in the skills registry | “`{name}`” 스킬 작업 |
 | Enable `{name}` | an automation's row and the header of its page | “`{name}`” 자동화 사용 |
 | Disable `{name}` | an automation's row and the header of its page | “`{name}`” 자동화 사용 안 함 |
 | `{name}` actions | an automation's row and the header of its page | “`{name}`” 자동화 작업 |
+| `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 세부 정보 열기 |
+| View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 세부 정보 보기 |
+| Install `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치 |
+| Install `{name}` — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치 ({label}) |
+| `{name}` installed | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치됨 |
+| `{name}` installed — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치됨 ({label}) |
+| Cancel installing `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치 취소 |
+| Cancelling `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치 취소 중 |
+| Installing `{name}`. Click to cancel. | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인을 설치하는 중입니다. 취소하려면 클릭하세요. |
+| Cancelling the `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치 취소 중 |
+| View details for `{name}` | the header of a skill's page and its card in the skills registry | “`{name}`” 스킬 세부 정보 보기 |
+| Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | “`{name}`” 스킬을 새 bb 스킬로 포크 |
+| Fork `{name}` | the header of a skill's page and its card in the skills registry | “`{name}`” 스킬 포크 |
+| Reorder `{name}` | the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | “`{name}`” 순서 변경 |
+| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | “`{name}`” 마켓플레이스 사용 |
+| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | “`{name}`” 마켓플레이스 새로 고침 |
+| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | “`{name}`” 마켓플레이스 제거 |
 
 ## The sidebar's usage panel
 

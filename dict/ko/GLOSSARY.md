@@ -426,6 +426,27 @@ format is described in the README ("Templates with numbers and names").
    (`{name}` is the account's label). The details dialog's title is the label
    alone and stays as written.
 
+12. **Install buttons, banners, skill cards, marketplaces, drag handles and
+    shortcuts** (#208, #162): a plugin's card in the catalog “{name}” 플러그인 설치,
+    “{name}” 플러그인 설치 ({label}), “{name}” 플러그인 설치됨 ({label}), “{name}” 플러그인 설치
+    취소, its tooltip “{name}” 플러그인을 설치하는 중입니다. 취소하려면 클릭하세요.; an installed
+    plugin's card “{name}” 플러그인 세부 정보 열기; the banner of plugins that are not
+    running “{name}” 플러그인 세부 정보 보기. `{name}` is a built-in plugin's name as this
+    glossary words it, a third-party plugin's as written; `{label}` is bb's
+    count or state after the name (설치 {n}회, New, Built in), translated as that
+    label is elsewhere. A skill's card “{name}” 스킬 세부 정보 보기, “{name}” 스킬을 새 bb
+    스킬로 포크, its tooltip “{name}” 스킬 포크 (the skill's name as written). The handle
+    of a row in a list sorted by dragging “{name}” 순서 변경 (`{name}` is the row's
+    label as the row shows it). Templates around bb's labels: the shortcut
+    recorder “{label}” 바로 가기 키 기록, 현재 바로 가기 키 {name} (`{label}` is bb's action
+    in this language's words, `{name}` the person's keys as written), “{label}”
+    바로 가기 키 기록, 현재 지정되지 않음, “{label}” 바로 가기 키를 기록하는 중입니다. 키를 누르거나 Escape를 눌러
+    취소하세요., “{label}” 바로 가기 키 지우기, “{label}” 바로 가기 키 재설정; the sort menus 정렬:
+    {label}, 정렬: {label}, 오름차순, 정렬: {label}, 내림차순; a provider's notice {name}
+    업데이트 있음. A plugin marketplace's row in Settings → Plugin marketplaces
+    “{name}” 마켓플레이스 사용, “{name}” 마켓플레이스 새로 고침, “{name}” 마켓플레이스 제거 (`{name}` is
+    the marketplace's display name as written).
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/ko/rows.json`;

@@ -6,21 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Medium | Среднее | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `core.json` |
-| Memory | Память | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `core.json` |
-| Memory \& Context | Память и контекст | marketplace (displayName) | `src/bb-0.50-plugins.json` |
-| Memory (MiB) | Память (МиБ) | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
-| Memory details | Подробности памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
-| Memory files | Файлы памяти |  | `src/wave6.json` |
-| Memory importance | Важность памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
-| Memory kind | Вид памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
-| Memory plugin details | Сведения о плагине «Память» |  | `src/wave2-02.json` |
-| Memory summary | Краткое содержание памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
-| Memory tags | Теги памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
-| Mention a task or thread | Упомянуть задачу или тред | plugin tasks (aria-label) | `src/bb-0.50-plugins.json` |
-| Mention thread | Упомянуть тред | index (label) | `src/bb-0.50.json` |
-| mention.start \&\& mention.end | *kept in English on purpose* |  | `src/wave2-02.json` |
-| Menu | Меню | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/wave5.json` |
 | Merge | Слияние | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/batch3.json` |
 | Merge base | База | plugin git (text, label) | `core.json` |
 | Merge pull request | Влить пул-реквест | plugin github-pr-status (mobileTitle) | `src/wave2-09.json` |
@@ -536,7 +521,6 @@
 | Open a tab in the secondary panel. | Открыть вкладку во вторичной панели. | app-command-metadata (text) | `src/wave2-03.json` |
 | Open a task card from a message to view it here. | Открой карточку задачи из сообщения, чтобы посмотреть её здесь. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Open a terminal in the secondary panel. | Открыть терминал во вторичной панели. | app-command-metadata (text) | `src/wave2-03.json` |
-| Open ACP providers details | Сведения о плагине «Провайдеры ACP» |  | `src/wave2-03.json` |
 | Open Advisor details | Сведения о плагине Advisor |  | `src/wave2-03.json` |
 | Open Agent Proxy details | Сведения о плагине Agent Proxy |  | `src/wave2-03.json` |
 | Open Agentation details | Сведения о плагине Agentation |  | `src/wave2-03.json` |
@@ -545,8 +529,6 @@
 | Open another bb desktop window. | Открыть ещё одно окно bb. | app-command-metadata (text) | `src/wave2-03.json` |
 | Open Arc Switcher details | Сведения о плагине Arc Switcher |  | `src/wave2-03.json` |
 | Open as full thread | Открыть как полный тред |  | `src/wave2-10.json` |
-| Open Ask User Question details | Сведения о плагине «Вопрос пользователю» |  | `src/wave2-03.json` |
-| Open Automations details | Сведения о плагине «Автоматизации» |  | `src/wave2-03.json` |
 | Open Ayu details | Сведения о плагине Ayu |  | `src/wave2-03.json` |
 | Open bb Monokai details | Сведения о плагине bb Monokai |  | `src/wave2-03.json` |
 | Open bb settings. | Открыть настройки bb. | app-command-metadata (text) | `src/wave2-03.json` |
@@ -557,10 +539,7 @@
 | Open Cascade details | Сведения о плагине Cascade |  | `src/wave2-03.json` |
 | Open Checklists details | Сведения о плагине Checklists |  | `src/wave2-03.json` |
 | Open Chime details | Сведения о плагине Chime |  | `src/wave2-03.json` |
-| Open Claude Code provider details | Сведения о плагине «Провайдер Claude Code» |  | `src/wave2-03.json` |
-| Open Codex provider details | Сведения о плагине «Провайдер Codex» |  | `src/wave2-03.json` |
 | Open Context Meter details | Сведения о плагине Context Meter |  | `src/wave2-03.json` |
-| Open Custom instructions details | Сведения о плагине «Свои инструкции» |  | `src/wave2-03.json` |
 | Open data directory | Открыть каталог данных | app-command-metadata (text) | `src/wave5.json` |
 | Open Dependabot details | Сведения о плагине Dependabot |  | `src/wave2-03.json` |
 | Open diff | Открыть дифф | plugin git (label) | `src/wave5.json` |
@@ -598,8 +577,6 @@
 | Open in split | Открыть рядом | ThreadSearchPaletteMode, index, plugin navigation +1 (aria-label, text, label +1) | `src/batch3.json` |
 | Open in tab | Открыть во вкладке | plugin docs (label) | `src/bb-0.50-plugins.json` |
 | open in their apps, after asking first. | открываются в их приложениях, сначала спросив. |  | `src/wave5.json` |
-| Open Inline visualizations details | Сведения о плагине «Встроенные визуализации» |  | `src/wave2-03.json` |
-| Open Keep Awake details | Сведения о плагине «Не давать уснуть» |  | `src/wave2-03.json` |
 | Open Lanes details | Сведения о плагине Lanes |  | `src/wave2-06.json` |
 | Open Link | Открыть ссылку | ThreadTerminalView (text) | `src/bb-0.50.json` |
 | Open link again | Открыть ссылку ещё раз | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
@@ -608,7 +585,6 @@
 | Open local logs | Открыть локальные логи | app-command-metadata (text) | `src/wave5.json` |
 | Open machine | Открыть машину | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Open machines | Открыть машины | plugin tailscale (text) | `src/bb-0.51.json` |
-| Open Memory details | Сведения о плагине «Память» |  | `src/wave2-03.json` |
 | open menu | открыть меню |  | `core.json` |
 | Open Mermaid diagram | Открыть диаграмму Mermaid | thread-detail (aria-label) | `src/batch2.json` |
 | Open Message Timestamps details | Сведения о плагине Message Timestamps |  | `src/wave2-06.json` |
@@ -624,20 +600,15 @@
 | Open on skills.sh | Открыть на skills.sh | plugin skills (text) | `src/wave2-10.json` |
 | Open or close the environment diff. | Открыть или закрыть дифф окружения. |  | `src/wave2-03.json` |
 | Open or close the focused composer's model picker. | Открыть или закрыть выбор модели в активном поле ввода. | app-command-metadata (text) | `src/wave2-03.json` |
-| Open Pi provider details | Сведения о плагине «Провайдер Pi» |  | `src/wave2-03.json` |
 | Open plugin | Открыть плагин | PluginNotificationDescription (text) | `src/bb-0.50.json` |
 | Open preview | Открыть предпросмотр | ExperimentalFileLinkMenu (text) | `src/batch3.json` |
-| Open Provider retry details | Сведения о плагине «Повтор у провайдера» |  | `src/wave2-03.json` |
 | Open PRs | Открытые PR | ToolsView (label) | `src/batch3.json` |
 | Open Pull Request | Открытый пул-реквест |  | `src/batch3.json` |
 | Open quick palette | Открыть быструю палитру | app-command-metadata (text) | `src/wave2-10.json` |
-| Open Remote access details | Сведения о плагине «Удалённый доступ» |  | `src/wave2-03.json` |
-| Open Secrets details | Сведения о плагине «Секреты» |  | `src/wave2-03.json` |
 | Open server and daemon logs | Открыть логи сервера и демона |  | `src/wave2-10.json` |
 | Open server settings | Открыть настройки серверов | app-command-metadata (text) | `src/wave2-03.json` |
 | Open settings | Открыть настройки | ToolsView, app-command-metadata, plugin plugin-api-docs (anchor, anchors, text) | `src/wave2-03.json` |
 | Open settings to add or manage bb servers. | Открыть настройки для добавления серверов bb или управления ими. | app-command-metadata (text) | `src/wave2-03.json` |
-| Open Side chat details | Сведения о плагине «Сайд-чат» |  | `src/wave2-03.json` |
 | Open source | Исходный код | ToolsView, plugin skills (label) | `src/batch1.json` |
 | Open split thread 1 | Открыть тред 1 рядом |  | `core.json` |
 | Open split thread 2 | Открыть тред 2 рядом |  | `core.json` |
@@ -650,7 +621,6 @@
 | Open split thread 9 | Открыть тред 9 рядом |  | `core.json` |
 | Open System Settings | Открыть «Системные настройки» | SettingsView (text) | `src/bb-0.50.json` |
 | Open Tasks | Открыть задачи | plugin tasks (label) | `src/bb-0.50-plugins.json` |
-| Open Tasks details | Сведения о плагине «Задачи» |  | `src/wave2-03.json` |
 | Open terminal | Открыть терминал | app-command-metadata (text) | `src/wave2-01.json` |
 | Open terminal link? | Открыть ссылку из терминала? | ThreadTerminalView (text) | `src/bb-0.50.json` |
 | Open TestFlight | Открыть TestFlight | SettingsView (visibleLabel) | `src/bb-0.52-01.json` |
@@ -691,7 +661,6 @@
 | Open with | Открыть с помощью | ExperimentalFileLinkMenu (text) | `src/batch3.json` |
 | Open with built-in preview | Открыть во встроенном предпросмотре | thread-detail (label) | `src/batch3.json` |
 | Open with Markdown PRO | Открыть в Markdown PRO |  | `src/wave5.json` |
-| Open Workflows details | Сведения о плагине «Воркфлоу» |  | `src/wave2-03.json` |
 | Open Workspace | Открыть рабочую область |  | `src/wave2-03.json` |
 | Open workspace in Htop (Ctrl + O) | Открыть рабочую область в Htop (Ctrl + O) |  | `src/wave2-10.json` |
 | Open worktree settings, such as warm worktrees | Открыть настройки рабочих деревьев, например готовые рабочие деревья | plugin environment-git-worktree (title) | `src/bb-0.51.json` |
@@ -852,7 +821,6 @@
 | Pi Gateways | Шлюзы Pi |  | `src/wave6.json` |
 | Pi Gateways settings | Настройки шлюзов Pi |  | `src/wave6.json` |
 | Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `core.json` |
-| Pi provider plugin details | Сведения о плагине «Провайдер Pi» |  | `src/wave2-02.json` |
 | pi reserves this name for itself. It cannot be edited here. | Это имя pi занял под себя. Здесь его редактировать нельзя. |  | `src/pi-gateways.json` |
 | Pi update available | Доступно обновление Pi |  | `src/wave6.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | Собственный каталог pi не найден — сохранение заблокировано, пока это нельзя проверить. |  | `src/pi-gateways.json` |
@@ -1011,5 +979,37 @@
 | Priority | Приоритет | plugin account-pool, plugin tasks (text, label, priority) | `src/wave6.json` |
 | Privacy | Конфиденциальность |  | `src/wave2-06.json` |
 | Privacy \& diagnostics | Приватность и диагностика | SettingsView (title) | `src/wave5.json` |
+| Privacy Blur | Размытие приватности |  | `src/wave6.json` |
+| Privacy — bb | Приватность — bb |  | `src/wave2-10.json` |
+| Product updates and what we’re building next. No spam. | Новости продукта и планы на будущее. Без спама. |  | `src/wave2-10.json` |
+| Progress update | Обновление прогресса |  | `src/wave2-10.json` |
+| Progressive Skill | Прогрессивный навык |  | `src/wave6.json` |
+| Progressive Skill plugin details | Сведения о плагине Progressive Skill |  | `src/wave2-02.json` |
+| Progressive Skill settings | Настройки прогрессивного навыка |  | `src/wave6.json` |
+| Project | Проект | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `core.json` |
+| Project (Off) | Проект (Выкл) |  | `core.json` |
+| Project checkout | Рабочая копия проекта | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave5.json` |
+| Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | Рабочие копии проектов остаются на её диске, но её окружения становятся историей только для чтения, и она не сможет выполнять новую работу, пока её снова не сопрягут. | MachineRenameDialog (text) | `src/bb-0.50.json` |
+| Project commands | Команды проекта | plugin-frontend (project-command) | `src/wave2-10.json` |
+| Project default | По умолчанию проекта | plugin automations, plugin tasks (project-default, text) | `src/bb-0.50-plugins.json` |
+| project default base — leave empty | база проекта по умолчанию — оставь пустым | plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
+| Project deleted | Проект удалён | index (title) | `src/wave2-02.json` |
+| Project deletion in progress | Идёт удаление проекта | index (title) | `src/wave2-02.json` |
+| Project directory | Папка проекта | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
+| Project folder not found | Папка проекта не найдена |  | `src/batch2.json` |
+| Project ID | ID проекта | ProjectDetailSettingsView (label) | `src/bb-0.50.json` |
+| Project id, as \`bb project list\` prints it | ID проекта, как его выводит \`bb project list\` | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
+| Project ids whose rows are collapsed. | Свёрнутые строки проектов (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Project information | Информация о проекте | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
+| Project name | Название проекта | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
+| Project name: | Имя проекта: | ProjectPathDialog (text) | `src/batch4.json` |
+| Project path | Путь к проекту | ProjectPathDialog, RemotePathBrowser (aria-label) | `core.json` |
+| Project path must be an absolute path. | Путь проекта должен быть абсолютным. | index (text) | `src/bb-0.50.json` |
+| Project path must point to a project directory, not the filesystem root. | Путь проекта должен указывать на папку проекта, а не на корень файловой системы. | index (text) | `src/bb-0.50.json` |
+| Project settings | Настройки проекта | index, plugin thread-list (aria-label, text) | `src/batch1.json` |
+| Project source has no commits. Create an initial commit before creating a worktree | В исходном репозитории проекта нет коммитов. Создай начальный коммит перед созданием рабочего дерева |  | `src/wave2-02.json` |
+| Project source unavailable | Источник проекта недоступен |  | `src/wave2-10.json` |
+| Project Sources | Источники проекта |  | `src/batch3.json` |
+| Project worktree counts on this machine | Число рабочих деревьев проектов на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

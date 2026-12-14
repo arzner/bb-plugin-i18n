@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4841 |
+| translated | 4836 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 133 |
-| hints with the name their place shows | 38 |
+| templates | 144 |
+| hints with the name their place shows | 55 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 11 |
 | sentences translated as one unit | 53 |
@@ -71,8 +71,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Could not scan this machine. |
 | [2](strings-02.md) | Could not send this response. Try again… | Installs |
 | [3](strings-03.md) | Installs itself when you're idle | Plugin installation failed |
-| [4](strings-04.md) | Plugin installation queued | Start from: |
-| [5](strings-05.md) | Start on the account whose weekly quota… | → rendering first cut |
+| [4](strings-04.md) | Plugin installation queued | Start thread |
+| [5](strings-05.md) | Start using bb | → rendering first cut |
 
 ## Templates
 
@@ -217,6 +217,17 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Not found on `{name}`. Pick another machine above. | マシン「`{name}`」には見つかりません。上で別のマシンを選んでください。 |
 | `{n}` changed lines. | `{n}` 行の変更があります。 |
 | Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletions | 最初の `{n}` 件の変更されたファイルを表示しています。表示部分: `{n2}` 行追加、`{n3}` 行削除 |
+| Fork `{name}` into a new bb skill | 「`{name}`」を新しい bb スキルとしてフォーク |
+| `{n}` install<br>`{n}` installs | `{n}`件のインストール |
+| Record shortcut for {label}, current shortcut `{name}` | 「{label}」のショートカットを記録、現在のショートカットは `{name}` |
+| Record shortcut for {label}, current shortcut unassigned | 「{label}」のショートカットを記録、現在は未割り当て |
+| Recording shortcut for {label}. Press keys or Escape to cancel. | 「{label}」のショートカットを記録しています。キーを押すか、Escape でキャンセルします。 |
+| Clear shortcut for {label} | 「{label}」のショートカットをクリア |
+| Reset shortcut for {label} | 「{label}」のショートカットをリセット |
+| Sort: {label} | 並べ替え：{label} |
+| Sort: {label}, ascending | 並べ替え：{label}、昇順 |
+| Sort: {label}, descending | 並べ替え：{label}、降順 |
+| `{name}` update available | `{name}` のアップデートがあります |
 
 ## Hints with the name their place shows
 
@@ -244,11 +255,11 @@ in its place, never for another label of the same shape.
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | プロジェクト「`{name}`」を並べ替え |
 | `{name}` actions | a folder's row on a project's settings page | フォルダー「`{name}`」の操作 |
 | `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | マシン「`{name}`」の作業コピーの操作 |
-| `{name}` actions | the header of a plugin's page, its card in the catalog and its row among an author's plugins | プラグイン「`{name}`」の操作 |
-| Enable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | プラグイン「`{name}`」を有効にする |
-| Disable `{name}` | the header of a plugin's page, its card in the catalog and its row among an author's plugins | プラグイン「`{name}`」を無効にする |
-| `{name}` settings | the header of a plugin's page, its card in the catalog and its row among an author's plugins | プラグイン「`{name}`」の設定 |
-| Open `{name}` details | the header of a plugin's page, its card in the catalog and its row among an author's plugins | プラグイン「`{name}`」の詳細を開く |
+| `{name}` actions | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の操作 |
+| Enable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」を有効にする |
+| Disable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」を無効にする |
+| `{name}` settings | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の設定 |
+| Open `{name}` details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の詳細を開く |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | マシン：`{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | プロジェクト「`{name}`」の準備済みワークツリー |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | マシン「`{name2}`」上のプロジェクト「`{name}`」の準備済みワークツリー |
@@ -264,10 +275,27 @@ in its place, never for another label of the same shape.
 | Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | アカウント「`{name}`」を削除しますか？ |
 | Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | アカウント「`{name}`」にもう一度サインイン |
 | Open `{name}` | an MCP connection's row | MCP 接続「`{name}`」を開く |
-| `{name}` actions | the header of a skill's page | スキル「`{name}`」の操作 |
+| `{name}` actions | the header of a skill's page and its card in the skills registry | スキル「`{name}`」の操作 |
 | Enable `{name}` | an automation's row and the header of its page | オートメーション「`{name}`」を有効にする |
 | Disable `{name}` | an automation's row and the header of its page | オートメーション「`{name}`」を無効にする |
 | `{name}` actions | an automation's row and the header of its page | オートメーション「`{name}`」の操作 |
+| `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の詳細を開く |
+| View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の詳細を見る |
+| Install `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」をインストール |
+| Install `{name}` — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」をインストール（{label}） |
+| `{name}` installed | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」はインストール済み |
+| `{name}` installed — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」はインストール済み（{label}） |
+| Cancel installing `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」のインストールをキャンセル |
+| Cancelling `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」のインストールをキャンセルしています |
+| Installing `{name}`. Click to cancel. | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」をインストールしています。クリックするとキャンセルします。 |
+| Cancelling the `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」のインストールをキャンセルしています |
+| View details for `{name}` | the header of a skill's page and its card in the skills registry | スキル「`{name}`」の詳細を見る |
+| Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | 「`{name}`」を新しい bb スキルとしてフォーク |
+| Fork `{name}` | the header of a skill's page and its card in the skills registry | 「`{name}`」をフォーク |
+| Reorder `{name}` | the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 「`{name}`」を並べ替え |
+| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | マーケットプレイス「`{name}`」を有効にする |
+| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | マーケットプレイス「`{name}`」を更新 |
+| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | マーケットプレイス「`{name}`」を削除 |
 
 ## The sidebar's usage panel
 

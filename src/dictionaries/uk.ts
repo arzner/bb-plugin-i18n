@@ -4549,6 +4549,17 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Not found on {name}. Pick another machine above.", text: "Не знайдено на машині «{name}». Вибери іншу машину вище." },
   { en: "{n} changed lines.", text: "Змінених рядків: {n}." },
   { en: "Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions", text: "Показано перші змінені файли: {n}; у показаній частині додано рядків: {n2}, видалено: {n3}" },
+  { en: "Fork {name} into a new bb skill", text: "Форкнути «{name}» у нову навичку bb" },
+  { en: "{n} install|{n} installs", text: "{n} встановлення|{n} встановлення|{n} встановлень|{n} встановлення" },
+  { en: "Record shortcut for {label}, current shortcut {name}", text: "Записати сполучення для «{label}», поточне сполучення {name}" },
+  { en: "Record shortcut for {label}, current shortcut unassigned", text: "Записати сполучення для «{label}», поточне сполучення не призначено" },
+  { en: "Recording shortcut for {label}. Press keys or Escape to cancel.", text: "Запис сполучення для «{label}». Натисни клавіші або Escape, щоб скасувати." },
+  { en: "Clear shortcut for {label}", text: "Очистити сполучення для «{label}»" },
+  { en: "Reset shortcut for {label}", text: "Скинути сполучення для «{label}»" },
+  { en: "Sort: {label}", text: "Сортування: {label}" },
+  { en: "Sort: {label}, ascending", text: "Сортування: {label}, за зростанням" },
+  { en: "Sort: {label}, descending", text: "Сортування: {label}, за спаданням" },
+  { en: "{name} update available", text: "Доступне оновлення {name}" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4590,6 +4601,23 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Enable {name}", text: "Увімкнути автоматизацію «{name}»", place: "automation" },
   { en: "Disable {name}", text: "Вимкнути автоматизацію «{name}»", place: "automation" },
   { en: "{name} actions", text: "Дії з автоматизацією «{name}»", place: "automation" },
+  { en: "{name} plugin details", text: "Подробиці про плагін «{name}»", place: "plugin" },
+  { en: "View details for {name}", text: "Подробиці про плагін «{name}»", place: "plugin" },
+  { en: "Install {name}", text: "Встановити плагін «{name}»", place: "plugin" },
+  { en: "Install {name} — {label}", text: "Встановити плагін «{name}» — {label}", place: "plugin" },
+  { en: "{name} installed", text: "Плагін «{name}» встановлено", place: "plugin" },
+  { en: "{name} installed — {label}", text: "Плагін «{name}» встановлено — {label}", place: "plugin" },
+  { en: "Cancel installing {name}", text: "Скасувати встановлення плагіна «{name}»", place: "plugin" },
+  { en: "Cancelling {name} install", text: "Встановлення плагіна «{name}» скасовується", place: "plugin" },
+  { en: "Installing {name}. Click to cancel.", text: "Встановлюється плагін «{name}». Натисни, щоб скасувати.", place: "plugin" },
+  { en: "Cancelling the {name} install", text: "Встановлення плагіна «{name}» скасовується", place: "plugin" },
+  { en: "View details for {name}", text: "Подробиці про навичку «{name}»", place: "skill" },
+  { en: "Fork {name} into a new bb skill", text: "Форкнути «{name}» у нову навичку bb", place: "skill" },
+  { en: "Fork {name}", text: "Форкнути «{name}»", place: "skill" },
+  { en: "Reorder {name}", text: "Перемістити «{name}»", place: "sortable" },
+  { en: "Enable {name}", text: "Увімкнути маркетплейс «{name}»", place: "marketplace" },
+  { en: "Refresh {name}", text: "Оновити маркетплейс «{name}»", place: "marketplace" },
+  { en: "Remove {name}", text: "Прибрати маркетплейс «{name}»", place: "marketplace" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

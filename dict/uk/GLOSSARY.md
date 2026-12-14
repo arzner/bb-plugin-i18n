@@ -374,6 +374,33 @@ format is described in the README ("Templates with numbers and names").
    обліковий запис «{name}»» (`{name}` is the account's label). The details
    dialog's title is the label alone and stays as written.
 
+11. **Install buttons, banners, skill cards, marketplaces, drag handles and
+    shortcuts** (#208, #162): a plugin's card in the catalog «Встановити плагін
+    «{name}»», «Встановити плагін «{name}» — {label}», «Плагін «{name}»
+    встановлено — {label}», «Скасувати встановлення плагіна «{name}»», its
+    tooltip «Встановлюється плагін «{name}». Натисни, щоб скасувати.»; an
+    installed plugin's card «Подробиці про плагін «{name}»»; the banner of
+    plugins that are not running «Подробиці про плагін «{name}»». `{name}` is a
+    built-in plugin's name as this glossary words it, a third-party plugin's as
+    written; `{label}` is bb's count or state after the name («{n}
+    встановлення|{n} встановлення|{n} встановлень|{n} встановлення», New, Built
+    in), translated as that label is elsewhere. A skill's card «Подробиці про
+    навичку «{name}»», «Форкнути «{name}» у нову навичку bb», its tooltip
+    «Форкнути «{name}»» (the skill's name as written). The handle of a row in a
+    list sorted by dragging «Перемістити «{name}»» (`{name}` is the row's label
+    as the row shows it). Templates around bb's labels: the shortcut recorder
+    «Записати сполучення для «{label}», поточне сполучення {name}» (`{label}` is
+    bb's action in this language's words, `{name}` the person's keys as
+    written), «Записати сполучення для «{label}», поточне сполучення не
+    призначено», «Запис сполучення для «{label}». Натисни клавіші або Escape,
+    щоб скасувати.», «Очистити сполучення для «{label}»», «Скинути сполучення
+    для «{label}»»; the sort menus «Сортування: {label}», «Сортування: {label},
+    за зростанням», «Сортування: {label}, за спаданням»; a provider's notice
+    «Доступне оновлення {name}». A plugin marketplace's row in Settings → Plugin
+    marketplaces «Увімкнути маркетплейс «{name}»», «Оновити маркетплейс
+    «{name}»», «Прибрати маркетплейс «{name}»» (`{name}` is the marketplace's
+    display name as written).
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/uk/rows.json`;

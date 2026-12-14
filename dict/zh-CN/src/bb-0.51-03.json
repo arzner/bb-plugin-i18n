@@ -112,10 +112,6 @@
   "zh-CN": "记忆文件"
  },
  {
-  "en": "Memory plugin details",
-  "zh-CN": "“记忆”插件详情"
- },
- {
   "en": "Mergeability unknown",
   "zh-CN": "可合并性未知"
  },
@@ -548,10 +544,6 @@
   "zh-CN": "ntfy 通知"
  },
  {
-  "en": "ntfy notifications plugin details",
-  "zh-CN": "ntfy 通知插件详情"
- },
- {
   "en": "offline",
   "zh-CN": "离线"
  },
@@ -600,10 +592,6 @@
   "zh-CN": "仅空白更改。"
  },
  {
-  "en": "Open ACP providers details",
-  "zh-CN": "打开 ACP 提供商详情"
- },
- {
   "en": "Open Advisor details",
   "zh-CN": "打开 Advisor 详情"
  },
@@ -630,14 +618,6 @@
  {
   "en": "Open as full thread",
   "zh-CN": "以完整对话打开"
- },
- {
-  "en": "Open Ask User Question details",
-  "zh-CN": "打开“向用户提问”详情"
- },
- {
-  "en": "Open Automations details",
-  "zh-CN": "打开“自动化”详情"
  },
  {
   "en": "Open Ayu details",
@@ -672,20 +652,8 @@
   "zh-CN": "打开 Chime 详情"
  },
  {
-  "en": "Open Claude Code provider details",
-  "zh-CN": "打开 Claude Code 提供商详情"
- },
- {
-  "en": "Open Codex provider details",
-  "zh-CN": "打开 Codex 提供商详情"
- },
- {
   "en": "Open Context Meter details",
   "zh-CN": "打开 Context Meter 详情"
- },
- {
-  "en": "Open Custom instructions details",
-  "zh-CN": "打开“自定义指令”详情"
  },
  {
   "en": "Open Dependabot details",
@@ -740,10 +708,6 @@
   "zh-CN": "打开 GTD Sidebar 详情"
  },
  {
-  "en": "Open Handoff details",
-  "zh-CN": "打开“交接”详情"
- },
- {
   "en": "Open Headroom details",
   "zh-CN": "打开 Headroom 详情"
  },
@@ -756,20 +720,8 @@
   "zh-CN": "在浏览器中打开"
  },
  {
-  "en": "Open Inline visualizations details",
-  "zh-CN": "打开“内联可视化”详情"
- },
- {
-  "en": "Open Keep Awake details",
-  "zh-CN": "打开“保持唤醒”详情"
- },
- {
   "en": "Open Lanes details",
   "zh-CN": "打开 Lanes 详情"
- },
- {
-  "en": "Open Memory details",
-  "zh-CN": "打开“记忆”详情"
  },
  {
   "en": "open menu",
@@ -804,32 +756,12 @@
   "zh-CN": "打开或关闭环境差异。"
  },
  {
-  "en": "Open Pi provider details",
-  "zh-CN": "打开 Pi 提供商详情"
- },
- {
-  "en": "Open Provider retry details",
-  "zh-CN": "打开“提供商重试”详情"
- },
- {
   "en": "Open Pull Request",
   "zh-CN": "打开的 Pull Request"
  },
  {
-  "en": "Open Remote access details",
-  "zh-CN": "打开“远程访问”详情"
- },
- {
-  "en": "Open Secrets details",
-  "zh-CN": "打开“机密”详情"
- },
- {
   "en": "Open server and daemon logs",
   "zh-CN": "打开服务器和守护进程日志"
- },
- {
-  "en": "Open Side chat details",
-  "zh-CN": "打开“侧边对话”详情"
  },
  {
   "en": "Open split thread 1",
@@ -866,10 +798,6 @@
  {
   "en": "Open split thread 9",
   "zh-CN": "打开分屏对话 9"
- },
- {
-  "en": "Open Tasks details",
-  "zh-CN": "打开“任务”详情"
  },
  {
   "en": "Open the bb app and scan this code:",
@@ -962,10 +890,6 @@
  {
   "en": "Open with Markdown PRO",
   "zh-CN": "用 Markdown PRO 打开"
- },
- {
-  "en": "Open Workflows details",
-  "zh-CN": "打开“工作流”详情"
  },
  {
   "en": "Open workspace in Htop (Ctrl + O)",
@@ -1142,10 +1066,6 @@
  {
   "en": "Pi Gateways settings",
   "zh-CN": "Pi Gateways 设置"
- },
- {
-  "en": "Pi provider plugin details",
-  "zh-CN": "Pi 提供商插件详情"
  },
  {
   "en": "pi reserves this name for itself. It cannot be edited here.",
@@ -1464,14 +1384,6 @@
   "zh-CN": "提供商拒绝了请求"
  },
  {
-  "en": "Provider retry plugin details",
-  "zh-CN": "“提供商重试”插件详情"
- },
- {
-  "en": "Provider retry settings",
-  "zh-CN": "“提供商重试”设置"
- },
- {
   "en": "Provider sandbox error",
   "zh-CN": "提供商沙箱错误"
  },
@@ -1526,10 +1438,6 @@
  {
   "en": "Provisioning thread...",
   "zh-CN": "正在初始化对话…"
- },
- {
-  "en": "Push notifications settings",
-  "zh-CN": "推送通知设置"
  },
  {
   "en": "Push to your phone via ntfy.sh when a thread needs your attention.",

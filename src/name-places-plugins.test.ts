@@ -372,9 +372,11 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       expect(document.getElementById("proj_1-name")!.textContent).toBe(name);
     });
 
-    it("leaves a handle as it was before Personal's row, before another project's, and without a row", () => {
+    it("gives Personal's handle bb's name as its row shows it, and leaves a handle before another project's and without a row", () => {
+      // Personal is bb's own project: its handle is a sortable row's (#208).
       start(sortableProject("Personal", "proj_personal"));
-      expectUsual("proj_personal-reorder", "Reorder Personal");
+      const shown = document.getElementById("proj_personal-name")!.textContent!;
+      expectPlaced("proj_personal-reorder", "sortable", "Reorder Personal", "Personal", shown);
       restart(sortableProject("Acme", "proj_1", "Reorder Settings"));
       expectUsual("proj_1-reorder", "Reorder Settings");
       restart(

@@ -4500,6 +4500,17 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Not found on {name}. Pick another machine above.", text: "Não encontrado na máquina “{name}”. Escolha outra máquina acima." },
   { en: "{n} changed lines.", text: "{n} linhas alteradas." },
   { en: "Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions", text: "Mostrando os primeiros arquivos alterados: {n}; na parte exibida, inserções: {n2}, exclusões: {n3}" },
+  { en: "Fork {name} into a new bb skill", text: "Fazer fork de “{name}” numa nova habilidade do bb" },
+  { en: "{n} install|{n} installs", text: "{n} instalação|{n} instalações" },
+  { en: "Record shortcut for {label}, current shortcut {name}", text: "Gravar atalho para “{label}”, atalho atual: {name}" },
+  { en: "Record shortcut for {label}, current shortcut unassigned", text: "Gravar atalho para “{label}”, sem atalho atribuído" },
+  { en: "Recording shortcut for {label}. Press keys or Escape to cancel.", text: "Gravando atalho para “{label}”. Pressione as teclas ou Escape para cancelar." },
+  { en: "Clear shortcut for {label}", text: "Limpar o atalho de “{label}”" },
+  { en: "Reset shortcut for {label}", text: "Redefinir o atalho de “{label}”" },
+  { en: "Sort: {label}", text: "Ordem: {label}" },
+  { en: "Sort: {label}, ascending", text: "Ordem: {label}, crescente" },
+  { en: "Sort: {label}, descending", text: "Ordem: {label}, decrescente" },
+  { en: "{name} update available", text: "Atualização disponível de {name}" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4541,6 +4552,23 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Enable {name}", text: "Ativar a automação “{name}”", place: "automation" },
   { en: "Disable {name}", text: "Desativar a automação “{name}”", place: "automation" },
   { en: "{name} actions", text: "Ações da automação “{name}”", place: "automation" },
+  { en: "{name} plugin details", text: "Ver detalhes do plugin “{name}”", place: "plugin" },
+  { en: "View details for {name}", text: "Ver detalhes do plugin “{name}”", place: "plugin" },
+  { en: "Install {name}", text: "Instalar o plugin “{name}”", place: "plugin" },
+  { en: "Install {name} — {label}", text: "Instalar o plugin “{name}” — {label}", place: "plugin" },
+  { en: "{name} installed", text: "Plugin “{name}” instalado", place: "plugin" },
+  { en: "{name} installed — {label}", text: "Plugin “{name}” instalado — {label}", place: "plugin" },
+  { en: "Cancel installing {name}", text: "Cancelar a instalação do plugin “{name}”", place: "plugin" },
+  { en: "Cancelling {name} install", text: "Cancelando a instalação do plugin “{name}”", place: "plugin" },
+  { en: "Installing {name}. Click to cancel.", text: "Instalando o plugin “{name}”. Clique para cancelar.", place: "plugin" },
+  { en: "Cancelling the {name} install", text: "Cancelando a instalação do plugin “{name}”", place: "plugin" },
+  { en: "View details for {name}", text: "Ver detalhes da habilidade “{name}”", place: "skill" },
+  { en: "Fork {name} into a new bb skill", text: "Fazer fork de “{name}” numa nova habilidade do bb", place: "skill" },
+  { en: "Fork {name}", text: "Fazer fork de “{name}”", place: "skill" },
+  { en: "Reorder {name}", text: "Reordenar “{name}”", place: "sortable" },
+  { en: "Enable {name}", text: "Ativar o marketplace “{name}”", place: "marketplace" },
+  { en: "Refresh {name}", text: "Atualizar o marketplace “{name}”", place: "marketplace" },
+  { en: "Remove {name}", text: "Remover o marketplace “{name}”", place: "marketplace" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

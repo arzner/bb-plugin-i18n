@@ -300,10 +300,6 @@
   "zh-CN": "远程访问尚未就绪。"
  },
  {
-  "en": "Remote access plugin details",
-  "zh-CN": "“远程访问”插件详情"
- },
- {
   "en": "Remote access turned off",
   "zh-CN": "远程访问已关闭"
  },
@@ -354,26 +350,6 @@
  {
   "en": "Reopen",
   "zh-CN": "重新打开"
- },
- {
-  "en": "Reorder Mobile apps",
-  "zh-CN": "调整“移动应用”的顺序"
- },
- {
-  "en": "Reorder Provider usage",
-  "zh-CN": "调整“提供商用量”的顺序"
- },
- {
-  "en": "Reorder Report a bug",
-  "zh-CN": "调整“报告错误”的顺序"
- },
- {
-  "en": "Reorder Servers",
-  "zh-CN": "调整“服务器”的顺序"
- },
- {
-  "en": "Reorder Settings",
-  "zh-CN": "调整“设置”的顺序"
  },
  {
   "en": "Replace",
@@ -800,10 +776,6 @@
   "zh-CN": "次要限额"
  },
  {
-  "en": "Secrets plugin details",
-  "zh-CN": "“机密”插件详情"
- },
- {
   "en": "Security Guidance",
   "zh-CN": "Security Guidance"
  },
@@ -1066,10 +1038,6 @@
  {
   "en": "Side chat of …",
   "zh-CN": "侧边对话：…"
- },
- {
-  "en": "Side chat plugin details",
-  "zh-CN": "“侧边对话”插件详情"
  },
  {
   "en": "Sidebar Collapse",
@@ -1346,10 +1314,6 @@
  {
   "en": "Tasks panel options",
   "zh-CN": "任务面板选项"
- },
- {
-  "en": "Tasks plugin details",
-  "zh-CN": "“任务”插件详情"
  },
  {
   "en": "Tasks Pro",

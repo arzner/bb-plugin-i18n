@@ -6,54 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Worktree removal started. | 已开始删除工作树。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Worktree removed | 已删除工作树 | plugin storage-retention (completed, text) | `src/bb-0.51-10.json` |
-| Worktree settings | 工作树设置 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
-| Worktree Setup | *same as English* |  | `src/bb-0.51-05.json` |
-| Worktree Setup settings | Worktree Setup 设置 |  | `src/bb-0.51-05.json` |
-| Worktrees | 工作树 | plugin git (text, label, title) | `src/bb-0.52-02.json` |
-| Worktrees by project | 按项目划分的工作树 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
-| Worktrees created outside BB | 在 BB 之外创建的工作树 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
-| Worktrees removed | 已删除工作树 | plugin storage-retention (externalWorktrees) | `src/bb-0.51-10.json` |
-| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | 预先设置好的工作树，让默认分支上的新对话立即开始。除非你为某台机器单独设置，否则每台机器都沿用项目的数量。 | plugin environment-git-worktree (description) | `src/bb-0.51-08.json` |
-| Wrap diff lines | 差异自动换行 |  | `src/bb-0.51-05.json` |
-| Wrap lines | 自动换行 | plugin git, thread-detail (text) | `src/bb-0.51-13.json` |
-| Wrap long lines | 长行自动换行 |  | `src/bb-0.51-05.json` |
-| Write 1 path | 写入 1 个路径 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Write a follow-up | 写一条追问 | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
-| Write a header as "Name: value", for example --header "X-Api-Key: abc". | 请将请求头写成 "Name: value"，例如 --header "X-Api-Key: abc"。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Write it back | 写回 |  | `src/bb-0.51-05.json` |
-| Write release notes | 撰写发布说明 |  | `src/bb-0.51-05.json` |
-| Write something … | 写点什么… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-08.json` |
-| Write to | 写入到 |  | `src/bb-0.51-05.json` |
-| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | 将范围写入带有 .bb-docs-state.json 清单的本地目录。用普通工具编辑文件，然后运行 bb docs status 和 bb docs push。 | plugin docs (description) | `src/bb-0.52-02.json` |
-| Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | 为智能体撰写文档。在创建或编辑技能，或修改 AGENTS.md 或 CLAUDE.md 时使用。 |  | `src/bb-0.51-05.json` |
-| Writing file | 正在写入文件 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
-| Writing files | 正在写入文件 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
-| Writing plan | 正在编写计划 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
-| Writing visualization… | 正在编写可视化内容… | plugin inline-vis (text) | `src/bb-0.51-09.json` |
-| Written in models.json | 写在 models.json 中 |  | `src/bb-0.51-05.json` |
-| Written when you use the Commit action. | 在你使用“提交”操作时生成。 | SettingsView (hint) | `src/bb-0.51-13.json` |
-| Wrote | 已写入 |  | `src/bb-0.51-05.json` |
-| Wrote a failing test | 已编写一个失败的测试 |  | `src/bb-0.51-05.json` |
-| Wrote file | 已写入文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
-| Wrote files | 已写入文件 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
-| Wrote plan | 已编写计划 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
-| wrote plugin: tasks | 已编写插件：tasks |  | `src/bb-0.51-05.json` |
-| XHigh | 极高 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
-| Yellow | 黄色 | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-13.json` |
-| Yes | 是 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-09.json` |
-| Yesterday | 昨天 | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |
-| You | 你 | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-11.json` |
-| You can close this window. | 你可以关闭此窗口。 | index (message) | `src/bb-0.51-07.json` |
-| You can revoke any machine at any time from the connect dashboard. Revoking it ends its address immediately. | 你可以随时在 connect 仪表板中撤销任意机器。撤销后其地址立即失效。 |  | `src/bb-0.51-05.json` |
-| You decided not to fix it | 你决定不修复 |  | `src/bb-0.51-05.json` |
-| You dismissed it | 你已忽略 |  | `src/bb-0.51-05.json` |
-| You do not have permission to rename this item. | 你没有重命名此项目的权限。 | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
-| You marked it fixed | 你已标记为已修复 |  | `src/bb-0.51-05.json` |
-| You said it isn't an issue | 你表示这不是问题 |  | `src/bb-0.51-05.json` |
-| You're all caught up | 你已处理完所有事项 |  | `src/bb-0.51-05.json` |
-| You've already claimed an address on this account. | 你已在此账号上认领了一个地址。 |  | `src/bb-0.51-05.json` |
 | Your bb will be reachable again at: | 你的 bb 将可以再次通过以下地址访问： | plugin connect (text) | `src/bb-0.51-05.json` |
 | Your bb will live at | 你的 bb 的地址将是 |  | `src/bb-0.51-05.json` |
 | Your bb, reachable anywhere | 你的 bb，随处可达 |  | `src/bb-0.51-05.json` |

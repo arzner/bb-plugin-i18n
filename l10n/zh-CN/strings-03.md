@@ -6,18 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Favicon color | 网站图标颜色 | SettingsView, plugin theme-preview, thread-detail (aria-label, label, text +1) | `src/bb-0.51-12.json` |
-| Favorite Models | 收藏的模型 |  | `src/bb-0.51-02.json` |
-| Favorite Models settings | 收藏模型设置 |  | `src/bb-0.51-02.json` |
-| February | 二月 | plugin automations (text) | `src/bb-0.51-02.json` |
-| Fetched | 已获取 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
-| Fetched page | 已获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-09.json` |
-| Fetched: | 已获取： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Fetching | 正在获取 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
-| Fetching page | 正在获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-09.json` |
-| Fetching URL | 正在获取 URL |  | `src/bb-0.51-02.json` |
-| Fetching: | 正在获取： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Fewer models | 更少模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Fewest first | 最少的在前 | ToolsView (asc) | `src/bb-0.51-14.json` |
 | File | 文件 | FilePreview, NewTabPage, index +1 (text) | `src/bb-0.51-05.json` |
 | File actions | 文件操作 | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-05.json` |
@@ -282,7 +270,6 @@
 | Hand off to new thread | 交接到新对话 | ModelReasoningMenu (label) | `src/bb-0.51-07.json` |
 | Handed the repro back to the parent thread. | 已将复现结果交还给父对话。 |  | `src/bb-0.51-02.json` |
 | Handing off up to a selected message | 交接到所选消息为止 |  | `src/bb-0.51-02.json` |
-| Handoff plugin details | “交接”插件详情 |  | `src/bb-0.51-02.json` |
 | Handoff to new thread | 交接到新对话 | thread-and-compose, thread-detail (text) | `src/bb-0.51-08.json` |
 | Have a pairing code? | 有配对码？ | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
 | Header | 请求头 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -408,7 +395,6 @@
 | Inline visualization page | 内联可视化页面 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
 | Inline visualizations | 内联可视化 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML 文件的内联可视化会携带其引用的图片、样式表、脚本和媒体，因此通过 bb connect 使用 bb 时也能加载。文件多或大的页面需要更长时间才能显示。 | SettingsView (description) | `src/bb-0.52-01.json` |
-| Inline visualizations plugin details | “内联可视化”插件详情 |  | `src/bb-0.51-02.json` |
 | inline-vis code blocks | inline-vis 代码块 |  | `src/bb-0.51-02.json` |
 | Input device | 输入设备 | MicrophonePreferences (text) | `src/bb-0.51-07.json` |
 | Insert | 插入 | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-08.json` |
@@ -540,7 +526,6 @@
 | Keep at least one filter selected | 请至少保留一个筛选条件 | ThreadSearchPaletteMode, plugin thread-list (title) | `src/bb-0.51-14.json` |
 | Keep Awake | 保持唤醒 | marketplace, plugin keep-awake, plugin plugin-api-docs (aria-label, displayName, firstParty +1) | `src/bb-0.51-07.json` |
 | Keep Awake keeps every selected macOS or Windows host from idle-sleeping while bb runs. | 在 bb 运行期间，“保持唤醒”会阻止每台所选的 macOS 或 Windows 主机进入空闲睡眠。 | plugin keep-awake (description) | `src/bb-0.51-09.json` |
-| Keep Awake plugin details | “保持唤醒”插件详情 |  | `src/bb-0.51-02.json` |
 | Keep bb responsive when agents saturate the CPU. Agent processes, setup and teardown scripts, and the builds and tests they launch run at a lower CPU priority; on macOS the bb server and machine daemon also get app-level scheduling. Terminals keep normal priority. Turning it on or off takes effect after restarting bb, including restarts for updates. | 在智能体占满 CPU 时保持 bb 响应流畅。智能体进程、设置和清理脚本，以及它们启动的构建和测试会以较低的 CPU 优先级运行；在 macOS 上，bb 服务器和机器守护进程还会获得应用级调度。终端保持正常优先级。开启或关闭后需重启 bb 才能生效（包括更新时的重启）。 |  | `src/bb-0.51-02.json` |
 | Keep disk version | 保留磁盘上的版本 | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Keep full history | 保留完整历史 | thread-detail (label) | `src/bb-0.51-13.json` |
@@ -878,7 +863,6 @@
 | Memory files | 记忆文件 |  | `src/bb-0.51-03.json` |
 | Memory importance | 记忆重要性 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Memory kind | 记忆类型 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
-| Memory plugin details | “记忆”插件详情 |  | `src/bb-0.51-03.json` |
 | Memory summary | 记忆摘要 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Memory tags | 记忆标签 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Mention a task or thread | 提及任务或对话 | plugin tasks (aria-label) | `src/bb-0.51-11.json` |
@@ -1007,5 +991,21 @@
 | Must fix | 必须修复 |  | `src/bb-0.51-03.json` |
 | Muted | 静音 | plugin push-notifications (muted) | `src/bb-0.51-10.json` |
 | My skills | 我的技能 | plugin skills (label, text) | `src/bb-0.51-06.json` |
+| Name | 名称 | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (text, label, placeholder) | `src/bb-0.51-08.json` |
+| Name cannot be empty. | 名称不能为空。 | index, plugin thread-list (text) | `src/bb-0.51-06.json` |
+| Native Windows support, service tiers, and faster conversations | 原生 Windows 支持、服务等级和更快的对话 | SettingsView (headline) | `src/bb-0.51-12.json` |
+| Navigate to threads on creation | 创建后跳转到对话 | SettingsView, thread-detail (text, title) | `src/bb-0.51-12.json` |
+| Navigation | 导航 | PluginChoiceSettings, SettingsSidebar, marketplace +5 (text, displayName, label +2) | `src/bb-0.51-11.json` |
+| Navigation couldn't load. | 无法加载导航。 | index (text) | `src/bb-0.51-06.json` |
+| Navigation rail, reusable prompts, and notification controls | 导航侧轨、可复用的提示词和通知控制 | SettingsView (headline) | `src/bb-0.51-12.json` |
+| Needs a key | 需要密钥 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Needs attention | 需要关注 | ToolsView (label) | `src/bb-0.51-06.json` |
+| needs attention | 需要关注 |  | `core.json` |
+| Needs configuration | 需要配置 | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-06.json` |
+| Needs input | 需要输入 | thread-detail (aria-label) | `src/bb-0.51-13.json` |
+| Needs input only | 仅在需要输入时 | plugin push-notifications (input-only) | `src/bb-0.51-10.json` |
+| Needs its plugin's control | 需要其插件的控件 | root-compose (text) | `src/bb-0.51-08.json` |
+| Needs Keychain access to read its cookie encryption key. Approve the prompt and try again. | 需要钥匙串访问权限以读取其 Cookie 加密密钥。请批准提示后重试。 | plugin-frontend (needsKeychainApproval) | `src/bb-0.51-08.json` |
+| needs setup | 需要设置 | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

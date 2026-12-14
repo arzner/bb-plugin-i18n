@@ -288,6 +288,33 @@ format is described in the README ("Templates with numbers and names").
    (`{name}` is the account's label). The details dialog's title is the label
    alone and stays as written.
 
+10. **Install buttons, banners, skill cards, marketplaces, drag handles and
+    shortcuts** (#208, #162): a plugin's card in the catalog „Plugin „{name}“
+    installieren“, „Plugin „{name}“ installieren – {label}“, „Plugin „{name}“
+    installiert – {label}“, „Installation des Plugins „{name}“ abbrechen“, its
+    tooltip „Plugin „{name}“ wird installiert. Zum Abbrechen klicken.“; an
+    installed plugin's card „Details zum Plugin „{name}“ öffnen“; the banner of
+    plugins that are not running „Details zum Plugin „{name}“ ansehen“. `{name}`
+    is a built-in plugin's name as this glossary words it, a third-party
+    plugin's as written; `{label}` is bb's count or state after the name („{n}
+    Installation|{n} Installationen“, New, Built in), translated as that label
+    is elsewhere. A skill's card „Details zum Skill „{name}“ ansehen“, „„{name}“
+    als neuen bb-Skill forken“, its tooltip „„{name}“ forken“ (the skill's name
+    as written). The handle of a row in a list sorted by dragging „„{name}“
+    verschieben“ (`{name}` is the row's label as the row shows it). Templates
+    around bb's labels: the shortcut recorder „Tastenkürzel für „{label}“
+    aufnehmen, aktuell {name}“ (`{label}` is bb's action in this language's
+    words, `{name}` the person's keys as written), „Tastenkürzel für „{label}“
+    aufnehmen, aktuell nicht zugewiesen“, „Tastenkürzel für „{label}“ wird
+    aufgenommen. Tasten drücken oder Escape zum Abbrechen.“, „Tastenkürzel für
+    „{label}“ entfernen“, „Tastenkürzel für „{label}“ zurücksetzen“; the sort
+    menus „Sortierung: {label}“, „Sortierung: {label}, aufsteigend“,
+    „Sortierung: {label}, absteigend“; a provider's notice „Update für {name}
+    verfügbar“. A plugin marketplace's row in Settings → Plugin marketplaces
+    „Marktplatz „{name}“ aktivieren“, „Marktplatz „{name}“ aktualisieren“,
+    „Marktplatz „{name}“ entfernen“ (`{name}` is the marketplace's display name
+    as written).
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/de/rows.json`;

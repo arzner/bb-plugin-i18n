@@ -6,18 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to mark thread read | Не удалось отметить тред прочитанным | index (fallbackMessage) | `src/wave2-08.json` |
-| Failed to mark thread read. | Не удалось отметить тред прочитанным. | index (errorMessage) | `src/wave2-08.json` |
-| Failed to mark thread unread | Не удалось отметить тред непрочитанным | index (fallbackMessage) | `src/wave2-08.json` |
-| Failed to mark thread unread. | Не удалось отметить тред непрочитанным. | index (errorMessage) | `src/wave2-08.json` |
-| Failed to mark threads read | Не удалось отметить треды прочитанными | index (text) | `src/bb-0.50.json` |
-| Failed to mark threads unread | Не удалось отметить треды непрочитанными | index (text) | `src/bb-0.50.json` |
-| Failed to merge pull request | Не удалось влить пул-реквест | plugin github-pr-status (failure) | `src/wave2-09.json` |
-| Failed to move thread. | Не удалось переместить тред. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Failed to move threads. | Не удалось переместить треды. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Failed to open file externally | Не удалось открыть файл во внешней программе | AppFileExternalNavigationDispatcher (text) | `src/wave2-09.json` |
-| Failed to open file locally | Не удалось открыть файл локально | plugin-frontend, thread-detail (text) | `src/wave2-01.json` |
-| Failed to open terminal | Не удалось открыть терминал | index (text) | `src/wave2-09.json` |
 | Failed to pin thread. | Не удалось закрепить тред. | index (fallbackMessage, text) | `src/wave2-09.json` |
 | Failed to pin threads. | Не удалось закрепить треды. | index (fallbackMessage) | `src/bb-0.50.json` |
 | Failed to queue message | Не удалось поместить сообщение в очередь | index, thread-detail (text) | `src/wave2-05.json` |
@@ -519,7 +507,6 @@
 | Inline visualization page | Страница встроенной визуализации | plugin inline-vis (title) | `src/bb-0.50-plugins.json` |
 | Inline visualizations | Встроенные визуализации | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `core.json` |
 | Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Встроенные визуализации HTML-файлов несут с собой изображения, стили, скрипты и медиа, на которые ссылаются, поэтому они загружаются, когда ты пользуешься bb через bb connect. Страница с множеством файлов или крупными файлами появляется дольше. | SettingsView (description) | `src/bb-0.52-01.json` |
-| Inline visualizations plugin details | Сведения о плагине «Встроенные визуализации» |  | `src/wave2-02.json` |
 | inline-vis code blocks | Блоки кода inline-vis |  | `src/bb-0.51.json` |
 | Input device | Устройство ввода | MicrophonePreferences (text) | `src/bb-0.50.json` |
 | Insert | Вставить | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.50-plugins.json` |
@@ -662,7 +649,6 @@
 | Keep at least one filter selected | Оставь выбранным хотя бы один фильтр | ThreadSearchPaletteMode, plugin thread-list (title) | `src/bb-0.50.json` |
 | Keep Awake | Не давать уснуть | marketplace, plugin keep-awake, plugin plugin-api-docs (aria-label, displayName, firstParty +1) | `core.json` |
 | Keep Awake keeps every selected macOS or Windows host from idle-sleeping while bb runs. | Плагин «Не давать уснуть» не даёт выбранным хостам macOS или Windows засыпать при простое, пока работает bb. | plugin keep-awake (description) | `src/bb-0.50-plugins.json` |
-| Keep Awake plugin details | Сведения о плагине «Не давать уснуть» |  | `src/wave2-02.json` |
 | Keep bb responsive when agents saturate the CPU. Agent processes, setup and teardown scripts, and the builds and tests they launch run at a lower CPU priority; on macOS the bb server and machine daemon also get app-level scheduling. Terminals keep normal priority. Turning it on or off takes effect after restarting bb, including restarts for updates. | Сохранять отзывчивость bb, когда агенты полностью загружают CPU. Процессы агентов, скрипты настройки и завершения, а также запускаемые ими сборки и тесты работают с пониженным приоритетом CPU; в macOS сервер bb и демон машины также получают планирование на уровне приложения. Терминалы сохраняют обычный приоритет. Включение или выключение вступает в силу после перезапуска bb, в том числе при обновлении. |  | `src/bb-0.50-plugins.json` |
 | Keep disk version | Оставить версию с диска | plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
 | Keep full history | Сохранить всю историю | thread-detail (label) | `src/bb-0.50.json` |
@@ -1006,5 +992,19 @@
 | MCP server, bb CLI install, and Settings search | MCP-сервер, установка bb CLI и поиск по настройкам | SettingsView (headline) | `src/bb-0.50.json` |
 | MCP tools | Инструменты MCP |  | `src/claude-code-context.json` |
 | Med | Средний | ModelReasoningMenu (text) | `src/wave6.json` |
+| Medium | Среднее | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `core.json` |
+| Memory | Память | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `core.json` |
+| Memory \& Context | Память и контекст | marketplace (displayName) | `src/bb-0.50-plugins.json` |
+| Memory (MiB) | Память (МиБ) | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
+| Memory details | Подробности памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
+| Memory files | Файлы памяти |  | `src/wave6.json` |
+| Memory importance | Важность памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
+| Memory kind | Вид памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
+| Memory summary | Краткое содержание памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
+| Memory tags | Теги памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
+| Mention a task or thread | Упомянуть задачу или тред | plugin tasks (aria-label) | `src/bb-0.50-plugins.json` |
+| Mention thread | Упомянуть тред | index (label) | `src/bb-0.50.json` |
+| mention.start \&\& mention.end | *kept in English on purpose* |  | `src/wave2-02.json` |
+| Menu | Меню | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -124,8 +124,6 @@
 | Accounts and usage. | Аккаунты и расход. |  | `src/wave6.json` |
 | ACP provider | ACP-провайдер | thread-and-compose (ariaLabel) | `src/bb-0.50.json` |
 | ACP providers | Провайдеры ACP | marketplace, plugin plugin-api-docs, plugin provider-acp (displayName, firstParty, manifest.name) | `core.json` |
-| ACP providers plugin details | Сведения о плагине «Провайдеры ACP» |  | `src/wave2-01.json` |
-| ACP providers settings | Настройки провайдеров ACP |  | `src/wave6.json` |
 | action.kind === "copy" ? ( onCopied ? ( | *same as English* |  | `src/wave2-11.json` |
 | action.method === selectedMethod, ) ?? PULL\_REQUEST\_MERGE\_ACTIONS\[0\]; return ( | *same as English* |  | `src/wave2-11.json` |
 | Actions | Действия | CommandPaletteBody, CommandPaletteDialog, NewTabPage +4 (actions, bucket, text +1) | `src/wave5.json` |
@@ -409,7 +407,6 @@
 | Ask for a follow-up. @ to mention files, folders, sections, or threads | Задай уточняющий вопрос. @ — упомянуть файлы, папки, разделы или треды | thread-detail (text) | `core.json` |
 | Ask for changes | Попросить изменения | plugin docs (label) | `src/bb-0.50-plugins.json` |
 | Ask User Question | Вопрос пользователю | marketplace, plugin ask-user-question, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `core.json` |
-| Ask User Question plugin details | Сведения о плагине «Вопрос пользователю» |  | `src/wave2-01.json` |
 | Ask which skill or flow fits your situation. A router over the skills in this repo. | Спроси, какой навык или сценарий подходит для твоей ситуации. Это маршрутизатор по навыкам в этом репозитории. |  | `src/wave2-04.json` |
 | Asked | Спросил | plugin ask-user-question, thread-detail (completed, text) | `src/bb-0.50.json` |
 | Asked a question | Задан вопрос | plugin ask-user-question, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.50-plugins.json` |
@@ -487,7 +484,6 @@
 | Automation updated | Автоматизация обновлена | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Automations | Автоматизации | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `core.json` |
 | Automations panel options | Параметры панели автоматизаций |  | `src/wave2-07.json` |
-| Automations plugin details | Сведения о плагине «Автоматизации» |  | `src/wave2-01.json` |
 | Available | Доступно | ToolsView, plugin workflows (text) | `src/batch2.json` |
 | Available in | Доступно в | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | Доступно по запросу | thread-detail (text) | `src/wave6.json` |
@@ -883,8 +879,6 @@
 | Claude Code memory | Память Claude Code | plugin provider-claude-code (label) | `src/bb-0.50-plugins.json` |
 | Claude Code permissions changed | Изменились разрешения Claude Code | plugin provider-claude-code (reason) | `src/bb-0.50-plugins.json` |
 | Claude Code provider | Провайдер Claude Code | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `core.json` |
-| Claude Code provider plugin details | Сведения о плагине «Провайдер Claude Code» |  | `src/wave2-01.json` |
-| Claude Code provider settings | Настройки провайдера Claude Code |  | `src/wave6.json` |
 | Claude Code sandbox | Песочница Claude Code | plugin provider-claude-code (label) | `src/bb-0.50-plugins.json` |
 | Claude Code sandbox turned off | Песочница Claude Code выключена | plugin provider-claude-code (reason) | `src/bb-0.52-02.json` |
 | Claude Code subagent setting changed | Изменилась настройка субагентов Claude Code | plugin provider-claude-code (reason) | `src/bb-0.50-plugins.json` |
@@ -1010,5 +1004,11 @@
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | Имя темы кода может содержать буквы, цифры, «.», «\_», «:» и «-» и не может начинаться с «.» | index (text) | `src/bb-0.50.json` |
 | Codex | *same as English* | plugin account-pool (text, label, title) | `src/wave2-01.json` |
 | Codex 0.145.0 → 0.146.0 | *same as English* |  | `src/wave2-08.json` |
+| Codex account | Аккаунт Codex | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
+| Codex account could not be saved. Start again. | Не удалось сохранить аккаунт Codex. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Codex and Claude Code updates available | Доступны обновления Codex и Claude Code |  | `src/wave5.json` |
+| Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Codex authorization was declined. Start again. | Авторизация Codex отклонена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Codex is authenticated with an API key, which has no subscription usage limits. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. | plugin provider-codex (message) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

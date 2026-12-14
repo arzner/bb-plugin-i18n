@@ -364,10 +364,6 @@
   "de": "Als vollständigen Thread öffnen"
  },
  {
-  "en": "Open Ask User Question details",
-  "de": "Details zu „Rückfrage an den Nutzer“ öffnen"
- },
- {
   "en": "Open Automations details",
   "de": "Details zu Automations öffnen"
  },
@@ -402,14 +398,6 @@
  {
   "en": "Open Chime details",
   "de": "Details zu Chime öffnen"
- },
- {
-  "en": "Open Claude Code provider details",
-  "de": "Details zum Claude-Code-Anbieter öffnen"
- },
- {
-  "en": "Open Codex provider details",
-  "de": "Details zum Codex-Anbieter öffnen"
  },
  {
   "en": "Open Context Meter details",
@@ -496,16 +484,8 @@
   "de": "Details zu Inline visualizations öffnen"
  },
  {
-  "en": "Open Keep Awake details",
-  "de": "Details zu „Wach halten“ öffnen"
- },
- {
   "en": "Open Lanes details",
   "de": "Details zu Lanes öffnen"
- },
- {
-  "en": "Open Memory details",
-  "de": "Details zu „Erinnerungen“ öffnen"
  },
  {
   "en": "open menu",
@@ -538,14 +518,6 @@
  {
   "en": "Open or close the environment diff.",
   "de": "Den Diff der Umgebung öffnen oder schließen."
- },
- {
-  "en": "Open Pi provider details",
-  "de": "Details zum Pi-Anbieter öffnen"
- },
- {
-  "en": "Open Provider retry details",
-  "de": "Details zu „Anbieter-Wiederholung“ öffnen"
  },
  {
   "en": "Open Pull Request",
