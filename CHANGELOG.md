@@ -22,17 +22,20 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   первые строки: 1 из 2 в файле.», not "Showing the first 1 из 2 lines."),
   and a piece bb moves out of its row reads as a label again, also after
   bb took the row's element off the page, and a row bb moves back after it
-  changed it off the page reads as a first render of it. Every row word
-  looks for its row first without writing, and a row word bb adds takes
-  the pieces of a row after it wherever bb adds it; the page then reads as
-  a first render of it. Only the elements above a change are looked at,
-  once per update, each read once: a list of labels, an agent's streamed
-  words or a count that ticks read no row, and a long message bb streams
-  costs no copy of its old text. A list of row words that wait (fifteen
-  "Open" buttons) is read once when bb adds a label to it, and eighty
-  "Open" buttons bb adds at once take a quarter of the time they did: an
-  element larger than a row is left before its pieces are looked at
-  closely, and the slots a text fits are worked out once.
+  changed it off the page (a file name emptied, a mention's mark dropped)
+  reads as a first render of it. Every row word looks for its row first
+  without writing, a row word bb adds takes the pieces of a row after it
+  wherever bb adds it, and a row's fixed value that reads as another row's
+  word takes that row where a first render does (a thread named "branch"
+  when bb adds "New" before it); the page then reads as a first render of
+  it. Only the elements above a change are looked at, once per update,
+  each read once: a list of labels, an agent's streamed words or a count
+  that ticks read no row, and a long message bb streams costs no copy of
+  its old text, also after a row's last piece. A list of row words that
+  wait (fifteen "Open" buttons) is read once when bb adds a label to it,
+  and eighty "Open" buttons bb adds at once take a quarter of the time
+  they did: an element larger than a row is left before its pieces are
+  looked at closely, and the slots a text fits are worked out once.
 - A text bb changes between a row's pieces dissolves the row in any
   element of the row's (#228), such as a `<span> </span>` bb writes a word
   into: before, only a text right in the row's element did, so languages

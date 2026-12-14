@@ -14,7 +14,7 @@ import { isBbApprovalTitle, translateApprovalLine, type ApprovalKind, type Appro
 import { bbStrings } from "./collection.js";
 import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import { CONTEXT_MARKUPS, type ContextMarkup, type ContextProbe, type ContextRules } from "./context.js";
-import type { RowMatch, RowPiece, RowRules } from "./rows.js";
+import type { RowEntry, RowMatch, RowPiece, RowRules } from "./rows.js";
 import type { NamePlace, NameHintRules, PlaceNames } from "./name-hints.js";
 import { LABEL_SEPARATOR } from "./patterns.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
@@ -565,12 +565,15 @@ const EDGES = /^(\s*)([\s\S]*?)(\s*)$/;
 const NOT_BLANK = /\S/;
 
 /**
- * Whether a text is whitespace only (`NOT_BLANK`); a text that starts with
- * a printable ASCII character, as nearly every one does, needs no regex.
+ * Whether a text is whitespace only (`NOT_BLANK`); a text that starts or
+ * ends with a printable ASCII character, as nearly every one does, needs
+ * no regex (a message bb streams may start with a long run of spaces).
  */
 function blankText(value: string): boolean {
   const first = value.charCodeAt(0);
-  return !(first > 32 && first < 127) && !NOT_BLANK.test(value);
+  if (first > 32 && first < 127) return false;
+  const last = value.charCodeAt(value.length - 1);
+  return !(last > 32 && last < 127) && !NOT_BLANK.test(value);
 }
 
 /**
@@ -608,6 +611,9 @@ interface RowState {
   readonly reads: readonly Text[];
   /** The English of each of `reads` when the row was found (`Translator.rowStands`). */
   readonly english: readonly string[];
+  /** The entry that matched, and the row's first piece (`Translator.rowStands`). */
+  readonly entry: RowEntry;
+  readonly first: Text;
   /**
    * The texts read from its first piece to its last, the pieces included:
    * any change by bb there but in a fixed piece takes the row apart, in
@@ -914,20 +920,23 @@ export class Translator {
   private added = new Set<Node>();
   /**
    * The texts bb changed since the last flush and the English each read
-   * before, or bb's first record of the change to read it from
-   * (`MutationRecord.oldValue`, read only when needed: a long text costs a
-   * copy), where it is not known yet whether they fit other row slots now
-   * (`rowTextChanged`); `changing`, those of the flush running, until each
-   * gets to `translateRow`.
+   * before (`""` for a long one, which fits no slot), where it is not known
+   * yet whether they fit other row slots now (`rowTextChanged`);
+   * `changing`, those of the flush running, until each gets to
+   * `translateRow`.
    */
-  private changedFrom = new Map<Text, string | MutationRecord>();
-  private changing = new Map<Text, string | MutationRecord>();
+  private changedFrom = new Map<Text, string>();
+  private changing = new Map<Text, string>();
   /**
-   * Whether each text bb changed read as whitespace only after its last
-   * change (`rowTextChanged`): its next change needs no `oldValue` to tell
-   * a flip. Replaced on revert.
+   * The texts bb changed that were longer than any row's piece can be
+   * (`ROW_TEXT_LIMIT`, a message bb streams) after their last change, and
+   * whether each was whitespace only (`rowTextChanged`): their next change
+   * needs no `oldValue`, which would be a copy of the text for each
+   * change. A shorter text's old value is read from bb's record, so what
+   * bb changed off the page, where the plugin sees nothing, is never
+   * taken for what it was before. Replaced on revert.
    */
-  private blankness = new WeakMap<Text, boolean>();
+  private longTexts = new WeakMap<Text, boolean>();
   /** The translated slots each text fits (`rowSlots`), forgotten all at once when it grows. */
   private rowSlotMemo = new Map<string, string>();
   /**
@@ -939,9 +948,10 @@ export class Translator {
   private readonly rowLocks = new Map<Text, boolean>();
   /**
    * Row words that looked for their row in the current pass and found none
-   * (`translateRow`). The page holds still within a pass, so a second look
-   * (a row word `rereadRows` read that is queued too) would find none
-   * either; forgotten when a row is taken apart, which frees its pieces.
+   * (`translateRow`). A second look (a row word `rereadRows` read that is
+   * queued too) would find none either while the page holds still;
+   * forgotten when a row is taken apart, which frees its pieces, and when
+   * bb changes the page in the middle of the pass (`receive`).
    */
   private readonly rowMisses = new Set<Text>();
 
@@ -1078,10 +1088,17 @@ export class Translator {
     // it for the rows is read again.
     if (this.rowReadCache.size > 0) this.rowReadCache.clear();
     if (this.rowLocks.size > 0) this.rowLocks.clear();
+    if (this.rowMisses.size > 0) this.rowMisses.clear();
     if (this.rows !== null) {
       // Before our pairs are forgotten: a text of ours stood for its English.
+      // A text bb changes several times in a row (a message it streams) is
+      // read once: what it read before its first change against what it
+      // reads now.
+      let last: Node | null = null;
       for (const record of records) {
-        if (record.type === "characterData") this.rowTextChanged(record.target as Text, record);
+        if (record.type !== "characterData" || record.target === last) continue;
+        last = record.target;
+        this.rowTextChanged(record.target as Text, record);
       }
     }
     this.forgetOverwritten(records);
@@ -1531,6 +1548,9 @@ export class Translator {
     // that bb writing our words into it later (off the page, unseen) does
     // not make it ours again.
     this.forgetOverwrittenText(node);
+    // What was remembered of a long text bb moved may have changed off the
+    // page (`longTexts`).
+    if (look === "moved") this.longTexts.delete(node);
     // Our own string, unchanged since: nothing to do, unless its key has
     // context entries or is a plugin name; then the node may have moved to
     // another place.
@@ -2966,11 +2986,10 @@ export class Translator {
   private translateRow(node: Text, english: string): boolean {
     if (this.rows === null) return false;
     const slots = this.rowSlots(english);
-    const changed = this.changing.get(node);
-    if (changed !== undefined) {
+    const old = this.changing.get(node);
+    if (old !== undefined) {
       this.changing.delete(node);
-      const old = typeof changed === "string" ? changed : changed.oldValue;
-      if (node.parentElement !== null && (old === null || this.rowSlots(old) !== slots)) this.touch(node.parentElement, false);
+      if (node.parentElement !== null && this.rowSlots(old) !== slots) this.touch(node.parentElement, false);
     }
     if (slots === "" || this.rowMisses.has(node)) return false;
     const { row, searched } = this.searchRow(node);
@@ -3085,15 +3104,28 @@ export class Translator {
 
   /**
    * Whether `row` still reads as when it was found: the same texts in its
-   * element, each with the same English. A row bb moved may have changed
-   * off the page, where the plugin sees nothing.
+   * element, each with the same English, and its first translated piece
+   * finds the same row there, as a first render would look for it (what
+   * an entry asks of the shape, a mention's mark, or of a piece, a lock).
+   * A row bb moved may have changed off the page, where the plugin sees
+   * nothing.
    */
   private rowStands(row: RowState): boolean {
     const read = this.rowRead(row.container);
+    if (
+      read === null ||
+      read.reads.length !== row.reads.length ||
+      !read.reads.every((text, index) => text === row.reads[index] && this.englishOf(text) === row.english[index])
+    ) {
+      return false;
+    }
+    const found = this.searchRow(row.lead).row;
     return (
-      read !== null &&
-      read.reads.length === row.reads.length &&
-      read.reads.every((text, index) => text === row.reads[index] && this.englishOf(text) === row.english[index])
+      found !== null &&
+      found.found.container === row.container &&
+      found.match.entry === row.entry &&
+      found.found.nodes[found.match.start] === row.first &&
+      (found.match.pieceWise === true) === row.pieceWise
     );
   }
 
@@ -3179,46 +3211,61 @@ export class Translator {
    *
    * What a text read before is its English: a text of ours stands for the
    * English we wrote it for, so bb writing the user's word for a label as
-   * its new English is a change. bb's own old text (`oldValue`) is read
-   * only where that and `blankness` do not tell: for a long text it is a
-   * copy of it, for each change.
+   * its new English is a change. Otherwise it is bb's old text
+   * (`oldValue`), but for a text longer than a row's piece can be (a
+   * message bb streams): its old value would be a copy of it for each
+   * change, and it fits no slot either way, so only whether it was blank
+   * is remembered (`longTexts`).
+   *
+   * A row bb took off the page that `text` is no longer in (bb moved the
+   * text on to a row it rendered anew) reads it no more: it is let go.
    */
   private rowTextChanged(text: Text, record: MutationRecord): void {
     if (this.rows === null) return;
+    const data = text.data;
     // The English it read before: ours stood for the English we wrote it
-    // for (the user's "branch" for "Settings"); otherwise bb's text, read
-    // from the record only when needed.
+    // for (the user's "branch" for "Settings"); a long text, none that a
+    // slot takes; otherwise bb's text.
     const ours = this.writtenText.has(text) ? this.originalText.get(text) : undefined;
-    let before: string | null | undefined = ours;
-    const old = (): string | null => (before === undefined ? (before = record.oldValue) : before);
-    const blank = blankText(text.data);
-    let wasBlank = ours === undefined ? this.blankness.get(text) : blankText(ours);
-    if (wasBlank === undefined) {
-      const value = old();
-      if (value !== null) wasBlank = blankText(value);
+    let before: string | null;
+    let wasBlank: boolean | undefined;
+    const wasLong = ours === undefined ? this.longTexts.get(text) : undefined;
+    if (ours !== undefined) {
+      before = ours;
+      wasBlank = blankText(ours);
+    } else if (wasLong !== undefined) {
+      before = "";
+      wasBlank = wasLong;
+    } else {
+      before = record.oldValue;
+      wasBlank = before === null ? undefined : blankText(before);
     }
-    this.blankness.set(text, blank);
+    const blank = blankText(data);
+    if (data.length > ROW_TEXT_LIMIT) this.longTexts.set(text, blank);
+    else if (wasLong !== undefined) this.longTexts.delete(text);
     /** Whether it may make other rows now; `undefined`: not known yet. */
     let other: boolean | undefined = wasBlank === undefined || wasBlank !== blank || undefined;
     const rows = this.rowReads.get(text);
     if (rows !== undefined) {
       for (const row of rows) {
+        if (!row.container.contains(text)) {
+          rows.delete(row);
+          continue;
+        }
         if (!(row.inside.has(text) && !row.fixed.includes(text))) {
-          if (other === undefined) {
-            const value = old();
-            other = value === null || this.rowSlots(value) !== this.rowSlots(text.data);
-          }
+          other ??= this.rowSlots(before!) !== this.rowSlots(data);
           if (!other) continue;
         }
         this.staleRows.add(row);
       }
+      if (rows.size === 0) this.rowReads.delete(text);
     }
     if (other === true) {
       // A row word that waits above may take it now: looked at in this flush.
       if (text.parentElement !== null) this.touch(text.parentElement, false);
       this.changedFrom.delete(text);
     } else if (other === undefined && !this.changedFrom.has(text)) {
-      this.changedFrom.set(text, ours ?? record);
+      this.changedFrom.set(text, before!);
     }
   }
 
@@ -3319,7 +3366,7 @@ export class Translator {
       }
       const word = words[next]!;
       next += 1;
-      if (!word.isConnected || this.rowOf.has(word)) continue;
+      if (!word.isConnected || this.rowTranslates(word)) continue;
       const { row, searched } = this.searchRow(word);
       if (row === null) {
         this.missRow(word, searched);
@@ -3337,10 +3384,13 @@ export class Translator {
   }
 
   /**
-   * Reads `element` for `rereadRows`: lists its row words outside rows
-   * (texts outside a protected area that read as a row's word). It waits
-   * no longer: a row word that finds no row again makes it wait anew. An
-   * element with more texts than a row can hold gives nothing.
+   * Reads `element` for `rereadRows`: lists its row words (texts outside a
+   * protected area that read as a row's word) that no row translates: a
+   * fixed piece of a row is one of them, since it may be a translated
+   * piece of another row that a first render reads first (a thread named
+   * "branch" after "New"). It waits no longer: a row word that finds no
+   * row again makes it wait anew. An element with more texts than a row
+   * can hold gives nothing.
    */
   private rowWordsIn(element: Element, list: (word: Text) => void): void {
     this.rowWaits.delete(element);
@@ -3351,13 +3401,19 @@ export class Translator {
       read += 1;
       if (read > ROW_NODES) return;
       const text = current as Text;
-      if (this.rowOf.has(text)) continue;
+      if (this.rowTranslates(text)) continue;
       const parent = text.parentElement;
       if (parent === null || !this.rowWord(this.englishOf(text))) continue;
       if (parent.closest(INVISIBLE) !== null || parent.closest(PROTECTED_SELECTOR) !== null) continue;
       found.push(text);
     }
     for (const text of found) list(text);
+  }
+
+  /** Whether a row the plugin shows translates `text`: it is a piece of one, not a fixed one. */
+  private rowTranslates(text: Text): boolean {
+    const row = this.rowOf.get(text);
+    return row !== undefined && !row.fixed.includes(text);
   }
 
   /**
@@ -3866,6 +3922,8 @@ export class Translator {
       container: found.container,
       reads: found.reads,
       english: found.reads.map((text) => this.englishOf(text)),
+      entry: match.entry,
+      first: members[0]!,
       inside: new Set(found.reads.slice(first, last + 1)),
       lead: members[match.texts.findIndex((text) => text !== null)] ?? members[0]!,
       pieceWise: match.pieceWise === true,
@@ -3878,8 +3936,14 @@ export class Translator {
     inContainer.add(state);
     for (const text of found.reads) {
       const rows = this.rowReads.get(text);
-      if (rows === undefined) this.rowReads.set(text, new Set([state]));
-      else rows.add(state);
+      if (rows === undefined) {
+        this.rowReads.set(text, new Set([state]));
+        continue;
+      }
+      // A row bb took off the page that the text left (bb moved it on, a
+      // timer into the row it rendered anew) reads it no more: let go.
+      for (const other of rows) if (!other.container.contains(text)) rows.delete(other);
+      rows.add(state);
     }
     for (const member of fixed) {
       // A value the plugin translated on its own ("Read" as a tool name)
@@ -4364,7 +4428,7 @@ export class Translator {
     this.added = new Set();
     this.changedFrom = new Map();
     this.changing = new Map();
-    this.blankness = new WeakMap();
+    this.longTexts = new WeakMap();
     this.rowSlotMemo = new Map();
     this.endPass();
     // A hint of ours inside the prompt editor is not written even now.

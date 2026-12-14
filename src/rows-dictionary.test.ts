@@ -47,15 +47,7 @@ function rowOf(english: string, count: number, trailingSibling = false): HTMLEle
 }
 
 function start(locale: DictionaryLocale): Translator {
-  translator = new Translator({
-    dictionary: dictionaryFor(locale),
-    templates: patternsFor(locale),
-    rows: rowsFor(locale),
-    root: document.body,
-    editorPlaceholders: [],
-  });
-  translator.start();
-  return translator;
+  return begin(locale, undefined);
 }
 
 const file = (locale: string) => join(dirname(fileURLToPath(import.meta.url)), "..", "dict", locale, "rows.json");
@@ -600,16 +592,7 @@ describe.each(REGISTRY)("rows of %s with the user's own entry for a piece (#171)
   const PROMPT_REST = " and discard your unsaved changes?";
 
   function startWith(user?: Readonly<Record<string, string>>): Translator {
-    translator = new Translator({
-      dictionary: dictionaryFor(locale, user),
-      templates: patternsFor(locale),
-      rows: rowsFor(locale, user),
-      root: document.body,
-      editorPlaceholders: [],
-      userEntries: user ?? null,
-    });
-    translator.start();
-    return translator;
+    return begin(locale, user);
   }
 
   function prompt(name: string): HTMLElement {
@@ -752,6 +735,56 @@ describe.each(REGISTRY)("the \"Sent to\" row of %s (#189)", (locale) => {
   });
 });
 
+/** A language's dictionary and rows with the user's entries, built once for the tests below. */
+const engines = new Map<string, { dictionary: Readonly<Record<string, string>>; rows: ReturnType<typeof rowsFor> }>();
+
+/** A translator of `locale` with the user's own entries `user`, started on the page. */
+function begin(locale: DictionaryLocale, user: Readonly<Record<string, string>> | undefined): Translator {
+  const key = `${locale} ${JSON.stringify(user ?? null)}`;
+  let engine = engines.get(key);
+  if (engine === undefined) {
+    engine = { dictionary: dictionaryFor(locale, user), rows: rowsFor(locale, user) };
+    engines.set(key, engine);
+  }
+  translator = new Translator({
+    dictionary: engine.dictionary,
+    templates: patternsFor(locale),
+    rows: engine.rows,
+    root: document.body,
+    editorPlaceholders: [],
+    userEntries: user ?? null,
+  });
+  translator.start();
+  return translator;
+}
+
+/** The texts a reader sees on the page: an icon's title is none. */
+function shown(): string[] {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const found: string[] = [];
+  for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+    if (node.parentElement?.closest("svg") == null) found.push(node.textContent ?? "");
+  }
+  return found;
+}
+
+/** Lets the observer see bb's changes, then processes them. */
+async function settle(tr: Translator): Promise<void> {
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  tr.flush();
+}
+
+/** The texts of a first render of the page `build` makes. */
+function firstRender(locale: DictionaryLocale, user: Readonly<Record<string, string>> | undefined, build: () => void): string[] {
+  document.body.replaceChildren();
+  build();
+  const tr = begin(locale, user);
+  const first = shown();
+  tr.stop();
+  translator = null;
+  return first;
+}
+
 /**
  * The page's texts after `change`, once made while the translator runs and
  * once before it starts (a first render of the same page), with the user's
@@ -763,42 +796,17 @@ async function lateAndFirst(
   build: () => void,
   change: () => void,
 ): Promise<{ late: string[]; first: string[] }> {
-  const begin = () => {
-    translator = new Translator({
-      dictionary: dictionaryFor(locale, user),
-      templates: patternsFor(locale),
-      rows: rowsFor(locale, user),
-      root: document.body,
-      editorPlaceholders: [],
-      userEntries: user ?? null,
-    });
-    translator.start();
-    return translator;
-  };
-  // The texts a reader sees: an icon's title is none.
-  const shown = () => {
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const found: string[] = [];
-    for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
-      if (node.parentElement?.closest("svg") == null) found.push(node.textContent ?? "");
-    }
-    return found;
-  };
   document.body.replaceChildren();
   build();
-  const tr = begin();
+  const tr = begin(locale, user);
   change();
-  await new Promise((resolve) => setTimeout(resolve, 0));
-  tr.flush();
+  await settle(tr);
   const late = shown();
   tr.stop();
-  document.body.replaceChildren();
-  build();
-  change();
-  const again = begin();
-  const first = shown();
-  again.stop();
-  translator = null;
+  const first = firstRender(locale, user, () => {
+    build();
+    change();
+  });
   return { late, first };
 }
 
@@ -903,6 +911,48 @@ describe.each(REGISTRY)("a row's value that comes after its words (#227) in %s",
       );
       expect(filled.late).toEqual(filled.first);
       expect(filled.late).toEqual(added.first);
+    });
+
+    it("takes the file's name in when bb fills it after emptying it off the page", async () => {
+      // bb renames the file, takes the prompt out, empties the name where
+      // the plugin sees nothing, puts the prompt back and writes the name.
+      document.body.replaceChildren();
+      prompt("one.txt");
+      const tr = begin(locale, user);
+      const name = banner().childNodes[1] as Text;
+      name.data = "two.txt";
+      await settle(tr);
+      const element = banner();
+      element.remove();
+      await settle(tr);
+      name.data = "";
+      document.body.append(element);
+      await settle(tr);
+      name.data = "Settings";
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(firstRender(locale, user, () => void prompt("Settings")));
+      expect(late).toContain("Settings");
+    });
+
+    it("reads \"Sent to\" anew when bb puts it back without the mention's mark", async () => {
+      // bb takes the row out and drops the mark where the plugin sees
+      // nothing: the texts read as before, the row does not.
+      const markup = (mark: string) =>
+        `<div><span id="row"><span>Sent to</span> <a ${mark}href="/projects/p/threads/t"><span>Settings</span></a></span></div>`;
+      document.body.innerHTML = markup(`data-prompt-mention="true" `);
+      const tr = begin(locale, user);
+      const row = document.getElementById("row")!;
+      expect(shown()).not.toContain("Sent to");
+      row.remove();
+      await settle(tr);
+      row.querySelector("a")!.removeAttribute("data-prompt-mention");
+      document.querySelector("div")!.append(row);
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(firstRender(locale, user, () => void (document.body.innerHTML = markup(""))));
     });
   });
 });

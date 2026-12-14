@@ -1156,6 +1156,104 @@ describe("a value that comes after its row's words (#227)", () => {
     expect(late).toContain("Настройки");
   });
 
+  it("lets a fixed value take the row a first render gives it when bb adds that row's word too deep to see it", async () => {
+    // "New" three elements down does not reach "branch"; "branch" reaches
+    // "New", and comes before "assigned to" (review 3).
+    const build = () => {
+      root.innerHTML = `<div id="box"></div>`;
+      document.getElementById("box")!.append(timelineRow("branch", "assigned to", "parent"));
+    };
+    const { late, first } = await lateAndFirst(begin(), build, () => {
+      const box = document.getElementById("box")!;
+      const outer = document.createElement("em");
+      outer.innerHTML = "<em><em>New</em></em>";
+      box.insertBefore(outer, box.firstChild);
+    });
+    expect(first.slice(0, 2)).toEqual(["Новая", "ветка"]);
+    expect(late).toEqual(first);
+  });
+
+  it("looks for a row again when bb changes the page while the plugin writes, after a word found none", async () => {
+    // The file's place comes empty; a custom element fills it when the
+    // plugin translates its hint, in the same update (review 3).
+    if (customElements.get("x-fill-227") === undefined) {
+      customElements.define(
+        "x-fill-227",
+        class extends HTMLElement {
+          static observedAttributes = ["title"];
+          attributeChangedCallback(_name: string, _old: string | null, value: string | null) {
+            const place = document.getElementById("place");
+            if (value !== "Settings" && place !== null && place.textContent === "") place.textContent = "Settings";
+          }
+        },
+      );
+    }
+    prompt();
+    const tr = begin()();
+    const p = root.querySelector("p")!;
+    const place = document.createElement("i");
+    place.id = "place";
+    p.insertBefore(place, p.childNodes[1]!);
+    root.insertAdjacentHTML("beforeend", `<x-fill-227 title="Settings"></x-fill-227>`);
+    await settle(tr);
+    const late = p.textContent;
+    tr.stop();
+    translator = null;
+    root.replaceChildren();
+    prompt(nested(1, "Settings"));
+    root.insertAdjacentHTML("beforeend", `<x-fill-227 title="Settings"></x-fill-227>`);
+    const again = begin()();
+    const first = root.querySelector("p")!.textContent;
+    again.stop();
+    translator = null;
+    expect(first).toBe("Открыть Settings и отбросить несохранённые изменения?");
+    expect(late).toBe(first);
+  });
+
+  it("takes the file's name into the row when bb fills it after emptying it off the page", async () => {
+    // bb renamed the file, took the prompt out, emptied the name unseen,
+    // put the prompt back and wrote the name: the text was blank (review 3).
+    const p = prompt("one.txt");
+    const tr = begin()();
+    const name = p.childNodes[1] as Text;
+    name.data = "two.txt";
+    await settle(tr);
+    p.remove();
+    await settle(tr);
+    name.data = "";
+    root.append(p);
+    await settle(tr);
+    name.data = "Settings";
+    await settle(tr);
+    expect(p.textContent).toBe("Открыть Settings и отбросить несохранённые изменения?");
+  });
+
+  it("reads a row anew that bb puts back without the mark its value needs", async () => {
+    // bb took the row out and dropped the mention's mark unseen: the texts
+    // read as before, the row does not (review 3).
+    const markup = (mark: string) =>
+      `<p id="row"><span>Sent to</span> <a ${mark}href="/t">Settings</a></p>`;
+    root.innerHTML = markup(`data-prompt-mention="true" `);
+    const tr = begin()();
+    const row = document.getElementById("row")!;
+    expect(row.textContent).toBe("Отправлено в тред Settings");
+    row.remove();
+    await settle(tr);
+    row.querySelector("a")!.removeAttribute("data-prompt-mention");
+    root.append(row);
+    await settle(tr);
+    const late = row.textContent;
+    tr.stop();
+    translator = null;
+    root.innerHTML = markup("");
+    const again = begin()();
+    const first = document.getElementById("row")!.textContent;
+    again.stop();
+    translator = null;
+    expect(late).toBe(first);
+    expect(late).not.toContain("Отправлено в тред");
+  });
+
   it("holds its fixed value while bb changes it into a text that is no row's word", async () => {
     const row = timelineRow("Waiting for approval", "to run", "ls");
     const tr = begin()();
@@ -1399,5 +1497,89 @@ describe("bb's changes outside rows", () => {
     }
     expect(row.textContent).toBe("Ожидание одобрения на запуск ls 5m");
     expect(writes).not.toHaveBeenCalled();
+  });
+
+  it("keep no row bb took off the page for a text bb moves on to the next row", async () => {
+    // One timer text, moved from row to row as bb renders each anew
+    // (review 3): the rows left behind are not kept with it.
+    const box = document.createElement("div");
+    root.append(box);
+    const make = () => {
+      const row = document.createElement("span");
+      row.innerHTML = "<span>Waiting for approval</span> <span>to run</span> <span>ls</span> <i></i>";
+      return row;
+    };
+    let row = make();
+    row.querySelector("i")!.append("2m");
+    box.append(row);
+    const tr = start();
+    const timer = row.querySelector("i")!.firstChild as Text;
+    for (let index = 0; index < 20; index += 1) {
+      row.remove();
+      await settle(tr);
+      row = make();
+      row.querySelector("i")!.append(timer);
+      box.append(row);
+      await settle(tr);
+    }
+    timer.data = "3m";
+    await settle(tr);
+    expect(row.textContent).toBe("Ожидание одобрения на запуск ls 3m");
+    const reads = (tr as unknown as { rowReads: WeakMap<Text, Set<unknown>> }).rowReads.get(timer);
+    expect(reads?.size ?? 0).toBeLessThanOrEqual(1);
+  });
+
+  it("read no old value of a message after a row in the row's element", async () => {
+    // The message is a text the row was read from, after its last piece
+    // (review 3).
+    const row = document.createElement("span");
+    row.innerHTML = `<span>Waiting for approval</span> <span>to run</span> <span>ls</span><div data-message-column=""><p>Hello</p></div>`;
+    root.append(row);
+    const tr = start();
+    expect(row.textContent).toContain("Ожидание одобрения");
+    const descriptor = Object.getOwnPropertyDescriptor(MutationRecord.prototype, "oldValue")!;
+    const reads = vi.fn();
+    Object.defineProperty(MutationRecord.prototype, "oldValue", {
+      configurable: true,
+      get() {
+        reads();
+        return descriptor.get!.call(this);
+      },
+    });
+    try {
+      const text = row.querySelector("p")!.firstChild as Text;
+      text.appendData(" word".repeat(200));
+      await settle(tr);
+      reads.mockClear();
+      for (let index = 0; index < 20; index += 1) {
+        for (let chunk = 0; chunk < 16; chunk += 1) text.appendData(" word".repeat(50));
+        await settle(tr);
+      }
+    } finally {
+      Object.defineProperty(MutationRecord.prototype, "oldValue", descriptor);
+    }
+    expect(reads).not.toHaveBeenCalled();
+    expect(row.textContent).toContain("Ожидание одобрения");
+  });
+
+  it("read a message's long whitespace once per update, not once per change", async () => {
+    // 131,072 spaces before the words: whether the text is blank is read
+    // from both ends (review 3).
+    timelineRow("Waiting for approval", "to run", "ls");
+    const message = document.createElement("div");
+    message.setAttribute("data-message-column", "");
+    const p = document.createElement("p");
+    p.append(" ".repeat(131072) + "tail");
+    message.append(p);
+    root.append(message);
+    const tr = start();
+    const test = vi.spyOn(RegExp.prototype, "test");
+    const text = p.firstChild as Text;
+    for (let index = 0; index < 4; index += 1) {
+      for (let chunk = 0; chunk < 16; chunk += 1) text.appendData(" word");
+      await settle(tr);
+    }
+    const long = test.mock.calls.filter(([value]) => typeof value === "string" && value.length > 100000);
+    expect(long.length).toBeLessThanOrEqual(4);
   });
 });
