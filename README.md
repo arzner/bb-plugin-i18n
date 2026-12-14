@@ -1361,11 +1361,10 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   fixed slot is no row then: its pieces are labels of their own. Only the
   spelling of an entry with such a piece is read piece by piece, and a row
   without one is translated whole as before: it also wins over a row read
-  piece by piece that shares a piece with it, a fixed one too.
-- A value that comes after its row's words (bb fills a file's name in, or
-  adds it between words it showed before) joins the row when it showed a
-  translation as a label of its own: the row's words are read again, the
-  row comes together, and the value gets its English back.
+  piece by piece that shares a piece with it, a fixed one too, where the
+  page shows it (a "Sent to" row only before a mention). When bb changes a
+  fixed value of a row read piece by piece, the row is read again, so a
+  value that starts a whole row gives it the pieces.
 
 Times are not part of a row: bb writes them with the browser's locale
 (`toLocaleTimeString`), which already matches the language when the switch
@@ -1685,7 +1684,9 @@ section.
   glued) and cannot remove the CSS gap between the pieces of a one-line
   timeline row (Chinese and Japanese rows show a 4 px gap there). A row
   whose value bb renders after its words, in a later update, is not
-  found: only a new translated piece looks for its row. The
+  found: only a new translated piece looks for its row. Such a value reads
+  as a label of its own then, also next to the user's word for a piece of
+  the row. The
   hover hint (`title`) of a timeline row is bb's whole English sentence in
   one string; rows do not translate it.
 - A timeline search row ("Searched for useState in src") is one sentence

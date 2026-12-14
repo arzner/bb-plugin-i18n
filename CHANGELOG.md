@@ -27,11 +27,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   keeps a file named "Settings" (or "Open") as written. A user entry
   counts for a piece whose label reads it without the piece's trailing
   mark too. Rows without such a piece are translated as before, and win
-  over such a row where they share a piece.
-- A sentence's value that bb shows after the sentence's words (a file's
-  name filled in later) joins its sentence instead of keeping a
-  translation as a label of its own: the sentence is translated whole, or
-  piece by piece with a user entry, and the value stays as written.
+  over such a row where they share a piece and the page shows them.
 
 ## 0.12.29 (bb 0.52.0)
 

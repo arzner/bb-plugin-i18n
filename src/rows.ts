@@ -139,8 +139,18 @@ export interface RowRules {
   readonly size: number;
   /** Whether a text can be a translated piece of some row: the cheap check before the DOM is read. */
   triggers(key: string): boolean;
-  /** The row around `pieces[at]`, or `null` when no entry matches there. */
-  match(pieces: readonly RowPiece[], at: number): RowMatch | null;
+  /**
+   * The row around `pieces[at]`, or `null` when no entry matches there.
+   * `applies`: whether a row translated whole, found around `pieces[from]`,
+   * would be shown on the page (the translator's checks of the elements: a
+   * trailing slot's shape, a value from outside); a row read piece by piece
+   * gives way only to such a row. Without it, every row counts.
+   */
+  match(
+    pieces: readonly RowPiece[],
+    at: number,
+    applies?: (row: RowMatch, from: number) => boolean,
+  ): RowMatch | null;
 }
 
 export type SlotKind = "NODE" | "FIXED";
@@ -632,18 +642,19 @@ export function compileRows(
   return {
     size: alternatives.length,
     triggers: (key) => byLiteral.has(key) || byPattern.some((candidate) => fits(candidate, key)),
-    match(pieces, at) {
+    match(pieces, at, applies = () => true) {
       const found = around(pieces, at);
       if (found === null || found.pieceWise !== true) return found;
       // A row the user's entries leave whole is translated as before: it
       // wins over a row read piece by piece that shares a piece with it, a
-      // fixed one too, whichever piece the search starts from.
+      // fixed one too, whichever piece the search starts from, where it is
+      // shown at all.
       const end = found.start + found.texts.length;
       for (let other = 0; other < pieces.length; other += 1) {
         if (other === at) continue;
         const whole = around(pieces, other);
         if (whole === null || whole.pieceWise === true) continue;
-        if (whole.start < end && found.start < whole.start + whole.texts.length) return null;
+        if (whole.start < end && found.start < whole.start + whole.texts.length && applies(whole, other)) return null;
       }
       return found;
     },

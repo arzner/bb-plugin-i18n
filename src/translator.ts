@@ -483,11 +483,14 @@ interface NamedPlace {
 interface RowState {
   readonly written: readonly Text[];
   readonly fixed: readonly Text[];
+  /** The English of each fixed piece when the row took it. */
+  readonly values: readonly string[];
   /** The element the row was found in: a change of its children re-checks the row. */
   readonly container: Element;
   /**
    * Read piece by piece (`RowMatch.pieceWise`): each written piece shows
-   * its own label, which may depend on where it is.
+   * its own label, which may depend on where it is, and a new value in a
+   * fixed piece reads the row again (`holdsRow`).
    */
   readonly pieceWise: boolean;
 }
@@ -689,8 +692,6 @@ export class Translator {
   private rowsIn = new WeakMap<Element, Set<RowState>>();
   /** Rows whose element got or lost a node since the last flush. */
   private staleRows = new Set<RowState>();
-  /** Nodes bb added and texts bb changed since the last flush (`joinRows`). */
-  private arrivals = new Set<Node>();
 
   private readonly writtenAttributes = new WeakMap<
     Element,
@@ -827,7 +828,6 @@ export class Translator {
         // A text between a row's pieces changed (the space before a
         // trailing slot, `trailingSiblingRow`): the row is read again.
         this.markRowsBeside(record.target);
-        if (this.rows !== null) this.arrivals.add(record.target);
       } else if (record.type === "attributes") {
         if (record.attributeName === "aria-describedby") {
           places?.linked(record.target, record.oldValue);
@@ -859,7 +859,6 @@ export class Translator {
           this.queueThreadLink(added);
           places?.touched(added, true);
           this.queueLabelledMenus(added);
-          if (this.rows !== null) this.arrivals.add(added);
         }
         if (record.removedNodes.length > 0) {
           places?.touched(record.target);
@@ -1021,8 +1020,6 @@ export class Translator {
     this.queue = new Set();
     const stale = this.staleRows;
     this.staleRows = new Set();
-    const arrivals = this.arrivals;
-    this.arrivals = new Set();
     try {
       // First the rows whose element changed, so that a new piece joins
       // its row instead of being translated alone.
@@ -1031,8 +1028,6 @@ export class Translator {
         if (!node.isConnected) continue;
         this.translateSubtree(node, true);
       }
-      // Then a value that came after its row's words (`joinRows`).
-      for (const node of arrivals) this.joinRows(node);
     } finally {
       this.childTextCache.clear();
       // Each write of ours took its own change off the observer; anything
@@ -1201,6 +1196,8 @@ export class Translator {
       }
       if (this.holdsRow(node)) return;
       this.breakRow(node);
+      // Its pieces, read again, may have taken it into a row anew.
+      if (this.rowOf.get(node)?.fixed.includes(node) === true) return;
       if (this.writtenText.get(node) === node.data) return;
     }
     // A detail line of the approval card is translated by its label only,
@@ -2065,7 +2062,7 @@ export class Translator {
     for (let depth = 0; container !== null && depth < ROW_DEPTH; depth += 1) {
       const found = this.rowPieces(container, node);
       if (found === null) return false;
-      const match = rows.match(found.pieces, found.at);
+      const match = rows.match(found.pieces, found.at, (whole, from) => this.rowApplies(found, whole, from));
       if (match !== null) {
         // An entry made for a trailing slot (`trailingSibling`) holds only
         // in that shape: its last piece the element right after the one of
@@ -2123,6 +2120,31 @@ export class Translator {
     return at < 0 ? null : { container, nodes, pieces, spaces, at };
   }
 
+  /**
+   * Whether the row `whole`, found in `found.container` around its piece
+   * `from`, is one the search from that piece would show (`translateRow`):
+   * an entry with a trailing slot only in its one shape, any other row not
+   * when the element the search comes from holds every translated piece but
+   * not the whole row (a value from outside). A row read piece by piece
+   * gives way only to such a row (`RowRules.match`).
+   */
+  private rowApplies(found: RowPieces, whole: RowMatch, from: number): boolean {
+    const node = found.nodes[from];
+    if (node === undefined) return false;
+    // `smaller` of the search from `node`: the child of the container it comes from.
+    let smaller: Element | null = node.parentElement;
+    while (smaller !== null && smaller !== found.container && smaller.parentElement !== found.container) {
+      smaller = smaller.parentElement;
+    }
+    if (smaller === null) return false;
+    if (smaller === found.container) return whole.entry.trailingSibling !== true;
+    if (whole.entry.trailingSibling === true) return trailingSiblingRow(found, whole, smaller);
+    const members = found.nodes.slice(whole.start, whole.start + whole.texts.length);
+    // The whole row in the smaller element: the search finds it there first.
+    if (members.every((member) => smaller!.contains(member))) return true;
+    return !this.translatedMembers(found, whole).every((member) => smaller!.contains(member));
+  }
+
   /** The pieces of a match that get a translated slot. */
   private translatedMembers(found: RowPieces, match: RowMatch): Text[] {
     return found.nodes
@@ -2155,57 +2177,6 @@ export class Translator {
       if (element === this.root) break;
       element = element.parentElement;
     }
-  }
-
-  /**
-   * A value that came after its row's words: a row is found from its
-   * translated pieces only, so a text bb adds or fills later in a row's
-   * fixed slot (a file's name between "Open " and " and discard your
-   * unsaved changes?") was read as a label of its own. When such a text
-   * (`node`, or the one text of an element bb added) shows a translation of
-   * ours, the pieces around it that start a row taking it as a fixed slot
-   * are read again: the row comes together, and the value gets its English
-   * back (#171). Only a text we translated is looked at, so bb's other
-   * changes (an agent's streamed words) cost nothing here.
-   */
-  private joinRows(node: Node): void {
-    const rows = this.rows;
-    if (rows === null || !node.isConnected) return;
-    const value = this.loneText(node);
-    if (value === null || this.rowOf.has(value) || this.writtenText.get(value) !== value.data) return;
-    const words = new Set<Text>();
-    let container = value.parentElement;
-    for (let depth = 0; container !== null && depth < ROW_DEPTH; depth += 1) {
-      const found = this.rowPieces(container, value);
-      if (found === null) break;
-      found.pieces.forEach((piece, index) => {
-        const word = found.nodes[index]!;
-        if (index === found.at || piece.text === null || this.rowOf.has(word) || !rows.triggers(piece.text)) return;
-        const match = rows.match(found.pieces, index);
-        if (match !== null && match.start <= found.at && match.texts[found.at - match.start] === null) words.add(word);
-      });
-      container = container === this.root ? null : container.parentElement;
-    }
-    for (const word of words) {
-      if (this.rowOf.has(value)) break;
-      // Read again also where it shows a translation of ours.
-      this.placedTexts.add(word);
-      this.translateTextNode(word);
-    }
-  }
-
-  /** `node` itself when it is a text, else the one text that is not whitespace in it, or `null`. */
-  private loneText(node: Node): Text | null {
-    if (node.nodeType === Node.TEXT_NODE) return node as Text;
-    if (node.nodeType !== Node.ELEMENT_NODE) return null;
-    const walker = bbTextWalker(node);
-    let lone: Text | null = null;
-    for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
-      if ((current as Text).data.trim().length === 0) continue;
-      if (lone !== null) return null;
-      lone = current as Text;
-    }
-    return lone;
   }
 
   /**
@@ -2678,6 +2649,7 @@ export class Translator {
     const state: RowState = {
       written: writes.map(([member]) => member),
       fixed,
+      values: fixed.map((member) => this.englishOf(member)),
       container: found.container,
       pieceWise: match.pieceWise === true,
     };
@@ -2716,10 +2688,15 @@ export class Translator {
 
   /**
    * Whether `node` is a fixed piece of a row that still shows something: a
-   * change there (a command, a thread's title) leaves the row as it is.
+   * change there (a command, a thread's title) leaves the row as it is. A
+   * row read piece by piece is read again instead: the new value may start
+   * a row the user's entries leave whole, which wins over it (#171).
    */
   private holdsRow(node: Text): boolean {
-    return this.rowOf.get(node)?.fixed.includes(node) === true && node.data.trim().length > 0;
+    const row = this.rowOf.get(node);
+    const index = row?.fixed.indexOf(node) ?? -1;
+    if (row === undefined || index < 0 || node.data.trim().length === 0) return false;
+    return !row.pieceWise || row.values[index] === node.data;
   }
 
   /**
@@ -3147,7 +3124,6 @@ export class Translator {
     this.rowOf = new WeakMap();
     this.rowsIn = new WeakMap();
     this.staleRows = new Set();
-    this.arrivals = new Set();
     // A hint of ours inside the prompt editor is not written even now.
     for (const element of this.touchedAttributes) this.restoreAttributes(element);
     this.touchedAttributes.clear();

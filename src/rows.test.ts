@@ -346,6 +346,9 @@ describe("compileRows and match", () => {
     const both = pieces("Waiting for approval", "to run", "ls", "was deleted");
     expect(shared.match(both, 0)).toBeNull();
     expect(shared.match(both, 3)).toMatchObject({ start: 2, texts: [null, "удалён"] });
+    // A whole row the page does not show (`applies`) takes nothing from it.
+    expect(shared.match(both, 0, () => false)?.pieceWise).toBe(true);
+    expect(shared.match(both, 0, (whole, from) => !(whole.entry === deleted && from === 3))?.pieceWise).toBe(true);
     // Rows that only lie side by side leave the user's row standing.
     const after = pieces("Waiting for approval", "to run", "ls", "New", "branch");
     expect(rules.match(after, 0)?.pieceWise).toBe(true);

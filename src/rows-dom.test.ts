@@ -717,71 +717,65 @@ describe("a row with a piece the user translates (#171)", () => {
 });
 
 /**
- * A row's value that comes after its words: bb fills the name in later, or
- * adds it between words it rendered before. A row is found from its words
- * only, so the value was translated as a label of its own; it joins its row
- * now and keeps its English, with the user's word for a piece and without
- * (#171 review).
+ * Rows the user's entries leave whole beside a row read piece by piece:
+ * the whole one wins where it is shown, whatever bb changes later, and one
+ * the page never shows takes nothing from it (#171 review).
  */
-describe("a value that comes after its row's words (#171)", () => {
+describe("a row read piece by piece beside a whole one (#171)", () => {
   const OPEN: RowEntry = {
     en: "__BB_NODE_A__Open __BB_FIXED_B__ __BB_NODE_C__and discard your unsaved changes?",
     text: "__BB_NODE_A__Открыть __BB_FIXED_B__ __BB_NODE_C__и отбросить несохранённые изменения?",
   };
-  const OPEN_DICT = { ...DICT, Open: "Открыть", Settings: "Настройки" };
-  const MINE = { Open: "Раскрыть" };
+  const SENT: RowEntry = { en: "__BB_NODE_A__Sent to __BB_FIXED_B__", text: "__BB_NODE_A__Отправлено в тред __BB_FIXED_B__", trailingSibling: true };
+  const BRANCH: RowEntry = { en: `${A}New ${B}branch`, text: `${A}Новая ${B}ветка` };
+  const ROWS_DICT = { ...DICT, Open: "Открыть", Settings: "Настройки", "Sent to": "Отправлено" };
   const REST = " and discard your unsaved changes?";
 
-  function startWith(user?: Readonly<Record<string, string>>) {
+  function startWith(user: Readonly<Record<string, string>>) {
     return start({
-      dictionary: { ...OPEN_DICT, ...user },
-      rows: compileRows("ru", [OPEN, ...ENTRIES], { overridden: user, onInvalid: (error) => { throw error; } }),
-      userEntries: user ?? null,
+      dictionary: { ...ROWS_DICT, ...user },
+      rows: compileRows("ru", [OPEN, SENT, BRANCH, ...ENTRIES], { overridden: user, onInvalid: (error) => { throw error; } }),
+      userEntries: user,
     });
   }
 
-  const cases: [string, Readonly<Record<string, string>> | undefined, string[]][] = [
-    ["with the user's word for a piece", MINE, ["Раскрыть ", "Settings", REST]],
-    ["as a whole without it", undefined, ["Открыть ", "Settings", " и отбросить несохранённые изменения?"]],
-  ];
-
-  describe.each(cases)("%s", (_, user, shown) => {
-    it("takes a name bb fills into an empty text in", async () => {
-      const p = document.createElement("p");
-      p.append("Open ", "", REST);
-      root.append(p);
-      const tr = startWith(user);
-      p.childNodes[1]!.textContent = "Settings";
-      await settle(tr);
-      expect(texts(p)).toEqual(shown);
-    });
-
-    it("takes a name bb adds between the words in, as a text or in an element", async () => {
-      for (const asElement of [false, true]) {
-        root.replaceChildren();
-        const p = document.createElement("p");
-        p.append("Open ", REST);
-        root.append(p);
-        const tr = startWith(user);
-        const name = asElement ? document.createElement("span") : document.createTextNode("Settings");
-        name.textContent = "Settings";
-        p.insertBefore(name, p.childNodes[1]!);
-        await settle(tr);
-        expect(texts(p)).toEqual(shown);
-        tr.stop();
-        translator = null;
-        expect(texts(p)).toEqual(["Open ", "Settings", REST]);
-      }
-    });
+  it("keeps the value of a row read piece by piece next to a whole row the page never shows", () => {
+    // "Sent to" + "Open" would be a row only with a mention after "Sent to"'s span.
+    const p = document.createElement("p");
+    const sent = document.createElement("span");
+    sent.textContent = "Sent to";
+    p.append(sent, "Open ", "Settings", REST);
+    root.append(p);
+    startWith({ Open: "Раскрыть" });
+    expect(texts(p)).toEqual(["Отправлено", "Раскрыть ", "Settings", REST]);
   });
 
-  it("leaves a label that no row takes as a fixed slot as it is", async () => {
-    const p = document.createElement("p");
-    p.append("Open ");
-    root.append(p);
-    const tr = startWith(MINE);
-    p.append("Settings");
+  it("gives way to a whole row that a value bb changes later starts", async () => {
+    const user = { "Waiting for approval": "Жду" };
+    const row = timelineRow("Waiting for approval", "to run", "Settings", "branch");
+    const tr = startWith(user);
+    expect(texts(row)).toEqual(["Жду", " ", "to run", " ", "Settings", " ", "branch"]);
+    row.querySelectorAll("span")[2]!.firstChild!.textContent = "New";
     await settle(tr);
-    expect(texts(p)).toEqual(["Раскрыть ", "Настройки"]);
+    expect(texts(row)).toEqual(["Жду", " ", "to run", " ", "Новая", " ", "ветка"]);
+    // The same as when bb shows the row that way from the start.
+    tr.stop();
+    translator = null;
+    root.replaceChildren();
+    const again = timelineRow("Waiting for approval", "to run", "New", "branch");
+    startWith(user);
+    expect(texts(again)).toEqual(["Жду", " ", "to run", " ", "Новая", " ", "ветка"]);
+  });
+
+  it("holds its fixed value as bb changes it, read again", async () => {
+    const user = { "Waiting for approval": "Жду" };
+    const row = timelineRow("Waiting for approval", "to run", "Settings");
+    const tr = startWith(user);
+    row.querySelectorAll("span")[2]!.firstChild!.textContent = "Open";
+    await settle(tr);
+    expect(texts(row)).toEqual(["Жду", " ", "to run", " ", "Open"]);
+    tr.stop();
+    translator = null;
+    expect(texts(row)).toEqual(["Waiting for approval", " ", "to run", " ", "Open"]);
   });
 });
