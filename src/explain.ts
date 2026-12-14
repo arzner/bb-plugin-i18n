@@ -68,9 +68,10 @@ export interface NameHintExplanation {
   /** The file of the entry, relative to the repository. */
   readonly file: string;
   /**
-   * How many more readings of the same entry the text has and the list
-   * leaves out (`READINGS_LISTED`), on the last one listed: where two names
-   * stand side by side, each place of the space between them is one.
+   * How many more readings of the same entry the text has that translate
+   * and the list leaves out (`READINGS_LISTED`), on the last one listed:
+   * where two names stand side by side, each place of the space between
+   * them is one.
    */
   readonly moreReadings?: number;
 }
@@ -335,12 +336,18 @@ function nameHintsOf(
       ? readingsIn(entry.en, text)
       : [namesIn(entry.en, text)].filter((names) => names !== null);
     // Each place of the space between two names is a reading: a long text
-    // has many, so the first are listed and the rest counted.
+    // has many, so the first that translate are listed and the rest that
+    // do counted.
     const listed = found.length;
-    for (const names of readings.slice(0, READINGS_LISTED)) {
+    let more = 0;
+    for (const names of readings) {
       const shown = entry.place === "plugin" ? names.map(shownPlugin) : names;
       const translation = rules.translate(entry.place, text, names, shown);
       if (translation === null) continue;
+      if (found.length - listed === READINGS_LISTED) {
+        more += 1;
+        continue;
+      }
       found.push({
         translation,
         place: entry.place,
@@ -350,8 +357,7 @@ function nameHintsOf(
         file: `dict/${locale}/patterns.json`,
       });
     }
-    const more = readings.length - READINGS_LISTED;
-    if (more > 0 && found.length > listed) found[found.length - 1] = { ...found[found.length - 1]!, moreReadings: more };
+    if (more > 0) found[found.length - 1] = { ...found[found.length - 1]!, moreReadings: more };
   }
   return found;
 }

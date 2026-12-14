@@ -195,9 +195,15 @@ way and add the new ones; `${displayName} is offline. …` is a
 (`USAGE_NOTICE_SELECTOR`; bb 0.43's paragraph, `USAGE_NOTICE_043_SELECTOR`):
 if bb ever writes a provider's message into a notice, or the offline
 sentence elsewhere, follow it there. An account's note (the panel's `p`
-across an account's grid, Settings → Usage's `p` under an account's `h3`,
-`USAGE_ACCOUNT_NOTE_SELECTOR`) is read by exact entries only; a new
-message of bb's there needs an exact entry, a template never reads it. The server's two messages are not in the snapshot
+across an account's grid, Settings → Usage's `p` under an account's `h3`
+and the `p` right in the `div` after it, where `T` writes the account's
+state and a provider's error; `USAGE_ACCOUNT_NOTE_SELECTOR`) and bb
+0.43's paragraphs in the panel are read by an entry of the whole note
+only; a new message of bb's there needs an exact entry, a template never
+reads it, nor the entry without the last mark. bb's default sign-in
+hints there hold the provider's name ("Sign in to <provider>, then
+reload usage.", "Your <provider> session expired. …"): none has an entry
+yet, and one would be an exact entry per provider. The server's two messages are not in the snapshot
 (`provider-usage/dist/server.js`, #198); follow a change of their words
 in the dictionaries.
 

@@ -681,10 +681,10 @@ const USAGE_SETTINGS_ACCOUNT = 'section[class~="@container/usage-settings"] sect
 
 /**
  * bb 0.43's notice of a machine that is offline in the usage panel's tab
- * panel: a paragraph right in it (no provider), or under a provider's
- * heading (`div.mt-2.5`), where it holds the machine's name and the
- * sentence as two texts. The translator reads it with the machine the
- * picker shows.
+ * panel: a paragraph right in it (no provider), one text, or under a
+ * provider's heading (`div.mt-2.5`), the machine's name and the sentence
+ * as two texts (one text there is a provider's error). The translator
+ * reads it with the machine the picker shows.
  */
 export const USAGE_NOTICE_043_SELECTOR = ['', ' > div[class~="mt-2.5"]']
   .map((inside) => `[data-provider-usage-header] ~ [role="tabpanel"]${inside} > p`)
@@ -694,14 +694,19 @@ export const USAGE_NOTICE_043_SELECTOR = ['', ' > div[class~="mt-2.5"]']
  * An account's note in the usage views (#219), where bb writes a message
  * as it comes, a provider's own among them, alone or with "Showing last
  * update." after it: in the usage panel the notes under an account's name
- * (`section` of the account, a `p` across the grid; not the `truncate` one
- * under the name), on Settings → Usage the note under an account's heading.
- * Only an exact entry of the whole note reads it, never a template ("On
- * {name}" over "On this machine the quota endpoint is offline.").
+ * (the account's `section` in the tab panel, a `p` across the grid; not
+ * the `truncate` one under the name; told without the panel's header,
+ * which bb may render later), on Settings → Usage the note under an
+ * account's heading and the account's state beside its windows (`T`: a
+ * `p` right in the `div` after the heading, the windows' reset lines
+ * deeper). Only an exact entry of the whole note reads it, never a
+ * template ("On {name}" over "On this machine the quota endpoint is
+ * offline.") nor the entry of its words without the last mark.
  */
 export const USAGE_ACCOUNT_NOTE_SELECTOR = [
-  '[data-provider-usage-header] ~ [role="tabpanel"] section[class~="grid-cols-subgrid"] > p[class~="col-span-full"]:not([class~="truncate"])',
+  '[role="tabpanel"] section[aria-label][class~="grid-cols-subgrid"] > p[class~="col-span-full"]:not([class~="truncate"])',
   `${USAGE_SETTINGS_ACCOUNT} h3 ~ p:not([class~="truncate"])`,
+  `${USAGE_SETTINGS_ACCOUNT} h3 ~ div > p`,
 ].join(",");
 
 /**

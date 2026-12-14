@@ -6,6 +6,7 @@ import { SOURCES } from "./dictionaries/sources.js";
 import { dictionaryFor, patternsFor, pluginEntries, REGISTRY, nameHintsFor, usagePanelFor } from "./engine.js";
 import { explain, formatExplanation, shippedFile } from "./explain.js";
 import { SECTION_TITLE, sectionTitle } from "./messages.js";
+import { readingsIn } from "./name-hints.js";
 import { normalizeKey, translateValue } from "./translate.js";
 
 const MISS = "Qzxv nothing like a label";
@@ -438,6 +439,20 @@ describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) =
     expect(formatExplanation(explain(locale, text), { active: true, userDictionaryIgnored: false })).toContain(
       "and 3 more readings of the template, one per place of the space between the names, not listed",
     );
+  });
+
+  it("lists and counts the readings of a usage panel's hint that translate, not the places without a name", () => {
+    // The first places of the space between the names leave the second
+    // name blank: no reading.
+    const text = `East Coast${" ".repeat(11)}usage`;
+    const usage = explain(locale, text).nameHints?.filter((found) => found.template === "{name} {name2} usage") ?? [];
+    expect(usage.length).toBeGreaterThan(0);
+    expect(usage.every((found) => found.names?.every((name) => name.trim().length > 0))).toBe(true);
+    expect(usage.map((found) => found.names?.map((name) => name.trim()))).toContainEqual(["East", "Coast"]);
+    const translated = readingsIn("{name} {name2} usage", text).filter(
+      (names) => hints.translate("usage-machine", text, names) !== null,
+    );
+    expect(usage.length + (usage.at(-1)?.moreReadings ?? 0)).toBe(translated.length);
   });
 
   it("takes a title over two lines, as the page does", () => {

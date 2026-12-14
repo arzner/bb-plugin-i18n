@@ -431,6 +431,8 @@ const USAGE_ITEM_NAME = [
  * after the machine's name (`usageNotice`).
  */
 const USAGE_NOTICE_ENDINGS = [" is offline. Showing last update.", " is offline. Usage will refresh when it reconnects."];
+/** The only one bb 0.43 writes (`usageNotice043`). */
+const USAGE_NOTICE_043_ENDING = USAGE_NOTICE_ENDINGS[1]!;
 /**
  * bb 0.52's titles of the Account Pooler's dialogs around an account's
  * label, each the words before the label and after it: "Remove <label>?",
@@ -1325,7 +1327,18 @@ export class Translator {
     // A detail line we translated in the approval card that bb moved out
     // of it is translated where it is now.
     const leftCard = this.approvalWritten.delete(node);
-    if (ours && !leftCard && !this.dependsOnPlace(english) && !this.placedTexts.has(node)) return;
+    // A note or a notice in the usage views is read again too: what it is
+    // depends on the panel's header, which bb may render after it.
+    if (
+      ours &&
+      !leftCard &&
+      !this.dependsOnPlace(english) &&
+      !this.placedTexts.has(node) &&
+      !this.usageNote(node.parentElement) &&
+      node.parentElement?.matches(USAGE_NOTICE_SELECTOR) !== true
+    ) {
+      return;
+    }
     // A node the plugin tracks was found outside a protected area above.
     if (!tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null) return;
     // The tooltip of a button whose hint holds the name of its place (a
@@ -1408,10 +1421,14 @@ export class Translator {
   private labelText(node: Text, english: string): { readonly output: string | null; readonly known: boolean } {
     const parent = node.parentElement;
     // An account's note in the usage views holds a message as it comes, a
-    // provider's own too: only an exact entry of the whole note reads it
-    // (#219).
-    const templates = parent?.matches(USAGE_ACCOUNT_NOTE_SELECTOR) === true ? null : this.templates;
-    const resolution = resolveValue(this.dictionary, english, templates, this.contextAt(node, parent));
+    // provider's own too, and so does a paragraph of bb 0.43's usage panel:
+    // only an entry of the whole note reads it, never a template nor the
+    // entry of its words without the last mark (#219).
+    const note = this.usageNote(parent);
+    const resolution = resolveValue(this.dictionary, english, note ? null : this.templates, this.contextAt(node, parent));
+    if (note && !((resolution.via === "exact" || resolution.via === "context") && resolution.entry === resolution.key)) {
+      return { output: null, known: false };
+    }
     const output =
       resolution.output !== null &&
       this.pluginNames?.userEntry(resolution.entry) === false &&
@@ -1419,6 +1436,15 @@ export class Translator {
         ? null
         : resolution.output;
     return { output, known: resolution.via !== undefined };
+  }
+
+  /**
+   * A note in the usage views, a provider's message as it comes among bb's
+   * own (`USAGE_ACCOUNT_NOTE_SELECTOR`, and bb 0.43's paragraphs in the
+   * usage panel: `USAGE_NOTICE_043_SELECTOR`).
+   */
+  private usageNote(element: Element | null): boolean {
+    return element?.matches(USAGE_ACCOUNT_NOTE_SELECTOR) === true || element?.matches(USAGE_NOTICE_043_SELECTOR) === true;
   }
 
   /** Shows `next` in `node`, whose English is `english`, unless it shows it already. */
@@ -2069,11 +2095,14 @@ export class Translator {
    * with that name, kept as written, or `null` (English) where no entry
    * gives the notice. Only there: a provider's message that reads the same
    * ("API endpoint is offline." in an account's note) stays English.
-   * bb 0.43 writes the notice into a paragraph of the panel
+   * bb 0.43 writes its only one ("… Usage will refresh when it
+   * reconnects.") into a paragraph of the panel
    * (`USAGE_NOTICE_043_SELECTOR`), read only with the machine its picker
-   * shows (`usagePanelMachine`): as one text, translated the same way; as
-   * the name and the sentence in two texts, both kept English (the name
-   * is never read as a key, and no entry gives half a sentence).
+   * shows (`usagePanelMachine`): as one text right in the tab panel,
+   * translated the same way; as the name and the sentence in two texts
+   * under a provider's heading, both kept English (the name is never read
+   * as a key, and no entry gives half a sentence). One text there is a
+   * provider's error, a note (`usageNote`).
    * `undefined` for any other text, and for a notice the user's own entries
    * translate as a whole (`userLabel`, #191).
    */
@@ -2089,19 +2118,23 @@ export class Translator {
     return this.nameHints?.translate("usage-machine", english, name) ?? null;
   }
 
-  /** `usageNotice` in bb 0.43's paragraph `notice` of the usage panel. */
+  /**
+   * `usageNotice` in bb 0.43's paragraph `notice` of the usage panel: bb's
+   * only sentence there ("<machine> is offline. Usage will refresh when it
+   * reconnects."), one text right in the tab panel, the name and the
+   * sentence in two texts under a provider's heading.
+   */
   private usageNotice043(node: Text, notice: Element, english: string): string | null | undefined {
-    const header = notice.closest('[role="tabpanel"]')?.parentElement?.querySelector(`:scope > ${USAGE_PANEL_HEADER}`);
+    const panel = notice.closest('[role="tabpanel"]');
+    const header = panel?.parentElement?.querySelector(`:scope > ${USAGE_PANEL_HEADER}`);
     const picker = header?.querySelector('button[aria-haspopup="menu"]');
     const machine = picker == null ? null : this.usagePanelMachine(picker);
     if (machine === null) return undefined;
     const texts = [...notice.childNodes];
-    if (texts.some((text) => text.nodeType !== Node.TEXT_NODE)) return undefined;
-    const whole = this.englishTextOf(notice, true, NAME_TEXT_LENGTH * 2);
-    const ending = USAGE_NOTICE_ENDINGS.find((end) => whole === `${machine}${end}`);
-    if (ending === undefined) return undefined;
-    if (texts.length === 2 && this.englishOf(texts[0] as Text) === machine) return null;
-    if (texts.length !== 1 || this.userLabel(node, notice, english)) return undefined;
+    if (texts.length !== (notice.parentElement === panel ? 1 : 2) || texts.some((text) => text.nodeType !== Node.TEXT_NODE)) return undefined;
+    if (this.englishTextOf(notice, true, NAME_TEXT_LENGTH * 2) !== `${machine}${USAGE_NOTICE_043_ENDING}`) return undefined;
+    if (texts.length === 2) return this.englishOf(texts[0] as Text) === machine ? null : undefined;
+    if (this.userLabel(node, notice, english)) return undefined;
     return this.nameHints?.translate("usage-machine", english, machine) ?? null;
   }
 

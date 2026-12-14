@@ -177,6 +177,26 @@ const settingsAccountNote = (note: string) =>
   `<h3 id="account-heading" class="text-sm font-semibold text-foreground">Personal</h3>` +
   `<p id="note" class="text-xs text-muted-foreground">${escape(note)}</p></div></section></section>`;
 
+/**
+ * An account's card on Settings → Usage (`X`) with its state beside the
+ * heading (`T`: a paragraph in the `div` after the heading), or with its
+ * windows under it (`div.pl-6`: a window's name, its use, its reset line).
+ */
+const settingsAccountState = (state: { readonly text: string } | { readonly reset: string }) =>
+  `<section class="@container/usage-settings space-y-3"><section aria-labelledby="account-heading" class="space-y-3.5 py-3.5">` +
+  `<div class="flex items-start justify-between gap-2"><div class="flex min-w-0 flex-1 items-start gap-2.5">` +
+  `<span aria-hidden="true" class="mt-0.5 shrink-0"><svg></svg></span><div class="min-w-0 flex-1">` +
+  `<h3 id="account-heading" class="text-sm font-semibold text-foreground">Claude Code</h3>` +
+  ("text" in state ? `<div><p id="state" class="text-xs text-muted-foreground">${escape(state.text)}</p></div>` : "") +
+  `</div></div></div>` +
+  ("reset" in state
+    ? `<div class="pl-6"><div class="space-y-3.5"><div class="space-y-1"><div class="flex items-baseline justify-between gap-2">` +
+      `<span class="text-xs text-foreground">5h</span><span class="text-xs tabular-nums text-muted-foreground">40% used</span></div>` +
+      `<div class="h-1.5 w-full overflow-hidden rounded-full bg-muted"><div class="h-full rounded-full"></div></div>` +
+      `<p id="reset" class="text-xs text-muted-foreground">${escape(state.reset)}</p></div></div></div>`
+    : "") +
+  `</section></section>`;
+
 /** Settings → Usage's section with its notice (`Pm`): the `Info` icon, the message. */
 const settingsNotice = (message: string) =>
   `<section class="@container/usage-settings space-y-3"><div class="rounded-lg border border-border bg-card px-4 py-3.5">` +
@@ -560,7 +580,12 @@ describe.each(REGISTRY)("usage pickers, usage notes and the Account Pooler's dia
     });
 
     it("reads an account's note by exact entries only, in the panel and on Settings → Usage", () => {
-      for (const markup of [(note: string) => usagePanel("Server", "Provider usage", panelNote(note)), settingsAccountNote]) {
+      const notes = [
+        (note: string) => usagePanel("Server", "Provider usage", panelNote(note)),
+        settingsAccountNote,
+        (note: string) => settingsAccountState({ text: note }).replace('id="state"', 'id="note"'),
+      ];
+      for (const markup of notes) {
         // A provider's message that starts like a template ("On {name}").
         for (const own of ["On this machine the quota endpoint is offline. Showing last update.", "On this machine the quota endpoint is offline."]) {
           start(markup(own));
@@ -576,6 +601,64 @@ describe.each(REGISTRY)("usage pickers, usage notes and the Account Pooler's dia
       // The user's own entry for the whole note.
       start(settingsAccountNote("On this machine the quota endpoint is offline."), { "On this machine the quota endpoint is offline.": "⟪note⟫" });
       expect(byId("note").textContent).toBe("⟪note⟫");
+      start(settingsAccountState({ text: "On this machine the quota endpoint is offline." }), { "On this machine the quota endpoint is offline.": "⟪note⟫" });
+      expect(byId("state").textContent).toBe("⟪note⟫");
+    });
+
+    it("reads a note without the entry of its words before the last mark", () => {
+      // A word with an entry, the word with "!" none: elsewhere a label reads as the word does.
+      const word = ["Failed", "Error", "Offline", "Unavailable"].find(
+        (each) => dictionary[each] !== undefined && dictionary[`${each}!`] === undefined && exact(each) !== null,
+      )!;
+      const note = `${word}!`;
+      expect(general(note)).not.toBeNull();
+      for (const markup of [(text: string) => usagePanel("Server", "Provider usage", panelNote(text)), settingsAccountNote]) {
+        start(markup(note));
+        expect(byId("note").textContent).toBe(note);
+      }
+      start(settingsAccountState({ text: note }));
+      expect(byId("state").textContent).toBe(note);
+    });
+
+    it("translates the reset line of an account's window on Settings → Usage as a label", () => {
+      const reset = "Resets in 2 hr 33 min";
+      expect(general(reset)).not.toBeNull();
+      start(settingsAccountState({ reset }));
+      expect(byId("reset").textContent).toBe(general(reset));
+    });
+
+    it("reads the notes of a panel whose header bb renders after them", async () => {
+      // The header taken out of the panel's markup, put back once the panel shows.
+      const later = async (markup: string) => {
+        start('<div id="host"></div>');
+        const holder = document.createElement("template");
+        holder.innerHTML = markup;
+        const header = holder.content.querySelector("[data-provider-usage-header]")!;
+        header.remove();
+        byId("host").append(holder.content);
+        await settle();
+        return async () => {
+          byId("panel").before(header);
+          await settle();
+        };
+      };
+      const own = "On this machine the quota endpoint is offline.";
+      let render = await later(usagePanel("Server", "Provider usage", panelNote(own)));
+      expect(byId("note").textContent).toBe(own);
+      await render();
+      expect(byId("note").textContent).toBe(own);
+      // bb 0.43: the name and bb's sentence in two texts under a provider's heading.
+      const english = "Settings is offline. Usage will refresh when it reconnects.";
+      render = await later(usagePanel043("Settings", ["Claude Code"], 0, `<div class="mt-2.5"><p id="notice" class="text-xs text-muted-foreground"></p></div>`));
+      byId("notice").append("Settings", " is offline. Usage will refresh when it reconnects.");
+      await settle();
+      await render();
+      expect(byId("notice").textContent).toBe(english);
+      // bb 0.43: the sentence right in the tab panel.
+      render = await later(usagePanel043("Settings", ["Claude Code"], 0, `<p id="notice" class="text-xs text-muted-foreground">${english}</p>`));
+      expect(byId("notice").textContent).toBe(english);
+      await render();
+      expect(byId("notice").textContent).toBe(hints.translate("usage-machine", english, "Settings"));
     });
 
     it("reads bb 0.43's offline notice with the machine its picker shows", async () => {
@@ -593,6 +676,26 @@ describe.each(REGISTRY)("usage pickers, usage notes and the Account Pooler's dia
       byId("notice").append("Settings", " is offline. Usage will refresh when it reconnects.");
       await settle();
       expect(byId("notice").textContent).toBe(english);
+    });
+
+    it("leaves a provider's error in bb 0.43's panel English, also one that reads like a notice", () => {
+      // Under a provider's heading the error is one text; bb 0.43 writes no "Showing last update.".
+      const errors = [
+        "Settings is offline. Usage will refresh when it reconnects.",
+        "Settings is offline. Showing last update.",
+        "On this machine the quota endpoint is offline.",
+      ];
+      for (const error of errors) {
+        start(usagePanel043("Settings", ["Claude Code"], 0, `<div class="mt-2.5"><p id="notice" class="text-xs text-muted-foreground">${error}</p></div>`));
+        expect(byId("notice").textContent, error).toBe(error);
+      }
+      for (const error of errors.slice(1)) {
+        start(usagePanel043("Settings", ["Claude Code"], 0, `<p id="notice" class="text-xs text-muted-foreground">${error}</p>`));
+        expect(byId("notice").textContent, error).toBe(error);
+      }
+      // bb's own words there still translate.
+      start(usagePanel043("Settings", ["Claude Code"], 0, `<p id="notice" class="text-xs text-muted-foreground">No machines are enrolled.</p>`));
+      expect(byId("notice").textContent).toBe(usual("No machines are enrolled."));
     });
 
     it("leaves a provider's message that reads like a notice English, and the same words outside the usage views", () => {
