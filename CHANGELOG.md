@@ -42,7 +42,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   through a run of whitespace it starts and ends with for each change. A
   list of row words that wait (fifteen "Open" buttons) is read once when
   bb adds a label to it, and eighty "Open" buttons bb adds at once take a
-  quarter of the time they did: an element larger than a row (more than 64
+  fifth of the time they did: an element larger than a row (more than 64
   texts or 256 elements) is left before its pieces are looked at closely,
   an icon's paths are not walked through, and the slots a text fits are
   worked out once.
