@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.31 (bb 0.52.0)
+## 0.12.33 (bb 0.52.0)
 
 - The usage pickers keep a machine's name and a usage source's label as
   written (#217): the sidebar usage panel's picker (its button, the items
