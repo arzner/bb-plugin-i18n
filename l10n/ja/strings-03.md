@@ -359,6 +359,7 @@
 | Merge the environment's pull request with the given method. | 指定した方法で環境のプルリクエストをマージします。 | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-03.json` |
 | MERGED | マージ済み | plugin github (merged) | `src/bb-0.51-08.json` |
 | Merged | マージ済み | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.51-08.json` |
+| merged | マージ済み<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
 | Merging pull request | プルリクエストをマージしています | plugin github-pr-status (merge) | `src/bb-0.51-08.json` |
 | Mermaid diagram | Mermaid 図 | thread-detail (aria-label, text) | `src/bb-0.51-03.json` |
 | Message | メッセージ | ThreadOutline (text) | `src/bb-0.51-03.json` |
@@ -761,7 +762,9 @@
 | Only whitespace changes. | 空白のみの変更です。 | plugin git (text) | `src/bb-0.52-03.json` |
 | OPEN | オープン | plugin github (open) | `src/bb-0.51-08.json` |
 | Open | 開く | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-04.json` |
-| open | 開く<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase "open" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it | `context.json` |
+| open | 開く<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
+| open | オープン<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
+| open | オープン<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | GitHub で issue を作成して、バグの報告や機能のリクエストを行えます。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | このマシンまたは接続されたホストのメモフォルダーを開きます。 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Open a tab in the secondary panel. | サブパネルでタブを開きます。 | app-command-metadata (text) | `src/bb-0.51-04.json` |

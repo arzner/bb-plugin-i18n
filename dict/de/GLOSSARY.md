@@ -496,7 +496,7 @@ The leads are participles like „Bearbeitet“, „Erstellt“: „Gelesen“. 
 
 | English | German |
 |---|---|
-| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | öffnen |
+| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212; the GitHub plugin's badges have entries of their own, #221) | öffnen |
 
 ## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
 
@@ -519,3 +519,44 @@ without a plural form. The Diff tab's count is always above 20,000, so
 the plural fits; a long file's note may read „1 von 1“ (a file of one
 line longer than 512 KB), so its words agree with neither count: „Die
 ersten Zeilen werden angezeigt: 5.000 von 12.000 insgesamt.“
+
+## GitHub plugin's state badges (#221)
+
+| English | German |
+|---|---|
+| open (a pull request's state, the badge with a dot in its header and in the list; `markup: github-pr-state`) | offen |
+| draft (a pull request's state; `markup: github-pr-state`) | Entwurf |
+| merged (a pull request's state; `markup: github-pr-state`) | gemergt |
+| closed (a pull request's state; `markup: github-pr-state`) | geschlossen |
+| open (an issue's state, its menu button in the list; `markup: github-issue-state`) | offen |
+| closed (an issue's state; `markup: github-issue-state`) | geschlossen |
+| approved (a pull request's review decision, the badge after its state; `markup: github-review-decision`) | freigegeben |
+| approved (a review's state after the reviewer's name in Activity and Reviewers; `markup: github-review-state`) | hat freigegeben |
+| commented (a review's state; `markup: github-review-state`) | hat kommentiert |
+| dismissed (a review's state; `markup: github-review-state`) | Review verworfen |
+
+The states stay lowercase like bb's badges: «offen», «gemergt»,
+«geschlossen» (the glossary's «Gemergt», «Geschlossen» for the capitalized
+labels); «Entwurf» is a noun. The review decision «freigegeben» follows
+the glossary's «Freigabe». A review's state follows the reviewer's name in
+the perfect, like «hat Änderungen angefordert»: «hat freigegeben», «hat
+kommentiert»; a dismissed review is «Review verworfen» (someone else
+dismissed it). The plugin's search suggestions ("open" after `is:`) stay
+English: they go into the query.
+
+## Count notes of the Diff tab and the Monaco editor (#230)
+
+| English | German |
+|---|---|
+| {n} changed lines. (a file whose diff loads on demand, 501 to 20,000 lines) | {n} geänderte Zeilen. |
+| Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions (the toolbar's hint of a cut-off diff, all plural spellings) | Die ersten geänderten Dateien werden angezeigt: {n}; im angezeigten Teil eingefügt: {n2}, gelöscht: {n3} |
+| Showing the first &lt;n&gt; changed files. Additional changes are omitted. (over a cut-off diff, a row entry) | Die ersten geänderten Dateien werden angezeigt: 300 – weitere Änderungen werden ausgelassen. |
+| Showing the first &lt;n&gt; entries; this project is larger. (under the Monaco editor's cut-off file list, a row entry) | Die ersten Einträge werden angezeigt: 10.000 – das Projekt ist größer. |
+
+The count of "{n} changed lines." leads a plural noun phrase («geänderte
+Zeilen»): bb shows this note only for more than 500 lines. The note over a
+cut-off diff and the one under the Monaco editor's cut-off file list are
+row entries whose count is a fixed slot: the words never agree with it (a
+colon before it, a dash after it). The toolbar's hint of a cut-off diff
+has a template for each of bb's eight plural spellings, one form, the
+counts after colons.

@@ -177,5 +177,7 @@
   { "en": "{name} actions", "ru": "Действия с навыком «{name}»", "place": "skill" },
   { "en": "Enable {name}", "ru": "Включить автоматизацию «{name}»", "place": "automation" },
   { "en": "Disable {name}", "ru": "Отключить автоматизацию «{name}»", "place": "automation" },
-  { "en": "{name} actions", "ru": "Действия с автоматизацией «{name}»", "place": "automation" }
+  { "en": "{name} actions", "ru": "Действия с автоматизацией «{name}»", "place": "automation" },
+  { "en": "{n} changed lines.", "ru": "Изменённых строк: {n}." },
+  { "en": "Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions", "ru": "Показаны первые изменённые файлы: {n}; в показанной части добавлено строк: {n2}, удалено: {n3}" }
 ]

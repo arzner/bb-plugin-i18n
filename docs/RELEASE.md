@@ -313,9 +313,32 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   (`COMMIT_SUBJECT_SELECTOR`, `COMMIT_SELECTOR`); and a CSV file's cells
   (#211) by the preview's `span.block.max-w-full.truncate` in
   `FilePreview-*.js` (`CSV_CELL_SELECTOR`), with bb's fallback header
-  "Column <n>" (an empty `title`) left out. After a release, commit
-  "Settings" in a live check thread's repository and preview a CSV file
-  whose cells read "Done" and "Settings".
+  "Column <n>" (an empty `title`) left out. The Monaco editor's file list
+  (#225) is anchored by its row, a `button[title]` with the classes
+  `h-6` and `text-left` around the name's `span.truncate` (`It` in
+  `monaco-editor/dist/app.js`, the only `"h-6 w-full"` button of that
+  bundle: grep it), in `[data-bb-plugin="monaco-editor"]`
+  (`MONACO_FILE_ROW_SELECTOR`). After a
+  release, commit "Settings" in a live check thread's repository and
+  preview a CSV file whose cells read "Done" and "Settings", and add
+  `dialogs/Settings` and `dialogs/Open` next to the live check's
+  `dialogs/edit-me.txt` to look at the Monaco editor's list.
+- The GitHub plugin's lowercase state badges (#221) are context entries
+  with the condition `markup`, their shapes `CONTEXT_MARKUP_SELECTORS` in
+  `src/translate.ts`, read in `github/dist/app.js`, not in the snapshot
+  (the extractor drops lowercase words): the state words of `Sl` (a pull
+  request's header, the Badge `El` with its dot) and of `pl` (the list,
+  `state.toLowerCase()`), the issue's menu button `bl`
+  (`aria-haspopup="menu"`, dot, span, chevron), the review decision `Pl`
+  ("approved"; the Badge right after `El`), and the review states of `ds`
+  in Activity and Reviewers (avatar `ce`, the person's span, the state's
+  span). A new state word (a new key of `Sl`, `ds` or GitHub's states)
+  needs its entry in every `context.json`, a changed shape a changed
+  selector. The search suggestions (`yo`: `is:`/`state:` values with the
+  dot of `Te` in a plain button) must keep matching none of the shapes;
+  their values are user content (`GITHUB_SUGGESTION_SELECTOR`, the span
+  `min-w-0 truncate font-medium` in `fl`: grep that it is still the
+  plugin's only one).
 - bb's notes around a count and the right panel's tab hints are read in
   bb's bundles, not in the snapshot (#218, #222, #224): in
   `FilePreview-*.js` the CSV note (`Te`: "Showing the first <n> rows",
@@ -327,7 +350,17 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   long-file note (`be`: six text nodes, "Showing the first ", the count,
   " of", " ", the total, " lines."); in the Git plugin's shared chunk the
   notice "Too large to display (" + count + " changed lines)." (three
-  text nodes); in `thread-detail-*.js` the tab hint
+  text nodes), and (#230) the on-demand note `` `${e.toLocaleString()}
+  changed lines.` `` (`Js`, one text node: the template "{n} changed
+  lines."), the status note of a cut-off diff ("Showing the first ",
+  `S.files.length`, " changed files. Additional changes are omitted.",
+  three text nodes: a row) and the toolbar summary's `title` of a cut-off
+  diff (`git-diff-toolbar-summary`, "Showing the first <n> changed
+  file(s); shown slice: <i> insertion(s), <d> deletion(s)": a template
+  with all eight spellings); in `monaco-editor/dist/app.js` the note under
+  a cut-off file list (`be`: "Showing the first ", `t.length
+  .toLocaleString()`, " entries; this project is larger.", a row; the
+  cap is the server's `limit` of 10,000); in `thread-detail-*.js` the tab hint
   `` `Show ${title.toLowerCase()} panel` `` (`R$`). A changed shape
   needs the templates (`patterns.json`) or rows (`rows.json`) changed in
   every language; a count in a text node of its own stays a fixed slot.

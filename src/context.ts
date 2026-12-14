@@ -26,6 +26,11 @@
  *   name, its `data-icon` ("open"
  *   after the arrow `ArrowUpRight` of a recent file's hover hint). The
  *   name is bb's, no English text.
+ * - `markup`: the label's text is the word of one of bb's shapes that hold
+ *   no English to tell them by (`CONTEXT_MARKUPS`; the selectors are
+ *   `CONTEXT_MARKUP_SELECTORS` of translate.ts): "open" as the state of a
+ *   pull request in the GitHub plugin's badge, a dot and the word in one
+ *   element. The value names the shape, it is no English text.
  *
  * A matching entry wins over the exact key, so `core.json` keeps the general
  * translation; where no entry matches, everything works as without
@@ -42,7 +47,14 @@ export const MAX_CONTEXT_KEY_LENGTH = 240;
 const normalizeKey = (raw: string): string => raw.replace(/\s+/g, " ").trim();
 
 /** The conditions an entry can have, in the order the docs list them. */
-export const CONDITIONS = ["ancestorAriaLabel", "siblingText", "settingsSection", "timelineRow", "siblingIcon"] as const;
+export const CONDITIONS = [
+  "ancestorAriaLabel",
+  "siblingText",
+  "settingsSection",
+  "timelineRow",
+  "siblingIcon",
+  "markup",
+] as const;
 
 /** An icon's name as bb writes it in `data-icon`: no whitespace (`ArrowUpRight`, `machine:linux`). */
 const ICON_NAME = /^\S+$/;
@@ -55,6 +67,34 @@ const ICON_NAME = /^\S+$/;
 export const TIMELINE_ROW_PARTS = ["lead"] as const;
 
 export type TimelineRowPart = (typeof TIMELINE_ROW_PARTS)[number];
+
+/**
+ * The shapes of bb's markup that a `markup` condition names, each a word
+ * of bb's that only its markup tells apart (bb 0.52's GitHub plugin, #221):
+ *
+ * - `github-pr-state`: a pull request's state badge ("open", "draft",
+ *   "merged", "closed"), a dot and the word in one badge, in a pull
+ *   request's header and in the list of pull requests.
+ * - `github-issue-state`: an issue's state in the list of issues ("open",
+ *   "closed"), the word in a span after the dot, in the button that opens
+ *   the menu to change it.
+ * - `github-review-decision`: a pull request's review decision badge right
+ *   after its state badge ("approved").
+ * - `github-review-state`: a review's state after the reviewer's login
+ *   ("approved", "commented", "dismissed"), in a pull request's activity
+ *   and in its list of reviewers.
+ *
+ * The same words elsewhere (the GitHub plugin's search suggestions `is:open`
+ * and `state:closed`, which are inserted into the query) hold no condition.
+ */
+export const CONTEXT_MARKUPS = [
+  "github-pr-state",
+  "github-issue-state",
+  "github-review-decision",
+  "github-review-state",
+] as const;
+
+export type ContextMarkup = (typeof CONTEXT_MARKUPS)[number];
 
 export type ConditionKind = (typeof CONDITIONS)[number];
 
@@ -84,6 +124,8 @@ export interface ContextProbe {
   timelineRowPart(): TimelineRowPart | null;
   /** The names (`data-icon`) of bb's icons next to the label and next to its element. */
   siblingIcons(): Iterable<string>;
+  /** The shape of bb's markup the label's text is the word of (`CONTEXT_MARKUPS`), or `null`. */
+  markup(): ContextMarkup | null;
 }
 
 function holds(entry: ContextEntry, probe: ContextProbe): boolean {
@@ -107,6 +149,8 @@ function holds(entry: ContextEntry, probe: ContextProbe): boolean {
         if (icon === entry.value) return true;
       }
       return false;
+    case "markup":
+      return probe.markup() === entry.value;
   }
 }
 
@@ -174,6 +218,8 @@ export function describeCondition(entry: Pick<ContextEntry, "condition" | "value
       return `as the ${entry.value} of a timeline row`;
     case "siblingIcon":
       return `next to the icon ${value}`;
+    case "markup":
+      return `as the word of bb's markup ${value}`;
   }
 }
 
@@ -199,6 +245,7 @@ const PLACEHOLDER = /\{(?:n|name)\d*\}/;
  *   English in every place.
  * - A `timelineRow` condition names one of `TIMELINE_ROW_PARTS`.
  * - A `siblingIcon` condition is an icon's name, without whitespace.
+ * - A `markup` condition names one of `CONTEXT_MARKUPS`.
  * - The same key and condition twice fails, whatever the translations.
  */
 export interface ParseContextOptions {
@@ -278,6 +325,9 @@ export function parseContextEntries(
     }
     if (condition === "timelineRow" && !(TIMELINE_ROW_PARTS as readonly string[]).includes(value)) {
       throw new Error(`${where}: "${en}": timelineRow must be one of ${TIMELINE_ROW_PARTS.join(", ")}, not ${JSON.stringify(value)}`);
+    }
+    if (condition === "markup" && !(CONTEXT_MARKUPS as readonly string[]).includes(value)) {
+      throw new Error(`${where}: "${en}": markup must be one of ${CONTEXT_MARKUPS.join(", ")}, not ${JSON.stringify(value)}`);
     }
     if (condition === "siblingIcon" && !ICON_NAME.test(value)) {
       throw new Error(`${where}: "${en}": siblingIcon is an icon's name (data-icon) without spaces, not ${JSON.stringify(value)}`);

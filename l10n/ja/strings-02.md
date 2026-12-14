@@ -290,6 +290,7 @@
 | Dismiss | 閉じる | AppUpdateHostViews, plugin github-star, plugin mcp-gateway +2 (aria-label, text) | `src/bb-0.51-02.json` |
 | Dismiss model fallback | モデルのフォールバックを閉じる | thread-detail (aria-label) | `src/bb-0.51-02.json` |
 | Dismiss notification | 通知を閉じる | NotificationCenterPanel, index (aria-label) | `src/bb-0.51-02.json` |
+| dismissed | レビュー却下済み<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) | `context.json` |
 | Dispatch | 割り当て | plugin tasks (text) | `src/bb-0.51-07.json` |
 | Dispatch a task to an agent preset and it will show up here while it runs. | エージェントのプリセットにタスクを割り当てると、実行中はここに表示されます。 | plugin tasks (description) | `src/bb-0.51-07.json` |
 | Dispatch target | 割り当て先 | plugin tasks (text) | `src/bb-0.51-07.json` |
@@ -322,6 +323,7 @@
 | Download the update and restart bb | アップデートをダウンロードして bb を再起動 | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
 | Downloaded | ダウンロード済み | update-state (label) | `src/bb-0.51-02.json` |
 | Draft | 下書き | plugin drafts, plugin github-pr-status, plugin tasks (label, reason) | `src/bb-0.51-07.json` |
+| draft | 下書き<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge, a draft (#221) | `context.json` |
 | Draft saved | 下書きを保存しました | plugin drafts (text) | `src/bb-0.51-07.json` |
 | Drafts | 下書き | marketplace, plugin drafts, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Drag to reorder. | ドラッグして並べ替えます。 | SettingsView (description) | `src/bb-0.51-02.json` |

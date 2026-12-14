@@ -618,7 +618,7 @@ The verbs of a parent change agree with «hilo» (masculine). bb's fallback "par
 
 | English | Spanish |
 |---|---|
-| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | abrir |
+| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212; the GitHub plugin's badges have entries of their own, #221) | abrir |
 | Open file / Show full diff (the Diff tab's links after its notices, #215) | Abrir archivo / Mostrar diff completo |
 
 ## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
@@ -643,3 +643,43 @@ plural form. The Diff tab's count is always above 20,000, so the plural
 fits; a long file's note may read «1 de 1» (a file of one line longer
 than 512 KB), so its words agree with neither count: «Mostrando las
 primeras líneas: 5000 de 12.000 en total.»
+
+## GitHub plugin's state badges (#221)
+
+| English | Spanish |
+|---|---|
+| open (a pull request's state, the badge with a dot in its header and in the list; `markup: github-pr-state`) | abierta |
+| draft (a pull request's state; `markup: github-pr-state`) | borrador |
+| merged (a pull request's state; `markup: github-pr-state`) | fusionada |
+| closed (a pull request's state; `markup: github-pr-state`) | cerrada |
+| open (an issue's state, its menu button in the list; `markup: github-issue-state`) | abierta |
+| closed (an issue's state; `markup: github-issue-state`) | cerrada |
+| approved (a pull request's review decision, the badge after its state; `markup: github-review-decision`) | aprobada |
+| approved (a review's state after the reviewer's name in Activity and Reviewers; `markup: github-review-state`) | aprobó |
+| commented (a review's state; `markup: github-review-state`) | comentó |
+| dismissed (a review's state; `markup: github-review-state`) | revisión descartada |
+
+A pull request is feminine («la pull request»), so is an issue («la
+incidencia»): «abierta», «fusionada», «cerrada»; «borrador» is a noun. The
+review decision «aprobada» agrees with the pull request. A review's state
+follows the reviewer's name as a preterite, like the existing «pidió
+cambios»: «aprobó», «comentó»; a dismissed review is «revisión descartada»
+(someone else dismissed it). The plugin's search suggestions ("open" after
+`is:`) stay English: they go into the query.
+
+## Count notes of the Diff tab and the Monaco editor (#230)
+
+| English | Spanish |
+|---|---|
+| {n} changed lines. (a file whose diff loads on demand, 501 to 20,000 lines) | {n} líneas cambiadas. |
+| Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions (the toolbar's hint of a cut-off diff, all plural spellings) | Mostrando los primeros archivos cambiados: {n}; en la parte mostrada, inserciones: {n2}, eliminaciones: {n3} |
+| Showing the first &lt;n&gt; changed files. Additional changes are omitted. (over a cut-off diff, a row entry) | Mostrando los primeros archivos cambiados: 300 — se omiten los demás cambios. |
+| Showing the first &lt;n&gt; entries; this project is larger. (under the Monaco editor's cut-off file list, a row entry) | Mostrando las primeras entradas: 10.000 — el proyecto es más grande. |
+
+The count of "{n} changed lines." leads a plural noun phrase («líneas
+cambiadas»): bb shows this note only for more than 500 lines. The note
+over a cut-off diff and the one under the Monaco editor's cut-off file
+list are row entries whose count is a fixed slot: the words never agree
+with it (a colon before it, a dash after it). The toolbar's hint of a
+cut-off diff has a template for each of bb's eight plural spellings, one
+form, the counts after colons.

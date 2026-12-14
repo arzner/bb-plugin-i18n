@@ -242,6 +242,8 @@
 | Approve plan | Схвалити план | thread-detail (text) | `src/bb-0.51-01.json` |
 | Approve this bb on getbb.app. You sign in with GitHub there. | Схвали цей bb на getbb.app. Там ти входиш через GitHub. | plugin bb-account (text) | `src/bb-0.51-08.json` |
 | Approve this machine | Схвали цю машину | plugin tailscale (title) | `src/bb-0.51-08.json` |
+| approved | схвалено<br>*only as the word of bb's markup "github-review-decision"* | the GitHub plugin: a pull request's review decision badge after its state badge, next to "changes requested" and "review required" (#221) | `context.json` |
+| approved | схвалив<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) | `context.json` |
 | Archive | Архівувати | ThreadArchiveDialog, index, plugin theme-preview +2 (text, label, title) | `src/bb-0.51-01.json` |
 | Archive inactive threads | Архівувати неактивні треди | plugin storage-retention (archiveAfterDays, label) | `src/bb-0.51-08.json` |
 | Archive the existing bb data at | Архівувати наявні дані bb за шляхом | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
@@ -675,6 +677,8 @@
 | Close voice preferences | Закрити налаштування голосу | plugin-frontend (aria-label) | `src/bb-0.51-01.json` |
 | CLOSED | ЗАКРИТО | plugin github (closed) | `src/bb-0.51-08.json` |
 | Closed | Закрито | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-08.json` |
+| closed | закрито<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
+| closed | закрито<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Closed agent | Агента закрито | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Closing agent | Закриває агента | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Cloud | Хмара | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
@@ -732,6 +736,7 @@
 | Commands | Команди | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.51-02.json` |
 | Comment | Коментар | plugin github, plugin tasks (aria-label, text) | `src/bb-0.51-08.json` |
 | Comment body cannot be empty | Коментар не може бути порожнім | plugin tasks (message) | `src/bb-0.51-08.json` |
+| commented | прокоментував<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) | `context.json` |
 | Comments and blank lines are ignored. | Коментарі й порожні рядки ігноруються. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Commit | Коміт | plugin git (label, title) | `src/bb-0.51-08.json` |
 | Commit messages | Повідомлення комітів | SettingsView, thread-detail (label, title) | `src/bb-0.51-02.json` |

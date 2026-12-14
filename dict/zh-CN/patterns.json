@@ -178,5 +178,7 @@
   { "en": "{name} actions", "zh-CN": "技能“{name}”的操作", "place": "skill" },
   { "en": "Enable {name}", "zh-CN": "启用自动化“{name}”", "place": "automation" },
   { "en": "Disable {name}", "zh-CN": "停用自动化“{name}”", "place": "automation" },
-  { "en": "{name} actions", "zh-CN": "自动化“{name}”的操作", "place": "automation" }
+  { "en": "{name} actions", "zh-CN": "自动化“{name}”的操作", "place": "automation" },
+  { "en": "{n} changed lines.", "zh-CN": "{n} 行已更改。" },
+  { "en": "Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions", "zh-CN": "仅显示前 {n} 个已更改的文件；显示部分：{n2} 处插入，{n3} 处删除" }
 ]

@@ -242,6 +242,8 @@
 | Approve plan | Aprobar plan | thread-detail (text) | `src/bb-0.51-01.json` |
 | Approve this bb on getbb.app. You sign in with GitHub there. | Aprueba este bb en getbb.app. Allí inicias sesión con GitHub. | plugin bb-account (text) | `src/bb-0.51-08.json` |
 | Approve this machine | Aprueba esta máquina | plugin tailscale (title) | `src/bb-0.51-08.json` |
+| approved | aprobada<br>*only as the word of bb's markup "github-review-decision"* | the GitHub plugin: a pull request's review decision badge after its state badge, next to "changes requested" and "review required" (#221) | `context.json` |
+| approved | aprobó<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) | `context.json` |
 | Archive | Archivar | ThreadArchiveDialog, index, plugin theme-preview +2 (text, label, title) | `src/bb-0.51-01.json` |
 | Archive inactive threads | Archivar hilos inactivos | plugin storage-retention (archiveAfterDays, label) | `src/bb-0.51-08.json` |
 | Archive the existing bb data at | Archivar los datos de bb que están en | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
@@ -675,6 +677,8 @@
 | Close voice preferences | Cerrar preferencias de voz | plugin-frontend (aria-label) | `src/bb-0.51-01.json` |
 | CLOSED | CERRADA | plugin github (closed) | `src/bb-0.51-08.json` |
 | Closed | Cerrada | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-08.json` |
+| closed | cerrada<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
+| closed | cerrada<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Closed agent | Agente cerrado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Closing agent | Cerrando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Cloud | Nube | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
@@ -732,6 +736,7 @@
 | Commands | Comandos | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.51-02.json` |
 | Comment | Comentar | plugin github, plugin tasks (aria-label, text) | `src/bb-0.51-08.json` |
 | Comment body cannot be empty | El comentario no puede estar vacío | plugin tasks (message) | `src/bb-0.51-08.json` |
+| commented | comentó<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) | `context.json` |
 | Comments and blank lines are ignored. | Los comentarios y las líneas en blanco se ignoran. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Commit | *same as English* | plugin git (label, title) | `src/bb-0.51-08.json` |
 | Commit messages | Mensajes de commit | SettingsView, thread-detail (label, title) | `src/bb-0.51-02.json` |

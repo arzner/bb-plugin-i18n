@@ -7,6 +7,7 @@ import {
   MAX_CONTEXT_KEY_LENGTH,
   parseContextEntries,
   type ContextEntry,
+  type ContextMarkup,
   type ContextProbe,
 } from "./context.js";
 import { MAX_STRING_LENGTH } from "./translate.js";
@@ -15,7 +16,14 @@ const parse = (entries: unknown, excluded?: ReadonlySet<string>) =>
   parseContextEntries(entries, { lang: "ru", source: "dict/ru/context.json", excluded });
 
 function probe(
-  parts: Partial<{ labels: string[]; siblings: string[]; section: string | null; row: "lead" | null; icons: string[] }>,
+  parts: Partial<{
+    labels: string[];
+    siblings: string[];
+    section: string | null;
+    row: "lead" | null;
+    icons: string[];
+    markup: ContextMarkup | null;
+  }>,
 ): ContextProbe {
   return {
     ancestorAriaLabels: () => parts.labels ?? [],
@@ -23,11 +31,12 @@ function probe(
     settingsSection: () => parts.section ?? null,
     timelineRowPart: () => parts.row ?? null,
     siblingIcons: () => parts.icons ?? [],
+    markup: () => parts.markup ?? null,
   };
 }
 
 describe("parseContextEntries", () => {
-  it("reads the five conditions and an optional note", () => {
+  it("reads the six conditions and an optional note", () => {
     expect(
       parse([
         { en: "New", ru: "Новые", ancestorAriaLabel: "New messages", note: " the unread divider " },
@@ -35,6 +44,7 @@ describe("parseContextEntries", () => {
         { en: "Default", ru: "По умолчанию", settingsSection: "  Providers " },
         { en: "Read", ru: "Прочитано", timelineRow: " lead " },
         { en: "open", ru: "открыть", siblingIcon: " ArrowUpRight " },
+        { en: "merged", ru: "влит", markup: " github-pr-state " },
       ]),
     ).toEqual([
       { en: "New", text: "Новые", condition: "ancestorAriaLabel", value: "New messages", note: "the unread divider" },
@@ -42,6 +52,7 @@ describe("parseContextEntries", () => {
       { en: "Default", text: "По умолчанию", condition: "settingsSection", value: "Providers" },
       { en: "Read", text: "Прочитано", condition: "timelineRow", value: "lead" },
       { en: "open", text: "открыть", condition: "siblingIcon", value: "ArrowUpRight" },
+      { en: "merged", text: "влит", condition: "markup", value: "github-pr-state" },
     ]);
   });
 
@@ -99,6 +110,12 @@ describe("parseContextEntries", () => {
       /siblingIcon is an icon's name \(data-icon\) without spaces, not "Arrow Up Right"/,
     ],
     [
+      "a shape of bb's markup that is not one",
+      [{ en: "open", ru: "открыт", markup: "github-badge" }],
+      /markup must be one of github-pr-state, github-issue-state, github-review-decision, github-review-state, not "github-badge"/,
+    ],
+    ["a shape of bb's markup in another case", [{ en: "open", ru: "открыт", markup: "GitHub-PR-State" }], /markup must be one of/],
+    [
       "a key too long to be a label",
       [{ en: "x".repeat(MAX_CONTEXT_KEY_LENGTH + 1), ru: "y", siblingText: "x" }],
       /longer than 240/,
@@ -145,6 +162,8 @@ describe("compileContext", () => {
     { en: "Default", text: "По умолчанию", condition: "settingsSection", value: "Providers" },
     { en: "Read", text: "Прочитано", condition: "timelineRow", value: "lead" },
     { en: "open", text: "открыть", condition: "siblingIcon", value: "ArrowUpRight" },
+    { en: "open", text: "открыт", condition: "markup", value: "github-pr-state" },
+    { en: "open", text: "открыта", condition: "markup", value: "github-issue-state" },
   ];
 
   it("is null without entries", () => {
@@ -153,7 +172,7 @@ describe("compileContext", () => {
 
   it("resolves the first entry whose condition holds", () => {
     const rules = compileContext(entries)!;
-    expect(rules.size).toBe(5);
+    expect(rules.size).toBe(7);
     expect(rules.has("New")).toBe(true);
     expect(rules.has("Settings")).toBe(false);
     expect(rules.resolve("New", probe({ labels: ["Thread", "New messages"] }))).toBe("Новые");
@@ -162,6 +181,8 @@ describe("compileContext", () => {
     expect(rules.resolve("Default", probe({ section: "Providers" }))).toBe("По умолчанию");
     expect(rules.resolve("Read", probe({ row: "lead" }))).toBe("Прочитано");
     expect(rules.resolve("open", probe({ icons: ["Clock", "ArrowUpRight"] }))).toBe("открыть");
+    expect(rules.resolve("open", probe({ markup: "github-pr-state" }))).toBe("открыт");
+    expect(rules.resolve("open", probe({ markup: "github-issue-state" }))).toBe("открыта");
   });
 
   it("answers nothing where no condition holds", () => {
@@ -175,6 +196,10 @@ describe("compileContext", () => {
     expect(rules.resolve("open", probe({ icons: ["ArrowUp"], siblings: ["ArrowUpRight"] }))).toBeUndefined();
     expect(rules.resolve("open", probe({ icons: ["arrowupright"] }))).toBeUndefined();
     expect(rules.resolve("Open", probe({ icons: ["ArrowUpRight"] }))).toBeUndefined();
+    // Another shape, a shape's name as a sibling's text, another case.
+    expect(rules.resolve("open", probe({ markup: "github-review-state" }))).toBeUndefined();
+    expect(rules.resolve("open", probe({ siblings: ["github-pr-state"] }))).toBeUndefined();
+    expect(rules.resolve("Open", probe({ markup: "github-pr-state" }))).toBeUndefined();
   });
 
   it("reads the DOM only as far as an entry needs", () => {
@@ -197,6 +222,9 @@ describe("compileContext", () => {
       siblingIcons: () => {
         throw new Error("not needed");
       },
+      markup: () => {
+        throw new Error("not needed");
+      },
     };
     expect(compileContext(entries)!.resolve("New", counting)).toBe("Новые");
     expect(asked).toBe(1);
@@ -207,10 +235,12 @@ describe("compileContext", () => {
     expect(rules.has("New")).toBe(false);
     expect(rules.has("Default")).toBe(true);
     expect(compileContext(entries, { New: "Новинка", Default: "Обычно", Read: "Читать", open: "открыть" })).toBeNull();
+    // The user's "open" means every "open", the GitHub plugin's badges too.
+    expect(compileContext(entries, { open: "открыть" })!.has("open")).toBe(false);
   });
 
   it("does not take a user entry named like an object property for one", () => {
-    expect(compileContext(entries, {})!.size).toBe(5);
+    expect(compileContext(entries, {})!.size).toBe(7);
     expect(compileContext([{ ...entries[0]!, en: "constructor" }], {})!.has("constructor")).toBe(true);
   });
 });
@@ -223,6 +253,7 @@ describe("describeCondition", () => {
       'in the settings section "X"',
       "as the X of a timeline row",
       'next to the icon "X"',
+      'as the word of bb\'s markup "X"',
     ]);
     expect(describeCondition({ condition: "timelineRow", value: "lead" })).toBe("as the lead of a timeline row");
   });

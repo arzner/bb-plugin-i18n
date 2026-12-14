@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { REGISTRY } from "./engine.js";
+import { patternsFor, REGISTRY } from "./engine.js";
 import { compilePatterns, pluralCategories } from "./patterns.js";
+import { translateValue } from "./translate.js";
 
 const RU = compilePatterns("ru", [
   { en: "{n} project|{n} projects", text: "{n} проект|{n} проекта|{n} проектов" },
@@ -65,6 +66,90 @@ describe("templates with numbers", () => {
     expect(RU.translate("3 4 projects")).toBeNull();
     expect(RU.translate("-1 projects")).toBeNull();
     expect(RU.translate("12 running")).toBeNull();
+  });
+});
+
+describe("counts a browser groups with a space or an apostrophe (#230)", () => {
+  // translate.ts collapses a no-break space into the key's ASCII space and
+  // hands the template bb's text as written (`sourceOf`): `translateValue`
+  // is that path.
+  const ru = (raw: string) => translateValue({}, raw, RU);
+  const NBSP = "\u00a0";
+  const NNBSP = "\u202f";
+
+  it("reads a count grouped with a no-break or a narrow no-break space, as bb wrote it", () => {
+    expect(ru(`1${NBSP}024 projects`)).toBe(`1${NBSP}024 проекта`);
+    expect(ru(`5${NBSP}000 projects`)).toBe(`5${NBSP}000 проектов`);
+    expect(ru(`1${NBSP}001 projects`)).toBe(`1${NBSP}001 проект`);
+    expect(ru(`12${NNBSP}345${NNBSP}678 projects`)).toBe(`12${NNBSP}345${NNBSP}678 проектов`);
+    expect(ru(`Installed on 2 of 1${NBSP}021 machines`)).toBe(`Установлен на 2 из 1${NBSP}021 машины`);
+  });
+
+  it("reads a count grouped with an apostrophe, also without a source", () => {
+    expect(ru("1'024 projects")).toBe("1'024 проекта");
+    expect(ru("5\u2019000 projects")).toBe("5\u2019000 проектов");
+    expect(RU.translate("1'000'000 projects")).toBe("1'000'000 проектов");
+  });
+
+  it("never reads an ASCII space between digits as a group separator", () => {
+    // Two numbers bb wrote apart, or a key without bb's text.
+    expect(ru("1 024 projects")).toBeNull();
+    expect(RU.translate("1 024 projects")).toBeNull();
+    expect(RU.match("1 024 projects", undefined, (start, end) => "1 024 projects".slice(start, end))).toBeNull();
+  });
+
+  it("reads one separator per count, in groups of three, no decimal part", () => {
+    expect(ru(`1${NBSP}000'000 projects`)).toBeNull();
+    expect(ru(`1${NBSP}${NBSP}000 projects`)).toBeNull();
+    expect(ru(`1${NBSP}00 projects`)).toBeNull();
+    expect(ru(`1${NBSP}0000 projects`)).toBeNull();
+    expect(ru(`1234${NBSP}567 projects`)).toBeNull();
+    expect(ru(`1${NBSP}234,5 projects`)).toBeNull();
+    expect(ru(`1${NBSP}234.5 projects`)).toBeNull();
+    // Words stay out of a number slot.
+    expect(ru(`many${NBSP}000 projects`)).toBeNull();
+  });
+
+  it("leaves a key any template reads as it reads numbers to that reading", () => {
+    // "Found {n} {name}" reads "Found 3 000 files" as 3 and "000 files":
+    // a label that matched before matches the same way, also where bb's
+    // text has a no-break space and a more specific template would read a
+    // grouped count.
+    const both = compilePatterns("ru", [
+      { en: "Found {n} {name}", text: "Найдено {n}: {name}" },
+      { en: "Found {n} files", text: "Найден {n} файл|Найдено {n} файла|Найдено {n} файлов" },
+    ]);
+    expect(translateValue({}, `Found 3${NBSP}000 files`, both)).toBe(`Найдено 3: 000 files`);
+    expect(translateValue({}, `Found 3 000 files`, both)).toBe(`Найдено 3: 000 files`);
+    // Without the looser template the grouped count is read.
+    const files = compilePatterns("ru", [{ en: "Found {n} files", text: "Найден {n} файл|Найдено {n} файла|Найдено {n} файлов" }]);
+    expect(translateValue({}, `Found 3${NBSP}000 files`, files)).toBe(`Найдено 3${NBSP}000 файлов`);
+  });
+
+  it("keeps a name that reads like a grouped count with the template that reads it as a name", () => {
+    // A single machine named "all 1’000 machines" on the updates screen:
+    // "Nothing to update on {name}." reads it before "Nothing to update on
+    // all {n} machines." would read a count (#238).
+    const shipped = patternsFor("ru");
+    for (const name of ["all 1’000 machines", "all 1'000 machines", `all 1${NBSP}000 machines`]) {
+      const label = `Nothing to update on ${name}.`;
+      expect(translateValue({}, label, shipped), name).toBe(`Нечего обновлять на ${name}.`);
+    }
+  });
+
+  it("picks the plural form from the grouped count in every language of the registry", () => {
+    for (const locale of REGISTRY) {
+      const forms = pluralCategories(locale).map((category) => `{n} ${category}`);
+      const matcher = compilePatterns(locale, [{ en: "{n} file|{n} files", text: forms.join("|") }]);
+      const rules = new Intl.PluralRules(locale);
+      for (const count of [1000, 1001, 1002, 1005, 21000, 1000000]) {
+        const grouped = count.toLocaleString("ru-RU");
+        const expected = `${grouped} ${rules.select(count)}`;
+        expect(translateValue({}, `${grouped} files`, matcher), `${locale} ${count}`).toBe(
+          pluralCategories(locale).includes(rules.select(count)) ? expected : null,
+        );
+      }
+    }
   });
 });
 

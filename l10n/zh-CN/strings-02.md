@@ -583,6 +583,7 @@
 | Dismiss | 关闭 | AppUpdateHostViews, plugin github-star, plugin mcp-gateway +2 (aria-label, text) | `src/bb-0.51-06.json` |
 | Dismiss model fallback | 关闭备用模型提示 | thread-detail (aria-label) | `src/bb-0.51-13.json` |
 | Dismiss notification | 关闭通知 | NotificationCenterPanel, index (aria-label) | `src/bb-0.51-06.json` |
+| dismissed | 审阅已驳回<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) | `context.json` |
 | Dispatch a task to an agent preset and it will show up here while it runs. | 用智能体预设派发任务后，它在运行期间会显示在这里。 | plugin tasks (description) | `src/bb-0.51-11.json` |
 | Dispatch context — experimental. | Dispatch 上下文 — 实验性。 |  | `src/bb-0.51-02.json` |
 | Dispatch plugin details | Dispatch 插件详情 |  | `src/bb-0.51-02.json` |
@@ -624,6 +625,7 @@
 | Download the update and restart bb | 下载更新并重启 bb | SettingsView (actionLabel) | `src/bb-0.51-12.json` |
 | Downloaded | 已下载 | update-state (label) | `src/bb-0.51-14.json` |
 | Draft | 草稿 | plugin drafts, plugin github-pr-status, plugin tasks (label, reason) | `src/bb-0.51-08.json` |
+| draft | 草稿<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge, a draft (#221) | `context.json` |
 | Draft Pull Request | 草稿 Pull Request |  | `src/bb-0.51-02.json` |
 | Draft saved | 草稿已保存 | plugin drafts (text) | `src/bb-0.51-08.json` |
 | Drafts | 草稿 | marketplace, plugin drafts, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |

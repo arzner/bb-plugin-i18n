@@ -9,6 +9,66 @@
     "en": "open",
     "ko": "열기",
     "siblingIcon": "ArrowUpRight",
-    "note": "the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase \"open\" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it"
+    "note": "the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it"
+  },
+  {
+    "en": "open",
+    "ko": "열림",
+    "markup": "github-pr-state",
+    "note": "the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it"
+  },
+  {
+    "en": "draft",
+    "ko": "초안",
+    "markup": "github-pr-state",
+    "note": "the GitHub plugin: a pull request's state badge, a draft (#221)"
+  },
+  {
+    "en": "merged",
+    "ko": "병합됨",
+    "markup": "github-pr-state",
+    "note": "the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it"
+  },
+  {
+    "en": "closed",
+    "ko": "닫힘",
+    "markup": "github-pr-state",
+    "note": "the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it"
+  },
+  {
+    "en": "open",
+    "ko": "열림",
+    "markup": "github-issue-state",
+    "note": "the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221)"
+  },
+  {
+    "en": "closed",
+    "ko": "닫힘",
+    "markup": "github-issue-state",
+    "note": "the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221)"
+  },
+  {
+    "en": "approved",
+    "ko": "승인됨",
+    "markup": "github-review-decision",
+    "note": "the GitHub plugin: a pull request's review decision badge after its state badge, next to \"changes requested\" and \"review required\" (#221)"
+  },
+  {
+    "en": "approved",
+    "ko": "승인함",
+    "markup": "github-review-state",
+    "note": "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity (\"alice approved · 2d ago\") and in its list of reviewers, like \"requested changes\" (#221)"
+  },
+  {
+    "en": "commented",
+    "ko": "댓글을 남김",
+    "markup": "github-review-state",
+    "note": "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221)"
+  },
+  {
+    "en": "dismissed",
+    "ko": "검토 해제됨",
+    "markup": "github-review-state",
+    "note": "the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like \"review requested\" (#221)"
   }
 ]

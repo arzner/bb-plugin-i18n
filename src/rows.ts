@@ -232,6 +232,11 @@ function spacesOf(translation: string): boolean[] {
 const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
 const NUMBER_SLOT = /^n\d*$/;
 const NAME_SLOT = /^name\d*$/;
+/**
+ * A row's `{n}`: bb's raw digits, without the grouped reading of
+ * patterns.ts (#230). bb 0.52 writes every row's count in `{n}` so; a count
+ * in the browser's number format goes into a fixed slot.
+ */
 const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,6})?)`;
 /** A `{name}`: up to the 240 characters of a whole label, as in patterns.ts. */
 const NAME_SOURCE = String.raw`(\S(?:[^\n]{0,238}\S)?)`;

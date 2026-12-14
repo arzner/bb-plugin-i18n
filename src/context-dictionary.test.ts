@@ -44,6 +44,40 @@ function placeOf(entry: ContextEntry): string {
       // in the same element, as in bb 0.52's hover hint of a recent file
       // (launcherRow `h`); a label in an element of its own is no neighbour.
       return `<span id="label" aria-hidden="true"><svg data-icon="${escape(entry.value)}" data-icon-root=""></svg>${escape(entry.en)}</span>`;
+    case "markup":
+      return githubMarkup(entry.value, escape(entry.en));
+  }
+}
+
+/** The dot of bb 0.52's GitHub plugin (`Te`) before a state. */
+const DOT = `<span class="size-2 shrink-0 rounded-full bg-green-500"></span>`;
+/** bb's Badge (`ge`) as the GitHub plugin merges its classes for a state (`El`, `pl`). */
+const STATE_BADGE =
+  "inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-foreground gap-1.5 font-normal";
+
+/** The shapes of `CONTEXT_MARKUPS` in bb 0.52's GitHub plugin, the word with id "label". */
+function githubMarkup(shape: string, word: string): string {
+  const root = (inner: string) => `<div data-bb-plugin-root="" data-bb-plugin="github">${inner}</div>`;
+  switch (shape) {
+    case "github-pr-state":
+      return root(`<div id="label" class="${STATE_BADGE}">${DOT}${word}</div>`);
+    case "github-issue-state":
+      return root(
+        `<button type="button" aria-haspopup="menu" aria-expanded="false" data-state="closed" aria-label="Change issue #12 state, currently open" class="h-7 gap-1.5 px-2 text-xs font-normal">` +
+          `${DOT}<span id="label">${word}</span><svg class="shrink-0 opacity-50"></svg></button>`,
+      );
+    case "github-review-decision":
+      return root(
+        `<div class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground"><div class="${STATE_BADGE}">${DOT}open</div>` +
+          `<div id="label" class="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold border-transparent shadow-xs bg-green-600 text-white hover:bg-green-600">${word}</div></div>`,
+      );
+    case "github-review-state":
+      return root(
+        `<p class="mb-1.5 flex items-center gap-2 text-xs text-muted-foreground"><img alt="alice" title="alice" class="size-5 shrink-0 rounded-full bg-muted ">` +
+          `<span class="font-medium text-foreground">alice</span><span id="label" class="font-medium text-green-600 dark:text-green-400">${word}</span>· 2d ago</p>`,
+      );
+    default:
+      throw new Error(`no markup for ${shape}`);
   }
 }
 

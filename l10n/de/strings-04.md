@@ -404,7 +404,9 @@
 | Only whitespace changes. | Nur Änderungen am Leerraum. | plugin git (text) | `src/bb-0.50-30.json` |
 | OPEN | OFFEN | plugin github (open) | `src/bb-0.50-31.json` |
 | Open | Öffnen | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.50-01.json` |
-| open | öffnen<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase "open" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it | `context.json` |
+| open | öffnen<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
+| open | offen<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
+| open | offen<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | Öffne ein GitHub-Issue, um einen Fehler zu melden oder eine Funktion vorzuschlagen. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | Öffne einen Notizordner von diesem Rechner oder einem verbundenen Host. | plugin docs (text) | `src/bb-0.50-29.json` |
 | Open a tab in the secondary panel. | Einen Tab im Seitenbereich öffnen. | app-command-metadata (text) | `src/bb-0.50-03.json` |

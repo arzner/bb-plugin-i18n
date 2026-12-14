@@ -8,7 +8,11 @@
  *   { "en": "On {name}", "de": "Auf {name}" }
  *
  * - `{n}`, `{n2}`, … capture a number (digits, optionally with a decimal part
- *   or thousands separators), never words.
+ *   or thousands separators), never words. Where no template matches the
+ *   label so, the templates read it once more with a count the browser
+ *   grouped with another separator (`toLocaleString`: "9 500", "9 500",
+ *   "9’500"; see `GROUPED_NUMBER_SOURCE`), only where bb's text has that
+ *   separator.
  * - `{name}`, `{name2}`, … capture a name: text on one line that starts
  *   and ends with a non-space, up to the 240 characters of a whole label
  *   (`LABEL_CEILING`). It passes through as written: with a `SlotSource`,
@@ -99,6 +103,13 @@ interface CompiledPattern {
   readonly regex: RegExp;
   /** The same with the `d` flag: where each value stands, for a `SlotSource`. */
   readonly indexed: RegExp;
+  /**
+   * The same again with `{n…}` also reading a count the browser grouped
+   * with a space or an apostrophe (`GROUPED_NUMBER_SOURCE`), with the `d`
+   * flag; `null` without a number slot. Tried only where the `regex` of
+   * every template fails.
+   */
+  readonly grouped: RegExp | null;
   readonly slots: readonly string[];
   /** Longest literal piece: a cheap `includes` check before the regex. */
   readonly anchor: string;
@@ -126,6 +137,35 @@ export const LABEL_SEPARATOR = " · ";
  * Pooler's `${minutes / 60} hour limit`: "0.3333333333333333").
  */
 const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,20})?)`;
+/**
+ * A count as a browser writes it with `toLocaleString` where it groups the
+ * digits with a no-break space (Russian, Ukrainian, Polish, Czech, …: "9 500"),
+ * a narrow no-break space (French: "9 500") or an apostrophe (Swiss German:
+ * "9'500", "9’500"). The key holds an ASCII space for the first two
+ * (translate.ts collapses whitespace), so this reads it there, and the match
+ * stands only where bb's text has a no-break space (`GROUPED_NUMBER`): a
+ * key's space between two numbers bb wrote apart is no group separator.
+ * Tried only where no template matches with `NUMBER_SOURCE`, so a label
+ * any template reads keeps that reading: "Nothing to update on all 1’000
+ * machines." of a machine named "all 1’000 machines" stays with "Nothing to
+ * update on {name}.", the name as written.
+ */
+const GROUPED_NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,3}(?:[ '\u2019]\d{3})+|\d{1,12}(?:\.\d{1,20})?)`;
+/**
+ * A grouped count as bb wrote it: one separator throughout, a no-break
+ * space (U+00A0), a narrow no-break space (U+202F) or an apostrophe (U+0027,
+ * U+2019), never an ASCII space.
+ */
+const GROUPED_NUMBER = /^\d{1,3}([\u00a0\u202f'\u2019])\d{3}(?:\1\d{3})*$/;
+/** A value that `GROUPED_NUMBER_SOURCE` reads and `NUMBER_SOURCE` does not: digits grouped with a space or an apostrophe. */
+const GROUPED_VALUE = /^\d{1,3}(?:[ '\u2019]\d{3})+$/;
+/** Cheap check before the grouped regex runs: digits, a space or an apostrophe, three digits. */
+const GROUPED_HINT = /\d[ '\u2019]\d{3}/;
+
+/** The count a number slot's value stands for, to pick a plural form: its group separators dropped. */
+function countOf(value: string): number {
+  return Number(value.replace(/[, '\u2019]/g, ""));
+}
 /**
  * The longest label templates run on (MAX_STRING_LENGTH, translate.ts; this
  * module has no runtime imports). A `{name}` and a `{label}` may take all of
@@ -223,12 +263,14 @@ function compileAlternative(
 ): CompiledPattern {
   const slots: string[] = [];
   let source = "^";
+  let groupedSource = "^";
   let anchor = "";
   let literalLength = 0;
   let last = 0;
 
   const addLiteral = (literal: string) => {
     source += escapeRegExp(literal);
+    groupedSource += escapeRegExp(literal);
     literalLength += literal.length;
     if (literal.trim().length > anchor.trim().length) anchor = literal;
   };
@@ -247,11 +289,13 @@ function compileAlternative(
     }
     addLiteral(en.slice(last, match.index));
     source += kind === "number" ? NUMBER_SOURCE : kind === "label" ? labelSlot : nameSlot;
+    groupedSource += kind === "number" ? GROUPED_NUMBER_SOURCE : kind === "label" ? labelSlot : nameSlot;
     slots.push(name);
     last = match.index + match[0].length;
   }
   addLiteral(en.slice(last));
   source += "$";
+  groupedSource += "$";
 
   if (slots.length === 0) {
     throw new Error(`"${en}": a template needs at least one placeholder`);
@@ -277,6 +321,7 @@ function compileAlternative(
     template,
     regex: new RegExp(source),
     indexed: new RegExp(source, "d"),
+    grouped: pluralSlot === null ? null : new RegExp(groupedSource, "d"),
     slots,
     anchor: anchor.trim(),
     literalLength,
@@ -342,15 +387,33 @@ export function compilePatterns(
     if (pattern.forms.length === 1 || pattern.pluralSlot === null) {
       return pattern.forms[0]!;
     }
-    const count = Number((values.get(pattern.pluralSlot) ?? "").replace(/,/g, ""));
+    const count = countOf(values.get(pattern.pluralSlot) ?? "");
     const index = categories.indexOf(rules.select(count));
     return pattern.forms[Math.min(index, pattern.forms.length - 1)] ?? pattern.forms[pattern.forms.length - 1]!;
   };
 
   const match = (key: string, translateLabel?: LabelTranslator, source?: SlotSource): PatternMatch | null => {
+    // Every template reads the key as it reads numbers first; a count
+    // grouped with a space or an apostrophe only after none did, so a label
+    // that matched before matches the same way, a name that reads like a
+    // count included (#230).
+    for (const grouped of GROUPED_HINT.test(key) ? [false, true] : [false]) {
+      const found = matchOnce(key, grouped, translateLabel, source);
+      if (found !== null) return found;
+    }
+    return null;
+  };
+
+  const matchOnce = (
+    key: string,
+    grouped: boolean,
+    translateLabel?: LabelTranslator,
+    source?: SlotSource,
+  ): PatternMatch | null => {
     for (const pattern of compiled) {
       if (pattern.anchor.length > 0 && !key.includes(pattern.anchor)) continue;
-      const found = (source === undefined ? pattern.regex : pattern.indexed).exec(key);
+      if (grouped && pattern.grouped === null) continue;
+      const found = (grouped ? pattern.grouped! : source === undefined ? pattern.regex : pattern.indexed).exec(key);
       if (found === null) continue;
       // The values as the key reads them pick the plural form and the
       // leading label; what passes through comes from `source`.
@@ -368,8 +431,16 @@ export function compilePatterns(
       pattern.slots.forEach((name, index) => {
         const [start, end] = found.indices?.[index + 1] ?? [0, 0];
         starts.push(start);
-        if (source === undefined) return;
         const kind = slotKind(name);
+        // A count read with a space or an apostrophe between its groups
+        // stands only as bb wrote it with one separator of a browser's
+        // number format, never an ASCII space (the key's own text, without
+        // a `source`, is bb's).
+        if (grouped && kind === "number" && GROUPED_VALUE.test(values.get(name)!)) {
+          const written = source === undefined ? values.get(name)! : source(start, end);
+          if (!GROUPED_NUMBER.test(written)) fits = false;
+        }
+        if (source === undefined) return;
         const limit = kind === "name" ? maxNameLength : kind === "label" ? LABEL_CEILING : Infinity;
         const text = source(start, end);
         if (text.length > limit || LINE_BREAK.test(text)) fits = false;

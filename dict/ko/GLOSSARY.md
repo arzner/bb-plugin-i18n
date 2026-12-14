@@ -653,7 +653,7 @@ The verb of a parent change names the parent thread and ends in a colon before i
 
 | English | Korean |
 |---|---|
-| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | 열기 |
+| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212; the GitHub plugin's badges have entries of their own, #221) | 열기 |
 | Open file / Show full diff (the Diff tab's links after its notices, #215) | 파일 열기 / 전체 diff 표시 |
 
 ## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
@@ -677,3 +677,39 @@ format, and bb's pieces carry a space after them (" of", " lines.",
 number after a space (5,000 줄), the one exception to typography rule 4.
 A plugin's panel title goes in single quotes, as a plugin's or a menu's
 name (typography rule 5).
+
+## GitHub plugin's state badges (#221)
+
+| English | Korean |
+|---|---|
+| open (a pull request's state, the badge with a dot in its header and in the list; `markup: github-pr-state`) | 열림 |
+| draft (a pull request's state; `markup: github-pr-state`) | 초안 |
+| merged (a pull request's state; `markup: github-pr-state`) | 병합됨 |
+| closed (a pull request's state; `markup: github-pr-state`) | 닫힘 |
+| open (an issue's state, its menu button in the list; `markup: github-issue-state`) | 열림 |
+| closed (an issue's state; `markup: github-issue-state`) | 닫힘 |
+| approved (a pull request's review decision, the badge after its state; `markup: github-review-decision`) | 승인됨 |
+| approved (a review's state after the reviewer's name in Activity and Reviewers; `markup: github-review-state`) | 승인함 |
+| commented (a review's state; `markup: github-review-state`) | 댓글을 남김 |
+| dismissed (a review's state; `markup: github-review-state`) | 검토 해제됨 |
+
+States are nouns of state like the existing 병합됨, 닫힘: 열림, 초안. The review
+decision is 승인됨. A review's state follows the reviewer's name in the same
+plain form as the existing 변경을 요청함: 승인함, 댓글을 남김; a dismissed review is 검토
+해제됨 (someone else dismissed it). The plugin's search suggestions ("open"
+after `is:`) stay English: they go into the query.
+
+## Count notes of the Diff tab and the Monaco editor (#230)
+
+| English | Korean |
+|---|---|
+| {n} changed lines. (a file whose diff loads on demand, 501 to 20,000 lines) | {n}줄이 변경되었습니다. |
+| Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions (the toolbar's hint of a cut-off diff, all plural spellings) | 처음 {n}개의 변경된 파일만 표시합니다. 표시된 부분: 추가 {n2}줄, 삭제 {n3}줄 |
+| Showing the first &lt;n&gt; changed files. Additional changes are omitted. (over a cut-off diff, a row entry) | 처음 300 개의 변경된 파일만 표시합니다. 나머지 변경 사항은 생략되었습니다. |
+| Showing the first &lt;n&gt; entries; this project is larger. (under the Monaco editor's cut-off file list, a row entry) | 처음 10,000 개 항목만 표시합니다. 이 프로젝트에는 항목이 더 있습니다. |
+
+"{n} changed lines." is {n}줄이 변경되었습니다. The note over a cut-off diff and
+the one under the Monaco editor's cut-off file list are row entries whose
+count is a fixed slot; bb's piece keeps its space after the count («300
+개의…»). The toolbar's hint of a cut-off diff has a template for each of
+bb's eight plural spellings.

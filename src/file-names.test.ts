@@ -5,7 +5,8 @@
  * and thread storage, the Diff tab's repository header, a new tab's file
  * search, the folder browser of a project on another machine (its list and
  * the path above it), the card of a file bb cannot preview, a file
- * preview's tab, and the path in the hint of bb's path component. A file
+ * preview's tab, the path in the hint of bb's path component, and the
+ * Monaco editor's file list (#225). A file
  * named like a label ("Settings", "Changes", "Done") keeps its name; bb's
  * labels beside it are translated; a translation of ours that bb moves
  * there gets its English back.
@@ -13,7 +14,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 
 import { approvalLabelsFor, contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
-import { FILE_NAME_SELECTOR, translateValue, USER_CONTENT_SELECTOR } from "./translate.js";
+import { FILE_NAME_SELECTOR, MONACO_FILE_ROW_SELECTOR, translateValue, USER_CONTENT_SELECTOR } from "./translate.js";
 import { Translator } from "./translator.js";
 
 let translator: Translator | null = null;
@@ -242,6 +243,30 @@ const unsupportedFile = (name: string) =>
 // ---------------------------------------------------------------------------
 
 /** Names that read like labels: keys in every language. */
+/**
+ * The Monaco editor's file list (builtin-plugins/monaco-editor `It`): a row
+ * per file or folder, a button with the path as its `title`, a chevron for
+ * a folder, the name in a `span.truncate`; an open folder's rows follow it.
+ * Above the list bb's filter and its "Hide files" button.
+ */
+function monacoRow(id: string, path: string, level: number, folder?: { readonly open: boolean }): string {
+  const name = path.slice(path.lastIndexOf("/") + 1);
+  const chevron =
+    folder === undefined
+      ? ""
+      : `<svg viewBox="0 0 24 24" fill="none" class="size-3 transition-transform${folder.open ? " rotate-90" : ""}" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>`;
+  return (
+    `<button type="button" id="${id}" title="${escape(path)}"${folder === undefined ? "" : ` aria-expanded="${folder.open}"`} style="padding-left: ${8 + level * 12}px;" class="flex h-6 w-full cursor-pointer items-center gap-1 pr-2 text-left text-sm hover:bg-state-hover text-foreground">` +
+    `<span class="flex size-3 shrink-0 items-center justify-center text-subtle-foreground">${chevron}</span><span id="${id}-name" class="truncate">${escape(name)}</span></button>`
+  );
+}
+
+const monacoList = (rows: string, plugin = "monaco-editor") =>
+  `<div data-bb-plugin-root="" data-bb-plugin="${plugin}" class="h-full"><div class="flex shrink-0 flex-col bg-surface-recessed">` +
+  `<div class="flex h-9 shrink-0 items-center gap-1.5 bg-surface-raised px-4"><input id="filter" type="text" placeholder="Filter files…" aria-label="Filter files" spellcheck="false">` +
+  `<button type="button" id="hide" title="Hide files" aria-label="Hide files" class="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md"><svg viewBox="0 0 24 24" class="size-3.5" aria-hidden="true"></svg></button></div>` +
+  `<div class="min-h-0 flex-1 overflow-y-auto pb-1">${rows}</div></div></div>`;
+
 const NAMES = ["Settings", "Changes", "Done"];
 
 describe.each(REGISTRY)("files' names in %s (#204)", (locale) => {
@@ -489,6 +514,88 @@ describe.each(REGISTRY)("files' names in %s (#204)", (locale) => {
     byId("file").replaceChildren(loose);
     await settle();
     expect(byId("file").textContent).toBe("Settings");
+  });
+
+  describe("the Monaco editor's file list (#225)", () => {
+    /** The live check's folder "dialogs" (`EDITOR_FILES`) with files named like bb's labels next to its own. */
+    const tree = (plugin?: string) =>
+      monacoList(
+        `<div>${monacoRow("dialogs", "dialogs", 0, { open: true })}` +
+          `<div>${monacoRow("settings", "dialogs/Settings", 1)}</div><div>${monacoRow("open", "dialogs/Open", 1)}</div>` +
+          NAMES.map((name, index) => `<div>${monacoRow(`name${index}`, `dialogs/${name}`, 1)}</div>`).join("") +
+          `</div><div>${monacoRow("closed", "Changes", 0, { open: false })}</div><div>${monacoRow("real", "edit-me.txt", 0)}</div>`,
+        plugin,
+      );
+
+    it("keeps the names of files and folders and their paths, and translates bb's labels above them", () => {
+      start(tree());
+      for (const [id, name] of [
+        ["dialogs", "dialogs"],
+        ["settings", "Settings"],
+        ["open", "Open"],
+        ["name0", "Settings"],
+        ["name1", "Changes"],
+        ["name2", "Done"],
+        ["closed", "Changes"],
+        ["real", "edit-me.txt"],
+      ] as const) {
+        expect(byId(`${id}-name`).textContent, id).toBe(name);
+      }
+      expect(byId("open").getAttribute("title")).toBe("dialogs/Open");
+      expect(byId("closed").getAttribute("title")).toBe("Changes");
+      expect(byId("filter").getAttribute("placeholder")).toBe(bbLabel("Filter files…"));
+      expect(byId("filter").getAttribute("aria-label")).toBe(bbLabel("Filter files"));
+      expect(byId("hide").getAttribute("title")).toBe(bbLabel("Hide files"));
+      expect(byId("hide").getAttribute("aria-label")).toBe(bbLabel("Hide files"));
+      for (const label of ["Filter files…", "Filter files", "Hide files"]) expect(bbLabel(label), label).not.toBe(label);
+    });
+
+    it("keeps a name the user's entries translate, also a name bb renders later", async () => {
+      const user = { Open: "[open]", Settings: "[settings]" };
+      start(tree() + `<span id="elsewhere">Open</span>`, {
+        dictionary: dictionaryFor(locale, user),
+        context: contextFor(locale, user),
+        rows: rowsFor(locale, user),
+        userEntries: user,
+      });
+      expect(byId("open-name").textContent).toBe("Open");
+      expect(byId("settings-name").textContent).toBe("Settings");
+      expect(byId("elsewhere").textContent).toBe("[open]");
+
+      // Opening the folder "Changes" renders its rows.
+      byId("closed").parentElement!.insertAdjacentHTML("beforeend", `<div>${monacoRow("late", "Changes/Open", 1)}</div>`);
+      await settle();
+      expect(byId("late-name").textContent).toBe("Open");
+    });
+
+    it("translates the same markup outside the Monaco editor's plugin like any label", () => {
+      start(tree("other-plugin"));
+      expect(byId("settings-name").textContent).toBe(bbLabel("Settings"));
+      expect(byId("settings-name").textContent).not.toBe("Settings");
+    });
+
+    it("gives bb's names back when translation is turned off", () => {
+      start(tree());
+      translator!.stop();
+      translator = null;
+      expect(byId("settings-name").textContent).toBe("Settings");
+      expect(byId("filter").getAttribute("placeholder")).toBe("Filter files…");
+      expect(byId("hide").getAttribute("title")).toBe("Hide files");
+    });
+
+    it("finds only the list's rows by its selector", () => {
+      start(tree());
+      expect([...document.querySelectorAll(MONACO_FILE_ROW_SELECTOR)].map((row) => row.id)).toEqual([
+        "dialogs",
+        "settings",
+        "open",
+        "name0",
+        "name1",
+        "name2",
+        "closed",
+        "real",
+      ]);
+    });
   });
 
   it("collects none of the names as missing", () => {

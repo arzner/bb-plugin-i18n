@@ -369,6 +369,8 @@
 | Approve this bb on getbb.app. You sign in with GitHub there. | Подтверди этот bb на getbb.app. Там вход выполняется через GitHub. | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
 | Approve this machine | Одобри эту машину | plugin tailscale (title) | `src/bb-0.51.json` |
 | Approved | Одобрено |  | `src/wave2-07.json` |
+| approved | одобрено<br>*only as the word of bb's markup "github-review-decision"* | the GitHub plugin: a pull request's review decision badge after its state badge, next to "changes requested" and "review required" (#221) | `context.json` |
+| approved | одобрил<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) | `context.json` |
 | April | Апрель | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Archive | В архив | ThreadArchiveDialog, index, plugin theme-preview +2 (text, label, title) | `core.json` |
 | Archive inactive threads | Архивировать неактивные треды | plugin storage-retention (archiveAfterDays, label) | `src/bb-0.50-plugins.json` |
@@ -988,6 +990,8 @@
 | Close voice preferences | Закрыть настройки голоса | plugin-frontend (aria-label) | `src/bb-0.50.json` |
 | CLOSED | ЗАКРЫТ | plugin github (closed) | `src/bb-0.50-plugins.json` |
 | Closed | Закрыт | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/wave2-08.json` |
+| closed | закрыт<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
+| closed | закрыта<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Closed agent | Агент закрыт | plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
 | Closed Pull Request | Закрытый пул-реквест |  | `src/batch2.json` |
 | Closing agent | Закрывает агента | plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |

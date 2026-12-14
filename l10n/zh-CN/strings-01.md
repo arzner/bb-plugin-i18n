@@ -347,6 +347,8 @@
 | Approve this bb on getbb.app. You sign in with GitHub there. | 在 getbb.app 上批准此 bb。你需要在那里使用 GitHub 登录。 | plugin bb-account (text) | `src/bb-0.51-08.json` |
 | Approve this machine | 批准这台机器 | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Approved | 已批准 |  | `src/bb-0.51-01.json` |
+| approved | 已批准<br>*only as the word of bb's markup "github-review-decision"* | the GitHub plugin: a pull request's review decision badge after its state badge, next to "changes requested" and "review required" (#221) | `context.json` |
+| approved | 批准了<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) | `context.json` |
 | April | 四月 | plugin automations (text) | `src/bb-0.51-01.json` |
 | Archive | 归档 | ThreadArchiveDialog, index, plugin theme-preview +2 (text, label, title) | `src/bb-0.51-13.json` |
 | Archive inactive threads | 归档不活跃的对话 | plugin storage-retention (archiveAfterDays, label) | `src/bb-0.51-10.json` |
@@ -934,6 +936,8 @@
 | Close voice preferences | 关闭语音偏好设置 | plugin-frontend (aria-label) | `src/bb-0.51-07.json` |
 | CLOSED | 已关闭 | plugin github (closed) | `src/bb-0.51-09.json` |
 | Closed | 已关闭 | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| closed | 已关闭<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
+| closed | 已关闭<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Closed agent | 已关闭智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Closed Pull Request | 已关闭的 Pull Request |  | `src/bb-0.51-01.json` |
 | Closing agent | 正在关闭智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
@@ -1006,5 +1010,6 @@
 | Commands without the wait: | 无需等待的命令： |  | `src/bb-0.51-01.json` |
 | Comment | 评论 | plugin github, plugin tasks (aria-label, text) | `src/bb-0.51-09.json` |
 | Comment body cannot be empty | 评论内容不能为空 | plugin tasks (message) | `src/bb-0.51-11.json` |
+| commented | 发表了评论<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) | `context.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -610,7 +610,7 @@ The verb of a parent change follows the child thread's title and ends in a full-
 
 | English | Japanese |
 |---|---|
-| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | 開く |
+| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212; the GitHub plugin's badges have entries of their own, #221) | 開く |
 
 ## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
 
@@ -632,3 +632,40 @@ them ("Showing the first ", " of", " lines."), which a row cannot remove:
 there a counter follows its number after a space (5,000 行), the one
 exception to typography rule 3. "Too large to display (" ends right before
 the count, so the full-width （ is glued to it.
+
+## GitHub plugin's state badges (#221)
+
+| English | Japanese |
+|---|---|
+| open (a pull request's state, the badge with a dot in its header and in the list; `markup: github-pr-state`) | オープン |
+| draft (a pull request's state; `markup: github-pr-state`) | 下書き |
+| merged (a pull request's state; `markup: github-pr-state`) | マージ済み |
+| closed (a pull request's state; `markup: github-pr-state`) | クローズ |
+| open (an issue's state, its menu button in the list; `markup: github-issue-state`) | オープン |
+| closed (an issue's state; `markup: github-issue-state`) | クローズ |
+| approved (a pull request's review decision, the badge after its state; `markup: github-review-decision`) | 承認済み |
+| approved (a review's state after the reviewer's name in Activity and Reviewers; `markup: github-review-state`) | 承認しました |
+| commented (a review's state; `markup: github-review-state`) | コメントしました |
+| dismissed (a review's state; `markup: github-review-state`) | レビュー却下済み |
+
+オープン / マージ済み / クローズ / 下書き, the terms of GitHub's Japanese documentation.
+The review decision is 承認済み (承認 as in the glossary). A review's state
+follows the reviewer's name as a polite past verb, like 変更を依頼しました: 承認しました,
+コメントしました; a dismissed review is レビュー却下済み (someone else dismissed it). The
+plugin's search suggestions ("open" after `is:`) stay English: they go
+into the query.
+
+## Count notes of the Diff tab and the Monaco editor (#230)
+
+| English | Japanese |
+|---|---|
+| {n} changed lines. (a file whose diff loads on demand, 501 to 20,000 lines) | {n} 行の変更があります。 |
+| Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions (the toolbar's hint of a cut-off diff, all plural spellings) | 最初の {n} 件の変更されたファイルを表示しています。表示部分: {n2} 行追加、{n3} 行削除 |
+| Showing the first &lt;n&gt; changed files. Additional changes are omitted. (over a cut-off diff, a row entry) | 最初の 300 件の変更されたファイルを表示しています。残りの変更は省略されています。 |
+| Showing the first &lt;n&gt; entries; this project is larger. (under the Monaco editor's cut-off file list, a row entry) | 最初の 10,000 件の項目を表示しています。このプロジェクトにはさらに項目があります。 |
+
+"{n} changed lines." is {n} 行の変更があります。 The note over a cut-off diff and
+the one under the Monaco editor's cut-off file list are row entries whose
+count is a fixed slot; bb's piece keeps its space before and after the
+count. The toolbar's hint of a cut-off diff has a template for each of
+bb's eight plural spellings.
