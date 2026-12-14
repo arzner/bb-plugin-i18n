@@ -335,7 +335,10 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   span). A new state word (a new key of `Sl`, `ds` or GitHub's states)
   needs its entry in every `context.json`, a changed shape a changed
   selector. The search suggestions (`yo`: `is:`/`state:` values with the
-  dot of `Te` in a plain button) must keep matching none of the shapes.
+  dot of `Te` in a plain button) must keep matching none of the shapes;
+  their values are user content (`GITHUB_SUGGESTION_SELECTOR`, the span
+  `min-w-0 truncate font-medium` in `fl`: grep that it is still the
+  plugin's only one).
 - bb's notes around a count and the right panel's tab hints are read in
   bb's bundles, not in the snapshot (#218, #222, #224): in
   `FilePreview-*.js` the CSV note (`Te`: "Showing the first <n> rows",

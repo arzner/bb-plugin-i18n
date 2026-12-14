@@ -8,10 +8,11 @@
  *   { "en": "On {name}", "de": "Auf {name}" }
  *
  * - `{n}`, `{n2}`, … capture a number (digits, optionally with a decimal part
- *   or thousands separators), never words. Where a template does not match
- *   the number so, it is read once more as a count the browser grouped with
- *   another separator (`toLocaleString`: "9 500", "9 500", "9’500"; see
- *   `GROUPED_NUMBER_SOURCE`), only where bb's text has that separator.
+ *   or thousands separators), never words. Where no template matches the
+ *   label so, the templates read it once more with a count the browser
+ *   grouped with another separator (`toLocaleString`: "9 500", "9 500",
+ *   "9’500"; see `GROUPED_NUMBER_SOURCE`), only where bb's text has that
+ *   separator.
  * - `{name}`, `{name2}`, … capture a name: text on one line that starts
  *   and ends with a non-space, up to the 240 characters of a whole label
  *   (`LABEL_CEILING`). It passes through as written: with a `SlotSource`,
@@ -105,7 +106,8 @@ interface CompiledPattern {
   /**
    * The same again with `{n…}` also reading a count the browser grouped
    * with a space or an apostrophe (`GROUPED_NUMBER_SOURCE`), with the `d`
-   * flag; `null` without a number slot. Tried only where `regex` fails.
+   * flag; `null` without a number slot. Tried only where the `regex` of
+   * every template fails.
    */
   readonly grouped: RegExp | null;
   readonly slots: readonly string[];
@@ -143,8 +145,10 @@ const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,20})?)`;
  * (translate.ts collapses whitespace), so this reads it there, and the match
  * stands only where bb's text has a no-break space (`GROUPED_NUMBER`): a
  * key's space between two numbers bb wrote apart is no group separator.
- * Tried only where a template does not match with `NUMBER_SOURCE`, so a
- * label a template reads one way keeps that reading.
+ * Tried only where no template matches with `NUMBER_SOURCE`, so a label
+ * any template reads keeps that reading: "Nothing to update on all 1’000
+ * machines." of a machine named "all 1’000 machines" stays with "Nothing to
+ * update on {name}.", the name as written.
  */
 const GROUPED_NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,3}(?:[ '\u2019]\d{3})+|\d{1,12}(?:\.\d{1,20})?)`;
 /**
@@ -389,13 +393,27 @@ export function compilePatterns(
   };
 
   const match = (key: string, translateLabel?: LabelTranslator, source?: SlotSource): PatternMatch | null => {
+    // Every template reads the key as it reads numbers first; a count
+    // grouped with a space or an apostrophe only after none did, so a label
+    // that matched before matches the same way, a name that reads like a
+    // count included (#230).
+    for (const grouped of GROUPED_HINT.test(key) ? [false, true] : [false]) {
+      const found = matchOnce(key, grouped, translateLabel, source);
+      if (found !== null) return found;
+    }
+    return null;
+  };
+
+  const matchOnce = (
+    key: string,
+    grouped: boolean,
+    translateLabel?: LabelTranslator,
+    source?: SlotSource,
+  ): PatternMatch | null => {
     for (const pattern of compiled) {
       if (pattern.anchor.length > 0 && !key.includes(pattern.anchor)) continue;
-      const strict = (source === undefined ? pattern.regex : pattern.indexed).exec(key);
-      // Only where the template does not read the key as it reads numbers
-      // anyway: a label that matched before matches the same way.
-      const grouped = strict === null && pattern.grouped !== null && GROUPED_HINT.test(key);
-      const found = strict ?? (grouped ? pattern.grouped!.exec(key) : null);
+      if (grouped && pattern.grouped === null) continue;
+      const found = (grouped ? pattern.grouped! : source === undefined ? pattern.regex : pattern.indexed).exec(key);
       if (found === null) continue;
       // The values as the key reads them pick the plural form and the
       // leading label; what passes through comes from `source`.

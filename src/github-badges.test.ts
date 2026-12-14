@@ -18,7 +18,8 @@
  * The words are context entries with the condition `markup`; a lowercase
  * "open" anywhere else stays English (#212). The search suggestions of the
  * same plugin offer "open", "closed" and "merged" as `is:` and `state:`
- * values the query gets: they stay as bb wrote them.
+ * values the query gets, and people, labels and repositories: they stay as
+ * bb wrote them, also against a user's entry (`GITHUB_SUGGESTION_SELECTOR`).
  */
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -107,6 +108,13 @@ const reviewer = (id: string, login: string, state: string) =>
 const suggestion = (id: string, value: string, colour = "bg-green-500") =>
   `<button class="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm text-popover-foreground">` +
   `${dot(colour)}<span id="${id}" class="min-w-0 truncate font-medium">${value}</span></button>`;
+
+/** A suggestion without an icon (a qualifier, a label), with bb's hint beside it. */
+const plainSuggestion = (id: string, value: string, hint?: string) =>
+  `<button class="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm text-popover-foreground">` +
+  `<span id="${id}" class="min-w-0 truncate font-medium">${value}</span>` +
+  (hint === undefined ? "" : `<span id="${id}-hint" class="ml-auto shrink-0 pl-4 text-xs text-muted-foreground">${hint}</span>`) +
+  `</button>`;
 
 /** The suggestions list under the filter. */
 const suggestions = (inner: string) =>
@@ -234,6 +242,31 @@ describe.each(REGISTRY)("the GitHub plugin's state badges in %s (#221)", (locale
     expect(textOf("suggest-merged")).toBe("merged");
   });
 
+  it("keeps every value the suggestions offer, a label or a person named like a key included", () => {
+    start(
+      locale,
+      root(
+        suggestions(
+          plainSuggestion("suggest-is", "is:", "state — open, closed, merged") +
+            plainSuggestion("suggest-label", "Settings") +
+            plainSuggestion("suggest-done", "Done") +
+            suggestion("suggest-me", "@me (alice)"),
+        ),
+      ) + root(suggestions(plainSuggestion("other-label", "Settings")), "gitlab"),
+    );
+    for (const [id, value] of [
+      ["suggest-is", "is:"],
+      ["suggest-label", "Settings"],
+      ["suggest-done", "Done"],
+      ["suggest-me", "@me (alice)"],
+    ] as const) {
+      expect(textOf(id), id).toBe(value);
+    }
+    // The same markup outside the GitHub plugin is a label like any other.
+    expect(textOf("other-label")).toBe(dictionaryFor(locale)["Settings"]);
+    expect(textOf("other-label")).not.toBe("Settings");
+  });
+
   it("keeps a label the user named like a state, and a badge outside the GitHub plugin", () => {
     start(
       locale,
@@ -275,18 +308,19 @@ describe.each(REGISTRY)("the GitHub plugin's state badges in %s (#221)", (locale
     expect(textOf("late-decision")).toBe("approved");
   });
 
-  it("applies the user's entry for a word everywhere, the badges included", () => {
+  it("applies the user's entry for a word to the badges, never to a suggestion's value", () => {
     start(
       locale,
-      root(stateBadge("state", "open") + issueState("issue", 7, "open") + suggestion("suggest", "open")) +
+      root(stateBadge("state", "open") + issueState("issue", 7, "open") + suggestions(suggestion("suggest", "open"))) +
         `<span id="elsewhere">open</span>`,
       { open: "[open]" },
     );
-    // A user entry is an exact key: it applies wherever the word stands,
-    // like it wins over a shipped exact key (#212).
+    // A user entry is an exact key: it applies wherever the word stands as a
+    // label, like it wins over a shipped exact key (#212); a suggestion's
+    // value is what the query gets (the Codex review of #238).
     expect(textOf("state")).toBe("[open]");
     expect(textOf("issue")).toBe("[open]");
     expect(textOf("elsewhere")).toBe("[open]");
-    expect(textOf("suggest")).toBe("[open]");
+    expect(textOf("suggest")).toBe("open");
   });
 });

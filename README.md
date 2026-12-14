@@ -252,6 +252,7 @@ in every language:
 | | the Monaco editor's file list (bb 0.52, #225): a file's or a folder's name, with its hint (the path) | a row's button, its `title` the path and its name in a `span.truncate`, told by its classes `h-6` and `text-left` (the only such button of the plugin) in `[data-bb-plugin="monaco-editor"]` (`MONACO_FILE_ROW_SELECTOR`); the list's filter and its "Hide files" button are translated |
 | | a file preview's tab in the panel beside a thread, where the strip shows its tabs in full: the label and its hint (the name, for a file of a folder with its workspace and source) | `span.truncate` in a tab's select button (`[data-tab-pill] > button`) with bb's wider gap for a touch's close button (`max-md:pointer-coarse:pl-3.5`), which the full strip gives a file preview's tab only; the compact strip gives it every tab and adds a gap of its own (`max-md:pointer-coarse:pl-9`), so it is excluded |
 | a folder's name | the name above a folder's path on a project's settings page (a machine's checkout of the project and its extra folders, bb 0.52) | the first span of the row's title (`div.break-words`) in a settings row (`[role="listitem"]`) whose description is the path in `span.block.truncate.font-mono`, a shape no other settings row has (`FOLDER_ROW_NAME_SELECTOR`) |
+| a value of the GitHub plugin's search suggestions (bb 0.52, #221) | under the plugin's filter: a qualifier ("is:"), a state ("open"), a person ("@me", a login), a label, a repository, each what the query gets | `span.min-w-0.truncate.font-medium` in a button of `[data-bb-plugin="github"]`, the plugin's only span with these classes (`GITHUB_SUGGESTION_SELECTOR`); the hint beside it is bb's |
 | a commit's subject (bb 0.52) | the Info panel's "Commits": a commit's row, with its hint | the name's button in a tree row led by the commit's dot (`li:has(> span > span[class~="size-[7px]"])`, a size no other place of bb's uses) in `section[data-info-section]` (`COMMIT_SUBJECT_SELECTOR`) |
 | | the commit chip of the notice "Commit created" ("a1b2c3d · Fix the parser"), with its hint, and a commit in the Diff tab's picker of what to show: its button, and its item in the picker's menu with the hint "<sha> <subject>" | the short sha and the subject after it in an element that holds the two and nothing else of bb's (`COMMIT_SELECTOR`), and that element's `title`: the chip's `span[title]` with a `font-mono` sha, a dot and a `truncate` subject, all `whitespace-pre`; the picker's `span.items-baseline` with a `font-mono text-muted-foreground` sha and a `truncate` subject; each only while the sha reads a short sha (lowercase hex, 4 to 64 characters: git's least with `core.abbrev`, seven by default, a whole SHA-256 sha with `core.abbrev=no`), and read again when bb adds or drops the sha before a label that reads the same. bb's choices of the picker ("All changes", "Uncommitted changes") come without a sha |
 | an account's label, an MCP connection's name, an automation's or a skill's name | their rows in the Account Pooler, the MCP gateway and the automations, and the heading of an automation's or a skill's page (bb 0.52), whose hints hold the names (see the name hints below); the title of the Account Pooler's dialog of an account's details, the label alone (#209) | the label first in an account's button after the handle that reorders it (`button[aria-roledescription="sortable"]`) in `[data-bb-plugin="account-pool"]`; the name above the address in a connection's one button (`li > button:only-child`) in `[data-bb-plugin="bb--mcp-gateway"]`; the name in a row's button (`[data-resource-row]`) in `[data-bb-plugin="automations"]`; `h1.truncate` in `[data-bb-plugin="automations"]` and `[data-bb-plugin="bb--skills"]`, whose only `h1` is the page's title (`PLUGIN_RESOURCE_NAME_SELECTOR`); the `h2` that labels a dialog of the Account Pooler (`[role="dialog"][data-bb-plugin="account-pool"]`, `ACCOUNT_DIALOG_SELECTOR`, a phone's drawer too) that holds the account's facts (`dl`: "Kind", "Priority", "Last used"; no other dialog of the plugin has one), the title read again when the facts come after it; the plugin's other titles ("Set priority", "Sign in to Claude") are bb's, and the two that hold a label are name hints |
@@ -1131,7 +1132,9 @@ placeholders:
   French. A count grouped by threes with a no-break space (U+00A0: Russian,
   Ukrainian, Polish, …), a narrow no-break space (U+202F: French) or an
   apostrophe (U+0027 or U+2019: Swiss German) is read too, as the last
-  resort of a template that reads the label no other way (#230): only
+  resort where no template reads the label as before (#230), so a name
+  that reads like a count stays with the template that reads it as a name
+  ("Nothing to update on {name}." of a machine "all 1’000 machines"): only
   where bb's own text has that separator, the same one throughout the
   count, and the plural form comes from the whole count ("1 001" is one,
   "5 000" many in Russian). An ASCII space between digits never joins
@@ -1349,7 +1352,9 @@ holds such entries, each with exactly one condition:
   and "merged" after the same dot, in a plain button, as the values the
   query gets (`is:open`), and a label of an issue may be named "open"
   (a Badge without a dot): neither is one of the shapes, so both stay as
-  written. Every language translates all the words of a shape at once, so
+  written. A suggestion's value (a state, a person, a label, a
+  repository) is kept as written against any entry, the user's included
+  (`GITHUB_SUGGESTION_SELECTOR`, see [Names you gave](#names-you-gave)). Every language translates all the words of a shape at once, so
   a badge never mixes languages. A new shape needs code: a markup's name
   is checked by `npm run dict`.
 
@@ -1893,7 +1898,7 @@ section.
   lowercase "open" anywhere else stays English, and so do the values of
   the plugin's search suggestions ("open" after `is:`), which go into the
   query. A user's entry for such a word is an exact key and applies
-  everywhere, the suggestions included. A badge the plugin draws another
+  everywhere but in a suggestion's value. A badge the plugin draws another
   way in a later version stays English until its shape is in
   `CONTEXT_MARKUP_SELECTORS`; the issue's state in the menu's aria-label
   ("Change issue #12 state, currently open") stays English.

@@ -12,9 +12,11 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   Activity and Reviewers ("approved", "commented", "dismissed"). They
   are context entries with a new condition, `markup`, the word in one of
   four shapes of the plugin's markup (`CONTEXT_MARKUPS`), never a global
-  key: a lowercase "open" elsewhere stays English (#212), and so do the
-  plugin's search suggestions ("open" after `is:`), which go into the
-  query, and a label named "open". A pull request and an issue keep their
+  key: a lowercase "open" elsewhere stays English (#212), and so does a
+  label named "open". The values of the plugin's search suggestions
+  ("open" after `is:`, a person, a label, a repository) go into the query
+  and are kept as written against any entry, the user's included
+  (`GITHUB_SUGGESTION_SELECTOR`). A pull request and an issue keep their
   own gender («PR открыт», «задача открыта»; «abierta», «aberto» /
   «aberta»).
 - The Monaco editor's file list keeps the names of files and folders as
@@ -28,17 +30,17 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
     count grouped with a no-break space ("9 500" in a Russian or a
     Ukrainian browser), a narrow no-break space (French) or an apostrophe
     (Swiss German), only where bb's own text has that separator, the same
-    one throughout, and only where the template reads the label no other
-    way, so nothing that matched before changes; the plural form comes
-    from the whole count. An ASCII space between digits still joins
+    one throughout, and only where no template reads the label as before,
+    so nothing that matched before changes (a machine named "all 1’000
+    machines" stays a name); the plural form comes from the whole count. An ASCII space between digits still joins
     nothing, and other digits (an Arabic browser's) keep the note
     English (Known limitations).
   - "Showing the first 300 changed files. Additional changes are
     omitted." over a cut-off diff, and the Monaco editor's "Showing the
     first 10,000 entries; this project is larger.": row entries over
     their three text nodes, the count a fixed slot in any number format,
-    worded so that no word agrees with it. Their pieces leave
-    `dict/exclude.json`.
+    worded so that no word agrees with it. Their pieces stay in
+    `dict/exclude.json`, never translated alone.
   - The Diff toolbar's hint of a cut-off diff, "Showing the first 300
     changed files; shown slice: 12 insertions, 3 deletions": a template
     with each of bb's eight plural spellings.

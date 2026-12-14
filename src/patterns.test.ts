@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { REGISTRY } from "./engine.js";
+import { patternsFor, REGISTRY } from "./engine.js";
 import { compilePatterns, pluralCategories } from "./patterns.js";
 import { translateValue } from "./translate.js";
 
@@ -110,19 +110,31 @@ describe("counts a browser groups with a space or an apostrophe (#230)", () => {
     expect(ru(`many${NBSP}000 projects`)).toBeNull();
   });
 
-  it("leaves a key the template reads anyway to that reading", () => {
-    // "Found {n} {name}" reads "Found 3 000 files" as 3 and "000 files"
-    // without the grouped reading: a label that matched before matches the
-    // same way, also where bb's text has a no-break space.
-    const loose = compilePatterns("ru", [{ en: "Found {n} {name}", text: "Найдено {n}: {name}" }]);
-    expect(translateValue({}, `Found 3${NBSP}000 files`, loose)).toBe(`Найдено 3: 000 files`);
-    // A more specific template is tried first and reads the grouped count.
+  it("leaves a key any template reads as it reads numbers to that reading", () => {
+    // "Found {n} {name}" reads "Found 3 000 files" as 3 and "000 files":
+    // a label that matched before matches the same way, also where bb's
+    // text has a no-break space and a more specific template would read a
+    // grouped count.
     const both = compilePatterns("ru", [
       { en: "Found {n} {name}", text: "Найдено {n}: {name}" },
       { en: "Found {n} files", text: "Найден {n} файл|Найдено {n} файла|Найдено {n} файлов" },
     ]);
-    expect(translateValue({}, `Found 3${NBSP}000 files`, both)).toBe(`Найдено 3${NBSP}000 файлов`);
+    expect(translateValue({}, `Found 3${NBSP}000 files`, both)).toBe(`Найдено 3: 000 files`);
     expect(translateValue({}, `Found 3 000 files`, both)).toBe(`Найдено 3: 000 files`);
+    // Without the looser template the grouped count is read.
+    const files = compilePatterns("ru", [{ en: "Found {n} files", text: "Найден {n} файл|Найдено {n} файла|Найдено {n} файлов" }]);
+    expect(translateValue({}, `Found 3${NBSP}000 files`, files)).toBe(`Найдено 3${NBSP}000 файлов`);
+  });
+
+  it("keeps a name that reads like a grouped count with the template that reads it as a name", () => {
+    // A single machine named "all 1’000 machines" on the updates screen:
+    // "Nothing to update on {name}." reads it before "Nothing to update on
+    // all {n} machines." would read a count (the Codex review of #238).
+    const shipped = patternsFor("ru");
+    for (const name of ["all 1’000 machines", "all 1'000 machines", `all 1${NBSP}000 machines`]) {
+      const label = `Nothing to update on ${name}.`;
+      expect(translateValue({}, label, shipped), name).toBe(`Нечего обновлять на ${name}.`);
+    }
   });
 
   it("picks the plural form from the grouped count in every language of the registry", () => {

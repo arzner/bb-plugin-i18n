@@ -841,6 +841,18 @@ const GITHUB_STATE_DOT = "span.rounded-full:first-child:empty";
 export const GITHUB_PR_STATE_SELECTOR = `${GITHUB_PLUGIN} div.rounded-md:has(> ${GITHUB_STATE_DOT})`;
 
 /**
+ * The values of the GitHub plugin's search suggestions under its filter
+ * (bb 0.52 `fl`): a qualifier ("is:", "assignee:"), a state ("open",
+ * "closed", "merged"), a person ("@me", a login), a label, a repository,
+ * each what the query gets as typed (#221). The span's classes `min-w-0
+ * truncate font-medium` are the plugin's only ones; the hint beside it
+ * ("state — open, closed, merged") is bb's and translated. Part of
+ * `USER_CONTENT_SELECTOR`, so no entry translates a value, the user's
+ * included.
+ */
+export const GITHUB_SUGGESTION_SELECTOR = `${GITHUB_PLUGIN} button > span[class~="min-w-0"][class~="truncate"][class~="font-medium"]`;
+
+/**
  * The shapes a context entry's `markup` condition names (context.ts,
  * `CONTEXT_MARKUPS`), as the element that holds the label's text (bb 0.52's
  * GitHub plugin, #221). The search suggestions of the same plugin ("open",
@@ -1003,6 +1015,8 @@ export const USER_CONTENT_SELECTOR = [
   COMMIT_SELECTOR,
   // A CSV file's cells in its preview.
   CSV_CELL_SELECTOR,
+  // The GitHub plugin's search suggestions: what the query gets.
+  GITHUB_SUGGESTION_SELECTOR,
   MACHINE_NAME_SELECTOR,
   AGENT_CONTENT_SELECTOR,
   PROVIDER_PLAN_SELECTOR,

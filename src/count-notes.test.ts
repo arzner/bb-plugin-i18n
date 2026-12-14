@@ -265,14 +265,12 @@ describe.each(REGISTRY)("bb's count notes of the Diff tab and the Monaco editor 
       expect(byId("note").textContent).toBe(shown.truncated("412"));
     });
 
+    // Every combination of one and more for the three counts (bb's eight
+    // spellings), and zero and large counts.
     const titles: [number, number, number][] = [
+      ...[1, 2].flatMap((files) => [1, 2].flatMap((insertions) => [1, 2].map((deletions) => [files, insertions, deletions] as [number, number, number]))),
       [300, 12345, 678],
-      [1, 1, 1],
       [1, 0, 2],
-      [2, 1, 0],
-      [300, 1, 2],
-      [300, 2, 1],
-      [1, 2, 2],
       [0, 0, 0],
     ];
 
