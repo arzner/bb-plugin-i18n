@@ -1160,6 +1160,146 @@ describe.each(REGISTRY)("a row bb puts back with its own nodes after it showed o
   });
 });
 
+/** What `x-gap-r8` puts on the page when the plugin writes its hint, once. */
+let gapWith: (() => void) | null = null;
+
+/** Defines `x-gap-r8`, a custom element that changes the page when the plugin writes its hint (`gapWith`). */
+function defineGap(): void {
+  if (customElements.get("x-gap-r8") !== undefined) return;
+  customElements.define(
+    "x-gap-r8",
+    class extends HTMLElement {
+      static observedAttributes = ["title"];
+      attributeChangedCallback(_name: string, _old: string | null, value: string | null) {
+        if (value === "Settings" || gapWith === null) return;
+        const put = gapWith;
+        gapWith = null;
+        put();
+      }
+    },
+  );
+}
+
+/**
+ * A text a custom element bb adds puts into a row while the plugin writes
+ * its hint, which bb changes before the next update: a message of 1,024
+ * spaces between a row's pieces that bb writes a word into, an empty
+ * mention after "Sent to" that bb fills with a long name. The row reads as
+ * a first render of the page, in every language (review 8).
+ */
+describe.each(REGISTRY)("a text bb puts into a row while the plugin writes a hint, then changes, in %s", (locale) => {
+  const HINT = `<div id="hint"></div>`;
+
+  /** Lets `x-gap-r8` run `put` when the plugin writes its hint, in the update after this. */
+  function arm(put: () => void): void {
+    defineGap();
+    gapWith = put;
+    const element = document.createElement("x-gap-r8");
+    element.setAttribute("title", "Settings");
+    document.getElementById("hint")!.append(element);
+  }
+
+  describe.each(USERS)("%s", (_, user) => {
+    it("takes the row apart where bb writes a word between its pieces", async () => {
+      const pieces = `<span>Waiting for approval</span> <span>to run</span> <span>Settings</span>`;
+      const gap = (value: string) => {
+        const element = document.createElement("span");
+        element.setAttribute("data-message-column", "");
+        element.append(value);
+        const row = document.getElementById("row")!;
+        row.insertBefore(element, row.childNodes[1]!);
+        return element.firstChild as Text;
+      };
+      document.body.innerHTML = `<div><span id="row">${pieces}</span></div>${HINT}`;
+      const tr = begin(locale, user);
+      let space: Text | null = null;
+      arm(() => {
+        space = gap(" ".repeat(1024));
+      });
+      await settle(tr);
+      expect(space).not.toBeNull();
+      space!.data = "other";
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(
+        firstRender(locale, user, () => {
+          document.body.innerHTML = `<div><span id="row">${pieces}</span></div>${HINT}`;
+          gap("other");
+        }),
+      );
+    });
+
+    it("takes a mention bb fills with a long name as the value of \"Sent to\"", async () => {
+      const name = "Bob ".repeat(256);
+      const mention = (value: string) => {
+        const link = document.createElement("a");
+        link.dataset.promptMention = "true";
+        link.href = "/t";
+        link.appendChild(document.createElement("span")).append(value);
+        document.getElementById("row")!.append(link);
+        return link.firstElementChild!.firstChild as Text;
+      };
+      const markup = `<div><span id="row"><span>Sent to</span> </span></div>${HINT}`;
+      document.body.innerHTML = markup;
+      const tr = begin(locale, user);
+      let text: Text | null = null;
+      arm(() => {
+        text = mention("");
+      });
+      await settle(tr);
+      expect(text).not.toBeNull();
+      text!.data = name;
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(
+        firstRender(locale, user, () => {
+          document.body.innerHTML = markup;
+          mention(name);
+        }),
+      );
+    });
+  });
+});
+
+/**
+ * "1 of 2 to fix" with each of "1 of 2" three elements down in an element
+ * of their own: bb takes it off the page and puts the "2" back right in
+ * that element. The counts read as a first render reads them, in every
+ * language (review 8).
+ */
+describe.each(REGISTRY)("a count bb lifts out of its elements off the page in %s", (locale) => {
+  describe.each(USERS)("%s", (_, user) => {
+    it("reads as a first render", async () => {
+      const deep = (value: string) => `<b><i><u>${value}</u></i></b>`;
+      const build = () =>
+        (document.body.innerHTML = `<main><div id="c"><span>${deep("1")} ${deep("of")} ${deep("2")}</span> <span>to fix</span></div></main>`);
+      const lift = (box: Element) => {
+        const element = box.firstElementChild!.children[2]!;
+        element.replaceWith(element.querySelector("u")!.firstChild!);
+      };
+      build();
+      const tr = begin(locale, user);
+      const box = document.getElementById("c")!;
+      const host = box.parentElement!;
+      box.remove();
+      await settle(tr);
+      lift(box);
+      host.append(box);
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(
+        firstRender(locale, user, () => {
+          build();
+          lift(document.getElementById("c")!);
+        }),
+      );
+    });
+  });
+});
+
 /**
  * The issue's row (#228): "Waiting for approval" + `<span> </span>` + "to
  * run" + a command, then bb writes a word into the span. The row dissolves

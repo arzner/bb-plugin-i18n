@@ -2327,4 +2327,134 @@ describe("bb's changes outside rows", () => {
     expect(document.getElementById("many")!.textContent).not.toContain("на запуск");
     expect(document.getElementById("icon")!.textContent).toBe("Ожидание одобрения на запуск ls");
   });
+
+  it("read no old value of a label of ours bb fills with a long space off the page, puts into a message and empties", async () => {
+    // 131,072 spaces in a text the plugin translated (review 8).
+    timelineRow("Waiting for approval", "to run", "ls");
+    const button = document.createElement("button");
+    button.textContent = "Read";
+    root.append(button);
+    const tr = start();
+    const text = button.firstChild as Text;
+    expect(text.data).toBe("Читать");
+    button.remove();
+    await settle(tr);
+    text.data = " ".repeat(131072);
+    const reads = await oldValueReads(async () => {
+      const message = document.createElement("div");
+      message.setAttribute("data-message-column", "");
+      message.innerHTML = "<p></p>";
+      message.firstElementChild!.append(text);
+      root.append(message);
+      text.data = "";
+      await settle(tr);
+    });
+    expect(reads).toBe(0);
+  });
+
+  it("read no old value of a long message bb adds and shortens to a word in one update", async () => {
+    // (review 8)
+    timelineRow("Waiting for approval", "to run", "ls");
+    const tr = start();
+    const reads = await oldValueReads(async () => {
+      const message = document.createElement("div");
+      message.setAttribute("data-message-column", "");
+      message.innerHTML = "<p></p>";
+      const text = document.createTextNode("Я".repeat(4096));
+      message.firstElementChild!.append(text);
+      root.append(message);
+      text.data = "x";
+      await settle(tr);
+    });
+    expect(reads).toBe(0);
+  });
+
+  it("read no text of a long message bb takes off the page, adds to and puts back", async () => {
+    // Eight paragraphs of 4,096 "Я", each grown on the page once before
+    // (review 8).
+    timelineRow("Waiting for approval", "to run", "ls");
+    const message = document.createElement("div");
+    message.setAttribute("data-message-column", "");
+    const long: Text[] = [];
+    for (let index = 0; index < 8; index += 1) {
+      const p = document.createElement("p");
+      const text = document.createTextNode("Я".repeat(4096));
+      long.push(text);
+      p.append(text);
+      message.append(p);
+    }
+    root.append(message);
+    const tr = start();
+    for (const text of long) text.appendData("Я");
+    await settle(tr);
+    message.remove();
+    await settle(tr);
+    for (const text of long) text.appendData("Я");
+    const descriptor = Object.getOwnPropertyDescriptor(CharacterData.prototype, "data")!;
+    let reads = 0;
+    Object.defineProperty(CharacterData.prototype, "data", {
+      configurable: true,
+      get() {
+        if (long.includes(this as Text)) reads += 1;
+        return descriptor.get!.call(this);
+      },
+      set(value: string) {
+        descriptor.set!.call(this, value);
+      },
+    });
+    try {
+      root.append(message);
+      await settle(tr);
+    } finally {
+      Object.defineProperty(CharacterData.prototype, "data", descriptor);
+    }
+    expect(reads).toBe(0);
+  });
+
+  it("writes nothing when bb adds a space to a long space after a row it added", async () => {
+    // 1,024 spaces in a message after the row's last piece (review 8).
+    const tr = start();
+    const row = document.createElement("span");
+    row.innerHTML = `<span>Waiting for approval</span> <span>to run</span> <span>ls</span><span data-message-column=""></span>`;
+    const space = document.createTextNode(" ".repeat(1024));
+    row.lastElementChild!.append(space);
+    root.append(row);
+    await settle(tr);
+    expect(row.textContent).toContain("Ожидание одобрения на запуск ls");
+    const writes = spy("writeText");
+    space.appendData(" ");
+    await settle(tr);
+    expect(writes).not.toHaveBeenCalled();
+    expect(row.textContent).toContain("Ожидание одобрения на запуск ls");
+  });
+
+  it("writes a row bb adds once when a hint the plugin writes after it makes bb add a letter to a long message in it", async () => {
+    // The walk went through the message before it got to the hint
+    // (review 8).
+    if (customElements.get("x-grow-r8") === undefined) {
+      customElements.define(
+        "x-grow-r8",
+        class extends HTMLElement {
+          static observedAttributes = ["title"];
+          attributeChangedCallback(_name: string, _old: string | null, value: string | null) {
+            if (value === "Читать") (document.getElementById("grow-r8")?.firstChild as Text | null)?.appendData("Я");
+          }
+        },
+      );
+    }
+    const tr = start();
+    const box = document.createElement("div");
+    box.innerHTML =
+      `<span id="row"><span>Waiting for approval</span> <span>to run</span> <span>ls</span>` +
+      `<span data-message-column=""><p id="grow-r8"></p></span></span><x-grow-r8 title="Read"></x-grow-r8>`;
+    const long = document.createTextNode("Я".repeat(1024));
+    box.querySelector("p")!.append(long);
+    const writes = spy("writeText");
+    root.append(box);
+    await settle(tr);
+    expect(long.length).toBe(1025);
+    const row = document.getElementById("row")!;
+    expect(row.textContent).toContain("Ожидание одобрения на запуск ls");
+    expect(writes.mock.calls.filter(([node]) => row.contains(node as Node))).toHaveLength(2);
+  });
 });
