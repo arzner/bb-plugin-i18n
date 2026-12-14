@@ -40,9 +40,10 @@ function placeOf(entry: ContextEntry): string {
       // text as its `title`, a span per piece, the lead first.
       return `<div data-timeline-row-id="row-1"><span title="${escape(entry.en)} src/app.ts">${label} <span>src/app.ts</span></span></div>`;
     case "siblingIcon":
-      // bb's icon (`data-icon` on its root) and the label beside it, as in
-      // bb 0.52's hover hint of a recent file (launcherRow `h`).
-      return `<span aria-hidden="true"><svg data-icon="${escape(entry.value)}" data-icon-root=""></svg>${label}</span>`;
+      // bb's icon (`data-icon` on its root) and the label's text beside it
+      // in the same element, as in bb 0.52's hover hint of a recent file
+      // (launcherRow `h`); a label in an element of its own is no neighbour.
+      return `<span id="label" aria-hidden="true"><svg data-icon="${escape(entry.value)}" data-icon-root=""></svg>${escape(entry.en)}</span>`;
   }
 }
 
