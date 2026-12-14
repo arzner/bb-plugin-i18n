@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 131 |
+| templates | 133 |
 | hints with the name their place shows | 38 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 1 |
-| sentences translated as one unit | 51 |
+| context-dependent translations | 11 |
+| sentences translated as one unit | 53 |
 | window titles | 40 |
 
 ## Strings
@@ -215,6 +215,8 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` setting up | `{n}`件セットアップ中 |
 | Project (`{n}`) | プロジェクト（`{n}`） |
 | Not found on `{name}`. Pick another machine above. | マシン「`{name}`」には見つかりません。上で別のマシンを選んでください。 |
+| `{n}` changed lines. | `{n}` 行の変更があります。 |
+| Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletions | 最初の `{n}` 件の変更されたファイルを表示しています。表示部分: `{n2}` 行追加、`{n3}` 行削除 |
 
 ## Hints with the name their place shows
 
@@ -304,7 +306,17 @@ else the string's own row applies.
 
 | English | Where | Translation | Note |
 |---|---|---|---|
-| open | next to the icon "ArrowUpRight" | 開く | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase "open" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it |
+| open | next to the icon "ArrowUpRight" | 開く | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it |
+| open | as the word of bb's markup "github-pr-state" | オープン | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it |
+| draft | as the word of bb's markup "github-pr-state" | 下書き | the GitHub plugin: a pull request's state badge, a draft (#221) |
+| merged | as the word of bb's markup "github-pr-state" | マージ済み | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it |
+| closed | as the word of bb's markup "github-pr-state" | クローズ | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it |
+| open | as the word of bb's markup "github-issue-state" | オープン | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) |
+| closed | as the word of bb's markup "github-issue-state" | クローズ | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) |
+| approved | as the word of bb's markup "github-review-decision" | 承認済み | the GitHub plugin: a pull request's review decision badge after its state badge, next to "changes requested" and "review required" (#221) |
+| approved | as the word of bb's markup "github-review-state" | 承認しました | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) |
+| commented | as the word of bb's markup "github-review-state" | コメントしました | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) |
+| dismissed | as the word of bb's markup "github-review-state" | レビュー却下済み | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) |
 
 ## Sentences translated as one unit
 
@@ -368,6 +380,8 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ transferred to │ parent | \[…\] │ を親スレッドに移動 │ ∅ | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is; the verb names the parent thread already, so the last piece stays empty |
 | Showing the first │ \[…\] │ of │ \[…\] │ lines. | 最初の │ \[…\] │ 行を表示しています（全 │ \[…\] │ 行中）。 | file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes "Showing the first ", the shown count, " of", " ", the total and " lines." as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them: either may be 1, a file of one line longer than 512 KB shows "1 of 1" (#218) |
 | Too large to display ( │ \[…\] │ changed lines). | 差分が大きすぎて表示できません（ │ \[…\] │ 行の変更）。 | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
+| Showing the first │ \[…\] │ changed files. Additional changes are omitted. | 最初の │ \[…\] │ 件の変更されたファイルを表示しています。残りの変更は省略されています。 | Diff tab: a diff with more files than bb lists; bb writes "Showing the first ", the number of files it shows and " changed files. Additional changes are omitted." as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230) |
+| Showing the first │ \[…\] │ entries; this project is larger. | 最初の │ \[…\] │ 件の項目を表示しています。このプロジェクトにはさらに項目があります。 | Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes "Showing the first ", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and " entries; this project is larger." as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230) |
 
 ## Window titles
 

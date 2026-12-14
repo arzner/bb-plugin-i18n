@@ -543,7 +543,7 @@ bb's fallback "parent" (a change that names no parent) is a row entry per verb (
 
 | English | Simplified Chinese |
 |---|---|
-| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | 打开 |
+| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212; the GitHub plugin's badges have entries of their own, #221) | 打开 |
 
 ## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
 
@@ -563,3 +563,39 @@ browser's number format; bb's pieces carry the spaces around them, which
 the half-width space between Han text and digits wants anyway. "Too large
 to display (" ends right before the count, so the full-width （ is glued
 to it.
+
+## GitHub plugin's state badges (#221)
+
+| English | Simplified Chinese |
+|---|---|
+| open (a pull request's state, the badge with a dot in its header and in the list; `markup: github-pr-state`) | 打开 |
+| draft (a pull request's state; `markup: github-pr-state`) | 草稿 |
+| merged (a pull request's state; `markup: github-pr-state`) | 已合并 |
+| closed (a pull request's state; `markup: github-pr-state`) | 已关闭 |
+| open (an issue's state, its menu button in the list; `markup: github-issue-state`) | 打开 |
+| closed (an issue's state; `markup: github-issue-state`) | 已关闭 |
+| approved (a pull request's review decision, the badge after its state; `markup: github-review-decision`) | 已批准 |
+| approved (a review's state after the reviewer's name in Activity and Reviewers; `markup: github-review-state`) | 批准了 |
+| commented (a review's state; `markup: github-review-state`) | 发表了评论 |
+| dismissed (a review's state; `markup: github-review-state`) | 审阅已驳回 |
+
+打开 / 已合并 / 已关闭 / 草稿, the terms of GitHub's Chinese documentation. The
+review decision is 已批准 (批准 as in the glossary). A review's state follows
+the reviewer's name as a verb phrase, like 请求了更改: 批准了, 发表了评论; a dismissed
+review is 审阅已驳回 (someone else dismissed it). The plugin's search
+suggestions ("open" after `is:`) stay English: they go into the query.
+
+## Count notes of the Diff tab and the Monaco editor (#230)
+
+| English | Simplified Chinese |
+|---|---|
+| {n} changed lines. (a file whose diff loads on demand, 501 to 20,000 lines) | {n} 行已更改。 |
+| Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions (the toolbar's hint of a cut-off diff, all plural spellings) | 仅显示前 {n} 个已更改的文件；显示部分：{n2} 处插入，{n3} 处删除 |
+| Showing the first &lt;n&gt; changed files. Additional changes are omitted. (over a cut-off diff, a row entry) | 仅显示前 300 个已更改的文件，其余更改已省略。 |
+| Showing the first &lt;n&gt; entries; this project is larger. (under the Monaco editor's cut-off file list, a row entry) | 仅显示前 10,000 个条目；此项目还有更多内容。 |
+
+"{n} changed lines." is {n} 行已更改。 The note over a cut-off diff and the one
+under the Monaco editor's cut-off file list are row entries whose count is
+a fixed slot; bb's piece keeps its space before the count. The toolbar's
+hint of a cut-off diff has a template for each of bb's eight plural
+spellings.

@@ -922,6 +922,7 @@
 | Mergeable | Mergebar |  | `src/bb-0.50-09.json` |
 | MERGED | GEMERGT | plugin github (merged) | `src/bb-0.50-31.json` |
 | Merged | Gemergt | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.50-31.json` |
+| merged | gemergt<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
 | Merged Pull Request | Gemergter Pull Request |  | `src/bb-0.50-09.json` |
 | Merging pull request | Pull Request wird gemergt | plugin github-pr-status (merge) | `src/bb-0.50-30.json` |
 | Mermaid diagram | Mermaid-Diagramm | thread-detail (aria-label, text) | `src/bb-0.50-23.json` |

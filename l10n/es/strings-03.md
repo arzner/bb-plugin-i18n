@@ -157,6 +157,7 @@
 | Merge the environment's pull request with the given method. | Fusiona la pull request del entorno con el método indicado. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-04.json` |
 | MERGED | FUSIONADA | plugin github (merged) | `src/bb-0.51-09.json` |
 | Merged | Fusionada | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
+| merged | fusionada<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
 | Merging pull request | Fusionando la pull request | plugin github-pr-status (merge) | `src/bb-0.51-09.json` |
 | Mermaid diagram | Diagrama Mermaid | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | Message | Mensaje | ThreadOutline (text) | `src/bb-0.51-04.json` |
@@ -522,7 +523,9 @@
 | Only threads whose title contains this text | Solo hilos cuyo título contiene este texto | plugin storage-retention (description) | `src/bb-0.51-11.json` |
 | OPEN | ABIERTA | plugin github (open) | `src/bb-0.51-09.json` |
 | Open | Abrir | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-04.json` |
-| open | abrir<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase "open" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it | `context.json` |
+| open | abrir<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
+| open | abierta<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
+| open | abierta<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | Abre una issue en GitHub para informar de un error o pedir una función. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | Abre una carpeta de notas de esta máquina o de un host conectado. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Open a tab in the secondary panel. | Abre una pestaña en el panel secundario. | app-command-metadata (text) | `src/bb-0.51-04.json` |

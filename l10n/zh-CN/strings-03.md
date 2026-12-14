@@ -887,6 +887,7 @@
 | Mergeable | 可合并 |  | `src/bb-0.51-03.json` |
 | MERGED | 已合并 | plugin github (merged) | `src/bb-0.51-09.json` |
 | Merged | 已合并 | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.51-09.json` |
+| merged | 已合并<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
 | Merged Pull Request | 已合并的 Pull Request |  | `src/bb-0.51-03.json` |
 | Merging pull request | 正在合并 Pull Request | plugin github-pr-status (merge) | `src/bb-0.51-09.json` |
 | Mermaid diagram | Mermaid 图表 | thread-detail (aria-label, text) | `src/bb-0.51-13.json` |

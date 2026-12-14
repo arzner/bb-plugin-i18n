@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 130 |
+| templates | 132 |
 | hints with the name their place shows | 38 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 2 |
-| sentences translated as one unit | 49 |
+| context-dependent translations | 12 |
+| sentences translated as one unit | 51 |
 | window titles | 40 |
 
 ## Strings
@@ -216,6 +216,8 @@ examples of the numbers it is used for.
 | `{n}` setting up | налаштовується: `{n}` |
 | Project (`{n}`) | Проєкт (`{n}`) |
 | Not found on `{name}`. Pick another machine above. | Не знайдено на машині «`{name}`». Вибери іншу машину вище. |
+| `{n}` changed lines. | Змінених рядків: `{n}`. |
+| Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed file; shown slice: `{n2}` insertions, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertion, `{n3}` deletions<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletion<br>Showing the first `{n}` changed files; shown slice: `{n2}` insertions, `{n3}` deletions | Показано перші змінені файли: `{n}`; у показаній частині додано рядків: `{n2}`, видалено: `{n3}` |
 
 ## Hints with the name their place shows
 
@@ -306,7 +308,17 @@ else the string's own row applies.
 | English | Where | Translation | Note |
 |---|---|---|---|
 | New | inside an element with aria-label "New messages" | Нові | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin |
-| open | next to the icon "ArrowUpRight" | відкрити | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase "open" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it |
+| open | next to the icon "ArrowUpRight" | відкрити | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it |
+| open | as the word of bb's markup "github-pr-state" | відкрито | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it |
+| draft | as the word of bb's markup "github-pr-state" | чернетка | the GitHub plugin: a pull request's state badge, a draft (#221) |
+| merged | as the word of bb's markup "github-pr-state" | злито | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it |
+| closed | as the word of bb's markup "github-pr-state" | закрито | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it |
+| open | as the word of bb's markup "github-issue-state" | відкрито | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) |
+| closed | as the word of bb's markup "github-issue-state" | закрито | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) |
+| approved | as the word of bb's markup "github-review-decision" | схвалено | the GitHub plugin: a pull request's review decision badge after its state badge, next to "changes requested" and "review required" (#221) |
+| approved | as the word of bb's markup "github-review-state" | схвалив | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) |
+| commented | as the word of bb's markup "github-review-state" | прокоментував | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) |
+| dismissed | as the word of bb's markup "github-review-state" | рев’ю відхилено | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) |
 
 ## Sentences translated as one unit
 
@@ -368,6 +380,8 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ transferred to │ parent | \[…\] │ передано │ батьківському треду | timeline: a parent change that names no parent thread; bb writes its own "parent" (no link) in the parent's place, and the form depends on the verb (#213); the child thread's link stays as it is |
 | Showing the first │ \[…\] │ of │ \[…\] │ lines. | Показано перші рядки: │ \[…\] │ з │ \[…\] │ у файлі. | file preview: the note under a long text file (BbSourceCode, more than 5,000 lines or 512 KB); bb writes "Showing the first ", the shown count, " of", " ", the total and " lines." as six text nodes of one span, the counts in the browser's number format (toLocaleString: 5,000, 5.000, 5 000), so they are fixed slots and the sentence needs no agreement with them: either may be 1, a file of one line longer than 512 KB shows "1 of 1" (#218) |
 | Too large to display ( │ \[…\] │ changed lines). | Диф завеликий для показу ( │ \[…\] │ — кількість змінених рядків). | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
+| Showing the first │ \[…\] │ changed files. Additional changes are omitted. | Показано перші змінені файли: │ \[…\] │ — решту змін пропущено. | Diff tab: a diff with more files than bb lists; bb writes "Showing the first ", the number of files it shows and " changed files. Additional changes are omitted." as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230) |
+| Showing the first │ \[…\] │ entries; this project is larger. | Показано перші елементи: │ \[…\] │ — у проєкті їх більше. | Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes "Showing the first ", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and " entries; this project is larger." as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230) |
 
 ## Window titles
 

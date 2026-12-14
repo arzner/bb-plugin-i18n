@@ -249,6 +249,7 @@ in every language:
 | | a new tab's file search: a file of the folder or of the thread storage, a path on the machine, a recent file (with its hint, the path) | the name in a result's button, told by its id: `file-search-result-workspace-…`, `…-thread-storage-…`, `…-host-…`, `…-recent-…` (bb's actions are `file-search-result-start-terminal`, `…-open-browser`) |
 | | the folder browser of a project on another machine: a file's or a folder's name, and a folder's name in the path above the list | `span[title]` in a row of its virtualized list (`li[data-index]`, not a toast's `li[data-sonner-toast]`); a folder's button in the bar between "Go to parent folder" and "Edit path" (`div:has(> button [data-icon="ArrowUp"]):has(> button [data-icon="Edit"]) > div > span > button`; those two icons sit together in no other bar of bb's) |
 | | a file bb cannot preview: its name above its type and size | `p.font-medium` first in the card whose link downloads the file (`div:has(> a[download])`) |
+| | the Monaco editor's file list (bb 0.52, #225): a file's or a folder's name, with its hint (the path) | a row's button, its `title` the path and its name in a `span.truncate`, told by its classes `h-6` and `text-left` (the only such button of the plugin) in `[data-bb-plugin="monaco-editor"]` (`MONACO_FILE_ROW_SELECTOR`); the list's filter and its "Hide files" button are translated |
 | | a file preview's tab in the panel beside a thread, where the strip shows its tabs in full: the label and its hint (the name, for a file of a folder with its workspace and source) | `span.truncate` in a tab's select button (`[data-tab-pill] > button`) with bb's wider gap for a touch's close button (`max-md:pointer-coarse:pl-3.5`), which the full strip gives a file preview's tab only; the compact strip gives it every tab and adds a gap of its own (`max-md:pointer-coarse:pl-9`), so it is excluded |
 | a folder's name | the name above a folder's path on a project's settings page (a machine's checkout of the project and its extra folders, bb 0.52) | the first span of the row's title (`div.break-words`) in a settings row (`[role="listitem"]`) whose description is the path in `span.block.truncate.font-mono`, a shape no other settings row has (`FOLDER_ROW_NAME_SELECTOR`) |
 | a commit's subject (bb 0.52) | the Info panel's "Commits": a commit's row, with its hint | the name's button in a tree row led by the commit's dot (`li:has(> span > span[class~="size-[7px]"])`, a size no other place of bb's uses) in `section[data-info-section]` (`COMMIT_SUBJECT_SELECTOR`) |
@@ -1127,11 +1128,22 @@ placeholders:
   browser's number format (`toLocaleString`): "1,000" in English, "1.000"
   in German (read as a decimal, which picks the plural form of one, so
   such a template has a single form), "1 000" in Russian, Ukrainian or
-  French, which `{n}` does not read, nor digits other than 0–9 (an Arabic
-  browser's "٥٠٠"). A count bb writes in a text node of its own is a
-  [row's](#sentences-split-into-pieces) fixed slot instead, which takes any
-  format (the long-file note and the Diff tab's "Too large to display
-  (…)", #218, #222).
+  French. A count grouped by threes with a no-break space (U+00A0: Russian,
+  Ukrainian, Polish, …), a narrow no-break space (U+202F: French) or an
+  apostrophe (U+0027 or U+2019: Swiss German) is read too, as the last
+  resort of a template that reads the label no other way (#230): only
+  where bb's own text has that separator, the same one throughout the
+  count, and the plural form comes from the whole count ("1 001" is one,
+  "5 000" many in Russian). An ASCII space between digits never joins
+  them: it stands between two numbers bb wrote apart, and the key alone
+  ([Your own translations](#your-own-translations), a test's fixture)
+  cannot tell the browser's space from it. Digits other than 0–9 (an
+  Arabic browser's "٥٠٠") are not read: such a label stays English
+  ([Known limitations](#known-limitations)). A count bb writes in a text
+  node of its own is a [row's](#sentences-split-into-pieces) fixed slot
+  instead, which takes any format (the long-file note and the Diff tab's
+  "Too large to display (…)", #218, #222; the Diff tab's and the Monaco
+  editor's notes of a cut-off list, #230).
 - `{name}`, `{name2}`, … match a name: text on one line, starting and
   ending with a non-space, up to the 240 characters of a whole label. bb's
   names have no common bound (an MCP connection's name runs to 80
@@ -1286,7 +1298,8 @@ holds such entries, each with exactly one condition:
   { "en": "Clean", "ru": "Без конфликтов", "siblingText": "Mergeability" },
   { "en": "Default", "ru": "По умолчанию", "settingsSection": "Providers" },
   { "en": "Read", "ru": "Прочитано", "timelineRow": "lead" },
-  { "en": "open", "ru": "открыть", "siblingIcon": "ArrowUpRight" }
+  { "en": "open", "ru": "открыть", "siblingIcon": "ArrowUpRight" },
+  { "en": "merged", "ru": "влит", "markup": "github-pr-state" }
 ]
 ```
 
@@ -1311,7 +1324,34 @@ holds such entries, each with exactly one condition:
   arrow `ArrowUpRight`, in place of the time; every language translates
   it there only, with no general entry, since the GitHub plugin writes a
   lowercase "open" as a state ("open", "draft", "merged", "closed") and
-  as the value of its search qualifier `is:open`, which stay as written.
+  as the value of its search qualifier `is:open`, which stays as written.
+- `markup`: the label is the word of one of bb's shapes, named in
+  `CONTEXT_MARKUPS` (`src/context.ts`), each a selector of the element
+  that holds the word as a text node of its own (`CONTEXT_MARKUP_SELECTORS`
+  in `src/translate.ts`), all in the GitHub plugin
+  (`[data-bb-plugin="github"]`, #221):
+  - `github-pr-state`: a pull request's state, in its header and in the
+    list: bb's Badge (`div.rounded-md`) led by the state's dot, an empty
+    `span.rounded-full`; "draft", "open", "merged", "closed".
+  - `github-issue-state`: an issue's state in the list, the span after the
+    dot in the menu button that changes it (`button[aria-haspopup="menu"]`);
+    "open", "closed". Its own shape, since an issue and a pull request
+    may take another gender (Russian «задача открыта», «PR открыт»).
+  - `github-review-decision`: the Badge right after a pull request's
+    state; "approved" ("changes requested" and "review required" are
+    exact keys).
+  - `github-review-state`: a review's state in Activity (the span after
+    the reviewer's name, after the avatar) and in Reviewers (the span at
+    the row's end); "approved", "commented", "dismissed" ("requested
+    changes" and "review requested" are exact keys).
+
+  The search suggestions under the plugin's filter show "open", "closed"
+  and "merged" after the same dot, in a plain button, as the values the
+  query gets (`is:open`), and a label of an issue may be named "open"
+  (a Badge without a dot): neither is one of the shapes, so both stay as
+  written. Every language translates all the words of a shape at once, so
+  a badge never mixes languages. A new shape needs code: a markup's name
+  is checked by `npm run dict`.
 
 Every condition compares with bb's English, never with a translation: the
 divider's aria-label already reads «Новые сообщения» when its "New" is
@@ -1822,28 +1862,41 @@ section.
   writes through the component in a later version stays English until
   `PATH_COMPONENT_LABELS` lists it.
 - A count that bb writes into a label of one string with the browser's
-  number format reads as a template's `{n}` only in digits 0–9 with a
-  comma or a dot as the thousands separator ("1,000", "1.000"): a browser
-  that groups digits with a space (Russian, Ukrainian, French) or writes
-  other digits (Arabic: "٥٠٠") leaves such a label English (#230). bb
-  0.52's CSV notes count at most 500 rows and 100 columns, which no
-  browser groups, so only a browser with other digits keeps them English
-  (#218); a `{name}` in their place would keep any count but also read
-  words as one ("Showing the first 10 non-empty rows."). The Diff tab's
-  "{n} changed lines." of a file whose diff loads on demand stays English
-  in every language (no template yet, #230). Counts in a text
-  node of their own (the long-file note, "Too large to display (…)") are a
-  row's fixed slots and read in any format; their sentences are worded so
-  that no word agrees with the count (a long file of one line reads "1 of
-  1").
+  number format reads as a template's `{n}` in digits 0–9 only, grouped
+  with a comma or a dot ("1,000", "1.000"), a no-break or narrow no-break
+  space ("1 000" in Russian, Ukrainian, French) or an apostrophe (Swiss
+  German, #230). A browser that writes other digits (Arabic: "٥٠٠") or
+  groups with another mark leaves such a label English: the Diff tab's
+  "{n} changed lines." of a file whose diff loads on demand, and the CSV
+  notes (#218); a `{name}` in their place would keep any count but also
+  read words as one ("Showing the first 10 non-empty rows."). A German
+  "1.000" reads as a decimal and picks the plural form of one, so a
+  template a German browser's count may reach has a single form. A row's
+  `{n}` reads bb's raw digits only (bb 0.52 writes every row's count so);
+  a count bb writes with the browser's format in a text node of its own
+  is a row's fixed slot (the long-file note, "Too large to display (…)",
+  the Diff tab's and the Monaco editor's notes of a cut-off list, #230),
+  read in any format. Those sentences are worded so that no word agrees
+  with the count (a long file of one line reads "1 of 1", a cut-off diff
+  "the first changed files: 300"). The Diff toolbar's hint of a cut-off
+  diff ("Showing the first 300 changed files; shown slice: …") has a
+  template for each of the eight ways bb spells its plurals; its counts
+  are raw digits.
 - The hint of a right panel tab whose plugin's title, lowercased, reads
   "diff", "thread info" or "right" is bb's own hint of that name and is
   translated as bb's ("Show diff panel"). A plugin's title in the hint is
   lowercased, as bb writes it (#224).
-- The hover hint "open" (#212) is translated beside bb's arrow icon only.
-  The GitHub plugin's lowercase states of a pull request or an issue
-  ("open", "draft", "merged", "closed", "approved") stay English (#221);
-  its search qualifier `is:open` stays what one types.
+- The hover hint "open" (#212) is translated beside bb's arrow icon only,
+  the GitHub plugin's lowercase states only in its badges and review lists
+  (`markup`, #221, see
+  [Context-dependent translations](#context-dependent-translations)): a
+  lowercase "open" anywhere else stays English, and so do the values of
+  the plugin's search suggestions ("open" after `is:`), which go into the
+  query. A user's entry for such a word is an exact key and applies
+  everywhere, the suggestions included. A badge the plugin draws another
+  way in a later version stays English until its shape is in
+  `CONTEXT_MARKUP_SELECTORS`; the issue's state in the menu's aria-label
+  ("Change issue #12 state, currently open") stays English.
 - A parent change that names no parent reads as one sentence (#213), but
   its hover hint (`title`) stays bb's English ("Docs assigned to parent"),
   like the hint of every row that holds a thread's title.

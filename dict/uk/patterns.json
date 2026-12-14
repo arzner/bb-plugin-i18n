@@ -177,5 +177,7 @@
   { "en": "{name} actions", "uk": "Дії з навичкою «{name}»", "place": "skill" },
   { "en": "Enable {name}", "uk": "Увімкнути автоматизацію «{name}»", "place": "automation" },
   { "en": "Disable {name}", "uk": "Вимкнути автоматизацію «{name}»", "place": "automation" },
-  { "en": "{name} actions", "uk": "Дії з автоматизацією «{name}»", "place": "automation" }
+  { "en": "{name} actions", "uk": "Дії з автоматизацією «{name}»", "place": "automation" },
+  { "en": "{n} changed lines.", "uk": "Змінених рядків: {n}." },
+  { "en": "Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions", "uk": "Показано перші змінені файли: {n}; у показаній частині додано рядків: {n2}, видалено: {n3}" }
 ]

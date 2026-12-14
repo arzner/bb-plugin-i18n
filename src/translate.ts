@@ -385,6 +385,19 @@ export const TIMELINE_TITLE_SELECTOR = "[data-timeline-row-id] span[title]";
 export const TIMELINE_THREAD_LINK_SELECTOR = `${TIMELINE_TITLE_SELECTOR} > a[href*="/threads/"]`;
 
 /**
+ * A file's or a folder's row in the Monaco editor's file list (#225, bb
+ * 0.52 `It` in `monaco-editor/dist/app.js`, a file opened in a thread's
+ * panel, then "Show in files"): a button whose `title` is the path, with an
+ * empty span for a folder's chevron and the name in a `span.truncate`, its
+ * classes `h-6` and `text-left`, which no other button of the plugin has.
+ * The button holds nothing of bb's but the chevron, so the name and the path
+ * in its hint stay as written. No `:has()`: jsdom's selector engine, which
+ * the tests run on, slows down markedly with one in this list. Part of
+ * `FILE_NAME_SELECTOR`.
+ */
+export const MONACO_FILE_ROW_SELECTOR = '[data-bb-plugin="monaco-editor"] button[title][class~="h-6"][class~="text-left"]';
+
+/**
  * A file's or a folder's name where bb 0.52 shows it as a text of its own
  * (#204), so that a file named "Settings" or "Changes" keeps its name. Each
  * place in bb 0.52's markup:
@@ -418,6 +431,8 @@ export const TIMELINE_THREAD_LINK_SELECTOR = `${TIMELINE_TITLE_SELECTOR} > a[hre
  *   preview and the strip shows its tabs in full; the compact strip, which
  *   gives every tab that gap, adds a gap of its own (`pl-9`), so its tabs,
  *   all kinds of them, are no such place.
+ * - The Monaco editor's file list (#225): a row's button, the name and the
+ *   path in its `title` (`MONACO_FILE_ROW_SELECTOR`).
  *
  * Elsewhere bb shows a path through its path component, between two
  * left-to-right marks (`‎`), which no key matches: the timeline's diffs
@@ -439,6 +454,7 @@ export const FILE_NAME_SELECTOR = [
   "div:has(> a[download]) > div > p.font-medium:first-child",
   'div:has(> button [data-icon="ArrowUp"]):has(> button [data-icon="Edit"]) > div > span > button',
   '[data-tab-pill] > button[class~="max-md:pointer-coarse:pl-3.5"]:not([class~="max-md:pointer-coarse:pl-9"]) > span.truncate',
+  MONACO_FILE_ROW_SELECTOR,
 ].join(",");
 
 /**
@@ -811,6 +827,45 @@ export const CSV_CELL_SELECTOR = [
   `thead > tr > th[scope="col"][title]:not([title=""]) > ${CSV_TEXT}`,
 ].join(",");
 
+/** The GitHub plugin's root: its page, its panel, its portals. */
+const GITHUB_PLUGIN = '[data-bb-plugin="github"]';
+/** The dot before a state in the GitHub plugin (bb 0.52 `Te`, `El`): an empty round span, first in its element. */
+const GITHUB_STATE_DOT = "span.rounded-full:first-child:empty";
+/**
+ * A pull request's state badge (bb 0.52 `El` in a pull request's header,
+ * `pl` in the list of pull requests): bb's Badge (`div.rounded-md`) with the
+ * dot and the lowercase word ("open", "draft", "merged", "closed"). A
+ * label's badge has no dot, and the search suggestions write the same word
+ * in a span of its own after the dot, in a button.
+ */
+export const GITHUB_PR_STATE_SELECTOR = `${GITHUB_PLUGIN} div.rounded-md:has(> ${GITHUB_STATE_DOT})`;
+
+/**
+ * The shapes a context entry's `markup` condition names (context.ts,
+ * `CONTEXT_MARKUPS`), as the element that holds the label's text (bb 0.52's
+ * GitHub plugin, #221). The search suggestions of the same plugin ("open",
+ * "closed", "merged" after the dot, the values of `is:` and `state:` that
+ * are inserted into the query) are none of them: their button opens no
+ * menu.
+ */
+export const CONTEXT_MARKUP_SELECTORS: Readonly<Record<string, string>> = {
+  "github-pr-state": GITHUB_PR_STATE_SELECTOR,
+  // An issue's state in the list (`bl`): the trigger of the menu that
+  // changes it, the dot, the word in a span, a chevron.
+  "github-issue-state": `${GITHUB_PLUGIN} button[aria-haspopup="menu"] > ${GITHUB_STATE_DOT} + span`,
+  // The review decision (`Pl`): bb's Badge right after the state's badge in
+  // a pull request's header, "approved" alone ("changes requested" and
+  // "review required" there have exact keys).
+  "github-review-decision": `${GITHUB_PR_STATE_SELECTOR} + div.rounded-md`,
+  // A review's state (`ds`) after the reviewer: in the activity, the
+  // second `font-medium` span after the avatar (the login is the first);
+  // in the list of reviewers, the span after the login, pushed right.
+  "github-review-state": [
+    `${GITHUB_PLUGIN} p > img.rounded-full:first-child + span.font-medium + span.font-medium`,
+    `${GITHUB_PLUGIN} p > img.rounded-full:first-child + span.truncate + span.ml-auto:last-child`,
+  ].join(","),
+};
+
 /**
  * An account's label in its row of the Account Pooler (Settings → Plugins
  * → Account Pooler, bb 0.52's `account-pool`): the handle that reorders the
@@ -939,7 +994,8 @@ export const USER_CONTENT_SELECTOR = [
   // A thread's title in a timeline row: a parent change, a child's notice.
   TIMELINE_THREAD_LINK_SELECTOR,
   // A file's or a folder's name in the Info panel, the Diff tab, the file
-  // search, the folder browser and a file preview.
+  // search, the folder browser, a file preview and the Monaco editor's
+  // file list.
   FILE_NAME_SELECTOR,
   // A commit's subject in the Info panel; a commit's sha and subject in
   // the commit chip and the Diff tab's picker.

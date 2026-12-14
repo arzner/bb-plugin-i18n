@@ -24,6 +24,7 @@
 | Mergeable | Можно влить |  | `src/wave2-09.json` |
 | MERGED | СЛИТ | plugin github (merged) | `src/bb-0.50-plugins.json` |
 | Merged | Влит | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/wave2-09.json` |
+| merged | влит<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
 | Merged Pull Request | Влитый пул-реквест |  | `src/batch3.json` |
 | Merging pull request | Слияние пул-реквеста | plugin github-pr-status (merge) | `src/wave2-09.json` |
 | Mermaid diagram | Диаграмма Mermaid | thread-detail (aria-label, text) | `src/batch1.json` |
@@ -521,7 +522,9 @@
 | Only whitespace changes. | Изменены только пробелы. | plugin git (text) | `src/bb-0.50-plugins.json` |
 | OPEN | ОТКРЫТ | plugin github (open) | `src/bb-0.50-plugins.json` |
 | Open | Открыть | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `core.json` |
-| open | открыть<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase "open" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it | `context.json` |
+| open | открыть<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
+| open | открыт<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
+| open | открыта<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | Создай issue на GitHub, чтобы сообщить об ошибке или предложить функцию. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | Открой папку заметок с этой машины или подключённого хоста. | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | Open a tab in the secondary panel. | Открыть вкладку во вторичной панели. | app-command-metadata (text) | `src/wave2-03.json` |

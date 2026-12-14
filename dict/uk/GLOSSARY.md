@@ -592,7 +592,7 @@ The leads report what happened in the neuter, like «Змінено», «Про�
 
 | English | Ukrainian |
 |---|---|
-| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | відкрити |
+| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212; the GitHub plugin's badges have entries of their own, #221) | відкрити |
 | Open file / Show full diff (the Diff tab's links after its notices, #215) | Відкрити файл / Показати повний диф |
 
 ## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
@@ -616,3 +616,43 @@ of the templates: a colon or parentheses). The CSV notes say the count in
 parentheses for the same reason. A piece's own spaces stay: "Too large to
 display (" ends right before the count, so the words after it follow a
 space, and the long file's note ends with words («… з 12 000 у файлі.»).
+
+## GitHub plugin's state badges (#221)
+
+| English | Ukrainian |
+|---|---|
+| open (a pull request's state, the badge with a dot in its header and in the list; `markup: github-pr-state`) | відкрито |
+| draft (a pull request's state; `markup: github-pr-state`) | чернетка |
+| merged (a pull request's state; `markup: github-pr-state`) | злито |
+| closed (a pull request's state; `markup: github-pr-state`) | закрито |
+| open (an issue's state, its menu button in the list; `markup: github-issue-state`) | відкрито |
+| closed (an issue's state; `markup: github-issue-state`) | закрито |
+| approved (a pull request's review decision, the badge after its state; `markup: github-review-decision`) | схвалено |
+| approved (a review's state after the reviewer's name in Activity and Reviewers; `markup: github-review-state`) | схвалив |
+| commented (a review's state; `markup: github-review-state`) | прокоментував |
+| dismissed (a review's state; `markup: github-review-state`) | рев’ю відхилено |
+
+A state is the impersonal short form, for a pull request and an issue
+alike, like the glossary's «Закрито», «Злито»: «відкрито», «злито»,
+«закрито»; «чернетка» is a noun. The review decision is «схвалено». A
+review's state follows the reviewer's name as a past-tense verb, like the
+existing «запитав зміни»: «схвалив», «прокоментував»; a dismissed review
+is «рев’ю відхилено» (someone else dismissed it). The plugin's search
+suggestions ("open" after `is:`) stay English: they go into the query.
+
+## Count notes of the Diff tab and the Monaco editor (#230)
+
+| English | Ukrainian |
+|---|---|
+| {n} changed lines. (a file whose diff loads on demand, 501 to 20,000 lines) | Змінених рядків: {n}. |
+| Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions (the toolbar's hint of a cut-off diff, all plural spellings) | Показано перші змінені файли: {n}; у показаній частині додано рядків: {n2}, видалено: {n3} |
+| Showing the first &lt;n&gt; changed files. Additional changes are omitted. (over a cut-off diff, a row entry) | Показано перші змінені файли: 300 — решту змін пропущено. |
+| Showing the first &lt;n&gt; entries; this project is larger. (under the Monaco editor's cut-off file list, a row entry) | Показано перші елементи: 10 000 — у проєкті їх більше. |
+
+The count of "{n} changed lines." stands after a colon, so the template
+has a single form; `{n}` reads a Ukrainian browser's «9 500» (#230). The
+note over a cut-off diff and the one under the Monaco editor's cut-off
+file list are row entries whose count is a fixed slot: the words never
+agree with it (a colon before it, a dash after it). The toolbar's hint of
+a cut-off diff has a template for each of bb's eight plural spellings, one
+form, the counts after colons.

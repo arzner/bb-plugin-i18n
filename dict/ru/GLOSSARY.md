@@ -498,7 +498,7 @@ The leads report what happened in the neuter, like «Изменено», «Со�
 
 | English | Russian |
 |---|---|
-| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212) | открыть |
+| open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212; the GitHub plugin's badges have entries of their own, #221) | открыть |
 
 ## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
 
@@ -522,3 +522,44 @@ parentheses for the same reason. A piece's own spaces stay: "Too large to
 display (" ends right before the count, so the words after the count
 follow a space («(20 001 — число изменённых строк)»), and the long file's
 note ends with words, not with the count («… из 12 000 в файле.»).
+
+## GitHub plugin's state badges (#221)
+
+| English | Russian |
+|---|---|
+| open (a pull request's state, the badge with a dot in its header and in the list; `markup: github-pr-state`) | открыт |
+| draft (a pull request's state; `markup: github-pr-state`) | черновик |
+| merged (a pull request's state; `markup: github-pr-state`) | влит |
+| closed (a pull request's state; `markup: github-pr-state`) | закрыт |
+| open (an issue's state, its menu button in the list; `markup: github-issue-state`) | открыта |
+| closed (an issue's state; `markup: github-issue-state`) | закрыта |
+| approved (a pull request's review decision, the badge after its state; `markup: github-review-decision`) | одобрено |
+| approved (a review's state after the reviewer's name in Activity and Reviewers; `markup: github-review-state`) | одобрил |
+| commented (a review's state; `markup: github-review-state`) | прокомментировал |
+| dismissed (a review's state; `markup: github-review-state`) | ревью отклонено |
+
+A pull request's state agrees with «PR» (masculine: «открыт», «влит»,
+«закрыт»), an issue's with «задача» (feminine: «открыта», «закрыта»);
+«черновик» is a noun. The review decision «одобрено» is neuter like
+«запрошены изменения» beside it. A review's state follows the reviewer's
+name as a past-tense verb, like the existing «запросил изменения»:
+«одобрил», «прокомментировал»; a dismissed review is «ревью отклонено»
+(someone else dismissed it). The plugin's search suggestions ("open" after
+`is:`) stay English: they go into the query.
+
+## Count notes of the Diff tab and the Monaco editor (#230)
+
+| English | Russian |
+|---|---|
+| {n} changed lines. (a file whose diff loads on demand, 501 to 20,000 lines) | Изменённых строк: {n}. |
+| Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions (the toolbar's hint of a cut-off diff, all plural spellings) | Показаны первые изменённые файлы: {n}; в показанной части добавлено строк: {n2}, удалено: {n3} |
+| Showing the first &lt;n&gt; changed files. Additional changes are omitted. (over a cut-off diff, a row entry) | Показаны первые изменённые файлы: 300 — остальные изменения опущены. |
+| Showing the first &lt;n&gt; entries; this project is larger. (under the Monaco editor's cut-off file list, a row entry) | Показаны первые элементы: 10 000 — в проекте их больше. |
+
+The count of "{n} changed lines." stands after a colon, so the template
+has a single form; `{n}` reads a Russian browser's «9 500» (#230). The
+note over a cut-off diff and the one under the Monaco editor's cut-off
+file list are row entries whose count is a fixed slot: the words never
+agree with it (a colon before it, a dash after it). The toolbar's hint of
+a cut-off diff has a template for each of bb's eight plural spellings, one
+form, the counts after colons.

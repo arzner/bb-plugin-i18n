@@ -149,6 +149,7 @@
 | Dismiss | Dispensar | AppUpdateHostViews, plugin github-star, plugin mcp-gateway +2 (aria-label, text) | `src/bb-0.51-02.json` |
 | Dismiss model fallback | Dispensar modelo alternativo | thread-detail (aria-label) | `src/bb-0.51-02.json` |
 | Dismiss notification | Dispensar notificação | NotificationCenterPanel, index (aria-label) | `src/bb-0.51-02.json` |
+| dismissed | revisão descartada<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) | `context.json` |
 | Dispatch | *kept in English on purpose* | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Dispatch a task to an agent preset and it will show up here while it runs. | Envie uma tarefa para uma predefinição de agente e ela aparece aqui enquanto roda. | plugin tasks (description) | `src/bb-0.51-08.json` |
 | Dispatch target | Destino de envio | plugin tasks (text) | `src/bb-0.51-08.json` |
@@ -180,6 +181,7 @@
 | Download the update and restart bb | Baixar a atualização e reiniciar o bb | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
 | Downloaded | Baixado | update-state (label) | `src/bb-0.51-02.json` |
 | Draft | Rascunho | plugin drafts, plugin github-pr-status, plugin tasks (label, reason) | `src/bb-0.51-08.json` |
+| draft | rascunho<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge, a draft (#221) | `context.json` |
 | Draft saved | Rascunho salvo | plugin drafts (text) | `src/bb-0.51-08.json` |
 | Drafts | Rascunhos | marketplace, plugin drafts, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Drag to reorder. | Arraste para reordenar. | SettingsView (description) | `src/bb-0.51-02.json` |

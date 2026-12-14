@@ -363,7 +363,9 @@
 | Only whitespace changes. | 仅空白更改。 | plugin git (text) | `src/bb-0.51-03.json` |
 | OPEN | 打开 | plugin github (open) | `src/bb-0.51-09.json` |
 | Open | 打开 | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-05.json` |
-| open | 打开<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); a lowercase "open" elsewhere (the GitHub plugin's state badge, its search qualifier is:open) stays as bb wrote it | `context.json` |
+| open | 打开<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
+| open | 打开<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
+| open | 打开<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Open a GitHub issue to report a bug or request a feature. | 在 GitHub 上提交 issue 来报告问题或请求功能。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | Open a notes folder from this machine or a connected host. | 打开此机器或已连接主机上的笔记文件夹。 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Open a tab in the secondary panel. | 在副面板中打开一个标签页。 | app-command-metadata (text) | `src/bb-0.51-06.json` |

@@ -65,6 +65,7 @@
 | Commands without the wait: | Команды без ожидания: |  | `src/wave5.json` |
 | Comment | Комментарий | plugin github, plugin tasks (aria-label, text) | `src/bb-0.50-plugins.json` |
 | Comment body cannot be empty | Комментарий не может быть пустым | plugin tasks (message) | `src/bb-0.50-plugins.json` |
+| commented | прокомментировал<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) | `context.json` |
 | Comments and blank lines are ignored. | Комментарии и пустые строки игнорируются. | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | Commit | Коммит | plugin git (label, title) | `core.json` |
 | Commit + squash merge | Коммит + squash-слияние |  | `src/wave2-08.json` |
@@ -656,6 +657,7 @@
 | Dismiss | Закрыть | AppUpdateHostViews, plugin github-star, plugin mcp-gateway +2 (aria-label, text) | `src/batch3.json` |
 | Dismiss model fallback | Скрыть резервную модель | thread-detail (aria-label) | `src/batch1.json` |
 | Dismiss notification | Скрыть уведомление | NotificationCenterPanel, index (aria-label) | `src/wave5.json` |
+| dismissed | ревью отклонено<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) | `context.json` |
 | Dispatch | *kept in English on purpose* | plugin tasks (text) | `src/wave4-plugins.json` |
 | Dispatch a task to an agent preset and it will show up here while it runs. | Отправь задачу пресету агента, и она появится здесь, пока выполняется. | plugin tasks (description) | `src/bb-0.50-plugins.json` |
 | Dispatch context — experimental. | Контекст диспетчеризации — экспериментально. |  | `src/wave6.json` |
@@ -699,6 +701,7 @@
 | Download the update and restart bb | Скачать обновление и перезапустить bb | SettingsView (actionLabel) | `src/bb-0.50.json` |
 | Downloaded | Загружено | update-state (label) | `src/bb-0.50.json` |
 | Draft | Черновик | plugin drafts, plugin github-pr-status, plugin tasks (label, reason) | `src/wave2-05.json` |
+| draft | черновик<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge, a draft (#221) | `context.json` |
 | Draft Pull Request | Черновик пул-реквеста |  | `src/batch3.json` |
 | Draft saved | Черновик сохранён | plugin drafts (text) | `src/bb-0.50-plugins.json` |
 | Drafts | Черновики | marketplace, plugin drafts, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.50-plugins.json` |

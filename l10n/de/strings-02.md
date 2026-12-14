@@ -21,6 +21,7 @@
 | Commands without the wait: | Befehle ohne Wartezeit: |  | `src/bb-0.50-07.json` |
 | Comment | Kommentar | plugin github, plugin tasks (aria-label, text) | `src/bb-0.50-31.json` |
 | Comment body cannot be empty | Der Kommentar darf nicht leer sein | plugin tasks (message) | `src/bb-0.50-34.json` |
+| commented | hat kommentiert<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) | `context.json` |
 | Comments and blank lines are ignored. | Kommentare und Leerzeilen werden ignoriert. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 | Commit | *same as English* | plugin git (label, title) | `src/bb-0.50-30.json` |
 | Commit + squash merge | Commit + Squash-Merge |  | `src/bb-0.50-07.json` |
@@ -604,6 +605,7 @@
 | Dismiss | Schließen | AppUpdateHostViews, plugin github-star, plugin mcp-gateway +2 (aria-label, text) | `src/bb-0.50-05.json` |
 | Dismiss model fallback | Ersatzmodell ausblenden | thread-detail (aria-label) | `src/bb-0.50-22.json` |
 | Dismiss notification | Benachrichtigung schließen | NotificationCenterPanel, index (aria-label) | `src/bb-0.50-02.json` |
+| dismissed | Review verworfen<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) | `context.json` |
 | Dispatch | *kept in English on purpose* | plugin tasks (text) | `src/bb-0.51.json` |
 | Dispatch a task to an agent preset and it will show up here while it runs. | Übergib eine Aufgabe an eine Agent-Voreinstellung, dann erscheint sie hier, solange sie läuft. | plugin tasks (description) | `src/bb-0.50-34.json` |
 | Dispatch context — experimental. | Dispatch-Kontext – experimentell. |  | `src/bb-0.50-08.json` |
@@ -647,6 +649,7 @@
 | Download the update and restart bb | Update herunterladen und bb neu starten | SettingsView (actionLabel) | `src/bb-0.50-20.json` |
 | Downloaded | Heruntergeladen | update-state (label) | `src/bb-0.50-26.json` |
 | Draft | Entwurf | plugin drafts, plugin github-pr-status, plugin tasks (label, reason) | `src/bb-0.50-29.json` |
+| draft | Entwurf<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge, a draft (#221) | `context.json` |
 | Draft Pull Request | Pull-Request-Entwurf |  | `src/bb-0.50-08.json` |
 | Draft saved | Entwurf gespeichert | plugin drafts (text) | `src/bb-0.50-29.json` |
 | Drafts | Entwürfe | marketplace, plugin drafts, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |

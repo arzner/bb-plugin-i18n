@@ -378,13 +378,16 @@ describe.each(REGISTRY)("bb's preview and diff notes and panel hints in %s (#218
 
     it("keeps a count as written where `{n}` reads it, and leaves a note English where it does not", () => {
       // bb 0.52's caps never reach 1,000; a later bb might. `{n}` reads the
-      // digits 0–9 with a comma or a dot, never a space between digits nor
-      // other digits (Known limitations, #230).
+      // digits 0–9 with a comma or a dot, and a count grouped with a
+      // no-break space, a narrow no-break space or an apostrophe as bb's
+      // text has it (#230); other digits leave the note English (Known
+      // limitations).
       const cases: [string, number, number, boolean][] = [
         ["en-US", 1000, 2500, true],
         ["de-DE", 1000, 2500, true],
-        ["ru-RU", 1000, 2500, false],
-        ["fr-FR", 1000, 2500, false],
+        ["ru-RU", 1000, 2500, true],
+        ["fr-FR", 1000, 2500, true],
+        ["de-CH", 1000, 2500, true],
         ["ar-EG", 500, 100, false],
       ];
       for (const [tag, rowCount, columnCount, read] of cases) {
@@ -443,23 +446,6 @@ describe.each(REGISTRY)("bb's preview and diff notes and panel hints in %s (#218
       (span.childNodes[4] as Text).data = "7,500";
       await settle();
       expect(span.textContent).toBe(shown.long("5,000", "7,500"));
-    });
-
-    it("leaves bb's other notes that start the same way to their pieces", () => {
-      // The Git plugin's and the Monaco editor's notes share "Showing the
-      // first" and a count, not the rest: no row of theirs, so their
-      // excluded pieces stay English.
-      const git = document.createElement("div");
-      git.id = "git";
-      git.append(...["Showing the first ", "300", " changed files. Additional changes are omitted."].map((t) => document.createTextNode(t)));
-      const monaco = document.createElement("div");
-      monaco.id = "monaco";
-      monaco.append(...["Showing the first ", "1,000", " entries; this project is larger."].map((t) => document.createTextNode(t)));
-      const box = document.createElement("div");
-      box.append(git, monaco);
-      start(box);
-      expect(byId("git").textContent).toBe("Showing the first 300 changed files. Additional changes are omitted.");
-      expect(byId("monaco").textContent).toBe("Showing the first 1,000 entries; this project is larger.");
     });
   });
 

@@ -13,7 +13,7 @@
 import { isBbApprovalTitle, translateApprovalLine, type ApprovalKind, type ApprovalLabels } from "./approval-card.js";
 import { bbStrings } from "./collection.js";
 import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
-import type { ContextProbe, ContextRules } from "./context.js";
+import { CONTEXT_MARKUPS, type ContextMarkup, type ContextProbe, type ContextRules } from "./context.js";
 import type { RowMatch, RowPiece, RowRules } from "./rows.js";
 import type { NamePlace, NameHintRules, PlaceNames } from "./name-hints.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
@@ -51,6 +51,7 @@ import {
   CHILD_PROMPT_SELECTOR,
   COMMIT_SELECTOR,
   CONCURRENCY_HOST_ROW_SELECTOR,
+  CONTEXT_MARKUP_SELECTORS,
   CSV_CELL_SELECTOR,
   EDITOR_INSIDE_SELECTOR,
   FILE_PATH_TITLE_SELECTOR,
@@ -483,6 +484,17 @@ const ROW_FILE_PIECE = ".text-timeline-accent";
 function isRowLead(piece: Element): boolean {
   const row = piece.parentElement;
   return row !== null && row.firstElementChild === piece && row.matches(TIMELINE_TITLE_SELECTOR) && !piece.matches(ROW_LINK);
+}
+
+/**
+ * The shape of bb's markup (`CONTEXT_MARKUPS`) whose word is the text node
+ * `self` in `element`, or `null`: only a text node's own element counts, so
+ * a hint (an attribute) is in none, and neither is a word in an element
+ * beside the shape's.
+ */
+function markupOf(self: Node, element: Element | null): ContextMarkup | null {
+  if (element === null || self === element || self.nodeType !== Node.TEXT_NODE) return null;
+  return CONTEXT_MARKUPS.find((markup) => element.matches(CONTEXT_MARKUP_SELECTORS[markup]!)) ?? null;
 }
 
 /**
@@ -3305,6 +3317,7 @@ export class Translator {
       },
       timelineRowPart: () => (self !== element && element !== null && isRowLead(element) ? "lead" : null),
       siblingIcons: () => this.siblingIcons(self, element),
+      markup: () => markupOf(self, element),
     };
   }
 

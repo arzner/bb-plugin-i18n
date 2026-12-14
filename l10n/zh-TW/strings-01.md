@@ -242,6 +242,8 @@
 | Approve plan | 核准計畫 | thread-detail (text) | `src/bb-0.51-01.json` |
 | Approve this bb on getbb.app. You sign in with GitHub there. | 在 getbb.app 上核准此 bb。你需要在那裡使用 GitHub 登入。 | plugin bb-account (text) | `src/bb-0.51-08.json` |
 | Approve this machine | 核准這台機器 | plugin tailscale (title) | `src/bb-0.51-08.json` |
+| approved | 已核准<br>*only as the word of bb's markup "github-review-decision"* | the GitHub plugin: a pull request's review decision badge after its state badge, next to "changes requested" and "review required" (#221) | `context.json` |
+| approved | 核准了<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) | `context.json` |
 | Archive | 封存 | ThreadArchiveDialog, index, plugin theme-preview +2 (text, label, title) | `src/bb-0.51-01.json` |
 | Archive inactive threads | 封存不進行中的對話 | plugin storage-retention (archiveAfterDays, label) | `src/bb-0.51-08.json` |
 | Archive the existing bb data at | 封存此位置的現有 bb 資料： | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
@@ -675,6 +677,8 @@
 | Close voice preferences | 關閉語音偏好設定 | plugin-frontend (aria-label) | `src/bb-0.51-01.json` |
 | CLOSED | 已關閉 | plugin github (closed) | `src/bb-0.51-08.json` |
 | Closed | 已關閉 | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-08.json` |
+| closed | 已關閉<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
+| closed | 已關閉<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Closed agent | 已關閉代理程式 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Closing agent | 正在關閉代理程式 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Cloud | 雲端 | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
@@ -732,6 +736,7 @@
 | Commands | 命令 | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.51-02.json` |
 | Comment | 留言 | plugin github, plugin tasks (aria-label, text) | `src/bb-0.51-08.json` |
 | Comment body cannot be empty | 留言內容不能為空 | plugin tasks (message) | `src/bb-0.51-08.json` |
+| commented | 留言了<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) | `context.json` |
 | Comments and blank lines are ignored. | 註解和空白行會被忽略。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Commit | 提交 | plugin git (label, title) | `src/bb-0.51-08.json` |
 | Commit messages | 提交訊息 | SettingsView, thread-detail (label, title) | `src/bb-0.51-02.json` |

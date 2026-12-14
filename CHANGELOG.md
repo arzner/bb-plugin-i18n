@@ -3,6 +3,50 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.34 (bb 0.52.0)
+
+- The GitHub plugin's lowercase state badges read in all nine languages
+  (#221): a pull request's state in its header and in the list ("draft",
+  "open", "merged", "closed"), an issue's state in the list ("open",
+  "closed"), the review decision "approved", and a review's state in
+  Activity and Reviewers ("approved", "commented", "dismissed"). They
+  are context entries with a new condition, `markup`, the word in one of
+  four shapes of the plugin's markup (`CONTEXT_MARKUPS`), never a global
+  key: a lowercase "open" elsewhere stays English (#212), and so do the
+  plugin's search suggestions ("open" after `is:`), which go into the
+  query, and a label named "open". A pull request and an issue keep their
+  own gender («PR открыт», «задача открыта»; «abierta», «aberto» /
+  «aberta»).
+- The Monaco editor's file list keeps the names of files and folders as
+  written (#225): a file named "Settings" or "Open" no longer reads as
+  bb's label, also with a user's entry for that word, and its hint (the
+  path) stays too (`MONACO_FILE_ROW_SELECTOR` in `FILE_NAME_SELECTOR`);
+  the list's filter and "Hide files" stay translated.
+- bb's remaining count notes of the Diff tab and the Monaco editor (#230):
+  - "9,500 changed lines." of a file whose diff loads on demand, by the
+    template "{n} changed lines.". A template's `{n}` now also reads a
+    count grouped with a no-break space ("9 500" in a Russian or a
+    Ukrainian browser), a narrow no-break space (French) or an apostrophe
+    (Swiss German), only where bb's own text has that separator, the same
+    one throughout, and only where the template reads the label no other
+    way, so nothing that matched before changes; the plural form comes
+    from the whole count. An ASCII space between digits still joins
+    nothing, and other digits (an Arabic browser's) keep the note
+    English (Known limitations).
+  - "Showing the first 300 changed files. Additional changes are
+    omitted." over a cut-off diff, and the Monaco editor's "Showing the
+    first 10,000 entries; this project is larger.": row entries over
+    their three text nodes, the count a fixed slot in any number format,
+    worded so that no word agrees with it. Their pieces leave
+    `dict/exclude.json`.
+  - The Diff toolbar's hint of a cut-off diff, "Showing the first 300
+    changed files; shown slice: 12 insertions, 3 deletions": a template
+    with each of bb's eight plural spellings.
+- Found on the way, filed: the GitHub plugin's search hints, its issue
+  state button's `aria-label` and state toasts (#235); the Diff toolbar's
+  summary text of a cut-off or filtered diff (#236); the Monaco editor's
+  "No files match “…”" (#237).
+
 ## 0.12.33 (bb 0.52.0)
 
 - The usage pickers keep a machine's name and a usage source's label as
