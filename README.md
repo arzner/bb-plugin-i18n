@@ -1581,31 +1581,34 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   rows taken apart and the words that found a row are read in document
   order: the page reads as a first render of it would. A row bb moves is
   read again where it reads otherwise than when it was found, or is no
-  longer found as it was (a mention that lost its mark, a space no longer
-  locked, a piece before it that shows a row of its own, a count bb lifted
-  nearer to the words before it, which now take it first): bb changed it
-  off the page, where the plugin sees nothing. Its translated pieces look
-  for their row in document order then, as on a first render. A row bb puts back as it
-  was stands again, also after bb showed other nodes in its element, and
-  moving a standing row writes nothing. A text that shows a translation
-  of ours stands for its English while it still shows it, so bb writing
-  the user's word for a label ("branch" for "Settings") as its new
-  English is a change of the text too; what bb changed in a text off the
-  page counts as it reads when bb puts it back, also where it changes it
-  again before the plugin has walked through what bb added (a custom
-  element's callback when the plugin writes a hint, a text such a callback
-  puts into a row that bb changes before the next update). Only the
-  elements above bb's change are looked at, once per update, each element read once, and only where a row stands
-  or waits: a list of labels, an agent's streamed words or a count that
-  ticks read no row, a timer after a row writes nothing and keeps one row
-  however often bb renders the row anew, and a long message bb streams
-  costs no copy of its old text, also where it follows a row in the row's
-  element or bb adds it, empties it or shortens it to a word, also in
-  one update, nor a read
-  through a run of whitespace it starts and ends with for each change,
-  for each move of bb's, or each time a row word beside it reads its
-  element again; a message bb adds far from rows, or takes off the page,
-  adds to and puts back, is not read at all.
+  longer found as it was from its first translated piece (a mention that
+  lost its mark, a space no longer locked, a piece before it that shows a
+  row of its own, a count bb lifted nearer to the words before it, which
+  now take it first): bb changed it off the page, where the plugin sees
+  nothing. Such a row is taken apart and read again as on a first render,
+  also where that reads the same (its first piece deeper than a search
+  reaches, a piece that finds a row another one holds a piece of), and
+  its pieces are written anew then. A row bb puts back as it was stands
+  again, also after bb showed other nodes in its element, and moving a
+  standing row writes nothing, also in the update its timer ticks or its
+  command changes in. A text that shows a translation of ours stands for
+  its English while it still shows it, so bb writing the user's word for
+  a label ("branch" for "Settings") as its new English is a change of the
+  text too; what bb changed in a text off the page counts as it reads
+  when bb puts it back, also where bb changes it again in the same update
+  or before the next one (a custom element's callback when the plugin
+  writes a hint). Only the elements above bb's change are looked at, once
+  per update, each element read once, and only where a row stands or
+  waits: a list of labels, an agent's streamed words or a count that
+  ticks read no row, and a timer after a row writes nothing and keeps one
+  row however often bb renders the row anew. A text bb changes that no
+  row read, with no row word waiting above it, is not read at all, nor is
+  its old value: a message bb streams away from rows costs a walk up the
+  elements above it. A change of a text a row read reads it as it is
+  now; one below a row word that waits reads its old value too, once. A
+  text longer than any piece (a message) is kept only as blank or not,
+  never copied, and searched for a word at most once per update, however
+  many rows around it read it.
 - A user translation of a piece of a row ([your own
   translations](#your-own-translations)), a literal one ("Open") or the
   whole text a placeholder piece reads ("files in src"), wins over the
@@ -1951,7 +1954,13 @@ section.
   they looked through: a row that comes together only because bb removed
   texts from a larger element (one with more than 16 pieces, 64 texts or
   256 elements when the words were read, a list) is found only when bb
-  renders one of its words again. An element with more than 256 elements
+  renders one of its words again. A row word whose search stopped at a
+  match it refused (a "Sent to" shape without a mention, a value outside
+  the words' element) waits only in the elements it searched: where its
+  row could form above them later with a piece of a row standing there,
+  that row is not taken apart and the order of bb's updates decides; it
+  takes two entries that compete for the same pieces so, and no shipped
+  entry does. An element with more than 256 elements
   in it (an icon's paths aside) is never read as a row. The hover hint
   (`title`) of a timeline row is bb's whole English sentence in one
   string; rows do not translate it.

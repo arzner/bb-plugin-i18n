@@ -43,21 +43,19 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   nearer to "1 of" off the page («1 из 2 to fix», not "1 of 2 требуют
   исправления"); the page then reads as a first render of it. Two
   standing rows bb moves together write nothing, nor does a row bb moves
-  after its timer ticked or whose first piece lies three elements down,
+  after its timer ticked or its command changed, also in the same update,
   nor one after which bb adds a space to a long space or a letter to a
-  long message while the plugin writes a hint.
-  Only the elements
-  above a change are looked at, once per update, each read once: a list of
-  labels, an agent's streamed words or a count that ticks read no row, and
-  a long message bb streams costs no copy of its old text, also after a
-  row's last piece, in a row bb adds, when bb adds it, empties it or
-  shortens it to a word, also in one update, nor a read through a run of whitespace it starts and
-  ends with for each change, each move or each time a row word beside it
-  reads its element again (a terminal's escape code after it counts as a
-  word), and a message bb adds far from rows, or takes off the page, adds
-  to and puts back, is not read at all, nor the old text of a label of
-  ours bb fills with a long space off the page and empties; a timer
-  keeps one row however often bb renders the row anew. A
+  long message while the plugin writes a hint; a moved row the plugin
+  cannot find again as it was (its first piece three elements down) is
+  read again as on a first render. Only the elements above a change are
+  looked at, once per update, each read once: a list of labels, an
+  agent's streamed words or a count that ticks read no row. A text bb
+  changes away from rows is not read at all, nor is its old text: a long
+  message bb streams, adds, empties or takes off the page costs a walk up
+  the elements above it. A long message a row reads is never copied and
+  is searched for a word at most once per update (a terminal's escape
+  code after it counts as a word); a timer keeps one row however often bb
+  renders the row anew. A
   list of row words that wait (fifteen "Open" buttons) is read once when
   bb adds a label to it, and eighty "Open" buttons bb adds at once take a
   fifth of the time they did: an element larger than a row (more than 64

@@ -816,6 +816,12 @@ const USERS: readonly [string, Readonly<Record<string, string>> | undefined][] =
 ];
 
 /**
+ * `USERS` for a page with none of the words the user's entries there
+ * translate: they change nothing on it, so it runs without them only.
+ */
+const WITHOUT_USERS = USERS.slice(0, 1);
+
+/**
  * The Monaco prompt and "Sent to" when their value comes after their words
  * (#227): the file name filled in or added later, at any depth, the
  * recipient's mention added later or its title filled in. Each reads as a
@@ -1004,7 +1010,7 @@ describe.each(REGISTRY)("a row's fixed value that starts another row (#227) in %
   const ROW = (branch: string, assigned: string, parent: string) =>
     `<span id="row"><span>${branch}</span> <span>${assigned}</span> <span>${parent}</span></span>`;
 
-  describe.each([...USERS, ["with the user's word for \"New\"", { New: "[new]" }] as const])("%s", (_, user) => {
+  describe.each([...WITHOUT_USERS, ["with the user's word for \"New\"", { New: "[new]" }] as const])("%s", (_, user) => {
     it.each([
       ["bb adds \"New\" before the standing row", () => (document.body.innerHTML = `<div id="box">${ROW("branch", "assigned to", "parent")}</div>`), () => document.getElementById("box")!.insertAdjacentHTML("afterbegin", NEW)],
       [
@@ -1036,7 +1042,7 @@ describe.each(REGISTRY)("a row's fixed value that starts another row (#227) in %
  * every language.
  */
 describe.each(REGISTRY)("words bb adds around a standing row in %s", (locale) => {
-  describe.each(USERS)("%s", (_, user) => {
+  describe.each(WITHOUT_USERS)("%s", (_, user) => {
     it.each([
       ["in the row's element", () => document.getElementById("note")!],
       ["in the element around it", () => document.getElementById("note")!.parentElement!],
@@ -1063,7 +1069,7 @@ describe.each(REGISTRY)("words bb adds around a standing row in %s", (locale) =>
  */
 describe.each(REGISTRY)("a long file's note bb fills in another order in %s", (locale) => {
   const COUNT: Readonly<Record<string, string>> = { "2": "TWO" };
-  describe.each([...USERS, ["with the user's entry for a count", COUNT] as const])("%s", (_, user) => {
+  describe.each([...WITHOUT_USERS, ["with the user's entry for a count", COUNT] as const])("%s", (_, user) => {
     it("keeps the counts as the row's values, as on a first render", async () => {
       const build = () => {
         document.body.innerHTML = `<p><span id="note"></span></p>`;
@@ -1270,7 +1276,7 @@ describe.each(REGISTRY)("a text bb puts into a row while the plugin writes a hin
  * language (review 8).
  */
 describe.each(REGISTRY)("a count bb lifts out of its elements off the page in %s", (locale) => {
-  describe.each(USERS)("%s", (_, user) => {
+  describe.each(WITHOUT_USERS)("%s", (_, user) => {
     it("reads as a first render", async () => {
       const deep = (value: string) => `<b><i><u>${value}</u></i></b>`;
       const build = () =>
@@ -1296,6 +1302,133 @@ describe.each(REGISTRY)("a count bb lifts out of its elements off the page in %s
           lift(document.getElementById("c")!);
         }),
       );
+    });
+  });
+});
+
+/** Defines `x-vanish-r9`, a custom element that removes itself when the plugin writes its hint. */
+function defineVanish(): void {
+  if (customElements.get("x-vanish-r9") !== undefined) return;
+  customElements.define(
+    "x-vanish-r9",
+    class extends HTMLElement {
+      static observedAttributes = ["title"];
+      attributeChangedCallback(_name: string, _old: string | null, value: string | null) {
+        if (value !== "Settings" && this.isConnected) this.remove();
+      }
+    },
+  );
+}
+
+/**
+ * A row's element bb puts back with a text changed in the same update,
+ * next to a custom element that removes itself when the plugin writes its
+ * hint (the walk through what bb put back stops there): a word written
+ * into a protected space between a row's pieces, an empty mention after
+ * "Sent to" filled. The row reads as a first render of the page, in every
+ * language (review 9).
+ */
+describe.each(REGISTRY)("a row bb puts back and changes in one update, after an element that removes itself, in %s", (locale) => {
+  const vanish = () => {
+    const element = document.createElement("x-vanish-r9");
+    element.setAttribute("title", "Settings");
+    return element;
+  };
+
+  describe.each(USERS)("%s", (_, user) => {
+    it.each([
+      [
+        "a word written between its pieces",
+        `<span id="row"><span>Waiting for approval</span><span data-message-column="" id="changed"> </span><span>to run</span> <span>Settings</span></span>`,
+        "other",
+      ],
+      ["its mention filled", `<span id="row"><span>Sent to</span> <a data-prompt-mention="true" href="/t"><span id="changed"></span></a></span>`, "Bob"],
+    ])("reads as a first render with %s", async (_, row, value) => {
+      defineVanish();
+      const build = () => {
+        document.body.innerHTML = `<main><div id="box">${row}</div></main>`;
+        const changed = document.getElementById("changed")!;
+        if (changed.firstChild === null) changed.append("");
+        return changed.firstChild as Text;
+      };
+      const text = build();
+      const tr = begin(locale, user);
+      const box = document.getElementById("box")!;
+      const host = box.parentElement!;
+      box.remove();
+      await settle(tr);
+      box.prepend(vanish());
+      host.append(box);
+      text.data = value;
+      await settle(tr);
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(document.querySelector("x-vanish-r9")).toBeNull();
+      expect(late).toEqual(firstRender(locale, user, () => (build().data = value)));
+    });
+  });
+});
+
+/**
+ * "New branch" in an element of its own, beside "assigned to parent":
+ * bb takes the block off the page and wraps "New" and "branch" in two
+ * more elements each, too deep for "New" to find its row. "New branch"
+ * comes apart, and "assigned to" takes "branch" as a first render does,
+ * in every language (review 9).
+ */
+describe.each(REGISTRY)("a row bb moves that comes apart, beside a row word that waits for one of its pieces, in %s", (locale) => {
+  describe.each(WITHOUT_USERS)("%s", (_, user) => {
+    it("hands the piece on, as on a first render", async () => {
+      const build = () =>
+        (document.body.innerHTML =
+          `<main><div id="box"><span id="pair"><span>New</span> <span>branch</span></span> <span>assigned to</span> <span>parent</span></div></main>`);
+      const wrap = (box: Element) => {
+        for (const span of box.querySelectorAll("#pair > span")) {
+          const outer = document.createElement("b");
+          outer.appendChild(document.createElement("i")).append(...span.childNodes);
+          span.append(outer);
+        }
+      };
+      build();
+      const tr = begin(locale, user);
+      const box = document.getElementById("box")!;
+      const host = box.parentElement!;
+      box.remove();
+      await settle(tr);
+      wrap(box);
+      host.append(box);
+      await settle(tr);
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(
+        firstRender(locale, user, () => {
+          build();
+          wrap(document.getElementById("box")!);
+        }),
+      );
+    });
+  });
+});
+
+/**
+ * "1 of 2 to fix" after a row that holds the "1" as its command: bb moves
+ * the block. It reads as a first render of the page, in every language
+ * (review 9).
+ */
+describe.each(REGISTRY)("a row bb moves after a row that holds a piece of another in %s", (locale) => {
+  describe.each(USERS)("%s", (_, user) => {
+    it("reads as a first render", async () => {
+      const block =
+        `<div id="box"><span>Waiting for approval</span> <span>to run</span> <span>1</span> <span>of</span> <span>2</span> <span>to fix</span></div>`;
+      document.body.innerHTML = `<main><div id="one">${block}</div><div id="two"></div></main>`;
+      const tr = begin(locale, user);
+      document.getElementById("two")!.append(document.getElementById("box")!);
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(firstRender(locale, user, () => (document.body.innerHTML = `<main><div id="one"></div><div id="two">${block}</div></main>`)));
     });
   });
 });
