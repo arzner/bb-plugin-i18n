@@ -185,8 +185,17 @@ every `Reorder ${…}` handle (`NewTabPage-*.js`,
 `SettingsView-*.js`, `sortable-settings-rows-*.js`: a dnd-kit handle,
 `aria-roledescription="sortable"`, with the row's label in an element of
 its own beside it; the footer's own icons `data-footer-icon`, the label
-in a tooltip only). A new handle, a new install state or another tail
-after " — " needs an entry or a check there. The ordinary templates of
+in a tooltip only; the thread list's customize list keys a group's row
+`data-sidebar-customize-item="section:…"`, `project:…` or `machine:…`,
+whose title translate.ts keeps as written). A new handle, a new install
+state or another tail after " — " needs an entry or a check there. The
+marketplace rows (`SettingsView-*.js`: the display name as the first text
+before `span.font-mono`, kept as written) and the wrapper around an
+automation's switch turned off with a reason (the automations chunk's
+`LifecycleSwitch`: `span[tabindex]` with `${label}. ${reason}` around the
+switch; its reasons are exact keys) are read by markup too. The catalog's
+count is `toLocaleString()` of the browser's locale; the skills cards'
+compact counts ("1.2K installs") are not. The ordinary templates of
 #162 (the shortcut recorder in `SettingsView-*.js`, the sort menus in
 `resource-list-*.js` and the plugins' chunks, the provider CLI notices in
 `root-compose-*.js`) are checked like any template: grep the bundle for

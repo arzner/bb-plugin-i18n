@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread lifecycles shown in the list: active, archived, or both. At least one is required. | 목록에 표시할 스레드 상태: 활성, 보관됨 또는 둘 다. 하나 이상 필요합니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Thread link copied | 스레드 링크 복사됨 | index (text) | `src/bb-0.51-07.json` |
+| Thread list | 스레드 목록 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | 스레드 목록을 불러올 수 없습니다. | index (message) | `src/bb-0.51-07.json` |
 | Thread Management | 스레드 관리 | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread name | 스레드 이름 | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |

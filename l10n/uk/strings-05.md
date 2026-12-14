@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread is archived | Тред в архіві | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread lifecycles shown in the list: active, archived, or both. At least one is required. | Етапи життя тредів, показані в списку: активні, архівовані або обидва. Потрібен принаймні один. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Thread link copied | Посилання на тред скопійовано | index (text) | `src/bb-0.51-07.json` |
 | Thread list | Список тредів | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | Не вдалося завантажити список тредів. | index (message) | `src/bb-0.51-07.json` |
 | Thread Management | Керування тредами | marketplace (displayName) | `src/bb-0.51-10.json` |

@@ -30,7 +30,25 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
     row shows it.
   - A plugin marketplace's row in Settings → Plugin marketplaces ("Enable
     <marketplace>", "Refresh <marketplace>", "Remove <marketplace>"), a
-    new place `marketplace` whose name is the row's display name.
+    new place `marketplace` whose name is the row's display name, kept as
+    written in the row too.
+  - The focusable wrapper around an automation's switch that bb turned
+    off with a reason ("Disable <automation>. Already ran. Edit to
+    reschedule."): the switch's entry with bb's reason as its `{label}`.
+    uk, es, pt-BR, ko and zh-TW translate the reasons now too ("Already
+    ran. Edit to reschedule.", "Missed its run time. Edit to
+    reschedule.", "Add a prompt before changing this automation.").
+  - A custom section's, a project's or a machine's name in the thread
+    list's customize list ("Customize list") is kept as written, in the
+    row and in its handle; bb's own groups there read in the language's
+    words.
+  - A hint whose name bb writes after it (a marketplace's row, the
+    banner's row, a row of a list sorted by dragging) is read again when
+    the name comes.
+- Templates read a count grouped with dots ("1.000 installs",
+  "1.000.000 installs") as a whole number where the browser's own number
+  format groups so (German, Brazilian Portuguese, …): bb writes the
+  catalog's install counts with `toLocaleString`.
 - Templates for bb's hints around its own labels and a person's keys
   (#162): the shortcut recorder ("Record shortcut for <action>, current
   shortcut <keys>", "… unassigned", "Recording shortcut for <action>. …",

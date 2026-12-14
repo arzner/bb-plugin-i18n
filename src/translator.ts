@@ -58,6 +58,7 @@ import {
   FILE_PATH_TITLE_SELECTOR,
   MACHINE_CHECKBOX_NAME,
   MACHINE_CHECKBOX_SELECTOR,
+  MACHINE_CUSTOMIZE_NAME_SELECTOR,
   MACHINE_GROUP_NAME_SELECTOR,
   MACHINE_NAME_FALLBACKS,
   MACHINE_NAME_LABEL_SELECTOR,
@@ -1317,6 +1318,7 @@ export class Translator {
     this.releaseAgentPieces(node);
     if (
       this.keptAsWritten(node.parentElement) ||
+      isMarketplaceTitle(node) ||
       sentence?.names[sentence.at] === true ||
       (tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null) ||
       this.providerTitle(node.parentElement, english) ||
@@ -2506,7 +2508,7 @@ export class Translator {
   private automationName(element: Element): string | null {
     const page = this.resourcePageName(element, AUTOMATIONS);
     if (page !== null) return page;
-    if (!element.matches("button") || automationRowAction(element) === null) return null;
+    if (!(element.matches("button") || lifecycleWrapper(element)) || automationRowAction(element) === null) return null;
     const row = element.closest(RESOURCE_ROW);
     if (row === null || row.closest(AUTOMATIONS) === null) return null;
     const label = row.querySelector(AUTOMATION_ROW_NAME);
@@ -2552,11 +2554,8 @@ export class Translator {
     const controls = element.parentElement;
     const row = controls?.parentElement;
     if (row == null || row.localName !== "li" || row.childElementCount !== 2 || row.lastElementChild !== controls) return null;
-    if (!MARKETPLACES_PATH.test(element.ownerDocument.defaultView?.location.pathname ?? "")) return null;
-    const title = row.firstElementChild!.firstElementChild;
-    const text = title?.firstChild;
-    if (title == null || text == null || text.nodeType !== Node.TEXT_NODE || text.nextSibling?.nodeType !== Node.ELEMENT_NODE) return null;
-    if (!(text.nextSibling as Element).matches(MARKETPLACE_ID)) return null;
+    const text = row.firstElementChild!.firstElementChild?.firstChild;
+    if (text == null || !isMarketplaceTitle(text)) return null;
     const name = this.englishOf(text as Text);
     return name.trim().length === 0 || name.length > NAME_TEXT_LENGTH ? null : name;
   }
@@ -2789,7 +2788,7 @@ export class Translator {
     if (parent.closest(PROTECTED_SELECTOR) !== null || parent.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) {
       return true;
     }
-    if (this.keptAsWritten(parent)) return true;
+    if (this.keptAsWritten(parent) || isMarketplaceTitle(text)) return true;
     const english = this.englishOf(text);
     if (this.approvalLine(parent) || this.providerTitle(parent, english) || this.agentWords(parent, english)) return true;
     const sentence = this.sentenceOf(text);
@@ -2860,7 +2859,7 @@ export class Translator {
       const sha = element.parentElement?.firstElementChild;
       return sha == null || !SHORT_SHA.test(this.englishTextOf(sha, true));
     }
-    if (element.matches(MACHINE_GROUP_NAME_SELECTOR)) {
+    if (element.matches(MACHINE_GROUP_NAME_SELECTOR) || element.matches(MACHINE_CUSTOMIZE_NAME_SELECTOR)) {
       return MACHINE_NAME_FALLBACKS.includes(this.englishTextOf(element, true));
     }
     if (element.closest(TERMINAL_HOST_SELECTOR) !== null) {
@@ -4113,11 +4112,29 @@ class NamedPlaces {
     // first. A row holds a handful of hints.
     const item = namedItemOf(element);
     if (item !== null) this.hints.set(item.container, item.read);
+    // A marketplace's row in Settings → Plugin marketplaces, the banner's
+    // row of a plugin that is not running, a row of a list sorted by
+    // dragging: the hints of their controls read the name or the label the
+    // row shows, which bb may write before or after them.
+    if (MARKETPLACES_PATH.test(this.path)) {
+      const row = element.closest("li");
+      if (row !== null) this.read(row, "button[aria-label]");
+    }
+    const banner = notRunningRowOf(element);
+    if (banner !== null) this.read(banner, ":scope > button[aria-label]");
+    const sortable = sortableRowOf(element);
+    if (sortable !== null) this.read(sortable, `:scope > ${SORT_HANDLE}[aria-label]`);
     const section = element.closest(AUTHOR_SECTION);
     if (section?.firstElementChild?.contains(element) === true) this.hints.set(section, `${RESOURCE_ROW} [aria-label]`);
     const heading = element.closest("h1") ?? (deep ? element.querySelector("h1") : null);
     const controls = heading === null ? null : resourceHeaderControls(heading);
     if (controls !== null) this.hints.set(controls, "[aria-label]");
+  }
+
+  /** `selector`'s hints in `container` are read again, besides what else is read there. */
+  private read(container: Element, selector: string): void {
+    const prior = this.hints.get(container);
+    this.hints.set(container, prior === undefined || prior === selector ? selector : `${prior},${selector}`);
   }
 
   /**
@@ -4261,6 +4278,22 @@ function splitPluginDisplayName(display: string): { readonly name: string; reado
 
 
 /**
+ * Whether `element` is the focusable wrapper bb puts around an
+ * automation's switch that it turned off with a reason (bb 0.52
+ * automations, `LifecycleSwitch`: a one-time automation that ran or
+ * expired): a `span[tabindex]` around the switch alone, its hint the
+ * switch's and the reason, "Disable <name>. Already ran. Edit to
+ * reschedule.", which keyboard focus announces.
+ */
+function lifecycleWrapper(element: Element): boolean {
+  return (
+    element.matches("span[tabindex]") &&
+    element.childElementCount === 1 &&
+    element.firstElementChild!.matches('button[role="switch"]')
+  );
+}
+
+/**
  * The action slot (`[data-row-action]`) of an automation's row that holds
  * `element`, a control at the row's end: its parent, or, for a switch bb
  * turned off with a reason (a one-time automation that ran or expired), the
@@ -4320,6 +4353,52 @@ function catalogCardOf(element: Element): Element | null {
     }
   }
   return null;
+}
+
+/**
+ * Whether `node` is a plugin marketplace's display name in its row of
+ * Settings → Plugin marketplaces (bb 0.52 SettingsView): the first text of
+ * the row's title line, right before the marketplace's id in monospace,
+ * the row (`li`) its details and then its controls. A name as written: the
+ * hints of the row's controls hold it so (`Translator.marketplaceRowName`),
+ * a badge beside it ("Official") is bb's.
+ */
+function isMarketplaceTitle(node: Node): boolean {
+  if (node.nodeType !== Node.TEXT_NODE) return false;
+  const title = node.parentElement;
+  const details = title?.parentElement;
+  const row = details?.parentElement;
+  if (title == null || details == null || row == null || title.firstChild !== node || details.firstElementChild !== title) return false;
+  if (row.localName !== "li" || row.childElementCount !== 2 || row.firstElementChild !== details) return false;
+  const next = node.nextSibling;
+  if (next === null || next.nodeType !== Node.ELEMENT_NODE || !(next as Element).matches(MARKETPLACE_ID)) return false;
+  return MARKETPLACES_PATH.test(node.ownerDocument?.defaultView?.location.pathname ?? "");
+}
+
+/**
+ * The row of a list sorted by dragging that holds `element`: the nearest
+ * of it and its ancestors (up to four) with a handle (`SORT_HANDLE`) among
+ * its children; its label is in it (`Translator.sortableLabel`). `null`
+ * elsewhere.
+ */
+function sortableRowOf(element: Element): Element | null {
+  let row: Element | null = element;
+  for (let depth = 0; row !== null && depth < 4; depth += 1, row = row.parentElement) {
+    for (const child of row.children) if (child.matches(SORT_HANDLE)) return row;
+  }
+  return null;
+}
+
+/**
+ * The row of the banner of plugins that are not running that holds
+ * `element` (`Translator.notRunningName`): a `li` of the banner's list,
+ * among the installed plugins, the details first and the button last.
+ * `null` elsewhere.
+ */
+function notRunningRowOf(element: Element): Element | null {
+  const item = element.closest("section > ul > li");
+  if (item === null || item.childElementCount !== 2 || !item.lastElementChild!.matches("button")) return null;
+  return item.closest(CATALOG_RESULTS) === null ? null : item;
 }
 
 /**

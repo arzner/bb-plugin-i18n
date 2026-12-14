@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading microphones | Завантаження мікрофонів | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
+| Loading microphones. | Завантаження мікрофонів. | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading model picker | Завантаження вибору моделі | thread-and-compose (label) | `src/bb-0.51-04.json` |
 | Loading models | Завантаження моделей | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
 | Loading models from the selected machine... | Завантаження моделей з вибраної машини... | root-compose (text) | `src/bb-0.51-04.json` |
@@ -188,6 +190,7 @@
 | Microphone is unavailable or already in use | Мікрофон недоступний або вже використовується | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | Microphone permission denied | Доступ до мікрофона заборонено | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | Microphone warning: open voice preferences | Попередження про мікрофон: відкрити налаштування голосу | plugin-frontend (text) | `src/bb-0.51-04.json` |
+| Missed its run time. Edit to reschedule. | Час запуску пропущено. Відредагуй, щоб запланувати знову. | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
 | Missing | Відсутній | ToolsView (label) | `src/bb-0.51-04.json` |
 | Missing core segment parent-thread | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-04.json` |
 | Mixed | Змішаний | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-04.json` |
@@ -1008,8 +1011,5 @@
 | Reloading usage data | Оновлення даних про використання | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reloading… | Перезавантаження… | ToolsView (label) | `src/bb-0.51-05.json` |
 | Remote | Віддалено | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Remote access | Віддалений доступ | plugin connect (label) | `src/bb-0.51-11.json` |
-| Remote access and hosted services start once it does. | Віддалений доступ і хмарні сервіси запрацюють, щойно це станеться. | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Remote access and hosted services use this account. | Віддалений доступ і хмарні сервіси використовують цей обліковий запис. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

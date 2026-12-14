@@ -6216,6 +6216,8 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "技能“{name}”的操作", place: "skill" },
   { en: "Enable {name}", text: "启用自动化“{name}”", place: "automation" },
   { en: "Disable {name}", text: "停用自动化“{name}”", place: "automation" },
+  { en: "Enable {name}. {label}", text: "启用自动化“{name}”。{label}", place: "automation" },
+  { en: "Disable {name}. {label}", text: "停用自动化“{name}”。{label}", place: "automation" },
   { en: "{name} actions", text: "自动化“{name}”的操作", place: "automation" },
   { en: "{name} plugin details", text: "打开插件“{name}”的详情", place: "plugin" },
   { en: "View details for {name}", text: "查看插件“{name}”的详情", place: "plugin" },

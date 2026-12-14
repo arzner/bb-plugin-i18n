@@ -878,5 +878,17 @@
  {
   "en": "Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on.",
   "pt-BR": "Mostra um aviso na barra lateral enquanto esta máquina estiver offline. Padrão para máquinas de tipo desconhecido: ativado."
+ },
+ {
+  "en": "Already ran. Edit to reschedule.",
+  "pt-BR": "Já foi executada. Edite para reagendar."
+ },
+ {
+  "en": "Missed its run time. Edit to reschedule.",
+  "pt-BR": "O horário de execução passou. Edite para reagendar."
+ },
+ {
+  "en": "Add a prompt before changing this automation.",
+  "pt-BR": "Adicione um prompt antes de alterar esta automação."
  }
 ]

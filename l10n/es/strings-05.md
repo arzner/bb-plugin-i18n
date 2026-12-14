@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread link copied | Enlace del hilo copiado | index (text) | `src/bb-0.51-07.json` |
+| Thread list | Lista de hilos | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
+| Thread list couldn't load. | No se pudo cargar la lista de hilos. | index (message) | `src/bb-0.51-07.json` |
 | Thread Management | Gestión de hilos | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread name | Nombre del hilo | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
 | Thread needs user input | El hilo necesita tu respuesta | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |

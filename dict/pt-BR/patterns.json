@@ -176,6 +176,8 @@
   { "en": "{name} actions", "pt-BR": "Ações da habilidade “{name}”", "place": "skill" },
   { "en": "Enable {name}", "pt-BR": "Ativar a automação “{name}”", "place": "automation" },
   { "en": "Disable {name}", "pt-BR": "Desativar a automação “{name}”", "place": "automation" },
+  { "en": "Enable {name}. {label}", "pt-BR": "Ativar a automação “{name}”. {label}", "place": "automation" },
+  { "en": "Disable {name}. {label}", "pt-BR": "Desativar a automação “{name}”. {label}", "place": "automation" },
   { "en": "{name} actions", "pt-BR": "Ações da automação “{name}”", "place": "automation" },
   { "en": "{n} changed lines.", "pt-BR": "{n} linhas alteradas." },
   { "en": "Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions", "pt-BR": "Mostrando os primeiros arquivos alterados: {n}; na parte exibida, inserções: {n2}, exclusões: {n3}" },

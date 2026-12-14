@@ -11,8 +11,11 @@
  *   or thousands separators), never words. Where no template matches the
  *   label so, the templates read it once more with a count the browser
  *   grouped with another separator (`toLocaleString`: "9 500", "9 500",
- *   "9’500"; see `GROUPED_NUMBER_SOURCE`), only where bb's text has that
- *   separator.
+ *   "9’500"; see `groupedNumberSource`), only where bb's text has that
+ *   separator. Where the browser's own number format groups digits with a
+ *   dot ("1.000", German; `CompileOptions.numberLocale`), a count so
+ *   grouped reads as a whole number: its plural form is the thousand's,
+ *   and "1.000.000" matches too.
  * - `{name}`, `{name2}`, … capture a name: text on one line that starts
  *   and ends with a non-space, up to the 240 characters of a whole label
  *   (`LABEL_CEILING`). It passes through as written: with a `SlotSource`,
@@ -105,7 +108,8 @@ interface CompiledPattern {
   readonly indexed: RegExp;
   /**
    * The same again with `{n…}` also reading a count the browser grouped
-   * with a space or an apostrophe (`GROUPED_NUMBER_SOURCE`), with the `d`
+   * with a space or an apostrophe, or a dot where its number format does
+   * (`groupedNumberSource`), with the `d`
    * flag; `null` without a number slot. Tried only where the `regex` of
    * every template fails.
    */
@@ -141,29 +145,69 @@ const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,20})?)`;
  * A count as a browser writes it with `toLocaleString` where it groups the
  * digits with a no-break space (Russian, Ukrainian, Polish, Czech, …: "9 500"),
  * a narrow no-break space (French: "9 500") or an apostrophe (Swiss German:
- * "9'500", "9’500"). The key holds an ASCII space for the first two
- * (translate.ts collapses whitespace), so this reads it there, and the match
- * stands only where bb's text has a no-break space (`GROUPED_NUMBER`): a
- * key's space between two numbers bb wrote apart is no group separator.
- * Tried only where no template matches with `NUMBER_SOURCE`, so a label
- * any template reads keeps that reading: "Nothing to update on all 1’000
- * machines." of a machine named "all 1’000 machines" stays with "Nothing to
- * update on {name}.", the name as written.
+ * "9'500", "9’500"), and with a dot where the browser's own number format
+ * groups so (German, Brazilian Portuguese, …: "1.000.000"; `dots`). The key
+ * holds an ASCII space for the first two (translate.ts collapses
+ * whitespace), so this reads it there, and the match stands only where bb's
+ * text has a no-break space (`groupedNumber`): a key's space between two
+ * numbers bb wrote apart is no group separator. Tried only where no
+ * template matches with `NUMBER_SOURCE`, so a label any template reads
+ * keeps that reading: "Nothing to update on all 1’000 machines." of a
+ * machine named "all 1’000 machines" stays with "Nothing to update on
+ * {name}.", the name as written.
  */
-const GROUPED_NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,3}(?:[ '\u2019]\d{3})+|\d{1,12}(?:\.\d{1,20})?)`;
-/**
- * A grouped count as bb wrote it: one separator throughout, a no-break
- * space (U+00A0), a narrow no-break space (U+202F) or an apostrophe (U+0027,
- * U+2019), never an ASCII space.
- */
-const GROUPED_NUMBER = /^\d{1,3}([\u00a0\u202f'\u2019])\d{3}(?:\1\d{3})*$/;
-/** A value that `GROUPED_NUMBER_SOURCE` reads and `NUMBER_SOURCE` does not: digits grouped with a space or an apostrophe. */
-const GROUPED_VALUE = /^\d{1,3}(?:[ '\u2019]\d{3})+$/;
-/** Cheap check before the grouped regex runs: digits, a space or an apostrophe, three digits. */
-const GROUPED_HINT = /\d[ '\u2019]\d{3}/;
+function groupedNumberSource(dots: boolean): string {
+  return String.raw`(\d{1,3}(?:,\d{3})+|\d{1,3}(?:[ '\u2019${dots ? "." : ""}]\d{3})+|\d{1,12}(?:\.\d{1,20})?)`;
+}
 
-/** The count a number slot's value stands for, to pick a plural form: its group separators dropped. */
-function countOf(value: string): number {
+/** How a browser groups a count's digits, as `groupedNumberSource` reads them. */
+interface NumberGroups {
+  /**
+   * A grouped count as bb wrote it: one separator throughout, a no-break
+   * space (U+00A0), a narrow no-break space (U+202F), an apostrophe (U+0027,
+   * U+2019) or, with `dots`, a dot, never an ASCII space.
+   */
+  readonly written: RegExp;
+  /** A value that the grouped reading reads and `NUMBER_SOURCE` does not: digits grouped with a space, an apostrophe or a dot. */
+  readonly value: RegExp;
+  /** Cheap check before the grouped regex runs: digits, a separator, three digits. */
+  readonly hint: RegExp;
+  /** Whether a dot groups digits ("1.000" is a thousand). */
+  readonly dots: boolean;
+}
+
+function numberGroups(dots: boolean): NumberGroups {
+  const separators = dots ? "[ '\u2019.]" : "[ '\u2019]";
+  return {
+    written: new RegExp(String.raw`^\d{1,3}([\u00a0\u202f'\u2019${dots ? "." : ""}])\d{3}(?:\1\d{3})*$`),
+    value: new RegExp(String.raw`^\d{1,3}(?:${separators}\d{3})+$`),
+    hint: new RegExp(String.raw`\d${separators}\d{3}`),
+    dots,
+  };
+}
+
+/**
+ * Whether `locale`'s number format (the browser's own without one, as bb's
+ * `toLocaleString` writes counts) groups digits with a dot: "1.000.000".
+ */
+function groupsWithDots(locale: string | undefined): boolean {
+  try {
+    return new Intl.NumberFormat(locale).formatToParts(1000000).some((part) => part.type === "group" && part.value === ".");
+  } catch {
+    return false;
+  }
+}
+
+/** A count grouped with dots: "1.000", "1.000.000". */
+const DOT_GROUPED = /^\d{1,3}(?:\.\d{3})+$/;
+
+/**
+ * The count a number slot's value stands for, to pick a plural form: its
+ * group separators dropped; with `dots`, a value grouped with dots is a
+ * whole number ("1.000" a thousand, not one).
+ */
+function countOf(value: string, dots: boolean): number {
+  if (dots && DOT_GROUPED.test(value)) return Number(value.replace(/\./g, ""));
   return Number(value.replace(/[, '\u2019]/g, ""));
 }
 /**
@@ -219,6 +263,16 @@ export interface CompileOptions {
    * usage window's button only, where the place says what they are.
    */
   readonly requireWords?: boolean;
+  /**
+   * The locale whose number format wrote bb's counts: the browser's own by
+   * default, as bb's `toLocaleString` uses it. Where it groups digits with
+   * a dot (German: "1.000 installs"), a count so grouped is a whole number
+   * (`countOf`) and one of several groups matches (`groupedNumberSource`).
+   * A decimal bb writes with JavaScript's own dot ("1.125 hour limit")
+   * reads there as a thousand and more too, for its plural form only; its
+   * value passes through as written.
+   */
+  readonly numberLocale?: string;
 }
 
 /** CLDR order of plural categories; forms in a translation follow it. */
@@ -260,6 +314,7 @@ function compileAlternative(
   nameSlot: string,
   labelSlot: string,
   requireWords: boolean,
+  groupedNumber: string,
 ): CompiledPattern {
   const slots: string[] = [];
   let source = "^";
@@ -289,7 +344,7 @@ function compileAlternative(
     }
     addLiteral(en.slice(last, match.index));
     source += kind === "number" ? NUMBER_SOURCE : kind === "label" ? labelSlot : nameSlot;
-    groupedSource += kind === "number" ? GROUPED_NUMBER_SOURCE : kind === "label" ? labelSlot : nameSlot;
+    groupedSource += kind === "number" ? groupedNumber : kind === "label" ? labelSlot : nameSlot;
     slots.push(name);
     last = match.index + match[0].length;
   }
@@ -345,6 +400,7 @@ export function compilePatterns(
     labels,
     splitLabels = true,
     requireWords = true,
+    numberLocale,
   }: CompileOptions = {},
 ): PatternMatcher {
   const separator = splitLabels ? LABEL_SEPARATOR : null;
@@ -353,6 +409,8 @@ export function compilePatterns(
   const labelSlot = nameSource(LABEL_CEILING, NAME_EDGE[nameEdges]);
   const categories = pluralCategories(locale);
   const rules = new Intl.PluralRules(locale);
+  const groups = numberGroups(groupsWithDots(numberLocale));
+  const groupedNumber = groupedNumberSource(groups.dots);
   const compiled: CompiledPattern[] = [];
 
   for (const entry of entries) {
@@ -372,7 +430,7 @@ export function compilePatterns(
       if ([...placeholdersOf(alternative)].sort().join(",") !== reference) {
         throw new Error(`"${entry.en}": alternatives differ in placeholders`);
       }
-      const pattern = compileAlternative(entry.en, alternative, forms, nameSlot, labelSlot, requireWords);
+      const pattern = compileAlternative(entry.en, alternative, forms, nameSlot, labelSlot, requireWords, groupedNumber);
       if (forms.length > 1 && pattern.pluralSlot === null) {
         throw new Error(`"${entry.en}": plural forms need a number placeholder`);
       }
@@ -387,7 +445,7 @@ export function compilePatterns(
     if (pattern.forms.length === 1 || pattern.pluralSlot === null) {
       return pattern.forms[0]!;
     }
-    const count = countOf(values.get(pattern.pluralSlot) ?? "");
+    const count = countOf(values.get(pattern.pluralSlot) ?? "", groups.dots);
     const index = categories.indexOf(rules.select(count));
     return pattern.forms[Math.min(index, pattern.forms.length - 1)] ?? pattern.forms[pattern.forms.length - 1]!;
   };
@@ -397,7 +455,7 @@ export function compilePatterns(
     // grouped with a space or an apostrophe only after none did, so a label
     // that matched before matches the same way, a name that reads like a
     // count included (#230).
-    for (const grouped of GROUPED_HINT.test(key) ? [false, true] : [false]) {
+    for (const grouped of groups.hint.test(key) ? [false, true] : [false]) {
       const found = matchOnce(key, grouped, translateLabel, source);
       if (found !== null) return found;
     }
@@ -436,9 +494,9 @@ export function compilePatterns(
         // stands only as bb wrote it with one separator of a browser's
         // number format, never an ASCII space (the key's own text, without
         // a `source`, is bb's).
-        if (grouped && kind === "number" && GROUPED_VALUE.test(values.get(name)!)) {
+        if (grouped && kind === "number" && groups.value.test(values.get(name)!)) {
           const written = source === undefined ? values.get(name)! : source(start, end);
-          if (!GROUPED_NUMBER.test(written)) fits = false;
+          if (!groups.written.test(written)) fits = false;
         }
         if (source === undefined) return;
         const limit = kind === "name" ? maxNameLength : kind === "label" ? LABEL_CEILING : Infinity;

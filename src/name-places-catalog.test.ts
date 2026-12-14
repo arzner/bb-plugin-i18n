@@ -381,6 +381,19 @@ describe.each(REGISTRY)("the hints around a runtime name in %s (#208, #162)", (l
       expectPlaced("mp-remove", "marketplace", `Remove ${name}`, name);
     });
 
+    it.each(NAMES)("keeps the display name %j in the row as its hints hold it, the badge beside it in the language's words", (name) => {
+      const row = marketplaceRow(name).replace("acme-tools</span>", 'acme-tools</span><span id="mp-badge">Official</span>');
+      window.history.replaceState(null, "", "/settings/marketplaces");
+      start(row);
+      expect(document.getElementById("mp-title")!.firstChild!.textContent).toBe(name);
+      expect(document.getElementById("mp-badge")!.textContent).toBe(general("Official") ?? "Official");
+      expectPlaced("mp-refresh", "marketplace", `Refresh ${name}`, name);
+      // The same markup elsewhere is no marketplace's row.
+      window.history.replaceState(null, "", "/settings/plugins");
+      restart(row);
+      expect(document.getElementById("mp-title")!.firstChild!.textContent).toBe(general(name) ?? name);
+    });
+
     it("leaves them English where they name another marketplace, and as they were on another page", () => {
       window.history.replaceState(null, "", "/settings/marketplaces");
       start(marketplaceRow("QA section", "Settings"));
@@ -415,6 +428,38 @@ describe.each(REGISTRY)("the hints around a runtime name in %s (#208, #162)", (l
     });
   });
 
+  describe("the thread list's customize list (#208)", () => {
+    /** A group's row there (bb 0.52 SidebarVisibilityCustomize), keyed by the group as the sidebar keys it. */
+    const groupRow = (key: string, label: string) =>
+      `<div role="list"><div role="listitem" data-sidebar-customize-item="${key}">${handle(`Reorder ${label}`)}` +
+      `<button type="button" data-sidebar-customize-launch=""><span><svg></svg></span>` +
+      `<span id="row-label" class="min-w-0 flex-1 truncate">${escape(label)}</span></button>` +
+      `<label><button type="button" role="checkbox" aria-label="Show ${escape(label)} in sidebar"></button></label></div></div>`;
+
+    it.each(["section:sec_1", "project:proj_1", "machine:host_1"])("keeps the name of the group %s as written, in its row and its handle", (key) => {
+      for (const name of ["Settings", "QA section", "Threads"]) {
+        restart(groupRow(key, name));
+        expect(document.getElementById("row-label")!.textContent, name).toBe(name);
+        expectPlaced("handle", "sortable", `Reorder ${name}`, name);
+      }
+    });
+
+    it("writes bb's own groups in the language's words, in the row and its handle", () => {
+      for (const [key, name] of [
+        ["threads", "Threads"],
+        ["pinned", "Pinned"],
+        ["project:proj_personal", "Personal"],
+        ["machine:no-machine", "No machine"],
+        ["machine:host_1", "Unknown machine"],
+      ] as const) {
+        restart(groupRow(key, name));
+        const shown = general(name) ?? name;
+        expect(document.getElementById("row-label")!.textContent, key).toBe(shown);
+        expectPlaced("handle", "sortable", `Reorder ${name}`, name, shown);
+      }
+    });
+  });
+
   describe("the footer's own icons in its customize mode", () => {
     it.each(["Settings", "Servers", "Report a bug"])("translates the handle around bb's label %j", (name) => {
       start(footerIcon(name));
@@ -427,6 +472,46 @@ describe.each(REGISTRY)("the hints around a runtime name in %s (#208, #162)", (l
     expectUsual("handle", "Reorder Settings");
     restart(`<div><button type="button" id="handle" aria-label="Reorder Settings"></button><span>Settings</span></div>`);
     expectUsual("handle", "Reorder Settings");
+  });
+
+  describe("a name that bb writes after its hint (#208)", () => {
+    async function settle(instance: Translator) {
+      await Promise.resolve();
+      instance.flush();
+    }
+    const rename = (id: string, name: string) => ((document.getElementById(id)!.firstChild as Text).data = name);
+
+    it("reads a marketplace's row again when its name comes", async () => {
+      window.history.replaceState(null, "", "/settings/marketplaces");
+      const instance = start(marketplaceRow("Old Market", "New Market"));
+      expect(hint("mp-refresh")).toBe("Refresh New Market");
+      rename("mp-title", "New Market");
+      await settle(instance);
+      expectPlaced("mp-switch", "marketplace", "Enable New Market", "New Market");
+      expectPlaced("mp-refresh", "marketplace", "Refresh New Market", "New Market");
+    });
+
+    it("reads the banner's row again when the plugin's name comes", async () => {
+      window.history.replaceState(null, "", "/plugins");
+      const instance = start(
+        `<div id="plugins-installed-results" data-resource-collection-scroll=""><div>` +
+          `${notRunningBanner("Acme", "1 plugin isn’t running", "View details for Acme Notes")}</div></div>`,
+      );
+      expectUsual("banner-open", "View details for Acme Notes");
+      rename("banner-name", "Acme Notes");
+      await settle(instance);
+      expectPlaced("banner-open", "plugin", "View details for Acme Notes", "Acme Notes");
+    });
+
+    it.each(SORTABLE_LISTS)("reads a handle again when its row's label comes, in %s", async (_list, row) => {
+      const instance = start(row("QA section", "Reorder Settings"));
+      expectUsual("handle", "Reorder Settings");
+      rename("row-label", "Settings");
+      await settle(instance);
+      const shown = document.getElementById("row-label")!.textContent!;
+      expect(shown).toBe(general("Settings") ?? "Settings");
+      expectPlaced("handle", "sortable", "Reorder Settings", "Settings", shown);
+    });
   });
 
   describe("the templates around bb's labels and a person's keys", () => {

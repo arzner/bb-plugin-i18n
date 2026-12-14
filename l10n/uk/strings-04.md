@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remote access | Віддалений доступ | plugin connect (label) | `src/bb-0.51-11.json` |
+| Remote access and hosted services start once it does. | Віддалений доступ і хмарні сервіси запрацюють, щойно це станеться. | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Remote access and hosted services use this account. | Віддалений доступ і хмарні сервіси використовують цей обліковий запис. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | Віддалений доступ через getbb.app — цей bb стає доступним за адресою https://\<handle\>.getbb.app. Вимкни, щоб перекрити будь-який віддалений доступ. | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
 | Remote server | Віддалений сервер | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Remove | Прибрати | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
@@ -1003,8 +1006,5 @@
 | Thread history | Історія треду | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
 | Thread ids whose child threads are collapsed. | ID тредів, дочірні треди яких згорнуто. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread info | Відомості про тред | index (tooltip) | `src/bb-0.51-07.json` |
-| Thread is archived | Тред в архіві | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread lifecycles shown in the list: active, archived, or both. At least one is required. | Етапи життя тредів, показані в списку: активні, архівовані або обидва. Потрібен принаймні один. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Thread link copied | Посилання на тред скопійовано | index (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

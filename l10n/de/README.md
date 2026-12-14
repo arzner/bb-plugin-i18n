@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
 | templates | 142 |
-| hints with the name their place shows | 55 |
+| hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 12 |
 | sentences translated as one unit | 51 |
@@ -280,6 +280,8 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a skill's page and its card in the skills registry | Aktionen für Skill „`{name}`“ |
 | Enable `{name}` | an automation's row and the header of its page | Automatisierung „`{name}`“ aktivieren |
 | Disable `{name}` | an automation's row and the header of its page | Automatisierung „`{name}`“ deaktivieren |
+| Enable `{name}`. {label} | an automation's row and the header of its page | Automatisierung „`{name}`“ aktivieren. {label} |
+| Disable `{name}`. {label} | an automation's row and the header of its page | Automatisierung „`{name}`“ deaktivieren. {label} |
 | `{name}` actions | an automation's row and the header of its page | Aktionen für Automatisierung „`{name}`“ |
 | `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Details zum Plugin „`{name}`“ öffnen |
 | View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Details zum Plugin „`{name}`“ ansehen |

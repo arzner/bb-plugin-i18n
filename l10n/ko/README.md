@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4400 |
+| translated | 4403 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 144 |
-| hints with the name their place shows | 55 |
+| hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 12 |
 | sentences translated as one unit | 51 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom instructions |
-| [2](strings-02.md) | Custom section ids that are collapsed. | Loading model picker |
-| [3](strings-03.md) | Loading models | Remote access via getbb.app — this bb be… |
-| [4](strings-04.md) | Remote server | Thread list |
-| [5](strings-05.md) | Thread list couldn't load. | → rendering first cut |
+| [1](strings-01.md) | % left | Custom date and time |
+| [2](strings-02.md) | Custom environments, machine plugins, an… | Loading microphones |
+| [3](strings-03.md) | Loading microphones. | Remote access |
+| [4](strings-04.md) | Remote access and hosted services start… | Thread is archived |
+| [5](strings-05.md) | Thread lifecycles shown in the list: act… | → rendering first cut |
 
 ## Templates
 
@@ -278,6 +278,8 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a skill's page and its card in the skills registry | “`{name}`” 스킬 작업 |
 | Enable `{name}` | an automation's row and the header of its page | “`{name}`” 자동화 사용 |
 | Disable `{name}` | an automation's row and the header of its page | “`{name}`” 자동화 사용 안 함 |
+| Enable `{name}`. {label} | an automation's row and the header of its page | “`{name}`” 자동화 사용. {label} |
+| Disable `{name}`. {label} | an automation's row and the header of its page | “`{name}`” 자동화 사용 안 함. {label} |
 | `{name}` actions | an automation's row and the header of its page | “`{name}`” 자동화 작업 |
 | `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 세부 정보 열기 |
 | View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 세부 정보 보기 |

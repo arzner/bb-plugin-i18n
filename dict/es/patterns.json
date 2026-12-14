@@ -181,6 +181,8 @@
   { "en": "{name} actions", "es": "Acciones de la habilidad «{name}»", "place": "skill" },
   { "en": "Enable {name}", "es": "Activar la automatización «{name}»", "place": "automation" },
   { "en": "Disable {name}", "es": "Desactivar la automatización «{name}»", "place": "automation" },
+  { "en": "Enable {name}. {label}", "es": "Activar la automatización «{name}». {label}", "place": "automation" },
+  { "en": "Disable {name}. {label}", "es": "Desactivar la automatización «{name}». {label}", "place": "automation" },
   { "en": "{name} actions", "es": "Acciones de la automatización «{name}»", "place": "automation" },
   { "en": "{n} changed lines.", "es": "{n} líneas cambiadas." },
   { "en": "Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions", "es": "Mostrando los primeros archivos cambiados: {n}; en la parte mostrada, inserciones: {n2}, eliminaciones: {n3}" },

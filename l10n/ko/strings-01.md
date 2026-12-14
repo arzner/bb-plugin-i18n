@@ -95,6 +95,7 @@
 | Add a persistent machine in Settings → Machines to inspect its storage. | 저장 공간을 살펴보려면 설정 → 머신에서 상시 머신을 추가하세요. | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Add a preset… | 프리셋 추가… | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Add a project | 프로젝트 추가 | ProjectsSettingsSection (text) | `src/bb-0.51-01.json` |
+| Add a prompt before changing this automation. | 이 자동화를 변경하기 전에 프롬프트를 추가하세요. | plugin automations (text) | `src/bb-0.52-02.json` |
 | Add a route | 경로 추가 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add address | 주소 추가 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add another machine | 다른 머신 추가 | OnboardingFirstRun (title) | `src/bb-0.51-01.json` |
@@ -213,6 +214,7 @@
 | Already connected | 이미 연결됨 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Already connected. | 이미 연결되어 있습니다. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Already open — focus pane | 이미 열려 있음 — 창으로 이동 | index (label) | `src/bb-0.51-01.json` |
+| Already ran. Edit to reschedule. | 이미 실행되었습니다. 다시 예약하려면 편집하세요. | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
 | Also from the CLI: | CLI에서도 가능: | SettingsView (text) | `src/bb-0.51-01.json` |
 | Also linked to | 다른 연결 대상: | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Also look in this absolute project directory on that machine | 해당 머신의 이 절대 경로 프로젝트 디렉터리도 검색 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1009,7 +1011,5 @@
 | Custom | 사용자 지정 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | 사용자 지정 에이전트 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Custom date and time | 사용자 지정 날짜 및 시간 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
-| Custom environments, machine plugins, and browser control | 사용자 지정 환경, 머신 플러그인, 브라우저 제어 | SettingsView (headline) | `src/bb-0.51-02.json` |
-| Custom instructions | 사용자 지정 지침 | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

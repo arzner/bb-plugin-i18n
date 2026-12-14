@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4357 |
+| translated | 4360 |
 | kept in English on purpose | 53 |
 | same as English | 35 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 147 |
-| hints with the name their place shows | 55 |
+| hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 12 |
 | sentences translated as one unit | 51 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom instructions |
-| [2](strings-02.md) | Custom section ids that are collapsed. | Loading model picker |
-| [3](strings-03.md) | Loading models | Remote server |
-| [4](strings-04.md) | Remove | Thread list couldn't load. |
-| [5](strings-05.md) | Thread Management | → rendering first cut |
+| [1](strings-01.md) | % left | Custom date and time |
+| [2](strings-02.md) | Custom environments, machine plugins, an… | Loading microphones |
+| [3](strings-03.md) | Loading microphones. | Remote access and hosted services start… |
+| [4](strings-04.md) | Remote access and hosted services use th… | Thread lifecycles shown in the list: act… |
+| [5](strings-05.md) | Thread link copied | → rendering first cut |
 
 ## Templates
 
@@ -283,6 +283,8 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a skill's page and its card in the skills registry | Acciones de la habilidad «`{name}`» |
 | Enable `{name}` | an automation's row and the header of its page | Activar la automatización «`{name}`» |
 | Disable `{name}` | an automation's row and the header of its page | Desactivar la automatización «`{name}`» |
+| Enable `{name}`. {label} | an automation's row and the header of its page | Activar la automatización «`{name}`». {label} |
+| Disable `{name}`. {label} | an automation's row and the header of its page | Desactivar la automatización «`{name}`». {label} |
 | `{name}` actions | an automation's row and the header of its page | Acciones de la automatización «`{name}`» |
 | `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Ver detalles del plugin «`{name}`» |
 | View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Ver detalles del plugin «`{name}`» |

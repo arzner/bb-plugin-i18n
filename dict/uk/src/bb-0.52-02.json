@@ -878,5 +878,17 @@
  {
   "en": "Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on.",
   "uk": "Показувати попередження на бічній панелі, поки ця машина не в мережі. Типово для машин невідомого типу: увімкнено."
+ },
+ {
+  "en": "Already ran. Edit to reschedule.",
+  "uk": "Уже виконано. Відредагуй, щоб запланувати знову."
+ },
+ {
+  "en": "Missed its run time. Edit to reschedule.",
+  "uk": "Час запуску пропущено. Відредагуй, щоб запланувати знову."
+ },
+ {
+  "en": "Add a prompt before changing this automation.",
+  "uk": "Додай промпт, перш ніж змінювати цю автоматизацію."
  }
 ]

@@ -178,6 +178,8 @@
   { "en": "{name} actions", "ko": "“{name}” 스킬 작업", "place": "skill" },
   { "en": "Enable {name}", "ko": "“{name}” 자동화 사용", "place": "automation" },
   { "en": "Disable {name}", "ko": "“{name}” 자동화 사용 안 함", "place": "automation" },
+  { "en": "Enable {name}. {label}", "ko": "“{name}” 자동화 사용. {label}", "place": "automation" },
+  { "en": "Disable {name}. {label}", "ko": "“{name}” 자동화 사용 안 함. {label}", "place": "automation" },
   { "en": "{name} actions", "ko": "“{name}” 자동화 작업", "place": "automation" },
   { "en": "{n} changed lines.", "ko": "{n}줄이 변경되었습니다." },
   { "en": "Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions", "ko": "처음 {n}개의 변경된 파일만 표시합니다. 표시된 부분: 추가 {n2}줄, 삭제 {n3}줄" },

@@ -176,6 +176,8 @@
   { "en": "{name} actions", "de": "Aktionen für Skill „{name}“", "place": "skill" },
   { "en": "Enable {name}", "de": "Automatisierung „{name}“ aktivieren", "place": "automation" },
   { "en": "Disable {name}", "de": "Automatisierung „{name}“ deaktivieren", "place": "automation" },
+  { "en": "Enable {name}. {label}", "de": "Automatisierung „{name}“ aktivieren. {label}", "place": "automation" },
+  { "en": "Disable {name}. {label}", "de": "Automatisierung „{name}“ deaktivieren. {label}", "place": "automation" },
   { "en": "{name} actions", "de": "Aktionen für Automatisierung „{name}“", "place": "automation" },
   { "en": "{n} changed lines.", "de": "{n} geänderte Zeilen." },
   { "en": "Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions", "de": "Die ersten geänderten Dateien werden angezeigt: {n}; im angezeigten Teil eingefügt: {n2}, gelöscht: {n3}" },

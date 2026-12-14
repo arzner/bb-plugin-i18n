@@ -5038,6 +5038,8 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "スキル「{name}」の操作", place: "skill" },
   { en: "Enable {name}", text: "オートメーション「{name}」を有効にする", place: "automation" },
   { en: "Disable {name}", text: "オートメーション「{name}」を無効にする", place: "automation" },
+  { en: "Enable {name}. {label}", text: "オートメーション「{name}」を有効にする。{label}", place: "automation" },
+  { en: "Disable {name}. {label}", text: "オートメーション「{name}」を無効にする。{label}", place: "automation" },
   { en: "{name} actions", text: "オートメーション「{name}」の操作", place: "automation" },
   { en: "{name} plugin details", text: "プラグイン「{name}」の詳細を開く", place: "plugin" },
   { en: "View details for {name}", text: "プラグイン「{name}」の詳細を見る", place: "plugin" },

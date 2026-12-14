@@ -178,6 +178,8 @@
   { "en": "{name} actions", "ja": "スキル「{name}」の操作", "place": "skill" },
   { "en": "Enable {name}", "ja": "オートメーション「{name}」を有効にする", "place": "automation" },
   { "en": "Disable {name}", "ja": "オートメーション「{name}」を無効にする", "place": "automation" },
+  { "en": "Enable {name}. {label}", "ja": "オートメーション「{name}」を有効にする。{label}", "place": "automation" },
+  { "en": "Disable {name}. {label}", "ja": "オートメーション「{name}」を無効にする。{label}", "place": "automation" },
   { "en": "{name} actions", "ja": "オートメーション「{name}」の操作", "place": "automation" },
   { "en": "{n} changed lines.", "ja": "{n} 行の変更があります。" },
   { "en": "Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed file; shown slice: {n2} insertions, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertion, {n3} deletions|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletion|Showing the first {n} changed files; shown slice: {n2} insertions, {n3} deletions", "ja": "最初の {n} 件の変更されたファイルを表示しています。表示部分: {n2} 行追加、{n3} 行削除" },

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading microphones. | 正在載入麥克風。 | SettingsView (text) | `src/bb-0.51-04.json` |
+| Loading model picker | 正在載入模型選擇器 | thread-and-compose (label) | `src/bb-0.51-04.json` |
 | Loading models | 正在載入模型 | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
 | Loading models from the selected machine... | 正在從所選機器載入模型… | root-compose (text) | `src/bb-0.51-04.json` |
 | Loading models... | 正在載入模型… | root-compose, thread-and-compose, thread-detail (text) | `src/bb-0.51-04.json` |
@@ -187,6 +189,7 @@
 | Microphone is unavailable or already in use | 麥克風無法使用或已被佔用 | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | Microphone permission denied | 麥克風權限被拒絕 | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | Microphone warning: open voice preferences | 麥克風警告：開啟語音偏好設定 | plugin-frontend (text) | `src/bb-0.51-04.json` |
+| Missed its run time. Edit to reschedule. | 已錯過執行時間。編輯以重新排程。 | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
 | Missing | 遺失 | ToolsView (label) | `src/bb-0.51-04.json` |
 | Missing core segment parent-thread | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-04.json` |
 | Mixed | 混合 | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-04.json` |
@@ -1008,8 +1011,5 @@
 | Reloading… | 正在重新載入… | ToolsView (label) | `src/bb-0.51-05.json` |
 | Remote | 遠端 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Remote access | 遠端存取 | plugin connect (label) | `src/bb-0.51-11.json` |
-| Remote access and hosted services start once it does. | 完成後，遠端存取和託管服務即會啟動。 | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Remote access and hosted services use this account. | 遠端存取和託管服務使用此帳號。 | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | 透過 getbb.app 遠端存取 — 此 bb 可透過 https://\<handle\>.getbb.app 連線。停用即可切斷所有遠端存取。 | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

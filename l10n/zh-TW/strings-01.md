@@ -95,6 +95,7 @@
 | Add a persistent machine in Settings → Machines to inspect its storage. | 在「設定 → 機器」中新增一台常駐機器，即可檢視其儲存空間。 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Add a preset… | 新增預設組合… | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Add a project | 新增專案 | ProjectsSettingsSection (text) | `src/bb-0.51-01.json` |
+| Add a prompt before changing this automation. | 變更此自動化前請先新增提示詞。 | plugin automations (text) | `src/bb-0.52-02.json` |
 | Add a route | 新增路由 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add address | 新增位址 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add another machine | 新增另一台機器 | OnboardingFirstRun (title) | `src/bb-0.51-01.json` |
@@ -213,6 +214,7 @@
 | Already connected | 已連線 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Already connected. | 已連線。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Already open — focus pane | 已開啟 — 聚焦窗格 | index (label) | `src/bb-0.51-01.json` |
+| Already ran. Edit to reschedule. | 已執行過。編輯以重新排程。 | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
 | Also from the CLI: | 也可透過 CLI： | SettingsView (text) | `src/bb-0.51-01.json` |
 | Also linked to | 也關聯到 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Also look in this absolute project directory on that machine | 同時在那台機器上的這個絕對專案目錄中尋找 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1009,7 +1011,5 @@
 | Custom | 自訂 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | 自訂代理程式 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Custom date and time | 自訂日期和時間 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
-| Custom environments, machine plugins, and browser control | 自訂環境、機器外掛和瀏覽器控制 | SettingsView (headline) | `src/bb-0.51-02.json` |
-| Custom instructions | 自訂指令 | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

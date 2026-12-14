@@ -878,5 +878,17 @@
  {
   "en": "Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on.",
   "ko": "이 머신이 오프라인인 동안 사이드바에 경고를 표시합니다. 유형을 알 수 없는 머신 기본값: 켬."
+ },
+ {
+  "en": "Already ran. Edit to reschedule.",
+  "ko": "이미 실행되었습니다. 다시 예약하려면 편집하세요."
+ },
+ {
+  "en": "Missed its run time. Edit to reschedule.",
+  "ko": "실행 시간이 지났습니다. 다시 예약하려면 편집하세요."
+ },
+ {
+  "en": "Add a prompt before changing this automation.",
+  "ko": "이 자동화를 변경하기 전에 프롬프트를 추가하세요."
  }
 ]

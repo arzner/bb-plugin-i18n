@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 143 |
-| hints with the name their place shows | 55 |
+| hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 14 |
 | sentences translated as one unit | 51 |
@@ -281,6 +281,8 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a skill's page and its card in the skills registry | Действия с навыком «`{name}`» |
 | Enable `{name}` | an automation's row and the header of its page | Включить автоматизацию «`{name}`» |
 | Disable `{name}` | an automation's row and the header of its page | Отключить автоматизацию «`{name}`» |
+| Enable `{name}`. {label} | an automation's row and the header of its page | Включить автоматизацию «`{name}`». {label} |
+| Disable `{name}`. {label} | an automation's row and the header of its page | Отключить автоматизацию «`{name}`». {label} |
 | `{name}` actions | an automation's row and the header of its page | Действия с автоматизацией «`{name}`» |
 | `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Подробнее о плагине «`{name}`» |
 | View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Подробнее о плагине «`{name}`» |

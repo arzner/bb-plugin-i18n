@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 144 |
-| hints with the name their place shows | 55 |
+| hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 11 |
 | sentences translated as one unit | 51 |
@@ -280,6 +280,8 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a skill's page and its card in the skills registry | 技能“`{name}`”的操作 |
 | Enable `{name}` | an automation's row and the header of its page | 启用自动化“`{name}`” |
 | Disable `{name}` | an automation's row and the header of its page | 停用自动化“`{name}`” |
+| Enable `{name}`. {label} | an automation's row and the header of its page | 启用自动化“`{name}`”。{label} |
+| Disable `{name}`. {label} | an automation's row and the header of its page | 停用自动化“`{name}`”。{label} |
 | `{name}` actions | an automation's row and the header of its page | 自动化“`{name}`”的操作 |
 | `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 打开插件“`{name}`”的详情 |
 | View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 查看插件“`{name}`”的详情 |

@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4399 |
+| translated | 4402 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 143 |
-| hints with the name their place shows | 55 |
+| hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 12 |
 | sentences translated as one unit | 51 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom instructions |
-| [2](strings-02.md) | Custom section ids that are collapsed. | Loading microphones. |
-| [3](strings-03.md) | Loading model picker | Remote access and hosted services use th… |
-| [4](strings-04.md) | Remote access via getbb.app — this bb be… | Thread link copied |
-| [5](strings-05.md) | Thread list | → rendering first cut |
+| [1](strings-01.md) | % left | Custom date and time |
+| [2](strings-02.md) | Custom environments, machine plugins, an… | Loading memories… |
+| [3](strings-03.md) | Loading microphones | Remote |
+| [4](strings-04.md) | Remote access | Thread info |
+| [5](strings-05.md) | Thread is archived | → rendering first cut |
 
 ## Templates
 
@@ -279,6 +279,8 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a skill's page and its card in the skills registry | Дії з навичкою «`{name}`» |
 | Enable `{name}` | an automation's row and the header of its page | Увімкнути автоматизацію «`{name}`» |
 | Disable `{name}` | an automation's row and the header of its page | Вимкнути автоматизацію «`{name}`» |
+| Enable `{name}`. {label} | an automation's row and the header of its page | Увімкнути автоматизацію «`{name}`». {label} |
+| Disable `{name}`. {label} | an automation's row and the header of its page | Вимкнути автоматизацію «`{name}`». {label} |
 | `{name}` actions | an automation's row and the header of its page | Дії з автоматизацією «`{name}`» |
 | `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Подробиці про плагін «`{name}`» |
 | View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Подробиці про плагін «`{name}`» |

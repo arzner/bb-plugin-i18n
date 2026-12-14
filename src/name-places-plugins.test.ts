@@ -492,6 +492,26 @@ describe.each(REGISTRY)("the name hints #187 left English in %s (#195)", (locale
       expectPlaced("auto-menu", "automation", `${name} actions`, name);
     });
 
+    it.each(NAMES)("translates the wrapper around that switch around the name %j and bb's reason (#208)", (name) => {
+      window.history.replaceState(null, "", "/plugins/automations/automations");
+      const reasonOf = (value: string) => general(value) ?? value;
+      for (const reason of ["Already ran. Edit to reschedule.", "Missed its run time. Edit to reschedule."]) {
+        for (const enabled of [true, false]) {
+          restart(automationRow(name, enabled, name, reason));
+          const english = `${enabled ? "Disable" : "Enable"} ${name}. ${reason}`;
+          const output = hint("auto-reason");
+          expect(output, english).toBe(hints.translate("automation", english, name, name, reasonOf));
+          expect(output, english).toContain(name);
+          expect(output, english).toContain(exact(reason));
+          expect(output, english).not.toContain("reschedule");
+          expectPlaced("auto-switch", "automation", `${enabled ? "Disable" : "Enable"} ${name}`, name);
+        }
+      }
+      // A wrapper that names another automation keeps its hint.
+      restart(automationRow("QA section", true, "Settings", "Already ran. Edit to reschedule."));
+      expect(hint("auto-reason")).toBe("Disable Settings. Already ran. Edit to reschedule.");
+    });
+
     it.each(NAMES)("translates the menu in an automation's header around the name %j, not the switch", (name) => {
       for (const path of [
         "/plugins/automations/automations/proj_1/auto_1",

@@ -6283,6 +6283,8 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "Действия с навыком «{name}»", place: "skill" },
   { en: "Enable {name}", text: "Включить автоматизацию «{name}»", place: "automation" },
   { en: "Disable {name}", text: "Отключить автоматизацию «{name}»", place: "automation" },
+  { en: "Enable {name}. {label}", text: "Включить автоматизацию «{name}». {label}", place: "automation" },
+  { en: "Disable {name}. {label}", text: "Отключить автоматизацию «{name}». {label}", place: "automation" },
   { en: "{name} actions", text: "Действия с автоматизацией «{name}»", place: "automation" },
   { en: "{name} plugin details", text: "Подробнее о плагине «{name}»", place: "plugin" },
   { en: "View details for {name}", text: "Подробнее о плагине «{name}»", place: "plugin" },

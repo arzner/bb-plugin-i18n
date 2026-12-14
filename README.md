@@ -404,9 +404,9 @@ is one of the entries for that place with exactly that name in place of
 | `account`: an account's row in the Account Pooler (Settings → Plugins → Account Pooler) and the titles of its dialogs | "Reorder {name}", "Open {name}", "{name} actions", "Open {name} details"; the dialogs' titles "Remove {name}?", "Sign in again to {name}" (#209) | the account's label, the first span in the row's button, kept as written there too; for a dialog's title (an `h2` that labels a dialog of the plugin, `ACCOUNT_DIALOG_SELECTOR`), the label between the title's words, the title never read by an exact key or an ordinary template ("Remove project?" of an account labelled "project") |
 | `connection`: an MCP connection's row (Settings → Plugins → MCP connections) | "Open {name}" | the connection's name in the row's button, above its address, kept as written there too |
 | `skill`: the menu in the header of a skill's page (the library's or the registry's, on its own address or in a panel beside a thread; told by the plugin's root and the page's header, the plugin's only `h1`), and a skill's card in the registry (the plugin's resource card: the empty button over it, the corner `[data-row-action]` with the button that forks the skill) | "{name} actions"; the card's "View details for {name}", "Fork {name} into a new bb skill" and the fork button's tooltip "Fork {name}" (#162) | the page's one heading; the card's title; both kept as written there too |
-| `automation`: an automation's row (its switch, also one bb turned off with a reason, and its menu) and the menu in the header of its page (also while it is edited, and in a panel beside a thread) | "Enable {name}", "Disable {name}", "{name} actions" | the name in the row's button; the page's one heading; both kept as written there too |
-| `marketplace`: a plugin marketplace's row in Settings → Plugin marketplaces (`/settings/marketplaces`: a `li` of the details, then the controls) | "Enable {name}", "Refresh {name}", "Remove {name}" (#208) | the marketplace's display name, the first text of the row's title line, right before its id in monospace |
-| `sortable`: the handle of a row in a list sorted by dragging (`button[aria-roledescription="sortable"]`, #208): the sidebar's customize lists (its navigation, the thread list's groups), the footer's customize list (its icons and its "more" list), the new tab page's actions, Settings → Sidebar footer, the providers in Settings and in the dialog that adds a machine, and the project Personal | "Reorder {name}" | the row's label: an element of the row beside the handle with nothing but that text, as the row shows it (bb's own label in the language's words, a section's name as written); a footer icon shows its label only in a tooltip, so its hint gives it, bb's label in the language's words. A project's and an account's handle are their places' |
+| `automation`: an automation's row (its switch, also one bb turned off with a reason and the focusable wrapper around that one, and its menu) and the menu in the header of its page (also while it is edited, and in a panel beside a thread) | "Enable {name}", "Disable {name}", "Enable {name}. {label}", "Disable {name}. {label}" (the wrapper, bb's reason as the label, #208), "{name} actions" | the name in the row's button; the page's one heading; both kept as written there too |
+| `marketplace`: a plugin marketplace's row in Settings → Plugin marketplaces (`/settings/marketplaces`: a `li` of the details, then the controls) | "Enable {name}", "Refresh {name}", "Remove {name}" (#208) | the marketplace's display name, the first text of the row's title line, right before its id in monospace, kept as written there too (a badge beside it, "Official", is bb's) |
+| `sortable`: the handle of a row in a list sorted by dragging (`button[aria-roledescription="sortable"]`, #208): the sidebar's customize lists (its navigation, the thread list's groups), the footer's customize list (its icons and its "more" list), the new tab page's actions, Settings → Sidebar footer, the providers in Settings and in the dialog that adds a machine, and the project Personal | "Reorder {name}" | the row's label: an element of the row beside the handle with nothing but that text, as the row shows it (bb's own label in the language's words; a custom section's, a project's or a machine's name in the thread list's customize list as written, its row keyed `section:`, `project:` or `machine:` like the sidebar's group, not Personal or "No machine"); a footer icon shows its label only in a tooltip, so its hint gives it, bb's label in the language's words. A project's and an account's handle are their places' |
 | `csv`: the table of a CSV file's preview (bb's FilePreview: the `table.table-fixed.border-separate.border-spacing-0.font-mono` in its `div.persistent-scrollbar`, an `aria-label` that ends in " CSV preview"; any other table, a plugin's too, is not the place) | "{name} CSV preview" | the file's name, the hint without bb's " CSV preview": bb writes nothing else there, so the name may read like a key ("Settings") or start with another template's words ("Open workspace in Rome.csv"); a hint that ends the same way anywhere else ("Project: Sales CSV preview") is not the place's |
 
 The name goes into the translation byte for byte: a thread titled "Notes
@@ -437,10 +437,11 @@ panel and the thread info ("Open <path>": the row shows only the file's
 base name, the hint the whole path), the tooltip of a timeline row from or
 to another thread (`title="Sent to <thread>"`, "Message from <thread>": one
 string around the thread's name, while the row itself is a
-[sentence](#sentences-split-into-pieces) with the name as its slot), and the hint of the focusable wrapper bb puts
+[sentence](#sentences-split-into-pieces) with the name as its slot). The hint of the focusable wrapper bb puts
 around an automation's switch it turned off with a reason ("Disable
-<name>. Already ran. Edit to reschedule.": a name hint and bb's reason in
-one string, #208; the switch inside it is translated). The project menu "<project> actions" of bb's
+<name>. Already ran. Edit to reschedule.") is the switch's entry with
+bb's reason as its `{label}` ("Disable {name}. {label}", #208; ja and zh
+join the two with 「。」). The project menu "<project> actions" of bb's
 app header is not rendered by bb 0.52: only the archived views show it,
 and bb sends those to Settings → Archived.
 
@@ -1144,9 +1145,13 @@ placeholders:
 - `{n}`, `{n2}`, … match a number only: digits, optionally a decimal part or
   thousands separators (`3`, `1.5`, `1,024`). bb writes some counts with the
   browser's number format (`toLocaleString`): "1,000" in English, "1.000"
-  in German (read as a decimal, which picks the plural form of one, so
-  such a template has a single form), "1 000" in Russian, Ukrainian or
-  French. A count grouped by threes with a no-break space (U+00A0: Russian,
+  in German, "1 000" in Russian, Ukrainian or French. Where the browser's
+  own number format groups digits with a dot (German, Brazilian
+  Portuguese, …), a count grouped by threes with dots is a whole number:
+  "1.000 installs" takes the plural form of a thousand, and "1.000.000"
+  matches too (#208); elsewhere a dot is a decimal point. A decimal that
+  bb writes with JavaScript's own dot ("1.125 hour limit") reads there as
+  a thousand and more for its plural form, its value as written. A count grouped by threes with a no-break space (U+00A0: Russian,
   Ukrainian, Polish, …), a narrow no-break space (U+202F: French) or an
   apostrophe (U+0027 or U+2019: Swiss German) is read too, as the last
   resort where no template reads the label as before (#230), so a name
@@ -1931,9 +1936,9 @@ section.
   groups with another mark leaves such a label English: the Diff tab's
   "{n} changed lines." of a file whose diff loads on demand, and the CSV
   notes (#218); a `{name}` in their place would keep any count but also
-  read words as one ("Showing the first 10 non-empty rows."). A German
-  "1.000" reads as a decimal and picks the plural form of one, so a
-  template a German browser's count may reach has a single form. A row's
+  read words as one ("Showing the first 10 non-empty rows."). A
+  "1.000" reads as a thousand where the browser's own number format
+  groups with dots (#208), as a decimal elsewhere. A row's
   `{n}` reads bb's raw digits only (bb 0.52 writes every row's count so);
   a count bb writes with the browser's format in a text node of its own
   is a row's fixed slot (the long-file note, "Too large to display (…)",

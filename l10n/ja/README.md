@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 144 |
-| hints with the name their place shows | 55 |
+| hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 11 |
 | sentences translated as one unit | 53 |
@@ -278,6 +278,8 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a skill's page and its card in the skills registry | スキル「`{name}`」の操作 |
 | Enable `{name}` | an automation's row and the header of its page | オートメーション「`{name}`」を有効にする |
 | Disable `{name}` | an automation's row and the header of its page | オートメーション「`{name}`」を無効にする |
+| Enable `{name}`. {label} | an automation's row and the header of its page | オートメーション「`{name}`」を有効にする。{label} |
+| Disable `{name}`. {label} | an automation's row and the header of its page | オートメーション「`{name}`」を無効にする。{label} |
 | `{name}` actions | an automation's row and the header of its page | オートメーション「`{name}`」の操作 |
 | `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の詳細を開く |
 | View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の詳細を見る |
