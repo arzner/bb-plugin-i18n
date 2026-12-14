@@ -98,7 +98,9 @@ export interface RowPiece {
   readonly raw?: string;
   /**
    * In a protected subtree, under `translate="no"`, or a plugin name: only a
-   * fixed slot may take it.
+   * fixed slot may take it. Read only where a translated slot would take
+   * the piece and every other piece of the row fits its slot: it may be a
+   * getter that reads the page.
    */
   readonly locked: boolean;
 }
@@ -589,7 +591,7 @@ export function compileRows(
       const slot = alternative.slots[index]!;
       if (slot.kind === "FIXED") continue;
       const piece = pieces[start + index]!;
-      if (piece.locked || piece.text === null) return null;
+      if (piece.text === null) return null;
       if (slot.literal !== null) {
         if (piece.text !== slot.literal) return null;
         continue;
@@ -600,6 +602,10 @@ export function compileRows(
       // row is read piece by piece.
       if (userTranslates(piece.text)) pieceWise = true;
       slot.names.forEach((name, position) => values.set(name, found[position + 1]!));
+    }
+    // Last: whether a piece is locked is the costly question.
+    for (let index = 0; index < alternative.slots.length; index += 1) {
+      if (alternative.slots[index]!.kind !== "FIXED" && pieces[start + index]!.locked) return null;
     }
     if (pieceWise) {
       return {

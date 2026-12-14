@@ -1567,9 +1567,15 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   the longer row ("Showing the first " and " lines." around "1 of 2").
   Each row word looks for its row first without writing anything: a row
   that holds a piece it would take is taken apart when the word comes
-  before that row's first translated piece. Then the pieces of the rows
-  taken apart and the words that found a row are read in document order:
-  the page reads as a first render of it would. Only the elements above
+  before that row's first translated piece, and so is one that a row word
+  bb adds would take a piece of, in whatever element bb adds it. Then the
+  pieces of the rows taken apart and the words that found a row are read
+  in document order: the page reads as a first render of it would. A row
+  bb moves is read again where it reads otherwise than when it was found:
+  bb changed it off the page, where the plugin sees nothing. A text that
+  shows a translation of ours stands for its English, so bb writing the
+  user's word for a label ("branch" for "Settings") as its new English is
+  a change of the text too. Only the elements above
   bb's change are looked at, once per update, each element read once, and
   only where a row stands or waits: a list of labels, an agent's streamed
   words or a count that ticks read no row, and a timer after a row writes
@@ -1919,9 +1925,7 @@ section.
   they looked through: a row that comes together only because bb removed
   texts from a larger element (one with more than 16 pieces or 64 texts
   when the words were read, a list) is found only when bb renders one of
-  its words again. So is a row a word of ours completes that bb moves out
-  of an element it had taken off the page in an earlier update, into a
-  place no row word looked through. The hover hint (`title`) of a
+  its words again. The hover hint (`title`) of a
   timeline row is bb's whole English sentence in one string; rows do not
   translate it.
 - A timeline search row ("Searched for useState in src") is one sentence

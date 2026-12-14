@@ -606,6 +606,8 @@ interface RowState {
    * (`rowTextChanged`).
    */
   readonly reads: readonly Text[];
+  /** The English of each of `reads` when the row was found (`Translator.rowStands`). */
+  readonly english: readonly string[];
   /**
    * The texts read from its first piece to its last, the pieces included:
    * any change by bb there but in a fixed piece takes the row apart, in
@@ -630,8 +632,7 @@ interface RowState {
  * again (`Translator.translateTextNode`), which a text of ours otherwise
  * does not: `"row"`, always (`rereadRows`: bb changed something around it,
  * it may complete its row now); `"moved"`, where bb moved it (it came in a
- * node bb took out of the page and put back, `Translator.detached`);
- * `"no"`, never.
+ * node bb added); `"no"`, never.
  */
 type RowLook = "row" | "moved" | "no";
 
@@ -651,7 +652,10 @@ interface RowRead {
   readonly container: Element;
   readonly nodes: readonly Text[];
   readonly pieces: readonly RowPiece[];
-  /** The whitespace-only text nodes before each piece (after the one before it). */
+  /**
+   * The whitespace-only text nodes before each piece (after the one before
+   * it); one in a protected area is never emptied (`applyRow`).
+   */
   readonly spaces: readonly (readonly Text[])[];
   /**
    * Every text read, in order: the pieces and all whitespace, also the
@@ -906,21 +910,24 @@ export class Translator {
    */
   private touched = new Touched();
   private spareTouched = new Touched();
+  /** Nodes bb added since the last flush: a text of ours in one moved (`RowLook`). */
+  private added = new Set<Node>();
   /**
-   * Nodes bb took out of the page (`removedNodes`): one that is queued
-   * again bb put back, here or elsewhere, so a text of ours in it moved
-   * (`RowLook`). Nodes bb only adds (a message's words streamed in) cost
-   * nothing. Replaced on revert.
-   */
-  private detached = new WeakSet<Node>();
-  /**
-   * The texts bb changed since the last flush and what each read before,
-   * where it is not known yet whether they fit other row slots now
+   * The texts bb changed since the last flush and the English each read
+   * before, or bb's first record of the change to read it from
+   * (`MutationRecord.oldValue`, read only when needed: a long text costs a
+   * copy), where it is not known yet whether they fit other row slots now
    * (`rowTextChanged`); `changing`, those of the flush running, until each
    * gets to `translateRow`.
    */
-  private changedFrom = new Map<Text, string>();
-  private changing = new Map<Text, string>();
+  private changedFrom = new Map<Text, string | MutationRecord>();
+  private changing = new Map<Text, string | MutationRecord>();
+  /**
+   * Whether each text bb changed read as whitespace only after its last
+   * change (`rowTextChanged`): its next change needs no `oldValue` to tell
+   * a flip. Replaced on revert.
+   */
+  private blankness = new WeakMap<Text, boolean>();
   /** The translated slots each text fits (`rowSlots`), forgotten all at once when it grows. */
   private rowSlotMemo = new Map<string, string>();
   /**
@@ -1066,6 +1073,17 @@ export class Translator {
    * else's.
    */
   private receive(records: readonly MutationRecord[]): void {
+    // bb changed the page, maybe in the middle of a pass (a custom
+    // element's callback on a hint the plugin wrote): what the pass read of
+    // it for the rows is read again.
+    if (this.rowReadCache.size > 0) this.rowReadCache.clear();
+    if (this.rowLocks.size > 0) this.rowLocks.clear();
+    if (this.rows !== null) {
+      // Before our pairs are forgotten: a text of ours stood for its English.
+      for (const record of records) {
+        if (record.type === "characterData") this.rowTextChanged(record.target as Text, record);
+      }
+    }
     this.forgetOverwritten(records);
     const places = this.nameHints === null ? null : new NamedPlaces(this.root);
     for (const record of records) {
@@ -1074,10 +1092,6 @@ export class Translator {
         places?.touched(record.target);
         this.queueMachineCheckbox(record.target);
         this.queueUsagePanel(record.target);
-        // A text a row was read from changed (a piece, the space between
-        // two, in any element of the row's): the row may be read again. A
-        // text filled in may complete a row.
-        this.rowTextChanged(record.target as Text, record.oldValue);
       } else if (record.type === "attributes") {
         if (record.attributeName === "aria-describedby") {
           places?.linked(record.target, record.oldValue);
@@ -1107,6 +1121,7 @@ export class Translator {
       } else {
         for (const added of record.addedNodes) {
           this.queue.add(added);
+          if (this.rows !== null) this.added.add(added);
           this.queueThreadLink(added);
           places?.touched(added, true);
           this.queueLabelledMenus(added);
@@ -1115,7 +1130,6 @@ export class Translator {
         if (record.removedNodes.length > 0) {
           places?.touched(record.target);
           for (const removed of record.removedNodes) {
-            if (this.rows !== null) this.detached.add(removed);
             places?.removed(removed, record.target);
             this.queueUsagePanelWithout(removed, record.target);
           }
@@ -1363,6 +1377,8 @@ export class Translator {
     const changing = this.changedFrom;
     this.changedFrom = this.changing;
     this.changing = changing;
+    const added = this.added;
+    if (added.size > 0) this.added = new Set();
     try {
       // First the rows around bb's changes, so that a new piece joins its
       // row instead of being translated alone.
@@ -1370,17 +1386,18 @@ export class Translator {
       touched.clear();
       for (const node of queued) {
         if (!node.isConnected) continue;
-        const moved = this.detached.has(node);
-        if (moved) this.detached.delete(node);
-        this.translateSubtree(node, true, moved);
+        this.translateSubtree(node, true, added.has(node));
       }
-      // A text bb changed that fits other row slots now (`translateRow`):
-      // a row word that waits above it may complete its row with it.
-      if (this.touched.size > 0) {
+      // A text bb changed that fits other row slots now, a row word that
+      // would take a piece of a row after it (`translateRow`), a row bb
+      // moved that reads otherwise now (`rowStands`): read again.
+      if (this.touched.size > 0 || this.staleRows.size > 0) {
         const late = this.touched;
         this.touched = touched;
         this.spareTouched = late;
-        this.rereadRows(NO_ROWS, late);
+        const lateStale = this.staleRows;
+        this.staleRows = new Set();
+        this.rereadRows(lateStale, late);
       }
     } finally {
       this.spareTouched.clear();
@@ -1391,6 +1408,8 @@ export class Translator {
       const records = this.observer?.takeRecords() ?? [];
       if (records.length > 0) this.receive(records);
     }
+    // What the second reading left for the rows (`translateRow`) comes next.
+    if (this.staleRows.size > 0 || this.touched.size > 0) this.scheduleFlush();
     this.pruneTouched();
     this.flushMissingSoon();
   }
@@ -1434,8 +1453,7 @@ export class Translator {
    * `protectedAreas`: whether the protected areas inside `node` are looked
    * through for labels of ours, which only a move can bring there; the
    * first pass, before anything is ours, skips them.
-   * `moved`: bb put `node` back after it took it out (`RowLook`), so a
-   * text of ours in it moved.
+   * `moved`: bb added `node` (`RowLook`), so a text of ours in it moved.
    */
   private translateSubtree(node: Node, protectedAreas: boolean, moved = false): void {
     const look: RowLook = moved ? "moved" : "no";
@@ -1563,6 +1581,13 @@ export class Translator {
       // comes apart, and the piece reads where it is now.
       if (!row.container.contains(node)) {
         this.dissolveRow(row, null);
+        return;
+      }
+      // A row bb moved (it came in a node bb added) that reads otherwise
+      // now: bb changed it off the page. Read again at the end of the
+      // flush, as on a first render.
+      if (look === "moved" && !this.staleRows.has(row) && !this.rowStands(row)) {
+        this.staleRows.add(row);
         return;
       }
       if (ours) {
@@ -2941,16 +2966,42 @@ export class Translator {
   private translateRow(node: Text, english: string): boolean {
     if (this.rows === null) return false;
     const slots = this.rowSlots(english);
-    const old = this.changing.get(node);
-    if (old !== undefined) {
+    const changed = this.changing.get(node);
+    if (changed !== undefined) {
       this.changing.delete(node);
-      if (node.parentElement !== null && this.rowSlots(old) !== slots) this.touch(node.parentElement, false);
+      const old = typeof changed === "string" ? changed : changed.oldValue;
+      if (node.parentElement !== null && (old === null || this.rowSlots(old) !== slots)) this.touch(node.parentElement, false);
     }
     if (slots === "" || this.rowMisses.has(node)) return false;
     const { row, searched } = this.searchRow(node);
     const shown = row !== null && this.applyRow(row.found, row.match);
     if (!shown) this.missRow(node, searched);
+    if (row !== null && !shown) {
+      // A row after it holds a piece of its row ("1 of 2" in a span, bb's
+      // "Showing the first " added before the span): on a first render
+      // this word comes first. Read again at the end of the flush.
+      const later = this.laterRows(node, row);
+      for (const other of later) this.staleRows.add(other);
+      if (later.length > 0 && node.parentElement !== null) this.touch(node.parentElement, false);
+    }
     return shown;
+  }
+
+  /**
+   * The rows that hold a piece of `row`, the row `word` would show, and
+   * that a first render would read after `word`: each has its first
+   * translated piece after it (`RowState.lead`). None where a row before
+   * `word` holds one: that one would stand first.
+   */
+  private laterRows(word: Text, row: FoundRow): RowState[] {
+    const later: RowState[] = [];
+    for (const text of rowTexts(row)) {
+      const other = this.rowOf.get(text);
+      if (other === undefined || later.includes(other)) continue;
+      if (!(word.compareDocumentPosition(other.lead) & Node.DOCUMENT_POSITION_FOLLOWING)) return [];
+      later.push(other);
+    }
+    return later;
   }
 
   /**
@@ -3017,13 +3068,33 @@ export class Translator {
    * holds more than a row can or `anchor` is no piece there.
    */
   private rowPieces(container: Element, anchor: Text): RowPieces | null {
+    const read = this.rowRead(container);
+    const at = read === null ? -1 : read.nodes.indexOf(anchor);
+    return at < 0 ? null : { ...read!, at };
+  }
+
+  /** `readRow`, once per pass (`rowReadCache`). */
+  private rowRead(container: Element): RowRead | null {
     let read = this.rowReadCache.get(container);
     if (read === undefined) {
       read = this.readRow(container);
       this.rowReadCache.set(container, read);
     }
-    const at = read === null ? -1 : read.nodes.indexOf(anchor);
-    return at < 0 ? null : { ...read!, at };
+    return read;
+  }
+
+  /**
+   * Whether `row` still reads as when it was found: the same texts in its
+   * element, each with the same English. A row bb moved may have changed
+   * off the page, where the plugin sees nothing.
+   */
+  private rowStands(row: RowState): boolean {
+    const read = this.rowRead(row.container);
+    return (
+      read !== null &&
+      read.reads.length === row.reads.length &&
+      read.reads.every((text, index) => text === row.reads[index] && this.englishOf(text) === row.english[index])
+    );
   }
 
   /**
@@ -3053,18 +3124,24 @@ export class Translator {
     const spaces: Text[][] = [];
     let pending: Text[] = [];
     for (const text of reads) {
-      const parent = text.parentElement!;
       const english = this.englishOf(text);
       if (!NOT_BLANK.test(english)) {
-        // Whitespace in a protected area is never emptied.
-        if (!this.lockedPiece(text, parent, null)) pending.push(text);
+        pending.push(text);
         continue;
       }
       const key = english.length > ROW_TEXT_LIMIT ? null : normalizeKey(english);
       nodes.push(text);
       spaces.push(pending);
       pending = [];
-      pieces.push({ text: key, raw: english, locked: this.lockedPiece(text, parent, key) });
+      // Read only where a row would take the piece (`RowPiece.locked`).
+      const lock = () => this.lockedPiece(text, text.parentElement!, key);
+      pieces.push({
+        text: key,
+        raw: english,
+        get locked() {
+          return lock();
+        },
+      });
     }
     return { container, nodes, pieces, spaces, reads };
   }
@@ -3077,7 +3154,8 @@ export class Translator {
   }
 
   /**
-   * bb changed the text `text`, which read `old` before (`null`: not known).
+   * bb changed the text `text` (`record`); called for each such record
+   * before our pairs are forgotten (`forgetOverwritten`).
    *
    * - A text between a row's first piece and its last, in whatever
    *   element of the row's it is (`<span> </span>` that now holds a word),
@@ -3098,16 +3176,38 @@ export class Translator {
    * what it read before is kept for that (`changedFrom`): a protected
    * text (an agent's streamed words) never gets there, so it costs
    * nothing here.
+   *
+   * What a text read before is its English: a text of ours stands for the
+   * English we wrote it for, so bb writing the user's word for a label as
+   * its new English is a change. bb's own old text (`oldValue`) is read
+   * only where that and `blankness` do not tell: for a long text it is a
+   * copy of it, for each change.
    */
-  private rowTextChanged(text: Text, old: string | null): void {
+  private rowTextChanged(text: Text, record: MutationRecord): void {
     if (this.rows === null) return;
+    // The English it read before: ours stood for the English we wrote it
+    // for (the user's "branch" for "Settings"); otherwise bb's text, read
+    // from the record only when needed.
+    const ours = this.writtenText.has(text) ? this.originalText.get(text) : undefined;
+    let before: string | null | undefined = ours;
+    const old = (): string | null => (before === undefined ? (before = record.oldValue) : before);
+    const blank = blankText(text.data);
+    let wasBlank = ours === undefined ? this.blankness.get(text) : blankText(ours);
+    if (wasBlank === undefined) {
+      const value = old();
+      if (value !== null) wasBlank = blankText(value);
+    }
+    this.blankness.set(text, blank);
     /** Whether it may make other rows now; `undefined`: not known yet. */
-    let other: boolean | undefined = old === null || blankText(old) !== blankText(text.data) || undefined;
+    let other: boolean | undefined = wasBlank === undefined || wasBlank !== blank || undefined;
     const rows = this.rowReads.get(text);
     if (rows !== undefined) {
       for (const row of rows) {
         if (!(row.inside.has(text) && !row.fixed.includes(text))) {
-          other ??= this.rowSlots(old!) !== this.rowSlots(text.data);
+          if (other === undefined) {
+            const value = old();
+            other = value === null || this.rowSlots(value) !== this.rowSlots(text.data);
+          }
           if (!other) continue;
         }
         this.staleRows.add(row);
@@ -3118,7 +3218,7 @@ export class Translator {
       if (text.parentElement !== null) this.touch(text.parentElement, false);
       this.changedFrom.delete(text);
     } else if (other === undefined && !this.changedFrom.has(text)) {
-      this.changedFrom.set(text, old!);
+      this.changedFrom.set(text, ours ?? record);
     }
   }
 
@@ -3226,10 +3326,7 @@ export class Translator {
         continue;
       }
       again.add(word);
-      for (const text of rowTexts(row)) {
-        const other = this.rowOf.get(text);
-        if (other !== undefined && word.compareDocumentPosition(other.lead) & Node.DOCUMENT_POSITION_FOLLOWING) takeApart(other);
-      }
+      for (const other of this.laterRows(word, row)) takeApart(other);
     }
     const ordered = [...again]
       .filter((word) => word.isConnected)
@@ -3754,6 +3851,8 @@ export class Translator {
     for (let index = 0; index + 1 < count; index += 1) {
       if (match.spaces[index] !== false) continue;
       for (const space of found.spaces[match.start + index + 1] ?? []) {
+        // Whitespace in a protected area is never emptied.
+        if (this.lockedPiece(space, space.parentElement!, null)) continue;
         if (this.rowOf.has(space)) return false;
         writes.push([space, this.englishOf(space), ""]);
       }
@@ -3766,6 +3865,7 @@ export class Translator {
       fixed,
       container: found.container,
       reads: found.reads,
+      english: found.reads.map((text) => this.englishOf(text)),
       inside: new Set(found.reads.slice(first, last + 1)),
       lead: members[match.texts.findIndex((text) => text !== null)] ?? members[0]!,
       pieceWise: match.pieceWise === true,
@@ -4261,9 +4361,10 @@ export class Translator {
     this.rowWaits = new WeakSet();
     this.touched = new Touched();
     this.spareTouched = new Touched();
-    this.detached = new WeakSet();
+    this.added = new Set();
     this.changedFrom = new Map();
     this.changing = new Map();
+    this.blankness = new WeakMap();
     this.rowSlotMemo = new Map();
     this.endPass();
     // A hint of ours inside the prompt editor is not written even now.

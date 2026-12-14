@@ -914,17 +914,22 @@ describe.each(REGISTRY)("a row's value that comes after its words (#227) in %s",
  * every language.
  */
 describe.each(REGISTRY)("words bb adds around a standing row in %s", (locale) => {
-  it.each(USERS)("make the row a first render shows, %s", async (_, user) => {
-    const build = () => {
-      document.body.innerHTML = `<p><span id="note">1<!-- --> of<!-- --> <!-- -->2</span></p>`;
-    };
-    const { late, first } = await lateAndFirst(locale, user, build, () => {
-      const note = document.getElementById("note")!;
-      note.insertBefore(document.createTextNode("Showing the first "), note.firstChild);
-      note.append(" lines.");
+  describe.each(USERS)("%s", (_, user) => {
+    it.each([
+      ["in the row's element", () => document.getElementById("note")!],
+      ["in the element around it", () => document.getElementById("note")!.parentElement!],
+    ])("make the row a first render shows, %s", async (_, where) => {
+      const build = () => {
+        document.body.innerHTML = `<p><span id="note">1<!-- --> of<!-- --> <!-- -->2</span></p>`;
+      };
+      const { late, first } = await lateAndFirst(locale, user, build, () => {
+        const element = where();
+        element.insertBefore(document.createTextNode("Showing the first "), element.firstChild);
+        element.append(" lines.");
+      });
+      expect(late).toEqual(first);
+      expect(late.join("")).not.toMatch(/Showing the first|lines\./);
     });
-    expect(late).toEqual(first);
-    expect(late.join("")).not.toMatch(/Showing the first|lines\./);
   });
 });
 

@@ -976,6 +976,24 @@ describe("a value that comes after its row's words (#227)", () => {
     expect(late).toEqual(["Открыть ", "Settings", " и отбросить несохранённые изменения?"]);
   });
 
+  it("takes a word of ours that bb moves into its row in an element of its own", async () => {
+    // The text of ours moves; the element it comes in is new (review 2).
+    const build = () => {
+      root.innerHTML = `<div><div><div id="from"><span>Open </span></div></div></div><div><div><div id="to"></div></div></div>`;
+      const p = document.createElement("p");
+      p.append("Settings", nested(3, REST));
+      document.getElementById("to")!.append(p);
+    };
+    const { late, first } = await lateAndFirst(begin(), build, () => {
+      const p = root.querySelector("p")!;
+      const span = document.createElement("span");
+      span.append(document.querySelector("#from span")!.firstChild!);
+      p.insertBefore(span, p.firstChild);
+    });
+    expect(late).toEqual(first);
+    expect(late).toEqual(["Открыть ", "Settings", " и отбросить несохранённые изменения?"]);
+  });
+
   it("takes a word of ours that bb moves into its row alone, beside a mention", async () => {
     const build = () => {
       root.innerHTML =
@@ -1063,6 +1081,79 @@ describe("a value that comes after its row's words (#227)", () => {
     });
     expect(first.slice(0, 3)).toEqual(["Новая", " ", "ветка"]);
     expect(late).toEqual(first);
+  });
+
+  it("reads a row anew when bb turns a label the user translates into the word that completes it", async () => {
+    // The text shows the user's "branch" for "Settings"; bb writes the
+    // English "branch" into it: the same letters, another English (review 2).
+    const build = () => {
+      root.innerHTML = `<span id="row"><span>New</span> <span><span><span>Settings</span></span></span> <span>2m</span></span>`;
+    };
+    const { late, first } = await lateAndFirst(begin({ Settings: "branch" }), build, () => {
+      root.querySelector("span span span span")!.firstChild!.textContent = "branch";
+    });
+    expect(first.slice(0, 3)).toEqual(["Новая", " ", "ветка"]);
+    expect(late).toEqual(first);
+  });
+
+  it("reads the page as it is when bb changes it while the plugin writes (a custom element's callback)", async () => {
+    // Writing the hint makes the element change a text of the row's at
+    // once: what was read of the row before is read again (review 2).
+    if (customElements.get("x-flip-227") === undefined) {
+      customElements.define(
+        "x-flip-227",
+        class extends HTMLElement {
+          static observedAttributes = ["title"];
+          attributeChangedCallback(_name: string, _old: string | null, value: string | null) {
+            // Only the plugin's hint flips it, not bb's own.
+            const text = document.getElementById("value")?.firstChild as Text | undefined;
+            if (value !== "Settings" && text !== undefined && text.data === "branch") text.data = "Settings";
+          }
+        },
+      );
+    }
+    const markup = (value: string) =>
+      `<span id="row"><span>Open</span> <x-flip-227 title="Settings"></x-flip-227><span>New</span> <span id="value">${value}</span></span>`;
+    root.innerHTML = markup("branch");
+    const tr = begin()();
+    await settle(tr);
+    const late = texts(root.querySelector("#row")!);
+    tr.stop();
+    translator = null;
+    root.innerHTML = markup("Settings");
+    const again = begin()();
+    const first = texts(root.querySelector("#row")!);
+    again.stop();
+    translator = null;
+    expect(late).toEqual(first);
+    expect(late.join("")).not.toContain("ветка");
+  });
+
+  it("reads a row anew that bb puts back after it changed it off the page", async () => {
+    // bb takes the row out, the plugin sees it go; bb writes into it while
+    // it is out, unseen, and puts it back (review 2).
+    const build = () => {
+      root.innerHTML = `<div id="place"><span id="row"><span>Waiting for approval</span><span> </span><span>to run</span> <span>Settings</span></span></div>`;
+    };
+    build();
+    const tr = begin()();
+    const row = document.getElementById("row")!;
+    expect(row.textContent).toContain("на запуск");
+    row.remove();
+    await settle(tr);
+    row.querySelectorAll("span")[1]!.firstChild!.textContent = "other";
+    document.getElementById("place")!.append(row);
+    await settle(tr);
+    const late = texts(row);
+    tr.stop();
+    translator = null;
+    root.innerHTML = `<div id="place"><span id="row"><span>Waiting for approval</span><span>other</span><span>to run</span> <span>Settings</span></span></div>`;
+    const again = begin()();
+    const first = texts(document.getElementById("row")!);
+    again.stop();
+    translator = null;
+    expect(late).toEqual(first);
+    expect(late).toContain("Настройки");
   });
 
   it("holds its fixed value while bb changes it into a text that is no row's word", async () => {
@@ -1263,6 +1354,36 @@ describe("bb's changes outside rows", () => {
     expect(reads.mock.calls.length).toBeLessThanOrEqual(17);
     // Only the label bb added is written.
     expect(writes.mock.calls.map(([node]) => node)).toEqual([button.firstChild]);
+  });
+
+  it("read no old value of a message's text that bb streams in", async () => {
+    // A long text's old value is a copy of it, for each change (review 2).
+    timelineRow("Waiting for approval", "to run", "ls");
+    const message = document.createElement("div");
+    message.setAttribute("data-message-column", "");
+    message.innerHTML = "<p>Hello</p>";
+    root.append(message);
+    const tr = start();
+    const descriptor = Object.getOwnPropertyDescriptor(MutationRecord.prototype, "oldValue")!;
+    const reads = vi.fn();
+    Object.defineProperty(MutationRecord.prototype, "oldValue", {
+      configurable: true,
+      get() {
+        reads();
+        return descriptor.get!.call(this);
+      },
+    });
+    try {
+      const text = message.querySelector("p")!.firstChild as Text;
+      for (let index = 0; index < 20; index += 1) {
+        for (let chunk = 0; chunk < 4; chunk += 1) text.appendData(" word".repeat(50));
+        await settle(tr);
+      }
+    } finally {
+      Object.defineProperty(MutationRecord.prototype, "oldValue", descriptor);
+    }
+    // Once, for the text's first change: nothing was known of it.
+    expect(reads.mock.calls.length).toBeLessThanOrEqual(1);
   });
 
   it("write nothing of a row when bb changes a text after it, a timer", async () => {

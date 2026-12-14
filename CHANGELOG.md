@@ -15,17 +15,20 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   removes a node, turns a text from whitespace into words or back, or
   changes a text so that it fits other row slots ("Settings" three
   elements down turned into "branch" after "New"), in an element where a
-  row's word looked for its row and found none, the row's words there
-  look again, whether or not the value has a translation, and a word of
-  ours bb moves into its row does too. The element of a row taken apart
-  is read whole, so words bb adds around a row make the longer one
-  («Показаны первые строки: 1 из 2 в файле.», not "Showing the first 1 из
-  2 lines."), and a piece bb moves out of its row reads as a label again,
-  also after bb took the row's element off the page. Every row word looks
-  for its row first without writing; the page then reads as a first
-  render of it. Only the elements above a change are looked at, once per
-  update, each read once: a list of labels, an agent's streamed words or a
-  count that ticks read no row. A list of row words that wait (fifteen
+  row's word looked for its row and found none, the row's words there look
+  again, whether or not the value has a translation, and a word of ours bb
+  moves into its row does too. The element of a row taken apart is read
+  whole, so words bb adds around a row make the longer one («Показаны
+  первые строки: 1 из 2 в файле.», not "Showing the first 1 из 2 lines."),
+  and a piece bb moves out of its row reads as a label again, also after
+  bb took the row's element off the page, and a row bb moves back after it
+  changed it off the page reads as a first render of it. Every row word
+  looks for its row first without writing, and a row word bb adds takes
+  the pieces of a row after it wherever bb adds it; the page then reads as
+  a first render of it. Only the elements above a change are looked at,
+  once per update, each read once: a list of labels, an agent's streamed
+  words or a count that ticks read no row, and a long message bb streams
+  costs no copy of its old text. A list of row words that wait (fifteen
   "Open" buttons) is read once when bb adds a label to it, and eighty
   "Open" buttons bb adds at once take a quarter of the time they did: an
   element larger than a row is left before its pieces are looked at
