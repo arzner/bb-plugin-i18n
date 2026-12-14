@@ -429,6 +429,17 @@ describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) =
     ]);
   });
 
+  it("lists the first readings of a long usage panel's hint and counts the rest", () => {
+    const text = "A B C D E F G H I J K L usage";
+    const usage = explain(locale, text).nameHints?.filter((found) => found.template === "{name} {name2} usage") ?? [];
+    expect(usage).toHaveLength(8);
+    expect(usage.slice(0, -1).every((found) => found.moreReadings === undefined)).toBe(true);
+    expect(usage.at(-1)?.moreReadings).toBe(3);
+    expect(formatExplanation(explain(locale, text), { active: true, userDictionaryIgnored: false })).toContain(
+      "and 3 more readings of the template, one per place of the space between the names, not listed",
+    );
+  });
+
   it("takes a title over two lines, as the page does", () => {
     const text = "Open First\nSecond";
     expect(explain(locale, text).nameHints).toEqual([

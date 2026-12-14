@@ -680,6 +680,31 @@ export const USAGE_NOTICE_SELECTOR = [
 const USAGE_SETTINGS_ACCOUNT = 'section[class~="@container/usage-settings"] section[aria-labelledby]';
 
 /**
+ * bb 0.43's notice of a machine that is offline in the usage panel's tab
+ * panel: a paragraph right in it (no provider), or under a provider's
+ * heading (`div.mt-2.5`), where it holds the machine's name and the
+ * sentence as two texts. The translator reads it with the machine the
+ * picker shows.
+ */
+export const USAGE_NOTICE_043_SELECTOR = ['', ' > div[class~="mt-2.5"]']
+  .map((inside) => `[data-provider-usage-header] ~ [role="tabpanel"]${inside} > p`)
+  .join(",");
+
+/**
+ * An account's note in the usage views (#219), where bb writes a message
+ * as it comes, a provider's own among them, alone or with "Showing last
+ * update." after it: in the usage panel the notes under an account's name
+ * (`section` of the account, a `p` across the grid; not the `truncate` one
+ * under the name), on Settings → Usage the note under an account's heading.
+ * Only an exact entry of the whole note reads it, never a template ("On
+ * {name}" over "On this machine the quota endpoint is offline.").
+ */
+export const USAGE_ACCOUNT_NOTE_SELECTOR = [
+  '[data-provider-usage-header] ~ [role="tabpanel"] section[class~="grid-cols-subgrid"] > p[class~="col-span-full"]:not([class~="truncate"])',
+  `${USAGE_SETTINGS_ACCOUNT} h3 ~ p:not([class~="truncate"])`,
+].join(",");
+
+/**
  * The names of a provider's account (#203), where bb 0.52's `provider-usage`
  * plugin shows them:
  *

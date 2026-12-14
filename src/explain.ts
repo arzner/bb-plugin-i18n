@@ -67,7 +67,16 @@ export interface NameHintExplanation {
   readonly template: string;
   /** The file of the entry, relative to the repository. */
   readonly file: string;
+  /**
+   * How many more readings of the same entry the text has and the list
+   * leaves out (`READINGS_LISTED`), on the last one listed: where two names
+   * stand side by side, each place of the space between them is one.
+   */
+  readonly moreReadings?: number;
 }
+
+/** How many readings of one entry `bb i18n translate` lists where two names stand side by side. */
+export const READINGS_LISTED = 8;
 
 /**
  * How a window's button in the sidebar's usage panel would show the text
@@ -321,11 +330,14 @@ function nameHintsOf(
   const found: NameHintExplanation[] = [];
   for (const entry of rules.entries()) {
     // Where two names stand side by side, only the page tells where one
-    // ends: every reading is listed ("Server Claude Code usage").
+    // ends: every reading counts ("Server Claude Code usage").
     const readings = ADJACENT_NAMES.has(entry.place)
       ? readingsIn(entry.en, text)
       : [namesIn(entry.en, text)].filter((names) => names !== null);
-    for (const names of readings) {
+    // Each place of the space between two names is a reading: a long text
+    // has many, so the first are listed and the rest counted.
+    const listed = found.length;
+    for (const names of readings.slice(0, READINGS_LISTED)) {
       const shown = entry.place === "plugin" ? names.map(shownPlugin) : names;
       const translation = rules.translate(entry.place, text, names, shown);
       if (translation === null) continue;
@@ -338,6 +350,8 @@ function nameHintsOf(
         file: `dict/${locale}/patterns.json`,
       });
     }
+    const more = readings.length - READINGS_LISTED;
+    if (more > 0 && found.length > listed) found[found.length - 1] = { ...found[found.length - 1]!, moreReadings: more };
   }
   return found;
 }
@@ -461,6 +475,11 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
         `${(entry.names ?? [entry.name]).map((name) => JSON.stringify(name)).join(" and ")}, ` +
         `template ${JSON.stringify(entry.template)} (${entry.file})`,
     );
+    if (entry.moreReadings !== undefined) {
+      lines.push(
+        `             and ${entry.moreReadings} more readings of the template, one per place of the space between the names, not listed`,
+      );
+    }
   });
   explanation.usagePanel?.forEach((entry, index) => {
     const label = index === 0 ? "usage panel: " : "             ";

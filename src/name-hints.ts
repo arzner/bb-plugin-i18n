@@ -385,8 +385,8 @@ function holdsPieces(pieces: readonly string[], hint: string): boolean {
  * one ends ("Server Claude Code usage": "Server" and "Claude Code", or
  * "Server Claude" and "Code"). In the order of `namesIn`'s reading, the
  * first slot taking the most. A place of adjacent names has two, so the
- * readings are as many as the places the words between them fit, each
- * listed.
+ * readings are as many as the places the words between them fit (`bb
+ * i18n translate` lists the first few and counts the rest).
  */
 export function readingsIn(en: string, hint: string): readonly (readonly string[])[] {
   const pieces = en.split(PLACEHOLDER).filter((_, index) => index % 2 === 0);

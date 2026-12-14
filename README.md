@@ -764,12 +764,16 @@ bb's sentences: the plugin's own "Usage could not be refreshed." and
 messages with "Showing last update." after them ("Usage could not be
 collected.", Claude Code's two about plan usage, Codex's about an API
 key), each an exact entry of the whole note, so a provider's own message
-keeps the whole note English; and the notices "<machine> is offline.
+keeps the whole note English: an account's note (`USAGE_ACCOUNT_NOTE_SELECTOR`)
+is read by exact entries only, never a template ("On this machine the
+quota endpoint is offline." stays English); and the notices "<machine> is offline.
 Showing last update.", "<machine> is offline. Usage will refresh when it
 reconnects.", `usage-machine` name hints read only in the status line
 of the usage views, with the machine's name kept as written; a
 provider's message that reads the same in an account's note stays
-English (#219).
+English (#219). bb 0.43 writes the notice into a paragraph of the panel
+(`USAGE_NOTICE_043_SELECTOR`), read with the machine its picker shows; as
+the name and the sentence in two texts it stays English.
 
 ### Window title
 

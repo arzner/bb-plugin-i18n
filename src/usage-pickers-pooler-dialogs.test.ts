@@ -95,7 +95,7 @@ const usagePanel = (machine: string | null, panelLabel: string, body = "", provi
  * header with the name a span deeper, and the tab panel always "<machine>
  * <provider> usage".
  */
-const usagePanel043 = (machine: string, providers: readonly string[], selected: number) =>
+const usagePanel043 = (machine: string, providers: readonly string[], selected: number, body = "") =>
   `<div class="flex min-h-0 flex-col"><div data-provider-usage-header="" class="flex h-9 min-w-0 shrink-0 items-center gap-1 px-1.5">` +
   `<div role="tablist" aria-label="Usage provider" class="flex min-w-0 flex-1 items-center gap-0.5">` +
   providers
@@ -109,7 +109,7 @@ const usagePanel043 = (machine: string, providers: readonly string[], selected: 
   ` data-state="closed" class="h-6 max-w-32 px-1.5 text-2xs"><span class="flex min-w-0 items-center gap-1">` +
   `<span id="picker-name" class="min-w-0 truncate">${escape(machine)}</span></span></button>` +
   `<button type="button" aria-label="Reload provider usage">${icon("RotateCcw")}</button></div>` +
-  `<div id="panel" role="tabpanel" aria-label="${escape(`${machine} ${providers[selected]!} usage`)}" class="min-h-0 overflow-y-auto p-2.5"></div></div>`;
+  `<div id="panel" role="tabpanel" aria-label="${escape(`${machine} ${providers[selected]!} usage`)}" class="min-h-0 overflow-y-auto p-2.5">${body}</div></div>`;
 
 /**
  * An item of bb 0.43's menu of the usage panel: the machine's status dot,
@@ -170,6 +170,12 @@ const panelNote = (note: string) =>
 const notice = (message: string) =>
   `<div role="status" class="flex min-w-0 items-start gap-1.5 text-2xs text-subtle-foreground">${icon("CloudOff")}` +
   `<span id="notice" class="min-w-0 flex-1">${escape(message)}</span></div>`;
+
+/** An account's card on Settings → Usage with its note under the heading. */
+const settingsAccountNote = (note: string) =>
+  `<section class="@container/usage-settings space-y-3"><section aria-labelledby="account-heading" class="py-3"><div class="min-w-0">` +
+  `<h3 id="account-heading" class="text-sm font-semibold text-foreground">Personal</h3>` +
+  `<p id="note" class="text-xs text-muted-foreground">${escape(note)}</p></div></section></section>`;
 
 /** Settings → Usage's section with its notice (`Pm`): the `Info` icon, the message. */
 const settingsNotice = (message: string) =>
@@ -329,6 +335,14 @@ describe.each(REGISTRY)("usage pickers, usage notes and the Account Pooler's dia
       expectPlaced("panel", "usage-machine", "Server Claude Code usage", ["Server", "Claude Code"]);
     });
 
+    it("gives the tab panel's hint its English back when the header goes", async () => {
+      start(usagePanel("Server", "Server usage for all accounts", "", ["Claude Code", "Codex"]));
+      expectPlaced("panel", "usage-machine", "Server usage for all accounts", "Server");
+      document.querySelector("[data-provider-usage-header]")!.remove();
+      await settle();
+      expect(hint("panel")).toBe("Server usage for all accounts");
+    });
+
     it("translates the tab panel's hint when the header comes after the panel", async () => {
       const holder = document.createElement("div");
       holder.innerHTML = usagePanel("Server", "Server usage for all accounts", "", ["Claude Code", "Codex"]);
@@ -416,6 +430,8 @@ describe.each(REGISTRY)("usage pickers, usage notes and the Account Pooler's dia
       byId("tab-1").setAttribute("aria-selected", "true");
       await settle();
       expectPlaced("panel", "usage-machine", "East Coast Codex usage", ["East Coast", "Codex"]);
+      // The button's own hint, written before the name it shows.
+      expectPlaced("picker", "usage-machine", "Usage machine: East Coast", "East Coast");
       // The whole header replaced: "East" again.
       const holder = document.createElement("div");
       holder.innerHTML = usagePanel("East", "", "", ["Coast Codex", "Codex"], 0);
@@ -541,6 +557,42 @@ describe.each(REGISTRY)("usage pickers, usage notes and the Account Pooler's dia
       start(usagePanel("Host", "Provider usage", notice("Host is offline. Showing last update.")));
       expect(byId("notice").textContent).toContain("Host");
       expect(byId("notice").textContent).not.toContain(exact("Host is offline.") ?? "Host is offline.");
+    });
+
+    it("reads an account's note by exact entries only, in the panel and on Settings → Usage", () => {
+      for (const markup of [(note: string) => usagePanel("Server", "Provider usage", panelNote(note)), settingsAccountNote]) {
+        // A provider's message that starts like a template ("On {name}").
+        for (const own of ["On this machine the quota endpoint is offline. Showing last update.", "On this machine the quota endpoint is offline."]) {
+          start(markup(own));
+          expect(byId("note").textContent, own).toBe(own);
+        }
+        // bb's messages, and the whole note with "Showing last update.".
+        for (const english of ["Usage not reported.", "Usage could not be refreshed. Showing last update."]) {
+          start(markup(english));
+          expect(byId("note").textContent, english).toBe(exact(english));
+          expect(exact(english), english).not.toBeNull();
+        }
+      }
+      // The user's own entry for the whole note.
+      start(settingsAccountNote("On this machine the quota endpoint is offline."), { "On this machine the quota endpoint is offline.": "⟪note⟫" });
+      expect(byId("note").textContent).toBe("⟪note⟫");
+    });
+
+    it("reads bb 0.43's offline notice with the machine its picker shows", async () => {
+      const english = "Settings is offline. Usage will refresh when it reconnects.";
+      // No provider: the sentence right in the tab panel, one text.
+      start(usagePanel043("Settings", ["Claude Code"], 0, `<p id="notice" class="text-xs text-muted-foreground">${english}</p>`));
+      expect(byId("notice").textContent).toBe(hints.translate("usage-machine", english, "Settings"));
+      expect(byId("notice").textContent).not.toBe(english);
+      expect(byId("notice").textContent).toContain("Settings");
+      // Another machine than the picker shows: English.
+      start(usagePanel043("Server", ["Claude Code"], 0, `<p id="notice" class="text-xs text-muted-foreground">${english}</p>`));
+      expect(byId("notice").textContent).toBe(english);
+      // Under a provider's heading: the name and the sentence in two texts, both kept.
+      start(usagePanel043("Settings", ["Claude Code"], 0, `<div class="mt-2.5"><p id="notice" class="text-xs text-muted-foreground"></p></div>`));
+      byId("notice").append("Settings", " is offline. Usage will refresh when it reconnects.");
+      await settle();
+      expect(byId("notice").textContent).toBe(english);
     });
 
     it("leaves a provider's message that reads like a notice English, and the same words outside the usage views", () => {

@@ -87,7 +87,9 @@ import {
   TRANSLATE_NO,
   TRANSLATE_YES,
   UNCOLLECTED_SELECTOR,
+  USAGE_ACCOUNT_NOTE_SELECTOR,
   USAGE_MACHINE_LABEL,
+  USAGE_NOTICE_043_SELECTOR,
   USAGE_NOTICE_SELECTOR,
   USAGE_PANEL_ACCOUNT_SELECTOR,
   USAGE_PANEL_SELECTOR,
@@ -914,7 +916,10 @@ export class Translator {
         }
         if (record.removedNodes.length > 0) {
           places?.touched(record.target);
-          for (const removed of record.removedNodes) places?.removed(removed, record.target);
+          for (const removed of record.removedNodes) {
+            places?.removed(removed, record.target);
+            this.queueUsagePanelWithout(removed, record.target);
+          }
         }
         this.queueMachineCheckbox(record.target);
         this.queueCommitSubject(record);
@@ -954,8 +959,25 @@ export class Translator {
     const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
     if (element == null) return;
     const header = element.closest(USAGE_PANEL_HEADER) ?? (added ? element.querySelector(USAGE_PANEL_HEADER) : null);
-    const panel = header?.parentElement?.querySelector(`:scope > ${USAGE_PANEL_HEADER} ~ [role="tabpanel"]`);
+    if (header === null) return;
+    // The picker's own hint too: bb may write its `aria-label` before the
+    // name it shows (`usagePanelMachine` reads the two together).
+    const picker = header.querySelector('button[aria-haspopup="menu"]');
+    if (picker !== null) this.queue.add(picker);
+    const panel = header.parentElement?.querySelector(`:scope > ${USAGE_PANEL_HEADER} ~ [role="tabpanel"]`);
     if (panel != null) this.queue.add(panel);
+  }
+
+  /**
+   * The usage panel's header went (`removed`, from `parent`): the tab panel
+   * left without it is read again, its hint no longer read with a machine.
+   */
+  private queueUsagePanelWithout(removed: Node, parent: Node): void {
+    if (removed.nodeType !== Node.ELEMENT_NODE || parent.nodeType !== Node.ELEMENT_NODE) return;
+    const panel = (parent as Element).querySelector(':scope > [role="tabpanel"]');
+    if (panel === null) return;
+    const element = removed as Element;
+    if (element.matches(USAGE_PANEL_HEADER) || element.querySelector(USAGE_PANEL_HEADER) !== null) this.queue.add(panel);
   }
 
   /**
@@ -1385,7 +1407,11 @@ export class Translator {
    */
   private labelText(node: Text, english: string): { readonly output: string | null; readonly known: boolean } {
     const parent = node.parentElement;
-    const resolution = resolveValue(this.dictionary, english, this.templates, this.contextAt(node, parent));
+    // An account's note in the usage views holds a message as it comes, a
+    // provider's own too: only an exact entry of the whole note reads it
+    // (#219).
+    const templates = parent?.matches(USAGE_ACCOUNT_NOTE_SELECTOR) === true ? null : this.templates;
+    const resolution = resolveValue(this.dictionary, english, templates, this.contextAt(node, parent));
     const output =
       resolution.output !== null &&
       this.pluginNames?.userEntry(resolution.entry) === false &&
@@ -2043,17 +2069,40 @@ export class Translator {
    * with that name, kept as written, or `null` (English) where no entry
    * gives the notice. Only there: a provider's message that reads the same
    * ("API endpoint is offline." in an account's note) stays English.
+   * bb 0.43 writes the notice into a paragraph of the panel
+   * (`USAGE_NOTICE_043_SELECTOR`), read only with the machine its picker
+   * shows (`usagePanelMachine`): as one text, translated the same way; as
+   * the name and the sentence in two texts, both kept English (the name
+   * is never read as a key, and no entry gives half a sentence).
    * `undefined` for any other text, and for a notice the user's own entries
    * translate as a whole (`userLabel`, #191).
    */
   private usageNotice(node: Text, english: string): string | null | undefined {
     const notice = node.parentElement;
-    if (notice === null || notice.childNodes.length !== 1 || !notice.matches(USAGE_NOTICE_SELECTOR)) return undefined;
+    if (notice === null) return undefined;
+    if (notice.matches(USAGE_NOTICE_043_SELECTOR)) return this.usageNotice043(node, notice, english);
+    if (notice.childNodes.length !== 1 || !notice.matches(USAGE_NOTICE_SELECTOR)) return undefined;
     const ending = USAGE_NOTICE_ENDINGS.find((end) => english.length > end.length && english.endsWith(end));
     if (ending === undefined) return undefined;
     const name = english.slice(0, english.length - ending.length);
     if (name.trim().length === 0 || this.userLabel(node, notice, english)) return undefined;
     return this.nameHints?.translate("usage-machine", english, name) ?? null;
+  }
+
+  /** `usageNotice` in bb 0.43's paragraph `notice` of the usage panel. */
+  private usageNotice043(node: Text, notice: Element, english: string): string | null | undefined {
+    const header = notice.closest('[role="tabpanel"]')?.parentElement?.querySelector(`:scope > ${USAGE_PANEL_HEADER}`);
+    const picker = header?.querySelector('button[aria-haspopup="menu"]');
+    const machine = picker == null ? null : this.usagePanelMachine(picker);
+    if (machine === null) return undefined;
+    const texts = [...notice.childNodes];
+    if (texts.some((text) => text.nodeType !== Node.TEXT_NODE)) return undefined;
+    const whole = this.englishTextOf(notice, true, NAME_TEXT_LENGTH * 2);
+    const ending = USAGE_NOTICE_ENDINGS.find((end) => whole === `${machine}${end}`);
+    if (ending === undefined) return undefined;
+    if (texts.length === 2 && this.englishOf(texts[0] as Text) === machine) return null;
+    if (texts.length !== 1 || this.userLabel(node, notice, english)) return undefined;
+    return this.nameHints?.translate("usage-machine", english, machine) ?? null;
   }
 
   /**

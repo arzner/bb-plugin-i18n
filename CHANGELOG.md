@@ -19,7 +19,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   right in the header, the name a span deeper, `w-8` tabs); bb's
   "Provider usage" is translated as before. The provider is what the tab
   panel's hint holds after the machine the picker shows, and the hint is
-  read again when the header changes or comes after the panel, so a hint
+  read again when the header changes, comes after the panel or goes (the
+  picker's own hint too, whichever of its hint and name bb writes
+  first), so a hint
   that reads the same for another pair ("East Coast Codex usage" of
   "East" and "Coast Codex", then of "East Coast" and "Codex") follows the
   names.
@@ -27,14 +29,19 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   not be refreshed." and "Usage resources could not be listed.", and bb's
   messages the panel shows with "Showing last update." after them ("Usage
   could not be collected.", Claude Code's two messages about plan usage,
-  Codex's about an API key), each by an exact entry of the whole note; a
-  provider's own message keeps the whole note English. The notices
+  Codex's about an API key), each by an exact entry of the whole note. An
+  account's note is read by exact entries only, so a provider's own
+  message keeps the whole note English, also one that starts like a
+  template ("On this machine the quota endpoint is offline."). The notices
   "<machine> is offline. Showing last update." and "<machine> is offline.
   Usage will refresh when it reconnects." are `usage-machine` name hints,
   read only in the status line of the usage panel and Settings → Usage,
   the machine's name kept as written; a provider's message that reads the
   same in an account's note ("API endpoint is offline. Showing last
-  update.") stays English. The two messages are literals the strings snapshot does not
+  update.") stays English. bb 0.43 writes the notice into a paragraph of
+  the panel, read with the machine its picker shows; where it holds the
+  name and the sentence as two texts, both stay English (no longer the
+  name translated as a key). The two messages are literals the strings snapshot does not
   collect (a call argument and an `error` field of the plugin's server);
   the extractor is left as it is (#198).
 - The Account Pooler's dialogs keep an account's label (#209): the
@@ -51,7 +58,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   slot per name, which backtracks over a long text with the new two-name
   entry), and `bb i18n translate` lists every reading of a hint whose two
   names stand side by side ("Server Claude Code usage": "Server" and
-  "Claude Code", or "Server Claude" and "Code"), all of them.
+  "Claude Code", or "Server Claude" and "Code"): the first eight, and how
+  many more a long text has.
 
 ## 0.12.32 (bb 0.52.0)
 
