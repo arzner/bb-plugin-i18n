@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6082 |
+| translated | 6084 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 143 |
+| templates | 145 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 14 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex is authenticated with an API key,… |
-| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to open terminal |
-| [3](strings-03.md) | Failed to pin thread. | Menu |
-| [4](strings-04.md) | Merge | Project worktree counts on this machine |
-| [5](strings-05.md) | Project: No project | Show the branch's GitHub pull request in… |
-| [6](strings-06.md) | Show the chat count next to a project | Use theirs |
-| [7](strings-07.md) | Use this bb from any device, anywhere —… | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex authorization was declined. Start… |
+| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to open file externally |
+| [3](strings-03.md) | Failed to open file locally | Mention thread |
+| [4](strings-04.md) | mention.start \&\& mention.end | Project source unavailable |
+| [5](strings-05.md) | Project Sources | Show system notifications while the bb d… |
+| [6](strings-06.md) | Show terminal | Use the repository's default branch |
+| [7](strings-07.md) | Use the repository’s default branch | 🧠 Extended |
 
 ## Templates
 
@@ -231,6 +231,8 @@ examples of the numbers it is used for.
 | Sort: {label}, ascending | Сортировка: {label}, по возрастанию |
 | Sort: {label}, descending | Сортировка: {label}, по убыванию |
 | `{name}` update available | Доступно обновление `{name}` |
+| Open folder in `{name}` | Открыть папку в `{name}` |
+| Open folder in `{name}` (`{name2}`) | Открыть папку в `{name}` (`{name2}`) |
 
 ## Hints with the name their place shows
 

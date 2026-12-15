@@ -561,6 +561,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Browsers": "Браузеры",
   "Browsers on this machine": "Браузеры на этой машине",
   "Bug fixes": "Исправления ошибок",
+  "Build": "Сборка",
   "Build a tasks plugin": "Создать плагин задач",
   "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR.": "Строй и уточняй доменную модель проекта. Используй при обсуждении терминологии кодовой базы, написании или правке CONTEXT.md, а также фиксации или правке ADR.",
   "Built an empty-cart fixture": "Собрана фикстура пустой корзины",
@@ -1617,6 +1618,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Editing message": "Редактирование сообщения",
   "Editing notebook": "Изменяет блокнот",
   "Editing…": "Изменение…",
+  "Edits": "Правки",
   "Element type is invalid": "Недопустимый тип элемента",
   "Email": "Эл. почта",
   "Email address": "Адрес электронной почты",
@@ -6243,6 +6245,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Sort: {label}, ascending", text: "Сортировка: {label}, по возрастанию" },
   { en: "Sort: {label}, descending", text: "Сортировка: {label}, по убыванию" },
   { en: "{name} update available", text: "Доступно обновление {name}" },
+  { en: "Open folder in {name}", text: "Открыть папку в {name}" },
+  { en: "Open folder in {name} ({name2})", text: "Открыть папку в {name} ({name2})" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
