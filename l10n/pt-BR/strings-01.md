@@ -291,7 +291,7 @@
 | Assign to me | Atribuir a mim | plugin github (text) | `src/bb-0.51-08.json` |
 | assigned to | atribuída a | thread-detail (assign) | `src/bb-0.51-07.json` |
 | assigned to you | foi atribuída a você |  | `core.json` |
-| assigned user, or @me | usuário atribuído ou @me<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
+| assigned user, or @me | responsável ou @me<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Assignee | Responsável | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignee | Atribuído<br>*only as the word of bb's markup "github-list-header"* | the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Responsável» is wider than the column and runs into the next header, "Status" (#240) | `context.json` |
 | Assignees | Responsáveis | plugin github (text) | `src/bb-0.51-08.json` |

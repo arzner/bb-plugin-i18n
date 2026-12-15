@@ -776,7 +776,7 @@ form, the counts after colons.
 | English | Brazilian Portuguese |
 |---|---|
 | state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | status — open, closed, merged |
-| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | usuário atribuído ou @me |
+| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | responsável ou @me |
 | opened by (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | autor |
 | has label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | com etiqueta |
 | in repository (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | no repositório |

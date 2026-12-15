@@ -79,7 +79,7 @@
   },
   {
     "en": "assigned user, or @me",
-    "pt-BR": "usuário atribuído ou @me",
+    "pt-BR": "responsável ou @me",
     "markup": "github-suggestion-hint",
     "note": "the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235)"
   },

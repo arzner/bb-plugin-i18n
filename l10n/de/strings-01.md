@@ -407,7 +407,7 @@
 | Assign to me | Mir zuweisen | plugin github (text) | `src/bb-0.50-31.json` |
 | assigned to | zugewiesen an | thread-detail (assign) | `src/bb-0.50-22.json` |
 | assigned to you | dir zugewiesen |  | `src/bb-0.50-06.json` |
-| assigned user, or @me | zuständige Person oder @me<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
+| assigned user, or @me | Zuständige oder @me<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Assignee | Zuständig | plugin github (text) | `src/bb-0.50-31.json` |
 | Assignees | Zuständige | plugin github (text) | `src/bb-0.50-31.json` |
 | Assistant | Assistent | thread-detail (text) | `src/bb-0.50-22.json` |

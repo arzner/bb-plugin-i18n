@@ -606,7 +606,7 @@ counts after colons.
 | English | German |
 |---|---|
 | state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | Status – open, closed, merged |
-| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | zuständige Person oder @me |
+| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | Zuständige oder @me |
 | opened by (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | geöffnet von |
 | has label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | hat Label |
 | in repository (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | im Repository |

@@ -355,7 +355,7 @@ else the string's own row applies.
 | commented | as the word of bb's markup "github-review-state" | hat kommentiert | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) |
 | dismissed | as the word of bb's markup "github-review-state" | Review verworfen | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) |
 | state — open, closed, merged | as the word of bb's markup "github-suggestion-hint" | Status – open, closed, merged | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) |
-| assigned user, or @me | as the word of bb's markup "github-suggestion-hint" | zuständige Person oder @me | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) |
+| assigned user, or @me | as the word of bb's markup "github-suggestion-hint" | Zuständige oder @me | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) |
 | opened by | as the word of bb's markup "github-suggestion-hint" | geöffnet von | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) |
 | has label | as the word of bb's markup "github-suggestion-hint" | hat Label | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) |
 | in repository | as the word of bb's markup "github-suggestion-hint" | im Repository | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) |

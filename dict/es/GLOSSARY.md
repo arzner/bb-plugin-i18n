@@ -728,7 +728,7 @@ form, the counts after colons.
 | English | Spanish |
 |---|---|
 | state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | estado — open, closed, merged |
-| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | usuario asignado o @me |
+| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | responsable o @me |
 | opened by (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | abierta por |
 | has label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | con etiqueta |
 | in repository (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | en el repositorio |
