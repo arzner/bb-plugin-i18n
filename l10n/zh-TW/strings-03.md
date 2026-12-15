@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Loading limits… | 正在載入上限… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
-| Loading memories… | 正在載入記憶… | plugin memory (text) | `src/bb-0.51-09.json` |
-| Loading microphones | 正在載入麥克風 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | 正在載入麥克風。 | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading model picker | 正在載入模型選擇器 | thread-and-compose (label) | `src/bb-0.51-04.json` |
 | Loading models | 正在載入模型 | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
@@ -195,7 +192,7 @@
 | Missed its run time. Edit to reschedule. | 已錯過執行時間。編輯以重新排程。 | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
 | Missing | 遺失 | ToolsView (label) | `src/bb-0.51-04.json` |
 | Missing core segment parent-thread | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-04.json` |
-| missing — assignee, label | 缺少 — assignee、label | plugin github (hint) | `core.json` |
+| missing — assignee, label | 缺少 — assignee、label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Mixed | 混合 | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-04.json` |
 | Mobile | 行動裝置 | index (label) | `src/bb-0.51-04.json` |
 | Mobile app downloads | 行動應用程式下載 | SettingsView (aria-label) | `src/bb-0.51-04.json` |
@@ -631,7 +628,7 @@
 | Open worktree settings, such as warm worktrees | 開啟工作樹設定，例如預熱工作樹 | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI 正在對此帳號的用量檢查進行速率限制。 |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI 正在對此帳號的用量檢查進行速率限制，顯示上次更新的資料。 |  | `core.json` |
-| opened by | 建立者 | plugin github (hint) | `core.json` |
+| opened by | 建立者<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
 | Opening… | 正在開啟… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | 開啟搜尋檢視 | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | 在外掛提供的檢視器中開啟外掛顯示的檔案。 | ToolsView (text) | `src/bb-0.51-04.json` |
@@ -1012,5 +1009,10 @@
 | Reload the current bb desktop window. | 重新載入目前 bb 桌面視窗。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload usage data | 重新載入用量資料 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload window | 重新載入視窗 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reloading file | 正在重新載入檔案 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
+| Reloading usage data | 正在重新載入用量資料 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Reloading… | 正在重新載入… | ToolsView (label) | `src/bb-0.51-05.json` |
+| Remote | 遠端 | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Remote access | 遠端存取 | plugin connect (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

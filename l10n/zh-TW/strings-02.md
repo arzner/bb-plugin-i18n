@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Custom date and time | 自訂日期和時間 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | 自訂環境、機器外掛和瀏覽器控制 | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | 自訂指令 | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 | Custom section ids that are collapsed. | 已摺疊的自訂區段 ID。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -693,7 +692,7 @@
 | Hand off to a new thread | 交接到新對話 | thread-detail (description) | `src/bb-0.51-03.json` |
 | Hand off to new thread | 交接到新對話 | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
 | Handoff to new thread | 交接到新對話 | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
-| has label | 有標籤 | plugin github (hint) | `core.json` |
+| has label | 有標籤<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | 有配對碼？ | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | 標頭 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers supplied by a command cannot be imported. | 無法匯入由命令提供的標頭。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -778,7 +777,7 @@
 | In context | 在上下文中 | thread-detail (text) | `src/bb-0.51-03.json` |
 | In Progress | 進行中 | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 | In progress | 進行中 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
-| in repository | 在存放庫中 | plugin github (hint) | `core.json` |
+| in repository | 在存放庫中<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | 審閱中 | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
 | Inbox | 收件匣 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | 事故偵錯 | plugin skills (label) | `src/bb-0.51-03.json` |
@@ -1008,5 +1007,8 @@
 | Loading image… | 正在載入圖片… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
 | Loading latest messages… | 正在載入最新訊息… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading launch options… | 正在載入啟動選項… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
+| Loading limits… | 正在載入上限… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
+| Loading memories… | 正在載入記憶… | plugin memory (text) | `src/bb-0.51-09.json` |
+| Loading microphones | 正在載入麥克風 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

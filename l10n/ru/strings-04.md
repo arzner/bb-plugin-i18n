@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Mention thread | Упомянуть тред | index (label) | `src/bb-0.50.json` |
-| mention.start \&\& mention.end | *kept in English on purpose* |  | `src/wave2-02.json` |
-| Menu | Меню | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/wave5.json` |
 | Merge | Слияние | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/batch3.json` |
 | Merge base | База | plugin git (text, label) | `core.json` |
 | Merge pull request | Влить пул-реквест | plugin github-pr-status (mobileTitle) | `src/wave2-09.json` |
@@ -56,7 +53,7 @@
 | Missing | Отсутствует | ToolsView (label) | `src/wave2-09.json` |
 | Missing from models.json | Пропал из models.json |  | `src/pi-gateways.json` |
 | Missing from models.json. | Пропал из models.json. |  | `src/pi-gateways.json` |
-| missing — assignee, label | нет — assignee, label | plugin github (hint) | `core.json` |
+| missing — assignee, label | нет — assignee, label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Mixed | Смешанный | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.50.json` |
 | Mobile | Мобильное | index (label) | `src/bb-0.50.json` |
 | Mobile app | Мобильное приложение |  | `src/wave2-06.json` |
@@ -672,7 +669,7 @@
 | OpenAI | *kept in English on purpose* |  | `src/wave2-06.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI ограничивает частоту проверок расхода этого аккаунта. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI ограничивает частоту проверок расхода этого аккаунта. Показано последнее обновление. |  | `core.json` |
-| opened by | кто открыл | plugin github (hint) | `core.json` |
+| opened by | кто открыл<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
 | opener.extensions))\].sort(), \[fileOpeners\], ); if (extensions.length === 0) return null; return ( | *same as English* |  | `src/wave2-12.json` |
 | opener.extensions.includes(extension)); const location = getExperimentalFileLocationStart(intent.location); return ( | *same as English* |  | `src/wave2-12.json` |
 | opening or closing a plugin page no longer restyles the whole app, and the Open menu answers instantly instead of rescanning your apps each time. | открытие или закрытие страницы плагина больше не пересчитывает стили всего приложения, а меню «Открыть» отвечает мгновенно вместо повторного сканирования твоих приложений каждый раз. |  | `src/wave5.json` |
@@ -1012,5 +1009,10 @@
 | Project path | Путь к проекту | ProjectPathDialog, RemotePathBrowser (aria-label) | `core.json` |
 | Project path must be an absolute path. | Путь проекта должен быть абсолютным. | index (text) | `src/bb-0.50.json` |
 | Project path must point to a project directory, not the filesystem root. | Путь проекта должен указывать на папку проекта, а не на корень файловой системы. | index (text) | `src/bb-0.50.json` |
+| Project settings | Настройки проекта | index, plugin thread-list (aria-label, text) | `src/batch1.json` |
+| Project source has no commits. Create an initial commit before creating a worktree | В исходном репозитории проекта нет коммитов. Создай начальный коммит перед созданием рабочего дерева |  | `src/wave2-02.json` |
+| Project source unavailable | Источник проекта недоступен |  | `src/wave2-10.json` |
+| Project Sources | Источники проекта |  | `src/batch3.json` |
+| Project worktree counts on this machine | Число рабочих деревьев проектов на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

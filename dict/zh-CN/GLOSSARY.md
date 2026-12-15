@@ -637,12 +637,12 @@ spellings.
 
 | English | Simplified Chinese |
 |---|---|
-| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter) | 状态 — open、closed、merged |
-| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter) | 负责人，或 @me |
-| opened by (the hint beside a search qualifier under the GitHub plugin's filter) | 创建者 |
-| has label (the hint beside a search qualifier under the GitHub plugin's filter) | 带有标签 |
-| in repository (the hint beside a search qualifier under the GitHub plugin's filter) | 在仓库中 |
-| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter) | 缺少 — assignee、label |
+| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | 状态 — open、closed、merged |
+| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | 负责人，或 @me |
+| opened by (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | 创建者 |
+| has label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | 带有标签 |
+| in repository (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | 在仓库中 |
+| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | 缺少 — assignee、label |
 | Change issue #{n} state, currently open (the aria-label of an issue's state button in the list) | 更改 Issue #{n} 的状态，当前为打开状态 |
 | Change issue #{n} state, currently closed (the aria-label of an issue's state button in the list) | 更改 Issue #{n} 的状态，当前为已关闭状态 |
 | #{n} closed (the toast after an issue's state changed) | Issue #{n} 已关闭 |
@@ -654,5 +654,5 @@ and `assignee`, `label` after `no:` are the values the query takes, the
 same that the suggestions show as written (#238). The choices of the menu
 and of the select on an issue's page are the issue's states, 打开 and 已关闭,
 like the button's word. The toasts name the issue (Issue #12 已关闭); the
-number is the issue's, not a count. The list's column header 负责人 fits
-its 80 px column.
+number is the issue's, not a count. The list's column header 负责人 fits its
+80 px column.

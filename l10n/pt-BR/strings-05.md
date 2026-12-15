@@ -6,12 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Thread has unsubmitted draft | A conversa tem um rascunho não enviado | plugin-frontend (draft) | `src/bb-0.51-07.json` |
-| Thread header title | Título no cabeçalho da conversa | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
-| Thread history | Histórico da conversa | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Thread ids whose child threads are collapsed. | IDs das conversas cujas conversas filhas estão recolhidas. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Thread info | Info da conversa | index (tooltip) | `src/bb-0.51-07.json` |
-| Thread is archived | A conversa está arquivada | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread lifecycles shown in the list: active, archived, or both. At least one is required. | Ciclos de vida de conversas mostrados na lista: ativas, arquivadas ou ambas. Pelo menos um é obrigatório. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread link copied | Link da conversa copiado | index (text) | `src/bb-0.51-07.json` |
 | Thread list | Lista de conversas | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |

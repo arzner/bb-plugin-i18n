@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Loading launch options… | Завантаження параметрів запуску… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
-| Loading limits… | Завантаження лімітів… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
-| Loading memories… | Завантаження спогадів… | plugin memory (text) | `src/bb-0.51-09.json` |
 | Loading microphones | Завантаження мікрофонів | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | Завантаження мікрофонів. | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading model picker | Завантаження вибору моделі | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -196,7 +193,7 @@
 | Missed its run time. Edit to reschedule. | Час запуску пропущено. Відредагуй, щоб запланувати знову. | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
 | Missing | Відсутній | ToolsView (label) | `src/bb-0.51-04.json` |
 | Missing core segment parent-thread | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-04.json` |
-| missing — assignee, label | немає — assignee, label | plugin github (hint) | `core.json` |
+| missing — assignee, label | немає — assignee, label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Mixed | Змішаний | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-04.json` |
 | Mobile | Мобільні | index (label) | `src/bb-0.51-04.json` |
 | Mobile app downloads | Завантаження мобільних застосунків | SettingsView (aria-label) | `src/bb-0.51-04.json` |
@@ -632,7 +629,7 @@
 | Open worktree settings, such as warm worktrees | Відкрити налаштування робочих дерев, як-от готові робочі дерева | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI обмежує частоту перевірок використання цього облікового запису. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI обмежує частоту перевірок використання цього облікового запису. Показано останнє оновлення. |  | `core.json` |
-| opened by | хто відкрив | plugin github (hint) | `core.json` |
+| opened by | хто відкрив<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
 | Opening… | Відкриття… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | Відкриває пошук | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | Відкриває файли, які показує плагін, у переглядачі від плагіна. | ToolsView (text) | `src/bb-0.51-04.json` |
@@ -1012,5 +1009,10 @@
 | Reload the current bb desktop window, bypassing the cache. | Перезавантажити поточне вікно bb без кешу. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window. | Перезавантажити поточне вікно bb. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload usage data | Оновити дані про використання | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Reload window | Перезавантажити вікно | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reloading file | Перезавантаження файлу | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
+| Reloading usage data | Оновлення даних про використання | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Reloading… | Перезавантаження… | ToolsView (label) | `src/bb-0.51-05.json` |
+| Remote | Віддалено | plugin-frontend (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

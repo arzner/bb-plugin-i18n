@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Reloading file | 正在重新載入檔案 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
-| Reloading usage data | 正在重新載入用量資料 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Reloading… | 正在重新載入… | ToolsView (label) | `src/bb-0.51-05.json` |
-| Remote | 遠端 | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Remote access | 遠端存取 | plugin connect (label) | `src/bb-0.51-11.json` |
 | Remote access and hosted services start once it does. | 完成後，遠端存取和託管服務即會啟動。 | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access and hosted services use this account. | 遠端存取和託管服務使用此帳號。 | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | 透過 getbb.app 遠端存取 — 此 bb 可透過 https://\<handle\>.getbb.app 連線。停用即可切斷所有遠端存取。 | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
@@ -656,7 +651,7 @@
 | Starting workflow | 正在啟動工作流程 | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
 | Starting... | 正在啟動… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Starting… | 正在啟動… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-06.json` |
-| state — open, closed, merged | 狀態 — open、closed、merged | plugin github (hint) | `core.json` |
+| state — open, closed, merged | 狀態 — open、closed、merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Status | 狀態 | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
 | Status unavailable | 狀態無法使用 | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb 停止或此外掛關閉後仍會保持開啟。按一下「移除」可將其關閉。 | plugin tailscale (text) | `src/bb-0.51-10.json` |
@@ -1006,5 +1001,11 @@
 | Thread file links must use absolute file paths. | 對話中的檔案連結必須使用絕對檔案路徑。 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread files deleted | 已刪除對話檔案 | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
 | Thread has a message waiting to send | 對話中有等待傳送的訊息 | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
+| Thread has unsubmitted draft | 對話中有未送出的草稿 | plugin-frontend (draft) | `src/bb-0.51-07.json` |
+| Thread header title | 對話標題列 | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
+| Thread history | 對話歷史 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Thread ids whose child threads are collapsed. | 已摺疊子對話的對話 ID。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Thread info | 對話資訊 | index (tooltip) | `src/bb-0.51-07.json` |
+| Thread is archived | 對話已封存 | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

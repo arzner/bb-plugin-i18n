@@ -72,6 +72,42 @@
     "note": "the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like \"review requested\" (#221)"
   },
   {
+    "en": "state — open, closed, merged",
+    "de": "Status – open, closed, merged",
+    "markup": "github-suggestion-hint",
+    "note": "the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235)"
+  },
+  {
+    "en": "assigned user, or @me",
+    "de": "zuständige Person oder @me",
+    "markup": "github-suggestion-hint",
+    "note": "the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235)"
+  },
+  {
+    "en": "opened by",
+    "de": "geöffnet von",
+    "markup": "github-suggestion-hint",
+    "note": "the GitHub plugin: the hint beside the search qualifier author: under the filter (#235)"
+  },
+  {
+    "en": "has label",
+    "de": "hat Label",
+    "markup": "github-suggestion-hint",
+    "note": "the GitHub plugin: the hint beside the search qualifier label: under the filter (#235)"
+  },
+  {
+    "en": "in repository",
+    "de": "im Repository",
+    "markup": "github-suggestion-hint",
+    "note": "the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235)"
+  },
+  {
+    "en": "missing — assignee, label",
+    "de": "fehlt – assignee, label",
+    "markup": "github-suggestion-hint",
+    "note": "the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235)"
+  },
+  {
     "en": "Open",
     "de": "Offen",
     "markup": "github-issue-state-choice",

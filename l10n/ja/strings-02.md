@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Could not scan this machine. | このマシンをスキャンできませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | この応答を送信できませんでした。もう一度試すか、ターンを停止してください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
 | Could not start the download. | ダウンロードを開始できませんでした。 | plugin-frontend (description) | `src/bb-0.51-02.json` |
 | Could not stop this turn. Try again. | このターンを停止できませんでした。もう一度お試しください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
@@ -871,7 +870,7 @@
 | Hand off to a new thread | 新しいスレッドに引き継ぐ | thread-detail (description) | `src/bb-0.51-03.json` |
 | Hand off to new thread | 新しいスレッドに引き継ぐ | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
 | Handoff to new thread | 新しいスレッドに引き継ぐ | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
-| has label | ラベルあり | plugin github (hint) | `core.json` |
+| has label | ラベルあり<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | ペアリングコードをお持ちですか？ | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
 | Header | ヘッダー | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers | ヘッダー |  | `src/bb-0.52-04.json` |
@@ -961,7 +960,7 @@
 | In context | コンテキスト内 | thread-detail (text) | `src/bb-0.51-03.json` |
 | In Progress | 進行中 | plugin tasks (in\_progress) | `src/bb-0.51-08.json` |
 | In progress | 進行中 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
-| in repository | リポジトリ内 | plugin github (hint) | `core.json` |
+| in repository | リポジトリ内<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | レビュー中 | plugin tasks (in\_review) | `src/bb-0.51-08.json` |
 | Inbox | 受信トレイ | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | インシデントのデバッグ | plugin skills (label) | `src/bb-0.51-03.json` |
@@ -1008,5 +1007,8 @@
 | Installed version unknown | インストール済みのバージョンは不明です | root-compose (text) | `src/bb-0.51-03.json` |
 | Installed: | インストール済み： |  | `src/bb-0.51-03.json` |
 | Installing | インストール中 | plugin skills (text) | `src/bb-0.51-03.json` |
+| Installing plugin… | プラグインをインストールしています… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
+| Installing… | インストールしています… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
+| Installs | インストール数 | ToolsView (most-installed) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

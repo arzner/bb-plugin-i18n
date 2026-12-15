@@ -727,30 +727,30 @@ form, the counts after colons.
 
 | English | Spanish |
 |---|---|
-| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter) | estado — open, closed, merged |
-| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter) | usuario asignado o @me |
-| opened by (the hint beside a search qualifier under the GitHub plugin's filter) | abierta por |
-| has label (the hint beside a search qualifier under the GitHub plugin's filter) | con etiqueta |
-| in repository (the hint beside a search qualifier under the GitHub plugin's filter) | en el repositorio |
-| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter) | falta — assignee, label |
+| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | estado — open, closed, merged |
+| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | usuario asignado o @me |
+| opened by (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | abierta por |
+| has label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | con etiqueta |
+| in repository (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | en el repositorio |
+| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | falta — assignee, label |
 | Change issue #{n} state, currently open (the aria-label of an issue's state button in the list) | Cambiar estado de la incidencia #{n}, actualmente abierta |
 | Change issue #{n} state, currently closed (the aria-label of an issue's state button in the list) | Cambiar estado de la incidencia #{n}, actualmente cerrada |
 | #{n} closed (the toast after an issue's state changed) | Incidencia #{n} cerrada |
 | #{n} reopened (the toast after an issue's state changed) | Incidencia #{n} reabierta |
 | Open / Closed (a choice of an issue's state, its dot first, in the state button's menu and the select on an issue's page; `markup: github-issue-state-choice`) | Abierta / Cerrada |
-| Assignee (the uppercase column header of the list of issues and pull requests, beside "Status"; `siblingText: Status`) | Asignado |
+| Assignee (the uppercase column header of the list of issues and pull requests; `markup: github-list-header`) | Asignado |
 
 The hints keep what one types in English: the states after `is:`, `@me`,
 and `assignee`, `label` after `no:` are the values the query takes, the
 same that the suggestions show as written (#238). "opened by" is «abierta
-por»: an issue and a pull request are both feminine. The button's hint
-and the choices of the menu and of the select on an issue's page agree
-with «incidencia» («actualmente abierta», «Abierta», «Cerrada»); the
-general "Open" is the action «Abrir». The toasts name the issue:
-«Incidencia #12 cerrada», «Incidencia #12 reabierta»; the number is the
-issue's, not a count, so one form. The list's uppercase column header
-"Assignee" is 80 px wide: «RESPONSABLE» (88 px at 11 px) runs into
-«ESTADO», so the column reads «Asignado» (beside "Status" only,
-`siblingText`); "Assignee" elsewhere stays «Responsable». «Actualizado» is
-wider than its 56 px column too, but the column after it has no header,
-so nothing collides.
+por»: an issue and a pull request are both feminine. The button's hint and
+the choices of the menu and of the select on an issue's page agree with
+«incidencia» («actualmente abierta», «Abierta», «Cerrada»); the general
+"Open" is the action «Abrir». The toasts name the issue: «Incidencia #12
+cerrada», «Incidencia #12 reabierta»; the number is the issue's, not a
+count, so one form. The list's uppercase column header "Assignee" is 80 px
+wide: «RESPONSABLE» (88 px at 11 px) runs into «ESTADO», so the column
+reads «Asignado» (the list's header only, `markup: github-list-header`);
+"Assignee" elsewhere stays «Responsable». «Actualizado» is wider than its
+56 px column too, but the column after it has no header, so nothing
+collides.

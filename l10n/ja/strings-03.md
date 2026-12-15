@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Installing plugin… | プラグインをインストールしています… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
-| Installing… | インストールしています… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
-| Installs | インストール数 | ToolsView (most-installed) | `src/bb-0.51-03.json` |
 | Installs itself when you're idle | 操作がないときに自動でインストールされます | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Installs when bb restarts | bb の再起動時にインストールされます | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Instructions | 指示 | plugin tasks (text, label) | `src/bb-0.51-08.json` |
@@ -397,7 +394,7 @@
 | Missed its run time. Edit to reschedule. | 実行時刻を過ぎました。スケジュールし直すには編集してください。 | plugin automations (disabledReason, text) | `src/bb-0.52-03.json` |
 | Missing | 不足 | ToolsView (label) | `src/bb-0.51-03.json` |
 | Missing core segment parent-thread | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-03.json` |
-| missing — assignee, label | 未設定 — assignee、label | plugin github (hint) | `core.json` |
+| missing — assignee, label | 未設定 — assignee、label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Mixed | 混在 | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-03.json` |
 | Mobile | モバイル | index (label) | `src/bb-0.51-03.json` |
 | Mobile app downloads | モバイルアプリのダウンロード | SettingsView (aria-label) | `src/bb-0.51-03.json` |
@@ -871,7 +868,7 @@
 | Open worktree settings, such as warm worktrees | 準備済みワークツリーなど、ワークツリーの設定を開く | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI がこのアカウントの使用量チェックをレート制限しています。 |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI がこのアカウントの使用量チェックをレート制限しています。前回の更新内容を表示しています。 |  | `core.json` |
-| opened by | 作成者 | plugin github (hint) | `core.json` |
+| opened by | 作成者<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
 | Opening… | 開いています… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | 検索ビューを開きます | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens ChatGPT with a device code | デバイスコードで ChatGPT を開きます | plugin account-pool (text) | `src/bb-0.52-03.json` |
@@ -1011,5 +1008,10 @@
 | Plugin details | プラグインの詳細 | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-04.json` |
 | Plugin Development | プラグイン開発 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Plugin dispatch hook failed | プラグインディスパッチフックに失敗しました | index (title) | `src/bb-0.51-04.json` |
+| Plugin examples | プラグインの例 | ToolsView (tablistLabel) | `src/bb-0.51-04.json` |
+| Plugin files are missing. | プラグインのファイルが見つかりません。 | ToolsView (text) | `src/bb-0.51-04.json` |
+| Plugin Guide is unavailable in the catalog. | カタログにプラグインガイドがありません。 | ToolsView (text) | `src/bb-0.51-04.json` |
+| Plugin install cancelled | プラグインのインストールをキャンセルしました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
+| Plugin installation failed | プラグインのインストールに失敗しました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

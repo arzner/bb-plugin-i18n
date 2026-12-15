@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Move an archived thread to cold storage: write it to a file and remove it from bb's database | Einen archivierten Thread in den Kaltspeicher verschieben: in eine Datei schreiben und aus der Datenbank von bb entfernen | plugin storage-retention (summary) | `src/bb-0.51.json` |
-| Move archived threads to cold storage | Archivierte Threads in den Kaltspeicher verschieben | plugin storage-retention (coldStoreAfterDays, label) | `src/bb-0.51.json` |
-| Move bottom | Nach unten | workspace-route (label) | `src/bb-0.50-26.json` |
-| Move left | Nach links | workspace-route (label) | `src/bb-0.50-26.json` |
 | Move pane | Bereich verschieben | workspace-route (aria-label) | `src/bb-0.50-26.json` |
 | Move right | Nach rechts | workspace-route (label) | `src/bb-0.50-26.json` |
 | Move server here | Server hierher umziehen | MachineRenameDialog, SettingsView (text, label) | `src/bb-0.50-15.json` |
@@ -570,7 +566,7 @@
 | Open worktree settings, such as warm worktrees | Worktree-Einstellungen öffnen, etwa vorbereitete Worktrees | plugin environment-git-worktree (title) | `src/bb-0.51.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI drosselt die Nutzungsabfragen für dieses Konto. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI drosselt die Nutzungsabfragen für dieses Konto. Der letzte Stand wird angezeigt. |  | `core.json` |
-| opened by | geöffnet von | plugin github (hint) | `core.json` |
+| opened by | geöffnet von<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
 | opening or closing a plugin page no longer restyles the whole app, and the Open menu answers instantly instead of rescanning your apps each time. | Das Öffnen oder Schließen einer Plugin-Seite gestaltet nicht mehr die ganze App neu, und das Menü „Öffnen“ reagiert sofort, statt jedes Mal deine Apps neu zu durchsuchen. |  | `src/bb-0.50-11.json` |
 | Opening… | Wird geöffnet… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | OpenRouter Free Models Router | *same as English* |  | `src/bb-0.50-11.json` |
@@ -1010,5 +1006,10 @@
 | Quieter updates and safer approvals | Leisere Updates und sicherere Freigaben | SettingsView (headline) | `src/bb-0.50-20.json` |
 | Quit the browser first so its cookie database can be read. | Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann. | plugin-frontend (browserRunning) | `src/bb-0.50-22.json` |
 | Quota switch threshold | Schwelle für den Kontingentwechsel | plugin account-pool (aria-label, label) | `src/bb-0.50-27.json` |
+| Quota used | Kontingent genutzt | plugin provider-usage (text) | `src/bb-0.52-01.json` |
+| Quote | Zitat | plugin tasks, thread-detail (label, text) | `src/bb-0.50-18.json` |
+| Rail | Leiste | plugin navigation (title) | `src/bb-0.50-31.json` |
+| Ran | Ausgeführt | thread-detail (text) | `src/bb-0.50-23.json` |
+| Ran ... | Ausgeführt … |  | `src/bb-0.50-12.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

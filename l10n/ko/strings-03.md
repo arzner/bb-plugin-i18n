@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Loading limits… | 한도 불러오는 중… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
-| Loading memories… | 메모리 불러오는 중… | plugin memory (text) | `src/bb-0.51-09.json` |
-| Loading microphones | 마이크 불러오는 중 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | 마이크를 불러오는 중입니다. | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading model picker | 모델 선택기 불러오는 중 | thread-and-compose (label) | `src/bb-0.51-04.json` |
 | Loading models | 모델 불러오는 중 | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
@@ -195,7 +192,7 @@
 | Missed its run time. Edit to reschedule. | 실행 시간이 지났습니다. 다시 예약하려면 편집하세요. | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
 | Missing | 없음 | ToolsView (label) | `src/bb-0.51-04.json` |
 | Missing core segment parent-thread | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-04.json` |
-| missing — assignee, label | 없음 — assignee, label | plugin github (hint) | `core.json` |
+| missing — assignee, label | 없음 — assignee, label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Mixed | 혼합 | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-04.json` |
 | Mobile | 모바일 | index (label) | `src/bb-0.51-04.json` |
 | Mobile app downloads | 모바일 앱 다운로드 | SettingsView (aria-label) | `src/bb-0.51-04.json` |
@@ -631,7 +628,7 @@
 | Open worktree settings, such as warm worktrees | 준비된 워크트리 같은 워크트리 설정 열기 | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI가 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI가 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
-| opened by | 작성자 | plugin github (hint) | `core.json` |
+| opened by | 작성자<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
 | Opening… | 여는 중… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | 검색 보기를 엽니다 | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | 플러그인이 표시하는 파일을 플러그인이 제공하는 뷰어에서 엽니다. | ToolsView (text) | `src/bb-0.51-04.json` |
@@ -1012,5 +1009,10 @@
 | Reload the current bb desktop window. | 현재 bb 데스크톱 창을 다시 불러옵니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload usage data | 사용량 데이터 다시 불러오기 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload window | 창 다시 불러오기 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reloading file | 파일 다시 불러오는 중 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
+| Reloading usage data | 사용량 데이터 다시 불러오는 중 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Reloading… | 다시 불러오는 중… | ToolsView (label) | `src/bb-0.51-05.json` |
+| Remote | 원격 | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Remote access | 원격 액세스 | plugin connect (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

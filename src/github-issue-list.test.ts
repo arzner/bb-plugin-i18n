@@ -7,7 +7,9 @@
  * - The hints beside the search qualifiers under the filter (`Gs`, rendered
  *   by `fl`): "state — open, closed, merged", "assigned user, or @me",
  *   "opened by", "has label", "in repository", "missing — assignee, label".
- *   Exact keys. The qualifier beside each and the values a hint lists
+ *   Context entries with the condition `markup: github-suggestion-hint`,
+ *   so a label or a title of the same words keeps them. The qualifier
+ *   beside each and the values a hint lists
  *   (`open`, `@me`, `assignee`, …) are what one types: the suggestion's
  *   value stays as written (`GITHUB_SUGGESTION_SELECTOR`, #238), and every
  *   translation of a hint keeps the values it lists in English.
@@ -21,9 +23,9 @@
  *   Context entries with the condition `markup: github-issue-state-choice`,
  *   the issue's state words; "Open" elsewhere stays the action.
  * - The list's uppercase column header "Assignee" (#240): a context entry
- *   beside "Status" in the languages whose general word is wider than the
- *   column's 80 px (ru, uk, es, pt-BR); "Assignee" elsewhere keeps the
- *   general word.
+ *   (`markup: github-list-header`) in the languages whose general word is
+ *   wider than the column's 80 px (ru, uk, es, pt-BR); "Assignee"
+ *   elsewhere, a label beside a label "Status" too, keeps the general word.
  */
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -80,6 +82,8 @@ const QUALIFIERS = [
   ["repo:", "in repository"],
   ["no:", "missing — assignee, label"],
 ] as const;
+
+const HINTS = QUALIFIERS.map(([, hint]) => hint);
 
 /** The values each hint lists: what one types after its qualifier. */
 const TYPED: Readonly<Record<string, readonly string[]>> = {
@@ -158,6 +162,21 @@ const toast = (id: string, title: string) =>
   `<li data-sonner-toast="" data-type="success"><div data-icon=""><svg></svg></div>` +
   `<div data-content=""><div id="${id}" data-title="">${title}</div></div></li></ol></section>`;
 
+/** An item's labels in the list (`Qt`): bb's Badges without a dot, side by side. */
+const labels = (...names: readonly [string, string][]) =>
+  `<span class="flex shrink-0 items-center gap-1">` +
+  names
+    .map(
+      ([id, name]) =>
+        `<div id="${id}" class="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary font-normal text-muted-foreground">${name}</div>`,
+    )
+    .join("") +
+  `</span>`;
+
+/** An item's title in the list (`hl`'s row). */
+const title = (id: string, text: string) =>
+  `<span id="${id}" class="min-w-0 flex-1 line-clamp-3 text-sm font-medium leading-snug text-foreground @[48rem]:line-clamp-1 @[48rem]:leading-normal">${text}</span>`;
+
 // ---------------------------------------------------------------------------
 
 /** The shipped translation of `word` in the markup `shape`. */
@@ -185,32 +204,40 @@ const SHORT_HEADER: readonly DictionaryLocale[] = ["ru", "uk", "es", "pt-BR"];
 describe.each(REGISTRY)("the GitHub plugin's filter and issue list in %s (#235, #240)", (locale) => {
   it("translates the qualifiers' hints, the qualifiers stay as typed", () => {
     start(locale, root(qualifierList()));
-    const dictionary = dictionaryFor(locale);
     QUALIFIERS.forEach(([value, hint], index) => {
       expect(textOf(`q${index}`), value).toBe(value);
-      const shipped = dictionary[hint];
-      expect(shipped, hint).toBeDefined();
+      const shipped = wordOf(locale, "github-suggestion-hint", hint);
       expect(shipped).not.toBe(hint);
       expect(textOf(`q${index}-hint`), hint).toBe(shipped);
     });
   });
 
-  it("keeps the values a hint lists as one types them, never in the language's state words", () => {
-    const dictionary = dictionaryFor(locale);
+  it("keeps the values a hint lists as one types them", () => {
     for (const [hint, values] of Object.entries(TYPED)) {
-      const shipped = dictionary[hint]!;
+      const shipped = wordOf(locale, "github-suggestion-hint", hint);
       for (const value of values) {
         expect(holdsWord(shipped, value), `${hint} → ${shipped}: ${value}`).toBe(true);
       }
     }
-    // The state values are not shown in the badges' words, which no query takes.
-    const states = dictionary["state — open, closed, merged"]!;
-    for (const state of ["open", "closed", "merged"]) {
-      expect(states).not.toContain(wordOf(locale, "github-pr-state", state));
-    }
-    for (const state of ["open", "closed"]) {
-      expect(states).not.toContain(wordOf(locale, "github-issue-state", state));
-    }
+  });
+
+  it("translates a hint's words beside a suggestion only, never a label or a title of the same words", () => {
+    const dictionary = dictionaryFor(locale);
+    start(
+      locale,
+      root(
+        labels(["label-by", "opened by"], ["label-repo", "in repository"], ["label-state", "state — open, closed, merged"]) +
+          title("title-by", "opened by") +
+          title("title-missing", "missing — assignee, label"),
+      ) + `<p><span id="elsewhere">has label</span></p>`,
+    );
+    for (const hint of HINTS) expect(dictionary[hint], hint).toBeUndefined();
+    expect(textOf("label-by")).toBe("opened by");
+    expect(textOf("label-repo")).toBe("in repository");
+    expect(textOf("label-state")).toBe("state — open, closed, merged");
+    expect(textOf("title-by")).toBe("opened by");
+    expect(textOf("title-missing")).toBe("missing — assignee, label");
+    expect(textOf("elsewhere")).toBe("has label");
   });
 
   it("keeps the suggestions' values and the hints' typed words against the user's entries for them", () => {
@@ -222,11 +249,10 @@ describe.each(REGISTRY)("the GitHub plugin's filter and issue list in %s (#235, 
     );
     for (const value of ["open", "closed", "merged"]) expect(textOf(`s-${value}`)).toBe(value);
     expect(textOf("q0")).toBe("is:");
-    const dictionary = dictionaryFor(locale);
     QUALIFIERS.forEach(([, hint], index) => {
-      // A hint is an exact key of its own: the user's word for one of its
+      // A hint is an entry of its own: the user's word for one of its
       // values does not reach into it.
-      expect(textOf(`q${index}-hint`), hint).toBe(dictionary[hint]);
+      expect(textOf(`q${index}-hint`), hint).toBe(wordOf(locale, "github-suggestion-hint", hint));
       expect(textOf(`q${index}-hint`)).not.toContain("[");
     });
   });
@@ -320,10 +346,14 @@ describe.each(REGISTRY)("the GitHub plugin's filter and issue list in %s (#235, 
 
   it("gives the list's column \"Assignee\" a word that fits, and keeps the general word elsewhere", () => {
     const dictionary = dictionaryFor(locale);
-    start(locale, root(columnHeader() + stateSelect()) + `<p><span id="elsewhere">Assignee</span></p>`);
+    start(
+      locale,
+      root(columnHeader() + stateSelect() + labels(["label-assignee", "Assignee"], ["label-status", "Status"])) +
+        `<p><span id="elsewhere">Assignee</span></p>`,
+    );
     const header = CONTEXT[locale].find((entry) => entry.en === "Assignee");
     if (SHORT_HEADER.includes(locale)) {
-      expect(header).toMatchObject({ condition: "siblingText", value: "Status" });
+      expect(header).toMatchObject({ condition: "markup", value: "github-list-header" });
       expect(header!.text).not.toBe(dictionary.Assignee);
       expect(header!.text.length).toBeLessThan(dictionary.Assignee!.length);
       expect(textOf("col-assignee")).toBe(header!.text);
@@ -333,6 +363,8 @@ describe.each(REGISTRY)("the GitHub plugin's filter and issue list in %s (#235, 
     }
     expect(textOf("col-assignee")).not.toBe("Assignee");
     expect(textOf("elsewhere")).toBe(dictionary.Assignee);
+    // A label "Assignee" beside a label "Status" is a label, not the column.
+    expect(textOf("label-assignee")).toBe(dictionary.Assignee);
     // The other columns and the issue page's headings keep their words.
     expect(textOf("col-status")).toBe(dictionary.Status ?? "Status");
     expect(textOf("col-updated")).toBe(dictionary.Updated ?? "Updated");

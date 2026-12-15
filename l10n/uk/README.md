@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4408 |
+| translated | 4402 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -58,7 +58,7 @@ generated from the dictionary files named in the column File by
 | templates | 147 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 15 |
+| context-dependent translations | 21 |
 | sentences translated as one unit | 51 |
 | window titles | 40 |
 
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom agents |
-| [2](strings-02.md) | Custom date and time | Loading latest messages… |
-| [3](strings-03.md) | Loading launch options… | Reload usage data |
-| [4](strings-04.md) | Reload window | Thread files deleted |
-| [5](strings-05.md) | Thread has a message waiting to send | → rendering first cut |
+| [1](strings-01.md) | % left | Custom date and time |
+| [2](strings-02.md) | Custom environments, machine plugins, an… | Loading memories… |
+| [3](strings-03.md) | Loading microphones | Remote |
+| [4](strings-04.md) | Remote access | Thread info |
+| [5](strings-05.md) | Thread is archived | → rendering first cut |
 
 ## Templates
 
@@ -353,9 +353,15 @@ else the string's own row applies.
 | approved | as the word of bb's markup "github-review-state" | схвалив | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) |
 | commented | as the word of bb's markup "github-review-state" | прокоментував | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) |
 | dismissed | as the word of bb's markup "github-review-state" | рев’ю відхилено | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) |
+| state — open, closed, merged | as the word of bb's markup "github-suggestion-hint" | статус — open, closed, merged | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) |
+| assigned user, or @me | as the word of bb's markup "github-suggestion-hint" | виконавець або @me | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) |
+| opened by | as the word of bb's markup "github-suggestion-hint" | хто відкрив | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) |
+| has label | as the word of bb's markup "github-suggestion-hint" | має мітку | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) |
+| in repository | as the word of bb's markup "github-suggestion-hint" | у репозиторії | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) |
+| missing — assignee, label | as the word of bb's markup "github-suggestion-hint" | немає — assignee, label | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) |
 | Open | as the word of bb's markup "github-issue-state-choice" | Відкрито | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) |
 | Closed | as the word of bb's markup "github-issue-state-choice" | Закрито | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
-| Assignee | next to "Status" | Кому | the GitHub plugin: the uppercase column header of the list of issues and pull requests, beside "Status", a column 80 px wide at 11 px; the general «Виконавець» is wider than the column and runs into the next header, "Status" (#240) |
+| Assignee | as the word of bb's markup "github-list-header" | Кому | the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Виконавець» is wider than the column and runs into the next header, "Status" (#240) |
 
 ## Sentences translated as one unit
 

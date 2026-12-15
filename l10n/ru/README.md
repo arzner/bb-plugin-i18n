@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6088 |
+| translated | 6082 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -58,7 +58,7 @@ generated from the dictionary files named in the column File by
 | templates | 147 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 17 |
+| context-dependent translations | 23 |
 | sentences translated as one unit | 51 |
 | window titles | 40 |
 
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex authorization was declined. Start… |
-| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to open file locally |
-| [3](strings-03.md) | Failed to open terminal | Mention a task or thread |
-| [4](strings-04.md) | Mention thread | Project path must point to a project dir… |
-| [5](strings-05.md) | Project settings | Show shortcut badges after holding Comma… |
-| [6](strings-06.md) | Show source | Use template |
-| [7](strings-07.md) | Use Test to check this server. | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex is authenticated with an API key,… |
+| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to open terminal |
+| [3](strings-03.md) | Failed to pin thread. | Menu |
+| [4](strings-04.md) | Merge | Project worktree counts on this machine |
+| [5](strings-05.md) | Project: No project | Show the branch's GitHub pull request in… |
+| [6](strings-06.md) | Show the chat count next to a project | Use theirs |
+| [7](strings-07.md) | Use this bb from any device, anywhere —… | 🧠 Extended |
 
 ## Templates
 
@@ -357,9 +357,15 @@ else the string's own row applies.
 | approved | as the word of bb's markup "github-review-state" | одобрил | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) |
 | commented | as the word of bb's markup "github-review-state" | прокомментировал | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) |
 | dismissed | as the word of bb's markup "github-review-state" | ревью отклонено | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) |
+| state — open, closed, merged | as the word of bb's markup "github-suggestion-hint" | статус — open, closed, merged | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) |
+| assigned user, or @me | as the word of bb's markup "github-suggestion-hint" | исполнитель или @me | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) |
+| opened by | as the word of bb's markup "github-suggestion-hint" | кто открыл | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) |
+| has label | as the word of bb's markup "github-suggestion-hint" | есть метка | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) |
+| in repository | as the word of bb's markup "github-suggestion-hint" | в репозитории | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) |
+| missing — assignee, label | as the word of bb's markup "github-suggestion-hint" | нет — assignee, label | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) |
 | Open | as the word of bb's markup "github-issue-state-choice" | Открыта | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) |
 | Closed | as the word of bb's markup "github-issue-state-choice" | Закрыта | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
-| Assignee | next to "Status" | Кому | the GitHub plugin: the uppercase column header of the list of issues and pull requests, beside "Status", a column 80 px wide at 11 px; the general «Исполнитель» is wider than the column and runs into the next header, "Status" (#240) |
+| Assignee | as the word of bb's markup "github-list-header" | Кому | the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Исполнитель» is wider than the column and runs into the next header, "Status" (#240) |
 
 ## Sentences translated as one unit
 

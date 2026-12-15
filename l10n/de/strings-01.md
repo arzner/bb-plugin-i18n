@@ -407,7 +407,7 @@
 | Assign to me | Mir zuweisen | plugin github (text) | `src/bb-0.50-31.json` |
 | assigned to | zugewiesen an | thread-detail (assign) | `src/bb-0.50-22.json` |
 | assigned to you | dir zugewiesen |  | `src/bb-0.50-06.json` |
-| assigned user, or @me | zuständige Person oder @me | plugin github (hint) | `core.json` |
+| assigned user, or @me | zuständige Person oder @me<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Assignee | Zuständig | plugin github (text) | `src/bb-0.50-31.json` |
 | Assignees | Zuständige | plugin github (text) | `src/bb-0.50-31.json` |
 | Assistant | Assistent | thread-detail (text) | `src/bb-0.50-22.json` |
@@ -1011,5 +1011,6 @@
 | comma, separated | durch Kommas getrennt | plugin memory (placeholder) | `src/bb-0.50-31.json` |
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Kommagetrennte Liste „owner/repo“, die zusätzlich zu den aus BB-Projekten erkannten Repositorys verfolgt wird. | plugin github (description) | `src/bb-0.50-35.json` |
 | Command | Befehl | index (text) | `src/bb-0.50-02.json` |
+| Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

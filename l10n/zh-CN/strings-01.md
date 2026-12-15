@@ -399,7 +399,7 @@
 | Assign to me | 分配给我 | plugin github (text) | `src/bb-0.51-09.json` |
 | assigned to | 已分配给 | thread-detail (assign) | `core.json` |
 | assigned to you | 分配给你 |  | `src/bb-0.51-01.json` |
-| assigned user, or @me | 负责人，或 @me | plugin github (hint) | `core.json` |
+| assigned user, or @me | 负责人，或 @me<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Assignee | 负责人 | plugin github (text) | `src/bb-0.51-09.json` |
 | Assignees | 负责人 | plugin github (text) | `src/bb-0.51-09.json` |
 | Assistant | 助手 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -1012,5 +1012,6 @@
 | Commit + squash merge | 提交 + Squash 合并 |  | `src/bb-0.51-01.json` |
 | Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
 | Commit changes | 提交更改 | plugin git (text) | `src/bb-0.51-01.json` |
+| Commit created | 提交已创建 | plugin git (text) | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

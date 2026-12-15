@@ -291,7 +291,7 @@
 | Assign to me | 나에게 할당 | plugin github (text) | `src/bb-0.51-08.json` |
 | assigned to | 상위 스레드에 할당됨: | thread-detail (assign) | `src/bb-0.51-07.json` |
 | assigned to you | 나에게 할당됨 |  | `core.json` |
-| assigned user, or @me | 담당자 또는 @me | plugin github (hint) | `core.json` |
+| assigned user, or @me | 담당자 또는 @me<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Assignee | 담당자 | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignees | 담당자 | plugin github (text) | `src/bb-0.51-08.json` |
 | Assistant | 어시스턴트 | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -1012,5 +1012,6 @@
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | 사용자 지정 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | 사용자 지정 에이전트 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
+| Custom date and time | 사용자 지정 날짜 및 시간 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

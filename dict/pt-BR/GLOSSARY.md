@@ -775,30 +775,30 @@ form, the counts after colons.
 
 | English | Brazilian Portuguese |
 |---|---|
-| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter) | status — open, closed, merged |
-| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter) | usuário atribuído ou @me |
-| opened by (the hint beside a search qualifier under the GitHub plugin's filter) | autor |
-| has label (the hint beside a search qualifier under the GitHub plugin's filter) | com etiqueta |
-| in repository (the hint beside a search qualifier under the GitHub plugin's filter) | no repositório |
-| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter) | ausente — assignee, label |
+| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | status — open, closed, merged |
+| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | usuário atribuído ou @me |
+| opened by (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | autor |
+| has label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | com etiqueta |
+| in repository (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | no repositório |
+| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | ausente — assignee, label |
 | Change issue #{n} state, currently open (the aria-label of an issue's state button in the list) | Alterar status da issue #{n}, atualmente aberta |
 | Change issue #{n} state, currently closed (the aria-label of an issue's state button in the list) | Alterar status da issue #{n}, atualmente fechada |
 | #{n} closed (the toast after an issue's state changed) | Issue #{n} fechada |
 | #{n} reopened (the toast after an issue's state changed) | Issue #{n} reaberta |
 | Open / Closed (a choice of an issue's state, its dot first, in the state button's menu and the select on an issue's page; `markup: github-issue-state-choice`) | Aberta / Fechada |
-| Assignee (the uppercase column header of the list of issues and pull requests, beside "Status"; `siblingText: Status`) | Atribuído |
+| Assignee (the uppercase column header of the list of issues and pull requests; `markup: github-list-header`) | Atribuído |
 
 The hints keep what one types in English: the states after `is:`, `@me`,
 and `assignee`, `label` after `no:` are the values the query takes, the
 same that the suggestions show as written (#238). "opened by" is «autor»:
 an issue is feminine, a pull request masculine. «status» is the column's
-«Status»; «etiqueta» is the plugin's «Etiquetas». The button's hint and the
-choices of the menu and of the select on an issue's page agree with
+«Status»; «etiqueta» is the plugin's «Etiquetas». The button's hint and
+the choices of the menu and of the select on an issue's page agree with
 «issue» («atualmente aberta», «Aberta», «Fechada»); the general "Open" is
 the action «Abrir». The toasts name the issue: «Issue #12 fechada», «Issue
 #12 reaberta»; the number is the issue's, not a count, so one form. The
-list's uppercase column header "Assignee" is 80 px wide: «RESPONSÁVEL»
-(88 px at 11 px) runs into «STATUS», so the column reads «Atribuído»
-(beside "Status" only, `siblingText`); "Assignee" elsewhere stays
-«Responsável». «Atualizado» is wider than its 56 px column too, but the
-column after it has no header, so nothing collides.
+list's uppercase column header "Assignee" is 80 px wide: «RESPONSÁVEL» (88
+px at 11 px) runs into «STATUS», so the column reads «Atribuído» (the
+list's header only, `markup: github-list-header`); "Assignee" elsewhere
+stays «Responsável». «Atualizado» is wider than its 56 px column too, but
+the column after it has no header, so nothing collides.

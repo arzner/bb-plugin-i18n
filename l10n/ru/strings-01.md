@@ -422,9 +422,9 @@
 | Assign to me | Назначить на меня | plugin github (text) | `src/bb-0.50-plugins.json` |
 | assigned to | назначено | thread-detail (assign) | `src/wave2-11.json` |
 | assigned to you | назначено тебе |  | `src/wave6.json` |
-| assigned user, or @me | назначенный пользователь или @me | plugin github (hint) | `core.json` |
+| assigned user, or @me | исполнитель или @me<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Assignee | Исполнитель | plugin github (text) | `src/bb-0.50-plugins.json` |
-| Assignee | Кому<br>*only next to "Status"* | the GitHub plugin: the uppercase column header of the list of issues and pull requests, beside "Status", a column 80 px wide at 11 px; the general «Исполнитель» is wider than the column and runs into the next header, "Status" (#240) | `context.json` |
+| Assignee | Кому<br>*only as the word of bb's markup "github-list-header"* | the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Исполнитель» is wider than the column and runs into the next header, "Status" (#240) | `context.json` |
 | Assignees | Исполнители | plugin github (text) | `src/bb-0.50-plugins.json` |
 | Assistant | Ассистент | thread-detail (text) | `src/bb-0.50.json` |
 | Assistant messages | Сообщения ассистента |  | `src/wave6.json` |
@@ -1012,5 +1012,6 @@
 | Codex and Claude Code updates available | Доступны обновления Codex и Claude Code |  | `src/wave5.json` |
 | Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Codex authorization was declined. Start again. | Авторизация Codex отклонена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Codex is authenticated with an API key, which has no subscription usage limits. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. | plugin provider-codex (message) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

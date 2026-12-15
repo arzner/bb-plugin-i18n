@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Quota used | Kontingent genutzt | plugin provider-usage (text) | `src/bb-0.52-01.json` |
-| Quote | Zitat | plugin tasks, thread-detail (label, text) | `src/bb-0.50-18.json` |
-| Rail | Leiste | plugin navigation (title) | `src/bb-0.50-31.json` |
-| Ran | Ausgeführt | thread-detail (text) | `src/bb-0.50-23.json` |
-| Ran ... | Ausgeführt … |  | `src/bb-0.50-12.json` |
 | Ran 12 tests | 12 Tests ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran 48 tests | 48 Tests ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran advisor\_review | advisor\_review ausgeführt |  | `src/bb-0.50-12.json` |
@@ -1007,5 +1002,10 @@
 | Splits for everyone | Geteilte Ansichten für alle | SettingsView (headline) | `src/bb-0.50-21.json` |
 | Squash merge | Squash-Merge | plugin github-pr-status (label) | `src/bb-0.50-31.json` |
 | Squash merge completed | Squash-Merge abgeschlossen |  | `src/bb-0.50-13.json` |
+| Squash merge failed | Squash-Merge fehlgeschlagen |  | `src/bb-0.50-13.json` |
+| Squash merge queued | Squash-Merge in der Warteschlange |  | `src/bb-0.50-13.json` |
+| Squash merge requires a local target branch. | Ein Squash-Merge braucht einen lokalen Ziel-Branch. |  | `src/bb-0.50-13.json` |
+| Squash merge requires an existing local target branch. | Ein Squash-Merge braucht einen vorhandenen lokalen Ziel-Branch. |  | `src/bb-0.50-13.json` |
+| Squash merge this branch into the selected merge base. | Diesen Branch per Squash in die gewählte Merge-Basis mergen. |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

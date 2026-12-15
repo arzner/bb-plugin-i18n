@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Squash merge failed | Squash-Merge fehlgeschlagen |  | `src/bb-0.50-13.json` |
-| Squash merge queued | Squash-Merge in der Warteschlange |  | `src/bb-0.50-13.json` |
-| Squash merge requires a local target branch. | Ein Squash-Merge braucht einen lokalen Ziel-Branch. |  | `src/bb-0.50-13.json` |
-| Squash merge requires an existing local target branch. | Ein Squash-Merge braucht einen vorhandenen lokalen Ziel-Branch. |  | `src/bb-0.50-13.json` |
-| Squash merge this branch into the selected merge base. | Diesen Branch per Squash in die gewählte Merge-Basis mergen. |  | `src/bb-0.50-13.json` |
 | Squash merging | Squash-Merge läuft |  | `src/bb-0.50-13.json` |
 | Squash merging pull request | Pull Request wird per Squash gemergt | plugin github-pr-status (squash) | `src/bb-0.50-31.json` |
 | Squash-merge check incomplete; counts may include already-merged commits. | Prüfung auf Squash-Merges unvollständig; die Zahlen können bereits gemergte Commits enthalten. | plugin git (text) | `src/bb-0.50-30.json` |
@@ -57,7 +52,7 @@
 | Starting workflow | Startet Workflow | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.50-36.json` |
 | Starting... | Wird gestartet… | thread-detail (text) | `src/bb-0.50-23.json` |
 | Starting… | Wird gestartet… | MachineRenameDialog, plugin github (text) | `src/bb-0.50-15.json` |
-| state — open, closed, merged | Status – open, closed, merged | plugin github (hint) | `core.json` |
+| state — open, closed, merged | Status – open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Status | *same as English* | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.50-26.json` |
 | Status unavailable | Status nicht verfügbar | MachineSettingsView (text) | `src/bb-0.50-15.json` |
 | Stay in the loop. | Bleib auf dem Laufenden. |  | `src/bb-0.50-13.json` |
@@ -1006,5 +1001,11 @@
 | Work in: | Arbeiten in: | plugin environment-git-worktree (label, mobileTitle) | `src/bb-0.50-30.json` |
 | Work locally | Lokal arbeiten |  | `src/bb-0.50-15.json` |
 | Work on host | Auf dem Host arbeiten |  | `src/bb-0.50-15.json` |
+| Work remotely | Remote arbeiten |  | `src/bb-0.50-15.json` |
+| Work with repositories, builds, changes, pull requests, issues, and reviews. | Mit Repositorys, Builds, Änderungen, Pull Requests, Issues und Reviews arbeiten. | index, marketplace (description) | `src/bb-0.50-04.json` |
+| Work with shells and command-line programs inside bb. | Mit Shells und Kommandozeilenprogrammen in bb arbeiten. | index, marketplace (description) | `src/bb-0.50-04.json` |
+| Work › Q3 | Arbeit › Q3 |  | `src/bb-0.50-15.json` |
+| Worked | Gearbeitet | thread-detail (text, verb) | `src/bb-0.50-24.json` |
+| Worked for | Gearbeitet für | thread-detail (text) | `src/bb-0.50-24.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

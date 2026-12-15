@@ -1423,6 +1423,15 @@ holds such entries, each with exactly one condition:
     page, which the select's trigger shows too. They read as the issue's
     state (Russian «Открыта», «Закрыта»), where the general "Open" is the
     action («Открыть»).
+  - `github-suggestion-hint`: the hint beside a search suggestion's value
+    under the filter, the span right after the value's
+    (`GITHUB_SUGGESTION_SELECTOR`): the qualifiers' hints ("opened by"
+    beside `author:`, #235), which have no general entry, so a label or a
+    title of the same words keeps them.
+  - `github-list-header`: a column header of the list of issues and pull
+    requests, a span of its uppercase header row ("Assignee", #240,
+    shorter where the general word is wider than its 80 px column); a
+    label "Assignee" beside a label "Status" is none.
 
   The search suggestions under the plugin's filter show "open", "closed"
   and "merged" after the same dot, in a plain button, as the values the
@@ -2073,6 +2082,9 @@ section.
   qualifiers ("state — open, closed, merged", #235) are translated, the
   values they list (`open`, `@me`, `assignee`, …) kept English in every
   language: they are what one types.
+- The GitHub plugin's titles and labels are translated where they read
+  like one of bb's labels (an issue titled "Settings", a label "Done",
+  a title "#12 closed" by the toasts' templates of #235): #257.
 - A parent change that names no parent reads as one sentence (#213), but
   its hover hint (`title`) stays bb's English ("Docs assigned to parent"),
   like the hint of every row that holds a thread's title.

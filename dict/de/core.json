@@ -302,29 +302,5 @@
   {
     "en": "Usage has not been observed for this account. Showing last update.",
     "de": "Für dieses Konto wurde noch keine Nutzung beobachtet. Der letzte Stand wird angezeigt."
-  },
-  {
-    "en": "state — open, closed, merged",
-    "de": "Status – open, closed, merged"
-  },
-  {
-    "en": "assigned user, or @me",
-    "de": "zuständige Person oder @me"
-  },
-  {
-    "en": "opened by",
-    "de": "geöffnet von"
-  },
-  {
-    "en": "has label",
-    "de": "hat Label"
-  },
-  {
-    "en": "in repository",
-    "de": "im Repository"
-  },
-  {
-    "en": "missing — assignee, label",
-    "de": "fehlt – assignee, label"
   }
 ]

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5979 |
+| translated | 5973 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
@@ -58,7 +58,7 @@ generated from the dictionary files named in the column File by
 | templates | 146 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 14 |
+| context-dependent translations | 20 |
 | sentences translated as one unit | 51 |
 | window titles | 37 |
 
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command |
-| [2](strings-02.md) | Command descriptions | Failed to update merge base |
-| [3](strings-03.md) | Failed to update merge base branch | Move a session between agents and machin… |
-| [4](strings-04.md) | Move an archived thread to cold storage:… | Quota switch threshold |
-| [5](strings-05.md) | Quota used | Squash merge completed |
-| [6](strings-06.md) | Squash merge failed | Work on host |
-| [7](strings-07.md) | Work remotely | 🧠 Extended |
+| [1](strings-01.md) | % left | Command descriptions |
+| [2](strings-02.md) | Command expired | Failed to update merge base branch |
+| [3](strings-03.md) | Failed to update notifications | Move left |
+| [4](strings-04.md) | Move pane | Ran ... |
+| [5](strings-05.md) | Ran 12 tests | Squash merge this branch into the select… |
+| [6](strings-06.md) | Squash merging | Worked for |
+| [7](strings-07.md) | Worked for (8m 14s) | 🧠 Extended |
 
 ## Templates
 
@@ -354,6 +354,12 @@ else the string's own row applies.
 | approved | as the word of bb's markup "github-review-state" | hat freigegeben | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) |
 | commented | as the word of bb's markup "github-review-state" | hat kommentiert | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) |
 | dismissed | as the word of bb's markup "github-review-state" | Review verworfen | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) |
+| state — open, closed, merged | as the word of bb's markup "github-suggestion-hint" | Status – open, closed, merged | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) |
+| assigned user, or @me | as the word of bb's markup "github-suggestion-hint" | zuständige Person oder @me | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) |
+| opened by | as the word of bb's markup "github-suggestion-hint" | geöffnet von | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) |
+| has label | as the word of bb's markup "github-suggestion-hint" | hat Label | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) |
+| in repository | as the word of bb's markup "github-suggestion-hint" | im Repository | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) |
+| missing — assignee, label | as the word of bb's markup "github-suggestion-hint" | fehlt – assignee, label | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) |
 | Open | as the word of bb's markup "github-issue-state-choice" | Offen | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) |
 | Closed | as the word of bb's markup "github-issue-state-choice" | Geschlossen | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
 

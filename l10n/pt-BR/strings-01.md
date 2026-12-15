@@ -291,9 +291,9 @@
 | Assign to me | Atribuir a mim | plugin github (text) | `src/bb-0.51-08.json` |
 | assigned to | atribuída a | thread-detail (assign) | `src/bb-0.51-07.json` |
 | assigned to you | foi atribuída a você |  | `core.json` |
-| assigned user, or @me | usuário atribuído ou @me | plugin github (hint) | `core.json` |
+| assigned user, or @me | usuário atribuído ou @me<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Assignee | Responsável | plugin github (text) | `src/bb-0.51-08.json` |
-| Assignee | Atribuído<br>*only next to "Status"* | the GitHub plugin: the uppercase column header of the list of issues and pull requests, beside "Status", a column 80 px wide at 11 px; the general «Responsável» is wider than the column and runs into the next header, "Status" (#240) | `context.json` |
+| Assignee | Atribuído<br>*only as the word of bb's markup "github-list-header"* | the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Responsável» is wider than the column and runs into the next header, "Status" (#240) | `context.json` |
 | Assignees | Responsáveis | plugin github (text) | `src/bb-0.51-08.json` |
 | Assistant | Assistente | thread-detail (text) | `src/bb-0.51-01.json` |
 | Assistant messages | Mensagens do assistente |  | `src/claude-code-context.json` |
@@ -1013,5 +1013,6 @@
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | Personalizado | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | Agentes personalizados | plugin provider-acp (label) | `src/bb-0.51-11.json` |
+| Custom date and time | Data e hora personalizadas | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

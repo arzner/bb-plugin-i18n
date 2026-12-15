@@ -291,7 +291,7 @@
 | Assign to me | 指派給我 | plugin github (text) | `src/bb-0.51-08.json` |
 | assigned to | 已指派給 | thread-detail (assign) | `src/bb-0.51-07.json` |
 | assigned to you | 已指派給你 |  | `core.json` |
-| assigned user, or @me | 負責人，或 @me | plugin github (hint) | `core.json` |
+| assigned user, or @me | 負責人，或 @me<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Assignee | 負責人 | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignees | 負責人 | plugin github (text) | `src/bb-0.51-08.json` |
 | Assistant | 助理 | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -1012,5 +1012,6 @@
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | 自訂 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | 自訂代理程式 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
+| Custom date and time | 自訂日期和時間 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

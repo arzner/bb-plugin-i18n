@@ -605,12 +605,12 @@ counts after colons.
 
 | English | German |
 |---|---|
-| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter) | Status – open, closed, merged |
-| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter) | zuständige Person oder @me |
-| opened by (the hint beside a search qualifier under the GitHub plugin's filter) | geöffnet von |
-| has label (the hint beside a search qualifier under the GitHub plugin's filter) | hat Label |
-| in repository (the hint beside a search qualifier under the GitHub plugin's filter) | im Repository |
-| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter) | fehlt – assignee, label |
+| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | Status – open, closed, merged |
+| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | zuständige Person oder @me |
+| opened by (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | geöffnet von |
+| has label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | hat Label |
+| in repository (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | im Repository |
+| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | fehlt – assignee, label |
 | Change issue #{n} state, currently open (the aria-label of an issue's state button in the list) | Status von Issue #{n} ändern, aktuell offen |
 | Change issue #{n} state, currently closed (the aria-label of an issue's state button in the list) | Status von Issue #{n} ändern, aktuell geschlossen |
 | #{n} closed (the toast after an issue's state changed) | Issue #{n} geschlossen |

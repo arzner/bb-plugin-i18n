@@ -291,9 +291,9 @@
 | Assign to me | Призначити мені | plugin github (text) | `src/bb-0.51-08.json` |
 | assigned to | призначено | thread-detail (assign) | `src/bb-0.51-07.json` |
 | assigned to you | призначено тобі |  | `core.json` |
-| assigned user, or @me | призначений користувач або @me | plugin github (hint) | `core.json` |
+| assigned user, or @me | виконавець або @me<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Assignee | Виконавець | plugin github (text) | `src/bb-0.51-08.json` |
-| Assignee | Кому<br>*only next to "Status"* | the GitHub plugin: the uppercase column header of the list of issues and pull requests, beside "Status", a column 80 px wide at 11 px; the general «Виконавець» is wider than the column and runs into the next header, "Status" (#240) | `context.json` |
+| Assignee | Кому<br>*only as the word of bb's markup "github-list-header"* | the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Виконавець» is wider than the column and runs into the next header, "Status" (#240) | `context.json` |
 | Assignees | Виконавці | plugin github (text) | `src/bb-0.51-08.json` |
 | Assistant | Асистент | thread-detail (text) | `src/bb-0.51-01.json` |
 | Assistant messages | Повідомлення асистента |  | `src/claude-code-context.json` |
@@ -1013,5 +1013,6 @@
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | Власні | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | Власні агенти | plugin provider-acp (label) | `src/bb-0.51-11.json` |
+| Custom date and time | Власні дата й час | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

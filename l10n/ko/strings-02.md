@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Custom date and time | 사용자 지정 날짜 및 시간 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | 사용자 지정 환경, 머신 플러그인, 브라우저 제어 | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | 사용자 지정 지침 | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 | Custom section ids that are collapsed. | 접혀 있는 사용자 지정 섹션 ID입니다. | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -693,7 +692,7 @@
 | Hand off to a new thread | 새 스레드로 인계 | thread-detail (description) | `src/bb-0.51-03.json` |
 | Hand off to new thread | 새 스레드로 인계 | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
 | Handoff to new thread | 새 스레드로 인계 | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
-| has label | 레이블 있음 | plugin github (hint) | `core.json` |
+| has label | 레이블 있음<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | 페어링 코드가 있나요? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | 헤더 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers supplied by a command cannot be imported. | 명령이 제공하는 헤더는 가져올 수 없습니다. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -778,7 +777,7 @@
 | In context | 컨텍스트에 포함됨 | thread-detail (text) | `src/bb-0.51-03.json` |
 | In Progress | 진행 중 | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 | In progress | 진행 중 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
-| in repository | 리포지토리 내 | plugin github (hint) | `core.json` |
+| in repository | 리포지토리 내<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | 검토 중 | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
 | Inbox | 받은 편지함 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | 장애 디버깅 | plugin skills (label) | `src/bb-0.51-03.json` |
@@ -1008,5 +1007,8 @@
 | Loading image… | 이미지 불러오는 중… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
 | Loading latest messages… | 최신 메시지 불러오는 중… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading launch options… | 실행 옵션 불러오는 중… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
+| Loading limits… | 한도 불러오는 중… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
+| Loading memories… | 메모리 불러오는 중… | plugin memory (text) | `src/bb-0.51-09.json` |
+| Loading microphones | 마이크 불러오는 중 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -32,13 +32,6 @@ const FRAGMENT_STARTERS = new Set([
   "by",
 ]);
 
-/**
- * Whole labels of bb's that start like a fragment: the GitHub plugin's hint
- * beside the search qualifier `repo:` (`Gs` in github/dist/app.js, bb 0.51
- * and 0.52; #235), a string of its own in a span of its own.
- */
-const WHOLE_LABELS = new Set(["in repository"]);
-
 for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
   describe(`dictionary ${locale}`, () => {
     it("matches its declared size", () => {
@@ -63,7 +56,7 @@ for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
     it("has no sentence fragments starting in lowercase", () => {
       const offenders = Object.keys(dictionary).filter((key) => {
         const first = key.split(" ")[0] ?? "";
-        return first === first.toLowerCase() && FRAGMENT_STARTERS.has(first) && !WHOLE_LABELS.has(key);
+        return first === first.toLowerCase() && FRAGMENT_STARTERS.has(first);
       });
       expect(offenders).toEqual([]);
     });

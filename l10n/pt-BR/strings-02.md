@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Custom date and time | Data e hora personalizadas | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | Ambientes personalizados, plugins de máquina e controle do navegador | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | Instruções próprias | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 | Custom section ids that are collapsed. | IDs das seções personalizadas que estão recolhidas. | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -692,7 +691,7 @@
 | Hand off to a new thread | Transferir para uma nova conversa | thread-detail (description) | `src/bb-0.51-03.json` |
 | Hand off to new thread | Transferir para nova conversa | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
 | Handoff to new thread | Transferir para nova conversa | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
-| has label | com etiqueta | plugin github (hint) | `core.json` |
+| has label | com etiqueta<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | Tem um código de pareamento? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | Cabeçalho | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers supplied by a command cannot be imported. | Cabeçalhos fornecidos por um comando não podem ser importados. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -777,7 +776,7 @@
 | In context | No contexto | thread-detail (text) | `src/bb-0.51-03.json` |
 | In Progress | Em andamento | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 | In progress | Em andamento | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
-| in repository | no repositório | plugin github (hint) | `core.json` |
+| in repository | no repositório<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | Em revisão | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
 | Inbox | Entrada | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | Depuração de incidentes | plugin skills (label) | `src/bb-0.51-03.json` |
@@ -1008,5 +1007,8 @@
 | Loading image… | Carregando imagem… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
 | Loading latest messages… | Carregando mensagens mais recentes… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading launch options… | Carregando opções de inicialização… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
+| Loading limits… | Carregando limites… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
+| Loading memories… | Carregando memórias… | plugin memory (text) | `src/bb-0.51-09.json` |
+| Loading microphones | Carregando microfones | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

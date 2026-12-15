@@ -350,29 +350,5 @@
   {
     "en": "Usage has not been observed for this account. Showing last update.",
     "zh-TW": "尚未觀察到此帳號的用量，顯示上次更新的資料。"
-  },
-  {
-    "en": "state — open, closed, merged",
-    "zh-TW": "狀態 — open、closed、merged"
-  },
-  {
-    "en": "assigned user, or @me",
-    "zh-TW": "負責人，或 @me"
-  },
-  {
-    "en": "opened by",
-    "zh-TW": "建立者"
-  },
-  {
-    "en": "has label",
-    "zh-TW": "有標籤"
-  },
-  {
-    "en": "in repository",
-    "zh-TW": "在存放庫中"
-  },
-  {
-    "en": "missing — assignee, label",
-    "zh-TW": "缺少 — assignee、label"
   }
 ]

@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Custom date and time | Власні дата й час | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | Власні середовища, плагіни машин і керування браузером | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | Власні інструкції | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 | Custom section ids that are collapsed. | ID згорнутих власних розділів. | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -693,7 +692,7 @@
 | Hand off to a new thread | Передати в новий тред | thread-detail (description) | `src/bb-0.51-03.json` |
 | Hand off to new thread | Передати в новий тред | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
 | Handoff to new thread | Передати в новий тред | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
-| has label | має мітку | plugin github (hint) | `core.json` |
+| has label | має мітку<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | Маєш код сполучення? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | Заголовок | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers supplied by a command cannot be imported. | Заголовки, які задає команда, імпортувати не можна. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -778,7 +777,7 @@
 | In context | У контексті | thread-detail (text) | `src/bb-0.51-03.json` |
 | In Progress | У роботі | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 | In progress | Виконується | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
-| in repository | у репозиторії | plugin github (hint) | `core.json` |
+| in repository | у репозиторії<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | На рев’ю | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
 | Inbox | Вхідні | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | Налагодження інциденту | plugin skills (label) | `src/bb-0.51-03.json` |
@@ -1008,5 +1007,8 @@
 | Loading image | Завантаження зображення | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
 | Loading image… | Завантаження зображення… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
 | Loading latest messages… | Завантаження останніх повідомлень… | thread-detail (text) | `src/bb-0.51-03.json` |
+| Loading launch options… | Завантаження параметрів запуску… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
+| Loading limits… | Завантаження лімітів… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
+| Loading memories… | Завантаження спогадів… | plugin memory (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

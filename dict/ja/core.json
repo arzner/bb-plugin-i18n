@@ -338,29 +338,5 @@
   {
     "en": "Usage has not been observed for this account. Showing last update.",
     "ja": "このアカウントの使用量はまだ確認されていません。前回の更新内容を表示しています。"
-  },
-  {
-    "en": "state — open, closed, merged",
-    "ja": "ステータス — open、closed、merged"
-  },
-  {
-    "en": "assigned user, or @me",
-    "ja": "担当者、または @me"
-  },
-  {
-    "en": "opened by",
-    "ja": "作成者"
-  },
-  {
-    "en": "has label",
-    "ja": "ラベルあり"
-  },
-  {
-    "en": "in repository",
-    "ja": "リポジトリ内"
-  },
-  {
-    "en": "missing — assignee, label",
-    "ja": "未設定 — assignee、label"
   }
 ]

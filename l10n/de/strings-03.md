@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to update merge base branch | Branch der Merge-Basis konnte nicht aktualisiert werden | plugin git (text) | `src/bb-0.50-30.json` |
 | Failed to update notifications | Benachrichtigungen konnten nicht aktualisiert werden | plugin push-notifications (text) | `src/bb-0.50-32.json` |
 | Failed to update project. | Projekt konnte nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update pull request | Pull Request konnte nicht aktualisiert werden | plugin github-pr-status (failure) | `src/bb-0.50-30.json` |
@@ -305,7 +304,7 @@
 | Handing off up to a selected message | Übergabe bis zur ausgewählten Nachricht |  | `src/bb-0.50-09.json` |
 | Handoff plugin details | Details zum Plugin Handoff |  | `src/bb-0.50-09.json` |
 | Handoff to new thread | An neuen Thread übergeben | thread-and-compose, thread-detail (text) | `src/bb-0.50-17.json` |
-| has label | hat Label | plugin github (hint) | `core.json` |
+| has label | hat Label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | Hast du einen Kopplungscode? | plugin bb-account, plugin connect (text) | `src/bb-0.50-28.json` |
 | have been playing with doing tiling window management for agents conversations. it is a little too unhinged but i think there is something here. | spiele gerade mit Tiling-Fensterverwaltung für Agent-Unterhaltungen herum. ist ein bisschen zu verrückt, aber ich glaube, da steckt was drin. |  | `src/bb-0.50-09.json` |
 | Header | *same as English* | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -410,7 +409,7 @@
 | In context | Im Kontext | thread-detail (text) | `src/bb-0.50-23.json` |
 | In Progress | In Arbeit | plugin tasks (in\_progress) | `src/bb-0.50-34.json` |
 | In progress | Läuft | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.50-19.json` |
-| in repository | im Repository | plugin github (hint) | `core.json` |
+| in repository | im Repository<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | Im Review | plugin tasks (in\_review) | `src/bb-0.50-34.json` |
 | Inbox | Posteingang | ToolsView (text) | `src/bb-0.50-25.json` |
 | Incident debug | Incident-Debugging | plugin skills (label) | `src/bb-0.50-25.json` |
@@ -961,7 +960,7 @@
 | Missing | Fehlt | ToolsView (label) | `src/bb-0.50-03.json` |
 | Missing from models.json | Fehlt in models.json |  | `src/bb-0.50-09.json` |
 | Missing from models.json. | Fehlt in models.json. |  | `src/bb-0.50-10.json` |
-| missing — assignee, label | fehlt – assignee, label | plugin github (hint) | `core.json` |
+| missing — assignee, label | fehlt – assignee, label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Mixed | Gemischt | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.50-05.json` |
 | Mobile | Mobil | index (label) | `src/bb-0.50-19.json` |
 | Mobile app | Mobile App |  | `src/bb-0.50-10.json` |
@@ -1007,5 +1006,9 @@
 | Mount only nearby rows in long timelines and expanded timeline details. | In langen Verläufen und aufgeklappten Verlaufsdetails nur Zeilen in der Nähe rendern. |  | `src/bb-0.50-10.json` |
 | Move | Verschieben | workspace-route (text) | `src/bb-0.50-26.json` |
 | Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread. | Eine Sitzung zwischen Agents und Rechnern verschieben, in beide Richtungen – einen bb-Thread an einen anderen Anbieter übergeben (optional auch an einen anderen registrierten Rechner, samt nicht committeter Arbeit) oder eine externe Sitzung von Claude Code / Codex / Gemini CLI / OpenCode, lokal oder remote, als bb-Thread übernehmen. |  | `src/bb-0.50-10.json` |
+| Move an archived thread to cold storage: write it to a file and remove it from bb's database | Einen archivierten Thread in den Kaltspeicher verschieben: in eine Datei schreiben und aus der Datenbank von bb entfernen | plugin storage-retention (summary) | `src/bb-0.51.json` |
+| Move archived threads to cold storage | Archivierte Threads in den Kaltspeicher verschieben | plugin storage-retention (coldStoreAfterDays, label) | `src/bb-0.51.json` |
+| Move bottom | Nach unten | workspace-route (label) | `src/bb-0.50-26.json` |
+| Move left | Nach links | workspace-route (label) | `src/bb-0.50-26.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

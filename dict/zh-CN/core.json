@@ -310,29 +310,5 @@
   {
     "en": "Usage has not been observed for this account. Showing last update.",
     "zh-CN": "尚未观察到此账号的用量，显示上次更新的数据。"
-  },
-  {
-    "en": "state — open, closed, merged",
-    "zh-CN": "状态 — open、closed、merged"
-  },
-  {
-    "en": "assigned user, or @me",
-    "zh-CN": "负责人，或 @me"
-  },
-  {
-    "en": "opened by",
-    "zh-CN": "创建者"
-  },
-  {
-    "en": "has label",
-    "zh-CN": "带有标签"
-  },
-  {
-    "en": "in repository",
-    "zh-CN": "在仓库中"
-  },
-  {
-    "en": "missing — assignee, label",
-    "zh-CN": "缺少 — assignee、label"
   }
 ]

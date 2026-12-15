@@ -397,8 +397,11 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   `min-w-0 truncate font-medium` in `fl`: grep that it is still the
   plugin's only one).
 - The rest of the GitHub plugin's issue list (#235, #240), read in
-  `github/dist/app.js` too: the qualifiers' hints (`Gs`, exact keys in
-  the snapshot; a new hint that lists values keeps them English), the
+  `github/dist/app.js` too: the qualifiers' hints (`Gs`, in the snapshot
+  as `hint`s; context entries `markup: github-suggestion-hint`, the span
+  after the value's in `fl`; a new hint that lists values keeps them
+  English, and keeps about the length of bb's English, so a phone's list
+  still shows the qualifier before it), the
   state button's `aria-label` in `bl` ("Change issue #${number} state,
   currently ${state.toLowerCase()}", a template per state) and the toasts
   of `po` ("#${n} closed", "#${n} reopened"), template literals the
@@ -410,8 +413,9 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   page (`ye`). The list's column widths are the classes of `J`
   (`assignee: … w-20`, 80 px; `status: … w-24`; `updated: … w-14`): a
   changed width or a new header word wants the header measured again
-  (the "Assignee" entries with `siblingText: Status` exist where the
-  general word is wider than 80 px at 11 px uppercase).
+  (the "Assignee" entries, `markup: github-list-header`, the spans of the
+  `uppercase tracking-wider` header row, exist where the general word is
+  wider than 80 px at 11 px uppercase).
 - bb's notes around a count and the right panel's tab hints are read in
   bb's bundles, not in the snapshot (#218, #222, #224): in
   `FilePreview-*.js` the CSV note (`Te`: "Showing the first <n> rows",

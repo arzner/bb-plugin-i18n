@@ -350,29 +350,5 @@
   {
     "en": "Usage has not been observed for this account. Showing last update.",
     "pt-BR": "O uso desta conta ainda não foi observado. Mostrando a última atualização."
-  },
-  {
-    "en": "state — open, closed, merged",
-    "pt-BR": "status — open, closed, merged"
-  },
-  {
-    "en": "assigned user, or @me",
-    "pt-BR": "usuário atribuído ou @me"
-  },
-  {
-    "en": "opened by",
-    "pt-BR": "autor"
-  },
-  {
-    "en": "has label",
-    "pt-BR": "com etiqueta"
-  },
-  {
-    "en": "in repository",
-    "pt-BR": "no repositório"
-  },
-  {
-    "en": "missing — assignee, label",
-    "pt-BR": "ausente — assignee, label"
   }
 ]

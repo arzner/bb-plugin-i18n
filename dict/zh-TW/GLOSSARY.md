@@ -838,12 +838,12 @@ spellings.
 
 | English | Traditional Chinese |
 |---|---|
-| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter) | 狀態 — open、closed、merged |
-| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter) | 負責人，或 @me |
-| opened by (the hint beside a search qualifier under the GitHub plugin's filter) | 建立者 |
-| has label (the hint beside a search qualifier under the GitHub plugin's filter) | 有標籤 |
-| in repository (the hint beside a search qualifier under the GitHub plugin's filter) | 在存放庫中 |
-| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter) | 缺少 — assignee、label |
+| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | 狀態 — open、closed、merged |
+| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | 負責人，或 @me |
+| opened by (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | 建立者 |
+| has label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | 有標籤 |
+| in repository (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | 在存放庫中 |
+| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | 缺少 — assignee、label |
 | Change issue #{n} state, currently open (the aria-label of an issue's state button in the list) | 變更 Issue #{n} 的狀態，目前為開啟狀態 |
 | Change issue #{n} state, currently closed (the aria-label of an issue's state button in the list) | 變更 Issue #{n} 的狀態，目前為已關閉狀態 |
 | #{n} closed (the toast after an issue's state changed) | Issue #{n} 已關閉 |
@@ -852,9 +852,8 @@ spellings.
 
 The hints keep what one types in English: the states after `is:`, `@me`,
 and `assignee`, `label` after `no:` are the values the query takes, the
-same that the suggestions show as written (#238); 存放庫 is the
-glossary's repository. The choices of the menu and of the select on an
-issue's page are the issue's states, 開啟 and 已關閉, like the button's
-word. The toasts name the issue (Issue #12 已關閉); the number is the
-issue's, not a count. The list's column header 負責人 fits its 80 px
-column.
+same that the suggestions show as written (#238); 存放庫 is the glossary's
+repository. The choices of the menu and of the select on an issue's page
+are the issue's states, 開啟 and 已關閉, like the button's word. The toasts
+name the issue (Issue #12 已關閉); the number is the issue's, not a count.
+The list's column header 負責人 fits its 80 px column.

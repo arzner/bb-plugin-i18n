@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Reloading usage data | Recargando datos de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Reloading… | Recargando… | ToolsView (label) | `src/bb-0.51-05.json` |
-| Remote | Remoto | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Remote access | Acceso remoto | plugin connect (label) | `src/bb-0.51-11.json` |
-| Remote access and hosted services start once it does. | El acceso remoto y los servicios alojados empiezan cuando lo haga. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access and hosted services use this account. | El acceso remoto y los servicios alojados usan esta cuenta. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | Acceso remoto mediante getbb.app: este bb pasa a ser accesible en https://\<handle\>.getbb.app. Desactívalo para cortar todo el acceso remoto. | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
 | Remote server | Servidor remoto | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -655,7 +650,7 @@
 | Starting workflow | Iniciando flujo de trabajo | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
 | Starting... | Iniciando... | thread-detail (text) | `src/bb-0.51-06.json` |
 | Starting… | Iniciando… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-06.json` |
-| state — open, closed, merged | estado — open, closed, merged | plugin github (hint) | `core.json` |
+| state — open, closed, merged | estado — open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Status | Estado | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
 | Status unavailable | Estado no disponible | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | Sigue activo si bb se detiene o se desactiva este plugin. Quitar lo desactiva. | plugin tailscale (text) | `src/bb-0.51-10.json` |
@@ -1006,5 +1001,11 @@
 | Thread files deleted | Archivos del hilo eliminados | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
 | Thread has a message waiting to send | El hilo tiene un mensaje esperando para enviarse | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
 | Thread has unsubmitted draft | El hilo tiene un borrador sin enviar | plugin-frontend (draft) | `src/bb-0.51-07.json` |
+| Thread header title | Título en la cabecera del hilo | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
+| Thread history | Historial del hilo | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Thread ids whose child threads are collapsed. | IDs de hilos cuyos hilos hijo están contraídos. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Thread info | Info del hilo | index (tooltip) | `src/bb-0.51-07.json` |
+| Thread is archived | El hilo está archivado | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread lifecycles shown in the list: active, archived, or both. At least one is required. | Ciclos de vida de hilos que muestra la lista: activos, archivados o ambos. Se necesita al menos uno. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

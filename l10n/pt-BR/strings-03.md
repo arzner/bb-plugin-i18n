@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Loading limits… | Carregando limites… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
-| Loading memories… | Carregando memórias… | plugin memory (text) | `src/bb-0.51-09.json` |
-| Loading microphones | Carregando microfones | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | Carregando microfones. | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading model picker | Carregando seletor de modelo | thread-and-compose (label) | `src/bb-0.51-04.json` |
 | Loading models | Carregando modelos | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
@@ -195,7 +192,7 @@
 | Missed its run time. Edit to reschedule. | O horário de execução passou. Edite para reagendar. | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
 | Missing | Ausente | ToolsView (label) | `src/bb-0.51-04.json` |
 | Missing core segment parent-thread | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-04.json` |
-| missing — assignee, label | ausente — assignee, label | plugin github (hint) | `core.json` |
+| missing — assignee, label | ausente — assignee, label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Mixed | Misto | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-04.json` |
 | Mobile | Celular | index (label) | `src/bb-0.51-04.json` |
 | Mobile app downloads | Downloads dos apps para celular | SettingsView (aria-label) | `src/bb-0.51-04.json` |
@@ -631,7 +628,7 @@
 | Open worktree settings, such as warm worktrees | Abrir os ajustes de worktree, como os worktrees prontos | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI is rate-limiting usage checks for this account. | A OpenAI está limitando a frequência das verificações de uso desta conta. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | A OpenAI está limitando a frequência das verificações de uso desta conta. Mostrando a última atualização. |  | `core.json` |
-| opened by | autor | plugin github (hint) | `core.json` |
+| opened by | autor<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
 | Opening… | Abrindo… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | Abre uma visualização de busca | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | Abre os arquivos que o plugin mostra num visualizador fornecido por ele. | ToolsView (text) | `src/bb-0.51-04.json` |
@@ -1012,5 +1009,10 @@
 | Reload the current bb desktop window. | Recarregar a janela atual do bb para desktop. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload usage data | Recarregar dados de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload window | Recarregar janela | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reloading file | Recarregando arquivo | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
+| Reloading usage data | Recarregando dados de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Reloading… | Recarregando… | ToolsView (label) | `src/bb-0.51-05.json` |
+| Remote | Remoto | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Remote access | Acesso remoto | plugin connect (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

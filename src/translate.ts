@@ -918,6 +918,15 @@ export const CONTEXT_MARKUP_SELECTORS: Readonly<Record<string, string>> = {
     `${GITHUB_PLUGIN} [role="menuitem"]:has(> ${GITHUB_STATE_DOT})`,
     `${GITHUB_PLUGIN} span[class~="items-center"][class~="gap-2"]:has(> ${GITHUB_STATE_DOT})`,
   ].join(","),
+  // The hint beside a search suggestion's value (`fl`, the qualifiers'
+  // hints of `Gs`, #235): the span right after the value's
+  // (`GITHUB_SUGGESTION_SELECTOR`), pushed right. A label or a title that
+  // reads "opened by" or "in repository" is none.
+  "github-suggestion-hint": `${GITHUB_SUGGESTION_SELECTOR} + span[class~="ml-auto"][class~="shrink-0"]`,
+  // A column header of the list (`hl`, #240): a span of the uppercase
+  // header row ("ID", "Title", "Assignee", "Status", "Updated"), each as
+  // wide as its column. The headings of an issue's page (`Pe`) are `h3`.
+  "github-list-header": `${GITHUB_PLUGIN} div[class~="uppercase"][class~="tracking-wider"] > span`,
 };
 
 /**

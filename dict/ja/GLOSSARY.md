@@ -712,12 +712,12 @@ bb's eight plural spellings.
 
 | English | Japanese |
 |---|---|
-| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter) | ステータス — open、closed、merged |
-| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter) | 担当者、または @me |
-| opened by (the hint beside a search qualifier under the GitHub plugin's filter) | 作成者 |
-| has label (the hint beside a search qualifier under the GitHub plugin's filter) | ラベルあり |
-| in repository (the hint beside a search qualifier under the GitHub plugin's filter) | リポジトリ内 |
-| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter) | 未設定 — assignee、label |
+| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | 状態 — open、closed、merged |
+| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | 担当者、または @me |
+| opened by (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | 作成者 |
+| has label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | ラベルあり |
+| in repository (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | リポジトリ内 |
+| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | 未設定 — assignee、label |
 | Change issue #{n} state, currently open (the aria-label of an issue's state button in the list) | Issue #{n} のステータスを変更、現在はオープン |
 | Change issue #{n} state, currently closed (the aria-label of an issue's state button in the list) | Issue #{n} のステータスを変更、現在はクローズ |
 | #{n} closed (the toast after an issue's state changed) | Issue #{n} をクローズしました |
@@ -726,9 +726,10 @@ bb's eight plural spellings.
 
 The hints keep what one types in English: the states after `is:`, `@me`,
 and `assignee`, `label` after `no:` are the values the query takes, the
-same that the suggestions show as written (#238); ステータス is the
-column's word. The choices of the menu and of the select on an issue's
-page are the issue's states, オープン and クローズ, like the button's word
-(the general "Open" is the action 開く). The toasts name the issue (Issue
-#12 をクローズしました); the number is the issue's, not a count. The list's
-column header 担当者 fits its 80 px column.
+same that the suggestions show as written (#238). They stay about as short
+as bb's English, so a phone's suggestion list still shows the qualifier
+before them: 状態, not the column's ステータス. The choices of the menu and of
+the select on an issue's page are the issue's states, オープン and クローズ, like
+the button's word (the general "Open" is the action 開く). The toasts name
+the issue (Issue #12 をクローズしました); the number is the issue's, not a count.
+The list's column header 担当者 fits its 80 px column.
