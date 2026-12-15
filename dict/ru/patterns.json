@@ -209,5 +209,7 @@
   { "en": "{name} update available", "ru": "Доступно обновление {name}" },
   { "en": "Enable {name}", "ru": "Включить маркетплейс «{name}»", "place": "marketplace" },
   { "en": "Refresh {name}", "ru": "Обновить маркетплейс «{name}»", "place": "marketplace" },
-  { "en": "Remove {name}", "ru": "Убрать маркетплейс «{name}»", "place": "marketplace" }
+  { "en": "Remove {name}", "ru": "Убрать маркетплейс «{name}»", "place": "marketplace" },
+  { "en": "Open folder in {name}", "ru": "Открыть папку в {name}" },
+  { "en": "Open folder in {name} ({name2})", "ru": "Открыть папку в {name} ({name2})" }
 ]
