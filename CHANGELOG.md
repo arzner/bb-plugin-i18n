@@ -53,7 +53,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   changes away from rows is not read at all, nor is its old text: a long
   message bb streams, adds, empties or takes off the page costs a walk up
   the elements above it. A long message a row reads is never copied and
-  is searched for a word at most once per update (a terminal's escape
+  is searched for a word once per update (a terminal's escape
   code after it counts as a word); a timer keeps one row however often bb
   renders the row anew. A
   list of row words that wait (fifteen "Open" buttons) is read once when

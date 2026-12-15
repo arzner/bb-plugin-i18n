@@ -980,6 +980,24 @@ describe("a value that comes after its row's words (#227)", () => {
       expect(late).toEqual(first);
       expect(late.join("")).toContain("Отправлено в тред Lead");
     });
+
+    it("joins a name bb fills into the mention's empty text later, whatever it reads", async () => {
+      // A name that reads like what a row keeps of a long text is a name
+      // (review 10).
+      for (const title of ["Lead", "\u0000long blank", "\u0000long words"]) {
+        const build = () => {
+          row();
+          const link = mention("");
+          link.querySelector("span")!.append("");
+          document.getElementById("row")!.append(link);
+        };
+        const { late, first } = await lateAndFirst(begin(user), build, () => {
+          (document.querySelector("#row a span")!.firstChild as Text).data = title;
+        });
+        expect(late, JSON.stringify(title)).toEqual(first);
+        expect(late.join(""), JSON.stringify(title)).toContain(`Отправлено в тред ${title}`);
+      }
+    });
   });
 
   it("takes a word of ours that bb moves into its row", async () => {

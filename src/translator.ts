@@ -598,9 +598,13 @@ function blankText(value: string): boolean {
   return !NOT_BLANK.test(value);
 }
 
-/** What a row keeps of a text longer than any piece (a message): whether it is blank, no copy of it. */
-const LONG_BLANK = "\u0000long blank";
-const LONG_WORDS = "\u0000long words";
+/**
+ * What a row keeps of a text longer than any piece (a message): whether it
+ * is blank, no copy of it. Each is longer than a text a row keeps as it is
+ * (`ROW_TEXT_LIMIT`), so no text reads as one (a name "\u0000long blank").
+ */
+const LONG_BLANK = "\u0000".repeat(ROW_TEXT_LIMIT + 1) + "long blank";
+const LONG_WORDS = "\u0000".repeat(ROW_TEXT_LIMIT + 1) + "long words";
 
 /** The English of a text as a row keeps it (`LONG_BLANK`, `LONG_WORDS`). */
 function rowEnglish(english: string): string {

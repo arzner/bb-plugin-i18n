@@ -1607,8 +1607,9 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   elements above it. A change of a text a row read reads it as it is
   now; one below a row word that waits reads its old value too, once. A
   text longer than any piece (a message) is kept only as blank or not,
-  never copied, and searched for a word at most once per update, however
-  many rows around it read it.
+  never copied, and searched for a word once per update, however many
+  rows around it read it (some synthetic changes cost more, see [Known
+  limitations](#known-limitations)).
 - A user translation of a piece of a row ([your own
   translations](#your-own-translations)), a literal one ("Open") or the
   whole text a placeholder piece reads ("files in src"), wins over the
@@ -1964,6 +1965,27 @@ section.
   in it (an icon's paths aside) is never read as a row. The hover hint
   (`title`) of a timeline row is bb's whole English sentence in one
   string; rows do not translate it.
+- Rows are tested against a first render of the final page, also for
+  changes bb 0.52 does not make. A few such synthetic changes still read
+  otherwise or cost more:
+  - A row that bb changes off the page and puts back behind a custom
+    element that removes itself when the plugin writes its hint keeps
+    what it read: the walk through what bb put back stops at that element
+    (#251).
+  - Two rows that bb takes off the page, changes and puts back side by
+    side in a new element can leave a word with the second row that a
+    first render gives to a third: "New" in «Новое» + "branch assigned to
+    parent", where a first render reads «Новая ветка» (#250).
+  - A row word that bb removes off the page leaves its element waiting,
+    so later changes there read their old value. A long text is
+    sometimes searched twice in one update, or read more than once in
+    one pass (#252).
+
+  bb 0.52 renders no custom element like that and makes none of these
+  changes.
+- A timeline row whose lead bb changes in place ("Ran" to "Status") keeps
+  the pieces after it as the old lead made them, an agent's words or
+  translated, as on main (#249).
 - A timeline search row ("Searched for useState in src") is one sentence
   only while its query and folder are 240 characters or shorter, the limit
   of `{name}`; a longer one leaves the row piece by piece. bb writes
