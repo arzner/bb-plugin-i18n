@@ -208,5 +208,8 @@
   { "en": "{name} update available", "de": "Update für {name} verfügbar" },
   { "en": "Enable {name}", "de": "Marktplatz „{name}“ aktivieren", "place": "marketplace" },
   { "en": "Refresh {name}", "de": "Marktplatz „{name}“ aktualisieren", "place": "marketplace" },
-  { "en": "Remove {name}", "de": "Marktplatz „{name}“ entfernen", "place": "marketplace" }
+  { "en": "Remove {name}", "de": "Marktplatz „{name}“ entfernen", "place": "marketplace" },
+  { "en": "{n} list|{n} lists", "de": "{n} Liste|{n} Listen" },
+  { "en": "Explored {list}", "de": "Erkundet: {list}" },
+  { "en": "Exploring {list}", "de": "Wird erkundet: {list}" }
 ]

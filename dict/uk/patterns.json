@@ -209,5 +209,8 @@
   { "en": "{name} update available", "uk": "Доступне оновлення {name}" },
   { "en": "Enable {name}", "uk": "Увімкнути маркетплейс «{name}»", "place": "marketplace" },
   { "en": "Refresh {name}", "uk": "Оновити маркетплейс «{name}»", "place": "marketplace" },
-  { "en": "Remove {name}", "uk": "Прибрати маркетплейс «{name}»", "place": "marketplace" }
+  { "en": "Remove {name}", "uk": "Прибрати маркетплейс «{name}»", "place": "marketplace" },
+  { "en": "{n} list|{n} lists", "uk": "{n} список|{n} списки|{n} списків|{n} списку" },
+  { "en": "Explored {list}", "uk": "Досліджено: {list}" },
+  { "en": "Exploring {list}", "uk": "Досліджує {list}" }
 ]

@@ -6176,6 +6176,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Sort: {label}, ascending", text: "排序：{label}，升序" },
   { en: "Sort: {label}, descending", text: "排序：{label}，降序" },
   { en: "{name} update available", text: "{name} 有可用更新" },
+  { en: "{n} list|{n} lists", text: "{n} 个列表" },
+  { en: "Explored {list}", text: "已探索 {list}" },
+  { en: "Exploring {list}", text: "正在探索 {list}" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [

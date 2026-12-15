@@ -6243,6 +6243,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Sort: {label}, ascending", text: "Сортировка: {label}, по возрастанию" },
   { en: "Sort: {label}, descending", text: "Сортировка: {label}, по убыванию" },
   { en: "{name} update available", text: "Доступно обновление {name}" },
+  { en: "{n} list|{n} lists", text: "{n} список|{n} списка|{n} списков" },
+  { en: "Explored {list}", text: "Исследовано: {list}" },
+  { en: "Exploring {list}", text: "Исследует {list}" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [

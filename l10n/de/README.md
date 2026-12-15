@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 142 |
+| templates | 145 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 12 |
@@ -230,6 +230,9 @@ examples of the numbers it is used for.
 | Sort: {label}, ascending | Sortierung: {label}, aufsteigend |
 | Sort: {label}, descending | Sortierung: {label}, absteigend |
 | `{name}` update available | Update für `{name}` verfügbar |
+| `{n}` list<br>`{n}` lists | **1:** `{n}` Liste<br>**0, 2, 3:** `{n}` Listen |
+| Explored {list} | Erkundet: {list} |
+| Exploring {list} | Wird erkundet: {list} |
 
 ## Hints with the name their place shows
 

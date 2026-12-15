@@ -213,5 +213,8 @@
   { "en": "{name} update available", "es": "Actualización disponible de {name}" },
   { "en": "Enable {name}", "es": "Activar el marketplace «{name}»", "place": "marketplace" },
   { "en": "Refresh {name}", "es": "Actualizar el marketplace «{name}»", "place": "marketplace" },
-  { "en": "Remove {name}", "es": "Quitar el marketplace «{name}»", "place": "marketplace" }
+  { "en": "Remove {name}", "es": "Quitar el marketplace «{name}»", "place": "marketplace" },
+  { "en": "{n} list|{n} lists", "es": "{n} lista|{n} listas" },
+  { "en": "Explored {list}", "es": "Explorado: {list}" },
+  { "en": "Exploring {list}", "es": "Explorando {list}" }
 ]
