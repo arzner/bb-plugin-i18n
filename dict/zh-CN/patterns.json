@@ -210,5 +210,8 @@
   { "en": "{name} update available", "zh-CN": "{name} 有可用更新" },
   { "en": "Enable {name}", "zh-CN": "启用插件市场“{name}”", "place": "marketplace" },
   { "en": "Refresh {name}", "zh-CN": "刷新插件市场“{name}”", "place": "marketplace" },
-  { "en": "Remove {name}", "zh-CN": "移除插件市场“{name}”", "place": "marketplace" }
+  { "en": "Remove {name}", "zh-CN": "移除插件市场“{name}”", "place": "marketplace" },
+  { "en": "{n} list|{n} lists", "zh-CN": "{n} 个列表" },
+  { "en": "Explored {list}", "zh-CN": "已探索 {list}" },
+  { "en": "Exploring {list}", "zh-CN": "正在探索 {list}" }
 ]

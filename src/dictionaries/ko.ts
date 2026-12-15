@@ -4565,6 +4565,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Sort: {label}, ascending", text: "정렬: {label}, 오름차순" },
   { en: "Sort: {label}, descending", text: "정렬: {label}, 내림차순" },
   { en: "{name} update available", text: "{name} 업데이트 있음" },
+  { en: "{n} list|{n} lists", text: "목록 {n}개" },
+  { en: "Explored {list}", text: "탐색함: {list}" },
+  { en: "Exploring {list}", text: "탐색 중: {list}" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [

@@ -409,3 +409,57 @@ describe("compiling templates", () => {
     ).toThrow(/alternatives/);
   });
 });
+
+describe("list templates ({list}, #122)", () => {
+  const LIST_RU = compilePatterns("ru", [
+    { en: "{n} file|{n} files", text: "{n} файл|{n} файла|{n} файлов" },
+    { en: "{n} search|{n} searches", text: "{n} поиск|{n} поиска|{n} поисков" },
+    { en: "{n} list|{n} lists", text: "{n} список|{n} списка|{n} списков" },
+    { en: "Explored {n} file|Explored {n} files", text: "Исследовано: {n} файл|Исследовано: {n} файла|Исследовано: {n} файлов" },
+    { en: "Explored {list}", text: "Исследовано: {list}" },
+    { en: "Exploring {list}", text: "Исследует {list}" },
+  ]);
+
+  it("declines every item of a mixed exploration header on its own", () => {
+    expect(LIST_RU.translate("Explored 2 files, 1 search")).toBe("Исследовано: 2 файла, 1 поиск");
+    expect(LIST_RU.translate("Explored 1 search, 2 files, 5 lists")).toBe("Исследовано: 1 поиск, 2 файла, 5 списков");
+    expect(LIST_RU.translate("Exploring 1 file, 2 searches")).toBe("Исследует 1 файл, 2 поиска");
+    expect(LIST_RU.translate("Explored 21 lists")).toBe("Исследовано: 21 список");
+  });
+
+  it("keeps the specific single-kind template for one kind", () => {
+    expect(LIST_RU.match("Explored 3 files")?.template).toBe("Explored {n} file|Explored {n} files");
+  });
+
+  it("does not match when an item is not a count template", () => {
+    expect(LIST_RU.translate("Explored 2 files, something else")).toBeNull();
+    expect(LIST_RU.translate("Explored many files")).toBeNull();
+    expect(LIST_RU.translate("Explored 2 files,")).toBeNull();
+  });
+
+  it("matches German items with their own plural forms", () => {
+    const de = compilePatterns("de", [
+      { en: "{n} file|{n} files", text: "{n} Datei|{n} Dateien" },
+      { en: "{n} search|{n} searches", text: "{n} Suche|{n} Suchen" },
+      { en: "Explored {list}", text: "Erkundet: {list}" },
+    ]);
+    expect(de.translate("Explored 1 file, 2 searches")).toBe("Erkundet: 1 Datei, 2 Suchen");
+  });
+
+  it("rejects plural forms and several list slots in one template", () => {
+    expect(() =>
+      compilePatterns("ru", [{ en: "Explored {list}", text: "Исследовано: {list}|Исследовано: {list2}" }]),
+    ).toThrow();
+    expect(() => compilePatterns("ru", [{ en: "Explored {list}", text: "Исследовано: {list}" }])).not.toThrow();
+  });
+
+  it("translates a mixed exploration header in every shipped dictionary", () => {
+    for (const locale of REGISTRY) {
+      const translated = patternsFor(locale).translate("Explored 2 files, 1 search");
+      expect(translated, locale).not.toBeNull();
+      expect(translated, locale).not.toBe("Explored 2 files, 1 search");
+      expect(translated?.includes("2"), locale).toBe(true);
+      expect(translated?.includes("1"), locale).toBe(true);
+    }
+  });
+});

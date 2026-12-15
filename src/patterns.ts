@@ -37,6 +37,12 @@
  *   with "Project: {name}"). The translator always passes the set
  *   (engine.ts); without it (the collection, which only names templates)
  *   the first piece may be anything.
+ * - `{list}`, `{list2}`, … capture a comma-separated list of counts: each item
+ *   must match a count template of the language (a template with one `{n}`
+ *   and no other placeholder, "{n} file|{n} files"), translated by its own
+ *   template, so every count takes its own plural form ("Explored 2 files,
+ *   1 search"). Items are joined with ", " in its place. A template with a
+ *   `{list}` takes one form (no `|` plural forms) and at most one `{list}`.
  * - `|` in `en` lists alternative English spellings (singular and plural);
  *   each is matched on its own.
  * - `|` in the translation lists plural forms in the CLDR order of the
@@ -98,7 +104,7 @@ export interface PatternMatcher {
   match(key: string, translateLabel?: LabelTranslator, source?: SlotSource): PatternMatch | null;
 }
 
-type SlotKind = "number" | "name" | "label";
+type SlotKind = "number" | "name" | "label" | "list";
 
 interface CompiledPattern {
   /** The entry's English, all alternatives. */
@@ -124,6 +130,10 @@ interface CompiledPattern {
   readonly pluralSlot: string | null;
   /** The `{label…}` slots, whose values are translated piece by piece. */
   readonly labelSlots: readonly string[];
+  /** The `{list…}` slots, comma-separated lists of counts. */
+  readonly listSlots: readonly string[];
+  /** A template with one `{n}` and nothing else: a count item of a `{list}`. */
+  readonly countOnly: boolean;
   /** The `{label…}` slot the template starts with, or `null`. */
   readonly leadingLabel: string | null;
 }
@@ -132,6 +142,7 @@ const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
 const NUMBER_SLOT = /^n\d*$/;
 const NAME_SLOT = /^name\d*$/;
 const LABEL_SLOT = /^label\d*$/;
+const LIST_SLOT = /^list\d*$/;
 /** How bb joins the labels of one line ("Online · Linux · paired 2m ago"). */
 export const LABEL_SEPARATOR = " · ";
 
@@ -289,6 +300,7 @@ function slotKind(name: string): SlotKind | null {
   if (NUMBER_SLOT.test(name)) return "number";
   if (NAME_SLOT.test(name)) return "name";
   if (LABEL_SLOT.test(name)) return "label";
+  if (LIST_SLOT.test(name)) return "list";
   return null;
 }
 
@@ -334,7 +346,7 @@ function compileAlternative(
     const name = match[1]!;
     const kind = slotKind(name);
     if (kind === null) {
-      throw new Error(`"${en}": unknown placeholder {${name}}; use {n…}, {name…} or {label…}`);
+      throw new Error(`"${en}": unknown placeholder {${name}}; use {n…}, {name…}, {label…} or {list…}`);
     }
     if (slots.includes(name)) {
       throw new Error(`"${en}": placeholder {${name}} appears twice`);
@@ -342,9 +354,13 @@ function compileAlternative(
     if (slots.length > 0 && match.index === last) {
       throw new Error(`"${en}": placeholders {${slots[slots.length - 1]}} and {${name}} touch`);
     }
+    const slotSource =
+      kind === "number" ? NUMBER_SOURCE : kind === "label" ? labelSlot : kind === "list" ? "(.+)" : nameSlot;
+    const groupedSlotSource =
+      kind === "number" ? groupedNumber : kind === "label" ? labelSlot : kind === "list" ? "(.+)" : nameSlot;
     addLiteral(en.slice(last, match.index));
-    source += kind === "number" ? NUMBER_SOURCE : kind === "label" ? labelSlot : nameSlot;
-    groupedSource += kind === "number" ? groupedNumber : kind === "label" ? labelSlot : nameSlot;
+    source += slotSource;
+    groupedSource += groupedSlotSource;
     slots.push(name);
     last = match.index + match[0].length;
   }
@@ -372,6 +388,14 @@ function compileAlternative(
   const numbers = slots.filter((name) => slotKind(name) === "number");
   const pluralSlot = numbers[numbers.length - 1] ?? null;
 
+  const listSlots = slots.filter((name) => slotKind(name) === "list");
+  if (listSlots.length > 1) {
+    throw new Error(`"${en}": a template takes at most one {list}`);
+  }
+  if (listSlots.length > 0 && forms.length > 1) {
+    throw new Error(`"${en}": {list} takes one form, without | plural forms`);
+  }
+
   return {
     template,
     regex: new RegExp(source),
@@ -383,6 +407,8 @@ function compileAlternative(
     forms,
     pluralSlot,
     labelSlots: slots.filter((name) => slotKind(name) === "label"),
+    listSlots,
+    countOnly: slots.length === 1 && slotKind(slots[0]!) === "number",
     leadingLabel: slotKind(slots[0]!) === "label" && en.indexOf(`{${slots[0]}}`) === 0 ? slots[0]! : null,
   };
 }
@@ -450,6 +476,20 @@ export function compilePatterns(
     return pattern.forms[Math.min(index, pattern.forms.length - 1)] ?? pattern.forms[pattern.forms.length - 1]!;
   };
 
+  const countPatterns = compiled.filter((pattern) => pattern.countOnly);
+
+  /** One item of a `{list}`: a count with its own noun, declined by its own template. */
+  const translateCountItem = (item: string): string | null => {
+    for (const pattern of countPatterns) {
+      const found = pattern.regex.exec(item);
+      if (found === null) continue;
+      const values = new Map<string, string>();
+      pattern.slots.forEach((name, index) => values.set(name, found[index + 1]!));
+      return pick(pattern, values).replace(PLACEHOLDER, (whole, name: string) => values.get(name) ?? whole);
+    }
+    return null;
+  };
+
   const match = (key: string, translateLabel?: LabelTranslator, source?: SlotSource): PatternMatch | null => {
     // Every template reads the key as it reads numbers first; a count
     // grouped with a space or an apostrophe only after none did, so a label
@@ -507,6 +547,19 @@ export function compilePatterns(
       const written = new Map<string, string>();
       pattern.slots.forEach((name, index) => {
         const value = values.get(name)!;
+        if (pattern.listSlots.includes(name)) {
+          const translated: string[] = [];
+          for (const item of value.split(", ")) {
+            const text = translateCountItem(item.trim());
+            if (text === null) {
+              fits = false;
+              return;
+            }
+            translated.push(text);
+          }
+          written.set(name, translated.join(", "));
+          return;
+        }
         const asWritten = (from: number, piece: string) =>
           source === undefined ? piece : source(starts[index]! + from, starts[index]! + from + piece.length);
         if (!pattern.labelSlots.includes(name)) {
@@ -525,6 +578,7 @@ export function compilePatterns(
         });
         written.set(name, pieces.join(LABEL_SEPARATOR));
       });
+      if (!fits) continue;
       const text = pick(pattern, values).replace(
         PLACEHOLDER,
         (whole, name: string) => written.get(name) ?? whole,

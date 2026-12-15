@@ -155,7 +155,10 @@ export function templateSources(patterns) {
                 : // A {label} is translated, and a translation may run longer.
                   /^\{label\d*\}$/.test(part)
                   ? String.raw`\S(?:.*\S)?`
-                  : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+                  : // A {list} is a comma-separated list of translated counts.
+                    /^\{list\d*\}$/.test(part)
+                    ? String.raw`\S(?:.*\S)?`
+                    : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
           )
           .join("") +
         "$",

@@ -210,5 +210,8 @@
   { "en": "{name} update available", "ko": "{name} 업데이트 있음" },
   { "en": "Enable {name}", "ko": "“{name}” 마켓플레이스 사용", "place": "marketplace" },
   { "en": "Refresh {name}", "ko": "“{name}” 마켓플레이스 새로 고침", "place": "marketplace" },
-  { "en": "Remove {name}", "ko": "“{name}” 마켓플레이스 제거", "place": "marketplace" }
+  { "en": "Remove {name}", "ko": "“{name}” 마켓플레이스 제거", "place": "marketplace" },
+  { "en": "{n} list|{n} lists", "ko": "목록 {n}개" },
+  { "en": "Explored {list}", "ko": "탐색함: {list}" },
+  { "en": "Exploring {list}", "ko": "탐색 중: {list}" }
 ]

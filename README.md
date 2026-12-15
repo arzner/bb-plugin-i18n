@@ -1195,6 +1195,15 @@ placeholders:
   2m ago" is `{label} · paired {label2}`. A capitalized piece that reads
   lowercase inside the sentence ("Yesterday") takes an entry of its own
   with the word written out, which wins as the longer literal.
+- `{list}`, `{list2}`, … stand for a comma-separated list of counts that bb
+  joins into one header ("Explored 2 files, 1 search", #122). Each item must
+  match a template of the language with one `{n}` and no other placeholder
+  ("{n} file|{n} files", "{n} search|{n} searches", "{n} list|{n} lists"),
+  so every count takes its own plural form ("Исследовано: 2 файла, 1 поиск").
+  The translated items are joined with `, ` in the slot's place. A template
+  with a `{list}` takes one form (no `|` plural forms) and at most one
+  `{list}`. The templates "Explored {list}" and "Exploring {list}" cover the
+  exploration headers of bb 0.52.
 - `|` in `en` separates English spellings (singular and plural); any of them
   matches.
 - `|` in the translation separates plural forms in the CLDR order of the
