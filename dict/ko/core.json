@@ -350,5 +350,29 @@
   {
     "en": "Usage has not been observed for this account. Showing last update.",
     "ko": "이 계정의 사용량이 아직 확인되지 않았습니다. 마지막 업데이트를 표시합니다."
+  },
+  {
+    "en": "state — open, closed, merged",
+    "ko": "상태 — open, closed, merged"
+  },
+  {
+    "en": "assigned user, or @me",
+    "ko": "담당자 또는 @me"
+  },
+  {
+    "en": "opened by",
+    "ko": "작성자"
+  },
+  {
+    "en": "has label",
+    "ko": "레이블 있음"
+  },
+  {
+    "en": "in repository",
+    "ko": "리포지토리 내"
+  },
+  {
+    "en": "missing — assignee, label",
+    "ko": "없음 — assignee, label"
   }
 ]

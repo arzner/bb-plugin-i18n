@@ -5818,6 +5818,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "as they happen, and editing a note's heading no longer renames its file.": "sobald sie entstehen, und das Bearbeiten der Überschrift einer Notiz benennt ihre Datei nicht mehr um.",
   "assigned to": "zugewiesen an",
   "assigned to you": "dir zugewiesen",
+  "assigned user, or @me": "zuständige Person oder @me",
   "bb (built-in)": "bb (integriert)",
   "bb CLI skills": "Skills der bb CLI",
   "bb MCP connections": "bb-MCP-Verbindungen",
@@ -5890,7 +5891,9 @@ const dictionary: Readonly<Record<string, string>> = {
   "getbb.app rejected the new pairing.": "getbb.app hat die neue Kopplung abgelehnt.",
   "getbb.app rejected the new pairing. Try again.": "getbb.app hat die neue Kopplung abgelehnt. Versuche es erneut.",
   "grok usage printed an unexpected answer.": "grok usage hat eine unerwartete Antwort ausgegeben.",
+  "has label": "hat Label",
   "have been playing with doing tiling window management for agents conversations. it is a little too unhinged but i think there is something here.": "spiele gerade mit Tiling-Fensterverwaltung für Agent-Unterhaltungen herum. ist ein bisschen zu verrückt, aber ich glaube, da steckt was drin.",
+  "in repository": "im Repository",
   "inline-vis code blocks": "Codeblöcke inline-vis",
   "inside threads, and retryable host RPCs.": "innerhalb von Threads und wiederholbare Host-RPCs.",
   "is set as a project variable, ACP agents keep file-write approvals on the tool call's row and accept messages": "als Projektvariable gesetzt ist, behalten ACP-Agents Freigaben für Dateischreibvorgänge in der Zeile des Tool-Aufrufs und nehmen Nachrichten an",
@@ -5905,6 +5908,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "macOS or Linux": "macOS oder Linux",
   "machine tunnels give up on a stalled handshake, such as after the computer sleeps mid-connect, and reconnect. bb connect next shows a bb page instead of frp's error page.": "Tunnel der Rechner geben einen hängenden Handshake auf, etwa wenn der Computer mitten im Verbindungsaufbau schläft, und verbinden sich neu. bb connect next zeigt eine bb-Seite statt der Fehlerseite von frp.",
   "messages queued after you press Stop are sent instead of held, a queued message can no longer jump ahead of one that's still sending, and messages and child-thread notices that arrive while a thread compacts wait instead of failing.": "Nachrichten, die nach dem Drücken von „Stoppen“ in die Warteschlange kommen, werden gesendet statt zurückgehalten, eine Nachricht in der Warteschlange kann keine noch sendende mehr überholen, und Nachrichten und Hinweise von Unter-Threads, die während des Komprimierens eines Threads eintreffen, warten, statt fehlzuschlagen.",
+  "missing — assignee, label": "fehlt – assignee, label",
   "needs attention": "braucht Aufmerksamkeit",
   "needs setup": "Einrichtung nötig",
   "needs you": "braucht dich",
@@ -5924,6 +5928,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "one panel controller (": "ein Bereichs-Controller (",
   "open in their apps, after asking first.": "werden in ihren Apps geöffnet, nach vorheriger Rückfrage.",
   "open menu": "Menü öffnen",
+  "opened by": "geöffnet von",
   "opening or closing a plugin page no longer restyles the whole app, and the Open menu answers instantly instead of rescanning your apps each time.": "Das Öffnen oder Schließen einer Plugin-Seite gestaltet nicht mehr die ganze App neu, und das Menü „Öffnen“ reagiert sofort, statt jedes Mal deine Apps neu zu durchsuchen.",
   "paid": "kostenpflichtig",
   "path is covered now.": "Pfad ist jetzt abgedeckt.",
@@ -5950,6 +5955,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "setting to keep being asked about": "-Einstellung, um weiterhin gefragt zu werden bei",
   "slash command and skill lists come from a cache instead of waiting on the machine for each new thread.": "Listen von Slash-Befehlen und Skills kommen aus einem Cache, statt bei jedem neuen Thread auf den Rechner zu warten.",
   "spawn a thread to fix the failing CI on main": "starte einen Thread, um das fehlschlagende CI auf main zu reparieren",
+  "state — open, closed, merged": "Status – open, closed, merged",
   "that lets you reach your own machine from somewhere else.": "mit dem du deinen eigenen Rechner von woanders erreichst.",
   "third-party marketplace": "Marktplatz eines Drittanbieters",
   "this machine": "dieser Rechner",
@@ -6133,6 +6139,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Sort: {label}, ascending", text: "Sortierung: {label}, aufsteigend" },
   { en: "Sort: {label}, descending", text: "Sortierung: {label}, absteigend" },
   { en: "{name} update available", text: "Update für {name} verfügbar" },
+  { en: "Change issue #{n} state, currently open", text: "Status von Issue #{n} ändern, aktuell offen" },
+  { en: "Change issue #{n} state, currently closed", text: "Status von Issue #{n} ändern, aktuell geschlossen" },
+  { en: "#{n} closed", text: "Issue #{n} geschlossen" },
+  { en: "#{n} reopened", text: "Issue #{n} wieder geöffnet" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -6222,6 +6232,8 @@ export const context: readonly ContextEntry[] = [
   { en: "approved", text: "hat freigegeben", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity (\"alice approved · 2d ago\") and in its list of reviewers, like \"requested changes\" (#221)" },
   { en: "commented", text: "hat kommentiert", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221)" },
   { en: "dismissed", text: "Review verworfen", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like \"review requested\" (#221)" },
+  { en: "Open", text: "Offen", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)" },
+  { en: "Closed", text: "Geschlossen", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

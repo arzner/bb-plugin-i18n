@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Mention thread | Упомянуть тред | index (label) | `src/bb-0.50.json` |
+| mention.start \&\& mention.end | *kept in English on purpose* |  | `src/wave2-02.json` |
+| Menu | Меню | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/wave5.json` |
 | Merge | Слияние | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/batch3.json` |
 | Merge base | База | plugin git (text, label) | `core.json` |
 | Merge pull request | Влить пул-реквест | plugin github-pr-status (mobileTitle) | `src/wave2-09.json` |
@@ -53,6 +56,7 @@
 | Missing | Отсутствует | ToolsView (label) | `src/wave2-09.json` |
 | Missing from models.json | Пропал из models.json |  | `src/pi-gateways.json` |
 | Missing from models.json. | Пропал из models.json. |  | `src/pi-gateways.json` |
+| missing — assignee, label | нет — assignee, label | plugin github (hint) | `core.json` |
 | Mixed | Смешанный | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.50.json` |
 | Mobile | Мобильное | index (label) | `src/bb-0.50.json` |
 | Mobile app | Мобильное приложение |  | `src/wave2-06.json` |
@@ -513,6 +517,7 @@
 | Only whitespace changes. | Изменены только пробелы. | plugin git (text) | `src/bb-0.50-plugins.json` |
 | OPEN | ОТКРЫТ | plugin github (open) | `src/bb-0.50-plugins.json` |
 | Open | Открыть | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `core.json` |
+| Open | Открыта<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) | `context.json` |
 | open | открыть<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
 | open | открыт<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
 | open | открыта<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
@@ -667,6 +672,7 @@
 | OpenAI | *kept in English on purpose* |  | `src/wave2-06.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI ограничивает частоту проверок расхода этого аккаунта. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI ограничивает частоту проверок расхода этого аккаунта. Показано последнее обновление. |  | `core.json` |
+| opened by | кто открыл | plugin github (hint) | `core.json` |
 | opener.extensions))\].sort(), \[fileOpeners\], ); if (extensions.length === 0) return null; return ( | *same as English* |  | `src/wave2-12.json` |
 | opener.extensions.includes(extension)); const location = getExperimentalFileLocationStart(intent.location); return ( | *same as English* |  | `src/wave2-12.json` |
 | opening or closing a plugin page no longer restyles the whole app, and the Open menu answers instantly instead of rescanning your apps each time. | открытие или закрытие страницы плагина больше не пересчитывает стили всего приложения, а меню «Открыть» отвечает мгновенно вместо повторного сканирования твоих приложений каждый раз. |  | `src/wave5.json` |
@@ -1006,10 +1012,5 @@
 | Project path | Путь к проекту | ProjectPathDialog, RemotePathBrowser (aria-label) | `core.json` |
 | Project path must be an absolute path. | Путь проекта должен быть абсолютным. | index (text) | `src/bb-0.50.json` |
 | Project path must point to a project directory, not the filesystem root. | Путь проекта должен указывать на папку проекта, а не на корень файловой системы. | index (text) | `src/bb-0.50.json` |
-| Project settings | Настройки проекта | index, plugin thread-list (aria-label, text) | `src/batch1.json` |
-| Project source has no commits. Create an initial commit before creating a worktree | В исходном репозитории проекта нет коммитов. Создай начальный коммит перед созданием рабочего дерева |  | `src/wave2-02.json` |
-| Project source unavailable | Источник проекта недоступен |  | `src/wave2-10.json` |
-| Project Sources | Источники проекта |  | `src/batch3.json` |
-| Project worktree counts on this machine | Число рабочих деревьев проектов на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

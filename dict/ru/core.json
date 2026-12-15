@@ -1554,5 +1554,29 @@
   {
     "en": "Usage has not been observed for this account. Showing last update.",
     "ru": "Данные о расходе этого аккаунта ещё не получены. Показано последнее обновление."
+  },
+  {
+    "en": "state — open, closed, merged",
+    "ru": "статус — open, closed, merged"
+  },
+  {
+    "en": "assigned user, or @me",
+    "ru": "назначенный пользователь или @me"
+  },
+  {
+    "en": "opened by",
+    "ru": "кто открыл"
+  },
+  {
+    "en": "has label",
+    "ru": "есть метка"
+  },
+  {
+    "en": "in repository",
+    "ru": "в репозитории"
+  },
+  {
+    "en": "missing — assignee, label",
+    "ru": "нет — assignee, label"
   }
 ]

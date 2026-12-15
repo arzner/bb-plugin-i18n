@@ -50,15 +50,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5973 |
+| translated | 5979 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 142 |
+| templates | 146 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 12 |
+| context-dependent translations | 14 |
 | sentences translated as one unit | 51 |
 | window titles | 37 |
 
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command descriptions |
-| [2](strings-02.md) | Command expired | Failed to update merge base branch |
-| [3](strings-03.md) | Failed to update notifications | Move left |
-| [4](strings-04.md) | Move pane | Ran ... |
-| [5](strings-05.md) | Ran 12 tests | Squash merge this branch into the select… |
-| [6](strings-06.md) | Squash merging | Worked for |
-| [7](strings-07.md) | Worked for (8m 14s) | 🧠 Extended |
+| [1](strings-01.md) | % left | Command |
+| [2](strings-02.md) | Command descriptions | Failed to update merge base |
+| [3](strings-03.md) | Failed to update merge base branch | Move a session between agents and machin… |
+| [4](strings-04.md) | Move an archived thread to cold storage:… | Quota switch threshold |
+| [5](strings-05.md) | Quota used | Squash merge completed |
+| [6](strings-06.md) | Squash merge failed | Work on host |
+| [7](strings-07.md) | Work remotely | 🧠 Extended |
 
 ## Templates
 
@@ -230,6 +230,10 @@ examples of the numbers it is used for.
 | Sort: {label}, ascending | Sortierung: {label}, aufsteigend |
 | Sort: {label}, descending | Sortierung: {label}, absteigend |
 | `{name}` update available | Update für `{name}` verfügbar |
+| Change issue #`{n}` state, currently open | Status von Issue #`{n}` ändern, aktuell offen |
+| Change issue #`{n}` state, currently closed | Status von Issue #`{n}` ändern, aktuell geschlossen |
+| #`{n}` closed | Issue #`{n}` geschlossen |
+| #`{n}` reopened | Issue #`{n}` wieder geöffnet |
 
 ## Hints with the name their place shows
 
@@ -350,6 +354,8 @@ else the string's own row applies.
 | approved | as the word of bb's markup "github-review-state" | hat freigegeben | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) |
 | commented | as the word of bb's markup "github-review-state" | hat kommentiert | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) |
 | dismissed | as the word of bb's markup "github-review-state" | Review verworfen | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) |
+| Open | as the word of bb's markup "github-issue-state-choice" | Offen | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) |
+| Closed | as the word of bb's markup "github-issue-state-choice" | Geschlossen | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
 
 ## Sentences translated as one unit
 

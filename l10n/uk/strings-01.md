@@ -291,7 +291,9 @@
 | Assign to me | Призначити мені | plugin github (text) | `src/bb-0.51-08.json` |
 | assigned to | призначено | thread-detail (assign) | `src/bb-0.51-07.json` |
 | assigned to you | призначено тобі |  | `core.json` |
+| assigned user, or @me | призначений користувач або @me | plugin github (hint) | `core.json` |
 | Assignee | Виконавець | plugin github (text) | `src/bb-0.51-08.json` |
+| Assignee | Кому<br>*only next to "Status"* | the GitHub plugin: the uppercase column header of the list of issues and pull requests, beside "Status", a column 80 px wide at 11 px; the general «Виконавець» is wider than the column and runs into the next header, "Status" (#240) | `context.json` |
 | Assignees | Виконавці | plugin github (text) | `src/bb-0.51-08.json` |
 | Assistant | Асистент | thread-detail (text) | `src/bb-0.51-01.json` |
 | Assistant messages | Повідомлення асистента |  | `src/claude-code-context.json` |
@@ -681,6 +683,7 @@
 | Close voice preferences | Закрити налаштування голосу | plugin-frontend (aria-label) | `src/bb-0.51-01.json` |
 | CLOSED | ЗАКРИТО | plugin github (closed) | `src/bb-0.51-08.json` |
 | Closed | Закрито | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-08.json` |
+| Closed | Закрито<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
 | closed | закрито<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
 | closed | закрито<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Closed agent | Агента закрито | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
@@ -1010,6 +1013,5 @@
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | Власні | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | Власні агенти | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| Custom date and time | Власні дата й час | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

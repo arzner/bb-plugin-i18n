@@ -602,3 +602,34 @@ file list are row entries whose count is a fixed slot: the words never
 agree with it (a colon before it, a dash after it). The toolbar's hint of
 a cut-off diff has a template for each of bb's eight plural spellings, one
 form, the counts after colons.
+
+## GitHub plugin's filter hints, issue state and column header (#235, #240)
+
+| English | Russian |
+|---|---|
+| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter) | статус — open, closed, merged |
+| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter) | назначенный пользователь или @me |
+| opened by (the hint beside a search qualifier under the GitHub plugin's filter) | кто открыл |
+| has label (the hint beside a search qualifier under the GitHub plugin's filter) | есть метка |
+| in repository (the hint beside a search qualifier under the GitHub plugin's filter) | в репозитории |
+| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter) | нет — assignee, label |
+| Change issue #{n} state, currently open (the aria-label of an issue's state button in the list) | Изменить статус задачи #{n}, сейчас открыта |
+| Change issue #{n} state, currently closed (the aria-label of an issue's state button in the list) | Изменить статус задачи #{n}, сейчас закрыта |
+| #{n} closed (the toast after an issue's state changed) | Задача #{n} закрыта |
+| #{n} reopened (the toast after an issue's state changed) | Задача #{n} переоткрыта |
+| Open / Closed (a choice of an issue's state, its dot first, in the state button's menu and the select on an issue's page; `markup: github-issue-state-choice`) | Открыта / Закрыта |
+| Assignee (the uppercase column header of the list of issues and pull requests, beside "Status"; `siblingText: Status`) | Кому |
+
+The hints keep what one types in English: the states after `is:`, `@me`,
+and `assignee`, `label` after `no:` are the values the query takes, the
+same that the suggestions show as written (#238). «статус» is the column's
+«Статус». The button's hint and the choices of the menu and of the
+select on an issue's page agree with «задача» like the button's word
+(«сейчас открыта», «Открыта», «Закрыта»); the general "Open" is the action
+«Открыть». The toasts name the issue: «Задача #12 закрыта», «Задача #12
+переоткрыта» (the menu's «Переоткрыть задачу»); the number is the issue's,
+not a count, so one form. The list's uppercase column header "Assignee"
+is 80 px wide: «ИСПОЛНИТЕЛЬ» (90 px at 11 px) runs into «СТАТУС», so the
+column reads «Кому» (beside "Status" only, `siblingText`); "Assignee"
+elsewhere stays «Исполнитель». «Обновлено» is wider than its 56 px
+column too, but the column after it has no header, so nothing collides.

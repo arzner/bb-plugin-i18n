@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to open terminal | Не удалось открыть терминал | index (text) | `src/wave2-09.json` |
 | Failed to pin thread. | Не удалось закрепить тред. | index (fallbackMessage, text) | `src/wave2-09.json` |
 | Failed to pin threads. | Не удалось закрепить треды. | index (fallbackMessage) | `src/bb-0.50.json` |
 | Failed to queue message | Не удалось поместить сообщение в очередь | index, thread-detail (text) | `src/wave2-05.json` |
@@ -373,6 +374,7 @@
 | Handoff | *kept in English on purpose* |  | `src/wave4-plugins.json` |
 | Handoff plugin details | Сведения о плагине Handoff |  | `src/wave2-02.json` |
 | Handoff to new thread | Передать в новый тред | thread-and-compose, thread-detail (text) | `src/batch3.json` |
+| has label | есть метка | plugin github (hint) | `core.json` |
 | hasAnyThreadMetadata(metadata, hasForks) ? ( | *same as English* |  | `src/wave2-12.json` |
 | Have a pairing code? | Есть код сопряжения? | plugin bb-account, plugin connect (text) | `src/bb-0.50-plugins.json` |
 | have been playing with doing tiling window management for agents conversations. it is a little too unhinged but i think there is something here. | играюсь с тайловым управлением окнами для диалогов агентов. это чересчур безумно, но мне кажется, тут что-то есть. |  | `src/wave2-12.json` |
@@ -486,6 +488,7 @@
 | In context | В контексте | thread-detail (text) | `src/wave6.json` |
 | In Progress | В работе | plugin tasks (in\_progress) | `src/wave6.json` |
 | In progress | В процессе | ServerMoveOverlayController, ToolsView, update-state (label) | `src/batch1.json` |
+| in repository | в репозитории | plugin github (hint) | `core.json` |
 | In Review | На ревью | plugin tasks (in\_review) | `src/wave6.json` |
 | Inbox | Входящие | ToolsView (text) | `src/batch3.json` |
 | Incident debug | Отладка инцидента | plugin skills (label) | `src/batch3.json` |
@@ -1003,8 +1006,5 @@
 | Memory summary | Краткое содержание памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Memory tags | Теги памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Mention a task or thread | Упомянуть задачу или тред | plugin tasks (aria-label) | `src/bb-0.50-plugins.json` |
-| Mention thread | Упомянуть тред | index (label) | `src/bb-0.50.json` |
-| mention.start \&\& mention.end | *kept in English on purpose* |  | `src/wave2-02.json` |
-| Menu | Меню | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

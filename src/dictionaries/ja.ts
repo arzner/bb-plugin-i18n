@@ -4739,6 +4739,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Zoom out": "ズームアウト",
   "assigned to": "を親スレッドに割り当て：",
   "assigned to you": "あなたに割り当て",
+  "assigned user, or @me": "担当者、または @me",
   "bb (built-in)": "bb（組み込み）",
   "bb CLI skills": "bb CLI スキル",
   "bb MCP connections": "bb の MCP 接続",
@@ -4793,9 +4794,12 @@ const dictionary: Readonly<Record<string, string>> = {
   "getbb.app rejected the new pairing.": "getbb.app が新しいペアリングを拒否しました。",
   "getbb.app rejected the new pairing. Try again.": "getbb.app が新しいペアリングを拒否しました。もう一度お試しください。",
   "grok usage printed an unexpected answer.": "grok usage が予期しない結果を出力しました。",
+  "has label": "ラベルあり",
+  "in repository": "リポジトリ内",
   "inline-vis code blocks": "inline-vis コードブロック",
   "just now": "たった今",
   "macOS or Linux": "macOS または Linux",
+  "missing — assignee, label": "未設定 — assignee、label",
   "needs attention": "対応が必要",
   "needs setup": "セットアップが必要",
   "needs you": "対応が必要",
@@ -4809,6 +4813,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "notified the last responding agent": "最後に応答したエージェントに通知しました",
   "npm package": "npm パッケージ",
   "offline": "オフライン",
+  "opened by": "作成者",
   "project default base — leave empty": "プロジェクトのデフォルトのベース — 空欄のままにします",
   "refreshing usage…": "使用量を更新中…",
   "released from": "を親スレッドから解除：",
@@ -4822,6 +4827,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "same environment": "同じ環境",
   "same parent": "同じ親",
   "semver range": "semver 範囲",
+  "state — open, closed, merged": "ステータス — open、closed、merged",
   "this machine": "このマシン",
   "transferred to": "を親スレッドに移動：",
   "turns merged PRs into concise customer-facing release notes with links and risk notes": "マージ済みの PR を、リンクとリスクの注記付きの簡潔な顧客向けリリースノートにまとめます",
@@ -4998,6 +5004,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Sort: {label}, ascending", text: "並べ替え：{label}、昇順" },
   { en: "Sort: {label}, descending", text: "並べ替え：{label}、降順" },
   { en: "{name} update available", text: "{name} のアップデートがあります" },
+  { en: "Change issue #{n} state, currently open", text: "Issue #{n} のステータスを変更、現在はオープン" },
+  { en: "Change issue #{n} state, currently closed", text: "Issue #{n} のステータスを変更、現在はクローズ" },
+  { en: "#{n} closed", text: "Issue #{n} をクローズしました" },
+  { en: "#{n} reopened", text: "Issue #{n} を再オープンしました" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -5086,6 +5096,8 @@ export const context: readonly ContextEntry[] = [
   { en: "approved", text: "承認しました", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity (\"alice approved · 2d ago\") and in its list of reviewers, like \"requested changes\" (#221)" },
   { en: "commented", text: "コメントしました", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221)" },
   { en: "dismissed", text: "レビュー却下済み", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like \"review requested\" (#221)" },
+  { en: "Open", text: "オープン", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)" },
+  { en: "Closed", text: "クローズ", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

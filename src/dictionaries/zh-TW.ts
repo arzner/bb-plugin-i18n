@@ -4329,6 +4329,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Zoom out": "縮小",
   "assigned to": "已指派給",
   "assigned to you": "已指派給你",
+  "assigned user, or @me": "負責人，或 @me",
   "bb CLI skills": "bb CLI 技能",
   "bb MCP connections": "bb MCP 連線",
   "bb app update": "bb 應用程式更新",
@@ -4373,9 +4374,12 @@ const dictionary: Readonly<Record<string, string>> = {
   "getbb.app forgets this bb. Remote access and hosted services stop until you sign in again.": "getbb.app 將忘記此 bb。在你重新登入之前，遠端存取和託管服務將停止。",
   "getbb.app rejected the new pairing. Try again.": "getbb.app 拒絕了新的配對，請重試。",
   "grok usage printed an unexpected answer.": "grok usage 輸出了非預期的結果。",
+  "has label": "有標籤",
+  "in repository": "在存放庫中",
   "inline-vis code blocks": "inline-vis 程式碼區塊",
   "just now": "剛剛",
   "macOS or Linux": "macOS 或 Linux",
+  "missing — assignee, label": "缺少 — assignee、label",
   "needs attention": "需要關注",
   "needs setup": "需要設定",
   "needs you": "需要你處理",
@@ -4385,6 +4389,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "not shown": "未顯示",
   "notified the last responding agent": "已通知最近回覆的代理程式",
   "npm package": "npm 套件",
+  "opened by": "建立者",
   "project default base — leave empty": "專案預設基底——留空即可",
   "released from": "已脫離",
   "reply drafted": "已起草回覆",
@@ -4397,6 +4402,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "same environment": "同一環境",
   "same parent": "同一父項",
   "semver range": "semver 範圍",
+  "state — open, closed, merged": "狀態 — open、closed、merged",
   "this machine": "這台機器",
   "transferred to": "已轉移給",
   "turns merged PRs into concise customer-facing release notes with links and risk notes": "將已合併的 PR 整理成簡潔、給客戶看的版本資訊，附帶連結和風險提示",
@@ -4565,6 +4571,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Sort: {label}, ascending", text: "排序：{label}，遞增" },
   { en: "Sort: {label}, descending", text: "排序：{label}，遞減" },
   { en: "{name} update available", text: "{name} 有可用更新" },
+  { en: "Change issue #{n} state, currently open", text: "變更 Issue #{n} 的狀態，目前為開啟狀態" },
+  { en: "Change issue #{n} state, currently closed", text: "變更 Issue #{n} 的狀態，目前為已關閉狀態" },
+  { en: "#{n} closed", text: "Issue #{n} 已關閉" },
+  { en: "#{n} reopened", text: "Issue #{n} 已重新開啟" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4654,6 +4664,8 @@ export const context: readonly ContextEntry[] = [
   { en: "approved", text: "核准了", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity (\"alice approved · 2d ago\") and in its list of reviewers, like \"requested changes\" (#221)" },
   { en: "commented", text: "留言了", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221)" },
   { en: "dismissed", text: "審閱已駁回", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like \"review requested\" (#221)" },
+  { en: "Open", text: "開啟", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)" },
+  { en: "Closed", text: "已關閉", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

@@ -747,3 +747,27 @@ the one under the Monaco editor's cut-off file list are row entries whose
 count is a fixed slot; bb's piece keeps its space after the count («300
 개의…»). The toolbar's hint of a cut-off diff has a template for each of
 bb's eight plural spellings.
+
+## GitHub plugin's filter hints, issue state and column header (#235, #240)
+
+| English | Korean |
+|---|---|
+| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter) | 상태 — open, closed, merged |
+| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter) | 담당자 또는 @me |
+| opened by (the hint beside a search qualifier under the GitHub plugin's filter) | 작성자 |
+| has label (the hint beside a search qualifier under the GitHub plugin's filter) | 레이블 있음 |
+| in repository (the hint beside a search qualifier under the GitHub plugin's filter) | 리포지토리 내 |
+| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter) | 없음 — assignee, label |
+| Change issue #{n} state, currently open (the aria-label of an issue's state button in the list) | 이슈 #{n} 상태 변경, 현재 열림 |
+| Change issue #{n} state, currently closed (the aria-label of an issue's state button in the list) | 이슈 #{n} 상태 변경, 현재 닫힘 |
+| #{n} closed (the toast after an issue's state changed) | 이슈 #{n} 닫힘 |
+| #{n} reopened (the toast after an issue's state changed) | 이슈 #{n} 다시 열림 |
+| Open / Closed (a choice of an issue's state, its dot first, in the state button's menu and the select on an issue's page; `markup: github-issue-state-choice`) | 열림 / 닫힘 |
+
+The hints keep what one types in English: the states after `is:`, `@me`,
+and `assignee`, `label` after `no:` are the values the query takes, the
+same that the suggestions show as written (#238). The choices of the menu
+and of the select on an issue's page are the issue's states, 열림 and 닫힘,
+like the button's word (the general "Open" is the action 열기). The toasts
+name the issue (이슈 #12 닫힘); the number is the issue's, not a count.
+The list's column header 담당자 fits its 80 px column.

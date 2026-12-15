@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread header title | Título en la cabecera del hilo | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
+| Thread history | Historial del hilo | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Thread ids whose child threads are collapsed. | IDs de hilos cuyos hilos hijo están contraídos. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Thread info | Info del hilo | index (tooltip) | `src/bb-0.51-07.json` |
+| Thread is archived | El hilo está archivado | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread lifecycles shown in the list: active, archived, or both. At least one is required. | Ciclos de vida de hilos que muestra la lista: activos, archivados o ambos. Se necesita al menos uno. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread link copied | Enlace del hilo copiado | index (text) | `src/bb-0.51-07.json` |
 | Thread list | Lista de hilos | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | No se pudo cargar la lista de hilos. | index (message) | `src/bb-0.51-07.json` |

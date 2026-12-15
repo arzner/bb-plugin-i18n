@@ -50,15 +50,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6082 |
+| translated | 6088 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 143 |
+| templates | 147 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 14 |
+| context-dependent translations | 17 |
 | sentences translated as one unit | 51 |
 | window titles | 40 |
 
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex is authenticated with an API key,… |
-| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to open terminal |
-| [3](strings-03.md) | Failed to pin thread. | Menu |
-| [4](strings-04.md) | Merge | Project worktree counts on this machine |
-| [5](strings-05.md) | Project: No project | Show the branch's GitHub pull request in… |
-| [6](strings-06.md) | Show the chat count next to a project | Use theirs |
-| [7](strings-07.md) | Use this bb from any device, anywhere —… | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex authorization was declined. Start… |
+| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to open file locally |
+| [3](strings-03.md) | Failed to open terminal | Mention a task or thread |
+| [4](strings-04.md) | Mention thread | Project path must point to a project dir… |
+| [5](strings-05.md) | Project settings | Show shortcut badges after holding Comma… |
+| [6](strings-06.md) | Show source | Use template |
+| [7](strings-07.md) | Use Test to check this server. | 🧠 Extended |
 
 ## Templates
 
@@ -231,6 +231,10 @@ examples of the numbers it is used for.
 | Sort: {label}, ascending | Сортировка: {label}, по возрастанию |
 | Sort: {label}, descending | Сортировка: {label}, по убыванию |
 | `{name}` update available | Доступно обновление `{name}` |
+| Change issue #`{n}` state, currently open | Изменить статус задачи #`{n}`, сейчас открыта |
+| Change issue #`{n}` state, currently closed | Изменить статус задачи #`{n}`, сейчас закрыта |
+| #`{n}` closed | Задача #`{n}` закрыта |
+| #`{n}` reopened | Задача #`{n}` переоткрыта |
 
 ## Hints with the name their place shows
 
@@ -353,6 +357,9 @@ else the string's own row applies.
 | approved | as the word of bb's markup "github-review-state" | одобрил | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) |
 | commented | as the word of bb's markup "github-review-state" | прокомментировал | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) |
 | dismissed | as the word of bb's markup "github-review-state" | ревью отклонено | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) |
+| Open | as the word of bb's markup "github-issue-state-choice" | Открыта | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) |
+| Closed | as the word of bb's markup "github-issue-state-choice" | Закрыта | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
+| Assignee | next to "Status" | Кому | the GitHub plugin: the uppercase column header of the list of issues and pull requests, beside "Status", a column 80 px wide at 11 px; the general «Исполнитель» is wider than the column and runs into the next header, "Status" (#240) |
 
 ## Sentences translated as one unit
 

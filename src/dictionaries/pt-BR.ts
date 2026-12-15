@@ -4280,6 +4280,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Zoom out": "Diminuir zoom",
   "assigned to": "atribuída a",
   "assigned to you": "foi atribuída a você",
+  "assigned user, or @me": "usuário atribuído ou @me",
   "bb CLI skills": "Habilidades da CLI do bb",
   "bb MCP connections": "Conexões MCP do bb",
   "bb app update": "Atualização do app do bb",
@@ -4324,10 +4325,13 @@ const dictionary: Readonly<Record<string, string>> = {
   "getbb.app forgets this bb. Remote access and hosted services stop until you sign in again.": "O getbb.app esquece este bb. O acesso remoto e os serviços hospedados param até você entrar de novo.",
   "getbb.app rejected the new pairing. Try again.": "O getbb.app rejeitou o novo pareamento. Tente de novo.",
   "grok usage printed an unexpected answer.": "O grok usage mostrou uma resposta inesperada.",
+  "has label": "com etiqueta",
+  "in repository": "no repositório",
   "inline-vis code blocks": "Blocos de código inline-vis",
   "just now": "agora mesmo",
   "last seen Yesterday": "última conexão ontem",
   "macOS or Linux": "macOS ou Linux",
+  "missing — assignee, label": "ausente — assignee, label",
   "needs attention": "precisa de atenção",
   "needs setup": "precisa de configuração",
   "needs you": "precisa de você",
@@ -4337,6 +4341,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "not shown": "não mostrado",
   "notified the last responding agent": "notificou o último agente que respondeu",
   "npm package": "pacote npm",
+  "opened by": "autor",
   "project default base — leave empty": "base padrão do projeto — deixe vazio",
   "released from": "liberada de",
   "reply drafted": "resposta rascunhada",
@@ -4349,6 +4354,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "same environment": "mesmo ambiente",
   "same parent": "mesma mãe",
   "semver range": "faixa semver",
+  "state — open, closed, merged": "status — open, closed, merged",
   "this machine": "esta máquina",
   "transferred to": "transferida para",
   "turns merged PRs into concise customer-facing release notes with links and risk notes": "transforma PRs mesclados em notas de versão concisas para clientes, com links e notas de risco",
@@ -4514,6 +4520,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Sort: {label}, ascending", text: "Ordem: {label}, crescente" },
   { en: "Sort: {label}, descending", text: "Ordem: {label}, decrescente" },
   { en: "{name} update available", text: "Atualização disponível de {name}" },
+  { en: "Change issue #{n} state, currently open", text: "Alterar status da issue #{n}, atualmente aberta" },
+  { en: "Change issue #{n} state, currently closed", text: "Alterar status da issue #{n}, atualmente fechada" },
+  { en: "#{n} closed", text: "Issue #{n} fechada" },
+  { en: "#{n} reopened", text: "Issue #{n} reaberta" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4603,6 +4613,9 @@ export const context: readonly ContextEntry[] = [
   { en: "approved", text: "aprovou", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity (\"alice approved · 2d ago\") and in its list of reviewers, like \"requested changes\" (#221)" },
   { en: "commented", text: "comentou", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221)" },
   { en: "dismissed", text: "revisão descartada", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like \"review requested\" (#221)" },
+  { en: "Open", text: "Aberta", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)" },
+  { en: "Closed", text: "Fechada", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
+  { en: "Assignee", text: "Atribuído", condition: "siblingText", value: "Status", note: "the GitHub plugin: the uppercase column header of the list of issues and pull requests, beside \"Status\", a column 80 px wide at 11 px; the general «Responsável» is wider than the column and runs into the next header, \"Status\" (#240)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

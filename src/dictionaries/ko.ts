@@ -4329,6 +4329,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Zoom out": "축소",
   "assigned to": "상위 스레드에 할당됨:",
   "assigned to you": "나에게 할당됨",
+  "assigned user, or @me": "담당자 또는 @me",
   "bb CLI skills": "bb CLI 스킬",
   "bb MCP connections": "bb MCP 연결",
   "bb app update": "bb 앱 업데이트",
@@ -4373,9 +4374,12 @@ const dictionary: Readonly<Record<string, string>> = {
   "getbb.app forgets this bb. Remote access and hosted services stop until you sign in again.": "getbb.app에서 이 bb를 등록 해제합니다. 다시 로그인할 때까지 원격 액세스와 호스팅 서비스가 중지됩니다.",
   "getbb.app rejected the new pairing. Try again.": "getbb.app이 새 페어링을 거부했습니다. 다시 시도하세요.",
   "grok usage printed an unexpected answer.": "grok usage가 예상하지 못한 결과를 출력했습니다.",
+  "has label": "레이블 있음",
+  "in repository": "리포지토리 내",
   "inline-vis code blocks": "inline-vis 코드 블록",
   "just now": "방금",
   "macOS or Linux": "macOS 또는 Linux",
+  "missing — assignee, label": "없음 — assignee, label",
   "needs attention": "확인 필요",
   "needs setup": "설정 필요",
   "needs you": "확인 필요",
@@ -4385,6 +4389,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "not shown": "표시 안 함",
   "notified the last responding agent": "마지막으로 응답한 에이전트에게 알림",
   "npm package": "npm 패키지",
+  "opened by": "작성자",
   "project default base — leave empty": "프로젝트 기본 베이스 — 비워 두세요",
   "released from": "상위 스레드에서 해제됨:",
   "reply drafted": "답장 초안 작성됨",
@@ -4397,6 +4402,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "same environment": "같은 환경",
   "same parent": "같은 상위 스레드",
   "semver range": "semver 범위",
+  "state — open, closed, merged": "상태 — open, closed, merged",
   "this machine": "이 머신",
   "transferred to": "상위 스레드로 이동됨:",
   "turns merged PRs into concise customer-facing release notes with links and risk notes": "병합된 PR을 링크와 위험 메모가 포함된 간결한 고객용 릴리스 노트로 정리합니다",
@@ -4565,6 +4571,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Sort: {label}, ascending", text: "정렬: {label}, 오름차순" },
   { en: "Sort: {label}, descending", text: "정렬: {label}, 내림차순" },
   { en: "{name} update available", text: "{name} 업데이트 있음" },
+  { en: "Change issue #{n} state, currently open", text: "이슈 #{n} 상태 변경, 현재 열림" },
+  { en: "Change issue #{n} state, currently closed", text: "이슈 #{n} 상태 변경, 현재 닫힘" },
+  { en: "#{n} closed", text: "이슈 #{n} 닫힘" },
+  { en: "#{n} reopened", text: "이슈 #{n} 다시 열림" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4654,6 +4664,8 @@ export const context: readonly ContextEntry[] = [
   { en: "approved", text: "승인함", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity (\"alice approved · 2d ago\") and in its list of reviewers, like \"requested changes\" (#221)" },
   { en: "commented", text: "댓글을 남김", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221)" },
   { en: "dismissed", text: "검토 해제됨", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like \"review requested\" (#221)" },
+  { en: "Open", text: "열림", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)" },
+  { en: "Closed", text: "닫힘", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

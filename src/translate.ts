@@ -907,6 +907,17 @@ export const CONTEXT_MARKUP_SELECTORS: Readonly<Record<string, string>> = {
     `${GITHUB_PLUGIN} p > img.rounded-full:first-child + span.font-medium + span.font-medium`,
     `${GITHUB_PLUGIN} p > img.rounded-full:first-child + span.truncate + span.ml-auto:last-child`,
   ].join(","),
+  // A choice of an issue's state (#235), the dot and the capitalized word as
+  // a text node beside it: an item of the menu of the list's state button
+  // (`bl`, `$e` > `ee`: Radix's item, or a button in the compact layout's
+  // drawer, `role="menuitem"` both), and an option of the select on an
+  // issue's page (`ye`), the dot and the word in a span of the plugin's,
+  // which the select's trigger shows too. A search suggestion has the dot
+  // in a plain button, its word in a span of its own.
+  "github-issue-state-choice": [
+    `${GITHUB_PLUGIN} [role="menuitem"]:has(> ${GITHUB_STATE_DOT})`,
+    `${GITHUB_PLUGIN} span[class~="items-center"][class~="gap-2"]:has(> ${GITHUB_STATE_DOT})`,
+  ].join(","),
 };
 
 /**

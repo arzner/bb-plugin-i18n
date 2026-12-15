@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Project settings | Настройки проекта | index, plugin thread-list (aria-label, text) | `src/batch1.json` |
+| Project source has no commits. Create an initial commit before creating a worktree | В исходном репозитории проекта нет коммитов. Создай начальный коммит перед созданием рабочего дерева |  | `src/wave2-02.json` |
+| Project source unavailable | Источник проекта недоступен |  | `src/wave2-10.json` |
+| Project Sources | Источники проекта |  | `src/batch3.json` |
+| Project worktree counts on this machine | Число рабочих деревьев проектов на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Project: No project | Проект: Без проекта |  | `src/wave6.json` |
 | Project: Personal | Проект: Личное |  | `core.json` |
 | Projects | Проекты | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `core.json` |
@@ -1002,10 +1007,5 @@
 | Show setup guide | Показать руководство по настройке | SettingsView (text) | `src/wave5.json` |
 | Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Показывать краткие сводки команд, которые читают, выводят список или ищут файлы. Отключи, чтобы видеть текст команды и разворачивать каждую для просмотра вывода. | SettingsView (description) | `src/wave5.json` |
 | Show shortcut badges after holding Command or Control. | Показывать значки горячих клавиш при удержании Command или Control. | SettingsView (description) | `src/wave2-02.json` |
-| Show source | Показать исходник | plugin inline-vis (text) | `src/bb-0.50-plugins.json` |
-| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Показывать системные уведомления, пока bb открыт в браузере. Каждому браузеру нужно разрешение на уведомления. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
-| Show system notifications while the bb desktop app is running. | Показывать системные уведомления, пока работает приложение bb для ПК. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
-| Show terminal | Показать терминал | OnboardingFirstRun (text) | `src/bb-0.50.json` |
-| Show the branch's GitHub pull request in the Info tab | Показывать пул-реквест ветки на GitHub во вкладке «Инфо» |  | `src/batch4.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -50,15 +50,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4403 |
+| translated | 4409 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 144 |
+| templates | 148 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 12 |
+| context-dependent translations | 14 |
 | sentences translated as one unit | 51 |
 | window titles | 40 |
 
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom date and time |
-| [2](strings-02.md) | Custom environments, machine plugins, an… | Loading microphones |
-| [3](strings-03.md) | Loading microphones. | Remote access |
-| [4](strings-04.md) | Remote access and hosted services start… | Thread is archived |
-| [5](strings-05.md) | Thread lifecycles shown in the list: act… | → rendering first cut |
+| [1](strings-01.md) | % left | Custom agents |
+| [2](strings-02.md) | Custom date and time | Loading launch options… |
+| [3](strings-03.md) | Loading limits… | Reload window |
+| [4](strings-04.md) | Reloading file | Thread has a message waiting to send |
+| [5](strings-05.md) | Thread has unsubmitted draft | → rendering first cut |
 
 ## Templates
 
@@ -228,6 +228,10 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Sort: {label}, ascending | 정렬: {label}, 오름차순 |
 | Sort: {label}, descending | 정렬: {label}, 내림차순 |
 | `{name}` update available | `{name}` 업데이트 있음 |
+| Change issue #`{n}` state, currently open | 이슈 #`{n}` 상태 변경, 현재 열림 |
+| Change issue #`{n}` state, currently closed | 이슈 #`{n}` 상태 변경, 현재 닫힘 |
+| #`{n}` closed | 이슈 #`{n}` 닫힘 |
+| #`{n}` reopened | 이슈 #`{n}` 다시 열림 |
 
 ## Hints with the name their place shows
 
@@ -348,6 +352,8 @@ else the string's own row applies.
 | approved | as the word of bb's markup "github-review-state" | 승인함 | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) |
 | commented | as the word of bb's markup "github-review-state" | 댓글을 남김 | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) |
 | dismissed | as the word of bb's markup "github-review-state" | 검토 해제됨 | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) |
+| Open | as the word of bb's markup "github-issue-state-choice" | 열림 | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) |
+| Closed | as the word of bb's markup "github-issue-state-choice" | 닫힘 | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
 
 ## Sentences translated as one unit
 

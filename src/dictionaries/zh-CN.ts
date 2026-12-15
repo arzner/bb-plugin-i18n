@@ -5882,6 +5882,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Zoom out": "缩小",
   "assigned to": "已分配给",
   "assigned to you": "分配给你",
+  "assigned user, or @me": "负责人，或 @me",
   "bb (built-in)": "bb（内置）",
   "bb CLI skills": "bb CLI 技能",
   "bb MCP connections": "bb MCP 连接",
@@ -5949,6 +5950,8 @@ const dictionary: Readonly<Record<string, string>> = {
   "getbb.app rejected the new pairing.": "getbb.app 拒绝了新的配对。",
   "getbb.app rejected the new pairing. Try again.": "getbb.app 拒绝了新的配对，请重试。",
   "grok usage printed an unexpected answer.": "grok usage 输出了意外的结果。",
+  "has label": "带有标签",
+  "in repository": "在仓库中",
   "inline-vis code blocks": "inline-vis 代码块",
   "just now": "刚刚",
   "key found automatically": "自动查找密钥",
@@ -5956,6 +5959,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "key from a template": "从模板获取密钥",
   "key written in models.json": "密钥写在 models.json 中",
   "macOS or Linux": "macOS 或 Linux",
+  "missing — assignee, label": "缺少 — assignee、label",
   "needs attention": "需要关注",
   "needs setup": "需要设置",
   "needs you": "需要你处理",
@@ -5973,6 +5977,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "ntfy notifications": "ntfy 通知",
   "offline": "离线",
   "open menu": "打开菜单",
+  "opened by": "创建者",
   "paid": "付费",
   "pi reserves this name for itself. It cannot be edited here.": "pi 为自身保留了此名称，无法在此编辑。",
   "pi's own catalogue was not found — saving is blocked until it can be checked.": "未找到 pi 自身的目录 — 在可以检查之前无法保存。",
@@ -5995,6 +6000,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "scan to open on another device": "扫描以在其他设备上打开",
   "semver range": "semver 范围",
   "spawn a thread to fix the failing CI on main": "启动一个对话来修复 main 上失败的 CI",
+  "state — open, closed, merged": "状态 — open、closed、merged",
   "third-party marketplace": "第三方市场",
   "this machine": "这台机器",
   "transferred to": "已转移给",
@@ -6176,6 +6182,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Sort: {label}, ascending", text: "排序：{label}，升序" },
   { en: "Sort: {label}, descending", text: "排序：{label}，降序" },
   { en: "{name} update available", text: "{name} 有可用更新" },
+  { en: "Change issue #{n} state, currently open", text: "更改 Issue #{n} 的状态，当前为打开状态" },
+  { en: "Change issue #{n} state, currently closed", text: "更改 Issue #{n} 的状态，当前为已关闭状态" },
+  { en: "#{n} closed", text: "Issue #{n} 已关闭" },
+  { en: "#{n} reopened", text: "Issue #{n} 已重新打开" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -6264,6 +6274,8 @@ export const context: readonly ContextEntry[] = [
   { en: "approved", text: "批准了", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity (\"alice approved · 2d ago\") and in its list of reviewers, like \"requested changes\" (#221)" },
   { en: "commented", text: "发表了评论", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221)" },
   { en: "dismissed", text: "审阅已驳回", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like \"review requested\" (#221)" },
+  { en: "Open", text: "打开", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)" },
+  { en: "Closed", text: "已关闭", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

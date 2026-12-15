@@ -327,6 +327,7 @@
 | Assign to me | 自分に割り当て | plugin github (text) | `src/bb-0.51-07.json` |
 | assigned to | を親スレッドに割り当て： | thread-detail (assign) | `src/bb-0.51-06.json` |
 | assigned to you | あなたに割り当て |  | `core.json` |
+| assigned user, or @me | 担当者、または @me | plugin github (hint) | `core.json` |
 | Assignee | 担当者 | plugin github (text) | `src/bb-0.51-07.json` |
 | Assignees | 担当者 | plugin github (text) | `src/bb-0.51-07.json` |
 | Assistant | アシスタント | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -783,6 +784,7 @@
 | Close voice preferences | 音声設定を閉じる | plugin-frontend (aria-label) | `src/bb-0.51-01.json` |
 | CLOSED | クローズ | plugin github (closed) | `src/bb-0.51-07.json` |
 | Closed | クローズ | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-07.json` |
+| Closed | クローズ<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
 | closed | クローズ<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
 | closed | クローズ<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Closed agent | エージェントを閉じました | plugin provider-codex (completed) | `src/bb-0.51-09.json` |
@@ -1010,6 +1012,5 @@
 | Could not save the name. Try again. | 名前を保存できませんでした。もう一度お試しください。 | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
 | Could not save this setting | この設定を保存できませんでした | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not save — unsaved changes | 保存できませんでした — 未保存の変更があります | plugin monaco-editor (text) | `src/bb-0.51-07.json` |
-| Could not scan this machine. | このマシンをスキャンできませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

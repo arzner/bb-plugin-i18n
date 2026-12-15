@@ -707,3 +707,28 @@ the one under the Monaco editor's cut-off file list are row entries whose
 count is a fixed slot; bb's piece keeps its space before and after the
 count. The toolbar's hint of a cut-off diff has a template for each of
 bb's eight plural spellings.
+
+## GitHub plugin's filter hints, issue state and column header (#235, #240)
+
+| English | Japanese |
+|---|---|
+| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter) | ステータス — open、closed、merged |
+| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter) | 担当者、または @me |
+| opened by (the hint beside a search qualifier under the GitHub plugin's filter) | 作成者 |
+| has label (the hint beside a search qualifier under the GitHub plugin's filter) | ラベルあり |
+| in repository (the hint beside a search qualifier under the GitHub plugin's filter) | リポジトリ内 |
+| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter) | 未設定 — assignee、label |
+| Change issue #{n} state, currently open (the aria-label of an issue's state button in the list) | Issue #{n} のステータスを変更、現在はオープン |
+| Change issue #{n} state, currently closed (the aria-label of an issue's state button in the list) | Issue #{n} のステータスを変更、現在はクローズ |
+| #{n} closed (the toast after an issue's state changed) | Issue #{n} をクローズしました |
+| #{n} reopened (the toast after an issue's state changed) | Issue #{n} を再オープンしました |
+| Open / Closed (a choice of an issue's state, its dot first, in the state button's menu and the select on an issue's page; `markup: github-issue-state-choice`) | オープン / クローズ |
+
+The hints keep what one types in English: the states after `is:`, `@me`,
+and `assignee`, `label` after `no:` are the values the query takes, the
+same that the suggestions show as written (#238); ステータス is the
+column's word. The choices of the menu and of the select on an issue's
+page are the issue's states, オープン and クローズ, like the button's word
+(the general "Open" is the action 開く). The toasts name the issue (Issue
+#12 をクローズしました); the number is the issue's, not a count. The list's
+column header 担当者 fits its 80 px column.

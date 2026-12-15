@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reasoning | 推理 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks (aria-label, text, label) | `src/bb-0.51-07.json` |
+| Rebase | 变基 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| Rebase and merge | 变基并合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
+| Rebase merging pull request | 正在变基合并 Pull Request | plugin github-pr-status (rebase) | `src/bb-0.51-09.json` |
+| Recent | 最近 | NewTabPage, plugin prompt-library, root-compose (text, recent) | `src/bb-0.51-07.json` |
 | Recently visited | 最近访问 | BrowserTabDeck (aria-label, label) | `src/bb-0.51-05.json` |
 | Recheck | 重新检查 | SettingsView (actionLabel) | `src/bb-0.51-12.json` |
 | Recipients | 收件人 | plugin bulk-reply (aria-label) | `src/bb-0.52-01.json` |
@@ -979,6 +984,7 @@
 | Starting workflow | 正在启动工作流 | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-10.json` |
 | Starting... | 正在启动… | thread-detail (text) | `src/bb-0.51-13.json` |
 | Starting… | 正在启动… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-07.json` |
+| state — open, closed, merged | 状态 — open、closed、merged | plugin github (hint) | `core.json` |
 | Status | 状态 | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-14.json` |
 | Status unavailable | 状态不可用 | MachineSettingsView (text) | `src/bb-0.51-07.json` |
 | Stay in the loop. | 随时了解最新动态。 |  | `src/bb-0.51-04.json` |
@@ -1000,11 +1006,5 @@
 | Stop annotating | 停止批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | Stop editing queued message | 停止编辑排队的消息 | QueuedMessagesList (cancelLabel) | `src/bb-0.51-12.json` |
 | Stop editing sent message | 停止编辑已发送的消息 | thread-detail (cancelLabel) | `src/bb-0.51-13.json` |
-| Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | 停止你安装的所有插件，并保留每个插件的启用设置。bb 自带的插件会继续运行。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Stop loading | 停止加载 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Stop offering a connection's tools without removing it | 停止提供连接的工具，但不移除连接 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Stop requested | 已请求停止 | thread-detail (title) | `src/bb-0.51-13.json` |
-| Stop run | 停止运行 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
-| Stop turn | 停止轮次 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

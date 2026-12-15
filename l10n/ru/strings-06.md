@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show source | Показать исходник | plugin inline-vis (text) | `src/bb-0.50-plugins.json` |
+| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Показывать системные уведомления, пока bb открыт в браузере. Каждому браузеру нужно разрешение на уведомления. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
+| Show system notifications while the bb desktop app is running. | Показывать системные уведомления, пока работает приложение bb для ПК. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
+| Show terminal | Показать терминал | OnboardingFirstRun (text) | `src/bb-0.50.json` |
+| Show the branch's GitHub pull request in the Info tab | Показывать пул-реквест ветки на GitHub во вкладке «Инфо» |  | `src/batch4.json` |
 | Show the chat count next to a project | Показывать число чатов у проекта |  | `src/wave5.json` |
 | Show the git branch in a row | Показывать ветку git в строке |  | `src/wave5.json` |
 | Show the latest release notes as a compact preview on the Updates page. | Показывать свежие примечания к выпуску в виде компактного превью на странице «Обновления». |  | `src/wave2-07.json` |
@@ -206,6 +211,7 @@
 | Starting workflow | Запускает воркфлоу | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.50-plugins.json` |
 | Starting... | Запуск... | thread-detail (text) | `src/wave5.json` |
 | Starting… | Запуск… | MachineRenameDialog, plugin github (text) | `core.json` |
+| state — open, closed, merged | статус — open, closed, merged | plugin github (hint) | `core.json` |
 | Status | Статус | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/batch4.json` |
 | Status unavailable | Статус недоступен | MachineSettingsView (text) | `src/batch4.json` |
 | STATUS\_SORT\_RANK\[a.status\] - STATUS\_SORT\_RANK\[b.status\], ); return ( | *kept in English on purpose* |  | `src/wave2-10.json` |
@@ -1000,11 +1006,5 @@
 | Use folder \& continue | Использовать папку и продолжить | root-compose (text) | `src/wave2-01.json` |
 | Use my own OAuth app | Использовать своё OAuth-приложение | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Use template | Использовать шаблон | plugin automations (tooltipLabel) | `src/wave2-11.json` |
-| Use Test to check this server. | Нажми «Проверить», чтобы проверить этот сервер. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use the collapsed sidebar list | Использовать свёрнутый список боковой панели |  | `src/wave5.json` |
-| Use the parent Account Pooler | Использовать родительский Account Pooler | plugin account-pool (aria-label) | `src/bb-0.50-plugins.json` |
-| Use the repository's default branch | Использовать ветку репозитория по умолчанию | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
-| Use the repository’s default branch | Использовать ветку репозитория по умолчанию | plugin environment-project-checkout (text) | `src/bb-0.50-plugins.json` |
-| Use theirs | Взять их версию | plugin docs (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

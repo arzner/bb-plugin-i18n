@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread has a message waiting to send | У треді є повідомлення, що чекає на надсилання | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
+| Thread has unsubmitted draft | У треді є ненадіслана чернетка | plugin-frontend (draft) | `src/bb-0.51-07.json` |
+| Thread header title | Заголовок треду | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
+| Thread history | Історія треду | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Thread ids whose child threads are collapsed. | ID тредів, дочірні треди яких згорнуто. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Thread info | Відомості про тред | index (tooltip) | `src/bb-0.51-07.json` |
 | Thread is archived | Тред в архіві | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread lifecycles shown in the list: active, archived, or both. At least one is required. | Етапи життя тредів, показані в списку: активні, архівовані або обидва. Потрібен принаймні один. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread link copied | Посилання на тред скопійовано | index (text) | `src/bb-0.51-07.json` |

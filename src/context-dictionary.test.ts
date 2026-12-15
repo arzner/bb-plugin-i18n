@@ -76,6 +76,12 @@ function githubMarkup(shape: string, word: string): string {
         `<p class="mb-1.5 flex items-center gap-2 text-xs text-muted-foreground"><img alt="alice" title="alice" class="size-5 shrink-0 rounded-full bg-muted ">` +
           `<span class="font-medium text-foreground">alice</span><span id="label" class="font-medium text-green-600 dark:text-green-400">${word}</span>· 2d ago</p>`,
       );
+    case "github-issue-state-choice":
+      // An item of the menu of the list's state button (`bl`): the dot and
+      // the word as a text node of the item.
+      return root(
+        `<div role="menu"><div role="menuitem" id="label" tabindex="-1" class="relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-[0.3125rem] text-xs outline-none">${DOT}${word}</div></div>`,
+      );
     default:
       throw new Error(`no markup for ${shape}`);
   }

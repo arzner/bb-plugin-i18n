@@ -5923,6 +5923,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "as they happen, and editing a note's heading no longer renames its file.": "по мере появления, а правка заголовка заметки больше не переименовывает её файл.",
   "assigned to": "назначено",
   "assigned to you": "назначено тебе",
+  "assigned user, or @me": "назначенный пользователь или @me",
   "bb (built-in)": "bb (встроенный)",
   "bb CLI skills": "Навыки bb CLI",
   "bb MCP connections": "MCP-подключения bb",
@@ -5997,7 +5998,9 @@ const dictionary: Readonly<Record<string, string>> = {
   "getbb.app rejected the new pairing.": "getbb.app отклонил новое сопряжение.",
   "getbb.app rejected the new pairing. Try again.": "getbb.app отклонил новое сопряжение. Попробуй снова.",
   "grok usage printed an unexpected answer.": "grok usage вернул неожиданный ответ.",
+  "has label": "есть метка",
   "have been playing with doing tiling window management for agents conversations. it is a little too unhinged but i think there is something here.": "играюсь с тайловым управлением окнами для диалогов агентов. это чересчур безумно, но мне кажется, тут что-то есть.",
+  "in repository": "в репозитории",
   "inline-vis code blocks": "Блоки кода inline-vis",
   "inside threads, and retryable host RPCs.": "внутри тредов и повторяемые RPC хоста.",
   "is set as a project variable, ACP agents keep file-write approvals on the tool call's row and accept messages": "установлена как переменная проекта, ACP-агенты держат подтверждения записи файлов в строке вызова инструмента и принимают сообщения",
@@ -6012,6 +6015,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "macOS or Linux": "macOS или Linux",
   "machine tunnels give up on a stalled handshake, such as after the computer sleeps mid-connect, and reconnect. bb connect next shows a bb page instead of frp's error page.": "туннели машин прекращают зависшее рукопожатие — например, после сна компьютера в середине подключения — и переподключаются. bb connect next показывает страницу bb вместо страницы ошибки frp.",
   "messages queued after you press Stop are sent instead of held, a queued message can no longer jump ahead of one that's still sending, and messages and child-thread notices that arrive while a thread compacts wait instead of failing.": "сообщения в очереди, поставленные после нажатия «Остановить», отправляются, а не удерживаются; сообщение в очереди больше не может обогнать то, что ещё отправляется; сообщения и уведомления дочерних тредов, приходящие во время сжатия треда, ждут вместо падения.",
+  "missing — assignee, label": "нет — assignee, label",
   "needs attention": "требует внимания",
   "needs setup": "нужна настройка",
   "needs you": "требует внимания",
@@ -6032,6 +6036,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "one panel controller (": "один контроллер панели (",
   "open in their apps, after asking first.": "открываются в их приложениях, сначала спросив.",
   "open menu": "открыть меню",
+  "opened by": "кто открыл",
   "opening or closing a plugin page no longer restyles the whole app, and the Open menu answers instantly instead of rescanning your apps each time.": "открытие или закрытие страницы плагина больше не пересчитывает стили всего приложения, а меню «Открыть» отвечает мгновенно вместо повторного сканирования твоих приложений каждый раз.",
   "paid": "платно",
   "path is covered now.": "теперь путь покрыт.",
@@ -6058,6 +6063,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "setting to keep being asked about": "настройку, чтобы по-прежнему спрашивать о",
   "slash command and skill lists come from a cache instead of waiting on the machine for each new thread.": "списки слэш-команд и навыков приходят из кэша вместо ожидания машины для каждого нового треда.",
   "spawn a thread to fix the failing CI on main": "создай тред, чтобы починить падающий CI в main",
+  "state — open, closed, merged": "статус — open, closed, merged",
   "that lets you reach your own machine from somewhere else.": "который позволяет добраться до своей машины из другого места.",
   "third-party marketplace": "сторонний маркетплейс",
   "this machine": "эта машина",
@@ -6243,6 +6249,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Sort: {label}, ascending", text: "Сортировка: {label}, по возрастанию" },
   { en: "Sort: {label}, descending", text: "Сортировка: {label}, по убыванию" },
   { en: "{name} update available", text: "Доступно обновление {name}" },
+  { en: "Change issue #{n} state, currently open", text: "Изменить статус задачи #{n}, сейчас открыта" },
+  { en: "Change issue #{n} state, currently closed", text: "Изменить статус задачи #{n}, сейчас закрыта" },
+  { en: "#{n} closed", text: "Задача #{n} закрыта" },
+  { en: "#{n} reopened", text: "Задача #{n} переоткрыта" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -6334,6 +6344,9 @@ export const context: readonly ContextEntry[] = [
   { en: "approved", text: "одобрил", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity (\"alice approved · 2d ago\") and in its list of reviewers, like \"requested changes\" (#221)" },
   { en: "commented", text: "прокомментировал", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221)" },
   { en: "dismissed", text: "ревью отклонено", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like \"review requested\" (#221)" },
+  { en: "Open", text: "Открыта", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)" },
+  { en: "Closed", text: "Закрыта", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
+  { en: "Assignee", text: "Кому", condition: "siblingText", value: "Status", note: "the GitHub plugin: the uppercase column header of the list of issues and pull requests, beside \"Status\", a column 80 px wide at 11 px; the general «Исполнитель» is wider than the column and runs into the next header, \"Status\" (#240)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

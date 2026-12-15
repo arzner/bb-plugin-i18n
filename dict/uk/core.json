@@ -354,5 +354,29 @@
   {
     "en": "Usage has not been observed for this account. Showing last update.",
     "uk": "Дані про використання цього облікового запису ще не отримано. Показано останнє оновлення."
+  },
+  {
+    "en": "state — open, closed, merged",
+    "uk": "статус — open, closed, merged"
+  },
+  {
+    "en": "assigned user, or @me",
+    "uk": "призначений користувач або @me"
+  },
+  {
+    "en": "opened by",
+    "uk": "хто відкрив"
+  },
+  {
+    "en": "has label",
+    "uk": "має мітку"
+  },
+  {
+    "en": "in repository",
+    "uk": "у репозиторії"
+  },
+  {
+    "en": "missing — assignee, label",
+    "uk": "немає — assignee, label"
   }
 ]

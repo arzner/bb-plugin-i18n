@@ -399,6 +399,7 @@
 | Assign to me | 分配给我 | plugin github (text) | `src/bb-0.51-09.json` |
 | assigned to | 已分配给 | thread-detail (assign) | `core.json` |
 | assigned to you | 分配给你 |  | `src/bb-0.51-01.json` |
+| assigned user, or @me | 负责人，或 @me | plugin github (hint) | `core.json` |
 | Assignee | 负责人 | plugin github (text) | `src/bb-0.51-09.json` |
 | Assignees | 负责人 | plugin github (text) | `src/bb-0.51-09.json` |
 | Assistant | 助手 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -932,6 +933,7 @@
 | Close voice preferences | 关闭语音偏好设置 | plugin-frontend (aria-label) | `src/bb-0.51-07.json` |
 | CLOSED | 已关闭 | plugin github (closed) | `src/bb-0.51-09.json` |
 | Closed | 已关闭 | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Closed | 已关闭<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
 | closed | 已关闭<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
 | closed | 已关闭<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Closed agent | 已关闭智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
@@ -1010,6 +1012,5 @@
 | Commit + squash merge | 提交 + Squash 合并 |  | `src/bb-0.51-01.json` |
 | Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
 | Commit changes | 提交更改 | plugin git (text) | `src/bb-0.51-01.json` |
-| Commit created | 提交已创建 | plugin git (text) | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

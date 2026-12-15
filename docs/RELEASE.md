@@ -396,6 +396,22 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   their values are user content (`GITHUB_SUGGESTION_SELECTOR`, the span
   `min-w-0 truncate font-medium` in `fl`: grep that it is still the
   plugin's only one).
+- The rest of the GitHub plugin's issue list (#235, #240), read in
+  `github/dist/app.js` too: the qualifiers' hints (`Gs`, exact keys in
+  the snapshot; a new hint that lists values keeps them English), the
+  state button's `aria-label` in `bl` ("Change issue #${number} state,
+  currently ${state.toLowerCase()}", a template per state) and the toasts
+  of `po` ("#${n} closed", "#${n} reopened"), template literals the
+  snapshot does not hold: a changed wording leaves them English with no
+  warning, so grep them. The choices of an issue's state (`markup:
+  github-issue-state-choice`) are the dot of `Te` and "Open"/"Closed" in
+  the menu items of `bl` (`ee`, `role="menuitem"`) and in the
+  `flex items-center gap-2` span of the select's options on an issue's
+  page (`ye`). The list's column widths are the classes of `J`
+  (`assignee: … w-20`, 80 px; `status: … w-24`; `updated: … w-14`): a
+  changed width or a new header word wants the header measured again
+  (the "Assignee" entries with `siblingText: Status` exist where the
+  general word is wider than 80 px at 11 px uppercase).
 - bb's notes around a count and the right panel's tab hints are read in
   bb's bundles, not in the snapshot (#218, #222, #224): in
   `FilePreview-*.js` the CSV note (`Te`: "Showing the first <n> rows",

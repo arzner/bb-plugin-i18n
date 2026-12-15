@@ -50,15 +50,15 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6014 |
+| translated | 6020 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 144 |
+| templates | 148 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 11 |
+| context-dependent translations | 13 |
 | sentences translated as one unit | 51 |
 | window titles | 40 |
 
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Commit created |
-| [2](strings-02.md) | Commit failed | Fewer models |
-| [3](strings-03.md) | Fewest first | needs setup |
-| [4](strings-04.md) | Needs sign-in | Recent |
-| [5](strings-05.md) | Recently visited | Stop turn |
-| [6](strings-06.md) | Stop workflow | You've already claimed an address on thi… |
-| [7](strings-07.md) | Your bb will be reachable again at: | 🧠 Extended |
+| [1](strings-01.md) | % left | Commit changes |
+| [2](strings-02.md) | Commit created | Fetching: |
+| [3](strings-03.md) | Fewer models | Needs input |
+| [4](strings-04.md) | Needs input only | Ready to merge |
+| [5](strings-05.md) | Reasoning | Stop editing sent message |
+| [6](strings-06.md) | Stop every plugin you installed, keeping… | You decided not to fix it |
+| [7](strings-07.md) | You dismissed it | 🧠 Extended |
 
 ## Templates
 
@@ -230,6 +230,10 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Sort: {label}, ascending | 排序：{label}，升序 |
 | Sort: {label}, descending | 排序：{label}，降序 |
 | `{name}` update available | `{name}` 有可用更新 |
+| Change issue #`{n}` state, currently open | 更改 Issue #`{n}` 的状态，当前为打开状态 |
+| Change issue #`{n}` state, currently closed | 更改 Issue #`{n}` 的状态，当前为已关闭状态 |
+| #`{n}` closed | Issue #`{n}` 已关闭 |
+| #`{n}` reopened | Issue #`{n}` 已重新打开 |
 
 ## Hints with the name their place shows
 
@@ -349,6 +353,8 @@ else the string's own row applies.
 | approved | as the word of bb's markup "github-review-state" | 批准了 | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) |
 | commented | as the word of bb's markup "github-review-state" | 发表了评论 | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) |
 | dismissed | as the word of bb's markup "github-review-state" | 审阅已驳回 | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) |
+| Open | as the word of bb's markup "github-issue-state-choice" | 打开 | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) |
+| Closed | as the word of bb's markup "github-issue-state-choice" | 已关闭 | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
 
 ## Sentences translated as one unit
 

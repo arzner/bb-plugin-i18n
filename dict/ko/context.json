@@ -70,5 +70,17 @@
     "ko": "검토 해제됨",
     "markup": "github-review-state",
     "note": "the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like \"review requested\" (#221)"
+  },
+  {
+    "en": "Open",
+    "ko": "열림",
+    "markup": "github-issue-state-choice",
+    "note": "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)"
+  },
+  {
+    "en": "Closed",
+    "ko": "닫힘",
+    "markup": "github-issue-state-choice",
+    "note": "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)"
   }
 ]

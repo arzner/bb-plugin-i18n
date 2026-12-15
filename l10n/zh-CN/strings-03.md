@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Fewer models | 更少模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Fewest first | 最少的在前 | ToolsView (asc) | `src/bb-0.51-14.json` |
 | File | 文件 | FilePreview, NewTabPage, index +1 (text) | `src/bb-0.51-05.json` |
 | File actions | 文件操作 | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-05.json` |
@@ -271,6 +272,7 @@
 | Handed the repro back to the parent thread. | 已将复现结果交还给父对话。 |  | `src/bb-0.51-02.json` |
 | Handing off up to a selected message | 交接到所选消息为止 |  | `src/bb-0.51-02.json` |
 | Handoff to new thread | 交接到新对话 | thread-and-compose, thread-detail (text) | `src/bb-0.51-08.json` |
+| has label | 带有标签 | plugin github (hint) | `core.json` |
 | Have a pairing code? | 有配对码？ | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
 | Header | 请求头 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers | 请求头 |  | `src/bb-0.51-02.json` |
@@ -374,6 +376,7 @@
 | In context | 在上下文中 | thread-detail (text) | `src/bb-0.51-13.json` |
 | In Progress | 进行中 | plugin tasks (in\_progress) | `src/bb-0.51-11.json` |
 | In progress | 进行中 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-12.json` |
+| in repository | 在仓库中 | plugin github (hint) | `core.json` |
 | In Review | 审核中 | plugin tasks (in\_review) | `src/bb-0.51-11.json` |
 | Inbox | 收件箱 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Incident debug | 事故调试 | plugin skills (label) | `src/bb-0.51-14.json` |
@@ -913,6 +916,7 @@
 | Missing | 缺失 | ToolsView (label) | `src/bb-0.51-06.json` |
 | Missing from models.json | models.json 中缺失 |  | `src/bb-0.51-03.json` |
 | Missing from models.json. | models.json 中缺失。 |  | `src/bb-0.51-03.json` |
+| missing — assignee, label | 缺少 — assignee、label | plugin github (hint) | `core.json` |
 | Mixed | 混合 | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-06.json` |
 | Mobile | 移动端 | index (label) | `src/bb-0.51-06.json` |
 | Mobile app | 移动应用 |  | `src/bb-0.51-03.json` |
@@ -1003,9 +1007,5 @@
 | needs attention | 需要关注 |  | `core.json` |
 | Needs configuration | 需要配置 | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-06.json` |
 | Needs input | 需要输入 | thread-detail (aria-label) | `src/bb-0.51-13.json` |
-| Needs input only | 仅在需要输入时 | plugin push-notifications (input-only) | `src/bb-0.51-10.json` |
-| Needs its plugin's control | 需要其插件的控件 | root-compose (text) | `src/bb-0.51-08.json` |
-| Needs Keychain access to read its cookie encryption key. Approve the prompt and try again. | 需要钥匙串访问权限以读取其 Cookie 加密密钥。请批准提示后重试。 | plugin-frontend (needsKeychainApproval) | `src/bb-0.51-08.json` |
-| needs setup | 需要设置 | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
