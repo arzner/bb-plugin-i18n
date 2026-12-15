@@ -8,7 +8,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ROWS, type DictionaryLocale } from "./dictionaries/index.js";
 import { dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
@@ -47,15 +47,7 @@ function rowOf(english: string, count: number, trailingSibling = false): HTMLEle
 }
 
 function start(locale: DictionaryLocale): Translator {
-  translator = new Translator({
-    dictionary: dictionaryFor(locale),
-    templates: patternsFor(locale),
-    rows: rowsFor(locale),
-    root: document.body,
-    editorPlaceholders: [],
-  });
-  translator.start();
-  return translator;
+  return begin(locale, undefined);
 }
 
 const file = (locale: string) => join(dirname(fileURLToPath(import.meta.url)), "..", "dict", locale, "rows.json");
@@ -600,16 +592,7 @@ describe.each(REGISTRY)("rows of %s with the user's own entry for a piece (#171)
   const PROMPT_REST = " and discard your unsaved changes?";
 
   function startWith(user?: Readonly<Record<string, string>>): Translator {
-    translator = new Translator({
-      dictionary: dictionaryFor(locale, user),
-      templates: patternsFor(locale),
-      rows: rowsFor(locale, user),
-      root: document.body,
-      editorPlaceholders: [],
-      userEntries: user ?? null,
-    });
-    translator.start();
-    return translator;
+    return begin(locale, user);
   }
 
   function prompt(name: string): HTMLElement {
@@ -748,6 +731,731 @@ describe.each(REGISTRY)("the \"Sent to\" row of %s (#189)", (locale) => {
     // The recipient as a mention is the recipient's title, kept.
     for (const mention of document.querySelectorAll("[data-prompt-mention]")) {
       expect(["Coordinator", "Bob"]).toContain(mention.textContent);
+    }
+  });
+});
+
+/** A language's dictionary and rows with the user's entries, built once for the tests below. */
+const engines = new Map<string, { dictionary: Readonly<Record<string, string>>; rows: ReturnType<typeof rowsFor> }>();
+
+/** A translator of `locale` with the user's own entries `user`, started on the page. */
+function begin(locale: DictionaryLocale, user: Readonly<Record<string, string>> | undefined): Translator {
+  const key = `${locale} ${JSON.stringify(user ?? null)}`;
+  let engine = engines.get(key);
+  if (engine === undefined) {
+    engine = { dictionary: dictionaryFor(locale, user), rows: rowsFor(locale, user) };
+    engines.set(key, engine);
+  }
+  translator = new Translator({
+    dictionary: engine.dictionary,
+    templates: patternsFor(locale),
+    rows: engine.rows,
+    root: document.body,
+    editorPlaceholders: [],
+    userEntries: user ?? null,
+  });
+  translator.start();
+  return translator;
+}
+
+/** The texts a reader sees on the page: an icon's title is none. */
+function shown(): string[] {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const found: string[] = [];
+  for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+    if (node.parentElement?.closest("svg") == null) found.push(node.textContent ?? "");
+  }
+  return found;
+}
+
+/** Lets the observer see bb's changes, then processes them. */
+async function settle(tr: Translator): Promise<void> {
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  tr.flush();
+}
+
+/** The texts of a first render of the page `build` makes. */
+function firstRender(locale: DictionaryLocale, user: Readonly<Record<string, string>> | undefined, build: () => void): string[] {
+  document.body.replaceChildren();
+  build();
+  const tr = begin(locale, user);
+  const first = shown();
+  tr.stop();
+  translator = null;
+  return first;
+}
+
+/**
+ * The page's texts after `change`, once made while the translator runs and
+ * once before it starts (a first render of the same page), with the user's
+ * own entries `user`. A row reads the same both ways (#227, #228).
+ */
+async function lateAndFirst(
+  locale: DictionaryLocale,
+  user: Readonly<Record<string, string>> | undefined,
+  build: () => void,
+  change: () => void,
+): Promise<{ late: string[]; first: string[] }> {
+  document.body.replaceChildren();
+  build();
+  const tr = begin(locale, user);
+  change();
+  await settle(tr);
+  const late = shown();
+  tr.stop();
+  const first = firstRender(locale, user, () => {
+    build();
+    change();
+  });
+  return { late, first };
+}
+
+const USERS: readonly [string, Readonly<Record<string, string>> | undefined][] = [
+  ["without user entries", undefined],
+  ["with the user's word for a piece", { Open: "[open]", "Waiting for approval": "[waiting]", "Sent to": "[sent]" }],
+];
+
+/**
+ * `USERS` for a page with none of the words the user's entries there
+ * translate: they change nothing on it, so it runs without them only.
+ */
+const WITHOUT_USERS = USERS.slice(0, 1);
+
+/**
+ * The Monaco prompt and "Sent to" when their value comes after their words
+ * (#227): the file name filled in or added later, at any depth, the
+ * recipient's mention added later or its title filled in. Each reads as a
+ * first render of the same page, in every language, with the user's word
+ * for a piece and without it.
+ */
+describe.each(REGISTRY)("a row's value that comes after its words (#227) in %s", (locale) => {
+  const REST = " and discard your unsaved changes?";
+
+  function prompt(...value: (string | Node)[]): HTMLElement {
+    const banner = document.createElement("div");
+    banner.setAttribute("role", "status");
+    banner.append("Open ", ...value, REST);
+    for (const label of ["Discard and open", "Cancel"]) {
+      const button = document.createElement("button");
+      button.textContent = label;
+      banner.append(button);
+    }
+    document.body.append(banner);
+    return banner;
+  }
+
+  const nested = (depth: number, text: string) => {
+    const outer = document.createElement("span");
+    let inner = outer;
+    for (let level = 1; level < depth; level += 1) inner = inner.appendChild(document.createElement("span"));
+    inner.append(text);
+    return outer;
+  };
+  const banner = () => document.querySelector('[role="status"]')!;
+  const beforeRest = (node: Node) => banner().insertBefore(node, banner().childNodes[1]!);
+
+  const shapes: [string, () => void, (name: string) => void][] = [
+    ["filled into an empty text", () => void prompt(""), (name) => (banner().childNodes[1]!.textContent = name)],
+    ["added as a text", () => void prompt(), (name) => void beforeRest(document.createTextNode(name))],
+    ["added in an element", () => void prompt(), (name) => void beforeRest(nested(1, name))],
+    ["added inside three elements", () => void prompt(), (name) => void beforeRest(nested(3, name))],
+    [
+      "added beside an icon's title",
+      () => void prompt(),
+      (name) => {
+        const span = document.createElement("span");
+        span.innerHTML = `<svg aria-hidden="true"><title>File</title></svg>`;
+        span.append(name);
+        beforeRest(span);
+      },
+    ],
+    [
+      "filled into an empty text three elements down",
+      () => void prompt(nested(3, "")),
+      (name) => (banner().querySelector("span span span")!.firstChild!.textContent = name),
+    ],
+  ];
+
+  describe.each(USERS)("%s", (_, user) => {
+    it.each(shapes)("takes the Monaco prompt's file name %s in", async (_, build, fill) => {
+      for (const name of ["other.txt", "Settings", "Open"]) {
+        const { late, first } = await lateAndFirst(locale, user, build, () => fill(name));
+        expect(late, name).toEqual(first);
+        // The row: the file as written, the words translated (with the
+        // user's word for "Open", piece by piece: the rest has no entry of
+        // its own and stays English, #171).
+        expect(late, name).toContain(name);
+        if (user === undefined) expect(late.join(""), name).not.toMatch(/discard|unsaved/);
+        else expect(late, name).toContain("[open] ");
+      }
+    });
+
+    it.each(["Coordinator", "Settings"])("takes the recipient %j of \"Sent to\" in when the mention comes later", async (title) => {
+      const build = () => {
+        document.body.innerHTML =
+          `<div><span><span><svg aria-hidden="true"></svg><span id="row" title="Sent to ${title}"><span>Sent to</span> </span></span></span></div>`;
+      };
+      const mention = (text: string) => {
+        const link = document.createElement("a");
+        link.dataset.promptMention = "true";
+        link.href = "/projects/p/threads/t";
+        link.innerHTML = `<svg aria-hidden="true"><title>Thread</title></svg><span>${text}</span>`;
+        return link;
+      };
+      const added = await lateAndFirst(locale, user, build, () => document.getElementById("row")!.append(mention(title)));
+      expect(added.late).toEqual(added.first);
+      expect(added.late).toContain(title);
+      expect(added.late).not.toContain("Sent to");
+      const filled = await lateAndFirst(
+        locale,
+        user,
+        () => {
+          build();
+          document.getElementById("row")!.append(mention(""));
+        },
+        () => document.querySelector("#row a span")!.append(title),
+      );
+      expect(filled.late).toEqual(filled.first);
+      expect(filled.late).toEqual(added.first);
+    });
+
+    it("takes the file's name in when bb fills it after emptying it off the page", async () => {
+      // bb renames the file, takes the prompt out, empties the name where
+      // the plugin sees nothing, puts the prompt back and writes the name.
+      document.body.replaceChildren();
+      prompt("one.txt");
+      const tr = begin(locale, user);
+      const name = banner().childNodes[1] as Text;
+      name.data = "two.txt";
+      await settle(tr);
+      const element = banner();
+      element.remove();
+      await settle(tr);
+      name.data = "";
+      document.body.append(element);
+      await settle(tr);
+      name.data = "Settings";
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(firstRender(locale, user, () => void prompt("Settings")));
+      expect(late).toContain("Settings");
+    });
+
+    it("reads \"Sent to\" anew when bb puts it back without the mention's mark", async () => {
+      // bb takes the row out and drops the mark where the plugin sees
+      // nothing: the texts read as before, the row does not.
+      const markup = (mark: string) =>
+        `<div><span id="row"><span>Sent to</span> <a ${mark}href="/projects/p/threads/t"><span>Settings</span></a></span></div>`;
+      document.body.innerHTML = markup(`data-prompt-mention="true" `);
+      const tr = begin(locale, user);
+      const row = document.getElementById("row")!;
+      expect(shown()).not.toContain("Sent to");
+      row.remove();
+      await settle(tr);
+      row.querySelector("a")!.removeAttribute("data-prompt-mention");
+      document.querySelector("div")!.append(row);
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(firstRender(locale, user, () => void (document.body.innerHTML = markup(""))));
+    });
+
+    it("takes a mention bb moves from a row it took off the page into another \"Sent to\"", async () => {
+      // The mention held the row bb dropped, which the browser may put
+      // before the other row: the DOM leaves the order of a node off the
+      // page to it (review 5).
+      const mention = `<a data-prompt-mention="true" href="/projects/p/threads/t"><span>Support</span></a>`;
+      const other = `<div><span id="two"><span>Sent to</span> </span></div>`;
+      document.body.innerHTML = `<div><span id="one"><span>Sent to</span> ${mention}</span></div>${other}`;
+      const tr = begin(locale, user);
+      const one = document.getElementById("one")!;
+      expect(one.textContent).not.toContain("Sent to");
+      one.remove();
+      await settle(tr);
+      const original = Node.prototype.compareDocumentPosition;
+      const order = vi.spyOn(Node.prototype, "compareDocumentPosition").mockImplementation(function (this: Node, node: Node) {
+        const position = original.call(this, node);
+        if (!(position & Node.DOCUMENT_POSITION_DISCONNECTED)) return position;
+        return Node.DOCUMENT_POSITION_DISCONNECTED | Node.DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC | Node.DOCUMENT_POSITION_PRECEDING;
+      });
+      try {
+        document.getElementById("two")!.append(one.querySelector("a")!);
+        await settle(tr);
+      } finally {
+        order.mockRestore();
+      }
+      const late = shown();
+      tr.stop();
+      const first = firstRender(locale, user, () => {
+        document.body.innerHTML = other;
+        document.getElementById("two")!.insertAdjacentHTML("beforeend", mention);
+      });
+      expect(first).not.toContain("Sent to");
+      expect(late).toEqual(first);
+    });
+  });
+});
+
+/**
+ * A row's fixed value that is a word of another row (#227): a thread named
+ * "branch" in "branch assigned to parent" next to "New" three elements
+ * down, which does not reach it. On a first render "branch" comes first
+ * and makes "New branch"; so it does when bb adds "New" later, fills the
+ * row's texts in another order, or moves the standing row next to "New",
+ * in every language.
+ */
+describe.each(REGISTRY)("a row's fixed value that starts another row (#227) in %s", (locale) => {
+  const NEW = "<em><em><em>New</em></em></em>";
+  const ROW = (branch: string, assigned: string, parent: string) =>
+    `<span id="row"><span>${branch}</span> <span>${assigned}</span> <span>${parent}</span></span>`;
+
+  describe.each([...WITHOUT_USERS, ["with the user's word for \"New\"", { New: "[new]" }] as const])("%s", (_, user) => {
+    it.each([
+      ["bb adds \"New\" before the standing row", () => (document.body.innerHTML = `<div id="box">${ROW("branch", "assigned to", "parent")}</div>`), () => document.getElementById("box")!.insertAdjacentHTML("afterbegin", NEW)],
+      [
+        "bb fills the row's texts in another order",
+        () => (document.body.innerHTML = `<div id="box">${NEW}${ROW("", "", "")}</div>`),
+        () => {
+          const spans = document.querySelectorAll("#row > span");
+          spans[1]!.append("assigned to");
+          spans[2]!.append("parent");
+          spans[0]!.append("branch");
+        },
+      ],
+      [
+        "bb moves the standing row next to \"New\"",
+        () => (document.body.innerHTML = `<div id="box">${NEW}</div><div id="away">${ROW("branch", "assigned to", "parent")}</div>`),
+        () => document.getElementById("box")!.append(document.getElementById("row")!),
+      ],
+    ])("reads as a first render when %s", async (_, build, change) => {
+      const { late, first } = await lateAndFirst(locale, user, build, change);
+      expect(late).toEqual(first);
+    });
+  });
+});
+
+/**
+ * Words bb adds around a row that stands (#227): the file preview's "1 of
+ * 2" turns into "Showing the first 1 of 2 lines." in one change. The row
+ * the new words start takes the counts first, as on a first render, in
+ * every language.
+ */
+describe.each(REGISTRY)("words bb adds around a standing row in %s", (locale) => {
+  describe.each(WITHOUT_USERS)("%s", (_, user) => {
+    it.each([
+      ["in the row's element", () => document.getElementById("note")!],
+      ["in the element around it", () => document.getElementById("note")!.parentElement!],
+    ])("make the row a first render shows, %s", async (_, where) => {
+      const build = () => {
+        document.body.innerHTML = `<p><span id="note">1<!-- --> of<!-- --> <!-- -->2</span></p>`;
+      };
+      const { late, first } = await lateAndFirst(locale, user, build, () => {
+        const element = where();
+        element.insertBefore(document.createTextNode("Showing the first "), element.firstChild);
+        element.append(" lines.");
+      });
+      expect(late).toEqual(first);
+      expect(late.join("")).not.toMatch(/Showing the first|lines\./);
+    });
+  });
+});
+
+/**
+ * The file preview's note when bb fills its texts in another order (#227):
+ * the total first, the shown count three elements down. The counts stay
+ * the row's values, also with the user's own entry for a count, in every
+ * language (review 5).
+ */
+describe.each(REGISTRY)("a long file's note bb fills in another order in %s", (locale) => {
+  const COUNT: Readonly<Record<string, string>> = { "2": "TWO" };
+  describe.each([...WITHOUT_USERS, ["with the user's entry for a count", COUNT] as const])("%s", (_, user) => {
+    it("keeps the counts as the row's values, as on a first render", async () => {
+      const build = () => {
+        document.body.innerHTML = `<p><span id="note"></span></p>`;
+        const deep = document.createElement("span");
+        deep.appendChild(document.createElement("span")).appendChild(document.createElement("span")).append("");
+        document.getElementById("note")!.append("", deep, "", "", "", "");
+      };
+      const { late, first } = await lateAndFirst(locale, user, build, () => {
+        const [lead, deep, of, space, total, lines] = [...document.getElementById("note")!.childNodes];
+        (total as Text).data = "2";
+        (lead as Text).data = "Showing the first ";
+        ((deep as Element).firstElementChild!.firstElementChild!.firstChild as Text).data = "1";
+        (of as Text).data = " of";
+        (space as Text).data = " ";
+        (lines as Text).data = " lines.";
+      });
+      expect(late).toEqual(first);
+      expect(late).toContain("2");
+      expect(late).not.toContain("TWO");
+    });
+  });
+});
+
+/**
+ * A space between a row's pieces longer than any piece (961 spaces), which
+ * the languages that glue their slots empty: bb writes a word into it and
+ * empties it again. The row reads as a first render of the page, in every
+ * language (review 6).
+ */
+describe.each(REGISTRY)("a long space bb fills and empties between a row's pieces in %s", (locale) => {
+  describe.each(USERS)("%s", (_, user) => {
+    it("makes the row a first render shows", async () => {
+      const markup = (space: string) =>
+        `<div><span id="row"><span>Waiting for approval</span><i>${space}</i><span>to run</span> <span>Settings</span></span></div>`;
+      document.body.innerHTML = markup(" ".repeat(961));
+      const tr = begin(locale, user);
+      const space = document.querySelector("#row i")!.firstChild as Text;
+      space.data = "other";
+      await settle(tr);
+      space.data = "";
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(
+        firstRender(locale, user, () => {
+          document.body.innerHTML = markup("");
+          document.querySelector("#row i")!.append("");
+        }),
+      );
+    });
+  });
+});
+
+/**
+ * A row whose element bb takes off the page, shows anew and puts back,
+ * then takes off again and puts back with the row's own nodes: the row
+ * stands again, and a text bb adds between its pieces takes it apart, as
+ * a first render of the page reads it (review 7).
+ */
+describe.each(REGISTRY)("a row bb puts back with its own nodes after it showed others in %s", (locale) => {
+  describe.each(USERS)("%s", (_, user) => {
+    it("is taken apart by a text bb adds between its pieces", async () => {
+      const pieces = `<span>Waiting for approval</span> <span>to run</span> <span>Settings</span>`;
+      const build = () => {
+        document.body.innerHTML = `<div><span id="row">${pieces}</span></div>`;
+      };
+      build();
+      const tr = begin(locale, user);
+      const row = document.getElementById("row")!;
+      const host = row.parentElement!;
+      const own = [...row.childNodes];
+      row.remove();
+      await settle(tr);
+      row.innerHTML = pieces;
+      host.append(row);
+      await settle(tr);
+      row.remove();
+      await settle(tr);
+      row.replaceChildren(...own);
+      host.append(row);
+      await settle(tr);
+      row.insertBefore(document.createTextNode("other"), own[1]!);
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(
+        firstRender(locale, user, () => {
+          build();
+          const again = document.getElementById("row")!;
+          again.insertBefore(document.createTextNode("other"), again.childNodes[1]!);
+        }),
+      );
+    });
+  });
+});
+
+/** What `x-gap-r8` puts on the page when the plugin writes its hint, once. */
+let gapWith: (() => void) | null = null;
+
+/** Defines `x-gap-r8`, a custom element that changes the page when the plugin writes its hint (`gapWith`). */
+function defineGap(): void {
+  if (customElements.get("x-gap-r8") !== undefined) return;
+  customElements.define(
+    "x-gap-r8",
+    class extends HTMLElement {
+      static observedAttributes = ["title"];
+      attributeChangedCallback(_name: string, _old: string | null, value: string | null) {
+        if (value === "Settings" || gapWith === null) return;
+        const put = gapWith;
+        gapWith = null;
+        put();
+      }
+    },
+  );
+}
+
+/**
+ * A text a custom element bb adds puts into a row while the plugin writes
+ * its hint, which bb changes before the next update: a message of 1,024
+ * spaces between a row's pieces that bb writes a word into, an empty
+ * mention after "Sent to" that bb fills with a long name. The row reads as
+ * a first render of the page, in every language (review 8).
+ */
+describe.each(REGISTRY)("a text bb puts into a row while the plugin writes a hint, then changes, in %s", (locale) => {
+  const HINT = `<div id="hint"></div>`;
+
+  /** Lets `x-gap-r8` run `put` when the plugin writes its hint, in the update after this. */
+  function arm(put: () => void): void {
+    defineGap();
+    gapWith = put;
+    const element = document.createElement("x-gap-r8");
+    element.setAttribute("title", "Settings");
+    document.getElementById("hint")!.append(element);
+  }
+
+  describe.each(USERS)("%s", (_, user) => {
+    it("takes the row apart where bb writes a word between its pieces", async () => {
+      const pieces = `<span>Waiting for approval</span> <span>to run</span> <span>Settings</span>`;
+      const gap = (value: string) => {
+        const element = document.createElement("span");
+        element.setAttribute("data-message-column", "");
+        element.append(value);
+        const row = document.getElementById("row")!;
+        row.insertBefore(element, row.childNodes[1]!);
+        return element.firstChild as Text;
+      };
+      document.body.innerHTML = `<div><span id="row">${pieces}</span></div>${HINT}`;
+      const tr = begin(locale, user);
+      let space: Text | null = null;
+      arm(() => {
+        space = gap(" ".repeat(1024));
+      });
+      await settle(tr);
+      expect(space).not.toBeNull();
+      space!.data = "other";
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(
+        firstRender(locale, user, () => {
+          document.body.innerHTML = `<div><span id="row">${pieces}</span></div>${HINT}`;
+          gap("other");
+        }),
+      );
+    });
+
+    it("takes a mention bb fills with a long name as the value of \"Sent to\"", async () => {
+      const name = "Bob ".repeat(256);
+      const mention = (value: string) => {
+        const link = document.createElement("a");
+        link.dataset.promptMention = "true";
+        link.href = "/t";
+        link.appendChild(document.createElement("span")).append(value);
+        document.getElementById("row")!.append(link);
+        return link.firstElementChild!.firstChild as Text;
+      };
+      const markup = `<div><span id="row"><span>Sent to</span> </span></div>${HINT}`;
+      document.body.innerHTML = markup;
+      const tr = begin(locale, user);
+      let text: Text | null = null;
+      arm(() => {
+        text = mention("");
+      });
+      await settle(tr);
+      expect(text).not.toBeNull();
+      text!.data = name;
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(
+        firstRender(locale, user, () => {
+          document.body.innerHTML = markup;
+          mention(name);
+        }),
+      );
+    });
+  });
+});
+
+/**
+ * "1 of 2 to fix" with each of "1 of 2" three elements down in an element
+ * of their own: bb takes it off the page and puts the "2" back right in
+ * that element. The counts read as a first render reads them, in every
+ * language (review 8).
+ */
+describe.each(REGISTRY)("a count bb lifts out of its elements off the page in %s", (locale) => {
+  describe.each(WITHOUT_USERS)("%s", (_, user) => {
+    it("reads as a first render", async () => {
+      const deep = (value: string) => `<b><i><u>${value}</u></i></b>`;
+      const build = () =>
+        (document.body.innerHTML = `<main><div id="c"><span>${deep("1")} ${deep("of")} ${deep("2")}</span> <span>to fix</span></div></main>`);
+      const lift = (box: Element) => {
+        const element = box.firstElementChild!.children[2]!;
+        element.replaceWith(element.querySelector("u")!.firstChild!);
+      };
+      build();
+      const tr = begin(locale, user);
+      const box = document.getElementById("c")!;
+      const host = box.parentElement!;
+      box.remove();
+      await settle(tr);
+      lift(box);
+      host.append(box);
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(
+        firstRender(locale, user, () => {
+          build();
+          lift(document.getElementById("c")!);
+        }),
+      );
+    });
+  });
+});
+
+/** Defines `x-vanish-r9`, a custom element that removes itself when the plugin writes its hint. */
+function defineVanish(): void {
+  if (customElements.get("x-vanish-r9") !== undefined) return;
+  customElements.define(
+    "x-vanish-r9",
+    class extends HTMLElement {
+      static observedAttributes = ["title"];
+      attributeChangedCallback(_name: string, _old: string | null, value: string | null) {
+        if (value !== "Settings" && this.isConnected) this.remove();
+      }
+    },
+  );
+}
+
+/**
+ * A row's element bb puts back with a text changed in the same update,
+ * next to a custom element that removes itself when the plugin writes its
+ * hint (the walk through what bb put back stops there): a word written
+ * into a protected space between a row's pieces, an empty mention after
+ * "Sent to" filled. The row reads as a first render of the page, in every
+ * language (review 9).
+ */
+describe.each(REGISTRY)("a row bb puts back and changes in one update, after an element that removes itself, in %s", (locale) => {
+  const vanish = () => {
+    const element = document.createElement("x-vanish-r9");
+    element.setAttribute("title", "Settings");
+    return element;
+  };
+
+  describe.each(USERS)("%s", (_, user) => {
+    it.each([
+      [
+        "a word written between its pieces",
+        `<span id="row"><span>Waiting for approval</span><span data-message-column="" id="changed"> </span><span>to run</span> <span>Settings</span></span>`,
+        "other",
+      ],
+      ["its mention filled", `<span id="row"><span>Sent to</span> <a data-prompt-mention="true" href="/t"><span id="changed"></span></a></span>`, "Bob"],
+    ])("reads as a first render with %s", async (_, row, value) => {
+      defineVanish();
+      const build = () => {
+        document.body.innerHTML = `<main><div id="box">${row}</div></main>`;
+        const changed = document.getElementById("changed")!;
+        if (changed.firstChild === null) changed.append("");
+        return changed.firstChild as Text;
+      };
+      const text = build();
+      const tr = begin(locale, user);
+      const box = document.getElementById("box")!;
+      const host = box.parentElement!;
+      box.remove();
+      await settle(tr);
+      box.prepend(vanish());
+      host.append(box);
+      text.data = value;
+      await settle(tr);
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(document.querySelector("x-vanish-r9")).toBeNull();
+      expect(late).toEqual(firstRender(locale, user, () => (build().data = value)));
+    });
+  });
+});
+
+/**
+ * "New branch" in an element of its own, beside "assigned to parent":
+ * bb takes the block off the page and wraps "New" and "branch" in two
+ * more elements each, too deep for "New" to find its row. "New branch"
+ * comes apart, and "assigned to" takes "branch" as a first render does,
+ * in every language (review 9).
+ */
+describe.each(REGISTRY)("a row bb moves that comes apart, beside a row word that waits for one of its pieces, in %s", (locale) => {
+  describe.each(WITHOUT_USERS)("%s", (_, user) => {
+    it("hands the piece on, as on a first render", async () => {
+      const build = () =>
+        (document.body.innerHTML =
+          `<main><div id="box"><span id="pair"><span>New</span> <span>branch</span></span> <span>assigned to</span> <span>parent</span></div></main>`);
+      const wrap = (box: Element) => {
+        for (const span of box.querySelectorAll("#pair > span")) {
+          const outer = document.createElement("b");
+          outer.appendChild(document.createElement("i")).append(...span.childNodes);
+          span.append(outer);
+        }
+      };
+      build();
+      const tr = begin(locale, user);
+      const box = document.getElementById("box")!;
+      const host = box.parentElement!;
+      box.remove();
+      await settle(tr);
+      wrap(box);
+      host.append(box);
+      await settle(tr);
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(
+        firstRender(locale, user, () => {
+          build();
+          wrap(document.getElementById("box")!);
+        }),
+      );
+    });
+  });
+});
+
+/**
+ * "1 of 2 to fix" after a row that holds the "1" as its command: bb moves
+ * the block. It reads as a first render of the page, in every language
+ * (review 9).
+ */
+describe.each(REGISTRY)("a row bb moves after a row that holds a piece of another in %s", (locale) => {
+  describe.each(USERS)("%s", (_, user) => {
+    it("reads as a first render", async () => {
+      const block =
+        `<div id="box"><span>Waiting for approval</span> <span>to run</span> <span>1</span> <span>of</span> <span>2</span> <span>to fix</span></div>`;
+      document.body.innerHTML = `<main><div id="one">${block}</div><div id="two"></div></main>`;
+      const tr = begin(locale, user);
+      document.getElementById("two")!.append(document.getElementById("box")!);
+      await settle(tr);
+      const late = shown();
+      tr.stop();
+      expect(late).toEqual(firstRender(locale, user, () => (document.body.innerHTML = `<main><div id="one"></div><div id="two">${block}</div></main>`)));
+    });
+  });
+});
+
+/**
+ * The issue's row (#228): "Waiting for approval" + `<span> </span>` + "to
+ * run" + a command, then bb writes a word into the span. The row dissolves
+ * in every language, with the user's word for a piece and without it: the
+ * page reads as a first render of it. With "ls", the issue's command, the
+ * words no longer read as the row; with "Settings", the command reads as
+ * the label it is, no longer held as the row's value.
+ */
+describe.each(REGISTRY)("a text bb writes between a row's pieces, in an element of its own (#228), in %s", (locale) => {
+  it.each(USERS)("dissolves the row %s", async (_, user) => {
+    for (const command of ["ls", "Settings"]) {
+      const build = () => {
+        document.body.innerHTML =
+          `<div><span><span>Waiting for approval</span><span> </span><span>to run</span> <span>${command}</span></span></div>`;
+      };
+      const { late, first } = await lateAndFirst(locale, user, build, () => {
+        document.querySelectorAll("span span")[1]!.firstChild!.textContent = "other";
+      });
+      expect(late, command).toEqual(first);
+      expect(late, command).toContain("other");
+      // No row: "to run" has no entry of its own and reads English.
+      expect(late, command).toContain("to run");
+      expect(late, command).toContain(command === "ls" ? "ls" : dictionaryFor(locale).Settings);
     }
   });
 });

@@ -158,6 +158,32 @@ describe("compileRowEntry", () => {
   });
 });
 
+describe("slotsOf", () => {
+  const rules = compileRows("ru", [APPROVAL, CHILDREN, LISTED_RU])!;
+  const slots = (raw: string) => rules.slotsOf(raw.replace(/\s+/g, " ").trim(), raw);
+
+  it("is empty for a text only a fixed slot takes", () => {
+    expect(slots("ls -la")).toBe("");
+    expect(slots("Running")).toBe("");
+  });
+
+  it("tells texts that fit other slots apart and keeps texts that fit the same together", () => {
+    expect(slots("to run")).not.toBe("");
+    expect(slots("to run")).not.toBe(slots("Listed"));
+    // Both are counts of the same plural slot: the same rows come of them.
+    expect(slots("3 child threads")).toBe(slots("4 child threads"));
+    expect(slots("3 child threads")).not.toBe("");
+    expect(slots("files in src")).toBe(slots("files in lib"));
+  });
+
+  it("checks bb's text as written, as a match does", () => {
+    expect(slots("files in src")).not.toBe("");
+    // A name with bb's tab inside is no name of the slot.
+    expect(slots("files\tin\tsrc")).toBe("");
+    expect(rules.triggers("files in src")).toBe(true);
+  });
+});
+
 describe("compileRows and match", () => {
   const rules = compileRows("ru", [APPROVAL, CHILDREN], { onInvalid: (error) => { throw error; } })!;
 

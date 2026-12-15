@@ -3,6 +3,75 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.37 (bb 0.52.0)
+
+- A row's value that bb renders after the row's words joins the row
+  (#227): the Monaco prompt's file name filled into an empty text or added
+  between "Open " and " and discard your unsaved changes?" later, at any
+  depth or next to an icon's title, and the recipient's mention after
+  "Sent to" that comes later or gets its title later. Before, such a value
+  was translated as a label of its own («Открыть Настройки and discard
+  your unsaved changes?») or the row stayed English. When bb adds or
+  removes a node, turns a text from whitespace into words or back, or
+  changes a text so that it fits other row slots ("Settings" three
+  elements down turned into "branch" after "New"), in an element where a
+  row's word looked for its row and found none, the row's words there look
+  again, whether or not the value has a translation, and a word of ours bb
+  moves into its row does too. The element of a row taken apart is read
+  whole, so words bb adds around a row make the longer one («Показаны
+  первые строки: 1 из 2 в файле.», not "Showing the first 1 из 2 lines."),
+  and a piece bb moves out of its row reads as a label again, also after
+  bb took the row's element off the page, or joins the row it lands in (a
+  mention bb moves on to another "Sent to", whatever order the browser
+  gives the row it left, or one that stayed where bb rendered "Sent to"
+  anew off the page), and a row bb moves back after it changed it off
+  the page (a file name emptied, a mention's mark dropped, a space
+  unlocked) reads as a first render of it, and so does a row bb puts back
+  with its own nodes after it showed others in its element; a text bb
+  emptied off the page and fills while the plugin writes a hint (a custom
+  element's callback) counts as filled, and so does a text such a
+  callback puts into a row that bb fills before the next update. Every
+  row word looks for its
+  row first without writing, a row word bb adds takes the pieces of a row
+  after it wherever bb adds it, and a row's fixed value that reads as
+  another row's word takes that row where a first render does (a thread
+  named "branch" when bb adds "New" before it, fills the row's texts in
+  another order or moves the row next to "New"), unless a row read before
+  it holds "New", and a count of the long file's note stays the row's
+  value when bb fills the note in another order, also with the user's
+  entry for the count, and "1 of 2" takes its count where bb lifts it
+  nearer to "1 of" off the page («1 из 2 to fix», not "1 of 2 требуют
+  исправления"); the page then reads as a first render of it. Two
+  standing rows bb moves together write nothing, nor does a row bb moves
+  after its timer ticked or its command changed, also in the same update,
+  nor one after which bb adds a space to a long space or a letter to a
+  long message while the plugin writes a hint; a moved row the plugin
+  cannot find again as it was (its first piece three elements down) is
+  read again as on a first render. Only the elements above a change are
+  looked at, once per update, each read once: a list of labels, an
+  agent's streamed words or a count that ticks read no row. A text bb
+  changes away from rows is not read at all, nor is its old text: a long
+  message bb streams, adds, empties or takes off the page costs a walk up
+  the elements above it. A long message a row reads is never copied and
+  is searched for a word once per update (a terminal's escape
+  code after it counts as a word); a timer keeps one row however often bb
+  renders the row anew. A
+  list of row words that wait (fifteen "Open" buttons) is read once when
+  bb adds a label to it, and eighty "Open" buttons bb adds at once take a
+  fifth of the time they did: an element larger than a row (more than 64
+  texts or 256 elements) is left before its pieces are looked at closely,
+  an icon's paths are not walked through, and the slots a text fits are
+  worked out once.
+- A text bb changes between a row's pieces dissolves the row in any
+  element of the row's (#228), such as a `<span> </span>` bb writes a word
+  into: before, only a text right in the row's element did, so languages
+  that keep the spaces between slots (Russian, German, Spanish, …, and
+  every language with the user's word for a piece) kept the row around
+  the new text and held its value. A fixed piece bb changes, and a text
+  before or after the row (a timer), keep the row standing and write
+  nothing, unless bb empties or fills them or they now fit other row
+  slots.
+
 ## 0.12.36 (bb 0.52.0)
 
 - The hints around a plugin's, a skill's or a row's name that #195 left
