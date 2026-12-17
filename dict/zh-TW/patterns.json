@@ -210,5 +210,9 @@
   { "en": "{name} update available", "zh-TW": "{name} 有可用更新" },
   { "en": "Enable {name}", "zh-TW": "啟用外掛市集「{name}」", "place": "marketplace" },
   { "en": "Refresh {name}", "zh-TW": "重新整理外掛市集「{name}」", "place": "marketplace" },
-  { "en": "Remove {name}", "zh-TW": "移除外掛市集「{name}」", "place": "marketplace" }
+  { "en": "Remove {name}", "zh-TW": "移除外掛市集「{name}」", "place": "marketplace" },
+  { "en": "Change issue #{n} state, currently open", "zh-TW": "變更 Issue #{n} 的狀態，目前為開啟狀態" },
+  { "en": "Change issue #{n} state, currently closed", "zh-TW": "變更 Issue #{n} 的狀態，目前為已關閉狀態" },
+  { "en": "#{n} closed", "zh-TW": "Issue #{n} 已關閉" },
+  { "en": "#{n} reopened", "zh-TW": "Issue #{n} 已重新開啟" }
 ]

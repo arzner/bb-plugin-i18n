@@ -979,6 +979,7 @@
 | Starting workflow | 正在启动工作流 | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-10.json` |
 | Starting... | 正在启动… | thread-detail (text) | `src/bb-0.51-13.json` |
 | Starting… | 正在启动… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-07.json` |
+| state — open, closed, merged | 状态 — open、closed、merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Status | 状态 | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-14.json` |
 | Status unavailable | 状态不可用 | MachineSettingsView (text) | `src/bb-0.51-07.json` |
 | Stay in the loop. | 随时了解最新动态。 |  | `src/bb-0.51-04.json` |

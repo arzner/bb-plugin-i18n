@@ -692,6 +692,7 @@
 | Hand off to a new thread | 交接到新對話 | thread-detail (description) | `src/bb-0.51-03.json` |
 | Hand off to new thread | 交接到新對話 | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
 | Handoff to new thread | 交接到新對話 | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
+| has label | 有標籤<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | 有配對碼？ | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | 標頭 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers supplied by a command cannot be imported. | 無法匯入由命令提供的標頭。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -776,6 +777,7 @@
 | In context | 在上下文中 | thread-detail (text) | `src/bb-0.51-03.json` |
 | In Progress | 進行中 | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 | In progress | 進行中 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
+| in repository | 在存放庫中<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | 審閱中 | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
 | Inbox | 收件匣 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | 事故偵錯 | plugin skills (label) | `src/bb-0.51-03.json` |

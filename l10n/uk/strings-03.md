@@ -193,6 +193,7 @@
 | Missed its run time. Edit to reschedule. | Час запуску пропущено. Відредагуй, щоб запланувати знову. | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
 | Missing | Відсутній | ToolsView (label) | `src/bb-0.51-04.json` |
 | Missing core segment parent-thread | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-04.json` |
+| missing — assignee, label | немає — assignee, label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Mixed | Змішаний | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-04.json` |
 | Mobile | Мобільні | index (label) | `src/bb-0.51-04.json` |
 | Mobile app downloads | Завантаження мобільних застосунків | SettingsView (aria-label) | `src/bb-0.51-04.json` |
@@ -533,6 +534,7 @@
 | Only threads whose title contains this text | Лише треди, назва яких містить цей текст | plugin storage-retention (description) | `src/bb-0.51-11.json` |
 | OPEN | ВІДКРИТО | plugin github (open) | `src/bb-0.51-09.json` |
 | Open | Відкрити | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-04.json` |
+| Open | Відкрито<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) | `context.json` |
 | open | відкрити<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
 | open | відкрито<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
 | open | відкрито<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
@@ -627,6 +629,7 @@
 | Open worktree settings, such as warm worktrees | Відкрити налаштування робочих дерев, як-от готові робочі дерева | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI обмежує частоту перевірок використання цього облікового запису. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI обмежує частоту перевірок використання цього облікового запису. Показано останнє оновлення. |  | `core.json` |
+| opened by | хто відкрив<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
 | Opening… | Відкриття… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | Відкриває пошук | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | Відкриває файли, які показує плагін, у переглядачі від плагіна. | ToolsView (text) | `src/bb-0.51-04.json` |

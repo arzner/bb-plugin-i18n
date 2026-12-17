@@ -112,7 +112,7 @@ describe("parseContextEntries", () => {
     [
       "a shape of bb's markup that is not one",
       [{ en: "open", ru: "открыт", markup: "github-badge" }],
-      /markup must be one of github-pr-state, github-issue-state, github-review-decision, github-review-state, not "github-badge"/,
+      /markup must be one of github-pr-state, github-issue-state, github-review-decision, github-review-state, github-issue-state-choice, github-suggestion-hint, github-list-header, not "github-badge"/,
     ],
     ["a shape of bb's markup in another case", [{ en: "open", ru: "открыт", markup: "GitHub-PR-State" }], /markup must be one of/],
     [

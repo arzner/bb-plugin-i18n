@@ -4525,6 +4525,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Sort: {label}, ascending", text: "Orden: {label}, ascendente" },
   { en: "Sort: {label}, descending", text: "Orden: {label}, descendente" },
   { en: "{name} update available", text: "Actualización disponible de {name}" },
+  { en: "Change issue #{n} state, currently open", text: "Cambiar estado de la incidencia #{n}, actualmente abierta" },
+  { en: "Change issue #{n} state, currently closed", text: "Cambiar estado de la incidencia #{n}, actualmente cerrada" },
+  { en: "#{n} closed", text: "Incidencia #{n} cerrada" },
+  { en: "#{n} reopened", text: "Incidencia #{n} reabierta" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4614,6 +4618,15 @@ export const context: readonly ContextEntry[] = [
   { en: "approved", text: "aprobó", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity (\"alice approved · 2d ago\") and in its list of reviewers, like \"requested changes\" (#221)" },
   { en: "commented", text: "comentó", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221)" },
   { en: "dismissed", text: "revisión descartada", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like \"review requested\" (#221)" },
+  { en: "state — open, closed, merged", text: "estado — open, closed, merged", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235)" },
+  { en: "assigned user, or @me", text: "responsable o @me", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235)" },
+  { en: "opened by", text: "abierta por", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier author: under the filter (#235)" },
+  { en: "has label", text: "con etiqueta", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier label: under the filter (#235)" },
+  { en: "in repository", text: "en el repositorio", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235)" },
+  { en: "missing — assignee, label", text: "falta — assignee, label", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235)" },
+  { en: "Open", text: "Abierta", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)" },
+  { en: "Closed", text: "Cerrada", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
+  { en: "Assignee", text: "Asignado", condition: "markup", value: "github-list-header", note: "the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Responsable» is wider than the column and runs into the next header, \"Status\" (#240)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

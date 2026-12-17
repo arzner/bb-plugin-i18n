@@ -213,5 +213,9 @@
   { "en": "{name} update available", "es": "Actualización disponible de {name}" },
   { "en": "Enable {name}", "es": "Activar el marketplace «{name}»", "place": "marketplace" },
   { "en": "Refresh {name}", "es": "Actualizar el marketplace «{name}»", "place": "marketplace" },
-  { "en": "Remove {name}", "es": "Quitar el marketplace «{name}»", "place": "marketplace" }
+  { "en": "Remove {name}", "es": "Quitar el marketplace «{name}»", "place": "marketplace" },
+  { "en": "Change issue #{n} state, currently open", "es": "Cambiar estado de la incidencia #{n}, actualmente abierta" },
+  { "en": "Change issue #{n} state, currently closed", "es": "Cambiar estado de la incidencia #{n}, actualmente cerrada" },
+  { "en": "#{n} closed", "es": "Incidencia #{n} cerrada" },
+  { "en": "#{n} reopened", "es": "Incidencia #{n} reabierta" }
 ]

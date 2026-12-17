@@ -64,5 +64,53 @@
     "ja": "レビュー却下済み",
     "markup": "github-review-state",
     "note": "the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like \"review requested\" (#221)"
+  },
+  {
+    "en": "state — open, closed, merged",
+    "ja": "状態 — open、closed、merged",
+    "markup": "github-suggestion-hint",
+    "note": "the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235)"
+  },
+  {
+    "en": "assigned user, or @me",
+    "ja": "担当者、または @me",
+    "markup": "github-suggestion-hint",
+    "note": "the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235)"
+  },
+  {
+    "en": "opened by",
+    "ja": "作成者",
+    "markup": "github-suggestion-hint",
+    "note": "the GitHub plugin: the hint beside the search qualifier author: under the filter (#235)"
+  },
+  {
+    "en": "has label",
+    "ja": "ラベルあり",
+    "markup": "github-suggestion-hint",
+    "note": "the GitHub plugin: the hint beside the search qualifier label: under the filter (#235)"
+  },
+  {
+    "en": "in repository",
+    "ja": "リポジトリ内",
+    "markup": "github-suggestion-hint",
+    "note": "the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235)"
+  },
+  {
+    "en": "missing — assignee, label",
+    "ja": "未設定 — assignee、label",
+    "markup": "github-suggestion-hint",
+    "note": "the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235)"
+  },
+  {
+    "en": "Open",
+    "ja": "オープン",
+    "markup": "github-issue-state-choice",
+    "note": "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)"
+  },
+  {
+    "en": "Closed",
+    "ja": "クローズ",
+    "markup": "github-issue-state-choice",
+    "note": "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)"
   }
 ]

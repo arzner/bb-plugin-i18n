@@ -696,3 +696,37 @@ file list are row entries whose count is a fixed slot: the words never
 agree with it (a colon before it, a dash after it). The toolbar's hint of
 a cut-off diff has a template for each of bb's eight plural spellings, one
 form, the counts after colons.
+
+## GitHub plugin's filter hints, issue state and column header (#235, #240)
+
+| English | Ukrainian |
+|---|---|
+| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | статус — open, closed, merged |
+| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | виконавець або @me |
+| opened by (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | хто відкрив |
+| has label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | має мітку |
+| in repository (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | у репозиторії |
+| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | немає — assignee, label |
+| Change issue #{n} state, currently open (the aria-label of an issue's state button in the list) | Змінити статус задачі #{n}, зараз відкрито |
+| Change issue #{n} state, currently closed (the aria-label of an issue's state button in the list) | Змінити статус задачі #{n}, зараз закрито |
+| #{n} closed (the toast after an issue's state changed) | Задачу #{n} закрито |
+| #{n} reopened (the toast after an issue's state changed) | Задачу #{n} знову відкрито |
+| Open / Closed (a choice of an issue's state, its dot first, in the state button's menu and the select on an issue's page; `markup: github-issue-state-choice`) | Відкрито / Закрито |
+| Assignee (the uppercase column header of the list of issues and pull requests; `markup: github-list-header`) | Кому |
+
+The hints keep what one types in English: the states after `is:`, `@me`,
+and `assignee`, `label` after `no:` are the values the query takes, the
+same that the suggestions show as written (#238). They stay about as short
+as bb's English, so a phone's suggestion list still shows the qualifier
+before them: «виконавець або @me» (the general «Виконавець»). «статус» is
+the column's «Статус». The button's hint and the choices of the menu and
+of the select on an issue's page use the impersonal state words of the
+button («зараз відкрито», «Відкрито», «Закрито»); the general "Open" is
+the action «Відкрити». The toasts name the issue: «Задачу #12 закрито»,
+«Задачу #12 знову відкрито» (the menu's «Знову відкрити задачу»); the
+number is the issue's, not a count, so one form. The list's uppercase
+column header "Assignee" is 80 px wide: «ВИКОНАВЕЦЬ» (81 px at 11 px)
+fills it to the edge, so the column reads «Кому» (the list's header only,
+`markup: github-list-header`), like ru; "Assignee" elsewhere stays
+«Виконавець». «Оновлено» is wider than its 56 px column too, but the
+column after it has no header, so nothing collides.

@@ -291,6 +291,7 @@
 | Assign to me | 나에게 할당 | plugin github (text) | `src/bb-0.51-08.json` |
 | assigned to | 상위 스레드에 할당됨: | thread-detail (assign) | `src/bb-0.51-07.json` |
 | assigned to you | 나에게 할당됨 |  | `core.json` |
+| assigned user, or @me | 담당자 또는 @me<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Assignee | 담당자 | plugin github (text) | `src/bb-0.51-08.json` |
 | Assignees | 담당자 | plugin github (text) | `src/bb-0.51-08.json` |
 | Assistant | 어시스턴트 | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -681,6 +682,7 @@
 | Close voice preferences | 음성 설정 닫기 | plugin-frontend (aria-label) | `src/bb-0.51-01.json` |
 | CLOSED | 닫힘 | plugin github (closed) | `src/bb-0.51-08.json` |
 | Closed | 닫힘 | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.51-08.json` |
+| Closed | 닫힘<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
 | closed | 닫힘<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
 | closed | 닫힘<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Closed agent | 에이전트 닫음 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |

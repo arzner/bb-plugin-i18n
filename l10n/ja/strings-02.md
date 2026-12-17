@@ -870,6 +870,7 @@
 | Hand off to a new thread | 新しいスレッドに引き継ぐ | thread-detail (description) | `src/bb-0.51-03.json` |
 | Hand off to new thread | 新しいスレッドに引き継ぐ | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
 | Handoff to new thread | 新しいスレッドに引き継ぐ | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
+| has label | ラベルあり<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | ペアリングコードをお持ちですか？ | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
 | Header | ヘッダー | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers | ヘッダー |  | `src/bb-0.52-04.json` |
@@ -959,6 +960,7 @@
 | In context | コンテキスト内 | thread-detail (text) | `src/bb-0.51-03.json` |
 | In Progress | 進行中 | plugin tasks (in\_progress) | `src/bb-0.51-08.json` |
 | In progress | 進行中 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
+| in repository | リポジトリ内<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | レビュー中 | plugin tasks (in\_review) | `src/bb-0.51-08.json` |
 | Inbox | 受信トレイ | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | インシデントのデバッグ | plugin skills (label) | `src/bb-0.51-03.json` |

@@ -55,10 +55,10 @@ generated from the dictionary files named in the column File by
 | same as English | 132 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 142 |
+| templates | 146 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 12 |
+| context-dependent translations | 20 |
 | sentences translated as one unit | 51 |
 | window titles | 37 |
 
@@ -230,6 +230,10 @@ examples of the numbers it is used for.
 | Sort: {label}, ascending | Sortierung: {label}, aufsteigend |
 | Sort: {label}, descending | Sortierung: {label}, absteigend |
 | `{name}` update available | Update für `{name}` verfügbar |
+| Change issue #`{n}` state, currently open | Status von Issue #`{n}` ändern, aktuell offen |
+| Change issue #`{n}` state, currently closed | Status von Issue #`{n}` ändern, aktuell geschlossen |
+| #`{n}` closed | Issue #`{n}` geschlossen |
+| #`{n}` reopened | Issue #`{n}` wieder geöffnet |
 
 ## Hints with the name their place shows
 
@@ -350,6 +354,14 @@ else the string's own row applies.
 | approved | as the word of bb's markup "github-review-state" | hat freigegeben | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) |
 | commented | as the word of bb's markup "github-review-state" | hat kommentiert | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) |
 | dismissed | as the word of bb's markup "github-review-state" | Review verworfen | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) |
+| state — open, closed, merged | as the word of bb's markup "github-suggestion-hint" | Status – open, closed, merged | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) |
+| assigned user, or @me | as the word of bb's markup "github-suggestion-hint" | Zuständige oder @me | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) |
+| opened by | as the word of bb's markup "github-suggestion-hint" | geöffnet von | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) |
+| has label | as the word of bb's markup "github-suggestion-hint" | hat Label | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) |
+| in repository | as the word of bb's markup "github-suggestion-hint" | im Repository | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) |
+| missing — assignee, label | as the word of bb's markup "github-suggestion-hint" | fehlt – assignee, label | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) |
+| Open | as the word of bb's markup "github-issue-state-choice" | Offen | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) |
+| Closed | as the word of bb's markup "github-issue-state-choice" | Geschlossen | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
 
 ## Sentences translated as one unit
 

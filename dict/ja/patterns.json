@@ -210,5 +210,9 @@
   { "en": "{name} update available", "ja": "{name} のアップデートがあります" },
   { "en": "Enable {name}", "ja": "マーケットプレイス「{name}」を有効にする", "place": "marketplace" },
   { "en": "Refresh {name}", "ja": "マーケットプレイス「{name}」を更新", "place": "marketplace" },
-  { "en": "Remove {name}", "ja": "マーケットプレイス「{name}」を削除", "place": "marketplace" }
+  { "en": "Remove {name}", "ja": "マーケットプレイス「{name}」を削除", "place": "marketplace" },
+  { "en": "Change issue #{n} state, currently open", "ja": "Issue #{n} のステータスを変更、現在はオープン" },
+  { "en": "Change issue #{n} state, currently closed", "ja": "Issue #{n} のステータスを変更、現在はクローズ" },
+  { "en": "#{n} closed", "ja": "Issue #{n} をクローズしました" },
+  { "en": "#{n} reopened", "ja": "Issue #{n} を再オープンしました" }
 ]

@@ -6176,6 +6176,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Sort: {label}, ascending", text: "排序：{label}，升序" },
   { en: "Sort: {label}, descending", text: "排序：{label}，降序" },
   { en: "{name} update available", text: "{name} 有可用更新" },
+  { en: "Change issue #{n} state, currently open", text: "更改 Issue #{n} 的状态，当前为打开状态" },
+  { en: "Change issue #{n} state, currently closed", text: "更改 Issue #{n} 的状态，当前为已关闭状态" },
+  { en: "#{n} closed", text: "Issue #{n} 已关闭" },
+  { en: "#{n} reopened", text: "Issue #{n} 已重新打开" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -6264,6 +6268,14 @@ export const context: readonly ContextEntry[] = [
   { en: "approved", text: "批准了", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity (\"alice approved · 2d ago\") and in its list of reviewers, like \"requested changes\" (#221)" },
   { en: "commented", text: "发表了评论", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221)" },
   { en: "dismissed", text: "审阅已驳回", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like \"review requested\" (#221)" },
+  { en: "state — open, closed, merged", text: "状态 — open、closed、merged", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235)" },
+  { en: "assigned user, or @me", text: "负责人，或 @me", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235)" },
+  { en: "opened by", text: "创建者", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier author: under the filter (#235)" },
+  { en: "has label", text: "带有标签", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier label: under the filter (#235)" },
+  { en: "in repository", text: "在仓库中", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235)" },
+  { en: "missing — assignee, label", text: "缺少 — assignee、label", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235)" },
+  { en: "Open", text: "打开", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)" },
+  { en: "Closed", text: "已关闭", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
 ];
 
 export const titles: readonly TitleEntry[] = [
