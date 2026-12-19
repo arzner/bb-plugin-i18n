@@ -135,28 +135,43 @@ export const slug = (route) => route.replace(/[^a-z0-9]+/gi, "_").replace(/^_+|_
 
 /**
  * A count template, whose forms are the items of a `{list}` (src/patterns.ts
- * `COUNT_ITEM`): its English starts with its only placeholder, a number,
- * and a space ("{n} file").
+ * `COUNT_ITEM`): an English spelling starts with its only placeholder, a
+ * number, and a space ("{n} file").
  */
 const COUNT_ITEM = /^\{n\d*\} [^{}]*$/;
+/** Text that the plugin joins to the next item with 、 (src/patterns.ts). */
+const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 
 /**
- * The regex source of a `{list}` whose items read one of `forms` (the
- * forms of the count templates, English or translated): the items joined
- * with ", ", or with "、" after Chinese and Japanese (src/patterns.ts).
- * Matches nothing without forms.
+ * The regex source of a `{list}` whose items read one of `forms`, joined
+ * with `separator` (a regex source). Matches nothing without forms.
  */
-function listSource(forms) {
+function listSource(forms, separator) {
   if (forms.length === 0) return "(?!)";
   const item = `(?:${[...new Set(forms)].map((form) => formSource(form, "(?!)")).join("|")})`;
-  return `${item}(?:(?:, |、)${item})*`;
+  return `${item}(?:${separator}${item})*`;
 }
 
-/** The forms of `patterns`' count templates: English ones, or translated ones. */
-function countForms(patterns, side) {
-  return patterns
-    .filter(({ en }) => typeof en === "string" && en.split("|").every((alternative) => COUNT_ITEM.test(alternative.trim())))
-    .flatMap((pattern) => pattern[side].split("|").map((form) => form.trim()));
+/**
+ * The regex sources of a `{list}` from the count templates among `patterns`
+ * (a language's patterns.json, as src/patterns.ts takes them): `en` reads
+ * the English spellings bb joins with ", ", `text` the translated forms,
+ * joined with ", ", or also with 、 in a language whose counts are written
+ * in Han or kana.
+ */
+export function listSources(patterns) {
+  const english = [];
+  const translated = [];
+  for (const { en, text } of patterns) {
+    const items = (en ?? "").split("|").map((spelling) => spelling.trim()).filter((spelling) => COUNT_ITEM.test(spelling));
+    if (items.length === 0) continue;
+    english.push(...items);
+    translated.push(...text.split("|").map((form) => form.trim()));
+  }
+  return {
+    en: listSource(english, ", "),
+    text: listSource(translated, translated.some((form) => CJK.test(form)) ? "(?:, |、)" : ", "),
+  };
 }
 
 /** One form of a template as regex source, unanchored; `list` stands for a `{list}`. */
@@ -184,11 +199,11 @@ function formSource(form, list) {
 /**
  * A label translated by a template ("12 Projekte") is not a dictionary value,
  * so every plural form of every template becomes an anchored regex, with the
- * same number, name, label and list slots as src/patterns.ts. A `{list}`
- * takes the translated forms of the count templates among `patterns`, or
- * `list`, a regex source, where given.
+ * same number, name, label and list slots as src/patterns.ts. A `{list}` is
+ * `list`, a regex source: by default the translated counts of the count
+ * templates among `patterns` (`listSources`).
  */
-export function templateSources(patterns, list = listSource(countForms(patterns, "text"))) {
+export function templateSources(patterns, list = listSources(patterns).text) {
   return patterns.flatMap(({ text }) => text.split("|").map((form) => `^${formSource(form, list)}$`));
 }
 
@@ -277,16 +292,14 @@ export function translatedMatcher({ list, punctuation, sources }) {
 
 /**
  * [English regex, translated regex] of every template, all plural forms
- * each; a `{list}` takes the English or the translated forms of the count
+ * each; a `{list}` reads `lists` (`listSources`), by default from the count
  * templates among `patterns`.
  */
-export function templatePairSources(patterns) {
+export function templatePairSources(patterns, lists = listSources(patterns)) {
   const anyForm = (sources) => sources.map((source) => `(?:${source})`).join("|");
-  const english = listSource(countForms(patterns, "en"));
-  const translated = listSource(countForms(patterns, "text"));
   return patterns.map(({ en, text }) => [
-    anyForm(templateSources([{ text: en }], english)),
-    anyForm(templateSources([{ text }], translated)),
+    anyForm(templateSources([{ text: en }], lists.en)),
+    anyForm(templateSources([{ text }], lists.text)),
   ]);
 }
 

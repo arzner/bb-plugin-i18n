@@ -494,12 +494,12 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    (in progress); without a folder 已搜尋「{name}」, without a query
    已搜尋 {name}, with neither 已搜尋檔案. The query is the user's text and
    goes in 「」.
-6. **Exploration headers:** 已探索 {n} 個檔案 (also 次搜尋, 個清單), 正在探索 … in
-   progress. The same text serves the header as one text node
-   (`patterns.json`). A header that counts several kinds ("Explored 2
-   files, 1 search") joins the counts with the enumeration comma 、: 已探索
-   2 個檔案、1 次搜尋 (`{list}`, #122). A summary that also names other work
-   ("…, edited 2 files, ran 1 command") stays English (#263).
+6. **Exploration headers:** 已探索 {n} 個檔案 (also 次搜尋, 個清單), 正在探索 … in progress.
+   The same text serves the header as one text node (`patterns.json`). A
+   header that counts several kinds ("Explored 2 files, 1 search") joins the
+   counts with the enumeration comma 、: 已探索 2 個檔案、1 次搜尋 (`{list}`, #122). A
+   summary that also names other work ("…, edited 2 files, ran 1 command")
+   stays English (#263); in a group's header, only after the verb.
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: 已找到 {name2} 中符合「{name}」的檔案 (done),
    正在尋找符合「{name}」的檔案 (in progress).
@@ -621,7 +621,8 @@ Rejected or corrected after s2twp:
    and the file name are data and are never translated; only the label
    before them is. A grant that lists several permissions ("Session grant:
    Read 1 path, Write 2 paths") stays English as a whole: a template has one
-   plural slot (as for the exploration headers, #122).
+   plural slot, and a `{list}`
+   (#122) takes counts only, not "Read 1 path".
 2. **The provider's reason stays English.** When the agent's provider gives a
    reason for an approval ("Path is outside allowed working directories"),
    bb shows it as the card's title. Claude Code writes it at run time; it is

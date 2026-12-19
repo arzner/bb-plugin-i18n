@@ -16,7 +16,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "Explored {list}" and "Exploring {list}"; a group's header, the verb and
   the counts as two pieces, takes row entries of the same words. A summary
   that also names other work ("Explored 3 files, 1 search, edited 2 files,
-  ran 1 command") stays English (#263).
+  ran 1 command", #263) stays English: entirely as a closed step's header,
+  after the verb as a group's.
 
 ## 0.12.38 (bb 0.52.0)
 

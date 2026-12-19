@@ -1205,8 +1205,8 @@ placeholders:
   after an item that ends in Han or kana, as Chinese and Japanese write a
   list («探索しました：2個のファイル、1回の検索»; Korean keeps the comma).
   A list with an item no count template matches leaves the template
-  unmatched: "Explored 2 files, ran 1 command", a closed step's summary of
-  several concepts, stays English. A `{list}` takes up to 240 characters on
+  unmatched: "Explored 2 files, ran 1 command", a summary of several kinds
+  of work, stays English (#263, [Known limitations](#known-limitations)). A `{list}` takes up to 240 characters on
   one line. A template with a `{list}` takes one form (no `|` plural forms)
   and at most one `{list}`. A [row entry](#sentences-split-into-pieces)
   takes a `{list}` too: bb renders the header of an exploration group as
@@ -2027,10 +2027,12 @@ section.
   `for <query> in <folder>`, so a query that itself contains " in " is cut
   at the last " in ": a folder with " in " in its name reads as part of
   the query.
-- The header of an exploration group is translated when it counts one kind
-  ("Explored 3 files", "Explored 2 searches"); one that counts several
-  ("Explored 2 files, 1 search") stays English after the verb, since a
-  template takes its plural form from one number (#122).
+- A work summary that names several kinds of work ("Explored 3 files, 1
+  search, edited 2 files, ran 1 command", #263) stays English: as a closed
+  step's header, one text node, entirely; as a group's header, the verb
+  and the rest, only the verb is translated. An exploration header that
+  counts several kinds ("Explored 2 files, 1 search") is translated, each
+  count with its own plural form (`{list}`, #122).
 - A sidebar hint with a name is translated by a template while the whole
   hint is 240 characters or shorter, the ceiling of every template; a
   thread title (up to 200 characters in bb) fits in "Collapse <title>

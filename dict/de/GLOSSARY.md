@@ -339,12 +339,12 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    Dateien“. The query is the user's text and goes in German quotes.
 6. **Exploration headers:** „Erkundet: {n} Datei(en) / Suche(n) / Liste(n)“
    (done), „Wird erkundet: {n} Datei(en)“ (in progress), as the bare verbs
-   „Erkundet“ and „Wird erkundet“ read. The same text serves the header as
-   one text node (`patterns.json`). A header that counts several kinds
-   ("Explored 2 files, 1 search") gives every count its own form:
-   „Erkundet: 2 Dateien, 1 Suche“ (`{list}`, #122). A summary that also
-   names other work ("…, edited 2 files, ran 1 command") stays English
-   (#263).
+   „Erkundet“ and „Wird erkundet“ read. The same text serves the header as one
+   text node (`patterns.json`). A header that counts several kinds ("Explored
+   2 files, 1 search") gives every count its own form: „Erkundet: 2 Dateien, 1
+   Suche“ (`{list}`, #122). A summary that also names other work ("…, edited 2
+   files, ran 1 command") stays English (#263); in a group's header, only
+   after the verb.
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: „Dateien gefunden passend zu „{name}“ in
    {name2}“ (done), „Sucht Dateien passend zu „{name}““ (in progress).
@@ -382,7 +382,8 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    and the file name are data and are never translated; only the label
    before them is. A grant that lists several permissions ("Session grant:
    Read 1 path, Write 2 paths") stays English as a whole: a template has one
-   plural slot (as for the exploration headers, #122).
+   plural slot, and a `{list}`
+   (#122) takes counts only, not "Read 1 path".
 2. **The provider's reason stays English.** When the agent's provider gives a
    reason for an approval ("Path is outside allowed working directories"),
    bb shows it as the card's title. Claude Code writes it at run time; it is

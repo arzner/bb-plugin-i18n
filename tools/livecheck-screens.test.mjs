@@ -18,6 +18,7 @@ import {
   overlaysFor,
   pageScript,
   recordOriginals,
+  listSources,
   rowSlotEntries,
   templatePairSources,
   translationMatcher,
@@ -332,6 +333,30 @@ describe("list slots (#122)", () => {
     expect(isTranslation("Explored 2 files, 1 search", "Erkundet: 2 Dateien, 1 Suche")).toBe(true);
     expect(isTranslation("Explored 2 files, 1 search", "Erkundet: 2 Dateien, 3 Suchen")).toBe(false);
     expect(isTranslation("Explored 2 files, ran 1 command", "Erkundet: 2 Dateien, 1 Suche")).toBe(false);
+    // The plugin joins German counts with a comma only; bb, English ones too.
+    expect(isTranslation("Explored 2 files, 1 search", "Erkundet: 2 Dateien、1 Suche")).toBe(false);
+    expect(isTranslation("Explored 2 files、1 search", "Erkundet: 2 Dateien, 1 Suche")).toBe(false);
+  });
+
+  it("take their items from the language's count templates, as the plugin, not from other entries", () => {
+    const rowSlots = rowSlotEntries([
+      {
+        en: "__BB_NODE_A__Its __BB_NODE_B__{n} child thread __BB_NODE_C__will be deleted too.",
+        text: "__BB_NODE_A__Seine __BB_NODE_B__{n} Unter-Thread __BB_NODE_C__wird ebenfalls gelöscht.",
+      },
+    ]);
+    const all = [...patterns, { en: "{n}m ago|{n} min ago", text: "vor {n} Min." }];
+    const lists = listSources(all);
+    const isTranslation = translationMatcher({
+      entries: [],
+      punctuation: TRAILING_PUNCTUATION.source,
+      templatePairs: templatePairSources([...all, ...rowSlots], lists),
+    });
+    // "{n} child thread" is a row's slot, no template: no item of a list.
+    expect(isTranslation("Explored 2 files, 1 child thread", "Erkundet: 2 Dateien, 1 Unter-Thread")).toBe(false);
+    // "{n} min ago" is a count template, "{n}m ago" a spelling that is none.
+    expect(isTranslation("Explored 2 files, 1 min ago", "Erkundet: 2 Dateien, vor 1 Min.")).toBe(true);
+    expect(isTranslation("Explored 2 files, 1m ago", "Erkundet: 2 Dateien, vor 1 Min.")).toBe(false);
   });
 });
 
