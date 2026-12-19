@@ -875,9 +875,11 @@
 | Session cost | Стоимость сессии | thread-detail (text) | `src/bb-0.50.json` |
 | Session grant | Разрешение на сессию | thread-detail (text) | `src/wave2-07.json` |
 | Session grant: Network access | Разрешение на сессию: доступ к сети |  | `core.json` |
+| Session Mode: Build | Режим сессии: Сборка |  | `core.json` |
 | Session Mode: build | Режим сессии: build |  | `src/wave5.json` |
 | Session Mode: Bypass Permissions | Режим сессии: Обход разрешений |  | `src/wave6.json` |
 | Session Mode: Code | Режим сессии: Code |  | `src/wave5.json` |
+| Session Mode: Plan | Режим сессии: План |  | `core.json` |
 | Set a goal — keep working until the condition is met | Поставить цель — работать, пока условие не выполнено |  | `src/wave5.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | Укажи подпапку, если marketplace.json лежит не в корне репозитория. | SettingsView (text) | `src/bb-0.50.json` |
 | Set due date | Задать срок | plugin tasks (text) | `src/bb-0.50-plugins.json` |
@@ -1005,7 +1007,5 @@
 | Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Показывать краткие сводки команд, которые читают, выводят список или ищут файлы. Отключи, чтобы видеть текст команды и разворачивать каждую для просмотра вывода. | SettingsView (description) | `src/wave5.json` |
 | Show shortcut badges after holding Command or Control. | Показывать значки горячих клавиш при удержании Command или Control. | SettingsView (description) | `src/wave2-02.json` |
 | Show source | Показать исходник | plugin inline-vis (text) | `src/bb-0.50-plugins.json` |
-| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Показывать системные уведомления, пока bb открыт в браузере. Каждому браузеру нужно разрешение на уведомления. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
-| Show system notifications while the bb desktop app is running. | Показывать системные уведомления, пока работает приложение bb для ПК. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
