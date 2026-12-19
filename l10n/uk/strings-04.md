@@ -652,6 +652,7 @@
 | Starting workflow | Запускає робочий процес | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
 | Starting... | Запуск... | thread-detail (text) | `src/bb-0.51-06.json` |
 | Starting… | Запуск… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-06.json` |
+| state — open, closed, merged | статус — open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Status | Статус | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
 | Status unavailable | Статус недоступний | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | Лишається ввімкненим, якщо bb зупиниться або цей плагін вимкнуть. «Прибрати» вимикає його. | plugin tailscale (text) | `src/bb-0.51-10.json` |

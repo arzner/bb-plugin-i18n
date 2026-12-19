@@ -209,6 +209,10 @@
   { "en": "Enable {name}", "de": "Marktplatz „{name}“ aktivieren", "place": "marketplace" },
   { "en": "Refresh {name}", "de": "Marktplatz „{name}“ aktualisieren", "place": "marketplace" },
   { "en": "Remove {name}", "de": "Marktplatz „{name}“ entfernen", "place": "marketplace" },
+  { "en": "Change issue #{n} state, currently open", "de": "Status von Issue #{n} ändern, aktuell offen" },
+  { "en": "Change issue #{n} state, currently closed", "de": "Status von Issue #{n} ändern, aktuell geschlossen" },
+  { "en": "#{n} closed", "de": "Issue #{n} geschlossen" },
+  { "en": "#{n} reopened", "de": "Issue #{n} wieder geöffnet" },
   { "en": "{n} list|{n} lists", "de": "{n} Liste|{n} Listen" },
   { "en": "Explored {list}", "de": "Erkundet: {list}" },
   { "en": "Exploring {list}", "de": "Wird erkundet: {list}" }

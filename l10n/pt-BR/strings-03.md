@@ -192,6 +192,7 @@
 | Missed its run time. Edit to reschedule. | O horário de execução passou. Edite para reagendar. | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
 | Missing | Ausente | ToolsView (label) | `src/bb-0.51-04.json` |
 | Missing core segment parent-thread | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-04.json` |
+| missing — assignee, label | ausente — assignee, label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Mixed | Misto | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-04.json` |
 | Mobile | Celular | index (label) | `src/bb-0.51-04.json` |
 | Mobile app downloads | Downloads dos apps para celular | SettingsView (aria-label) | `src/bb-0.51-04.json` |
@@ -532,6 +533,7 @@
 | Only threads whose title contains this text | Só conversas cujo título contém este texto | plugin storage-retention (description) | `src/bb-0.51-11.json` |
 | OPEN | ABERTO | plugin github (open) | `src/bb-0.51-09.json` |
 | Open | Abrir | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-04.json` |
+| Open | Aberta<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) | `context.json` |
 | open | abrir<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
 | open | aberto<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
 | open | aberta<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
@@ -626,6 +628,7 @@
 | Open worktree settings, such as warm worktrees | Abrir os ajustes de worktree, como os worktrees prontos | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI is rate-limiting usage checks for this account. | A OpenAI está limitando a frequência das verificações de uso desta conta. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | A OpenAI está limitando a frequência das verificações de uso desta conta. Mostrando a última atualização. |  | `core.json` |
+| opened by | autor<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
 | Opening… | Abrindo… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | Abre uma visualização de busca | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | Abre os arquivos que o plugin mostra num visualizador fornecido por ele. | ToolsView (text) | `src/bb-0.51-04.json` |

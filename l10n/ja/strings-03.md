@@ -394,6 +394,7 @@
 | Missed its run time. Edit to reschedule. | 実行時刻を過ぎました。スケジュールし直すには編集してください。 | plugin automations (disabledReason, text) | `src/bb-0.52-03.json` |
 | Missing | 不足 | ToolsView (label) | `src/bb-0.51-03.json` |
 | Missing core segment parent-thread | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-03.json` |
+| missing — assignee, label | 未設定 — assignee、label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Mixed | 混在 | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-03.json` |
 | Mobile | モバイル | index (label) | `src/bb-0.51-03.json` |
 | Mobile app downloads | モバイルアプリのダウンロード | SettingsView (aria-label) | `src/bb-0.51-03.json` |
@@ -768,6 +769,7 @@
 | Only whitespace changes. | 空白のみの変更です。 | plugin git (text) | `src/bb-0.52-03.json` |
 | OPEN | オープン | plugin github (open) | `src/bb-0.51-08.json` |
 | Open | 開く | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-04.json` |
+| Open | オープン<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) | `context.json` |
 | open | 開く<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
 | open | オープン<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
 | open | オープン<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
@@ -866,6 +868,7 @@
 | Open worktree settings, such as warm worktrees | 準備済みワークツリーなど、ワークツリーの設定を開く | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI がこのアカウントの使用量チェックをレート制限しています。 |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI がこのアカウントの使用量チェックをレート制限しています。前回の更新内容を表示しています。 |  | `core.json` |
+| opened by | 作成者<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
 | Opening… | 開いています… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | 検索ビューを開きます | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens ChatGPT with a device code | デバイスコードで ChatGPT を開きます | plugin account-pool (text) | `src/bb-0.52-03.json` |

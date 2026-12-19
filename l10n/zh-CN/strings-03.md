@@ -271,6 +271,7 @@
 | Handed the repro back to the parent thread. | 已将复现结果交还给父对话。 |  | `src/bb-0.51-02.json` |
 | Handing off up to a selected message | 交接到所选消息为止 |  | `src/bb-0.51-02.json` |
 | Handoff to new thread | 交接到新对话 | thread-and-compose, thread-detail (text) | `src/bb-0.51-08.json` |
+| has label | 带有标签<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | 有配对码？ | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
 | Header | 请求头 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers | 请求头 |  | `src/bb-0.51-02.json` |
@@ -374,6 +375,7 @@
 | In context | 在上下文中 | thread-detail (text) | `src/bb-0.51-13.json` |
 | In Progress | 进行中 | plugin tasks (in\_progress) | `src/bb-0.51-11.json` |
 | In progress | 进行中 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-12.json` |
+| in repository | 在仓库中<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | 审核中 | plugin tasks (in\_review) | `src/bb-0.51-11.json` |
 | Inbox | 收件箱 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Incident debug | 事故调试 | plugin skills (label) | `src/bb-0.51-14.json` |
@@ -913,6 +915,7 @@
 | Missing | 缺失 | ToolsView (label) | `src/bb-0.51-06.json` |
 | Missing from models.json | models.json 中缺失 |  | `src/bb-0.51-03.json` |
 | Missing from models.json. | models.json 中缺失。 |  | `src/bb-0.51-03.json` |
+| missing — assignee, label | 缺少 — assignee、label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Mixed | 混合 | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-06.json` |
 | Mobile | 移动端 | index (label) | `src/bb-0.51-06.json` |
 | Mobile app | 移动应用 |  | `src/bb-0.51-03.json` |

@@ -76,6 +76,25 @@ function githubMarkup(shape: string, word: string): string {
         `<p class="mb-1.5 flex items-center gap-2 text-xs text-muted-foreground"><img alt="alice" title="alice" class="size-5 shrink-0 rounded-full bg-muted ">` +
           `<span class="font-medium text-foreground">alice</span><span id="label" class="font-medium text-green-600 dark:text-green-400">${word}</span>· 2d ago</p>`,
       );
+    case "github-issue-state-choice":
+      // An item of the menu of the list's state button (`bl`): the dot and
+      // the word as a text node of the item.
+      return root(
+        `<div role="menu"><div role="menuitem" id="label" tabindex="-1" class="relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-[0.3125rem] text-xs outline-none">${DOT}${word}</div></div>`,
+      );
+    case "github-suggestion-hint":
+      // A qualifier's suggestion under the filter (`fl`): the value, then
+      // bb's hint pushed right.
+      return root(
+        `<button class="flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm text-popover-foreground">` +
+          `<span class="min-w-0 truncate font-medium">author:</span><span id="label" class="ml-auto shrink-0 pl-4 text-xs text-muted-foreground">${word}</span></button>`,
+      );
+    case "github-list-header":
+      // A column header of the list (`hl`).
+      return root(
+        `<div class="hidden items-center gap-3 border-b border-border bg-muted/50 px-3 py-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground @[48rem]:flex">` +
+          `<span class="shrink-0 @[48rem]:w-12">ID</span><span id="label" class="shrink-0 @[48rem]:w-20">${word}</span><span class="shrink-0 @[48rem]:w-24">Status</span></div>`,
+      );
     default:
       throw new Error(`no markup for ${shape}`);
   }

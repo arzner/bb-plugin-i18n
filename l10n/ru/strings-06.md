@@ -206,6 +206,7 @@
 | Starting workflow | Запускает воркфлоу | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.50-plugins.json` |
 | Starting... | Запуск... | thread-detail (text) | `src/wave5.json` |
 | Starting… | Запуск… | MachineRenameDialog, plugin github (text) | `core.json` |
+| state — open, closed, merged | статус — open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Status | Статус | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/batch4.json` |
 | Status unavailable | Статус недоступен | MachineSettingsView (text) | `src/batch4.json` |
 | STATUS\_SORT\_RANK\[a.status\] - STATUS\_SORT\_RANK\[b.status\], ); return ( | *kept in English on purpose* |  | `src/wave2-10.json` |

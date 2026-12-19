@@ -6133,6 +6133,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Sort: {label}, ascending", text: "Sortierung: {label}, aufsteigend" },
   { en: "Sort: {label}, descending", text: "Sortierung: {label}, absteigend" },
   { en: "{name} update available", text: "Update für {name} verfügbar" },
+  { en: "Change issue #{n} state, currently open", text: "Status von Issue #{n} ändern, aktuell offen" },
+  { en: "Change issue #{n} state, currently closed", text: "Status von Issue #{n} ändern, aktuell geschlossen" },
+  { en: "#{n} closed", text: "Issue #{n} geschlossen" },
+  { en: "#{n} reopened", text: "Issue #{n} wieder geöffnet" },
   { en: "{n} list|{n} lists", text: "{n} Liste|{n} Listen" },
   { en: "Explored {list}", text: "Erkundet: {list}" },
   { en: "Exploring {list}", text: "Wird erkundet: {list}" },
@@ -6225,6 +6229,14 @@ export const context: readonly ContextEntry[] = [
   { en: "approved", text: "hat freigegeben", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity (\"alice approved · 2d ago\") and in its list of reviewers, like \"requested changes\" (#221)" },
   { en: "commented", text: "hat kommentiert", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221)" },
   { en: "dismissed", text: "Review verworfen", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like \"review requested\" (#221)" },
+  { en: "state — open, closed, merged", text: "Status – open, closed, merged", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235)" },
+  { en: "assigned user, or @me", text: "Zuständige oder @me", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235)" },
+  { en: "opened by", text: "geöffnet von", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier author: under the filter (#235)" },
+  { en: "has label", text: "hat Label", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier label: under the filter (#235)" },
+  { en: "in repository", text: "im Repository", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235)" },
+  { en: "missing — assignee, label", text: "fehlt – assignee, label", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235)" },
+  { en: "Open", text: "Offen", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)" },
+  { en: "Closed", text: "Geschlossen", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

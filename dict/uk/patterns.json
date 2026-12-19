@@ -210,6 +210,10 @@
   { "en": "Enable {name}", "uk": "Увімкнути маркетплейс «{name}»", "place": "marketplace" },
   { "en": "Refresh {name}", "uk": "Оновити маркетплейс «{name}»", "place": "marketplace" },
   { "en": "Remove {name}", "uk": "Прибрати маркетплейс «{name}»", "place": "marketplace" },
+  { "en": "Change issue #{n} state, currently open", "uk": "Змінити статус задачі #{n}, зараз відкрито" },
+  { "en": "Change issue #{n} state, currently closed", "uk": "Змінити статус задачі #{n}, зараз закрито" },
+  { "en": "#{n} closed", "uk": "Задачу #{n} закрито" },
+  { "en": "#{n} reopened", "uk": "Задачу #{n} знову відкрито" },
   { "en": "{n} list|{n} lists", "uk": "{n} список|{n} списки|{n} списків|{n} списку" },
   { "en": "Explored {list}", "uk": "Досліджено: {list}" },
   { "en": "Exploring {list}", "uk": "Досліджує {list}" }

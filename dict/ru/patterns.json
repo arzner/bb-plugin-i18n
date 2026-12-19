@@ -210,6 +210,10 @@
   { "en": "Enable {name}", "ru": "Включить маркетплейс «{name}»", "place": "marketplace" },
   { "en": "Refresh {name}", "ru": "Обновить маркетплейс «{name}»", "place": "marketplace" },
   { "en": "Remove {name}", "ru": "Убрать маркетплейс «{name}»", "place": "marketplace" },
+  { "en": "Change issue #{n} state, currently open", "ru": "Изменить статус задачи #{n}, сейчас открыта" },
+  { "en": "Change issue #{n} state, currently closed", "ru": "Изменить статус задачи #{n}, сейчас закрыта" },
+  { "en": "#{n} closed", "ru": "Задача #{n} закрыта" },
+  { "en": "#{n} reopened", "ru": "Задача #{n} переоткрыта" },
   { "en": "{n} list|{n} lists", "ru": "{n} список|{n} списка|{n} списков" },
   { "en": "Explored {list}", "ru": "Исследовано: {list}" },
   { "en": "Exploring {list}", "ru": "Исследует {list}" }

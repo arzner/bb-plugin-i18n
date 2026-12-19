@@ -692,6 +692,7 @@
 | Hand off to a new thread | Передати в новий тред | thread-detail (description) | `src/bb-0.51-03.json` |
 | Hand off to new thread | Передати в новий тред | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
 | Handoff to new thread | Передати в новий тред | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
+| has label | має мітку<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | Маєш код сполучення? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | Заголовок | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers supplied by a command cannot be imported. | Заголовки, які задає команда, імпортувати не можна. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -776,6 +777,7 @@
 | In context | У контексті | thread-detail (text) | `src/bb-0.51-03.json` |
 | In Progress | У роботі | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 | In progress | Виконується | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
+| in repository | у репозиторії<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | На рев’ю | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
 | Inbox | Вхідні | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | Налагодження інциденту | plugin skills (label) | `src/bb-0.51-03.json` |

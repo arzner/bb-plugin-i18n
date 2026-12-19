@@ -209,6 +209,10 @@
   { "en": "Enable {name}", "pt-BR": "Ativar o marketplace “{name}”", "place": "marketplace" },
   { "en": "Refresh {name}", "pt-BR": "Atualizar o marketplace “{name}”", "place": "marketplace" },
   { "en": "Remove {name}", "pt-BR": "Remover o marketplace “{name}”", "place": "marketplace" },
+  { "en": "Change issue #{n} state, currently open", "pt-BR": "Alterar status da issue #{n}, atualmente aberta" },
+  { "en": "Change issue #{n} state, currently closed", "pt-BR": "Alterar status da issue #{n}, atualmente fechada" },
+  { "en": "#{n} closed", "pt-BR": "Issue #{n} fechada" },
+  { "en": "#{n} reopened", "pt-BR": "Issue #{n} reaberta" },
   { "en": "{n} list|{n} lists", "pt-BR": "{n} lista|{n} listas" },
   { "en": "Explored {list}", "pt-BR": "Explorou {list}" },
   { "en": "Exploring {list}", "pt-BR": "Explorando {list}" }

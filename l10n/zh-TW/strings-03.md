@@ -192,6 +192,7 @@
 | Missed its run time. Edit to reschedule. | 已錯過執行時間。編輯以重新排程。 | plugin automations (disabledReason, text) | `src/bb-0.52-02.json` |
 | Missing | 遺失 | ToolsView (label) | `src/bb-0.51-04.json` |
 | Missing core segment parent-thread | *kept in English on purpose* | thread-detail (text) | `src/bb-0.51-04.json` |
+| missing — assignee, label | 缺少 — assignee、label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Mixed | 混合 | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-04.json` |
 | Mobile | 行動裝置 | index (label) | `src/bb-0.51-04.json` |
 | Mobile app downloads | 行動應用程式下載 | SettingsView (aria-label) | `src/bb-0.51-04.json` |
@@ -532,6 +533,7 @@
 | Only threads whose title contains this text | 僅限標題包含此文字的對話 | plugin storage-retention (description) | `src/bb-0.51-11.json` |
 | OPEN | 開放中 | plugin github (open) | `src/bb-0.51-09.json` |
 | Open | 開啟 | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-04.json` |
+| Open | 開啟<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) | `context.json` |
 | open | 開啟<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
 | open | 開啟<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
 | open | 開啟<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
@@ -626,6 +628,7 @@
 | Open worktree settings, such as warm worktrees | 開啟工作樹設定，例如預熱工作樹 | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI 正在對此帳號的用量檢查進行速率限制。 |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI 正在對此帳號的用量檢查進行速率限制，顯示上次更新的資料。 |  | `core.json` |
+| opened by | 建立者<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
 | Opening… | 正在開啟… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | 開啟搜尋檢視 | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | 在外掛提供的檢視器中開啟外掛顯示的檔案。 | ToolsView (text) | `src/bb-0.51-04.json` |

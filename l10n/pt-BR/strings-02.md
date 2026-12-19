@@ -691,6 +691,7 @@
 | Hand off to a new thread | Transferir para uma nova conversa | thread-detail (description) | `src/bb-0.51-03.json` |
 | Hand off to new thread | Transferir para nova conversa | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
 | Handoff to new thread | Transferir para nova conversa | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
+| has label | com etiqueta<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | Tem um código de pareamento? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | Cabeçalho | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers supplied by a command cannot be imported. | Cabeçalhos fornecidos por um comando não podem ser importados. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -775,6 +776,7 @@
 | In context | No contexto | thread-detail (text) | `src/bb-0.51-03.json` |
 | In Progress | Em andamento | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 | In progress | Em andamento | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
+| in repository | no repositório<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | Em revisão | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
 | Inbox | Entrada | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | Depuração de incidentes | plugin skills (label) | `src/bb-0.51-03.json` |

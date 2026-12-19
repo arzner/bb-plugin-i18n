@@ -211,6 +211,10 @@
   { "en": "Enable {name}", "ko": "“{name}” 마켓플레이스 사용", "place": "marketplace" },
   { "en": "Refresh {name}", "ko": "“{name}” 마켓플레이스 새로 고침", "place": "marketplace" },
   { "en": "Remove {name}", "ko": "“{name}” 마켓플레이스 제거", "place": "marketplace" },
+  { "en": "Change issue #{n} state, currently open", "ko": "이슈 #{n} 상태 변경, 현재 열림" },
+  { "en": "Change issue #{n} state, currently closed", "ko": "이슈 #{n} 상태 변경, 현재 닫힘" },
+  { "en": "#{n} closed", "ko": "이슈 #{n} 닫힘" },
+  { "en": "#{n} reopened", "ko": "이슈 #{n} 다시 열림" },
   { "en": "{n} list|{n} lists", "ko": "목록 {n}개" },
   { "en": "Explored {list}", "ko": "탐색함: {list}" },
   { "en": "Exploring {list}", "ko": "탐색 중: {list}" }

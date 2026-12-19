@@ -3,6 +3,39 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.38 (bb 0.52.0)
+
+- The GitHub plugin's filter and list of issues (#235), in all nine
+  languages:
+  - The hints beside the search qualifiers ("state — open, closed,
+    merged", "assigned user, or @me", "opened by", "has label", "in
+    repository", "missing — assignee, label") are context entries of a
+    new `markup` shape, `github-suggestion-hint`: the span beside a
+    suggestion's value, so a label or a title of the same words keeps
+    them. The qualifiers and the values the hints list (`open`, `@me`,
+    `assignee`, `label`, …) stay English: they are what one types, and
+    the suggestions keep them as written (#238). The hints stay about as
+    short as bb's English, so a phone's list still shows the qualifier.
+    "opened by" left `dict/exclude.json`: bb 0.51 and 0.52 write it only
+    as that hint, a whole label.
+  - The `aria-label` of an issue's state button ("Change issue #12
+    state, currently open" / "… closed") has a template per state, its
+    word agreeing with the language's word for an issue like the
+    button's own word (#221).
+  - The toasts after an issue's state changed ("#12 closed", "#12
+    reopened") have templates; they are runtime strings, not in the
+    snapshot.
+  - The choices of an issue's state, the dot and "Open" or "Closed", in
+    the menu of the list's state button and in the select on an issue's
+    page read as the issue's state (Russian «Открыта», «Закрыта»), where
+    the general "Open" is the action («Открыть»): a new `markup` shape,
+    `github-issue-state-choice`.
+- The list's uppercase column header "Assignee" (#240), 80 px wide, is
+  shorter where the general word runs into "Status": ru and uk «Кому»,
+  es «Asignado», pt-BR «Atribuído», context entries of a new `markup`
+  shape, `github-list-header`; "Assignee" elsewhere, a label too, keeps
+  the general word.
+
 ## 0.12.37 (bb 0.52.0)
 
 - A row's value that bb renders after the row's words joins the row
