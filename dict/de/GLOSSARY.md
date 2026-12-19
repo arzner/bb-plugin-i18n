@@ -600,3 +600,30 @@ row entries whose count is a fixed slot: the words never agree with it (a
 colon before it, a dash after it). The toolbar's hint of a cut-off diff
 has a template for each of bb's eight plural spellings, one form, the
 counts after colons.
+
+## GitHub plugin's filter hints, issue state and column header (#235, #240)
+
+| English | German |
+|---|---|
+| state — open, closed, merged (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | Status – open, closed, merged |
+| assigned user, or @me (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | Zuständige oder @me |
+| opened by (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | geöffnet von |
+| has label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | hat Label |
+| in repository (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | im Repository |
+| missing — assignee, label (the hint beside a search qualifier under the GitHub plugin's filter; `markup: github-suggestion-hint`) | fehlt – assignee, label |
+| Change issue #{n} state, currently open (the aria-label of an issue's state button in the list) | Status von Issue #{n} ändern, aktuell offen |
+| Change issue #{n} state, currently closed (the aria-label of an issue's state button in the list) | Status von Issue #{n} ändern, aktuell geschlossen |
+| #{n} closed (the toast after an issue's state changed) | Issue #{n} geschlossen |
+| #{n} reopened (the toast after an issue's state changed) | Issue #{n} wieder geöffnet |
+| Open / Closed (a choice of an issue's state, its dot first, in the state button's menu and the select on an issue's page; `markup: github-issue-state-choice`) | Offen / Geschlossen |
+
+The hints keep what one types in English: the states after `is:`, `@me`,
+and `assignee`, `label` after `no:` are the values the query takes, the
+same that the suggestions show as written (#238); the dash is the en dash
+of „Filter – is:open …“. The choices of the menu and of the select on an
+issue's page are the issue's states, capitalized like the glossary's
+„Geschlossen“: „Offen“, „Geschlossen“ (the general "Open" is the action
+„Öffnen“). The toasts name the issue: „Issue #12 geschlossen“, „Issue #12
+wieder geöffnet“ (the menu's „Issue wieder öffnen“); the number is the
+issue's, not a count, so one form. The list's column header „Zuständig“
+fits its 80 px column (69 px at 11 px, uppercase).

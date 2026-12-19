@@ -55,10 +55,10 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 144 |
+| templates | 148 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 12 |
+| context-dependent translations | 20 |
 | sentences translated as one unit | 51 |
 | window titles | 40 |
 
@@ -228,6 +228,10 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Sort: {label}, ascending | 排序：{label}，遞增 |
 | Sort: {label}, descending | 排序：{label}，遞減 |
 | `{name}` update available | `{name}` 有可用更新 |
+| Change issue #`{n}` state, currently open | 變更 Issue #`{n}` 的狀態，目前為開啟狀態 |
+| Change issue #`{n}` state, currently closed | 變更 Issue #`{n}` 的狀態，目前為已關閉狀態 |
+| #`{n}` closed | Issue #`{n}` 已關閉 |
+| #`{n}` reopened | Issue #`{n}` 已重新開啟 |
 
 ## Hints with the name their place shows
 
@@ -348,6 +352,14 @@ else the string's own row applies.
 | approved | as the word of bb's markup "github-review-state" | 核准了 | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) |
 | commented | as the word of bb's markup "github-review-state" | 留言了 | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) |
 | dismissed | as the word of bb's markup "github-review-state" | 審閱已駁回 | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) |
+| state — open, closed, merged | as the word of bb's markup "github-suggestion-hint" | 狀態 — open、closed、merged | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) |
+| assigned user, or @me | as the word of bb's markup "github-suggestion-hint" | 負責人，或 @me | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) |
+| opened by | as the word of bb's markup "github-suggestion-hint" | 建立者 | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) |
+| has label | as the word of bb's markup "github-suggestion-hint" | 有標籤 | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) |
+| in repository | as the word of bb's markup "github-suggestion-hint" | 在存放庫中 | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) |
+| missing — assignee, label | as the word of bb's markup "github-suggestion-hint" | 缺少 — assignee、label | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) |
+| Open | as the word of bb's markup "github-issue-state-choice" | 開啟 | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) |
+| Closed | as the word of bb's markup "github-issue-state-choice" | 已關閉 | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
 
 ## Sentences translated as one unit
 

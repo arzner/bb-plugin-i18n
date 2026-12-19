@@ -352,6 +352,7 @@
 | Only whitespace changes. | 仅空白更改。 | plugin git (text) | `src/bb-0.51-03.json` |
 | OPEN | 打开 | plugin github (open) | `src/bb-0.51-09.json` |
 | Open | 打开 | ApplicationUrlDialogView, ThreadTerminalView, plugin account-pool +6 (text, label) | `src/bb-0.51-05.json` |
+| Open | 打开<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) | `context.json` |
 | open | 打开<br>*only next to the icon "ArrowUpRight"* | the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it | `context.json` |
 | open | 打开<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (a dot and the word) in its header and in the list of pull requests (#221); the same word in the plugin's search suggestions, a value of is: and state: inserted into the query, stays as bb wrote it | `context.json` |
 | open | 打开<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
@@ -503,6 +504,7 @@
 | Open worktree settings, such as warm worktrees | 打开工作树设置，例如预热工作树 | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI 正在对此账号的用量检查进行速率限制。 |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI 正在对此账号的用量检查进行速率限制，显示上次更新的数据。 |  | `core.json` |
+| opened by | 创建者<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
 | Opening… | 正在打开… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | OpenRouter Free Models Router | *same as English* |  | `src/bb-0.51-03.json` |
 | Opens a search view | 打开搜索视图 | CommandPaletteBody (text) | `src/bb-0.51-05.json` |

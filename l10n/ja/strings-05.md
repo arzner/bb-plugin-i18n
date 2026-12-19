@@ -25,6 +25,7 @@
 | Starting workflow | ワークフローを開始中 | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-10.json` |
 | Starting... | 開始しています… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Starting… | 起動しています… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-05.json` |
+| state — open, closed, merged | 状態 — open、closed、merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Status | ステータス | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-05.json` |
 | Status unavailable | ステータスを取得できません | MachineSettingsView (text) | `src/bb-0.51-05.json` |
 | Stay until limit | 上限まで継続 | plugin account-pool (stay) | `src/bb-0.52-03.json` |

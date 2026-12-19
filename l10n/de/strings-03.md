@@ -304,6 +304,7 @@
 | Handing off up to a selected message | Übergabe bis zur ausgewählten Nachricht |  | `src/bb-0.50-09.json` |
 | Handoff plugin details | Details zum Plugin Handoff |  | `src/bb-0.50-09.json` |
 | Handoff to new thread | An neuen Thread übergeben | thread-and-compose, thread-detail (text) | `src/bb-0.50-17.json` |
+| has label | hat Label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | Hast du einen Kopplungscode? | plugin bb-account, plugin connect (text) | `src/bb-0.50-28.json` |
 | have been playing with doing tiling window management for agents conversations. it is a little too unhinged but i think there is something here. | spiele gerade mit Tiling-Fensterverwaltung für Agent-Unterhaltungen herum. ist ein bisschen zu verrückt, aber ich glaube, da steckt was drin. |  | `src/bb-0.50-09.json` |
 | Header | *same as English* | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -408,6 +409,7 @@
 | In context | Im Kontext | thread-detail (text) | `src/bb-0.50-23.json` |
 | In Progress | In Arbeit | plugin tasks (in\_progress) | `src/bb-0.50-34.json` |
 | In progress | Läuft | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.50-19.json` |
+| in repository | im Repository<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | Im Review | plugin tasks (in\_review) | `src/bb-0.50-34.json` |
 | Inbox | Posteingang | ToolsView (text) | `src/bb-0.50-25.json` |
 | Incident debug | Incident-Debugging | plugin skills (label) | `src/bb-0.50-25.json` |
@@ -958,6 +960,7 @@
 | Missing | Fehlt | ToolsView (label) | `src/bb-0.50-03.json` |
 | Missing from models.json | Fehlt in models.json |  | `src/bb-0.50-09.json` |
 | Missing from models.json. | Fehlt in models.json. |  | `src/bb-0.50-10.json` |
+| missing — assignee, label | fehlt – assignee, label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Mixed | Gemischt | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.50-05.json` |
 | Mobile | Mobil | index (label) | `src/bb-0.50-19.json` |
 | Mobile app | Mobile App |  | `src/bb-0.50-10.json` |

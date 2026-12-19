@@ -651,6 +651,7 @@
 | Starting workflow | 워크플로 시작 중 | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
 | Starting... | 시작하는 중… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Starting… | 시작하는 중… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-06.json` |
+| state — open, closed, merged | 상태 — open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Status | 상태 | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
 | Status unavailable | 상태를 사용할 수 없음 | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb가 중지되거나 이 플러그인을 꺼도 켜진 상태로 유지됩니다. 제거하면 꺼집니다. | plugin tailscale (text) | `src/bb-0.51-10.json` |

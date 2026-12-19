@@ -375,6 +375,7 @@
 | Handoff | *kept in English on purpose* |  | `src/wave4-plugins.json` |
 | Handoff plugin details | Сведения о плагине Handoff |  | `src/wave2-02.json` |
 | Handoff to new thread | Передать в новый тред | thread-and-compose, thread-detail (text) | `src/batch3.json` |
+| has label | есть метка<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | hasAnyThreadMetadata(metadata, hasForks) ? ( | *same as English* |  | `src/wave2-12.json` |
 | Have a pairing code? | Есть код сопряжения? | plugin bb-account, plugin connect (text) | `src/bb-0.50-plugins.json` |
 | have been playing with doing tiling window management for agents conversations. it is a little too unhinged but i think there is something here. | играюсь с тайловым управлением окнами для диалогов агентов. это чересчур безумно, но мне кажется, тут что-то есть. |  | `src/wave2-12.json` |
@@ -488,6 +489,7 @@
 | In context | В контексте | thread-detail (text) | `src/wave6.json` |
 | In Progress | В работе | plugin tasks (in\_progress) | `src/wave6.json` |
 | In progress | В процессе | ServerMoveOverlayController, ToolsView, update-state (label) | `src/batch1.json` |
+| in repository | в репозитории<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | На ревью | plugin tasks (in\_review) | `src/wave6.json` |
 | Inbox | Входящие | ToolsView (text) | `src/batch3.json` |
 | Incident debug | Отладка инцидента | plugin skills (label) | `src/batch3.json` |

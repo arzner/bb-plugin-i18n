@@ -692,6 +692,7 @@
 | Hand off to a new thread | 새 스레드로 인계 | thread-detail (description) | `src/bb-0.51-03.json` |
 | Hand off to new thread | 새 스레드로 인계 | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
 | Handoff to new thread | 새 스레드로 인계 | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
+| has label | 레이블 있음<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | 페어링 코드가 있나요? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | 헤더 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Headers supplied by a command cannot be imported. | 명령이 제공하는 헤더는 가져올 수 없습니다. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -776,6 +777,7 @@
 | In context | 컨텍스트에 포함됨 | thread-detail (text) | `src/bb-0.51-03.json` |
 | In Progress | 진행 중 | plugin tasks (in\_progress) | `src/bb-0.51-09.json` |
 | In progress | 진행 중 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
+| in repository | 리포지토리 내<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | 검토 중 | plugin tasks (in\_review) | `src/bb-0.51-09.json` |
 | Inbox | 받은 편지함 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | 장애 디버깅 | plugin skills (label) | `src/bb-0.51-03.json` |

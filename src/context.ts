@@ -83,6 +83,17 @@ export type TimelineRowPart = (typeof TIMELINE_ROW_PARTS)[number];
  * - `github-review-state`: a review's state after the reviewer's login
  *   ("approved", "commented", "dismissed"), in a pull request's activity
  *   and in its list of reviewers.
+ * - `github-issue-state-choice`: a choice of an issue's state, the dot and
+ *   the capitalized word ("Open", "Closed"), in the menu of the list's
+ *   state button and in the select of an issue's page (#235). The general
+ *   "Open" is a verb, the action, in most languages.
+ * - `github-suggestion-hint`: the hint beside a search suggestion's value
+ *   under the filter ("opened by" beside `author:`, #235), so that an
+ *   issue's label or title of the same words keeps them.
+ * - `github-list-header`: a column header of the list of issues and pull
+ *   requests ("Assignee", #240), whose column is narrower than the general
+ *   word in some languages; a label "Assignee" beside a label "Status"
+ *   is none.
  *
  * The same words elsewhere (the GitHub plugin's search suggestions `is:open`
  * and `state:closed`, which are inserted into the query) hold no condition.
@@ -92,6 +103,9 @@ export const CONTEXT_MARKUPS = [
   "github-issue-state",
   "github-review-decision",
   "github-review-state",
+  "github-issue-state-choice",
+  "github-suggestion-hint",
+  "github-list-header",
 ] as const;
 
 export type ContextMarkup = (typeof CONTEXT_MARKUPS)[number];

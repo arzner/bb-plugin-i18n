@@ -407,6 +407,7 @@
 | Assign to me | Mir zuweisen | plugin github (text) | `src/bb-0.50-31.json` |
 | assigned to | zugewiesen an | thread-detail (assign) | `src/bb-0.50-22.json` |
 | assigned to you | dir zugewiesen |  | `src/bb-0.50-06.json` |
+| assigned user, or @me | Zuständige oder @me<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Assignee | Zuständig | plugin github (text) | `src/bb-0.50-31.json` |
 | Assignees | Zuständige | plugin github (text) | `src/bb-0.50-31.json` |
 | Assistant | Assistent | thread-detail (text) | `src/bb-0.50-22.json` |
@@ -947,6 +948,7 @@
 | Close voice preferences | Spracheinstellungen schließen | plugin-frontend (aria-label) | `src/bb-0.50-16.json` |
 | CLOSED | GESCHLOSSEN | plugin github (closed) | `src/bb-0.50-31.json` |
 | Closed | Geschlossen | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/bb-0.50-31.json` |
+| Closed | Geschlossen<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
 | closed | geschlossen<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
 | closed | geschlossen<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Closed agent | Agent geschlossen | plugin provider-codex (completed) | `src/bb-0.50-36.json` |

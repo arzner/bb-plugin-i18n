@@ -422,7 +422,9 @@
 | Assign to me | Назначить на меня | plugin github (text) | `src/bb-0.50-plugins.json` |
 | assigned to | назначено | thread-detail (assign) | `src/wave2-11.json` |
 | assigned to you | назначено тебе |  | `src/wave6.json` |
+| assigned user, or @me | исполнитель или @me<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Assignee | Исполнитель | plugin github (text) | `src/bb-0.50-plugins.json` |
+| Assignee | Кому<br>*only as the word of bb's markup "github-list-header"* | the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Исполнитель» is wider than the column and runs into the next header, "Status" (#240) | `context.json` |
 | Assignees | Исполнители | plugin github (text) | `src/bb-0.50-plugins.json` |
 | Assistant | Ассистент | thread-detail (text) | `src/bb-0.50.json` |
 | Assistant messages | Сообщения ассистента |  | `src/wave6.json` |
@@ -987,6 +989,7 @@
 | Close voice preferences | Закрыть настройки голоса | plugin-frontend (aria-label) | `src/bb-0.50.json` |
 | CLOSED | ЗАКРЫТ | plugin github (closed) | `src/bb-0.50-plugins.json` |
 | Closed | Закрыт | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/wave2-08.json` |
+| Closed | Закрыта<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
 | closed | закрыт<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
 | closed | закрыта<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
 | Closed agent | Агент закрыт | plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |

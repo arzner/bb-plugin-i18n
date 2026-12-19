@@ -6951,6 +6951,7 @@ export const BB_STRINGS: readonly string[] = [
   "only the connect plugin can read the server credential",
   "only the connect plugin can report a refused server credential",
   "open",
+  "opened by",
   "operation type does not match \"delete\" or \"put\"",
   "options must not be defined",
   "orders rows by group, then order, core first on a tie, and puts titled sections below them",

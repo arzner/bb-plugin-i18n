@@ -55,10 +55,10 @@ generated from the dictionary files named in the column File by
 | same as English | 35 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 147 |
+| templates | 151 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 12 |
+| context-dependent translations | 21 |
 | sentences translated as one unit | 51 |
 | window titles | 39 |
 
@@ -233,6 +233,10 @@ examples of the numbers it is used for.
 | Sort: {label}, ascending | Orden: {label}, ascendente |
 | Sort: {label}, descending | Orden: {label}, descendente |
 | `{name}` update available | Actualización disponible de `{name}` |
+| Change issue #`{n}` state, currently open | Cambiar estado de la incidencia #`{n}`, actualmente abierta |
+| Change issue #`{n}` state, currently closed | Cambiar estado de la incidencia #`{n}`, actualmente cerrada |
+| #`{n}` closed | Incidencia #`{n}` cerrada |
+| #`{n}` reopened | Incidencia #`{n}` reabierta |
 
 ## Hints with the name their place shows
 
@@ -353,6 +357,15 @@ else the string's own row applies.
 | approved | as the word of bb's markup "github-review-state" | aprobó | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) |
 | commented | as the word of bb's markup "github-review-state" | comentó | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) |
 | dismissed | as the word of bb's markup "github-review-state" | revisión descartada | the GitHub plugin: a review's state after the reviewer's login whose review was dismissed, in a pull request's activity and in its list of reviewers, like "review requested" (#221) |
+| state — open, closed, merged | as the word of bb's markup "github-suggestion-hint" | estado — open, closed, merged | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) |
+| assigned user, or @me | as the word of bb's markup "github-suggestion-hint" | responsable o @me | the GitHub plugin: the hint beside the search qualifier assignee: under the filter (the values it lists stay as one types them) (#235) |
+| opened by | as the word of bb's markup "github-suggestion-hint" | abierta por | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) |
+| has label | as the word of bb's markup "github-suggestion-hint" | con etiqueta | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) |
+| in repository | as the word of bb's markup "github-suggestion-hint" | en el repositorio | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) |
+| missing — assignee, label | as the word of bb's markup "github-suggestion-hint" | falta — assignee, label | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) |
+| Open | as the word of bb's markup "github-issue-state-choice" | Abierta | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) |
+| Closed | as the word of bb's markup "github-issue-state-choice" | Cerrada | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
+| Assignee | as the word of bb's markup "github-list-header" | Asignado | the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Responsable» is wider than the column and runs into the next header, "Status" (#240) |
 
 ## Sentences translated as one unit
 
