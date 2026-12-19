@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 19 |
-| sentences translated as one unit | 51 |
+| sentences translated as one unit | 53 |
 | window titles | 40 |
 
 ## Strings
@@ -401,9 +401,11 @@ Lines of the English column are spellings of the same sentence.
 | Explored │ `{n}` file<br>Explored │ `{n}` files | 已探索 │ `{n}` 个文件 | timeline: header of a finished group of files read |
 | Explored │ `{n}` search<br>Explored │ `{n}` searches | 已探索 │ `{n}` 次搜索 | timeline: header of a finished group of searches |
 | Explored │ `{n}` list<br>Explored │ `{n}` lists | 已探索 │ `{n}` 个列表 | timeline: header of a finished group of file listings |
+| Explored │ {list} | 已探索 │ {list} | timeline: header of a finished group that counts several kinds (files read, searches, file listings) |
 | Exploring │ `{n}` file<br>Exploring │ `{n}` files | 正在探索 │ `{n}` 个文件 | timeline: header of a running group of files read |
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | 正在探索 │ `{n}` 次搜索 | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | 正在探索 │ `{n}` 个列表 | timeline: header of a running group of file listings |
+| Exploring │ {list} | 正在探索 │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
 | Searched files │ for `{name}` in `{name2}` | 已搜索 │ `{name2}` 中的“`{name}`” | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | 已搜索 │ “`{name}`” | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
 | Searching files │ for `{name}` in `{name2}` | 正在搜索 │ `{name2}` 中的“`{name}`” | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |

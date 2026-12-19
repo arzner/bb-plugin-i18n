@@ -435,7 +435,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 6. **Exploration headers:** 探索しました：{n}個のファイル (also {n}回の検索,
    {n}件の一覧), 探索中：… in progress. The same text serves the header as one
    text node (`patterns.json`). A header that counts several kinds
-   ("Explored 2 files, 1 search") stays English after the verb (#122).
+   ("Explored 2 files, 1 search") joins the counts with 、:
+   探索しました：2個のファイル、1回の検索 (`{list}`, #122). A summary that also
+   names other work ("…, edited 2 files, ran 1 command") stays English
+   (#263).
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: ファイルを見つけました：{name2} 内のパターン「{name}」
    (done), ファイルを検索中：パターン「{name}」 (in progress).

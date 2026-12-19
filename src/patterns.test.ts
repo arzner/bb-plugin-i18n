@@ -415,6 +415,8 @@ describe("list templates ({list}, #122)", () => {
     { en: "{n} file|{n} files", text: "{n} файл|{n} файла|{n} файлов" },
     { en: "{n} search|{n} searches", text: "{n} поиск|{n} поиска|{n} поисков" },
     { en: "{n} list|{n} lists", text: "{n} список|{n} списка|{n} списков" },
+    { en: "Step {n}", text: "Шаг {n}" },
+    { en: "#{n} closed", text: "Задача #{n} закрыта" },
     { en: "Explored {n} file|Explored {n} files", text: "Исследовано: {n} файл|Исследовано: {n} файла|Исследовано: {n} файлов" },
     { en: "Explored {list}", text: "Исследовано: {list}" },
     { en: "Exploring {list}", text: "Исследует {list}" },
@@ -429,12 +431,24 @@ describe("list templates ({list}, #122)", () => {
 
   it("keeps the specific single-kind template for one kind", () => {
     expect(LIST_RU.match("Explored 3 files")?.template).toBe("Explored {n} file|Explored {n} files");
+    expect(LIST_RU.match("Explored 3 files, 1 search")?.template).toBe("Explored {list}");
   });
 
   it("does not match when an item is not a count template", () => {
     expect(LIST_RU.translate("Explored 2 files, something else")).toBeNull();
     expect(LIST_RU.translate("Explored many files")).toBeNull();
     expect(LIST_RU.translate("Explored 2 files,")).toBeNull();
+    expect(LIST_RU.translate("Explored 2 files, , 1 search")).toBeNull();
+    expect(LIST_RU.translate("Explored 2 files,1 search")).toBeNull();
+    expect(LIST_RU.translate("Explored 2 files, 1 search, edited 2 files")).toBeNull();
+  });
+
+  it("takes only count templates, the number first, as items", () => {
+    // "Step {n}" and "#{n} closed" have one number too, but are no count.
+    expect(LIST_RU.translate("Explored 2 files, Step 3")).toBeNull();
+    expect(LIST_RU.translate("Explored #4 closed, 1 search")).toBeNull();
+    expect(LIST_RU.translateList("2 files, 1 search")).toBe("2 файла, 1 поиск");
+    expect(LIST_RU.translateList("Step 3")).toBeNull();
   });
 
   it("matches German items with their own plural forms", () => {
@@ -446,20 +460,41 @@ describe("list templates ({list}, #122)", () => {
     expect(de.translate("Explored 1 file, 2 searches")).toBe("Erkundet: 1 Datei, 2 Suchen");
   });
 
-  it("rejects plural forms and several list slots in one template", () => {
-    expect(() =>
-      compilePatterns("ru", [{ en: "Explored {list}", text: "Исследовано: {list}|Исследовано: {list2}" }]),
-    ).toThrow();
-    expect(() => compilePatterns("ru", [{ en: "Explored {list}", text: "Исследовано: {list}" }])).not.toThrow();
+  it("joins Chinese and Japanese items with 、, Korean ones with a comma", () => {
+    const ja = compilePatterns("ja", [
+      { en: "{n} file|{n} files", text: "{n}個のファイル" },
+      { en: "{n} search|{n} searches", text: "{n}回の検索" },
+      { en: "Explored {list}", text: "探索しました：{list}" },
+    ]);
+    expect(ja.translate("Explored 2 files, 1 search")).toBe("探索しました：2個のファイル、1回の検索");
+    const zh = compilePatterns("zh-CN", [
+      { en: "{n} file|{n} files", text: "{n} 个文件" },
+      { en: "{n} search|{n} searches", text: "{n} 次搜索" },
+      { en: "Explored {list}", text: "已探索 {list}" },
+    ]);
+    expect(zh.translate("Explored 2 files, 1 search")).toBe("已探索 2 个文件、1 次搜索");
+    const ko = compilePatterns("ko", [
+      { en: "{n} file|{n} files", text: "파일 {n}개" },
+      { en: "{n} search|{n} searches", text: "검색 {n}회" },
+      { en: "Explored {list}", text: "탐색함: {list}" },
+    ]);
+    expect(ko.translate("Explored 2 files, 1 search")).toBe("탐색함: 파일 2개, 검색 1회");
   });
 
-  it("translates a mixed exploration header in every shipped dictionary", () => {
-    for (const locale of REGISTRY) {
-      const translated = patternsFor(locale).translate("Explored 2 files, 1 search");
-      expect(translated, locale).not.toBeNull();
-      expect(translated, locale).not.toBe("Explored 2 files, 1 search");
-      expect(translated?.includes("2"), locale).toBe(true);
-      expect(translated?.includes("1"), locale).toBe(true);
-    }
+  it("reads the list's counts from the key, and no list over a line break", () => {
+    const key = "Explored 2 files, 1 search";
+    expect(LIST_RU.match(key, undefined, (start, end) => key.slice(start, end))?.text).toBe("Исследовано: 2 файла, 1 поиск");
+    const broken = "Explored 2 files,\n1 search";
+    expect(LIST_RU.match(key, undefined, (start, end) => broken.slice(start, end))).toBeNull();
+  });
+
+  it("rejects plural forms and several list slots in one template", () => {
+    expect(() => compilePatterns("ru", [{ en: "Explored {list}", text: "Исследовано: {list}|Исследованы: {list}" }])).toThrow(
+      /one form/,
+    );
+    expect(() => compilePatterns("ru", [{ en: "Explored {list} and {list2}", text: "{list} и {list2}" }])).toThrow(
+      /at most one/,
+    );
+    expect(() => compilePatterns("ru", [{ en: "Explored {list}", text: "Исследовано: {list}" }])).not.toThrow();
   });
 });

@@ -199,7 +199,7 @@ function readPatterns(path, lang) {
     }
     for (const name of names) {
       if (!KNOWN_PLACEHOLDER.test(name)) {
-        throw new Error(`${path}: "${en}" uses {${name}}; use {n…}, {name…} or {label…}`);
+        throw new Error(`${path}: "${en}" uses {${name}}; use {n…}, {name…}, {label…} or {list…}`);
       }
     }
     for (const name of placeholders(text)) {

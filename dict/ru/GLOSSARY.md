@@ -351,8 +351,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    «Исследует {n} файл» (in progress); the colon spares the agreement of the
    participle with the count, as in item 4. The same text serves the header
    as one text node (`patterns.json`). A header that counts several kinds
-   ("Explored 2 files, 1 search") stays English after the verb: a template
-   has one plural slot (#122).
+   ("Explored 2 files, 1 search") declines every count on its own:
+   «Исследовано: 2 файла, 1 поиск» (`{list}`, #122). A summary that also
+   names other work ("…, edited 2 files, ran 1 command") stays English
+   (#263).
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: «Найдены файлы по шаблону «{name}» в
    {name2}» (done), «Ищет файлы по шаблону «{name}»» (in progress).

@@ -445,8 +445,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    lista(s)» (done), «Explorando {n} archivo(s)» (in progress); the colon
    keeps «Explorado» from agreeing with the count. The same text serves the
    header as one text node (`patterns.json`). A header that counts several
-   kinds ("Explored 2 files, 1 search") stays English after the verb: a
-   template has one plural slot (#122).
+   kinds ("Explored 2 files, 1 search") gives every count its own form:
+   «Explorado: 2 archivos, 1 búsqueda» (`{list}`, #122). A summary that also
+   names other work ("…, edited 2 files, ran 1 command") stays English
+   (#263).
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: «Archivos encontrados con el patrón
    «{name}» en {name2}» (done), «Buscando archivos con el patrón «{name}»»

@@ -287,6 +287,54 @@ describe("rowSlotEntries of search rows (#113)", () => {
   });
 });
 
+describe("list slots (#122)", () => {
+  const patterns = [
+    { en: "{n} file|{n} files", text: "{n} Datei|{n} Dateien" },
+    { en: "{n} search|{n} searches", text: "{n} Suche|{n} Suchen" },
+    { en: "Step {n}", text: "Schritt {n}" },
+    { en: "Explored {list}", text: "Erkundet: {list}" },
+  ];
+  const rows = [{ en: "__BB_NODE_A__Explored __BB_NODE_B__{list}", text: "__BB_NODE_A__Erkundet: __BB_NODE_B__{list}" }];
+  const entries = [...patterns, ...rowSlotEntries(rows)];
+  const isTranslated = translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: templateSources(entries) });
+
+  it("count a list of translated counts as translated, alone and in a template", () => {
+    expect(rowSlotEntries(rows)).toContainEqual({ en: "{list}", text: "{list}" });
+    expect(isTranslated("2 Dateien, 1 Suche")).toBe(true);
+    expect(isTranslated("Erkundet: 1 Datei, 2 Suchen, 3 Dateien")).toBe(true);
+    expect(isTranslated("Erkundet: 1 Datei")).toBe(true);
+  });
+
+  it("take no English counts, no other text and no count without a count template", () => {
+    expect(isTranslated("2 files, 1 search")).toBe(false);
+    expect(isTranslated("Erkundet: 2 files")).toBe(false);
+    expect(isTranslated("Settings")).toBe(false);
+    expect(isTranslated("Schritt 3, 1 Suche")).toBe(false);
+  });
+
+  it("join Chinese and Japanese counts with 、", () => {
+    const ja = [
+      { en: "{n} file|{n} files", text: "{n}個のファイル" },
+      { en: "{n} search|{n} searches", text: "{n}回の検索" },
+      { en: "Explored {list}", text: "探索しました：{list}" },
+    ];
+    const translated = translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: templateSources(ja) });
+    expect(translated("探索しました：2個のファイル、1回の検索")).toBe(true);
+  });
+
+  it("let the clipping check put the English list back", () => {
+    const isTranslation = translationMatcher({
+      entries: [],
+      punctuation: TRAILING_PUNCTUATION.source,
+      templatePairs: templatePairSources(entries),
+    });
+    expect(isTranslation("2 files, 1 search", "2 Dateien, 1 Suche")).toBe(true);
+    expect(isTranslation("Explored 2 files, 1 search", "Erkundet: 2 Dateien, 1 Suche")).toBe(true);
+    expect(isTranslation("Explored 2 files, 1 search", "Erkundet: 2 Dateien, 3 Suchen")).toBe(false);
+    expect(isTranslation("Explored 2 files, ran 1 command", "Erkundet: 2 Dateien, 1 Suche")).toBe(false);
+  });
+});
+
 describe("approvalLineEntries", () => {
   const patterns = [
     { en: "Action: {name}", text: "Действие: {name}" },

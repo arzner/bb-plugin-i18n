@@ -1195,15 +1195,24 @@ placeholders:
   2m ago" is `{label} · paired {label2}`. A capitalized piece that reads
   lowercase inside the sentence ("Yesterday") takes an entry of its own
   with the word written out, which wins as the longer literal.
-- `{list}`, `{list2}`, … stand for a comma-separated list of counts that bb
-  joins into one header ("Explored 2 files, 1 search", #122). Each item must
-  match a template of the language with one `{n}` and no other placeholder
-  ("{n} file|{n} files", "{n} search|{n} searches", "{n} list|{n} lists"),
-  so every count takes its own plural form ("Исследовано: 2 файла, 1 поиск").
-  The translated items are joined with `, ` in the slot's place. A template
-  with a `{list}` takes one form (no `|` plural forms) and at most one
-  `{list}`. The templates "Explored {list}" and "Exploring {list}" cover the
-  exploration headers of bb 0.52.
+- `{list}`, `{list2}`, … stand for counts that bb joins with ", " into one
+  label ("Explored 2 files, 1 search", #122). Each item must match a count
+  template of the language, one whose English starts with its only
+  placeholder, a `{n}`, and a space ("{n} file|{n} files", "{n} search|{n}
+  searches", "{n} list|{n} lists"), and is translated by it, so every count
+  takes its own plural form («Исследовано: 2 файла, 1 поиск»). The
+  translated items are joined with ", ", or with the enumeration comma "、"
+  after an item that ends in Han or kana, as Chinese and Japanese write a
+  list («探索しました：2個のファイル、1回の検索»; Korean keeps the comma).
+  A list with an item no count template matches leaves the template
+  unmatched: "Explored 2 files, ran 1 command", a closed step's summary of
+  several concepts, stays English. A `{list}` takes up to 240 characters on
+  one line. A template with a `{list}` takes one form (no `|` plural forms)
+  and at most one `{list}`. A [row entry](#sentences-split-into-pieces)
+  takes a `{list}` too: bb renders the header of an exploration group as
+  two pieces, the verb and the counts, so "Explored {list}" and "Exploring
+  {list}" are both templates (a closed step's header, one text node) and
+  rows (a group's header).
 - `|` in `en` separates English spellings (singular and plural); any of them
   matches.
 - `|` in the translation separates plural forms in the CLDR order of the
@@ -1498,9 +1507,10 @@ translates such a row as one unit:
   them, and opens a slot that runs up to the next marker. Letters go A, B,
   C, …; whitespace-only nodes between pieces are not pieces.
 - `__BB_NODE_X__text`: a piece bb writes. Its English must read `text`
-  (whole, after the same normalization as a key; `{n}` and `{name}` as in
-  [templates](#templates-with-numbers-and-names)); it then shows slot X of
-  the translation. Words move between slots to fit the language's word
+  (whole, after the same normalization as a key; `{n}`, `{name}` and
+  `{list}` as in [templates](#templates-with-numbers-and-names), a
+  `{list}`'s counts translated by the language's count templates); it then
+  shows slot X of the translation. Words move between slots to fit the language's word
   order (Japanese «実行の承認を» + «待っています：» + command). A slot may
   be empty, but an empty piece still takes room where bb spaces its pieces
   with CSS, so entries avoid it.

@@ -15,7 +15,9 @@
  *
  * - `__BB_NODE_X__text`: a piece bb writes itself. Its English must read
  *   `text` (normalized like a key; `{n…}` and `{name…}` placeholders match a
- *   number or a name as in patterns.ts), and it shows the slot X of the
+ *   number or a name as in patterns.ts, a `{list…}` the counts bb joined
+ *   with ", ", each translated by the language's count template as in
+ *   patterns.ts: `CompileRowsOptions.list`), and it shows the slot X of the
  *   translation.
  * - `__BB_FIXED_X__`: a piece that is a value (a command, a tool name). It
  *   matches any text and keeps it as it is; the slot stays empty on both
@@ -241,6 +243,7 @@ function spacesOf(translation: string): boolean[] {
 const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
 const NUMBER_SLOT = /^n\d*$/;
 const NAME_SLOT = /^name\d*$/;
+const LIST_SLOT = /^list\d*$/;
 /**
  * A row's `{n}`: bb's raw digits, without the grouped reading of
  * patterns.ts (#230). bb 0.52 writes every row's count in `{n}` so; a count
@@ -249,6 +252,15 @@ const NAME_SLOT = /^name\d*$/;
 const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,6})?)`;
 /** A `{name}`: up to the 240 characters of a whole label, as in patterns.ts. */
 const NAME_SOURCE = String.raw`(\S(?:[^\n]{0,238}\S)?)`;
+/**
+ * A `{list}`: counts bb joined with ", " ("2 files, 1 search"), up to the
+ * 240 characters of a label. It starts with a count, so the check fails at
+ * once on most texts; the count templates decide on the items
+ * (`CompileRowsOptions.list`).
+ */
+const LIST_SOURCE = String.raw`(\d{1,12} \S(?:[^\n]{0,224}\S)?)`;
+const sourceOf = (name: string): string =>
+  NUMBER_SLOT.test(name) ? NUMBER_SOURCE : LIST_SLOT.test(name) ? LIST_SOURCE : NAME_SOURCE;
 const CLDR_ORDER: readonly Intl.LDMLPluralRule[] = ["zero", "one", "two", "few", "many", "other"];
 
 const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -329,8 +341,8 @@ function compileSlot(slot: Slot, where: string, seen: Set<string>): CompiledSlot
   let last = 0;
   for (const match of text.matchAll(PLACEHOLDER)) {
     const name = match[1]!;
-    if (!NUMBER_SLOT.test(name) && !NAME_SLOT.test(name)) {
-      throw new Error(`${where}: unknown placeholder {${name}}; use {n…} or {name…}`);
+    if (!NUMBER_SLOT.test(name) && !NAME_SLOT.test(name) && !LIST_SLOT.test(name)) {
+      throw new Error(`${where}: unknown placeholder {${name}}; use {n…}, {name…} or {list…}`);
     }
     if (seen.has(name)) throw new Error(`${where}: placeholder {${name}} appears twice`);
     if (names.length > 0 && match.index === last) {
@@ -339,8 +351,8 @@ function compileSlot(slot: Slot, where: string, seen: Set<string>): CompiledSlot
     seen.add(name);
     const literal = text.slice(last, match.index);
     if (literal.trim().length > hint.length) hint = literal.trim();
-    source += escapeRegExp(literal) + (NUMBER_SLOT.test(name) ? NUMBER_SOURCE : NAME_SOURCE);
-    rawSource += loose(literal) + (NUMBER_SLOT.test(name) ? NUMBER_SOURCE : NAME_SOURCE);
+    source += escapeRegExp(literal) + sourceOf(name);
+    rawSource += loose(literal) + sourceOf(name);
     names.push(name);
     last = match.index + match[0].length;
   }
@@ -496,6 +508,13 @@ export interface CompileRowsOptions {
    * pass a function that throws.
    */
   readonly onInvalid?: (error: Error, entry: RowEntry) => void;
+  /**
+   * Translates the value of a `{list}`, counts bb joined with ", ", or
+   * `null` where a count template of the language takes none of an item:
+   * the language's `PatternMatcher.translateList`. Without it a slot with a
+   * `{list}` takes no piece.
+   */
+  readonly list?: (value: string) => string | null;
 }
 
 /**
@@ -505,7 +524,7 @@ export interface CompileRowsOptions {
 export function compileRows(
   locale: string,
   entries: readonly RowEntry[],
-  { overridden, resolve = (key) => key, onInvalid = () => {} }: CompileRowsOptions = {},
+  { overridden, resolve = (key) => key, onInvalid = () => {}, list = () => null }: CompileRowsOptions = {},
 ): RowRules | null {
   /** Whether the user's own entries translate this English text as a label. */
   const userTranslates = (text: string) => {
@@ -553,23 +572,40 @@ export function compileRows(
     return key.includes(slot.hint) && slot.regex!.test(key);
   };
   /**
-   * The values a slot with placeholders reads from a piece, `key` its key
-   * and `raw` bb's text as written, or `null` where the slot does not take
-   * it. Values come from bb's text as written: a path keeps its spaces. A
-   * slot with a {name} takes bb's text only as it is, single spaces
-   * around the words and none at the edge of a name: a query
+   * The values a slot with placeholders reads from a piece, by name, `key`
+   * its key and `raw` bb's text as written, or `null` where the slot does
+   * not take it. Values come from bb's text as written: a path keeps its
+   * spaces. A slot with a {name} takes bb's text only as it is, single
+   * spaces around the words and none at the edge of a name: a query
    * "foo\tin\tbar" or " foo " must not turn into a query and a folder or
    * lose its spaces, so such a piece leaves the row. Whitespace at an edge
    * where the slot has a word of bb's (" at me.getbb.app" for "at {name}")
-   * is bb's spacing, not the name's, and goes.
+   * is bb's spacing, not the name's, and goes. A `{list}` is read from the
+   * key and holds its translation: the slot takes the piece only where
+   * every item has a count template (`CompileRowsOptions.list`).
    */
-  const valuesOf = (slot: CompiledSlot, key: string, raw: string | undefined): RegExpExecArray | null => {
+  const valuesOf = (slot: CompiledSlot, key: string, raw: string | undefined): Map<string, string> | null => {
     if (!key.includes(slot.hint)) return null;
     const found = slot.regex!.exec(key);
-    if (found === null || raw === undefined) return found;
-    return slot.names.some((name) => NAME_SLOT.test(name))
-      ? slot.regex!.exec(edgesOf(raw, slot))
-      : slot.rawRegex!.exec(raw.trim());
+    if (found === null) return null;
+    const written =
+      raw === undefined
+        ? found
+        : slot.names.some((name) => NAME_SLOT.test(name))
+          ? slot.regex!.exec(edgesOf(raw, slot))
+          : slot.rawRegex!.exec(raw.trim());
+    if (written === null) return null;
+    const values = new Map<string, string>();
+    for (const [position, name] of slot.names.entries()) {
+      if (!LIST_SLOT.test(name)) {
+        values.set(name, written[position + 1]!);
+        continue;
+      }
+      const translated = list(found[position + 1]!);
+      if (translated === null) return null;
+      values.set(name, translated);
+    }
+    return values;
   };
   const idOf = new Map(alternatives.map((alternative, index) => [alternative, index]));
 
@@ -601,7 +637,7 @@ export function compileRows(
       // The user's own entry for this very label wins over the row: the
       // row is read piece by piece.
       if (userTranslates(piece.text)) pieceWise = true;
-      slot.names.forEach((name, position) => values.set(name, found[position + 1]!));
+      for (const [name, value] of found) values.set(name, value);
     }
     // Last: whether a piece is locked is the costly question.
     for (let index = 0; index < alternative.slots.length; index += 1) {

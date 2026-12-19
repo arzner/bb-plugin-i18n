@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
-| sentences translated as one unit | 51 |
+| sentences translated as one unit | 53 |
 | window titles | 40 |
 
 ## Strings
@@ -402,9 +402,11 @@ Lines of the English column are spellings of the same sentence.
 | Explored │ `{n}` file<br>Explored │ `{n}` files | **1, 21, 31:** Досліджено: │ `{n}` файл<br>**2, 3, 4:** Досліджено: │ `{n}` файли<br>**0, 5, 6:** Досліджено: │ `{n}` файлів<br>**0.5:** Досліджено: │ `{n}` файлу | timeline: header of a finished group of files read |
 | Explored │ `{n}` search<br>Explored │ `{n}` searches | **1, 21, 31:** Досліджено: │ `{n}` пошук<br>**2, 3, 4:** Досліджено: │ `{n}` пошуки<br>**0, 5, 6:** Досліджено: │ `{n}` пошуків<br>**0.5:** Досліджено: │ `{n}` пошуку | timeline: header of a finished group of searches |
 | Explored │ `{n}` list<br>Explored │ `{n}` lists | **1, 21, 31:** Досліджено: │ `{n}` список<br>**2, 3, 4:** Досліджено: │ `{n}` списки<br>**0, 5, 6:** Досліджено: │ `{n}` списків<br>**0.5:** Досліджено: │ `{n}` списку | timeline: header of a finished group of file listings |
+| Explored │ {list} | Досліджено: │ {list} | timeline: header of a finished group that counts several kinds (files read, searches, file listings) |
 | Exploring │ `{n}` file<br>Exploring │ `{n}` files | **1, 21, 31:** Досліджує │ `{n}` файл<br>**2, 3, 4:** Досліджує │ `{n}` файли<br>**0, 5, 6:** Досліджує │ `{n}` файлів<br>**0.5:** Досліджує │ `{n}` файлу | timeline: header of a running group of files read |
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1, 21, 31:** Досліджує │ `{n}` пошук<br>**2, 3, 4:** Досліджує │ `{n}` пошуки<br>**0, 5, 6:** Досліджує │ `{n}` пошуків<br>**0.5:** Досліджує │ `{n}` пошуку | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1, 21, 31:** Досліджує │ `{n}` список<br>**2, 3, 4:** Досліджує │ `{n}` списки<br>**0, 5, 6:** Досліджує │ `{n}` списків<br>**0.5:** Досліджує │ `{n}` списку | timeline: header of a running group of file listings |
+| Exploring │ {list} | Досліджує │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
 | Searched files │ for `{name}` in `{name2}` | Виконано пошук │ «`{name}`» у `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | Виконано пошук │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
 | Searching files │ for `{name}` in `{name2}` | Шукає │ «`{name}`» у `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |

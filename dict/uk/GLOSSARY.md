@@ -425,8 +425,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 6. **Exploration headers:** «Досліджено: {n} файл / пошук / список» (done),
    «Досліджує {n} файл» (in progress), one|few|many|other. The same text
    serves the header as one text node (`patterns.json`). A header that counts
-   several kinds ("Explored 2 files, 1 search") stays English after the verb:
-   a template has one plural slot (#122).
+   several kinds ("Explored 2 files, 1 search") declines every count on its
+   own: «Досліджено: 2 файли, 1 пошук» (`{list}`, #122). A summary that also
+   names other work ("…, edited 2 files, ran 1 command") stays English
+   (#263).
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: «Знайдено файли за шаблоном «{name}» у
    {name2}» (done), «Шукає файли за шаблоном «{name}»» (in progress).

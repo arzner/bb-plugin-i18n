@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 51 |
+| sentences translated as one unit | 53 |
 | window titles | 40 |
 
 ## Strings
@@ -406,9 +406,11 @@ Lines of the English column are spellings of the same sentence.
 | Explored │ `{n}` file<br>Explored │ `{n}` files | **1, 21, 31:** Исследовано: │ `{n}` файл<br>**2, 3, 4:** Исследовано: │ `{n}` файла<br>**0, 5, 6, 0.5:** Исследовано: │ `{n}` файлов | timeline: header of a finished group of files read |
 | Explored │ `{n}` search<br>Explored │ `{n}` searches | **1, 21, 31:** Исследовано: │ `{n}` поиск<br>**2, 3, 4:** Исследовано: │ `{n}` поиска<br>**0, 5, 6, 0.5:** Исследовано: │ `{n}` поисков | timeline: header of a finished group of searches |
 | Explored │ `{n}` list<br>Explored │ `{n}` lists | **1, 21, 31:** Исследовано: │ `{n}` список<br>**2, 3, 4:** Исследовано: │ `{n}` списка<br>**0, 5, 6, 0.5:** Исследовано: │ `{n}` списков | timeline: header of a finished group of file listings |
+| Explored │ {list} | Исследовано: │ {list} | timeline: header of a finished group that counts several kinds (files read, searches, file listings) |
 | Exploring │ `{n}` file<br>Exploring │ `{n}` files | **1, 21, 31:** Исследует │ `{n}` файл<br>**2, 3, 4:** Исследует │ `{n}` файла<br>**0, 5, 6, 0.5:** Исследует │ `{n}` файлов | timeline: header of a running group of files read |
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1, 21, 31:** Исследует │ `{n}` поиск<br>**2, 3, 4:** Исследует │ `{n}` поиска<br>**0, 5, 6, 0.5:** Исследует │ `{n}` поисков | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1, 21, 31:** Исследует │ `{n}` список<br>**2, 3, 4:** Исследует │ `{n}` списка<br>**0, 5, 6, 0.5:** Исследует │ `{n}` списков | timeline: header of a running group of file listings |
+| Exploring │ {list} | Исследует │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
 | Searched files │ for `{name}` in `{name2}` | Выполнен поиск │ «`{name}`» в `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | Выполнен поиск │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
 | Searching files │ for `{name}` in `{name2}` | Ищет │ «`{name}`» в `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |

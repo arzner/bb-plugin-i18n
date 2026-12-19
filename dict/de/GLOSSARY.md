@@ -341,8 +341,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    (done), „Wird erkundet: {n} Datei(en)“ (in progress), as the bare verbs
    „Erkundet“ and „Wird erkundet“ read. The same text serves the header as
    one text node (`patterns.json`). A header that counts several kinds
-   ("Explored 2 files, 1 search") stays English after the verb: a template
-   has one plural slot (#122).
+   ("Explored 2 files, 1 search") gives every count its own form:
+   „Erkundet: 2 Dateien, 1 Suche“ (`{list}`, #122). A summary that also
+   names other work ("…, edited 2 files, ran 1 command") stays English
+   (#263).
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: „Dateien gefunden passend zu „{name}“ in
    {name2}“ (done), „Sucht Dateien passend zu „{name}““ (in progress).

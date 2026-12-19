@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { compilePatterns } from "./patterns.js";
 import {
   compileRowEntry,
   compileRows,
@@ -376,6 +377,61 @@ describe("compileRows and match", () => {
         expect(found?.pieceWise).toBe(found?.entry === APPROVAL || found?.entry === waiting ? true : undefined);
       });
     }
+  });
+});
+
+describe("a row's {list} (#122)", () => {
+  const ITEMS = compilePatterns("ru", [
+    { en: "{n} file|{n} files", text: "{n} файл|{n} файла|{n} файлов" },
+    { en: "{n} search|{n} searches", text: "{n} поиск|{n} поиска|{n} поисков" },
+    { en: "Step {n}", text: "Шаг {n}" },
+  ]);
+  const EXPLORED_FILES: RowEntry = {
+    en: `${A}Explored ${B}{n} file|${A}Explored ${B}{n} files`,
+    text: `${A}Исследовано: ${B}{n} файл|${A}Исследовано: ${B}{n} файла|${A}Исследовано: ${B}{n} файлов`,
+  };
+  const EXPLORED: RowEntry = { en: `${A}Explored ${B}{list}`, text: `${A}Исследовано: ${B}{list}` };
+  const rules = compileRows("ru", [EXPLORED_FILES, EXPLORED], {
+    list: (value) => ITEMS.translateList(value),
+    onInvalid: (error) => {
+      throw error;
+    },
+  })!;
+
+  it("compiles, and takes {list} as a placeholder of its own", () => {
+    const compile = (en: string, text: string) => () => compileRowEntry("ru", { en, text });
+    expect(() => compileRowEntry("ru", EXPLORED)).not.toThrow();
+    expect(compile(`${A}Explored ${B}{list}`, `${A}x ${B}{list2}`)).toThrow(/which English lacks/);
+    expect(compile(`${A}Explored ${B}{lists}`, `${A}x ${B}{lists}`)).toThrow(/unknown placeholder/);
+  });
+
+  it("translates every count of the piece with its own plural form", () => {
+    expect(rules.match(pieces("Explored", "2 files, 1 search"), 0)?.texts).toEqual(["Исследовано:", "2 файла, 1 поиск"]);
+    expect(rules.match(pieces("Explored", "1 search, 5 files"), 1)?.texts).toEqual(["Исследовано:", "1 поиск, 5 файлов"]);
+  });
+
+  it("leaves one kind to the more specific entry", () => {
+    expect(rules.match(pieces("Explored", "3 files"), 0)?.entry).toBe(EXPLORED_FILES);
+    expect(rules.match(pieces("Explored", "3 searches"), 0)?.entry).toBe(EXPLORED);
+  });
+
+  it("takes no piece with an item no count template matches", () => {
+    expect(rules.match(pieces("Explored", "2 files, ran 1 command"), 0)).toBeNull();
+    expect(rules.match(pieces("Explored", "2 files, Step 3"), 0)).toBeNull();
+    expect(rules.match(pieces("Explored", "files"), 0)).toBeNull();
+    expect(rules.slotsOf("2 files, ran 1 command", "2 files, ran 1 command")).toBe("");
+    expect(rules.slotsOf("2 files, 1 search", "2 files, 1 search")).not.toBe("");
+  });
+
+  it("takes no piece without the language's list translation", () => {
+    const bare = compileRows("ru", [EXPLORED])!;
+    expect(bare.match(pieces("Explored", "2 files, 1 search"), 0)).toBeNull();
+    expect(bare.slotsOf("2 files, 1 search", "2 files, 1 search")).toBe("");
+  });
+
+  it("reads the counts from the key, bb's text as written only checked", () => {
+    const raw: RowPiece = { text: "2 files, 1 search", raw: " 2 files,\u00a01 search ", locked: false };
+    expect(rules.match([piece("Explored"), raw], 0)?.texts).toEqual(["Исследовано:", "2 файла, 1 поиск"]);
   });
 });
 

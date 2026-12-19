@@ -472,7 +472,9 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 6. **Exploration headers:** 탐색함: 파일 {n}개 (also 검색 {n}회, 목록 {n}개),
    탐색 중: … in progress. The same text serves the header as one text node
    (`patterns.json`). A header that counts several kinds ("Explored 2
-   files, 1 search") stays English after the verb (#122).
+   files, 1 search") joins the counts with a comma: 탐색함: 파일 2개, 검색
+   1회 (`{list}`, #122). A summary that also names other work ("…, edited 2
+   files, ran 1 command") stays English (#263).
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: 파일 찾음: {name2}에서 패턴 “{name}” (done),
    파일 찾는 중: 패턴 “{name}” (in progress).

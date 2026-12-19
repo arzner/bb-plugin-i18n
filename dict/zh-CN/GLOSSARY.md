@@ -382,7 +382,9 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 6. **Exploration headers:** 已探索 {n} 个文件 (also 次搜索, 个列表), 正在探索 … in
    progress. The same text serves the header as one text node
    (`patterns.json`). A header that counts several kinds ("Explored 2
-   files, 1 search") stays English after the verb (#122).
+   files, 1 search") joins the counts with the enumeration comma 、: 已探索
+   2 个文件、1 次搜索 (`{list}`, #122). A summary that also names other work
+   ("…, edited 2 files, ran 1 command") stays English (#263).
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: 已找到 {name2} 中匹配“{name}”的文件 (done),
    正在查找匹配“{name}”的文件 (in progress).
