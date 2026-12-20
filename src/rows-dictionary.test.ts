@@ -506,6 +506,57 @@ describe.each(REGISTRY)("the branch picker's New branch (#116) in %s", (locale) 
 });
 
 /**
+ * Branches named like a row's pieces side by side (#164). The Git panel's
+ * branch list (bb 0.52.0, the Git plugin): a header, then each branch a
+ * button of its own, its `data-value` and `title` the name, the name in a
+ * span between two icons. Branches "New" and "branch" there are two labels,
+ * never the row "New branch": each button reads as it does alone. In the
+ * branch picker of a new thread's workspace, the action "New branch" (one
+ * button, two spans) is still one row beside such branches, which keep
+ * their names.
+ */
+describe.each(REGISTRY)("branches named like a row's pieces, side by side (#164) in %s", (locale) => {
+  const gitBranch = (name: string) =>
+    `<button type="button" data-branch-picker-row="" data-value="${name}" title="${name}" class="flex w-full min-w-0 items-center gap-2 text-left text-xs">` +
+    `<svg></svg><span class="min-w-0 whitespace-normal break-words flex-1">${name}</span><svg></svg></button>`;
+  const gitList = (names: readonly string[]) =>
+    `<div class="flex min-h-0 flex-col"><div class="text-xs font-medium text-muted-foreground sticky top-0 z-20">Branches</div>` +
+    `${names.map(gitBranch).join("")}</div>`;
+  const names = () => [...document.querySelectorAll("button > span")].map((span) => span.textContent);
+
+  it.each([
+    ["New", "branch"],
+    ["Waiting for approval", "to run", "ls"],
+  ])("reads each branch's button in the Git panel as a label of its own: %s, %s", (...branches) => {
+    const all = ["main", ...branches, "dev"];
+    const alone = all.map((name) => {
+      document.body.innerHTML = gitList([name]);
+      const tr = start(locale);
+      const [shown] = names();
+      tr.stop();
+      translator = null;
+      return shown;
+    });
+    document.body.innerHTML = gitList(all);
+    start(locale);
+    expect(names()).toEqual(alone);
+  });
+
+  it("keeps the action New branch one row beside branches New and branch in a new thread's branch picker", () => {
+    const branch = (name: string) =>
+      `<button type="button" data-branch-picker-row="" data-value="branch:${name}" title="${name}">` +
+      `<svg></svg><span class="min-w-0 flex-1 truncate">${name}</span><svg></svg></button>`;
+    document.body.innerHTML =
+      `<div><button type="button" data-branch-picker-row="" data-value="intent:new" title="New branch" id="action"><svg></svg>` +
+      `<span class="flex min-w-0 items-baseline gap-1"><span>New</span><span class="shrink-0 text-muted-foreground">branch</span></span></button>` +
+      `${branch("New")}${branch("branch")}</div>`;
+    start(locale);
+    expect([...document.querySelectorAll("#action span span")].map((span) => span.textContent)).toEqual(NEW_BRANCH_SHOWN[locale]);
+    expect([...document.querySelectorAll('[data-value^="branch:"] > span')].map((span) => span.textContent)).toEqual(["New", "branch"]);
+  });
+});
+
+/**
  * Settings → bb connect with remote access off (bb 0.52.0): bb writes its
  * sentence, then the address of this bb if it has one (" at me.getbb.app"),
  * then the period, as three text nodes of one paragraph. Japanese puts the
@@ -1467,6 +1518,159 @@ describe.each(REGISTRY)("a row bb moves after a row that holds a piece of anothe
       tr.stop();
       expect(late).toEqual(firstRender(locale, user, () => (document.body.innerHTML = `<main><div id="one"></div><div id="two">${block}</div></main>`)));
     });
+  });
+});
+
+/**
+ * A row that comes apart beside a row that would take its piece (#250):
+ * "Waiting for approval to run" holds "New", three elements down, as its
+ * command, and "branch assigned to parent" stands beside it. bb changes the
+ * first row off the page ("other " before "to run") and puts it back next
+ * to the second: the first row comes apart, and a first render gives "New"
+ * to "branch" ("New branch"), leaving "assigned to" alone. So does the
+ * plugin, whatever order bb puts the two rows back in and whether the
+ * second one stood there already, in every language. Two more shapes
+ * (review 1): bb adds words before both rows, so that a third row takes
+ * the first one's lead after "branch" was read in the same pass; and bb
+ * fills the first row's element past what a row can hold, with "New" and
+ * the second row in an element inside it.
+ */
+describe.each(REGISTRY)("a row that comes apart beside a row that would take its piece (#250) in %s", (locale) => {
+  const PAGE =
+    `<main><div id="a"><span id="r1"><span>Waiting for approval</span> <span>to run</span> <span><b><i><u>New</u></i></b></span></span></div>` +
+    `<div id="b"><span id="r2"><span>branch</span> <span>assigned to</span> <span>parent</span></span></div><div id="c"></div></main>`;
+  const byId = (id: string) => document.getElementById(id)!;
+  /** bb's change to the first row `r1` off the page. */
+  const change = (r1: Element) => r1.children[1]!.before("other ");
+  /** bb's updates; `pause` lets the plugin see each one. */
+  const CASES: readonly (readonly [string, string, (pause: () => Promise<void>) => Promise<void>])[] = [
+    [
+      "both rows put back side by side in a new element (the issue)",
+      PAGE,
+      async (pause) => {
+        const [r1, r2] = [byId("r1"), byId("r2")];
+        r1.remove();
+        r2.remove();
+        await pause();
+        change(r1);
+        byId("c").append(r1, " ", r2);
+      },
+    ],
+    [
+      "the second row put back first, the first before it",
+      PAGE,
+      async (pause) => {
+        const [r1, r2] = [byId("r1"), byId("r2")];
+        r1.remove();
+        r2.remove();
+        await pause();
+        change(r1);
+        byId("c").append(r2);
+        byId("c").prepend(r1, " ");
+      },
+    ],
+    [
+      "the first row put back before the second, which stood there already",
+      PAGE,
+      async (pause) => {
+        byId("c").append(byId("r2"));
+        await pause();
+        await pause();
+        const r1 = byId("r1");
+        r1.remove();
+        await pause();
+        change(r1);
+        byId("c").prepend(r1, " ");
+      },
+    ],
+    [
+      "both rows moved on into an element of their own",
+      PAGE,
+      async (pause) => {
+        byId("c").append(byId("r2"));
+        await pause();
+        const r1 = byId("r1");
+        r1.remove();
+        await pause();
+        change(r1);
+        const box = document.createElement("div");
+        box.append(r1, " ", byId("r2"));
+        byId("c").append(box);
+      },
+    ],
+    [
+      "words added before both rows, read after the second row's word",
+      `<main>Waiting for approval <div id="p"><span>Waiting for approval <i>to run</i> <b><i>New</i></b></span> ` +
+        `<span>branch <i>assigned to</i> parent</span></div></main>`,
+      async (pause) => {
+        byId("p").append(" ");
+        await pause();
+        byId("p").before("to run ");
+        byId("p").append(" ");
+      },
+    ],
+    [
+      "the first row's element filled past a row, the second row put inside it beside New",
+      `<div id="r1">Waiting for approval <i>to run</i> <div id="p"><b><i><u>New</u></i></b></div></div>` +
+        `<span id="r2">branch <i>assigned to</i> parent</span>`,
+      async (pause) => {
+        const [r1, r2, p] = [byId("r1"), byId("r2"), byId("p")];
+        r1.remove();
+        r2.remove();
+        await pause();
+        p.append(" ", r2);
+        r1.append(...Array.from({ length: 65 }, () => " "));
+        document.body.append(r1);
+      },
+    ],
+  ];
+
+  describe.each(USERS)("%s", (_, user) => {
+    it.each(CASES)("reads as a first render: %s", async (_case, page, steps) => {
+      document.body.innerHTML = page;
+      const tr = begin(locale, user);
+      await steps(() => settle(tr));
+      for (let flush = 0; flush < 4; flush += 1) await settle(tr);
+      const late = shown();
+      tr.stop();
+      translator = null;
+      document.body.innerHTML = page;
+      await steps(async () => {});
+      const final = document.body.cloneNode(true) as HTMLElement;
+      const first = firstRender(locale, user, () => document.body.replaceChildren(...final.childNodes));
+      expect(late).toEqual(first);
+      // "New branch" as one row, its two pieces translated.
+      expect(first.map((text) => text.trim())).toEqual(expect.arrayContaining([...NEW_BRANCH_SHOWN[locale]!]));
+    });
+  });
+});
+
+/**
+ * A row the plugin takes apart and puts together again as it reads a text
+ * (an agent's pieces given back in a timeline row, beside "New branch" and
+ * "assigned to parent") settles: once the page reads as a first render,
+ * the plugin writes nothing more (review 3 of #305).
+ */
+describe.each(REGISTRY)("a row taken apart and put together again as the plugin reads it, in %s", (locale) => {
+  const row = (inner: string) => `<div data-timeline-row-id="r"><span title="x"><span>Ran</span>${inner}</span></div>`;
+  it.each([
+    ["the pieces after it in elements of their own", row(`<span><i>New</i><i>branch</i></span><b>assigned to</b><b>parent</b>`)],
+    ["the pieces after it in one element", row(`<span><i>New</i><i>branch</i><i>assigned to</i><i>parent</i></span><b>X</b>`)],
+  ])("settles as a first render when bb adds it, %s", async (_, html) => {
+    const tr = begin(locale, undefined);
+    document.body.insertAdjacentHTML("beforeend", html);
+    for (let flush = 0; flush < 4; flush += 1) await settle(tr);
+    const late = shown();
+    const records: MutationRecord[] = [];
+    const watch = new MutationObserver((batch) => records.push(...batch));
+    watch.observe(document.body, { subtree: true, childList: true, characterData: true });
+    for (let flush = 0; flush < 2; flush += 1) await settle(tr);
+    records.push(...watch.takeRecords());
+    watch.disconnect();
+    expect(records).toEqual([]);
+    tr.stop();
+    translator = null;
+    expect(late).toEqual(firstRender(locale, undefined, () => (document.body.innerHTML = html)));
   });
 });
 

@@ -261,6 +261,27 @@ const ROW_TEXT_LIMIT = MAX_STRING_LENGTH * 4;
 /** Texts whose row slots are remembered (`Translator.rowSlots`) before they are forgotten all at once. */
 const ROW_SLOT_MEMO = 1024;
 /**
+ * An element bb renders as one control: a button, a link, or an element
+ * with the role of one (ARIA's widgets that hold a single label: an item
+ * of a list, a menu or a tree, a tab, a checkbox, a radio, a switch). A
+ * row's translated piece in one holds the whole row there
+ * (`keepsToControls`, #164).
+ */
+const CONTROL_ROLES: ReadonlySet<string> = new Set([
+  "button",
+  "link",
+  "option",
+  "menuitem",
+  "menuitemcheckbox",
+  "menuitemradio",
+  "tab",
+  "treeitem",
+  "checkbox",
+  "radio",
+  "switch",
+]);
+const ROW_CONTROL = ["a[href]", "button", ...[...CONTROL_ROLES].map((role) => `[role="${role}"]`)].join(",");
+/**
  * A row of bb's sidebar: a thread, or the header of a group (a section, a
  * project, bb's own "Threads"). Its buttons' hints repeat the name the row
  * shows ("Collapse Today section", "Collapse <title> threads").
@@ -1264,8 +1285,10 @@ export class Translator {
   private rowReads = new WeakMap<Text, Set<RowState>>();
   /**
    * The elements a row word looked through for its row and found none in
-   * (`translateRow`): when bb changes something under one of them, the row
-   * words there look again (`rereadRows`, #227). Replaced on revert.
+   * (`translateRow`), or found one that a row read before it holds a piece
+   * of (`holderBefore`): when bb changes something under one of them (#227),
+   * or that row is taken apart below or around one (#250), the row words
+   * there look again (`rereadRows`). Replaced on revert.
    */
   private rowWaits = new WeakSet<Element>();
   /** The elements `waitsAbove` walked through for the records `receive` reads, and whether one waits there or above. */
@@ -1419,7 +1442,17 @@ export class Translator {
       // `data-icon`: bb's Icon turns into another in place, which tells a
       // person's project from bb's choice in the project button
       // (`projectHintName`).
-      attributeFilter: [...TRANSLATABLE_ATTRIBUTES, "aria-describedby", "aria-labelledby", "aria-expanded", "data-icon"],
+      // `href`, `role`: an element turns into a control or no longer is
+      // one, which rows keep to (`keepsToControls`, #164).
+      attributeFilter: [
+        ...TRANSLATABLE_ATTRIBUTES,
+        "aria-describedby",
+        "aria-labelledby",
+        "aria-expanded",
+        "data-icon",
+        "href",
+        "role",
+      ],
       attributeOldValue: true,
       // A text that turns from whitespace into words or back changes which
       // texts are a row's pieces (`rowTextChanged`).
@@ -1511,6 +1544,14 @@ export class Translator {
           const target = record.target as Element;
           const control = target.closest(PROJECT_CONTROL) ?? target.closest(MENTION_ROW);
           if (control !== null) this.queue.add(control);
+          continue;
+        }
+        // A link got or lost its address, an element a control's role: the
+        // rows around it are read again, as where bb added or removed a
+        // node there (#164). Another address or role changes nothing.
+        if (record.attributeName === "href" || record.attributeName === "role") {
+          const target = record.target as Element;
+          if (controlChanged(target, record.attributeName, record.oldValue)) this.touch(target, true);
           continue;
         }
         // A machine group's menu opened: the touch sheet it opens is
@@ -3927,11 +3968,12 @@ export class Translator {
   }
 
   /**
-   * Whether a row a first render reads before `word` holds a piece of
+   * The row a first render reads before `word` that holds a piece of
    * `row`, the row `word` would show, but `own`: `word` cannot show it
-   * then (`applyRow`), and a first render would not either.
+   * then (`applyRow`), and a first render would not either. `null` where
+   * none does.
    */
-  private heldBefore(word: Text, row: FoundRow, own: RowState | null): boolean {
+  private holderBefore(word: Text, row: FoundRow, own: RowState | null): RowState | null {
     for (const text of rowTexts(row)) {
       const other = this.rowOf.get(text);
       if (
@@ -3940,10 +3982,10 @@ export class Translator {
         this.rowHolds(other, text) &&
         word.compareDocumentPosition(other.lead) & Node.DOCUMENT_POSITION_PRECEDING
       ) {
-        return true;
+        return other;
       }
     }
-    return false;
+    return null;
   }
 
   /**
@@ -3970,10 +4012,13 @@ export class Translator {
         // Otherwise the words of a sentence lie together: when the smaller
         // element already held every translated piece, the row's value
         // would come from outside it (a button next to a paragraph): no row.
+        // Nor where a translated piece sits in a control that does not
+        // hold the whole row (two branches' buttons side by side, #164).
         const shape =
-          match.entry.trailingSibling === true
+          (match.entry.trailingSibling === true
             ? smaller !== null && trailingSiblingRow(found, match, smaller)
-            : smaller === null || !this.translatedMembers(found, match).every((member) => smaller!.contains(member));
+            : smaller === null || !this.translatedMembers(found, match).every((member) => smaller!.contains(member))) &&
+          keepsToControls(found, match);
         return { row: shape ? { found, match } : null, searched };
       }
       smaller = container;
@@ -3985,6 +4030,11 @@ export class Translator {
   /** A row word that found no row: the elements it searched wait for one (`rowWaits`). */
   private missRow(node: Text, searched: readonly Element[]): void {
     this.rowMisses.add(node);
+    this.waitIn(searched);
+  }
+
+  /** The elements a row word searched wait for its row (`rowWaits`). */
+  private waitIn(searched: readonly Element[]): void {
     for (const element of searched) this.rowWaits.add(element);
   }
 
@@ -4086,8 +4136,11 @@ export class Translator {
    * and would show another row first on a first render: a row word no row
    * translates that finds a row of its own (a thread named "branch" before
    * "assigned to", "New" before it), one that no row read before it holds
-   * a piece of (`heldBefore`; `own`, the row `word` shows, aside). `null`
-   * where none does.
+   * a piece of (`holderBefore`; `own`, the row `word` shows, aside). `null`
+   * where none does. A piece that finds no row of its own, or one that a
+   * row read before it holds a piece of, waits where it searched, as on a
+   * first render (`missRow`, `waitIn`): when bb adds a row's word there, or
+   * that row is taken apart later in the same flush, it looks again (#250).
    */
   private earlierRowWord(word: Text, row: FoundRow, own: RowState | null): Text | null {
     const { found, match } = row;
@@ -4095,14 +4148,16 @@ export class Translator {
       const member = found.nodes[match.start + index]!;
       if (member === word) break;
       if (this.rowMisses.has(member) || this.rowTranslates(member) || !this.rowWord(this.englishOf(member))) continue;
-      const other = this.searchRow(member).row;
-      if (
-        other !== null &&
-        !(other.found.container === found.container && other.match.entry === match.entry && other.match.start === match.start) &&
-        !this.heldBefore(member, other, own)
-      ) {
-        return member;
+      const { row: other, searched } = this.searchRow(member);
+      if (other === null) {
+        this.missRow(member, searched);
+        continue;
       }
+      if (other.found.container === found.container && other.match.entry === match.entry && other.match.start === match.start) {
+        continue;
+      }
+      if (this.holderBefore(member, other, own) === null) return member;
+      this.waitIn(searched);
     }
     return null;
   }
@@ -4417,35 +4472,51 @@ export class Translator {
     pending ??= [];
     /** The texts translated again, as on a first render. */
     const again = new Set<Text>();
-    /** The row words to look for their rows, each once. */
+    /** The row words to look for their rows: each once, and again where a row it depends on comes apart. */
     const words: Text[] = [];
     const listed = new Set<Text>();
+    /** The words listed that looked for their row already. */
+    const looked = new Set<Text>();
     const list = (word: Text) => {
       if (listed.has(word)) return;
       listed.add(word);
       words.push(word);
     };
+    const lookAgain = (word: Text) => {
+      if (!listed.has(word)) list(word);
+      else if (looked.delete(word)) words.push(word);
+    };
+    /**
+     * The words whose row a row read before them holds a piece of
+     * (`holderBefore`), by that row: they look again where it comes apart
+     * later in this pass, also when the element they were read from was
+     * read already (#250).
+     */
+    const yielded = new Map<RowState, Text[]>();
     const takenApart = new Set<RowState>();
-    /** The elements above a row taken apart, walked through for a row word that waits there. */
+    /** The elements walked through for a row word that waits there. */
     const climbed = new Set<Element>();
+    const climb = (from: Element | null) => {
+      for (let current = from; current !== null && !climbed.has(current); current = current === this.root ? null : current.parentElement) {
+        climbed.add(current);
+        if (this.rowWaits.has(current)) pending.push(current);
+      }
+    };
     const takeApart = (row: RowState) => {
       if (takenApart.has(row)) return;
       takenApart.add(row);
       for (const member of this.takeApartRow(row, null)) {
         again.add(member);
-        if (this.rowWord(this.englishOf(member))) list(member);
+        if (this.rowWord(this.englishOf(member))) lookAgain(member);
+        // A row word that waits between the piece and the row's element,
+        // which may be too large to read whole now, may take it (#250).
+        climb(member.parentElement);
       }
+      for (const word of yielded.get(row) ?? []) lookAgain(word);
       pending.push(row.container);
       // A row word that waits above may take a piece the row held (a
       // thread's name that "New branch" held, for "assigned to parent").
-      for (
-        let current = row.container === this.root ? null : row.container.parentElement;
-        current !== null && !climbed.has(current);
-        current = current === this.root ? null : current.parentElement
-      ) {
-        climbed.add(current);
-        if (this.rowWaits.has(current)) pending.push(current);
-      }
+      climb(row.container === this.root ? null : row.container.parentElement);
     };
     for (const row of apart) takeApart(row);
     const read = new Set<Element>();
@@ -4460,6 +4531,7 @@ export class Translator {
       }
       const word = words[next]!;
       next += 1;
+      looked.add(word);
       if (!word.isConnected || this.rowTranslates(word)) continue;
       const { row, searched } = this.searchRow(word);
       if (row === null) {
@@ -4467,6 +4539,15 @@ export class Translator {
         continue;
       }
       again.add(word);
+      // A row read before it holds a piece of its row: it waits, and looks
+      // again if that row is taken apart later in this flush (#250).
+      const holder = this.holderBefore(word, row, this.rowOf.get(word) ?? null);
+      if (holder !== null) {
+        this.waitIn(searched);
+        const waiting = yielded.get(holder);
+        if (waiting === undefined) yielded.set(holder, [word]);
+        else waiting.push(word);
+      }
       for (const other of this.laterRows(word, row)) takeApart(other);
     }
     const ordered = [...again]
@@ -6799,6 +6880,47 @@ function trailingSiblingRow(found: RowPieces, match: RowMatch, smaller: Element)
   const last = members[count - 1]!;
   if (!(next as Element).matches(MENTION)) return false;
   return next.contains(last) && found.nodes.every((node) => node === last || !next.contains(node));
+}
+
+/**
+ * Whether `match`, found in `found.container`, keeps to the controls bb
+ * renders there (`ROW_CONTROL`, #164): a translated piece inside one, below
+ * the container, has every piece of the row in that control too. Two
+ * buttons side by side (the Git panel's branches "New" and "branch") are
+ * two labels, never one row; a value in a control of its own (a thread's
+ * link, the recipient's mention after "Sent to") still completes the row
+ * around it.
+ */
+function keepsToControls(found: RowPieces, match: RowMatch): boolean {
+  const count = match.texts.length;
+  const first = found.nodes[match.start]!;
+  const last = found.nodes[match.start + count - 1]!;
+  for (let index = 0; index < count; index += 1) {
+    if (match.texts[index] === null) continue;
+    for (let element = found.nodes[match.start + index]!.parentElement; element !== null && element !== found.container; element = element.parentElement) {
+      if (!element.matches(ROW_CONTROL)) continue;
+      // A control's nodes lie together in document order: holding the
+      // first piece and the last, it holds every piece between them.
+      if (!element.contains(first) || !element.contains(last)) return false;
+      break;
+    }
+  }
+  return true;
+}
+
+/**
+ * Whether bb's change of `name` (`href` or `role`, its old value `old`)
+ * may have made `element` a control (`ROW_CONTROL`) or one no longer: the
+ * attribute counts for a control then and not now, or the other way
+ * round. Each record is weighed against the attribute's value now, not
+ * against the other attribute's old value: bb may change both in one
+ * batch (a link that gets its address and the role "link" at once).
+ */
+function controlChanged(element: Element, name: "href" | "role", old: string | null): boolean {
+  if (element.localName === "button") return false;
+  if (name === "href") return element.localName === "a" && (old !== null) !== element.hasAttribute("href");
+  const role = element.getAttribute("role");
+  return (old !== null && CONTROL_ROLES.has(old)) !== (role !== null && CONTROL_ROLES.has(role));
 }
 
 /**
