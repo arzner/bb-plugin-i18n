@@ -7,6 +7,7 @@
  */
 import { afterEach, describe, expect, it } from "vitest";
 
+import { PATTERNS } from "./dictionaries/index.js";
 import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor, nameHintsFor } from "./engine.js";
 import type { NameHintRules } from "./name-hints.js";
 import { translateValue } from "./translate.js";
@@ -238,6 +239,15 @@ describe.each(REGISTRY)("sidebar labels that hold a name a person gave, in %s", 
       expect(label(id), english).toContain(name);
       expect(label(id), english).not.toBe(english);
     }
+  });
+
+  it("keeps a section named like a word of its hints, which stands there twice", () => {
+    // "Collapse section section", "section section actions": no template
+    // reads both places as the name; the one that reads either does.
+    start(groupHeader("section", "section", "sec_w"));
+    const entry = (english: string) => PATTERNS[locale].find((found) => found.en === english)!.text;
+    expect(label("sec_w-toggle")).toBe(entry("Collapse {name} section").replace("{name}", "section"));
+    expect(label("sec_w-menu")).toBe(entry("{name} section actions").replace("{name}", "section"));
   });
 
   it("translates a thread's own buttons whatever its title", () => {

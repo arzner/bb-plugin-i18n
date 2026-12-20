@@ -370,14 +370,26 @@ The name is read as one value: a template that would read part of it as
 its own words does not apply ("Open workspace in QA thread limit" of a
 machine "Open workspace in QA" is "{name} thread limit", not "Open
 workspace in {name}"; "QA section actions" of a machine "QA section" is
-not the actions of a section "QA"). A hint no template covers that way
+not the actions of a section "QA"). A name that is also one of the hint's
+own words stands there twice ("Collapse section section" of a section
+named "section"): where no template reads both places as the name, the
+one that reads either does. A hint no template covers that way
 stays English there. The one entry for the whole hint that does apply is
 [your own](#your-own-translations) (#191): it means that label everywhere,
 so a user entry "Atlas thread limit" → "Atlas thread limit" keeps the field
 of a machine named "Atlas" English, and one for "Collapse Threads section"
 reads the section a person named "Threads" too. A thread's row is not
 such a header: its own buttons ("Thread actions", "Archive") are
-translated whatever its title.
+translated whatever its title. Only the toggle of a thread with child
+threads holds the title, "Collapse <title> threads" or "Expand <title>
+threads" (bb's `button[data-sidebar-rename-anchor][aria-expanded]` in the
+row; the title is the `title` of the row's `.bb-thread-title`), and it is
+read the same way (#154): a thread titled "3 child" makes bb's hint
+"Collapse 3 child threads", the words of the child threads card of a
+thread with three children, and reads «Свернуть треды «3 child»», not the
+card's «Свернуть дочерние треды (3)». While the title is being edited the
+row shows none, and a hint bb writes meanwhile (the toggle is hidden
+then) reads as it reads; it is read again when the title comes back.
 
 Some of these hints have no "section" in them, and a template for them
 would match far too much: "Open <title>" over a thread's row, "New thread
