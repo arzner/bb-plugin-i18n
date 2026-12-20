@@ -242,7 +242,7 @@ in every language:
 | a thread's title in bb's labels | the link over a sidebar row (`Open <title>` for screen readers), translated only around the title its row shows (see below) and never collected as missing; the "Thread archived" notification and its entry in the notification center, with the hint | `a[data-sidebar-thread-id]`; `button:has(> .bb-thread-title)` in `[data-testid="app-toast-description"]` and `[data-testid="notification-row"]` |
 | a section's name | the section's header in the sidebar, also nested in a project | `span[title]` in `[data-sidebar-section-id] > [data-sidebar="group-label"]`; `span.truncate` in `[data-sidebar-section-id] > [data-sidebar-rename-row]` (bb 0.52) |
 | a project's name | the project's header in the sidebar (organized by project), the composer's project picker, the last crumb of a project's settings page (bb 0.52) | `span[title]` in the `group-label` of `[data-sidebar-project-id]`; `[role="option"][data-value^="proj_"]`; `[aria-current="page"]` after the crumb `a[href$="/settings/projects"]` |
-| | the project under a thread's composer and in the footer of an automation's prompt (bb 0.52, #262): its name and its compact name; the hint "Project: <name>" is translated around the name (not yet for a project named "No project" or "Personal", #279), and bb's words beside it (the environment, the permission mode's "Edits", Plan Mode's "Plan") are translated | the value and the compact value (`span[data-promptbox-full-label]`, `span[data-promptbox-compact-label]`) of bb's OptionDisplay (`[data-option-display]`) led by bb's Folder icon (`[data-icon="Folder"]`) that comes first in its row; in the automations plugin's footer (`[data-automation-prompt-footer]`), where the environment's display may lead with a Folder too but always comes last, only one that another display follows (`PROJECT_DISPLAY_NAME_SELECTOR`) |
+| | the project under a thread's composer and in the footer of an automation's prompt (bb 0.52, #262): its name and its compact name; the hint "Project: <name>" is translated around the name, also for a project named "No project" or "Personal" (#279), and bb's words beside it (the environment, the permission mode's "Edits", Plan Mode's "Plan") are translated | the value and the compact value (`span[data-promptbox-full-label]`, `span[data-promptbox-compact-label]`) of bb's OptionDisplay (`[data-option-display]`) led by bb's Folder icon (`[data-icon="Folder"]`) that comes first in its row; in the automations plugin's footer (`[data-automation-prompt-footer]`), where the environment's display may lead with a Folder too but always comes last, only one that another display follows (`PROJECT_DISPLAY_NAME_SELECTOR`) |
 | | a machine's projects on its settings page (the row "Projects", bb 0.52), not Personal | the links `a[href*="/settings/projects/"]` in `span.truncate > span` of a settings label row's value |
 | a project's or a folder's name in the worktree plugin | Settings → Plugins → Worktree: the rows of a project's warm worktrees and of its folders (bb 0.52), whose hints hold the names (see the name hints below) | the title of each row (`[role="listitem"] > div:first-child > div > span:first-child`) in the list with an `aria-label` of `[data-bb-plugin="environment-git-worktree"]` and in the lists nested in it |
 | a file's or a folder's name (bb 0.52) | the thread's Info panel: a changed file of the Git plugin ("Uncommitted files", a commit's "Files changed") with its hint "<status> · <path>", a file or a folder of the thread storage with its hint ("Open <path>", the folder's path), also while searching | the name's button in a tree row whose leading icon is an image labelled with the file's status (`li:has(> span[role="img"][aria-label]) > span > button:first-child`, the only tree row of bb's with a labelled icon); the button whose `title` starts with "Open " (the only tree row of bb's whose hint says so) and the button or span whose only child is a dimmed span (`span.text-subtle-foreground`, the folder's name); all in `section[data-info-section]` |
@@ -396,6 +396,21 @@ thread with three children, and reads «Свернуть треды «3 child»�
 card's «Свернуть дочерние треды (3)». While the title is being edited the
 row shows none, and a hint bb writes meanwhile (the toggle is hidden
 then) reads as it reads; it is read again when the title comes back.
+A person's project's hint "Project: <name>" is read the same way (#279):
+the `title` of the project's display under a thread's composer or in an
+automation's prompt (the display `PROJECT_DISPLAY_NAME_SELECTOR` keeps
+the name, see [Names you gave](#names-you-gave)) and the `aria-label` of
+the composer's project button on the new thread screen
+(`[data-promptbox-project-control]` in `[data-new-thread-footer]`, led by
+bb's Folder icon, not `aria-busy` while the projects load;
+`PROJECT_CONTROL_NAME_SELECTOR`). The name is the value the element
+shows, so a project named "No project" or "Personal" keeps its name in
+«Проект: Personal», while bb's own "No project" choice (led by
+FolderMinus) and the button's Personal in Settings → Archived threads
+(where the list holds Personal and "All projects" with Folder too) keep
+the entries «Проект: Без проекта», «Проект: Личное». bb's Icon turns
+into another in place (`data-icon`), so the button's hint is read again
+when only its icon changes.
 The child threads card's own toggle above the composer
 (`#thread-prompt-banner-child-threads-toggle`) has the hint "3 active
 child threads", a count template like any label's; while a child waits

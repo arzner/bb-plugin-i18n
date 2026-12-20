@@ -81,6 +81,8 @@ import {
   PICKER_COMMIT,
   PLUGIN_UI_ATTRIBUTE,
   PROTECTED_SELECTOR,
+  PROJECT_CONTROL_NAME_SELECTOR,
+  PROJECT_DISPLAY_NAME_SELECTOR,
   MAX_STRING_LENGTH,
   SHORT_SHA,
   QUESTION_CARD_SELECTOR,
@@ -511,6 +513,11 @@ const ACCOUNT_LAST_USED_TIME = /^(?:just now|\d+ min ago|\d+h ago|\d+d ago)(?= �
 const ANSWER_FIELD = `${QUESTION_CARD_SELECTOR} textarea`;
 /** After the short label in the answer field's `aria-label`. */
 const ANSWER_SUFFIX = " answer";
+/** bb's OptionDisplay and the composer's project button, whose hints may hold a person's project's name (`projectHintName`). */
+const PROJECT_DISPLAY = "[data-option-display]";
+const PROJECT_CONTROL = "[data-promptbox-project-control]";
+/** The value either shows, the project's name or bb's choice. */
+const PROJECT_VALUE = ":scope > span > [data-promptbox-full-label]";
 /**
  * The plain value in the slot of a new tab's terminal machine: bb writes
  * its "Loading…" and "No machines" there, a menu's button never.
@@ -1214,7 +1221,10 @@ export class Translator {
       // `aria-labelledby`: a menu names its label (`machineInPicker`).
       // `aria-expanded`: a machine group's menu opens its touch sheet
       // (`openMachineSheetName`).
-      attributeFilter: [...TRANSLATABLE_ATTRIBUTES, "aria-describedby", "aria-labelledby", "aria-expanded"],
+      // `data-icon`: bb's Icon turns into another in place, which tells a
+      // person's project from bb's choice in the project button
+      // (`projectHintName`).
+      attributeFilter: [...TRANSLATABLE_ATTRIBUTES, "aria-describedby", "aria-labelledby", "aria-expanded", "data-icon"],
       attributeOldValue: true,
       // A text that turns from whitespace into words or back changes which
       // texts are a row's pieces (`rowTextChanged`).
@@ -1284,6 +1294,15 @@ export class Translator {
         // again (a machine's name in a menu labelled "Machine").
         if (record.attributeName === "aria-labelledby") {
           if ((record.target as Element).matches('[role="menu"],[role="dialog"]')) this.queue.add(record.target);
+          continue;
+        }
+        // bb's Icon turned into another: in the composer's project button
+        // its hint is read again (Folder for a person's project named "No
+        // project", FolderMinus for bb's choice, the same hint), nowhere
+        // else.
+        if (record.attributeName === "data-icon") {
+          const control = (record.target as Element).closest(PROJECT_CONTROL);
+          if (control !== null) this.queue.add(control);
           continue;
         }
         // A machine group's menu opened: the touch sheet it opens is
@@ -1994,6 +2013,10 @@ export class Translator {
         !this.dependsOnPlace(english) &&
         this.nameHints?.fits(english) !== true &&
         this.hintName(element, attribute, english) === null &&
+        // The project button's hint is read again too: it may have held a
+        // person's project's name before, which now is bb's choice with
+        // the same English (`projectHintName`).
+        !element.matches(PROJECT_CONTROL) &&
         this.usageHinted.get(element)?.has(attribute) !== true &&
         !this.inUsageWindow(element, attribute)
       ) {
@@ -4026,18 +4049,46 @@ export class Translator {
    * `aria-label` "<name> thread limit"); the title of the thread whose
    * sidebar row's toggle it is ("Collapse <title> threads", #154); the
    * short label of the question whose answer field it is ("<short label>
-   * answer"). `null` elsewhere,
-   * and where the name is bb's own ("Unknown machine", "Question 2" on the
-   * second question).
+   * answer"); the name of a person's project whose display under the
+   * composer holds it as its `title` ("Project: <name>") or whose button on
+   * the new thread screen as its `aria-label` (`projectHintName`, #279).
+   * `null` elsewhere, and where the name is bb's own ("Unknown machine",
+   * "Question 2" on the second question, "No project", Personal).
    */
   private hintName(element: Element, attribute: string, english: string): string | null {
     const place = personNamedGroup(element) ?? machineRowName(element, attribute);
     if (place !== null) return this.namedByBb(place.label) ? null : place.name;
+    const project = this.projectHintName(element, attribute);
+    if (project !== null) return project;
     const title = threadToggleTitle(element);
     if (title !== null) return title;
     if (attribute !== "aria-label" || !english.endsWith(ANSWER_SUFFIX) || !element.matches(ANSWER_FIELD)) return null;
     const label = english.slice(0, -ANSWER_SUFFIX.length);
     return label.trim().length === 0 || label === questionTabFallback(questionPosition(element)) ? null : label;
+  }
+
+  /**
+   * The name of a person's project that `element`'s hint `attribute` holds
+   * after bb's "Project: ", exactly as bb wrote it: the `title` of the
+   * project's display under a thread's composer or in an automation's
+   * prompt (`PROJECT_DISPLAY_NAME_SELECTOR`), the `aria-label` of the
+   * project button on the new thread screen (`PROJECT_CONTROL_NAME_SELECTOR`).
+   * Read from the value the element shows, so bb's own choices there ("No
+   * project", "Agent chooses", "Loading projects…") and Personal elsewhere
+   * keep their entries: `null` for them and any other element and hint.
+   */
+  private projectHintName(element: Element, attribute: string): string | null {
+    const selector =
+      attribute === "title" && element.matches(PROJECT_DISPLAY)
+        ? PROJECT_DISPLAY_NAME_SELECTOR
+        : attribute === "aria-label" && element.matches(PROJECT_CONTROL)
+          ? PROJECT_CONTROL_NAME_SELECTOR
+          : null;
+    if (selector === null) return null;
+    const value = element.querySelector(PROJECT_VALUE);
+    if (value === null || !value.matches(selector)) return null;
+    const name = this.englishTextOf(value, true, NAME_TEXT_LENGTH);
+    return name.trim().length === 0 ? null : name;
   }
 
   /** Whether `entry`, the dictionary key a label matched (`Resolution.entry`), is one of the user's own. */
@@ -5328,6 +5379,13 @@ class NamedPlaces {
     const picker = element.closest(PICKER_TITLE);
     if (picker !== null && picker !== element) {
       this.own.add(picker);
+      return;
+    }
+    // The composer's project button: its hint holds the name it shows
+    // after bb's Folder icon (`projectHintName`).
+    const control = element.closest(PROJECT_CONTROL);
+    if (control !== null && control !== element) {
+      this.own.add(control);
       return;
     }
     // A row of the warm worktrees: its checkbox and the rows nested in it
