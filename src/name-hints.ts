@@ -95,10 +95,17 @@
  *   label as the row shows it, bb's own in the language's words, a name a
  *   person gave as written. A project's handle and an account's are their
  *   places'.
+ * - `provider-notice`: a provider's notice in the compose area when bb
+ *   cannot use its CLI (#294): the notice's title and the `aria-label` of
+ *   the section around it ("<provider> not installed", "<provider> update
+ *   required") and its button ("Install <provider>", "Update <provider>");
+ *   `{name}` is the provider's display name, read from the title, which
+ *   the notice's description repeats ("Install <provider> before starting
+ *   a thread.").
  *
  * In the places of a checkout, an account, a connection, a skill, an
- * automation, a CSV table, a marketplace, a terminal, the warm worktrees and
- * the usage panel's machine, every hint the translator reads holds the
+ * automation, a CSV table, a marketplace, a provider's notice, a terminal,
+ * the warm worktrees and the usage panel's machine, every hint the translator reads holds the
  * name: one that no entry of the place gives stays English.
  *
  * An entry has `{name}`, and in a place with several names `{name2}` and
@@ -134,6 +141,7 @@ export const NAME_PLACES = [
   "csv",
   "marketplace",
   "sortable",
+  "provider-notice",
 ] as const;
 
 export type NamePlace = (typeof NAME_PLACES)[number];
@@ -157,6 +165,7 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
   csv: 1,
   marketplace: 1,
   sortable: 1,
+  "provider-notice": 1,
 };
 
 /**
@@ -307,6 +316,8 @@ export function describePlace(place: NamePlace): string {
         "the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, " +
         "the providers (the row's label as it shows it)"
       );
+    case "provider-notice":
+      return "a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name)";
   }
 }
 

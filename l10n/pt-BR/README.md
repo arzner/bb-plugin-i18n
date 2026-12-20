@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4381 |
+| translated | 4383 |
 | kept in English on purpose | 51 |
 | same as English | 45 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 201 |
-| hints with the name their place shows | 61 |
+| templates | 211 |
+| hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 23 |
@@ -70,10 +70,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Current: |
-| [2](strings-02.md) | Cursor | Loading image |
-| [3](strings-03.md) | Loading image… | Reload bb |
-| [4](strings-04.md) | Reload failed | This version of the bb app can't sign in… |
-| [5](strings-05.md) | This will open an application on this de… | → rendering first cut |
+| [2](strings-02.md) | Cursor | Loading footer customization |
+| [3](strings-03.md) | Loading hosts… | Relevance |
+| [4](strings-04.md) | Reload | This thread’s machine was removed. You c… |
+| [5](strings-05.md) | This version is incompatible with bb. | → rendering first cut |
 
 ## Templates
 
@@ -238,6 +238,16 @@ examples of the numbers it is used for.
 | `{name}` CLI not installed | CLI de `{name}` não instalada |
 | `{name}` update needed | Atualização necessária de `{name}` |
 | Install `{name}` so bb can start `{name}` sessions. | Instale `{name}` para que o bb possa iniciar sessões de `{name}`. |
+| `{name}`; required `{name2}`+ | `{name}`; requer `{name2}`+ |
+| Installed version unknown; required `{name}`+ | Versão instalada desconhecida; requer `{name}`+ |
+| `{name}`; requires a newer version | `{name}`; requer uma versão mais nova |
+| `{name}`; newer release available | `{name}`; há uma versão mais nova |
+| Installed version unknown -\> `{name}` | Versão instalada desconhecida -\> `{name}` |
+| Install `{name}` before starting a thread. | Instale `{name}` antes de iniciar uma conversa. |
+| Update `{name}` before starting a thread. | Atualize `{name}` antes de iniciar uma conversa. |
+| Installed `{name}`; version `{name2}` or newer is required. | Versão instalada: `{name}`; é necessária a versão `{name2}` ou mais nova. |
+| Installed `{name}`; a newer version is required. | Versão instalada: `{name}`; é necessária uma versão mais nova. |
+| Version `{name}` or newer is required. | É necessária a versão `{name}` ou mais nova. |
 | Change issue #`{n}` state, currently open | Alterar status da issue #`{n}`, atualmente aberta |
 | Change issue #`{n}` state, currently closed | Alterar status da issue #`{n}`, atualmente fechada |
 | #`{n}` closed | Issue #`{n}` fechada |
@@ -363,6 +373,10 @@ in its place, never for another label of the same shape.
 | Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Mostrar “`{name}`” no rodapé |
 | Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Adicionar “`{name}`” ao rodapé |
 | Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Remover “`{name}`” do rodapé |
+| `{name}` not installed | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` não instalado |
+| `{name}` update required | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | Atualização necessária de `{name}` |
+| Install `{name}` | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | Instalar `{name}` |
+| Update `{name}` | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | Atualizar `{name}` |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Ativar o marketplace “`{name}`” |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Atualizar o marketplace “`{name}`” |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Remover o marketplace “`{name}`” |

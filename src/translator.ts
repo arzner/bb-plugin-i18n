@@ -448,7 +448,25 @@ const ONLY_NAME_HINTS: ReadonlySet<NamePlace> = new Set<NamePlace>([
   "automation",
   "csv",
   "marketplace",
+  "provider-notice",
 ]);
+/**
+ * bb 0.52's notice in the compose area about a provider whose CLI it cannot
+ * use (root-compose `dl`, #294): a `section` named by the notice's title,
+ * around an alert with the title and the description in two `p`s, and the
+ * action's button in a wrapper after them. The title is the provider's
+ * display name and one of these endings; the description's first text is
+ * the verb, the same name, and `PROVIDER_NOTICE_DESCRIPTION`. The place
+ * `provider-notice` of the name hints: its hints hold the provider's name.
+ */
+const PROVIDER_NOTICE_TITLES = [
+  { ending: " not installed", verb: "Install" },
+  { ending: " update required", verb: "Update" },
+] as const;
+const PROVIDER_NOTICE_DESCRIPTION = " before starting a thread.";
+const PROVIDER_NOTICE = 'section[aria-label] > [role="alert"]';
+const PROVIDER_NOTICE_TITLE = `${PROVIDER_NOTICE} > div:first-child > div > p:first-child`;
+const PROVIDER_NOTICE_BUTTON = `${PROVIDER_NOTICE} > div:nth-child(2):last-child > button`;
 /**
  * The end of the `aria-label` bb 0.52's file preview gives a CSV file's
  * table (FilePreview: `${name} CSV preview`), the place `csv` of the name
@@ -1941,7 +1959,9 @@ export class Translator {
     }
     // The title of an Account Pooler's dialog that names an account
     // ("Remove <label>?"), and a usage notice that names a machine
-    // ("<machine> is offline. …"): by the place's name hints only. First:
+    // ("<machine> is offline. …"), and the title and the button of a
+    // provider's notice in the compose area ("Pi not installed", "Install
+    // Pi"): by the place's name hints only. First:
     // on a phone the dialog is a drawer labelled by its title, which reads
     // like a group's touch sheet (`sheetTitle`). The details dialog's
     // "Last used" with a machine ("3h ago · Server"): the time by its own
@@ -1949,6 +1969,7 @@ export class Translator {
     let placed = this.accountDialogTitle(node, english);
     if (placed === undefined) placed = this.accountLastUsed(node, english);
     if (placed === undefined) placed = this.usageNotice(node, english);
+    if (placed === undefined) placed = this.providerNotice(node, english);
     if (placed !== undefined) {
       const next = placed ?? (ours ? english : null);
       if (next !== null) this.writeTranslation(node, english, next);
@@ -2506,11 +2527,20 @@ export class Translator {
    *   (`sortableLabel`), its label read from the row, or from the hint for
    *   the footer's own icons; `shown` gives the label as the row shows it
    *   (`shownLabel`).
+   * - `provider-notice`: the `section` around a provider's notice in the
+   *   compose area, named by the notice's title (`providerNoticeName`).
    *
    * `names` lists what the hint may hold, each a name or the names of a
    * hint with several, in order.
    */
   private namePlace(element: Element, attribute: string, english: string): NamedPlace | null {
+    // A provider's notice in the compose area: the section bb names by the
+    // notice's title, "<provider> not installed".
+    if (attribute === "aria-label" && element.localName === "section") {
+      const alert = element.querySelector(':scope > [role="alert"]');
+      const notice = alert === null ? null : this.providerNoticeName(alert);
+      if (notice !== null && english === notice.title) return { place: "provider-notice", names: [notice.name] };
+    }
     // A CSV file's table: bb's hint is the file's name and its own words
     // after it, so the name is the hint without them.
     if (attribute === "aria-label" && english.endsWith(CSV_TABLE_HINT) && element.matches(CSV_TABLE)) {
@@ -2855,6 +2885,54 @@ export class Translator {
     const name = english.slice(0, english.length - ending.length);
     if (name.trim().length === 0 || this.userLabel(node, notice, english)) return undefined;
     return this.nameHints?.translate("usage-machine", english, name) ?? null;
+  }
+
+  /**
+   * The translation of `english`, the title or the action's button of a
+   * provider's notice in the compose area (`PROVIDER_NOTICE`, #294): the
+   * `provider-notice` name hint's with the provider's name kept as written
+   * ("Pi not installed", "Install Pi"), or `null` (English) where no entry
+   * gives it. The notice is bb's when its description names the same
+   * provider (`providerNoticeName`), so a title of another notice that ends
+   * the same way ("Pi CLI not installed", #244) goes the usual way.
+   * `undefined` for any other text, the button's "Installing…" too, and for
+   * a text the user's own entries translate as a whole (`userLabel`).
+   */
+  private providerNotice(node: Text, english: string): string | null | undefined {
+    const parent = node.parentElement;
+    if (parent === null || (parent.localName !== "p" && parent.localName !== "button")) return undefined;
+    const title = parent.matches(PROVIDER_NOTICE_TITLE);
+    if (!title && !parent.matches(PROVIDER_NOTICE_BUTTON)) return undefined;
+    const notice = this.providerNoticeName(parent.closest('[role="alert"]')!);
+    if (notice === null) return undefined;
+    if (english !== (title ? notice.title : `${notice.verb} ${notice.name}`)) return undefined;
+    if (this.userLabel(node, parent, english)) return undefined;
+    return this.nameHints?.translate("provider-notice", english, notice.name) ?? null;
+  }
+
+  /**
+   * The provider a notice in the compose area (`alert`, the
+   * `PROVIDER_NOTICE`'s alert) is about, as bb wrote its name, with the
+   * notice's title and the verb of its action, all English: the title is
+   * the name and one of `PROVIDER_NOTICE_TITLES`' endings, a text of its
+   * own, and the description's first text says the verb, the same name and
+   * `PROVIDER_NOTICE_DESCRIPTION` ("Pi not installed", "Install Pi before
+   * starting a thread."). `null` for any other notice.
+   */
+  private providerNoticeName(alert: Element): { name: string; title: string; verb: string } | null {
+    const heading = alert.querySelector(":scope > div:first-child > div > p:first-child");
+    const description = heading?.nextElementSibling;
+    if (heading == null || description?.localName !== "p") return null;
+    const title = heading.firstChild;
+    const first = description.firstChild;
+    if (heading.childNodes.length !== 1 || title?.nodeType !== Node.TEXT_NODE || first?.nodeType !== Node.TEXT_NODE) return null;
+    const english = this.englishOf(title as Text);
+    const shape = PROVIDER_NOTICE_TITLES.find(({ ending }) => english.length > ending.length && english.endsWith(ending));
+    if (shape === undefined) return null;
+    const name = english.slice(0, english.length - shape.ending.length);
+    if (name.trim().length === 0) return null;
+    if (this.englishOf(first as Text) !== `${shape.verb} ${name}${PROVIDER_NOTICE_DESCRIPTION}`) return null;
+    return { name, title: english, verb: shape.verb };
   }
 
   /**

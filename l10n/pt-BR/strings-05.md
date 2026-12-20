@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This version is incompatible with bb. | Esta versão é incompatível com o bb. | ToolsView (text) | `src/bb-0.51-07.json` |
+| This version of the bb app can't sign in to bb on its own. | Esta versão do app do bb não consegue entrar no bb sozinha. | root-compose (updateReason) | `src/bb-0.52-01.json` |
 | This will open an application on this device. | Isto vai abrir um aplicativo neste dispositivo. | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
 | This will stop current work. | Isto vai parar o trabalho atual. | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
 | This workflow panel has invalid run parameters. | Este painel de fluxo de trabalho tem parâmetros de execução inválidos. | plugin workflows (text) | `src/bb-0.51-10.json` |

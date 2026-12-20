@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This version is incompatible with bb. | 이 버전은 bb와 호환되지 않습니다. | ToolsView (text) | `src/bb-0.51-07.json` |
+| This version of the bb app can't sign in to bb on its own. | 이 버전의 bb 앱은 스스로 bb에 로그인할 수 없습니다. | root-compose (updateReason) | `src/bb-0.52-01.json` |
 | This will open an application on this device. | 이 기기에서 애플리케이션이 열립니다. | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
 | This will stop current work. | 현재 작업이 중지됩니다. | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
 | This workflow panel has invalid run parameters. | 이 워크플로 패널의 실행 매개 변수가 올바르지 않습니다. | plugin workflows (text) | `src/bb-0.51-10.json` |

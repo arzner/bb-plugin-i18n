@@ -64,6 +64,14 @@
   "de": "Installierte Version unbekannt"
  },
  {
+  "en": "Installed version unknown; requires a newer version",
+  "de": "Installierte Version unbekannt; neuere Version erforderlich"
+ },
+ {
+  "en": "Installed version unknown; newer release available",
+  "de": "Installierte Version unbekannt; neueres Release verfügbar"
+ },
+ {
   "en": "Installing plugin…",
   "de": "Plugin wird installiert…"
  },

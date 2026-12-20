@@ -499,6 +499,8 @@
 | Installed plugins | Installierte Plugins | index (label) | `src/bb-0.50-05.json` |
 | Installed plugins settings | Einstellungen der installierten Plugins |  | `src/bb-0.50-09.json` |
 | Installed version unknown | Installierte Version unbekannt | root-compose (text) | `src/bb-0.50-03.json` |
+| Installed version unknown; newer release available | Installierte Version unbekannt; neueres Release verfügbar |  | `src/bb-0.50-03.json` |
+| Installed version unknown; requires a newer version | Installierte Version unbekannt; neuere Version erforderlich |  | `src/bb-0.50-03.json` |
 | Installed: | Installiert: |  | `src/bb-0.50-20.json` |
 | Installing | Wird installiert | plugin skills (text) | `src/bb-0.50-19.json` |
 | Installing plugin | Plugin wird installiert |  | `src/bb-0.50-09.json` |
@@ -1009,7 +1011,5 @@
 | More terminal keys | Weitere Terminaltasten | ThreadTerminalView (label) | `src/bb-0.50-24.json` |
 | More update options | Weitere Update-Optionen | SettingsView (triggerLabel) | `src/bb-0.50-20.json` |
 | Most first | Meiste zuerst | ToolsView (desc) | `src/bb-0.50-25.json` |
-| Mount only nearby rows in long timelines and expanded timeline details. | In langen Verläufen und aufgeklappten Verlaufsdetails nur Zeilen in der Nähe rendern. |  | `src/bb-0.50-10.json` |
-| Move | Verschieben | workspace-route (text) | `src/bb-0.50-26.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

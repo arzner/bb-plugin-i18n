@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading hosts… | 正在載入主機… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
+| Loading image | 正在載入圖片 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
 | Loading image… | 正在載入圖片… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
 | Loading latest messages… | 正在載入最新訊息… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading launch options… | 正在載入啟動選項… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
@@ -1012,7 +1014,5 @@
 | Release notes | 版本資訊 | plugin skills (label) | `src/bb-0.51-05.json` |
 | released from | 已脫離 | thread-detail (release) | `src/bb-0.51-07.json` |
 | Relevance | 相關性 | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
-| Reload | 重新載入 | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
-| Reload bb | 重新載入 bb | index (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

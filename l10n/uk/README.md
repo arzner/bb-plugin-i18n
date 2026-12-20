@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4430 |
+| translated | 4432 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 202 |
-| hints with the name their place shows | 61 |
+| templates | 212 |
+| hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 23 |
@@ -70,10 +70,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Current: |
-| [2](strings-02.md) | Cursor | Loading hosts… |
-| [3](strings-03.md) | Loading image | Reload |
-| [4](strings-04.md) | Reload bb | This version is incompatible with bb. |
-| [5](strings-05.md) | This version of the bb app can't sign in… | → rendering first cut |
+| [2](strings-02.md) | Cursor | Loading folders… |
+| [3](strings-03.md) | Loading footer customization | released from |
+| [4](strings-04.md) | Relevance | This thread's model options are still lo… |
+| [5](strings-05.md) | This thread’s machine was removed. You c… | → rendering first cut |
 
 ## Templates
 
@@ -239,6 +239,16 @@ examples of the numbers it is used for.
 | `{name}` CLI not installed | CLI `{name}` не встановлено |
 | `{name}` update needed | Потрібне оновлення `{name}` |
 | Install `{name}` so bb can start `{name}` sessions. | Встанови `{name}`, щоб bb міг запускати сеанси `{name}`. |
+| `{name}`; required `{name2}`+ | `{name}`; потрібна версія `{name2}`+ |
+| Installed version unknown; required `{name}`+ | Встановлена версія невідома; потрібна версія `{name}`+ |
+| `{name}`; requires a newer version | `{name}`; потрібна новіша версія |
+| `{name}`; newer release available | `{name}`; доступний новіший випуск |
+| Installed version unknown -\> `{name}` | Встановлена версія невідома -\> `{name}` |
+| Install `{name}` before starting a thread. | Встанови `{name}`, перш ніж починати тред. |
+| Update `{name}` before starting a thread. | Онови `{name}`, перш ніж починати тред. |
+| Installed `{name}`; version `{name2}` or newer is required. | Встановлено версію `{name}`; потрібна версія `{name2}` або новіша. |
+| Installed `{name}`; a newer version is required. | Встановлено версію `{name}`; потрібна новіша версія. |
+| Version `{name}` or newer is required. | Потрібна версія `{name}` або новіша. |
 | Change issue #`{n}` state, currently open | Змінити статус задачі #`{n}`, зараз відкрито |
 | Change issue #`{n}` state, currently closed | Змінити статус задачі #`{n}`, зараз закрито |
 | #`{n}` closed | Задачу #`{n}` закрито |
@@ -364,6 +374,10 @@ in its place, never for another label of the same shape.
 | Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Показати «`{name}`» на нижній панелі |
 | Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Додати «`{name}`» на нижню панель |
 | Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Прибрати «`{name}`» з нижньої панелі |
+| `{name}` not installed | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` не встановлено |
+| `{name}` update required | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | Потрібне оновлення `{name}` |
+| Install `{name}` | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | Встановити `{name}` |
+| Update `{name}` | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | Оновити `{name}` |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Увімкнути маркетплейс «`{name}`» |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Оновити маркетплейс «`{name}`» |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Прибрати маркетплейс «`{name}`» |

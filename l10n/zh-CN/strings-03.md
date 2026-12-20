@@ -463,6 +463,8 @@
 | Installed plugins | 已安装的插件 | index (label) | `src/bb-0.51-06.json` |
 | Installed plugins settings | 已安装插件设置 |  | `src/bb-0.51-02.json` |
 | Installed version unknown | 已安装版本未知 | root-compose (text) | `src/bb-0.51-06.json` |
+| Installed version unknown; newer release available | 已安装版本未知；有更新的发布 |  | `src/bb-0.51-06.json` |
+| Installed version unknown; requires a newer version | 已安装版本未知；需要更新的版本 |  | `src/bb-0.51-06.json` |
 | Installed: | 已安装： |  | `src/bb-0.51-12.json` |
 | Installing | 正在安装 | plugin skills (text) | `src/bb-0.51-12.json` |
 | Installing plugin | 正在安装插件 |  | `src/bb-0.51-02.json` |
@@ -1009,7 +1011,5 @@
 | Navigation rail, reusable prompts, and notification controls | 导航侧轨、可复用的提示词和通知控制 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | Needs a key | 需要密钥 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Needs attention | 需要关注 | ToolsView (label) | `src/bb-0.51-06.json` |
-| needs attention | 需要关注 |  | `core.json` |
-| Needs configuration | 需要配置 | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

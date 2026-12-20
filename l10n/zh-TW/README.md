@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4431 |
+| translated | 4433 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 203 |
-| hints with the name their place shows | 61 |
+| templates | 213 |
+| hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
 | sentences translated as one unit | 68 |
@@ -69,10 +69,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Current: |
-| [2](strings-02.md) | Cursor | Loading image |
-| [3](strings-03.md) | Loading image… | Reload bb |
-| [4](strings-04.md) | Reload failed | This version of the bb app can't sign in… |
-| [5](strings-05.md) | This will open an application on this de… | → rendering first cut |
+| [2](strings-02.md) | Cursor | Loading footer customization |
+| [3](strings-03.md) | Loading hosts… | Relevance |
+| [4](strings-04.md) | Reload | This thread’s machine was removed. You c… |
+| [5](strings-05.md) | This version is incompatible with bb. | → rendering first cut |
 
 ## Templates
 
@@ -237,6 +237,16 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | `{name}` CLI not installed | 未安裝 `{name}` CLI |
 | `{name}` update needed | `{name}` 需要更新 |
 | Install `{name}` so bb can start `{name}` sessions. | 安裝 `{name}`，讓 bb 能啟動 `{name}` 工作階段。 |
+| `{name}`; required `{name2}`+ | `{name}`；需要 `{name2}`+ |
+| Installed version unknown; required `{name}`+ | 已安裝版本未知；需要 `{name}`+ |
+| `{name}`; requires a newer version | `{name}`；需要較新的版本 |
+| `{name}`; newer release available | `{name}`；有較新的版本 |
+| Installed version unknown -\> `{name}` | 已安裝版本未知 -\> `{name}` |
+| Install `{name}` before starting a thread. | 開始對話前請先安裝 `{name}`。 |
+| Update `{name}` before starting a thread. | 開始對話前請先更新 `{name}`。 |
+| Installed `{name}`; version `{name2}` or newer is required. | 已安裝 `{name}`；需要 `{name2}` 或更新版本。 |
+| Installed `{name}`; a newer version is required. | 已安裝 `{name}`；需要較新的版本。 |
+| Version `{name}` or newer is required. | 需要 `{name}` 或更新版本。 |
 | Change issue #`{n}` state, currently open | 變更 Issue #`{n}` 的狀態，目前為開啟狀態 |
 | Change issue #`{n}` state, currently closed | 變更 Issue #`{n}` 的狀態，目前為已關閉狀態 |
 | #`{n}` closed | Issue #`{n}` 已關閉 |
@@ -362,6 +372,10 @@ in its place, never for another label of the same shape.
 | Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 在頁尾顯示「`{name}`」 |
 | Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 在頁尾新增「`{name}`」 |
 | Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 從頁尾移除「`{name}`」 |
+| `{name}` not installed | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | 未安裝 `{name}` |
+| `{name}` update required | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 需要更新 |
+| Install `{name}` | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | 安裝 `{name}` |
+| Update `{name}` | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | 更新 `{name}` |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 啟用外掛市集「`{name}`」 |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 重新整理外掛市集「`{name}`」 |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 移除外掛市集「`{name}`」 |

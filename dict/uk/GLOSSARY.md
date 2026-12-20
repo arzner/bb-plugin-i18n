@@ -418,6 +418,20 @@ format is described in the README ("Templates with numbers and names").
     description «Встанови {name}, щоб bb міг запускати сеанси {name}.» (the same
     provider's name twice), and «Потрібне оновлення {name}»; the provider's name
     as written.
+    The update notices' descriptions (#293), the versions as written: «{name};
+    потрібна версія {name2}+», «{name}; потрібна новіша версія», «{name};
+    доступний новіший випуск»; with bb's "Installed version unknown" for the
+    version «Встановлена версія невідома; потрібна версія {name}+», «Встановлена
+    версія невідома; потрібна новіша версія», «Встановлена версія невідома;
+    доступний новіший випуск», «Встановлена версія невідома -> {name}» ("0.30.1
+    -> 0.41.0" has no words and stays as it is). The notice of a provider bb has
+    no install action for (#294): its title «{name} не встановлено», «Потрібне
+    оновлення {name}» and its button «Встановити {name}», «Оновити {name}» (name
+    hints of the place `provider-notice`), its description «Встанови {name},
+    перш ніж починати тред.», «Онови {name}, перш ніж починати тред.», and bb's
+    version sentence after it «Встановлено версію {name}; потрібна версія
+    {name2} або новіша.», «Встановлено версію {name}; потрібна новіша версія.»,
+    «Потрібна версія {name} або новіша.»; the provider's name as written.
 
 ## Sentences split into pieces (rows.json)
 

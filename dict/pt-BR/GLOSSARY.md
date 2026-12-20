@@ -475,6 +475,21 @@ the format is described in the README ("Templates with numbers and names").
     description «Instale {name} para que o bb possa iniciar sessões de {name}.»
     (the same provider's name twice), and «Atualização necessária de {name}»;
     the provider's name as written.
+    The update notices' descriptions (#293), the versions as written: «{name};
+    requer {name2}+», «{name}; requer uma versão mais nova», «{name}; há uma
+    versão mais nova»; with bb's "Installed version unknown" for the version
+    «Versão instalada desconhecida; requer {name}+», «Versão instalada
+    desconhecida; requer uma versão mais nova», «Versão instalada desconhecida;
+    há uma versão mais nova», «Versão instalada desconhecida -> {name}» ("0.30.1
+    -> 0.41.0" has no words and stays as it is). The notice of a provider bb has
+    no install action for (#294): its title «{name} não instalado», «Atualização
+    necessária de {name}» and its button «Instalar {name}», «Atualizar {name}»
+    (name hints of the place `provider-notice`), its description «Instale {name}
+    antes de iniciar uma conversa.», «Atualize {name} antes de iniciar uma
+    conversa.», and bb's version sentence after it «Versão instalada: {name}; é
+    necessária a versão {name2} ou mais nova.», «Versão instalada: {name}; é
+    necessária uma versão mais nova.», «É necessária a versão {name} ou mais
+    nova.»; the provider's name as written.
 
 ## Sentences split into pieces (rows.json)
 

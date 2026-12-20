@@ -438,6 +438,22 @@ format is described in the README ("Templates with numbers and names").
     (#244): «CLI de {name} no instalada», its description «Instala {name} para
     que bb pueda iniciar sesiones de {name}.» (the same provider's name twice),
     and «{name} requiere actualización»; the provider's name as written.
+    The update notices' descriptions (#293), the versions as written: «{name};
+    se requiere {name2}+», «{name}; se requiere una versión más reciente»,
+    «{name}; hay una versión más reciente»; with bb's "Installed version
+    unknown" for the version «Versión instalada desconocida; se requiere
+    {name}+», «Versión instalada desconocida; se requiere una versión más
+    reciente», «Versión instalada desconocida; hay una versión más reciente»,
+    «Versión instalada desconocida -> {name}» ("0.30.1 -> 0.41.0" has no words
+    and stays as it is). The notice of a provider bb has no install action for
+    (#294): its title «{name} no instalado», «{name} requiere actualización» and
+    its button «Instalar {name}», «Actualizar {name}» (name hints of the place
+    `provider-notice`), its description «Instala {name} antes de iniciar un
+    hilo.», «Actualiza {name} antes de iniciar un hilo.», and bb's version
+    sentence after it «Versión instalada: {name}; se requiere la versión {name2}
+    o posterior.», «Versión instalada: {name}; se requiere una versión más
+    reciente.», «Se requiere la versión {name} o posterior.»; the provider's
+    name as written.
 
 ## Sentences split into pieces (rows.json)
 

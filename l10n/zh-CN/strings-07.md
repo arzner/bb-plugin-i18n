@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Wrote | 已写入 |  | `src/bb-0.51-05.json` |
+| Wrote a failing test | 已编写一个失败的测试 |  | `src/bb-0.51-05.json` |
 | Wrote file | 已写入文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
 | Wrote files | 已写入文件 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
 | Wrote plan | 已编写计划 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |

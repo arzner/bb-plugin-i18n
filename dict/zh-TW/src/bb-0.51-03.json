@@ -1044,6 +1044,14 @@
   "zh-TW": "已安裝版本未知"
  },
  {
+  "en": "Installed version unknown; requires a newer version",
+  "zh-TW": "已安裝版本未知；需要較新的版本"
+ },
+ {
+  "en": "Installed version unknown; newer release available",
+  "zh-TW": "已安裝版本未知；有較新的版本"
+ },
+ {
   "en": "Installed:",
   "zh-TW": "已安裝："
  },
