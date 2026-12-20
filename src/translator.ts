@@ -16,7 +16,7 @@ import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import { CONTEXT_MARKUPS, type ContextMarkup, type ContextProbe, type ContextRules } from "./context.js";
 import type { RowEntry, RowMatch, RowPiece, RowRules } from "./rows.js";
 import type { NamePlace, NameHintRules, PlaceNames } from "./name-hints.js";
-import { LABEL_SEPARATOR } from "./patterns.js";
+import { LABEL_SEPARATOR, LINE_BREAK } from "./patterns.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
 import type { TitleRules } from "./titles.js";
@@ -255,6 +255,16 @@ const NAME_STAND_IN = "\uE000";
 const THREAD_LINK = "a[data-sidebar-thread-id]";
 /** bb's ThreadTitle: its `title` is the thread's title as the row shows it. */
 const THREAD_TITLE = ".bb-thread-title";
+/**
+ * The button that folds a thread's child rows in the sidebar (bb 0.52
+ * thread-list's `Ur` in a thread's row): its `aria-label` "Expand <title>
+ * threads" or "Collapse <title> threads" holds the thread's title (#154).
+ * bb puts it in the span right after the row's link, beside the title.
+ * The same component folds a group (in the group's header, no thread link
+ * before it); the row's menu ("Thread actions") has no marker; the child
+ * threads card's own collapse button is outside the sidebar.
+ */
+const THREAD_TOGGLE = `${THREAD_LINK} + span > button[data-sidebar-rename-anchor][aria-expanded]`;
 /** Around a section's header: the section's id, also for a nested section. */
 const SECTION_GROUP = "[data-sidebar-section-id]";
 /** Around a project's header (organized by project). */
@@ -1328,19 +1338,22 @@ export class Translator {
   }
 
   /**
-   * The link over a thread's row reads the title its row shows
-   * (`threadTitle`): when bb puts a title back (a rename given up: the
-   * input goes, the title returns, the link's hint stays) or changes its
-   * `title`, the row's link is looked at again.
+   * The link over a thread's row and the row's toggle read the title the
+   * row shows (`threadTitle`, `threadToggleTitle`): when bb puts a title
+   * back (a rename given up: the input goes, the title returns, the hints
+   * stay) or changes its `title`, the row's link and toggle are looked at
+   * again.
    */
   private queueThreadLink(node: Node): void {
-    if (this.nameHints === null || node.nodeType !== Node.ELEMENT_NODE) return;
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
     const element = node as Element;
     const title = element.matches(THREAD_TITLE) ? element : element.querySelector(THREAD_TITLE);
     const row = title?.closest(SIDEBAR_ROW);
     if (row == null) return;
-    const link = [...row.querySelectorAll(THREAD_LINK)].find((found) => found.closest(SIDEBAR_ROW) === row);
-    if (link !== undefined && !element.contains(link)) this.queue.add(link);
+    const hints = this.nameHints === null ? THREAD_TOGGLE : `${THREAD_LINK}, ${THREAD_TOGGLE}`;
+    for (const found of row.querySelectorAll(hints)) {
+      if (found.closest(SIDEBAR_ROW) === row && !element.contains(found)) this.queue.add(found);
+    }
   }
 
   /**
@@ -3907,14 +3920,18 @@ export class Translator {
    * of the sidebar group whose header holds the element, of the machine
    * whose row in Settings → Machines holds it (its link and menu button),
    * or whose row of the concurrency limit holds it (its field's
-   * `aria-label` "<name> thread limit"); the short label of the question
-   * whose answer field it is ("<short label> answer"). `null` elsewhere,
+   * `aria-label` "<name> thread limit"); the title of the thread whose
+   * sidebar row's toggle it is ("Collapse <title> threads", #154); the
+   * short label of the question whose answer field it is ("<short label>
+   * answer"). `null` elsewhere,
    * and where the name is bb's own ("Unknown machine", "Question 2" on the
    * second question).
    */
   private hintName(element: Element, attribute: string, english: string): string | null {
     const place = personNamedGroup(element) ?? machineRowName(element, attribute);
     if (place !== null) return this.namedByBb(place.label) ? null : place.name;
+    const title = threadToggleTitle(element);
+    if (title !== null) return title;
     if (attribute !== "aria-label" || !english.endsWith(ANSWER_SUFFIX) || !element.matches(ANSWER_FIELD)) return null;
     const label = english.slice(0, -ANSWER_SUFFIX.length);
     return label.trim().length === 0 || label === questionTabFallback(questionPosition(element)) ? null : label;
@@ -3950,19 +3967,29 @@ export class Translator {
    * `{label}`) value can take in, so a template that reads part of the
    * name as its own words does not match ("Open workspace in QA thread
    * limit" of a machine "Open workspace in QA" is "{name} thread limit",
-   * not "Open workspace in {name}"). A hint that does not hold the name as
-   * bb wrote it is matched as it reads.
+   * not "Open workspace in {name}"). A name that is also one of the hint's
+   * own words stands there more than once ("Collapse threads threads" of a
+   * thread titled "threads"): where no template reads every place as the
+   * name, each place alone is tried, from the first. A name on several lines
+   * is no template's `{name}` (patterns.ts), so none puts it back: the
+   * stand-in would hide its line break. A hint that does not hold the name
+   * as bb wrote it is matched as it reads.
    */
   private wholeNameTemplate(english: string, name: string): Resolution {
-    const standIn = english.includes(NAME_STAND_IN) ? null : replaceWord(english, name, NAME_STAND_IN);
-    if (standIn === null || standIn === english) {
-      const found = resolveValue(NO_ENTRIES, english, this.templates, null);
-      return found.output !== null && found.output.includes(name) ? found : { ...found, output: null };
+    if (LINE_BREAK.test(name)) return { key: normalizeKey(english), output: null };
+    let first: Resolution | null = null;
+    if (!english.includes(NAME_STAND_IN)) {
+      for (const standIn of wordReadings(english, name, NAME_STAND_IN)) {
+        const found = resolveValue(NO_ENTRIES, standIn, this.templates, null);
+        if (found.output !== null && found.output.includes(NAME_STAND_IN)) {
+          return { ...found, output: found.output.split(NAME_STAND_IN).join(name) };
+        }
+        first ??= found;
+      }
     }
-    const found = resolveValue(NO_ENTRIES, standIn, this.templates, null);
-    return found.output !== null && found.output.includes(NAME_STAND_IN)
-      ? { ...found, output: found.output.split(NAME_STAND_IN).join(name) }
-      : { ...found, output: null };
+    if (first !== null) return { ...first, output: null };
+    const found = resolveValue(NO_ENTRIES, english, this.templates, null);
+    return found.output !== null && found.output.includes(name) ? found : { ...found, output: null };
   }
 
   /**
@@ -5457,6 +5484,23 @@ function trailingSiblingRow(found: RowPieces, match: RowMatch, smaller: Element)
 }
 
 /**
+ * The title of the thread whose sidebar row's toggle (`THREAD_TOGGLE`) is
+ * `element`: its hint "Expand <title> threads" or "Collapse <title> threads"
+ * holds the title, which a template must put back whole. A title "3 child"
+ * makes the same hint as the child threads card's "Collapse 3 child
+ * threads", whose count template has more words than "Collapse {name}
+ * threads" (#154). `null` for any other element (a group's toggle:
+ * `personNamedGroup`), or where the row shows no title. The row's other
+ * buttons ("Thread actions", "Archive") are bb's own whatever the title.
+ */
+function threadToggleTitle(element: Element): string | null {
+  if (!element.matches(THREAD_TOGGLE)) return null;
+  // The selector holds the row's link right before the toggle's span.
+  const title = threadTitle(element.parentElement!.previousElementSibling!);
+  return title === null || title.trim().length === 0 ? null : title;
+}
+
+/**
  * The title of the thread whose row in the sidebar holds `link`, its link,
  * exactly as the row shows it: the `title` of bb's ThreadTitle in the same
  * row (a child thread's row has its own). `null` when the row shows none,
@@ -5519,22 +5563,49 @@ function childCardKind(card: Element): ChildCardKind | null {
 }
 
 /**
+ * The readings of `text` with `word` as one value (`wholeNameTemplate`):
  * `text` with each place where `word` stands as a word (between spaces or
- * the ends, as `holdsWord` reads it) written as `by`.
+ * the ends, as `holdsWord` reads it) written as `by`, a place that overlaps
+ * one taken before left as it is; where it stands at several places
+ * (overlapping ones too), then `text` with each of them alone written as
+ * `by`, in order, each built when the caller asks for it. None where it
+ * stands nowhere.
  */
-function replaceWord(text: string, word: string, by: string): string {
-  let out = "";
-  let from = 0;
+function* wordReadings(text: string, word: string, by: string): Generator<string> {
+  // Every place, also one that overlaps the one before: a title "Collapse
+  // Collapse" stands in "Collapse Collapse Collapse threads" from the first
+  // word and from the second.
+  const places: number[] = [];
   for (let at = text.indexOf(word); at !== -1 && word.length > 0; at = text.indexOf(word, at + 1)) {
-    if (at < from) continue;
     const end = at + word.length;
     const before = at === 0 || /\s/.test(text[at - 1]!);
     const after = end === text.length || /\s/.test(text[end]!);
-    if (!before || !after) continue;
-    out += text.slice(from, at) + by;
-    from = end;
+    if (before && after) places.push(at);
   }
-  return out + text.slice(from);
+  const written = (at: readonly number[]) => {
+    let out = "";
+    let last = 0;
+    for (const place of at) {
+      out += text.slice(last, place) + by;
+      last = place + word.length;
+    }
+    return out + text.slice(last);
+  };
+  if (places.length === 0) return;
+  // Every place at once, from the first, skipping a place that overlaps one
+  // taken; then each place alone, where there are several, one by one as
+  // the caller asks for them.
+  const apart: number[] = [];
+  for (const place of places) {
+    if (apart.length === 0 || place >= apart[apart.length - 1]! + word.length) apart.push(place);
+  }
+  const all = written(apart);
+  yield all;
+  if (places.length === 1) return;
+  for (const place of places) {
+    const reading = written([place]);
+    if (reading !== all) yield reading;
+  }
 }
 
 function holdsWord(text: string, word: string): boolean {
