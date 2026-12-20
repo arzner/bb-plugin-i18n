@@ -463,6 +463,19 @@ format is described in the README ("Templates with numbers and names").
     description bb에서 {name} 세션을 시작하려면 {name} 설치가 필요합니다. (the same provider's
     name twice; no particle after `{name}`: 설치 follows it as a noun, rule 4),
     and {name} 업데이트 필요; the provider's name as written.
+    The update notices' descriptions (#293), the versions as written: “{name};
+    {name2} 이상 필요”, “{name}; 더 새로운 버전 필요”, “{name}; 새 릴리스 있음”; with bb's
+    "Installed version unknown" for the version “설치된 버전을 알 수 없음; {name} 이상 필요”,
+    “설치된 버전을 알 수 없음; 더 새로운 버전 필요”, “설치된 버전을 알 수 없음; 새 릴리스 있음”, “설치된 버전을 알 수 없음
+    -> {name}” ("0.30.1 -> 0.41.0" has no words and stays as it is). The
+    composer's notice of a provider whose CLI is missing or too old (#294): its
+    title “{name} 미설치”, “{name} 업데이트 필요” and its button “{name} 설치”, “{name}
+    업데이트” (shown when bb has an install action; name hints of the place
+    `provider-notice`), its description “스레드를 시작하기 전에 {name} 설치가 필요합니다.”, “스레드를
+    시작하기 전에 {name} 업데이트가 필요합니다.”, and bb's version sentence after it “설치된 버전:
+    {name}; {name2} 이상 버전이 필요합니다.”, “설치된 버전: {name}; 더 새로운 버전이 필요합니다.”, “{name}
+    이상 버전이 필요합니다.” (no particle after `{name}`, rule 4); the provider's name as
+    written.
 
 ## Sentences split into pieces (rows.json)
 

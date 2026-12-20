@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.60 (bb 0.52.0)
+## 0.12.61 (bb 0.52.0)
 
 - The Account Pooler's details dialog: the line under each usage window,
   "42% · resets in 2h 5m · other accounts preferred from 98%", reads in
@@ -13,6 +13,33 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   the reset ("resets in <h>h <m>m", "resets in <m>m", "resets <date>")
   and one without a reset; the reset is worded as in the usage views. The
   usage ("42%", "—") and the date stay as bb wrote them.
+
+## 0.12.60 (bb 0.52.0)
+
+- The descriptions of a provider's update notices in the compose area
+  read in all nine languages (#293): "0.30.1; required 0.40.0+",
+  "0.30.1; requires a newer version", "0.30.1; newer release available"
+  («0.30.1; нужна версия 0.40.0+»), also with bb's "Installed version
+  unknown" for the version, and "Installed version unknown -> 0.41.0".
+  The versions stay as written; "0.30.1 -> 0.41.0" has no words and stays
+  as it is.
+- The composer's notice for the chosen provider when its CLI is missing
+  or too old reads in all nine languages (#294): its title and
+  hint "<provider> not installed" / "<provider> update required" («Pi не
+  установлен»), its description "Install <provider> before starting a
+  thread." / "Update <provider> before starting a thread." with bb's
+  version sentence after it ("Installed 0.30.1; version 0.40.0 or newer
+  is required.", "Version 0.40.0 or newer is required."), and its button
+  "Install <provider>" / "Update <provider>", which bb shows when it has
+  an install action for the provider. The title and the button are
+  name hints of a new place, `provider-notice`: they read only in that
+  notice, where the description names the same provider, so the same
+  words elsewhere ("Task deploy is not installed", a plugin's install
+  button) are untouched. The provider's name stays as written.
+- Glossaries: the decision item of name hints lists the new entries.
+- dict/source/templates-excluded.json: six shapes leave the group not
+  looked at yet; "{} {} before starting a thread." (the verb is bb's
+  helper's) gets a group with its reason.
 
 ## 0.12.59 (bb 0.52.0)
 

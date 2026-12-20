@@ -828,6 +828,8 @@
 | Installed by | 安裝者 | ToolsView (label) | `src/bb-0.52-01.json` |
 | Installed plugins | 已安裝的外掛 | index (label) | `src/bb-0.51-03.json` |
 | Installed version unknown | 已安裝版本未知 | root-compose (text) | `src/bb-0.51-03.json` |
+| Installed version unknown; newer release available | 已安裝版本未知；有較新的版本 |  | `src/bb-0.51-03.json` |
+| Installed version unknown; requires a newer version | 已安裝版本未知；需要較新的版本 |  | `src/bb-0.51-03.json` |
 | Installed: | 已安裝： |  | `src/bb-0.51-03.json` |
 | Installing | 正在安裝 | plugin skills (text) | `src/bb-0.51-03.json` |
 | Installing plugin… | 正在安裝外掛… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
@@ -1010,7 +1012,5 @@
 | Loading file preview | 正在載入檔案預覽 | workspace-route (aria-label) | `src/bb-0.51-03.json` |
 | Loading files… | 正在載入檔案… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Loading folders… | 正在載入資料夾… | root-compose (message) | `src/bb-0.51-03.json` |
-| Loading footer customization | 正在載入頁尾自訂 | index (aria-label) | `src/bb-0.51-03.json` |
-| Loading hosts… | 正在載入主機… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

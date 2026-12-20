@@ -828,6 +828,8 @@
 | Installed by | 설치한 주체 | ToolsView (label) | `src/bb-0.52-01.json` |
 | Installed plugins | 설치된 플러그인 | index (label) | `src/bb-0.51-03.json` |
 | Installed version unknown | 설치된 버전을 알 수 없음 | root-compose (text) | `src/bb-0.51-03.json` |
+| Installed version unknown; newer release available | 설치된 버전을 알 수 없음; 새 릴리스 있음 |  | `src/bb-0.51-03.json` |
+| Installed version unknown; requires a newer version | 설치된 버전을 알 수 없음; 더 새로운 버전 필요 |  | `src/bb-0.51-03.json` |
 | Installed: | 설치됨: |  | `src/bb-0.51-03.json` |
 | Installing | 설치 중 | plugin skills (text) | `src/bb-0.51-03.json` |
 | Installing plugin… | 플러그인 설치 중… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
@@ -1010,7 +1012,5 @@
 | Loading file preview | 파일 미리 보기 불러오는 중 | workspace-route (aria-label) | `src/bb-0.51-03.json` |
 | Loading files… | 파일 불러오는 중… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Loading folders… | 폴더 불러오는 중… | root-compose (message) | `src/bb-0.51-03.json` |
-| Loading footer customization | 바닥글 사용자 지정 불러오는 중 | index (aria-label) | `src/bb-0.51-03.json` |
-| Loading hosts… | 호스트 불러오는 중… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

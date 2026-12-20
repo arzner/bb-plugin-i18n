@@ -332,6 +332,23 @@ format is described in the README ("Templates with numbers and names").
     installiert“, its description „Installiere {name}, damit bb Sitzungen mit
     {name} starten kann.“ (the same provider's name twice), and „Update für
     {name} erforderlich“; the provider's name as written.
+    The update notices' descriptions (#293), the versions as written: „{name};
+    erforderlich: {name2}+“, „{name}; neuere Version erforderlich“, „{name};
+    neueres Release verfügbar“; with bb's "Installed version unknown" for the
+    version „Installierte Version unbekannt; erforderlich: {name}+“,
+    „Installierte Version unbekannt; neuere Version erforderlich“, „Installierte
+    Version unbekannt; neueres Release verfügbar“, „Installierte Version
+    unbekannt -> {name}“ ("0.30.1 -> 0.41.0" has no words and stays as it is).
+    The composer's notice of a provider whose CLI is missing or too old (#294):
+    its title „{name} nicht installiert“, „Update für {name} erforderlich“ and
+    its button „{name} installieren“, „{name} aktualisieren“ (shown when bb has
+    an install action; name hints of the place `provider-notice`), its
+    description „Installiere {name}, bevor du einen Thread startest.“,
+    „Aktualisiere {name}, bevor du einen Thread startest.“, and bb's version
+    sentence after it „Installiert: {name}; Version {name2} oder neuer ist
+    erforderlich.“, „Installiert: {name}; eine neuere Version ist
+    erforderlich.“, „Version {name} oder neuer ist erforderlich.“; the
+    provider's name as written.
 
 ## Sentences split into pieces (rows.json)
 

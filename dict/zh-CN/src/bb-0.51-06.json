@@ -692,6 +692,14 @@
   "zh-CN": "已安装版本未知"
  },
  {
+  "en": "Installed version unknown; requires a newer version",
+  "zh-CN": "已安装版本未知；需要更新的版本"
+ },
+ {
+  "en": "Installed version unknown; newer release available",
+  "zh-CN": "已安装版本未知；有更新的发布"
+ },
+ {
   "en": "Installing plugin…",
   "zh-CN": "正在安装插件…"
  },

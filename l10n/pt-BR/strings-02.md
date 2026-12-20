@@ -827,6 +827,8 @@
 | Installed by | Instalado por | ToolsView (label) | `src/bb-0.52-01.json` |
 | Installed plugins | Plugins instalados | index (label) | `src/bb-0.51-03.json` |
 | Installed version unknown | Versão instalada desconhecida | root-compose (text) | `src/bb-0.51-03.json` |
+| Installed version unknown; newer release available | Versão instalada desconhecida; há uma versão mais nova |  | `src/bb-0.51-03.json` |
+| Installed version unknown; requires a newer version | Versão instalada desconhecida; requer uma versão mais nova |  | `src/bb-0.51-03.json` |
 | Installed: | Instalado: |  | `src/bb-0.51-03.json` |
 | Installing | Instalando | plugin skills (text) | `src/bb-0.51-03.json` |
 | Installing plugin… | Instalando plugin… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
@@ -1010,7 +1012,5 @@
 | Loading file preview | Carregando prévia do arquivo | workspace-route (aria-label) | `src/bb-0.51-03.json` |
 | Loading files… | Carregando arquivos… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Loading folders… | Carregando pastas… | root-compose (message) | `src/bb-0.51-03.json` |
-| Loading footer customization | Carregando personalização do rodapé | index (aria-label) | `src/bb-0.51-03.json` |
-| Loading hosts… | Carregando hosts… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6102 |
+| translated | 6104 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 202 |
-| hints with the name their place shows | 61 |
+| templates | 212 |
+| hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 25 |
@@ -71,10 +71,10 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Codex is authenticated with an API key,… |
 | [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to move thread. |
-| [3](strings-03.md) | Failed to move threads. | Memory kind |
-| [4](strings-04.md) | Memory summary | Project name: |
-| [5](strings-05.md) | Project path | Show provider environment resolution and… |
-| [6](strings-06.md) | Show pull request above the composer | Use bb in Russian, German, Simplified Ch… |
+| [3](strings-03.md) | Failed to move threads. | Memory files |
+| [4](strings-04.md) | Memory importance | Project information |
+| [5](strings-05.md) | Project name | Show projects that keep warm worktrees |
+| [6](strings-06.md) | Show provider CLI updates in the sidebar | Use bb from your phone |
 | [7](strings-07.md) | Use bb in Russian, German, Simplified Ch… | 🧠 Extended |
 
 ## Templates
@@ -241,6 +241,16 @@ examples of the numbers it is used for.
 | `{name}` CLI not installed | CLI `{name}` не установлен |
 | `{name}` update needed | Нужно обновление `{name}` |
 | Install `{name}` so bb can start `{name}` sessions. | Установи `{name}`, чтобы bb мог запускать сессии `{name}`. |
+| `{name}`; required `{name2}`+ | `{name}`; нужна версия `{name2}`+ |
+| Installed version unknown; required `{name}`+ | Установленная версия неизвестна; нужна версия `{name}`+ |
+| `{name}`; requires a newer version | `{name}`; нужна более новая версия |
+| `{name}`; newer release available | `{name}`; доступен новый релиз |
+| Installed version unknown -\> `{name}` | Установленная версия неизвестна -\> `{name}` |
+| Install `{name}` before starting a thread. | Установи `{name}`, прежде чем начинать тред. |
+| Update `{name}` before starting a thread. | Обнови `{name}`, прежде чем начинать тред. |
+| Installed `{name}`; version `{name2}` or newer is required. | Установлена версия `{name}`; нужна версия `{name2}` или новее. |
+| Installed `{name}`; a newer version is required. | Установлена версия `{name}`; нужна более новая версия. |
+| Version `{name}` or newer is required. | Нужна версия `{name}` или новее. |
 | Change issue #`{n}` state, currently open | Изменить статус задачи #`{n}`, сейчас открыта |
 | Change issue #`{n}` state, currently closed | Изменить статус задачи #`{n}`, сейчас закрыта |
 | #`{n}` closed | Задача #`{n}` закрыта |
@@ -366,6 +376,10 @@ in its place, never for another label of the same shape.
 | Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Показать «`{name}`» в подвале |
 | Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Добавить «`{name}`» в подвал |
 | Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Убрать «`{name}`» из подвала |
+| `{name}` not installed | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` не установлен |
+| `{name}` update required | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | Нужно обновление `{name}` |
+| Install `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | Установить `{name}` |
+| Update `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | Обновить `{name}` |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Включить маркетплейс «`{name}`» |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Обновить маркетплейс «`{name}`» |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Убрать маркетплейс «`{name}`» |

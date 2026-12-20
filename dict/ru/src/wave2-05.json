@@ -755,6 +755,14 @@
   "context": "components/provider-cli/provider-cli-install.tsx"
  },
  {
+  "en": "Installed version unknown; requires a newer version",
+  "ru": "Установленная версия неизвестна; нужна более новая версия"
+ },
+ {
+  "en": "Installed version unknown; newer release available",
+  "ru": "Установленная версия неизвестна; доступен новый релиз"
+ },
+ {
   "en": "Installing the plugin failed",
   "ru": "Не удалось установить плагин",
   "context": "components/plugin/management/AddPluginDialog.test.tsx"
