@@ -196,6 +196,17 @@ describe.each(REGISTRY)("the customize lists' hints and the CLI notices in %s (#
       expectPlaced(english("Settings"), "Settings", text("row-label")!);
     });
 
+    it("gives the control its usual reading back when a second handle comes into the row", async () => {
+      const instance = start(row("Settings", english("Settings")));
+      expectPlaced(english("Settings"), "Settings", text("row-label")!);
+      const second = document.getElementById("handle")!.cloneNode(true) as Element;
+      second.id = "handle-2";
+      document.getElementById("handle")!.after(second);
+      await Promise.resolve();
+      instance.flush();
+      expect(hint("control")).toBe(general(english("Settings")) ?? english("Settings"));
+    });
+
     it("gives the control its usual reading back when bb removes the row's handle", async () => {
       const instance = start(row("Settings", english("Settings")));
       expectPlaced(english("Settings"), "Settings", text("row-label")!);

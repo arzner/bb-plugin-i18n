@@ -1505,9 +1505,9 @@ export class Translator {
         if (handles === undefined) continue;
         for (const handle of handles) this.queue.add(handle);
         // The row's controls name its label too (#243).
-        for (const control of at.querySelectorAll(SORT_ROW_CONTROLS)) {
-          if (sortRowHandle(control) !== null) this.queue.add(control);
-        }
+        // Each of them, also one that no longer reads a label (a second
+        // handle came), which gets its usual reading back.
+        for (const control of at.querySelectorAll(SORT_ROW_CONTROLS)) this.queue.add(control);
       }
     }
   }
