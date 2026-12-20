@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 154 |
+| templates | 178 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 19 |
-| sentences translated as one unit | 53 |
+| sentences translated as one unit | 59 |
 | window titles | 40 |
 
 ## Strings
@@ -239,6 +239,30 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{n}` list<br>`{n}` lists | `{n}` 个列表 |
 | Explored {list} | 已探索 {list} |
 | Exploring {list} | 正在探索 {list} |
+| Created `{n}` file<br>Created `{n}` files | 已创建 `{n}` 个文件 |
+| Deleted `{n}` file<br>Deleted `{n}` files | 已删除 `{n}` 个文件 |
+| Edited `{n}` file<br>Edited `{n}` files | 已编辑 `{n}` 个文件 |
+| Renamed `{n}` file<br>Renamed `{n}` files | 已重命名 `{n}` 个文件 |
+| Creating `{n}` file<br>Creating `{n}` files | 正在创建 `{n}` 个文件 |
+| Deleting `{n}` file<br>Deleting `{n}` files | 正在删除 `{n}` 个文件 |
+| Editing `{n}` file<br>Editing `{n}` files | 正在编辑 `{n}` 个文件 |
+| Renaming `{n}` file<br>Renaming `{n}` files | 正在重命名 `{n}` 个文件 |
+| Running `{n}` command<br>Running `{n}` commands | 正在运行 `{n}` 条命令 |
+| Ran `{n}` subagent<br>Ran `{n}` subagents | 已运行 `{n}` 个子智能体 |
+| Running `{n}` subagent<br>Running `{n}` subagents | 正在运行 `{n}` 个子智能体 |
+| Running `{n}` tool<br>Running `{n}` tools | 正在运行 `{n}` 个工具 |
+| Running `{n}` plugin step<br>Running `{n}` plugin steps | 正在运行 `{n}` 个插件步骤 |
+| Viewed `{n}` image<br>Viewed `{n}` images | 已查看 `{n}` 张图片 |
+| Viewing `{n}` image<br>Viewing `{n}` images | 正在查看 `{n}` 张图片 |
+| Generated `{n}` image<br>Generated `{n}` images | 已生成 `{n}` 张图片 |
+| Generating `{n}` image<br>Generating `{n}` images | 正在生成 `{n}` 张图片 |
+| Updated plan `{n}` time<br>Updated plan `{n}` times | 已更新计划 `{n}` 次 |
+| `{n}` search query<br>`{n}` search queries | `{n}` 个搜索查询 |
+| Researched {list} | 已调研 {list} |
+| Researching {list} | 正在调研 {list} |
+| `{n}` file change<br>`{n}` file changes | `{n}` 项文件更改 |
+| Waiting for approval on {list} | 正在等待批准：{list} |
+| Denied {list} | 已拒绝 {list} |
 | `{n}` error<br>`{n}` errors | `{n}` 个错误 |
 | `{n}` interrupted | `{n}` 个已中断 |
 | {list} | {list} |
@@ -411,6 +435,12 @@ Lines of the English column are spellings of the same sentence.
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | 正在探索 │ `{n}` 次搜索 | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | 正在探索 │ `{n}` 个列表 | timeline: header of a running group of file listings |
 | Exploring │ {list} | 正在探索 │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
+| Updated │ plan `{n}` time<br>Updated │ plan `{n}` times | 已更新计划 │ `{n}` 次 | timeline: header of a finished group of plan updates (bb splits "Updated plan 2 times" at its first space); more concepts of the summary may follow the count (#263) |
+| Updating │ plan | 正在更新 │ 计划 | timeline: header of a running group of plan updates ("Updating plan" split at its first space); more concepts of the summary may follow (#263) |
+| Researched │ {list} | 已调研 │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Researching │ {list} | 正在调研 │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Waiting │ for approval on {list} | 正在等待批准： │ {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
+| Denied │ {list} | 已拒绝 │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
 | Searched files │ for `{name}` in `{name2}` | 已搜索 │ `{name2}` 中的“`{name}`” | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | 已搜索 │ “`{name}`” | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
 | Searching files │ for `{name}` in `{name2}` | 正在搜索 │ `{name2}` 中的“`{name}`” | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |

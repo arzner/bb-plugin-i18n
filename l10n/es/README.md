@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 35 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 157 |
+| templates | 181 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
-| sentences translated as one unit | 53 |
+| sentences translated as one unit | 59 |
 | window titles | 39 |
 
 ## Strings
@@ -242,6 +242,30 @@ examples of the numbers it is used for.
 | `{n}` list<br>`{n}` lists | **1:** `{n}` lista<br>**1000000, 0, 2, 3:** `{n}` listas |
 | Explored {list} | Explorado: {list} |
 | Exploring {list} | Explorando {list} |
+| Created `{n}` file<br>Created `{n}` files | **1:** `{n}` archivo creado<br>**1000000, 0, 2, 3:** `{n}` archivos creados |
+| Deleted `{n}` file<br>Deleted `{n}` files | **1:** `{n}` archivo eliminado<br>**1000000, 0, 2, 3:** `{n}` archivos eliminados |
+| Edited `{n}` file<br>Edited `{n}` files | **1:** `{n}` archivo editado<br>**1000000, 0, 2, 3:** `{n}` archivos editados |
+| Renamed `{n}` file<br>Renamed `{n}` files | **1:** `{n}` archivo renombrado<br>**1000000, 0, 2, 3:** `{n}` archivos renombrados |
+| Creating `{n}` file<br>Creating `{n}` files | **1:** Creando `{n}` archivo<br>**1000000, 0, 2, 3:** Creando `{n}` archivos |
+| Deleting `{n}` file<br>Deleting `{n}` files | **1:** Eliminando `{n}` archivo<br>**1000000, 0, 2, 3:** Eliminando `{n}` archivos |
+| Editing `{n}` file<br>Editing `{n}` files | **1:** Editando `{n}` archivo<br>**1000000, 0, 2, 3:** Editando `{n}` archivos |
+| Renaming `{n}` file<br>Renaming `{n}` files | **1:** Renombrando `{n}` archivo<br>**1000000, 0, 2, 3:** Renombrando `{n}` archivos |
+| Running `{n}` command<br>Running `{n}` commands | **1:** Ejecutando `{n}` comando<br>**1000000, 0, 2, 3:** Ejecutando `{n}` comandos |
+| Ran `{n}` subagent<br>Ran `{n}` subagents | **1:** `{n}` subagente ejecutado<br>**1000000, 0, 2, 3:** `{n}` subagentes ejecutados |
+| Running `{n}` subagent<br>Running `{n}` subagents | **1:** Ejecutando `{n}` subagente<br>**1000000, 0, 2, 3:** Ejecutando `{n}` subagentes |
+| Running `{n}` tool<br>Running `{n}` tools | **1:** Ejecutando `{n}` herramienta<br>**1000000, 0, 2, 3:** Ejecutando `{n}` herramientas |
+| Running `{n}` plugin step<br>Running `{n}` plugin steps | **1:** Ejecutando `{n}` paso de plugin<br>**1000000, 0, 2, 3:** Ejecutando `{n}` pasos de plugin |
+| Viewed `{n}` image<br>Viewed `{n}` images | **1:** `{n}` imagen vista<br>**1000000, 0, 2, 3:** `{n}` imágenes vistas |
+| Viewing `{n}` image<br>Viewing `{n}` images | **1:** Viendo `{n}` imagen<br>**1000000, 0, 2, 3:** Viendo `{n}` imágenes |
+| Generated `{n}` image<br>Generated `{n}` images | **1:** `{n}` imagen generada<br>**1000000, 0, 2, 3:** `{n}` imágenes generadas |
+| Generating `{n}` image<br>Generating `{n}` images | **1:** Generando `{n}` imagen<br>**1000000, 0, 2, 3:** Generando `{n}` imágenes |
+| Updated plan `{n}` time<br>Updated plan `{n}` times | **1:** Plan actualizado `{n}` vez<br>**1000000, 0, 2, 3:** Plan actualizado `{n}` veces |
+| `{n}` search query<br>`{n}` search queries | **1:** `{n}` consulta de búsqueda<br>**1000000, 0, 2, 3:** `{n}` consultas de búsqueda |
+| Researched {list} | Investigado: {list} |
+| Researching {list} | Investigando {list} |
+| `{n}` file change<br>`{n}` file changes | **1:** `{n}` cambio de archivo<br>**1000000, 0, 2, 3:** `{n}` cambios de archivos |
+| Waiting for approval on {list} | Esperando aprobación para {list} |
+| Denied {list} | Denegado: {list} |
 | `{n}` error<br>`{n}` errors | **1:** `{n}` error<br>**1000000, 0, 2, 3:** `{n}` errores |
 | `{n}` interrupted | **1:** `{n}` interrumpido<br>**1000000, 0, 2, 3:** `{n}` interrumpidos |
 | {list} | {list} |
@@ -416,6 +440,12 @@ Lines of the English column are spellings of the same sentence.
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1:** Explorando │ `{n}` búsqueda<br>**1000000, 0, 2, 3:** Explorando │ `{n}` búsquedas | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1:** Explorando │ `{n}` lista<br>**1000000, 0, 2, 3:** Explorando │ `{n}` listas | timeline: header of a running group of file listings |
 | Exploring │ {list} | Explorando │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
+| Updated │ plan `{n}` time<br>Updated │ plan `{n}` times | **1:** Plan actualizado │ `{n}` vez<br>**1000000, 0, 2, 3:** Plan actualizado │ `{n}` veces | timeline: header of a finished group of plan updates (bb splits "Updated plan 2 times" at its first space); more concepts of the summary may follow the count (#263) |
+| Updating │ plan | Actualizando │ plan | timeline: header of a running group of plan updates ("Updating plan" split at its first space); more concepts of the summary may follow (#263) |
+| Researched │ {list} | Investigado: │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Researching │ {list} | Investigando │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Waiting │ for approval on {list} | Esperando │ aprobación para {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
+| Denied │ {list} | Denegado: │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
 | Searched files │ for `{name}` in `{name2}` | Se buscó │ «`{name}`» en `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | Se buscó │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
 | Searching files │ for `{name}` in `{name2}` | Buscando │ «`{name}`» en `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |

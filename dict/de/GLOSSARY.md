@@ -346,9 +346,9 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    „Erkundet“ and „Wird erkundet“ read. The same text serves the header as one
    text node (`patterns.json`). A header that counts several kinds ("Explored
    2 files, 1 search") gives every count its own form: „Erkundet: 2 Dateien, 1
-   Suche“ (`{list}`, #122). A summary that also names other work ("…, edited 2
-   files, ran 1 command") stays English (#263); in a group's header, only
-   after the verb.
+   Suche“ (`{list}`, #122).
+   A summary that also names other work ("…, edited 2 files, ran 1
+   command"): item 10.
    The status of a summary's steps after it ("1 error", "2 errors, 1
    interrupted", #264): „{n} Fehler“, „{n} unterbrochen“, both joined with
    a comma: „2 Fehler, 1 unterbrochen“.
@@ -361,6 +361,23 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    #189): „Gesendet an “ + the recipient's thread link, the counterpart of
    „Nachricht von“ ("Message from"); the title is a fixed slot and stays as
    written.
+10. **Work summaries** (#263). „Partizip: Anzahl“ as in item 6: „Erstellt /
+    Gelöscht / Bearbeitet / Umbenannt: {n} Datei(en)“, „Angesehen / Erzeugt:
+    {n} Bild(er)“, „Ausgeführt: {n} Subagent(s)“, „Recherchiert: 2
+    Suchanfragen, 1 Webseite“; in progress „Wird erstellt / gelöscht /
+    bearbeitet / umbenannt: …“, „Wird angesehen / erzeugt: …“, „Wird
+    recherchiert: …“, „Läuft: {n} Befehl(e) / Subagent(s) / Tool(s) /
+    Plugin-Schritt(e)“. The plan: „Plan {n}-mal aktualisiert“, „Plan wird
+    aktualisiert“ (a group's header „Plan“ + „2-mal aktualisiert“). A
+    summary of several concepts joins them with „; “; a concept after the
+    first starts lowercase where it starts with its verb before a colon and
+    keeps its capital where it starts with a noun: „Erkundet: 3 Dateien, 1
+    Suche; bearbeitet: 2 Dateien; Plan 2-mal aktualisiert“. So a new
+    concept is worded „Partizip: …“ or starts with a noun or a count, never
+    with a noun before a colon. A group's header keeps the pieces of its
+    first concept and adds the rest after the second piece. Approval groups
+    of several kinds: „Warte auf Freigabe für 1 Befehl, 2 Dateiänderungen“,
+    „Abgelehnt: 1 Befehl, 1 Tool“.
 
 ## Decisions
 

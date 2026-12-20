@@ -308,6 +308,12 @@ interface CompiledAlternative {
   /** Length of the English slot texts: the most specific entry is tried first. */
   readonly literalLength: number;
   /**
+   * The row's last slot may take a piece that goes on with the later
+   * concepts of a work summary (`CompileRowsOptions.summaryTail`): a
+   * translated slot without a `{name}`, at the end of the row.
+   */
+  readonly takesTail: boolean;
+  /**
    * The user's entries translate one of its words-only slots: the row is
    * read piece by piece (`RowMatch.pieceWise`). Set by `compileRows`.
    */
@@ -456,6 +462,10 @@ function compileAlternative(
     spaces: forms.map(spacesOf),
     pluralSlot,
     literalLength: compiled.reduce((sum, slot) => sum + slot.length, 0),
+    takesTail: (() => {
+      const last = compiled[compiled.length - 1]!;
+      return last.kind === "NODE" && !last.names.some((name) => NAME_SLOT.test(name));
+    })(),
   };
 }
 
@@ -516,6 +526,19 @@ export interface CompileRowsOptions {
    * `{list}` takes no piece.
    */
   readonly list?: (value: string) => string | null;
+  /**
+   * The later concepts of a work summary at the end of a piece's text
+   * (bb 0.52's group header "Explored" + "3 files, 1 search, edited 2
+   * files", #263): the text before them (`head`) and their translation,
+   * the language's separator first (`text`); `null` where the text ends
+   * in none or one of them has no translation: the language's
+   * `PatternMatcher.summaryTail`. The last slot of a row (a translated
+   * one, without a `{name}`) takes such a piece where it takes its head,
+   * and shows its own translation with theirs after it; so a group's
+   * header reads as its first concept's row does, the rest of the summary
+   * after it. Without it no slot takes such a piece.
+   */
+  readonly summaryTail?: (key: string) => { readonly head: string; readonly text: string } | null;
 }
 
 /**
@@ -525,7 +548,13 @@ export interface CompileRowsOptions {
 export function compileRows(
   locale: string,
   entries: readonly RowEntry[],
-  { overridden, resolve = (key) => key, onInvalid = () => {}, list = () => null }: CompileRowsOptions = {},
+  {
+    overridden,
+    resolve = (key) => key,
+    onInvalid = () => {},
+    list = () => null,
+    summaryTail = () => null,
+  }: CompileRowsOptions = {},
 ): RowRules | null {
   /** Whether the user's own entries translate this English text as a label. */
   const userTranslates = (text: string) => {
@@ -610,6 +639,31 @@ export function compileRows(
   };
   const idOf = new Map(alternatives.map((alternative, index) => [alternative, index]));
 
+  /**
+   * The values a translated slot reads from a piece: none for a slot
+   * without placeholders that reads the same, `null` where it does not
+   * take the piece (`valuesOf`).
+   */
+  const read = (slot: CompiledSlot, key: string, raw: string | undefined): Map<string, string> | null =>
+    slot.literal !== null ? (key === slot.literal ? new Map() : null) : valuesOf(slot, key, raw);
+  /**
+   * Where the last slot of a row that takes a work summary's later
+   * concepts (`takesTail`) takes a piece only with them cut off: the values
+   * it reads from the rest and their translation. `null` where the piece
+   * holds no such concepts or the slot does not take the rest. The rest is
+   * read from the key, as a `{list}` is: it holds counts, no name.
+   */
+  const readTail = (
+    slot: CompiledSlot,
+    key: string,
+  ): { readonly values: Map<string, string>; readonly text: string } | null => {
+    if (!key.includes(", ")) return null;
+    const tail = summaryTail(key);
+    if (tail === null) return null;
+    const values = read(slot, tail.head, undefined);
+    return values === null ? null : { values, text: tail.text };
+  };
+
   const rules = new Intl.PluralRules(locale);
   const categories = pluralCategories(locale);
   const formOf = (alternative: CompiledAlternative, values: ReadonlyMap<string, string>): number => {
@@ -624,17 +678,24 @@ export function compileRows(
     if (start < 0 || start + alternative.slots.length > pieces.length) return null;
     const values = new Map<string, string>();
     let pieceWise = alternative.overridden === true;
+    const last = alternative.slots.length - 1;
+    // A work summary's later concepts after the last slot's piece, translated.
+    let tail = "";
     for (let index = 0; index < alternative.slots.length; index += 1) {
       const slot = alternative.slots[index]!;
       if (slot.kind === "FIXED") continue;
       const piece = pieces[start + index]!;
       if (piece.text === null) return null;
-      if (slot.literal !== null) {
-        if (piece.text !== slot.literal) return null;
-        continue;
+      let found = read(slot, piece.text, piece.raw);
+      if (found === null && index === last && alternative.takesTail) {
+        const cut = readTail(slot, piece.text);
+        if (cut !== null) {
+          found = cut.values;
+          tail = cut.text;
+        }
       }
-      const found = valuesOf(slot, piece.text, piece.raw);
       if (found === null) return null;
+      if (slot.literal !== null) continue;
       // The user's own entry for this very label wins over the row: the
       // row is read piece by piece.
       if (userTranslates(piece.text)) pieceWise = true;
@@ -657,28 +718,46 @@ export function compileRows(
     const texts = alternative.forms[form]!.map((text, index) =>
       alternative.slots[index]!.kind === "FIXED"
         ? null
-        : text.replace(PLACEHOLDER, (whole, name: string) => values.get(name) ?? whole),
+        : text.replace(PLACEHOLDER, (whole, name: string) => values.get(name) ?? whole) + (index === last ? tail : ""),
     );
     return { entry: alternative.entry, start, texts, spaces: alternative.spaces[form]! };
   };
 
+  /** The last slots that take a work summary's later concepts after their own text (`takesTail`). */
+  const tailSlots = [...byLiteral.values()].flat().concat(byPattern).filter(
+    ([alternative, index]) => alternative.takesTail && index === alternative.slots.length - 1,
+  );
+  /** The last slots that take `key` with a work summary's later concepts cut off (`readTail`). */
+  const tailFits = (key: string): [CompiledAlternative, number][] => {
+    if (tailSlots.length === 0 || !key.includes(", ")) return [];
+    const tail = summaryTail(key);
+    if (tail === null) return [];
+    return tailSlots.filter(([alternative, index]) => read(alternative.slots[index]!, tail.head, undefined) !== null);
+  };
+
   return {
     size: alternatives.length,
-    triggers: (key) => byLiteral.has(key) || byPattern.some((candidate) => fits(candidate, key)),
+    triggers: (key) =>
+      byLiteral.has(key) || byPattern.some((candidate) => fits(candidate, key)) || tailFits(key).length > 0,
     slotsOf(key, raw) {
       const ids: string[] = [];
       for (const [alternative, index] of byLiteral.get(key) ?? []) ids.push(`${idOf.get(alternative)}.${index}`);
       for (const [alternative, index] of byPattern) {
         if (valuesOf(alternative.slots[index]!, key, raw) !== null) ids.push(`${idOf.get(alternative)}.${index}`);
       }
+      for (const [alternative, index] of tailFits(key)) {
+        const id = `${idOf.get(alternative)}.${index}`;
+        if (!ids.includes(id)) ids.push(id);
+      }
       return ids.join(" ");
     },
     match(pieces, at) {
       const key = pieces[at]?.text;
       if (key === null || key === undefined) return null;
+      const direct = [...(byLiteral.get(key) ?? []), ...byPattern.filter((candidate) => fits(candidate, key))];
       const candidates = [
-        ...(byLiteral.get(key) ?? []),
-        ...byPattern.filter((candidate) => fits(candidate, key)),
+        ...direct,
+        ...tailFits(key).filter((candidate) => !direct.includes(candidate)),
       ].sort(
         ([left], [right]) => right.literalLength - left.literalLength,
       );

@@ -687,8 +687,8 @@
 | Edit title | Titel bearbeiten | plugin prompt-library (aria-label) | `src/bb-0.50-31.json` |
 | Edit with chat | Per Chat bearbeiten | plugin automations (label, tooltipLabel) | `src/bb-0.50-28.json` |
 | Edited | Bearbeitet | thread-detail (edited, text) | `src/bb-0.50-22.json` |
-| Edited 1 file | 1 Datei bearbeitet |  | `src/bb-0.50-08.json` |
-| Edited 2 files | 2 Dateien bearbeitet |  | `src/bb-0.50-08.json` |
+| Edited 1 file | Bearbeitet: 1 Datei |  | `src/bb-0.50-08.json` |
+| Edited 2 files | Bearbeitet: 2 Dateien |  | `src/bb-0.50-08.json` |
 | Edited file | Datei bearbeitet | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-35.json` |
 | Edited files | Dateien bearbeitet | plugin provider-acp, plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | Edited notebook | Notebook bearbeitet | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |

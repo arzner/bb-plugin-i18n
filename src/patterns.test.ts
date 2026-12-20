@@ -534,3 +534,171 @@ describe("list templates ({list}, #122)", () => {
     });
   });
 });
+
+describe("work summaries of several concepts (#263)", () => {
+  /** The templates a work summary's concepts take, a "Ran {name}" beside them, in a language. */
+  const entries = (texts: Readonly<Record<string, string>>) =>
+    Object.entries(texts).map(([en, text]) => ({ en, text }));
+  const RU_ENTRIES = entries({
+    "{n} file|{n} files": "{n} файл|{n} файла|{n} файлов",
+    "{n} search|{n} searches": "{n} поиск|{n} поиска|{n} поисков",
+    "{n} command|{n} commands": "{n} команда|{n} команды|{n} команд",
+    "Explored {n} file|Explored {n} files": "Исследовано: {n} файл|Исследовано: {n} файла|Исследовано: {n} файлов",
+    "Explored {list}": "Исследовано: {list}",
+    "Exploring {list}": "Исследует {list}",
+    "Edited {n} file|Edited {n} files": "Изменено: {n} файл|Изменено: {n} файла|Изменено: {n} файлов",
+    "Ran {n} command|Ran {n} commands": "Выполнено: {n} команда|Выполнено: {n} команды|Выполнено: {n} команд",
+    "Running {n} command|Running {n} commands": "Выполняется: {n} команда|Выполняется: {n} команды|Выполняется: {n} команд",
+    "Ran {name}": "Выполнено: {name}",
+    "Updated plan {n} time|Updated plan {n} times": "План обновлён {n} раз|План обновлён {n} раза|План обновлён {n} раз",
+    "{list}": "{list}",
+  });
+  const RU = compilePatterns("ru", RU_ENTRIES, { workSummaries: true });
+
+  it("translates each concept by its template and joins them as the language does", () => {
+    expect(RU.translate("Explored 3 files, 1 search, edited 2 files, ran 1 command")).toBe(
+      "Исследовано: 3 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда",
+    );
+    expect(RU.translate("Ran 2 commands, explored 1 file, 5 searches")).toBe(
+      "Выполнено: 2 команды; исследовано: 1 файл, 5 поисков",
+    );
+    expect(RU.translate("Updated plan 2 times, ran 1 command")).toBe("План обновлён 2 раза; выполнено: 1 команда");
+    expect(RU.match("Explored 3 files, 1 search, edited 2 files")?.template).toBe(
+      "Explored {list} + Edited {n} file|Edited {n} files",
+    );
+  });
+
+  it("reads a concept with a name nowhere: \"Ran {name}\" takes no summary", () => {
+    // Without the summary's own reading, "Ran {name}" read the rest as a name.
+    const plain = compilePatterns("ru", RU_ENTRIES);
+    expect(plain.translate("Ran 2 commands, explored 1 file")).toBe("Выполнено: 2 commands, explored 1 file");
+    expect(RU.translate("Ran 2 commands, explored 1 file")).toBe("Выполнено: 2 команды; исследовано: 1 файл");
+    // A concept no template of counts reads leaves the whole summary English.
+    expect(RU.translate("Ran 2 commands, viewed 1 image")).toBeNull();
+    expect(RU.translate("Ran 2 commands, deleted 1 file")).toBeNull();
+    expect(RU.match("Ran 2 commands, viewed 1 image")).toBeNull();
+  });
+
+  it("keeps one concept with its own template, and other texts as before", () => {
+    expect(RU.match("Explored 2 files, 1 search")?.template).toBe("Explored {list}");
+    expect(RU.match("Ran npm test, then git status")?.template).toBe("Ran {name}");
+    // Words that are no concept of bb's after ", ": no summary.
+    expect(RU.match("Ran 2 commands, and more")?.template).toBe("Ran {name}");
+    expect(RU.match("Ran 2 commands, edited the file")?.template).toBe("Ran {name}");
+    // Something else before the concepts: no summary either.
+    expect(RU.translate("Settings, edited 2 files")).toBeNull();
+    expect(RU.translate("explored 2 files, ran 1 command")).toBeNull();
+  });
+
+  it("translates the rest of a group's header after its verb", () => {
+    expect(RU.translate("2 commands, explored 1 file")).toBe("2 команды; исследовано: 1 файл");
+    expect(RU.translate("3 files, 1 search, ran 1 command")).toBe("3 файла, 1 поиск; выполнено: 1 команда");
+    // "plan 2 times" has no template of its own: a row takes it (rows.json).
+    expect(RU.translate("plan 2 times, ran 1 command")).toBeNull();
+  });
+
+  it("translates the one concept without a count by translateLabel, as its exact entry", () => {
+    const label = (piece: string) => (piece === "Updating plan" ? "Обновление плана" : null);
+    expect(RU.match("Running 1 command, updating plan", label)?.text).toBe("Выполняется: 1 команда; обновление плана");
+    expect(RU.match("Updating plan, running 2 commands", label)?.text).toBe("Обновление плана; выполняется: 2 команды");
+    expect(RU.match("Running 1 command, updating plan")).toBeNull();
+    // Only bb's own concept without a count; another needs one.
+    expect(RU.match("Running 1 command, updating the plan", label)).toBeNull();
+  });
+
+  it("splits off the later concepts for a row (summaryTail)", () => {
+    expect(RU.summaryTail("3 files, 1 search, edited 2 files, ran 1 command")).toEqual({
+      head: "3 files, 1 search",
+      text: "; изменено: 2 файла; выполнено: 1 команда",
+    });
+    expect(RU.summaryTail("plan 2 times, ran 1 command")).toEqual({ head: "plan 2 times", text: "; выполнено: 1 команда" });
+    expect(RU.summaryTail("plan, running 2 commands")).toEqual({ head: "plan", text: "; выполняется: 2 команды" });
+    expect(RU.summaryTail("3 files, 1 search")).toBeNull();
+    expect(RU.summaryTail("2 commands, viewed 1 image")).toBeNull();
+    expect(RU.summaryTail("for approval on 1 command, 2 file changes")).toBeNull();
+  });
+
+  it("reads no summary unless asked to (window titles, the usage panel, the collection)", () => {
+    const plain = compilePatterns("ru", RU_ENTRIES);
+    expect(plain.translate("Explored 3 files, 1 search, edited 2 files")).toBeNull();
+    expect(plain.summaryTail("3 files, edited 2 files")).toBeNull();
+  });
+
+  it("lowercases a later concept's first letter in German only where it starts with its verb", () => {
+    const de = compilePatterns(
+      "de",
+      entries({
+        "{n} file|{n} files": "{n} Datei|{n} Dateien",
+        "Explored {list}": "Erkundet: {list}",
+        "Exploring {list}": "Wird erkundet: {list}",
+        "Running {n} command|Running {n} commands": "Läuft: {n} Befehl|Läuft: {n} Befehle",
+        "Edited {n} file|Edited {n} files": "Bearbeitet: {n} Datei|Bearbeitet: {n} Dateien",
+        "Updated plan {n} time|Updated plan {n} times": "Plan {n}-mal aktualisiert",
+        "Ran {n} tool|Ran {n} tools": "{n} Tool ausgeführt|{n} Tools ausgeführt",
+      }),
+      { workSummaries: true },
+    );
+    expect(de.translate("Updated plan 2 times, explored 1 file, edited 2 files")).toBe(
+      "Plan 2-mal aktualisiert; erkundet: 1 Datei; bearbeitet: 2 Dateien",
+    );
+    expect(de.translate("Running 1 command, exploring 2 files, updated plan 3 times, ran 1 tool")).toBe(
+      "Läuft: 1 Befehl; wird erkundet: 2 Dateien; Plan 3-mal aktualisiert; 1 Tool ausgeführt",
+    );
+  });
+
+  it("keeps an acronym's capitals and joins Chinese, Japanese and Korean concepts their way", () => {
+    const es = compilePatterns(
+      "es",
+      entries({
+        "Ran {n} command|Ran {n} commands": "{n} comando ejecutado|{n} comandos ejecutados",
+        "Edited {n} file|Edited {n} files": "CLI: {n} archivo|CLI: {n} archivos",
+        "Explored {n} file|Explored {n} files": "Explorado: {n} archivo|Explorado: {n} archivos",
+      }),
+      { workSummaries: true },
+    );
+    expect(es.translate("Ran 2 commands, edited 1 file, explored 3 files")).toBe(
+      "2 comandos ejecutados; CLI: 1 archivo; explorado: 3 archivos",
+    );
+    const cjk = (locale: string, explored: string, ran: string) =>
+      compilePatterns(
+        locale,
+        [
+          { en: "{n} file|{n} files", text: "{n}F" },
+          { en: "{n} search|{n} searches", text: "{n}S" },
+          { en: "Explored {list}", text: explored },
+          { en: "Ran {n} command|Ran {n} commands", text: ran },
+        ],
+        { workSummaries: true },
+      ).translate("Explored 2 files, 1 search, ran 1 command");
+    expect(cjk("zh-CN", "已探索 {list}", "已运行 {n} 条命令")).toBe("已探索 2F, 1S，已运行 1 条命令");
+    expect(cjk("zh-TW", "已探索 {list}", "已執行 {n} 個命令")).toBe("已探索 2F, 1S，已執行 1 個命令");
+    expect(cjk("ja", "探索しました：{list}", "実行しました：{n}件のコマンド")).toBe(
+      "探索しました：2F, 1S、実行しました：1件のコマンド",
+    );
+    expect(cjk("ko", "탐색함: {list}", "명령 {n}개 실행함")).toBe("탐색함: 2F, 1S, 명령 1개 실행함");
+    // bb's own way where a language has no rule of its own.
+    expect(cjk("fr", "Exploré : {list}", "Exécuté : {n} commande")).toBe("Exploré : 2F, 1S, exécuté : 1 commande");
+  });
+
+  it.each(REGISTRY)("translates bb's summaries of several concepts in %s, done and in progress", (locale) => {
+    const dictionary = {};
+    const templates = patternsFor(locale);
+    for (const summary of [
+      "Explored 3 files, 1 search, edited 2 files, ran 1 command",
+      "Ran 2 commands, explored 1 file, 2 lists",
+      "Created 1 file, deleted 2 files, renamed 1 file, edited 3 files",
+      "Researched 2 search queries, 1 web page, viewed 1 image, generated 2 images, ran 1 subagent",
+      "Updated plan 2 times, ran 1 tool, ran 1 plugin step",
+      "Exploring 2 files, running 1 command, editing 1 file, creating 1 file, deleting 1 file, renaming 1 file",
+      "Researching 1 search query, viewing 2 images, generating 1 image, running 2 subagents, running 1 tool, running 1 plugin step",
+    ]) {
+      const translated = translateValue(dictionary, summary, templates);
+      expect(translated, summary).not.toBeNull();
+      // bb's English words, none of which a language keeps ("Tool",
+      // "Subagent", "Plugin" and "Web" are German, Spanish or Japanese too).
+      expect(translated, summary).not.toMatch(
+        /\b(?:explor(?:ed|ing)|ran|running|edit(?:ed|ing)|creat(?:ed|ing)|delet(?:ed|ing)|renam(?:ed|ing)|research(?:ed|ing)|view(?:ed|ing)|generat(?:ed|ing)|updat(?:ed|ing)|files?|commands?|search(?:es)?|lists|images?|quer(?:y|ies)|steps?|pages?|times?)\b/i,
+      );
+    }
+  });
+});

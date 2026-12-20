@@ -106,7 +106,7 @@
  },
  {
   "en": "Edited 2 files",
-  "ru": "Изменено 2 файла",
+  "ru": "Изменено: 2 файла",
   "context": "routes/index.tsx"
  },
  {

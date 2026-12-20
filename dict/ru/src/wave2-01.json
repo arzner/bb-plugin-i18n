@@ -506,7 +506,7 @@
  },
  {
   "en": "Edited 1 file",
-  "ru": "Изменен 1 файл",
+  "ru": "Изменено: 1 файл",
   "context": "routes/index.tsx"
  },
  {

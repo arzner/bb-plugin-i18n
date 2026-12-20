@@ -385,9 +385,9 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 6. **Exploration headers:** 已探索 {n} 个文件 (also 次搜索, 个列表), 正在探索 … in progress.
    The same text serves the header as one text node (`patterns.json`). A
    header that counts several kinds ("Explored 2 files, 1 search") joins the
-   counts with the enumeration comma 、: 已探索 2 个文件、1 次搜索 (`{list}`, #122). A
-   summary that also names other work ("…, edited 2 files, ran 1 command")
-   stays English (#263); in a group's header, only after the verb.
+   counts with the enumeration comma 、: 已探索 2 个文件、1 次搜索 (`{list}`, #122).
+   A summary that also names other work ("…, edited 2 files, ran 1
+   command"): item 10.
    The status of a summary's steps after it ("1 error", "2 errors, 1
    interrupted", #264): {n} 个错误, {n} 个已中断, joined with 、: 2 个错误、1
    个已中断; in the row's hint in full-width parentheses after the summary:
@@ -401,6 +401,15 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    #189): 已发送到 + the recipient's thread link, the counterpart of 消息来自 ("Message
    from"), verb before the object as Chinese has it; the title is a fixed slot
    and stays as written.
+10. **Work summaries** (#263). 已… and the count, as in item 6:
+    已创建／已删除／已编辑／已重命名 {n} 个文件, 已查看／已生成 {n} 张图片, 已运行 {n} 个子智能体, 已更新计划 {n}
+    次, web research 已调研 2 个搜索查询、1 个网页; in progress 正在创建／正在删除／正在编辑／正在重命名 …,
+    正在查看／正在生成 …, 正在运行 {n} 条命令 (also 个子智能体, 个工具, 个插件步骤), 正在调研 …. A summary
+    of several concepts joins its clauses with the full-width comma ，; 、 stays
+    for the counts of one list: 已探索 3 个文件、1 次搜索，已编辑 2 个文件，已运行 1 条命令. A group's
+    header keeps the pieces of its first concept and adds the rest after the
+    second piece. Approval groups of several kinds: 正在等待批准：1 条命令、2 项文件更改,
+    已拒绝 1 条命令、1 个工具.
 
 ## Decisions
 

@@ -156,21 +156,26 @@ describe.each(REGISTRY)("a work summary's status (#264) in %s", (locale) => {
       summaryRow("ran", ["Ran", "2 commands"], "1 error") +
         summaryRow("explored", ["Explored", "2 files, 1 search"], "2 errors, 1 interrupted") +
         summaryRow("whole", ["Explored 3 files"], "5 errors") +
-        // A summary no entry knows keeps its hint English whole (#263).
+        // A summary of several concepts, one node or two pieces (#263).
         summaryRow("several", ["Explored 3 files, 1 search, edited 2 files"], "1 error") +
         summaryRow("edited", ["Edited", "3 files"], "4 interrupted") +
-        // Only "Ran {name}" reads this one, the rest as a name: English too.
-        summaryRow("ran-several", ["Ran", "2 commands, explored 1 file"], "1 error"),
+        summaryRow("ran-several", ["Ran", "2 commands, explored 1 file"], "1 error") +
+        // A summary with a concept no entry knows keeps its hint English
+        // whole: "Ran {name}" reads no summary, the rest as a name.
+        summaryRow("unknown", ["Ran", "2 commands, explored 1 widget"], "1 error"),
     );
     const title = (id: string) => byId(`${id}-title`).getAttribute("title");
     expect(title("ran")).toBe(hintOf("Ran 2 commands", "1 error"));
     expect(title("explored")).toBe(hintOf("Explored 2 files, 1 search", "2 errors, 1 interrupted"));
     expect(title("whole")).toBe(hintOf("Explored 3 files", "5 errors"));
-    expect(title("several")).toBe("Explored 3 files, 1 search, edited 2 files (1 error)");
-    expect(title("edited")).toBe("Edited 3 files (4 interrupted)");
-    expect(title("ran-several")).toBe("Ran 2 commands, explored 1 file (1 error)");
+    expect(title("several")).toBe(hintOf("Explored 3 files, 1 search, edited 2 files", "1 error"));
+    expect(title("edited")).toBe(hintOf("Edited 3 files", "4 interrupted"));
+    expect(title("ran-several")).toBe(hintOf("Ran 2 commands, explored 1 file", "1 error"));
+    expect(title("unknown")).toBe("Ran 2 commands, explored 1 widget (1 error)");
     // Every language translates these summaries ("1 error" is Spanish too).
-    for (const id of ["ran", "explored", "whole"]) expect(title(id), id).not.toMatch(/Ran|Explored|errors|interrupted/);
+    for (const id of ["ran", "explored", "whole", "several", "edited", "ran-several"]) {
+      expect(title(id), id).not.toMatch(/Ran|Explored|[Ee]dited|errors|interrupted/);
+    }
   });
 
   it("reads no status in a hint whose row shows none", () => {

@@ -372,9 +372,9 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    participle with the count, as in item 4. The same text serves the header as
    one text node (`patterns.json`). A header that counts several kinds
    ("Explored 2 files, 1 search") declines every count on its own:
-   «Исследовано: 2 файла, 1 поиск» (`{list}`, #122). A summary that also names
-   other work ("…, edited 2 files, ran 1 command") stays English (#263); in a
-   group's header, only after the verb.
+   «Исследовано: 2 файла, 1 поиск» (`{list}`, #122).
+   A summary that also names other work ("…, edited 2 files, ran 1
+   command"): item 10.
    The status of a summary's steps after it ("1 error", "2 errors, 1
    interrupted", #264): «{n} ошибка / ошибки / ошибок», «прервано: {n}» (the
    steps are of any kind, so the colon spares the agreement), both joined
@@ -390,6 +390,25 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    #189): «Отправлено в тред » + the recipient's thread link, the counterpart
    of «Сообщение от» ("Message from"); the title is a fixed slot and stays as
    written.
+10. **Work summaries** (#263). One concept per kind of work, a colon after
+    the participle as in items 4 and 6: «Создано / Удалено / Изменено /
+    Переименовано: {n} файл», «Просмотрено / Сгенерировано: {n}
+    изображение», «Запущено: {n} субагент», «Выполнено: {n} инструмент / шаг
+    плагина», «План обновлён {n} раз / раза»; web research «Исследовано в
+    интернете: 2 поисковых запроса, 1 веб-страница» («в интернете» keeps it
+    apart from exploration). In progress, a verb with the count as its
+    object where the noun reads the same («Создаёт / Удаляет / Редактирует /
+    Переименовывает {n} файл», «Просматривает / Генерирует {n}
+    изображение», «Исследует в интернете: …»), a colon after «Выполняется»
+    («Выполняется: {n} команда / субагент / инструмент / шаг плагина»),
+    «Обновление плана». A summary of several concepts joins them with «; »
+    (a concept may hold its own list with commas) and lowercases every one
+    after the first: «Исследовано: 3 файла, 1 поиск; изменено: 2 файла;
+    выполнено: 1 команда». A group's header keeps the pieces of its first
+    concept and adds the rest after the second piece: «Исследовано:» + «3
+    файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда». Approval
+    groups of several kinds: «Ожидание одобрения: 1 команда, 2 изменения в
+    файлах», «Отклонено: 1 команда, 1 инструмент».
 
 ## Approval card and editor prompt (#135, #136)
 

@@ -175,10 +175,11 @@ const STEPS_DONE = /^\d+\/\d+ steps done$/;
  * `xd`, `jd`), split at its first space into a verb and the rest: the verbs
  * that also lead a command's or a file's row, each with the count it starts
  * with ("Ran" "2 commands", "Edited" "3 files"), then more of bb's counts,
- * each with its own verb or none ("…, explored 2 files, 1 search").
+ * each with its own verb or none ("…, explored 2 files, 1 search"), or
+ * "updating plan", bb's one concept without a count (`kd`).
  */
 const SUMMARY_COUNT = String.raw`\d+ (?:files?|commands?|subagents?|tools?|plugin steps?|search(?:es)?|lists?|search quer(?:y|ies)|web pages?|images?|times?)`;
-const SUMMARY_CLAUSE = String.raw`(?:(?:ran|running|explored|exploring|created|creating|deleted|deleting|edited|editing|renamed|renaming|researched|researching|viewed|viewing|generated|generating|updated plan|updating plan) )?${SUMMARY_COUNT}`;
+const SUMMARY_CLAUSE = String.raw`(?:(?:(?:ran|running|explored|exploring|created|creating|deleted|deleting|edited|editing|renamed|renaming|researched|researching|viewed|viewing|generated|generating|updated plan|updating plan) )?${SUMMARY_COUNT}|updating plan)`;
 const summaryRest = (first: string) => new RegExp(String.raw`^\d+ (?:${first})(?:, ${SUMMARY_CLAUSE})*$`);
 const COMMANDS_REST = summaryRest("commands?|subagents?|tools?|plugin steps?");
 const FILES_REST = summaryRest("files?");
