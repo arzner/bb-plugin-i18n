@@ -46,7 +46,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
@@ -56,6 +56,7 @@ import {
   checkTemplates,
   EXCLUSIONS_FILE,
   languageShapes,
+  normalizeKey,
   readExclusions,
   readJsonl,
   SLOT,
@@ -63,12 +64,8 @@ import {
   tierOf,
 } from "./snapshot.mjs";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dictDir = join(root, "dict");
-const sourceDir = join(dictDir, "source");
-const snapshotPath = join(sourceDir, "bb-app.jsonl");
-const templatesPath = join(sourceDir, "bb-templates.jsonl");
-const metaPath = join(sourceDir, "meta.json");
+/** The repository: its dict/ holds the dictionaries and the snapshot. */
+const REPOSITORY = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 // ---------------------------------------------------------------------------
 // Which literals count as interface text
@@ -682,38 +679,12 @@ export function extractTemplates(appDir) {
 // Dictionaries
 // ---------------------------------------------------------------------------
 
-const ENTITIES = {
-  "&apos;": "'",
-  "&rsquo;": "’",
-  "&lsquo;": "‘",
-  "&quot;": '"',
-  "&ldquo;": "“",
-  "&rdquo;": "”",
-  "&nbsp;": " ",
-  "&mdash;": "—",
-  "&ndash;": "–",
-  "&hellip;": "…",
-  "&amp;": "&",
-  "&lt;": "<",
-  "&gt;": ">",
-};
-
-function normalizeKey(value) {
-  return value
-    .replace(
-      /&(?:apos|rsquo|lsquo|quot|ldquo|rdquo|nbsp|mdash|ndash|hellip|amp|lt|gt);/g,
-      (match) => ENTITIES[match],
-    )
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
 }
 
 /** Every English key a language has an opinion about (translated or not). */
-function knownKeys(lang) {
+function knownKeys(dictDir, lang) {
   const keys = new Set();
   const langDir = join(dictDir, lang);
   const files = [];
@@ -733,20 +704,20 @@ function knownKeys(lang) {
  * and candidates a translator confirmed never reach the screen
  * (dict/source/not-ui.json, a plain sorted list of strings).
  */
-function excludedKeys() {
+function excludedKeys(dictDir) {
   const keys = new Set();
   const exclude = join(dictDir, "exclude.json");
   if (existsSync(exclude)) {
     for (const entry of readJson(exclude)) keys.add(normalizeKey(entry.en));
   }
-  const notUi = join(sourceDir, "not-ui.json");
+  const notUi = join(dictDir, "source", "not-ui.json");
   if (existsSync(notUi)) {
     for (const text of readJson(notUi)) keys.add(normalizeKey(text));
   }
   return keys;
 }
 
-function languages() {
+function languages(dictDir) {
   return readdirSync(dictDir)
     .filter((name) => /^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(name))
     .sort();
@@ -756,8 +727,17 @@ function languages() {
 // Main
 // ---------------------------------------------------------------------------
 
-function main() {
+/**
+ * `npm run strings`: `args` as on the command line, `root` the repository
+ * whose dict/ it reads and, with `--write`, updates, `log` where the report
+ * goes (stderr). Everything that can fail on the repository's files (a
+ * dictionary, the exclusion list) is read before anything is written, so a
+ * failed run leaves the previous snapshot in place, and with it the diff of
+ * the release.
+ */
+export function main(args = process.argv.slice(2), { root = REPOSITORY, log = (line) => process.stderr.write(`${line}\n`) } = {}) {
   const { values } = parseArgs({
+    args,
     options: {
       version: { type: "string" },
       "bb-app": { type: "string" },
@@ -766,6 +746,11 @@ function main() {
       out: { type: "string" },
     },
   });
+  const dictDir = join(root, "dict");
+  const sourceDir = join(dictDir, "source");
+  const snapshotPath = join(sourceDir, "bb-app.jsonl");
+  const templatesPath = join(sourceDir, "bb-templates.jsonl");
+  const metaPath = join(sourceDir, "meta.json");
 
   const fetched = values["bb-app"] ? null : fetchPackage(values.version ?? "latest");
   const appDir = values["bb-app"] ?? fetched.dir;
@@ -777,7 +762,6 @@ function main() {
     const previous = readJsonl(snapshotPath);
     const previousTemplates = readJsonl(templatesPath);
     const previousMeta = existsSync(metaPath) ? readJson(metaPath) : null;
-    const log = (line) => process.stderr.write(`${line}\n`);
     log(`bb-app ${version}: ${strings.length} candidate strings, ${templates.length} templates`);
     if (previous) {
       const before = new Set(previous.map((entry) => entry.en));
@@ -797,9 +781,9 @@ function main() {
       for (const entry of removed) log(`  − ${JSON.stringify(entry.shape)}  (${entry.where.join(", ")})`);
     }
 
-    const excluded = excludedKeys();
-    for (const lang of languages()) {
-      const known = knownKeys(lang);
+    const excluded = excludedKeys(dictDir);
+    for (const lang of languages(dictDir)) {
+      const known = knownKeys(dictDir, lang);
       const open = strings.filter(
         (entry) => !known.has(entry.en) && !excluded.has(entry.en),
       ).length;
@@ -809,6 +793,12 @@ function main() {
       );
     }
 
+    // A new template that no language's template covers and nobody
+    // excluded: what the release has to look at (#198). A warning only; a
+    // malformed exclusion list fails here, before anything is written.
+    const check = checkTemplates(templates, languageShapes(dictDir), readExclusions(join(root, EXCLUSIONS_FILE)));
+    for (const line of templateReport(check, version)) log(line);
+
     if (values.write) {
       const lines = (rows) => rows.map((entry) => JSON.stringify(entry)).join("\n") + "\n";
       writeFileSync(snapshotPath, lines(strings));
@@ -817,17 +807,11 @@ function main() {
         metaPath,
         JSON.stringify({ bbApp: version, strings: strings.length, templates: templates.length }, null, 2) + "\n",
       );
-      log(`wrote ${snapshotPath.replace(`${root}/`, "")} and ${templatesPath.replace(`${root}/`, "")}`);
+      log(`wrote ${relative(root, snapshotPath)} and ${relative(root, templatesPath)}`);
     }
 
-    // A new template that no language's template covers and nobody
-    // excluded: what the release has to look at (#198). A warning only,
-    // after the snapshot is written: a malformed exclusion list fails here.
-    const check = checkTemplates(templates, languageShapes(dictDir), readExclusions(join(root, EXCLUSIONS_FILE)));
-    for (const line of templateReport(check, version)) log(line);
-
     if (values.todo) {
-      const known = knownKeys(values.todo);
+      const known = knownKeys(dictDir, values.todo);
       const todo = strings
         .filter((entry) => !known.has(entry.en) && !excluded.has(entry.en))
         .map((entry) => ({ tier: tierOf(entry), ...entry }))

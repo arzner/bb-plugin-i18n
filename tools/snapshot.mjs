@@ -72,6 +72,37 @@ export function readJsonl(path) {
 // The languages' templates
 // ---------------------------------------------------------------------------
 
+/**
+ * The entities a dictionary's English may hold (the strings were extracted
+ * from JSX: `Couldn&apos;t`), as build-dictionary.mjs decodes them.
+ */
+const ENTITIES = {
+  "&apos;": "'",
+  "&rsquo;": "’",
+  "&lsquo;": "‘",
+  "&quot;": '"',
+  "&ldquo;": "“",
+  "&rdquo;": "”",
+  "&nbsp;": " ",
+  "&mdash;": "—",
+  "&ndash;": "–",
+  "&hellip;": "…",
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+};
+
+/** A dictionary's English as build-dictionary.mjs keys it: entities decoded, whitespace collapsed. */
+export function normalizeKey(value) {
+  return value
+    .replace(
+      /&(?:apos|rsquo|lsquo|quot|ldquo|rdquo|nbsp|mdash|ndash|hellip|amp|lt|gt);/g,
+      (match) => ENTITIES[match],
+    )
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 /** A language directory of dict/ (a BCP 47 tag, as in build-dictionary.mjs). */
 const LANG = /^[a-z]{2,3}(?:-[A-Z]{2})?$/;
 /** A placeholder of a template, as src/patterns.ts reads it. */
@@ -82,16 +113,17 @@ const ROW_MARKER = /__BB_(?:NODE|FIXED)_[A-Z]__/;
 /**
  * The shapes of a template's English: of each alternative (`|`), or of
  * each piece of a row (`row`), the ones with a placeholder, each
- * placeholder as `SLOT`. "{n} processor|{n} processors" has "{} processor"
- * and "{} processors"; an alternative without a placeholder is an exact
- * text, no shape.
+ * placeholder as `SLOT`, read like the dictionary build reads a key
+ * (`normalizeKey`). "{n} processor|{n} processors" has "{} processor" and
+ * "{} processors"; an alternative without a placeholder is an exact text,
+ * no shape.
  */
 export function shapesOf(en, { row = false } = {}) {
   const shapes = [];
   for (const alternative of en.split("|")) {
     for (const piece of row ? alternative.split(ROW_MARKER) : [alternative]) {
       if (!PLACEHOLDER.test(piece)) continue;
-      shapes.push(normalizeShape(piece.replace(new RegExp(PLACEHOLDER.source, "g"), SLOT)));
+      shapes.push(normalizeKey(piece.replace(new RegExp(PLACEHOLDER.source, "g"), SLOT)));
     }
   }
   return shapes;
@@ -140,16 +172,23 @@ const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const ENDS_IN_LETTER = /\p{L}$/u;
 
 /**
+ * What a slot right after a letter may stand for in a template of a
+ * language: a placeholder, a plural ending ("s", "es") or nothing.
+ */
+const AFTER_LETTER = String.raw`(?:\{\}|e?s)?`;
+
+/**
  * Whether a template of a language covers bb's template of this shape: one
  * with the same shape, each placeholder for a slot. A slot right after a
- * letter is often a word's ending (`` `${n} thread${n === 1 ? "" : "s"}
+ * letter is often a plural ending (`` `${n} thread${n === 1 ? "" : "s"}
  * running` ``) or an optional part (`` `${p} warm worktrees${onHost}:
- * worktree of ${f}` ``), so it is covered by a placeholder, by letters or
- * by nothing: "{n} thread running|{n} threads running" covers "{} thread{}
- * running", "{name} warm worktrees: worktree of {name2}" covers "{} warm
- * worktrees{}: worktree of {}". Any other slot wants a placeholder: a
- * template whose words differ ("{n} not ready" for "{} ready") is another
- * label.
+ * worktree of ${f}` ``), so it is covered by a placeholder, by "s" or "es"
+ * or by nothing: "{n} thread running|{n} threads running" covers "{}
+ * thread{} running", "{name} warm worktrees: worktree of {name2}" covers
+ * "{} warm worktrees{}: worktree of {}". Other letters are another word:
+ * "{n} processor|{n} processors" does not cover "{} process{}". Any other
+ * slot wants a placeholder: a template whose words differ ("{n} not ready"
+ * for "{} ready") is another label.
  */
 export function isCovered(shape, shapes) {
   if (shapes.has(shape)) return true;
@@ -157,7 +196,7 @@ export function isCovered(shape, shapes) {
   if (!pieces.slice(0, -1).some((piece) => ENDS_IN_LETTER.test(piece))) return false;
   let source = escapeRegExp(pieces[0]);
   for (let index = 1; index < pieces.length; index++) {
-    source += ENDS_IN_LETTER.test(pieces[index - 1]) ? String.raw`(?:\{\}|\p{L}*)` : String.raw`\{\}`;
+    source += ENDS_IN_LETTER.test(pieces[index - 1]) ? AFTER_LETTER : String.raw`\{\}`;
     source += escapeRegExp(pieces[index]);
   }
   const pattern = new RegExp(`^${source}$`, "u");
@@ -254,8 +293,8 @@ export function templateReport(check, version) {
     lines.push(
       `warning: ${check.uncovered.length} of bb's templates ${pick(check.uncovered.length, "has", "have")} ` +
         `no template in any language and no exclusion. ` +
-        `For each that bb shows, add a template to dict/<lang>/patterns.json in every language; ` +
-        `add the others to ${EXCLUSIONS_FILE} with the reason:`,
+        `For each that bb shows, add a template (dict/<lang>/patterns.json) or a row (rows.json) ` +
+        `in every language and check again; add what still warns to ${EXCLUSIONS_FILE} with the reason:`,
       ...check.uncovered.map(listed),
     );
   }

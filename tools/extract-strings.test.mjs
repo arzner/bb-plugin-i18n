@@ -1,11 +1,19 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
 import ts from "typescript";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { extract, extractTemplates, importsOf, looksLikePhrase, looksLikeText, templateOf } from "./extract-strings.mjs";
+import {
+  extract,
+  extractTemplates,
+  importsOf,
+  looksLikePhrase,
+  looksLikeText,
+  main,
+  templateOf,
+} from "./extract-strings.mjs";
 import { tierOf } from "./snapshot.mjs";
 
 describe("looksLikeText", () => {
@@ -391,6 +399,83 @@ describe("extract", () => {
     expect(strings.filter((text) => text.includes("{}") || /processors|ready/.test(text))).toEqual([]);
     expect(shapes.every((shape) => shape.includes("{}"))).toBe(true);
     expect(shapes).toEqual([...shapes].sort());
+  });
+
+  describe("npm run strings", () => {
+    let repo;
+    const read = (path) => readFileSync(join(repo, path), "utf8");
+    const put = (path, value) => {
+      mkdirSync(dirname(join(repo, path)), { recursive: true });
+      writeFileSync(join(repo, path), typeof value === "string" ? value : JSON.stringify(value, null, 2));
+    };
+    const PREVIOUS = {
+      "dict/source/bb-app.jsonl": '{"en":"Old label","where":["index"],"as":["text"]}\n',
+      "dict/source/bb-templates.jsonl":
+        '{"shape":"Old {} gone","where":["index"],"as":["text"]}\n' +
+        '{"shape":"Save {}","where":["SettingsView"],"as":["text"]}\n',
+      "dict/source/meta.json": '{\n  "bbApp": "9.9.8",\n  "strings": 1,\n  "templates": 2\n}\n',
+    };
+
+    beforeAll(() => {
+      repo = mkdtempSync(join(tmpdir(), "extract-strings-repo-"));
+      put("dict/ru/core.json", [{ en: "Copy link", ru: "Скопировать ссылку" }]);
+      put("dict/ru/patterns.json", [
+        { en: "{n} processor|{n} processors", ru: "{n} процессор|{n} процессора|{n} процессоров" },
+      ]);
+    });
+    afterAll(() => rmSync(repo, { recursive: true, force: true }));
+
+    it("writes nothing when the exclusion list is malformed", () => {
+      for (const [path, body] of Object.entries(PREVIOUS)) put(path, body);
+      put("dict/source/templates-excluded.json", [{ why: "", shapes: ["Save {}"] }]);
+      expect(() => main(["--bb-app", dir, "--write"], { root: repo, log: () => {} })).toThrow(/must say why/);
+      for (const [path, body] of Object.entries(PREVIOUS)) expect(read(path), path).toBe(body);
+    });
+
+    it("writes both snapshots, lists the templates a release added and removed, and warns", () => {
+      for (const [path, body] of Object.entries(PREVIOUS)) put(path, body);
+      put("dict/source/templates-excluded.json", [{ why: "Not looked at yet.", shapes: ["Gone {}", "Save {}"] }]);
+      const lines = [];
+      main(["--bb-app", dir, "--write"], { root: repo, log: (line) => lines.push(line) });
+
+      const templates = extractTemplates(dir);
+      expect(read("dict/source/bb-templates.jsonl")).toBe(
+        templates.map((entry) => JSON.stringify(entry)).join("\n") + "\n",
+      );
+      expect(read("dict/source/bb-app.jsonl")).toBe(
+        extract(dir).map((entry) => JSON.stringify(entry)).join("\n") + "\n",
+      );
+      expect(JSON.parse(read("dict/source/meta.json"))).toEqual({
+        bbApp: "9.9.9",
+        strings: extract(dir).length,
+        templates: templates.length,
+      });
+
+      // "Save {}" was there before, "Old {} gone" is gone.
+      expect(lines).toContain(`templates since snapshot of 9.9.8: +${templates.length - 1} −1`);
+      expect(lines).toContain('  + "{} processors"  (SettingsView)');
+      expect(lines).not.toContain('  + "Save {}"  (SettingsView)');
+      expect(lines).toContain('  − "Old {} gone"  (index)');
+      // "{} processors" has a template in ru, "Save {}" is excluded, the rest warns.
+      expect(lines).toContain(
+        `templates of bb 9.9.9: ${templates.length}, 1 with a template in a language, ` +
+          `1 excluded (dict/source/templates-excluded.json), ${templates.length - 2} neither`,
+      );
+      expect(lines).toContain('  tier 1  "Delete {} threads?"  (SettingsView; title)');
+      expect(lines.filter((line) => /^ {2}tier .*"(\{\} processors|Save \{\})"/.test(line))).toEqual([]);
+      expect(lines).toContain(
+        "warning: 1 excluded template is not in bb 9.9.9; remove it from dict/source/templates-excluded.json:",
+      );
+    });
+
+    it("compares a first run with nothing and warns all the same", () => {
+      rmSync(join(repo, "dict/source"), { recursive: true, force: true });
+      mkdirSync(join(repo, "dict/source"));
+      const lines = [];
+      main(["--bb-app", dir], { root: repo, log: (line) => lines.push(line) });
+      expect(lines.some((line) => line.startsWith("since snapshot") || line.startsWith("templates since"))).toBe(false);
+      expect(lines.some((line) => line.startsWith("warning: ") && line.includes("no template in any language"))).toBe(true);
+    });
   });
 });
 

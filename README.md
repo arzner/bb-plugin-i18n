@@ -600,8 +600,9 @@ translated until the rule follows; `docs/RELEASE.md` says what to check at
 a release. The captions are bb's English strings; a test checks those
 without a number against the strings of the current bb version, so a
 renamed caption shows up at the next release. The banner's title for
-several plugins ("{n} plugins aren’t running") is a template, which the
-snapshot does not hold; it is checked by hand against bb's bundle.
+several plugins ("{n} plugins aren’t running") is a template: the test
+checks that bb's templates (`dict/source/bb-templates.jsonl`) still have
+it in the banner's bundle (`ToolsView`).
 
 Everywhere else the same word is translated like any other label. Your own
 entries (the user dictionary) win over the exclusion, as they do over
@@ -967,7 +968,9 @@ notice and its entry among the issues in Settings (#174). The steps a
 provider reports, `report.step("Snapshotting the filesystem…")`, are read
 from every bundle (`as: report.step`): a machine provider's step is a
 machine's lifecycle message, an environment provider's a step of a thread's
-setup. A test fails until every language translates all of them. A label that bb builds from a
+setup. A test fails until every language translates all of them (the
+literals; a message or step with a value in it is a template, checked as
+below). A label that bb builds from a
 template literal with a value in it ("Delete 3 threads?", the Links hint
 with its two URLs) is not among the strings: it gets a template in
 `patterns.json`. Such template literals are listed apart (#198), under the

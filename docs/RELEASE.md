@@ -48,7 +48,7 @@ of that file shows them next to the strings. It then checks every template
 against the languages' templates (`patterns.json` with its name hints,
 `titles.json`, the pieces of `rows.json`; a `{n}`, `{name}`, `{label}` or
 `{list}` stands for any `{}`, and a `{}` right after a letter also for a
-word's ending or nothing, `thread{}` for "thread" or "threads") and against
+plural ending or nothing, `thread{}` for "thread" or "threads") and against
 `dict/source/templates-excluded.json`, and warns about each template that
 has neither, ranked by tier:
 
@@ -57,14 +57,16 @@ warning: 2 of bb's templates have no template in any language and no exclusion. 
   tier 2  "{} processors"  (plugin:concurrency-limit/app; meta)
 ```
 
-Look each one up in the bundle. One that bb shows gets a template in every
-language (step 2; the minified code does not say whether a value is a
-number, a name or one of bb's labels, so choose the placeholder there);
-one that never reaches the screen, or that is translated another way (an
-exact entry for each value, a row, code that reads bb's markup), goes into
-a group of `templates-excluded.json` with the reason. The same check runs
-in `npm run dict`, on the committed snapshot: run it after adding the
-templates, the warning is gone when each has one or the other. It also
+Look each one up in the bundle. One that bb shows gets a template
+(`patterns.json`) or, where bb builds a sentence of several text nodes, a
+row (`rows.json`) in every language (step 2; the minified code does not say
+whether a value is a number, a name or one of bb's labels, so choose the
+placeholder there). Then run the check again: the same check runs in `npm
+run dict`, on the committed snapshot. Only what still warns goes into a
+group of `templates-excluded.json`, with the reason: a template that never
+reaches the screen, or that is translated in a way the check does not see
+(an exact entry for each value bb puts in, code that reads bb's markup).
+The warning is gone when each template has one or the other. It also
 warns about an exclusion that a template covers now or that this bb no
 longer has; remove those from the list. The group "Not looked at yet"
 holds bb 0.52.0's templates that nobody had looked at when the list began
@@ -73,12 +75,13 @@ holds bb 0.52.0's templates that nobody had looked at when the list began
 `PLUGIN_CAPTIONS` in `src/plugin-names.ts` lists bb's titles that stand next
 to a plugin's name (the install and update notices, the banner of plugins
 that are not running); a test checks those without a number against the
-snapshot. When it fails, find the new wording in bb's bundle and put it in
-place of the old caption; to keep the old one for older bb versions, give
-it an exception in that test. The strings' snapshot holds no templates;
-the banner's "{n} plugins aren’t running" (`ToolsView`) is the template
-`{} plugins aren’t running` of `bb-templates.jsonl`, so a reworded banner
-is a new template there, with the warning above.
+snapshot of strings, and the banner's "{n} plugins aren’t running" against
+the templates (`{} plugins aren’t running` must stay among the templates
+of `ToolsView` in `bb-templates.jsonl`; the warning above alone would miss
+a new wording that another place of bb already has, such as "{n} plugins
+are not running"). When it fails, find the new wording in bb's bundle and
+put it in place of the old caption; to keep the old one for older bb
+versions, give it an exception in that test.
 
 The usage windows of Settings → Usage are not in the snapshot either: the
 server of the built-in `provider-usage` plugin names a window by its kind
@@ -457,7 +460,8 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   `uppercase tracking-wider` header row, exist where the general word is
   wider than 80 px at 11 px uppercase).
 - bb's notes around a count and the right panel's tab hints are read in
-  bb's bundles, not in the snapshot (#218, #222, #224): in
+  bb's bundles (how bb builds them from pieces, and its markup), not in the
+  snapshot of strings (#218, #222, #224): in
   `FilePreview-*.js` the CSV note (`Te`: "Showing the first <n> rows",
   "… columns", joined with " and ") with its caps (`Ce(e,501)`, 500 rows;
   `Z=100` columns), the fallback header "Column <n>" (`Ne`) and the
@@ -552,9 +556,12 @@ drawer and a thread's long-press menu). Both follow the same rules:
   page header of the phone layout is not checked for clipping: bb cuts its
   breadcrumb with an ellipsis by design.
 - **English strings left**: translate what is a whole interface string in the
-  snapshot. Templates with numbers or names ("2 files", "8:40 PM") and pieces
-  of split sentences cannot be fixed in a dictionary: list them in the pull
-  request under "Engine limits", do not invent workarounds.
+  snapshot. A label with a number or a name ("2 files") gets a template
+  (`patterns.json`), a sentence bb splits into several text nodes a row
+  (`rows.json`), as in step 2. What neither can express (a time like "8:40
+  PM", a piece of a sentence that no row holds) cannot be fixed in a
+  dictionary: list it in the pull request under "Engine limits", do not
+  invent workarounds.
 - Compare the coverage with the previous release pull request. A drop of more
   than two points needs an explanation in the pull request.
 

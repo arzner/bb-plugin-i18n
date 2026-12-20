@@ -10,6 +10,7 @@ import {
   EXCLUSIONS_FILE,
   isCovered,
   languageShapes,
+  normalizeKey,
   readExclusions,
   readJsonl,
   shapesOf,
@@ -30,6 +31,12 @@ describe("tierOf", () => {
   });
 });
 
+describe("normalizeKey", () => {
+  it("decodes entities and collapses whitespace", () => {
+    expect(normalizeKey("  Couldn&apos;t  load&hellip; ")).toBe("Couldn't load…");
+  });
+});
+
 describe("shapesOf", () => {
   it("reads each alternative with a placeholder, each placeholder as {}", () => {
     expect(shapesOf("{n} processor|{n} processors")).toEqual(["{} processor", "{} processors"]);
@@ -39,6 +46,11 @@ describe("shapesOf", () => {
     // An alternative without a placeholder is an exact text.
     expect(shapesOf("now|{n}h")).toEqual(["{}h"]);
     expect(shapesOf("Settings")).toEqual([]);
+  });
+
+  it("decodes entities as the dictionary build does", () => {
+    expect(shapesOf("Owner&apos;s {n} files")).toEqual(["Owner's {} files"]);
+    expect(isCovered("Owner's {} files", new Set(shapesOf("Owner&apos;s {n} files")))).toBe(true);
   });
 
   it("reads the pieces of a row apart", () => {
@@ -79,6 +91,14 @@ describe("isCovered", () => {
     expect(isCovered("{} warm worktrees{}: worktree of {}", shapes)).toBe(true);
     expect(isCovered("{} processor{}", shapes)).toBe(true);
     expect(isCovered("{} machine{}", shapes)).toBe(false);
+    expect(isCovered("{} swatch{}", new Set(["{} swatches"]))).toBe(true);
+  });
+
+  it("takes only a plural ending for such a slot, never another word", () => {
+    // `${n} process${n === 1 ? "" : "es"}` is no processor.
+    expect(isCovered("{} process{}", shapes)).toBe(false);
+    expect(isCovered("{} process{}", new Set(["{} process", "{} processes"]))).toBe(true);
+    expect(isCovered("Open{}", new Set(["Opened"]))).toBe(false);
   });
 
   it("wants a placeholder for any other slot, and the same words", () => {
