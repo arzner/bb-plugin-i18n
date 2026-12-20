@@ -18,7 +18,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
     build in each dictionary. The mode button's hints "Session Mode:
     Build" and "Session Mode: Plan" read like the button, and the six
     languages that lacked them get the other hints too ("Session Mode:
-    build", "Session Mode: Code", "Session Mode: Bypass Permissions").
+    build", "Session Mode: Code", "Session Mode: Bypass Permissions"), each
+    reading like its button; their dictionaries also get the button
+    "Bypass Permissions", the glossary's term.
   - The workspace's open button and its command, "Open folder in Sublime
     Text (⌘ O)" and "Open folder in Sublime Text", have templates; the
     app's name and its shortcut stay as bb writes them.
