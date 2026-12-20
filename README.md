@@ -2091,9 +2091,13 @@ section.
   failure, `Creating <provider>…`, Settings' `Cleanup failed: <message>`,
   #268) is translated around the value, a `{message}`, which stays as bb
   wrote it unless it is one of bb's own messages as a whole: the error
-  comes from a provider or the system. Templates read one line of up to
-  240 characters, so a message that is longer or that bb wrote on several
-  lines stays English whole; the machine's status line holds the message
+  comes from a provider or the system. Templates read labels of up to
+  240 characters, counted with every run of whitespace collapsed into one
+  space, and a `{message}` must be one line as bb wrote it: a message
+  longer than that or with a line break inside its error stays English
+  whole (a line break right after bb's "failed: ", outside the value, is
+  read as a space and the message is translated on one line); the
+  machine's status line holds the message
   with its status, platform and pairing time, so it reaches that limit
   sooner (a 213-character message is translated in the notice, its
   246-character status line stays English). The status line is split at

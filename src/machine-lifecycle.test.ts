@@ -260,6 +260,15 @@ describe.each(REGISTRY)("a machine's lifecycle message in %s (#174)", (locale) =
     );
   });
 
+  it("reads a message only as a whole, never by a template that reads a piece of it", () => {
+    // "last seen {label}" and "{name} update available" are bb's templates;
+    // inside a message their words are a provider's.
+    const resume = "Machine resume failed: last seen ssh · Retry";
+    start(machinePage(`Paused · ${resume} · Linux · paired 2m ago`, resume) + issues([["Cloud box 1", "Cleanup failed: plugin update available"]]));
+    expect(text("notice")).toBe(filled("Machine resume failed: {message}", { message: "last seen ssh · Retry" }));
+    expect(text("issue-1")).toBe(filled("Cleanup failed: {message}", { message: "plugin update available" }));
+  });
+
   it("keeps a message bb wrote on several lines", () => {
     // A template's value is one line; bb shows the line breaks of an error
     // (`whitespace-pre-wrap`), so such a message stays as written whole.

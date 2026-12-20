@@ -547,13 +547,20 @@ export function serverLifecycle(file) {
     // `mode() ? message(x) : fallback` writes what `message` returns.
     if (ts.isCallExpression(node) && ts.isIdentifier(node.expression)) {
       const value = valueOf(node);
-      if (value.parent && ts.isPropertyAssignment(value.parent) && value.parent.initializer === value && isHostStatusMessage(value))
+      if (
+        value.parent &&
+        ts.isPropertyAssignment(value.parent) &&
+        value.parent.initializer === value &&
+        isHostStatusMessage(value) &&
+        !boundLocally(node.expression)
+      )
         writers.add(node.expression.text);
     }
-    // A name assigned after its declaration is no constant.
+    // A name assigned after its declaration (`=`, `+=`, …) is no constant.
     if (
       ts.isBinaryExpression(node) &&
-      node.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+      node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
+      node.operatorToken.kind <= ts.SyntaxKind.LastAssignment &&
       ts.isIdentifier(node.left)
     ) {
       declared.set(node.left.text, (declared.get(node.left.text) ?? 0) + 1);
@@ -579,7 +586,37 @@ export function serverLifecycle(file) {
   };
   visit(file);
   for (const name of [...constants.keys()]) if (declared.get(name) !== 1) constants.delete(name);
+
   return { writers, constants };
+}
+
+/**
+ * Whether a function around an identifier binds its name (a parameter, a
+ * variable or a function declared in it): then the identifier is that
+ * value, not the top-level function of the same name.
+ */
+function boundLocally(identifier) {
+  const name = identifier.text;
+  const declares = (node) =>
+    (ts.isVariableDeclaration(node) || ts.isParameter(node) || ts.isFunctionDeclaration(node) || ts.isBindingElement(node)) &&
+    node.name !== undefined &&
+    ts.isIdentifier(node.name) &&
+    node.name.text === name;
+  for (let scope = identifier.parent; scope && !ts.isSourceFile(scope); scope = scope.parent) {
+    if (!ts.isFunctionLike(scope)) continue;
+    if (scope.parameters.some(declares)) return true;
+    let found = false;
+    const visit = (node) => {
+      if (found) return;
+      if (declares(node)) found = true;
+      // A function declared in the scope binds its name here; what it holds
+      // is its own scope.
+      else if (!ts.isFunctionLike(node)) ts.forEachChild(node, visit);
+    };
+    if (scope.body) ts.forEachChild(scope.body, visit);
+    if (found) return true;
+  }
+  return false;
 }
 
 /**
@@ -679,10 +716,12 @@ function extractFrom(bundle, found, templates) {
   const visit = (node) => {
     const literal = literalText(node);
     const template = literal === null ? templateOf(node, lifecycle?.constants) : null;
+    // A template whose every slot is a constant is a string.
+    const whole = template !== null && !template.shape.includes(SLOT);
     const raw = literal ?? template?.raw ?? null;
     if (raw !== null) {
-      const into = template === null ? found : templates;
-      const key = template === null ? raw : template.shape;
+      const into = template === null || whole ? found : templates;
+      const key = template === null || whole ? raw : template.shape;
       if (isReportedStep(node)) {
         if (looksLikeText(raw)) record(into, key, bundle.where, "report.step");
       } else if (kind === "server") {

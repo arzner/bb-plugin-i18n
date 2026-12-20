@@ -1340,8 +1340,9 @@ export interface TemplateMatcher {
    */
   match?(
     key: string,
-    translateLabel?: (piece: string) => string | null,
+    translateLabel?: (piece: string, message?: boolean) => string | null,
     source?: (start: number, end: number) => string,
+    messagesOnly?: boolean,
   ): { readonly template: string; readonly text: string } | null;
 }
 
@@ -1460,6 +1461,7 @@ function resolveAt(
   templates: TemplateMatcher | null,
   context: ContextLookup | null,
   depth: number,
+  messagesOnly = false,
 ): Resolution {
   if (raw.length > scanLimit(dictionary)) return { key: "", skipped: "too-long", output: null };
 
@@ -1504,12 +1506,15 @@ function resolveAt(
       // place's context entries: they are written for whole labels.
       const translateLabel =
         depth < LABEL_DEPTH
-          ? (piece: string): string | null => {
-              const resolved = resolveAt(dictionary, piece, templates, null, depth + 1);
+          ? (piece: string, message?: boolean): string | null => {
+              // A `{message}` (patterns.ts) is one of bb's messages as a
+              // whole: an exact key or another message template, never a
+              // template that reads a piece of it as a label or a name.
+              const resolved = resolveAt(dictionary, piece, templates, null, depth + 1, message === true);
               return resolved.hit === undefined || resolved.hit.length === 0 ? null : resolved.hit;
             }
           : undefined;
-      const found = templates.match(key, translateLabel, sourceOf(core, key) ?? undefined);
+      const found = templates.match(key, translateLabel, sourceOf(core, key) ?? undefined, messagesOnly);
       if (found !== null) {
         hit = found.text;
         template = found.template;

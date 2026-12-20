@@ -86,9 +86,11 @@ export interface PatternMatch {
 /**
  * Translates one piece of a `{label}` value: the translation, or `null` to
  * keep the piece as written. With a `SlotSource`, the piece is bb's text,
- * whitespace not normalized.
+ * whitespace not normalized. `message` is set for the whole value of a
+ * `{message}`, which only an exact key or a template with a `{message}`
+ * of its own may translate (`PatternMatcher.match`'s `messagesOnly`).
  */
-export type LabelTranslator = (piece: string) => string | null;
+export type LabelTranslator = (piece: string, message?: boolean) => string | null;
 
 /**
  * Where a value that passes through is read from: the text that stands at
@@ -113,9 +115,9 @@ export interface PatternMatcher {
    * translates the pieces of `{label}` values; without it they stay as
    * written. `source` gives the text of the values that pass through (a
    * name, a number, a piece nothing translates); without it they are the
-   * key's.
+   * key's. `messagesOnly` tries only the templates with a `{message}`.
    */
-  match(key: string, translateLabel?: LabelTranslator, source?: SlotSource): PatternMatch | null;
+  match(key: string, translateLabel?: LabelTranslator, source?: SlotSource, messagesOnly?: boolean): PatternMatch | null;
   /**
    * The translation of a `{list}` value, counts bb joined with ", " ("2
    * files, 1 search"), each item by its count template; `null` unless
@@ -508,7 +510,15 @@ export function compilePatterns(
   }
 
   // The most specific template wins: "{n} running threads" before "{n} {name}".
-  compiled.sort((left, right) => right.literalLength - left.literalLength);
+  // A template with a `{message}` goes before all others: the message is a
+  // server's free text after bb's own words, which another template could
+  // read as a name ("Cleanup failed: plugin update available" is no
+  // "{name} update available", #268).
+  compiled.sort(
+    (left, right) =>
+      Number(right.messageSlots.length > 0) - Number(left.messageSlots.length > 0) ||
+      right.literalLength - left.literalLength,
+  );
 
   const pick = (pattern: CompiledPattern, values: Map<string, string>): string => {
     if (pattern.forms.length === 1 || pattern.pluralSlot === null) {
@@ -546,13 +556,18 @@ export function compilePatterns(
     return text;
   };
 
-  const match = (key: string, translateLabel?: LabelTranslator, source?: SlotSource): PatternMatch | null => {
+  const match = (
+    key: string,
+    translateLabel?: LabelTranslator,
+    source?: SlotSource,
+    messagesOnly = false,
+  ): PatternMatch | null => {
     // Every template reads the key as it reads numbers first; a count
     // grouped with a space or an apostrophe only after none did, so a label
     // that matched before matches the same way, a name that reads like a
     // count included (#230).
     for (const grouped of groups.hint.test(key) ? [false, true] : [false]) {
-      const found = matchOnce(key, grouped, translateLabel, source);
+      const found = matchOnce(key, grouped, translateLabel, source, messagesOnly);
       if (found !== null) return found;
     }
     return null;
@@ -563,8 +578,10 @@ export function compilePatterns(
     grouped: boolean,
     translateLabel?: LabelTranslator,
     source?: SlotSource,
+    messagesOnly = false,
   ): PatternMatch | null => {
     for (const pattern of compiled) {
+      if (messagesOnly && pattern.messageSlots.length === 0) continue;
       if (pattern.anchor.length > 0 && !key.includes(pattern.anchor)) continue;
       if (grouped && pattern.grouped === null) continue;
       const found = (grouped ? pattern.grouped! : source === undefined ? pattern.regex : pattern.indexed).exec(key);
@@ -626,7 +643,7 @@ export function compilePatterns(
           // A message is one of bb's as a whole or none: never split at
           // " · ", which a provider's error may hold (#268).
           const raw = asWritten(0, value);
-          written.set(name, translateLabel?.(raw) ?? raw);
+          written.set(name, translateLabel?.(raw, true) ?? raw);
           return;
         }
         if (!pattern.labelSlots.includes(name)) {

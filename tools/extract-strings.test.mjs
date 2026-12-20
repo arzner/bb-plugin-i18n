@@ -226,12 +226,20 @@ describe("extract", () => {
         'var REASSIGNED = "Initial:";',
         'REASSIGNED = "Updated:";',
         "function reassigned() { return `${REASSIGNED} ${x} changed`; }",
+        'var APPENDED = "Old:";',
+        'APPENDED += " retry";',
+        'var SERVICE = "daemon";',
+        "function appended() { return `${APPENDED} ${x} appended`; }",
+        'function format() { return "Unrelated format text"; }',
+        "function record(deps, hostId, format) { updateHost(deps.db, deps.hub, hostId, { statusMessage: format() }); }",
         "function recordFailure(deps, hostId, failure2) {",
         "  updateHost(deps.db, deps.hub, hostId, { statusMessage: needsRecovery ? needsRecoveryMessage(failure2.message, null) : failure2.message });",
         "  updateHost(deps.db, deps.hub, hostId, { statusMessage: other ?? hostFallback() });",
         "  updateHost(deps.db, deps.hub, hostId, { statusMessage: shadow(a) });",
         "  updateEnvironment(deps, { statusMessage: envMessage(m) });",
         "  updateHost(deps.db, deps.hub, hostId, { statusMessage: mode() ? reassigned() : null });",
+        "  updateHost(deps.db, deps.hub, hostId, { statusMessage: appended() });",
+        "  updateHost(deps.db, deps.hub, hostId, { statusMessage: `Waiting for ${SERVICE}` });",
         "}",
         // Environments, errors and logs of the server are not read.
         'function env(tx) { tx.update(environments).set({ statusMessage: "Setting up project on machine" }); }',
@@ -335,6 +343,8 @@ describe("extract", () => {
         as: ["report.step"],
       });
     }
+    // A template whose every slot is a string constant.
+    expect(byText.get("Waiting for daemon")).toEqual({ en: "Waiting for daemon", where: ["server"], as: ["statusMessage"] });
     // What a function returns where its result is a machine's message (#268).
     expect(byText.get("Machine needs a look")).toEqual({
       en: "Machine needs a look",
@@ -346,6 +356,8 @@ describe("extract", () => {
       // writer is another function.
       "Testing mode",
       "Nested namesake",
+      // A writer called through a parameter is not the top-level namesake.
+      "Unrelated format text",
       "Setting up project on machine",
       "Retrying environment setup",
       "Host not found",
@@ -411,6 +423,12 @@ describe("extract", () => {
     // A constant assigned again is a slot: the shape cannot know its text.
     expect(byShape.get("{} {} changed")).toEqual({ shape: "{} {} changed", where: ["server"], as: ["statusMessage"] });
     expect([...byShape.keys()].filter((shape) => /Initial|Updated/.test(shape))).toEqual([]);
+    // Also one a compound assignment changes.
+    expect(byShape.get("{} {} appended")?.as).toEqual(["statusMessage"]);
+    expect([...byShape.keys()].filter((shape) => /Old:/.test(shape))).toEqual([]);
+    // A template whose every slot is a constant is a string, not a shape.
+    expect(byShape.has("Waiting for daemon")).toBe(false);
+    expect([...byShape.keys()].every((shape) => shape.includes("{}"))).toBe(true);
     expect(byShape.get("Building {} image")).toEqual({
       shape: "Building {} image",
       where: ["plugin:environment-modal-sandbox/server"],
