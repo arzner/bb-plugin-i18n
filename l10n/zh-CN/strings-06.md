@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop offering a connection's tools without removing it | 停止提供连接的工具，但不移除连接 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Stop requested | 已请求停止 | thread-detail (title) | `src/bb-0.51-13.json` |
+| Stop run | 停止运行 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
+| Stop turn | 停止轮次 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-09.json` |
 | Stop workflow | 停止工作流 | plugin workflows (text) | `src/bb-0.51-11.json` |
 | Stopped | 已停止 | ToolsView (label) | `src/bb-0.51-14.json` |
 | Stopped manually | 已手动停止 |  | `src/bb-0.51-04.json` |
@@ -1002,9 +1006,5 @@
 | You decided not to fix it | 你决定不修复 |  | `src/bb-0.51-05.json` |
 | You dismissed it | 你已忽略 |  | `src/bb-0.51-05.json` |
 | You do not have permission to rename this item. | 你没有重命名此项目的权限。 | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
-| You marked it fixed | 你已标记为已修复 |  | `src/bb-0.51-05.json` |
-| You said it isn't an issue | 你表示这不是问题 |  | `src/bb-0.51-05.json` |
-| You're all caught up | 你已处理完所有事项 |  | `src/bb-0.51-05.json` |
-| You've already claimed an address on this account. | 你已在此账号上认领了一个地址。 |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

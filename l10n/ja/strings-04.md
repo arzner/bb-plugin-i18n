@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin install cancelled | プラグインのインストールをキャンセルしました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
+| Plugin installation failed | プラグインのインストールに失敗しました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin installation queued | プラグインのインストールをキューに追加しました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin installed | プラグインをインストールしました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin is up to date | プラグインは最新です | PluginUpdateJobsHost (text) | `src/bb-0.51-04.json` |
@@ -769,6 +771,11 @@
 | Session cost | セッションの費用 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Session grant | セッション単位の許可 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Session grant: Network access | セッション単位の許可：ネットワークアクセス |  | `core.json` |
+| Session Mode: Build | セッションモード：ビルド |  | `core.json` |
+| Session Mode: build | セッションモード：build |  | `core.json` |
+| Session Mode: Bypass Permissions | セッションモード：権限をバイパス |  | `core.json` |
+| Session Mode: Code | セッションモード：Code |  | `core.json` |
+| Session Mode: Plan | セッションモード：プラン |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | リポジトリのルート外に marketplace.json がある場合は、サブディレクトリを指定してください。 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Set due date | 期日を設定 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Set how many warm worktrees a project keeps | プロジェクトが用意しておく準備済みワークツリーの数を設定 | plugin environment-git-worktree (summary) | `src/bb-0.51-10.json` |
@@ -999,12 +1006,5 @@
 | Start again | 最初からやり直す | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude in Chrome のブラウザーツール付きで Claude Code を起動します。ホストに Chrome 拡張機能と claude.ai へのログインが必要です。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
 | Start fresh context in this thread | このスレッドで新しいコンテキストを開始 |  | `src/bb-0.52-04.json` |
-| Start from an example | 例から始める | ToolsView (text) | `src/bb-0.51-05.json` |
-| Start from: | 起点： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-09.json` |
-| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 週間クォータのリセットが最も早いアカウントから始め、失効する前に使い切ります。リセット時刻が不明なアカウントは最後になります。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | アクティブな会話が最も少ないアカウントから始めます。会話数が同じ場合は、週間クォータの残りが最も多いアカウントを選びます。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Start side chat | サイドチャットを開始 | plugin side-chat (title) | `src/bb-0.51-09.json` |
-| Start terminal | ターミナルを起動 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-05.json` |
-| Start thread | スレッドを開始 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

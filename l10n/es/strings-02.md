@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Custom date and time | Fecha y hora personalizadas | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | Entornos personalizados, plugins de máquina y control del navegador | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | Instrucciones propias | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 | Custom section ids that are collapsed. | IDs de secciones personalizadas contraídas. | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -222,6 +223,7 @@
 | Editing message | Editando mensaje | thread-detail (label) | `src/bb-0.51-02.json` |
 | Editing notebook | Editando notebook | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Editing… | Editando… | QueuedMessagesList (text) | `src/bb-0.51-02.json` |
+| Edits | Ediciones | thread-and-compose (text) | `core.json` |
 | Empty | Vacío | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Empty file. | Archivo vacío. | FilePreview (message) | `src/bb-0.51-02.json` |
 | Empty projects | Proyectos vacíos | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -1008,7 +1010,5 @@
 | Loading latest messages… | Cargando los últimos mensajes… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading launch options… | Cargando opciones de inicio… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Loading limits… | Cargando límites… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
-| Loading memories… | Cargando recuerdos… | plugin memory (text) | `src/bb-0.51-09.json` |
-| Loading microphones | Cargando micrófonos | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

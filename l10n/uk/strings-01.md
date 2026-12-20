@@ -438,6 +438,7 @@
 | Browser tabs need the desktop app | Для вкладок браузера потрібен застосунок для ПК | BrowserTabDeck (text, title) | `src/bb-0.51-01.json` |
 | Browsers | Браузери |  | `src/bb-0.51-01.json` |
 | Browsers on this machine | Браузери на цій машині | SettingsView (title) | `src/bb-0.52-01.json` |
+| Build | Збірка |  | `core.json` |
 | Built in | Вбудований | plugin-ui, plugin provider-acp (accessibleLabel, built-in, display) | `src/bb-0.51-01.json` |
 | Built-in | Вбудований | plugin skills (bb-builtin) | `src/bb-0.51-01.json` |
 | Built-in preview | Вбудований перегляд | PluginChoiceSettings (title) | `src/bb-0.51-01.json` |
@@ -1013,6 +1014,5 @@
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | Власні | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | Власні агенти | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| Custom date and time | Власні дата й час | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

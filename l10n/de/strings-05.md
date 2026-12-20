@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ran | Ausgeführt | thread-detail (text) | `src/bb-0.50-23.json` |
+| Ran ... | Ausgeführt … |  | `src/bb-0.50-12.json` |
 | Ran 12 tests | 12 Tests ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran 48 tests | 48 Tests ausgeführt |  | `src/bb-0.50-12.json` |
 | Ran advisor\_review | advisor\_review ausgeführt |  | `src/bb-0.50-12.json` |
@@ -722,9 +724,11 @@
 | Session cost | Sitzungskosten | thread-detail (text) | `src/bb-0.50-23.json` |
 | Session grant | Freigabe für die Sitzung | thread-detail (text) | `src/bb-0.50-23.json` |
 | Session grant: Network access | Freigabe für die Sitzung: Netzwerkzugriff |  | `core.json` |
+| Session Mode: Build | Sitzungsmodus: Build |  | `core.json` |
 | Session Mode: build | Sitzungsmodus: build |  | `src/bb-0.50-13.json` |
 | Session Mode: Bypass Permissions | Sitzungsmodus: Berechtigungen umgehen |  | `src/bb-0.50-13.json` |
 | Session Mode: Code | Sitzungsmodus: Code |  | `src/bb-0.50-13.json` |
+| Session Mode: Plan | Sitzungsmodus: Plan |  | `core.json` |
 | Set a goal — keep working until the condition is met | Ziel setzen – weiterarbeiten, bis die Bedingung erfüllt ist |  | `src/bb-0.50-13.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | Gib ein Unterverzeichnis an, wenn das Repository marketplace.json nicht im Stammverzeichnis hat. | SettingsView (text) | `src/bb-0.50-21.json` |
 | Set due date | Fälligkeitsdatum festlegen | plugin tasks (text) | `src/bb-0.50-34.json` |
@@ -1003,9 +1007,5 @@
 | Squash merge | Squash-Merge | plugin github-pr-status (label) | `src/bb-0.50-31.json` |
 | Squash merge completed | Squash-Merge abgeschlossen |  | `src/bb-0.50-13.json` |
 | Squash merge failed | Squash-Merge fehlgeschlagen |  | `src/bb-0.50-13.json` |
-| Squash merge queued | Squash-Merge in der Warteschlange |  | `src/bb-0.50-13.json` |
-| Squash merge requires a local target branch. | Ein Squash-Merge braucht einen lokalen Ziel-Branch. |  | `src/bb-0.50-13.json` |
-| Squash merge requires an existing local target branch. | Ein Squash-Merge braucht einen vorhandenen lokalen Ziel-Branch. |  | `src/bb-0.50-13.json` |
-| Squash merge this branch into the selected merge base. | Diesen Branch per Squash in die gewählte Merge-Basis mergen. |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

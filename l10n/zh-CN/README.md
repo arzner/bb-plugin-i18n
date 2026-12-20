@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6014 |
+| translated | 6018 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 151 |
+| templates | 153 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 19 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Commit created |
-| [2](strings-02.md) | Commit failed | Fewer models |
-| [3](strings-03.md) | Fewest first | needs setup |
-| [4](strings-04.md) | Needs sign-in | Recent |
-| [5](strings-05.md) | Recently visited | Stop turn |
-| [6](strings-06.md) | Stop workflow | You've already claimed an address on thi… |
-| [7](strings-07.md) | Your bb will be reachable again at: | 🧠 Extended |
+| [1](strings-01.md) | % left | Commit changes |
+| [2](strings-02.md) | Commit created | Fetching URL |
+| [3](strings-03.md) | Fetching: | Needs its plugin's control |
+| [4](strings-04.md) | Needs Keychain access to read its cookie… | Rebase and merge |
+| [5](strings-05.md) | Rebase merging pull request | Stop loading |
+| [6](strings-06.md) | Stop offering a connection's tools witho… | You do not have permission to rename thi… |
+| [7](strings-07.md) | You marked it fixed | 🧠 Extended |
 
 ## Templates
 
@@ -239,6 +239,8 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{n}` list<br>`{n}` lists | `{n}` 个列表 |
 | Explored {list} | 已探索 {list} |
 | Exploring {list} | 正在探索 {list} |
+| Open folder in `{name}` | 在 `{name}` 中打开文件夹 |
+| Open folder in `{name}` (`{name2}`) | 在 `{name}` 中打开文件夹（`{name2}`） |
 
 ## Hints with the name their place shows
 

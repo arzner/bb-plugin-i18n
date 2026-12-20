@@ -310,5 +310,21 @@
   {
     "en": "Usage has not been observed for this account. Showing last update.",
     "zh-CN": "尚未观察到此账号的用量，显示上次更新的数据。"
+  },
+  {
+    "en": "Edits",
+    "zh-CN": "编辑"
+  },
+  {
+    "en": "Build",
+    "zh-CN": "构建"
+  },
+  {
+    "en": "Session Mode: Build",
+    "zh-CN": "会话模式：构建"
+  },
+  {
+    "en": "Session Mode: Plan",
+    "zh-CN": "会话模式：计划"
   }
 ]

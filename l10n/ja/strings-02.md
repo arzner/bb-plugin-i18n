@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not scan this machine. | このマシンをスキャンできませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | この応答を送信できませんでした。もう一度試すか、ターンを停止してください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
 | Could not start the download. | ダウンロードを開始できませんでした。 | plugin-frontend (description) | `src/bb-0.51-02.json` |
 | Could not stop this turn. Try again. | このターンを停止できませんでした。もう一度お試しください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
@@ -366,6 +367,7 @@
 | Editing message | メッセージを編集中 | thread-detail (label) | `src/bb-0.51-02.json` |
 | Editing notebook | ノートブックを編集中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Editing… | 編集中… | QueuedMessagesList (text) | `src/bb-0.51-02.json` |
+| Edits | 編集 | thread-and-compose (text) | `core.json` |
 | Email | メールアドレス | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Empty | 空 | plugin thread-list (text) | `src/bb-0.51-07.json` |
 | Empty file. | 空のファイルです。 | FilePreview (message) | `src/bb-0.51-02.json` |
@@ -1008,7 +1010,5 @@
 | Installed: | インストール済み： |  | `src/bb-0.51-03.json` |
 | Installing | インストール中 | plugin skills (text) | `src/bb-0.51-03.json` |
 | Installing plugin… | プラグインをインストールしています… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
-| Installing… | インストールしています… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
-| Installs | インストール数 | ToolsView (most-installed) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

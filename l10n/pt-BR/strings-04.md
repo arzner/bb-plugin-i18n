@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remote | Remoto | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Remote access | Acesso remoto | plugin connect (label) | `src/bb-0.51-11.json` |
 | Remote access and hosted services start once it does. | O acesso remoto e os serviços hospedados começam quando isso acontecer. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access and hosted services use this account. | O acesso remoto e os serviços hospedados usam esta conta. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | Acesso remoto via getbb.app — este bb fica acessível em https://\<handle\>.getbb.app. Desative para cortar todo o acesso remoto. | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
@@ -419,6 +421,11 @@
 | Session cost | Custo da sessão | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant | Permissão da sessão | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant: Network access | Permissão da sessão: acesso à rede |  | `core.json` |
+| Session Mode: Build | Modo da sessão: Build |  | `core.json` |
+| Session Mode: build | Modo da sessão: build |  | `core.json` |
+| Session Mode: Bypass Permissions | Modo da sessão: Ignorar permissões |  | `core.json` |
+| Session Mode: Code | Modo da sessão: Code |  | `core.json` |
+| Session Mode: Plan | Modo da sessão: Plano |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | Defina um subdiretório quando o repositório guarda o marketplace.json fora da raiz. | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | Definir prazo | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | Definir quantos worktrees prontos um projeto mantém | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -1000,12 +1007,5 @@
 | Thread file links are only available when the thread has an environment. | Links de arquivos da conversa só estão disponíveis quando a conversa tem um ambiente. | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread file links must use absolute file paths. | Links de arquivos da conversa devem usar caminhos absolutos. | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread files deleted | Arquivos da conversa excluídos | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
-| Thread has a message waiting to send | A conversa tem uma mensagem esperando para ser enviada | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
-| Thread has unsubmitted draft | A conversa tem um rascunho não enviado | plugin-frontend (draft) | `src/bb-0.51-07.json` |
-| Thread header title | Título no cabeçalho da conversa | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
-| Thread history | Histórico da conversa | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Thread ids whose child threads are collapsed. | IDs das conversas cujas conversas filhas estão recolhidas. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Thread info | Info da conversa | index (tooltip) | `src/bb-0.51-07.json` |
-| Thread is archived | A conversa está arquivada | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

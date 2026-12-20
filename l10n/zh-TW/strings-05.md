@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread has a message waiting to send | 對話中有等待傳送的訊息 | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
+| Thread has unsubmitted draft | 對話中有未送出的草稿 | plugin-frontend (draft) | `src/bb-0.51-07.json` |
+| Thread header title | 對話標題列 | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
+| Thread history | 對話歷史 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Thread ids whose child threads are collapsed. | 已摺疊子對話的對話 ID。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Thread info | 對話資訊 | index (tooltip) | `src/bb-0.51-07.json` |
+| Thread is archived | 對話已封存 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread lifecycles shown in the list: active, archived, or both. At least one is required. | 清單中顯示的對話狀態：使用中、已封存或兩者。至少選擇一種。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread link copied | 對話連結已複製 | index (text) | `src/bb-0.51-07.json` |
 | Thread list | 對話清單 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |

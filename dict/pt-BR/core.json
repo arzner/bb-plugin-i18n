@@ -350,5 +350,33 @@
   {
     "en": "Usage has not been observed for this account. Showing last update.",
     "pt-BR": "O uso desta conta ainda não foi observado. Mostrando a última atualização."
+  },
+  {
+    "en": "Edits",
+    "pt-BR": "Edições"
+  },
+  {
+    "en": "Build",
+    "pt-BR": "Build"
+  },
+  {
+    "en": "Session Mode: Build",
+    "pt-BR": "Modo da sessão: Build"
+  },
+  {
+    "en": "Session Mode: Plan",
+    "pt-BR": "Modo da sessão: Plano"
+  },
+  {
+    "en": "Session Mode: build",
+    "pt-BR": "Modo da sessão: build"
+  },
+  {
+    "en": "Session Mode: Code",
+    "pt-BR": "Modo da sessão: Code"
+  },
+  {
+    "en": "Session Mode: Bypass Permissions",
+    "pt-BR": "Modo da sessão: Ignorar permissões"
   }
 ]

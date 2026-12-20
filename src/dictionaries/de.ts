@@ -1588,6 +1588,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Editing message": "Nachricht wird bearbeitet",
   "Editing notebook": "Bearbeitet Notebook",
   "Editing…": "Wird bearbeitet…",
+  "Edits": "Bearbeitungen",
   "Element type is invalid": "Ungültiger Elementtyp",
   "Email": "E-Mail",
   "Email address": "E-Mail-Adresse",
@@ -4470,8 +4471,10 @@ const dictionary: Readonly<Record<string, string>> = {
   "Servers": "Server",
   "Service": "Dienst",
   "Service URL": "Dienst-URL",
+  "Session Mode: Build": "Sitzungsmodus: Build",
   "Session Mode: Bypass Permissions": "Sitzungsmodus: Berechtigungen umgehen",
   "Session Mode: Code": "Sitzungsmodus: Code",
+  "Session Mode: Plan": "Sitzungsmodus: Plan",
   "Session Mode: build": "Sitzungsmodus: build",
   "Session cost": "Sitzungskosten",
   "Session grant": "Freigabe für die Sitzung",
@@ -6140,6 +6143,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} list|{n} lists", text: "{n} Liste|{n} Listen" },
   { en: "Explored {list}", text: "Erkundet: {list}" },
   { en: "Exploring {list}", text: "Wird erkundet: {list}" },
+  { en: "Open folder in {name}", text: "Ordner in {name} öffnen" },
+  { en: "Open folder in {name} ({name2})", text: "Ordner in {name} öffnen ({name2})" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [

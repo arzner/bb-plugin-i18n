@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Squash merge queued | Squash-Merge in der Warteschlange |  | `src/bb-0.50-13.json` |
+| Squash merge requires a local target branch. | Ein Squash-Merge braucht einen lokalen Ziel-Branch. |  | `src/bb-0.50-13.json` |
+| Squash merge requires an existing local target branch. | Ein Squash-Merge braucht einen vorhandenen lokalen Ziel-Branch. |  | `src/bb-0.50-13.json` |
+| Squash merge this branch into the selected merge base. | Diesen Branch per Squash in die gewählte Merge-Basis mergen. |  | `src/bb-0.50-13.json` |
 | Squash merging | Squash-Merge läuft |  | `src/bb-0.50-13.json` |
 | Squash merging pull request | Pull Request wird per Squash gemergt | plugin github-pr-status (squash) | `src/bb-0.50-31.json` |
 | Squash-merge check incomplete; counts may include already-merged commits. | Prüfung auf Squash-Merges unvollständig; die Zahlen können bereits gemergte Commits enthalten. | plugin git (text) | `src/bb-0.50-30.json` |
@@ -1003,9 +1007,5 @@
 | Work on host | Auf dem Host arbeiten |  | `src/bb-0.50-15.json` |
 | Work remotely | Remote arbeiten |  | `src/bb-0.50-15.json` |
 | Work with repositories, builds, changes, pull requests, issues, and reviews. | Mit Repositorys, Builds, Änderungen, Pull Requests, Issues und Reviews arbeiten. | index, marketplace (description) | `src/bb-0.50-04.json` |
-| Work with shells and command-line programs inside bb. | Mit Shells und Kommandozeilenprogrammen in bb arbeiten. | index, marketplace (description) | `src/bb-0.50-04.json` |
-| Work › Q3 | Arbeit › Q3 |  | `src/bb-0.50-15.json` |
-| Worked | Gearbeitet | thread-detail (text, verb) | `src/bb-0.50-24.json` |
-| Worked for | Gearbeitet für | thread-detail (text) | `src/bb-0.50-24.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

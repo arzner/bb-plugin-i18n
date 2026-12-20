@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remote | 원격 | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Remote access | 원격 액세스 | plugin connect (label) | `src/bb-0.51-11.json` |
 | Remote access and hosted services start once it does. | 그 작업이 끝나면 원격 액세스와 호스팅 서비스가 시작됩니다. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access and hosted services use this account. | 원격 액세스와 호스팅 서비스는 이 계정을 사용합니다. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | getbb.app을 통한 원격 액세스 — 이 bb에 https://\<handle\>.getbb.app으로 접속할 수 있게 됩니다. 모든 원격 액세스를 차단하려면 사용 안 함으로 설정하세요. | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
@@ -419,6 +421,11 @@
 | Session cost | 세션 비용 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant | 세션 허용 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant: Network access | 세션 허용: 네트워크 액세스 |  | `core.json` |
+| Session Mode: Build | 세션 모드: 빌드 |  | `core.json` |
+| Session Mode: build | 세션 모드: build |  | `core.json` |
+| Session Mode: Bypass Permissions | 세션 모드: 권한 우회 |  | `core.json` |
+| Session Mode: Code | 세션 모드: Code |  | `core.json` |
+| Session Mode: Plan | 세션 모드: 계획 |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | 리포지토리 루트 밖에 marketplace.json이 있으면 하위 디렉터리를 지정하세요. | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | 마감일 설정 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | 프로젝트가 유지할 준비된 워크트리 수 설정 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -1000,12 +1007,5 @@
 | Thread file links are only available when the thread has an environment. | 스레드 파일 링크는 스레드에 환경이 있을 때만 사용할 수 있습니다. | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread file links must use absolute file paths. | 스레드 파일 링크는 절대 파일 경로를 사용해야 합니다. | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread files deleted | 스레드 파일 삭제됨 | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
-| Thread has a message waiting to send | 전송 대기 중인 메시지가 있는 스레드 | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
-| Thread has unsubmitted draft | 제출하지 않은 임시 메시지가 있는 스레드 | plugin-frontend (draft) | `src/bb-0.51-07.json` |
-| Thread header title | 스레드 헤더 제목 | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
-| Thread history | 스레드 기록 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Thread ids whose child threads are collapsed. | 하위 스레드가 접혀 있는 스레드 ID입니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Thread info | 스레드 정보 | index (tooltip) | `src/bb-0.51-07.json` |
-| Thread is archived | 보관된 스레드입니다 | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

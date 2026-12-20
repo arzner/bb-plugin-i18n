@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4403 |
+| translated | 4410 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 151 |
+| templates | 153 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 20 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom date and time |
-| [2](strings-02.md) | Custom environments, machine plugins, an… | Loading microphones |
-| [3](strings-03.md) | Loading microphones. | Remote access |
-| [4](strings-04.md) | Remote access and hosted services start… | Thread is archived |
-| [5](strings-05.md) | Thread lifecycles shown in the list: act… | → rendering first cut |
+| [1](strings-01.md) | % left | Custom agents |
+| [2](strings-02.md) | Custom date and time | Loading limits… |
+| [3](strings-03.md) | Loading memories… | Reloading… |
+| [4](strings-04.md) | Remote | Thread files deleted |
+| [5](strings-05.md) | Thread has a message waiting to send | → rendering first cut |
 
 ## Templates
 
@@ -237,6 +237,8 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{n}` list<br>`{n}` lists | 목록 `{n}`개 |
 | Explored {list} | 탐색함: {list} |
 | Exploring {list} | 탐색 중: {list} |
+| Open folder in `{name}` | `{name}`에서 폴더 열기 |
+| Open folder in `{name}` (`{name2}`) | `{name}`에서 폴더 열기 (`{name2}`) |
 
 ## Hints with the name their place shows
 

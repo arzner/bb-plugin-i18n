@@ -438,6 +438,7 @@
 | Browser tabs need the desktop app | Las pestañas del navegador requieren la app de escritorio | BrowserTabDeck (text, title) | `src/bb-0.51-01.json` |
 | Browsers | Navegadores |  | `src/bb-0.51-01.json` |
 | Browsers on this machine | Navegadores en esta máquina | SettingsView (title) | `src/bb-0.52-01.json` |
+| Build | *same as English* |  | `core.json` |
 | Built in | Integrado | plugin-ui, plugin provider-acp (accessibleLabel, built-in, display) | `src/bb-0.51-01.json` |
 | Built-in | Integrado | plugin skills (bb-builtin) | `src/bb-0.51-01.json` |
 | Built-in preview | Vista previa integrada | PluginChoiceSettings (title) | `src/bb-0.51-01.json` |
@@ -1013,6 +1014,5 @@
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | Personalizado | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | Agentes personalizados | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| Custom date and time | Fecha y hora personalizadas | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

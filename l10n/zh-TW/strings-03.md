@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading memories… | 正在載入記憶… | plugin memory (text) | `src/bb-0.51-09.json` |
+| Loading microphones | 正在載入麥克風 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | 正在載入麥克風。 | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading model picker | 正在載入模型選擇器 | thread-and-compose (label) | `src/bb-0.51-04.json` |
 | Loading models | 正在載入模型 | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
@@ -1012,7 +1014,5 @@
 | Reloading file | 正在重新載入檔案 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reloading usage data | 正在重新載入用量資料 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reloading… | 正在重新載入… | ToolsView (label) | `src/bb-0.51-05.json` |
-| Remote | 遠端 | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Remote access | 遠端存取 | plugin connect (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

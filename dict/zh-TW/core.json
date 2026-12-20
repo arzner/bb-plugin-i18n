@@ -350,5 +350,33 @@
   {
     "en": "Usage has not been observed for this account. Showing last update.",
     "zh-TW": "尚未觀察到此帳號的用量，顯示上次更新的資料。"
+  },
+  {
+    "en": "Edits",
+    "zh-TW": "編輯"
+  },
+  {
+    "en": "Build",
+    "zh-TW": "建置"
+  },
+  {
+    "en": "Session Mode: Build",
+    "zh-TW": "工作階段模式：建置"
+  },
+  {
+    "en": "Session Mode: Plan",
+    "zh-TW": "工作階段模式：計畫"
+  },
+  {
+    "en": "Session Mode: build",
+    "zh-TW": "工作階段模式：build"
+  },
+  {
+    "en": "Session Mode: Code",
+    "zh-TW": "工作階段模式：Code"
+  },
+  {
+    "en": "Session Mode: Bypass Permissions",
+    "zh-TW": "工作階段模式：略過權限"
   }
 ]

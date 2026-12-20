@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Rebase merging pull request | 正在变基合并 Pull Request | plugin github-pr-status (rebase) | `src/bb-0.51-09.json` |
+| Recent | 最近 | NewTabPage, plugin prompt-library, root-compose (text, recent) | `src/bb-0.51-07.json` |
 | Recently visited | 最近访问 | BrowserTabDeck (aria-label, label) | `src/bb-0.51-05.json` |
 | Recheck | 重新检查 | SettingsView (actionLabel) | `src/bb-0.51-12.json` |
 | Recipients | 收件人 | plugin bulk-reply (aria-label) | `src/bb-0.52-01.json` |
@@ -652,9 +654,11 @@
 | Session cost | 会话费用 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Session grant | 会话授权 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Session grant: Network access | 会话授权：网络访问 |  | `core.json` |
+| Session Mode: Build | 会话模式：构建 |  | `core.json` |
 | Session Mode: build | 会话模式：build |  | `src/bb-0.51-04.json` |
 | Session Mode: Bypass Permissions | 会话模式：绕过权限 |  | `src/bb-0.51-04.json` |
 | Session Mode: Code | 会话模式：Code |  | `src/bb-0.51-04.json` |
+| Session Mode: Plan | 会话模式：计划 |  | `core.json` |
 | Set a goal — keep working until the condition is met | 设定目标 — 持续工作直到满足条件 |  | `src/bb-0.51-04.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | 如果仓库的 marketplace.json 不在根目录，请设置子目录。 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Set due date | 设置截止日期 | plugin tasks (text) | `src/bb-0.51-11.json` |
@@ -1003,9 +1007,5 @@
 | Stop editing sent message | 停止编辑已发送的消息 | thread-detail (cancelLabel) | `src/bb-0.51-13.json` |
 | Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | 停止你安装的所有插件，并保留每个插件的启用设置。bb 自带的插件会继续运行。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Stop loading | 停止加载 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
-| Stop offering a connection's tools without removing it | 停止提供连接的工具，但不移除连接 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Stop requested | 已请求停止 | thread-detail (title) | `src/bb-0.51-13.json` |
-| Stop run | 停止运行 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
-| Stop turn | 停止轮次 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

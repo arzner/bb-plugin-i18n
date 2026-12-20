@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading limits… | Завантаження лімітів… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
+| Loading memories… | Завантаження спогадів… | plugin memory (text) | `src/bb-0.51-09.json` |
 | Loading microphones | Завантаження мікрофонів | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | Завантаження мікрофонів. | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading model picker | Завантаження вибору моделі | thread-and-compose (label) | `src/bb-0.51-04.json` |
@@ -1012,7 +1014,5 @@
 | Reload window | Перезавантажити вікно | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reloading file | Перезавантаження файлу | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reloading usage data | Оновлення даних про використання | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Reloading… | Перезавантаження… | ToolsView (label) | `src/bb-0.51-05.json` |
-| Remote | Віддалено | plugin-frontend (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

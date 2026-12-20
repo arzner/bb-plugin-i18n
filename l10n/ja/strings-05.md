@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Start from an example | 例から始める | ToolsView (text) | `src/bb-0.51-05.json` |
+| Start from: | 起点： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-09.json` |
+| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 週間クォータのリセットが最も早いアカウントから始め、失効する前に使い切ります。リセット時刻が不明なアカウントは最後になります。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | アクティブな会話が最も少ないアカウントから始めます。会話数が同じ場合は、週間クォータの残りが最も多いアカウントを選びます。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Start side chat | サイドチャットを開始 | plugin side-chat (title) | `src/bb-0.51-09.json` |
+| Start terminal | ターミナルを起動 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-05.json` |
+| Start thread | スレッドを開始 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
 | Start using bb | bb を使い始める | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-05.json` |
 | Start voice input | 音声入力を開始 | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-05.json` |
 | Start voice input · Right-click for voice preferences | 音声入力を開始 · 右クリックで音声設定 | plugin-frontend (text) | `src/bb-0.51-05.json` |

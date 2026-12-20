@@ -494,6 +494,7 @@
 | Browser tabs need the desktop app | ブラウザータブにはデスクトップアプリが必要です | BrowserTabDeck (text, title) | `src/bb-0.51-01.json` |
 | Browsers | ブラウザー |  | `src/bb-0.51-01.json` |
 | Browsers on this machine | このマシン上のブラウザー | SettingsView (title) | `src/bb-0.52-01.json` |
+| Build | ビルド |  | `core.json` |
 | Built in | 組み込み | plugin-ui, plugin provider-acp (accessibleLabel, built-in, display) | `src/bb-0.51-01.json` |
 | Built-in | 組み込み | plugin skills (bb-builtin) | `src/bb-0.51-01.json` |
 | built-in | 組み込み |  | `src/bb-0.52-04.json` |
@@ -1012,6 +1013,5 @@
 | Could not save the name. Try again. | 名前を保存できませんでした。もう一度お試しください。 | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
 | Could not save this setting | この設定を保存できませんでした | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not save — unsaved changes | 保存できませんでした — 未保存の変更があります | plugin monaco-editor (text) | `src/bb-0.51-07.json` |
-| Could not scan this machine. | このマシンをスキャンできませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -437,6 +437,7 @@
 | Browser tabs need the desktop app | 瀏覽器分頁需要桌面應用程式 | BrowserTabDeck (text, title) | `src/bb-0.51-01.json` |
 | Browsers | 瀏覽器 |  | `src/bb-0.51-01.json` |
 | Browsers on this machine | 這台機器上的瀏覽器 | SettingsView (title) | `src/bb-0.52-01.json` |
+| Build | 建置 |  | `core.json` |
 | Built in | 內建 | plugin-ui, plugin provider-acp (accessibleLabel, built-in, display) | `src/bb-0.51-01.json` |
 | Built-in | 內建 | plugin skills (bb-builtin) | `src/bb-0.51-01.json` |
 | Built-in preview | 內建預覽 | PluginChoiceSettings (title) | `src/bb-0.51-01.json` |
@@ -1012,6 +1013,5 @@
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | 自訂 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | 自訂代理程式 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| Custom date and time | 自訂日期和時間 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

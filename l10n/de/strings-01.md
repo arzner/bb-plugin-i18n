@@ -610,6 +610,7 @@
 | Browsers | Browser |  | `src/bb-0.50-19.json` |
 | Browsers on this machine | Browser auf diesem Rechner | SettingsView (title) | `src/bb-0.52-01.json` |
 | Bug fixes | Fehlerbehebungen |  | `src/bb-0.50-06.json` |
+| Build | *same as English* |  | `core.json` |
 | Build a tasks plugin | Ein Aufgaben-Plugin bauen |  | `src/bb-0.50-06.json` |
 | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR. | Das Domänenmodell eines Projekts aufbauen und schärfen. Verwende das bei Diskussionen über die Terminologie der Codebasis, beim Schreiben oder Bearbeiten einer CONTEXT.md oder beim Festhalten oder Bearbeiten eines ADR. |  | `src/bb-0.50-06.json` |
 | Built an empty-cart fixture | Fixture für einen leeren Warenkorb erstellt |  | `src/bb-0.50-06.json` |
@@ -1011,6 +1012,5 @@
 | comma, separated | durch Kommas getrennt | plugin memory (placeholder) | `src/bb-0.50-31.json` |
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Kommagetrennte Liste „owner/repo“, die zusätzlich zu den aus BB-Projekten erkannten Repositorys verfolgt wird. | plugin github (description) | `src/bb-0.50-35.json` |
 | Command | Befehl | index (text) | `src/bb-0.50-02.json` |
-| Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

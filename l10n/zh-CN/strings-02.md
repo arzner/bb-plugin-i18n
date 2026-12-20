@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Commit created | 提交已创建 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit failed | 提交失败 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit messages | 提交信息 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
 | Commit or stash the uncommitted changes in this checkout to create or switch branches. | 请提交或贮藏此工作副本中未提交的更改，以创建或切换分支。 | plugin environment-project-checkout (guidance) | `src/bb-0.51-09.json` |
@@ -667,6 +668,7 @@
 | Editing message | 正在编辑消息 | thread-detail (label) | `src/bb-0.51-13.json` |
 | Editing notebook | 正在编辑笔记本 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Editing… | 正在编辑… | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
+| Edits | 编辑 | thread-and-compose (text) | `core.json` |
 | Element type is invalid | 元素类型无效 |  | `src/bb-0.51-02.json` |
 | Email | 电子邮件 | plugin account-pool (text) | `src/bb-0.51-02.json` |
 | Email address | 电子邮件地址 |  | `src/bb-0.51-02.json` |
@@ -1006,7 +1008,5 @@
 | Fetching | 正在获取 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
 | Fetching page | 正在获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-09.json` |
 | Fetching URL | 正在获取 URL |  | `src/bb-0.51-02.json` |
-| Fetching: | 正在获取： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Fewer models | 更少模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

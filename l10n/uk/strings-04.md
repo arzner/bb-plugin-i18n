@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reloading… | Перезавантаження… | ToolsView (label) | `src/bb-0.51-05.json` |
+| Remote | Віддалено | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Remote access | Віддалений доступ | plugin connect (label) | `src/bb-0.51-11.json` |
 | Remote access and hosted services start once it does. | Віддалений доступ і хмарні сервіси запрацюють, щойно це станеться. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access and hosted services use this account. | Віддалений доступ і хмарні сервіси використовують цей обліковий запис. | plugin bb-account (text) | `src/bb-0.51-10.json` |
@@ -420,6 +422,11 @@
 | Session cost | Вартість сеансу | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant | Дозвіл на сеанс | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant: Network access | Дозвіл на сеанс: доступ до мережі |  | `core.json` |
+| Session Mode: Build | Режим сеансу: Збірка |  | `core.json` |
+| Session Mode: build | Режим сеансу: build |  | `core.json` |
+| Session Mode: Bypass Permissions | Режим сеансу: Обхід дозволів |  | `core.json` |
+| Session Mode: Code | Режим сеансу: Code |  | `core.json` |
+| Session Mode: Plan | Режим сеансу: План |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | Вкажи підкаталог, якщо репозиторій зберігає marketplace.json не в корені. | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | Задати термін | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | Задати, скільки готових робочих дерев тримає проєкт | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -1000,12 +1007,5 @@
 | Thread failed | Тред завершився з помилкою | index (title) | `src/bb-0.51-07.json` |
 | Thread file links are only available when the thread has an environment. | Посилання на файли треду доступні, лише якщо тред має середовище. | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread file links must use absolute file paths. | Посилання на файли треду мають використовувати абсолютні шляхи. | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread files deleted | Файли треду видалено | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
-| Thread has a message waiting to send | У треді є повідомлення, що чекає на надсилання | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
-| Thread has unsubmitted draft | У треді є ненадіслана чернетка | plugin-frontend (draft) | `src/bb-0.51-07.json` |
-| Thread header title | Заголовок треду | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
-| Thread history | Історія треду | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Thread ids whose child threads are collapsed. | ID тредів, дочірні треди яких згорнуто. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Thread info | Відомості про тред | index (tooltip) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

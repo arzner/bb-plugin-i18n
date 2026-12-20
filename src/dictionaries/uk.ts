@@ -403,6 +403,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Browser tabs need the desktop app": "Для вкладок браузера потрібен застосунок для ПК",
   "Browsers": "Браузери",
   "Browsers on this machine": "Браузери на цій машині",
+  "Build": "Збірка",
   "Built in": "Вбудований",
   "Built-in": "Вбудований",
   "Built-in preview": "Вбудований перегляд",
@@ -1167,6 +1168,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Editing message": "Редагування повідомлення",
   "Editing notebook": "Змінює блокнот",
   "Editing…": "Редагування…",
+  "Edits": "Правки",
   "Empty": "Порожньо",
   "Empty file.": "Порожній файл.",
   "Empty projects": "Порожні проєкти",
@@ -3316,6 +3318,11 @@ const dictionary: Readonly<Record<string, string>> = {
   "Server switcher": "Перемикач серверів",
   "Servers": "Сервери",
   "Service": "Служба",
+  "Session Mode: Build": "Режим сеансу: Збірка",
+  "Session Mode: Bypass Permissions": "Режим сеансу: Обхід дозволів",
+  "Session Mode: Code": "Режим сеансу: Code",
+  "Session Mode: Plan": "Режим сеансу: План",
+  "Session Mode: build": "Режим сеансу: build",
   "Session cost": "Вартість сеансу",
   "Session grant": "Дозвіл на сеанс",
   "Session grant: Network access": "Дозвіл на сеанс: доступ до мережі",
@@ -4570,6 +4577,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} list|{n} lists", text: "{n} список|{n} списки|{n} списків|{n} списку" },
   { en: "Explored {list}", text: "Досліджено: {list}" },
   { en: "Exploring {list}", text: "Досліджує {list}" },
+  { en: "Open folder in {name}", text: "Відкрити теку в {name}" },
+  { en: "Open folder in {name} ({name2})", text: "Відкрити теку в {name} ({name2})" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [

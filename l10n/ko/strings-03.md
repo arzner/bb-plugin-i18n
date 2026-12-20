@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading memories… | 메모리 불러오는 중… | plugin memory (text) | `src/bb-0.51-09.json` |
+| Loading microphones | 마이크 불러오는 중 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | 마이크를 불러오는 중입니다. | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading model picker | 모델 선택기 불러오는 중 | thread-and-compose (label) | `src/bb-0.51-04.json` |
 | Loading models | 모델 불러오는 중 | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
@@ -1012,7 +1014,5 @@
 | Reloading file | 파일 다시 불러오는 중 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reloading usage data | 사용량 데이터 다시 불러오는 중 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reloading… | 다시 불러오는 중… | ToolsView (label) | `src/bb-0.51-05.json` |
-| Remote | 원격 | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Remote access | 원격 액세스 | plugin connect (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Remote | 遠端 | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Remote access | 遠端存取 | plugin connect (label) | `src/bb-0.51-11.json` |
 | Remote access and hosted services start once it does. | 完成後，遠端存取和託管服務即會啟動。 | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access and hosted services use this account. | 遠端存取和託管服務使用此帳號。 | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | 透過 getbb.app 遠端存取 — 此 bb 可透過 https://\<handle\>.getbb.app 連線。停用即可切斷所有遠端存取。 | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
@@ -419,6 +421,11 @@
 | Session cost | 工作階段費用 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant | 工作階段授權 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant: Network access | 工作階段授權：網路存取 |  | `core.json` |
+| Session Mode: Build | 工作階段模式：建置 |  | `core.json` |
+| Session Mode: build | 工作階段模式：build |  | `core.json` |
+| Session Mode: Bypass Permissions | 工作階段模式：略過權限 |  | `core.json` |
+| Session Mode: Code | 工作階段模式：Code |  | `core.json` |
+| Session Mode: Plan | 工作階段模式：計畫 |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | 如果存放庫的 marketplace.json 不在根目錄，請設定子目錄。 | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | 設定截止日期 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | 設定專案保留多少個預熱工作樹 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -1000,12 +1007,5 @@
 | Thread file links are only available when the thread has an environment. | 只有當對話有環境時，對話中的檔案連結才可用。 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread file links must use absolute file paths. | 對話中的檔案連結必須使用絕對檔案路徑。 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread files deleted | 已刪除對話檔案 | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
-| Thread has a message waiting to send | 對話中有等待傳送的訊息 | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
-| Thread has unsubmitted draft | 對話中有未送出的草稿 | plugin-frontend (draft) | `src/bb-0.51-07.json` |
-| Thread header title | 對話標題列 | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
-| Thread history | 對話歷史 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Thread ids whose child threads are collapsed. | 已摺疊子對話的對話 ID。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Thread info | 對話資訊 | index (tooltip) | `src/bb-0.51-07.json` |
-| Thread is archived | 對話已封存 | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

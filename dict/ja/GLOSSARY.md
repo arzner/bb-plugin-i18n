@@ -126,16 +126,21 @@ whole interface. Language code `ja` (directory `dict/ja/`, dictionary field
 | keyboard shortcut | ショートカット | a label around an action name quotes it: 「スレッドをアーカイブ」のショートカットをクリア |
 | footer (sidebar footer) | フッター | |
 
-## Permission modes
+## Permission and session modes
+
+The composer's mode button. A narrow composer shows a mode's compact label
+(`data-promptbox-compact-label`), which keeps the word of the full one.
 
 | English | Japanese |
 |---|---|
 | Default | デフォルト |
 | Plan | プラン |
-| Accept Edits | 編集を自動承認 |
+| Accept Edits; Edits (its compact label) | 編集を自動承認；「編集」 |
 | Approve for me | 代理で承認 |
 | Full Access | フルアクセス |
 | Bypass Permissions | 権限をバイパス |
+| Build (a provider's session mode next to Plan, OpenCode's default agent; "Session Mode: Build") | ビルド, katakana like プラン, as OpenCode's Japanese docs write the agent (ビルドエージェント) and as a build reads elsewhere; 「セッションモード：ビルド」、「セッションモード：プラン」 |
+| Session Mode (the mode button's hint) | セッションモード; a mode bb shows lowercase as the provider wrote it ("Session Mode: build") and one without a word of ours ("Code") stay as written |
 
 ## Git
 
@@ -652,6 +657,7 @@ The verb of a parent change follows the child thread's title and ends in a full-
 | English | Japanese |
 |---|---|
 | open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212; the GitHub plugin's badges have entries of their own, #221) | 開く |
+| Open folder in {name} / Open folder in {name} ({name2}) (the workspace's open button and its command, #261; `{name}` is the app, `{name2}` its shortcut, both as bb writes them) | {name} でフォルダーを開く / {name} でフォルダーを開く（{name2}） |
 
 ## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
 

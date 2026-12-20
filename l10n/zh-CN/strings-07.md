@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| You marked it fixed | 你已标记为已修复 |  | `src/bb-0.51-05.json` |
+| You said it isn't an issue | 你表示这不是问题 |  | `src/bb-0.51-05.json` |
+| You're all caught up | 你已处理完所有事项 |  | `src/bb-0.51-05.json` |
+| You've already claimed an address on this account. | 你已在此账号上认领了一个地址。 |  | `src/bb-0.51-05.json` |
 | Your bb will be reachable again at: | 你的 bb 将可以再次通过以下地址访问： | plugin connect (text) | `src/bb-0.51-05.json` |
 | Your bb will live at | 你的 bb 的地址将是 |  | `src/bb-0.51-05.json` |
 | Your bb, reachable anywhere | 你的 bb，随处可达 |  | `src/bb-0.51-05.json` |

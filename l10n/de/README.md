@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5973 |
+| translated | 5976 |
 | kept in English on purpose | 25 |
-| same as English | 132 |
+| same as English | 133 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 149 |
+| templates | 151 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 20 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command descriptions |
-| [2](strings-02.md) | Command expired | Failed to update merge base branch |
-| [3](strings-03.md) | Failed to update notifications | Move left |
-| [4](strings-04.md) | Move pane | Ran ... |
-| [5](strings-05.md) | Ran 12 tests | Squash merge this branch into the select… |
-| [6](strings-06.md) | Squash merging | Worked for |
-| [7](strings-07.md) | Worked for (8m 14s) | 🧠 Extended |
+| [1](strings-01.md) | % left | Command |
+| [2](strings-02.md) | Command descriptions | Failed to update local source. |
+| [3](strings-03.md) | Failed to update merge base | Move archived threads to cold storage |
+| [4](strings-04.md) | Move bottom | Rail |
+| [5](strings-05.md) | Ran | Squash merge failed |
+| [6](strings-06.md) | Squash merge queued | Work with repositories, builds, changes,… |
+| [7](strings-07.md) | Work with shells and command-line progra… | 🧠 Extended |
 
 ## Templates
 
@@ -239,6 +239,8 @@ examples of the numbers it is used for.
 | `{n}` list<br>`{n}` lists | **1:** `{n}` Liste<br>**0, 2, 3:** `{n}` Listen |
 | Explored {list} | Erkundet: {list} |
 | Exploring {list} | Wird erkundet: {list} |
+| Open folder in `{name}` | Ordner in `{name}` öffnen |
+| Open folder in `{name}` (`{name2}`) | Ordner in `{name}` öffnen (`{name2}`) |
 
 ## Hints with the name their place shows
 

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Custom date and time | 사용자 지정 날짜 및 시간 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | 사용자 지정 환경, 머신 플러그인, 브라우저 제어 | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | 사용자 지정 지침 | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 | Custom section ids that are collapsed. | 접혀 있는 사용자 지정 섹션 ID입니다. | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -222,6 +223,7 @@
 | Editing message | 메시지 편집 중 | thread-detail (label) | `src/bb-0.51-02.json` |
 | Editing notebook | 노트북 편집 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Editing… | 편집하는 중… | QueuedMessagesList (text) | `src/bb-0.51-02.json` |
+| Edits | 편집 | thread-and-compose (text) | `core.json` |
 | Empty | 비어 있음 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Empty file. | 빈 파일입니다. | FilePreview (message) | `src/bb-0.51-02.json` |
 | Empty projects | 빈 프로젝트 | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -1008,7 +1010,5 @@
 | Loading latest messages… | 최신 메시지 불러오는 중… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading launch options… | 실행 옵션 불러오는 중… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Loading limits… | 한도 불러오는 중… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
-| Loading memories… | 메모리 불러오는 중… | plugin memory (text) | `src/bb-0.51-09.json` |
-| Loading microphones | 마이크 불러오는 중 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

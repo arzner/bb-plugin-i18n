@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading memories… | Carregando memórias… | plugin memory (text) | `src/bb-0.51-09.json` |
+| Loading microphones | Carregando microfones | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | Carregando microfones. | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading model picker | Carregando seletor de modelo | thread-and-compose (label) | `src/bb-0.51-04.json` |
 | Loading models | Carregando modelos | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
@@ -1012,7 +1014,5 @@
 | Reloading file | Recarregando arquivo | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reloading usage data | Recarregando dados de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reloading… | Recarregando… | ToolsView (label) | `src/bb-0.51-05.json` |
-| Remote | Remoto | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Remote access | Acesso remoto | plugin connect (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

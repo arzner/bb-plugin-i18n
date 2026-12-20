@@ -338,5 +338,33 @@
   {
     "en": "Usage has not been observed for this account. Showing last update.",
     "ja": "このアカウントの使用量はまだ確認されていません。前回の更新内容を表示しています。"
+  },
+  {
+    "en": "Edits",
+    "ja": "編集"
+  },
+  {
+    "en": "Build",
+    "ja": "ビルド"
+  },
+  {
+    "en": "Session Mode: Build",
+    "ja": "セッションモード：ビルド"
+  },
+  {
+    "en": "Session Mode: Plan",
+    "ja": "セッションモード：プラン"
+  },
+  {
+    "en": "Session Mode: build",
+    "ja": "セッションモード：build"
+  },
+  {
+    "en": "Session Mode: Code",
+    "ja": "セッションモード：Code"
+  },
+  {
+    "en": "Session Mode: Bypass Permissions",
+    "ja": "セッションモード：権限をバイパス"
   }
 ]

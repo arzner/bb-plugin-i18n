@@ -217,5 +217,7 @@
   { "en": "#{n} reopened", "ja": "Issue #{n} を再オープンしました" },
   { "en": "{n} list|{n} lists", "ja": "{n}件の一覧" },
   { "en": "Explored {list}", "ja": "探索しました：{list}" },
-  { "en": "Exploring {list}", "ja": "探索中：{list}" }
+  { "en": "Exploring {list}", "ja": "探索中：{list}" },
+  { "en": "Open folder in {name}", "ja": "{name} でフォルダーを開く" },
+  { "en": "Open folder in {name} ({name2})", "ja": "{name} でフォルダーを開く（{name2}）" }
 ]

@@ -403,6 +403,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Browser tabs need the desktop app": "브라우저 탭을 사용하려면 데스크톱 앱이 필요합니다",
   "Browsers": "브라우저",
   "Browsers on this machine": "이 머신의 브라우저",
+  "Build": "빌드",
   "Built in": "기본 제공",
   "Built-in": "기본 제공",
   "Built-in preview": "기본 제공 미리 보기",
@@ -1169,6 +1170,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Editing message": "메시지 편집 중",
   "Editing notebook": "노트북 편집 중",
   "Editing…": "편집하는 중…",
+  "Edits": "편집",
   "Empty": "비어 있음",
   "Empty file.": "빈 파일입니다.",
   "Empty projects": "빈 프로젝트",
@@ -3318,6 +3320,11 @@ const dictionary: Readonly<Record<string, string>> = {
   "Server switcher": "서버 전환",
   "Servers": "서버",
   "Service": "서비스",
+  "Session Mode: Build": "세션 모드: 빌드",
+  "Session Mode: Bypass Permissions": "세션 모드: 권한 우회",
+  "Session Mode: Code": "세션 모드: Code",
+  "Session Mode: Plan": "세션 모드: 계획",
+  "Session Mode: build": "세션 모드: build",
   "Session cost": "세션 비용",
   "Session grant": "세션 허용",
   "Session grant: Network access": "세션 허용: 네트워크 액세스",
@@ -4572,6 +4579,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} list|{n} lists", text: "목록 {n}개" },
   { en: "Explored {list}", text: "탐색함: {list}" },
   { en: "Exploring {list}", text: "탐색 중: {list}" },
+  { en: "Open folder in {name}", text: "{name}에서 폴더 열기" },
+  { en: "Open folder in {name} ({name2})", text: "{name}에서 폴더 열기 ({name2})" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [

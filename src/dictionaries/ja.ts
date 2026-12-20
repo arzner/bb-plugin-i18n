@@ -453,6 +453,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Browser tabs need the desktop app": "ブラウザータブにはデスクトップアプリが必要です",
   "Browsers": "ブラウザー",
   "Browsers on this machine": "このマシン上のブラウザー",
+  "Build": "ビルド",
   "Built in": "組み込み",
   "Built-in": "組み込み",
   "Built-in preview": "組み込みプレビュー",
@@ -1304,6 +1305,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Editing message": "メッセージを編集中",
   "Editing notebook": "ノートブックを編集中",
   "Editing…": "編集中…",
+  "Edits": "編集",
   "Email": "メールアドレス",
   "Empty": "空",
   "Empty file.": "空のファイルです。",
@@ -3654,6 +3656,11 @@ const dictionary: Readonly<Record<string, string>> = {
   "Server switcher": "サーバー切り替え",
   "Servers": "サーバー",
   "Service": "サービス",
+  "Session Mode: Build": "セッションモード：ビルド",
+  "Session Mode: Bypass Permissions": "セッションモード：権限をバイパス",
+  "Session Mode: Code": "セッションモード：Code",
+  "Session Mode: Plan": "セッションモード：プラン",
+  "Session Mode: build": "セッションモード：build",
   "Session cost": "セッションの費用",
   "Session grant": "セッション単位の許可",
   "Session grant: Network access": "セッション単位の許可：ネットワークアクセス",
@@ -5005,6 +5012,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} list|{n} lists", text: "{n}件の一覧" },
   { en: "Explored {list}", text: "探索しました：{list}" },
   { en: "Exploring {list}", text: "探索中：{list}" },
+  { en: "Open folder in {name}", text: "{name} でフォルダーを開く" },
+  { en: "Open folder in {name} ({name2})", text: "{name} でフォルダーを開く（{name2}）" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [

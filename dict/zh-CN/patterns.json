@@ -217,5 +217,7 @@
   { "en": "#{n} reopened", "zh-CN": "Issue #{n} 已重新打开" },
   { "en": "{n} list|{n} lists", "zh-CN": "{n} 个列表" },
   { "en": "Explored {list}", "zh-CN": "已探索 {list}" },
-  { "en": "Exploring {list}", "zh-CN": "正在探索 {list}" }
+  { "en": "Exploring {list}", "zh-CN": "正在探索 {list}" },
+  { "en": "Open folder in {name}", "zh-CN": "在 {name} 中打开文件夹" },
+  { "en": "Open folder in {name} ({name2})", "zh-CN": "在 {name} 中打开文件夹（{name2}）" }
 ]

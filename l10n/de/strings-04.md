@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Move bottom | Nach unten | workspace-route (label) | `src/bb-0.50-26.json` |
+| Move left | Nach links | workspace-route (label) | `src/bb-0.50-26.json` |
 | Move pane | Bereich verschieben | workspace-route (aria-label) | `src/bb-0.50-26.json` |
 | Move right | Nach rechts | workspace-route (label) | `src/bb-0.50-26.json` |
 | Move server here | Server hierher umziehen | MachineRenameDialog, SettingsView (text, label) | `src/bb-0.50-15.json` |
@@ -1009,7 +1011,5 @@
 | Quota used | Kontingent genutzt | plugin provider-usage (text) | `src/bb-0.52-01.json` |
 | Quote | Zitat | plugin tasks, thread-detail (label, text) | `src/bb-0.50-18.json` |
 | Rail | Leiste | plugin navigation (title) | `src/bb-0.50-31.json` |
-| Ran | Ausgeführt | thread-detail (text) | `src/bb-0.50-23.json` |
-| Ran ... | Ausgeführt … |  | `src/bb-0.50-12.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

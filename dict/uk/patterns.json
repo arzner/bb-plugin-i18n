@@ -216,5 +216,7 @@
   { "en": "#{n} reopened", "uk": "Задачу #{n} знову відкрито" },
   { "en": "{n} list|{n} lists", "uk": "{n} список|{n} списки|{n} списків|{n} списку" },
   { "en": "Explored {list}", "uk": "Досліджено: {list}" },
-  { "en": "Exploring {list}", "uk": "Досліджує {list}" }
+  { "en": "Exploring {list}", "uk": "Досліджує {list}" },
+  { "en": "Open folder in {name}", "uk": "Відкрити теку в {name}" },
+  { "en": "Open folder in {name} ({name2})", "uk": "Відкрити теку в {name} ({name2})" }
 ]

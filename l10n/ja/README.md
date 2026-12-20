@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4836 |
+| translated | 4843 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 151 |
+| templates | 153 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 19 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not scan this machine. |
-| [2](strings-02.md) | Could not send this response. Try again… | Installs |
-| [3](strings-03.md) | Installs itself when you're idle | Plugin installation failed |
-| [4](strings-04.md) | Plugin installation queued | Start thread |
-| [5](strings-05.md) | Start using bb | → rendering first cut |
+| [1](strings-01.md) | % left | Could not save — unsaved changes |
+| [2](strings-02.md) | Could not scan this machine. | Installing plugin… |
+| [3](strings-03.md) | Installing… | Plugin Guide is unavailable in the catal… |
+| [4](strings-04.md) | Plugin install cancelled | Start fresh context in this thread |
+| [5](strings-05.md) | Start from an example | → rendering first cut |
 
 ## Templates
 
@@ -237,6 +237,8 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` list<br>`{n}` lists | `{n}`件の一覧 |
 | Explored {list} | 探索しました：{list} |
 | Exploring {list} | 探索中：{list} |
+| Open folder in `{name}` | `{name}` でフォルダーを開く |
+| Open folder in `{name}` (`{name2}`) | `{name}` でフォルダーを開く（`{name2}`） |
 
 ## Hints with the name their place shows
 

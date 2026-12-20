@@ -215,5 +215,7 @@
   { "en": "#{n} reopened", "de": "Issue #{n} wieder geöffnet" },
   { "en": "{n} list|{n} lists", "de": "{n} Liste|{n} Listen" },
   { "en": "Explored {list}", "de": "Erkundet: {list}" },
-  { "en": "Exploring {list}", "de": "Wird erkundet: {list}" }
+  { "en": "Exploring {list}", "de": "Wird erkundet: {list}" },
+  { "en": "Open folder in {name}", "de": "Ordner in {name} öffnen" },
+  { "en": "Open folder in {name} ({name2})", "de": "Ordner in {name} öffnen ({name2})" }
 ]
