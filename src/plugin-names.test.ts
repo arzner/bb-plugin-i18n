@@ -1,3 +1,7 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
 import { describe, expect, it } from "vitest";
 
 import { BB_STRINGS } from "./dictionaries/bb-strings.js";
@@ -71,6 +75,24 @@ describe("bb's captions next to a plugin's name", () => {
       // bb renamed or dropped one: look for the new wording in the bundle
       // (PluginInstallJobsHost, PluginUpdateJobsHost, ToolsView).
       expect(strings.has(caption), caption).toBe(true);
+    }
+  });
+
+  it("with a number are bb's own templates of the current snapshot, in the banner of ToolsView", () => {
+    // dict/source/bb-templates.jsonl: each template by its shape, `{}` for a value.
+    const snapshot = join(dirname(fileURLToPath(import.meta.url)), "..", "dict", "source", "bb-templates.jsonl");
+    const where = new Map<string, string[]>(
+      readFileSync(snapshot, "utf8")
+        .split("\n")
+        .filter((line) => line.trim().length > 0)
+        .map((line) => JSON.parse(line) as { shape: string; where: string[] })
+        .map((entry) => [entry.shape, entry.where]),
+    );
+    for (const caption of PLUGIN_CAPTIONS) {
+      if (!caption.includes("{n}")) continue;
+      // bb reworded the banner's title (its shape is gone from ToolsView,
+      // even if another place still has it): look for the new wording there.
+      expect(where.get(caption.replaceAll("{n}", "{}")) ?? [], caption).toContain("ToolsView");
     }
   });
 

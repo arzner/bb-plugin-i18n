@@ -39,20 +39,57 @@ git diff --stat dict/source/
 The snapshot diff is the list of strings bb added or removed. Keep removed
 strings in the dictionaries: users on older bb versions still see them.
 
+bb's label templates are listed apart, in `dict/source/bb-templates.jsonl`
+(#198): the template literals with a value in them that pass the filters
+of a string, each by its shape, every `${…}` written `{}` (`` `${n}
+processors` `` is `{} processors`), with where bb has it and as what. The
+command prints the templates the release added and removed, and the diff
+of that file shows them next to the strings. It then checks every template
+against the languages' templates (`patterns.json` with its name hints,
+`titles.json`, the pieces of `rows.json`; a `{n}`, `{name}`, `{label}` or
+`{list}` stands for any `{}`, and a `{}` right after a letter also for a
+plural ending or nothing, `thread{}` for "thread" or "threads") and against
+`dict/source/templates-excluded.json`, and warns about each template that
+has neither, ranked by tier:
+
+```text
+warning: 2 of bb's templates have no template in any language and no exclusion. …
+  tier 2  "{} processors"  (plugin:concurrency-limit/app; meta)
+```
+
+Look each one up in the bundle. One that bb shows gets a template
+(`patterns.json`) or, where bb builds a sentence of several text nodes, a
+row (`rows.json`) in every language (step 2; the minified code does not say
+whether a value is a number, a name or one of bb's labels, so choose the
+placeholder there). Then run the check again: the same check runs in `npm
+run dict`, on the committed snapshot. Only what still warns goes into a
+group of `templates-excluded.json`, with the reason: a template that never
+reaches the screen, or that is translated in a way the check does not see
+(an exact entry for each value bb puts in, code that reads bb's markup).
+The warning is gone when each template has one or the other. It also
+warns about an exclusion that a template covers now or that this bb no
+longer has; remove those from the list. The group "Not looked at yet"
+holds bb 0.52.0's templates that nobody had looked at when the list began
+(#273); a release's new templates never go there.
+
 `PLUGIN_CAPTIONS` in `src/plugin-names.ts` lists bb's titles that stand next
 to a plugin's name (the install and update notices, the banner of plugins
 that are not running); a test checks those without a number against the
-snapshot. When it fails, find the new wording in bb's bundle and put it in
-place of the old caption; to keep the old one for older bb versions, give
-it an exception in that test. The snapshot holds no templates, so check the
-banner's "{n} plugins aren’t running" in the bundle by hand (`ToolsView`).
+snapshot of strings, and the banner's "{n} plugins aren’t running" against
+the templates (`{} plugins aren’t running` must stay among the templates
+of `ToolsView` in `bb-templates.jsonl`; the warning above alone would miss
+a new wording that another place of bb already has, such as "{n} plugins
+are not running"). When it fails, find the new wording in bb's bundle and
+put it in place of the old caption; to keep the old one for older bb
+versions, give it an exception in that test.
 
 The usage windows of Settings → Usage are not in the snapshot either: the
 server of the built-in `provider-usage` plugin names a window by its kind
 ("Five-hour limit", "Daily limit", "Weekly limit", "Weekly · <model>") in a
 map the extractor does not read, and its settings chunk builds "{n}% used"
 and the reset times ("Resets in 2 hr 33 min", "Resets <date>") from
-template literals. The built-in `provider-acp` names an ACP agent's
+template literals (in `bb-templates.jsonl`: a reworded one is a new
+template there). The built-in `provider-acp` names an ACP agent's
 windows by period the same way ("Daily usage", "Weekly usage", "Monthly
 usage"). They are entries by hand (`core.json`, `patterns.json`, #178). At
 every bb update, look at `normalizeUsageMeasurement` in
@@ -133,7 +170,10 @@ The words of an agent in the timeline are told by bb's lead of each row
 (`AGENT_PIECE_LEADS`, `AGENT_PIECE_AFTER` and the exceptions in
 `src/agent-words.ts`, #186). Some leads are template literals
 ("Permission granted for this session:", "Failed to edit", "Interrupted
-while editing"), which the snapshot does not hold. So at every bb update,
+while editing"), which the strings' snapshot does not hold; the
+templates' snapshot does (`Permission granted {}:`, `Failed to {}`,
+`Interrupted while {}`), so a reworded one is a new template in step 1,
+but a new piece around them is not. So at every bb update,
 look at the row builders in `thread-detail-*.js` (the functions that call
 `X(…, { em: true })` and the summary's verbs next to `Explored`), and
 follow a new or reworded lead, a new piece of bb's own in the agent's place
@@ -198,8 +238,9 @@ count is `toLocaleString()` of the browser's locale; the skills cards'
 compact counts ("1.2K installs") are not. The ordinary templates of
 #162 (the shortcut recorder in `SettingsView-*.js`, the sort menus in
 `resource-list-*.js` and the plugins' chunks, the provider CLI notices in
-`root-compose-*.js`) are checked like any template: grep the bundle for
-the literal around the slot.
+`root-compose-*.js`) are checked like any template: a new or reworded one
+is a new template in step 1; grep the bundle for the literal around the
+slot.
 
 The usage pickers and the Account Pooler's dialogs (#217, #209) are read
 by markup and bb's labels too; compare them with
@@ -404,9 +445,11 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   still shows the qualifier before it), the
   state button's `aria-label` in `bl` ("Change issue #${number} state,
   currently ${state.toLowerCase()}", a template per state) and the toasts
-  of `po` ("#${n} closed", "#${n} reopened"), template literals the
-  snapshot does not hold: a changed wording leaves them English with no
-  warning, so grep them. The choices of an issue's state (`markup:
+  of `po` ("#${n} closed", "#${n} reopened"), template literals: the
+  state button's is in the templates' snapshot (`Change issue #{} state,
+  currently {}`), the toasts are not (the filters drop a text that starts
+  with `#`), so grep them: a changed wording of a toast leaves it English
+  with no warning. The choices of an issue's state (`markup:
   github-issue-state-choice`) are the dot of `Te` and "Open"/"Closed" in
   the menu items of `bl` (`ee`, `role="menuitem"`) and in the
   `flex items-center gap-2` span of the select's options on an issue's
@@ -417,7 +460,8 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   `uppercase tracking-wider` header row, exist where the general word is
   wider than 80 px at 11 px uppercase).
 - bb's notes around a count and the right panel's tab hints are read in
-  bb's bundles, not in the snapshot (#218, #222, #224): in
+  bb's bundles (how bb builds them from pieces, and its markup), not in the
+  snapshot of strings (#218, #222, #224): in
   `FilePreview-*.js` the CSV note (`Te`: "Showing the first <n> rows",
   "… columns", joined with " and ") with its caps (`Ce(e,501)`, 500 rows;
   `Z=100` columns), the fallback header "Column <n>" (`Ne`) and the
@@ -441,6 +485,10 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   `` `Show ${title.toLowerCase()} panel` `` (`R$`). A changed shape
   needs the templates (`patterns.json`) or rows (`rows.json`) changed in
   every language; a count in a text node of its own stays a fixed slot.
+  The ones that are one template literal ("{n} changed lines.", the
+  toolbar summary's `title`, "Show {name} panel") are in
+  `bb-templates.jsonl` too, so a reworded one is a new template in step 1;
+  the notes bb builds from several text nodes are not.
   A new built-in tab of a thread's right panel
   (`experimental_tab({context:{kind:"thread"},availability:"fixed",…})`,
   bb 0.52: "Diff" and "Info" with the tooltip "Thread info") needs its
@@ -508,9 +556,11 @@ drawer and a thread's long-press menu). Both follow the same rules:
   page header of the phone layout is not checked for clipping: bb cuts its
   breadcrumb with an ellipsis by design.
 - **English strings left**: translate what is a whole interface string in the
-  snapshot. Templates with numbers or names ("2 files", "8:40 PM") and pieces
-  of split sentences cannot be fixed in a dictionary: list them in the pull
-  request under "Engine limits", do not invent workarounds.
+  snapshot. A label with a number or a name ("2 files") gets a template
+  (`patterns.json`), a sentence bb splits into several text nodes a row
+  (`rows.json`), as in step 2. What neither can express (a piece of a
+  sentence that no row holds) cannot be fixed in a dictionary: list it in
+  the pull request under "Engine limits", do not invent workarounds.
 - Compare the coverage with the previous release pull request. A drop of more
   than two points needs an explanation in the pull request.
 
@@ -582,6 +632,8 @@ bb marketplace picks the tag up.
 2. `git push -u origin release/bb-X.Y.Z` and open the pull request against
    `main`. Body:
    - summary: bb `$PREV` → `X.Y.Z`, new strings per language;
+   - the templates bb added and removed (step 1), each new one with its
+     template or the group that excludes it;
    - the `report.md` of the last live check;
    - "Engine limits": English left that a dictionary cannot fix;
    - "Open questions": terms or wordings you were unsure about.
