@@ -36,17 +36,22 @@ interface Waiting {
   readonly question: string;
 }
 
+/** The toggle's classes (`Po("active", …)`), as bb 0.52.0 renders them. */
+const TOGGLE_CLASS =
+  "bg-background/70 shadow-xs ring-1 ring-border/60 flex min-h-8 w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-none px-3 py-1.5 text-xs text-foreground transition-colors hover:bg-background/80 group/disclosure";
+
 /**
- * The child threads card (bb 0.52 thread-detail): the header's toggle, its
- * icon, then "Active child threads" or, while a child waits, the child's
- * title and question (`mY`), then the count; the body it controls, with
- * the card's collapse button.
+ * The child threads card (bb 0.52.0 thread-detail, read live): the header's
+ * toggle, its icon (`hY`, with "Needs input" while a child waits), then
+ * "Active child threads" or, while a child waits and the card is folded,
+ * the child's title and question (`mY`), then the count (`yo`); the body
+ * it controls, with the card's collapse button.
  */
 function childThreadsCard(count: number, waiting: Waiting | null = null) {
   const hint = waiting === null ? active(count) : `${active(count)}, needs input: ${waiting.title}: ${waiting.question}`;
   const label =
     waiting === null
-      ? `<span id="active" class="min-w-0 flex-1 truncate text-left font-normal">Active child threads</span>`
+      ? `<span id="active" class="bb-motion-shine text-foreground min-w-0 flex-1 truncate text-left font-normal" data-motion="shine">Active child threads</span>`
       : `<span class="flex min-w-0 flex-1 text-left"><span class="flex min-w-0 flex-1 items-baseline">` +
         `<span class="min-w-0 max-w-[70%] shrink-0 truncate text-foreground"><span class="bb-thread-title" title="${escape(waiting.title)}">` +
         `<span class="truncate whitespace-pre">${escape(waiting.title)}</span></span></span>` +
@@ -54,9 +59,11 @@ function childThreadsCard(count: number, waiting: Waiting | null = null) {
         `<span id="question" title="${escape(waiting.question)}" class="min-w-0 flex-1 truncate text-muted-foreground">${escape(waiting.question)}</span></span></span>`;
   return (
     `<section aria-label="Child threads"><button type="button" id="${TOGGLE}" aria-expanded="${waiting === null}"` +
-    ` aria-controls="thread-prompt-banner-child-threads-body" aria-label="${escape(hint)}" class="flex w-full items-center gap-1.5">` +
-    `<svg data-icon="ChildThread" aria-hidden="true"></svg>${label}` +
-    `<span class="ml-auto shrink-0 tabular-nums text-xs">${count}</span></button>` +
+    ` aria-controls="thread-prompt-banner-child-threads-body" aria-label="${escape(hint)}" class="${TOGGLE_CLASS}">` +
+    `<span class="relative mr-1 inline-flex shrink-0"><svg class="size-3.5 text-muted-foreground" aria-hidden="true" data-icon="ChildThread" data-icon-root=""></svg>` +
+    `<span class="absolute -bottom-1.5 -right-1.5 inline-flex rounded-full bg-background"><svg class="size-3 text-foreground/80" aria-label="Needs input" data-icon="CircleQuestion" data-icon-root=""></svg></span></span>` +
+    label +
+    `<span class="ml-auto mr-px flex w-6 shrink-0 items-center justify-center"><span class="inline-flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-surface-recessed px-1 text-2xs leading-none tabular-nums text-subtle-foreground">${count}</span></span></button>` +
     `<div id="thread-prompt-banner-child-threads-body" role="region" aria-labelledby="${TOGGLE}"><div></div>` +
     `<button type="button" id="card-collapse" aria-expanded="true" aria-controls="thread-prompt-banner-child-threads-body"` +
     ` aria-label="Collapse ${active(count).replace(" active", "")}" class="rounded-none"></button></div></section>`
