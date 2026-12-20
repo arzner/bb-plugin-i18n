@@ -223,11 +223,11 @@
   { "en": "{list}", "de": "{list}" },
   { "en": "Open folder in {name}", "de": "Ordner in {name} öffnen" },
   { "en": "Open folder in {name} ({name2})", "de": "Ordner in {name} öffnen ({name2})" },
-  { "en": "Cleanup failed: {label}", "de": "Aufräumen fehlgeschlagen: {label}" },
-  { "en": "Machine resume failed: {label}", "de": "Fortsetzen des Rechners fehlgeschlagen: {label}" },
-  { "en": "Machine suspension failed: {label}", "de": "Pausieren des Rechners fehlgeschlagen: {label}" },
-  { "en": "Needs recovery: {label}", "de": "Wiederherstellung erforderlich: {label}" },
-  { "en": "Needs recovery: {label} Inspect its folder, then run bb environment cleanup {name} --recover.", "de": "Wiederherstellung erforderlich: {label} Prüfe den Ordner der Umgebung und führe dann bb environment cleanup {name} --recover aus." },
-  { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {label}", "de": "Rechneranbieter „{name}“ (Plugin „{name2}“) fehlgeschlagen: {label}" },
+  { "en": "Cleanup failed: {message}", "de": "Aufräumen fehlgeschlagen: {message}" },
+  { "en": "Machine resume failed: {message}", "de": "Fortsetzen des Rechners fehlgeschlagen: {message}" },
+  { "en": "Machine suspension failed: {message}", "de": "Pausieren des Rechners fehlgeschlagen: {message}" },
+  { "en": "Needs recovery: {message}", "de": "Wiederherstellung erforderlich: {message}" },
+  { "en": "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", "de": "Wiederherstellung erforderlich: {message} Prüfe den Ordner der Umgebung und führe dann bb environment cleanup {name} --recover aus." },
+  { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", "de": "Rechneranbieter „{name}“ (Plugin „{name2}“) fehlgeschlagen: {message}" },
   { "en": "Creating {name}…", "de": "{name} wird erstellt…" }
 ]

@@ -1252,6 +1252,16 @@ placeholders:
   2m ago" is `{label} · paired {label2}`. A capitalized piece that reads
   lowercase inside the sentence ("Yesterday") takes an entry of its own
   with the word written out, which wins as the longer literal.
+- `{message}`, `{message2}`, … stand for a server's or a provider's
+  message inside one of bb's sentences ("Machine resume failed:
+  {message}", "Cleanup failed: {message}", #268): one line of up to 240
+  characters like a `{label}`, but translated only as a whole, never
+  split at ` · `. One of bb's own messages takes its translation (an
+  exact key, the key without its trailing mark, or a template: "Cleanup
+  failed: Environment cleanup failed", "Cleanup failed: Needs recovery:
+  …"); any other text, a provider's or the system's error, stays as bb
+  wrote it, also one with ` · ` or a word of bb's in it ("ssh exited 1 ·
+  Retry").
 - `{list}`, `{list2}`, … stand for counts that bb joins with ", " into one
   label ("Explored 2 files, 1 search", #122). Each item must match a count
   template of the language, one whose English starts with its only
@@ -2075,16 +2085,25 @@ section.
   be translated piece by piece, unless `rows.json` has an
   [entry](#sentences-split-into-pieces) for it. Such pieces are listed in
   `dict/exclude.json` and stay English as a whole, on purpose.
-- A machine's lifecycle message with a value in it ("Machine resume
-  failed: <error>", "Needs recovery: <error>", the machine provider's
-  failure, "Creating <provider>…", Settings' "Cleanup failed: <message>",
-  #268) is translated around the value, which stays as bb wrote it unless
-  it is one of bb's own messages: the error comes from a provider or the
-  system. A message over 240 characters stays English whole, as every
-  label a template would read. The machine's wait reason among the steps
-  of a thread's setup ("Creating Modal Sandbox…", "Preparing Worktree…")
-  stays English with the rest of that transcript, which bb shows like a
-  command's output.
+- A machine's lifecycle message with a value in it (`Machine resume
+  failed: <error>`, `Needs recovery: <error>`, the machine provider's
+  failure, `Creating <provider>…`, Settings' `Cleanup failed: <message>`,
+  #268) is translated around the value, a `{message}`, which stays as bb
+  wrote it unless it is one of bb's own messages as a whole: the error
+  comes from a provider or the system. Templates read one line of up to
+  240 characters, so a message that is longer or that bb wrote on several
+  lines stays English whole; the machine's status line holds the message
+  with its status, platform and pairing time, so it reaches that limit
+  sooner (a 213-character message is translated in the notice, its
+  246-character status line stays English). The status line is split at
+  bb's " · " before its pieces are read, so an error with " · " in it is
+  read there piece by piece: a piece that is one of bb's labels ("Retry")
+  is translated, and "Needs recovery: … Inspect its folder, then run …"
+  keeps the hint English when the error before it has a " · ". The
+  notice and Settings take the message whole. The machine's wait reason
+  among the steps of a thread's setup ("Creating Modal Sandbox…",
+  "Preparing Worktree…") stays English with the rest of that transcript,
+  which bb shows like a command's output.
 - Labels built from a template are only translated when `patterns.json` has
   that template. Labels split across several text nodes (a count in one
   `<span>`, the noun in the next) are translated as a whole only where

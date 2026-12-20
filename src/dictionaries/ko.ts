@@ -4602,12 +4602,12 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{list}", text: "{list}" },
   { en: "Open folder in {name}", text: "{name}에서 폴더 열기" },
   { en: "Open folder in {name} ({name2})", text: "{name}에서 폴더 열기 ({name2})" },
-  { en: "Cleanup failed: {label}", text: "정리 실패: {label}" },
-  { en: "Machine resume failed: {label}", text: "머신 재개 실패: {label}" },
-  { en: "Machine suspension failed: {label}", text: "머신 일시 중지 실패: {label}" },
-  { en: "Needs recovery: {label}", text: "복구 필요: {label}" },
-  { en: "Needs recovery: {label} Inspect its folder, then run bb environment cleanup {name} --recover.", text: "복구 필요: {label} 환경 폴더를 확인한 다음 bb environment cleanup {name} --recover를 실행하세요." },
-  { en: "The \"{name}\" machine provider (plugin \"{name2}\") failed: {label}", text: "머신 공급자 \"{name}\"(플러그인 \"{name2}\") 실패: {label}" },
+  { en: "Cleanup failed: {message}", text: "정리 실패: {message}" },
+  { en: "Machine resume failed: {message}", text: "머신 재개 실패: {message}" },
+  { en: "Machine suspension failed: {message}", text: "머신 일시 중지 실패: {message}" },
+  { en: "Needs recovery: {message}", text: "복구 필요: {message}" },
+  { en: "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", text: "복구 필요: {message} 환경 폴더를 확인한 다음 bb environment cleanup {name} --recover를 실행하세요." },
+  { en: "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", text: "머신 공급자 \"{name}\"(플러그인 \"{name2}\") 실패: {message}" },
   { en: "Creating {name}…", text: "{name} 만드는 중…" },
 ];
 

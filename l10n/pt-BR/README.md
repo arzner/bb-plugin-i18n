@@ -244,12 +244,12 @@ examples of the numbers it is used for.
 | {list} | {list} |
 | Open folder in `{name}` | Abrir pasta em `{name}` |
 | Open folder in `{name}` (`{name2}`) | Abrir pasta em `{name}` (`{name2}`) |
-| Cleanup failed: {label} | Falha na limpeza: {label} |
-| Machine resume failed: {label} | Não foi possível retomar a máquina: {label} |
-| Machine suspension failed: {label} | Não foi possível pausar a máquina: {label} |
-| Needs recovery: {label} | Precisa de recuperação: {label} |
-| Needs recovery: {label} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Precisa de recuperação: {label} Verifique a pasta do ambiente e depois execute bb environment cleanup `{name}` --recover. |
-| The "`{name}`" machine provider (plugin "`{name2}`") failed: {label} | O provedor de máquinas “`{name}`” (plugin “`{name2}`”) falhou: {label} |
+| Cleanup failed: {message} | Falha na limpeza: {message} |
+| Machine resume failed: {message} | Não foi possível retomar a máquina: {message} |
+| Machine suspension failed: {message} | Não foi possível pausar a máquina: {message} |
+| Needs recovery: {message} | Precisa de recuperação: {message} |
+| Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Precisa de recuperação: {message} Verifique a pasta do ambiente e depois execute bb environment cleanup `{name}` --recover. |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | O provedor de máquinas “`{name}`” (plugin “`{name2}`”) falhou: {message} |
 | Creating `{name}`… | Criando `{name}`… |
 
 ## Hints with the name their place shows

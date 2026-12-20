@@ -6165,12 +6165,12 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{list}", text: "{list}" },
   { en: "Open folder in {name}", text: "Ordner in {name} öffnen" },
   { en: "Open folder in {name} ({name2})", text: "Ordner in {name} öffnen ({name2})" },
-  { en: "Cleanup failed: {label}", text: "Aufräumen fehlgeschlagen: {label}" },
-  { en: "Machine resume failed: {label}", text: "Fortsetzen des Rechners fehlgeschlagen: {label}" },
-  { en: "Machine suspension failed: {label}", text: "Pausieren des Rechners fehlgeschlagen: {label}" },
-  { en: "Needs recovery: {label}", text: "Wiederherstellung erforderlich: {label}" },
-  { en: "Needs recovery: {label} Inspect its folder, then run bb environment cleanup {name} --recover.", text: "Wiederherstellung erforderlich: {label} Prüfe den Ordner der Umgebung und führe dann bb environment cleanup {name} --recover aus." },
-  { en: "The \"{name}\" machine provider (plugin \"{name2}\") failed: {label}", text: "Rechneranbieter „{name}“ (Plugin „{name2}“) fehlgeschlagen: {label}" },
+  { en: "Cleanup failed: {message}", text: "Aufräumen fehlgeschlagen: {message}" },
+  { en: "Machine resume failed: {message}", text: "Fortsetzen des Rechners fehlgeschlagen: {message}" },
+  { en: "Machine suspension failed: {message}", text: "Pausieren des Rechners fehlgeschlagen: {message}" },
+  { en: "Needs recovery: {message}", text: "Wiederherstellung erforderlich: {message}" },
+  { en: "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", text: "Wiederherstellung erforderlich: {message} Prüfe den Ordner der Umgebung und führe dann bb environment cleanup {name} --recover aus." },
+  { en: "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", text: "Rechneranbieter „{name}“ (Plugin „{name2}“) fehlgeschlagen: {message}" },
   { en: "Creating {name}…", text: "{name} wird erstellt…" },
 ];
 

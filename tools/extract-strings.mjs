@@ -535,16 +535,28 @@ function valueOf(node) {
  *   NEEDS_RECOVERY_PREFIX = "Needs recovery:"`), so the template's shape
  *   reads "Needs recovery: {} {}" and not "{} {}", which the filters drop.
  *   Only a name the bundle declares once, at the top level, with a string
- *   literal: esbuild renames every other binding of the same name, so it
- *   cannot stand for anything else.
+ *   literal, and never assigns again: esbuild renames every other binding
+ *   of the same name, so it cannot stand for anything else.
  */
 export function serverLifecycle(file) {
   const writers = new Set();
   const declared = new Map();
   const constants = new Map();
   const visit = (node) => {
-    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && isHostStatusMessage(node)) {
-      writers.add(node.expression.text);
+    // The call must be the value (a branch of it), never its condition:
+    // `mode() ? message(x) : fallback` writes what `message` returns.
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression)) {
+      const value = valueOf(node);
+      if (value.parent && ts.isPropertyAssignment(value.parent) && value.parent.initializer === value && isHostStatusMessage(value))
+        writers.add(node.expression.text);
+    }
+    // A name assigned after its declaration is no constant.
+    if (
+      ts.isBinaryExpression(node) &&
+      node.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+      ts.isIdentifier(node.left)
+    ) {
+      declared.set(node.left.text, (declared.get(node.left.text) ?? 0) + 1);
     }
     if (
       (ts.isVariableDeclaration(node) || ts.isParameter(node) || ts.isFunctionDeclaration(node) || ts.isBindingElement(node)) &&
@@ -572,8 +584,9 @@ export function serverLifecycle(file) {
 
 /**
  * Whether an expression is what one of `writers` (`serverLifecycle`)
- * returns: the expression of a `return` of the function declaration of that
- * name, also a branch of a conditional or a fallback there.
+ * returns: the expression of a `return` of the top-level function
+ * declaration of that name (a nested one of the same name is another
+ * function), also a branch of a conditional or a fallback there.
  */
 export function isReturnedBy(node, writers) {
   const value = valueOf(node);
@@ -581,7 +594,13 @@ export function isReturnedBy(node, writers) {
   if (!statement || !ts.isReturnStatement(statement) || statement.expression !== value) return false;
   let scope = statement.parent;
   while (scope && !ts.isFunctionLike(scope)) scope = scope.parent;
-  return scope !== undefined && ts.isFunctionDeclaration(scope) && scope.name !== undefined && writers.has(scope.name.text);
+  return (
+    scope !== undefined &&
+    ts.isFunctionDeclaration(scope) &&
+    ts.isSourceFile(scope.parent) &&
+    scope.name !== undefined &&
+    writers.has(scope.name.text)
+  );
 }
 
 /**

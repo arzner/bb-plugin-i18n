@@ -264,6 +264,37 @@ describe("templates with names", () => {
   });
 });
 
+describe("templates with messages", () => {
+  const MESSAGES = compilePatterns("ru", [
+    { en: "Machine resume failed: {message}", text: "Не удалось возобновить работу машины: {message}" },
+  ]);
+  const known: Record<string, string> = {
+    Retry: "Повторить",
+    "Environment cleanup failed": "Не удалось очистить окружение",
+  };
+  const translateLabel = (piece: string) => known[piece] ?? null;
+
+  it("translate a message that is one of bb's as a whole", () => {
+    expect(MESSAGES.match("Machine resume failed: Environment cleanup failed", translateLabel)?.text).toBe(
+      "Не удалось возобновить работу машины: Не удалось очистить окружение",
+    );
+  });
+
+  it("keep any other message whole, never split at bb's separator (#268)", () => {
+    expect(MESSAGES.match("Machine resume failed: ssh exited 1 · Retry", translateLabel)?.text).toBe(
+      "Не удалось возобновить работу машины: ssh exited 1 · Retry",
+    );
+    expect(MESSAGES.match("Machine resume failed: Retry", translateLabel)?.text).toBe(
+      "Не удалось возобновить работу машины: Повторить",
+    );
+  });
+
+  it("read one line of up to 240 characters", () => {
+    expect(MESSAGES.translate(`Machine resume failed: ${"x".repeat(217)}`)).not.toBeNull();
+    expect(MESSAGES.translate(`Machine resume failed: ${"x".repeat(241)}`)).toBeNull();
+  });
+});
+
 describe("templates with labels", () => {
   const BB = new Set(["Online", "Offline", "Paused"]);
   const LABELS = compilePatterns(

@@ -244,12 +244,12 @@ of the same label. ja has no plural forms: a translation is a single line.
 | {list} | {list} |
 | Open folder in `{name}` | `{name}` でフォルダーを開く |
 | Open folder in `{name}` (`{name2}`) | `{name}` でフォルダーを開く（`{name2}`） |
-| Cleanup failed: {label} | クリーンアップに失敗しました：{label} |
-| Machine resume failed: {label} | マシンを再開できませんでした：{label} |
-| Machine suspension failed: {label} | マシンを一時停止できませんでした：{label} |
-| Needs recovery: {label} | 復旧が必要です：{label} |
-| Needs recovery: {label} Inspect its folder, then run bb environment cleanup `{name}` --recover. | 復旧が必要です：{label} 環境のフォルダーを確認してから、bb environment cleanup `{name}` --recover を実行してください。 |
-| The "`{name}`" machine provider (plugin "`{name2}`") failed: {label} | マシンプロバイダー「`{name}`」（プラグイン「`{name2}`」）が失敗しました：{label} |
+| Cleanup failed: {message} | クリーンアップに失敗しました：{message} |
+| Machine resume failed: {message} | マシンを再開できませんでした：{message} |
+| Machine suspension failed: {message} | マシンを一時停止できませんでした：{message} |
+| Needs recovery: {message} | 復旧が必要です：{message} |
+| Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | 復旧が必要です：{message} 環境のフォルダーを確認してから、bb environment cleanup `{name}` --recover を実行してください。 |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | マシンプロバイダー「`{name}`」（プラグイン「`{name2}`」）が失敗しました：{message} |
 | Creating `{name}`… | `{name}` を作成しています… |
 
 ## Hints with the name their place shows

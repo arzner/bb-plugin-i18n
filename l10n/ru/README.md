@@ -247,12 +247,12 @@ examples of the numbers it is used for.
 | `{n}` error<br>`{n}` errors | **1, 21, 31:** `{n}` ошибка<br>**2, 3, 4:** `{n}` ошибки<br>**0, 5, 6, 0.5:** `{n}` ошибок |
 | `{n}` interrupted | прервано: `{n}` |
 | {list} | {list} |
-| Cleanup failed: {label} | Очистка не удалась: {label} |
-| Machine resume failed: {label} | Не удалось возобновить работу машины: {label} |
-| Machine suspension failed: {label} | Не удалось приостановить машину: {label} |
-| Needs recovery: {label} | Требуется восстановление: {label} |
-| Needs recovery: {label} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Требуется восстановление: {label} Проверь папку окружения, затем выполни bb environment cleanup `{name}` --recover. |
-| The "`{name}`" machine provider (plugin "`{name2}`") failed: {label} | Сбой провайдера машин «`{name}`» (плагин «`{name2}`»): {label} |
+| Cleanup failed: {message} | Очистка не удалась: {message} |
+| Machine resume failed: {message} | Не удалось возобновить работу машины: {message} |
+| Machine suspension failed: {message} | Не удалось приостановить машину: {message} |
+| Needs recovery: {message} | Требуется восстановление: {message} |
+| Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Требуется восстановление: {message} Проверь папку окружения, затем выполни bb environment cleanup `{name}` --recover. |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | Сбой провайдера машин «`{name}`» (плагин «`{name2}`»): {message} |
 | Creating `{name}`… | Создание `{name}`… |
 
 ## Hints with the name their place shows

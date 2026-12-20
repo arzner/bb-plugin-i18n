@@ -245,12 +245,12 @@ examples of the numbers it is used for.
 | {list} | {list} |
 | Open folder in `{name}` | Відкрити теку в `{name}` |
 | Open folder in `{name}` (`{name2}`) | Відкрити теку в `{name}` (`{name2}`) |
-| Cleanup failed: {label} | Не вдалося очистити: {label} |
-| Machine resume failed: {label} | Не вдалося відновити машину: {label} |
-| Machine suspension failed: {label} | Не вдалося призупинити машину: {label} |
-| Needs recovery: {label} | Потрібне відновлення: {label} |
-| Needs recovery: {label} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Потрібне відновлення: {label} Перевір папку середовища, потім виконай bb environment cleanup `{name}` --recover. |
-| The "`{name}`" machine provider (plugin "`{name2}`") failed: {label} | Збій провайдера машин «`{name}`» (плагін «`{name2}`»): {label} |
+| Cleanup failed: {message} | Не вдалося очистити: {message} |
+| Machine resume failed: {message} | Не вдалося відновити машину: {message} |
+| Machine suspension failed: {message} | Не вдалося призупинити машину: {message} |
+| Needs recovery: {message} | Потрібне відновлення: {message} |
+| Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Потрібне відновлення: {message} Перевір теку середовища, потім виконай bb environment cleanup `{name}` --recover. |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | Збій провайдера машин «`{name}`» (плагін «`{name2}`»): {message} |
 | Creating `{name}`… | Створення `{name}`… |
 
 ## Hints with the name their place shows

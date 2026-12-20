@@ -246,12 +246,12 @@ examples of the numbers it is used for.
 | {list} | {list} |
 | Open folder in `{name}` | Ordner in `{name}` öffnen |
 | Open folder in `{name}` (`{name2}`) | Ordner in `{name}` öffnen (`{name2}`) |
-| Cleanup failed: {label} | Aufräumen fehlgeschlagen: {label} |
-| Machine resume failed: {label} | Fortsetzen des Rechners fehlgeschlagen: {label} |
-| Machine suspension failed: {label} | Pausieren des Rechners fehlgeschlagen: {label} |
-| Needs recovery: {label} | Wiederherstellung erforderlich: {label} |
-| Needs recovery: {label} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Wiederherstellung erforderlich: {label} Prüfe den Ordner der Umgebung und führe dann bb environment cleanup `{name}` --recover aus. |
-| The "`{name}`" machine provider (plugin "`{name2}`") failed: {label} | Rechneranbieter „`{name}`“ (Plugin „`{name2}`“) fehlgeschlagen: {label} |
+| Cleanup failed: {message} | Aufräumen fehlgeschlagen: {message} |
+| Machine resume failed: {message} | Fortsetzen des Rechners fehlgeschlagen: {message} |
+| Machine suspension failed: {message} | Pausieren des Rechners fehlgeschlagen: {message} |
+| Needs recovery: {message} | Wiederherstellung erforderlich: {message} |
+| Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Wiederherstellung erforderlich: {message} Prüfe den Ordner der Umgebung und führe dann bb environment cleanup `{name}` --recover aus. |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | Rechneranbieter „`{name}`“ (Plugin „`{name2}`“) fehlgeschlagen: {message} |
 | Creating `{name}`… | `{name}` wird erstellt… |
 
 ## Hints with the name their place shows

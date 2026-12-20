@@ -4600,12 +4600,12 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{list}", text: "{list}" },
   { en: "Open folder in {name}", text: "Відкрити теку в {name}" },
   { en: "Open folder in {name} ({name2})", text: "Відкрити теку в {name} ({name2})" },
-  { en: "Cleanup failed: {label}", text: "Не вдалося очистити: {label}" },
-  { en: "Machine resume failed: {label}", text: "Не вдалося відновити машину: {label}" },
-  { en: "Machine suspension failed: {label}", text: "Не вдалося призупинити машину: {label}" },
-  { en: "Needs recovery: {label}", text: "Потрібне відновлення: {label}" },
-  { en: "Needs recovery: {label} Inspect its folder, then run bb environment cleanup {name} --recover.", text: "Потрібне відновлення: {label} Перевір папку середовища, потім виконай bb environment cleanup {name} --recover." },
-  { en: "The \"{name}\" machine provider (plugin \"{name2}\") failed: {label}", text: "Збій провайдера машин «{name}» (плагін «{name2}»): {label}" },
+  { en: "Cleanup failed: {message}", text: "Не вдалося очистити: {message}" },
+  { en: "Machine resume failed: {message}", text: "Не вдалося відновити машину: {message}" },
+  { en: "Machine suspension failed: {message}", text: "Не вдалося призупинити машину: {message}" },
+  { en: "Needs recovery: {message}", text: "Потрібне відновлення: {message}" },
+  { en: "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", text: "Потрібне відновлення: {message} Перевір теку середовища, потім виконай bb environment cleanup {name} --recover." },
+  { en: "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", text: "Збій провайдера машин «{name}» (плагін «{name2}»): {message}" },
   { en: "Creating {name}…", text: "Створення {name}…" },
 ];
 

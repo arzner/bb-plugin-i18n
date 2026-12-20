@@ -228,11 +228,11 @@
   { "en": "{list}", "es": "{list}" },
   { "en": "Open folder in {name}", "es": "Abrir carpeta en {name}" },
   { "en": "Open folder in {name} ({name2})", "es": "Abrir carpeta en {name} ({name2})" },
-  { "en": "Cleanup failed: {label}", "es": "Error al limpiar: {label}" },
-  { "en": "Machine resume failed: {label}", "es": "No se pudo reanudar la máquina: {label}" },
-  { "en": "Machine suspension failed: {label}", "es": "No se pudo pausar la máquina: {label}" },
-  { "en": "Needs recovery: {label}", "es": "Necesita recuperación: {label}" },
-  { "en": "Needs recovery: {label} Inspect its folder, then run bb environment cleanup {name} --recover.", "es": "Necesita recuperación: {label} Revisa la carpeta del entorno y luego ejecuta bb environment cleanup {name} --recover." },
-  { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {label}", "es": "Falló el proveedor de máquinas «{name}» (plugin «{name2}»): {label}" },
+  { "en": "Cleanup failed: {message}", "es": "Error al limpiar: {message}" },
+  { "en": "Machine resume failed: {message}", "es": "No se pudo reanudar la máquina: {message}" },
+  { "en": "Machine suspension failed: {message}", "es": "No se pudo pausar la máquina: {message}" },
+  { "en": "Needs recovery: {message}", "es": "Necesita recuperación: {message}" },
+  { "en": "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", "es": "Necesita recuperación: {message} Revisa la carpeta del entorno y luego ejecuta bb environment cleanup {name} --recover." },
+  { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", "es": "Falló el proveedor de máquinas «{name}» (plugin «{name2}»): {message}" },
   { "en": "Creating {name}…", "es": "Creando {name}…" }
 ]

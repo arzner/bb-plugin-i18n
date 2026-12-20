@@ -6209,12 +6209,12 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{list}", text: "{list}" },
   { en: "Open folder in {name}", text: "在 {name} 中打开文件夹" },
   { en: "Open folder in {name} ({name2})", text: "在 {name} 中打开文件夹（{name2}）" },
-  { en: "Cleanup failed: {label}", text: "清理失败：{label}" },
-  { en: "Machine resume failed: {label}", text: "无法恢复机器：{label}" },
-  { en: "Machine suspension failed: {label}", text: "无法暂停机器：{label}" },
-  { en: "Needs recovery: {label}", text: "需要恢复：{label}" },
-  { en: "Needs recovery: {label} Inspect its folder, then run bb environment cleanup {name} --recover.", text: "需要恢复：{label} 检查环境的文件夹，然后运行 bb environment cleanup {name} --recover。" },
-  { en: "The \"{name}\" machine provider (plugin \"{name2}\") failed: {label}", text: "机器提供商“{name}”（插件“{name2}”）失败：{label}" },
+  { en: "Cleanup failed: {message}", text: "清理失败：{message}" },
+  { en: "Machine resume failed: {message}", text: "无法恢复机器：{message}" },
+  { en: "Machine suspension failed: {message}", text: "无法暂停机器：{message}" },
+  { en: "Needs recovery: {message}", text: "需要恢复：{message}" },
+  { en: "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", text: "需要恢复：{message} 检查环境的文件夹，然后运行 bb environment cleanup {name} --recover。" },
+  { en: "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", text: "机器提供商“{name}”（插件“{name2}”）失败：{message}" },
   { en: "Creating {name}…", text: "正在创建 {name}…" },
 ];
 

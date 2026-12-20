@@ -244,12 +244,12 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | {list} | {list} |
 | Open folder in `{name}` | 在 `{name}` 中開啟資料夾 |
 | Open folder in `{name}` (`{name2}`) | 在 `{name}` 中開啟資料夾（`{name2}`） |
-| Cleanup failed: {label} | 清理失敗：{label} |
-| Machine resume failed: {label} | 無法繼續機器：{label} |
-| Machine suspension failed: {label} | 無法暫停機器：{label} |
-| Needs recovery: {label} | 需要復原：{label} |
-| Needs recovery: {label} Inspect its folder, then run bb environment cleanup `{name}` --recover. | 需要復原：{label} 檢查環境的資料夾，然後執行 bb environment cleanup `{name}` --recover。 |
-| The "`{name}`" machine provider (plugin "`{name2}`") failed: {label} | 機器提供者「`{name}`」（外掛「`{name2}`」）失敗：{label} |
+| Cleanup failed: {message} | 清理失敗：{message} |
+| Machine resume failed: {message} | 無法繼續機器：{message} |
+| Machine suspension failed: {message} | 無法暫停機器：{message} |
+| Needs recovery: {message} | 需要復原：{message} |
+| Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | 需要復原：{message} 檢查環境的資料夾，然後執行 bb environment cleanup `{name}` --recover。 |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | 機器提供者「`{name}`」（外掛「`{name2}`」）失敗：{message} |
 | Creating `{name}`… | 正在建立 `{name}`… |
 
 ## Hints with the name their place shows

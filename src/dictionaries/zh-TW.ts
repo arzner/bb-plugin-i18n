@@ -4602,12 +4602,12 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{list}", text: "{list}" },
   { en: "Open folder in {name}", text: "在 {name} 中開啟資料夾" },
   { en: "Open folder in {name} ({name2})", text: "在 {name} 中開啟資料夾（{name2}）" },
-  { en: "Cleanup failed: {label}", text: "清理失敗：{label}" },
-  { en: "Machine resume failed: {label}", text: "無法繼續機器：{label}" },
-  { en: "Machine suspension failed: {label}", text: "無法暫停機器：{label}" },
-  { en: "Needs recovery: {label}", text: "需要復原：{label}" },
-  { en: "Needs recovery: {label} Inspect its folder, then run bb environment cleanup {name} --recover.", text: "需要復原：{label} 檢查環境的資料夾，然後執行 bb environment cleanup {name} --recover。" },
-  { en: "The \"{name}\" machine provider (plugin \"{name2}\") failed: {label}", text: "機器提供者「{name}」（外掛「{name2}」）失敗：{label}" },
+  { en: "Cleanup failed: {message}", text: "清理失敗：{message}" },
+  { en: "Machine resume failed: {message}", text: "無法繼續機器：{message}" },
+  { en: "Machine suspension failed: {message}", text: "無法暫停機器：{message}" },
+  { en: "Needs recovery: {message}", text: "需要復原：{message}" },
+  { en: "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", text: "需要復原：{message} 檢查環境的資料夾，然後執行 bb environment cleanup {name} --recover。" },
+  { en: "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", text: "機器提供者「{name}」（外掛「{name2}」）失敗：{message}" },
   { en: "Creating {name}…", text: "正在建立 {name}…" },
 ];
 

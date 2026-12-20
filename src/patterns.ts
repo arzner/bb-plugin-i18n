@@ -37,6 +37,11 @@
  *   with "Project: {name}"). The translator always passes the set
  *   (engine.ts); without it (the collection, which only names templates)
  *   the first piece may be anything.
+ * - `{message}`, `{message2}`, … capture what a `{label}` does, a server's
+ *   or a provider's message ("Machine resume failed: {message}", #268),
+ *   and translate it only as a whole, never split at " · ": one of bb's
+ *   own messages takes its translation (exact key, then templates), any
+ *   other text (a provider's or the system's error) stays as written.
  * - `{list}`, `{list2}`, … capture a list of counts that bb joined with ", "
  *   ("Explored 2 files, 1 search", #122). Each item must match a count
  *   template of the language, one whose English starts with its only
@@ -119,7 +124,7 @@ export interface PatternMatcher {
   translateList(value: string): string | null;
 }
 
-type SlotKind = "number" | "name" | "label" | "list";
+type SlotKind = "number" | "name" | "label" | "message" | "list";
 
 interface CompiledPattern {
   /** The entry's English, all alternatives. */
@@ -145,6 +150,8 @@ interface CompiledPattern {
   readonly pluralSlot: string | null;
   /** The `{label…}` slots, whose values are translated piece by piece. */
   readonly labelSlots: readonly string[];
+  /** The `{message…}` slots, whose values are translated whole or kept. */
+  readonly messageSlots: readonly string[];
   /** The `{list…}` slots, lists of counts whose items are translated one by one. */
   readonly listSlots: readonly string[];
   /** A count template, "{n} file": the template of an item of a `{list}`. */
@@ -157,6 +164,7 @@ const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
 const NUMBER_SLOT = /^n\d*$/;
 const NAME_SLOT = /^name\d*$/;
 const LABEL_SLOT = /^label\d*$/;
+const MESSAGE_SLOT = /^message\d*$/;
 const LIST_SLOT = /^list\d*$/;
 /** How bb joins the labels of one line ("Online · Linux · paired 2m ago"). */
 export const LABEL_SEPARATOR = " · ";
@@ -330,6 +338,7 @@ function slotKind(name: string): SlotKind | null {
   if (NUMBER_SLOT.test(name)) return "number";
   if (NAME_SLOT.test(name)) return "name";
   if (LABEL_SLOT.test(name)) return "label";
+  if (MESSAGE_SLOT.test(name)) return "message";
   if (LIST_SLOT.test(name)) return "list";
   return null;
 }
@@ -376,7 +385,7 @@ function compileAlternative(
     const name = match[1]!;
     const kind = slotKind(name);
     if (kind === null) {
-      throw new Error(`"${en}": unknown placeholder {${name}}; use {n…}, {name…}, {label…} or {list…}`);
+      throw new Error(`"${en}": unknown placeholder {${name}}; use {n…}, {name…}, {label…}, {message…} or {list…}`);
     }
     if (slots.includes(name)) {
       throw new Error(`"${en}": placeholder {${name}} appears twice`);
@@ -385,9 +394,9 @@ function compileAlternative(
       throw new Error(`"${en}": placeholders {${slots[slots.length - 1]}} and {${name}} touch`);
     }
     addLiteral(en.slice(last, match.index));
-    // A `{list}` reads like a `{label}`: one line of up to 240 characters;
-    // its items decide whether it matches.
-    const words = kind === "label" || kind === "list" ? labelSlot : nameSlot;
+    // A `{message}` and a `{list}` read like a `{label}`: one line of up to
+    // 240 characters; a list's items decide whether it matches.
+    const words = kind === "label" || kind === "message" || kind === "list" ? labelSlot : nameSlot;
     source += kind === "number" ? NUMBER_SOURCE : words;
     groupedSource += kind === "number" ? groupedNumber : words;
     slots.push(name);
@@ -440,6 +449,7 @@ function compileAlternative(
     forms,
     pluralSlot,
     labelSlots: slots.filter((name) => slotKind(name) === "label"),
+    messageSlots: slots.filter((name) => slotKind(name) === "message"),
     listSlots,
     countItem: COUNT_ITEM.test(en),
     leadingLabel: slotKind(slots[0]!) === "label" && en.indexOf(`{${slots[0]}}`) === 0 ? slots[0]! : null,
@@ -585,7 +595,12 @@ export function compilePatterns(
           if (!groups.written.test(written)) fits = false;
         }
         if (source === undefined) return;
-        const limit = kind === "name" ? maxNameLength : kind === "label" || kind === "list" ? LABEL_CEILING : Infinity;
+        const limit =
+          kind === "name"
+            ? maxNameLength
+            : kind === "label" || kind === "message" || kind === "list"
+              ? LABEL_CEILING
+              : Infinity;
         const text = source(start, end);
         if (text.length > limit || LINE_BREAK.test(text)) fits = false;
       });
@@ -607,6 +622,13 @@ export function compilePatterns(
         const value = values.get(name)!;
         const asWritten = (from: number, piece: string) =>
           source === undefined ? piece : source(starts[index]! + from, starts[index]! + from + piece.length);
+        if (pattern.messageSlots.includes(name)) {
+          // A message is one of bb's as a whole or none: never split at
+          // " · ", which a provider's error may hold (#268).
+          const raw = asWritten(0, value);
+          written.set(name, translateLabel?.(raw) ?? raw);
+          return;
+        }
         if (!pattern.labelSlots.includes(name)) {
           written.set(name, asWritten(0, value));
           return;

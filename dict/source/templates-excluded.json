@@ -107,7 +107,7 @@
     ]
   },
   {
-    "why": "A machine's lifecycle message that bb's server builds with a fixed sentence in a slot (`needsRecoveryMessage` with the recovery hint of an environment whose cleanup needs recovery, #268): the template \"Needs recovery: {label} Inspect its folder, then run bb environment cleanup {name} --recover.\" spells the hint out, so the shape check cannot see it; the message without the hint is \"Needs recovery: {label}\".",
+    "why": "A machine's lifecycle message that bb's server builds with a fixed sentence in a slot (`needsRecoveryMessage` with the recovery hint of an environment whose cleanup needs recovery, #268): the template \"Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.\" spells the hint out, so the shape check cannot see it; the message without the hint is \"Needs recovery: {message}\".",
     "shapes": [
       "Needs recovery: {} {}"
     ]

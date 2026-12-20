@@ -13,11 +13,12 @@
  * around it.
  *
  * Messages bb builds around a value (#268) are templates: "Machine resume
- * failed: {label}", "Needs recovery: {label}", the machine provider's
- * failure, "Creating {name}…", and Settings' own "Cleanup failed: {label}".
- * The words around the value are translated; the value, a provider's or the
- * system's error, stays as written unless it is one of bb's own messages
- * ("Cleanup failed: Environment cleanup failed").
+ * failed: {message}", "Needs recovery: {message}", the machine provider's
+ * failure, "Creating {name}…", and Settings' own "Cleanup failed:
+ * {message}". The words around the value are translated; the value, a
+ * provider's or the system's error, stays as written unless it is one of
+ * bb's own messages as a whole ("Cleanup failed: Environment cleanup
+ * failed").
  */
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -49,16 +50,18 @@ const issue = (message: string) =>
  * SettingsView): each machine whose cleanup failed reads "Cleanup failed:
  * <message>", bb's own template, or "Cleanup failed" without a message.
  */
-const issues = (...messages: string[]) =>
+const issues = (machines: readonly (readonly [name: string, message: string])[]) =>
+  `<section aria-label="${machines.length} machines need attention" class="min-w-0 space-y-2 rounded-lg border border-warning-text/30 bg-warning-text/5 p-3 text-sm [overflow-wrap:anywhere]">` +
+  `<h2 class="flex items-start gap-2 font-medium text-warning-text"><svg aria-hidden="true"></svg>${machines.length} machines need attention</h2>` +
   `<ul class="space-y-2">` +
-  messages
+  machines
     .map(
-      (message, index) =>
-        `<li class="min-w-0"><p class="font-medium">Cloud box ${index + 1}</p>` +
+      ([name, message], index) =>
+        `<li class="min-w-0"><p id="name-${index + 1}" class="font-medium">${name}</p>` +
         `<p id="issue-${index + 1}" class="line-clamp-2 whitespace-pre-wrap text-xs text-muted-foreground">${message}</p></li>`,
     )
     .join("") +
-  `</ul>`;
+  `</ul></section>`;
 
 /**
  * A thread's setup row (bb 0.52.0 thread-detail): the steps of the
@@ -136,7 +139,7 @@ describe.each(REGISTRY)("a machine's lifecycle message in %s (#174)", (locale) =
     expect(entry, en).toBeDefined();
     let text = entry!.text;
     for (const [slot, value] of Object.entries(values)) text = text.replace(`{${slot}}`, value);
-    expect(text).not.toMatch(/\{(?:name|label)\d*\}/);
+    expect(text).not.toMatch(/\{(?:name|message)\d*\}/);
     return text;
   };
 
@@ -147,24 +150,24 @@ describe.each(REGISTRY)("a machine's lifecycle message in %s (#174)", (locale) =
     {
       status: "Paused",
       message: "Machine resume failed: sandbox sb-1 not found",
-      expected: () => filled("Machine resume failed: {label}", { label: "sandbox sb-1 not found" }),
+      expected: () => filled("Machine resume failed: {message}", { message: "sandbox sb-1 not found" }),
     },
     {
       status: "Online",
       message: "Machine suspension failed: snapshot quota exceeded (5/5)",
-      expected: () => filled("Machine suspension failed: {label}", { label: "snapshot quota exceeded (5/5)" }),
+      expected: () => filled("Machine suspension failed: {message}", { message: "snapshot quota exceeded (5/5)" }),
     },
     {
       status: "Cleanup failed",
       message: "Needs recovery: sandbox sb-1 is still running.",
-      expected: () => filled("Needs recovery: {label}", { label: "sandbox sb-1 is still running." }),
+      expected: () => filled("Needs recovery: {message}", { message: "sandbox sb-1 is still running." }),
     },
     {
       status: "Cleanup failed",
       message: "Needs recovery: rm: /work/env_a1: Device or resource busy. " + RECOVER.replace("{name}", "env_a1"),
       expected: () =>
-        filled(`Needs recovery: {label} ${RECOVER}`, {
-          label: "rm: /work/env_a1: Device or resource busy.",
+        filled(`Needs recovery: {message} ${RECOVER}`, {
+          message: "rm: /work/env_a1: Device or resource busy.",
           name: "env_a1",
         }),
     },
@@ -172,10 +175,10 @@ describe.each(REGISTRY)("a machine's lifecycle message in %s (#174)", (locale) =
       status: "Cleanup failed",
       message: 'The "modal" machine provider (plugin "environment-modal-sandbox") failed: Token expired',
       expected: () =>
-        filled('The "{name}" machine provider (plugin "{name2}") failed: {label}', {
+        filled('The "{name}" machine provider (plugin "{name2}") failed: {message}', {
           name: "modal",
           name2: "environment-modal-sandbox",
-          label: "Token expired",
+          message: "Token expired",
         }),
     },
     {
@@ -201,7 +204,7 @@ describe.each(REGISTRY)("a machine's lifecycle message in %s (#174)", (locale) =
     start(machinePage(`Cleanup failed · ${message} · Linux · paired 2m ago`, message));
     const inner = words("Environment cleanup failed.");
     expect(inner).not.toBe("Environment cleanup failed.");
-    const translated = filled("Needs recovery: {label}", { label: inner });
+    const translated = filled("Needs recovery: {message}", { message: inner });
     expect(text("line")).toBe(lineAround("Cleanup failed", translated));
     expect(text("notice")).toBe(translated);
   });
@@ -210,24 +213,77 @@ describe.each(REGISTRY)("a machine's lifecycle message in %s (#174)", (locale) =
     const own = "Environment cleanup failed";
     const error = "sandbox sb-1 not found";
     const recovery = "Needs recovery: sandbox sb-1 is still running.";
-    start(issues(`Cleanup failed: ${own}`, `Cleanup failed: ${error}`, `Cleanup failed: ${recovery}`, "Cleanup failed"));
-    expect(text("issue-1")).toBe(filled("Cleanup failed: {label}", { label: words(own) }));
-    expect(text("issue-2")).toBe(filled("Cleanup failed: {label}", { label: error }));
+    start(
+      issues([
+        ["Cloud box 1", `Cleanup failed: ${own}`],
+        ["Cloud box 2", `Cleanup failed: ${error}`],
+        ["Cloud box 3", `Cleanup failed: ${recovery}`],
+        ["Cloud box 4", "Cleanup failed"],
+      ]),
+    );
+    expect(text("issue-1")).toBe(filled("Cleanup failed: {message}", { message: words(own) }));
+    expect(text("issue-2")).toBe(filled("Cleanup failed: {message}", { message: error }));
     expect(text("issue-3")).toBe(
-      filled("Cleanup failed: {label}", {
-        label: filled("Needs recovery: {label}", { label: "sandbox sb-1 is still running." }),
+      filled("Cleanup failed: {message}", {
+        message: filled("Needs recovery: {message}", { message: "sandbox sb-1 is still running." }),
       }),
     );
     expect(text("issue-4")).toBe(words("Cleanup failed"));
   });
 
-  it("keeps a message whose value runs past the 240 characters of a label", () => {
-    // Templates read labels up to 240 characters; a longer provider error
-    // leaves the whole message as bb wrote it.
-    const message = `Machine resume failed: ${"x".repeat(240)}`;
-    start(machinePage(`Paused · ${message} · Linux · paired 2m ago`, message) + issue(message));
-    expect(text("notice")).toBe(message);
+  it("keeps the names of machines that read like bb's messages in Settings' list", () => {
+    // A machine's name sits right above bb's message; it is kept, whatever
+    // template it reads like, while the message beside it is translated.
+    const names = ["Creating Lab…", "Cleanup failed: Lab", "Settings"];
+    start(
+      issues([
+        [names[0]!, "Cleanup failed: sandbox sb-1 not found"],
+        [names[1]!, "Cleanup failed"],
+        [names[2]!, "Offline"],
+      ]),
+    );
+    names.forEach((name, index) => expect(text(`name-${index + 1}`)).toBe(name));
+    expect(text("issue-1")).toBe(filled("Cleanup failed: {message}", { message: "sandbox sb-1 not found" }));
+    expect(text("issue-2")).toBe(words("Cleanup failed"));
+  });
+
+  it("keeps an error with bb's separator in it whole, not translating a word of it", () => {
+    // "Retry" alone is one of bb's labels; inside a provider's error it is
+    // the error's word. A `{message}` is translated whole or not at all.
+    const error = "ssh exited 1 · Retry";
+    const message = `Machine resume failed: ${error}`;
+    const recovery = `Needs recovery: Timeout · Retry. ${RECOVER.replace("{name}", "env_x")}`;
+    start(machinePage(`Paused · ${message} · Linux · paired 2m ago`, message) + issue(recovery));
+    expect(text("notice")).toBe(filled("Machine resume failed: {message}", { message: error }));
+    expect(text("issue")).toBe(
+      filled(`Needs recovery: {message} ${RECOVER}`, { message: "Timeout · Retry.", name: "env_x" }),
+    );
+  });
+
+  it("keeps a message bb wrote on several lines", () => {
+    // A template's value is one line; bb shows the line breaks of an error
+    // (`whitespace-pre-wrap`), so such a message stays as written whole.
+    const message = "Machine resume failed: ssh exited 1\npermission denied";
+    start(issue(message));
     expect(text("issue")).toBe(message);
+  });
+
+  it("reads a message up to the 240 characters of a label, and the status line up to its own 240", () => {
+    // Templates read labels up to 240 characters: the notice of a 213
+    // character message is translated, the status line that holds it (246
+    // characters) stays as bb wrote it, and a longer message stays whole.
+    const error = "x".repeat(190);
+    const message = `Machine resume failed: ${error}`;
+    const line = `Paused · ${message} · Linux · paired 2m ago`;
+    expect(message.length).toBeLessThanOrEqual(240);
+    expect(line.length).toBeGreaterThan(240);
+    start(machinePage(line, message));
+    expect(text("notice")).toBe(filled("Machine resume failed: {message}", { message: error }));
+    expect(text("line")).toBe(line);
+    translator?.stop();
+    const long = `Machine resume failed: ${"x".repeat(240)}`;
+    start(issue(long));
+    expect(text("issue")).toBe(long);
   });
 
   it("keeps the machine's wait reason in a thread's setup transcript, like every line of it", () => {

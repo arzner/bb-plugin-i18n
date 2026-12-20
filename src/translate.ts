@@ -238,6 +238,11 @@ export const MACHINE_NAME_SELECTOR = [
   // A machine in the dialog that installs bb's CLI skills on machines: the
   // name after the machine's checkbox and status dot.
   `${MACHINE_CHECKBOX_SELECTOR} ~ ${STATUS_DOT} + span`,
+  // A machine in Settings' card of several machines that need attention
+  // (bb 0.52 SettingsView, the warning card of ToolsView `$o`): the name
+  // above bb's "Offline", "Cleanup failed" or "Cleanup failed: <message>"
+  // (#268). A name may read like one of those ("Creating Lab…").
+  'section[class~="border-warning-text/30"] > ul > li > p[class~="font-medium"]:first-child',
 ].join(",");
 
 /**

@@ -221,11 +221,17 @@ describe("extract", () => {
         'function hostFallback() { return "Machine needs a look"; }',
         "function shadow(SHADOWED) { return `${SHADOWED} ${x} shadowed`; }",
         'function envMessage(m) { return `Environment message ${m} here`; }',
+        'function mode() { return "Testing mode"; }',
+        'function outer() { function hostFallback() { return "Nested namesake"; } return hostFallback(); }',
+        'var REASSIGNED = "Initial:";',
+        'REASSIGNED = "Updated:";',
+        "function reassigned() { return `${REASSIGNED} ${x} changed`; }",
         "function recordFailure(deps, hostId, failure2) {",
         "  updateHost(deps.db, deps.hub, hostId, { statusMessage: needsRecovery ? needsRecoveryMessage(failure2.message, null) : failure2.message });",
         "  updateHost(deps.db, deps.hub, hostId, { statusMessage: other ?? hostFallback() });",
         "  updateHost(deps.db, deps.hub, hostId, { statusMessage: shadow(a) });",
         "  updateEnvironment(deps, { statusMessage: envMessage(m) });",
+        "  updateHost(deps.db, deps.hub, hostId, { statusMessage: mode() ? reassigned() : null });",
         "}",
         // Environments, errors and logs of the server are not read.
         'function env(tx) { tx.update(environments).set({ statusMessage: "Setting up project on machine" }); }',
@@ -336,6 +342,10 @@ describe("extract", () => {
       as: ["statusMessage"],
     });
     for (const absent of [
+      // A call in the condition picks the branch; a nested namesake of a
+      // writer is another function.
+      "Testing mode",
+      "Nested namesake",
       "Setting up project on machine",
       "Retrying environment setup",
       "Host not found",
@@ -398,6 +408,9 @@ describe("extract", () => {
     }
     expect(byShape.has("{}.")).toBe(false);
     expect([...byShape.keys()].filter((shape) => /Not a constant|Environment message/.test(shape))).toEqual([]);
+    // A constant assigned again is a slot: the shape cannot know its text.
+    expect(byShape.get("{} {} changed")).toEqual({ shape: "{} {} changed", where: ["server"], as: ["statusMessage"] });
+    expect([...byShape.keys()].filter((shape) => /Initial|Updated/.test(shape))).toEqual([]);
     expect(byShape.get("Building {} image")).toEqual({
       shape: "Building {} image",
       where: ["plugin:environment-modal-sandbox/server"],

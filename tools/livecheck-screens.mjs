@@ -190,8 +190,8 @@ function formSource(form, list) {
         : // A {name} takes up to the 240 characters of a label (src/patterns.ts).
           /^\{name\d*\}$/.test(part)
           ? String.raw`\S(?:.{0,238}\S)?`
-          : // A {label} is translated, and a translation may run longer.
-            /^\{label\d*\}$/.test(part)
+          : // A {label} or {message} is translated, and a translation may run longer.
+            /^\{(?:label|message)\d*\}$/.test(part)
             ? String.raw`\S(?:.*\S)?`
             : // A {list} holds counts, each translated by a count template.
               /^\{list\d*\}$/.test(part)

@@ -246,12 +246,12 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | {list} | {list} |
 | Open folder in `{name}` | 在 `{name}` 中打开文件夹 |
 | Open folder in `{name}` (`{name2}`) | 在 `{name}` 中打开文件夹（`{name2}`） |
-| Cleanup failed: {label} | 清理失败：{label} |
-| Machine resume failed: {label} | 无法恢复机器：{label} |
-| Machine suspension failed: {label} | 无法暂停机器：{label} |
-| Needs recovery: {label} | 需要恢复：{label} |
-| Needs recovery: {label} Inspect its folder, then run bb environment cleanup `{name}` --recover. | 需要恢复：{label} 检查环境的文件夹，然后运行 bb environment cleanup `{name}` --recover。 |
-| The "`{name}`" machine provider (plugin "`{name2}`") failed: {label} | 机器提供商“`{name}`”（插件“`{name2}`”）失败：{label} |
+| Cleanup failed: {message} | 清理失败：{message} |
+| Machine resume failed: {message} | 无法恢复机器：{message} |
+| Machine suspension failed: {message} | 无法暂停机器：{message} |
+| Needs recovery: {message} | 需要恢复：{message} |
+| Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | 需要恢复：{message} 检查环境的文件夹，然后运行 bb environment cleanup `{name}` --recover。 |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | 机器提供商“`{name}`”（插件“`{name2}`”）失败：{message} |
 | Creating `{name}`… | 正在创建 `{name}`… |
 
 ## Hints with the name their place shows
