@@ -249,5 +249,11 @@
   { "en": "{n} interrupted", "ja": "{n}件の中断" },
   { "en": "{list}", "ja": "{list}" },
   { "en": "Open folder in {name}", "ja": "{name} でフォルダーを開く" },
-  { "en": "Open folder in {name} ({name2})", "ja": "{name} でフォルダーを開く（{name2}）" }
+  { "en": "Open folder in {name} ({name2})", "ja": "{name} でフォルダーを開く（{name2}）" },
+  { "en": "{n}+ file|{n}+ files", "ja": "{n}+個のファイル" },
+  { "en": "{n} of {n2} files", "ja": "{n2}個中{n}個のファイル" },
+  { "en": "{n} of {n2}+ files", "ja": "{n2}+個中{n}個のファイル" },
+  { "en": "{n} of {n2} changed files match the filter", "ja": "変更されたファイル {n2} 件中 {n} 件がフィルターに一致しています" },
+  { "en": "{n} of {n2}+ changed files match the filter", "ja": "変更されたファイル {n2}+ 件中 {n} 件がフィルターに一致しています" },
+  { "en": "No files match “{name}”", "ja": "「{name}」に一致するファイルはありません" }
 ]

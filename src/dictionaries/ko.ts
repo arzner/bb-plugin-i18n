@@ -4627,6 +4627,12 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{list}", text: "{list}" },
   { en: "Open folder in {name}", text: "{name}에서 폴더 열기" },
   { en: "Open folder in {name} ({name2})", text: "{name}에서 폴더 열기 ({name2})" },
+  { en: "{n}+ file|{n}+ files", text: "파일 {n}+개" },
+  { en: "{n} of {n2} files", text: "파일 {n2}개 중 {n}개" },
+  { en: "{n} of {n2}+ files", text: "파일 {n2}+개 중 {n}개" },
+  { en: "{n} of {n2} changed files match the filter", text: "변경된 파일 {n2}개 중 {n}개가 필터와 일치합니다" },
+  { en: "{n} of {n2}+ changed files match the filter", text: "변경된 파일 {n2}+개 중 {n}개가 필터와 일치합니다" },
+  { en: "No files match “{name}”", text: "“{name}”에 일치하는 파일 없음" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4831,4 +4837,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Too large to display (__BB_FIXED_B____BB_NODE_C__changed lines).", text: "__BB_NODE_A__diff가 너무 커서 표시할 수 없습니다(__BB_FIXED_B__ __BB_NODE_C__줄 변경됨).", note: "Diff tab: a file with more than 20,000 changed lines; bb writes \"Too large to display (\", the count and \" changed lines).\" as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link \"Open file\" follows outside the span (#222)" },
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__changed files. Additional changes are omitted.", text: "__BB_NODE_A__처음 __BB_FIXED_B__ __BB_NODE_C__개의 변경된 파일만 표시합니다. 나머지 변경 사항은 생략되었습니다.", note: "Diff tab: a diff with more files than bb lists; bb writes \"Showing the first \", the number of files it shows and \" changed files. Additional changes are omitted.\" as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230)" },
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__entries; this project is larger.", text: "__BB_NODE_A__처음 __BB_FIXED_B__ __BB_NODE_C__개 항목만 표시합니다. 이 프로젝트에는 항목이 더 있습니다.", note: "Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes \"Showing the first \", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and \" entries; this project is larger.\" as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230)" },
+  { en: "__BB_NODE_A__{n}+ file__BB_NODE_B__· shown|__BB_NODE_A__{n}+ files__BB_NODE_B__· shown", text: "__BB_NODE_A__파일 {n}+개 __BB_NODE_B__· 표시된 부분", note: "Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes \"<n>+ file(s)\" (the number of files it shows, raw, the plural s by English rules) and \" · shown \" as two text nodes of the summary span, then its own element with \"+<i> -<d>\", which stays as written; alone (no insertions or deletions) the count is the template \"{n}+ file|{n}+ files\" (#236)" },
 ];

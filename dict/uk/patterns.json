@@ -248,5 +248,11 @@
   { "en": "{n} interrupted", "uk": "перервано: {n}" },
   { "en": "{list}", "uk": "{list}" },
   { "en": "Open folder in {name}", "uk": "Відкрити теку в {name}" },
-  { "en": "Open folder in {name} ({name2})", "uk": "Відкрити теку в {name} ({name2})" }
+  { "en": "Open folder in {name} ({name2})", "uk": "Відкрити теку в {name} ({name2})" },
+  { "en": "{n}+ file|{n}+ files", "uk": "{n}+ файл|{n}+ файли|{n}+ файлів|{n}+ файлу" },
+  { "en": "{n} of {n2} files", "uk": "{n} з {n2} файлу|{n} з {n2} файлів|{n} з {n2} файлів|{n} з {n2} файлу" },
+  { "en": "{n} of {n2}+ files", "uk": "{n} з {n2}+ файлу|{n} з {n2}+ файлів|{n} з {n2}+ файлів|{n} з {n2}+ файлу" },
+  { "en": "{n} of {n2} changed files match the filter", "uk": "Змінених файлів, що відповідають фільтру: {n} з {n2}" },
+  { "en": "{n} of {n2}+ changed files match the filter", "uk": "Змінених файлів, що відповідають фільтру: {n} з {n2}+" },
+  { "en": "No files match “{name}”", "uk": "Немає файлів, що відповідають «{name}»" }
 ]

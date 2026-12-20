@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 183 |
+| templates | 189 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 59 |
+| sentences translated as one unit | 60 |
 | window titles | 40 |
 
 ## Strings
@@ -269,6 +269,12 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | {list} | {list} |
 | Open folder in `{name}` | 在 `{name}` 中開啟資料夾 |
 | Open folder in `{name}` (`{name2}`) | 在 `{name}` 中開啟資料夾（`{name2}`） |
+| `{n}`+ file<br>`{n}`+ files | `{n}`+ 個檔案 |
+| `{n}` of `{n2}` files | `{n}` / `{n2}` 個檔案 |
+| `{n}` of `{n2}`+ files | `{n}` / `{n2}`+ 個檔案 |
+| `{n}` of `{n2}` changed files match the filter | `{n2}` 個已變更的檔案中有 `{n}` 個符合篩選條件 |
+| `{n}` of `{n2}`+ changed files match the filter | `{n2}`+ 個已變更的檔案中有 `{n}` 個符合篩選條件 |
+| No files match “`{name}`” | 沒有符合「`{name}`」的檔案 |
 
 ## Hints with the name their place shows
 
@@ -470,6 +476,7 @@ Lines of the English column are spellings of the same sentence.
 | Too large to display ( │ \[…\] │ changed lines). | 差異過大，無法顯示（ │ \[…\] │ 行已變更）。 | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
 | Showing the first │ \[…\] │ changed files. Additional changes are omitted. | 僅顯示前 │ \[…\] │ 個已變更的檔案，其餘變更已省略。 | Diff tab: a diff with more files than bb lists; bb writes "Showing the first ", the number of files it shows and " changed files. Additional changes are omitted." as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230) |
 | Showing the first │ \[…\] │ entries; this project is larger. | 僅顯示前 │ \[…\] │ 個項目；此專案還有更多內容。 | Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes "Showing the first ", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and " entries; this project is larger." as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230) |
+| `{n}`+ file │ · shown<br>`{n}`+ files │ · shown | `{n}`+ 個檔案 │ · 顯示部分 | Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes "\<n\>+ file(s)" (the number of files it shows, raw, the plural s by English rules) and " · shown " as two text nodes of the summary span, then its own element with "+\<i\> -\<d\>", which stays as written; alone (no insertions or deletions) the count is the template "{n}+ file\|{n}+ files" (#236) |
 
 ## Window titles
 

@@ -4586,6 +4586,12 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{list}", text: "{list}" },
   { en: "Open folder in {name}", text: "Abrir carpeta en {name}" },
   { en: "Open folder in {name} ({name2})", text: "Abrir carpeta en {name} ({name2})" },
+  { en: "{n}+ file|{n}+ files", text: "{n}+ archivo|{n}+ archivos" },
+  { en: "{n} of {n2} files", text: "{n} de {n2} archivo|{n} de {n2} archivos" },
+  { en: "{n} of {n2}+ files", text: "{n} de {n2}+ archivo|{n} de {n2}+ archivos" },
+  { en: "{n} of {n2} changed files match the filter", text: "Archivos cambiados que coinciden con el filtro: {n} de {n2}" },
+  { en: "{n} of {n2}+ changed files match the filter", text: "Archivos cambiados que coinciden con el filtro: {n} de {n2}+" },
+  { en: "No files match “{name}”", text: "Ningún archivo coincide con «{name}»" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4804,4 +4810,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Too large to display (__BB_FIXED_B____BB_NODE_C__changed lines).", text: "__BB_NODE_A__Diff demasiado grande para mostrarlo (__BB_FIXED_B__ __BB_NODE_C__líneas cambiadas).", note: "Diff tab: a file with more than 20,000 changed lines; bb writes \"Too large to display (\", the count and \" changed lines).\" as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link \"Open file\" follows outside the span (#222)" },
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__changed files. Additional changes are omitted.", text: "__BB_NODE_A__Mostrando los primeros archivos cambiados: __BB_FIXED_B__ __BB_NODE_C__— se omiten los demás cambios.", note: "Diff tab: a diff with more files than bb lists; bb writes \"Showing the first \", the number of files it shows and \" changed files. Additional changes are omitted.\" as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230)" },
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__entries; this project is larger.", text: "__BB_NODE_A__Mostrando las primeras entradas: __BB_FIXED_B__ __BB_NODE_C__— el proyecto es más grande.", note: "Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes \"Showing the first \", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and \" entries; this project is larger.\" as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230)" },
+  { en: "__BB_NODE_A__{n}+ file__BB_NODE_B__· shown|__BB_NODE_A__{n}+ files__BB_NODE_B__· shown", text: "__BB_NODE_A__{n}+ archivo __BB_NODE_B__· en la parte mostrada:|__BB_NODE_A__{n}+ archivos __BB_NODE_B__· en la parte mostrada:", note: "Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes \"<n>+ file(s)\" (the number of files it shows, raw, the plural s by English rules) and \" · shown \" as two text nodes of the summary span, then its own element with \"+<i> -<d>\", which stays as written; alone (no insertions or deletions) the count is the template \"{n}+ file|{n}+ files\" (#236)" },
 ];

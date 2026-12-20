@@ -249,5 +249,11 @@
   { "en": "{n} interrupted", "zh-CN": "{n} 个已中断" },
   { "en": "{list}", "zh-CN": "{list}" },
   { "en": "Open folder in {name}", "zh-CN": "在 {name} 中打开文件夹" },
-  { "en": "Open folder in {name} ({name2})", "zh-CN": "在 {name} 中打开文件夹（{name2}）" }
+  { "en": "Open folder in {name} ({name2})", "zh-CN": "在 {name} 中打开文件夹（{name2}）" },
+  { "en": "{n}+ file|{n}+ files", "zh-CN": "{n}+ 个文件" },
+  { "en": "{n} of {n2} files", "zh-CN": "{n} / {n2} 个文件" },
+  { "en": "{n} of {n2}+ files", "zh-CN": "{n} / {n2}+ 个文件" },
+  { "en": "{n} of {n2} changed files match the filter", "zh-CN": "{n2} 个已更改的文件中有 {n} 个符合筛选条件" },
+  { "en": "{n} of {n2}+ changed files match the filter", "zh-CN": "{n2}+ 个已更改的文件中有 {n} 个符合筛选条件" },
+  { "en": "No files match “{name}”", "zh-CN": "没有符合“{name}”的文件" }
 ]

@@ -247,5 +247,11 @@
   { "en": "{n} interrupted", "de": "{n} unterbrochen" },
   { "en": "{list}", "de": "{list}" },
   { "en": "Open folder in {name}", "de": "Ordner in {name} öffnen" },
-  { "en": "Open folder in {name} ({name2})", "de": "Ordner in {name} öffnen ({name2})" }
+  { "en": "Open folder in {name} ({name2})", "de": "Ordner in {name} öffnen ({name2})" },
+  { "en": "{n}+ file|{n}+ files", "de": "{n}+ Datei|{n}+ Dateien" },
+  { "en": "{n} of {n2} files", "de": "{n} von {n2} Datei|{n} von {n2} Dateien" },
+  { "en": "{n} of {n2}+ files", "de": "{n} von {n2}+ Datei|{n} von {n2}+ Dateien" },
+  { "en": "{n} of {n2} changed files match the filter", "de": "Zum Filter passende geänderte Dateien: {n} von {n2}" },
+  { "en": "{n} of {n2}+ changed files match the filter", "de": "Zum Filter passende geänderte Dateien: {n} von {n2}+" },
+  { "en": "No files match “{name}”", "de": "Keine Dateien passen zu „{name}“" }
 ]

@@ -247,5 +247,11 @@
   { "en": "{n} interrupted", "pt-BR": "{n} interrompido|{n} interrompidos" },
   { "en": "{list}", "pt-BR": "{list}" },
   { "en": "Open folder in {name}", "pt-BR": "Abrir pasta em {name}" },
-  { "en": "Open folder in {name} ({name2})", "pt-BR": "Abrir pasta em {name} ({name2})" }
+  { "en": "Open folder in {name} ({name2})", "pt-BR": "Abrir pasta em {name} ({name2})" },
+  { "en": "{n}+ file|{n}+ files", "pt-BR": "{n}+ arquivo|{n}+ arquivos" },
+  { "en": "{n} of {n2} files", "pt-BR": "{n} de {n2} arquivo|{n} de {n2} arquivos" },
+  { "en": "{n} of {n2}+ files", "pt-BR": "{n} de {n2}+ arquivo|{n} de {n2}+ arquivos" },
+  { "en": "{n} of {n2} changed files match the filter", "pt-BR": "Arquivos alterados que correspondem ao filtro: {n} de {n2}" },
+  { "en": "{n} of {n2}+ changed files match the filter", "pt-BR": "Arquivos alterados que correspondem ao filtro: {n} de {n2}+" },
+  { "en": "No files match “{name}”", "pt-BR": "Nenhum arquivo corresponde a “{name}”" }
 ]

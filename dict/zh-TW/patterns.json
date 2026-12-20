@@ -249,5 +249,11 @@
   { "en": "{n} interrupted", "zh-TW": "{n} 個已中斷" },
   { "en": "{list}", "zh-TW": "{list}" },
   { "en": "Open folder in {name}", "zh-TW": "在 {name} 中開啟資料夾" },
-  { "en": "Open folder in {name} ({name2})", "zh-TW": "在 {name} 中開啟資料夾（{name2}）" }
+  { "en": "Open folder in {name} ({name2})", "zh-TW": "在 {name} 中開啟資料夾（{name2}）" },
+  { "en": "{n}+ file|{n}+ files", "zh-TW": "{n}+ 個檔案" },
+  { "en": "{n} of {n2} files", "zh-TW": "{n} / {n2} 個檔案" },
+  { "en": "{n} of {n2}+ files", "zh-TW": "{n} / {n2}+ 個檔案" },
+  { "en": "{n} of {n2} changed files match the filter", "zh-TW": "{n2} 個已變更的檔案中有 {n} 個符合篩選條件" },
+  { "en": "{n} of {n2}+ changed files match the filter", "zh-TW": "{n2}+ 個已變更的檔案中有 {n} 個符合篩選條件" },
+  { "en": "No files match “{name}”", "zh-TW": "沒有符合「{name}」的檔案" }
 ]
