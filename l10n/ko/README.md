@@ -55,10 +55,10 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 156 |
+| templates | 158 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 20 |
+| context-dependent translations | 22 |
 | sentences translated as one unit | 53 |
 | window titles | 40 |
 
@@ -135,6 +135,8 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Open workspace in `{name}` | `{name}`에서 작업 영역 열기 |
 | Ran `{n}` tool<br>Ran `{n}` tools | 도구 `{n}`개 실행함 |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | 하위 스레드 `{n}`개 접기 |
+| `{n}` active child thread<br>`{n}` active child threads | 활성 하위 스레드 `{n}`개 |
+| `{n}` active child thread, needs input: `{name}`<br>`{n}` active child threads, needs input: `{name}` | 활성 하위 스레드 `{n}`개, 입력 필요: `{name}` |
 | Allow network connection to `{name}`? | `{name}`에 대한 네트워크 연결을 허용하시겠습니까? |
 | Tool: `{name}` | 도구: `{name}` |
 | Permission: Read `{n}` path<br>Permission: Read `{n}` paths | 권한: 경로 `{n}`개 읽기 |
@@ -370,6 +372,8 @@ else the string's own row applies.
 | missing — assignee, label | as the word of bb's markup "github-suggestion-hint" | 없음 — assignee, label | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) |
 | Open | as the word of bb's markup "github-issue-state-choice" | 열림 | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) |
 | Closed | as the word of bb's markup "github-issue-state-choice" | 닫힘 | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
+| error | as the word of bb's markup "timeline-row-status" | 오류 | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
+| interrupted | as the word of bb's markup "timeline-row-status" | 중단 | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 
 ## Sentences translated as one unit
 

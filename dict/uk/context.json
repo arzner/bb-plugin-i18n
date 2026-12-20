@@ -124,5 +124,17 @@
     "uk": "Кому",
     "markup": "github-list-header",
     "note": "the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Виконавець» is wider than the column and runs into the next header, \"Status\" (#240)"
+  },
+  {
+    "en": "error",
+    "uk": "помилка",
+    "markup": "timeline-row-status",
+    "note": "bb's status after a single row of an agent's work that failed, in a thread's timeline (\"Ran command npm test 3s error\", #271); the same word elsewhere (a plugin's state or value) stays as written"
+  },
+  {
+    "en": "interrupted",
+    "uk": "перервано",
+    "markup": "timeline-row-status",
+    "note": "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written"
   }
 ]

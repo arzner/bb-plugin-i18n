@@ -291,6 +291,7 @@
 | Environments | 環境 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Environments \& Cloud | 環境與雲端 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Error | 錯誤 | plugin account-pool, thread-detail (label, text) | `src/bb-0.51-02.json` |
+| error | 錯誤<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written | `context.json` |
 | Error details | 錯誤詳細資訊 | index (text) | `src/bb-0.51-02.json` |
 | Estimated context | 估計上下文 | thread-detail (text) | `src/bb-0.51-02.json` |
 | Even with main | 與 main 一致 |  | `src/bb-0.51-11.json` |
@@ -838,6 +839,7 @@
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
 | Interface | 介面 | SettingsView (title) | `src/bb-0.51-03.json` |
 | Interrupt (Control C) | 中斷（Control C） | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
+| interrupted | 已中斷<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
 | Interrupted fetch: | 取得被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted image generation | 圖片生成被中斷 | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted subagent: | 子代理程式被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |

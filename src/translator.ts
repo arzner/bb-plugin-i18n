@@ -39,7 +39,7 @@ import {
 } from "./plugin-names.js";
 import { isAgentRowPiece, isBbChildPrompt, rowHoldsAgentWords, type ChildCardKind } from "./agent-words.js";
 import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
-import { joinSummaryStatus, splitSummaryStatus } from "./summary-status.js";
+import { joinRowStatus, joinSummaryStatus, splitSummaryStatus } from "./summary-status.js";
 import {
   ACCOUNT_DIALOG_SELECTOR,
   AGENT_TITLE_SELECTOR,
@@ -85,6 +85,7 @@ import {
   TERMINAL_HOST_FALLBACKS,
   TERMINAL_HOST_SELECTOR,
   TIMELINE_THREAD_LINK_SELECTOR,
+  TIMELINE_ROW_STATUS_SELECTOR,
   TIMELINE_TITLE_SELECTOR,
   TRANSLATABLE_ATTRIBUTES,
   TRAILING_PUNCTUATION,
@@ -266,6 +267,16 @@ const THREAD_TITLE = ".bb-thread-title";
  * threads card's own collapse button is outside the sidebar.
  */
 const THREAD_TOGGLE = `${THREAD_LINK} + span > button[data-sidebar-rename-anchor][aria-expanded]`;
+/**
+ * The toggle of the child threads card above a thread's composer (bb 0.52
+ * thread-detail, `uY.childThreads.toggle`): its `aria-label` is "<n> active
+ * child threads", or, while a child waits for an answer (the card folded),
+ * "<n> active child threads, needs input: <child's title>: <question>"
+ * (#270).
+ */
+const CHILD_THREADS_TOGGLE = "#thread-prompt-banner-child-threads-toggle";
+/** That hint while a child waits: bb's words, then the child's title and question. */
+const CHILD_THREADS_WAITING = /^(\d+ active child threads?, needs input: )([\s\S]+)$/;
 /** Around a section's header: the section's id, also for a nested section. */
 const SECTION_GROUP = "[data-sidebar-section-id]";
 /** Around a project's header (organized by project). */
@@ -509,6 +520,13 @@ const ROW_PIECES_READ = 3;
  * counts in the font of a decoration (`mL`).
  */
 const SUMMARY_STATUS_SELECTOR = 'span[class~="whitespace-pre"]:has(> span[class~="opacity-75"]:only-child)';
+/**
+ * bb 0.52's status decoration after a timeline row's pieces (`yL`, cases
+ * `status` and `summary-status`): a wrapper whose last span is the status
+ * (`TIMELINE_ROW_STATUS_SELECTOR`), a single row's duration before it.
+ */
+const ROW_STATUS_DECORATION =
+  'span[class~="whitespace-pre"]:has(> span[class~="font-mono"][class~="ml-px"][class~="opacity-75"]:last-child)';
 /** Text read from such a piece: longer than any lead of bb's. */
 const ROW_PIECE_TEXT = 64;
 /**
@@ -1962,10 +1980,19 @@ export class Translator {
         // user's own entry for the whole hint still wins.
         const status =
           named || this.userEntry(resolution.entry) ? null : this.summaryStatusHint(element, attribute, english);
+        // The child threads card's toggle while a child waits for an answer
+        // holds the child's title and question after bb's words: translated
+        // with both as written, or not at all (`childThreadsHint`, #270).
+        const waiting =
+          named || status !== null || this.userEntry(resolution.entry)
+            ? undefined
+            : this.childThreadsHint(element, attribute, english);
         output =
           status !== null
             ? status.output
-            : named ||
+            : waiting !== undefined
+              ? waiting
+              : named ||
                 (resolution.output !== null &&
                   this.pluginNames?.userEntry(resolution.entry) === false &&
                   this.showsPlugin(resolution.key, element, element))
@@ -1978,7 +2005,7 @@ export class Translator {
           if (english !== value) this.writeAttribute(element, attribute, english);
           continue;
         }
-        missing = status !== null ? !status.known : !known && !named;
+        missing = status !== null ? !status.known : waiting !== undefined ? waiting === null : !known && !named;
         if (status !== null) missingText = status.summary;
       }
       const next = output ?? (ours ? english : null);
@@ -4063,20 +4090,25 @@ export class Translator {
 
   /**
    * The translation of `english`, the `title` of a timeline row
-   * (`TIMELINE_TITLE_SELECTOR`), when it is a work summary's hint with bb's
-   * status of its steps after it: "Ran 2 commands (1 error)", "Explored 2
-   * files, 1 search (2 errors, 1 interrupted)" (summary-status.ts, #264).
+   * (`TIMELINE_TITLE_SELECTOR`), when it ends in bb's status: a work
+   * summary's hint with the status of its steps after it, "Ran 2 commands
+   * (1 error)", "Explored 2 files, 1 search (2 errors, 1 interrupted)"
+   * (#264), or a single row's hint with its own status, "Image generation
+   * failed (error)", "Read file (3s, interrupted)" (#271; summary-status.ts).
    * The summary is translated as a label of its own (an exact key, a
-   * template), the status by the count templates or the lone `{list}` that
-   * translate it in the row, and the two are joined as bb joins them
-   * (`joinSummaryStatus`); where either stays English, so does the whole
+   * template), the status as the row shows it: a summary's counts by the
+   * count templates or the lone `{list}`, a single row's word by its context
+   * entry (`markup: timeline-row-status`), bb's duration before it as bb
+   * wrote it (`joinRowStatus`); the two are joined as bb joins them
+   * (`joinSummaryStatus`). Where either stays English, so does the whole
    * hint (`output` `null`), also where only a template with a name or a
    * label reads the summary ("Ran {name}" would take "2 commands, explored
    * 1 file" for a name). `known` says whether an entry knows the summary,
    * the label that goes missing otherwise. `null` for any other hint, and
-   * for a hint whose row shows no such status as its last element
-   * (`SUMMARY_STATUS_SELECTOR`, reading the same): an agent's title "Build
-   * (1 error)" stays the agent's.
+   * for a hint whose row shows no such status as its last element, reading
+   * the same (`SUMMARY_STATUS_SELECTOR`; a single row's word as the
+   * decoration's last span, `TIMELINE_ROW_STATUS_SELECTOR`, the duration
+   * alone before it): an agent's title "Build (1 error)" stays the agent's.
    */
   private summaryStatusHint(
     element: Element,
@@ -4090,28 +4122,70 @@ export class Translator {
     // its pieces, that reads the same: an agent's one-piece title "Build (1
     // error)" has none and is no summary.
     const decoration = element.lastElementChild;
-    if (
-      decoration === null ||
-      decoration === element.firstElementChild ||
-      !decoration.matches(SUMMARY_STATUS_SELECTOR) ||
-      this.pieceEnglish(decoration) !== split.status
-    ) {
+    if (decoration === null || decoration === element.firstElementChild) return null;
+    const word = split.single ? this.rowStatusWord(decoration, split.status, split.duration) : null;
+    if (split.single ? word === null : !decoration.matches(SUMMARY_STATUS_SELECTOR) || this.pieceEnglish(decoration) !== split.status) {
       return null;
     }
     const summary = resolveValue(this.dictionary, split.summary, this.templates, this.contextAt(element, element));
-    const status = resolveValue(this.dictionary, split.status, this.templates);
+    // A single row's word reads as the row shows it, by its context entry.
+    const status = resolveValue(
+      this.dictionary,
+      split.status,
+      this.templates,
+      word === null ? null : this.contextAt(word.firstChild ?? word, word),
+    );
     const text = (resolution: Resolution) =>
       resolution.via === undefined || resolution.hit === undefined || resolution.hit.length === 0 ? null : resolution.hit;
     // bb's summary holds counts, never a name: a template that would pass
     // the rest through as one ("Ran {name}" of "Ran 2 commands, explored 1
     // file", #263) leaves it English, and the hint with it.
     const summaryText = summary.template !== undefined && /\{(?:name|label)\d*\}/.test(summary.template) ? null : text(summary);
-    const statusText = text(status);
+    const statusWord = text(status);
+    const statusText = statusWord === null ? null : split.single ? joinRowStatus(split.duration, statusWord) : statusWord;
     return {
       output: summaryText === null || statusText === null ? null : joinSummaryStatus(summaryText, statusText),
       summary: split.summary,
       known: summary.via !== undefined,
     };
+  }
+
+  /**
+   * The translation of `english`, the `aria-label` of the child threads
+   * card's toggle (`CHILD_THREADS_TOGGLE`), while a child waits for an
+   * answer: bb's count and "needs input:", then the child's title and its
+   * question as one text ("3 active child threads, needs input: Fix the
+   * login: Run the migration?"). The two are the agent's and a person's
+   * words, at any length and on any number of lines: they stand in the
+   * hint as written, `NAME_STAND_IN` in their place while the language's
+   * template ("{n} active child threads, needs input: {name}") reads bb's
+   * words, or the hint stays English (`null`). `undefined` for any other
+   * hint, the toggle's count alone included ("3 active child threads", a
+   * template like any label's).
+   */
+  private childThreadsHint(element: Element, attribute: string, english: string): string | null | undefined {
+    if (attribute !== "aria-label" || !element.matches(CHILD_THREADS_TOGGLE)) return undefined;
+    const found = CHILD_THREADS_WAITING.exec(english);
+    if (found === null) return undefined;
+    const resolution = resolveValue(NO_ENTRIES, `${found[1]!}${NAME_STAND_IN}`, this.templates, null);
+    const parts = resolution.output?.split(NAME_STAND_IN);
+    return parts === undefined || parts.length !== 2 ? null : `${parts[0]!}${found[2]!}${parts[1]!}`;
+  }
+
+  /**
+   * The span of bb's status word `word` ("error", "interrupted") in
+   * `decoration`, the last element of a single timeline row (bb 0.52
+   * thread-detail `yL`, case `status`): its last span
+   * (`TIMELINE_ROW_STATUS_SELECTOR`), reading `word`, with the span of
+   * `duration` alone before it, or nothing where bb wrote no duration.
+   * `null` where the decoration reads otherwise.
+   */
+  private rowStatusWord(decoration: Element, word: string, duration: string | null): Element | null {
+    const status = decoration.lastElementChild;
+    if (status === null || !status.matches(TIMELINE_ROW_STATUS_SELECTOR) || this.pieceEnglish(status) !== word) return null;
+    const before = status.previousElementSibling;
+    if (duration === null) return before === null ? status : null;
+    return before !== null && before.previousElementSibling === null && this.pieceEnglish(before) === duration ? status : null;
   }
 
   /**
@@ -4196,7 +4270,9 @@ export class Translator {
    */
   private agentRow(row: Element): boolean {
     if (row.firstElementChild?.matches(ROW_LINK) === true) return false;
-    const pieces = [...row.children].slice(0, ROW_PIECES_READ);
+    // bb's status after the pieces ("error", "3s" "error") is no piece: a
+    // provider's label alone ("Read file") is bb's with it too (#271).
+    const pieces = [...row.children].filter((child) => !child.matches(ROW_STATUS_DECORATION)).slice(0, ROW_PIECES_READ);
     if (pieces.some((piece, index) => index > 0 && piece.matches(ROW_FILE_PIECE))) return true;
     return rowHoldsAgentWords(pieces.map((piece) => this.pieceEnglish(piece)));
   }

@@ -30,7 +30,8 @@
  *   no English to tell them by (`CONTEXT_MARKUPS`; the selectors are
  *   `CONTEXT_MARKUP_SELECTORS` of translate.ts): "open" as the state of a
  *   pull request in the GitHub plugin's badge, a dot and the word in one
- *   element. The value names the shape, it is no English text.
+ *   element; "error" as the status after a failed row of a thread's
+ *   timeline. The value names the shape, it is no English text.
  *
  * A matching entry wins over the exact key, so `core.json` keeps the general
  * translation; where no entry matches, everything works as without
@@ -94,6 +95,11 @@ export type TimelineRowPart = (typeof TIMELINE_ROW_PARTS)[number];
  *   requests ("Assignee", #240), whose column is narrower than the general
  *   word in some languages; a label "Assignee" beside a label "Status"
  *   is none.
+ * - `timeline-row-status`: bb's status after a single row of an agent's
+ *   work in a thread's timeline that failed or was interrupted ("error",
+ *   "interrupted", #271), the last span of the row's status decoration (bb
+ *   0.52 thread-detail `mL` in `yL`). The same lowercase words elsewhere (a
+ *   plugin's state, a tone, a value) are none.
  *
  * The same words elsewhere (the GitHub plugin's search suggestions `is:open`
  * and `state:closed`, which are inserted into the query) hold no condition.
@@ -106,6 +112,7 @@ export const CONTEXT_MARKUPS = [
   "github-issue-state-choice",
   "github-suggestion-hint",
   "github-list-header",
+  "timeline-row-status",
 ] as const;
 
 export type ContextMarkup = (typeof CONTEXT_MARKUPS)[number];

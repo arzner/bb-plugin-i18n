@@ -92,6 +92,8 @@
   { "en": "Ran {n} command|Ran {n} commands", "ja": "実行しました：{n}件のコマンド" },
   { "en": "Ran {n} tool|Ran {n} tools", "ja": "実行しました：{n}個のツール" },
   { "en": "Collapse {n} child thread|Collapse {n} child threads", "ja": "{n}件の子スレッドを折りたたむ" },
+  { "en": "{n} active child thread|{n} active child threads", "ja": "{n}件のアクティブな子スレッド" },
+  { "en": "{n} active child thread, needs input: {name}|{n} active child threads, needs input: {name}", "ja": "{n}件のアクティブな子スレッド、入力が必要：{name}" },
   { "en": "Ran {n} plugin step|Ran {n} plugin steps", "ja": "実行しました：{n}件のプラグインステップ" },
   { "en": "Nothing to update on {n} machine. {n2} offline.|Nothing to update on {n} machines. {n2} offline.", "ja": "オンラインのマシン（{n}）に更新はありません。オフライン：{n2}。" },
   { "en": "Create a worktree from {name}, and worktrees of {name2} from their default branches", "ja": "{name} からワークツリーを作成し、{name2} はそれぞれのデフォルトブランチからワークツリーを作成" },

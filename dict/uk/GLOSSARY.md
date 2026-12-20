@@ -626,6 +626,7 @@ machine's name stay as bb wrote them: "3 год тому · Server".
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | Запитання 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 з 3 |
 | {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 з 3, Запитання 2 з 3 |
+| {n} active child thread(s), and while a child waits for an answer ", needs input: &lt;title&gt;: &lt;question&gt;" (the child threads card's toggle, its hint for screen readers, #270; the child's title and question stay as written) | Активні дочірні треди (3); Активні дочірні треди (3), потрібне введення: &lt;title&gt;: &lt;question&gt; |
 
 The lead "Delivering answers to" reads «Передавання відповідей на», like «Очікування відповідей на»: the count after it is in the accusative («на 2 запитання»).
 
@@ -640,6 +641,7 @@ The lead "Delivering answers to" reads «Передавання відповід
 | file changes (after "Permission denied:"), web search (a search without queries) | зміни файлів, вебпошук |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | призначено, звільнено від, передано |
 | &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | призначено батьківському треду, звільнено від батьківського треда, передано батьківському треду |
+| error / interrupted (bb's status after a single row of an agent's work that failed or was interrupted, "Ran command npm test 3s error"; a context entry, `markup: timeline-row-status`, no general entry: a plugin's lowercase "error" stays as written; #271) | помилка, перервано (as the summary's «перервано: {n}»); the hint «Файл прочитано (3s, помилка)» |
 
 The leads report what happened in the neuter, like «Змінено», «Прочитано»: «Перервано», «звільнено від». bb's fallback "parent" (a change that names no parent) takes its case from the verb, so each verb has a row entry with it (#213): «призначено батьківському треду», «звільнено від батьківського треда», «передано батьківському треду».
 

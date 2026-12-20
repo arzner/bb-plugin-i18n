@@ -46,6 +46,8 @@
   { "en": "Open workspace in {name}", "es": "Abrir espacio de trabajo en {name}" },
   { "en": "Ran {n} tool|Ran {n} tools", "es": "{n} herramienta ejecutada|{n} herramientas ejecutadas" },
   { "en": "Collapse {n} child thread|Collapse {n} child threads", "es": "Contraer {n} hilo hijo|Contraer {n} hilos hijo" },
+  { "en": "{n} active child thread|{n} active child threads", "es": "{n} hilo hijo activo|{n} hilos hijo activos" },
+  { "en": "{n} active child thread, needs input: {name}|{n} active child threads, needs input: {name}", "es": "{n} hilo hijo activo, requiere respuesta: {name}|{n} hilos hijo activos, requiere respuesta: {name}" },
   { "en": "Allow network connection to {name}?", "es": "¿Permitir la conexión de red a {name}?" },
   { "en": "Tool: {name}", "es": "Herramienta: {name}" },
   { "en": "Permission: Read {n} path|Permission: Read {n} paths", "es": "Permiso: leer {n} ruta|Permiso: leer {n} rutas|Permiso: leer {n} rutas" },
