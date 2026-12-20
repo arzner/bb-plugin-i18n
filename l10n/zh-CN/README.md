@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6037 |
+| translated | 6032 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 200 |
-| hints with the name their place shows | 57 |
+| templates | 203 |
+| hints with the name their place shows | 61 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
 | sentences translated as one unit | 68 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Commit and squash merge |
-| [2](strings-02.md) | Commit changes | Fetched: |
-| [3](strings-03.md) | Fetching | Needs attention |
-| [4](strings-04.md) | needs attention | Reading shell output |
-| [5](strings-05.md) | Reading task | Steer |
-| [6](strings-06.md) | Steer current run (Enter) | Writing plan |
-| [7](strings-07.md) | Writing visualization… | 🧠 Extended |
+| [1](strings-01.md) | % left | Commit created |
+| [2](strings-02.md) | Commit failed | Fetching page |
+| [3](strings-03.md) | Fetching URL | Needs configuration |
+| [4](strings-04.md) | Needs input | Reading task output |
+| [5](strings-05.md) | Reading todos | Steer when ready |
+| [6](strings-06.md) | Steer when ready (Enter) | Wrote a failing test |
+| [7](strings-07.md) | Wrote file | 🧠 Extended |
 
 ## Templates
 
@@ -236,6 +236,9 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Sort: {label}, ascending | 排序：{label}，升序 |
 | Sort: {label}, descending | 排序：{label}，降序 |
 | `{name}` update available | `{name}` 有可用更新 |
+| `{name}` CLI not installed | 未安装 `{name}` CLI |
+| `{name}` update needed | `{name}` 需要更新 |
+| Install `{name}` so bb can start `{name}` sessions. | 安装 `{name}`，以便 bb 启动 `{name}` 会话。 |
 | Change issue #`{n}` state, currently open | 更改 Issue #`{n}` 的状态，当前为打开状态 |
 | Change issue #`{n}` state, currently closed | 更改 Issue #`{n}` 的状态，当前为已关闭状态 |
 | #`{n}` closed | Issue #`{n}` 已关闭 |
@@ -356,7 +359,11 @@ in its place, never for another label of the same shape.
 | View details for `{name}` | the header of a skill's page and its card in the skills registry | 查看技能“`{name}`”的详情 |
 | Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | 将“`{name}`”分叉为新的 bb 技能 |
 | Fork `{name}` | the header of a skill's page and its card in the skills registry | 分叉“`{name}`” |
-| Reorder `{name}` | the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 调整“`{name}`”的顺序 |
+| Reorder `{name}` | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 调整“`{name}`”的顺序 |
+| Show `{name}` in sidebar | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 在侧边栏中显示“`{name}`” |
+| Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 在页脚显示“`{name}`” |
+| Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 在页脚添加“`{name}`” |
+| Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 从页脚移除“`{name}`” |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 启用插件市场“`{name}`” |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 刷新插件市场“`{name}`” |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 移除插件市场“`{name}`” |

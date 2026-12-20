@@ -20,6 +20,10 @@
  *   and ends with a non-space, up to the 240 characters of a whole label
  *   (`LABEL_CEILING`). It passes through as written: with a `SlotSource`,
  *   as bb wrote it, inner spaces included (a no-break space, two spaces).
+ *   A name may stand twice in the English where bb writes the same name
+ *   twice ("Install {name} so bb can start {name} sessions.", #244): the
+ *   template holds only where both are the same text. Every other
+ *   placeholder stands once.
  * - `{label}`, `{label2}`, … capture text on one line that starts and ends
  *   with a non-space, up to the 240 characters of a whole label: bb's own
  *   text, a label from another helper ("Online", "2m ago"), or several
@@ -190,6 +194,14 @@ interface CompiledPattern {
    */
   readonly grouped: RegExp | null;
   readonly slots: readonly string[];
+  /** The regex group that captures each of `slots`, in turn. */
+  readonly groups: readonly number[];
+  /**
+   * A name that stands twice: the group of its second place (a
+   * backreference to the first, captured) and the index in `slots` of the
+   * name it repeats. As bb wrote them both must be the same text.
+   */
+  readonly repeats: readonly { readonly group: number; readonly slot: number }[];
   /** Longest literal piece: a cheap `includes` check before the regex. */
   readonly anchor: string;
   /** Length of all literal text, used to try the most specific first. */
@@ -553,6 +565,9 @@ function compileAlternative(
   groupedNumber: string,
 ): CompiledPattern {
   const slots: string[] = [];
+  const groups: number[] = [];
+  const repeats: { group: number; slot: number }[] = [];
+  let group = 0;
   let source = "^";
   let groupedSource = "^";
   let anchor = "";
@@ -572,19 +587,36 @@ function compileAlternative(
     if (kind === null) {
       throw new Error(`"${en}": unknown placeholder {${name}}; use {n…}, {name…}, {label…}, {message…} or {list…}`);
     }
-    if (slots.includes(name)) {
+    const again = slots.includes(name);
+    // Only a name may stand twice: bb writes the same name in both places
+    // ("Install {name} so bb can start {name} sessions.", #244).
+    if (again && kind !== "name") {
       throw new Error(`"${en}": placeholder {${name}} appears twice`);
     }
     if (slots.length > 0 && match.index === last) {
       throw new Error(`"${en}": placeholders {${slots[slots.length - 1]}} and {${name}} touch`);
     }
     addLiteral(en.slice(last, match.index));
+    if (again) {
+      // The second time it is the text of the first: a backreference,
+      // captured in a group of its own, so the match can compare the two
+      // as bb wrote them (a key's single space may stand for two). The
+      // group's parentheses keep a digit after it out of the reference.
+      const slot = slots.indexOf(name);
+      const reference = `(\\${groups[slot]!})`;
+      source += reference;
+      groupedSource += reference;
+      repeats.push({ group: ++group, slot });
+      last = match.index + match[0].length;
+      continue;
+    }
     // A `{message}` and a `{list}` read like a `{label}`: one line of up to
     // 240 characters; a list's items decide whether it matches.
     const words = kind === "label" || kind === "message" || kind === "list" ? labelSlot : nameSlot;
     source += kind === "number" ? NUMBER_SOURCE : words;
     groupedSource += kind === "number" ? groupedNumber : words;
     slots.push(name);
+    groups.push(++group);
     last = match.index + match[0].length;
   }
   addLiteral(en.slice(last));
@@ -629,6 +661,8 @@ function compileAlternative(
     indexed: new RegExp(source, "d"),
     grouped: pluralSlot === null ? null : new RegExp(groupedSource, "d"),
     slots,
+    groups,
+    repeats,
     anchor: anchor.trim(),
     literalLength,
     forms,
@@ -738,7 +772,7 @@ export function compilePatterns(
       if (pattern.anchor.length > 0 && !item.includes(pattern.anchor)) continue;
       const found = pattern.regex.exec(item);
       if (found === null) continue;
-      const values = new Map([[pattern.slots[0]!, found[1]!]]);
+      const values = new Map([[pattern.slots[0]!, found[pattern.groups[0]!]!]]);
       return pick(pattern, values).replace(PLACEHOLDER, (whole, name: string) => values.get(name) ?? whole);
     }
     return null;
@@ -871,7 +905,7 @@ export function compilePatterns(
       // The values as the key reads them pick the plural form and the
       // leading label; what passes through comes from `source`.
       const values = new Map<string, string>();
-      pattern.slots.forEach((name, index) => values.set(name, found[index + 1]!));
+      pattern.slots.forEach((name, index) => values.set(name, found[pattern.groups[index]!]!));
       if (pattern.leadingLabel !== null) {
         const first = piecesOf(values.get(pattern.leadingLabel)!)[0]!;
         if (labels !== undefined && !labels.has(first)) continue;
@@ -882,7 +916,7 @@ export function compilePatterns(
       const starts: number[] = [];
       let fits = true;
       pattern.slots.forEach((name, index) => {
-        const [start, end] = found.indices?.[index + 1] ?? [0, 0];
+        const [start, end] = found.indices?.[pattern.groups[index]!] ?? [0, 0];
         starts.push(start);
         const kind = slotKind(name);
         // A count read with a space or an apostrophe between its groups
@@ -903,6 +937,15 @@ export function compilePatterns(
         const text = source(start, end);
         if (text.length > limit || LINE_BREAK.test(text)) fits = false;
       });
+      // A name that stands twice is the same name only as bb wrote it in
+      // both places (the regex compared the key's, whose spaces collapse).
+      if (source !== undefined) {
+        for (const repeat of pattern.repeats) {
+          const [start, end] = found.indices?.[repeat.group] ?? [0, 0];
+          const [firstStart, firstEnd] = found.indices?.[pattern.groups[repeat.slot]!] ?? [0, 0];
+          if (source(start, end) !== source(firstStart, firstEnd)) fits = false;
+        }
+      }
       // A template with a `{message}` that matched bb's words around it
       // claims the label: a message it cannot hold (several lines, too
       // long) leaves the whole label as bb wrote it, not to another template

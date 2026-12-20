@@ -39,6 +39,7 @@ across the whole interface.
 | panel | панель |
 | pane | область |
 | sidebar | боковая панель |
+| footer (sidebar footer) | подвал |
 | composer | поле ввода |
 | timeline | лента |
 | attachment | вложение |
@@ -345,6 +346,15 @@ format is described in the README ("Templates with numbers and names").
     Plugin marketplaces «Включить маркетплейс «{name}»», «Обновить маркетплейс
     «{name}»», «Убрать маркетплейс «{name}»» (`{name}` is the marketplace's
     display name as written).
+    The controls of those rows name the same label (#243): «Показать «{name}» на
+    боковой панели» (the checkbox of the sidebar's customize lists), «Показать
+    «{name}» в подвале» (Settings → Sidebar footer), «Добавить «{name}» в
+    подвал» and «Убрать «{name}» из подвала» (the footer's customize list);
+    `{name}` is the row's label as the row shows it, like the handle's. A
+    provider's CLI notices (#244): «CLI {name} не установлен», its description
+    «Установи {name}, чтобы bb мог запускать сессии {name}.» (the same
+    provider's name twice), and «Нужно обновление {name}»; the provider's name
+    as written.
 
 ## Sentences split into pieces (rows.json)
 

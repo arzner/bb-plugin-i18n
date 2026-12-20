@@ -457,7 +457,7 @@ is one of the entries for that place with exactly that name in place of
 | `skill`: the menu in the header of a skill's page (the library's or the registry's, on its own address or in a panel beside a thread; told by the plugin's root and the page's header, the plugin's only `h1`), and a skill's card in the registry (the plugin's resource card: the empty button over it, the corner `[data-row-action]` with the button that forks the skill) | "{name} actions"; the card's "View details for {name}", "Fork {name} into a new bb skill" and the fork button's tooltip "Fork {name}" (#162) | the page's one heading; the card's title; both kept as written there too |
 | `automation`: an automation's row (its switch, also one bb turned off with a reason and the focusable wrapper around that one, and its menu) and the menu in the header of its page (also while it is edited, and in a panel beside a thread) | "Enable {name}", "Disable {name}", "Enable {name}. {label}", "Disable {name}. {label}" (the wrapper, bb's reason as the label, #208), "{name} actions" | the name in the row's button; the page's one heading; both kept as written there too |
 | `marketplace`: a plugin marketplace's row in Settings → Plugin marketplaces (`/settings/marketplaces`: a `li` of the details, then the controls) | "Enable {name}", "Refresh {name}", "Remove {name}" (#208) | the marketplace's display name, the first text of the row's title line, right before its id in monospace, kept as written there too (a badge beside it, "Official", is bb's) |
-| `sortable`: the handle of a row in a list sorted by dragging (`button[aria-roledescription="sortable"]`, #208): the sidebar's customize lists (its navigation, the thread list's groups), the footer's customize list (its icons and its "more" list), the new tab page's actions, Settings → Sidebar footer, the providers in Settings and in the dialog that adds a machine, and the project Personal | "Reorder {name}" | the row's label: an element of the row beside the handle with nothing but that text, as the row shows it (bb's own label in the language's words; a custom section's, a project's or a machine's name in the thread list's customize list as written, its row keyed `section:`, `project:` or `machine:` like the sidebar's group, not Personal or "No machine"); a footer icon shows its label only in a tooltip, so its hint gives it, bb's label in the language's words. A project's and an account's handle are their places' |
+| `sortable`: the handle of a row in a list sorted by dragging (`button[aria-roledescription="sortable"]`, #208): the sidebar's customize lists (its navigation, the thread list's groups), the footer's customize list (its icons and its "more" list), the new tab page's actions, Settings → Sidebar footer, the providers in Settings and in the dialog that adds a machine, and the project Personal; and the row's controls beside the handle or in a wrapper of their own, a child or a grandchild of the handle's row (#243): the checkbox of the sidebar's customize lists, the switch of Settings → Sidebar footer, the button of the footer's "more" list and the one beside a footer icon | "Reorder {name}"; the controls' "Show {name} in sidebar", "Show {name} in footer", "Add {name} to footer", "Remove {name} from footer" | the row's label (a control reads it through the row's handle, which says it as bb wrote it): an element of the row beside the handle with nothing but that text, as the row shows it (bb's own label in the language's words; a custom section's, a project's or a machine's name in the thread list's customize list as written, its row keyed `section:`, `project:` or `machine:` like the sidebar's group, not Personal or "No machine"); a footer icon shows its label only in a tooltip, so its hint gives it, bb's label in the language's words. A project's and an account's handle are their places' |
 | `csv`: the table of a CSV file's preview (bb's FilePreview: the `table.table-fixed.border-separate.border-spacing-0.font-mono` in its `div.persistent-scrollbar`, an `aria-label` that ends in " CSV preview"; any other table, a plugin's too, is not the place) | "{name} CSV preview" | the file's name, the hint without bb's " CSV preview": bb writes nothing else there, so the name may read like a key ("Settings") or start with another template's words ("Open workspace in Rome.csv"); a hint that ends the same way anywhere else ("Project: Sales CSV preview") is not the place's |
 
 The name goes into the translation byte for byte: a thread titled "Notes
@@ -1260,7 +1260,11 @@ placeholders:
   bb wrote it, inner spaces included: a no-break space or two spaces are
   not collapsed like the key the template matched. As bb wrote it, the name
   must still be one line of at most 240 characters, or the template does
-  not match.
+  not match. A name may stand twice in the English where bb writes the
+  same name twice ("Install {name} so bb can start {name} sessions.",
+  #244): the template matches only where both are the same text, and the
+  translation may hold it as often as it needs. No other placeholder
+  stands twice.
 - `{label}`, `{label2}`, … stand for bb's own labels that another helper
   wrote into the line: one ("Online", "2m ago") or several that bb joined
   with ` · ` ("Offline · last seen 3h ago · Linux"), possibly with a
@@ -1492,7 +1496,10 @@ or a name no place has to vouch for (#162):
   the column is bb's label; the catalog's tooltip joins the column and the
   direction with " · " ("Sort: Name · A–Z"), each piece read as a label.
 - "{name} update available" (the notice of a provider's CLI, "Pi update
-  available"): the provider's name as bb wrote it.
+  available"): the provider's name as bb wrote it. Its siblings in the same
+  notice (#244): "{name} CLI not installed", its description "Install
+  {name} so bb can start {name} sessions." (one name twice), and "{name}
+  update needed".
 - "Fork {name} into a new bb skill" (a skill's page in the registry): a
   skill's name, which stays as written wherever it stands. The fork
   button's tooltip "Fork {name}" is a name hint of the skill's card only:
@@ -1560,7 +1567,10 @@ lists the places):
   marketplaces (its switch, "Refresh" and "Remove"); `{name}` is the
   marketplace's display name.
 - `"sortable"`: the handle of a row in a list sorted by dragging
-  ("Reorder {name}"); `{name}` is the row's label as the row shows it.
+  ("Reorder {name}") and the row's controls that name the same label
+  ("Show {name} in sidebar", "Show {name} in footer", "Add {name} to
+  footer", "Remove {name} from footer", #243); `{name}` is the row's label
+  as the row shows it.
 
 An entry holds when its English with the place's names in place of
 `{name}` (`{name2}`, …) is the whole hint, character for character, as bb

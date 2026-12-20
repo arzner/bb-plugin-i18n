@@ -89,9 +89,12 @@
  * - `sortable`: the handle of a row in a list sorted by dragging ("Reorder
  *   <label>"): the sidebar's and the footer's customize lists, the new tab
  *   page's actions, Settings → Sidebar footer, the providers, and the
- *   project Personal; `{name}` is the row's label as the row shows it, bb's
- *   own in the language's words, a name a person gave as written. A
- *   project's handle and an account's are their places'.
+ *   project Personal; and the row's controls that name the same label
+ *   ("Show <label> in sidebar", "Show <label> in footer", "Add <label> to
+ *   footer", "Remove <label> from footer", #243); `{name}` is the row's
+ *   label as the row shows it, bb's own in the language's words, a name a
+ *   person gave as written. A project's handle and an account's are their
+ *   places'.
  *
  * In the places of a checkout, an account, a connection, a skill, an
  * automation, a CSV table, a marketplace, a terminal, the warm worktrees and
@@ -300,8 +303,9 @@ export function describePlace(place: NamePlace): string {
       return "a plugin marketplace's row in Settings → Plugin marketplaces (its display name)";
     case "sortable":
       return (
-        "the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, " +
-        "the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it)"
+        "the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: " +
+        "the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, " +
+        "the providers (the row's label as it shows it)"
       );
   }
 }

@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Queued messages | Nachrichten in der Warteschlange | QueuedMessagesList, thread-detail (ariaLabel) | `src/bb-0.50-19.json` |
-| Queued to merge | Zum Mergen eingereiht | plugin github-pr-status (text) | `src/bb-0.50-31.json` |
 | Queued — goes to the agent with your next message | Eingereiht – geht mit deiner nächsten Nachricht an den Agent |  | `src/bb-0.50-12.json` |
 | Quick open file | Datei schnell öffnen | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Quick palette | Schnellpalette | CommandPaletteDialog, plugin plugin-api-docs (anchor, text) | `src/bb-0.50-05.json` |
@@ -215,13 +213,10 @@
 | Remove plugin from bb? | Plugin aus bb entfernen? | ToolsView (title) | `src/bb-0.50-25.json` |
 | Remove project | Projekt entfernen | ProjectDeleteDialog, plugin thread-list (confirmLabel) | `src/bb-0.50-18.json` |
 | Remove project? | Projekt entfernen? | ProjectDeleteDialog (title) | `src/bb-0.50-18.json` |
-| Remove Provider usage from footer | „Anbieter-Nutzung“ aus der Fußzeile entfernen |  | `src/bb-0.50-12.json` |
 | Remove section | Abschnitt entfernen | plugin thread-list (confirmLabel) | `src/bb-0.50-35.json` |
 | Remove section? | Abschnitt entfernen? | plugin thread-list (title) | `src/bb-0.50-35.json` |
 | Remove selected | Ausgewählte entfernen | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Remove send time | Sendezeit entfernen | QueuedMessagesList (text) | `src/bb-0.50-19.json` |
-| Remove Servers from footer | „Server“ aus der Fußzeile entfernen |  | `src/bb-0.50-12.json` |
-| Remove Settings from footer | „Einstellungen“ aus der Fußzeile entfernen |  | `src/bb-0.50-12.json` |
 | Remove source | Quelle entfernen | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.50-18.json` |
 | Remove source? | Quelle entfernen? | ProjectDetailSettingsView (title) | `src/bb-0.50-18.json` |
 | Remove split | Aufteilung entfernen | ThreadSecondaryPanel (aria-label) | `src/bb-0.50-24.json` |
@@ -1007,5 +1002,10 @@
 | Spawned 1 worker | 1 Worker gestartet |  | `src/bb-0.50-13.json` |
 | Spawned 2 workers | 2 Worker gestartet |  | `src/bb-0.50-13.json` |
 | Spawned a subagent: | Subagent gestartet: |  | `src/bb-0.50-13.json` |
+| Spawned agent | Agent erzeugt | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
+| Spawning agent | Erzeugt Agent | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
+| Spawns a new worktree | Erzeugt einen neuen Worktree | plugin tasks (aria-label, text) | `src/bb-0.50-34.json` |
+| Speak settings | Einstellungen für Sprachausgabe |  | `src/bb-0.50-13.json` |
+| Speak to check your microphone. | Sprich, um dein Mikrofon zu testen. | MicrophonePreferences (text) | `src/bb-0.50-16.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

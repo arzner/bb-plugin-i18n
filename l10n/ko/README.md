@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 200 |
-| hints with the name their place shows | 57 |
+| templates | 203 |
+| hints with the name their place shows | 61 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
 | sentences translated as one unit | 68 |
@@ -234,6 +234,9 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Sort: {label}, ascending | 정렬: {label}, 오름차순 |
 | Sort: {label}, descending | 정렬: {label}, 내림차순 |
 | `{name}` update available | `{name}` 업데이트 있음 |
+| `{name}` CLI not installed | `{name}` CLI가 설치되지 않음 |
+| `{name}` update needed | `{name}` 업데이트 필요 |
+| Install `{name}` so bb can start `{name}` sessions. | bb에서 `{name}` 세션을 시작하려면 `{name}` 설치가 필요합니다. |
 | Change issue #`{n}` state, currently open | 이슈 #`{n}` 상태 변경, 현재 열림 |
 | Change issue #`{n}` state, currently closed | 이슈 #`{n}` 상태 변경, 현재 닫힘 |
 | #`{n}` closed | 이슈 #`{n}` 닫힘 |
@@ -354,7 +357,11 @@ in its place, never for another label of the same shape.
 | View details for `{name}` | the header of a skill's page and its card in the skills registry | “`{name}`” 스킬 세부 정보 보기 |
 | Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | “`{name}`” 스킬을 새 bb 스킬로 포크 |
 | Fork `{name}` | the header of a skill's page and its card in the skills registry | “`{name}`” 스킬 포크 |
-| Reorder `{name}` | the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | “`{name}`” 순서 변경 |
+| Reorder `{name}` | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | “`{name}`” 순서 변경 |
+| Show `{name}` in sidebar | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 사이드바에 “`{name}`” 표시 |
+| Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 바닥글에 “`{name}`” 표시 |
+| Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 바닥글에 “`{name}`” 추가 |
+| Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 바닥글에서 “`{name}`” 제거 |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | “`{name}`” 마켓플레이스 사용 |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | “`{name}`” 마켓플레이스 새로 고침 |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | “`{name}`” 마켓플레이스 제거 |
