@@ -217,5 +217,8 @@
   { "en": "#{n} reopened", "zh-CN": "Issue #{n} 已重新打开" },
   { "en": "{n} list|{n} lists", "zh-CN": "{n} 个列表" },
   { "en": "Explored {list}", "zh-CN": "已探索 {list}" },
-  { "en": "Exploring {list}", "zh-CN": "正在探索 {list}" }
+  { "en": "Exploring {list}", "zh-CN": "正在探索 {list}" },
+  { "en": "{n} error|{n} errors", "zh-CN": "{n} 个错误" },
+  { "en": "{n} interrupted", "zh-CN": "{n} 个已中断" },
+  { "en": "{list}", "zh-CN": "{list}" }
 ]

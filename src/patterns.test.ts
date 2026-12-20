@@ -497,4 +497,40 @@ describe("list templates ({list}, #122)", () => {
     );
     expect(() => compilePatterns("ru", [{ en: "Explored {list}", text: "Исследовано: {list}" }])).not.toThrow();
   });
+
+  describe("a lone {list} (#264)", () => {
+    const LONE_RU = compilePatterns("ru", [
+      { en: "{n} error|{n} errors", text: "{n} ошибка|{n} ошибки|{n} ошибок" },
+      { en: "{n} interrupted", text: "прервано: {n}" },
+      { en: "{n} file|{n} files", text: "{n} файл|{n} файла|{n} файлов" },
+      { en: "Step {n}", text: "Шаг {n}" },
+      { en: "Explored {list}", text: "Исследовано: {list}" },
+      { en: "{list}", text: "{list}" },
+    ]);
+
+    it("translates counts bb joins as a label of their own, each by its count template", () => {
+      expect(LONE_RU.translate("2 errors, 1 interrupted")).toBe("2 ошибки, прервано: 1");
+      expect(LONE_RU.translate("5 errors, 21 interrupted")).toBe("5 ошибок, прервано: 21");
+      expect(LONE_RU.match("2 errors, 1 interrupted")?.template).toBe("{list}");
+    });
+
+    it("leaves one count to its count template and a header to its own template", () => {
+      expect(LONE_RU.match("2 errors")?.template).toBe("{n} error|{n} errors");
+      expect(LONE_RU.match("1 interrupted")?.template).toBe("{n} interrupted");
+      expect(LONE_RU.match("Explored 2 files, 1 error")?.template).toBe("Explored {list}");
+    });
+
+    it("matches nothing but counts", () => {
+      for (const text of ["Settings", "2 errors, Settings", "Settings, 1 error", "Step 3, 1 error", "2 errors,", "errors"]) {
+        expect(LONE_RU.translate(text), text).toBeNull();
+      }
+    });
+
+    it("is the one template without words of its own", () => {
+      for (const en of ["{n}", "{name}", "{label}", "({list})", "{list}:", "{list} {n}"]) {
+        expect(() => compilePatterns("ru", [{ en, text: "x {n}" }]), en).toThrow(/English words|touch|uses/);
+      }
+      expect(() => compilePatterns("ru", [{ en: "{list}", text: "{list}|{list}" }])).toThrow(/one form/);
+    });
+  });
 });

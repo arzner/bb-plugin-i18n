@@ -47,7 +47,10 @@
  *   Chinese and Japanese write a list («2個のファイル、1回の検索»). A list
  *   with an item no count template matches leaves the template unmatched.
  *   A template with a `{list}` takes one form (no `|` plural forms) and at
- *   most one `{list}`. Row entries take a `{list}` too (rows.ts,
+ *   most one `{list}`. A lone `{list}`, with no words around it, is a
+ *   template too: the counts bb joins with ", " as a label of their own
+ *   (a work summary's status, "2 errors, 1 interrupted", #264), its words
+ *   those of its items. Row entries take a `{list}` too (rows.ts,
  *   `PatternMatcher.translateList`).
  * - `|` in `en` lists alternative English spellings (singular and plural);
  *   each is matched on its own.
@@ -398,7 +401,11 @@ function compileAlternative(
     throw new Error(`"${en}": a template needs at least one placeholder`);
   }
   const literal = en.replace(PLACEHOLDER, "");
-  if (requireWords ? !/[A-Za-z]{2}/.test(literal) : !/[A-Za-z]/.test(literal)) {
+  // A lone `{list}` holds no words of its own, but every item of it must
+  // be one of the language's count templates, whose words keep it from
+  // matching any text ("2 errors, 1 interrupted", #264).
+  const loneList = slots.length === 1 && slotKind(slots[0]!) === "list" && literal.length === 0;
+  if (!loneList && (requireWords ? !/[A-Za-z]{2}/.test(literal) : !/[A-Za-z]/.test(literal))) {
     throw new Error(`"${en}": a template needs English words around its placeholders`);
   }
 

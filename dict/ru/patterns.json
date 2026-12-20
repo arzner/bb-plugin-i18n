@@ -218,5 +218,8 @@
   { "en": "Open folder in {name} ({name2})", "ru": "Открыть папку в {name} ({name2})" },
   { "en": "{n} list|{n} lists", "ru": "{n} список|{n} списка|{n} списков" },
   { "en": "Explored {list}", "ru": "Исследовано: {list}" },
-  { "en": "Exploring {list}", "ru": "Исследует {list}" }
+  { "en": "Exploring {list}", "ru": "Исследует {list}" },
+  { "en": "{n} error|{n} errors", "ru": "{n} ошибка|{n} ошибки|{n} ошибок" },
+  { "en": "{n} interrupted", "ru": "прервано: {n}" },
+  { "en": "{list}", "ru": "{list}" }
 ]

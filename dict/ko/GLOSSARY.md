@@ -478,6 +478,9 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    search") joins the counts with a comma: 탐색함: 파일 2개, 검색 1회 (`{list}`, #122).
    A summary that also names other work ("…, edited 2 files, ran 1 command")
    stays English (#263); in a group's header, only after the verb.
+   The status of a summary's steps after it ("1 error", "2 errors, 1
+   interrupted", #264): 오류 {n}개, 중단 {n}개, joined with a comma: 오류 2개,
+   중단 1개; in the row's hint in ASCII parentheses after the summary.
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: 파일 찾음: {name2}에서 패턴 “{name}” (done),
    파일 찾는 중: 패턴 “{name}” (in progress).

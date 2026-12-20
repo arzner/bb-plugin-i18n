@@ -216,5 +216,8 @@
   { "en": "#{n} reopened", "uk": "Задачу #{n} знову відкрито" },
   { "en": "{n} list|{n} lists", "uk": "{n} список|{n} списки|{n} списків|{n} списку" },
   { "en": "Explored {list}", "uk": "Досліджено: {list}" },
-  { "en": "Exploring {list}", "uk": "Досліджує {list}" }
+  { "en": "Exploring {list}", "uk": "Досліджує {list}" },
+  { "en": "{n} error|{n} errors", "uk": "{n} помилка|{n} помилки|{n} помилок|{n} помилки" },
+  { "en": "{n} interrupted", "uk": "перервано: {n}" },
+  { "en": "{list}", "uk": "{list}" }
 ]
