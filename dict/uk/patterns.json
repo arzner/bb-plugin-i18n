@@ -92,6 +92,8 @@
   { "en": "Ran {n} command|Ran {n} commands", "uk": "Виконано: {n} команда|Виконано: {n} команди|Виконано: {n} команд|Виконано: {n} команди" },
   { "en": "Ran {n} tool|Ran {n} tools", "uk": "Виконано: {n} інструмент|Виконано: {n} інструменти|Виконано: {n} інструментів|Виконано: {n} інструмента" },
   { "en": "Collapse {n} child thread|Collapse {n} child threads", "uk": "Згорнути дочірні треди ({n})" },
+  { "en": "{n} active child thread|{n} active child threads", "uk": "Активні дочірні треди ({n})" },
+  { "en": "{n} active child thread, needs input: {name}|{n} active child threads, needs input: {name}", "uk": "Активні дочірні треди ({n}), потрібне введення: {name}" },
   { "en": "Ran {n} plugin step|Ran {n} plugin steps", "uk": "Виконано: {n} крок плагіна|Виконано: {n} кроки плагіна|Виконано: {n} кроків плагіна|Виконано: {n} кроку плагіна" },
   { "en": "Nothing to update on {n} machine. {n2} offline.|Nothing to update on {n} machines. {n2} offline.", "uk": "На машинах у мережі ({n}) нічого оновлювати. Не в мережі: {n2}." },
   { "en": "Create a worktree from {name}, and worktrees of {name2} from their default branches", "uk": "Створити робоче дерево з {name}, а для {name2} — робочі дерева з їхніх гілок за замовчуванням" },

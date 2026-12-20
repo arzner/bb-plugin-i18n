@@ -55,10 +55,10 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 156 |
+| templates | 158 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 19 |
+| context-dependent translations | 21 |
 | sentences translated as one unit | 53 |
 | window titles | 40 |
 
@@ -183,6 +183,8 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Ran `{n}` command<br>Ran `{n}` commands | 已运行 `{n}` 条命令 |
 | Ran `{n}` tool<br>Ran `{n}` tools | 已运行 `{n}` 个工具 |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | 收起 `{n}` 个子对话 |
+| `{n}` active child thread<br>`{n}` active child threads | `{n}` 个活跃的子对话 |
+| `{n}` active child thread, needs input: `{name}`<br>`{n}` active child threads, needs input: `{name}` | `{n}` 个活跃的子对话，需要输入：`{name}` |
 | Ran `{n}` plugin step<br>Ran `{n}` plugin steps | 已运行 `{n}` 个插件步骤 |
 | Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | `{n}` 台在线机器上都没有需要更新的内容。离线：`{n2}`。 |
 | Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | 从 `{name}` 创建工作树，并从 `{name2}` 各自的默认分支创建工作树 |
@@ -371,6 +373,8 @@ else the string's own row applies.
 | missing — assignee, label | as the word of bb's markup "github-suggestion-hint" | 缺少 — assignee、label | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) |
 | Open | as the word of bb's markup "github-issue-state-choice" | 打开 | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) |
 | Closed | as the word of bb's markup "github-issue-state-choice" | 已关闭 | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
+| error | as the word of bb's markup "timeline-row-status" | 错误 | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
+| interrupted | as the word of bb's markup "timeline-row-status" | 已中断 | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 
 ## Sentences translated as one unit
 

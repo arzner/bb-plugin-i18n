@@ -19,6 +19,7 @@
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
 | Interface | インターフェース | SettingsView (title) | `src/bb-0.51-03.json` |
 | Interrupt (Control C) | 中断（Ctrl+C） | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
+| interrupted | 中断<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
 | Interrupted fetch: | 取得が中断されました： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted image generation | 画像の生成が中断されました | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted subagent: | サブエージェントが中断されました： | thread-detail (text) | `src/bb-0.51-03.json` |

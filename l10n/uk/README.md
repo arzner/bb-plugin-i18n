@@ -55,10 +55,10 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 155 |
+| templates | 157 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 21 |
+| context-dependent translations | 23 |
 | sentences translated as one unit | 53 |
 | window titles | 40 |
 
@@ -181,6 +181,8 @@ examples of the numbers it is used for.
 | Ran `{n}` command<br>Ran `{n}` commands | **1, 21, 31:** Виконано: `{n}` команда<br>**2, 3, 4:** Виконано: `{n}` команди<br>**0, 5, 6:** Виконано: `{n}` команд<br>**0.5:** Виконано: `{n}` команди |
 | Ran `{n}` tool<br>Ran `{n}` tools | **1, 21, 31:** Виконано: `{n}` інструмент<br>**2, 3, 4:** Виконано: `{n}` інструменти<br>**0, 5, 6:** Виконано: `{n}` інструментів<br>**0.5:** Виконано: `{n}` інструмента |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | Згорнути дочірні треди (`{n}`) |
+| `{n}` active child thread<br>`{n}` active child threads | Активні дочірні треди (`{n}`) |
+| `{n}` active child thread, needs input: `{name}`<br>`{n}` active child threads, needs input: `{name}` | Активні дочірні треди (`{n}`), потрібне введення: `{name}` |
 | Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **1, 21, 31:** Виконано: `{n}` крок плагіна<br>**2, 3, 4:** Виконано: `{n}` кроки плагіна<br>**0, 5, 6:** Виконано: `{n}` кроків плагіна<br>**0.5:** Виконано: `{n}` кроку плагіна |
 | Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | На машинах у мережі (`{n}`) нічого оновлювати. Не в мережі: `{n2}`. |
 | Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Створити робоче дерево з `{name}`, а для `{name2}` — робочі дерева з їхніх гілок за замовчуванням |
@@ -372,6 +374,8 @@ else the string's own row applies.
 | Open | as the word of bb's markup "github-issue-state-choice" | Відкрито | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) |
 | Closed | as the word of bb's markup "github-issue-state-choice" | Закрито | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
 | Assignee | as the word of bb's markup "github-list-header" | Кому | the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Виконавець» is wider than the column and runs into the next header, "Status" (#240) |
+| error | as the word of bb's markup "timeline-row-status" | помилка | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
+| interrupted | as the word of bb's markup "timeline-row-status" | перервано | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 
 ## Sentences translated as one unit
 

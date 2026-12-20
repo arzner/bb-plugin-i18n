@@ -531,6 +531,7 @@ machine's name stay as bb wrote them: "vor 3 Std. · Server".
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | Frage 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 von 3 |
 | {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 von 3, Frage 2 von 3 |
+| {n} active child thread(s), and while a child waits for an answer ", needs input: &lt;title&gt;: &lt;question&gt;" (the child threads card's toggle, its hint for screen readers, #270; the child's title and question stay as written) | 1 aktiver Unter-Thread, 3 aktive Unter-Threads; 3 aktive Unter-Threads, Eingabe erforderlich: &lt;title&gt;: &lt;question&gt; |
 
 ## The timeline's leads and parent changes (#201)
 
@@ -544,6 +545,7 @@ machine's name stay as bb wrote them: "vor 3 Std. · Server".
 | file changes (after "Permission denied:"), web search (a search without queries) | Dateiänderungen, Websuche |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | zugewiesen an, freigegeben von, übertragen an |
 | &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | zugewiesen an den übergeordneten Thread, freigegeben vom übergeordneten Thread, übertragen an den übergeordneten Thread |
+| error / interrupted (bb's status after a single row of an agent's work that failed or was interrupted, "Ran command npm test 3s error"; a context entry, `markup: timeline-row-status`, no general entry: a plugin's lowercase "error" stays as written; #271) | Fehler, unterbrochen (as the summary's „{n} Fehler“, „{n} unterbrochen“); the hint „Datei gelesen (3s, Fehler)“ |
 
 The leads are participles like „Bearbeitet“, „Erstellt“: „Gelesen“. bb's fallback "parent" (a change that names no parent) takes its case from the verb, so each verb has a row entry with it (#213): „zugewiesen an den übergeordneten Thread“, „freigegeben vom übergeordneten Thread“ (von + dem → vom, so the verb's piece drops „von“), „übertragen an den übergeordneten Thread“.
 

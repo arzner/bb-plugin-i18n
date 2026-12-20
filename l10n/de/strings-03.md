@@ -515,6 +515,7 @@
 | Interactive preview of the bb app | Interaktive Vorschau der bb-App |  | `src/bb-0.50-09.json` |
 | Interface | Oberfläche | SettingsView (title) | `src/bb-0.50-20.json` |
 | Interrupt (Control C) | Unterbrechen (Control C) | ThreadTerminalView (label) | `src/bb-0.50-24.json` |
+| interrupted | unterbrochen<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
 | Interrupted fetch: | Abruf unterbrochen: | thread-detail (text) | `src/bb-0.50-23.json` |
 | Interrupted image generation | Bilderzeugung unterbrochen | thread-detail (text) | `src/bb-0.50-23.json` |
 | Interrupted image view: | Bildanzeige unterbrochen: |  | `src/bb-0.50-23.json` |

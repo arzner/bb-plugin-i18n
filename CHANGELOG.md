@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.49 (bb 0.52.0)
+## 0.12.50 (bb 0.52.0)
 
 - A project's name under a thread's composer and in the footer of an
   automation's prompt stays as written in every language (#262): bb's
@@ -14,6 +14,29 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "Personal" still gets bb's word there, #279), and bb's words beside it,
   the environment, the permission mode's "Edits" and Plan Mode's "Plan",
   still are. No dictionary changed.
+
+## 0.12.49 (bb 0.52.0)
+
+- The child threads card's toggle reads in every language (#270): its
+  hint for screen readers "3 active child threads" («Активные дочерние
+  треды (3)», „3 aktive Unter-Threads“), worded like the card's "Collapse
+  3 child threads", and, while a child waits for an answer, "3 active
+  child threads, needs input: <title>: <question>" with bb's words
+  translated and the child's title and question kept exactly as written,
+  at any length and on several lines (a private-use stand-in in their
+  place while the template reads the rest).
+- The status word of a single timeline row that failed or was
+  interrupted reads in every language (#271): "Ran command npm test 3s
+  error" → «… 3s ошибка», „… 3s Fehler“, 「… 3s エラー」, with the words of
+  the work summary's status (#264). A context entry of a new shape
+  (`markup: timeline-row-status`, the decoration's last span in a row's
+  title) translates it, not a general key: a plugin's lowercase "error"
+  stays as written. The row's hint "(error)", "(3s, error)" is read like a
+  summary's where the row shows one of bb's labels alone («Не удалось
+  сгенерировать изображение (ошибка)», «Файл прочитан (3s, ошибка)»); a
+  row with an agent's command, path or description keeps its hint as
+  written, and a provider's label alone ("Read file") with a status is no
+  longer taken for one.
 
 ## 0.12.48 (bb 0.52.0)
 

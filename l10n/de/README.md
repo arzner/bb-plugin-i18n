@@ -55,10 +55,10 @@ generated from the dictionary files named in the column File by
 | same as English | 133 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 154 |
+| templates | 156 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 20 |
+| context-dependent translations | 22 |
 | sentences translated as one unit | 53 |
 | window titles | 37 |
 
@@ -182,6 +182,8 @@ examples of the numbers it is used for.
 | Ran `{n}` command<br>Ran `{n}` commands | **1:** Ausgeführt: `{n}` Befehl<br>**0, 2, 3:** Ausgeführt: `{n}` Befehle |
 | Ran `{n}` tool<br>Ran `{n}` tools | **1:** Ausgeführt: `{n}` Tool<br>**0, 2, 3:** Ausgeführt: `{n}` Tools |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | **1:** `{n}` Unter-Thread einklappen<br>**0, 2, 3:** `{n}` Unter-Threads einklappen |
+| `{n}` active child thread<br>`{n}` active child threads | **1:** `{n}` aktiver Unter-Thread<br>**0, 2, 3:** `{n}` aktive Unter-Threads |
+| `{n}` active child thread, needs input: `{name}`<br>`{n}` active child threads, needs input: `{name}` | **1:** `{n}` aktiver Unter-Thread, Eingabe erforderlich: `{name}`<br>**0, 2, 3:** `{n}` aktive Unter-Threads, Eingabe erforderlich: `{name}` |
 | Ran `{n}` plugin step<br>Ran `{n}` plugin steps | **1:** Ausgeführt: `{n}` Plugin-Schritt<br>**0, 2, 3:** Ausgeführt: `{n}` Plugin-Schritte |
 | Nothing to update on `{n}` machine. `{n2}` offline.<br>Nothing to update on `{n}` machines. `{n2}` offline. | Nichts zu aktualisieren auf den erreichbaren Rechnern (`{n}`). Offline: `{n2}`. |
 | Create a worktree from `{name}`, and worktrees of `{name2}` from their default branches | Worktree aus `{name}` erstellen, dazu Worktrees von `{name2}` aus ihren Standard-Branches |
@@ -372,6 +374,8 @@ else the string's own row applies.
 | missing — assignee, label | as the word of bb's markup "github-suggestion-hint" | fehlt – assignee, label | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) |
 | Open | as the word of bb's markup "github-issue-state-choice" | Offen | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) |
 | Closed | as the word of bb's markup "github-issue-state-choice" | Geschlossen | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
+| error | as the word of bb's markup "timeline-row-status" | Fehler | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
+| interrupted | as the word of bb's markup "timeline-row-status" | unterbrochen | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 
 ## Sentences translated as one unit
 

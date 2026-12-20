@@ -55,10 +55,10 @@ generated from the dictionary files named in the column File by
 | same as English | 45 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 154 |
+| templates | 156 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 21 |
+| context-dependent translations | 23 |
 | sentences translated as one unit | 53 |
 | window titles | 39 |
 
@@ -137,6 +137,8 @@ examples of the numbers it is used for.
 | Open workspace in `{name}` | Abrir espaço de trabalho em `{name}` |
 | Ran `{n}` tool<br>Ran `{n}` tools | **0, 1:** `{n}` ferramenta executada<br>**1000000, 2, 3, 4:** `{n}` ferramentas executadas |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | **0, 1:** Recolher `{n}` conversa filha<br>**1000000, 2, 3, 4:** Recolher `{n}` conversas filhas |
+| `{n}` active child thread<br>`{n}` active child threads | **0, 1:** `{n}` conversa filha ativa<br>**1000000, 2, 3, 4:** `{n}` conversas filhas ativas |
+| `{n}` active child thread, needs input: `{name}`<br>`{n}` active child threads, needs input: `{name}` | **0, 1:** `{n}` conversa filha ativa, aguardando resposta: `{name}`<br>**1000000, 2, 3, 4:** `{n}` conversas filhas ativas, aguardando resposta: `{name}` |
 | Allow network connection to `{name}`? | Permitir conexão de rede com `{name}`? |
 | Tool: `{name}` | Ferramenta: `{name}` |
 | Permission: Read `{n}` path<br>Permission: Read `{n}` paths | **0, 1:** Permissão: ler `{n}` caminho<br>**1000000:** Permissão: ler `{n}` caminhos<br>**2, 3, 4:** Permissão: ler `{n}` caminhos |
@@ -371,6 +373,8 @@ else the string's own row applies.
 | Open | as the word of bb's markup "github-issue-state-choice" | Aberta | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) |
 | Closed | as the word of bb's markup "github-issue-state-choice" | Fechada | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
 | Assignee | as the word of bb's markup "github-list-header" | Atribuído | the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Responsável» is wider than the column and runs into the next header, "Status" (#240) |
+| error | as the word of bb's markup "timeline-row-status" | erro | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
+| interrupted | as the word of bb's markup "timeline-row-status" | interrompido | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 
 ## Sentences translated as one unit
 

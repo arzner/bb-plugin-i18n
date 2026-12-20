@@ -418,6 +418,17 @@ export const APPROVAL_DETAIL_SELECTOR = `${APPROVAL_CARD_SELECTOR} li`;
 export const TIMELINE_TITLE_SELECTOR = "[data-timeline-row-id] span[title]";
 
 /**
+ * bb's status in a row of a thread's timeline (bb 0.52 thread-detail `yL`,
+ * `mL`): the last span of a decoration right in the row's title, mono and
+ * dimmed (`ml-px opacity-75`): "error" or "interrupted" after a single row
+ * (#271), with the duration before it in a span of its own, or a work
+ * summary's counts ("2 errors, 1 interrupted", #264) as its only span.
+ * The row's pieces are dimmed otherwise (`opacity-70`) and never mono.
+ */
+export const TIMELINE_ROW_STATUS_SELECTOR =
+  `${TIMELINE_TITLE_SELECTOR} > span[class~="whitespace-pre"] > span[class~="font-mono"][class~="ml-px"][class~="opacity-75"]:last-child`;
+
+/**
  * A thread's title in a row of a thread's timeline (#202): a piece that
  * links to a thread, its text the title (bb 0.52 thread-detail `gL`, `hL`:
  * a plain link around bb's title component, without `.bb-thread-title`).
@@ -954,6 +965,13 @@ export const CONTEXT_MARKUP_SELECTORS: Readonly<Record<string, string>> = {
   // header row ("ID", "Title", "Assignee", "Status", "Updated"), each as
   // wide as its column. The headings of an issue's page (`Pe`) are `h3`.
   "github-list-header": `${GITHUB_PLUGIN} div[class~="uppercase"][class~="tracking-wider"] > span`,
+  // The status after a single row of an agent's work that failed or was
+  // interrupted (#271, thread-detail `yL`, case `status`): the row's
+  // decoration, a span right in the row's title, holds the duration (if
+  // any) and then bb's word in a span of its own (`mL`), the decoration's
+  // last. A work summary's status ("1 error") is the same span, with
+  // counts its templates read.
+  "timeline-row-status": TIMELINE_ROW_STATUS_SELECTOR,
 };
 
 /**

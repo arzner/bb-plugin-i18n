@@ -92,6 +92,8 @@
   { "en": "Ran {n} command|Ran {n} commands", "ru": "Выполнено: {n} команда|Выполнено: {n} команды|Выполнено: {n} команд" },
   { "en": "Ran {n} tool|Ran {n} tools", "ru": "Выполнено: {n} инструмент|Выполнено: {n} инструмента|Выполнено: {n} инструментов" },
   { "en": "Collapse {n} child thread|Collapse {n} child threads", "ru": "Свернуть дочерние треды ({n})" },
+  { "en": "{n} active child thread|{n} active child threads", "ru": "Активные дочерние треды ({n})" },
+  { "en": "{n} active child thread, needs input: {name}|{n} active child threads, needs input: {name}", "ru": "Активные дочерние треды ({n}), требуется ввод: {name}" },
   { "en": "Ran {n} plugin step|Ran {n} plugin steps", "ru": "Выполнено: {n} шаг плагина|Выполнено: {n} шага плагина|Выполнено: {n} шагов плагина" },
   { "en": "Nothing to update on {n} machine. {n2} offline.|Nothing to update on {n} machines. {n2} offline.", "ru": "Нечего обновлять на машинах в сети ({n}). Не в сети: {n2}." },
   { "en": "Create a worktree from {name}, and worktrees of {name2} from their default branches", "ru": "Создать рабочее дерево из {name}, а для {name2} — рабочие деревья из их веток по умолчанию" },

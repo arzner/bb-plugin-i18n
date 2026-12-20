@@ -48,6 +48,8 @@
   { "en": "Open workspace in {name}", "ko": "{name}에서 작업 영역 열기" },
   { "en": "Ran {n} tool|Ran {n} tools", "ko": "도구 {n}개 실행함" },
   { "en": "Collapse {n} child thread|Collapse {n} child threads", "ko": "하위 스레드 {n}개 접기" },
+  { "en": "{n} active child thread|{n} active child threads", "ko": "활성 하위 스레드 {n}개" },
+  { "en": "{n} active child thread, needs input: {name}|{n} active child threads, needs input: {name}", "ko": "활성 하위 스레드 {n}개, 입력 필요: {name}" },
   { "en": "Allow network connection to {name}?", "ko": "{name}에 대한 네트워크 연결을 허용하시겠습니까?" },
   { "en": "Tool: {name}", "ko": "도구: {name}" },
   { "en": "Permission: Read {n} path|Permission: Read {n} paths", "ko": "권한: 경로 {n}개 읽기" },

@@ -6101,6 +6101,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Ran {n} command|Ran {n} commands", text: "Ausgeführt: {n} Befehl|Ausgeführt: {n} Befehle" },
   { en: "Ran {n} tool|Ran {n} tools", text: "Ausgeführt: {n} Tool|Ausgeführt: {n} Tools" },
   { en: "Collapse {n} child thread|Collapse {n} child threads", text: "{n} Unter-Thread einklappen|{n} Unter-Threads einklappen" },
+  { en: "{n} active child thread|{n} active child threads", text: "{n} aktiver Unter-Thread|{n} aktive Unter-Threads" },
+  { en: "{n} active child thread, needs input: {name}|{n} active child threads, needs input: {name}", text: "{n} aktiver Unter-Thread, Eingabe erforderlich: {name}|{n} aktive Unter-Threads, Eingabe erforderlich: {name}" },
   { en: "Ran {n} plugin step|Ran {n} plugin steps", text: "Ausgeführt: {n} Plugin-Schritt|Ausgeführt: {n} Plugin-Schritte" },
   { en: "Nothing to update on {n} machine. {n2} offline.|Nothing to update on {n} machines. {n2} offline.", text: "Nichts zu aktualisieren auf den erreichbaren Rechnern ({n}). Offline: {n2}." },
   { en: "Create a worktree from {name}, and worktrees of {name2} from their default branches", text: "Worktree aus {name} erstellen, dazu Worktrees von {name2} aus ihren Standard-Branches" },
@@ -6260,6 +6262,8 @@ export const context: readonly ContextEntry[] = [
   { en: "missing — assignee, label", text: "fehlt – assignee, label", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235)" },
   { en: "Open", text: "Offen", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)" },
   { en: "Closed", text: "Geschlossen", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
+  { en: "error", text: "Fehler", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that failed, in a thread's timeline (\"Ran command npm test 3s error\", #271); the same word elsewhere (a plugin's state or value) stays as written" },
+  { en: "interrupted", text: "unterbrochen", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written" },
 ];
 
 export const titles: readonly TitleEntry[] = [
