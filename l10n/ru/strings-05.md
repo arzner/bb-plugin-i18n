@@ -13,8 +13,12 @@
 | Project source unavailable | Источник проекта недоступен |  | `src/wave2-10.json` |
 | Project Sources | Источники проекта |  | `src/batch3.json` |
 | Project worktree counts on this machine | Число рабочих деревьев проектов на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Project: Agent chooses | Проект: На выбор агента |  | `core.json` |
+| Project: All projects | Проект: Все проекты |  | `core.json` |
+| Project: Loading projects… | Проект: Загрузка проектов… |  | `core.json` |
 | Project: No project | Проект: Без проекта |  | `src/wave6.json` |
 | Project: Personal | Проект: Личное |  | `core.json` |
+| Project: Work in a project | Проект: Работать в проекте |  | `core.json` |
 | Projects | Проекты | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `core.json` |
 | Projects group tasks under a shared key prefix. | Проекты объединяют задачи под общим префиксом ключа. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Projects settings | Настройки проектов |  | `src/wave6.json` |
@@ -1003,9 +1007,5 @@
 | Show provider CLI updates in the sidebar | Показывать обновления CLI провайдеров в боковой панели | SettingsView (text) | `src/bb-0.51.json` |
 | Show provider environment resolution and unhandled provider events for troubleshooting. | Показывать разрешение окружения провайдера и необработанные события провайдера для диагностики. | SettingsView (description) | `src/wave5.json` |
 | Show pull request above the composer | Показывать пул-реквест над полем ввода | plugin github-pr-status (label) | `src/wave5.json` |
-| Show QR for phone | Показать QR-код для телефона |  | `src/wave2-07.json` |
-| Show queued messages | Показать сообщения в очереди |  | `src/wave2-01.json` |
-| Show raw provider events bb does not recognize. Development builds always show these events. | Показывать необработанные события провайдера, которые не распознаёт bb. В сборках для разработки такие события показываются всегда. |  | `src/wave2-02.json` |
-| Show right panel | Показать правую панель | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

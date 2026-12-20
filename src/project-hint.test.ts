@@ -6,8 +6,9 @@
  * prompt, the `aria-label` of the composer's project button on the new
  * thread screen. In every language of the registry the name stays as
  * written there (the template "Project: {name}"), while bb's own "No
- * project" choice, its other choices and Personal in Settings → Archived
- * threads keep the hint their entries give.
+ * project" choice and its other choices keep the hint their entries give.
+ * Settings → Archived threads' filter, where Personal is a choice of bb's
+ * too: project-button.test.ts (#282).
  */
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -140,8 +141,11 @@ describe.each(REGISTRY)("a person's project named like bb's choice in its hint i
     expect(byId("none").getAttribute("aria-label")).toBe(bbHint("Project: No project"));
     expect(byId("agent").getAttribute("aria-label")).toBe(bbHint("Project: Agent chooses"));
     expect(byId("loading").getAttribute("aria-label")).toBe(bbHint("Project: Loading projects…"));
-    expect(byId("personal").getAttribute("aria-label")).toBe(bbHint("Project: Personal"));
     expect(byId("all").getAttribute("aria-label")).toBe(bbHint("Project: All projects"));
+    // Settings → Archived threads' Personal with the menu closed and never
+    // opened: bb's Personal or a person's project, kept as written (#282,
+    // project-button.test.ts).
+    expect(byId("personal").getAttribute("aria-label")).toBe(nameHint("Personal"));
   });
 
   it("reads the name anew when bb renames the project or the button turns to bb's choice", async () => {

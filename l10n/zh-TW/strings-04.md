@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload failed | 重新載入失敗 | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
+| Reload from disk | 從磁碟重新載入 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
+| Reload from disk and discard your unsaved changes? | 從磁碟重新載入並捨棄未儲存的變更？ | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
+| Reload page | 重新載入頁面 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload provider usage | 重新載入提供者用量 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload the active embedded browser page. | 重新載入使用中的內嵌瀏覽器頁面。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window, bypassing the cache. | 略過快取重新載入目前 bb 桌面視窗。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window. | 重新載入目前 bb 桌面視窗。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -1002,10 +1007,5 @@
 | This thread’s machine was removed. You can still view its history. | 此對話所在的機器已被移除。你仍然可以檢視其歷史記錄。 | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | 此版本與 bb 不相容。 | ToolsView (text) | `src/bb-0.51-07.json` |
 | This version of the bb app can't sign in to bb on its own. | 此版本的 bb 應用程式無法自行登入 bb。 | root-compose (updateReason) | `src/bb-0.52-01.json` |
-| This will open an application on this device. | 這將在此裝置上開啟一個應用程式。 | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
-| This will stop current work. | 這將停止目前的工作。 | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
-| This workflow panel has invalid run parameters. | 此工作流程面板的執行參數無效。 | plugin workflows (text) | `src/bb-0.51-10.json` |
-| Thought | 已思考 | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-07.json` |
-| Thread | 對話 | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

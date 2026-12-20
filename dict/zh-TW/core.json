@@ -104,6 +104,26 @@
     "zh-TW": "專案：個人"
   },
   {
+    "en": "Project: No project",
+    "zh-TW": "專案：無專案"
+  },
+  {
+    "en": "Project: All projects",
+    "zh-TW": "專案：所有專案"
+  },
+  {
+    "en": "Project: Agent chooses",
+    "zh-TW": "專案：由代理程式選擇"
+  },
+  {
+    "en": "Project: Loading projects…",
+    "zh-TW": "專案：正在載入專案…"
+  },
+  {
+    "en": "Project: Work in a project",
+    "zh-TW": "專案：在專案中工作"
+  },
+  {
     "en": "Environment: Worktree",
     "zh-TW": "環境：工作樹"
   },

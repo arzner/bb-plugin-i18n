@@ -28,6 +28,29 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 - dict/source/templates-excluded.json: the seven shapes leave the group
   not looked at yet.
 
+## 0.12.56 (bb 0.52.0)
+
+- The composer's project button keeps a person's project's name as
+  written (#282): on the new thread screen and in Settings → Archived
+  threads' project filter a project "Plan" read «План», "Personal"
+  «Личное». Its full and compact labels after bb's Folder icon are a
+  name now. In the filter bb's Personal and "All projects" are led by
+  Folder too and bb keeps the selection in React state only: the menu,
+  open or closing (on a phone its drawer, which stays), tells them from
+  a person's project of the same name (the item with `aria-current`, its
+  `data-value`), and the selection is remembered for the button, also
+  when the project is renamed or the language changes. Where the markup
+  cannot tell (the menu never
+  opened, or two projects named "Personal" and the menu gone before it
+  showed which), the label is kept as written, Personal too; "All
+  projects", where the filter starts, stays bb's.
+- bb's own choices in the project button's hint read whole in every
+  language (#283): "Project: All projects", "Project: Agent chooses",
+  "Project: Loading projects…", "Project: Work in a project", "Project:
+  No project" (now in all languages) and "Project: Personal" (now in es)
+  agree with the label shown («Проект: Все проекты», not «Проект: All
+  projects»).
+
 ## 0.12.55 (bb 0.52.0)
 
 - The GitHub plugin keeps what it shows of GitHub as written (#257): an

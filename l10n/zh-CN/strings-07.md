@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Wrote file | 已写入文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
+| Wrote files | 已写入文件 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
+| Wrote plan | 已编写计划 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| wrote plugin: tasks | 已编写插件：tasks |  | `src/bb-0.51-05.json` |
 | XHigh | 极高 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Yellow | 黄色 | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-13.json` |
 | Yes | 是 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-09.json` |

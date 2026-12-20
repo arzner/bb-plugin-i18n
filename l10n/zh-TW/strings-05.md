@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This will open an application on this device. | 這將在此裝置上開啟一個應用程式。 | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
+| This will stop current work. | 這將停止目前的工作。 | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
+| This workflow panel has invalid run parameters. | 此工作流程面板的執行參數無效。 | plugin workflows (text) | `src/bb-0.51-10.json` |
+| Thought | 已思考 | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-07.json` |
+| Thread | 對話 | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
 | Thread actions | 對話操作 | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
 | Thread already running | 對話已在執行 | index (title) | `src/bb-0.51-07.json` |
 | Thread archive confirmation | 封存對話確認 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |

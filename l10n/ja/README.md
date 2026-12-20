@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4849 |
+| translated | 4854 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -71,8 +71,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Could not start the download. |
 | [2](strings-02.md) | Could not stop this turn. Try again. | Installing… |
 | [3](strings-03.md) | Installs | Plugin files are missing. |
-| [4](strings-04.md) | Plugin Guide is unavailable in the catal… | Start a task at your desk, then check on… |
-| [5](strings-05.md) | Start a thread in the active project. | → rendering first cut |
+| [4](strings-04.md) | Plugin Guide is unavailable in the catal… | Star on GitHub |
+| [5](strings-05.md) | Star prompt | → rendering first cut |
 
 ## Templates
 

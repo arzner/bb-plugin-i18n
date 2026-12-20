@@ -104,7 +104,12 @@
 | Project path must point to a project directory, not the filesystem root. | プロジェクトのパスは、ファイルシステムのルートではなくプロジェクトのディレクトリを指す必要があります。 | index (text) | `src/bb-0.51-04.json` |
 | Project settings | プロジェクト設定 | index, plugin thread-list (aria-label, text) | `src/bb-0.51-04.json` |
 | Project worktree counts on this machine | このマシンのプロジェクトごとのワークツリー数 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Project: Agent chooses | プロジェクト：エージェントが選択 |  | `core.json` |
+| Project: All projects | プロジェクト：すべてのプロジェクト |  | `core.json` |
+| Project: Loading projects… | プロジェクト：プロジェクトを読み込み中… |  | `core.json` |
+| Project: No project | プロジェクト：プロジェクトなし |  | `core.json` |
 | Project: Personal | プロジェクト：個人 |  | `core.json` |
+| Project: Work in a project | プロジェクト：プロジェクトで作業 |  | `core.json` |
 | Projects | プロジェクト | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.51-04.json` |
 | Projects group tasks under a shared key prefix. | プロジェクトは、共通のキーのプレフィックスでタスクをまとめます。 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Prompt | プロンプト | plugin automations (text) | `src/bb-0.52-03.json` |
@@ -1001,10 +1006,5 @@
 | Star current draft | 現在の下書きにスターを付ける | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Star draft | 下書きにスターを付ける | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Star on GitHub | GitHub でスターを付ける | plugin github-star (text) | `src/bb-0.51-09.json` |
-| Star prompt | プロンプトにスターを付ける | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
-| Starred | スター付き | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Start | 開始 | plugin github (text) | `src/bb-0.51-09.json` |
-| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 環境のリポジトリで origin（origin がない場合は唯一のリモート）のフェッチをバックグラウンドで開始します。リポジトリごとに最大30秒に1回です。更新されたブランチは branches で届きます。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-05.json` |
-| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | デスクでタスクを始めて、どこからでも進み具合を確認できます。これらは後で設定から変更できます。 | OnboardingFirstRun (description) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

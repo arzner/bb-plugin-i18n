@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5986 |
+| translated | 5990 |
 | kept in English on purpose | 25 |
 | same as English | 133 |
 | not used: sentence fragment | 1 |
@@ -72,10 +72,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Command descriptions |
 | [2](strings-02.md) | Command expired | Failed to update keyboard shortcuts. |
 | [3](strings-03.md) | Failed to update local source. | Move |
-| [4](strings-04.md) | Move a session between agents and machin… | Quieter updates and safer approvals |
-| [5](strings-05.md) | Quit the browser first so its cookie dat… | Spend control |
-| [6](strings-06.md) | Split | Windows network paths are not supported.… |
-| [7](strings-07.md) | Wire up the tasks CLI | 🧠 Extended |
+| [4](strings-04.md) | Move a session between agents and machin… | Queued to merge |
+| [5](strings-05.md) | Queued — goes to the agent with your nex… | Speak to check your microphone. |
+| [6](strings-06.md) | Special Case Handling | While you're using bb on a phone, browse… |
+| [7](strings-07.md) | Who can use it | 🧠 Extended |
 
 ## Templates
 

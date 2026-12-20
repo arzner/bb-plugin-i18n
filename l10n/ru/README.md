@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6096 |
+| translated | 6100 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -73,9 +73,9 @@ In alphabetical order of the English text.
 | [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to move threads. |
 | [3](strings-03.md) | Failed to open file externally | Memory summary |
 | [4](strings-04.md) | Memory tags | Project path |
-| [5](strings-05.md) | Project path must be an absolute path. | Show right panel |
-| [6](strings-06.md) | Show right panel (Ctrl + J) | Use Command, Control, or Alt with a key,… |
-| [7](strings-07.md) | Use Command, Control, or Alt with a key. | 🧠 Extended |
+| [5](strings-05.md) | Project path must be an absolute path. | Show pull request above the composer |
+| [6](strings-06.md) | Show QR for phone | Use bb in Russian, German, Simplified Ch… |
+| [7](strings-07.md) | Use bb in Russian, German, Simplified Ch… | 🧠 Extended |
 
 ## Templates
 

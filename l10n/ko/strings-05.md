@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This will open an application on this device. | 이 기기에서 애플리케이션이 열립니다. | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
+| This will stop current work. | 현재 작업이 중지됩니다. | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
+| This workflow panel has invalid run parameters. | 이 워크플로 패널의 실행 매개 변수가 올바르지 않습니다. | plugin workflows (text) | `src/bb-0.51-10.json` |
+| Thought | 생각함 | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-07.json` |
+| Thread | 스레드 | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
 | Thread actions | 스레드 작업 | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
 | Thread already running | 스레드가 이미 실행 중임 | index (title) | `src/bb-0.51-07.json` |
 | Thread archive confirmation | 스레드 보관 확인 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |

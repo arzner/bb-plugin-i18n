@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This version of the bb app can't sign in to bb on its own. | Ця версія застосунку bb не може сама увійти в bb. | root-compose (updateReason) | `src/bb-0.52-01.json` |
+| This will open an application on this device. | Буде відкрито застосунок на цьому пристрої. | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
+| This will stop current work. | Це зупинить поточну роботу. | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
+| This workflow panel has invalid run parameters. | Ця панель робочого процесу має неприпустимі параметри запуску. | plugin workflows (text) | `src/bb-0.51-10.json` |
+| Thought | Подумав | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-07.json` |
 | Thread | Тред | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
 | Thread actions | Дії з тредом | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
 | Thread already running | Тред уже виконується | index (title) | `src/bb-0.51-07.json` |

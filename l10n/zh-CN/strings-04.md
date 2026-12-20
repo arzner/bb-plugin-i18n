@@ -831,8 +831,12 @@
 | Project source unavailable | 项目源不可用 |  | `src/bb-0.51-03.json` |
 | Project Sources | 项目源 |  | `src/bb-0.51-03.json` |
 | Project worktree counts on this machine | 这台机器上各项目的工作树数量 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Project: Agent chooses | 项目：由智能体选择 |  | `core.json` |
+| Project: All projects | 项目：所有项目 |  | `core.json` |
+| Project: Loading projects… | 项目：正在加载项目… |  | `core.json` |
 | Project: No project | 项目：无项目 |  | `src/bb-0.51-03.json` |
 | Project: Personal | 项目：个人 |  | `core.json` |
+| Project: Work in a project | 项目：在项目中工作 |  | `core.json` |
 | Projects | 项目 | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.51-07.json` |
 | Projects group tasks under a shared key prefix. | 项目将任务归入同一个编号前缀下。 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Projects settings | 项目设置 |  | `src/bb-0.51-03.json` |
@@ -1007,9 +1011,5 @@
 | Reading shell output | 正在读取 shell 输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Reading task | 正在读取任务 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Reading task output | 正在读取任务输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Reading todos | 正在读取待办事项 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Ready | 就绪 | OnboardingFirstRun, plugin account-pool, plugin github-pr-status +1 (text, label) | `src/bb-0.51-07.json` |
-| Ready routes | 可用路由 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
-| Ready to code? | 准备好开始编码了吗？ | thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

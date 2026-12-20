@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6028 |
+| translated | 6032 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
@@ -71,10 +71,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Commit created |
 | [2](strings-02.md) | Commit failed | Fetching page |
 | [3](strings-03.md) | Fetching URL | Needs configuration |
-| [4](strings-04.md) | Needs input | Ready to code? |
-| [5](strings-05.md) | Ready to connect devices. | Stop all and move |
-| [6](strings-06.md) | Stop and add text | wrote plugin: tasks |
-| [7](strings-07.md) | XHigh | 🧠 Extended |
+| [4](strings-04.md) | Needs input | Reading task output |
+| [5](strings-05.md) | Reading todos | Steer when ready |
+| [6](strings-06.md) | Steer when ready (Enter) | Wrote a failing test |
+| [7](strings-07.md) | Wrote file | 🧠 Extended |
 
 ## Templates
 
