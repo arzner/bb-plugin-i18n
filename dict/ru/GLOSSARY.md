@@ -60,6 +60,7 @@ across the whole interface.
 | Laptop, Cloud (machine types in Settings → Machines → a machine → Machine type, next to Desktop and Server) | Ноутбук, Облако |
 | safe mode (plugins) | безопасный режим |
 | parent thread | родительский тред |
+| parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | родительский тред, like «дочерний тред»; «то же окружение» (no common short form) |
 | Parent (bare key in the thread info panel) | Родитель |
 | Default (an option) | Стандарт |
 | Default (badge of the default provider, Settings → Providers; `context.json`) | По умолчанию |

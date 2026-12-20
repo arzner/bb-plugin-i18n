@@ -4426,6 +4426,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "review requested": "已請求審閱",
   "review required": "需要審閱",
   "reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first": "審閱 GitHub PR，檢查變更的檔案，執行針對性測試，並優先傳回阻擋性問題",
+  "same env": "同一環境",
   "same environment": "同一環境",
   "same parent": "同一父項",
   "semver range": "semver 範圍",
@@ -4779,6 +4780,7 @@ export const context: readonly ContextEntry[] = [
   { en: "Closed", text: "已關閉", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
   { en: "error", text: "錯誤", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that failed, in a thread's timeline (\"Ran command npm test 3s error\", #271); the same word elsewhere (a plugin's state or value) stays as written" },
   { en: "interrupted", text: "已中斷", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written" },
+  { en: "parent", text: "父對話", condition: "markup", value: "mention-relation", note: "a thread's relation badge in the composer's mention menu (`@`), the thread being the parent of the one being written, like \"child thread\", \"same parent\" (#302); the row's hint \"<title> · parent\" reads it so too. A timeline row's lone \"parent\" is no badge (rows.json)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

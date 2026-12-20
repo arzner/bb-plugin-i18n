@@ -72,6 +72,11 @@
   "uk": "те саме середовище"
  },
  {
+  "en": "same env",
+  "uk": "те саме середовище",
+  "context": "plugin:composer/app · same-environment (the relation badge's short word in a narrow mention menu, #302)"
+ },
+ {
   "en": "same parent",
   "uk": "той самий батьківський тред"
  },

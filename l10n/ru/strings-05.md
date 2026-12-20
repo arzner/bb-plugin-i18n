@@ -638,6 +638,7 @@
 | Said | Сообщение | thread-detail (text) | `src/bb-0.52-01.json` |
 | Salem Sayed Abdel Gawad | *kept in English on purpose* |  | `src/wave2-04.json` |
 | Same as default | Как по умолчанию | plugin push-notifications (inherit) | `src/bb-0.50-plugins.json` |
+| same env | то же окружение | plugin composer (same-environment) | `src/bb-0.50-plugins.json` |
 | same environment | то же окружение | plugin composer (same-environment) | `src/bb-0.50-plugins.json` |
 | Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | Та же песочница по папкам, но запросы проверяются автоматически. Действия с высоким риском всё равно могут вернуться к тебе. | thread-and-compose (description) | `src/bb-0.52-01.json` |
 | same parent | тот же родитель | plugin composer (same-parent) | `src/bb-0.50-plugins.json` |
@@ -1006,6 +1007,5 @@
 | Show pairing code | Показать код сопряжения | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Show plugin metadata, such as pull request status, on each thread row. | Показывать метаданные плагинов, например статус пул-реквеста, в каждой строке треда. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Show project groups that have no visible threads when organized by project. | Показывать группы проектов без видимых тредов при организации по проектам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Show projects that keep warm worktrees | Показать проекты с готовыми рабочими деревьями | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

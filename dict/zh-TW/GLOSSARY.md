@@ -24,6 +24,7 @@ a few Taiwanese words read better there than Simplified characters or English.
 | thread | 對話 | an agent conversation; 執行緒 is a programming thread and wrong here |
 | new thread | 新對話 | |
 | child thread / parent thread | 子對話 / 父對話 | the bare key "Parent" is 父項 |
+| parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | 父對話; 同一環境 | like 子對話; 同一環境 is short already |
 | conversation | 對話 | same thing as a thread in bb |
 | side chat | 側邊對話 | also the plugin name |
 | turn | 回合 | "this turn" → 本回合 |

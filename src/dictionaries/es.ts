@@ -4383,6 +4383,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "review requested": "revisión solicitada",
   "review required": "revisión obligatoria",
   "reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first": "revisa una PR de GitHub, comprueba los archivos cambiados, ejecuta pruebas específicas y devuelve primero los hallazgos que bloquean",
+  "same env": "mismo entorno",
   "same environment": "mismo entorno",
   "same parent": "mismo padre",
   "semver range": "rango semver",
@@ -4745,6 +4746,7 @@ export const context: readonly ContextEntry[] = [
   { en: "Assignee", text: "Asignado", condition: "markup", value: "github-list-header", note: "the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Responsable» is wider than the column and runs into the next header, \"Status\" (#240)" },
   { en: "error", text: "error", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that failed, in a thread's timeline (\"Ran command npm test 3s error\", #271); the same word elsewhere (a plugin's state or value) stays as written" },
   { en: "interrupted", text: "interrumpido", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written" },
+  { en: "parent", text: "hilo padre", condition: "markup", value: "mention-relation", note: "a thread's relation badge in the composer's mention menu (`@`), the thread being the parent of the one being written, like \"child thread\", \"same parent\" (#302); the row's hint \"<title> · parent\" reads it so too. A timeline row's lone \"parent\" is no badge (rows.json)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

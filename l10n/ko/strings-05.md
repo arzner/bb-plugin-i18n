@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread's model options are still loading. | 이 스레드의 모델 옵션을 아직 불러오는 중입니다. | thread-detail (text) | `src/bb-0.51-07.json` |
 | This thread’s machine was removed. You can still view its history. | 이 스레드의 머신이 제거되었습니다. 기록은 계속 볼 수 있습니다. | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | 이 버전은 bb와 호환되지 않습니다. | ToolsView (text) | `src/bb-0.51-07.json` |
 | This version of the bb app can't sign in to bb on its own. | 이 버전의 bb 앱은 스스로 bb에 로그인할 수 없습니다. | root-compose (updateReason) | `src/bb-0.52-01.json` |

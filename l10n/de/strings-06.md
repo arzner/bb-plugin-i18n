@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Spawning agent | Erzeugt Agent | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
 | Spawns a new worktree | Erzeugt einen neuen Worktree | plugin tasks (aria-label, text) | `src/bb-0.50-34.json` |
 | Speak settings | Einstellungen für Sprachausgabe |  | `src/bb-0.50-13.json` |
 | Speak to check your microphone. | Sprich, um dein Mikrofon zu testen. | MicrophonePreferences (text) | `src/bb-0.50-16.json` |
@@ -1006,6 +1007,5 @@
 | Which connections agents can use in this project. A thread can still switch one off for itself. | Welche Verbindungen Agents in diesem Projekt nutzen können. Ein Thread kann eine trotzdem für sich ausschalten. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Which plugin draws your threads in the sidebar. | Welches Plugin deine Threads in der Seitenleiste darstellt. | PluginChoiceSettings (description) | `src/bb-0.50-21.json` |
 | Which profile's cookies should be copied into the BB browser? | Die Cookies welches Profils sollen in den BB-Browser kopiert werden? | SettingsView (text) | `src/bb-0.50-21.json` |
-| While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated. | Solange dies an ist, verbinden sich ältere Mobil-Apps nur über bb connect, und Plugins, die die API von bb direkt aufrufen, werden abgewiesen, bis sie aktualisiert sind. | SettingsView (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

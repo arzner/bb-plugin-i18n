@@ -48,6 +48,7 @@ conectar», «Ela se fecha sozinha».
 | new thread | nova conversa | the button "New thread" → «Nova conversa» |
 | New (the divider above unread messages in a thread; `context.json`) | Novas | agrees with the aria-label «Novas mensagens»; elsewhere "New" stays «Novo» |
 | child thread / parent thread | conversa filha / conversa mãe | the bare key "Parent" is «Mãe» |
+| parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | conversa mãe; mesmo ambiente | lowercase like «conversa filha»; no common short form of «ambiente» |
 | conversation | conversa | the same word: in bb a thread is a conversation |
 | side chat | chat lateral | also the plugin name |
 | turn | turno | «este turno», «turno do agente» |

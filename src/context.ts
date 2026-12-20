@@ -100,6 +100,11 @@ export type TimelineRowPart = (typeof TIMELINE_ROW_PARTS)[number];
  *   "interrupted", #271), the last span of the row's status decoration (bb
  *   0.52 thread-detail `mL` in `yL`). The same lowercase words elsewhere (a
  *   plugin's state, a tone, a value) are none.
+ * - `mention-relation`: a thread's relation badge in the composer's mention
+ *   menu (#302, bb 0.52 composer `lO`), "parent" there; the row's hint
+ *   reads the relation as its badge does. A timeline row's lone "parent"
+ *   (bb's fallback for a change that names no parent) is none: rows.json
+ *   reads it with its verb.
  *
  * The same words elsewhere (the GitHub plugin's search suggestions `is:open`
  * and `state:closed`, which are inserted into the query) hold no condition.
@@ -113,6 +118,7 @@ export const CONTEXT_MARKUPS = [
   "github-suggestion-hint",
   "github-list-header",
   "timeline-row-status",
+  "mention-relation",
 ] as const;
 
 export type ContextMarkup = (typeof CONTEXT_MARKUPS)[number];
