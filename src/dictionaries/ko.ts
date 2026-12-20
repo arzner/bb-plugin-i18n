@@ -4493,6 +4493,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Open workspace in {name}", text: "{name}에서 작업 영역 열기" },
   { en: "Ran {n} tool|Ran {n} tools", text: "도구 {n}개 실행함" },
   { en: "Collapse {n} child thread|Collapse {n} child threads", text: "하위 스레드 {n}개 접기" },
+  { en: "{n} active child thread|{n} active child threads", text: "활성 하위 스레드 {n}개" },
+  { en: "{n} active child thread, needs input: {name}|{n} active child threads, needs input: {name}", text: "활성 하위 스레드 {n}개, 입력 필요: {name}" },
   { en: "Allow network connection to {name}?", text: "{name}에 대한 네트워크 연결을 허용하시겠습니까?" },
   { en: "Tool: {name}", text: "도구: {name}" },
   { en: "Permission: Read {n} path|Permission: Read {n} paths", text: "권한: 경로 {n}개 읽기" },
@@ -4697,6 +4699,8 @@ export const context: readonly ContextEntry[] = [
   { en: "missing — assignee, label", text: "없음 — assignee, label", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235)" },
   { en: "Open", text: "열림", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)" },
   { en: "Closed", text: "닫힘", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
+  { en: "error", text: "오류", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that failed, in a thread's timeline (\"Ran command npm test 3s error\", #271); the same word elsewhere (a plugin's state or value) stays as written" },
+  { en: "interrupted", text: "중단", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written" },
 ];
 
 export const titles: readonly TitleEntry[] = [

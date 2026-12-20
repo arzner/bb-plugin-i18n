@@ -14,26 +14,73 @@
  *   commands (1 error)" for a name), so the translator splits it here and
  *   translates the summary and the status apart (translator.ts).
  *
+ * A single row of an agent's work that failed or was interrupted ends in
+ * bb's status the same way (#271): the word "error" or "interrupted" as the
+ * decoration's last span, after the duration when bb knows it (a context
+ * entry, `markup: timeline-row-status`, translates the word there), and in
+ * the row's hint "(error)", "(3s, error)".
+ *
  * Pure, no runtime imports.
  */
 
 /**
- * bb's status after a summary in its hint: the errors first, then the
- * interrupted steps, each only when there is one, as bb's `Ff` writes them
- * (plain digits, "error" or "errors").
+ * A duration as bb writes it before a single row's status (`$u` of a
+ * duration over a second: "3s", "1m 5s", "2h 7s").
  */
-const SUMMARY_STATUS = /^([\s\S]*\S) \((\d+ errors?(?:, \d+ interrupted)?|\d+ interrupted)\)$/;
+const DURATION = String.raw`\d+s|\d+m(?: \d+s)?|\d+h(?: \d+m)?(?: \d+s)?`;
+
+/**
+ * bb's status at the end of a row's hint (`Ff`), in parentheses: a work
+ * summary's counts of its steps, the errors first, then the interrupted
+ * steps, each only when there is one (plain digits, "error" or "errors");
+ * or a single row's own status, "error" or "interrupted", the duration
+ * before it when bb knows it ("(3s, error)", #271).
+ */
+const SUMMARY_STATUS = new RegExp(
+  String.raw`^([\s\S]*\S) \((?:(\d+ errors?(?:, \d+ interrupted)?|\d+ interrupted)|(?:(${DURATION}), )?(error|interrupted))\)$`,
+);
 
 /** A text that ends in Han or kana: Chinese and Japanese write full-width parentheses after it. */
 const ENDS_IN_CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]$/u;
+/** A text that starts so: Chinese and Japanese put the enumeration comma "、" before it. */
+const STARTS_IN_CJK = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+
+/** bb's status at the end of a row's hint, and what it says before it. */
+export interface SummaryStatus {
+  /** The row's text before the status, as bb wrote it ("Ran 2 commands"). */
+  readonly summary: string;
+  /**
+   * The status as bb writes it in the row's decoration: a summary's counts
+   * ("1 error", "2 errors, 1 interrupted") or a single row's word ("error",
+   * "interrupted").
+   */
+  readonly status: string;
+  /** Whether the status is a single row's word, not a summary's counts. */
+  readonly single: boolean;
+  /** The duration bb writes before a single row's word ("3s"), or `null`. */
+  readonly duration: string | null;
+}
 
 /**
- * The summary and bb's status of its steps in a work summary's hint, as bb
- * wrote them ("Ran 2 commands", "1 error"); `null` for a hint without one.
+ * The summary and bb's status in a timeline row's hint, as bb wrote them
+ * ("Ran 2 commands", "1 error"; "Image generation failed", "error", "3s");
+ * `null` for a hint without one.
  */
-export function splitSummaryStatus(hint: string): { readonly summary: string; readonly status: string } | null {
+export function splitSummaryStatus(hint: string): SummaryStatus | null {
   const found = SUMMARY_STATUS.exec(hint);
-  return found === null ? null : { summary: found[1]!, status: found[2]! };
+  if (found === null) return null;
+  const single = found[4] !== undefined;
+  return { summary: found[1]!, status: single ? found[4]! : found[2]!, single, duration: found[3] ?? null };
+}
+
+/**
+ * A single row's status in its hint again, from bb's duration (kept as bb
+ * wrote it) and the translated word: "3s, ошибка", with the enumeration
+ * comma before a Chinese or Japanese word ("3s、エラー").
+ */
+export function joinRowStatus(duration: string | null, word: string): string {
+  if (duration === null) return word;
+  return STARTS_IN_CJK.test(word) ? `${duration}、${word}` : `${duration}, ${word}`;
 }
 
 /**

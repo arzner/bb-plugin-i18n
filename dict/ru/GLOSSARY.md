@@ -543,6 +543,7 @@ machine's name stay as bb wrote them: "3 ч назад · Server".
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | Вопрос 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 из 3 |
 | {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 из 3, Вопрос 2 из 3 |
+| {n} active child thread(s), and while a child waits for an answer ", needs input: &lt;title&gt;: &lt;question&gt;" (the child threads card's toggle, its hint for screen readers, #270; the child's title and question stay as written) | Активные дочерние треды (3); Активные дочерние треды (3), требуется ввод: &lt;title&gt;: &lt;question&gt; |
 
 The lead "Delivering answers to" reads «Передача ответов на», like «Ожидание ответов на»: the count after it is in the accusative («на 2 вопроса»).
 
@@ -558,6 +559,7 @@ The lead "Delivering answers to" reads «Передача ответов на»,
 | file changes (after "Permission denied:"), web search (a search without queries) | изменения файлов, веб-поиск |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | назначено, освобождено от, передано |
 | &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | назначено родительскому треду, освобождено от родительского треда, передано родительскому треду |
+| error / interrupted (bb's status after a single row of an agent's work that failed or was interrupted, "Ran command npm test 3s error"; a context entry, `markup: timeline-row-status`, no general entry: a plugin's lowercase "error" stays as written; #271) | ошибка, прервано (as the summary's «прервано: {n}»); the hint «Файл прочитан (3s, ошибка)» |
 
 The leads report what happened in the neuter, like «Изменено», «Создано» and the status words after a thread («назначено тебе»): «Прочитано», «Прервано», «освобождено от». bb's fallback "parent" (a change that names no parent) takes its case from the verb, so each verb has a row entry with it (#213): «назначено родительскому треду», «освобождено от родительского треда», «передано родительскому треду».
 

@@ -478,6 +478,7 @@
 | Interactive preview of the bb app | bb 应用的交互式预览 |  | `src/bb-0.51-02.json` |
 | Interface | 界面 | SettingsView (title) | `src/bb-0.51-12.json` |
 | Interrupt (Control C) | 中断（Control C） | ThreadTerminalView (label) | `src/bb-0.51-14.json` |
+| interrupted | 已中断<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
 | Interrupted fetch: | 获取被中断： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Interrupted image generation | 图片生成被中断 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Interrupted image view: | 图片查看被中断： |  | `src/bb-0.51-02.json` |

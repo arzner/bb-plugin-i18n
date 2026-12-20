@@ -682,6 +682,7 @@ machine's name stay as bb wrote them: "3시간 전 · Server".
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | 질문 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 / 3 |
 | {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 / 3, 질문 2 / 3 |
+| {n} active child thread(s), and while a child waits for an answer ", needs input: &lt;title&gt;: &lt;question&gt;" (the child threads card's toggle, its hint for screen readers, #270; the child's title and question stay as written) | 활성 하위 스레드 3개; 활성 하위 스레드 3개, 입력 필요: &lt;title&gt;: &lt;question&gt; |
 
 ## The timeline's leads and parent changes (#201)
 
@@ -694,6 +695,7 @@ machine's name stay as bb wrote them: "3시간 전 · Server".
 | file changes, web search | 파일 변경, 웹 검색 |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | 상위 스레드에 할당됨: / 상위 스레드에서 해제됨: / 상위 스레드로 이동됨: |
 | &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | 상위 스레드에 할당됨, 상위 스레드에서 해제됨, 상위 스레드로 이동됨 |
+| error / interrupted (bb's status after a single row of an agent's work that failed or was interrupted, "Ran command npm test 3s error"; a context entry, `markup: timeline-row-status`, no general entry: a plugin's lowercase "error" stays as written; #271) | 오류, 중단 (as the summary's 오류 {n}개, 중단 {n}개); the hint 파일 읽음 (3s, 오류) |
 
 The verb of a parent change names the parent thread and ends in a colon before its title, so no particle follows a link. bb's fallback "parent" (a change that names no parent) is a row entry per verb (#213): the verb names the parent thread already, so the row drops the colon and splits it before the participle («상위 스레드에» + «할당됨»).
 
