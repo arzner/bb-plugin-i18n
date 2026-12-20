@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 
 import { TRAILING_PUNCTUATION } from "../src/translate.ts";
 import { DATA_LINE_LABELS } from "../src/approval-card.ts";
+import { PATTERNS, ROWS } from "../src/dictionaries/index.ts";
+import { patternsFor } from "../src/engine.ts";
 import {
   APPROVAL_DATA_LABELS,
   DEFAULT_ROUTES,
@@ -321,6 +323,20 @@ describe("list slots (#122)", () => {
     ];
     const translated = translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: templateSources(ja) });
     expect(translated("探索しました：2個のファイル、1回の検索")).toBe(true);
+    // The plugin joins an item that ends in kana or Han with 、 only (#260 review).
+    expect(translated("探索しました：2個のファイル, 1回の検索")).toBe(false);
+    const isTranslation = translationMatcher({
+      entries: [],
+      punctuation: TRAILING_PUNCTUATION.source,
+      templatePairs: templatePairSources(ja),
+    });
+    expect(isTranslation("Explored 2 files, 1 search", "探索しました：2個のファイル、1回の検索")).toBe(true);
+    expect(isTranslation("Explored 2 files, 1 search", "探索しました：2個のファイル, 1回の検索")).toBe(false);
+    // An item that ends in Latin text takes ", " in Japanese too.
+    const mixed = [...ja, { en: "{n} pull request|{n} pull requests", text: "{n}件の PR" }];
+    const both = translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: templateSources(mixed) });
+    expect(both("探索しました：2件の PR, 1回の検索")).toBe(true);
+    expect(both("探索しました：2件の PR、1回の検索")).toBe(false);
   });
 
   it("let the clipping check put the English list back", () => {
@@ -357,6 +373,35 @@ describe("list slots (#122)", () => {
     // "{n} min ago" is a count template, "{n}m ago" a spelling that is none.
     expect(isTranslation("Explored 2 files, 1 min ago", "Erkundet: 2 Dateien, vor 1 Min.")).toBe(true);
     expect(isTranslation("Explored 2 files, 1m ago", "Erkundet: 2 Dateien, vor 1 Min.")).toBe(false);
+  });
+});
+
+describe("list slots of the shipped dictionaries (#122)", () => {
+  it.each(Object.keys(PATTERNS))("count what the plugin writes for a mixed header as translated in %s", (locale) => {
+    const patterns = PATTERNS[locale];
+    const slots = rowSlotEntries(ROWS[locale]);
+    const lists = listSources(patterns);
+    const isTranslated = translatedMatcher({
+      list: [],
+      punctuation: TRAILING_PUNCTUATION.source,
+      sources: templateSources([...patterns, ...slots], lists.text),
+    });
+    const isTranslation = translationMatcher({
+      entries: [],
+      punctuation: TRAILING_PUNCTUATION.source,
+      templatePairs: templatePairSources([...patterns, ...slots], lists),
+    });
+    const matcher = patternsFor(locale);
+    for (const english of ["Explored 2 files, 1 search", "Exploring 1 file, 2 searches, 5 lists"]) {
+      const header = matcher.translate(english);
+      expect(header, english).not.toBeNull();
+      expect(isTranslated(header), header).toBe(true);
+      expect(isTranslation(english, header), header).toBe(true);
+      const counts = english.replace(/^\S+ /, "");
+      const piece = matcher.translateList(counts);
+      expect(isTranslated(piece), piece).toBe(true);
+      expect(isTranslation(counts, piece), piece).toBe(true);
+    }
   });
 });
 

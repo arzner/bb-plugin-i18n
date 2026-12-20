@@ -139,25 +139,33 @@ export const slug = (route) => route.replace(/[^a-z0-9]+/gi, "_").replace(/^_+|_
  * number, and a space ("{n} file").
  */
 const COUNT_ITEM = /^\{n\d*\} [^{}]*$/;
-/** Text that the plugin joins to the next item with 、 (src/patterns.ts). */
-const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+/**
+ * An item the plugin joins to the next one with 、: it ends in Han or kana
+ * (src/patterns.ts `ENDS_IN_CJK`); any other item takes ", ".
+ */
+const ENDS_IN_CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]$/u;
 
 /**
- * The regex source of a `{list}` whose items read one of `forms`, joined
- * with `separator` (a regex source). Matches nothing without forms.
+ * The regex source of a `{list}` whose items read one of `forms`, each
+ * joined to the next as the plugin joins it: with 、 after an item that
+ * ends in Han or kana, with ", " after any other (all of bb's English
+ * ones). Matches nothing without forms.
  */
-function listSource(forms, separator) {
+function listSource(forms) {
   if (forms.length === 0) return "(?!)";
-  const item = `(?:${[...new Set(forms)].map((form) => formSource(form, "(?!)")).join("|")})`;
-  return `${item}(?:${separator}${item})*`;
+  const unique = [...new Set(forms)];
+  const any = (list) => `(?:${list.map((form) => formSource(form, "(?!)")).join("|")})`;
+  const wide = unique.filter((form) => ENDS_IN_CJK.test(form));
+  const narrow = unique.filter((form) => !ENDS_IN_CJK.test(form));
+  const joined = [...(wide.length > 0 ? [`${any(wide)}、`] : []), ...(narrow.length > 0 ? [`${any(narrow)}, `] : [])];
+  return `(?:${joined.join("|")})*${any(unique)}`;
 }
 
 /**
  * The regex sources of a `{list}` from the count templates among `patterns`
  * (a language's patterns.json, as src/patterns.ts takes them): `en` reads
  * the English spellings bb joins with ", ", `text` the translated forms,
- * joined with ", ", or also with 、 in a language whose counts are written
- * in Han or kana.
+ * joined as the plugin joins them.
  */
 export function listSources(patterns) {
   const english = [];
@@ -168,10 +176,7 @@ export function listSources(patterns) {
     english.push(...items);
     translated.push(...text.split("|").map((form) => form.trim()));
   }
-  return {
-    en: listSource(english, ", "),
-    text: listSource(translated, translated.some((form) => CJK.test(form)) ? "(?:, |、)" : ", "),
-  };
+  return { en: listSource(english), text: listSource(translated) };
 }
 
 /** One form of a template as regex source, unanchored; `list` stands for a `{list}`. */
