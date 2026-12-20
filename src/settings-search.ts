@@ -61,7 +61,7 @@
  * Entries whose English keys and translations fold the same are one entry
  * of the index, the better one (`preferred`): a label over a fragment or a
  * message ("Loading models" over ": Loading models..."), a key without
- * leading punctuation, the shorter key.
+ * leading punctuation, the key with less punctuation.
  *
  * What is not offered: entries whose English key already contains the query
  * as bb's own search compares it (`bbNormalize`: brand names, English words
@@ -370,14 +370,24 @@ export function isLabelKey(key: string): boolean {
  * over a description or a message (`isLabelKey`), then a key that starts
  * with a word over one that starts with punctuation ("Archived" over
  * "(archived)"; a collected fragment like ": Loading models..." starts with
- * it), then the shorter key, which bb's own search matches more widely
- * ("Creating…" over "Creating..."). On a tie the first entry stays.
+ * it), then the key with fewer punctuation marks and spaces ("Creating…"
+ * over "Creating...", "Ctrl+Enter" over "Ctrl + Enter"). The words of the
+ * two are the same as the index folds them; only what bb's own search
+ * compares as typed differs (case, diacritics, a ligature such as "ﬁ"), and
+ * there neither is known to be bb's: on a tie the first entry stays.
  */
 function preferred(key: string, label: boolean, kept: IndexEntry): boolean {
   if (label !== kept.label) return label;
   const word = WORD_START.test(key);
   if (word !== WORD_START.test(kept.key)) return word;
-  return key.length < kept.key.length;
+  return punctuationIn(key) < punctuationIn(kept.key);
+}
+
+/** How many characters of `text` are not letters, digits or marks. */
+function punctuationIn(text: string): number {
+  let count = 0;
+  for (const char of text) if (!WORD_CHAR.test(char)) count += 1;
+  return count;
 }
 
 interface PreparedToken extends Token {

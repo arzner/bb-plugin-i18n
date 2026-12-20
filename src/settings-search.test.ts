@@ -216,17 +216,24 @@ describe("the index", () => {
       // Leading punctuation, both labels.
       ["(archived)", "（已归档）"],
       ["Archived", "已归档"],
-      // Two messages: the shorter key.
+      // Two messages: the one with less punctuation.
       ["Creating...", "正在创建..."],
       ["Creating…", "正在创建…"],
-      // A tie: the first stays.
+      // Ties: the first stays. bb's search compares case and a ligature as
+      // typed, so neither key is known to be bb's.
       ["Agent Annotations", "智能体批注"],
       ["Agent annotations", "智能体批注"],
+      ["Configuration", "配置"],
+      ["Con\ufb01guration", "配置"],
       // The better one first: it stays.
       ["Default", "默认"],
       ["(default)", "（默认）"],
+      // The better one takes the first one's place in dictionary order.
+      ["(home)", "Ort"],
+      ["Page", "Ort"],
+      ["Home", "Ort"],
     ]);
-    expect(duplicates.size).toBe(6);
+    expect(duplicates.size).toBe(9);
     const offered = (query: string) => duplicates.search(query).map((hit) => [hit.key, hit.value, hit.label, hit.rank]);
     expect(offered("正在加载模型")).toEqual([
       ["Loading models", "正在加载模型", true, RANK.exact],
@@ -236,6 +243,8 @@ describe("the index", () => {
     expect(offered("正在创建")).toEqual([["Creating…", "正在创建…", false, RANK.exact]]);
     expect(offered("智能体批注")).toEqual([["Agent Annotations", "智能体批注", true, RANK.exact]]);
     expect(offered("默认")).toEqual([["Default", "默认", true, RANK.exact]]);
+    expect(offered("配置")).toEqual([["Configuration", "配置", true, RANK.exact]]);
+    expect(offered("ort").map(([key]) => key)).toEqual(["Home", "Page"]);
   });
 
   it("leaves to bb what the English key already contains", () => {
@@ -412,7 +421,13 @@ describe.each(REGISTRY)("settings search in %s", (locale) => {
     const plainLabel = (key: string) => isLabelKey(key) && /^[\p{L}\p{N}]/u.test(key.trim());
     const all = [...Object.entries(dictionary), ...CONTEXT[locale].map((entry) => [entry.en, entry.text] as const)];
     const id = (key: string, value: string) => `${fold(key, "en")}\u0000${fold(value, locale)}`;
-    const labels = new Set(all.filter(([key]) => plainLabel(key)).map(([key, value]) => id(key, value)));
+    // Not a label kept in English: the index leaves that out, and a
+    // fragment of it ("App links:" → "App-Links:") stays the only entry.
+    const indexed = (key: string, value: string) =>
+      fold(value, locale).length > 0 && (fold(value, locale) !== fold(key, "en") || bbNormalize(value) !== bbNormalize(key));
+    const labels = new Set(
+      all.filter(([key, value]) => plainLabel(key) && indexed(key, value)).map(([key, value]) => id(key, value)),
+    );
     let checked = 0;
     for (const [key, value] of all) {
       if (plainLabel(key) || !labels.has(id(key, value))) continue;
