@@ -6,6 +6,21 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| wrote plugin: tasks | 已编写插件：tasks |  | `src/bb-0.51-05.json` |
+| XHigh | 极高 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
+| Yellow | 黄色 | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-13.json` |
+| Yes | 是 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-09.json` |
+| Yesterday | 昨天 | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |
+| You | 你 | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-11.json` |
+| You can close this window. | 你可以关闭此窗口。 | index (message) | `src/bb-0.51-07.json` |
+| You can revoke any machine at any time from the connect dashboard. Revoking it ends its address immediately. | 你可以随时在 connect 仪表板中撤销任意机器。撤销后其地址立即失效。 |  | `src/bb-0.51-05.json` |
+| You decided not to fix it | 你决定不修复 |  | `src/bb-0.51-05.json` |
+| You dismissed it | 你已忽略 |  | `src/bb-0.51-05.json` |
+| You do not have permission to rename this item. | 你没有重命名此项目的权限。 | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
+| You marked it fixed | 你已标记为已修复 |  | `src/bb-0.51-05.json` |
+| You said it isn't an issue | 你表示这不是问题 |  | `src/bb-0.51-05.json` |
+| You're all caught up | 你已处理完所有事项 |  | `src/bb-0.51-05.json` |
+| You've already claimed an address on this account. | 你已在此账号上认领了一个地址。 |  | `src/bb-0.51-05.json` |
 | Your bb will be reachable again at: | 你的 bb 将可以再次通过以下地址访问： | plugin connect (text) | `src/bb-0.51-05.json` |
 | Your bb will live at | 你的 bb 的地址将是 |  | `src/bb-0.51-05.json` |
 | Your bb, reachable anywhere | 你的 bb，随处可达 |  | `src/bb-0.51-05.json` |

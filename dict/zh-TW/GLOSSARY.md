@@ -56,6 +56,9 @@ a few Taiwanese words read better there than Simplified characters or English.
 | memory (agent memory) | 記憶 | |
 | memory (RAM) | 記憶體 | |
 | terminal | 終端機 | |
+| filesystem | 檔案系統 | |
+| snapshot (of a sandbox or a filesystem) | 快照 | |
+| compute (a cloud machine's running resource) | 計算資源 | |
 | panel | 面板 | |
 | pane | 窗格 | |
 | sidebar | 側邊欄 | |

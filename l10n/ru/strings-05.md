@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Project name: | Имя проекта: | ProjectPathDialog (text) | `src/batch4.json` |
+| Project path | Путь к проекту | ProjectPathDialog, RemotePathBrowser (aria-label) | `core.json` |
+| Project path must be an absolute path. | Путь проекта должен быть абсолютным. | index (text) | `src/bb-0.50.json` |
+| Project path must point to a project directory, not the filesystem root. | Путь проекта должен указывать на папку проекта, а не на корень файловой системы. | index (text) | `src/bb-0.50.json` |
+| Project settings | Настройки проекта | index, plugin thread-list (aria-label, text) | `src/batch1.json` |
+| Project source has no commits. Create an initial commit before creating a worktree | В исходном репозитории проекта нет коммитов. Создай начальный коммит перед созданием рабочего дерева |  | `src/wave2-02.json` |
+| Project source unavailable | Источник проекта недоступен |  | `src/wave2-10.json` |
 | Project Sources | Источники проекта |  | `src/batch3.json` |
 | Project worktree counts on this machine | Число рабочих деревьев проектов на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Project: No project | Проект: Без проекта |  | `src/wave6.json` |
@@ -487,6 +494,7 @@
 | Restore split | Восстановить разделение | workspace-route (text) | `src/bb-0.50.json` |
 | Restore the folder, then reload. | Восстанови папку и перезагрузи. | ToolsView (text) | `src/bb-0.50.json` |
 | Restore workspace | Восстановить рабочее пространство |  | `src/bb-0.50.json` |
+| Restoring the sandbox… | Восстановление песочницы… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Restoring... | Восстановление... | thread-detail (pendingLabel) | `src/bb-0.50.json` |
 | Restoring… | Восстановление… | thread-unarchive-button (text) | `src/bb-0.50.json` |
 | Result | Результат | plugin workflows (text) | `src/bb-0.50-plugins.json` |
@@ -499,6 +507,7 @@
 | Resumed agent | Агент возобновлён | plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
 | Resuming | Возобновление | plugin-frontend, plugin git (text) | `src/bb-0.50.json` |
 | Resuming agent | Возобновляет агента | plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |
+| Resuming… | Возобновление… | server (statusMessage) | `src/bb-0.52-03.json` |
 | Retention (days) | Хранение (дни) | plugin workflows (label) | `src/bb-0.50-plugins.json` |
 | Retention days | Дней хранения | plugin workflows (label) | `src/bb-0.50-plugins.json` |
 | Retrieve relevant durable BB memories or save verified knowledge useful to future threads. | Извлечение долговременных воспоминаний BB или сохранение проверенных знаний для будущих тредов. |  | `src/wave6.json` |
@@ -592,6 +601,7 @@
 | Run started | Запуск начат | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | Запусти команду из треда или передай значение через --header или --bearer-stdin. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | Запусти команду с --help, чтобы увидеть допустимые значения. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Run the enrollment command shown below | Выполни команду подключения, показанную ниже | server (report.step) | `src/bb-0.52-03.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Выполни эту команду на машине, которую хочешь добавить. Она установит bb и будет держать машину подключённой к этому серверу. | AddMachineDialog (text) | `src/wave2-10.json` |
 | Running | Выполняется | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/batch2.json` |
 | Running advisor\_review | Выполняется advisor\_review |  | `src/wave6.json` |
@@ -656,6 +666,7 @@
 | Saving name | Сохранение названия | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.50.json` |
 | Saving overwrites the edits made outside bb. | Сохранение перезапишет правки, сделанные вне bb. |  | `src/pi-gateways.json` |
 | Saving plugin settings failed | Не удалось сохранить настройки плагина |  | `src/wave2-10.json` |
+| Saving the filesystem before terminating compute. | Сохранение файловой системы перед остановкой вычислительного ресурса. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Saving… | Сохранение… | AddMachineDialog, ProjectsSettingsSection, QueuedMessagesList +7 (text, label) | `core.json` |
 | Sawyer Hood | *kept in English on purpose* |  | `src/wave2-01.json` |
 | Sawyer’s Hermes | *kept in English on purpose* |  | `src/wave2-10.json` |
@@ -915,6 +926,7 @@
 | Settings… | Настройки… | thread-detail (text) | `src/bb-0.51.json` |
 | Setup guide | Руководство по настройке | SettingsView, thread-detail (text, label, title) | `src/batch4.json` |
 | Setup method | Способ настройки | root-compose (aria-label) | `src/batch2.json` |
+| Setup runs again in the warm worktree after its folders moved | Настройка снова запустится в готовом рабочем дереве после перемещения его папок | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | Шаги настройки | OnboardingFirstRun (aria-label) | `src/bb-0.50.json` |
 | Shane Logsdon | *kept in English on purpose* |  | `src/wave2-04.json` |
 | Share anonymous usage data | Делиться анонимными данными об использовании | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
@@ -995,17 +1007,5 @@
 | Show projects that keep warm worktrees | Показать проекты с готовыми рабочими деревьями | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
 | Show provider CLI updates in the sidebar | Показывать обновления CLI провайдеров в боковой панели | SettingsView (text) | `src/bb-0.51.json` |
 | Show provider environment resolution and unhandled provider events for troubleshooting. | Показывать разрешение окружения провайдера и необработанные события провайдера для диагностики. | SettingsView (description) | `src/wave5.json` |
-| Show pull request above the composer | Показывать пул-реквест над полем ввода | plugin github-pr-status (label) | `src/wave5.json` |
-| Show QR for phone | Показать QR-код для телефона |  | `src/wave2-07.json` |
-| Show queued messages | Показать сообщения в очереди |  | `src/wave2-01.json` |
-| Show raw provider events bb does not recognize. Development builds always show these events. | Показывать необработанные события провайдера, которые не распознаёт bb. В сборках для разработки такие события показываются всегда. |  | `src/wave2-02.json` |
-| Show right panel | Показать правую панель | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `core.json` |
-| Show right panel (Ctrl + J) | Показать правую панель (Ctrl + J) |  | `core.json` |
-| Show right panel (⌘ J) | Показать правую панель (⌘ J) |  | `src/wave5.json` |
-| Show session cost, plan usage, and what's contributing to your limits | Показывать стоимость сессии, расход по плану и что расходует твои лимиты |  | `src/wave5.json` |
-| Show setup guide | Показать руководство по настройке | SettingsView (text) | `src/wave5.json` |
-| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Показывать краткие сводки команд, которые читают, выводят список или ищут файлы. Отключи, чтобы видеть текст команды и разворачивать каждую для просмотра вывода. | SettingsView (description) | `src/wave5.json` |
-| Show shortcut badges after holding Command or Control. | Показывать значки горячих клавиш при удержании Command или Control. | SettingsView (description) | `src/wave2-02.json` |
-| Show source | Показать исходник | plugin inline-vis (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

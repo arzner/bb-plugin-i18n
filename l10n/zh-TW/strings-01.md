@@ -410,6 +410,7 @@
 | Blue | 藍色 | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-01.json` |
 | Board | 看板 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Bold | 粗體 | core, plugin tasks (label, text) | `src/bb-0.51-08.json` |
+| Bootstrapping machine | 正在初始化機器 | server (report.step) | `src/bb-0.52-03.json` |
 | Branch | 分支 | PluginBranchPicker, plugin environment-project-checkout, plugin git +3 (anchor, aria-label, label +3) | `src/bb-0.51-01.json` |
 | Branch changes are unavailable because this checkout could not be inspected. | 無法檢查此工作副本，因此無法變更分支。 | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
 | Branch from: | 分支來源： | PluginBranchPicker, plugin environment-git-worktree, plugin environment-project-checkout +1 (label, text) | `src/bb-0.51-01.json` |
@@ -998,6 +999,7 @@
 | Created task | 已建立任務 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Creating | 正在建立 | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating task | 正在建立任務 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Creating the sandbox… | 正在建立沙箱… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | 正在建立對話 | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating... | 正在建立… | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | 正在建立… | plugin github (text) | `src/bb-0.51-08.json` |
@@ -1011,7 +1013,5 @@
 | Current: | 目前： | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | 自訂 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
-| Custom agents | 自訂代理程式 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| Custom date and time | 自訂日期和時間 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

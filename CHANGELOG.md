@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.43 (bb 0.52.0)
+## 0.12.45 (bb 0.52.0)
 
 - The sidebar's toggle of a thread with child threads keeps the thread's
   title whole in all nine languages (#154). bb writes its hint as
@@ -17,6 +17,25 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "threads" or "Collapse Collapse", a section named "section": "Collapse
   section section") is read at the place that makes it a name; in a
   group's header such a hint used to stay English.
+
+## 0.12.44 (bb 0.52.0)
+
+- A machine's lifecycle message is translated in all nine languages (#174):
+  the text bb's server writes while it pauses, resumes or removes a machine,
+  in the machine's status line ("Pausing · Saving the filesystem before
+  terminating compute. · Linux · paired 2m ago" → «Приостановка · Сохранение
+  файловой системы перед остановкой вычислительного ресурса. · Linux ·
+  сопряжена 2 мин назад»), the notice below it and its entry among the
+  issues in Settings. The snapshot of bb's strings now reads these messages
+  from the server bundle (`statusMessage` of `updateHost`/`insertHost`) and
+  the steps providers report (`report.step(…)`, the Modal sandbox's
+  "Snapshotting the filesystem…", the manual machine's enrollment steps, also
+  each branch of a conditional step), so a new bb release brings its new
+  messages along: 15 strings in bb 0.52.0. Spanish and Brazilian Portuguese
+  word a cloud machine's compute as «recursos de cómputo» and «recursos
+  computacionais», also in the existing warning about removing a machine.
+  A message with an error inside ("Machine resume failed: …") stays
+  English, the line around it translated.
 
 ## 0.12.42 (bb 0.52.0)
 

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4836 |
+| translated | 4851 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not scan this machine. |
-| [2](strings-02.md) | Could not send this response. Try again… | Installs |
-| [3](strings-03.md) | Installs itself when you're idle | Plugin installation failed |
-| [4](strings-04.md) | Plugin installation queued | Start thread |
-| [5](strings-05.md) | Start using bb | → rendering first cut |
+| [1](strings-01.md) | % left | Could not save — unsaved changes |
+| [2](strings-02.md) | Could not scan this machine. | Installing |
+| [3](strings-03.md) | Installing plugin… | Plugin dispatch hook failed |
+| [4](strings-04.md) | Plugin examples | Start |
+| [5](strings-05.md) | Start a background fetch of origin, or o… | → rendering first cut |
 
 ## Templates
 

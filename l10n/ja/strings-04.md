@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin examples | プラグインの例 | ToolsView (tablistLabel) | `src/bb-0.51-04.json` |
+| Plugin files are missing. | プラグインのファイルが見つかりません。 | ToolsView (text) | `src/bb-0.51-04.json` |
+| Plugin Guide is unavailable in the catalog. | カタログにプラグインガイドがありません。 | ToolsView (text) | `src/bb-0.51-04.json` |
+| Plugin install cancelled | プラグインのインストールをキャンセルしました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
+| Plugin installation failed | プラグインのインストールに失敗しました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin installation queued | プラグインのインストールをキューに追加しました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin installed | プラグインをインストールしました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin is up to date | プラグインは最新です | PluginUpdateJobsHost (text) | `src/bb-0.51-04.json` |
@@ -47,8 +52,10 @@
 | Preparing a command… | コマンドを準備しています… | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | Preparing a reconnect command… | 再接続コマンドを準備しています… | MachineRenameDialog (text) | `src/bb-0.51-04.json` |
 | Preparing an enrollment command… | 登録コマンドを準備しています… | AddMachineDialog (text) | `src/bb-0.51-04.json` |
+| Preparing machine enrollment | マシンの登録を準備しています | server (report.step) | `src/bb-0.52-05.json` |
 | Presented plan | プランを提示しました | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Presenting plan | プランを提示中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | このマシンを保全しています。ファイルシステムを保存する前に、実行中のターンは中断され、開いているターミナルは閉じられます。 | server (statusMessage) | `src/bb-0.52-05.json` |
 | Preset | プリセット | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | Presets | プリセット | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Presets available when dispatching a task to an agent. | タスクをエージェントに割り当てるときに使えるプリセット。 | plugin tasks (text) | `src/bb-0.51-08.json` |
@@ -452,6 +459,7 @@
 | Restore split | 分割を元に戻す | workspace-route (text) | `src/bb-0.51-05.json` |
 | Restore the folder, then reload. | フォルダーを復元してから再読み込みしてください。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Restore workspace | ワークスペースを復元 |  | `src/bb-0.51-05.json` |
+| Restoring the sandbox… | サンドボックスを復元しています… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-05.json` |
 | Restoring... | 復元中… | thread-detail (pendingLabel) | `src/bb-0.51-05.json` |
 | Restoring… | 復元中… | thread-unarchive-button (text) | `src/bb-0.51-05.json` |
 | Result | 結果 | plugin workflows (text) | `src/bb-0.51-08.json` |
@@ -463,6 +471,7 @@
 | Resumed agent | エージェントを再開しました | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Resuming | 再開中 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 | Resuming agent | エージェントを再開中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Resuming… | 再開中… | server (statusMessage) | `src/bb-0.52-05.json` |
 | Retention (days) | データ保持期間（日） | plugin workflows (label) | `src/bb-0.51-10.json` |
 | Retention days | 保持日数 | plugin workflows (label) | `src/bb-0.51-10.json` |
 | Retry | 再試行 | OnboardingFirstRun, SettingsView, ThreadTerminalPanel +16 (action, actionTooltip, buttonLabel +3) | `src/bb-0.51-05.json` |
@@ -539,6 +548,7 @@
 | Run started | 実行を開始しました | plugin automations (text) | `src/bb-0.52-03.json` |
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | スレッドからコマンドを実行するか、--header または --bearer-stdin で値を渡してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | 使用できる値は --help を付けてコマンドを実行して確認してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Run the enrollment command shown below | 下に表示された登録コマンドを実行してください | server (report.step) | `src/bb-0.52-05.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | 追加するマシンでこのコマンドを実行してください。bb がインストールされ、マシンはこのサーバーに接続されたままになります。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | 実行中 | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | エージェント実行中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
@@ -587,6 +597,7 @@
 | Saved prompt | 保存済みのプロンプト | plugin automations (aria-label) | `src/bb-0.52-03.json` |
 | Saved secret · enter to replace | 保存済みのシークレット · 入力すると置き換え | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
 | Saving name | 名前を保存中 | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.51-05.json` |
+| Saving the filesystem before terminating compute. | コンピューティングリソースを終了する前に、ファイルシステムを保存しています。 | server (statusMessage) | `src/bb-0.52-05.json` |
 | Saving… | 保存しています… | AddMachineDialog, ProjectsSettingsSection, QueuedMessagesList +7 (text, label) | `src/bb-0.51-05.json` |
 | Scan | スキャン | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Scan again | 再スキャン | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
@@ -795,6 +806,7 @@
 | Settings… | 設定… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Setup guide | セットアップガイド | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-05.json` |
 | Setup method | セットアップ方法 | root-compose (aria-label) | `src/bb-0.51-05.json` |
+| Setup runs again in the warm worktree after its folders moved | フォルダーが移動したため、準備済みワークツリーでセットアップを再実行します | plugin environment-git-worktree (report.step) | `src/bb-0.52-05.json` |
 | Setup steps | セットアップ手順 | OnboardingFirstRun (aria-label) | `src/bb-0.51-05.json` |
 | Share anonymous usage data | 匿名の利用データを共有 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 | Shared | 共有 | plugin skills (label, text) | `src/bb-0.51-05.json` |
@@ -947,6 +959,7 @@
 | Skipped | スキップ済み | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-05.json` |
 | Skipped until a newer version | 新しいバージョンまでスキップ | SettingsView (text) | `src/bb-0.51-05.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | アイドル状態がこの時間続いたら、サンドボックスのスナップショットを作成して停止します。0 にすると、Modal のサンドボックスの上限である24時間まで実行し続けます。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-10.json` |
+| Snapshotting the filesystem… | ファイルシステムのスナップショットを作成しています… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-05.json` |
 | Some changes could not be saved. Your edits are retained; try saving again. | 一部の変更を保存できませんでした。編集内容は残っています。もう一度保存してください。 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
 | Some plugins did not start | 一部のプラグインが起動しませんでした | index (text) | `src/bb-0.51-05.json` |
 | Some terminal output was unavailable after reconnect | 再接続後、ターミナルの出力の一部を取得できませんでした | ThreadTerminalView (text) | `src/bb-0.51-05.json` |
@@ -993,18 +1006,5 @@
 | Star prompt | プロンプトにスターを付ける | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
 | Starred | スター付き | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Start | 開始 | plugin github (text) | `src/bb-0.51-09.json` |
-| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 環境のリポジトリで origin（origin がない場合は唯一のリモート）のフェッチをバックグラウンドで開始します。リポジトリごとに最大30秒に1回です。更新されたブランチは branches で届きます。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-05.json` |
-| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | デスクでタスクを始めて、どこからでも進み具合を確認できます。これらは後で設定から変更できます。 | OnboardingFirstRun (description) | `src/bb-0.51-05.json` |
-| Start a thread in the active project. | 現在のプロジェクトでスレッドを開始します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Start again | 最初からやり直す | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude in Chrome のブラウザーツール付きで Claude Code を起動します。ホストに Chrome 拡張機能と claude.ai へのログインが必要です。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
-| Start fresh context in this thread | このスレッドで新しいコンテキストを開始 |  | `src/bb-0.52-04.json` |
-| Start from an example | 例から始める | ToolsView (text) | `src/bb-0.51-05.json` |
-| Start from: | 起点： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-09.json` |
-| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 週間クォータのリセットが最も早いアカウントから始め、失効する前に使い切ります。リセット時刻が不明なアカウントは最後になります。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | アクティブな会話が最も少ないアカウントから始めます。会話数が同じ場合は、週間クォータの残りが最も多いアカウントを選びます。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Start side chat | サイドチャットを開始 | plugin side-chat (title) | `src/bb-0.51-09.json` |
-| Start terminal | ターミナルを起動 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-05.json` |
-| Start thread | スレッドを開始 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

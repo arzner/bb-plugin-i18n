@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Custom agents | Власні агенти | plugin provider-acp (label) | `src/bb-0.51-11.json` |
+| Custom date and time | Власні дата й час | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | Власні середовища, плагіни машин і керування браузером | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | Власні інструкції | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 | Custom section ids that are collapsed. | ID згорнутих власних розділів. | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -264,6 +266,7 @@
 | Entering worktree | Входить у робоче дерево | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Environment | Середовище | ThreadInfoEntries, plugin-frontend, plugin automations +5 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
 | Environment actions | Дії із середовищем | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
+| Environment cleanup failed | Не вдалося очистити середовище | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | Не вдалося створити середовище | index (text) | `src/bb-0.52-01.json` |
 | Environment file contents | Вміст файлу середовища | ProjectsSettingsSection (aria-label) | `src/bb-0.51-02.json` |
 | Environment ids whose rows are collapsed. | ID середовищ, рядки яких згорнуто. | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -1007,8 +1010,5 @@
 | Loading image | Завантаження зображення | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
 | Loading image… | Завантаження зображення… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
 | Loading latest messages… | Завантаження останніх повідомлень… | thread-detail (text) | `src/bb-0.51-03.json` |
-| Loading launch options… | Завантаження параметрів запуску… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
-| Loading limits… | Завантаження лімітів… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
-| Loading memories… | Завантаження спогадів… | plugin memory (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

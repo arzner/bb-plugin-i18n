@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload usage data | 사용량 데이터 다시 불러오기 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Reload window | 창 다시 불러오기 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reloading file | 파일 다시 불러오는 중 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
+| Reloading usage data | 사용량 데이터 다시 불러오는 중 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Reloading… | 다시 불러오는 중… | ToolsView (label) | `src/bb-0.51-05.json` |
+| Remote | 원격 | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Remote access | 원격 액세스 | plugin connect (label) | `src/bb-0.51-11.json` |
 | Remote access and hosted services start once it does. | 그 작업이 끝나면 원격 액세스와 호스팅 서비스가 시작됩니다. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access and hosted services use this account. | 원격 액세스와 호스팅 서비스는 이 계정을 사용합니다. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | getbb.app을 통한 원격 액세스 — 이 bb에 https://\<handle\>.getbb.app으로 접속할 수 있게 됩니다. 모든 원격 액세스를 차단하려면 사용 안 함으로 설정하세요. | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
@@ -125,6 +132,7 @@
 | Restore split | 분할 복원 | workspace-route (text) | `src/bb-0.51-05.json` |
 | Restore the folder, then reload. | 폴더를 복원한 다음 다시 불러오세요. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Restore workspace | 작업 영역 복원 |  | `src/bb-0.51-05.json` |
+| Restoring the sandbox… | 샌드박스를 복원하는 중… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Restoring... | 복원하는 중… | thread-detail (pendingLabel) | `src/bb-0.51-05.json` |
 | Restoring… | 복원하는 중… | thread-unarchive-button (text) | `src/bb-0.51-05.json` |
 | Result | 결과 | plugin workflows (text) | `src/bb-0.51-10.json` |
@@ -134,6 +142,7 @@
 | Resumed agent | 에이전트 재개함 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Resuming | 재개하는 중 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 | Resuming agent | 에이전트 재개 중 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Resuming… | 재개하는 중… | server (statusMessage) | `src/bb-0.52-03.json` |
 | Retention (days) | 보존 기간(일) | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Retention days | 보존 일수 | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Retry | 다시 시도 | OnboardingFirstRun, SettingsView, ThreadTerminalPanel +16 (action, actionTooltip, buttonLabel +3) | `src/bb-0.51-05.json` |
@@ -203,6 +212,7 @@
 | Run in PowerShell | PowerShell에서 실행 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | 스레드에서 명령을 실행하거나 --header 또는 --bearer-stdin으로 값을 전달하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | 허용되는 값은 --help를 붙여 명령을 실행해 확인하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Run the enrollment command shown below | 아래에 표시된 등록 명령을 실행하세요 | server (report.step) | `src/bb-0.52-03.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | 추가할 머신에서 이 명령을 실행하세요. bb를 설치하고 머신이 이 서버에 계속 연결되도록 합니다. | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | 실행 중 | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | 에이전트 실행 중 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -247,6 +257,7 @@
 | Saved drafts, browser annotations, and live browser previews | 저장된 임시 메시지, 브라우저 주석, 실시간 브라우저 미리 보기 | SettingsView (headline) | `src/bb-0.51-05.json` |
 | Saved secret · enter to replace | 저장된 시크릿 · 입력하면 대체됨 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
 | Saving name | 이름 저장 중 | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.51-05.json` |
+| Saving the filesystem before terminating compute. | 컴퓨팅 리소스를 종료하기 전에 파일 시스템을 저장하는 중입니다. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Saving… | 저장하는 중… | AddMachineDialog, ProjectsSettingsSection, QueuedMessagesList +7 (text, label) | `src/bb-0.51-05.json` |
 | Scan | 검사 | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan again | 다시 검색 | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
@@ -444,6 +455,7 @@
 | Settings… | 설정… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Setup guide | 설정 가이드 | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
 | Setup method | 설정 방법 | root-compose (aria-label) | `src/bb-0.51-06.json` |
+| Setup runs again in the warm worktree after its folders moved | 폴더가 이동되어 준비된 워크트리에서 설정을 다시 실행합니다 | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | 설정 단계 | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
 | Share anonymous usage data | 익명 사용 데이터 공유 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
 | Shared | 공유됨 | plugin skills (label, text) | `src/bb-0.51-06.json` |
@@ -583,6 +595,7 @@
 | Skipped | 건너뜀 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
 | Skipped until a newer version | 새 버전이 나올 때까지 건너뜀 | SettingsView (text) | `src/bb-0.51-06.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 유휴 상태가 이 시간만큼 지속되면 샌드박스의 스냅샷을 만들고 중지합니다. 0이면 Modal의 24시간 샌드박스 한도까지 계속 실행합니다. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| Snapshotting the filesystem… | 파일 시스템 스냅샷을 만드는 중… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Some changes could not be saved. Your edits are retained; try saving again. | 일부 변경 사항을 저장하지 못했습니다. 편집한 내용은 유지되니 다시 저장해 보세요. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
 | Some plugins did not start | 일부 플러그인이 시작되지 않았습니다 | index (text) | `src/bb-0.51-06.json` |
 | Some terminal output was unavailable after reconnect | 다시 연결한 후 일부 터미널 출력을 사용할 수 없었습니다 | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
@@ -643,6 +656,7 @@
 | Started workflow | 워크플로 시작함 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
 | Starting | 시작하는 중 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
 | Starting background command | 백그라운드 명령 시작 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Starting enrolled machine | 등록된 머신을 시작하는 중 | server (report.step) | `src/bb-0.52-03.json` |
 | Starting sign in… | 로그인을 시작하는 중… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
 | Starting terminal | 터미널 시작하는 중 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
 | Starting terminal… | 터미널을 시작하는 중… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
@@ -993,19 +1007,5 @@
 | Thread context | 스레드 컨텍스트 | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
 | Thread context before sending | 보내기 전 스레드 컨텍스트 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
 | Thread defaults | 스레드 기본값 | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
-| Thread deleted | 스레드 삭제됨 | index (title) | `src/bb-0.51-07.json` |
-| Thread deleted from cold storage | 콜드 스토리지에서 스레드 삭제됨 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Thread details | 스레드 세부 정보 | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
-| Thread failed | 스레드 실패 | index (title) | `src/bb-0.51-07.json` |
-| Thread file links are only available when the thread has an environment. | 스레드 파일 링크는 스레드에 환경이 있을 때만 사용할 수 있습니다. | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread file links must use absolute file paths. | 스레드 파일 링크는 절대 파일 경로를 사용해야 합니다. | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread files deleted | 스레드 파일 삭제됨 | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
-| Thread has a message waiting to send | 전송 대기 중인 메시지가 있는 스레드 | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
-| Thread has unsubmitted draft | 제출하지 않은 임시 메시지가 있는 스레드 | plugin-frontend (draft) | `src/bb-0.51-07.json` |
-| Thread header title | 스레드 헤더 제목 | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
-| Thread history | 스레드 기록 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Thread ids whose child threads are collapsed. | 하위 스레드가 접혀 있는 스레드 ID입니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Thread info | 스레드 정보 | index (tooltip) | `src/bb-0.51-07.json` |
-| Thread is archived | 보관된 스레드입니다 | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

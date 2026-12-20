@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload usage data | 重新載入用量資料 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Reload window | 重新載入視窗 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reloading file | 正在重新載入檔案 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
+| Reloading usage data | 正在重新載入用量資料 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Reloading… | 正在重新載入… | ToolsView (label) | `src/bb-0.51-05.json` |
+| Remote | 遠端 | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Remote access | 遠端存取 | plugin connect (label) | `src/bb-0.51-11.json` |
 | Remote access and hosted services start once it does. | 完成後，遠端存取和託管服務即會啟動。 | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access and hosted services use this account. | 遠端存取和託管服務使用此帳號。 | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | 透過 getbb.app 遠端存取 — 此 bb 可透過 https://\<handle\>.getbb.app 連線。停用即可切斷所有遠端存取。 | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
@@ -125,6 +132,7 @@
 | Restore split | 還原分割畫面 | workspace-route (text) | `src/bb-0.51-05.json` |
 | Restore the folder, then reload. | 還原資料夾，然後重新載入。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Restore workspace | 還原工作區 |  | `src/bb-0.51-05.json` |
+| Restoring the sandbox… | 正在還原沙箱… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Restoring... | 正在還原… | thread-detail (pendingLabel) | `src/bb-0.51-05.json` |
 | Restoring… | 正在還原… | thread-unarchive-button (text) | `src/bb-0.51-05.json` |
 | Result | 結果 | plugin workflows (text) | `src/bb-0.51-10.json` |
@@ -134,6 +142,7 @@
 | Resumed agent | 已繼續代理程式 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Resuming | 正在繼續 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 | Resuming agent | 正在繼續代理程式 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Resuming… | 正在繼續… | server (statusMessage) | `src/bb-0.52-03.json` |
 | Retention (days) | 保留期（天） | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Retention days | 保留天數 | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Retry | 重試 | OnboardingFirstRun, SettingsView, ThreadTerminalPanel +16 (action, actionTooltip, buttonLabel +3) | `src/bb-0.51-05.json` |
@@ -203,6 +212,7 @@
 | Run in PowerShell | 在 PowerShell 中執行 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | 從對話中執行該命令，或透過 --header 或 --bearer-stdin 傳入值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | 使用 --help 執行該命令以查看可接受的值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Run the enrollment command shown below | 執行下方顯示的註冊命令 | server (report.step) | `src/bb-0.52-03.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | 在要新增的機器上執行此命令。它會安裝 bb 並使該機器保持與此伺服器的連線。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | 執行中 | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | 代理程式執行中 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -247,6 +257,7 @@
 | Saved drafts, browser annotations, and live browser previews | 已儲存的草稿、瀏覽器註解和即時瀏覽器預覽 | SettingsView (headline) | `src/bb-0.51-05.json` |
 | Saved secret · enter to replace | 已儲存的機密 · 輸入以取代 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
 | Saving name | 正在儲存名稱 | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.51-05.json` |
+| Saving the filesystem before terminating compute. | 正在儲存檔案系統，之後將終止計算資源。 | server (statusMessage) | `src/bb-0.52-03.json` |
 | Saving… | 正在儲存… | AddMachineDialog, ProjectsSettingsSection, QueuedMessagesList +7 (text, label) | `src/bb-0.51-05.json` |
 | Scan | 掃描 | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan again | 重新掃描 | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
@@ -444,6 +455,7 @@
 | Settings… | 設定… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Setup guide | 設定指南 | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
 | Setup method | 設定方式 | root-compose (aria-label) | `src/bb-0.51-06.json` |
+| Setup runs again in the warm worktree after its folders moved | 預熱工作樹的資料夾已移動，設定將在其中重新執行 | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | 設定步驟 | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
 | Share anonymous usage data | 分享匿名使用資料 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
 | Shared | 共用 | plugin skills (label, text) | `src/bb-0.51-06.json` |
@@ -583,6 +595,7 @@
 | Skipped | 已略過 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
 | Skipped until a newer version | 已略過，直到有較新的版本 | SettingsView (text) | `src/bb-0.51-06.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 沙箱閒置達到此時長後建立快照並停止。設為 0 則持續執行，直到達到 Modal 的 24 小時沙箱上限。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| Snapshotting the filesystem… | 正在為檔案系統建立快照… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Some changes could not be saved. Your edits are retained; try saving again. | 部分變更無法儲存。你的編輯已保留，請再次嘗試儲存。 | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
 | Some plugins did not start | 部分外掛未能啟動 | index (text) | `src/bb-0.51-06.json` |
 | Some terminal output was unavailable after reconnect | 重新連線後，部分終端機輸出無法使用 | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
@@ -643,6 +656,7 @@
 | Started workflow | 已啟動工作流程 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
 | Starting | 正在啟動 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
 | Starting background command | 正在啟動背景命令 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Starting enrolled machine | 正在啟動已註冊的機器 | server (report.step) | `src/bb-0.52-03.json` |
 | Starting sign in… | 正在開始登入… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
 | Starting terminal | 正在啟動終端機 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
 | Starting terminal… | 正在啟動終端機… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
@@ -993,19 +1007,5 @@
 | Thread context | 對話上下文 | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
 | Thread context before sending | 傳送前的對話上下文 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
 | Thread defaults | 對話預設設定 | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
-| Thread deleted | 對話已刪除 | index (title) | `src/bb-0.51-07.json` |
-| Thread deleted from cold storage | 已從冷儲存中刪除對話 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Thread details | 對話詳細資訊 | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
-| Thread failed | 對話失敗 | index (title) | `src/bb-0.51-07.json` |
-| Thread file links are only available when the thread has an environment. | 只有當對話有環境時，對話中的檔案連結才可用。 | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread file links must use absolute file paths. | 對話中的檔案連結必須使用絕對檔案路徑。 | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread files deleted | 已刪除對話檔案 | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
-| Thread has a message waiting to send | 對話中有等待傳送的訊息 | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
-| Thread has unsubmitted draft | 對話中有未送出的草稿 | plugin-frontend (draft) | `src/bb-0.51-07.json` |
-| Thread header title | 對話標題列 | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
-| Thread history | 對話歷史 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Thread ids whose child threads are collapsed. | 已摺疊子對話的對話 ID。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Thread info | 對話資訊 | index (tooltip) | `src/bb-0.51-07.json` |
-| Thread is archived | 對話已封存 | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

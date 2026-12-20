@@ -602,6 +602,7 @@
 | boolean; selectedThreadId?: string; status: ConnectionAwareQueryStatus; threads: ThreadListEntry\[\]; threadsSection: Omit | *kept in English on purpose* |  | `src/wave2-07.json` |
 | boolean; state: AssistantStreamProjectionState; visibleKeys: Set | *same as English* |  | `src/wave2-11.json` |
 | boolean; type MarkdownAnchorEvent = ReactMouseEvent | *same as English* |  | `src/wave2-11.json` |
+| Bootstrapping machine | Первичная настройка машины | server (report.step) | `src/bb-0.52-03.json` |
 | Branch | Ветка | PluginBranchPicker, plugin environment-project-checkout, plugin git +3 (anchor, aria-label, label +3) | `core.json` |
 | Branch changes are unavailable because this checkout could not be inspected. | Изменения ветки недоступны: не удалось проверить эту рабочую копию. | plugin environment-project-checkout (guidance) | `src/bb-0.50-plugins.json` |
 | Branch checkout is unavailable right now. | Переключение ветки сейчас недоступно. |  | `src/wave2-07.json` |
@@ -1012,6 +1013,5 @@
 | Codex account could not be saved. Start again. | Не удалось сохранить аккаунт Codex. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Codex and Claude Code updates available | Доступны обновления Codex и Claude Code |  | `src/wave5.json` |
 | Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
-| Codex authorization was declined. Start again. | Авторизация Codex отклонена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

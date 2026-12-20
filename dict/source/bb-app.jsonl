@@ -672,6 +672,7 @@
 {"en":"Book a dentist appointment","where":["plugin:tasks/server"],"as":["title"]}
 {"en":"Bool","where":["thread-detail"],"as":["text"]}
 {"en":"Boolean","where":["thread-detail"],"as":["text"]}
+{"en":"Bootstrapping machine","where":["server"],"as":["report.step"]}
 {"en":"Bot","where":["plugin-ui","plugin:provider-usage/app","plugin:tasks/app"],"as":["agents-and-providers","fallback"]}
 {"en":"Brain","where":["plugin-ui"],"as":["memory-and-context"]}
 {"en":"Branch","where":["PluginBranchPicker","plugin:environment-project-checkout/app","plugin:git/app","plugin:plugin-api-docs/app","plugin:theme-preview/app","thread-detail"],"as":["anchor","aria-label","label","mobileTitle","rowLabel","text"]}
@@ -1475,6 +1476,7 @@
 {"en":"Creating","where":["thread-detail"],"as":["created","text"]}
 {"en":"Creating commit","where":["plugin:git/app"],"as":["text"]}
 {"en":"Creating task","where":["plugin:provider-claude-code/host"],"as":["pending"]}
+{"en":"Creating the sandbox…","where":["plugin:environment-modal-sandbox/server"],"as":["report.step"]}
 {"en":"Creating thread","where":["root-compose"],"as":["children"]}
 {"en":"Creating...","where":["root-compose"],"as":["text"]}
 {"en":"Creating…","where":["plugin:github/app"],"as":["children"]}
@@ -1896,6 +1898,7 @@
 {"en":"Entry must have exactly one of \"serverName\", \"serverCommand\", or \"serverUrl\"","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"en":"Environment","where":["ThreadInfoEntries","plugin-frontend","plugin:automations/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app","root-compose","thread-detail"],"as":["aria-label","children","label","mobileTitle","text"]}
 {"en":"Environment actions","where":["plugin:thread-list/app"],"as":["aria-label","mobileTitle"]}
+{"en":"Environment cleanup failed","where":["server"],"as":["statusMessage"]}
 {"en":"Environment creation failed","where":["index"],"as":["text"]}
 {"en":"Environment file contents","where":["ProjectsSettingsSection"],"as":["aria-label"]}
 {"en":"Environment ids whose rows are collapsed.","where":["plugin:thread-list/app"],"as":["text"]}
@@ -3142,6 +3145,7 @@
 {"en":"Machine ID","where":["plugin:storage-retention/server"],"as":["description"]}
 {"en":"Machine ID; defaults to the thread's host","where":["plugin:connect/server"],"as":["description"]}
 {"en":"Machine cleanup failed","where":["plugin-frontend"],"as":["cleanup-failed","text"]}
+{"en":"Machine connected","where":["server"],"as":["report.step"]}
 {"en":"Machine creation cancelled","where":["index"],"as":["text"]}
 {"en":"Machine environment variable names must be unique","where":["index"],"as":["message"]}
 {"en":"Machine ids whose rows are collapsed.","where":["plugin:thread-list/app"],"as":["text"]}
@@ -3159,6 +3163,7 @@
 {"en":"Machine setup closed","where":["AddMachineDialog"],"as":["text"]}
 {"en":"Machine status","where":["thread-detail"],"as":["ariaLabel"]}
 {"en":"Machine storage","where":["plugin:storage-retention/app"],"as":["children","title"]}
+{"en":"Machine suspension was interrupted; recovery will use the last persisted provider resource.","where":["server"],"as":["statusMessage"]}
 {"en":"Machine tokens","where":["plugin:account-pool/app"],"as":["label","title"]}
 {"en":"Machine type","where":["MachineSettingsView"],"as":["title"]}
 {"en":"Machine whose checkout to set, as `bb host list` prints its id; optional when the project has one checkout","where":["plugin:environment-git-worktree/server"],"as":["description"]}
@@ -4191,9 +4196,11 @@
 {"en":"Preparing a command…","where":["AddMachineDialog"],"as":["children"]}
 {"en":"Preparing a reconnect command…","where":["MachineRenameDialog"],"as":["children"]}
 {"en":"Preparing an enrollment command…","where":["AddMachineDialog"],"as":["children"]}
+{"en":"Preparing machine enrollment","where":["server"],"as":["report.step"]}
 {"en":"Presence","where":["plugin:account-pool/app","plugin:automations/app","plugin:environment-git-worktree/app","plugin:git/app","plugin:github/app","plugin:keep-awake/app","plugin:mcp-gateway/app","plugin:provider-claude-code/app","plugin:provider-codex/app","plugin:skills/app","plugin:storage-retention/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app"],"as":["text"]}
 {"en":"Presented plan","where":["plugin:provider-claude-code/host"],"as":["completed"]}
 {"en":"Presenting plan","where":["plugin:provider-claude-code/host"],"as":["pending"]}
+{"en":"Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved.","where":["server"],"as":["statusMessage"]}
 {"en":"Preset","where":["plugin:environment-modal-sandbox/app"],"as":["text"]}
 {"en":"Preset name (case-insensitive) or its ULID","where":["plugin:tasks/server"],"as":["description"]}
 {"en":"Preset name shown in dispatch menus","where":["plugin:tasks/server"],"as":["description"]}
@@ -4719,6 +4726,7 @@
 {"en":"Restore split","where":["workspace-route"],"as":["text"]}
 {"en":"Restore the bundled Dockerfile","where":["plugin:environment-modal-sandbox/server"],"as":["summary"]}
 {"en":"Restore the folder, then reload.","where":["ToolsView"],"as":["text"]}
+{"en":"Restoring the sandbox…","where":["plugin:environment-modal-sandbox/server"],"as":["report.step"]}
 {"en":"Restoring...","where":["thread-detail"],"as":["pendingLabel"]}
 {"en":"Restoring…","where":["thread-unarchive-button"],"as":["text"]}
 {"en":"Restyle file previews, timeline diffs, and plugin pages in one place","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
@@ -4732,6 +4740,7 @@
 {"en":"Resumed agent","where":["plugin:provider-codex/host"],"as":["completed"]}
 {"en":"Resuming","where":["plugin-frontend","plugin:git/app"],"as":["children","text"]}
 {"en":"Resuming agent","where":["plugin:provider-codex/host"],"as":["pending"]}
+{"en":"Resuming…","where":["server"],"as":["statusMessage"]}
 {"en":"Retention (days)","where":["plugin:workflows/server"],"as":["label"]}
 {"en":"Retention days","where":["plugin:workflows/server"],"as":["label"]}
 {"en":"Retry","where":["OnboardingFirstRun","SettingsView","ThreadTerminalPanel","TimelineFileDiffBlock","ToolsView","index","plugin-frontend","plugin:automations/app","plugin:docs/app","plugin:git/app","plugin:pdf-preview/app","plugin:prompt-library/app","plugin:provider-usage/app","plugin:push-notifications/app","plugin:skills/app","plugin:tasks/app","plugin:theme-preview/app","resource-list","thread-detail"],"as":["action","actionTooltip","buttonLabel","children","label","reason","text"]}
@@ -4863,6 +4872,7 @@
 {"en":"Run started","where":["plugin:automations/app"],"as":["text"]}
 {"en":"Run the command from a thread, or pass the value with --header or --bearer-stdin.","where":["plugin:mcp-gateway/server"],"as":["hint"]}
 {"en":"Run the command with --help for the accepted values.","where":["plugin:mcp-gateway/server"],"as":["hint"]}
+{"en":"Run the enrollment command shown below","where":["server"],"as":["report.step"]}
 {"en":"Run the same command from a terminal, a script, or an agent mid-task","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Run the saved image in a 30-minute debug sandbox","where":["plugin:environment-modal-sandbox/server"],"as":["summary"]}
 {"en":"Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server.","where":["AddMachineDialog"],"as":["text"]}
@@ -4927,6 +4937,7 @@
 {"en":"Saved prompt","where":["plugin:automations/app"],"as":["aria-label"]}
 {"en":"Saved secret · enter to replace","where":["ProjectsSettingsSection"],"as":["text"]}
 {"en":"Saving name","where":["inline-rename-editor","plugin:thread-list/app"],"as":["aria-label","children"]}
+{"en":"Saving the filesystem before terminating compute.","where":["server"],"as":["statusMessage"]}
 {"en":"Saving…","where":["AddMachineDialog","ProjectsSettingsSection","QueuedMessagesList","plugin:concurrency-limit/app","plugin:environment-modal-sandbox/app","plugin:keep-awake/app","plugin:mcp-gateway/app","plugin:memory/app","plugin:monaco-editor/app","plugin:prompt-library/app"],"as":["children","label","text"]}
 {"en":"Say hello from the terminal","where":["plugin:plugin-api-docs/app"],"as":["text"]}
 {"en":"Scalar requested reasoning level.","where":["plugin:bb-harness/server"],"as":["description"]}
@@ -5193,6 +5204,7 @@
 {"en":"Settlement.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"en":"Setup guide","where":["SettingsView","thread-detail"],"as":["children","label","title"]}
 {"en":"Setup method","where":["root-compose"],"as":["aria-label"]}
+{"en":"Setup runs again in the warm worktree after its folders moved","where":["plugin:environment-git-worktree/server"],"as":["report.step"]}
 {"en":"Setup steps","where":["OnboardingFirstRun"],"as":["aria-label"]}
 {"en":"Shadow","where":["plugin:theme-preview/app"],"as":["title"]}
 {"en":"Share a name only by the [user's pick](exclusive-slots); it shows as text until then","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
@@ -5435,6 +5447,7 @@
 {"en":"Slottable","where":["plugin:account-pool/app","plugin:ask-user-question/app","plugin:automations/app","plugin:bb-account/app","plugin:bb-harness/app","plugin:browser-automation/app","plugin:bulk-reply/app","plugin:composer/app","plugin:connect/app","plugin:docs/app","plugin:environment-git-worktree/app","plugin:environment-modal-sandbox/app","plugin:environment-project-checkout/app","plugin:git/app","plugin:github-pr-status/app","plugin:github-star/app","plugin:github/app","plugin:keep-awake/app","plugin:mcp-gateway/app","plugin:memory/app","plugin:navigation/app","plugin:provider-acp/app","plugin:provider-claude-code/app","plugin:provider-codex/app","plugin:provider-pi/app","plugin:provider-usage/app","plugin:scheduled-send/app","plugin:secrets/app","plugin:skills/app","plugin:storage-retention/app","plugin:tailscale/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app","plugin:workflows/app"],"as":["text"]}
 {"en":"Small","where":["plugin:theme-preview/app"],"as":["title"]}
 {"en":"Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit.","where":["plugin:environment-modal-sandbox/server"],"as":["description"]}
+{"en":"Snapshotting the filesystem…","where":["plugin:environment-modal-sandbox/server"],"as":["report.step"]}
 {"en":"Socket received out-of-band data","where":["plugin:bb-harness/server","plugin:environment-git-worktree/host","plugin:environment-project-checkout/host","plugin:git/host","plugin:github-pr-status/host","plugin:mcp-gateway/server","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host","plugin:provider-codex/server","plugin:provider-pi/host"],"as":["description"]}
 {"en":"Soft-delete a memory with version checking","where":["plugin:memory/server"],"as":["summary"]}
 {"en":"Some changes could not be saved. Your edits are retained; try saving again.","where":["ProjectsSettingsSection"],"as":["text"]}
@@ -5529,6 +5542,7 @@
 {"en":"Started workflow","where":["plugin:provider-claude-code/host","plugin:workflows/server"],"as":["completed"]}
 {"en":"Starting","where":["ToolsView","plugin:tasks/app"],"as":["label"]}
 {"en":"Starting background command","where":["plugin:provider-claude-code/host"],"as":["pending"]}
+{"en":"Starting enrolled machine","where":["server"],"as":["report.step"]}
 {"en":"Starting sign in…","where":["OnboardingFirstRun"],"as":["startingSignIn"]}
 {"en":"Starting sign-in…","where":["plugin:account-pool/app"],"as":["children"]}
 {"en":"Starting terminal","where":["ThreadTerminalPanel"],"as":["aria-label"]}
@@ -6559,6 +6573,7 @@
 {"en":"Waiting for approval to edit","where":["thread-detail"],"as":["text"]}
 {"en":"Waiting for environment","where":["thread-detail"],"as":["text"]}
 {"en":"Waiting for it to connect…","where":["AddMachineDialog"],"as":["children"]}
+{"en":"Waiting for machine connection","where":["server"],"as":["report.step"]}
 {"en":"Waiting for permission","where":["thread-detail"],"as":["text"]}
 {"en":"Waiting for permissions","where":["thread-detail"],"as":["text"]}
 {"en":"Waiting for the machine to connect…","where":["AddMachineDialog"],"as":["children"]}

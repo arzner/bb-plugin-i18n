@@ -77,6 +77,9 @@ Decided before translating, and binding for every string:
 | workflow | 워크플로 | |
 | memory (agent memory) | 메모리 | |
 | terminal | 터미널 | |
+| filesystem | 파일 시스템 | |
+| snapshot (of a sandbox or a filesystem) | 스냅샷 | |
+| compute (a cloud machine's running resource) | 컴퓨팅 리소스 | |
 | panel | 패널 | |
 | pane | 창 | as VS Code in Korean |
 | window | 창 | |
