@@ -663,6 +663,10 @@ How a query matches a translation:
   before longer ones. Descriptions and messages follow the labels: bb's
   search finds a plugin setting by its description, and all of a
   description's words find it there.
+- The same English words with the same translation are listed once, as the
+  label bb shows on its own rather than a message or a piece of a longer
+  text: «Archived» for `Archived` rather than `(archived)`, `Loading models`
+  rather than `: Loading models...`.
 
 What it does not do:
 

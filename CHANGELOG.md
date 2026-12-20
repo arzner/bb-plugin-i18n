@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.40 (bb 0.52.0)
+## 0.12.42 (bb 0.52.0)
 
 - Exploration headers that count several kinds read as one translated label
   in all nine languages (#122, contributed by themaddoxed in #260):
@@ -18,6 +18,18 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   of the same words. A summary that also names other work ("Explored 3
   files, 1 search, edited 2 files, ran 1 command", #263) stays English:
   entirely as a closed step's header, after the verb as a group's.
+
+## 0.12.41 (bb 0.52.0)
+
+- Settings search: when two entries of a dictionary have English words and
+  a translation that read the same to the search, the index keeps the better
+  one instead of the first (#167): a label over a message or a collected
+  piece of a longer text (`Loading models` over `: Loading models...`, so a
+  query lists it among the labels, ranked by its translation), then a key
+  without punctuation in front (`Archived` over `(archived)`), then the key
+  with less punctuation (`Creating…` over `Creating...`); otherwise the
+  first stays. The list then shows the kept entry's translation, without
+  the other's punctuation. Building the index costs the same.
 
 ## 0.12.39 (bb 0.52.0)
 
