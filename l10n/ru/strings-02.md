@@ -735,8 +735,8 @@
 | Edit title | Изменить название | plugin prompt-library (aria-label) | `src/bb-0.50-plugins.json` |
 | Edit with chat | Изменить через чат | plugin automations (label, tooltipLabel) | `src/bb-0.50-plugins.json` |
 | Edited | Изменено | thread-detail (edited, text) | `src/wave2-01.json` |
-| Edited 1 file | Изменен 1 файл |  | `src/wave2-01.json` |
-| Edited 2 files | Изменено 2 файла |  | `src/wave2-02.json` |
+| Edited 1 file | Изменено: 1 файл |  | `src/wave2-01.json` |
+| Edited 2 files | Изменено: 2 файла |  | `src/wave2-02.json` |
 | Edited file | Файл изменён | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
 | Edited files | Файлы изменены | plugin provider-acp, plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
 | Edited notebook | Блокнот изменён | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |

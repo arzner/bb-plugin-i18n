@@ -491,9 +491,9 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    subject, like «Executou» and «Buscou». The same text serves the header as
    one text node (`patterns.json`). A header that counts several kinds
    ("Explored 2 files, 1 search") gives every count its own form: «Explorou 2
-   arquivos, 1 busca» (`{list}`, #122). A summary that also names other work
-   ("…, edited 2 files, ran 1 command") stays English (#263); in a group's
-   header, only after the verb.
+   arquivos, 1 busca» (`{list}`, #122).
+   A summary that also names other work ("…, edited 2 files, ran 1
+   command"): item 10.
    The status of a summary's steps after it ("1 error", "2 errors, 1
    interrupted", #264): «{n} erro(s)», «{n} interrompido(s)», the generic
    masculine for steps of any kind (commands, reads, searches), both joined
@@ -508,6 +508,25 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    #189): «Enviado para » + the recipient's thread link, the counterpart of
    «Mensagem de» ("Message from"); the title is a fixed slot and stays as
    written.
+10. **Work summaries** (#263). Done, the participle after the count as in
+    «{n} comandos executados»: «{n} arquivo(s) criado(s) / excluído(s) /
+    editado(s) / renomeado(s)», «{n} imagem vista / imagens vistas», «{n}
+    imagem gerada / imagens geradas», «{n} subagente(s) executado(s)»,
+    «Plano atualizado {n} vez / vezes»; web research as exploration:
+    «Pesquisou 2 consultas de busca, 1 página web». In progress, the gerund
+    first: «Criando / Excluindo / Editando / Renomeando {n} arquivo(s)»,
+    «Vendo / Gerando {n} imagem(ns)», «Executando {n} comando(s) /
+    subagente(s) / ferramenta(s) / etapa(s) de plugin», «Pesquisando …»,
+    «Atualizando plano». A summary of several concepts joins them with «; »
+    (a concept may hold its own list with commas), every one after the
+    first lowercased: «Explorou 3 arquivos, 1 busca; 2 arquivos editados; 1
+    comando executado». A group's header keeps the pieces of its first
+    concept and adds the rest after the second piece; its verb is the
+    preterite of «Executou» («Criou», «Excluiu», «Editou», «Renomeou»,
+    «Viu», «Gerou» + «2 arquivos»), and running work reads «Executando» +
+    «2 comandos» (not «Em execução»). Approval groups of
+    several kinds: «Aguardando aprovação para 1 comando, 2 alterações de
+    arquivos», «Negado: 1 comando, 1 ferramenta».
 
 ## Decisions
 

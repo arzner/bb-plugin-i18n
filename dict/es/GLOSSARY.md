@@ -454,9 +454,9 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    keeps «Explorado» from agreeing with the count. The same text serves the
    header as one text node (`patterns.json`). A header that counts several
    kinds ("Explored 2 files, 1 search") gives every count its own form:
-   «Explorado: 2 archivos, 1 búsqueda» (`{list}`, #122). A summary that also
-   names other work ("…, edited 2 files, ran 1 command") stays English (#263);
-   in a group's header, only after the verb.
+   «Explorado: 2 archivos, 1 búsqueda» (`{list}`, #122).
+   A summary that also names other work ("…, edited 2 files, ran 1
+   command"): item 10.
    The status of a summary's steps after it ("1 error", "2 errors, 1
    interrupted", #264): «{n} error(es)», «{n} interrumpido(s)», the generic
    masculine for steps of any kind (commands, reads, searches), both joined
@@ -471,6 +471,26 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    #189): «Enviado a » + the recipient's thread link, the counterpart of
    «Mensaje de» ("Message from"); the title is a fixed slot and stays as
    written.
+10. **Work summaries** (#263). Done, the participle after the count as in
+    «{n} comandos ejecutados»: «{n} archivo(s) creado(s) / eliminado(s) /
+    editado(s) / renombrado(s)», «{n} imagen vista / imágenes vistas», «{n}
+    imagen generada / imágenes generadas», «{n} subagente(s) ejecutado(s)»,
+    «Plan actualizado {n} vez / veces»; web research as exploration:
+    «Investigado: 2 consultas de búsqueda, 1 página web». In progress, the
+    gerund first: «Creando / Eliminando / Editando / Renombrando {n}
+    archivo(s)», «Viendo / Generando {n} imagen(es)», «Ejecutando {n}
+    comando(s) / subagente(s) / herramienta(s) / paso(s) de plugin»,
+    «Investigando …», «Actualizando plan». A summary of several concepts
+    joins them with «; » (a concept may hold its own list with commas),
+    every one after the first lowercased: «Explorado: 3 archivos, 1
+    búsqueda; 2 archivos editados; 1 comando ejecutado». A group's header
+    keeps the pieces of its first concept and adds the rest after the
+    second piece; its verb takes the colon of «Explorado:» where it is a
+    participle («Ejecutado:», «Creado:», «Eliminado:», «Editado:»,
+    «Renombrado:», «Visto:», «Generado:» + «2 archivos»), and running work
+    reads «Ejecutando» + «2 comandos» (not «En curso»). Approval groups of several kinds: «Esperando aprobación
+    para 1 comando, 2 cambios de archivos», «Denegado: 1 comando, 1
+    herramienta».
 
 ## Decisions
 

@@ -313,7 +313,10 @@ describe.each(REGISTRY)("an agent's piece of a timeline row in %s (#186)", (loca
         timelineRow("duration", ["Ran command", "Settings"], { em: 1, duration: "3s" }) +
         timelineRow("search", ["Searched files", "for Settings"]),
     );
-    expect(byId("summary-0").textContent).toBe(bbLabel("Ran"));
+    // A language's row for a group's header may word the verb otherwise
+    // than the bare label ("Ejecutado:", #263).
+    const row = rowsFor(locale)?.match([{ text: "Ran", locked: false }, { text: "2 commands", locked: false }], 0);
+    expect(byId("summary-0").textContent).toBe(row?.texts[0] ?? bbLabel("Ran"));
     expect(byId("summary-1").textContent).toBe(bbLabel("2 commands"));
     expect(byId("files-1").textContent).toBe(bbLabel("3 files"));
     expect(byId("duration-1").textContent).toBe("Settings");
