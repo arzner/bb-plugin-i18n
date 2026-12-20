@@ -172,25 +172,59 @@ export const ARCHIVED_GROUP_NAME_SELECTOR =
  */
 export const PROJECT_NAME_FALLBACKS: readonly string[] = ["Unknown project"];
 
+/** A suggestion's content in the composer's mention menu (`MENTION_NAME_SELECTOR`). */
+const MENTION_ROW_CONTENT = "[data-promptbox-typeahead-menu] button[title] > div";
+
 /**
- * The composer's mention menu (bb 0.52 composer plugin, `@` in the prompt,
- * inside bb's `[data-promptbox-typeahead-menu]`, #291): each suggestion a
- * button whose `title` is bb's hint, its icon, the primary label and an
- * optional trailing part. bb's mention icon is Folder for a project and for
- * a folder of the workspace only (a thread has UserRound, a section
- * SectionAdd, a file File, an attachment Paperclip), and the label of both
- * is a name a person gave: the project's name, the folder's. The list of
- * projects there is the person's projects and Personal, which bb renders
- * the same way under the same name ("Personal", hint "Project: Personal")
- * and orders by name and id, so nothing in the markup tells bb's Personal
- * from a person's project named "Personal": the label is kept as written
- * there too. A plugin's mention provider may give its items bb's Folder
- * icon as well (`PluginMentionItem.icon`, rendered by bb's same Icon); its
- * item's title is the provider's content (a resource's, a document's
- * name), kept as written like any name.
+ * bb's icons that lead a suggestion of the composer's mention menu whose
+ * label is a name a person gave (`MENTION_NAME_SELECTOR`): Folder (a
+ * project, a folder of the workspace or of the thread's storage),
+ * SectionAdd (a section), File (a file) and Paperclip (an attachment).
  */
-export const MENTION_FOLDER_NAME_SELECTOR =
-  '[data-promptbox-typeahead-menu] button[title] > div > [data-icon="Folder"]:first-child + span.truncate';
+export const MENTION_NAME_ICONS: readonly string[] = ["Folder", "SectionAdd", "File", "Paperclip"];
+
+/**
+ * The label of a suggestion of the composer's mention menu that is a name
+ * a person gave (`MENTION_NAME_SELECTOR`): the span right after one of
+ * `MENTION_NAME_ICONS`.
+ */
+export const MENTION_NAME_LABEL_SELECTOR = MENTION_NAME_ICONS.map(
+  (icon) => `${MENTION_ROW_CONTENT} > [data-icon="${icon}"]:first-child + span.truncate`,
+).join(", ");
+
+/**
+ * The names a person gave in the composer's mention menu (bb 0.52 composer
+ * plugin, `@` in the prompt, inside bb's `[data-promptbox-typeahead-menu]`,
+ * #291, #295): each suggestion a button whose `title` is bb's hint, its
+ * icon (bb's `qp`: the suggestion's kind), the primary label, an optional
+ * trailing part and a thread's relation badge. Told by the icon and the
+ * slot, never by the text:
+ *
+ * - the label after Folder (a project, a folder of the workspace or of the
+ *   thread's storage), SectionAdd (a section), File (a file) or Paperclip
+ *   (an attachment, its file's name): `MENTION_NAME_LABEL_SELECTOR`;
+ * - the parent path a file's or a folder's row trails with (bb's `Hv`, the
+ *   only `span[dir="rtl"]` there, between left-to-right marks);
+ * - the project a thread's row trails with (bb gives it only for a
+ *   person's project, never for Personal): the span after the thread's
+ *   title (`.bb-thread-title`, kept as any thread's title) behind UserRound.
+ *
+ * The list of projects there is the person's projects and Personal, which
+ * bb renders the same way under the same name ("Personal", hint "Project:
+ * Personal") and orders by name and id, so nothing in the markup tells
+ * bb's Personal from a person's project named "Personal": the label is
+ * kept as written there too. A plugin's mention provider may give its
+ * items one of these icons as well (`PluginMentionItem.icon`, rendered by
+ * bb's same Icon); its item's title is the provider's content (a
+ * resource's, a document's name), kept as written like any name. bb's own
+ * words there (the group headings, "No matching mentions", the relation
+ * badge) are no such slot.
+ */
+export const MENTION_NAME_SELECTOR = [
+  MENTION_NAME_LABEL_SELECTOR,
+  `${MENTION_ROW_CONTENT} > span[dir="rtl"]`,
+  `${MENTION_ROW_CONTENT} > [data-icon="UserRound"]:first-child + .bb-thread-title + span.truncate`,
+].join(", ");
 
 /**
  * The trailing slot of the new tab's "Start terminal" action (the right
@@ -1295,8 +1329,10 @@ export const USER_CONTENT_SELECTOR = [
   // A person's project in the header of its group in Settings → Archived
   // threads; bb's "Unknown project" there is a label (`namedByBb`).
   ARCHIVED_GROUP_NAME_SELECTOR,
-  // A project (or a workspace folder) in the composer's mention menu.
-  MENTION_FOLDER_NAME_SELECTOR,
+  // A project's, a section's, a folder's, a file's or an attachment's
+  // name, a file's parent path and a thread's project in the composer's
+  // mention menu.
+  MENTION_NAME_SELECTOR,
   // The last crumb of a project's settings page: Settings › Projects ›
   // name (before the name is known, the crumbs end at "Projects").
   'li:has(> a[href$="/settings/projects"]) + li > [aria-current="page"]',
