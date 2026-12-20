@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Writing visualization… | 正在编写可视化内容… | plugin inline-vis (text) | `src/bb-0.51-09.json` |
+| Written in models.json | 写在 models.json 中 |  | `src/bb-0.51-05.json` |
+| Written when you use the Commit action. | 在你使用“提交”操作时生成。 | SettingsView (hint) | `src/bb-0.51-13.json` |
+| Wrote | 已写入 |  | `src/bb-0.51-05.json` |
 | Wrote a failing test | 已编写一个失败的测试 |  | `src/bb-0.51-05.json` |
 | Wrote file | 已写入文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
 | Wrote files | 已写入文件 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |

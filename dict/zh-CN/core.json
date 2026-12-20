@@ -92,6 +92,22 @@
     "zh-CN": "项目：个人"
   },
   {
+    "en": "Project: All projects",
+    "zh-CN": "项目：所有项目"
+  },
+  {
+    "en": "Project: Agent chooses",
+    "zh-CN": "项目：由智能体选择"
+  },
+  {
+    "en": "Project: Loading projects…",
+    "zh-CN": "项目：正在加载项目…"
+  },
+  {
+    "en": "Project: Work in a project",
+    "zh-CN": "项目：在项目中工作"
+  },
+  {
     "en": "Environment: Worktree",
     "zh-CN": "环境：工作树"
   },

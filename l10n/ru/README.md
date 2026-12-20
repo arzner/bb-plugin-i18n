@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6101 |
+| translated | 6105 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -72,9 +72,9 @@ In alphabetical order of the English text.
 | [2](strings-02.md) | Codex authorization was declined. Start… | Failed to merge pull request |
 | [3](strings-03.md) | Failed to move thread. | Memory importance |
 | [4](strings-04.md) | Memory kind | Project name |
-| [5](strings-05.md) | Project name: | Show provider environment resolution and… |
-| [6](strings-06.md) | Show pull request above the composer | Use bb in Russian, German, Simplified Ch… |
-| [7](strings-07.md) | Use bb in Russian, German, Simplified Ch… | 🧠 Extended |
+| [5](strings-05.md) | Project name: | Show plugin metadata, such as pull reque… |
+| [6](strings-06.md) | Show project groups that have no visible… | Use an API key or header |
+| [7](strings-07.md) | Use bb away from this computer | 🧠 Extended |
 
 ## Templates
 

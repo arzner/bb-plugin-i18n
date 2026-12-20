@@ -109,7 +109,12 @@
 | Project path must point to a project directory, not the filesystem root. | プロジェクトのパスは、ファイルシステムのルートではなくプロジェクトのディレクトリを指す必要があります。 | index (text) | `src/bb-0.51-04.json` |
 | Project settings | プロジェクト設定 | index, plugin thread-list (aria-label, text) | `src/bb-0.51-04.json` |
 | Project worktree counts on this machine | このマシンのプロジェクトごとのワークツリー数 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Project: Agent chooses | プロジェクト：エージェントが選択 |  | `core.json` |
+| Project: All projects | プロジェクト：すべてのプロジェクト |  | `core.json` |
+| Project: Loading projects… | プロジェクト：プロジェクトを読み込み中… |  | `core.json` |
+| Project: No project | プロジェクト：プロジェクトなし |  | `core.json` |
 | Project: Personal | プロジェクト：個人 |  | `core.json` |
+| Project: Work in a project | プロジェクト：プロジェクトで作業 |  | `core.json` |
 | Projects | プロジェクト | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.51-04.json` |
 | Projects group tasks under a shared key prefix. | プロジェクトは、共通のキーのプレフィックスでタスクをまとめます。 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Prompt | プロンプト | plugin automations (text) | `src/bb-0.52-03.json` |
@@ -1001,10 +1006,5 @@
 | Split | 分割 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-03.json` |
 | Split sizes must match its child count | 分割サイズの数は子の数と一致する必要があります | index (message) | `src/bb-0.51-05.json` |
 | Split sizes must sum to 1 | 分割サイズの合計は1である必要があります | index (message) | `src/bb-0.51-05.json` |
-| Splits for everyone | すべての人に分割表示を | SettingsView (headline) | `src/bb-0.51-05.json` |
-| Spread load | 負荷を分散 | plugin account-pool (spread) | `src/bb-0.52-03.json` |
-| Squash merge | スカッシュマージ | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
-| Squash merging pull request | プルリクエストをスカッシュマージしています | plugin github-pr-status (squash) | `src/bb-0.51-09.json` |
-| Squash-merge check incomplete; counts may include already-merged commits. | スカッシュマージの確認が完了していません。件数にマージ済みのコミットが含まれている可能性があります。 | plugin git (text) | `src/bb-0.52-03.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

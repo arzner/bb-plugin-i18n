@@ -108,20 +108,37 @@ export const PROJECT_DISPLAY_NAME_SELECTOR = [
   )
   .join(",");
 
+/** bb's Folder icon leading the composer's project button (root-compose `ic`) once its projects are loaded. */
+const PROJECT_CONTROL_FOLDER =
+  '[data-promptbox-project-control]:not([aria-busy="true"]) > span > [data-icon="Folder"]:first-child';
+
 /**
- * A person's project's name in the composer's project button on the new
- * thread screen (bb 0.52 root-compose `ic` in `[data-new-thread-footer]`,
- * `aria-label` "Project: <name>", #279): the full label after bb's Folder
- * icon. bb leads with Folder only for a project of the list, which there
- * holds the person's projects without Personal, and while it loads
- * ("Loading projects…", `aria-busy`); its own choices lead with other
+ * The full label of the composer's project button (bb 0.52 root-compose
+ * `ic`, `aria-label` "Project: <full label>") after bb's Folder icon: a
+ * project of its list (#279, #282). bb leads with Folder for a project of
+ * the list, for "All projects" and while it loads ("Loading projects…",
+ * `aria-busy`, not selected here); its own other choices lead with other
  * icons ("No project" with FolderMinus, "Agent chooses" with FolderSearch,
- * "Work in a project" with FolderPlus). The same button in Settings →
- * Archived threads also lists Personal and "All projects" with Folder, so
- * only the new thread's is read. The name the hint holds (`hintName`).
+ * "Work in a project" with FolderPlus). On the new thread screen
+ * (`[data-new-thread-footer]`) the list holds the person's projects
+ * without Personal, so this is always a person's project's name there; in
+ * Settings → Archived threads the list holds Personal too, and the filter
+ * shows "All projects", so the translator tells bb's choice from a
+ * person's project there by the open menu (`projectFilterByBb`). The name
+ * the hint holds (`hintName`).
  */
-export const PROJECT_CONTROL_NAME_SELECTOR =
-  '[data-new-thread-footer] [data-promptbox-project-control]:not([aria-busy="true"]) > span > [data-icon="Folder"]:first-child ~ span[data-promptbox-full-label]';
+export const PROJECT_CONTROL_NAME_SELECTOR = `${PROJECT_CONTROL_FOLDER} ~ span[data-promptbox-full-label]`;
+
+/**
+ * The project button's full and compact labels after bb's Folder icon
+ * (`PROJECT_CONTROL_NAME_SELECTOR`), both the project's name (#282). Part
+ * of `USER_CONTENT_SELECTOR`; bb's own choices among them (Personal, "All
+ * projects" in Settings → Archived threads) are told apart by the
+ * translator (`namedByBb`).
+ */
+export const PROJECT_CONTROL_LABEL_SELECTOR = ["data-promptbox-full-label", "data-promptbox-compact-label"]
+  .map((label) => `${PROJECT_CONTROL_FOLDER} ~ span[${label}]`)
+  .join(",");
 
 /**
  * A machine's row of the concurrency limit's settings (Settings → Plugins
@@ -1095,6 +1112,10 @@ export const USER_CONTENT_SELECTOR = [
   // The project under a thread's composer and above an automation's
   // prompt: bb's OptionDisplay led by the Folder icon.
   PROJECT_DISPLAY_NAME_SELECTOR,
+  // The project in the composer's project button on the new thread screen
+  // and in Settings → Archived threads' filter: the labels led by the
+  // Folder icon (bb's Personal and "All projects" there, `namedByBb`).
+  PROJECT_CONTROL_LABEL_SELECTOR,
   // The branch of a thread's workspace under its composer. Only a branch
   // (or a detached commit) is a button, copied on click; "detached HEAD",
   // "empty repo" and the like are a plain span.

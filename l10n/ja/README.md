@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4859 |
+| translated | 4864 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -71,8 +71,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Could not save the name. Try again. |
 | [2](strings-02.md) | Could not save this setting | Installed plugins |
 | [3](strings-03.md) | Installed version unknown | Plugin commands |
-| [4](strings-04.md) | Plugin details | Squash-merge check incomplete; counts ma… |
-| [5](strings-05.md) | Stale worktrees | → rendering first cut |
+| [4](strings-04.md) | Plugin details | Split sizes must sum to 1 |
+| [5](strings-05.md) | Splits for everyone | → rendering first cut |
 
 ## Templates
 

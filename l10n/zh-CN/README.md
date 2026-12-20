@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6033 |
+| translated | 6037 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
@@ -71,10 +71,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Commit and squash merge |
 | [2](strings-02.md) | Commit changes | Fetched: |
 | [3](strings-03.md) | Fetching | Needs attention |
-| [4](strings-04.md) | needs attention | Ready |
-| [5](strings-05.md) | Ready routes | Steer running threads on Enter |
-| [6](strings-06.md) | Steer when ready | Wrote |
-| [7](strings-07.md) | Wrote a failing test | 🧠 Extended |
+| [4](strings-04.md) | needs attention | Reading shell output |
+| [5](strings-05.md) | Reading task | Steer |
+| [6](strings-06.md) | Steer current run (Enter) | Writing plan |
+| [7](strings-07.md) | Writing visualization… | 🧠 Extended |
 
 ## Templates
 

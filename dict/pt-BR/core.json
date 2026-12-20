@@ -104,6 +104,26 @@
     "pt-BR": "Projeto: Pessoal"
   },
   {
+    "en": "Project: No project",
+    "pt-BR": "Projeto: Sem projeto"
+  },
+  {
+    "en": "Project: All projects",
+    "pt-BR": "Projeto: Todos os projetos"
+  },
+  {
+    "en": "Project: Agent chooses",
+    "pt-BR": "Projeto: O agente escolhe"
+  },
+  {
+    "en": "Project: Loading projects…",
+    "pt-BR": "Projeto: Carregando projetos…"
+  },
+  {
+    "en": "Project: Work in a project",
+    "pt-BR": "Projeto: Trabalhar num projeto"
+  },
+  {
     "en": "Environment: Project checkout",
     "pt-BR": "Ambiente: Cópia do projeto"
   },

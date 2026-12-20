@@ -900,8 +900,12 @@
 | Project source unavailable | Projektquelle nicht verfügbar |  | `src/bb-0.50-11.json` |
 | Project Sources | Projektquellen |  | `src/bb-0.50-11.json` |
 | Project worktree counts on this machine | Anzahl der Projekt-Worktrees auf diesem Rechner | plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| Project: Agent chooses | Projekt: Agent entscheidet |  | `core.json` |
+| Project: All projects | Projekt: Alle Projekte |  | `core.json` |
+| Project: Loading projects… | Projekt: Projekte werden geladen… |  | `core.json` |
 | Project: No project | Projekt: Kein Projekt |  | `src/bb-0.50-11.json` |
 | Project: Personal | Projekt: Persönlich |  | `core.json` |
+| Project: Work in a project | Projekt: In einem Projekt arbeiten |  | `core.json` |
 | Projects | Projekte | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.50-15.json` |
 | Projects group tasks under a shared key prefix. | Projekte fassen Aufgaben unter einem gemeinsamen Schlüsselpräfix zusammen. | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Projects settings | Projekteinstellungen |  | `src/bb-0.50-11.json` |
@@ -1007,9 +1011,5 @@
 | Queued message | Nachricht in der Warteschlange | thread-detail (text) | `src/bb-0.50-23.json` |
 | Queued message failed to send | Nachricht aus der Warteschlange konnte nicht gesendet werden | plugin-frontend (queued-failed) | `src/bb-0.50-17.json` |
 | Queued message not found | Nachricht in der Warteschlange nicht gefunden |  | `src/bb-0.50-12.json` |
-| Queued messages | Nachrichten in der Warteschlange | QueuedMessagesList, thread-detail (ariaLabel) | `src/bb-0.50-19.json` |
-| Queued to merge | Zum Mergen eingereiht | plugin github-pr-status (text) | `src/bb-0.50-31.json` |
-| Queued — goes to the agent with your next message | Eingereiht – geht mit deiner nächsten Nachricht an den Agent |  | `src/bb-0.50-12.json` |
-| Quick open file | Datei schnell öffnen | app-command-metadata (text) | `src/bb-0.50-03.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

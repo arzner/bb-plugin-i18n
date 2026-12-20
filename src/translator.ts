@@ -79,6 +79,7 @@ import {
   PICKER_COMMIT,
   PLUGIN_UI_ATTRIBUTE,
   PROTECTED_SELECTOR,
+  PROJECT_CONTROL_LABEL_SELECTOR,
   PROJECT_CONTROL_NAME_SELECTOR,
   PROJECT_DISPLAY_NAME_SELECTOR,
   MAX_STRING_LENGTH,
@@ -509,6 +510,21 @@ const PROJECT_DISPLAY = "[data-option-display]";
 const PROJECT_CONTROL = "[data-promptbox-project-control]";
 /** The value either shows, the project's name or bb's choice. */
 const PROJECT_VALUE = ":scope > span > [data-promptbox-full-label]";
+/** Where the project button's list holds the person's projects only (`PROJECT_CONTROL_NAME_SELECTOR`). */
+const NEW_THREAD_FOOTER = "[data-new-thread-footer]";
+/** The items of the project button's open menu (cmdk), each value a project's id or bb's own ("all"), and the one selected now. */
+const PROJECT_MENU_ITEM = "[cmdk-item][data-value]";
+const PROJECT_MENU_CURRENT = '[cmdk-item][aria-current="true"]';
+/**
+ * The project button's menu on a phone (bb 0.52, `max-md:pointer-coarse`):
+ * a drawer with no `aria-controls` to name it, which stays in the page
+ * once closed (`data-state="closed"`) and goes on showing the selection;
+ * its group is cmdk's "Project" (the menu's heading, English in
+ * `data-value`).
+ */
+const PROJECT_DRAWER = '[role="dialog"][data-persistent-drawer-content]:has([cmdk-group][data-value="Project"])';
+/** The label of Settings → Archived threads' project filter for every project (its value "all"). */
+const ALL_PROJECTS = "All projects";
 /**
  * The plain value in the slot of a new tab's terminal machine: bb writes
  * its "Loading…" and "No machines" there, a menu's button never.
@@ -1129,6 +1145,16 @@ export class Translator {
   private readonly placedTexts = new WeakSet<Text>();
   /** The hints of usage window buttons the panel decided (`usageHint`): looked at again wherever bb moves them. */
   private readonly usageHinted = new WeakMap<Element, Set<string>>();
+  /**
+   * What the open menu of a project button outside the new thread screen
+   * showed last (`projectFilterByBb`): the menu's id, the item selected
+   * then, with the button's label, and the values of the items under each
+   * label.
+   */
+  private readonly projectMenus = new WeakMap<
+    Element,
+    { menuId: string | null; current: { label: string; value: string } | null; items: ReadonlyMap<string, readonly string[]> }
+  >();
 
   /**
    * `childTexts` of the current pass. Within a pass only the plugin writes,
@@ -1298,6 +1324,9 @@ export class Translator {
         // titled by it (`openMachineSheetName`), whichever bb showed first.
         if (record.attributeName === "aria-expanded") {
           const target = record.target as Element;
+          // The project button's menu opened or closed: what its labels
+          // show is read again (`projectFilterByBb`).
+          if (target.matches(PROJECT_CONTROL)) this.queue.add(target);
           if (places !== null && target.getAttribute("aria-expanded") === "true" && target.closest(MACHINE_GROUP) !== null) {
             places.groups = true;
           }
@@ -3890,9 +3919,15 @@ export class Translator {
    * machine named "Unknown  machine" is a name. A commit's sha and
    * subject (`COMMIT_SELECTOR`) are a commit's only while the sha, their
    * element's first child, reads a short sha (`SHORT_SHA`); anything else
-   * in that shape is bb's.
+   * in that shape is bb's. The project button's labels after its Folder
+   * icon (`PROJECT_CONTROL_LABEL_SELECTOR`) are bb's Personal or "All
+   * projects" outside the new thread screen when `projectFilterByBb` says so.
    */
   private namedByBb(element: Element): boolean {
+    if (element.matches(PROJECT_CONTROL_LABEL_SELECTOR)) {
+      const control = element.closest(PROJECT_CONTROL);
+      return control !== null && control.closest(NEW_THREAD_FOOTER) === null && this.projectFilterByBb(control);
+    }
     if (element.matches(COMMIT_SELECTOR)) {
       const sha = element.parentElement?.firstElementChild;
       return sha == null || !SHORT_SHA.test(this.englishTextOf(sha, true));
@@ -4065,9 +4100,65 @@ export class Translator {
           : null;
     if (selector === null) return null;
     const value = element.querySelector(PROJECT_VALUE);
-    if (value === null || !value.matches(selector)) return null;
+    if (value === null || !value.matches(selector) || this.namedByBb(value)) return null;
     const name = this.englishTextOf(value, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
+  }
+
+  /**
+   * Whether the project button `control` outside the new thread screen
+   * (bb 0.52 Settings → Archived threads' filter, #282) shows bb's own
+   * choice after its Folder icon: Personal or "All projects", not a
+   * person's project of the same name. bb keeps the filter's selection in
+   * React state only; its markup tells it while the button's menu is open
+   * or closing (cmdk, named by the open button's `aria-controls`; on a
+   * phone the drawer `PROJECT_DRAWER`, which stays): the item with
+   * `aria-current`, its `data-value` a project's id ("proj_personal" for
+   * Personal) or "all". What the menu showed is remembered for the button:
+   * the selected item while its label is still shown, otherwise the items
+   * under the label shown, when they are all bb's or all a person's.
+   * Without either the label shown is a person's project's name, kept as
+   * written (a person's name read as bb's word is worse than bb's Personal
+   * left in English), but "All projects", where the filter starts and a
+   * project of that name gets only through the menu.
+   */
+  private projectFilterByBb(control: Element): boolean {
+    const value = control.querySelector(PROJECT_VALUE);
+    if (value === null) return false;
+    const label = this.englishTextOf(value, true, NAME_TEXT_LENGTH);
+    const choiceByBb = (id: string) => id === PERSONAL_PROJECT || !id.startsWith("proj_");
+    const seen = this.projectMenus.get(control);
+    // Radix names the menu only while it is open; the menu that closes
+    // plays its animation with the new selection, after the button lost
+    // its `aria-controls`.
+    const menuId = control.getAttribute("aria-controls") || seen?.menuId || null;
+    let menu: Element | null = menuId === null ? null : control.ownerDocument.getElementById(menuId);
+    // A phone's drawer, when it is the only one of a project button.
+    if (menu === null) {
+      const drawers = control.ownerDocument.querySelectorAll(PROJECT_DRAWER);
+      if (drawers.length === 1) menu = drawers[0]!;
+    }
+    if (menu !== null) {
+      const items = new Map<string, string[]>();
+      for (const item of menu.querySelectorAll(PROJECT_MENU_ITEM)) {
+        const name = this.englishTextOf(item, true, NAME_TEXT_LENGTH);
+        const values = items.get(name);
+        if (values === undefined) items.set(name, [item.getAttribute("data-value")!]);
+        else values.push(item.getAttribute("data-value")!);
+      }
+      const selected = menu.querySelector(PROJECT_MENU_CURRENT)?.getAttribute("data-value") ?? null;
+      const current = selected === null ? null : { label, value: selected };
+      this.projectMenus.set(control, { menuId, current, items });
+      if (current !== null) return choiceByBb(current.value);
+    }
+    const shown = this.projectMenus.get(control);
+    if (shown?.current != null && shown.current.label === label) return choiceByBb(shown.current.value);
+    const values = shown?.items.get(label);
+    if (values !== undefined && values.length > 0) {
+      if (values.every(choiceByBb)) return true;
+      if (!values.some(choiceByBb)) return false;
+    }
+    return label === ALL_PROJECTS;
   }
 
   /** Whether `entry`, the dictionary key a label matched (`Resolution.entry`), is one of the user's own. */

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload failed | Falha ao recarregar | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
+| Reload from disk | Recarregar do disco | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
+| Reload from disk and discard your unsaved changes? | Recarregar do disco e descartar suas alterações não salvas? | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
+| Reload page | Recarregar página | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload provider usage | Recarregar uso de provedores | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload the active embedded browser page. | Recarregar a página ativa do navegador embutido. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window, bypassing the cache. | Recarregar a janela atual do bb para desktop, ignorando o cache. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window. | Recarregar a janela atual do bb para desktop. | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -1002,10 +1007,5 @@
 | This thread’s machine was removed. You can still view its history. | A máquina desta conversa foi removida. Você ainda pode ver o histórico. | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | Esta versão é incompatível com o bb. | ToolsView (text) | `src/bb-0.51-07.json` |
 | This version of the bb app can't sign in to bb on its own. | Esta versão do app do bb não consegue entrar no bb sozinha. | root-compose (updateReason) | `src/bb-0.52-01.json` |
-| This will open an application on this device. | Isto vai abrir um aplicativo neste dispositivo. | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
-| This will stop current work. | Isto vai parar o trabalho atual. | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
-| This workflow panel has invalid run parameters. | Este painel de fluxo de trabalho tem parâmetros de execução inválidos. | plugin workflows (text) | `src/bb-0.51-10.json` |
-| Thought | Pensou | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-07.json` |
-| Thread | Conversa | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
