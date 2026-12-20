@@ -1139,6 +1139,12 @@ export class Translator {
   private queue = new Set<Node>();
   /** Texts a name hint translated (a tooltip, a sheet's title): read again wherever they go. */
   private readonly placedTexts = new WeakSet<Text>();
+  /**
+   * Texts that read a time the GitHub plugin's column "Updated" shortens,
+   * wherever they are (`listTime`): one bb moves into the column or out of
+   * it is read again for where it is now.
+   */
+  private readonly listTimeTexts = new WeakSet<Text>();
   /** The hints of usage window buttons the panel decided (`usageHint`): looked at again wherever bb moves them. */
   private readonly usageHinted = new WeakMap<Element, Set<string>>();
 
@@ -1835,6 +1841,7 @@ export class Translator {
       !leftCard &&
       !this.dependsOnPlace(english) &&
       !this.placedTexts.has(node) &&
+      !this.listTimeTexts.has(node) &&
       !this.usageNote(node.parentElement) &&
       !this.lastUsedValue(node.parentElement)
     ) {
@@ -4209,7 +4216,11 @@ export class Translator {
   private listTime(node: Text, english: string): string | null {
     if (this.githubListTime === null) return null;
     const short = this.githubListTime(english);
-    if (short === null) return null;
+    if (short === null) {
+      this.listTimeTexts.delete(node);
+      return null;
+    }
+    this.listTimeTexts.add(node);
     const parent = node.parentElement;
     return parent !== null && parent.matches(GITHUB_LIST_TIME_SELECTOR) ? short : null;
   }
@@ -4648,12 +4659,10 @@ export class Translator {
 
   /**
    * Whether a label's translation may depend on where it is: its English has
-   * a context entry (its key, or the key without its mark), is a plugin
-   * name, or is a time the GitHub plugin's column "Updated" shortens
-   * (`listTime`).
+   * a context entry (its key, or the key without its mark) or is a plugin
+   * name.
    */
   private dependsOnPlace(english: string): boolean {
-    if (this.githubListTime !== null && this.githubListTime(english) !== null) return true;
     if (this.context === null && this.pluginNames === null) return false;
     const key = normalizeKey(english);
     if (this.pluginNames?.has(key) === true) return true;

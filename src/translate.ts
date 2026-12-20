@@ -1014,8 +1014,12 @@ export const GITHUB_CONTENT_SELECTOR = [
  */
 export const GITHUB_REPO_TEXT_SELECTOR = `${GITHUB_PLUGIN} [role="option"] span,${GITHUB_PLUGIN} [role="combobox"] span`;
 
-/** A repository's full name as GitHub writes it: an owner, a slash, a name. */
-export const GITHUB_REPOSITORY = /^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9._-]+$/;
+/**
+ * A repository's full name, an owner, a slash and a name, as the GitHub
+ * plugin's server takes one (bb 0.52 `isRepoName`, also for the setting
+ * `extraRepos`).
+ */
+export const GITHUB_REPOSITORY = /^[\w.-]+\/[\w.-]+$/;
 
 /**
  * The time in the column "Updated" of the GitHub plugin's list of issues and

@@ -16,9 +16,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "Done" or a title "#12 closed" (the toast's template) no longer reads
   «Настройки», «Готово» or «Задача #12 закрыта»; the user's entries reach
   none of them. bb's own words beside them stay translated ("Checks",
-  "Labels", a review's state, " (you)" after the viewer's login). So does a
-  repository's name (the crumb above a title, the picker, the selects of
-  a repository), also one that reads like a user's entry ("CI/CD").
+  "Labels", a review's state, " (you)" after the viewer's login).
+  Repository names stay as written too (the crumb above a title, the
+  picker, the selects of a repository), even when they match a user's
+  entry ("CI/CD").
 - The GitHub plugin's sentences around a count, a login or a time read in
   every language (#253): the page header's sync line ("3 repos · synced 5m
   ago", "… synced never" → «3 репозитория · синхронизировано 5 мин

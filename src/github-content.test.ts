@@ -366,7 +366,7 @@ describe.each(REGISTRY)("the GitHub plugin's content in %s (#257)", (locale) => 
   });
 
   it("keeps a repository's name against the user's entries, bb's choices beside it translated", () => {
-    const user = { "CI/CD": "[pipeline]", "Settings/Done": "[settings]" };
+    const user = { "CI/CD": "[pipeline]", "Settings/Done": "[settings]", "alice_acme/tools": "[tools]" };
     const dictionary = dictionaryFor(locale, user);
     start(
       locale,
@@ -380,6 +380,14 @@ describe.each(REGISTRY)("the GitHub plugin's content in %s (#257)", (locale) => 
     expect(textOf("option-repo")).toBe("CI/CD");
     expect(textOf("option-all")).toBe(dictionary["All repositories"] ?? "All repositories");
     expect(textOf("crumb-back")).toBe(dictionary["← Issues"] ?? "← Issues");
+  });
+
+  it("keeps a repository whose owner has an underscore, as the plugin takes it (extraRepos)", () => {
+    const user = { "alice_acme/tools": "[tools]" };
+    start(locale, root(repoSelect("alice_acme/tools") + crumbs("alice_acme/tools")), user);
+    expect(textOf("repo-trigger")).toBe("alice_acme/tools");
+    expect(textOf("option-repo")).toBe("alice_acme/tools");
+    expect(textOf("crumb")).toBe("alice_acme/tools · #12");
   });
 
   it("gives the user's entry to the same words outside the plugin's places of a repository", () => {
