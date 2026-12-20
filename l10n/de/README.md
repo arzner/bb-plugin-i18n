@@ -60,7 +60,7 @@ generated from the dictionary files named in the column File by
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 80 |
+| sentences translated as one unit | 84 |
 | window titles | 37 |
 
 ## Strings
@@ -553,6 +553,10 @@ Lines of the English column are spellings of the same sentence.
 | Files changed · │ `{n}` | Geänderte Dateien · │ `{n}` | GitHub plugin: the heading over a pull request's changed files: bb writes "Files changed · " and the count as two text nodes, then the additions and deletions (#290) |
 | · │ `{n}` │ file | · │ `{n}` │ Datei | GitHub plugin: a pull request's header, the change summary "+12 −3 · 1 file" after the additions and deletions: bb writes "· ", the count and " file" as three text nodes (#290) |
 | · │ `{n}` │ file │ s | **1:** · │ `{n}` │ Datei │ ∅<br>**0, 2, 3:** · │ `{n}` │ Dateien │ ∅ | GitHub plugin: a pull request's header, the change summary "+12 −3 · 5 files" after the additions and deletions: bb writes "· ", the count, " file" and "s" as four text nodes (#290) |
+| \[…\] │ · other accounts preferred from │ `{n}` │ % | \[…\] │ · andere Konten bevorzugt ab │ `{n}` │ % | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241); a window without a reset time |
+| \[…\] │ · resets in `{n}`h `{n2}`m │ · other accounts preferred from │ `{n3}` │ % | \[…\] │ · Zurücksetzung in `{n}` Std. `{n2}` Min. │ · andere Konten bevorzugt ab │ `{n3}` │ % | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<h\>h \<m\>m", " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
+| \[…\] │ · resets in `{n}`m │ · other accounts preferred from │ `{n2}` │ % | \[…\] │ · Zurücksetzung in `{n}` Min. │ · andere Konten bevorzugt ab │ `{n2}` │ % | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<m\>m" (under an hour), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
+| \[…\] │ · resets `{name}` │ · other accounts preferred from │ `{n}` │ % | \[…\] │ · Zurücksetzung: `{name}` │ · andere Konten bevorzugt ab │ `{n}` │ % | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets \<date\>" (a day or more away; the date in the browser's format, kept as written), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 
 ## Window titles
 
