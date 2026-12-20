@@ -410,6 +410,7 @@
 | Blue | 파란색 | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-01.json` |
 | Board | 보드 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Bold | 굵게 | core, plugin tasks (label, text) | `src/bb-0.51-08.json` |
+| Bootstrapping machine | 머신을 설정하는 중 | server (report.step) | `src/bb-0.52-03.json` |
 | Branch | 브랜치 | PluginBranchPicker, plugin environment-project-checkout, plugin git +3 (anchor, aria-label, label +3) | `src/bb-0.51-01.json` |
 | Branch changes are unavailable because this checkout could not be inspected. | 이 작업 사본을 검사할 수 없어 브랜치를 변경할 수 없습니다. | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
 | Branch from: | 분기 기준: | PluginBranchPicker, plugin environment-git-worktree, plugin environment-project-checkout +1 (label, text) | `src/bb-0.51-01.json` |
@@ -1000,6 +1001,7 @@
 | Created task | 작업 만듦 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Creating | 만드는 중 | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating task | 작업 만드는 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Creating the sandbox… | 샌드박스를 만드는 중… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | 스레드 만드는 중 | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating... | 만드는 중… | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | 만드는 중… | plugin github (text) | `src/bb-0.51-08.json` |
@@ -1011,7 +1013,5 @@
 | Current server | 현재 서버 | plugin server-switcher (aria-label) | `src/bb-0.51-08.json` |
 | Current session | 현재 세션 |  | `core.json` |
 | Current: | 현재: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
-| Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
-| Custom | 사용자 지정 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

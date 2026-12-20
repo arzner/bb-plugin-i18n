@@ -53,6 +53,9 @@ whole interface. Language code `ja` (directory `dict/ja/`, dictionary field
 | workflow | ワークフロー | |
 | memory (agent memory) | メモリ | RAM is also メモリ; context tells them apart |
 | terminal | ターミナル | |
+| filesystem | ファイルシステム | |
+| snapshot (of a sandbox or a filesystem) | スナップショット | |
+| compute (a cloud machine's running resource) | コンピューティングリソース | |
 | panel | パネル | |
 | pane | ペイン | |
 | sidebar | サイドバー | |

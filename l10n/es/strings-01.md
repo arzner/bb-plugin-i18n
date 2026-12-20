@@ -411,6 +411,7 @@
 | Blue | Azul | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-01.json` |
 | Board | Tablero | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Bold | Negrita | core, plugin tasks (label, text) | `src/bb-0.51-08.json` |
+| Bootstrapping machine | Inicializando la máquina | server (report.step) | `src/bb-0.52-03.json` |
 | Branch | Rama | PluginBranchPicker, plugin environment-project-checkout, plugin git +3 (anchor, aria-label, label +3) | `src/bb-0.51-01.json` |
 | Branch changes are unavailable because this checkout could not be inspected. | Los cambios de rama no están disponibles porque no se pudo inspeccionar esta copia de trabajo. | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
 | Branch from: | Rama desde: | PluginBranchPicker, plugin environment-git-worktree, plugin environment-project-checkout +1 (label, text) | `src/bb-0.51-01.json` |
@@ -1001,6 +1002,7 @@
 | Created task | Tarea creada | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Creating | Creando | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating task | Creando tarea | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Creating the sandbox… | Creando el sandbox… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | Creando hilo | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating... | Creando... | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | Creando… | plugin github (text) | `src/bb-0.51-08.json` |
@@ -1012,7 +1014,5 @@
 | Current server | Servidor actual | plugin server-switcher (aria-label) | `src/bb-0.51-08.json` |
 | Current session | Sesión actual |  | `core.json` |
 | Current: | Actual: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
-| Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
-| Custom | Personalizado | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

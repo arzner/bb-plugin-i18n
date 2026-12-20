@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6018 |
+| translated | 6033 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Commit changes |
-| [2](strings-02.md) | Commit created | Fetching URL |
-| [3](strings-03.md) | Fetching: | Needs its plugin's control |
-| [4](strings-04.md) | Needs Keychain access to read its cookie… | Rebase and merge |
-| [5](strings-05.md) | Rebase merging pull request | Stop loading |
-| [6](strings-06.md) | Stop offering a connection's tools witho… | You do not have permission to rename thi… |
-| [7](strings-07.md) | You marked it fixed | 🧠 Extended |
+| [1](strings-01.md) | % left | Commit and squash merge |
+| [2](strings-02.md) | Commit changes | Fetched: |
+| [3](strings-03.md) | Fetching | Needs attention |
+| [4](strings-04.md) | needs attention | Ready |
+| [5](strings-05.md) | Ready routes | Steer running threads on Enter |
+| [6](strings-06.md) | Steer when ready | Wrote |
+| [7](strings-07.md) | Wrote a failing test | 🧠 Extended |
 
 ## Templates
 

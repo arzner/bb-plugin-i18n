@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload provider usage | Оновити використання провайдера | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Reload the active embedded browser page. | Перезавантажити активну сторінку вбудованого браузера. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload the current bb desktop window, bypassing the cache. | Перезавантажити поточне вікно bb без кешу. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload the current bb desktop window. | Перезавантажити поточне вікно bb. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload usage data | Оновити дані про використання | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Reload window | Перезавантажити вікно | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reloading file | Перезавантаження файлу | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reloading usage data | Оновлення даних про використання | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reloading… | Перезавантаження… | ToolsView (label) | `src/bb-0.51-05.json` |
 | Remote | Віддалено | plugin-frontend (text) | `src/bb-0.51-05.json` |
@@ -129,6 +136,7 @@
 | Restore split | Відновити розділення | workspace-route (text) | `src/bb-0.51-05.json` |
 | Restore the folder, then reload. | Віднови теку й перезавантаж. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Restore workspace | Відновити робочий простір |  | `src/bb-0.51-05.json` |
+| Restoring the sandbox… | Відновлення пісочниці… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Restoring... | Відновлення... | thread-detail (pendingLabel) | `src/bb-0.51-05.json` |
 | Restoring… | Відновлення… | thread-unarchive-button (text) | `src/bb-0.51-05.json` |
 | Result | Результат | plugin workflows (text) | `src/bb-0.51-10.json` |
@@ -138,6 +146,7 @@
 | Resumed agent | Агента відновлено | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Resuming | Відновлення | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 | Resuming agent | Відновлює агента | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Resuming… | Відновлення… | server (statusMessage) | `src/bb-0.52-03.json` |
 | Retention (days) | Зберігання (дні) | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Retention days | Днів зберігання | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Retry | Повторити | OnboardingFirstRun, SettingsView, ThreadTerminalPanel +16 (action, actionTooltip, buttonLabel +3) | `src/bb-0.51-05.json` |
@@ -207,6 +216,7 @@
 | Run in PowerShell | Виконати в PowerShell | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | Запусти команду з треду або передай значення через --header чи --bearer-stdin. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | Запусти команду з --help, щоб побачити допустимі значення. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Run the enrollment command shown below | Виконай команду реєстрації, показану нижче | server (report.step) | `src/bb-0.52-03.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Виконай цю команду на машині, яку хочеш додати. Вона встановлює bb і тримає машину під’єднаною до цього сервера. | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | Виконується | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | Агент працює | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -251,6 +261,7 @@
 | Saved drafts, browser annotations, and live browser previews | Збережені чернетки, анотації браузера й живий перегляд у браузері | SettingsView (headline) | `src/bb-0.51-05.json` |
 | Saved secret · enter to replace | Секрет збережено · введи, щоб замінити | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
 | Saving name | Збереження назви | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.51-05.json` |
+| Saving the filesystem before terminating compute. | Збереження файлової системи перед зупинкою обчислювального ресурсу. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Saving… | Збереження… | AddMachineDialog, ProjectsSettingsSection, QueuedMessagesList +7 (text, label) | `src/bb-0.51-05.json` |
 | Scan | Сканувати | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan again | Сканувати знову | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
@@ -453,6 +464,7 @@
 | Settings… | Налаштування… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Setup guide | Посібник із налаштування | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
 | Setup method | Спосіб налаштування | root-compose (aria-label) | `src/bb-0.51-06.json` |
+| Setup runs again in the warm worktree after its folders moved | Налаштування знову запуститься в готовому робочому дереві після переміщення його папок | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | Кроки налаштування | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
 | Share anonymous usage data | Ділитися анонімними даними про використання | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
 | Shared | Спільний | plugin skills (label, text) | `src/bb-0.51-06.json` |
@@ -592,6 +604,7 @@
 | Skipped | Пропущено | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
 | Skipped until a newer version | Пропущено до новішої версії | SettingsView (text) | `src/bb-0.51-06.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Робити знімок і зупиняти пісочницю, що простоює, через цей час. 0 — тримати її запущеною до 24-годинного ліміту пісочниць Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| Snapshotting the filesystem… | Створення знімка файлової системи… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Some changes could not be saved. Your edits are retained; try saving again. | Деякі зміни не вдалося зберегти. Твої правки залишилися у формі; спробуй зберегти ще раз. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
 | Some plugins did not start | Деякі плагіни не запустилися | index (text) | `src/bb-0.51-06.json` |
 | Some terminal output was unavailable after reconnect | Частина виводу термінала була недоступна після повторного під’єднання | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
@@ -652,6 +665,7 @@
 | Started workflow | Робочий процес запущено | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
 | Starting | Запуск | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
 | Starting background command | Запускає фонову команду | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Starting enrolled machine | Запуск зареєстрованої машини | server (report.step) | `src/bb-0.52-03.json` |
 | Starting sign in… | Початок входу… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
 | Starting terminal | Запуск термінала | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
 | Starting terminal… | Запуск термінала… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
@@ -993,19 +1007,5 @@
 | This will stop current work. | Це зупинить поточну роботу. | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
 | This workflow panel has invalid run parameters. | Ця панель робочого процесу має неприпустимі параметри запуску. | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Thought | Подумав | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-07.json` |
-| Thread | Тред | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
-| Thread actions | Дії з тредом | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
-| Thread already running | Тред уже виконується | index (title) | `src/bb-0.51-07.json` |
-| Thread archive confirmation | Підтвердження архівування треду | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
-| Thread archived | Тред архівовано | index (text, title) | `src/bb-0.51-07.json` |
-| Thread Content | Вміст тредів | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Thread context | Контекст треду | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
-| Thread context before sending | Контекст треду перед надсиланням | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Thread defaults | Типові параметри тредів | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
-| Thread deleted | Тред видалено | index (title) | `src/bb-0.51-07.json` |
-| Thread deleted from cold storage | Тред видалено з холодного сховища | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Thread details | Подробиці треду | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
-| Thread failed | Тред завершився з помилкою | index (title) | `src/bb-0.51-07.json` |
-| Thread file links are only available when the thread has an environment. | Посилання на файли треду доступні, лише якщо тред має середовище. | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

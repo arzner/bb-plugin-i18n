@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5976 |
+| translated | 5991 |
 | kept in English on purpose | 25 |
 | same as English | 133 |
 | not used: sentence fragment | 1 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command |
-| [2](strings-02.md) | Command descriptions | Failed to update local source. |
-| [3](strings-03.md) | Failed to update merge base | Move archived threads to cold storage |
-| [4](strings-04.md) | Move bottom | Rail |
-| [5](strings-05.md) | Ran | Squash merge failed |
-| [6](strings-06.md) | Squash merge queued | Work with repositories, builds, changes,… |
-| [7](strings-07.md) | Work with shells and command-line progra… | 🧠 Extended |
+| [1](strings-01.md) | % left | Comma-separated "owner/repo" list to tra… |
+| [2](strings-02.md) | Command | Failed to update experiments. |
+| [3](strings-03.md) | Failed to update general settings. | Most first |
+| [4](strings-04.md) | Mount only nearby rows in long timelines… | Quick open file |
+| [5](strings-05.md) | Quick palette | Speak settings |
+| [6](strings-06.md) | Speak to check your microphone. | While this plugin is enabled, bb serves… |
+| [7](strings-07.md) | While you're using bb on a phone, browse… | 🧠 Extended |
 
 ## Templates
 

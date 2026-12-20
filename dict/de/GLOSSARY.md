@@ -38,6 +38,10 @@ interface.
 | memory (RAM) | Arbeitsspeicher | „Memory (MiB)“ → „Arbeitsspeicher (MiB)“ |
 | Memory (the plugin name) | Erinnerungen | see "Plugin names" |
 | terminal | Terminal | |
+| sandbox | Sandbox | die Sandbox |
+| filesystem | Dateisystem | |
+| snapshot (of a sandbox or a filesystem) | Snapshot | der Snapshot |
+| compute (a cloud machine's running resource) | Rechenressource | |
 | panel | Bereich | |
 | pane | Bereich | |
 | sidebar | Seitenleiste | |

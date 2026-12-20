@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6086 |
+| translated | 6101 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex authorization was declined. Start… |
-| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to open file externally |
-| [3](strings-03.md) | Failed to open file locally | Mention thread |
-| [4](strings-04.md) | mention.start \&\& mention.end | Project source unavailable |
-| [5](strings-05.md) | Project Sources | Show source |
-| [6](strings-06.md) | Show system notifications while bb is op… | Use the collapsed sidebar list |
-| [7](strings-07.md) | Use the parent Account Pooler | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex authorization returned an invalid… |
+| [2](strings-02.md) | Codex authorization was declined. Start… | Failed to merge pull request |
+| [3](strings-03.md) | Failed to move thread. | Memory importance |
+| [4](strings-04.md) | Memory kind | Project name |
+| [5](strings-05.md) | Project name: | Show provider environment resolution and… |
+| [6](strings-06.md) | Show pull request above the composer | Use bb in Russian, German, Simplified Ch… |
+| [7](strings-07.md) | Use bb in Russian, German, Simplified Ch… | 🧠 Extended |
 
 ## Templates
 

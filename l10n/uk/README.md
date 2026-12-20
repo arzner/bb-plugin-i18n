@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4410 |
+| translated | 4425 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom |
-| [2](strings-02.md) | Custom agents | Loading latest messages… |
-| [3](strings-03.md) | Loading launch options… | Reloading file |
-| [4](strings-04.md) | Reloading usage data | Thread file links are only available whe… |
-| [5](strings-05.md) | Thread file links must use absolute file… | → rendering first cut |
+| [1](strings-01.md) | % left | Current: |
+| [2](strings-02.md) | Cursor | Loading hosts… |
+| [3](strings-03.md) | Loading image | Reload page |
+| [4](strings-04.md) | Reload provider usage | Thought |
+| [5](strings-05.md) | Thread | → rendering first cut |
 
 ## Templates
 

@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread | Тред | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
+| Thread actions | Дії з тредом | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
+| Thread already running | Тред уже виконується | index (title) | `src/bb-0.51-07.json` |
+| Thread archive confirmation | Підтвердження архівування треду | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
+| Thread archived | Тред архівовано | index (text, title) | `src/bb-0.51-07.json` |
+| Thread Content | Вміст тредів | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Thread context | Контекст треду | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
+| Thread context before sending | Контекст треду перед надсиланням | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Thread defaults | Типові параметри тредів | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
+| Thread deleted | Тред видалено | index (title) | `src/bb-0.51-07.json` |
+| Thread deleted from cold storage | Тред видалено з холодного сховища | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Thread details | Подробиці треду | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
+| Thread failed | Тред завершився з помилкою | index (title) | `src/bb-0.51-07.json` |
+| Thread file links are only available when the thread has an environment. | Посилання на файли треду доступні, лише якщо тред має середовище. | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread file links must use absolute file paths. | Посилання на файли треду мають використовувати абсолютні шляхи. | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread files deleted | Файли треду видалено | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
 | Thread has a message waiting to send | У треді є повідомлення, що чекає на надсилання | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
@@ -322,6 +336,7 @@
 | Waiting for approval to edit | Очікування схвалення редагування | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for environment | Очікування середовища | thread-detail (text) | `src/bb-0.52-01.json` |
 | Waiting for it to connect… | Очікування під’єднання… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for machine connection | Очікування під’єднання машини | server (report.step) | `src/bb-0.52-03.json` |
 | Waiting for permission | Очікування дозволу | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for permissions | Очікування дозволів | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for the machine to connect… | Очікування під’єднання машини… | AddMachineDialog (text) | `src/bb-0.51-07.json` |

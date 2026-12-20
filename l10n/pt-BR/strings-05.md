@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread actions | Ações da conversa | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
+| Thread already running | A conversa já está rodando | index (title) | `src/bb-0.51-07.json` |
+| Thread archive confirmation | Confirmação de arquivamento | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
+| Thread archived | Conversa arquivada | index (text, title) | `src/bb-0.51-07.json` |
+| Thread Content | Conteúdo das conversas | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Thread context | Contexto da conversa | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
+| Thread context before sending | Contexto da conversa antes de enviar | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Thread defaults | Padrões de conversa | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
+| Thread deleted | Conversa excluída | index (title) | `src/bb-0.51-07.json` |
+| Thread deleted from cold storage | Conversa excluída do armazenamento frio | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Thread details | Detalhes da conversa | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
+| Thread failed | A conversa falhou | index (title) | `src/bb-0.51-07.json` |
+| Thread file links are only available when the thread has an environment. | Links de arquivos da conversa só estão disponíveis quando a conversa tem um ambiente. | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread file links must use absolute file paths. | Links de arquivos da conversa devem usar caminhos absolutos. | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread files deleted | Arquivos da conversa excluídos | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
 | Thread has a message waiting to send | A conversa tem uma mensagem esperando para ser enviada | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
 | Thread has unsubmitted draft | A conversa tem um rascunho não enviado | plugin-frontend (draft) | `src/bb-0.51-07.json` |
@@ -321,6 +335,7 @@
 | Waiting for approval to edit | Aguardando aprovação para editar | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for environment | Aguardando o ambiente | thread-detail (text) | `src/bb-0.52-01.json` |
 | Waiting for it to connect… | Aguardando a conexão… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for machine connection | Aguardando a conexão da máquina | server (report.step) | `src/bb-0.52-03.json` |
 | Waiting for permission | Aguardando permissão | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for permissions | Aguardando permissões | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for the machine to connect… | Aguardando a máquina se conectar… | AddMachineDialog (text) | `src/bb-0.51-07.json` |

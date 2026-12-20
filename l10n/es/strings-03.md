@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading image… | Cargando imagen… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
+| Loading latest messages… | Cargando los últimos mensajes… | thread-detail (text) | `src/bb-0.51-03.json` |
+| Loading launch options… | Cargando opciones de inicio… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Loading limits… | Cargando límites… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
 | Loading memories… | Cargando recuerdos… | plugin memory (text) | `src/bb-0.51-09.json` |
 | Loading microphones | Cargando micrófonos | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
@@ -72,6 +75,7 @@
 | Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply | Menos CPU, inicio más rápido y turnos más estables, además de bb harness, conexiones MCP, inicio de sesión de dispositivos y respuesta masiva | SettingsView (headline) | `src/bb-0.52-01.json` |
 | Machine | Máquina | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +2 (aria-label, text, label +2) | `src/bb-0.51-04.json` |
 | Machine cleanup failed | Falló la limpieza de la máquina | plugin-frontend (cleanup-failed, text) | `src/bb-0.51-04.json` |
+| Machine connected | Máquina conectada | server (report.step) | `src/bb-0.52-03.json` |
 | Machine creation cancelled | Creación de máquina cancelada | index (text) | `src/bb-0.51-04.json` |
 | Machine environment variable names must be unique | Los nombres de variables de entorno de la máquina deben ser únicos | index (message) | `src/bb-0.51-04.json` |
 | Machine ids whose rows are collapsed. | IDs de máquinas cuyas filas están contraídas. | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -87,6 +91,7 @@
 | Machine setup closed | Configuración de máquina cerrada | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | Machine status | Estado de la máquina | thread-detail (ariaLabel) | `src/bb-0.51-04.json` |
 | Machine storage | Almacenamiento de máquinas | plugin storage-retention (text, title) | `src/bb-0.51-09.json` |
+| Machine suspension was interrupted; recovery will use the last persisted provider resource. | Se interrumpió la pausa de la máquina; la recuperación usará el último recurso guardado del proveedor. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Machine type | Tipo de máquina | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | Máquina cuya copia de trabajo se configura, con el id que muestra \`bb host list\`; opcional si el proyecto tiene una sola copia de trabajo | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Machine: Loading… | Máquina: Cargando… |  | `core.json` |
@@ -800,8 +805,10 @@
 | Preparing a command… | Preparando un comando… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Preparing a reconnect command… | Preparando un comando de reconexión… | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
 | Preparing an enrollment command… | Preparando un comando de registro… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Preparing machine enrollment | Preparando el registro de la máquina | server (report.step) | `src/bb-0.52-03.json` |
 | Presented plan | Plan presentado | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Presenting plan | Presentando plan | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | Preservando esta máquina. Los turnos activos se interrumpirán y las terminales abiertas se cerrarán antes de guardar el sistema de archivos. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Preset | Preajuste | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Presets | Preajustes | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Presets available when dispatching a task to an agent. | Preajustes disponibles al enviar una tarea a un agente. | plugin tasks (text) | `src/bb-0.51-09.json` |
@@ -1007,12 +1014,5 @@
 | Reload page | Recargar página | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload provider usage | Recargar uso de proveedores | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload the active embedded browser page. | Recarga la página activa del navegador integrado. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload the current bb desktop window, bypassing the cache. | Recarga la ventana de escritorio actual de bb sin usar la caché. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload the current bb desktop window. | Recarga la ventana de escritorio actual de bb. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload usage data | Recargar datos de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Reload window | Recargar ventana | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reloading file | Recargando archivo | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
-| Reloading usage data | Recargando datos de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Reloading… | Recargando… | ToolsView (label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

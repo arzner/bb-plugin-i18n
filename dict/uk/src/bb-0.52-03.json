@@ -1,0 +1,62 @@
+[
+ {
+  "en": "Bootstrapping machine",
+  "uk": "Початкове налаштування машини"
+ },
+ {
+  "en": "Creating the sandbox…",
+  "uk": "Створення пісочниці…"
+ },
+ {
+  "en": "Environment cleanup failed",
+  "uk": "Не вдалося очистити середовище"
+ },
+ {
+  "en": "Machine connected",
+  "uk": "Машину під’єднано"
+ },
+ {
+  "en": "Machine suspension was interrupted; recovery will use the last persisted provider resource.",
+  "uk": "Призупинення машини було перервано; для відновлення буде використано останній збережений ресурс провайдера."
+ },
+ {
+  "en": "Preparing machine enrollment",
+  "uk": "Підготовка реєстрації машини"
+ },
+ {
+  "en": "Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved.",
+  "uk": "Збереження машини. Активні ходи буде перервано, а відкриті термінали закрито, перш ніж файлову систему буде збережено."
+ },
+ {
+  "en": "Restoring the sandbox…",
+  "uk": "Відновлення пісочниці…"
+ },
+ {
+  "en": "Resuming…",
+  "uk": "Відновлення…"
+ },
+ {
+  "en": "Run the enrollment command shown below",
+  "uk": "Виконай команду реєстрації, показану нижче"
+ },
+ {
+  "en": "Saving the filesystem before terminating compute.",
+  "uk": "Збереження файлової системи перед зупинкою обчислювального ресурсу."
+ },
+ {
+  "en": "Setup runs again in the warm worktree after its folders moved",
+  "uk": "Налаштування знову запуститься в готовому робочому дереві після переміщення його папок"
+ },
+ {
+  "en": "Snapshotting the filesystem…",
+  "uk": "Створення знімка файлової системи…"
+ },
+ {
+  "en": "Starting enrolled machine",
+  "uk": "Запуск зареєстрованої машини"
+ },
+ {
+  "en": "Waiting for machine connection",
+  "uk": "Очікування під’єднання машини"
+ }
+]

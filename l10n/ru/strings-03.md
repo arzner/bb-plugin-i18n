@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to move thread. | Не удалось переместить тред. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Failed to move threads. | Не удалось переместить треды. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Failed to open file externally | Не удалось открыть файл во внешней программе | AppFileExternalNavigationDispatcher (text) | `src/wave2-09.json` |
 | Failed to open file locally | Не удалось открыть файл локально | plugin-frontend, thread-detail (text) | `src/wave2-01.json` |
 | Failed to open terminal | Не удалось открыть терминал | index (text) | `src/wave2-09.json` |
 | Failed to pin thread. | Не удалось закрепить тред. | index (fallbackMessage, text) | `src/wave2-09.json` |
@@ -901,6 +904,7 @@
 | Machine | Машина | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +2 (aria-label, text, label +2) | `core.json` |
 | Machine access | Доступ к машинам |  | `src/wave5.json` |
 | Machine cleanup failed | Не удалось очистить машину | plugin-frontend (cleanup-failed, text) | `src/bb-0.50.json` |
+| Machine connected | Машина подключена | server (report.step) | `src/bb-0.52-03.json` |
 | Machine creation cancelled | Создание машины отменено | index (text) | `src/bb-0.50.json` |
 | Machine environment variable names must be unique | Имена переменных окружения машины должны быть уникальными | index (message) | `src/bb-0.50.json` |
 | Machine ids whose rows are collapsed. | Свёрнутые строки машин (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
@@ -916,6 +920,7 @@
 | Machine setup closed | Настройка машины закрыта | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Machine status | Статус машины | thread-detail (ariaLabel) | `src/bb-0.50.json` |
 | Machine storage | Хранилище машины | plugin storage-retention (text, title) | `src/bb-0.50-plugins.json` |
+| Machine suspension was interrupted; recovery will use the last persisted provider resource. | Приостановка машины была прервана; при восстановлении будет использован последний сохранённый ресурс провайдера. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Machine tokens | Токены машины | plugin account-pool (label, title) | `src/bb-0.50-plugins.json` |
 | machine tunnels give up on a stalled handshake, such as after the computer sleeps mid-connect, and reconnect. bb connect next shows a bb page instead of frp's error page. | туннели машин прекращают зависшее рукопожатие — например, после сна компьютера в середине подключения — и переподключаются. bb connect next показывает страницу bb вместо страницы ошибки frp. |  | `src/wave5.json` |
 | Machine type | Тип машины | MachineSettingsView (title) | `src/bb-0.52-01.json` |
@@ -1003,10 +1008,5 @@
 | Memory details | Подробности памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Memory files | Файлы памяти |  | `src/wave6.json` |
 | Memory importance | Важность памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
-| Memory kind | Вид памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
-| Memory summary | Краткое содержание памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
-| Memory tags | Теги памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
-| Mention a task or thread | Упомянуть задачу или тред | plugin tasks (aria-label) | `src/bb-0.50-plugins.json` |
-| Mention thread | Упомянуть тред | index (label) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

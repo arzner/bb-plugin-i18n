@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading image | Завантаження зображення | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
+| Loading image… | Завантаження зображення… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
+| Loading latest messages… | Завантаження останніх повідомлень… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading launch options… | Завантаження параметрів запуску… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Loading limits… | Завантаження лімітів… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
 | Loading memories… | Завантаження спогадів… | plugin memory (text) | `src/bb-0.51-09.json` |
@@ -73,6 +76,7 @@
 | Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply | Менше навантаження на CPU, швидший запуск і стабільніші ходи — а ще bb harness, MCP-підключення, вхід пристроїв і масова відповідь | SettingsView (headline) | `src/bb-0.52-01.json` |
 | Machine | Машина | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +2 (aria-label, text, label +2) | `src/bb-0.51-04.json` |
 | Machine cleanup failed | Не вдалося очистити машину | plugin-frontend (cleanup-failed, text) | `src/bb-0.51-04.json` |
+| Machine connected | Машину під’єднано | server (report.step) | `src/bb-0.52-03.json` |
 | Machine creation cancelled | Створення машини скасовано | index (text) | `src/bb-0.51-04.json` |
 | Machine environment variable names must be unique | Назви змінних середовища машини мають бути унікальними | index (message) | `src/bb-0.51-04.json` |
 | Machine ids whose rows are collapsed. | ID машин, рядки яких згорнуто. | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -88,6 +92,7 @@
 | Machine setup closed | Налаштування машини закрито | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | Machine status | Статус машини | thread-detail (ariaLabel) | `src/bb-0.51-04.json` |
 | Machine storage | Сховище машини | plugin storage-retention (text, title) | `src/bb-0.51-09.json` |
+| Machine suspension was interrupted; recovery will use the last persisted provider resource. | Призупинення машини було перервано; для відновлення буде використано останній збережений ресурс провайдера. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Machine type | Тип машини | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | Машина, робочу копію якої задати, з ID, як його виводить \`bb host list\`; необов’язково, якщо в проєкту одна робоча копія | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Machine: Loading… | Машина: Завантаження… |  | `core.json` |
@@ -801,8 +806,10 @@
 | Preparing a command… | Підготовка команди… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Preparing a reconnect command… | Підготовка команди повторного під’єднання… | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
 | Preparing an enrollment command… | Підготовка команди реєстрації… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Preparing machine enrollment | Підготовка реєстрації машини | server (report.step) | `src/bb-0.52-03.json` |
 | Presented plan | План представлено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Presenting plan | Представляє план | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | Збереження машини. Активні ходи буде перервано, а відкриті термінали закрито, перш ніж файлову систему буде збережено. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Preset | Пресет | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Presets | Пресети | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Presets available when dispatching a task to an agent. | Пресети, доступні під час передачі завдання агенту. | plugin tasks (text) | `src/bb-0.51-09.json` |
@@ -1007,12 +1014,5 @@
 | Reload from disk | Перезавантажити з диска | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reload from disk and discard your unsaved changes? | Перезавантажити з диска й відкинути незбережені зміни? | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
 | Reload page | Перезавантажити сторінку | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload provider usage | Оновити використання провайдера | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Reload the active embedded browser page. | Перезавантажити активну сторінку вбудованого браузера. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload the current bb desktop window, bypassing the cache. | Перезавантажити поточне вікно bb без кешу. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload the current bb desktop window. | Перезавантажити поточне вікно bb. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload usage data | Оновити дані про використання | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Reload window | Перезавантажити вікно | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reloading file | Перезавантаження файлу | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

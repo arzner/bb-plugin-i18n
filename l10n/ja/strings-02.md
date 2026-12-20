@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not save this setting | この設定を保存できませんでした | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not save — unsaved changes | 保存できませんでした — 未保存の変更があります | plugin monaco-editor (text) | `src/bb-0.51-07.json` |
 | Could not scan this machine. | このマシンをスキャンできませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | この応答を送信できませんでした。もう一度試すか、ターンを停止してください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
@@ -125,6 +126,7 @@
 | Creating | 作成中 | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating commit | コミットを作成中 | plugin git (text) | `src/bb-0.52-03.json` |
 | Creating task | タスクを作成中 | plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
+| Creating the sandbox… | サンドボックスを作成しています… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-05.json` |
 | Creating thread | スレッドを作成中 | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating... | 作成しています… | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | 作成しています… | plugin github (text) | `src/bb-0.51-07.json` |
@@ -413,6 +415,7 @@
 | Entering worktree | ワークツリーに入っています | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Environment | 環境 | ThreadInfoEntries, plugin-frontend, plugin automations +5 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
 | Environment actions | 環境の操作 | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.51-07.json` |
+| Environment cleanup failed | 環境のクリーンアップに失敗しました | server (statusMessage) | `src/bb-0.52-05.json` |
 | Environment creation failed | 環境の作成に失敗しました | index (text) | `src/bb-0.52-01.json` |
 | Environment file contents | 環境ファイルの内容 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-02.json` |
 | Environment ids whose rows are collapsed. | 行が折りたたまれている環境の ID。 | plugin thread-list (text) | `src/bb-0.51-07.json` |
@@ -1007,8 +1010,5 @@
 | Installed | インストール済み | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
 | Installed by | インストール元 | ToolsView (label) | `src/bb-0.52-01.json` |
 | Installed plugins | インストール済みプラグイン | index (label) | `src/bb-0.51-03.json` |
-| Installed version unknown | インストール済みのバージョンは不明です | root-compose (text) | `src/bb-0.51-03.json` |
-| Installed: | インストール済み： |  | `src/bb-0.51-03.json` |
-| Installing | インストール中 | plugin skills (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

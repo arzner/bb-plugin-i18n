@@ -1005,7 +1005,7 @@
  },
  {
   "en": "The compute and its saved snapshots are deleted. Its environments remain as read-only history.",
-  "pt-BR": "A computação e seus snapshots salvos são excluídos. Os ambientes dela permanecem como histórico somente leitura."
+  "pt-BR": "Os recursos computacionais e seus snapshots salvos são excluídos. Os ambientes permanecem como histórico somente leitura."
  },
  {
   "en": "The file target is not available on its declared host.",

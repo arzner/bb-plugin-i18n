@@ -411,6 +411,7 @@
 | Blue | Azul | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-01.json` |
 | Board | Quadro | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Bold | Negrito | core, plugin tasks (label, text) | `src/bb-0.51-08.json` |
+| Bootstrapping machine | Inicializando a máquina | server (report.step) | `src/bb-0.52-03.json` |
 | Branch | *same as English* | PluginBranchPicker, plugin environment-project-checkout, plugin git +3 (anchor, aria-label, label +3) | `src/bb-0.51-01.json` |
 | Branch changes are unavailable because this checkout could not be inspected. | As alterações de branch estão indisponíveis porque não foi possível inspecionar esta cópia local. | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
 | Branch from: | Branch de origem: | PluginBranchPicker, plugin environment-git-worktree, plugin environment-project-checkout +1 (label, text) | `src/bb-0.51-01.json` |
@@ -1001,6 +1002,7 @@
 | Created task | Tarefa criada | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Creating | Criando | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating task | Criando tarefa | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Creating the sandbox… | Criando o sandbox… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | Criando conversa | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating... | Criando... | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | Criando… | plugin github (text) | `src/bb-0.51-08.json` |
@@ -1012,7 +1014,5 @@
 | Current server | Servidor atual | plugin server-switcher (aria-label) | `src/bb-0.51-08.json` |
 | Current session | Sessão atual |  | `core.json` |
 | Current: | Atual: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
-| Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
-| Custom | Personalizado | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

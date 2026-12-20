@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload the active embedded browser page. | Recarregar a página ativa do navegador embutido. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload the current bb desktop window, bypassing the cache. | Recarregar a janela atual do bb para desktop, ignorando o cache. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload the current bb desktop window. | Recarregar a janela atual do bb para desktop. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload usage data | Recarregar dados de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Reload window | Recarregar janela | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reloading file | Recarregando arquivo | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
+| Reloading usage data | Recarregando dados de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reloading… | Recarregando… | ToolsView (label) | `src/bb-0.51-05.json` |
 | Remote | Remoto | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Remote access | Acesso remoto | plugin connect (label) | `src/bb-0.51-11.json` |
@@ -128,6 +135,7 @@
 | Restore split | Restaurar divisão | workspace-route (text) | `src/bb-0.51-05.json` |
 | Restore the folder, then reload. | Restaure a pasta e recarregue. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Restore workspace | Restaurar espaço de trabalho |  | `src/bb-0.51-05.json` |
+| Restoring the sandbox… | Restaurando o sandbox… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Restoring... | Restaurando... | thread-detail (pendingLabel) | `src/bb-0.51-05.json` |
 | Restoring… | Restaurando… | thread-unarchive-button (text) | `src/bb-0.51-05.json` |
 | Result | Resultado | plugin workflows (text) | `src/bb-0.51-10.json` |
@@ -137,6 +145,7 @@
 | Resumed agent | Agente retomado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Resuming | Retomando | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 | Resuming agent | Retomando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Resuming… | Retomando… | server (statusMessage) | `src/bb-0.52-03.json` |
 | Retention (days) | Retenção (dias) | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Retention days | Dias de retenção | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Retry | Tentar de novo | OnboardingFirstRun, SettingsView, ThreadTerminalPanel +16 (action, actionTooltip, buttonLabel +3) | `src/bb-0.51-05.json` |
@@ -206,6 +215,7 @@
 | Run in PowerShell | Executar no PowerShell | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | Execute o comando a partir de uma conversa ou passe o valor com --header ou --bearer-stdin. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | Execute o comando com --help para ver os valores aceitos. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Run the enrollment command shown below | Execute o comando de registro mostrado abaixo | server (report.step) | `src/bb-0.52-03.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Execute este comando na máquina que você quer adicionar. Ele instala o bb e mantém a máquina conectada a este servidor. | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | Em execução | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | Executando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -250,6 +260,7 @@
 | Saved drafts, browser annotations, and live browser previews | Rascunhos salvos, anotações do navegador e prévias ao vivo do navegador | SettingsView (headline) | `src/bb-0.51-05.json` |
 | Saved secret · enter to replace | Segredo salvo · digite para substituir | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
 | Saving name | Salvando nome | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.51-05.json` |
+| Saving the filesystem before terminating compute. | Salvando o sistema de arquivos antes de encerrar os recursos computacionais. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Saving… | Salvando… | AddMachineDialog, ProjectsSettingsSection, QueuedMessagesList +7 (text, label) | `src/bb-0.51-05.json` |
 | Scan | Varrer | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan again | Procurar de novo | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
@@ -452,6 +463,7 @@
 | Settings… | Ajustes… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Setup guide | Guia de configuração | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
 | Setup method | Método de configuração | root-compose (aria-label) | `src/bb-0.51-06.json` |
+| Setup runs again in the warm worktree after its folders moved | A configuração roda de novo no worktree pronto porque as pastas dele foram movidas | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | Etapas da configuração | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
 | Share anonymous usage data | Compartilhar dados de uso anônimos | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
 | Shared | Compartilhado | plugin skills (label, text) | `src/bb-0.51-06.json` |
@@ -591,6 +603,7 @@
 | Skipped | Pulado | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
 | Skipped until a newer version | Pulada até uma versão mais nova | SettingsView (text) | `src/bb-0.51-06.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Tirar um snapshot e parar um sandbox ocioso depois desse tempo. Use 0 para mantê-lo rodando até o limite de 24 horas de sandbox do Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| Snapshotting the filesystem… | Criando um snapshot do sistema de arquivos… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Some changes could not be saved. Your edits are retained; try saving again. | Algumas alterações não puderam ser salvas. Suas edições foram mantidas; tente salvar de novo. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
 | Some plugins did not start | Alguns plugins não iniciaram | index (text) | `src/bb-0.51-06.json` |
 | Some terminal output was unavailable after reconnect | Parte da saída do terminal ficou indisponível após reconectar | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
@@ -651,6 +664,7 @@
 | Started workflow | Fluxo de trabalho iniciado | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
 | Starting | Iniciando | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
 | Starting background command | Iniciando comando em segundo plano | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Starting enrolled machine | Iniciando a máquina registrada | server (report.step) | `src/bb-0.52-03.json` |
 | Starting sign in… | Iniciando o login… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
 | Starting terminal | Iniciando terminal | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
 | Starting terminal… | Iniciando terminal… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
@@ -804,7 +818,7 @@
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | A cópia local é excluída, incluindo os arquivos ignorados. A branch dela é mantida. Isto não pode ser desfeito. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | O ID do cliente de um app OAuth que você registrou no serviço de login do servidor, para serviços que não deixam o bb se registrar sozinho | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | Não foi possível carregar a caixa de mensagem. | index (message) | `src/bb-0.51-06.json` |
-| The compute and its saved snapshots are deleted. Its environments remain as read-only history. | A computação e seus snapshots salvos são excluídos. Os ambientes dela permanecem como histórico somente leitura. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Os recursos computacionais e seus snapshots salvos são excluídos. Os ambientes permanecem como histórico somente leitura. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
 | The copied image could not be attached | Não foi possível anexar a imagem copiada | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | A conta atual do Account Pooler está temporariamente limitada. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | The definition changed or is no longer available. | A definição mudou ou não está mais disponível. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -993,19 +1007,5 @@
 | This workflow panel has invalid run parameters. | Este painel de fluxo de trabalho tem parâmetros de execução inválidos. | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Thought | Pensou | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-07.json` |
 | Thread | Conversa | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
-| Thread actions | Ações da conversa | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
-| Thread already running | A conversa já está rodando | index (title) | `src/bb-0.51-07.json` |
-| Thread archive confirmation | Confirmação de arquivamento | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
-| Thread archived | Conversa arquivada | index (text, title) | `src/bb-0.51-07.json` |
-| Thread Content | Conteúdo das conversas | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Thread context | Contexto da conversa | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
-| Thread context before sending | Contexto da conversa antes de enviar | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Thread defaults | Padrões de conversa | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
-| Thread deleted | Conversa excluída | index (title) | `src/bb-0.51-07.json` |
-| Thread deleted from cold storage | Conversa excluída do armazenamento frio | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Thread details | Detalhes da conversa | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
-| Thread failed | A conversa falhou | index (title) | `src/bb-0.51-07.json` |
-| Thread file links are only available when the thread has an environment. | Links de arquivos da conversa só estão disponíveis quando a conversa tem um ambiente. | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread file links must use absolute file paths. | Links de arquivos da conversa devem usar caminhos absolutos. | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

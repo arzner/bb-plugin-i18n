@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Installed version unknown | インストール済みのバージョンは不明です | root-compose (text) | `src/bb-0.51-03.json` |
+| Installed: | インストール済み： |  | `src/bb-0.51-03.json` |
+| Installing | インストール中 | plugin skills (text) | `src/bb-0.51-03.json` |
 | Installing plugin… | プラグインをインストールしています… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
 | Installing… | インストールしています… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
 | Installs | インストール数 | ToolsView (most-installed) | `src/bb-0.51-03.json` |
@@ -269,6 +272,7 @@
 | Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned. | フェイルオーバーの順序では小さい数字が先になります。同じ数字の場合はアカウントを追加した順です。既存の会話は固定されたままです。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Machine | マシン | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +2 (aria-label, text, label +2) | `src/bb-0.51-03.json` |
 | Machine cleanup failed | マシンのクリーンアップに失敗しました | plugin-frontend (cleanup-failed, text) | `src/bb-0.51-03.json` |
+| Machine connected | マシンが接続されました | server (report.step) | `src/bb-0.52-05.json` |
 | Machine creation cancelled | マシンの作成をキャンセルしました | index (text) | `src/bb-0.51-03.json` |
 | Machine environment variable names must be unique | マシンの環境変数名は重複できません | index (message) | `src/bb-0.51-03.json` |
 | Machine ids whose rows are collapsed. | 行が折りたたまれているマシンの ID。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -284,6 +288,7 @@
 | Machine setup closed | マシンのセットアップを閉じました | AddMachineDialog (text) | `src/bb-0.51-03.json` |
 | Machine status | マシンの状態 | thread-detail (ariaLabel) | `src/bb-0.51-03.json` |
 | Machine storage | マシンのストレージ | plugin storage-retention (text, title) | `src/bb-0.51-08.json` |
+| Machine suspension was interrupted; recovery will use the last persisted provider resource. | マシンの一時停止が中断されました。復旧には、最後に保存されたプロバイダーのリソースが使われます。 | server (statusMessage) | `src/bb-0.52-05.json` |
 | Machine tokens | マシントークン | plugin account-pool (label, title) | `src/bb-0.52-03.json` |
 | Machine type | マシンの種類 | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | 作業コピーを設定するマシン（\`bb host list\` が表示する ID）。プロジェクトの作業コピーが1つだけなら省略できます | plugin environment-git-worktree (description) | `src/bb-0.51-10.json` |
@@ -1008,10 +1013,5 @@
 | Plugin cache is already clean | プラグインのキャッシュはすでにクリーンです | index (text) | `src/bb-0.51-04.json` |
 | Plugin categories | プラグインのカテゴリ | ToolsView (aria-label) | `src/bb-0.51-04.json` |
 | Plugin commands | プラグインコマンド | SettingsView (label) | `src/bb-0.51-04.json` |
-| Plugin details | プラグインの詳細 | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-04.json` |
-| Plugin Development | プラグイン開発 | marketplace (displayName) | `src/bb-0.51-08.json` |
-| Plugin dispatch hook failed | プラグインディスパッチフックに失敗しました | index (title) | `src/bb-0.51-04.json` |
-| Plugin examples | プラグインの例 | ToolsView (tablistLabel) | `src/bb-0.51-04.json` |
-| Plugin files are missing. | プラグインのファイルが見つかりません。 | ToolsView (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

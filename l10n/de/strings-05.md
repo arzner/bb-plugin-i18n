@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Quick palette | Schnellpalette | CommandPaletteDialog, plugin plugin-api-docs (anchor, text) | `src/bb-0.50-05.json` |
+| Quieter updates and safer approvals | Leisere Updates und sicherere Freigaben | SettingsView (headline) | `src/bb-0.50-20.json` |
+| Quit the browser first so its cookie database can be read. | Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann. | plugin-frontend (browserRunning) | `src/bb-0.50-22.json` |
+| Quota switch threshold | Schwelle für den Kontingentwechsel | plugin account-pool (aria-label, label) | `src/bb-0.50-27.json` |
+| Quota used | Kontingent genutzt | plugin provider-usage (text) | `src/bb-0.52-01.json` |
+| Quote | Zitat | plugin tasks, thread-detail (label, text) | `src/bb-0.50-18.json` |
+| Rail | Leiste | plugin navigation (title) | `src/bb-0.50-31.json` |
 | Ran | Ausgeführt | thread-detail (text) | `src/bb-0.50-23.json` |
 | Ran ... | Ausgeführt … |  | `src/bb-0.50-12.json` |
 | Ran 12 tests | 12 Tests ausgeführt |  | `src/bb-0.50-12.json` |
@@ -351,6 +358,7 @@
 | Restore split | Aufteilung wiederherstellen | workspace-route (text) | `src/bb-0.50-26.json` |
 | Restore the folder, then reload. | Stelle den Ordner wieder her und lade dann neu. | ToolsView (text) | `src/bb-0.50-03.json` |
 | Restore workspace | Arbeitsbereich wiederherstellen |  | `src/bb-0.50-23.json` |
+| Restoring the sandbox… | Sandbox wird wiederhergestellt… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Restoring... | Wird wiederhergestellt… | thread-detail (pendingLabel) | `src/bb-0.50-23.json` |
 | Restoring… | Wird wiederhergestellt… | thread-unarchive-button (text) | `src/bb-0.50-23.json` |
 | Result | Ergebnis | plugin workflows (text) | `src/bb-0.50-35.json` |
@@ -363,6 +371,7 @@
 | Resumed agent | Agent fortgesetzt | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | Resuming | Wird fortgesetzt | plugin-frontend, plugin git (text) | `src/bb-0.50-15.json` |
 | Resuming agent | Setzt Agent fort | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
+| Resuming… | Wird fortgesetzt… | server (statusMessage) | `src/bb-0.52-03.json` |
 | Retention (days) | Aufbewahrung (Tage) | plugin workflows (label) | `src/bb-0.50-37.json` |
 | Retention days | Aufbewahrungstage | plugin workflows (label) | `src/bb-0.50-37.json` |
 | Retrieve relevant durable BB memories or save verified knowledge useful to future threads. | Relevante dauerhafte BB-Erinnerungen abrufen oder geprüftes Wissen speichern, das künftigen Threads nützt. |  | `src/bb-0.50-12.json` |
@@ -455,6 +464,7 @@
 | Run started | Lauf gestartet | plugin automations (text) | `src/bb-0.50-28.json` |
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | Führe den Befehl aus einem Thread aus oder gib den Wert mit --header oder --bearer-stdin an. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | Führe den Befehl mit --help aus, um die zulässigen Werte zu sehen. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Run the enrollment command shown below | Führe den unten angezeigten Registrierungsbefehl aus | server (report.step) | `src/bb-0.52-03.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Führe diesen Befehl auf dem Rechner aus, den du hinzufügen möchtest. Er installiert bb und hält den Rechner mit diesem Server verbunden. | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Running | Läuft | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.50-26.json` |
 | Running advisor\_review | advisor\_review wird ausgeführt |  | `src/bb-0.50-13.json` |
@@ -517,6 +527,7 @@
 | Saving name | Name wird gespeichert | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.50-05.json` |
 | Saving overwrites the edits made outside bb. | Beim Speichern werden die außerhalb von bb gemachten Änderungen überschrieben. |  | `src/bb-0.50-13.json` |
 | Saving plugin settings failed | Plugin-Einstellungen konnten nicht gespeichert werden |  | `src/bb-0.50-13.json` |
+| Saving the filesystem before terminating compute. | Das Dateisystem wird gespeichert, bevor die Rechenressource beendet wird. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Saving… | Wird gespeichert… | AddMachineDialog, ProjectsSettingsSection, QueuedMessagesList +7 (text, label) | `src/bb-0.50-01.json` |
 | Scan | Scannen | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Scan again | Erneut suchen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
@@ -763,6 +774,7 @@
 | Settings… | Einstellungen… | thread-detail (text) | `src/bb-0.51.json` |
 | Setup guide | Einrichtungsleitfaden | SettingsView, thread-detail (text, label, title) | `src/bb-0.50-21.json` |
 | Setup method | Einrichtungsmethode | root-compose (aria-label) | `src/bb-0.50-19.json` |
+| Setup runs again in the warm worktree after its folders moved | Die Einrichtung läuft im vorbereiteten Worktree erneut, nachdem seine Ordner verschoben wurden | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | Einrichtungsschritte | OnboardingFirstRun (aria-label) | `src/bb-0.50-16.json` |
 | Share anonymous usage data | Anonyme Nutzungsdaten teilen | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.50-21.json` |
 | Shared | Geteilt | plugin skills (label, text) | `src/bb-0.51.json` |
@@ -958,6 +970,7 @@
 | Smart skill index compaction — usage-ranked, budget-capped skill lists. | Intelligente Komprimierung des Skill-Index – nach Nutzung sortierte Skill-Listen mit Budgetgrenze. |  | `src/bb-0.50-13.json` |
 | Snappier UI: | Flottere Oberfläche: |  | `src/bb-0.50-13.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Eine untätige Sandbox nach dieser Zeit per Snapshot sichern und stoppen. Mit 0 läuft sie bis zum 24-Stunden-Limit für Sandboxes von Modal weiter. | plugin environment-modal-sandbox (description) | `src/bb-0.50-35.json` |
+| Snapshotting the filesystem… | Snapshot des Dateisystems wird erstellt… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Some changes could not be saved. Your edits are retained; try saving again. | Einige Änderungen konnten nicht gespeichert werden. Deine Eingaben bleiben erhalten; versuche erneut zu speichern. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 | Some plugins did not start | Einige Plugins wurden nicht gestartet | index (text) | `src/bb-0.50-04.json` |
 | Some terminal output was unavailable after reconnect | Ein Teil der Terminalausgabe war nach dem erneuten Verbinden nicht verfügbar | ThreadTerminalView (text) | `src/bb-0.50-24.json` |
@@ -994,18 +1007,5 @@
 | Spawning agent | Erzeugt Agent | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
 | Spawns a new worktree | Erzeugt einen neuen Worktree | plugin tasks (aria-label, text) | `src/bb-0.50-34.json` |
 | Speak settings | Einstellungen für Sprachausgabe |  | `src/bb-0.50-13.json` |
-| Speak to check your microphone. | Sprich, um dein Mikrofon zu testen. | MicrophonePreferences (text) | `src/bb-0.50-16.json` |
-| Special Case Handling | Behandlung von Sonderfällen |  | `src/bb-0.50-13.json` |
-| Specific hosts | Bestimmte Hosts | plugin keep-awake (aria-label, text) | `src/bb-0.50-31.json` |
-| Speed | Geschwindigkeit | ModelReasoningMenu (aria-label, text) | `src/bb-0.50-16.json` |
-| Spend control | Ausgabenkontrolle | plugin provider-codex (label) | `src/bb-0.50-36.json` |
-| Split | Geteilt | plugin git, plugin theme-preview (text, label) | `src/bb-0.50-30.json` |
-| Split diff view | Geteilte Diff-Ansicht |  | `src/bb-0.50-13.json` |
-| Split sizes must match its child count | Die Größen der Aufteilung müssen der Anzahl ihrer Elemente entsprechen | index (message) | `src/bb-0.50-04.json` |
-| Split sizes must sum to 1 | Die Größen der Aufteilung müssen zusammen 1 ergeben | index (message) | `src/bb-0.50-04.json` |
-| Splits for everyone | Geteilte Ansichten für alle | SettingsView (headline) | `src/bb-0.50-21.json` |
-| Squash merge | Squash-Merge | plugin github-pr-status (label) | `src/bb-0.50-31.json` |
-| Squash merge completed | Squash-Merge abgeschlossen |  | `src/bb-0.50-13.json` |
-| Squash merge failed | Squash-Merge fehlgeschlagen |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

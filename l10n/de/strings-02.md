@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Command | Befehl | index (text) | `src/bb-0.50-02.json` |
 | Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 | Command expired | Befehl abgelaufen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Command expires in | Befehl läuft ab in | AddMachineDialog (text) | `src/bb-0.50-01.json` |
@@ -359,6 +360,7 @@
 | Creating a join code… | Beitrittscode wird erstellt… |  | `src/bb-0.50-07.json` |
 | Creating commit | Commit wird erstellt | plugin git (text) | `src/bb-0.50-30.json` |
 | Creating task | Erstellt Aufgabe | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
+| Creating the sandbox… | Sandbox wird erstellt… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | Thread wird erstellt | root-compose (text) | `src/bb-0.50-19.json` |
 | Creating... | Wird erstellt… | root-compose (text) | `src/bb-0.50-16.json` |
 | Creating… | Wird erstellt… | plugin github (text) | `src/bb-0.50-31.json` |
@@ -754,6 +756,7 @@
 | Environment | Umgebung | ThreadInfoEntries, plugin-frontend, plugin automations +5 (aria-label, text, label +1) | `src/bb-0.50-17.json` |
 | Environment actions | Aktionen für die Umgebung | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.50-35.json` |
 | Environment archived | Umgebung archiviert |  | `src/bb-0.50-08.json` |
+| Environment cleanup failed | Aufräumen der Umgebung fehlgeschlagen | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | Erstellen der Umgebung fehlgeschlagen | index (text) | `src/bb-0.52-01.json` |
 | Environment file contents | Inhalt der Umgebungsdatei | ProjectsSettingsSection (aria-label) | `src/bb-0.50-18.json` |
 | Environment ids whose rows are collapsed. | IDs der Umgebungen, deren Zeilen eingeklappt sind. | plugin thread-list (text) | `src/bb-0.50-35.json` |
@@ -1006,8 +1009,5 @@
 | Failed to update appearance. | Darstellung konnte nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update environment. | Umgebung konnte nicht aktualisiert werden. |  | `src/bb-0.50-08.json` |
 | Failed to update experiments. | Experimente konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update general settings. | Allgemeine Einstellungen konnten nicht aktualisiert werden. | sortable-settings-rows (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update keyboard shortcuts. | Tastenkürzel konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update local source. | Lokale Quelle konnte nicht aktualisiert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

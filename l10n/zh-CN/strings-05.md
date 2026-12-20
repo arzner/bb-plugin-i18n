@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ready routes | 可用路由 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
+| Ready to code? | 准备好开始编码了吗？ | thread-detail (text) | `src/bb-0.51-13.json` |
+| Ready to connect devices. | 已准备好连接设备。 |  | `src/bb-0.51-04.json` |
+| Ready to merge | 可以合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
+| Reasoning | 推理 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks (aria-label, text, label) | `src/bb-0.51-07.json` |
+| Rebase | 变基 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
+| Rebase and merge | 变基并合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | Rebase merging pull request | 正在变基合并 Pull Request | plugin github-pr-status (rebase) | `src/bb-0.51-09.json` |
 | Recent | 最近 | NewTabPage, plugin prompt-library, root-compose (text, recent) | `src/bb-0.51-07.json` |
 | Recently visited | 最近访问 | BrowserTabDeck (aria-label, label) | `src/bb-0.51-05.json` |
@@ -282,6 +289,7 @@
 | Restore split | 恢复分屏 | workspace-route (text) | `src/bb-0.51-15.json` |
 | Restore the folder, then reload. | 恢复文件夹，然后重新加载。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | Restore workspace | 恢复工作区 |  | `src/bb-0.51-13.json` |
+| Restoring the sandbox… | 正在恢复沙箱… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Restoring... | 正在恢复… | thread-detail (pendingLabel) | `src/bb-0.51-13.json` |
 | Restoring… | 正在恢复… | thread-unarchive-button (text) | `src/bb-0.51-13.json` |
 | Result | 结果 | plugin workflows (text) | `src/bb-0.51-11.json` |
@@ -294,6 +302,7 @@
 | Resumed agent | 已恢复智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Resuming | 正在恢复 | plugin-frontend, plugin git (text) | `src/bb-0.51-07.json` |
 | Resuming agent | 正在恢复智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Resuming… | 正在恢复… | server (statusMessage) | `src/bb-0.52-03.json` |
 | Retention (days) | 保留期（天） | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Retention days | 保留天数 | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Retrieve relevant durable BB memories or save verified knowledge useful to future threads. | 检索相关的持久 BB 记忆，或保存对以后的对话有用且经过验证的知识。 |  | `src/bb-0.51-04.json` |
@@ -386,6 +395,7 @@
 | Run started | 运行已开始 | plugin automations (text) | `src/bb-0.51-04.json` |
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | 从对话中运行该命令，或通过 --header 或 --bearer-stdin 传入值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | 使用 --help 运行该命令以查看可接受的值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Run the enrollment command shown below | 运行下方显示的注册命令 | server (report.step) | `src/bb-0.52-03.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | 在要添加的机器上运行此命令。它会安装 bb 并使该机器保持与此服务器的连接。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | 运行中 | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-14.json` |
 | Running advisor\_review | 正在运行 advisor\_review |  | `src/bb-0.51-04.json` |
@@ -448,6 +458,7 @@
 | Saving name | 正在保存名称 | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.51-07.json` |
 | Saving overwrites the edits made outside bb. | 保存会覆盖在 bb 之外所做的编辑。 |  | `src/bb-0.51-04.json` |
 | Saving plugin settings failed | 保存插件设置失败 |  | `src/bb-0.51-04.json` |
+| Saving the filesystem before terminating compute. | 正在保存文件系统，之后将终止计算资源。 | server (statusMessage) | `src/bb-0.52-03.json` |
 | Saving… | 正在保存… | AddMachineDialog, ProjectsSettingsSection, QueuedMessagesList +7 (text, label) | `src/bb-0.51-05.json` |
 | Scan | 扫描 | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan again | 重新扫描 | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
@@ -692,6 +703,7 @@
 | Settings… | 设置… | thread-detail (text) | `src/bb-0.51-13.json` |
 | Setup guide | 设置指南 | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-12.json` |
 | Setup method | 设置方式 | root-compose (aria-label) | `src/bb-0.51-12.json` |
+| Setup runs again in the warm worktree after its folders moved | 预热工作树的文件夹已移动，设置将在其中重新运行 | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | 设置步骤 | OnboardingFirstRun (aria-label) | `src/bb-0.51-07.json` |
 | Share anonymous usage data | 共享匿名使用数据 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-12.json` |
 | Shared | 共享 | plugin skills (label, text) | `src/bb-0.51-14.json` |
@@ -884,6 +896,7 @@
 | Smart skill index compaction — usage-ranked, budget-capped skill lists. | 智能技能索引压缩 — 按使用频率排序、受预算限制的技能列表。 |  | `src/bb-0.51-04.json` |
 | Snappier UI: | 更灵敏的界面： |  | `src/bb-0.51-04.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 沙箱空闲达到此时长后创建快照并停止。设为 0 则持续运行，直到达到 Modal 的 24 小时沙箱上限。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-09.json` |
+| Snapshotting the filesystem… | 正在为文件系统创建快照… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Some changes could not be saved. Your edits are retained; try saving again. | 部分更改无法保存。你的编辑已保留，请再次尝试保存。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Some plugins did not start | 部分插件未能启动 | index (text) | `src/bb-0.51-06.json` |
 | Some terminal output was unavailable after reconnect | 重新连接后，部分终端输出不可用 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
@@ -973,6 +986,7 @@
 | Started workflow | 已启动工作流 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-10.json` |
 | Starting | 正在启动 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
 | Starting background command | 正在启动后台命令 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Starting enrolled machine | 正在启动已注册的机器 | server (report.step) | `src/bb-0.52-03.json` |
 | Starting sign in… | 正在开始登录… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-07.json` |
 | Starting sign-in… | 正在开始登录… | plugin account-pool (text) | `src/bb-0.51-04.json` |
 | Starting terminal | 正在启动终端 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-14.json` |
@@ -993,19 +1007,5 @@
 | Steer failed | 引导失败 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Steer pending | 引导待处理 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Steer running threads on Enter | 按 Enter 引导正在运行的对话 |  | `src/bb-0.51-04.json` |
-| Steer when ready | 就绪时引导 | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
-| Steer when ready (Enter) | 就绪时引导（Enter） |  | `core.json` |
-| Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-05.json` |
-| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 停止空闲达到此时长的智能体以释放内存。对话会保留历史，并在你发送下一条消息时继续。每 5 分钟检查一次。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| Stop all and move | 全部停止并迁移 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| Stop and add text | 停止并添加文本 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-08.json` |
-| Stop and add to draft | 停止并添加到草稿 | plugin-frontend (text) | `src/bb-0.51-08.json` |
-| Stop and remove | 停止并删除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Stop and transcribe recording | 停止并转写录音 |  | `src/bb-0.51-04.json` |
-| Stop annotating | 停止批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
-| Stop editing queued message | 停止编辑排队的消息 | QueuedMessagesList (cancelLabel) | `src/bb-0.51-12.json` |
-| Stop editing sent message | 停止编辑已发送的消息 | thread-detail (cancelLabel) | `src/bb-0.51-13.json` |
-| Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | 停止你安装的所有插件，并保留每个插件的启用设置。bb 自带的插件会继续运行。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Stop loading | 停止加载 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -465,6 +465,7 @@
 | Blue | 青 | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-01.json` |
 | Board | ボード | plugin tasks (text) | `src/bb-0.51-07.json` |
 | Bold | 太字 | core, plugin tasks (label, text) | `src/bb-0.51-07.json` |
+| Bootstrapping machine | マシンをセットアップしています | server (report.step) | `src/bb-0.52-05.json` |
 | Branch | ブランチ | PluginBranchPicker, plugin environment-project-checkout, plugin git +3 (anchor, aria-label, label +3) | `src/bb-0.51-01.json` |
 | Branch changes are unavailable because this checkout could not be inspected. | この作業コピーを確認できないため、ブランチを変更できません。 | plugin environment-project-checkout (guidance) | `src/bb-0.51-07.json` |
 | Branch from: | ブランチ元： | PluginBranchPicker, plugin environment-git-worktree, plugin environment-project-checkout +1 (label, text) | `src/bb-0.51-01.json` |
@@ -1012,6 +1013,5 @@
 | Could not revoke that device. | そのデバイスを取り消せませんでした。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not save the keys. | キーを保存できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not save the name. Try again. | 名前を保存できませんでした。もう一度お試しください。 | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
-| Could not save this setting | この設定を保存できませんでした | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

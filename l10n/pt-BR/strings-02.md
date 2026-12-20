@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
+| Custom | Personalizado | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | Agentes personalizados | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Custom date and time | Data e hora personalizadas | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | Ambientes personalizados, plugins de máquina e controle do navegador | SettingsView (headline) | `src/bb-0.51-02.json` |
@@ -267,6 +269,7 @@
 | Entering worktree | Entrando no worktree | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Environment | Ambiente | ThreadInfoEntries, plugin-frontend, plugin automations +5 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
 | Environment actions | Ações do ambiente | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
+| Environment cleanup failed | Falha na limpeza do ambiente | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | Falha ao criar o ambiente | index (text) | `src/bb-0.52-01.json` |
 | Environment file contents | Conteúdo do arquivo de ambiente | ProjectsSettingsSection (aria-label) | `src/bb-0.51-02.json` |
 | Environment ids whose rows are collapsed. | IDs dos ambientes cujas linhas estão recolhidas. | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -1007,8 +1010,5 @@
 | Loading footer customization | Carregando personalização do rodapé | index (aria-label) | `src/bb-0.51-03.json` |
 | Loading hosts… | Carregando hosts… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
 | Loading image | Carregando imagem | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
-| Loading image… | Carregando imagem… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
-| Loading latest messages… | Carregando mensagens mais recentes… | thread-detail (text) | `src/bb-0.51-03.json` |
-| Loading launch options… | Carregando opções de inicialização… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

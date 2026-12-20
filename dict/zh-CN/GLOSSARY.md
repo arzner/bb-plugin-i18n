@@ -46,6 +46,9 @@ English rather than get the wrong script.
 | memory (agent memory) | 记忆 | |
 | memory (RAM) | 内存 | |
 | terminal | 终端 | |
+| filesystem | 文件系统 | |
+| snapshot (of a sandbox or a filesystem) | 快照 | |
+| compute (a cloud machine's running resource) | 计算资源 | |
 | panel | 面板 | |
 | pane | 窗格 | |
 | sidebar | 侧边栏 | |

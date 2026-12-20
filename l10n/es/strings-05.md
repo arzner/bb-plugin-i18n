@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread already running | El hilo ya está en curso | index (title) | `src/bb-0.51-07.json` |
+| Thread archive confirmation | Confirmación al archivar hilos | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
+| Thread archived | Hilo archivado | index (text, title) | `src/bb-0.51-07.json` |
+| Thread Content | Contenido del hilo | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Thread context | Contexto del hilo | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
+| Thread context before sending | Contexto del hilo antes de enviar | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Thread defaults | Valores por defecto de los hilos | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
+| Thread deleted | Hilo eliminado | index (title) | `src/bb-0.51-07.json` |
+| Thread deleted from cold storage | Hilo eliminado del almacenamiento en frío | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Thread details | Detalles del hilo | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
+| Thread failed | El hilo falló | index (title) | `src/bb-0.51-07.json` |
+| Thread file links are only available when the thread has an environment. | Los enlaces a archivos del hilo solo están disponibles cuando el hilo tiene un entorno. | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread file links must use absolute file paths. | Los enlaces a archivos del hilo deben usar rutas absolutas. | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread files deleted | Archivos del hilo eliminados | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
 | Thread has a message waiting to send | El hilo tiene un mensaje esperando para enviarse | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
 | Thread has unsubmitted draft | El hilo tiene un borrador sin enviar | plugin-frontend (draft) | `src/bb-0.51-07.json` |
 | Thread header title | Título en la cabecera del hilo | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
@@ -320,6 +334,7 @@
 | Waiting for approval to edit | Esperando aprobación para editar | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for environment | Esperando el entorno | thread-detail (text) | `src/bb-0.52-01.json` |
 | Waiting for it to connect… | Esperando a que se conecte… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for machine connection | Esperando la conexión de la máquina | server (report.step) | `src/bb-0.52-03.json` |
 | Waiting for permission | Esperando permiso | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for permissions | Esperando permisos | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for the machine to connect… | Esperando a que la máquina se conecte… | AddMachineDialog (text) | `src/bb-0.51-07.json` |

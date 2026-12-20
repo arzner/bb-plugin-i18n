@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Speak to check your microphone. | Sprich, um dein Mikrofon zu testen. | MicrophonePreferences (text) | `src/bb-0.50-16.json` |
+| Special Case Handling | Behandlung von Sonderfällen |  | `src/bb-0.50-13.json` |
+| Specific hosts | Bestimmte Hosts | plugin keep-awake (aria-label, text) | `src/bb-0.50-31.json` |
+| Speed | Geschwindigkeit | ModelReasoningMenu (aria-label, text) | `src/bb-0.50-16.json` |
+| Spend control | Ausgabenkontrolle | plugin provider-codex (label) | `src/bb-0.50-36.json` |
+| Split | Geteilt | plugin git, plugin theme-preview (text, label) | `src/bb-0.50-30.json` |
+| Split diff view | Geteilte Diff-Ansicht |  | `src/bb-0.50-13.json` |
+| Split sizes must match its child count | Die Größen der Aufteilung müssen der Anzahl ihrer Elemente entsprechen | index (message) | `src/bb-0.50-04.json` |
+| Split sizes must sum to 1 | Die Größen der Aufteilung müssen zusammen 1 ergeben | index (message) | `src/bb-0.50-04.json` |
+| Splits for everyone | Geteilte Ansichten für alle | SettingsView (headline) | `src/bb-0.50-21.json` |
+| Squash merge | Squash-Merge | plugin github-pr-status (label) | `src/bb-0.50-31.json` |
+| Squash merge completed | Squash-Merge abgeschlossen |  | `src/bb-0.50-13.json` |
+| Squash merge failed | Squash-Merge fehlgeschlagen |  | `src/bb-0.50-13.json` |
 | Squash merge queued | Squash-Merge in der Warteschlange |  | `src/bb-0.50-13.json` |
 | Squash merge requires a local target branch. | Ein Squash-Merge braucht einen lokalen Ziel-Branch. |  | `src/bb-0.50-13.json` |
 | Squash merge requires an existing local target branch. | Ein Squash-Merge braucht einen vorhandenen lokalen Ziel-Branch. |  | `src/bb-0.50-13.json` |
@@ -46,6 +59,7 @@
 | Started workflow | Workflow gestartet | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.50-36.json` |
 | Starting | Wird gestartet | ToolsView, plugin tasks (label) | `src/bb-0.50-05.json` |
 | Starting background command | Startet Hintergrundbefehl | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
+| Starting enrolled machine | Registrierter Rechner wird gestartet | server (report.step) | `src/bb-0.52-03.json` |
 | Starting sign in… | Anmeldung wird gestartet… | OnboardingFirstRun (startingSignIn) | `src/bb-0.50-16.json` |
 | Starting sign-in… | Anmeldung wird gestartet… | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Starting terminal | Terminal wird gestartet | ThreadTerminalPanel (aria-label) | `src/bb-0.50-24.json` |
@@ -917,6 +931,7 @@
 | Waiting for it to connect… | Warte auf Verbindung… | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Waiting for it to connect… this dialog closes itself. | Warte auf Verbindung… dieser Dialog schließt sich von selbst. |  | `src/bb-0.50-14.json` |
 | Waiting for it to connect… this page updates automatically. | Warte auf Verbindung… diese Seite aktualisiert sich automatisch. |  | `src/bb-0.50-14.json` |
+| Waiting for machine connection | Warte auf die Verbindung des Rechners | server (report.step) | `src/bb-0.52-03.json` |
 | Waiting for permission | Warte auf Berechtigung | thread-detail (text) | `src/bb-0.50-24.json` |
 | Waiting for permissions | Warte auf Berechtigungen | thread-detail (text) | `src/bb-0.50-24.json` |
 | Waiting for reconnection | Warte auf erneute Verbindung |  | `src/bb-0.50-14.json` |
@@ -992,20 +1007,5 @@
 | While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated. | Solange dies an ist, verbinden sich ältere Mobil-Apps nur über bb connect, und Plugins, die die API von bb direkt aufrufen, werden abgewiesen, bis sie aktualisiert sind. | SettingsView (text) | `src/bb-0.52-01.json` |
 | While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address directly. | Solange dieses Plugin aktiviert ist, stellt bb einen Model-Context-Protocol-Endpunkt bereit. Entfernte Apps melden sich über dein bb-Konto an und erreichen ihn unter deiner bb-connect-Adresse; Apps auf diesem Rechner können die lokale Adresse direkt verwenden. |  | `src/bb-0.50-35.json` |
 | While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address with this machine's local token. | Solange dieses Plugin aktiviert ist, stellt bb einen Model-Context-Protocol-Endpunkt bereit. Entfernte Apps melden sich über deinen bb account an und erreichen ihn unter deiner Adresse von bb connect; Apps auf diesem Rechner können die lokale Adresse mit dem lokalen Token dieses Rechners nutzen. | plugin mcp (description) | `src/bb-0.52-02.json` |
-| While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread. | Während du bb auf dem Handy, im Browser oder in der Desktop-App nutzt, wird diese Geräteart sofort benachrichtigt und die anderen 90 Sekunden später, nur wenn der Thread dann noch ungelesen ist. | plugin push-notifications (description) | `src/bb-0.51.json` |
-| Who can use it | Wer es nutzen kann | plugin mcp-gateway (aria-label, text, label) | `src/bb-0.52-02.json` |
-| Window and layout | Fenster und Layout | app-command-metadata (label) | `src/bb-0.50-04.json` |
-| Windows (via WSL), Linux \& remote machines | Windows (über WSL), Linux \& entfernte Rechner |  | `src/bb-0.50-15.json` |
-| Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo. | Windows-Netzwerkpfade werden nicht unterstützt. Verbinde die Freigabe mit einem Laufwerksbuchstaben und verwende einen Pfad wie C:\\Users\\me\\repo. | index (text) | `src/bb-0.50-04.json` |
-| Wire up the tasks CLI | Die Tasks-CLI anbinden |  | `src/bb-0.50-15.json` |
-| Won't fix | Wird nicht behoben |  | `src/bb-0.50-15.json` |
-| Work in a project | In einem Projekt arbeiten | root-compose (text) | `src/bb-0.50-17.json` |
-| Work in a project checkout on this machine. | In einem Projekt-Checkout auf diesem Rechner arbeiten. | plugin environment-project-checkout (description) | `src/bb-0.50-35.json` |
-| Work in checkout | Im Checkout arbeiten |  | `src/bb-0.50-15.json` |
-| Work in: | Arbeiten in: | plugin environment-git-worktree (label, mobileTitle) | `src/bb-0.50-30.json` |
-| Work locally | Lokal arbeiten |  | `src/bb-0.50-15.json` |
-| Work on host | Auf dem Host arbeiten |  | `src/bb-0.50-15.json` |
-| Work remotely | Remote arbeiten |  | `src/bb-0.50-15.json` |
-| Work with repositories, builds, changes, pull requests, issues, and reviews. | Mit Repositorys, Builds, Änderungen, Pull Requests, Issues und Reviews arbeiten. | index, marketplace (description) | `src/bb-0.50-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)
