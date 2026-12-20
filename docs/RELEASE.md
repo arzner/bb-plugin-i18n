@@ -246,9 +246,20 @@ compact counts ("1.2K installs") are not. The ordinary templates of
 `resource-list-*.js` and the plugins' chunks, the provider CLI notices in
 `root-compose-*.js`, its builder `to`: "… update available", "… CLI not
 installed" with its description that names the provider twice, "… update
-needed", #244) are checked like any template: a new or reworded one
-is a new template in step 1; grep the bundle for the literal around the
-slot.
+needed", #244, and the update notices' descriptions with the versions,
+"0.30.1; required 0.40.0+", "…; requires a newer version", "…; newer
+release available", "Installed version unknown -> …", #293) are checked
+like any template: a new or reworded one is a new template in step 1; grep
+the bundle for the literal around the slot. The composer's notice for the
+chosen provider when its CLI is missing or too old (`dl`, #294; its button
+only when `to()` and `ro()` give an install action, so a live check of the
+button and its "Installing…" needs a provider with one) is read by markup:
+compare `fo` (title and description `p`s in a `[role="alert"]`, the
+action's button in a wrapper after them) inside the `section` that the
+plugin-frontend chunk's `Cv` names by the title, and `dl`'s strings
+(`${name} not installed`, `${name} update required`, `ul`'s
+`${Install|Update} ${name} before starting a thread.`, the button
+`${Install|Update} ${name}`) with `src/provider-cli-notices.test.ts`.
 
 The usage pickers and the Account Pooler's dialogs (#217, #209) are read
 by markup and bb's labels too; compare them with

@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4432 |
+| translated | 4434 |
 | kept in English on purpose | 47 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 207 |
-| hints with the name their place shows | 61 |
+| templates | 217 |
+| hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
 | sentences translated as one unit | 73 |
@@ -69,10 +69,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Current: |
-| [2](strings-02.md) | Cursor | Loading hosts… |
-| [3](strings-03.md) | Loading image | Reload |
-| [4](strings-04.md) | Reload bb | This version is incompatible with bb. |
-| [5](strings-05.md) | This version of the bb app can't sign in… | ⚡ agent |
+| [2](strings-02.md) | Cursor | Loading folders… |
+| [3](strings-03.md) | Loading footer customization | released from |
+| [4](strings-04.md) | Relevance | This thread's model options are still lo… |
+| [5](strings-05.md) | This thread’s machine was removed. You c… | ⚡ agent |
 
 ## Templates
 
@@ -241,6 +241,16 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{name}` CLI not installed | `{name}` CLI가 설치되지 않음 |
 | `{name}` update needed | `{name}` 업데이트 필요 |
 | Install `{name}` so bb can start `{name}` sessions. | bb에서 `{name}` 세션을 시작하려면 `{name}` 설치가 필요합니다. |
+| `{name}`; required `{name2}`+ | `{name}`; `{name2}` 이상 필요 |
+| Installed version unknown; required `{name}`+ | 설치된 버전을 알 수 없음; `{name}` 이상 필요 |
+| `{name}`; requires a newer version | `{name}`; 더 새로운 버전 필요 |
+| `{name}`; newer release available | `{name}`; 새 릴리스 있음 |
+| Installed version unknown -\> `{name}` | 설치된 버전을 알 수 없음 -\> `{name}` |
+| Install `{name}` before starting a thread. | 스레드를 시작하기 전에 `{name}` 설치가 필요합니다. |
+| Update `{name}` before starting a thread. | 스레드를 시작하기 전에 `{name}` 업데이트가 필요합니다. |
+| Installed `{name}`; version `{name2}` or newer is required. | 설치된 버전: `{name}`; `{name2}` 이상 버전이 필요합니다. |
+| Installed `{name}`; a newer version is required. | 설치된 버전: `{name}`; 더 새로운 버전이 필요합니다. |
+| Version `{name}` or newer is required. | `{name}` 이상 버전이 필요합니다. |
 | Change issue #`{n}` state, currently open | 이슈 #`{n}` 상태 변경, 현재 열림 |
 | Change issue #`{n}` state, currently closed | 이슈 #`{n}` 상태 변경, 현재 닫힘 |
 | #`{n}` closed | 이슈 #`{n}` 닫힘 |
@@ -366,6 +376,10 @@ in its place, never for another label of the same shape.
 | Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 바닥글에 “`{name}`” 표시 |
 | Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 바닥글에 “`{name}`” 추가 |
 | Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 바닥글에서 “`{name}`” 제거 |
+| `{name}` not installed | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 미설치 |
+| `{name}` update required | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 업데이트 필요 |
+| Install `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 설치 |
+| Update `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 업데이트 |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | “`{name}`” 마켓플레이스 사용 |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | “`{name}`” 마켓플레이스 새로 고침 |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | “`{name}`” 마켓플레이스 제거 |

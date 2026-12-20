@@ -373,6 +373,16 @@ format is described in the README ("Templates with numbers and names").
     provider's CLI notices (#244): 未安装 {name} CLI, its description 安装 {name}，以便
     bb 启动 {name} 会话。 (the same provider's name twice), and {name} 需要更新; the
     provider's name as written.
+    The update notices' descriptions (#293), the versions as written: “{name}；需要
+    {name2}+”, “{name}；需要更新的版本”, “{name}；有更新的发布”; with bb's "Installed version
+    unknown" for the version “已安装版本未知；需要 {name}+”, “已安装版本未知；需要更新的版本”,
+    “已安装版本未知；有更新的发布”, “已安装版本未知 -> {name}” ("0.30.1 -> 0.41.0" has no words and
+    stays as it is). The composer's notice of a provider whose CLI is missing or
+    too old (#294): its title “未安装 {name}”, “{name} 需要更新” and its button “安装
+    {name}”, “更新 {name}” (shown when bb has an install action; name hints of the
+    place `provider-notice`), its description “开始对话前请先安装 {name}。”, “开始对话前请先更新
+    {name}。”, and bb's version sentence after it “已安装 {name}；需要 {name2} 或更高版本。”,
+    “已安装 {name}；需要更新的版本。”, “需要 {name} 或更高版本。”; the provider's name as written.
 
 ## Sentences split into pieces (rows.json)
 

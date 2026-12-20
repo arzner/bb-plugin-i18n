@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5992 |
+| translated | 5994 |
 | kept in English on purpose | 25 |
 | same as English | 133 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 205 |
-| hints with the name their place shows | 61 |
+| templates | 215 |
+| hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 22 |
@@ -71,11 +71,11 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Command descriptions |
 | [2](strings-02.md) | Command expired | Failed to update general settings. |
-| [3](strings-03.md) | Failed to update keyboard shortcuts. | Mount only nearby rows in long timelines… |
-| [4](strings-04.md) | Move | Queued messages |
-| [5](strings-05.md) | Queued to merge | Speak settings |
-| [6](strings-06.md) | Speak to check your microphone. | While this plugin is enabled, bb serves… |
-| [7](strings-07.md) | While you're using bb on a phone, browse… | 🧠 Extended |
+| [3](strings-03.md) | Failed to update keyboard shortcuts. | More update options |
+| [4](strings-04.md) | Most first | Queued message failed to send |
+| [5](strings-05.md) | Queued message not found | Spawning agent |
+| [6](strings-06.md) | Spawns a new worktree | While it's on, older mobile apps connect… |
+| [7](strings-07.md) | While this plugin is enabled, bb serves… | 🧠 Extended |
 
 ## Templates
 
@@ -244,6 +244,16 @@ examples of the numbers it is used for.
 | `{name}` CLI not installed | `{name}` CLI nicht installiert |
 | `{name}` update needed | Update für `{name}` erforderlich |
 | Install `{name}` so bb can start `{name}` sessions. | Installiere `{name}`, damit bb Sitzungen mit `{name}` starten kann. |
+| `{name}`; required `{name2}`+ | `{name}`; erforderlich: `{name2}`+ |
+| Installed version unknown; required `{name}`+ | Installierte Version unbekannt; erforderlich: `{name}`+ |
+| `{name}`; requires a newer version | `{name}`; neuere Version erforderlich |
+| `{name}`; newer release available | `{name}`; neueres Release verfügbar |
+| Installed version unknown -\> `{name}` | Installierte Version unbekannt -\> `{name}` |
+| Install `{name}` before starting a thread. | Installiere `{name}`, bevor du einen Thread startest. |
+| Update `{name}` before starting a thread. | Aktualisiere `{name}`, bevor du einen Thread startest. |
+| Installed `{name}`; version `{name2}` or newer is required. | Installiert: `{name}`; Version `{name2}` oder neuer ist erforderlich. |
+| Installed `{name}`; a newer version is required. | Installiert: `{name}`; eine neuere Version ist erforderlich. |
+| Version `{name}` or newer is required. | Version `{name}` oder neuer ist erforderlich. |
 | Change issue #`{n}` state, currently open | Status von Issue #`{n}` ändern, aktuell offen |
 | Change issue #`{n}` state, currently closed | Status von Issue #`{n}` ändern, aktuell geschlossen |
 | #`{n}` closed | Issue #`{n}` geschlossen |
@@ -369,6 +379,10 @@ in its place, never for another label of the same shape.
 | Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | „`{name}`“ in der Fußzeile anzeigen |
 | Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | „`{name}`“ zur Fußzeile hinzufügen |
 | Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | „`{name}`“ aus der Fußzeile entfernen |
+| `{name}` not installed | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` nicht installiert |
+| `{name}` update required | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | Update für `{name}` erforderlich |
+| Install `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` installieren |
+| Update `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` aktualisieren |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Marktplatz „`{name}`“ aktivieren |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Marktplatz „`{name}`“ aktualisieren |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Marktplatz „`{name}`“ entfernen |

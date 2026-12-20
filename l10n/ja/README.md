@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4855 |
+| translated | 4857 |
 | kept in English on purpose | 47 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 207 |
-| hints with the name their place shows | 61 |
+| templates | 217 |
+| hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
 | sentences translated as one unit | 75 |
@@ -69,10 +69,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Could not start the download. |
-| [2](strings-02.md) | Could not stop this turn. Try again. | Installing plugin… |
-| [3](strings-03.md) | Installing… | Plugin examples |
-| [4](strings-04.md) | Plugin files are missing. | Star draft |
-| [5](strings-05.md) | Star on GitHub | ⚡ agent |
+| [2](strings-02.md) | Could not stop this turn. Try again. | Installed: |
+| [3](strings-03.md) | Installing | Plugin Development |
+| [4](strings-04.md) | Plugin dispatch hook failed | Star |
+| [5](strings-05.md) | Star current draft | ⚡ agent |
 
 ## Templates
 
@@ -241,6 +241,16 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{name}` CLI not installed | `{name}` CLI がインストールされていません |
 | `{name}` update needed | `{name}` のアップデートが必要です |
 | Install `{name}` so bb can start `{name}` sessions. | bb で `{name}` のセッションを開始するには `{name}` をインストールしてください。 |
+| `{name}`; required `{name2}`+ | `{name}`（`{name2}` 以上が必要です） |
+| Installed version unknown; required `{name}`+ | インストール済みのバージョンは不明です（`{name}` 以上が必要です） |
+| `{name}`; requires a newer version | `{name}`（より新しいバージョンが必要です） |
+| `{name}`; newer release available | `{name}`（新しいリリースがあります） |
+| Installed version unknown -\> `{name}` | インストール済みのバージョンは不明 -\> `{name}` |
+| Install `{name}` before starting a thread. | スレッドを開始する前に `{name}` をインストールしてください。 |
+| Update `{name}` before starting a thread. | スレッドを開始する前に `{name}` を更新してください。 |
+| Installed `{name}`; version `{name2}` or newer is required. | インストール済みのバージョンは `{name}` です。`{name2}` 以上が必要です。 |
+| Installed `{name}`; a newer version is required. | インストール済みのバージョンは `{name}` です。より新しいバージョンが必要です。 |
+| Version `{name}` or newer is required. | バージョン `{name}` 以上が必要です。 |
 | Change issue #`{n}` state, currently open | Issue #`{n}` のステータスを変更、現在はオープン |
 | Change issue #`{n}` state, currently closed | Issue #`{n}` のステータスを変更、現在はクローズ |
 | #`{n}` closed | Issue #`{n}` をクローズしました |
@@ -366,6 +376,10 @@ in its place, never for another label of the same shape.
 | Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 「`{name}`」をフッターに表示 |
 | Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 「`{name}`」をフッターに追加 |
 | Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 「`{name}`」をフッターから削除 |
+| `{name}` not installed | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` がインストールされていません |
+| `{name}` update required | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` のアップデートが必要です |
+| Install `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` をインストール |
+| Update `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` を更新 |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | マーケットプレイス「`{name}`」を有効にする |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | マーケットプレイス「`{name}`」を更新 |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | マーケットプレイス「`{name}`」を削除 |

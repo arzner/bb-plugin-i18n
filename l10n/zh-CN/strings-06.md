@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Steer pending | 引导待处理 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Steer running threads on Enter | 按 Enter 引导正在运行的对话 |  | `src/bb-0.51-04.json` |
 | Steer when ready | 就绪时引导 | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
 | Steer when ready (Enter) | 就绪时引导（Enter） |  | `core.json` |
 | Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-05.json` |
@@ -1004,7 +1006,5 @@
 | Writing plan | 正在编写计划 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Writing visualization… | 正在编写可视化内容… | plugin inline-vis (text) | `src/bb-0.51-09.json` |
 | Written in models.json | 写在 models.json 中 |  | `src/bb-0.51-05.json` |
-| Written when you use the Commit action. | 在你使用“提交”操作时生成。 | SettingsView (hint) | `src/bb-0.51-13.json` |
-| Wrote | 已写入 |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

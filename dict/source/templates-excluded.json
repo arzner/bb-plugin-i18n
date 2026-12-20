@@ -120,6 +120,12 @@
     ]
   },
   {
+    "why": "Translated by two templates, one per word bb's helper puts in the first slot (root-compose `ul`: \"Install\" or \"Update\" before a provider's name, #294): \"Install {name} before starting a thread.\" and \"Update {name} before starting a thread.\"; a template's word stands where bb's shape has a slot, so the shape check cannot see it.",
+    "shapes": [
+      "{} {} before starting a thread."
+    ]
+  },
+  {
     "why": "Not looked at yet: bb 0.52.0's templates that had no template in any language when this list began (#273). Take a shape out when it gets a template, or move it to a group with its reason.",
     "shapes": [
       "\"availableModels\" contained a non-string entry ({}); the entry was ignored.",
@@ -488,8 +494,6 @@
       "Installed at {}, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb.",
       "Installed at {}. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex.",
       "Installed the bb CLI skills on {}",
-      "Installed {}; a newer version is required.",
-      "Installed {}; version {} or newer is required.",
       "Interrupted while {}",
       "Invalid ACP model config option: {}",
       "Invalid OpenAI Codex device auth token response: {}",
@@ -970,7 +974,6 @@
       "Value must be between {}-{}, got {}.",
       "Variable name {}",
       "Verbatim tags aren't resolved, so {} is invalid.",
-      "Version {} or newer is required.",
       "View all {}",
       "View {}",
       "View {} update log",
@@ -1206,7 +1209,6 @@
       "{} needs prompt missing prompt",
       "{} needs setting up.",
       "{} new commit{} on main",
-      "{} not installed",
       "{} of them {}",
       "{} of {} machines",
       "{} of {} or more across {}. Smaller files and conversation history are kept.",
@@ -1259,7 +1261,6 @@
       "{} uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
       "{} update failed",
       "{} update log",
-      "{} update required",
       "{} updates available",
       "{} uploading",
       "{} used for {} collection, but expects {}",
@@ -1269,7 +1270,6 @@
       "{} weeks",
       "{} workflows running. Show all",
       "{} years",
-      "{} {} before starting a thread.",
       "{} {} diff",
       "{} {} failed",
       "{} {} has no accounts there, so those requests fall back to their own credentials.",
@@ -1398,7 +1398,6 @@
       "{}: {} · Model {}",
       "{}:nth-of-type({})",
       "{}; entry ignored. Valid types: {}",
-      "{}; newer release available",
       "{}; {} ignored.",
       "{}?view={}",
       "{}Label",

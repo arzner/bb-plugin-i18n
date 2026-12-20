@@ -828,6 +828,8 @@
 | Installed by | Ким встановлено | ToolsView (label) | `src/bb-0.52-01.json` |
 | Installed plugins | Встановлені плагіни | index (label) | `src/bb-0.51-03.json` |
 | Installed version unknown | Встановлена версія невідома | root-compose (text) | `src/bb-0.51-03.json` |
+| Installed version unknown; newer release available | Встановлена версія невідома; доступний новіший випуск |  | `src/bb-0.51-03.json` |
+| Installed version unknown; requires a newer version | Встановлена версія невідома; потрібна новіша версія |  | `src/bb-0.51-03.json` |
 | Installed: | Встановлено: |  | `src/bb-0.51-03.json` |
 | Installing | Встановлення | plugin skills (text) | `src/bb-0.51-03.json` |
 | Installing plugin… | Встановлення плагіна… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
@@ -1010,7 +1012,5 @@
 | Loading environments | Завантаження середовищ | root-compose (text, label) | `src/bb-0.51-03.json` |
 | Loading file preview | Завантаження перегляду файлу | workspace-route (aria-label) | `src/bb-0.51-03.json` |
 | Loading files… | Завантаження файлів… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
-| Loading folders… | Завантаження тек… | root-compose (message) | `src/bb-0.51-03.json` |
-| Loading footer customization | Завантаження налаштувань нижньої панелі | index (aria-label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Relevance | Relevancia | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
+| Reload | Recargar | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | Recargar bb | index (text) | `src/bb-0.51-05.json` |
 | Reload failed | Error al recargar | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
 | Reload from disk | Recargar del disco | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
@@ -1005,7 +1007,5 @@
 | This thread was deleted. | Este hilo se eliminó. | index (body) | `src/bb-0.51-07.json` |
 | This thread was forked from | Este hilo es un fork de | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread's model options are still loading. | Las opciones de modelo de este hilo aún se están cargando. | thread-detail (text) | `src/bb-0.51-07.json` |
-| This thread’s machine was removed. You can still view its history. | La máquina de este hilo se quitó. Aún puedes ver su historial. | plugin-frontend (removed) | `src/bb-0.51-07.json` |
-| This version is incompatible with bb. | Esta versión no es compatible con bb. | ToolsView (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

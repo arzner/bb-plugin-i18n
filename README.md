@@ -474,6 +474,7 @@ is one of the entries for that place with exactly that name in place of
 | `automation`: an automation's row (its switch, also one bb turned off with a reason and the focusable wrapper around that one, and its menu) and the menu in the header of its page (also while it is edited, and in a panel beside a thread) | "Enable {name}", "Disable {name}", "Enable {name}. {label}", "Disable {name}. {label}" (the wrapper, bb's reason as the label, #208), "{name} actions" | the name in the row's button; the page's one heading; both kept as written there too |
 | `marketplace`: a plugin marketplace's row in Settings → Plugin marketplaces (`/settings/marketplaces`: a `li` of the details, then the controls) | "Enable {name}", "Refresh {name}", "Remove {name}" (#208) | the marketplace's display name, the first text of the row's title line, right before its id in monospace, kept as written there too (a badge beside it, "Official", is bb's) |
 | `sortable`: the handle of a row in a list sorted by dragging (`button[aria-roledescription="sortable"]`, #208): the sidebar's customize lists (its navigation, the thread list's groups), the footer's customize list (its icons and its "more" list), the new tab page's actions, Settings → Sidebar footer, the providers in Settings and in the dialog that adds a machine, and the project Personal; and the row's controls beside the handle or in a wrapper of their own, a child or a grandchild of the handle's row (#243): the checkbox of the sidebar's customize lists, the switch of Settings → Sidebar footer, the button of the footer's "more" list and the one beside a footer icon | "Reorder {name}"; the controls' "Show {name} in sidebar", "Show {name} in footer", "Add {name} to footer", "Remove {name} from footer" | the row's label (a control reads it through the row's handle, which says it as bb wrote it): an element of the row beside the handle with nothing but that text, as the row shows it (bb's own label in the language's words; a custom section's, a project's or a machine's name in the thread list's customize list as written, its row keyed `section:`, `project:` or `machine:` like the sidebar's group, not Personal or "No machine"); a footer icon shows its label only in a tooltip, so its hint gives it, bb's label in the language's words. A project's and an account's handle are their places' |
+| `provider-notice`: the compose area's notice for the chosen provider when its CLI is missing or too old (root-compose `dl`, #294; its button only when bb has an install action for the provider: a `section` named by the notice's title, around a `[role="alert"]` with the title and the description in two `p`s and the action's button in a wrapper after them) | the title and the section's `aria-label` "{name} not installed", "{name} update required"; the button "Install {name}", "Update {name}" | the provider's display name as written: the title without bb's " not installed" or " update required", read only where the description's first text says the same name ("Install {name} before starting a thread.", "Update {name} before starting a thread.", ordinary templates), so the title of the notice that `to()` builds ("Pi CLI not installed", #244) and the same words anywhere else ("Task deploy is not installed") are not the place's. The button's "Installing…" is bb's exact entry |
 | `csv`: the table of a CSV file's preview (bb's FilePreview: the `table.table-fixed.border-separate.border-spacing-0.font-mono` in its `div.persistent-scrollbar`, an `aria-label` that ends in " CSV preview"; any other table, a plugin's too, is not the place) | "{name} CSV preview" | the file's name, the hint without bb's " CSV preview": bb writes nothing else there, so the name may read like a key ("Settings") or start with another template's words ("Open workspace in Rome.csv"); a hint that ends the same way anywhere else ("Project: Sales CSV preview") is not the place's |
 
 The name goes into the translation byte for byte: a thread titled "Notes
@@ -496,7 +497,7 @@ its portal) that repeats the `aria-label` of the button it belongs to
 reads as that button's translation. Outside these places the entries never
 match, so a menu button "Acme actions" anywhere else stays as it was, also
 one bb moves there from a group's header. In the places of a checkout, an
-account, a connection, a skill, an automation, a CSV table, a marketplace, a terminal and
+account, a connection, a skill, an automation, a CSV table, a marketplace, a provider's notice, a terminal and
 the warm worktrees every hint the plugin reads there holds the name, so one that no
 entry gives with the name the place shows (bb wrote another name into it)
 stays English. Left English on purpose (#195): a file's path in the git
@@ -1496,6 +1497,10 @@ another matter: "{name} CSV preview", the `aria-label` of a CSV file's
 table, would read "Project: Sales CSV preview" (a project named "Sales
 CSV preview") and lose a file named "Open workspace in Rome.csv" to
 "Open workspace in {name}", so it is a name hint of the place `csv` (#218).
+So is the title of a provider's notice in the compose area, "{name} not
+installed" (#294): bb's server also writes "Task <name> is not installed",
+so the title is read only in the notice whose description names the same
+provider (`provider-notice`).
 
 More of bb 0.52's hints are such templates, where the slot is bb's label
 or a name no place has to vouch for (#162):
@@ -1587,6 +1592,11 @@ lists the places):
   ("Show {name} in sidebar", "Show {name} in footer", "Add {name} to
   footer", "Remove {name} from footer", #243); `{name}` is the row's label
   as the row shows it.
+- `"provider-notice"`: the compose area's notice for the chosen provider
+  when its CLI is missing or too old (#294), its title and the `aria-label` of the section
+  around it ("{name} not installed", "{name} update required") and its
+  button ("Install {name}", "Update {name}"); `{name}` is the provider's
+  display name, which the notice's description repeats.
 
 An entry holds when its English with the place's names in place of
 `{name}` (`{name2}`, …) is the whole hint, character for character, as bb

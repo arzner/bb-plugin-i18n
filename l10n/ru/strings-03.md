@@ -577,6 +577,8 @@
 | Installed plugins | Установленные плагины | index (label) | `src/wave2-03.json` |
 | Installed plugins settings | Настройки установленных плагинов |  | `src/wave5.json` |
 | Installed version unknown | Установленная версия неизвестна | root-compose (text) | `src/wave2-05.json` |
+| Installed version unknown; newer release available | Установленная версия неизвестна; доступен новый релиз |  | `src/wave2-05.json` |
+| Installed version unknown; requires a newer version | Установленная версия неизвестна; нужна более новая версия |  | `src/wave2-05.json` |
 | Installed: | Установлено: |  | `src/bb-0.50.json` |
 | Installing | Установка | plugin skills (text) | `src/bb-0.50.json` |
 | Installing plugin | Установка плагина |  | `src/batch1.json` |
@@ -1007,7 +1009,5 @@
 | Memory (MiB) | Память (МиБ) | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
 | Memory details | Подробности памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Memory files | Файлы памяти |  | `src/wave6.json` |
-| Memory importance | Важность памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
-| Memory kind | Вид памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
