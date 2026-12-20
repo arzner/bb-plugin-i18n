@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * A project's name in bb's OptionDisplay of the project (#262): under a
- * thread's composer and above an automation's prompt (bb 0.52). A project
+ * thread's composer and in the footer of an automation's prompt (bb 0.52). A project
  * named "Plan", "Build", "Edits" or "Docs" reads like one of bb's labels;
  * in every language of the registry it stays as written there, in the
  * full and the compact value, while the display's `title` is translated
@@ -75,7 +75,7 @@ const modeButton = (full: string, compact: string, id: string) =>
   `<svg data-icon="ChevronDown"></svg></button>`;
 
 /**
- * The automations plugin's footer above an automation's prompt: the
+ * The automations plugin's footer of an automation's prompt: the
  * project's display (not for Personal), then the environment's, led by
  * Folder for the project's default environment; the permission mode.
  */
@@ -154,7 +154,7 @@ describe.each(REGISTRY)("a project's name in the composer's project display in %
     expect(byId("late-env-compact").textContent).toBe(bbLabel("Default"));
   });
 
-  it.each(LABEL_LIKE)("keeps a project named %j above an automation's prompt, and translates its environment", (name) => {
+  it.each(LABEL_LIKE)("keeps a project named %j in the footer of an automation's prompt, and translates its environment", (name) => {
     start(automationFooter(name, "Project default", "Default", "auto") + automationFooter(null, "Personal folder", "Default", "personal"));
     expect(byId("auto-project-full").textContent).toBe(name);
     expect(byId("auto-project-compact").textContent).toBe(name);

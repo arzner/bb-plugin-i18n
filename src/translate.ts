@@ -83,8 +83,8 @@ const GROUP_CUSTOMIZE_NAME_SELECTOR = [
 
 /**
  * A project's name in bb's OptionDisplay of the project (bb 0.52, #262):
- * under a thread's composer (`div[title="Project: <name>"]`) and above an
- * automation's prompt. bb's display holds its leading icon, its label for
+ * under a thread's composer (`div[title="Project: <name>"]`) and in the
+ * footer of an automation's prompt. bb's display holds its leading icon, its label for
  * screen readers ("Project: "), the value and the compact value, both the
  * project's name. Only the project's display is led by bb's Folder icon,
  * and it comes first: under a thread's composer before the environment
