@@ -142,5 +142,11 @@
     "es": "hilo padre",
     "markup": "mention-relation",
     "note": "a thread's relation badge in the composer's mention menu (`@`), the thread being the parent of the one being written, like \"child thread\", \"same parent\" (#302); the row's hint \"<title> · parent\" reads it so too. A timeline row's lone \"parent\" is no badge (rows.json)"
+  },
+  {
+    "en": "Active",
+    "es": "Activa",
+    "markup": "account-active",
+    "note": "the Account Pooler's badge of the one account new conversations go to, after the plan's badge in the account's row and in its details dialog (#315), one account, agreeing with the account («cuenta», as «usada» in its row); bb's general \"Active\" («Activos») names several things in bb's lists and filters (threads, automations, tasks)"
   }
 ]

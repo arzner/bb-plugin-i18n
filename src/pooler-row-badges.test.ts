@@ -278,6 +278,8 @@ describe.each(REGISTRY)("the Account Pooler's account row and details in %s (#30
   const expected = EXPECTED[locale]!;
   /** What `locale` shows for one of bb's labels: its translation, or its English. */
   const usual = (text: string) => translateValue(dictionary, text, templates) ?? text;
+  /** The badge "Active" of one account (#315): its context entry, else bb's general "Active". */
+  const active = contextFor(locale)?.entriesFor("Active").find((entry) => entry.value === "account-active")?.text ?? usual("Active");
 
   /** Starts a translator over the page as it is, with the user's own entries `user`. */
   function start(user?: Readonly<Record<string, string>>) {
@@ -403,11 +405,11 @@ describe.each(REGISTRY)("the Account Pooler's account row and details in %s (#30
       showRow(plan, "Ready", { email });
       expect(byId("row-plan").textContent, String(email)).toBe(plan);
       expect(byId("row-label").textContent).toBe("Personal");
-      expect(byId("row-active").textContent).toBe(usual("Active"));
+      expect(byId("row-active").textContent).toBe(active);
     }
     showDialog(plan, "Exhausted · resets in 45m");
     expect(byId("dlg-plan").textContent).toBe(plan);
-    expect(byId("dlg-active").textContent).toBe(usual("Active"));
+    expect(byId("dlg-active").textContent).toBe(active);
     expect(byId("dlg-state").textContent).toBe(expected["Exhausted · resets in 45m"]);
     showDialog(plan, "Held", "", true, false);
     expect(byId("dlg-plan").textContent).toBe(plan);

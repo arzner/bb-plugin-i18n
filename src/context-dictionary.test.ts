@@ -49,7 +49,9 @@ function placeOf(entry: ContextEntry): string {
         ? timelineRowStatus(escape(entry.en))
         : entry.value === "mention-relation"
           ? mentionRelation(escape(entry.en))
-          : githubMarkup(entry.value, escape(entry.en));
+          : entry.value === "account-active"
+            ? accountActive(escape(entry.en))
+            : githubMarkup(entry.value, escape(entry.en));
   }
 }
 
@@ -64,6 +66,21 @@ function mentionRelation(word: string): string {
     `<span class="bb-thread-title text-foreground">Plan</span><span class="ml-auto shrink-0">` +
     `<span class="inline-flex items-center rounded border text-xs px-1.5 py-0 bg-secondary">` +
     `<span id="label" class="min-w-0 truncate">${word}</span></span></span></div></button></div>`
+  );
+}
+
+/**
+ * An account's details dialog in the Account Pooler (bb 0.52 `account-pool`
+ * `kn`): its badges, the plan, bb's badge with id "label" (`vl`), the state.
+ */
+function accountActive(word: string): string {
+  return (
+    `<div role="dialog" aria-labelledby="dialog-title" data-state="open" data-bb-plugin="account-pool" data-bb-plugin-root="">` +
+    `<h2 id="dialog-title">Personal</h2><div class="-m-1 min-h-0 space-y-5 overflow-y-auto p-1"><div class="flex items-center gap-2">` +
+    `<span class="shrink-0 rounded-sm border border-border bg-muted/40 px-1.5 py-0.5 text-2xs leading-none text-subtle-foreground">Max</span>` +
+    `<span id="label" class="shrink-0 rounded-sm border border-foreground bg-foreground px-1.5 py-0.5 text-2xs font-medium leading-none text-background">${word}</span>` +
+    `<span class="shrink-0 rounded-sm border border-border bg-muted/40 px-1.5 py-0.5 text-2xs leading-none text-subtle-foreground">Ready</span>` +
+    `</div></div></div>`
   );
 }
 

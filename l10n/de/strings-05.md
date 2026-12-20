@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Queue for when the host is back | Einreihen, bis der Host zurück ist | thread-detail (text) | `src/bb-0.50-23.json` |
+| Queued | In der Warteschlange | ToolsView, plugin github-pr-status, plugin workflows (label, queued, text) | `src/bb-0.50-26.json` |
 | Queued message | Nachricht in der Warteschlange | thread-detail (text) | `src/bb-0.50-23.json` |
 | Queued message failed to send | Nachricht aus der Warteschlange konnte nicht gesendet werden | plugin-frontend (queued-failed) | `src/bb-0.50-17.json` |
 | Queued message not found | Nachricht in der Warteschlange nicht gefunden |  | `src/bb-0.50-12.json` |
@@ -1005,7 +1007,5 @@
 | Source profile | Quellprofil | SettingsView (aria-label) | `src/bb-0.50-21.json` |
 | Source unavailable. Try again. | Quelle nicht verfügbar. Versuche es erneut. | ToolsView (text) | `src/bb-0.50-26.json` |
 | spawn a thread to fix the failing CI on main | starte einen Thread, um das fehlschlagende CI auf main zu reparieren |  | `src/bb-0.50-13.json` |
-| Spawned 1 worker | 1 Worker gestartet |  | `src/bb-0.50-13.json` |
-| Spawned 2 workers | 2 Worker gestartet |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

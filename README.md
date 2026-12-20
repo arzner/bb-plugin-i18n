@@ -1698,7 +1698,7 @@ holds such entries, each with exactly one condition:
 - `markup`: the label is the word of one of bb's shapes, named in
   `CONTEXT_MARKUPS` (`src/context.ts`), each a selector of the element
   that holds the word as a text node of its own (`CONTEXT_MARKUP_SELECTORS`
-  in `src/translate.ts`), all but the last two in the GitHub plugin
+  in `src/translate.ts`), all but the last three in the GitHub plugin
   (`[data-bb-plugin="github"]`, #221):
   - `github-pr-state`: a pull request's state, in its header and in the
     list: bb's Badge (`div.rounded-md`) led by the state's dot, an empty
@@ -1746,6 +1746,16 @@ holds such entries, each with exactly one condition:
     environment" and the short "same env") are exact keys; a lone
     "parent" elsewhere, bb's fallback in a timeline row for a change that
     names no parent, is no badge and keeps its row entries.
+  - `account-active`: the Account Pooler's badge "Active" (#315, bb 0.52
+    `account-pool` `vl`), the filled `span.rounded-sm` right after the
+    plan's badge in an account's row and in its details dialog
+    (`ACCOUNT_ACTIVE_SELECTOR`), on the one account new conversations go
+    to. bb's general "Active" names several things in its lists and
+    filters (threads, automations, tasks) and reads plural in Russian,
+    Ukrainian and Spanish («Активные»); the badge reads as one account
+    («Активен», «Активний», «Activa», Portuguese «Ativa» like «usada» of
+    the same row). German, Chinese, Japanese and Korean read the general
+    word and have no entry.
 
   The search suggestions under the plugin's filter show "open", "closed"
   and "merged" after the same dot, in a plain button, as the values the

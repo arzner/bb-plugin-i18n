@@ -336,7 +336,8 @@ reset no longer starts with "resets " the entry without a reset takes it
 as its fixed slot and translates the rest of the line around the English
 reset. Give a new form its own entry.
 
-The Account Pooler's account row and details dialog (#300, #306, #307):
+The Account Pooler's account row and details dialog (#300, #306, #307, #315)
+and its "Machine tokens" list (#309):
 compare these helpers of the `account-pool` chunk with
 `src/pooler-row-badges.test.ts`, whose fixtures copy bb 0.52's markup.
 - `hl`, the state, one text node (in the row after the dot, in the dialog
@@ -361,6 +362,20 @@ compare these helpers of the `account-pool` chunk with
   (`ACCOUNT_PLAN_FALLBACKS`) are labels. A new fallback goes there; a
   badge put before the plan, or a plan moved out of the first badge,
   needs the selector changed.
+- `vl`, the badge "Active" (#315): a context entry of its markup
+  (`account-active`, `ACCOUNT_ACTIVE_SELECTOR`), the `span.rounded-sm`
+  with `bg-foreground` right after the plan's badge. A badge put between
+  the plan and "Active", or another fill, leaves the badge on bb's general
+  "Active" (plural in ru, uk, es); compare with
+  `src/pooler-tokens-active.test.ts`.
+- The "Machine tokens" list of the pool's hub (#309): each machine's row
+  (`Xr`) has the meta `` `issued ${zn(mintedAt)}` `` and
+  `` `used ${zn(lastUsedAt)}` `` or "never used", one text node each
+  (`span.whitespace-nowrap`). "issued just now", "used just now" and
+  "never used" are exact entries, the other forms of `zn` templates
+  ("issued {n} min ago", "issued {n}h ago", "issued {n}d ago", the same
+  with "used"). A new form of `zn` or another verb leaves the meta
+  English; compare with `src/pooler-tokens-active.test.ts`.
 
 For every language:
 

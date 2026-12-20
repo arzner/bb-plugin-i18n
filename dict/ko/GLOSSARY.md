@@ -727,6 +727,13 @@ dialog ("Max", "Ultra", "Pro", "Team"), is the provider's name and stays as
 written, as on Settings → Usage. bb's own "API key" and "OAuth" in its place, for an
 account without a plan, are labels.
 
+The "Machine tokens" list of the pool's hub (#309): a machine's token "issued <time>" and
+"used <time>" or "never used", the time as bb's relative times read on their own, "used" as
+the account's row of #306: 3시간 전 발급, 방금 발급, 마지막 사용: 5분 전, 사용한 적 없음.
+
+The badge "Active" of the one account new conversations go to (#315) reads 활성, the general
+entry; it needs no entry of its own.
+
 ## Question card with several questions (#180)
 
 | English | Korean |

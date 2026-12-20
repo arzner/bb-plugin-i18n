@@ -418,5 +418,17 @@
   {
     "en": "Held",
     "ko": "보류됨"
+  },
+  {
+    "en": "issued just now",
+    "ko": "방금 발급"
+  },
+  {
+    "en": "used just now",
+    "ko": "마지막 사용: 방금"
+  },
+  {
+    "en": "never used",
+    "ko": "사용한 적 없음"
   }
 ]

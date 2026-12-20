@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological. | Ob benachbarte Threads mit gemeinsamem Worktree zu einer Zeile zusammengefasst werden. auto gruppiert sie in jeder Ordnung außer der chronologischen. | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Whether sibling threads sharing a worktree environment collapse into one row. auto groups them in every organization mode except Custom. | Ob benachbarte Threads mit gemeinsamer Worktree-Umgebung in einer Zeile zusammengefasst werden. auto gruppiert sie in allen Anordnungen außer Custom. | index (text) | `src/bb-0.50-04.json` |
+| Which connections agents can use in this project. A thread can still switch one off for itself. | Welche Verbindungen Agents in diesem Projekt nutzen können. Ein Thread kann eine trotzdem für sich ausschalten. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Which plugin draws your threads in the sidebar. | Welches Plugin deine Threads in der Seitenleiste darstellt. | PluginChoiceSettings (description) | `src/bb-0.50-21.json` |
 | Which profile's cookies should be copied into the BB browser? | Die Cookies welches Profils sollen in den BB-Browser kopiert werden? | SettingsView (text) | `src/bb-0.50-21.json` |
 | While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated. | Solange dies an ist, verbinden sich ältere Mobil-Apps nur über bb connect, und Plugins, die die API von bb direkt aufrufen, werden abgewiesen, bis sie aktualisiert sind. | SettingsView (text) | `src/bb-0.52-01.json` |

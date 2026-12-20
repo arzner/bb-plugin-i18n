@@ -624,6 +624,7 @@
 | Is the sidebar visible | Видна ли боковая панель |  | `src/wave2-09.json` |
 | isRecentExpanded ? recentItems : recentItems.slice(0, THREAD\_RECENT\_ITEMS\_VISIBLE\_LIMIT), \[isRecentExpanded, recentItems\], ); const recentEntries = useMemo | *same as English* |  | `src/wave2-12.json` |
 | Issue created | Задача создана | plugin github (text) | `src/bb-0.50-plugins.json` |
+| issued just now | выдан только что |  | `core.json` |
 | Issues | Задачи | plugin github (text) | `src/bb-0.50-plugins.json` |
 | It did not come back to bb | Не вернулось в bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It is locked, which usually means a tool or agent still relies on it. | Оно заблокировано — обычно это значит, что инструмент или агент всё ещё на него полагается. | plugin storage-retention (locked) | `src/bb-0.50-plugins.json` |
@@ -1008,6 +1009,5 @@
 | Medium | Среднее | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `core.json` |
 | Memory | Память | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `core.json` |
 | Memory \& Context | Память и контекст | marketplace (displayName) | `src/bb-0.50-plugins.json` |
-| Memory (MiB) | Память (МиБ) | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

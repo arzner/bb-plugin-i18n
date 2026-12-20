@@ -358,5 +358,17 @@
   {
     "en": "Held",
     "zh-CN": "已暂停"
+  },
+  {
+    "en": "issued just now",
+    "zh-CN": "刚刚签发"
+  },
+  {
+    "en": "used just now",
+    "zh-CN": "上次使用 刚刚"
+  },
+  {
+    "en": "never used",
+    "zh-CN": "从未使用"
   }
 ]

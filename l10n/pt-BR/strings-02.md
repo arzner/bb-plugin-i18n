@@ -864,6 +864,7 @@
 | Invalid task link. Expected a task key like TSK-4. | Link de tarefa inválido. Esperada uma chave de tarefa como TSK-4. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Invalid voice recording | Gravação de voz inválida | thread-and-compose (text) | `src/bb-0.52-01.json` |
 | Issue created | Issue criada | plugin github (text) | `src/bb-0.51-09.json` |
+| issued just now | emitido agora mesmo |  | `core.json` |
 | Issues | *same as English* | plugin github (text) | `src/bb-0.51-09.json` |
 | It did not come back to bb | Não voltou para o bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It is locked, which usually means a tool or agent still relies on it. | Está bloqueado, o que geralmente significa que uma ferramenta ou agente ainda depende dele. | plugin storage-retention (locked) | `src/bb-0.51-09.json` |
@@ -1011,6 +1012,5 @@
 | Loading earlier activity... | Carregando atividade anterior... | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading embedded HTML | Carregando HTML embutido | thread-detail (aria-label) | `src/bb-0.51-03.json` |
 | Loading environments | Carregando ambientes | root-compose (text, label) | `src/bb-0.51-03.json` |
-| Loading file preview | Carregando prévia do arquivo | workspace-route (aria-label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

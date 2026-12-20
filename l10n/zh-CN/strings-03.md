@@ -507,6 +507,7 @@
 | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent. | 基于高可信度的一手资料调查问题，并将结论记录为仓库中的 Markdown 文件。在用户希望研究某个主题、收集文档或 API 事实，或将阅读工作委托给后台智能体时使用。 |  | `src/bb-0.51-02.json` |
 | Is the sidebar visible | 侧边栏是否可见 |  | `src/bb-0.51-02.json` |
 | Issue created | Issue 已创建 | plugin github (text) | `src/bb-0.51-09.json` |
+| issued just now | 刚刚签发 |  | `core.json` |
 | Issues | Issue | plugin github (text) | `src/bb-0.51-09.json` |
 | It did not come back to bb | 未返回 bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It is locked, which usually means a tool or agent still relies on it. | 它已被锁定，通常表示仍有工具或智能体依赖它。 | plugin storage-retention (locked) | `src/bb-0.51-10.json` |
@@ -1010,6 +1011,5 @@
 | Native Windows support, service tiers, and faster conversations | 原生 Windows 支持、服务等级和更快的对话 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | Navigate to threads on creation | 创建后跳转到对话 | SettingsView, thread-detail (text, title) | `src/bb-0.51-12.json` |
 | Navigation | 导航 | PluginChoiceSettings, SettingsSidebar, marketplace +5 (text, displayName, label +2) | `src/bb-0.51-11.json` |
-| Navigation couldn't load. | 无法加载导航。 | index (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

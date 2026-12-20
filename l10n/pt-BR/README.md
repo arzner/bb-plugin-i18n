@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4388 |
+| translated | 4391 |
 | kept in English on purpose | 51 |
 | same as English | 45 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 222 |
+| templates | 228 |
 | hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 24 |
+| context-dependent translations | 25 |
 | sentences translated as one unit | 91 |
 | window titles | 39 |
 
@@ -70,10 +70,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Current: |
-| [2](strings-02.md) | Cursor | Loading file preview |
-| [3](strings-03.md) | Loading files… | Release idle agent sessions |
-| [4](strings-04.md) | Release notes | This thread only |
-| [5](strings-05.md) | This thread was deleted. | ⚡ agent |
+| [2](strings-02.md) | Cursor | Loading environments |
+| [3](strings-03.md) | Loading file preview | Relaunch failed |
+| [4](strings-04.md) | Release details are unavailable. You can… | This thread is unavailable while its mac… |
+| [5](strings-05.md) | This thread is unavailable while machine… | ⚡ agent |
 
 ## Templates
 
@@ -222,6 +222,12 @@ examples of the numbers it is used for.
 | `{n}` hour | **0, 1:** `{n}` hora<br>**1000000, 2, 3, 4:** `{n}` horas |
 | `{n}` minute | **0, 1:** `{n}` minuto<br>**1000000, 2, 3, 4:** `{n}` minutos |
 | `{n}` day | **0, 1:** `{n}` dia<br>**1000000, 2, 3, 4:** `{n}` dias |
+| issued `{n}` min ago | emitido há `{n}` min |
+| issued `{n}`h ago | emitido há `{n}` h |
+| issued `{n}`d ago | emitido há `{n}` d |
+| used `{n}` min ago | usado há `{n}` min |
+| used `{n}`h ago | usado há `{n}` h |
+| used `{n}`d ago | usado há `{n}` d |
 | Column `{n}` | Coluna `{n}` |
 | Showing the first `{n}` rows. | Mostrando as primeiras `{n}` linhas. |
 | Showing the first `{n}` columns. | Mostrando as primeiras `{n}` colunas. |
@@ -468,6 +474,7 @@ else the string's own row applies.
 | error | as the word of bb's markup "timeline-row-status" | erro | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
 | interrupted | as the word of bb's markup "timeline-row-status" | interrompido | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 | parent | as the word of bb's markup "mention-relation" | conversa mãe | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
+| Active | as the word of bb's markup "account-active" | Ativa | the Account Pooler's badge of the one account new conversations go to, after the plan's badge in the account's row and in its details dialog (#315), one account, agreeing with the account («conta», as «usada» in its row); bb's general "Active" («Ativo») names several things in bb's lists and filters (threads, automations, tasks) |
 
 ## Sentences translated as one unit
 
