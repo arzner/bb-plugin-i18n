@@ -14,9 +14,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   group's header: a template must put the row's title back whole
   («Свернуть треды «3 child»»); the card keeps its count. No dictionary
   changed. A name that is also one of the hint's words (a thread titled
-  "threads", a section named "section": "Collapse section section") is
-  read at the place that makes it a name; in a group's header such a hint
-  used to stay English.
+  "threads" or "Collapse Collapse", a section named "section": "Collapse
+  section section") is read at the place that makes it a name; in a
+  group's header such a hint used to stay English.
 
 ## 0.12.42 (bb 0.52.0)
 

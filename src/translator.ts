@@ -256,14 +256,15 @@ const THREAD_LINK = "a[data-sidebar-thread-id]";
 /** bb's ThreadTitle: its `title` is the thread's title as the row shows it. */
 const THREAD_TITLE = ".bb-thread-title";
 /**
- * The button that folds a sidebar row's nested rows (bb 0.52 thread-list's
- * `Ur`): in a thread's row, its `aria-label` "Expand <title> threads" or
- * "Collapse <title> threads" holds the thread's title (#154). The row's
- * link is an `a` with the same marker, its menu ("Thread actions") has
- * neither; the child threads card's own collapse button, outside the
- * sidebar, has no marker.
+ * The button that folds a thread's child rows in the sidebar (bb 0.52
+ * thread-list's `Ur` in a thread's row): its `aria-label` "Expand <title>
+ * threads" or "Collapse <title> threads" holds the thread's title (#154).
+ * bb puts it in the span right after the row's link, beside the title.
+ * The same component folds a group (in the group's header, no thread link
+ * before it); the row's menu ("Thread actions") has no marker; the child
+ * threads card's own collapse button is outside the sidebar.
  */
-const SIDEBAR_TOGGLE = "button[data-sidebar-rename-anchor][aria-expanded]";
+const THREAD_TOGGLE = `${THREAD_LINK} + span > button[data-sidebar-rename-anchor][aria-expanded]`;
 /** Around a section's header: the section's id, also for a nested section. */
 const SECTION_GROUP = "[data-sidebar-section-id]";
 /** Around a project's header (organized by project). */
@@ -1349,7 +1350,7 @@ export class Translator {
     const title = element.matches(THREAD_TITLE) ? element : element.querySelector(THREAD_TITLE);
     const row = title?.closest(SIDEBAR_ROW);
     if (row == null) return;
-    const hints = this.nameHints === null ? SIDEBAR_TOGGLE : `${THREAD_LINK}, ${SIDEBAR_TOGGLE}`;
+    const hints = this.nameHints === null ? THREAD_TOGGLE : `${THREAD_LINK}, ${THREAD_TOGGLE}`;
     for (const found of row.querySelectorAll(hints)) {
       if (found.closest(SIDEBAR_ROW) === row && !element.contains(found)) this.queue.add(found);
     }
@@ -5481,23 +5482,19 @@ function trailingSiblingRow(found: RowPieces, match: RowMatch, smaller: Element)
 }
 
 /**
- * The title of the thread whose sidebar row's toggle (`SIDEBAR_TOGGLE`) is
+ * The title of the thread whose sidebar row's toggle (`THREAD_TOGGLE`) is
  * `element`: its hint "Expand <title> threads" or "Collapse <title> threads"
  * holds the title, which a template must put back whole. A title "3 child"
  * makes the same hint as the child threads card's "Collapse 3 child
  * threads", whose count template has more words than "Collapse {name}
- * threads" (#154). `null` for any other element, a toggle outside a
- * thread's row (a group's header: `personNamedGroup`), or a row that shows
- * no title. The row's other buttons ("Thread actions", "Archive") are
- * bb's own whatever the title.
+ * threads" (#154). `null` for any other element (a group's toggle:
+ * `personNamedGroup`), or where the row shows no title. The row's other
+ * buttons ("Thread actions", "Archive") are bb's own whatever the title.
  */
 function threadToggleTitle(element: Element): string | null {
-  if (!element.matches(SIDEBAR_TOGGLE)) return null;
-  const row = element.closest(SIDEBAR_ROW);
-  if (row === null || ![...row.querySelectorAll(THREAD_LINK)].some((link) => link.closest(SIDEBAR_ROW) === row)) {
-    return null;
-  }
-  const title = threadTitle(element);
+  if (!element.matches(THREAD_TOGGLE)) return null;
+  // The selector holds the row's link right before the toggle's span.
+  const title = threadTitle(element.parentElement!.previousElementSibling!);
   return title === null || title.trim().length === 0 ? null : title;
 }
 
@@ -5566,21 +5563,21 @@ function childCardKind(card: Element): ChildCardKind | null {
 /**
  * The readings of `text` with `word` as one value (`wholeNameTemplate`):
  * `text` with each place where `word` stands as a word (between spaces or
- * the ends, as `holdsWord` reads it) written as `by`; where it stands at
- * several places, then `text` with each of them alone written as `by`, in
- * order. None where it stands nowhere.
+ * the ends, as `holdsWord` reads it) written as `by`, a place that overlaps
+ * one taken before left as it is; where it stands at several places
+ * (overlapping ones too), then `text` with each of them alone written as
+ * `by`, in order. None where it stands nowhere.
  */
 function wordReadings(text: string, word: string, by: string): string[] {
+  // Every place, also one that overlaps the one before: a title "Collapse
+  // Collapse" stands in "Collapse Collapse Collapse threads" from the first
+  // word and from the second.
   const places: number[] = [];
-  let from = 0;
   for (let at = text.indexOf(word); at !== -1 && word.length > 0; at = text.indexOf(word, at + 1)) {
-    if (at < from) continue;
     const end = at + word.length;
     const before = at === 0 || /\s/.test(text[at - 1]!);
     const after = end === text.length || /\s/.test(text[end]!);
-    if (!before || !after) continue;
-    places.push(at);
-    from = end;
+    if (before && after) places.push(at);
   }
   const written = (at: readonly number[]) => {
     let out = "";
@@ -5592,7 +5589,15 @@ function wordReadings(text: string, word: string, by: string): string[] {
     return out + text.slice(last);
   };
   if (places.length === 0) return [];
-  return places.length === 1 ? [written(places)] : [written(places), ...places.map((place) => written([place]))];
+  // Every place at once, from the first, skipping a place that overlaps one
+  // taken; then each place alone, where there are several.
+  const apart: number[] = [];
+  for (const place of places) {
+    if (apart.length === 0 || place >= apart[apart.length - 1]! + word.length) apart.push(place);
+  }
+  const all = written(apart);
+  if (places.length === 1) return [all];
+  return [all, ...places.map((place) => written([place])).filter((reading) => reading !== all)];
 }
 
 function holdsWord(text: string, word: string): boolean {

@@ -136,9 +136,9 @@ function groupHeader(kind: "section" | "project" | "builtin", name: string, id: 
   const header =
     `<div data-sidebar-sticky-group="" data-sidebar-rename-row=""${kind === "section" ? ` data-sidebar-section-id="${id}"` : ""}>` +
     `<div data-sidebar="group-label"><span><span title="${name}">${name}</span>` +
-    `<button type="button" id="${id}-toggle" data-sidebar-rename-anchor="" aria-label="${labels[0]}"></button></span>` +
+    `<button type="button" id="${id}-toggle" data-sidebar-rename-anchor="" aria-expanded="true" aria-label="${labels[0]}"></button></span>` +
     `<span data-sidebar-trailing-controls=""><button type="button" id="${id}-new" aria-label="${labels[1]}"></button>` +
-    `<button type="button" id="${id}-menu" data-sidebar-rename-anchor="" aria-label="${labels[2]}"></button></span></div>` +
+    `<button type="button" id="${id}-menu" data-sidebar-rename-anchor="" aria-haspopup="menu" aria-expanded="false" aria-label="${labels[2]}"></button></span></div>` +
     `<div class="mt-1"><div data-sidebar-rename-row="">` +
     `<a href="/threads/t1" data-sidebar-thread-id="t1" aria-label="Open ${threadTitle}"></a>` +
     `<span class="bb-thread-title" title="${threadTitle}"><span>${threadTitle}</span></span>` +

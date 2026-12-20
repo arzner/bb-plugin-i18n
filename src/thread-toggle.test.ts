@@ -73,7 +73,7 @@ describe.each(REGISTRY)("the child threads card and a thread's sidebar toggle in
   const named = (english: "Collapse {name} threads" | "Expand {name} threads", title: string) => {
     const entry = PATTERNS[locale].find((found) => found.en === english);
     if (entry === undefined) throw new Error(`${locale} has no "${english}"`);
-    return entry.text.replace("{name}", title);
+    return entry.text.replace("{name}", () => title);
   };
 
   function start(markup: string, user?: Readonly<Record<string, string>>) {
@@ -129,7 +129,7 @@ describe.each(REGISTRY)("the child threads card and a thread's sidebar toggle in
     expect(label("t1-toggle")).not.toBe(label("card-collapse"));
   });
 
-  it.each(["Fix the login bug", "frontend", "Expand 1", "3", "3 child\u00a0x"])(
+  it.each(["Fix the login bug", "frontend", "Expand 1", "3", "3 child\u00a0x", "$&", "$1 child"])(
     "translates the toggle of a thread titled %j as before",
     (title) => {
       start(threadRow(title) + threadRow(title, { collapsed: true, id: "t2" }));
@@ -144,11 +144,46 @@ describe.each(REGISTRY)("the child threads card and a thread's sidebar toggle in
     ["threads", true],
     ["Collapse", false],
     ["Expand", true],
+    // Overlapping places: the title stands from the first word and from the second.
+    ["Collapse Collapse", false],
+    ["Expand Expand", true],
+    ["threads threads", false],
   ] as const)("keeps a title %j that is also one of the hint's words (collapsed: %s)", (title, collapsed) => {
     start(threadRow(title, { collapsed }));
     const english = `${collapsed ? "Expand" : "Collapse"} ${title} threads`;
     expect(label("t1-toggle")).toBe(named(collapsed ? "Expand {name} threads" : "Collapse {name} threads", title));
     expect(label("t1-toggle")).not.toBe(english);
+  });
+
+  it("reads a thread's toggle by its title and a group's toggle by its name, in a section", () => {
+    // A section's header (bb 0.52's thread-list) with a thread row inside:
+    // the group's toggle and menu carry the same marker and `aria-expanded`.
+    start(
+      `<div data-sidebar-sticky-group="" data-sidebar-rename-row="" data-sidebar-section-id="sec_1">` +
+        `<div data-sidebar="group-label"><span><span title="3 child">3 child</span>` +
+        `<button type="button" id="sec-toggle" data-sidebar-rename-anchor="" aria-expanded="true" aria-label="Collapse 3 child section"></button></span>` +
+        `<span><button type="button" id="sec-menu" data-sidebar-rename-anchor="" aria-haspopup="menu" aria-expanded="false"` +
+        ` aria-label="3 child section actions"></button></span></div>` +
+        `<div class="mt-1">${threadRow("3 child")}</div></div>`,
+    );
+    const entry = (english: string) => PATTERNS[locale].find((found) => found.en === english)!.text;
+    expect(label("sec-toggle")).toBe(entry("Collapse {name} section").replace("{name}", "3 child"));
+    expect(label("sec-menu")).toBe(entry("{name} section actions").replace("{name}", "3 child"));
+    expect(label("t1-toggle")).toBe(named("Collapse {name} threads", "3 child"));
+  });
+
+  it("translates bb's own group by its entries, its toggle and menu included", () => {
+    start(
+      `<div data-sidebar-sticky-group="" data-sidebar-rename-row="">` +
+        `<div data-sidebar="group-label"><span><span title="Threads">Threads</span>` +
+        `<button type="button" id="own-toggle" data-sidebar-rename-anchor="" aria-expanded="true" aria-label="Collapse Threads section"></button></span>` +
+        `<span><button type="button" id="own-menu" data-sidebar-rename-anchor="" aria-haspopup="menu" aria-expanded="false"` +
+        ` aria-label="Threads actions"></button></span></div>` +
+        `<div class="mt-1">${threadRow("Threads")}</div></div>`,
+    );
+    expect(label("own-toggle")).toBe(translateValue(dictionary, "Collapse Threads section"));
+    expect(label("own-menu")).toBe(translateValue(dictionary, "Threads actions"));
+    expect(label("t1-toggle")).toBe(named("Collapse {name} threads", "Threads"));
   });
 
   it("keeps the row's menu bb's in a thread titled like it", () => {
