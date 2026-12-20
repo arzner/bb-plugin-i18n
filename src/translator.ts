@@ -523,6 +523,17 @@ const PROJECT_MENU_CURRENT = '[cmdk-item][aria-current="true"]';
  * `data-value`).
  */
 const PROJECT_DRAWER = '[role="dialog"][data-persistent-drawer-content]:has([cmdk-group][data-value="Project"])';
+/**
+ * What the menu of a project button outside the new thread screen told
+ * (`projectFilterByBb`): the menu's id, whether the button was open then,
+ * the selected value, and the values of the items under each label. Kept
+ * for the button whatever translator reads it (another language, a changed
+ * entry): bb changes the selection only through the menu.
+ */
+const PROJECT_FILTERS = new WeakMap<
+  Element,
+  { menuId: string | null; open: boolean; selected: string | null; items: ReadonlyMap<string, readonly string[]> }
+>();
 /** The label of Settings → Archived threads' project filter for every project (its value "all"). */
 const ALL_PROJECTS = "All projects";
 /**
@@ -1145,16 +1156,6 @@ export class Translator {
   private readonly placedTexts = new WeakSet<Text>();
   /** The hints of usage window buttons the panel decided (`usageHint`): looked at again wherever bb moves them. */
   private readonly usageHinted = new WeakMap<Element, Set<string>>();
-  /**
-   * What the open menu of a project button outside the new thread screen
-   * showed last (`projectFilterByBb`): the menu's id, the item selected
-   * then, with the button's label, and the values of the items under each
-   * label.
-   */
-  private readonly projectMenus = new WeakMap<
-    Element,
-    { menuId: string | null; current: { label: string; value: string } | null; items: ReadonlyMap<string, readonly string[]> }
-  >();
 
   /**
    * `childTexts` of the current pass. Within a pass only the plugin writes,
@@ -4114,9 +4115,11 @@ export class Translator {
    * or closing (cmdk, named by the open button's `aria-controls`; on a
    * phone the drawer `PROJECT_DRAWER`, which stays): the item with
    * `aria-current`, its `data-value` a project's id ("proj_personal" for
-   * Personal) or "all". What the menu showed is remembered for the button:
-   * the selected item while its label is still shown, otherwise the items
-   * under the label shown, when they are all bb's or all a person's.
+   * Personal) or "all". The selection is remembered for the button
+   * (`PROJECT_FILTERS`), also when the project is renamed: bb changes it
+   * only through the menu. A menu gone before it showed the pick leaves
+   * the label shown to tell, when only bb's choice or only a person's
+   * project goes by it in the menu.
    * Without either the label shown is a person's project's name, kept as
    * written (a person's name read as bb's word is worse than bb's Personal
    * left in English), but "All projects", where the filter starts and a
@@ -4127,7 +4130,8 @@ export class Translator {
     if (value === null) return false;
     const label = this.englishTextOf(value, true, NAME_TEXT_LENGTH);
     const choiceByBb = (id: string) => id === PERSONAL_PROJECT || !id.startsWith("proj_");
-    const seen = this.projectMenus.get(control);
+    const seen = PROJECT_FILTERS.get(control);
+    const open = control.getAttribute("aria-expanded") === "true";
     // Radix names the menu only while it is open; the menu that closes
     // plays its animation with the new selection, after the button lost
     // its `aria-controls`.
@@ -4146,19 +4150,20 @@ export class Translator {
         if (values === undefined) items.set(name, [item.getAttribute("data-value")!]);
         else values.push(item.getAttribute("data-value")!);
       }
-      const selected = menu.querySelector(PROJECT_MENU_CURRENT)?.getAttribute("data-value") ?? null;
-      const current = selected === null ? null : { label, value: selected };
-      this.projectMenus.set(control, { menuId, current, items });
-      if (current !== null) return choiceByBb(current.value);
+      // The selected item may be searched away: the selection stays.
+      const current = menu.querySelector(PROJECT_MENU_CURRENT)?.getAttribute("data-value") ?? null;
+      PROJECT_FILTERS.set(control, { menuId, open, selected: current ?? seen?.selected ?? null, items });
+    } else if (seen !== undefined && seen.open && !open) {
+      // The menu went in the same go as it closed, before it showed what
+      // the person picked: the label shown tells, if only bb's choice or
+      // only a person's project goes by it in the menu; otherwise nothing
+      // is known.
+      const values = seen.items.get(label) ?? [];
+      const known = values.length > 0 && (values.every(choiceByBb) || !values.some(choiceByBb));
+      PROJECT_FILTERS.set(control, { ...seen, open: false, selected: known ? values[0]! : null });
     }
-    const shown = this.projectMenus.get(control);
-    if (shown?.current != null && shown.current.label === label) return choiceByBb(shown.current.value);
-    const values = shown?.items.get(label);
-    if (values !== undefined && values.length > 0) {
-      if (values.every(choiceByBb)) return true;
-      if (!values.some(choiceByBb)) return false;
-    }
-    return label === ALL_PROJECTS;
+    const selected = PROJECT_FILTERS.get(control)?.selected ?? null;
+    return selected !== null ? choiceByBb(selected) : label === ALL_PROJECTS;
   }
 
   /** Whether `entry`, the dictionary key a label matched (`Resolution.entry`), is one of the user's own. */

@@ -278,26 +278,51 @@ describe.each(REGISTRY)("the composer's project button in %s (#282, #283)", (loc
       expect(shown()).toEqual([expected, expected, hintOf(expected)]);
     });
 
-    it("reads what the menu showed when it is gone before the pick shows", async () => {
-      // A menu without a closing animation: gone in the same go as the
-      // pick shows.
-      start(archivedFilters(projectButton("All projects", "All projects", "Folder", false, true)) + menu([PERSONAL, PLAN, ALL], ALL.value));
+    /** A pick that shows in the same go as the menu goes (a menu without a closing animation). */
+    const pickUnseen = async (items: readonly Item[], from: Item, item: Item) => {
+      open(items, from);
+      await settle();
       close();
       menuGone();
-      show("Personal");
+      if (item.label !== from.label) show(item.label);
       await settle();
+    };
+
+    it("reads the label shown when the menu is gone before the pick shows", async () => {
+      start(archivedFilters(projectButton("All projects", "All projects", "Folder")));
       // Only bb's Personal goes by that name in the menu.
+      await pickUnseen([PERSONAL, PLAN, ALL], ALL, PERSONAL);
       expect(shown()).toEqual([bb("Personal"), bb("Personal"), hintOf(bb("Personal"))]);
-      // Then the person picks Plan the same way.
-      show("Plan");
-      await settle();
+      await pickUnseen([PERSONAL, PLAN, ALL], PERSONAL, PLAN);
       expect(shown()).toEqual(["Plan", "Plan", hintOf("Plan")]);
     });
 
     it("keeps the name when two projects go by it and the menu went before telling which", async () => {
-      start(archivedFilters(projectButton("All projects", "All projects", "Folder", false, true)) + menu([PERSONAL, NAMED_PERSONAL, ALL], ALL.value));
+      start(archivedFilters(projectButton("All projects", "All projects", "Folder")));
+      await pickUnseen([PERSONAL, NAMED_PERSONAL, ALL], ALL, NAMED_PERSONAL);
+      expect(shown()).toEqual(["Personal", "Personal", hintOf("Personal")]);
+    });
+
+    it("forgets bb's Personal when the menu went before telling the person picked the project of the same name", async () => {
+      start(archivedFilters(projectButton("Personal", "Personal", "Folder", false, true)) + menu([PERSONAL, NAMED_PERSONAL, ALL], PERSONAL.value));
+      expect(shown()).toEqual([bb("Personal"), bb("Personal"), hintOf(bb("Personal"))]);
       close();
       menuGone();
+      await settle();
+      // The label reads the same in English; which one is picked is not known.
+      expect(shown()).toEqual(["Personal", "Personal", hintOf("Personal")]);
+    });
+
+    it("keeps a person's project picked before when it is renamed like bb's Personal", async () => {
+      start(archivedFilters(projectButton("All projects", "All projects", "Folder")));
+      open([PERSONAL, PLAN, ALL], ALL);
+      await settle();
+      pick(ALL, PLAN);
+      await settle();
+      menuGone();
+      await settle();
+      expect(shown()).toEqual(["Plan", "Plan", hintOf("Plan")]);
+      // Renamed elsewhere: bb shows the new name, the menu closed.
       show("Personal");
       await settle();
       expect(shown()).toEqual(["Personal", "Personal", hintOf("Personal")]);
@@ -382,5 +407,39 @@ describe("bb's own choices in the project button's hint (#283)", () => {
     for (const choice of ["No project", "Personal", "All projects", "Agent chooses", "Loading projects…", "Work in a project"]) {
       expect(dictionary[`Project: ${choice}`], choice).toBe(prefix + (dictionary[choice] ?? choice));
     }
+  });
+});
+
+describe("the filter's selection across translators (#282)", () => {
+  it("stays a person's project when the language changes with the button on the page", async () => {
+    const make = (locale: (typeof REGISTRY)[number]) =>
+      new Translator({
+        dictionary: dictionaryFor(locale),
+        templates: patternsFor(locale),
+        nameHints: nameHintsFor(locale)!,
+        context: contextFor(locale),
+        rows: rowsFor(locale),
+        root: document.body,
+        editorPlaceholders: [],
+      });
+    const named: Item = { value: "proj_all", label: "All projects" };
+    document.body.innerHTML =
+      archivedFilters(projectButton("All projects", "All projects", "Folder", false, true)) + menu([PERSONAL, named, ALL], named.value);
+    translator = make("ru");
+    translator.start();
+    expect(byId("full").textContent).toBe("All projects");
+    byId("button").setAttribute("aria-expanded", "false");
+    byId("button").removeAttribute("aria-controls");
+    byId(MENU_ID).setAttribute("data-state", "closed");
+    await settle();
+    byId(MENU_ID).parentElement!.remove();
+    await settle();
+    expect(byId("full").textContent).toBe("All projects");
+    // Another language: the plugin starts a new translator on the same page.
+    translator.stop();
+    translator = make("de");
+    translator.start();
+    expect(byId("full").textContent).toBe("All projects");
+    expect(byId("button").getAttribute("aria-label")).toBe("Projekt: All projects");
   });
 });
