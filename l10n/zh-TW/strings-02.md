@@ -109,6 +109,7 @@
 | Details | 詳細資訊 | PluginNotificationDescription, SidebarUpdatesBadge, ToolsView +3 (anchor, text, label +1) | `src/bb-0.51-02.json` |
 | Details — source, versions | 詳細資訊 — 來源、版本 | ToolsView (summary) | `src/bb-0.51-02.json` |
 | Details — source, versions, range | 詳細資訊 — 來源、版本、範圍 | ToolsView (summary) | `src/bb-0.51-02.json` |
+| details ↗ | 詳細資訊 ↗ | plugin github (text) | `core.json` |
 | Detecting processors… | 正在偵測處理器… | plugin concurrency-limit (meta) | `src/bb-0.51-08.json` |
 | Dev data path | 開發資料路徑 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Dev server running at last scan | 上次掃描時開發伺服器正在執行 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -1011,6 +1012,5 @@
 | Loading folders… | 正在載入資料夾… | root-compose (message) | `src/bb-0.51-03.json` |
 | Loading footer customization | 正在載入頁尾自訂 | index (aria-label) | `src/bb-0.51-03.json` |
 | Loading hosts… | 正在載入主機… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
-| Loading image | 正在載入圖片 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

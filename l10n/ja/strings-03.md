@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Installed plugins | インストール済みプラグイン | index (label) | `src/bb-0.51-03.json` |
 | Installed version unknown | インストール済みのバージョンは不明です | root-compose (text) | `src/bb-0.51-03.json` |
 | Installed: | インストール済み： |  | `src/bb-0.51-03.json` |
 | Installing | インストール中 | plugin skills (text) | `src/bb-0.51-03.json` |
@@ -1013,6 +1014,5 @@
 | Plugin authoring skill | プラグイン作成のスキル | plugin bb-guide (label) | `src/bb-0.51-10.json` |
 | Plugin cache is already clean | プラグインのキャッシュはすでにクリーンです | index (text) | `src/bb-0.51-04.json` |
 | Plugin categories | プラグインのカテゴリ | ToolsView (aria-label) | `src/bb-0.51-04.json` |
-| Plugin commands | プラグインコマンド | SettingsView (label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -791,3 +791,19 @@ the reader with «ти». The list's column "Updated" («Оновлено», 56 
 a short time («12 год», «44 хв», «3 дн.», `"place": "github-list-time"`);
 every other time keeps «тому». Titles, labels, check names and logins in the
 plugin stay as their authors wrote them (#257).
+
+## GitHub plugin's counts, change summary, check link and agent badge (#290)
+
+| English | Ukrainian |
+|---|---|
+| Activity · &lt;n&gt; (the heading over an issue's comments and a pull request's activity, a row entry) | Активність · 3 |
+| Files changed · &lt;n&gt; (the heading over a pull request's files, a row entry; bb's "+12 −3" after it stays) | Змінені файли · 5 |
+| +12 −3 · &lt;n&gt; file(s) (a pull request's change summary in its header, two row entries: one file, several) | +12 −3 · 1 файл / 2 файли / 5 файлів |
+| details ↗ (the link after a check's name in a pull request's checks) | подробиці ↗ |
+| ⚡ agent (the badge of a thread linked to an issue or a pull request; " 2" after it when several are, a text of its own) | ⚡ агент, ⚡ агент 2 |
+
+The headings keep the words of the general entries «Активність», «Змінені
+файли» with bb's count after «·». The change summary takes the plural of
+«{n} файл». «подробиці ↗» is «Подробиці» ("Details") in bb's lowercase; the
+badge says «агент» lowercase like bb's "agent". Check names and labels
+beside them stay as their authors wrote them (#257).

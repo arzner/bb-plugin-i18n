@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload bb | Recargar bb | index (text) | `src/bb-0.51-05.json` |
 | Reload failed | Error al recargar | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
 | Reload from disk | Recargar del disco | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reload from disk and discard your unsaved changes? | ¿Recargar del disco y descartar los cambios sin guardar? | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
@@ -1006,6 +1007,5 @@
 | This thread's model options are still loading. | Las opciones de modelo de este hilo aún se están cargando. | thread-detail (text) | `src/bb-0.51-07.json` |
 | This thread’s machine was removed. You can still view its history. | La máquina de este hilo se quitó. Aún puedes ver su historial. | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | Esta versión no es compatible con bb. | ToolsView (text) | `src/bb-0.51-07.json` |
-| This version of the bb app can't sign in to bb on its own. | Esta versión de la app de bb no puede iniciar sesión en bb por sí sola. | root-compose (updateReason) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

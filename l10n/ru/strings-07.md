@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Use an API key or header | Использовать API-ключ или заголовок | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Use bb away from this computer | Пользуйся bb вдали от этого компьютера | OnboardingFirstRun (title) | `src/bb-0.50.json` |
 | Use bb from your phone | Пользуйся bb с телефона |  | `src/bb-0.50.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском или украинском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
@@ -391,6 +392,7 @@
 | → compare side by side | → сравнить бок о бок | ToolsView (text) | `src/wave2-12.json` |
 | → fix thread opened | → тред с исправлением открыт | ToolsView (text) | `src/wave2-12.json` |
 | → rendering first cut | → рендерим первый вариант | ToolsView (text) | `src/wave2-12.json` |
+| ⚡ agent | ⚡ агент | plugin github (text) | `core.json` |
 | 🧠 Extended | 🧠 Расширенное |  | `src/wave6.json` |
 
 [Index](README.md) · [← Page 6](strings-06.md)

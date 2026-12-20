@@ -865,3 +865,18 @@ issue like «Issue #12 fechada» and say «você». The list's column "Updated"
 `"place": "github-list-time"`): «há 44 min» (57 px) does not fit and wraps;
 every other time keeps «há». Titles, labels, check names and logins in the
 plugin stay as their authors wrote them (#257).
+
+## GitHub plugin's counts, change summary, check link and agent badge (#290)
+
+| English | Brazilian Portuguese |
+|---|---|
+| Activity · &lt;n&gt; (the heading over an issue's comments and a pull request's activity, a row entry) | Atividade · 3 |
+| Files changed · &lt;n&gt; (the heading over a pull request's files, a row entry; bb's "+12 −3" after it stays) | Arquivos alterados · 5 |
+| +12 −3 · &lt;n&gt; file(s) (a pull request's change summary in its header, two row entries: one file, several) | +12 −3 · 1 arquivo / 5 arquivos |
+| details ↗ (the link after a check's name in a pull request's checks) | detalhes ↗ |
+| ⚡ agent (the badge of a thread linked to an issue or a pull request; " 2" after it when several are, a text of its own) | ⚡ agente, ⚡ agente 2 |
+
+The headings keep the words of the general entries («Atividade», «Arquivos
+alterados») with bb's count after «·». «detalhes ↗» and «⚡ agente» keep bb's
+lowercase. Check names and labels beside them stay as their authors wrote
+them (#257).

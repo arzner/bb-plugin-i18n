@@ -402,5 +402,13 @@
   {
     "en": "Bypass Permissions",
     "ko": "권한 우회"
+  },
+  {
+    "en": "details ↗",
+    "ko": "세부 정보 ↗"
+  },
+  {
+    "en": "⚡ agent",
+    "ko": "⚡ 에이전트"
   }
 ]

@@ -500,6 +500,7 @@
 | Details | 详情 | PluginNotificationDescription, SidebarUpdatesBadge, ToolsView +3 (anchor, text, label +1) | `src/bb-0.51-14.json` |
 | Details — source, versions | 详情——来源、版本 | ToolsView (summary) | `src/bb-0.51-14.json` |
 | Details — source, versions, range | 详情——来源、版本、范围 | ToolsView (summary) | `src/bb-0.51-14.json` |
+| details ↗ | 详情 ↗ | plugin github (text) | `core.json` |
 | Detecting processors… | 正在检测处理器… | plugin concurrency-limit (meta) | `src/bb-0.51-08.json` |
 | Dev data path | 开发数据路径 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Dev server running at last scan | 上次扫描时开发服务器正在运行 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -1008,6 +1009,5 @@
 | February | 二月 | plugin automations (text) | `src/bb-0.51-02.json` |
 | Fetched | 已获取 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
 | Fetched page | 已获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-09.json` |
-| Fetched: | 已获取： | thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

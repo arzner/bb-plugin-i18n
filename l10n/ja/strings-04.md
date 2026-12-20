@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin commands | プラグインコマンド | SettingsView (label) | `src/bb-0.51-04.json` |
 | Plugin details | プラグインの詳細 | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-04.json` |
 | Plugin Development | プラグイン開発 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Plugin dispatch hook failed | プラグインディスパッチフックに失敗しました | index (title) | `src/bb-0.51-04.json` |
@@ -1005,6 +1006,5 @@
 | Spend control | 支出の管理 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
 | Split | 分割 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-03.json` |
 | Split sizes must match its child count | 分割サイズの数は子の数と一致する必要があります | index (message) | `src/bb-0.51-05.json` |
-| Split sizes must sum to 1 | 分割サイズの合計は1である必要があります | index (message) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

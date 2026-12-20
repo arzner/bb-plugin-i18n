@@ -402,5 +402,13 @@
   {
     "en": "Bypass Permissions",
     "zh-TW": "略過權限"
+  },
+  {
+    "en": "details ↗",
+    "zh-TW": "詳細資訊 ↗"
+  },
+  {
+    "en": "⚡ agent",
+    "zh-TW": "⚡ 代理程式"
   }
 ]

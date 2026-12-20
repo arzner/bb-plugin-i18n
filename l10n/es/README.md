@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4388 |
+| translated | 4390 |
 | kept in English on purpose | 53 |
 | same as English | 36 |
 | not used: sentence fragment | 0 |
@@ -60,7 +60,7 @@ generated from the dictionary files named in the column File by
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 82 |
+| sentences translated as one unit | 86 |
 | window titles | 39 |
 
 ## Strings
@@ -70,10 +70,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Current: |
-| [2](strings-02.md) | Cursor | Loading image |
-| [3](strings-03.md) | Loading image… | Reload bb |
-| [4](strings-04.md) | Reload failed | This version of the bb app can't sign in… |
-| [5](strings-05.md) | This will open an application on this de… | → rendering first cut |
+| [2](strings-02.md) | Cursor | Loading hosts… |
+| [3](strings-03.md) | Loading image | Reload |
+| [4](strings-04.md) | Reload bb | This version is incompatible with bb. |
+| [5](strings-05.md) | This version of the bb app can't sign in… | ⚡ agent |
 
 ## Templates
 
@@ -534,6 +534,10 @@ Lines of the English column are spellings of the same sentence.
 | opened this pull request · updated │ `{n}`d ago | abrió esta pull request · actualizada │ hace `{n}` d | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
 | `{n}` │ / │ `{n2}` │ passing | `{n}` │ / │ `{n2}` │ con éxito | GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, "/", the count of checks and " passing" as four text nodes (#253) |
 | `{n}` │ / │ `{n2}` │ passing │ · `{n3}` failing | **1:** `{n}` │ / │ `{n2}` │ con éxito │ · `{n3}` fallida<br>**1000000, 0, 2, 3:** `{n}` │ / │ `{n2}` │ con éxito │ · `{n3}` fallidas | GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, "/", the count of checks, " passing" and " · \<n\> failing" as five text nodes (#253) |
+| Activity · │ `{n}` | Actividad · │ `{n}` | GitHub plugin: the heading over an issue's comments and a pull request's activity: bb writes "Activity · " and the count as two text nodes (#290) |
+| Files changed · │ `{n}` | Archivos cambiados · │ `{n}` | GitHub plugin: the heading over a pull request's changed files: bb writes "Files changed · " and the count as two text nodes, then the additions and deletions (#290) |
+| · │ `{n}` │ file | · │ `{n}` │ archivo | GitHub plugin: a pull request's header, the change summary "+12 −3 · 1 file" after the additions and deletions: bb writes "· ", the count and " file" as three text nodes (#290) |
+| · │ `{n}` │ file │ s | **1:** · │ `{n}` │ archivo │ ∅<br>**1000000, 0, 2, 3:** · │ `{n}` │ archivos │ ∅ | GitHub plugin: a pull request's header, the change summary "+12 −3 · 5 files" after the additions and deletions: bb writes "· ", the count, " file" and "s" as four text nodes (#290) |
 
 ## Window titles
 

@@ -570,6 +570,7 @@
 | Details | Подробности | PluginNotificationDescription, SidebarUpdatesBadge, ToolsView +3 (anchor, text, label +1) | `src/wave2-01.json` |
 | Details — source, versions | Подробности — источник, версии | ToolsView (summary) | `src/wave2-05.json` |
 | Details — source, versions, range | Подробности — источник, версии, диапазон | ToolsView (summary) | `src/bb-0.50.json` |
+| details ↗ | подробнее ↗ | plugin github (text) | `core.json` |
 | Detecting processors… | Определение числа процессоров… | plugin concurrency-limit (meta) | `src/bb-0.50-plugins.json` |
 | Dev data path | Путь к данным разработки | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Dev server running at last scan | При последнем сканировании работал сервер разработки | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
@@ -1010,6 +1011,5 @@
 | Failed to mark thread unread. | Не удалось отметить тред непрочитанным. | index (errorMessage) | `src/wave2-08.json` |
 | Failed to mark threads read | Не удалось отметить треды прочитанными | index (text) | `src/bb-0.50.json` |
 | Failed to mark threads unread | Не удалось отметить треды непрочитанными | index (text) | `src/bb-0.50.json` |
-| Failed to merge pull request | Не удалось влить пул-реквест | plugin github-pr-status (failure) | `src/wave2-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

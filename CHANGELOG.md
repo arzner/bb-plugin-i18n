@@ -3,6 +3,19 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.57 (bb 0.52.0)
+
+- The GitHub plugin's counts and small words around an issue and a pull
+  request read in every language (#290): the headings "Activity · 3"
+  («Активность · 3») and "Files changed · 5" („Geänderte Dateien · 5“,
+  bb's "+12 −3" after it as written), a pull request's change summary
+  "+12 −3 · 5 files" in its header with the count's plural form
+  («+12 −3 · 5 файлов», «· 21 файл»), the link "details ↗" after a
+  check's name («подробнее ↗») and the badge "⚡ agent" of a thread linked
+  to an issue or a pull request («⚡ агент», «⚡ агент 2»). The last two
+  were listed in `dict/source/not-ui.json` by mistake. Check names,
+  labels and titles beside them stay as written.
+
 ## 0.12.56 (bb 0.52.0)
 
 - The composer's project button keeps a person's project's name as

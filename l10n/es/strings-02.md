@@ -109,6 +109,7 @@
 | Details | Detalles | PluginNotificationDescription, SidebarUpdatesBadge, ToolsView +3 (anchor, text, label +1) | `src/bb-0.51-02.json` |
 | Details — source, versions | Detalles: origen, versiones | ToolsView (summary) | `src/bb-0.51-02.json` |
 | Details — source, versions, range | Detalles: origen, versiones, rango | ToolsView (summary) | `src/bb-0.51-02.json` |
+| details ↗ | detalles ↗ | plugin github (text) | `core.json` |
 | Detecting processors… | Detectando procesadores… | plugin concurrency-limit (meta) | `src/bb-0.51-08.json` |
 | Dev data path | Ruta de datos de desarrollo | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Dev server running at last scan | Servidor de desarrollo en ejecución en el último análisis | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -1011,6 +1012,5 @@
 | Loading folders… | Cargando carpetas… | root-compose (message) | `src/bb-0.51-03.json` |
 | Loading footer customization | Cargando personalización del pie | index (aria-label) | `src/bb-0.51-03.json` |
 | Loading hosts… | Cargando hosts… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
-| Loading image | Cargando imagen | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Split sizes must sum to 1 | 分割サイズの合計は1である必要があります | index (message) | `src/bb-0.51-05.json` |
 | Splits for everyone | すべての人に分割表示を | SettingsView (headline) | `src/bb-0.51-05.json` |
 | Spread load | 負荷を分散 | plugin account-pool (spread) | `src/bb-0.52-03.json` |
 | Squash merge | スカッシュマージ | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
@@ -917,5 +918,6 @@
 | → compare side by side | → 並べて比較 | ToolsView (text) | `src/bb-0.51-07.json` |
 | → fix thread opened | → 修正用のスレッドを開きました | ToolsView (text) | `src/bb-0.51-07.json` |
 | → rendering first cut | → 初稿をレンダリング中 | ToolsView (text) | `src/bb-0.51-07.json` |
+| ⚡ agent | ⚡ エージェント | plugin github (text) | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md)

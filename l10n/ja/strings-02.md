@@ -247,6 +247,7 @@
 | Details | 詳細 | PluginNotificationDescription, SidebarUpdatesBadge, ToolsView +3 (anchor, text, label +1) | `src/bb-0.51-02.json` |
 | Details — source, versions | 詳細 — ソース、バージョン | ToolsView (summary) | `src/bb-0.51-02.json` |
 | Details — source, versions, range | 詳細 — ソース、バージョン、範囲 | ToolsView (summary) | `src/bb-0.51-02.json` |
+| details ↗ | 詳細 ↗ | plugin github (text) | `core.json` |
 | Detecting processors… | プロセッサーを検出しています… | plugin concurrency-limit (meta) | `src/bb-0.51-07.json` |
 | Dev data path | 開発データのパス | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Dev server running at last scan | 前回のスキャン時に開発サーバーが実行中 | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -1010,6 +1011,5 @@
 | Install this plugin, bundled with BB. | BB に同梱されているこのプラグインをインストールします。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Installed | インストール済み | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
 | Installed by | インストール元 | ToolsView (label) | `src/bb-0.52-01.json` |
-| Installed plugins | インストール済みプラグイン | index (label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

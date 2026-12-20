@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Which plugin draws your threads in the sidebar. | Welches Plugin deine Threads in der Seitenleiste darstellt. | PluginChoiceSettings (description) | `src/bb-0.50-21.json` |
 | Which profile's cookies should be copied into the BB browser? | Die Cookies welches Profils sollen in den BB-Browser kopiert werden? | SettingsView (text) | `src/bb-0.50-21.json` |
 | While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated. | Solange dies an ist, verbinden sich ältere Mobil-Apps nur über bb connect, und Plugins, die die API von bb direkt aufrufen, werden abgewiesen, bis sie aktualisiert sind. | SettingsView (text) | `src/bb-0.52-01.json` |
 | While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address directly. | Solange dieses Plugin aktiviert ist, stellt bb einen Model-Context-Protocol-Endpunkt bereit. Entfernte Apps melden sich über dein bb-Konto an und erreichen ihn unter deiner bb-connect-Adresse; Apps auf diesem Rechner können die lokale Adresse direkt verwenden. |  | `src/bb-0.50-35.json` |
@@ -159,6 +160,7 @@
 | → compare side by side | → nebeneinander vergleichen | ToolsView (text) | `src/bb-0.50-24.json` |
 | → fix thread opened | → Thread für die Korrektur geöffnet | ToolsView (text) | `src/bb-0.50-24.json` |
 | → rendering first cut | → erster Entwurf wird gerendert | ToolsView (text) | `src/bb-0.50-24.json` |
+| ⚡ agent | ⚡ Agent | plugin github (text) | `core.json` |
 | 🧠 Extended | 🧠 Erweitert |  | `src/bb-0.50-05.json` |
 
 [Index](README.md) · [← Page 6](strings-06.md)
