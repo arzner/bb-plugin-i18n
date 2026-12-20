@@ -639,6 +639,7 @@
 | Browsers on this machine | Браузеры на этой машине | SettingsView (title) | `src/bb-0.52-01.json` |
 | browserTabs.length === 0 ? null : ( | *same as English* |  | `src/wave2-12.json` |
 | Bug fixes | Исправления ошибок |  | `src/wave5.json` |
+| Build | Сборка |  | `core.json` |
 | Build a tasks plugin | Создать плагин задач |  | `src/wave2-04.json` |
 | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR. | Строй и уточняй доменную модель проекта. Используй при обсуждении терминологии кодовой базы, написании или правке CONTEXT.md, а также фиксации или правке ADR. |  | `src/wave2-02.json` |
 | buildDiffFileTarget(target, mergeBaseRef), \[target, mergeBaseRef\], ); return useMemo | *same as English* |  | `src/wave2-12.json` |
@@ -1012,6 +1013,5 @@
 | Codex and Claude Code updates available | Доступны обновления Codex и Claude Code |  | `src/wave5.json` |
 | Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Codex authorization was declined. Start again. | Авторизация Codex отклонена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
-| Codex is authenticated with an API key, which has no subscription usage limits. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. | plugin provider-codex (message) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

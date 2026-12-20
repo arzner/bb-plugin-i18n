@@ -1554,5 +1554,21 @@
   {
     "en": "Usage has not been observed for this account. Showing last update.",
     "ru": "Данные о расходе этого аккаунта ещё не получены. Показано последнее обновление."
+  },
+  {
+    "en": "Build",
+    "ru": "Сборка"
+  },
+  {
+    "en": "Edits",
+    "ru": "Правки"
+  },
+  {
+    "en": "Session Mode: Build",
+    "ru": "Режим сессии: Сборка"
+  },
+  {
+    "en": "Session Mode: Plan",
+    "ru": "Режим сессии: План"
   }
 ]

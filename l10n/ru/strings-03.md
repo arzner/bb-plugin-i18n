@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to open file locally | Не удалось открыть файл локально | plugin-frontend, thread-detail (text) | `src/wave2-01.json` |
+| Failed to open terminal | Не удалось открыть терминал | index (text) | `src/wave2-09.json` |
 | Failed to pin thread. | Не удалось закрепить тред. | index (fallbackMessage, text) | `src/wave2-09.json` |
 | Failed to pin threads. | Не удалось закрепить треды. | index (fallbackMessage) | `src/bb-0.50.json` |
 | Failed to queue message | Не удалось поместить сообщение в очередь | index, thread-detail (text) | `src/wave2-05.json` |
@@ -1006,7 +1008,5 @@
 | Memory tags | Теги памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Mention a task or thread | Упомянуть задачу или тред | plugin tasks (aria-label) | `src/bb-0.50-plugins.json` |
 | Mention thread | Упомянуть тред | index (label) | `src/bb-0.50.json` |
-| mention.start \&\& mention.end | *kept in English on purpose* |  | `src/wave2-02.json` |
-| Menu | Меню | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

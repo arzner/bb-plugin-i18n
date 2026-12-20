@@ -136,6 +136,22 @@ across the whole interface.
 | Idle | Простой |
 | Unread | Непрочитанные |
 
+## Permission and session modes
+
+The composer's mode button. A narrow composer shows a mode's compact label
+(`data-promptbox-compact-label`), which keeps the word of the full one.
+
+| English | Russian |
+|---|---|
+| Accept Edits; Edits (its compact label) | Принятие правок; «Правки». An agent's "edits" are «правки» |
+| Full Access; Full (its compact label) | Полный доступ; «Полный» |
+| Auto | Авто |
+| Approve for me | Одобряй за меня |
+| Bypass Permissions | Обход разрешений |
+| Plan | План |
+| Build (a provider's session mode next to Plan, OpenCode's default agent; "Session Mode: Build") | Сборка; «Режим сессии: Сборка», like OpenCode's own Russian docs («агент сборки») |
+| Session Mode (the mode button's hint) | Режим сессии; a mode bb shows lowercase as the provider wrote it ("Session Mode: build") and one without a word of ours ("Code") stay as written |
+
 ## Plugin names
 
 Built-in plugins named after what they do are translated, like any other

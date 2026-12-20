@@ -1716,3 +1716,31 @@ describe.each(REGISTRY)("hints around a name in %s (#162, #208)", (locale) => {
     }
   });
 });
+
+describe("Russian thread page: the compact mode label, a session mode, the open-folder button (#258)", () => {
+  const matcher = compilePatterns("ru", PATTERNS.ru);
+  const ru = (english: string) => translateValue(DICTIONARIES.ru, english, matcher);
+
+  it("reads the compact label of Accept Edits with the word of the full label", () => {
+    expect(ru("Accept Edits")).toBe("Принятие правок");
+    expect(ru("Edits")).toBe("Правки");
+  });
+
+  it("reads a provider's Build mode next to Plan, on the button and in its hint", () => {
+    expect(ru("Build")).toBe("Сборка");
+    expect(ru("Plan")).toBe("План");
+    expect(ru("Session Mode: Build")).toBe("Режим сессии: Сборка");
+    expect(ru("Session Mode: Plan")).toBe("Режим сессии: План");
+    // A mode bb shows as the provider wrote it keeps that spelling.
+    expect(ru("Session Mode: build")).toBe("Режим сессии: build");
+  });
+
+  it("keeps the app's name in the open-folder button and its command", () => {
+    // bb 0.52.0: `Open folder in ${target.label} (${shortcut.label})` and
+    // `Open folder in ${target.label}`.
+    expect(ru("Open folder in Sublime Text (⌘ O)")).toBe("Открыть папку в Sublime Text (⌘ O)");
+    expect(ru("Open folder in VS Code")).toBe("Открыть папку в VS Code");
+    expect(ru("Open folder in Terminal (Ctrl+Shift+O)")).toBe("Открыть папку в Terminal (Ctrl+Shift+O)");
+    expect(ru("Open folder in…")).toBe("Открыть папку в…");
+  });
+});

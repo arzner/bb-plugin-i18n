@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6082 |
+| translated | 6086 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 150 |
+| templates | 152 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex is authenticated with an API key,… |
-| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to open terminal |
-| [3](strings-03.md) | Failed to pin thread. | Menu |
-| [4](strings-04.md) | Merge | Project worktree counts on this machine |
-| [5](strings-05.md) | Project: No project | Show the branch's GitHub pull request in… |
-| [6](strings-06.md) | Show the chat count next to a project | Use theirs |
-| [7](strings-07.md) | Use this bb from any device, anywhere —… | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex authorization was declined. Start… |
+| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to open file externally |
+| [3](strings-03.md) | Failed to open file locally | Mention thread |
+| [4](strings-04.md) | mention.start \&\& mention.end | Project source unavailable |
+| [5](strings-05.md) | Project Sources | Show source |
+| [6](strings-06.md) | Show system notifications while bb is op… | Use the collapsed sidebar list |
+| [7](strings-07.md) | Use the parent Account Pooler | 🧠 Extended |
 
 ## Templates
 
@@ -237,6 +237,8 @@ examples of the numbers it is used for.
 | Change issue #`{n}` state, currently closed | Изменить статус задачи #`{n}`, сейчас закрыта |
 | #`{n}` closed | Задача #`{n}` закрыта |
 | #`{n}` reopened | Задача #`{n}` переоткрыта |
+| Open folder in `{name}` | Открыть папку в `{name}` |
+| Open folder in `{name}` (`{name2}`) | Открыть папку в `{name}` (`{name2}`) |
 | `{n}` list<br>`{n}` lists | **1, 21, 31:** `{n}` список<br>**2, 3, 4:** `{n}` списка<br>**0, 5, 6, 0.5:** `{n}` списков |
 | Explored {list} | Исследовано: {list} |
 | Exploring {list} | Исследует {list} |
