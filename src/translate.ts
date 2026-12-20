@@ -109,6 +109,21 @@ export const PROJECT_DISPLAY_NAME_SELECTOR = [
   .join(",");
 
 /**
+ * A person's project's name in the composer's project button on the new
+ * thread screen (bb 0.52 root-compose `ic` in `[data-new-thread-footer]`,
+ * `aria-label` "Project: <name>", #279): the full label after bb's Folder
+ * icon. bb leads with Folder only for a project of the list, which there
+ * holds the person's projects without Personal, and while it loads
+ * ("Loading projects…", `aria-busy`); its own choices lead with other
+ * icons ("No project" with FolderMinus, "Agent chooses" with FolderSearch,
+ * "Work in a project" with FolderPlus). The same button in Settings →
+ * Archived threads also lists Personal and "All projects" with Folder, so
+ * only the new thread's is read. The name the hint holds (`hintName`).
+ */
+export const PROJECT_CONTROL_NAME_SELECTOR =
+  '[data-new-thread-footer] [data-promptbox-project-control]:not([aria-busy="true"]) > span > [data-icon="Folder"]:first-child ~ span[data-promptbox-full-label]';
+
+/**
  * A machine's row of the concurrency limit's settings (Settings → Plugins
  * → Concurrency limit, bb 0.52): the rows of its second section, "Host
  * limits", whose heading the first section ("Overall limit") lacks. A row
