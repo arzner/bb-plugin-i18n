@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Queued messages | Nachrichten in der Warteschlange | QueuedMessagesList, thread-detail (ariaLabel) | `src/bb-0.50-19.json` |
+| Queued to merge | Zum Mergen eingereiht | plugin github-pr-status (text) | `src/bb-0.50-31.json` |
+| Queued — goes to the agent with your next message | Eingereiht – geht mit deiner nächsten Nachricht an den Agent |  | `src/bb-0.50-12.json` |
+| Quick open file | Datei schnell öffnen | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Quick palette | Schnellpalette | CommandPaletteDialog, plugin plugin-api-docs (anchor, text) | `src/bb-0.50-05.json` |
 | Quieter updates and safer approvals | Leisere Updates und sicherere Freigaben | SettingsView (headline) | `src/bb-0.50-20.json` |
 | Quit the browser first so its cookie database can be read. | Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann. | plugin-frontend (browserRunning) | `src/bb-0.50-22.json` |
@@ -1003,9 +1007,5 @@
 | Spawned 1 worker | 1 Worker gestartet |  | `src/bb-0.50-13.json` |
 | Spawned 2 workers | 2 Worker gestartet |  | `src/bb-0.50-13.json` |
 | Spawned a subagent: | Subagent gestartet: |  | `src/bb-0.50-13.json` |
-| Spawned agent | Agent erzeugt | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
-| Spawning agent | Erzeugt Agent | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
-| Spawns a new worktree | Erzeugt einen neuen Worktree | plugin tasks (aria-label, text) | `src/bb-0.50-34.json` |
-| Speak settings | Einstellungen für Sprachausgabe |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

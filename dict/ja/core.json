@@ -104,6 +104,26 @@
     "ja": "プロジェクト：個人"
   },
   {
+    "en": "Project: No project",
+    "ja": "プロジェクト：プロジェクトなし"
+  },
+  {
+    "en": "Project: All projects",
+    "ja": "プロジェクト：すべてのプロジェクト"
+  },
+  {
+    "en": "Project: Agent chooses",
+    "ja": "プロジェクト：エージェントが選択"
+  },
+  {
+    "en": "Project: Loading projects…",
+    "ja": "プロジェクト：プロジェクトを読み込み中…"
+  },
+  {
+    "en": "Project: Work in a project",
+    "ja": "プロジェクト：プロジェクトで作業"
+  },
+  {
     "en": "Environment: Worktree",
     "ja": "環境：ワークツリー"
   },

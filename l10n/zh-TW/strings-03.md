@@ -856,7 +856,12 @@
 | Project path must point to a project directory, not the filesystem root. | 專案路徑必須指向專案目錄，而不是檔案系統根目錄。 | index (text) | `src/bb-0.51-05.json` |
 | Project settings | 專案設定 | index, plugin thread-list (aria-label, text) | `src/bb-0.51-05.json` |
 | Project worktree counts on this machine | 這台機器上各專案的工作樹數量 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Project: Agent chooses | 專案：由代理程式選擇 |  | `core.json` |
+| Project: All projects | 專案：所有專案 |  | `core.json` |
+| Project: Loading projects… | 專案：正在載入專案… |  | `core.json` |
+| Project: No project | 專案：無專案 |  | `core.json` |
 | Project: Personal | 專案：個人 |  | `core.json` |
+| Project: Work in a project | 專案：在專案中工作 |  | `core.json` |
 | Projects | 專案 | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.51-05.json` |
 | Projects group tasks under a shared key prefix. | 專案將任務歸入同一個編號前綴下。 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Prompt actions | 提示詞操作 | plugin composer (aria-label, mobileTitle) | `src/bb-0.51-09.json` |
@@ -1009,10 +1014,5 @@
 | Relevance | 相關性 | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | 重新載入 | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | 重新載入 bb | index (text) | `src/bb-0.51-05.json` |
-| Reload failed | 重新載入失敗 | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
-| Reload from disk | 從磁碟重新載入 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
-| Reload from disk and discard your unsaved changes? | 從磁碟重新載入並捨棄未儲存的變更？ | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
-| Reload page | 重新載入頁面 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload provider usage | 重新載入提供者用量 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

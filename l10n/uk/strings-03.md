@@ -857,7 +857,12 @@
 | Project path must point to a project directory, not the filesystem root. | Шлях до проєкту має вказувати на каталог проєкту, а не на корінь файлової системи. | index (text) | `src/bb-0.51-05.json` |
 | Project settings | Налаштування проєкту | index, plugin thread-list (aria-label, text) | `src/bb-0.51-05.json` |
 | Project worktree counts on this machine | Кількість робочих дерев проєктів на цій машині | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Project: Agent chooses | Проєкт: На вибір агента |  | `core.json` |
+| Project: All projects | Проєкт: Усі проєкти |  | `core.json` |
+| Project: Loading projects… | Проєкт: Завантаження проєктів… |  | `core.json` |
+| Project: No project | Проєкт: Без проєкту |  | `core.json` |
 | Project: Personal | Проєкт: Особисте |  | `core.json` |
+| Project: Work in a project | Проєкт: Працювати в проєкті |  | `core.json` |
 | Projects | Проєкти | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.51-05.json` |
 | Projects group tasks under a shared key prefix. | Проєкти групують завдання під спільним префіксом ключа. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Prompt actions | Дії з промптом | plugin composer (aria-label, mobileTitle) | `src/bb-0.51-09.json` |
@@ -1009,10 +1014,5 @@
 | released from | звільнено від | thread-detail (release) | `src/bb-0.51-07.json` |
 | Relevance | Релевантність | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | Перезавантажити | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
-| Reload bb | Перезавантажити bb | index (text) | `src/bb-0.51-05.json` |
-| Reload failed | Не вдалося перезавантажити | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
-| Reload from disk | Перезавантажити з диска | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
-| Reload from disk and discard your unsaved changes? | Перезавантажити з диска й відкинути незбережені зміни? | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
-| Reload page | Перезавантажити сторінку | app-command-metadata (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

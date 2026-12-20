@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5991 |
+| translated | 5995 |
 | kept in English on purpose | 25 |
 | same as English | 133 |
 | not used: sentence fragment | 1 |
@@ -72,10 +72,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Comma-separated "owner/repo" list to tra… |
 | [2](strings-02.md) | Command | Failed to update experiments. |
 | [3](strings-03.md) | Failed to update general settings. | Most first |
-| [4](strings-04.md) | Mount only nearby rows in long timelines… | Quick open file |
-| [5](strings-05.md) | Quick palette | Speak settings |
-| [6](strings-06.md) | Speak to check your microphone. | While this plugin is enabled, bb serves… |
-| [7](strings-07.md) | While you're using bb on a phone, browse… | 🧠 Extended |
+| [4](strings-04.md) | Mount only nearby rows in long timelines… | Queued message not found |
+| [5](strings-05.md) | Queued messages | Spawned a subagent: |
+| [6](strings-06.md) | Spawned agent | Which plugin draws your threads in the s… |
+| [7](strings-07.md) | Which profile's cookies should be copied… | 🧠 Extended |
 
 ## Templates
 

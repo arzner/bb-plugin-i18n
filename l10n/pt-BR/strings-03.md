@@ -856,7 +856,12 @@
 | Project path must point to a project directory, not the filesystem root. | O caminho do projeto deve apontar para um diretório de projeto, não para a raiz do sistema de arquivos. | index (text) | `src/bb-0.51-05.json` |
 | Project settings | Ajustes do projeto | index, plugin thread-list (aria-label, text) | `src/bb-0.51-05.json` |
 | Project worktree counts on this machine | Contagem de worktrees por projeto nesta máquina | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Project: Agent chooses | Projeto: O agente escolhe |  | `core.json` |
+| Project: All projects | Projeto: Todos os projetos |  | `core.json` |
+| Project: Loading projects… | Projeto: Carregando projetos… |  | `core.json` |
+| Project: No project | Projeto: Sem projeto |  | `core.json` |
 | Project: Personal | Projeto: Pessoal |  | `core.json` |
+| Project: Work in a project | Projeto: Trabalhar num projeto |  | `core.json` |
 | Projects | Projetos | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.51-05.json` |
 | Projects group tasks under a shared key prefix. | Os projetos agrupam tarefas sob um prefixo de chave comum. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Prompt actions | Ações do prompt | plugin composer (aria-label, mobileTitle) | `src/bb-0.51-09.json` |
@@ -1009,10 +1014,5 @@
 | Relevance | Relevância | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | Recarregar | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | Recarregar o bb | index (text) | `src/bb-0.51-05.json` |
-| Reload failed | Falha ao recarregar | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
-| Reload from disk | Recarregar do disco | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
-| Reload from disk and discard your unsaved changes? | Recarregar do disco e descartar suas alterações não salvas? | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
-| Reload page | Recarregar página | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload provider usage | Recarregar uso de provedores | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

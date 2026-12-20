@@ -15,8 +15,12 @@
 | Project source unavailable | Источник проекта недоступен |  | `src/wave2-10.json` |
 | Project Sources | Источники проекта |  | `src/batch3.json` |
 | Project worktree counts on this machine | Число рабочих деревьев проектов на этой машине | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Project: Agent chooses | Проект: На выбор агента |  | `core.json` |
+| Project: All projects | Проект: Все проекты |  | `core.json` |
+| Project: Loading projects… | Проект: Загрузка проектов… |  | `core.json` |
 | Project: No project | Проект: Без проекта |  | `src/wave6.json` |
 | Project: Personal | Проект: Личное |  | `core.json` |
+| Project: Work in a project | Проект: Работать в проекте |  | `core.json` |
 | Projects | Проекты | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `core.json` |
 | Projects group tasks under a shared key prefix. | Проекты объединяют задачи под общим префиксом ключа. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Projects settings | Настройки проектов |  | `src/wave6.json` |
@@ -1003,9 +1007,5 @@
 | Show or replace the Keep Awake host selection | Показать или заменить выбор хостов для «Не давать уснуть» | plugin keep-awake (summary) | `core.json` |
 | Show pairing code | Показать код сопряжения | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Show plugin metadata, such as pull request status, on each thread row. | Показывать метаданные плагинов, например статус пул-реквеста, в каждой строке треда. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Show project groups that have no visible threads when organized by project. | Показывать группы проектов без видимых тредов при организации по проектам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Show projects that keep warm worktrees | Показать проекты с готовыми рабочими деревьями | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
-| Show provider CLI updates in the sidebar | Показывать обновления CLI провайдеров в боковой панели | SettingsView (text) | `src/bb-0.51.json` |
-| Show provider environment resolution and unhandled provider events for troubleshooting. | Показывать разрешение окружения провайдера и необработанные события провайдера для диагностики. | SettingsView (description) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

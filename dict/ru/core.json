@@ -1340,6 +1340,22 @@
     "ru": "Проект: Личное"
   },
   {
+    "en": "Project: All projects",
+    "ru": "Проект: Все проекты"
+  },
+  {
+    "en": "Project: Agent chooses",
+    "ru": "Проект: На выбор агента"
+  },
+  {
+    "en": "Project: Loading projects…",
+    "ru": "Проект: Загрузка проектов…"
+  },
+  {
+    "en": "Project: Work in a project",
+    "ru": "Проект: Работать в проекте"
+  },
+  {
     "en": "Environment: Worktree",
     "ru": "Окружение: Рабочее дерево"
   },

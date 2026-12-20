@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4382 |
+| translated | 4388 |
 | kept in English on purpose | 53 |
 | same as English | 36 |
 | not used: sentence fragment | 0 |
@@ -71,9 +71,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Current: |
 | [2](strings-02.md) | Cursor | Loading image |
-| [3](strings-03.md) | Loading image… | Reload the active embedded browser page. |
-| [4](strings-04.md) | Reload the current bb desktop window, by… | Thread actions |
-| [5](strings-05.md) | Thread already running | → rendering first cut |
+| [3](strings-03.md) | Loading image… | Reload bb |
+| [4](strings-04.md) | Reload failed | This version of the bb app can't sign in… |
+| [5](strings-05.md) | This will open an application on this de… | → rendering first cut |
 
 ## Templates
 

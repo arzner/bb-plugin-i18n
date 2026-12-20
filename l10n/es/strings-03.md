@@ -856,6 +856,12 @@
 | Project path must point to a project directory, not the filesystem root. | La ruta del proyecto debe apuntar a un directorio de proyecto, no a la raíz del sistema de archivos. | index (text) | `src/bb-0.51-05.json` |
 | Project settings | Ajustes del proyecto | index, plugin thread-list (aria-label, text) | `src/bb-0.51-05.json` |
 | Project worktree counts on this machine | Recuento de worktrees por proyecto en esta máquina | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Project: Agent chooses | Proyecto: Lo elige el agente |  | `core.json` |
+| Project: All projects | Proyecto: Todos los proyectos |  | `core.json` |
+| Project: Loading projects… | Proyecto: Cargando proyectos… |  | `core.json` |
+| Project: No project | Proyecto: Sin proyecto |  | `core.json` |
+| Project: Personal | Proyecto: Personal |  | `core.json` |
+| Project: Work in a project | Proyecto: Trabajar en un proyecto |  | `core.json` |
 | Projects | Proyectos | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.51-05.json` |
 | Projects group tasks under a shared key prefix. | Los proyectos agrupan tareas bajo un prefijo de clave común. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Prompt actions | Acciones del prompt | plugin composer (aria-label, mobileTitle) | `src/bb-0.51-09.json` |
@@ -1008,11 +1014,5 @@
 | Relevance | Relevancia | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | Recargar | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | Recargar bb | index (text) | `src/bb-0.51-05.json` |
-| Reload failed | Error al recargar | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
-| Reload from disk | Recargar del disco | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
-| Reload from disk and discard your unsaved changes? | ¿Recargar del disco y descartar los cambios sin guardar? | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
-| Reload page | Recargar página | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload provider usage | Recargar uso de proveedores | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Reload the active embedded browser page. | Recarga la página activa del navegador integrado. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

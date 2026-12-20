@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload failed | 다시 불러오기 실패 | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
+| Reload from disk | 디스크에서 다시 불러오기 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
+| Reload from disk and discard your unsaved changes? | 디스크에서 다시 불러오고 저장하지 않은 변경 사항을 버리시겠습니까? | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
+| Reload page | 페이지 다시 불러오기 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload provider usage | 공급자 사용량 다시 불러오기 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload the active embedded browser page. | 활성 내장 브라우저 페이지를 다시 불러옵니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window, bypassing the cache. | 캐시를 무시하고 현재 bb 데스크톱 창을 다시 불러옵니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window. | 현재 bb 데스크톱 창을 다시 불러옵니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -1002,10 +1007,5 @@
 | This thread’s machine was removed. You can still view its history. | 이 스레드의 머신이 제거되었습니다. 기록은 계속 볼 수 있습니다. | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | 이 버전은 bb와 호환되지 않습니다. | ToolsView (text) | `src/bb-0.51-07.json` |
 | This version of the bb app can't sign in to bb on its own. | 이 버전의 bb 앱은 스스로 bb에 로그인할 수 없습니다. | root-compose (updateReason) | `src/bb-0.52-01.json` |
-| This will open an application on this device. | 이 기기에서 애플리케이션이 열립니다. | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
-| This will stop current work. | 현재 작업이 중지됩니다. | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
-| This workflow panel has invalid run parameters. | 이 워크플로 패널의 실행 매개 변수가 올바르지 않습니다. | plugin workflows (text) | `src/bb-0.51-10.json` |
-| Thought | 생각함 | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-07.json` |
-| Thread | 스레드 | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
