@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6100 |
+| translated | 6102 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -60,7 +60,7 @@ generated from the dictionary files named in the column File by
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 25 |
-| sentences translated as one unit | 73 |
+| sentences translated as one unit | 77 |
 | window titles | 40 |
 
 ## Strings
@@ -70,11 +70,11 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Codex is authenticated with an API key,… |
-| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to move threads. |
-| [3](strings-03.md) | Failed to open file externally | Memory summary |
-| [4](strings-04.md) | Memory tags | Project path |
-| [5](strings-05.md) | Project path must be an absolute path. | Show pull request above the composer |
-| [6](strings-06.md) | Show QR for phone | Use bb in Russian, German, Simplified Ch… |
+| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to move thread. |
+| [3](strings-03.md) | Failed to move threads. | Memory kind |
+| [4](strings-04.md) | Memory summary | Project name: |
+| [5](strings-05.md) | Project path | Show provider environment resolution and… |
+| [6](strings-06.md) | Show pull request above the composer | Use bb in Russian, German, Simplified Ch… |
 | [7](strings-07.md) | Use bb in Russian, German, Simplified Ch… | 🧠 Extended |
 
 ## Templates
@@ -532,6 +532,10 @@ Lines of the English column are spellings of the same sentence.
 | opened this pull request · updated │ `{n}`d ago | открыл пул-реквест · обновлён │ `{n}` дн. назад | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
 | `{n}` │ / │ `{n2}` │ passing | `{n}` │ / │ `{n2}` │ пройдено | GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, "/", the count of checks and " passing" as four text nodes (#253) |
 | `{n}` │ / │ `{n2}` │ passing │ · `{n3}` failing | `{n}` │ / │ `{n2}` │ пройдено │ · не пройдено: `{n3}` | GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, "/", the count of checks, " passing" and " · \<n\> failing" as five text nodes (#253) |
+| Activity · │ `{n}` | Активность · │ `{n}` | GitHub plugin: the heading over an issue's comments and a pull request's activity: bb writes "Activity · " and the count as two text nodes (#290) |
+| Files changed · │ `{n}` | Изменённые файлы · │ `{n}` | GitHub plugin: the heading over a pull request's changed files: bb writes "Files changed · " and the count as two text nodes, then the additions and deletions (#290) |
+| · │ `{n}` │ file | · │ `{n}` │ файл | GitHub plugin: a pull request's header, the change summary "+12 −3 · 1 file" after the additions and deletions: bb writes "· ", the count and " file" as three text nodes (#290) |
+| · │ `{n}` │ file │ s | **1, 21, 31:** · │ `{n}` │ файл │ ∅<br>**2, 3, 4:** · │ `{n}` │ файла │ ∅<br>**0, 5, 6, 0.5:** · │ `{n}` │ файлов │ ∅ | GitHub plugin: a pull request's header, the change summary "+12 −3 · 5 files" after the additions and deletions: bb writes "· ", the count, " file" and "s" as four text nodes (#290) |
 
 ## Window titles
 

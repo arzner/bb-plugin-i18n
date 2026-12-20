@@ -726,3 +726,19 @@ issue, like «Задача #12 закрыта», and address the reader with «�
 «3 дн.», `"place": "github-list-time"`): «12 ч назад» does not fit and
 wraps; every other time keeps «назад». Titles, labels, check names and
 logins in the plugin stay as their authors wrote them (#257).
+
+## GitHub plugin's counts, change summary, check link and agent badge (#290)
+
+| English | Russian |
+|---|---|
+| Activity · &lt;n&gt; (the heading over an issue's comments and a pull request's activity, a row entry) | Активность · 3 |
+| Files changed · &lt;n&gt; (the heading over a pull request's files, a row entry; bb's "+12 −3" after it stays) | Изменённые файлы · 5 |
+| +12 −3 · &lt;n&gt; file(s) (a pull request's change summary in its header, two row entries: one file, several) | +12 −3 · 1 файл / 2 файла / 5 файлов |
+| details ↗ (the link after a check's name in a pull request's checks) | подробнее ↗ |
+| ⚡ agent (the badge of a thread linked to an issue or a pull request; " 2" after it when several are, a text of its own) | ⚡ агент, ⚡ агент 2 |
+
+The headings keep the words of the general entries «Активность», «Изменённые
+файлы» with bb's count after «·». The change summary takes the plural of
+«{n} файл» (21 файл). «подробнее ↗» is «Подробнее» ("View details") in bb's
+lowercase; the badge says «агент» lowercase like bb's "agent". Check names
+and labels beside them stay as their authors wrote them (#257).

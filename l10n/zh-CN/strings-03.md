@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Fetching page | 正在获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-09.json` |
 | Fetching URL | 正在获取 URL |  | `src/bb-0.51-02.json` |
 | Fetching: | 正在获取： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Fewer models | 更少模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
@@ -1010,6 +1011,5 @@
 | Needs a key | 需要密钥 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Needs attention | 需要关注 | ToolsView (label) | `src/bb-0.51-06.json` |
 | needs attention | 需要关注 |  | `core.json` |
-| Needs configuration | 需要配置 | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload | Перезавантажити | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | Перезавантажити bb | index (text) | `src/bb-0.51-05.json` |
 | Reload failed | Не вдалося перезавантажити | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
 | Reload from disk | Перезавантажити з диска | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
@@ -1006,6 +1007,5 @@
 | This thread was forked from | Цей тред форкнуто з | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread's model options are still loading. | Параметри моделі цього треду ще завантажуються. | thread-detail (text) | `src/bb-0.51-07.json` |
 | This thread’s machine was removed. You can still view its history. | Машину цього треду прибрано. Його історію все одно можна переглядати. | plugin-frontend (removed) | `src/bb-0.51-07.json` |
-| This version is incompatible with bb. | Ця версія несумісна з bb. | ToolsView (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

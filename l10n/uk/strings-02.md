@@ -109,6 +109,7 @@
 | Details | Подробиці | PluginNotificationDescription, SidebarUpdatesBadge, ToolsView +3 (anchor, text, label +1) | `src/bb-0.51-02.json` |
 | Details — source, versions | Подробиці — джерело, версії | ToolsView (summary) | `src/bb-0.51-02.json` |
 | Details — source, versions, range | Подробиці — джерело, версії, діапазон | ToolsView (summary) | `src/bb-0.51-02.json` |
+| details ↗ | подробиці ↗ | plugin github (text) | `core.json` |
 | Detecting processors… | Визначення кількості процесорів… | plugin concurrency-limit (meta) | `src/bb-0.51-08.json` |
 | Dev data path | Шлях до даних розробки | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Dev server running at last scan | Під час останнього сканування працював сервер розробки | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -1011,6 +1012,5 @@
 | Loading files… | Завантаження файлів… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Loading folders… | Завантаження тек… | root-compose (message) | `src/bb-0.51-03.json` |
 | Loading footer customization | Завантаження налаштувань нижньої панелі | index (aria-label) | `src/bb-0.51-03.json` |
-| Loading hosts… | Завантаження хостів… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

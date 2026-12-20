@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This version of the bb app can't sign in to bb on its own. | 此版本的 bb 應用程式無法自行登入 bb。 | root-compose (updateReason) | `src/bb-0.52-01.json` |
 | This will open an application on this device. | 這將在此裝置上開啟一個應用程式。 | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
 | This will stop current work. | 這將停止目前的工作。 | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
 | This workflow panel has invalid run parameters. | 此工作流程面板的執行參數無效。 | plugin workflows (text) | `src/bb-0.51-10.json` |
@@ -483,5 +484,6 @@
 | → compare side by side | → 並排比較 | ToolsView (text) | `src/bb-0.51-07.json` |
 | → fix thread opened | → 已開啟修正對話 | ToolsView (text) | `src/bb-0.51-07.json` |
 | → rendering first cut | → 正在渲染初剪 | ToolsView (text) | `src/bb-0.51-07.json` |
+| ⚡ agent | *kept in English on purpose* | plugin github (text) | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md)

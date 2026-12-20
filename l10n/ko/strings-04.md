@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload bb | bb 다시 불러오기 | index (text) | `src/bb-0.51-05.json` |
 | Reload failed | 다시 불러오기 실패 | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
 | Reload from disk | 디스크에서 다시 불러오기 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reload from disk and discard your unsaved changes? | 디스크에서 다시 불러오고 저장하지 않은 변경 사항을 버리시겠습니까? | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
@@ -1006,6 +1007,5 @@
 | This thread's model options are still loading. | 이 스레드의 모델 옵션을 아직 불러오는 중입니다. | thread-detail (text) | `src/bb-0.51-07.json` |
 | This thread’s machine was removed. You can still view its history. | 이 스레드의 머신이 제거되었습니다. 기록은 계속 볼 수 있습니다. | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | 이 버전은 bb와 호환되지 않습니다. | ToolsView (text) | `src/bb-0.51-07.json` |
-| This version of the bb app can't sign in to bb on its own. | 이 버전의 bb 앱은 스스로 bb에 로그인할 수 없습니다. | root-compose (updateReason) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

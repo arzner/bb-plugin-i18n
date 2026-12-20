@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5990 |
+| translated | 5992 |
 | kept in English on purpose | 25 |
 | same as English | 133 |
 | not used: sentence fragment | 1 |
@@ -60,7 +60,7 @@ generated from the dictionary files named in the column File by
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 75 |
+| sentences translated as one unit | 79 |
 | window titles | 37 |
 
 ## Strings
@@ -70,12 +70,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Command descriptions |
-| [2](strings-02.md) | Command expired | Failed to update keyboard shortcuts. |
-| [3](strings-03.md) | Failed to update local source. | Move |
-| [4](strings-04.md) | Move a session between agents and machin… | Queued to merge |
-| [5](strings-05.md) | Queued — goes to the agent with your nex… | Speak to check your microphone. |
-| [6](strings-06.md) | Special Case Handling | While you're using bb on a phone, browse… |
-| [7](strings-07.md) | Who can use it | 🧠 Extended |
+| [2](strings-02.md) | Command expired | Failed to update general settings. |
+| [3](strings-03.md) | Failed to update keyboard shortcuts. | Mount only nearby rows in long timelines… |
+| [4](strings-04.md) | Move | Queued messages |
+| [5](strings-05.md) | Queued to merge | Speak settings |
+| [6](strings-06.md) | Speak to check your microphone. | While this plugin is enabled, bb serves… |
+| [7](strings-07.md) | While you're using bb on a phone, browse… | 🧠 Extended |
 
 ## Templates
 
@@ -530,6 +530,10 @@ Lines of the English column are spellings of the same sentence.
 | opened this pull request · updated │ `{n}`d ago | **1:** hat den Pull Request geöffnet · aktualisiert │ vor `{n}` Tag<br>**0, 2, 3:** hat den Pull Request geöffnet · aktualisiert │ vor `{n}` Tagen | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
 | `{n}` │ / │ `{n2}` │ passing | `{n}` │ / │ `{n2}` │ bestanden | GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, "/", the count of checks and " passing" as four text nodes (#253) |
 | `{n}` │ / │ `{n2}` │ passing │ · `{n3}` failing | `{n}` │ / │ `{n2}` │ bestanden │ · `{n3}` fehlgeschlagen | GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, "/", the count of checks, " passing" and " · \<n\> failing" as five text nodes (#253) |
+| Activity · │ `{n}` | Aktivität · │ `{n}` | GitHub plugin: the heading over an issue's comments and a pull request's activity: bb writes "Activity · " and the count as two text nodes (#290) |
+| Files changed · │ `{n}` | Geänderte Dateien · │ `{n}` | GitHub plugin: the heading over a pull request's changed files: bb writes "Files changed · " and the count as two text nodes, then the additions and deletions (#290) |
+| · │ `{n}` │ file | · │ `{n}` │ Datei | GitHub plugin: a pull request's header, the change summary "+12 −3 · 1 file" after the additions and deletions: bb writes "· ", the count and " file" as three text nodes (#290) |
+| · │ `{n}` │ file │ s | **1:** · │ `{n}` │ Datei │ ∅<br>**0, 2, 3:** · │ `{n}` │ Dateien │ ∅ | GitHub plugin: a pull request's header, the change summary "+12 −3 · 5 files" after the additions and deletions: bb writes "· ", the count, " file" and "s" as four text nodes (#290) |
 
 ## Window titles
 

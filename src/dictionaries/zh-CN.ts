@@ -5953,6 +5953,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "comma, separated": "work, test",
   "delisted": "已下架",
   "detached HEAD": "分离的 HEAD",
+  "details ↗": "详情 ↗",
   "e.g. Sonnet · high": "例如 Sonnet · high",
   "e.g. Tasks Plugin": "例如 Tasks Plugin",
   "empty repo": "空仓库",
@@ -6045,6 +6046,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "→ compare side by side": "→ 并排比较",
   "→ fix thread opened": "→ 已打开修复对话",
   "→ rendering first cut": "→ 正在渲染初剪",
+  "⚡ agent": "⚡ 智能体",
   "🧠 Extended": "🧠 扩展",
 };
 
@@ -6472,4 +6474,8 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__创建了此 Pull Request · 更新于 __BB_NODE_B__{n} 天前", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in days (\"{n}d ago\") as two text nodes (#253)" },
   { en: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__passing", text: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__ 通过", note: "GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, \"/\", the count of checks and \" passing\" as four text nodes (#253)" },
   { en: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__passing__BB_NODE_E__· {n3} failing", text: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__ 通过 __BB_NODE_E__· {n3} 失败", note: "GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, \"/\", the count of checks, \" passing\" and \" · <n> failing\" as five text nodes (#253)" },
+  { en: "__BB_NODE_A__Activity ·__BB_NODE_B__{n}", text: "__BB_NODE_A__动态 · __BB_NODE_B__{n}", note: "GitHub plugin: the heading over an issue's comments and a pull request's activity: bb writes \"Activity · \" and the count as two text nodes (#290)" },
+  { en: "__BB_NODE_A__Files changed ·__BB_NODE_B__{n}", text: "__BB_NODE_A__已更改的文件 · __BB_NODE_B__{n}", note: "GitHub plugin: the heading over a pull request's changed files: bb writes \"Files changed · \" and the count as two text nodes, then the additions and deletions (#290)" },
+  { en: "__BB_NODE_A__·__BB_NODE_B__{n}__BB_NODE_C__file", text: "__BB_NODE_A__· __BB_NODE_B__{n}__BB_NODE_C__ 个文件", note: "GitHub plugin: a pull request's header, the change summary \"+12 −3 · 1 file\" after the additions and deletions: bb writes \"· \", the count and \" file\" as three text nodes (#290)" },
+  { en: "__BB_NODE_A__·__BB_NODE_B__{n}__BB_NODE_C__file__BB_NODE_D__s", text: "__BB_NODE_A__· __BB_NODE_B__{n}__BB_NODE_C__ 个文件__BB_NODE_D__", note: "GitHub plugin: a pull request's header, the change summary \"+12 −3 · 5 files\" after the additions and deletions: bb writes \"· \", the count, \" file\" and \"s\" as four text nodes (#290)" },
 ];
