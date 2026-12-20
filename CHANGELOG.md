@@ -3,6 +3,24 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.57 (bb 0.52.0)
+
+- Settings → Archived threads keeps a person's project's name in the
+  header of its group (#288): a project "Plan" read «План», "Personal"
+  «Личное». bb links the group's threads into the project
+  (`/projects/<id>/threads/…`), and a thread of Personal without it, so
+  the header is a name exactly where its threads lead into a project;
+  bb's Personal and bb's "Unknown project" stay translated.
+- The group's count ("1 thread", "3 threads") is translated in every
+  language with its plural forms (#289): bb writes it as three text
+  nodes, now a row of `rows.json`.
+- The composer's mention menu (`@`) keeps a project's name in its row
+  and in its hint "Project: <name>" (#291), also for a project named
+  like bb's choices ("Agent chooses", "No project", "Personal"); a
+  workspace folder's row (the same Folder icon) keeps its name too. bb
+  lists its Personal there with the same markup and name as a person's
+  "Personal", so it reads "Personal" as written.
+
 ## 0.12.56 (bb 0.52.0)
 
 - The composer's project button keeps a person's project's name as
