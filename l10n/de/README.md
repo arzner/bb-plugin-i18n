@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5973 |
+| translated | 5988 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command descriptions |
-| [2](strings-02.md) | Command expired | Failed to update merge base branch |
-| [3](strings-03.md) | Failed to update notifications | Move left |
-| [4](strings-04.md) | Move pane | Ran ... |
-| [5](strings-05.md) | Ran 12 tests | Squash merge this branch into the select… |
-| [6](strings-06.md) | Squash merging | Worked for |
-| [7](strings-07.md) | Worked for (8m 14s) | 🧠 Extended |
+| [1](strings-01.md) | % left | Command |
+| [2](strings-02.md) | Command descriptions | Failed to update keyboard shortcuts. |
+| [3](strings-03.md) | Failed to update local source. | Move |
+| [4](strings-04.md) | Move a session between agents and machin… | Quieter updates and safer approvals |
+| [5](strings-05.md) | Quit the browser first so its cookie dat… | Speed |
+| [6](strings-06.md) | Spend control | Windows (via WSL), Linux \& remote machin… |
+| [7](strings-07.md) | Windows network paths are not supported.… | 🧠 Extended |
 
 ## Templates
 

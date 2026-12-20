@@ -1,0 +1,62 @@
+[
+ {
+  "en": "Bootstrapping machine",
+  "pt-BR": "Inicializando a máquina"
+ },
+ {
+  "en": "Creating the sandbox…",
+  "pt-BR": "Criando o sandbox…"
+ },
+ {
+  "en": "Environment cleanup failed",
+  "pt-BR": "Falha na limpeza do ambiente"
+ },
+ {
+  "en": "Machine connected",
+  "pt-BR": "Máquina conectada"
+ },
+ {
+  "en": "Machine suspension was interrupted; recovery will use the last persisted provider resource.",
+  "pt-BR": "A pausa da máquina foi interrompida; a recuperação usará o último recurso salvo do provedor."
+ },
+ {
+  "en": "Preparing machine enrollment",
+  "pt-BR": "Preparando o registro da máquina"
+ },
+ {
+  "en": "Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved.",
+  "pt-BR": "Preservando esta máquina. Os turnos ativos serão interrompidos e os terminais abertos, fechados antes de salvar o sistema de arquivos."
+ },
+ {
+  "en": "Restoring the sandbox…",
+  "pt-BR": "Restaurando o sandbox…"
+ },
+ {
+  "en": "Resuming…",
+  "pt-BR": "Retomando…"
+ },
+ {
+  "en": "Run the enrollment command shown below",
+  "pt-BR": "Execute o comando de registro mostrado abaixo"
+ },
+ {
+  "en": "Saving the filesystem before terminating compute.",
+  "pt-BR": "Salvando o sistema de arquivos antes de encerrar os recursos computacionais."
+ },
+ {
+  "en": "Setup runs again in the warm worktree after its folders moved",
+  "pt-BR": "A configuração roda de novo no worktree pronto porque as pastas dele foram movidas"
+ },
+ {
+  "en": "Snapshotting the filesystem…",
+  "pt-BR": "Criando um snapshot do sistema de arquivos…"
+ },
+ {
+  "en": "Starting enrolled machine",
+  "pt-BR": "Iniciando a máquina registrada"
+ },
+ {
+  "en": "Waiting for machine connection",
+  "pt-BR": "Aguardando a conexão da máquina"
+ }
+]

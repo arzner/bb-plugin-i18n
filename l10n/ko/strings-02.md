@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Custom agents | 사용자 지정 에이전트 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
+| Custom date and time | 사용자 지정 날짜 및 시간 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | 사용자 지정 환경, 머신 플러그인, 브라우저 제어 | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | 사용자 지정 지침 | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 | Custom section ids that are collapsed. | 접혀 있는 사용자 지정 섹션 ID입니다. | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -264,6 +266,7 @@
 | Entering worktree | 워크트리 진입 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Environment | 환경 | ThreadInfoEntries, plugin-frontend, plugin automations +5 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
 | Environment actions | 환경 작업 | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
+| Environment cleanup failed | 환경 정리 실패 | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | 환경 만들기 실패 | index (text) | `src/bb-0.52-01.json` |
 | Environment file contents | 환경 파일 내용 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-02.json` |
 | Environment ids whose rows are collapsed. | 행이 접혀 있는 환경 ID입니다. | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -1007,8 +1010,5 @@
 | Loading image… | 이미지 불러오는 중… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
 | Loading latest messages… | 최신 메시지 불러오는 중… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading launch options… | 실행 옵션 불러오는 중… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
-| Loading limits… | 한도 불러오는 중… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
-| Loading memories… | 메모리 불러오는 중… | plugin memory (text) | `src/bb-0.51-09.json` |
-| Loading microphones | 마이크 불러오는 중 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

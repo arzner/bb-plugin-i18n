@@ -46,6 +46,9 @@ at the end. The dictionary awaits a review by a native speaker.
 | workflow | робочий процес | plugin name «Робочі процеси»; «процеси» alone in a tight category label («Завдання й процеси») |
 | memory (agent memory) | пам’ять | RAM is also пам’ять |
 | terminal | термінал | |
+| filesystem | файлова система | |
+| snapshot (of a sandbox or a filesystem) | знімок | «створення знімка файлової системи» |
+| compute (a cloud machine's running resource) | обчислювальний ресурс | |
 | panel | панель | |
 | pane | область | |
 | sidebar | бічна панель | |

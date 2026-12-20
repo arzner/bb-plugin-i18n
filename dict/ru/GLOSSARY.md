@@ -32,6 +32,10 @@ across the whole interface.
 | workflow | воркфлоу |
 | memory | память |
 | terminal | терминал |
+| sandbox | песочница |
+| filesystem | файловая система |
+| snapshot (of a sandbox or a filesystem) | снимок; «создание снимка файловой системы» |
+| compute (a cloud machine's running resource) | вычислительный ресурс |
 | panel | панель |
 | pane | область |
 | sidebar | боковая панель |

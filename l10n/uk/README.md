@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4402 |
+| translated | 4417 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom date and time |
-| [2](strings-02.md) | Custom environments, machine plugins, an… | Loading memories… |
-| [3](strings-03.md) | Loading microphones | Remote |
-| [4](strings-04.md) | Remote access | Thread info |
-| [5](strings-05.md) | Thread is archived | → rendering first cut |
+| [1](strings-01.md) | % left | Custom |
+| [2](strings-02.md) | Custom agents | Loading latest messages… |
+| [3](strings-03.md) | Loading launch options… | Reload the current bb desktop window, by… |
+| [4](strings-04.md) | Reload the current bb desktop window. | Thread context before sending |
+| [5](strings-05.md) | Thread defaults | → rendering first cut |
 
 ## Templates
 

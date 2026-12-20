@@ -6,6 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread deleted from cold storage | Hilo eliminado del almacenamiento en frío | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Thread details | Detalles del hilo | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
+| Thread failed | El hilo falló | index (title) | `src/bb-0.51-07.json` |
+| Thread file links are only available when the thread has an environment. | Los enlaces a archivos del hilo solo están disponibles cuando el hilo tiene un entorno. | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread file links must use absolute file paths. | Los enlaces a archivos del hilo deben usar rutas absolutas. | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread files deleted | Archivos del hilo eliminados | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
+| Thread has a message waiting to send | El hilo tiene un mensaje esperando para enviarse | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
+| Thread has unsubmitted draft | El hilo tiene un borrador sin enviar | plugin-frontend (draft) | `src/bb-0.51-07.json` |
+| Thread header title | Título en la cabecera del hilo | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
+| Thread history | Historial del hilo | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Thread ids whose child threads are collapsed. | IDs de hilos cuyos hilos hijo están contraídos. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Thread info | Info del hilo | index (tooltip) | `src/bb-0.51-07.json` |
+| Thread is archived | El hilo está archivado | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread lifecycles shown in the list: active, archived, or both. At least one is required. | Ciclos de vida de hilos que muestra la lista: activos, archivados o ambos. Se necesita al menos uno. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread link copied | Enlace del hilo copiado | index (text) | `src/bb-0.51-07.json` |
 | Thread list | Lista de hilos | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | No se pudo cargar la lista de hilos. | index (message) | `src/bb-0.51-07.json` |
@@ -312,6 +326,7 @@
 | Waiting for approval to edit | Esperando aprobación para editar | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for environment | Esperando el entorno | thread-detail (text) | `src/bb-0.52-01.json` |
 | Waiting for it to connect… | Esperando a que se conecte… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for machine connection | Esperando la conexión de la máquina | server (report.step) | `src/bb-0.52-03.json` |
 | Waiting for permission | Esperando permiso | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for permissions | Esperando permisos | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for the machine to connect… | Esperando a que la máquina se conecte… | AddMachineDialog (text) | `src/bb-0.51-07.json` |

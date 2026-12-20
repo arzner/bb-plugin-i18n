@@ -1,3 +1,7 @@
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
 import { describe, expect, it } from "vitest";
 
 import EXCLUDED from "../dict/exclude.json";
@@ -7,6 +11,15 @@ import { nameHintsFor, patternsFor, REGISTRY } from "./engine.js";
 import { compilePatterns } from "./patterns.js";
 import { compileRows } from "./rows.js";
 import { MAX_STRING_LENGTH, normalizeKey, translateValue } from "./translate.js";
+
+/** bb's English strings as the extractor recorded them (dict/source/bb-app.jsonl). */
+const SNAPSHOT: readonly { en: string; where: string[]; as: string[] }[] = readFileSync(
+  join(dirname(fileURLToPath(import.meta.url)), "..", "dict", "source", "bb-app.jsonl"),
+  "utf8",
+)
+  .split("\n")
+  .filter(Boolean)
+  .map((line) => JSON.parse(line));
 
 /**
  * Words that start a piece of a sentence rather than a standalone label. Such a
@@ -1531,9 +1544,22 @@ describe("the machine status line in Settings → Machines → a machine (#168)"
     "Paused · macOS · paired Dec 3",
     "Online · paired 5d ago",
   ];
-  // While bb pauses a cloud machine, the server's message sits between the
-  // status and the platform; it is no bb label and stays as the server wrote it.
-  const pausing = "Pausing · Saving the filesystem before terminating compute. · Linux · paired 2m ago";
+  // While bb pauses, resumes or removes a machine, the message its server
+  // writes (`lifecycle.message`, #174) sits between the status and the
+  // platform. bb's own messages are read from the server bundle into the
+  // snapshot and translated by their exact key; anything else (a provider's
+  // error) stays as the server wrote it.
+  const lifecycle = [
+    ["Pausing", "Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved."],
+    ["Pausing", "Saving the filesystem before terminating compute."],
+    ["Pausing", "Snapshotting the filesystem…"],
+    ["Resuming", "Resuming…"],
+    ["Resuming", "Restoring the sandbox…"],
+    // Written while the phase is still `suspending`, before bb resumes the machine.
+    ["Pausing", "Machine suspension was interrupted; recovery will use the last persisted provider resource."],
+    ["Cleanup failed", "Environment cleanup failed"],
+  ] as const;
+  const unknown = "Machine resume failed: sandbox sb-1 not found";
   const expected: Record<string, readonly string[]> = {
     ru: [
       "В сети · Linux · сопряжена 2 мин назад",
@@ -1620,18 +1646,40 @@ describe("the machine status line in Settings → Machines → a machine (#168)"
       english.forEach((line, index) => {
         expect(translateValue(DICTIONARIES[key], line, matcher), line).toBe(translated[index]);
       });
-      const paused = translateValue(DICTIONARIES[key], pausing, matcher);
-      expect(paused).toContain(" · Saving the filesystem before terminating compute. · Linux · ");
-      expect(paused).toBe(
+      const online = translateValue(DICTIONARIES[key], "Online") ?? "Online";
+      for (const [status, message] of lifecycle) {
+        const line = `${status} · ${message} · Linux · paired 2m ago`;
+        const words = DICTIONARIES[key][message];
+        expect(words, message).toBeDefined();
+        expect(words, message).not.toBe(message);
+        expect(translateValue(DICTIONARIES[key], line, matcher), line).toBe(
+          translated[0]!
+            .replace(online, translateValue(DICTIONARIES[key], status) ?? status)
+            .replace(" · Linux · ", ` · ${words} · Linux · `),
+        );
+      }
+      // A message bb's server does not write itself stays English, the rest
+      // of the line is translated around it.
+      expect(translateValue(DICTIONARIES[key], `Pausing · ${unknown} · Linux · paired 2m ago`, matcher)).toBe(
         translated[0]!
-          .replace(
-            translateValue(DICTIONARIES[key], "Online") ?? "Online",
-            translateValue(DICTIONARIES[key], "Pausing") ?? "Pausing",
-          )
-          .replace(" · Linux · ", " · Saving the filesystem before terminating compute. · Linux · "),
+          .replace(online, translateValue(DICTIONARIES[key], "Pausing") ?? "Pausing")
+          .replace(" · Linux · ", ` · ${unknown} · Linux · `),
       );
     });
   }
+
+  it("translates every machine lifecycle message of bb's snapshot in every language", () => {
+    // The messages bb's server writes into a machine's row and the steps a
+    // machine or environment provider reports (tools/extract-strings.mjs).
+    // A bb release that adds one fails here until every language has it.
+    const messages = SNAPSHOT.filter(
+      ({ where, as }) => where.includes("server") || as.includes("report.step"),
+    ).map(({ en }) => en);
+    expect(messages).toEqual(expect.arrayContaining(lifecycle.map(([, message]) => message)));
+    for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+      expect(messages.filter((message) => dictionary[message] === undefined), locale).toEqual([]);
+    }
+  });
 
   it("leaves a person's name that ends like the line to its own template", () => {
     // A project named "QA · paired Yesterday": "Project: {name}" keeps it whole.
