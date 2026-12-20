@@ -184,6 +184,26 @@ describe.each(REGISTRY)("the customize lists' hints and the CLI notices in %s (#
       expect(shown).toBe(general("Settings") ?? "Settings");
       expectPlaced(english("Settings"), "Settings", shown);
     });
+
+    it("reads the control again when the handle comes to name the row's label last", async () => {
+      const instance = start(row("Settings", english("Settings"), "Reorder Servers"));
+      expect(hint("control")).toBe(general(english("Settings")) ?? english("Settings"));
+      document.getElementById("handle")!.setAttribute("aria-label", "Reorder Settings");
+      await Promise.resolve();
+      instance.flush();
+      await Promise.resolve();
+      instance.flush();
+      expectPlaced(english("Settings"), "Settings", text("row-label")!);
+    });
+
+    it("gives the control its usual reading back when bb removes the row's handle", async () => {
+      const instance = start(row("Settings", english("Settings")));
+      expectPlaced(english("Settings"), "Settings", text("row-label")!);
+      document.getElementById("handle")!.remove();
+      await Promise.resolve();
+      instance.flush();
+      expect(hint("control")).toBe(general(english("Settings")) ?? english("Settings"));
+    });
   });
 
   describe("a footer icon in the footer's customize mode", () => {

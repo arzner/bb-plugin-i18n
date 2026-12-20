@@ -441,6 +441,19 @@ describe("compiling templates", () => {
     // The later slots keep their own values after a name read twice.
     expect(matcher.translate("3 of Acme on studio, again Acme")).toBe("Acme: 3 auf studio");
     expect(matcher.translate("3 of Acme on studio, again studio")).toBeNull();
+    // As bb wrote them both names are the same text: not where the key's
+    // single space stands for a line break or a no-break space in one.
+    const key = "Install Claude Code so bb can start Claude Code sessions.";
+    const as = (written: string) => (start: number, end: number) => written.slice(start, end);
+    expect(matcher.match(key, undefined, as(key))?.text).toBe("Installiere Claude Code, damit bb Sitzungen mit Claude Code starten kann.");
+    expect(matcher.match(key, undefined, as(key.replace("start Claude Code", "start Claude\nCode")))).toBeNull();
+    expect(matcher.match(key, undefined, as(key.replace("start Claude Code", "start Claude\u00a0Code")))).toBeNull();
+    const both = key.replace(/Claude Code/g, "Claude\u00a0Code");
+    expect(matcher.match(key, undefined, as(both))?.text).toBe("Installiere Claude\u00a0Code, damit bb Sitzungen mit Claude\u00a0Code starten kann.");
+    // A digit right after the second name is a literal of the template.
+    const mirror = compilePatterns("de", [{ en: "Mirror {name} as {name}2", text: "{name} als {name}2 spiegeln" }]);
+    expect(mirror.translate("Mirror Pi as Pi2")).toBe("Pi als Pi2 spiegeln");
+    expect(mirror.translate("Mirror Pi as Pi")).toBeNull();
     expect(() => compilePatterns("de", [{ en: "{n} of {n} files", text: "{n} Dateien" }])).toThrow(/appears twice/);
     expect(() => compilePatterns("de", [{ en: "{label} and {label}", text: "{label}" }])).toThrow(/appears twice/);
     expect(() => compilePatterns("de", [{ en: "Copy {name}{name}", text: "{name}" }])).toThrow(/touch/);

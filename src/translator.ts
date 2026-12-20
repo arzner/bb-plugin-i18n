@@ -1316,6 +1316,9 @@ export class Translator {
         this.queue.add(record.target);
         if (record.attributeName === "title") this.queueThreadLink(record.target);
         this.queueUsagePanel(record.target);
+        // A sortable row's handle names another label now: the row's
+        // controls read their label through it (#243).
+        if (places !== null && record.attributeName === "aria-label") this.queueSortRowControls(record.target as Element, true);
         // A machine group's name (`title`) or open menu button's hint
         // changed: a touch sheet it titles is read again.
         if (places !== null && !places.groups && (record.target as Element).matches(MACHINE_SHEET_NAMERS)) places.groups = true;
@@ -1333,6 +1336,11 @@ export class Translator {
           for (const removed of record.removedNodes) {
             places?.removed(removed, record.target);
             this.queueUsagePanelWithout(removed, record.target);
+            // A sortable row lost its handle: its controls name no label
+            // of the place any more (#243).
+            if (places !== null && removed.nodeType === Node.ELEMENT_NODE && (removed as Element).matches(SORT_HANDLE)) {
+              this.queueSortRowControls(record.target as Element, false);
+            }
           }
         }
         this.queueMachineCheckbox(record.target);
@@ -1501,6 +1509,20 @@ export class Translator {
           if (sortRowHandle(control) !== null) this.queue.add(control);
         }
       }
+    }
+  }
+
+  /**
+   * The controls of a row in a list sorted by dragging (`SORT_ROW_CONTROLS`)
+   * are read again: the row of `element`, a handle whose hint changed
+   * (`handle`), or `element` itself, a row whose handle bb removed. A
+   * handful of elements, the row's children and grandchildren.
+   */
+  private queueSortRowControls(element: Element, handle: boolean): void {
+    const row = handle ? (element.matches(SORT_HANDLE) ? element.parentElement : null) : element;
+    if (row === null) return;
+    for (const control of row.querySelectorAll(SORT_ROW_CONTROLS)) {
+      if (control !== element) this.queue.add(control);
     }
   }
 

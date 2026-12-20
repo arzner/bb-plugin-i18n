@@ -52,7 +52,7 @@ English rather than get the wrong script.
 | panel | 面板 | |
 | pane | 窗格 | |
 | sidebar | 侧边栏 | |
-| footer (sidebar footer) | 页脚 | |
+| footer (sidebar footer) | 页脚 | as in 自定义页脚, 隐藏页脚, 更多页脚操作; the settings title "Sidebar footer" (侧边栏底部) and "Footer icons" (底部图标) keep their earlier wording, the same place |
 | composer | 输入框 | |
 | timeline | 时间线 | |
 | attachment | 附件 | |

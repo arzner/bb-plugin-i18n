@@ -52,7 +52,7 @@ at the end. The dictionary awaits a review by a native speaker.
 | panel | панель | |
 | pane | область | |
 | sidebar | бічна панель | |
-| footer (sidebar footer) | нижня панель | |
+| footer (sidebar footer) | нижня панель | the bare word, as in «Налаштувати нижню панель», «Прибрати з нижньої панелі»; the settings title "Sidebar footer" spells the whole place out: «Нижня частина бічної панелі» |
 | composer | поле введення | the message box |
 | timeline | стрічка | |
 | attachment | вкладення | |
