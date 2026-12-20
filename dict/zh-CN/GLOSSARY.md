@@ -581,6 +581,12 @@ when it knows it, " · " and the machine the account was last used on (#231). Th
 time is translated by its own entries ("{n}h ago", "just now"); the " · " and the
 machine's name stay as bb wrote them: "3 小时前 · Server".
 
+The same dialog's line under each usage window (#241) is a row entry: bb's usage
+("42%" or "—") stays as written, then the reset if the window has one, then
+"· other accounts preferred from <n>%" as "用量达到 {n}% 时优先使用其他账号". The reset in the words of the usage views' “… 后重置”:
+"— · 用量达到 98% 时优先使用其他账号", "42% · 2 小时 5 分钟后重置 · 用量达到 90% 时优先使用其他账号"; the other forms “45 分钟后重置”, “重置时间：Dec 22” (the date in the
+browser's format, kept as written).
+
 ## Question card with several questions (#180)
 
 | English | Simplified Chinese |

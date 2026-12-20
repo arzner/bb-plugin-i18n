@@ -569,6 +569,12 @@ when it knows it, " · " and the machine the account was last used on (#231). Th
 time is translated by its own entries ("{n}h ago", "just now"); the " · " and the
 machine's name stay as bb wrote them: "3 ч назад · Server".
 
+The same dialog's line under each usage window (#241) is a row entry: bb's usage
+("42%" or "—") stays as written, then the reset if the window has one, then
+"· other accounts preferred from <n>%" as "с {n}% предпочитаются другие аккаунты". The reset in the words of the usage views' «Сброс через …» in lower case:
+"— · с 98% предпочитаются другие аккаунты", "42% · сброс через 2 ч 5 мин · с 90% предпочитаются другие аккаунты"; the other forms «сброс через 45 мин», «сброс: Dec 22» (the date in the
+browser's format, kept as written).
+
 ## Question card with several questions (#180)
 
 | English | Russian |

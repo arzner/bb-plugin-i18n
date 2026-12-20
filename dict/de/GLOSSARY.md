@@ -553,6 +553,12 @@ when it knows it, " · " and the machine the account was last used on (#231). Th
 time is translated by its own entries ("{n}h ago", "just now"); the " · " and the
 machine's name stay as bb wrote them: "vor 3 Std. · Server".
 
+The same dialog's line under each usage window (#241) is a row entry: bb's usage
+("42%" or "—") stays as written, then the reset if the window has one, then
+"· other accounts preferred from <n>%" as "andere Konten bevorzugt ab {n}%". The reset in the words of the usage views' „Zurücksetzung in …“:
+"— · andere Konten bevorzugt ab 98%", "42% · Zurücksetzung in 2 Std. 5 Min. · andere Konten bevorzugt ab 90%"; the other forms „Zurücksetzung in 45 Min.“, „Zurücksetzung: Dec 22“ (the date in the
+browser's format, kept as written).
+
 ## Question card with several questions (#180)
 
 | English | German |

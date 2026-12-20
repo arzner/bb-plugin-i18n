@@ -779,6 +779,12 @@ when it knows it, " · " and the machine the account was last used on (#231). Th
 time is translated by its own entries ("{n}h ago", "just now"); the " · " and the
 machine's name stay as bb wrote them: "3 小時前 · Server".
 
+The same dialog's line under each usage window (#241) is a row entry: bb's usage
+("42%" or "—") stays as written, then the reset if the window has one, then
+"· other accounts preferred from <n>%" as "用量達到 {n}% 時優先使用其他帳號". The reset in the words of the usage views' 「…後重設」:
+"— · 用量達到 98% 時優先使用其他帳號", "42% · 2 小時 5 分鐘後重設 · 用量達到 90% 時優先使用其他帳號"; the other forms 「45 分鐘後重設」, 「重設時間：Dec 22」 (the date in the
+browser's format, kept as written).
+
 ## Question card with several questions (#180)
 
 | English | Traditional Chinese |
