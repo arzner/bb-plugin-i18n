@@ -356,6 +356,10 @@ describe("a row and the controls bb renders (#164)", () => {
     ["checkbox menu items", "div", ' role="menuitemcheckbox"'],
     ["radio menu items", "div", ' role="menuitemradio"'],
     ["tabs", "div", ' role="tab"'],
+    ["tree items", "div", ' role="treeitem"'],
+    ["checkboxes", "div", ' role="checkbox"'],
+    ["radio cards", "div", ' role="radio"'],
+    ["switches", "div", ' role="switch"'],
   ])("never takes its pieces from %s side by side", (_, tag, attributes) => {
     root.innerHTML = `<div id="list">${PIECES.map((text) => `<${tag}${attributes}><span>${text}</span></${tag}>`).join("")}</div>`;
     start();

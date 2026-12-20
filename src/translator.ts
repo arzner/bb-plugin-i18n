@@ -255,12 +255,19 @@ const ROW_TEXT_LIMIT = MAX_STRING_LENGTH * 4;
 /** Texts whose row slots are remembered (`Translator.rowSlots`) before they are forgotten all at once. */
 const ROW_SLOT_MEMO = 1024;
 /**
- * An element bb renders as one control: a button, a link, an item of a
- * list or a menu, a tab. A row's translated piece in one holds the whole
- * row there (`keepsToControls`, #164).
+ * An element bb renders as one control: a button, a link, or an element
+ * with the role of one (ARIA's widgets that hold a single label: an item
+ * of a list, a menu or a tree, a tab, a checkbox, a radio, a switch). A
+ * row's translated piece in one holds the whole row there
+ * (`keepsToControls`, #164).
  */
-const ROW_CONTROL =
-  'a[href],button,[role="button"],[role="link"],[role="option"],[role="menuitem"],[role="menuitemcheckbox"],[role="menuitemradio"],[role="tab"]';
+const ROW_CONTROL = [
+  "a[href]",
+  "button",
+  ...["button", "link", "option", "menuitem", "menuitemcheckbox", "menuitemradio", "tab", "treeitem", "checkbox", "radio", "switch"].map(
+    (role) => `[role="${role}"]`,
+  ),
+].join(",");
 /**
  * A row of bb's sidebar: a thread, or the header of a group (a section, a
  * project, bb's own "Threads"). Its buttons' hints repeat the name the row

@@ -1819,8 +1819,9 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   holds all the translated pieces, a value from outside it (a button next
   to a paragraph) never completes the row. Nor does a row cross the
   controls bb renders (#164): a translated piece in a button, a link
-  (`a[href]`), an item of a list or a menu (`role="option"`,
-  `role="menuitem"`, …) or a tab has the whole row in that control. Two
+  (`a[href]`) or an element with the role of one control (an item of a
+  list, a menu or a tree, a tab, a checkbox, a radio, a switch) has the
+  whole row in that control. Two
   buttons side by side, such as the Git panel's branches "New" and
   "branch", are two labels, never «Новая ветка»; a value in a control of
   its own (a thread's link, a mention) still completes the row around it.
