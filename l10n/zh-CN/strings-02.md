@@ -338,6 +338,7 @@
 | Creating a join code… | 正在创建加入码… |  | `src/bb-0.51-02.json` |
 | Creating commit | 正在创建提交 | plugin git (text) | `src/bb-0.51-02.json` |
 | Creating task | 正在创建任务 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Creating the sandbox… | 正在创建沙箱… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | 正在创建对话 | root-compose (text) | `src/bb-0.51-12.json` |
 | Creating... | 正在创建… | root-compose (text) | `src/bb-0.51-07.json` |
 | Creating… | 正在创建… | plugin github (text) | `src/bb-0.51-09.json` |
@@ -720,6 +721,7 @@
 | Environment | 环境 | ThreadInfoEntries, plugin-frontend, plugin automations +5 (aria-label, text, label +1) | `src/bb-0.51-13.json` |
 | Environment actions | 环境操作 | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.51-11.json` |
 | Environment archived | 环境已归档 |  | `src/bb-0.51-02.json` |
+| Environment cleanup failed | 环境清理失败 | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | 环境创建失败 | index (text) | `src/bb-0.52-01.json` |
 | Environment file contents | 环境文件内容 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-12.json` |
 | Environment ids whose rows are collapsed. | 已折叠行的环境 ID。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
@@ -1006,7 +1008,5 @@
 | Fetching | 正在获取 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
 | Fetching page | 正在获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-09.json` |
 | Fetching URL | 正在获取 URL |  | `src/bb-0.51-02.json` |
-| Fetching: | 正在获取： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Fewer models | 更少模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

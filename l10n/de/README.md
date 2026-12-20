@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5973 |
+| translated | 5986 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Command descriptions |
-| [2](strings-02.md) | Command expired | Failed to update merge base branch |
-| [3](strings-03.md) | Failed to update notifications | Move left |
-| [4](strings-04.md) | Move pane | Ran ... |
-| [5](strings-05.md) | Ran 12 tests | Squash merge this branch into the select… |
-| [6](strings-06.md) | Squash merging | Worked for |
-| [7](strings-07.md) | Worked for (8m 14s) | 🧠 Extended |
+| [2](strings-02.md) | Command expired | Failed to update local source. |
+| [3](strings-03.md) | Failed to update merge base | Move a session between agents and machin… |
+| [4](strings-04.md) | Move an archived thread to cold storage:… | Quit the browser first so its cookie dat… |
+| [5](strings-05.md) | Quota switch threshold | Spend control |
+| [6](strings-06.md) | Split | Wire up the tasks CLI |
+| [7](strings-07.md) | Won't fix | 🧠 Extended |
 
 ## Templates
 

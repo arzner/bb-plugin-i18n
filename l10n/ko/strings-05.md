@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread details | 스레드 세부 정보 | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
+| Thread failed | 스레드 실패 | index (title) | `src/bb-0.51-07.json` |
+| Thread file links are only available when the thread has an environment. | 스레드 파일 링크는 스레드에 환경이 있을 때만 사용할 수 있습니다. | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread file links must use absolute file paths. | 스레드 파일 링크는 절대 파일 경로를 사용해야 합니다. | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread files deleted | 스레드 파일 삭제됨 | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
+| Thread has a message waiting to send | 전송 대기 중인 메시지가 있는 스레드 | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
+| Thread has unsubmitted draft | 제출하지 않은 임시 메시지가 있는 스레드 | plugin-frontend (draft) | `src/bb-0.51-07.json` |
+| Thread header title | 스레드 헤더 제목 | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
+| Thread history | 스레드 기록 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Thread ids whose child threads are collapsed. | 하위 스레드가 접혀 있는 스레드 ID입니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Thread info | 스레드 정보 | index (tooltip) | `src/bb-0.51-07.json` |
+| Thread is archived | 보관된 스레드입니다 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread lifecycles shown in the list: active, archived, or both. At least one is required. | 목록에 표시할 스레드 상태: 활성, 보관됨 또는 둘 다. 하나 이상 필요합니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread link copied | 스레드 링크 복사됨 | index (text) | `src/bb-0.51-07.json` |
 | Thread list | 스레드 목록 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
@@ -313,6 +325,7 @@
 | Waiting for approval to edit | 편집 승인 기다리는 중 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for environment | 환경 대기 중 | thread-detail (text) | `src/bb-0.52-01.json` |
 | Waiting for it to connect… | 연결되기를 기다리는 중… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for machine connection | 머신 연결을 기다리는 중 | server (report.step) | `src/bb-0.52-03.json` |
 | Waiting for permission | 권한 기다리는 중 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for permissions | 권한 기다리는 중 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for the machine to connect… | 머신이 연결되기를 기다리는 중… | AddMachineDialog (text) | `src/bb-0.51-07.json` |

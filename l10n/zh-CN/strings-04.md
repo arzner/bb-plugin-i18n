@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Needs input only | 仅在需要输入时 | plugin push-notifications (input-only) | `src/bb-0.51-10.json` |
+| Needs its plugin's control | 需要其插件的控件 | root-compose (text) | `src/bb-0.51-08.json` |
+| Needs Keychain access to read its cookie encryption key. Approve the prompt and try again. | 需要钥匙串访问权限以读取其 Cookie 加密密钥。请批准提示后重试。 | plugin-frontend (needsKeychainApproval) | `src/bb-0.51-08.json` |
+| needs setup | 需要设置 | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-11.json` |
 | Needs sign-in | 需要登录 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | needs you | 需要你处理 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Needs your input: | 需要你的输入： |  | `src/bb-0.51-03.json` |
@@ -756,8 +760,10 @@
 | Preparing a command… | 正在准备命令… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Preparing a reconnect command… | 正在准备重新连接命令… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Preparing an enrollment command… | 正在准备注册命令… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Preparing machine enrollment | 正在准备机器注册 | server (report.step) | `src/bb-0.52-03.json` |
 | Presented plan | 已提交计划 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Presenting plan | 正在提交计划 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | 正在保留此机器。保存文件系统之前，进行中的轮次将被中断，打开的终端将被关闭。 | server (statusMessage) | `src/bb-0.52-03.json` |
 | Preset | 预设 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Presets | 预设 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Presets available when dispatching a task to an agent. | 将任务派发给智能体时可用的预设。 | plugin tasks (text) | `src/bb-0.51-11.json` |
@@ -1005,11 +1011,5 @@
 | Ready routes | 可用路由 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
 | Ready to code? | 准备好开始编码了吗？ | thread-detail (text) | `src/bb-0.51-13.json` |
 | Ready to connect devices. | 已准备好连接设备。 |  | `src/bb-0.51-04.json` |
-| Ready to merge | 可以合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
-| Reasoning | 推理 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks (aria-label, text, label) | `src/bb-0.51-07.json` |
-| Rebase | 变基 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
-| Rebase and merge | 变基并合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
-| Rebase merging pull request | 正在变基合并 Pull Request | plugin github-pr-status (rebase) | `src/bb-0.51-09.json` |
-| Recent | 最近 | NewTabPage, plugin prompt-library, root-compose (text, recent) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

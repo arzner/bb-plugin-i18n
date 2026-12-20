@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show QR for phone | Показать QR-код для телефона |  | `src/wave2-07.json` |
+| Show queued messages | Показать сообщения в очереди |  | `src/wave2-01.json` |
+| Show raw provider events bb does not recognize. Development builds always show these events. | Показывать необработанные события провайдера, которые не распознаёт bb. В сборках для разработки такие события показываются всегда. |  | `src/wave2-02.json` |
+| Show right panel | Показать правую панель | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `core.json` |
+| Show right panel (Ctrl + J) | Показать правую панель (Ctrl + J) |  | `core.json` |
+| Show right panel (⌘ J) | Показать правую панель (⌘ J) |  | `src/wave5.json` |
+| Show session cost, plan usage, and what's contributing to your limits | Показывать стоимость сессии, расход по плану и что расходует твои лимиты |  | `src/wave5.json` |
+| Show setup guide | Показать руководство по настройке | SettingsView (text) | `src/wave5.json` |
+| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Показывать краткие сводки команд, которые читают, выводят список или ищут файлы. Отключи, чтобы видеть текст команды и разворачивать каждую для просмотра вывода. | SettingsView (description) | `src/wave5.json` |
+| Show shortcut badges after holding Command or Control. | Показывать значки горячих клавиш при удержании Command или Control. | SettingsView (description) | `src/wave2-02.json` |
+| Show source | Показать исходник | plugin inline-vis (text) | `src/bb-0.50-plugins.json` |
 | Show system notifications while bb is open in a browser. Each browser needs notification permission. | Показывать системные уведомления, пока bb открыт в браузере. Каждому браузеру нужно разрешение на уведомления. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
 | Show system notifications while the bb desktop app is running. | Показывать системные уведомления, пока работает приложение bb для ПК. | plugin push-notifications (description) | `src/bb-0.50-plugins.json` |
 | Show terminal | Показать терминал | OnboardingFirstRun (text) | `src/bb-0.50.json` |
@@ -111,6 +122,7 @@
 | Smart skill index compaction — usage-ranked, budget-capped skill lists. | Умное сжатие индекса навыков — списки навыков с ранжированием по частоте использования и ограничением бюджета. |  | `src/wave3.json` |
 | Snappier UI: | Более отзывчивый интерфейс: |  | `src/wave5.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Делать снимок и останавливать простаивающую песочницу через это время. 0 — не останавливать до 24-часового лимита песочниц Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.50-plugins.json` |
+| Snapshotting the filesystem… | Создание снимка файловой системы… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Some changes could not be saved. Your edits are retained; try saving again. | Некоторые изменения не удалось сохранить. Твои правки сохранены в форме; попробуй сохранить снова. | ProjectsSettingsSection (text) | `src/bb-0.50-plugins.json` |
 | Some plugins did not start | Некоторые плагины не запустились | index (text) | `src/bb-0.50.json` |
 | Some terminal output was unavailable after reconnect | Часть вывода терминала была недоступна после переподключения | ThreadTerminalView (text) | `src/batch4.json` |
@@ -995,17 +1007,5 @@
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском или испанском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском или бразильском португальском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском, бразильском португальском или корейском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском, бразильском португальском, корейском или традиционном китайском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
-| Use branch name | Использовать имя ветки |  | `src/batch4.json` |
-| Use Command, Control, or Alt with a key, or a function key | Используй Command, Control или Alt вместе с клавишей либо функциональную клавишу |  | `src/bb-0.50.json` |
-| Use Command, Control, or Alt with a key. | Используй Command, Control или Alt в сочетании с клавишей. | SettingsView (text) | `src/wave2-11.json` |
-| Use Enter to steer the current run and Command+Enter to queue a follow-up. | Нажми Enter для управления текущим запуском и Command+Enter для постановки уточнения в очередь. |  | `src/wave3.json` |
-| Use Escape to close the command palette. | Нажми Escape, чтобы закрыть палитру команд. | PaletteInputBand (description) | `src/bb-0.50.json` |
-| Use Escape to return to commands. | Нажми Escape, чтобы вернуться к командам. | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
-| Use folder \& continue | Использовать папку и продолжить | root-compose (text) | `src/wave2-01.json` |
-| Use my own OAuth app | Использовать своё OAuth-приложение | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use template | Использовать шаблон | plugin automations (tooltipLabel) | `src/wave2-11.json` |
-| Use Test to check this server. | Нажми «Проверить», чтобы проверить этот сервер. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use the collapsed sidebar list | Использовать свёрнутый список боковой панели |  | `src/wave5.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

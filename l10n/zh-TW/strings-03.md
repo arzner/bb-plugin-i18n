@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading memories… | 正在載入記憶… | plugin memory (text) | `src/bb-0.51-09.json` |
+| Loading microphones | 正在載入麥克風 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | 正在載入麥克風。 | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading model picker | 正在載入模型選擇器 | thread-and-compose (label) | `src/bb-0.51-04.json` |
 | Loading models | 正在載入模型 | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
@@ -69,6 +71,7 @@
 | Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply | 更低的 CPU 用量、更快的啟動和更穩定的回合——另有 bb harness、MCP 連線、裝置登入和批次回覆 | SettingsView (headline) | `src/bb-0.52-01.json` |
 | Machine | 機器 | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +2 (aria-label, text, label +2) | `src/bb-0.51-04.json` |
 | Machine cleanup failed | 機器清理失敗 | plugin-frontend (cleanup-failed, text) | `src/bb-0.51-04.json` |
+| Machine connected | 機器已連線 | server (report.step) | `src/bb-0.52-03.json` |
 | Machine creation cancelled | 機器建立已取消 | index (text) | `src/bb-0.51-04.json` |
 | Machine environment variable names must be unique | 機器環境變數名稱必須唯一 | index (message) | `src/bb-0.51-04.json` |
 | Machine ids whose rows are collapsed. | 已摺疊列的機器 ID。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -84,6 +87,7 @@
 | Machine setup closed | 機器設定已關閉 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | Machine status | 機器狀態 | thread-detail (ariaLabel) | `src/bb-0.51-04.json` |
 | Machine storage | 機器儲存空間 | plugin storage-retention (text, title) | `src/bb-0.51-09.json` |
+| Machine suspension was interrupted; recovery will use the last persisted provider resource. | 機器暫停被中斷；復原時將使用最後儲存的提供者資源。 | server (statusMessage) | `src/bb-0.52-03.json` |
 | Machine type | 機器類型 | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | 要設定其工作副本的機器，使用 \`bb host list\` 輸出的 ID；專案只有一個工作副本時可省略 | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Machine: Loading… | 機器：正在載入… |  | `core.json` |
@@ -797,8 +801,10 @@
 | Preparing a command… | 正在準備命令… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Preparing a reconnect command… | 正在準備重新連線命令… | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
 | Preparing an enrollment command… | 正在準備註冊命令… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Preparing machine enrollment | 正在準備機器註冊 | server (report.step) | `src/bb-0.52-03.json` |
 | Presented plan | 已提交計畫 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Presenting plan | 正在提交計畫 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | 正在保留此機器。儲存檔案系統之前，進行中的回合將被中斷，開啟的終端機將被關閉。 | server (statusMessage) | `src/bb-0.52-03.json` |
 | Preset | 預設組合 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Presets | 預設組合 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Presets available when dispatching a task to an agent. | 將任務派發給代理程式時可用的預設組合。 | plugin tasks (text) | `src/bb-0.51-09.json` |
@@ -1008,11 +1014,5 @@
 | Reload the current bb desktop window, bypassing the cache. | 略過快取重新載入目前 bb 桌面視窗。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window. | 重新載入目前 bb 桌面視窗。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload usage data | 重新載入用量資料 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Reload window | 重新載入視窗 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reloading file | 正在重新載入檔案 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
-| Reloading usage data | 正在重新載入用量資料 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Reloading… | 正在重新載入… | ToolsView (label) | `src/bb-0.51-05.json` |
-| Remote | 遠端 | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Remote access | 遠端存取 | plugin connect (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4360 |
+| translated | 4373 |
 | kept in English on purpose | 53 |
 | same as English | 35 |
 | not used: sentence fragment | 0 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom date and time |
-| [2](strings-02.md) | Custom environments, machine plugins, an… | Loading microphones |
-| [3](strings-03.md) | Loading microphones. | Remote access and hosted services start… |
-| [4](strings-04.md) | Remote access and hosted services use th… | Thread lifecycles shown in the list: act… |
-| [5](strings-05.md) | Thread link copied | → rendering first cut |
+| [1](strings-01.md) | % left | Custom agents |
+| [2](strings-02.md) | Custom date and time | Loading limits… |
+| [3](strings-03.md) | Loading memories… | Reload window |
+| [4](strings-04.md) | Reloading file | Thread details |
+| [5](strings-05.md) | Thread failed | → rendering first cut |
 
 ## Templates
 

@@ -1,0 +1,54 @@
+[
+ {
+  "en": "Creating the sandbox…",
+  "zh-TW": "正在建立沙箱…"
+ },
+ {
+  "en": "Environment cleanup failed",
+  "zh-TW": "環境清理失敗"
+ },
+ {
+  "en": "Machine connected",
+  "zh-TW": "機器已連線"
+ },
+ {
+  "en": "Machine suspension was interrupted; recovery will use the last persisted provider resource.",
+  "zh-TW": "機器暫停被中斷；復原時將使用最後儲存的提供者資源。"
+ },
+ {
+  "en": "Preparing machine enrollment",
+  "zh-TW": "正在準備機器註冊"
+ },
+ {
+  "en": "Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved.",
+  "zh-TW": "正在保留此機器。儲存檔案系統之前，進行中的回合將被中斷，開啟的終端機將被關閉。"
+ },
+ {
+  "en": "Restoring the sandbox…",
+  "zh-TW": "正在還原沙箱…"
+ },
+ {
+  "en": "Resuming…",
+  "zh-TW": "正在繼續…"
+ },
+ {
+  "en": "Run the enrollment command shown below",
+  "zh-TW": "執行下方顯示的註冊命令"
+ },
+ {
+  "en": "Saving the filesystem before terminating compute.",
+  "zh-TW": "正在儲存檔案系統，之後將終止計算資源。"
+ },
+ {
+  "en": "Setup runs again in the warm worktree after its folders moved",
+  "zh-TW": "預熱工作樹的資料夾已移動，設定將在其中重新執行"
+ },
+ {
+  "en": "Snapshotting the filesystem…",
+  "zh-TW": "正在為檔案系統建立快照…"
+ },
+ {
+  "en": "Waiting for machine connection",
+  "zh-TW": "正在等待機器連線"
+ }
+]

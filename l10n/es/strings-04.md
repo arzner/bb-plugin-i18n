@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reloading file | Recargando archivo | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
+| Reloading usage data | Recargando datos de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Reloading… | Recargando… | ToolsView (label) | `src/bb-0.51-05.json` |
+| Remote | Remoto | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Remote access | Acceso remoto | plugin connect (label) | `src/bb-0.51-11.json` |
+| Remote access and hosted services start once it does. | El acceso remoto y los servicios alojados empiezan cuando lo haga. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access and hosted services use this account. | El acceso remoto y los servicios alojados usan esta cuenta. | plugin bb-account (text) | `src/bb-0.51-10.json` |
 | Remote access via getbb.app — this bb becomes reachable at https://\<handle\>.getbb.app. Disable to cut off all remote access. | Acceso remoto mediante getbb.app: este bb pasa a ser accesible en https://\<handle\>.getbb.app. Desactívalo para cortar todo el acceso remoto. | marketplace, plugin connect (description, manifest.description) | `src/bb-0.51-10.json` |
 | Remote server | Servidor remoto | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -124,6 +130,7 @@
 | Restore split | Restaurar división | workspace-route (text) | `src/bb-0.51-05.json` |
 | Restore the folder, then reload. | Restaura la carpeta y recarga. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Restore workspace | Restaurar espacio de trabajo |  | `src/bb-0.51-05.json` |
+| Restoring the sandbox… | Restaurando el sandbox… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Restoring... | Restaurando... | thread-detail (pendingLabel) | `src/bb-0.51-05.json` |
 | Restoring… | Restaurando… | thread-unarchive-button (text) | `src/bb-0.51-05.json` |
 | Result | Resultado | plugin workflows (text) | `src/bb-0.51-10.json` |
@@ -133,6 +140,7 @@
 | Resumed agent | Agente reanudado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Resuming | Reanudando | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 | Resuming agent | Reanudando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Resuming… | Reanudando… | server (statusMessage) | `src/bb-0.52-03.json` |
 | Retention (days) | Retención (días) | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Retention days | Días de retención | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Retry | Reintentar | OnboardingFirstRun, SettingsView, ThreadTerminalPanel +16 (action, actionTooltip, buttonLabel +3) | `src/bb-0.51-05.json` |
@@ -202,6 +210,7 @@
 | Run in PowerShell | Ejecutar en PowerShell | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | Ejecuta el comando desde un hilo o pasa el valor con --header o --bearer-stdin. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | Ejecuta el comando con --help para ver los valores aceptados. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Run the enrollment command shown below | Ejecuta el comando de registro que aparece abajo | server (report.step) | `src/bb-0.52-03.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Ejecuta este comando en la máquina que quieres añadir. Instala bb y mantiene la máquina conectada a este servidor. | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | En curso | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | Ejecutando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -246,6 +255,7 @@
 | Saved drafts, browser annotations, and live browser previews | Borradores guardados, anotaciones del navegador y vistas previas en vivo | SettingsView (headline) | `src/bb-0.51-05.json` |
 | Saved secret · enter to replace | Secreto guardado · escribe para sustituirlo | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
 | Saving name | Guardando nombre | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.51-05.json` |
+| Saving the filesystem before terminating compute. | Guardando el sistema de archivos antes de detener el equipo de cómputo. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Saving… | Guardando… | AddMachineDialog, ProjectsSettingsSection, QueuedMessagesList +7 (text, label) | `src/bb-0.51-05.json` |
 | Scan | Analizar | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan again | Volver a buscar | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
@@ -443,6 +453,7 @@
 | Settings… | Ajustes… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Setup guide | Guía de configuración | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
 | Setup method | Método de configuración | root-compose (aria-label) | `src/bb-0.51-06.json` |
+| Setup runs again in the warm worktree after its folders moved | La configuración vuelve a ejecutarse en el worktree listo porque se movieron sus carpetas | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
 | Setup steps | Pasos de configuración | OnboardingFirstRun (aria-label) | `src/bb-0.51-06.json` |
 | Share anonymous usage data | Compartir datos de uso anónimos | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-06.json` |
 | Shared | Compartido | plugin skills (label, text) | `src/bb-0.51-06.json` |
@@ -582,6 +593,7 @@
 | Skipped | Omitido | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
 | Skipped until a newer version | Omitida hasta una versión más reciente | SettingsView (text) | `src/bb-0.51-06.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Hace una instantánea y detiene un sandbox inactivo tras este tiempo. Usa 0 para mantenerlo en marcha hasta el límite de 24 horas de Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| Snapshotting the filesystem… | Creando una instantánea del sistema de archivos… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Some changes could not be saved. Your edits are retained; try saving again. | Algunos cambios no se pudieron guardar. Tus ediciones se conservan; vuelve a guardar. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
 | Some plugins did not start | Algunos plugins no se iniciaron | index (text) | `src/bb-0.51-06.json` |
 | Some terminal output was unavailable after reconnect | Parte de la salida de la terminal no estaba disponible tras reconectar | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
@@ -995,17 +1007,5 @@
 | Thread deleted | Hilo eliminado | index (title) | `src/bb-0.51-07.json` |
 | Thread deleted from cold storage | Hilo eliminado del almacenamiento en frío | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread details | Detalles del hilo | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
-| Thread failed | El hilo falló | index (title) | `src/bb-0.51-07.json` |
-| Thread file links are only available when the thread has an environment. | Los enlaces a archivos del hilo solo están disponibles cuando el hilo tiene un entorno. | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread file links must use absolute file paths. | Los enlaces a archivos del hilo deben usar rutas absolutas. | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread files deleted | Archivos del hilo eliminados | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
-| Thread has a message waiting to send | El hilo tiene un mensaje esperando para enviarse | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
-| Thread has unsubmitted draft | El hilo tiene un borrador sin enviar | plugin-frontend (draft) | `src/bb-0.51-07.json` |
-| Thread header title | Título en la cabecera del hilo | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
-| Thread history | Historial del hilo | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Thread ids whose child threads are collapsed. | IDs de hilos cuyos hilos hijo están contraídos. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Thread info | Info del hilo | index (tooltip) | `src/bb-0.51-07.json` |
-| Thread is archived | El hilo está archivado | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread lifecycles shown in the list: active, archived, or both. At least one is required. | Ciclos de vida de hilos que muestra la lista: activos, archivados o ambos. Se necesita al menos uno. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

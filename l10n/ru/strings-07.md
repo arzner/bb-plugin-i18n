@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском, бразильском португальском, корейском или традиционном китайском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
+| Use branch name | Использовать имя ветки |  | `src/batch4.json` |
+| Use Command, Control, or Alt with a key, or a function key | Используй Command, Control или Alt вместе с клавишей либо функциональную клавишу |  | `src/bb-0.50.json` |
+| Use Command, Control, or Alt with a key. | Используй Command, Control или Alt в сочетании с клавишей. | SettingsView (text) | `src/wave2-11.json` |
+| Use Enter to steer the current run and Command+Enter to queue a follow-up. | Нажми Enter для управления текущим запуском и Command+Enter для постановки уточнения в очередь. |  | `src/wave3.json` |
+| Use Escape to close the command palette. | Нажми Escape, чтобы закрыть палитру команд. | PaletteInputBand (description) | `src/bb-0.50.json` |
+| Use Escape to return to commands. | Нажми Escape, чтобы вернуться к командам. | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
+| Use folder \& continue | Использовать папку и продолжить | root-compose (text) | `src/wave2-01.json` |
+| Use my own OAuth app | Использовать своё OAuth-приложение | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use template | Использовать шаблон | plugin automations (tooltipLabel) | `src/wave2-11.json` |
+| Use Test to check this server. | Нажми «Проверить», чтобы проверить этот сервер. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use the collapsed sidebar list | Использовать свёрнутый список боковой панели |  | `src/wave5.json` |
 | Use the parent Account Pooler | Использовать родительский Account Pooler | plugin account-pool (aria-label) | `src/bb-0.50-plugins.json` |
 | Use the repository's default branch | Использовать ветку репозитория по умолчанию | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
 | Use the repository’s default branch | Использовать ветку репозитория по умолчанию | plugin environment-project-checkout (text) | `src/bb-0.50-plugins.json` |
@@ -144,6 +156,7 @@
 | Waiting for it to connect… | Ожидание подключения… | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Waiting for it to connect… this dialog closes itself. | Ожидание подключения… это окно закроется автоматически. |  | `src/wave2-11.json` |
 | Waiting for it to connect… this page updates automatically. | Ожидание подключения… эта страница обновится автоматически. |  | `src/wave2-11.json` |
+| Waiting for machine connection | Ожидание подключения машины | server (report.step) | `src/bb-0.52-03.json` |
 | Waiting for permission | Ожидание разрешения | thread-detail (text) | `src/wave2-11.json` |
 | Waiting for permissions | Ожидание разрешений | thread-detail (text) | `src/wave2-11.json` |
 | Waiting for reconnection | Ожидание повторного подключения |  | `src/wave2-07.json` |

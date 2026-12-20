@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading memories… | 메모리 불러오는 중… | plugin memory (text) | `src/bb-0.51-09.json` |
+| Loading microphones | 마이크 불러오는 중 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | 마이크를 불러오는 중입니다. | SettingsView (text) | `src/bb-0.51-04.json` |
 | Loading model picker | 모델 선택기 불러오는 중 | thread-and-compose (label) | `src/bb-0.51-04.json` |
 | Loading models | 모델 불러오는 중 | ModelReasoningMenu, thread-and-compose (text, label) | `src/bb-0.51-04.json` |
@@ -69,6 +71,7 @@
 | Lower CPU, faster startup, and steadier turns — plus bb harness, MCP connections, device sign-in, and bulk reply | 더 낮은 CPU 사용량, 더 빠른 시작, 더 안정적인 턴 — 그리고 bb harness, MCP 연결, 기기 로그인, 일괄 답장 | SettingsView (headline) | `src/bb-0.52-01.json` |
 | Machine | 머신 | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +2 (aria-label, text, label +2) | `src/bb-0.51-04.json` |
 | Machine cleanup failed | 머신 정리 실패 | plugin-frontend (cleanup-failed, text) | `src/bb-0.51-04.json` |
+| Machine connected | 머신 연결됨 | server (report.step) | `src/bb-0.52-03.json` |
 | Machine creation cancelled | 머신 생성 취소됨 | index (text) | `src/bb-0.51-04.json` |
 | Machine environment variable names must be unique | 머신 환경 변수 이름은 고유해야 합니다 | index (message) | `src/bb-0.51-04.json` |
 | Machine ids whose rows are collapsed. | 행이 접혀 있는 머신 ID입니다. | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -84,6 +87,7 @@
 | Machine setup closed | 머신 설정 닫힘 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
 | Machine status | 머신 상태 | thread-detail (ariaLabel) | `src/bb-0.51-04.json` |
 | Machine storage | 머신 저장 공간 | plugin storage-retention (text, title) | `src/bb-0.51-09.json` |
+| Machine suspension was interrupted; recovery will use the last persisted provider resource. | 머신 일시 중지가 중단되었습니다. 복구에는 마지막으로 저장된 공급자 리소스를 사용합니다. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Machine type | 머신 유형 | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | 작업 사본을 설정할 머신(\`bb host list\`가 출력하는 ID). 프로젝트에 작업 사본이 하나뿐이면 생략할 수 있습니다 | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Machine: Loading… | 머신: 불러오는 중… |  | `core.json` |
@@ -797,8 +801,10 @@
 | Preparing a command… | 명령을 준비하는 중… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Preparing a reconnect command… | 재연결 명령을 준비하는 중… | MachineRenameDialog (text) | `src/bb-0.51-05.json` |
 | Preparing an enrollment command… | 등록 명령을 준비하는 중… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Preparing machine enrollment | 머신 등록을 준비하는 중 | server (report.step) | `src/bb-0.52-03.json` |
 | Presented plan | 계획 제시함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Presenting plan | 계획 제시 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | 이 머신을 보존하는 중입니다. 파일 시스템을 저장하기 전에 진행 중인 턴이 중단되고 열린 터미널이 닫힙니다. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Preset | 프리셋 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Presets | 프리셋 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Presets available when dispatching a task to an agent. | 작업을 에이전트에게 배정할 때 사용할 수 있는 프리셋입니다. | plugin tasks (text) | `src/bb-0.51-09.json` |
@@ -1008,11 +1014,5 @@
 | Reload the current bb desktop window, bypassing the cache. | 캐시를 무시하고 현재 bb 데스크톱 창을 다시 불러옵니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window. | 현재 bb 데스크톱 창을 다시 불러옵니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload usage data | 사용량 데이터 다시 불러오기 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Reload window | 창 다시 불러오기 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reloading file | 파일 다시 불러오는 중 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
-| Reloading usage data | 사용량 데이터 다시 불러오는 중 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Reloading… | 다시 불러오는 중… | ToolsView (label) | `src/bb-0.51-05.json` |
-| Remote | 원격 | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Remote access | 원격 액세스 | plugin connect (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

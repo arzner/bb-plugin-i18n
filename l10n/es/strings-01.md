@@ -999,6 +999,7 @@
 | Created task | Tarea creada | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Creating | Creando | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating task | Creando tarea | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Creating the sandbox… | Creando el sandbox… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | Creando hilo | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating... | Creando... | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | Creando… | plugin github (text) | `src/bb-0.51-08.json` |
@@ -1013,6 +1014,5 @@
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | Personalizado | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | Agentes personalizados | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| Custom date and time | Fecha y hora personalizadas | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

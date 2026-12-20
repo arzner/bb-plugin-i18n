@@ -1,0 +1,54 @@
+[
+ {
+  "en": "Creating the sandbox…",
+  "de": "Sandbox wird erstellt…"
+ },
+ {
+  "en": "Environment cleanup failed",
+  "de": "Aufräumen der Umgebung fehlgeschlagen"
+ },
+ {
+  "en": "Machine connected",
+  "de": "Rechner verbunden"
+ },
+ {
+  "en": "Machine suspension was interrupted; recovery will use the last persisted provider resource.",
+  "de": "Das Pausieren des Rechners wurde unterbrochen; die Wiederherstellung verwendet die zuletzt gespeicherte Ressource des Anbieters."
+ },
+ {
+  "en": "Preparing machine enrollment",
+  "de": "Registrierung des Rechners wird vorbereitet"
+ },
+ {
+  "en": "Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved.",
+  "de": "Dieser Rechner wird gesichert. Laufende Runden werden unterbrochen und offene Terminals geschlossen, bevor das Dateisystem gespeichert wird."
+ },
+ {
+  "en": "Restoring the sandbox…",
+  "de": "Sandbox wird wiederhergestellt…"
+ },
+ {
+  "en": "Resuming…",
+  "de": "Wird fortgesetzt…"
+ },
+ {
+  "en": "Run the enrollment command shown below",
+  "de": "Führe den unten angezeigten Registrierungsbefehl aus"
+ },
+ {
+  "en": "Saving the filesystem before terminating compute.",
+  "de": "Das Dateisystem wird gespeichert, bevor die Rechenressource beendet wird."
+ },
+ {
+  "en": "Setup runs again in the warm worktree after its folders moved",
+  "de": "Die Einrichtung läuft im vorbereiteten Worktree erneut, nachdem seine Ordner verschoben wurden"
+ },
+ {
+  "en": "Snapshotting the filesystem…",
+  "de": "Snapshot des Dateisystems wird erstellt…"
+ },
+ {
+  "en": "Waiting for machine connection",
+  "de": "Warte auf die Verbindung des Rechners"
+ }
+]

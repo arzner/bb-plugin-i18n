@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread details | Detalhes da conversa | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
+| Thread failed | A conversa falhou | index (title) | `src/bb-0.51-07.json` |
+| Thread file links are only available when the thread has an environment. | Links de arquivos da conversa só estão disponíveis quando a conversa tem um ambiente. | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread file links must use absolute file paths. | Links de arquivos da conversa devem usar caminhos absolutos. | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread files deleted | Arquivos da conversa excluídos | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
+| Thread has a message waiting to send | A conversa tem uma mensagem esperando para ser enviada | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
+| Thread has unsubmitted draft | A conversa tem um rascunho não enviado | plugin-frontend (draft) | `src/bb-0.51-07.json` |
+| Thread header title | Título no cabeçalho da conversa | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
+| Thread history | Histórico da conversa | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Thread ids whose child threads are collapsed. | IDs das conversas cujas conversas filhas estão recolhidas. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Thread info | Info da conversa | index (tooltip) | `src/bb-0.51-07.json` |
+| Thread is archived | A conversa está arquivada | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread lifecycles shown in the list: active, archived, or both. At least one is required. | Ciclos de vida de conversas mostrados na lista: ativas, arquivadas ou ambas. Pelo menos um é obrigatório. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread link copied | Link da conversa copiado | index (text) | `src/bb-0.51-07.json` |
 | Thread list | Lista de conversas | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
@@ -313,6 +325,7 @@
 | Waiting for approval to edit | Aguardando aprovação para editar | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for environment | Aguardando o ambiente | thread-detail (text) | `src/bb-0.52-01.json` |
 | Waiting for it to connect… | Aguardando a conexão… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for machine connection | Aguardando a conexão da máquina | server (report.step) | `src/bb-0.52-03.json` |
 | Waiting for permission | Aguardando permissão | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for permissions | Aguardando permissões | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for the machine to connect… | Aguardando a máquina se conectar… | AddMachineDialog (text) | `src/bb-0.51-07.json` |

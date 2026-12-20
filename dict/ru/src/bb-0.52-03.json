@@ -1,0 +1,54 @@
+[
+ {
+  "en": "Creating the sandbox…",
+  "ru": "Создание песочницы…"
+ },
+ {
+  "en": "Environment cleanup failed",
+  "ru": "Не удалось очистить окружение"
+ },
+ {
+  "en": "Machine connected",
+  "ru": "Машина подключена"
+ },
+ {
+  "en": "Machine suspension was interrupted; recovery will use the last persisted provider resource.",
+  "ru": "Приостановка машины была прервана; при восстановлении будет использован последний сохранённый ресурс провайдера."
+ },
+ {
+  "en": "Preparing machine enrollment",
+  "ru": "Подготовка подключения машины"
+ },
+ {
+  "en": "Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved.",
+  "ru": "Сохранение машины. Активные ходы будут прерваны, а открытые терминалы закрыты, прежде чем файловая система будет сохранена."
+ },
+ {
+  "en": "Restoring the sandbox…",
+  "ru": "Восстановление песочницы…"
+ },
+ {
+  "en": "Resuming…",
+  "ru": "Возобновление…"
+ },
+ {
+  "en": "Run the enrollment command shown below",
+  "ru": "Выполни команду подключения, показанную ниже"
+ },
+ {
+  "en": "Saving the filesystem before terminating compute.",
+  "ru": "Сохранение файловой системы перед остановкой вычислительного ресурса."
+ },
+ {
+  "en": "Setup runs again in the warm worktree after its folders moved",
+  "ru": "Настройка снова запустится в готовом рабочем дереве после перемещения его папок"
+ },
+ {
+  "en": "Snapshotting the filesystem…",
+  "ru": "Создание снимка файловой системы…"
+ },
+ {
+  "en": "Waiting for machine connection",
+  "ru": "Ожидание подключения машины"
+ }
+]

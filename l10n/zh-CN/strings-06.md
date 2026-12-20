@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop and add to draft | 停止并添加到草稿 | plugin-frontend (text) | `src/bb-0.51-08.json` |
+| Stop and remove | 停止并删除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Stop and transcribe recording | 停止并转写录音 |  | `src/bb-0.51-04.json` |
+| Stop annotating | 停止批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
+| Stop editing queued message | 停止编辑排队的消息 | QueuedMessagesList (cancelLabel) | `src/bb-0.51-12.json` |
+| Stop editing sent message | 停止编辑已发送的消息 | thread-detail (cancelLabel) | `src/bb-0.51-13.json` |
+| Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | 停止你安装的所有插件，并保留每个插件的启用设置。bb 自带的插件会继续运行。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Stop loading | 停止加载 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
+| Stop offering a connection's tools without removing it | 停止提供连接的工具，但不移除连接 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Stop requested | 已请求停止 | thread-detail (title) | `src/bb-0.51-13.json` |
+| Stop run | 停止运行 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
+| Stop turn | 停止轮次 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-09.json` |
 | Stop workflow | 停止工作流 | plugin workflows (text) | `src/bb-0.51-11.json` |
 | Stopped | 已停止 | ToolsView (label) | `src/bb-0.51-14.json` |
 | Stopped manually | 已手动停止 |  | `src/bb-0.51-04.json` |
@@ -827,6 +839,7 @@
 | Waiting for it to connect… | 正在等待连接… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Waiting for it to connect… this dialog closes itself. | 正在等待连接… 此对话框会自动关闭。 |  | `src/bb-0.51-05.json` |
 | Waiting for it to connect… this page updates automatically. | 正在等待连接… 此页面会自动更新。 |  | `src/bb-0.51-05.json` |
+| Waiting for machine connection | 正在等待机器连接 | server (report.step) | `src/bb-0.52-03.json` |
 | Waiting for permission | 正在等待权限 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Waiting for permissions | 正在等待权限 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Waiting for reconnection | 正在等待重新连接 |  | `src/bb-0.51-05.json` |
@@ -993,18 +1006,5 @@
 | Wrote plan | 已编写计划 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | wrote plugin: tasks | 已编写插件：tasks |  | `src/bb-0.51-05.json` |
 | XHigh | 极高 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
-| Yellow | 黄色 | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-13.json` |
-| Yes | 是 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-09.json` |
-| Yesterday | 昨天 | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-07.json` |
-| You | 你 | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-11.json` |
-| You can close this window. | 你可以关闭此窗口。 | index (message) | `src/bb-0.51-07.json` |
-| You can revoke any machine at any time from the connect dashboard. Revoking it ends its address immediately. | 你可以随时在 connect 仪表板中撤销任意机器。撤销后其地址立即失效。 |  | `src/bb-0.51-05.json` |
-| You decided not to fix it | 你决定不修复 |  | `src/bb-0.51-05.json` |
-| You dismissed it | 你已忽略 |  | `src/bb-0.51-05.json` |
-| You do not have permission to rename this item. | 你没有重命名此项目的权限。 | index, plugin thread-list (error) | `src/bb-0.51-07.json` |
-| You marked it fixed | 你已标记为已修复 |  | `src/bb-0.51-05.json` |
-| You said it isn't an issue | 你表示这不是问题 |  | `src/bb-0.51-05.json` |
-| You're all caught up | 你已处理完所有事项 |  | `src/bb-0.51-05.json` |
-| You've already claimed an address on this account. | 你已在此账号上认领了一个地址。 |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

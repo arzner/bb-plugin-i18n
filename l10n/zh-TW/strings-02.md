@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Custom date and time | 自訂日期和時間 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | 自訂環境、機器外掛和瀏覽器控制 | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | 自訂指令 | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
 | Custom section ids that are collapsed. | 已摺疊的自訂區段 ID。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -264,6 +265,7 @@
 | Entering worktree | 正在進入工作樹 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Environment | 環境 | ThreadInfoEntries, plugin-frontend, plugin automations +5 (aria-label, text, label +1) | `src/bb-0.51-02.json` |
 | Environment actions | 環境操作 | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
+| Environment cleanup failed | 環境清理失敗 | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | 環境建立失敗 | index (text) | `src/bb-0.52-01.json` |
 | Environment file contents | 環境檔案內容 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-02.json` |
 | Environment ids whose rows are collapsed. | 已摺疊列的環境 ID。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -1008,7 +1010,5 @@
 | Loading latest messages… | 正在載入最新訊息… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading launch options… | 正在載入啟動選項… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Loading limits… | 正在載入上限… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
-| Loading memories… | 正在載入記憶… | plugin memory (text) | `src/bb-0.51-09.json` |
-| Loading microphones | 正在載入麥克風 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

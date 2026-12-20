@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Move an archived thread to cold storage: write it to a file and remove it from bb's database | Einen archivierten Thread in den Kaltspeicher verschieben: in eine Datei schreiben und aus der Datenbank von bb entfernen | plugin storage-retention (summary) | `src/bb-0.51.json` |
+| Move archived threads to cold storage | Archivierte Threads in den Kaltspeicher verschieben | plugin storage-retention (coldStoreAfterDays, label) | `src/bb-0.51.json` |
+| Move bottom | Nach unten | workspace-route (label) | `src/bb-0.50-26.json` |
+| Move left | Nach links | workspace-route (label) | `src/bb-0.50-26.json` |
 | Move pane | Bereich verschieben | workspace-route (aria-label) | `src/bb-0.50-26.json` |
 | Move right | Nach rechts | workspace-route (label) | `src/bb-0.50-26.json` |
 | Move server here | Server hierher umziehen | MachineRenameDialog, SettingsView (text, label) | `src/bb-0.50-15.json` |
@@ -823,8 +827,10 @@
 | Preparing a command… | Befehl wird vorbereitet… | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Preparing a reconnect command… | Befehl zum erneuten Verbinden wird vorbereitet… | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
 | Preparing an enrollment command… | Registrierungsbefehl wird vorbereitet… | AddMachineDialog (text) | `src/bb-0.50-01.json` |
+| Preparing machine enrollment | Registrierung des Rechners wird vorbereitet | server (report.step) | `src/bb-0.52-03.json` |
 | Presented plan | Plan vorgelegt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
 | Presenting plan | Legt Plan vor | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
+| Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | Dieser Rechner wird gesichert. Laufende Runden werden unterbrochen und offene Terminals geschlossen, bevor das Dateisystem gespeichert wird. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Preset | Voreinstellung | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
 | Presets | Voreinstellungen | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Presets available when dispatching a task to an agent. | Voreinstellungen, die beim Übergeben einer Aufgabe an einen Agent verfügbar sind. | plugin tasks (text) | `src/bb-0.50-34.json` |
@@ -1005,11 +1011,5 @@
 | Quick palette | Schnellpalette | CommandPaletteDialog, plugin plugin-api-docs (anchor, text) | `src/bb-0.50-05.json` |
 | Quieter updates and safer approvals | Leisere Updates und sicherere Freigaben | SettingsView (headline) | `src/bb-0.50-20.json` |
 | Quit the browser first so its cookie database can be read. | Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann. | plugin-frontend (browserRunning) | `src/bb-0.50-22.json` |
-| Quota switch threshold | Schwelle für den Kontingentwechsel | plugin account-pool (aria-label, label) | `src/bb-0.50-27.json` |
-| Quota used | Kontingent genutzt | plugin provider-usage (text) | `src/bb-0.52-01.json` |
-| Quote | Zitat | plugin tasks, thread-detail (label, text) | `src/bb-0.50-18.json` |
-| Rail | Leiste | plugin navigation (title) | `src/bb-0.50-31.json` |
-| Ran | Ausgeführt | thread-detail (text) | `src/bb-0.50-23.json` |
-| Ran ... | Ausgeführt … |  | `src/bb-0.50-12.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

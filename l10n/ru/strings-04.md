@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Memory summary | Краткое содержание памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
+| Memory tags | Теги памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
+| Mention a task or thread | Упомянуть задачу или тред | plugin tasks (aria-label) | `src/bb-0.50-plugins.json` |
+| Mention thread | Упомянуть тред | index (label) | `src/bb-0.50.json` |
 | mention.start \&\& mention.end | *kept in English on purpose* |  | `src/wave2-02.json` |
 | Menu | Меню | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/wave5.json` |
 | Merge | Слияние | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/batch3.json` |
@@ -948,8 +952,10 @@
 | Preparing a command… | Подготовка команды… | AddMachineDialog (text) | `src/bb-0.50.json` |
 | Preparing a reconnect command… | Подготовка команды переподключения… | MachineRenameDialog (text) | `src/bb-0.50.json` |
 | Preparing an enrollment command… | Подготовка команды подключения… | AddMachineDialog (text) | `src/bb-0.50.json` |
+| Preparing machine enrollment | Подготовка подключения машины | server (report.step) | `src/bb-0.52-03.json` |
 | Presented plan | План представлен | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
 | Presenting plan | Представляет план | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
+| Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved. | Сохранение машины. Активные ходы будут прерваны, а открытые терминалы закрыты, прежде чем файловая система будет сохранена. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Preset | Пресет | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
 | Presets | Пресеты | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Presets available when dispatching a task to an agent. | Пресеты, доступные при отправке задачи агенту. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
@@ -1008,11 +1014,5 @@
 | Project information | Информация о проекте | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
 | Project name | Название проекта | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
 | Project name: | Имя проекта: | ProjectPathDialog (text) | `src/batch4.json` |
-| Project path | Путь к проекту | ProjectPathDialog, RemotePathBrowser (aria-label) | `core.json` |
-| Project path must be an absolute path. | Путь проекта должен быть абсолютным. | index (text) | `src/bb-0.50.json` |
-| Project path must point to a project directory, not the filesystem root. | Путь проекта должен указывать на папку проекта, а не на корень файловой системы. | index (text) | `src/bb-0.50.json` |
-| Project settings | Настройки проекта | index, plugin thread-list (aria-label, text) | `src/batch1.json` |
-| Project source has no commits. Create an initial commit before creating a worktree | В исходном репозитории проекта нет коммитов. Создай начальный коммит перед созданием рабочего дерева |  | `src/wave2-02.json` |
-| Project source unavailable | Источник проекта недоступен |  | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

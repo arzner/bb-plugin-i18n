@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to update merge base | Merge-Basis konnte nicht aktualisiert werden | index, plugin git (text) | `src/bb-0.50-04.json` |
+| Failed to update merge base branch | Branch der Merge-Basis konnte nicht aktualisiert werden | plugin git (text) | `src/bb-0.50-30.json` |
 | Failed to update notifications | Benachrichtigungen konnten nicht aktualisiert werden | plugin push-notifications (text) | `src/bb-0.50-32.json` |
 | Failed to update project. | Projekt konnte nicht aktualisiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update pull request | Pull Request konnte nicht aktualisiert werden | plugin github-pr-status (failure) | `src/bb-0.50-30.json` |
@@ -811,6 +813,7 @@
 | Machine | Rechner | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +2 (aria-label, text, label +2) | `src/bb-0.50-18.json` |
 | Machine access | Rechnerzugriff |  | `src/bb-0.50-01.json` |
 | Machine cleanup failed | Aufräumen des Rechners fehlgeschlagen | plugin-frontend (cleanup-failed, text) | `src/bb-0.50-16.json` |
+| Machine connected | Rechner verbunden | server (report.step) | `src/bb-0.52-03.json` |
 | Machine creation cancelled | Erstellen des Rechners abgebrochen | index (text) | `src/bb-0.50-03.json` |
 | Machine environment variable names must be unique | Namen von Umgebungsvariablen des Rechners müssen eindeutig sein | index (message) | `src/bb-0.50-03.json` |
 | Machine ids whose rows are collapsed. | IDs der Rechner, deren Zeilen eingeklappt sind. | plugin thread-list (text) | `src/bb-0.50-35.json` |
@@ -826,6 +829,7 @@
 | Machine setup closed | Einrichtung des Rechners geschlossen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Machine status | Rechnerstatus | thread-detail (ariaLabel) | `src/bb-0.50-23.json` |
 | Machine storage | Speicher des Rechners | plugin storage-retention (text, title) | `src/bb-0.50-33.json` |
+| Machine suspension was interrupted; recovery will use the last persisted provider resource. | Das Pausieren des Rechners wurde unterbrochen; die Wiederherstellung verwendet die zuletzt gespeicherte Ressource des Anbieters. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Machine tokens | Rechner-Tokens | plugin account-pool (label, title) | `src/bb-0.50-27.json` |
 | machine tunnels give up on a stalled handshake, such as after the computer sleeps mid-connect, and reconnect. bb connect next shows a bb page instead of frp's error page. | Tunnel der Rechner geben einen hängenden Handshake auf, etwa wenn der Computer mitten im Verbindungsaufbau schläft, und verbinden sich neu. bb connect next zeigt eine bb-Seite statt der Fehlerseite von frp. |  | `src/bb-0.50-09.json` |
 | Machine type | Rechnertyp | MachineSettingsView (title) | `src/bb-0.52-01.json` |
@@ -1006,9 +1010,5 @@
 | Mount only nearby rows in long timelines and expanded timeline details. | In langen Verläufen und aufgeklappten Verlaufsdetails nur Zeilen in der Nähe rendern. |  | `src/bb-0.50-10.json` |
 | Move | Verschieben | workspace-route (text) | `src/bb-0.50-26.json` |
 | Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread. | Eine Sitzung zwischen Agents und Rechnern verschieben, in beide Richtungen – einen bb-Thread an einen anderen Anbieter übergeben (optional auch an einen anderen registrierten Rechner, samt nicht committeter Arbeit) oder eine externe Sitzung von Claude Code / Codex / Gemini CLI / OpenCode, lokal oder remote, als bb-Thread übernehmen. |  | `src/bb-0.50-10.json` |
-| Move an archived thread to cold storage: write it to a file and remove it from bb's database | Einen archivierten Thread in den Kaltspeicher verschieben: in eine Datei schreiben und aus der Datenbank von bb entfernen | plugin storage-retention (summary) | `src/bb-0.51.json` |
-| Move archived threads to cold storage | Archivierte Threads in den Kaltspeicher verschieben | plugin storage-retention (coldStoreAfterDays, label) | `src/bb-0.51.json` |
-| Move bottom | Nach unten | workspace-route (label) | `src/bb-0.50-26.json` |
-| Move left | Nach links | workspace-route (label) | `src/bb-0.50-26.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Fetching: | 正在获取： | thread-detail (text) | `src/bb-0.51-13.json` |
+| Fewer models | 更少模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Fewest first | 最少的在前 | ToolsView (asc) | `src/bb-0.51-14.json` |
 | File | 文件 | FilePreview, NewTabPage, index +1 (text) | `src/bb-0.51-05.json` |
 | File actions | 文件操作 | FilePreview (aria-label, mobileTitle) | `src/bb-0.51-05.json` |
@@ -768,6 +770,7 @@
 | Machine | 机器 | ProjectPathDialog, TerminalHostSelector, ThreadInfoEntries +2 (aria-label, text, label +2) | `src/bb-0.51-11.json` |
 | Machine access | 机器访问 |  | `src/bb-0.51-03.json` |
 | Machine cleanup failed | 机器清理失败 | plugin-frontend (cleanup-failed, text) | `src/bb-0.51-08.json` |
+| Machine connected | 机器已连接 | server (report.step) | `src/bb-0.52-03.json` |
 | Machine creation cancelled | 机器创建已取消 | index (text) | `src/bb-0.51-06.json` |
 | Machine environment variable names must be unique | 机器环境变量名称必须唯一 | index (message) | `src/bb-0.51-06.json` |
 | Machine ids whose rows are collapsed. | 已折叠行的机器 ID。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
@@ -783,6 +786,7 @@
 | Machine setup closed | 机器设置已关闭 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Machine status | 机器状态 | thread-detail (ariaLabel) | `src/bb-0.51-13.json` |
 | Machine storage | 机器存储 | plugin storage-retention (text, title) | `src/bb-0.51-10.json` |
+| Machine suspension was interrupted; recovery will use the last persisted provider resource. | 机器暂停被中断；恢复时将使用最后保存的提供商资源。 | server (statusMessage) | `src/bb-0.52-03.json` |
 | Machine tokens | 机器令牌 | plugin account-pool (label, title) | `src/bb-0.51-03.json` |
 | Machine type | 机器类型 | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine updates | 机器更新 |  | `src/bb-0.51-03.json` |
@@ -1006,9 +1010,5 @@
 | needs attention | 需要关注 |  | `core.json` |
 | Needs configuration | 需要配置 | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-06.json` |
 | Needs input | 需要输入 | thread-detail (aria-label) | `src/bb-0.51-13.json` |
-| Needs input only | 仅在需要输入时 | plugin push-notifications (input-only) | `src/bb-0.51-10.json` |
-| Needs its plugin's control | 需要其插件的控件 | root-compose (text) | `src/bb-0.51-08.json` |
-| Needs Keychain access to read its cookie encryption key. Approve the prompt and try again. | 需要钥匙串访问权限以读取其 Cookie 加密密钥。请批准提示后重试。 | plugin-frontend (needsKeychainApproval) | `src/bb-0.51-08.json` |
-| needs setup | 需要设置 | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

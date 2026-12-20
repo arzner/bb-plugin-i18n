@@ -222,6 +222,10 @@ function listBundles(appDir) {
     }
     bundles.push(...chunkBundles(plugin, dist, entries));
   }
+  // bb's own server: only the lifecycle messages of a machine (see
+  // `serverText`), not the rest of its 9 MB of protocol and log text.
+  const server = join(appDir, "server", "dist", "start-server.js");
+  if (existsSync(server)) bundles.push({ where: "server", path: server, app: false, server: true });
   return bundles;
 }
 
@@ -404,6 +408,7 @@ export function looksLikePhrase(text) {
 }
 
 function bundleClass(bundle) {
+  if (bundle.server) return "server";
   if (bundle.app) return VENDOR_CHUNK.test(bundle.where) ? null : "app";
   return bundle.where.endsWith("/app") ? "app" : "backend";
 }
@@ -448,6 +453,53 @@ function accepts(kind, position, raw, beside = false) {
   return true;
 }
 
+/** The functions of bb's server that write a machine's row. */
+const HOST_WRITERS = new Set(["updateHost", "insertHost"]);
+
+/**
+ * Whether a literal is the lifecycle message of a machine that bb's server
+ * writes: the `statusMessage` of the object it passes to `updateHost` or
+ * `insertHost` (`statusMessage: "Saving the filesystem before terminating
+ * compute."`, also behind `?:` or `??`). The interface shows it as the
+ * host's `lifecycle.message`: in a machine's status line (Settings →
+ * Machines → a machine, "Pausing · <message> · Linux · paired 2m ago", #174)
+ * and in the machine issues of Settings. The server's other `statusMessage`
+ * writes belong to environments and are not read.
+ */
+export function isHostStatusMessage(node) {
+  if (positionOf(node) !== "statusMessage") return false;
+  let current = node;
+  while (current.parent && !ts.isPropertyAssignment(current.parent)) current = current.parent;
+  const object = current.parent?.parent;
+  if (!object || !ts.isObjectLiteralExpression(object)) return false;
+  const call = object.parent;
+  return (
+    call !== undefined &&
+    ts.isCallExpression(call) &&
+    call.arguments.includes(object) &&
+    ts.isIdentifier(call.expression) &&
+    HOST_WRITERS.has(call.expression.text)
+  );
+}
+
+/**
+ * Whether a literal is the text a provider reports as its current step,
+ * `report.step("Snapshotting the filesystem…")`. A machine provider's step
+ * becomes the machine's lifecycle message (#174), an environment provider's
+ * the step of a thread's setup.
+ */
+export function isReportedStep(node) {
+  const call = node.parent;
+  if (!call || !ts.isCallExpression(call) || call.arguments[0] !== node) return false;
+  const callee = call.expression;
+  if (!ts.isPropertyAccessExpression(callee) || callee.name.text !== "step") return false;
+  const target = callee.expression;
+  return (
+    (ts.isIdentifier(target) && target.text === "report") ||
+    (ts.isPropertyAccessExpression(target) && target.name.text === "report")
+  );
+}
+
 function extractFrom(bundle, found) {
   const kind = bundleClass(bundle);
   if (kind === null) return;
@@ -462,8 +514,16 @@ function extractFrom(bundle, found) {
   const visit = (node) => {
     const raw = literalText(node);
     if (raw !== null) {
-      const position = positionOf(node);
-      if (accepts(kind, position, raw, besideElement(node))) record(found, raw, bundle.where, position);
+      if (isReportedStep(node)) {
+        if (looksLikeText(raw)) record(found, raw, bundle.where, "report.step");
+      } else if (kind === "server") {
+        if (looksLikeText(raw) && isHostStatusMessage(node)) {
+          record(found, raw, bundle.where, "statusMessage");
+        }
+      } else {
+        const position = positionOf(node);
+        if (accepts(kind, position, raw, besideElement(node))) record(found, raw, bundle.where, position);
+      }
     }
     // Template literals with substitutions are skipped: bb renders them as one
     // text node with variable content, which an exact-match dictionary cannot

@@ -998,6 +998,7 @@
 | Created task | 已建立任務 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Creating | 正在建立 | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating task | 正在建立任務 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Creating the sandbox… | 正在建立沙箱… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | 正在建立對話 | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating... | 正在建立… | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | 正在建立… | plugin github (text) | `src/bb-0.51-08.json` |
@@ -1012,6 +1013,5 @@
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | 自訂 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | 自訂代理程式 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| Custom date and time | 自訂日期和時間 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

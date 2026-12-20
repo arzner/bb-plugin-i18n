@@ -403,6 +403,7 @@
 | Creating a join code… | Создание кода подключения… |  | `src/batch3.json` |
 | Creating commit | Создание коммита | plugin git (text) | `src/wave2-02.json` |
 | Creating task | Создаёт задачу | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
+| Creating the sandbox… | Создание песочницы… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | Создание треда | root-compose (text) | `src/batch3.json` |
 | Creating... | Создание... | root-compose (text) | `src/bb-0.50.json` |
 | Creating… | Создание… | plugin github (text) | `src/bb-0.50-plugins.json` |
@@ -804,6 +805,7 @@
 | Environment | Окружение | ThreadInfoEntries, plugin-frontend, plugin automations +5 (aria-label, text, label +1) | `core.json` |
 | Environment actions | Действия с окружением | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.50-plugins.json` |
 | Environment archived | Окружение в архиве |  | `src/batch3.json` |
+| Environment cleanup failed | Не удалось очистить окружение | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | Не удалось создать окружение | index (text) | `src/bb-0.52-01.json` |
 | Environment file contents | Содержимое файла окружения | ProjectsSettingsSection (aria-label) | `src/bb-0.50.json` |
 | Environment ids whose rows are collapsed. | Свёрнутые строки окружений (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
@@ -1008,7 +1010,5 @@
 | Failed to mark threads unread | Не удалось отметить треды непрочитанными | index (text) | `src/bb-0.50.json` |
 | Failed to merge pull request | Не удалось влить пул-реквест | plugin github-pr-status (failure) | `src/wave2-09.json` |
 | Failed to move thread. | Не удалось переместить тред. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Failed to move threads. | Не удалось переместить треды. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Failed to open file externally | Не удалось открыть файл во внешней программе | AppFileExternalNavigationDispatcher (text) | `src/wave2-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

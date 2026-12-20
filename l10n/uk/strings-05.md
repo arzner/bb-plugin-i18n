@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread deleted from cold storage | Тред видалено з холодного сховища | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Thread details | Подробиці треду | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
+| Thread failed | Тред завершився з помилкою | index (title) | `src/bb-0.51-07.json` |
+| Thread file links are only available when the thread has an environment. | Посилання на файли треду доступні, лише якщо тред має середовище. | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread file links must use absolute file paths. | Посилання на файли треду мають використовувати абсолютні шляхи. | thread-detail (text) | `src/bb-0.51-07.json` |
+| Thread files deleted | Файли треду видалено | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
+| Thread has a message waiting to send | У треді є повідомлення, що чекає на надсилання | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
+| Thread has unsubmitted draft | У треді є ненадіслана чернетка | plugin-frontend (draft) | `src/bb-0.51-07.json` |
+| Thread header title | Заголовок треду | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
+| Thread history | Історія треду | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Thread ids whose child threads are collapsed. | ID тредів, дочірні треди яких згорнуто. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Thread info | Відомості про тред | index (tooltip) | `src/bb-0.51-07.json` |
 | Thread is archived | Тред в архіві | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread lifecycles shown in the list: active, archived, or both. At least one is required. | Етапи життя тредів, показані в списку: активні, архівовані або обидва. Потрібен принаймні один. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread link copied | Посилання на тред скопійовано | index (text) | `src/bb-0.51-07.json` |
@@ -314,6 +326,7 @@
 | Waiting for approval to edit | Очікування схвалення редагування | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for environment | Очікування середовища | thread-detail (text) | `src/bb-0.52-01.json` |
 | Waiting for it to connect… | Очікування під’єднання… | AddMachineDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for machine connection | Очікування під’єднання машини | server (report.step) | `src/bb-0.52-03.json` |
 | Waiting for permission | Очікування дозволу | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for permissions | Очікування дозволів | thread-detail (text) | `src/bb-0.51-07.json` |
 | Waiting for the machine to connect… | Очікування під’єднання машини… | AddMachineDialog (text) | `src/bb-0.51-07.json` |

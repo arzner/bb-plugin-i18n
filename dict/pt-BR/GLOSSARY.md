@@ -78,6 +78,9 @@ conectar», «Ela se fecha sozinha».
 | workflow | fluxo de trabalho | plugin name «Fluxos de trabalho»; «fluxos» alone in a tight label |
 | memory (agent memory) | memória | RAM is also «memória» |
 | terminal | terminal | o terminal |
+| filesystem | sistema de arquivos | |
+| snapshot (of a sandbox or a filesystem) | snapshot | o snapshot |
+| compute (a cloud machine's running resource) | computação | |
 | panel / pane | painel | |
 | sidebar | barra lateral | |
 | composer | caixa de mensagem | the message box |

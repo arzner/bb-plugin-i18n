@@ -999,6 +999,7 @@
 | Created task | Задачу створено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Creating | Створює | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating task | Створює задачу | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Creating the sandbox… | Створення пісочниці… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | Створення треду | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating... | Створення... | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | Створення… | plugin github (text) | `src/bb-0.51-08.json` |
@@ -1013,6 +1014,5 @@
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | Власні | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | Власні агенти | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| Custom date and time | Власні дата й час | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

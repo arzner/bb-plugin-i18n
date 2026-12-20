@@ -1,0 +1,54 @@
+[
+ {
+  "en": "Creating the sandbox…",
+  "es": "Creando el sandbox…"
+ },
+ {
+  "en": "Environment cleanup failed",
+  "es": "Error al limpiar el entorno"
+ },
+ {
+  "en": "Machine connected",
+  "es": "Máquina conectada"
+ },
+ {
+  "en": "Machine suspension was interrupted; recovery will use the last persisted provider resource.",
+  "es": "Se interrumpió la pausa de la máquina; la recuperación usará el último recurso guardado del proveedor."
+ },
+ {
+  "en": "Preparing machine enrollment",
+  "es": "Preparando el registro de la máquina"
+ },
+ {
+  "en": "Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved.",
+  "es": "Preservando esta máquina. Los turnos activos se interrumpirán y las terminales abiertas se cerrarán antes de guardar el sistema de archivos."
+ },
+ {
+  "en": "Restoring the sandbox…",
+  "es": "Restaurando el sandbox…"
+ },
+ {
+  "en": "Resuming…",
+  "es": "Reanudando…"
+ },
+ {
+  "en": "Run the enrollment command shown below",
+  "es": "Ejecuta el comando de registro que aparece abajo"
+ },
+ {
+  "en": "Saving the filesystem before terminating compute.",
+  "es": "Guardando el sistema de archivos antes de detener el equipo de cómputo."
+ },
+ {
+  "en": "Setup runs again in the warm worktree after its folders moved",
+  "es": "La configuración vuelve a ejecutarse en el worktree listo porque se movieron sus carpetas"
+ },
+ {
+  "en": "Snapshotting the filesystem…",
+  "es": "Creando una instantánea del sistema de archivos…"
+ },
+ {
+  "en": "Waiting for machine connection",
+  "es": "Esperando la conexión de la máquina"
+ }
+]

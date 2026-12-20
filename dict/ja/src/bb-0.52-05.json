@@ -1,0 +1,54 @@
+[
+ {
+  "en": "Creating the sandbox…",
+  "ja": "サンドボックスを作成しています…"
+ },
+ {
+  "en": "Environment cleanup failed",
+  "ja": "環境のクリーンアップに失敗しました"
+ },
+ {
+  "en": "Machine connected",
+  "ja": "マシンが接続されました"
+ },
+ {
+  "en": "Machine suspension was interrupted; recovery will use the last persisted provider resource.",
+  "ja": "マシンの一時停止が中断されました。復旧には、最後に保存されたプロバイダーのリソースが使われます。"
+ },
+ {
+  "en": "Preparing machine enrollment",
+  "ja": "マシンの登録を準備しています"
+ },
+ {
+  "en": "Preserving this machine. Active turns will be interrupted and open terminals closed before the filesystem is saved.",
+  "ja": "このマシンを保全しています。ファイルシステムを保存する前に、実行中のターンは中断され、開いているターミナルは閉じられます。"
+ },
+ {
+  "en": "Restoring the sandbox…",
+  "ja": "サンドボックスを復元しています…"
+ },
+ {
+  "en": "Resuming…",
+  "ja": "再開しています…"
+ },
+ {
+  "en": "Run the enrollment command shown below",
+  "ja": "下に表示された登録コマンドを実行してください"
+ },
+ {
+  "en": "Saving the filesystem before terminating compute.",
+  "ja": "コンピューティングリソースを終了する前に、ファイルシステムを保存しています。"
+ },
+ {
+  "en": "Setup runs again in the warm worktree after its folders moved",
+  "ja": "フォルダーが移動したため、準備済みワークツリーでセットアップを再実行します"
+ },
+ {
+  "en": "Snapshotting the filesystem…",
+  "ja": "ファイルシステムのスナップショットを作成しています…"
+ },
+ {
+  "en": "Waiting for machine connection",
+  "ja": "マシンの接続を待っています"
+ }
+]

@@ -943,7 +943,16 @@ that look like interface text. Since bb 0.51 a built-in plugin may split its
 code into shared chunks (`dist/chunks/chunk-<hash>.js`); the tool reads every
 chunk that an entry (`app.js`, `server.js`, `host.js`) imports, statically or
 lazily, and files its strings under that entry (`plugin:git/app`), so a
-chunk's hash never shows up in the snapshot. A label that bb builds from a
+chunk's hash never shows up in the snapshot. Of bb's own server
+(`server/dist/start-server.js`) it reads only a machine's lifecycle
+messages, the `statusMessage` the server passes to `updateHost` or
+`insertHost` ("Saving the filesystem before terminating compute.", filed
+under `server`); the interface shows them in the machine's status line, its
+notice and its entry among the issues in Settings (#174). The steps a
+provider reports, `report.step("Snapshotting the filesystem…")`, are read
+from every bundle (`as: report.step`): a machine provider's step is a
+machine's lifecycle message, an environment provider's a step of a thread's
+setup. A test fails until every language translates all of them. A label that bb builds from a
 template literal with a value in it ("Delete 3 threads?", the Links hint
 with its two URLs) is not in the snapshot; it gets a template in
 `patterns.json`.

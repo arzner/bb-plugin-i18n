@@ -998,6 +998,7 @@
 | Created task | 작업 만듦 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Creating | 만드는 중 | thread-detail (created, text) | `src/bb-0.51-02.json` |
 | Creating task | 작업 만드는 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Creating the sandbox… | 샌드박스를 만드는 중… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Creating thread | 스레드 만드는 중 | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating... | 만드는 중… | root-compose (text) | `src/bb-0.51-02.json` |
 | Creating… | 만드는 중… | plugin github (text) | `src/bb-0.51-08.json` |
@@ -1012,6 +1013,5 @@
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | 사용자 지정 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | 사용자 지정 에이전트 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| Custom date and time | 사용자 지정 날짜 및 시간 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

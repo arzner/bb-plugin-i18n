@@ -167,6 +167,36 @@ describe("extract", () => {
       `${connect}/chunks/chunk-EEEE5555.js`,
       "export const e={label:`Remote access turned off`,children:`Server chunk children`};",
     );
+    // A machine provider's steps become the machine's lifecycle message (#174).
+    file(
+      "server/dist/builtin-plugins/environment-modal-sandbox/dist/server.js",
+      [
+        'async function s(c){c.report.step("Snapshotting the filesystem\\u2026");c.report.log("Snapshot log line");}',
+        'function k(report){report.step("Creating the sandbox\\u2026");report.step(`Building ${n} image`);}',
+        'function z(a){a.step("Not a report step");}',
+      ].join("\n"),
+    );
+    // bb's own server: only the lifecycle messages it writes into a machine's row.
+    file(
+      "server/dist/start-server.js",
+      [
+        "function updateHost(db, notifier, hostId, input2) {}",
+        "function insertHost(db, values) {}",
+        "async function maintainMachine(deps, hostId) {",
+        '  updateHost(deps.db, deps.hub, hostId, { phase: "suspending", statusMessage: "Preserving this machine." });',
+        '  updateHost(deps.db, deps.hub, hostId, { statusMessage: cancelled ? null : `Machine suspension failed: ${m}` });',
+        '  updateHost(deps.db, deps.hub, hostId, { statusMessage: row.suspendedAt !== null ? null : "Machine suspension was interrupted." });',
+        '  updateHost(deps.db, deps.hub, hostId, { statusMessage: failed.teardownMessage ?? "Environment cleanup failed" });',
+        '  insertHost(deps.db, { id, phase: "creating", statusMessage: "Creating the machine\\u2026" });',
+        '  context2.report.step("Preparing machine enrollment");',
+        "}",
+        // Environments, errors and logs of the server are not read.
+        'function env(tx) { tx.update(environments).set({ statusMessage: "Setting up project on machine" }); }',
+        'function retry(deps) { updateEnvironment(deps, { statusMessage: "Retrying environment setup" }); }',
+        'throw new ApiError(404, "host_not_found", "Host not found");',
+        'const label = { label: "Server label", message: "Server message" };',
+      ].join("\n"),
+    );
   });
 
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -231,6 +261,44 @@ describe("extract", () => {
     // The chunk's hash never reaches the snapshot.
     const where = extract(dir).flatMap((entry) => entry.where);
     expect(where.filter((name) => /chunk/.test(name))).toEqual([]);
+  });
+
+  it("reads a machine's lifecycle messages from bb's server and the steps providers report (#174)", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    for (const text of [
+      "Preserving this machine.",
+      "Machine suspension was interrupted.",
+      "Environment cleanup failed",
+      "Creating the machine…",
+    ]) {
+      expect(byText.get(text), text).toEqual({ en: text, where: ["server"], as: ["statusMessage"] });
+      expect(tierOf(byText.get(text)), text).toBe(1);
+    }
+    expect(byText.get("Preparing machine enrollment")).toEqual({
+      en: "Preparing machine enrollment",
+      where: ["server"],
+      as: ["report.step"],
+    });
+    for (const text of ["Snapshotting the filesystem…", "Creating the sandbox…"]) {
+      expect(byText.get(text), text).toEqual({
+        en: text,
+        where: ["plugin:environment-modal-sandbox/server"],
+        as: ["report.step"],
+      });
+    }
+    for (const absent of [
+      "Setting up project on machine",
+      "Retrying environment setup",
+      "Host not found",
+      "Server label",
+      "Server message",
+      "Snapshot log line",
+      "Not a report step",
+    ]) {
+      expect(byText.has(absent), absent).toBe(false);
+    }
+    // Templates stay out, as everywhere: "Machine suspension failed: ${m}".
+    expect([...byText.keys()].filter((text) => /suspension failed|Building/.test(text))).toEqual([]);
   });
 
   it("returns a sorted, stable list", () => {
