@@ -5049,6 +5049,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Generating {n} image|Generating {n} images", text: "生成中：{n}枚の画像" },
   { en: "Updated plan {n} time|Updated plan {n} times", text: "プランを更新しました：{n}回" },
   { en: "{n} search query|{n} search queries", text: "{n}件の検索クエリ" },
+  { en: "{n} plugin step|{n} plugin steps", text: "{n}件のプラグインステップ" },
   { en: "Researched {list}", text: "調査しました：{list}" },
   { en: "Researching {list}", text: "調査中：{list}" },
   { en: "{n} file change|{n} file changes", text: "{n}件のファイル変更" },

@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 181 |
+| templates | 182 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 59 |
+| sentences translated as one unit | 60 |
 | window titles | 40 |
 
 ## Strings
@@ -259,6 +259,7 @@ examples of the numbers it is used for.
 | Generating `{n}` image<br>Generating `{n}` images | **1, 21, 31:** Генерує `{n}` зображення<br>**2, 3, 4:** Генерує `{n}` зображення<br>**0, 5, 6:** Генерує `{n}` зображень<br>**0.5:** Генерує `{n}` зображення |
 | Updated plan `{n}` time<br>Updated plan `{n}` times | **1, 21, 31:** План оновлено `{n}` раз<br>**2, 3, 4:** План оновлено `{n}` рази<br>**0, 5, 6:** План оновлено `{n}` разів<br>**0.5:** План оновлено `{n}` раза |
 | `{n}` search query<br>`{n}` search queries | **1, 21, 31:** `{n}` пошуковий запит<br>**2, 3, 4:** `{n}` пошукові запити<br>**0, 5, 6:** `{n}` пошукових запитів<br>**0.5:** `{n}` пошукового запиту |
+| `{n}` plugin step<br>`{n}` plugin steps | **1, 21, 31:** `{n}` крок плагіна<br>**2, 3, 4:** `{n}` кроки плагіна<br>**0, 5, 6:** `{n}` кроків плагіна<br>**0.5:** `{n}` кроку плагіна |
 | Researched {list} | Досліджено в інтернеті: {list} |
 | Researching {list} | Досліджує в інтернеті: {list} |
 | `{n}` file change<br>`{n}` file changes | **1, 21, 31:** `{n}` зміна у файлах<br>**2, 3, 4:** `{n}` зміни у файлах<br>**0, 5, 6:** `{n}` змін у файлах<br>**0.5:** `{n}` зміни у файлах |
@@ -448,6 +449,7 @@ Lines of the English column are spellings of the same sentence.
 | Researching │ {list} | Досліджує в інтернеті: │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
 | Waiting │ for approval on {list} | Очікування │ схвалення: {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
 | Denied │ {list} | Відхилено: │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
+| Generating │ `{n}` image<br>Generating │ `{n}` images | **1, 21, 31:** Генерує │ `{n}` зображення<br>**2, 3, 4:** Генерує │ `{n}` зображення<br>**0, 5, 6:** Генерує │ `{n}` зображень<br>**0.5:** Генерує │ `{n}` зображення | timeline: header of a group of images being generated (bb splits "Generating 2 images" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare noun «Генерація» takes no count in the nominative. |
 | Searched files │ for `{name}` in `{name2}` | Виконано пошук │ «`{name}`» у `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | Виконано пошук │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
 | Searching files │ for `{name}` in `{name2}` | Шукає │ «`{name}`» у `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |

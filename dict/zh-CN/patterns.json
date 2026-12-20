@@ -239,6 +239,7 @@
   { "en": "Generating {n} image|Generating {n} images", "zh-CN": "正在生成 {n} 张图片" },
   { "en": "Updated plan {n} time|Updated plan {n} times", "zh-CN": "已更新计划 {n} 次" },
   { "en": "{n} search query|{n} search queries", "zh-CN": "{n} 个搜索查询" },
+  { "en": "{n} plugin step|{n} plugin steps", "zh-CN": "{n} 个插件步骤" },
   { "en": "Researched {list}", "zh-CN": "已调研 {list}" },
   { "en": "Researching {list}", "zh-CN": "正在调研 {list}" },
   { "en": "{n} file change|{n} file changes", "zh-CN": "{n} 项文件更改" },

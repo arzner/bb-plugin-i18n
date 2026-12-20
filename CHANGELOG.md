@@ -35,9 +35,15 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
     groups of several kinds ("Waiting for approval on 1 command, 2 file
     changes", "Denied 1 command, 1 tool"). Rows for the group headers of
     plan updates ("Updated" + "plan 2 times", which read 更新日時 in
-    Japanese), web research and approval groups, "Denied" included; in
-    Russian for deleted, renamed and generated groups («Удалено:» + «2
-    файла», not «Удалён 2 файла»), in German for files being renamed.
+    Japanese), web research and approval groups, "Denied" included; and
+    where a group header's bare verb agrees with no count: Russian
+    deleted, renamed and generated groups («Удалено:» + «2 файла», not
+    «Удалён 2 файла»), Ukrainian «Генерує», German „Läuft:“, „Wird
+    angesehen:“, „Wird erzeugt:“, „Wird umbenannt:“, Spanish «Ejecutado:»,
+    «Ejecutando», «Creado:» and the other participles with a colon,
+    Brazilian Portuguese «Executando», «Criou» and the other preterites. A
+    count template for plugin steps, the rest after "Ran" when a plugin
+    step comes first.
   - The template matcher skips a template whose English starts with
     another character than the label: a label that reaches the templates
     is looked up about a third faster than before, with 44 more English

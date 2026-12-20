@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 36 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 185 |
+| templates | 186 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 59 |
+| sentences translated as one unit | 73 |
 | window titles | 39 |
 
 ## Strings
@@ -263,6 +263,7 @@ examples of the numbers it is used for.
 | Generating `{n}` image<br>Generating `{n}` images | **1:** Generando `{n}` imagen<br>**1000000, 0, 2, 3:** Generando `{n}` imágenes |
 | Updated plan `{n}` time<br>Updated plan `{n}` times | **1:** Plan actualizado `{n}` vez<br>**1000000, 0, 2, 3:** Plan actualizado `{n}` veces |
 | `{n}` search query<br>`{n}` search queries | **1:** `{n}` consulta de búsqueda<br>**1000000, 0, 2, 3:** `{n}` consultas de búsqueda |
+| `{n}` plugin step<br>`{n}` plugin steps | **1:** `{n}` paso de plugin<br>**1000000, 0, 2, 3:** `{n}` pasos de plugin |
 | Researched {list} | Investigado: {list} |
 | Researching {list} | Investigando {list} |
 | `{n}` file change<br>`{n}` file changes | **1:** `{n}` cambio de archivo<br>**1000000, 0, 2, 3:** `{n}` cambios de archivos |
@@ -452,6 +453,20 @@ Lines of the English column are spellings of the same sentence.
 | Researching │ {list} | Investigando │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
 | Waiting │ for approval on {list} | Esperando │ aprobación para {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
 | Denied │ {list} | Denegado: │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
+| Ran │ `{n}` command<br>Ran │ `{n}` commands | **1:** Ejecutado: │ `{n}` comando<br>**1000000, 0, 2, 3:** Ejecutado: │ `{n}` comandos | timeline: header of a group of commands run (bb splits "Ran 2 commands" at its first space); more concepts of the summary may follow the count (#263). The colon keeps «Ejecutado» from agreeing with the count, as «Explorado:». |
+| Running │ `{n}` command<br>Running │ `{n}` commands | **1:** Ejecutando │ `{n}` comando<br>**1000000, 0, 2, 3:** Ejecutando │ `{n}` comandos | timeline: header of a group of running commands (bb splits "Running 2 commands" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare «En curso» takes no count. |
+| Ran │ `{n}` subagent<br>Ran │ `{n}` subagents | **1:** Ejecutado: │ `{n}` subagente<br>**1000000, 0, 2, 3:** Ejecutado: │ `{n}` subagentes | timeline: header of a group of subagents run (bb splits "Ran 2 subagents" at its first space); more concepts of the summary may follow the count (#263). The colon keeps «Ejecutado» from agreeing with the count, as «Explorado:». |
+| Running │ `{n}` subagent<br>Running │ `{n}` subagents | **1:** Ejecutando │ `{n}` subagente<br>**1000000, 0, 2, 3:** Ejecutando │ `{n}` subagentes | timeline: header of a group of running subagents (bb splits "Running 2 subagents" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare «En curso» takes no count. |
+| Ran │ `{n}` tool<br>Ran │ `{n}` tools | **1:** Ejecutado: │ `{n}` herramienta<br>**1000000, 0, 2, 3:** Ejecutado: │ `{n}` herramientas | timeline: header of a group of tools run (bb splits "Ran 2 tools" at its first space); more concepts of the summary may follow the count (#263). The colon keeps «Ejecutado» from agreeing with the count, as «Explorado:». |
+| Running │ `{n}` tool<br>Running │ `{n}` tools | **1:** Ejecutando │ `{n}` herramienta<br>**1000000, 0, 2, 3:** Ejecutando │ `{n}` herramientas | timeline: header of a group of running tools (bb splits "Running 2 tools" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare «En curso» takes no count. |
+| Ran │ `{n}` plugin step<br>Ran │ `{n}` plugin steps | **1:** Ejecutado: │ `{n}` paso de plugin<br>**1000000, 0, 2, 3:** Ejecutado: │ `{n}` pasos de plugin | timeline: header of a group of plugin steps run (bb splits "Ran 2 plugin steps" at its first space); more concepts of the summary may follow the count (#263). The colon keeps «Ejecutado» from agreeing with the count, as «Explorado:». |
+| Running │ `{n}` plugin step<br>Running │ `{n}` plugin steps | **1:** Ejecutando │ `{n}` paso de plugin<br>**1000000, 0, 2, 3:** Ejecutando │ `{n}` pasos de plugin | timeline: header of a group of running plugin steps (bb splits "Running 2 plugin steps" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare «En curso» takes no count. |
+| Created │ `{n}` file<br>Created │ `{n}` files | **1:** Creado: │ `{n}` archivo<br>**1000000, 0, 2, 3:** Creado: │ `{n}` archivos | timeline: header of a group of created files (bb splits "Created 2 files" at its first space); more concepts of the summary may follow the count (#263). The colon keeps the participle from agreeing with the count, as «Explorado:». |
+| Deleted │ `{n}` file<br>Deleted │ `{n}` files | **1:** Eliminado: │ `{n}` archivo<br>**1000000, 0, 2, 3:** Eliminado: │ `{n}` archivos | timeline: header of a group of deleted files (bb splits "Deleted 2 files" at its first space); more concepts of the summary may follow the count (#263). The colon keeps the participle from agreeing with the count, as «Explorado:». |
+| Edited │ `{n}` file<br>Edited │ `{n}` files | **1:** Editado: │ `{n}` archivo<br>**1000000, 0, 2, 3:** Editado: │ `{n}` archivos | timeline: header of a group of edited files (bb splits "Edited 2 files" at its first space); more concepts of the summary may follow the count (#263). The colon keeps the participle from agreeing with the count, as «Explorado:». |
+| Renamed │ `{n}` file<br>Renamed │ `{n}` files | **1:** Renombrado: │ `{n}` archivo<br>**1000000, 0, 2, 3:** Renombrado: │ `{n}` archivos | timeline: header of a group of renamed files (bb splits "Renamed 2 files" at its first space); more concepts of the summary may follow the count (#263). The colon keeps the participle from agreeing with the count, as «Explorado:». |
+| Viewed │ `{n}` image<br>Viewed │ `{n}` images | **1:** Visto: │ `{n}` imagen<br>**1000000, 0, 2, 3:** Visto: │ `{n}` imágenes | timeline: header of a group of viewed images (bb splits "Viewed 2 images" at its first space); more concepts of the summary may follow the count (#263). The colon keeps the participle from agreeing with the count, as «Explorado:». |
+| Generated │ `{n}` image<br>Generated │ `{n}` images | **1:** Generado: │ `{n}` imagen<br>**1000000, 0, 2, 3:** Generado: │ `{n}` imágenes | timeline: header of a group of generated images (bb splits "Generated 2 images" at its first space); more concepts of the summary may follow the count (#263). The colon keeps the participle from agreeing with the count, as «Explorado:». |
 | Searched files │ for `{name}` in `{name2}` | Se buscó │ «`{name}`» en `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | Se buscó │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
 | Searching files │ for `{name}` in `{name2}` | Buscando │ «`{name}`» en `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |

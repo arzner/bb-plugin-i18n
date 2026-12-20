@@ -242,6 +242,7 @@
   { "en": "Generating {n} image|Generating {n} images", "es": "Generando {n} imagen|Generando {n} imágenes" },
   { "en": "Updated plan {n} time|Updated plan {n} times", "es": "Plan actualizado {n} vez|Plan actualizado {n} veces" },
   { "en": "{n} search query|{n} search queries", "es": "{n} consulta de búsqueda|{n} consultas de búsqueda" },
+  { "en": "{n} plugin step|{n} plugin steps", "es": "{n} paso de plugin|{n} pasos de plugin" },
   { "en": "Researched {list}", "es": "Investigado: {list}" },
   { "en": "Researching {list}", "es": "Investigando {list}" },
   { "en": "{n} file change|{n} file changes", "es": "{n} cambio de archivo|{n} cambios de archivos" },

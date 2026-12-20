@@ -9,7 +9,9 @@
  */
 import { afterEach, describe, expect, it } from "vitest";
 
-import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
+import { bbStrings, contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
+import { PATTERNS } from "./dictionaries/index.js";
+import { compilePatterns } from "./patterns.js";
 import { joinSummaryStatus } from "./summary-status.js";
 import { translateValue } from "./translate.js";
 import { Translator } from "./translator.js";
@@ -67,6 +69,10 @@ function summaryRow(id: string, pieces: readonly string[], style: Style, status?
   );
 }
 
+/** A language's templates as the translator compiles them, but reading no work summaries. */
+const patternsWithout = (locale: (typeof REGISTRY)[number]) =>
+  compilePatterns(locale, PATTERNS[locale], { labels: bbStrings() });
+
 /** bb's `Fd`: a summary split at its first space into the verb and the rest. */
 const header = (summary: string): [string, string] => {
   const at = summary.indexOf(" ");
@@ -91,6 +97,8 @@ const CLOSED = [
   "Researched 2 search queries, 1 web page, viewed 1 image, generated 2 images",
   "Updated plan 2 times, ran 1 command",
   "Ran 1 subagent, ran 2 tools, ran 1 plugin step",
+  // A plugin step first: the rest after "Ran" starts with its count (#276 review 2).
+  "Ran 1 plugin step, edited 2 files",
 ];
 /** Running ones (`kd`): a group's header while the agent works. */
 const RUNNING = [
@@ -103,6 +111,8 @@ const RUNNING = [
   "Researching 1 search query, viewing 2 images, generating 1 image",
   "Running 2 subagents, running 1 tool, running 1 plugin step",
   "Updating plan, exploring 1 file",
+  "Running 2 plugin steps, editing 1 file",
+  "Viewing 2 images, running 1 command",
 ];
 /** Single concepts as one node (#263, item 2) and approval groups (item 3). */
 const SINGLE = [
@@ -169,7 +179,9 @@ const EXPECTED: Readonly<
       ["Ran 2 commands, explored 1 file", "Ausgeführt", "2 Befehle; erkundet: 1 Datei"],
       ["Updated plan 2 times, ran 1 command", "Plan", "2-mal aktualisiert; ausgeführt: 1 Befehl"],
       // A German noun keeps its capital after the separator.
-      ["Running 1 command, updating plan", "Läuft", "1 Befehl; Plan wird aktualisiert"],
+      ["Running 1 command, updating plan", "Läuft:", "1 Befehl; Plan wird aktualisiert"],
+      ["Viewing 2 images, running 1 command", "Wird angesehen:", "2 Bilder; läuft: 1 Befehl"],
+      ["Ran 1 plugin step, edited 2 files", "Ausgeführt", "1 Plugin-Schritt; bearbeitet: 2 Dateien"],
       ["Exploring 2 files, running 1 command", "Wird erkundet:", "2 Dateien; läuft: 1 Befehl"],
       ["Updating plan, exploring 1 file", "Plan", "wird aktualisiert; wird erkundet: 1 Datei"],
     ],
@@ -306,8 +318,18 @@ describe.each(REGISTRY)("work summaries of several concepts (#263) in %s", (loca
     expect(label(section)).toContain("Ran diagnostics, edited 2 files");
     expect(byId("section").getAttribute("aria-label")).toBe(label(section));
     expect(byId("command").textContent).toBe(label(command) ?? command);
-    // A summary with a concept no template knows stays English whole.
-    expect(label("Ran 2 commands, indexed 1 folder")).toBeNull();
+    // A summary with a concept no template knows stays English whole as one
+    // node and in its hint; in a group's header only bb's verb is translated.
+    const unknown = "Ran 2 commands, indexed 1 folder";
+    expect(label(unknown)).toBeNull();
+    start(summaryRow("unknown", [unknown], "step") + summaryRow("unknown-group", header(unknown), "closed"));
+    expect(byId("unknown-0").textContent).toBe(unknown);
+    expect(byId("unknown-group-title").getAttribute("title")).toBe(unknown);
+    expect(byId("unknown-group-0").textContent).toBe(label("Ran") ?? "Ran");
+    expect(byId("unknown-group-1").textContent).toBe("2 commands, indexed 1 folder");
+    // Nor do counts followed by other words: a panel named "1 project, last 7 days".
+    const panel = "Show 1 project, last 7 days panel";
+    expect(label(panel)).toBe(translateValue(dictionary, panel, patternsWithout(locale)));
   });
 
   it("keeps the user's own entry for the rest of a group's header (#276 review)", () => {

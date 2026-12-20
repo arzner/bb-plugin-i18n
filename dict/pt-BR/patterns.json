@@ -237,6 +237,7 @@
   { "en": "Generating {n} image|Generating {n} images", "pt-BR": "Gerando {n} imagem|Gerando {n} imagens" },
   { "en": "Updated plan {n} time|Updated plan {n} times", "pt-BR": "Plano atualizado {n} vez|Plano atualizado {n} vezes" },
   { "en": "{n} search query|{n} search queries", "pt-BR": "{n} consulta de busca|{n} consultas de busca" },
+  { "en": "{n} plugin step|{n} plugin steps", "pt-BR": "{n} etapa de plugin|{n} etapas de plugin" },
   { "en": "Researched {list}", "pt-BR": "Pesquisou {list}" },
   { "en": "Researching {list}", "pt-BR": "Pesquisando {list}" },
   { "en": "{n} file change|{n} file changes", "pt-BR": "{n} alteração de arquivo|{n} alterações de arquivos" },

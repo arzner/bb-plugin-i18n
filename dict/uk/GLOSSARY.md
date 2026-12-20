@@ -465,8 +465,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     плану». A summary of several concepts joins them with «; » and
     lowercases every one after the first: «Досліджено: 3 файли, 1 пошук;
     змінено: 2 файли; виконано: 1 команда». A group's header keeps the
-    pieces of its first concept and adds the rest after the second piece.
-    Approval groups of several kinds: «Очікування схвалення: 1 команда, 2
+    pieces of its first concept and adds the rest after the second piece;
+    images being generated read «Генерує» + «2 зображення» (the bare noun
+    «Генерація» takes no count). Approval groups of several kinds:
+    «Очікування схвалення: 1 команда, 2
     зміни у файлах», «Відхилено: 1 команда, 1 інструмент».
 
 ## Decisions

@@ -6223,6 +6223,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Generating {n} image|Generating {n} images", text: "正在生成 {n} 张图片" },
   { en: "Updated plan {n} time|Updated plan {n} times", text: "已更新计划 {n} 次" },
   { en: "{n} search query|{n} search queries", text: "{n} 个搜索查询" },
+  { en: "{n} plugin step|{n} plugin steps", text: "{n} 个插件步骤" },
   { en: "Researched {list}", text: "已调研 {list}" },
   { en: "Researching {list}", text: "正在调研 {list}" },
   { en: "{n} file change|{n} file changes", text: "{n} 项文件更改" },

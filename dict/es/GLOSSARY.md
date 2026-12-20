@@ -485,7 +485,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     every one after the first lowercased: «Explorado: 3 archivos, 1
     búsqueda; 2 archivos editados; 1 comando ejecutado». A group's header
     keeps the pieces of its first concept and adds the rest after the
-    second piece. Approval groups of several kinds: «Esperando aprobación
+    second piece; its verb takes the colon of «Explorado:» where it is a
+    participle («Ejecutado:», «Creado:», «Eliminado:», «Editado:»,
+    «Renombrado:», «Visto:», «Generado:» + «2 archivos»), and running work
+    reads «Ejecutando» + «2 comandos» (not «En curso»). Approval groups of several kinds: «Esperando aprobación
     para 1 comando, 2 cambios de archivos», «Denegado: 1 comando, 1
     herramienta».
 

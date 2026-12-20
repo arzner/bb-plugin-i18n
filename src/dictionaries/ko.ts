@@ -4616,6 +4616,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Generating {n} image|Generating {n} images", text: "이미지 {n}장 생성 중" },
   { en: "Updated plan {n} time|Updated plan {n} times", text: "계획 {n}회 업데이트함" },
   { en: "{n} search query|{n} search queries", text: "검색어 {n}개" },
+  { en: "{n} plugin step|{n} plugin steps", text: "플러그인 단계 {n}개" },
   { en: "Researched {list}", text: "조사함: {list}" },
   { en: "Researching {list}", text: "조사 중: {list}" },
   { en: "{n} file change|{n} file changes", text: "파일 변경 {n}개" },

@@ -6292,6 +6292,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Generating {n} image|Generating {n} images", text: "Генерирует {n} изображение|Генерирует {n} изображения|Генерирует {n} изображений" },
   { en: "Updated plan {n} time|Updated plan {n} times", text: "План обновлён {n} раз|План обновлён {n} раза|План обновлён {n} раз" },
   { en: "{n} search query|{n} search queries", text: "{n} поисковый запрос|{n} поисковых запроса|{n} поисковых запросов" },
+  { en: "{n} plugin step|{n} plugin steps", text: "{n} шаг плагина|{n} шага плагина|{n} шагов плагина" },
   { en: "Researched {list}", text: "Исследовано в интернете: {list}" },
   { en: "Researching {list}", text: "Исследует в интернете: {list}" },
   { en: "{n} file change|{n} file changes", text: "{n} изменение в файлах|{n} изменения в файлах|{n} изменений в файлах" },

@@ -609,6 +609,21 @@ describe("work summaries of several concepts (#263)", () => {
     expect(named.match("Ran npm test, updating plan", label)?.template).toBe("Ran {name}");
   });
 
+  it("reads no summary in counts followed by other words, nor after a start that is no bb verb (#276 review 2)", () => {
+    const panel = compilePatterns(
+      "ru",
+      [...RU_ENTRIES, { en: "Show {name} panel", text: "Показать панель «{name}»" }, { en: "{n} project|{n} projects", text: "{n} проект|{n} проекта|{n} проектов" }],
+      { workSummaries: true },
+    );
+    expect(panel.translate("Show 1 project, last 7 days panel")).toBe("Показать панель «1 project, last 7 days»");
+    expect(panel.translate("1 project, last 7 days")).toBeNull();
+    expect(panel.summaryTail("1 project, last 7 days")).toBeNull();
+    // After counts, bb's own verbs go on with a summary; after one of bb's verbs, any.
+    expect(panel.summaryTail("2 commands, explored 1 file")?.head).toBe("2 commands");
+    expect(panel.summaryTail("2 commands, indexed 1 folder")).toBeNull();
+    expect(panel.match("Ran 2 commands, indexed 1 folder")).toBeNull();
+  });
+
   it("leaves a summary with a verb no template knows English whole, not to \"Ran {name}\"", () => {
     // A concept a later bb may add: the summary's shape, no template.
     expect(RU.match("Ran 2 commands, indexed 1 folder")).toBeNull();
@@ -738,7 +753,10 @@ describe("work summaries of several concepts (#263)", () => {
       "Researched 2 search queries, 1 web page, viewed 1 image, generated 2 images, ran 1 subagent",
       "Updated plan 2 times, ran 1 tool, ran 1 plugin step",
       "Exploring 2 files, running 1 command, editing 1 file",
-      "Creating 1 file, deleting 2 files",
+      "Creating 1 file, running 2 commands",
+      "Deleting 2 files, exploring 1 file",
+      "Ran 1 plugin step, edited 2 files",
+      "Running 2 plugin steps, editing 1 file",
       "Renaming 1 file, running 2 commands",
       "Researching 1 search query, viewing 2 images, generating 1 image, running 2 subagents, running 1 tool, running 1 plugin step",
     ]) {

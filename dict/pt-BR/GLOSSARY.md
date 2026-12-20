@@ -521,7 +521,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     (a concept may hold its own list with commas), every one after the
     first lowercased: «Explorou 3 arquivos, 1 busca; 2 arquivos editados; 1
     comando executado». A group's header keeps the pieces of its first
-    concept and adds the rest after the second piece. Approval groups of
+    concept and adds the rest after the second piece; its verb is the
+    preterite of «Executou» («Criou», «Excluiu», «Editou», «Renomeou»,
+    «Viu», «Gerou» + «2 arquivos»), and running work reads «Executando» +
+    «2 comandos» (not «Em execução»). Approval groups of
     several kinds: «Aguardando aprovação para 1 comando, 2 alterações de
     arquivos», «Negado: 1 comando, 1 ferramenta».
 

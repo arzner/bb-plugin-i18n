@@ -4616,6 +4616,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Generating {n} image|Generating {n} images", text: "正在生成 {n} 張圖片" },
   { en: "Updated plan {n} time|Updated plan {n} times", text: "已更新計畫 {n} 次" },
   { en: "{n} search query|{n} search queries", text: "{n} 個搜尋查詢" },
+  { en: "{n} plugin step|{n} plugin steps", text: "{n} 個外掛步驟" },
   { en: "Researched {list}", text: "已研究 {list}" },
   { en: "Researching {list}", text: "正在研究 {list}" },
   { en: "{n} file change|{n} file changes", text: "{n} 項檔案變更" },

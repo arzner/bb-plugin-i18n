@@ -58,9 +58,12 @@
  *   search", "Ran 1 command", "Edited 2 files", …), joined with ", ", each
  *   one after the first lowercased: "Explored 3 files, 1 search, edited 2
  *   files, ran 1 command". A text is such a summary only in bb's shape:
- *   a concept is a verb (and "plan" for a plan update) and counts, "2
- *   files", "1 search query" (`SUMMARY_HEAD`, `SUMMARY_CONCEPT`); "Ran npm
- *   test, edited 2 files" is none and reads as before. The matcher splits
+ *   it starts with one of bb's verbs and counts (`SUMMARY_HEAD`; or, the
+ *   rest of a group's header, with counts and goes on with bb's verbs,
+ *   `SUMMARY_REST`), and every later concept is a verb (and "plan" for a
+ *   plan update) and counts, "2 files", "1 search query"
+ *   (`SUMMARY_CONCEPT`); "Ran npm test, edited 2 files" or "Show 1
+ *   project, last 7 days panel" is none and reads as before. The matcher splits
  *   it where a concept starts (", " and a lowercase verb before a count,
  *   `NEXT_CONCEPT`), reads each
  *   concept with bb's capital again, translates it by a template of counts
@@ -240,29 +243,65 @@ const SUMMARY_COUNT = String.raw`\d+ [a-z]+(?: [a-z]+)?`;
 /** Counts bb joined with ", " in one concept ("3 files, 1 search"). */
 const SUMMARY_COUNTS = `${SUMMARY_COUNT}(?:, ${SUMMARY_COUNT})*`;
 /**
+ * The verbs bb 0.52 starts a concept's summary with (thread-detail `Od`,
+ * `kd`, `Dd`, `jd`, `Md`, `Nd`): done and in progress; "Updated plan 2
+ * times" and "Updating plan" start with "Updated" and "Updating".
+ */
+const SUMMARY_VERBS = [
+  "Ran",
+  "Running",
+  "Explored",
+  "Exploring",
+  "Created",
+  "Creating",
+  "Deleted",
+  "Deleting",
+  "Edited",
+  "Editing",
+  "Renamed",
+  "Renaming",
+  "Researched",
+  "Researching",
+  "Viewed",
+  "Viewing",
+  "Generated",
+  "Generating",
+  "Updated",
+  "Updating",
+].join("|");
+/**
  * Where a later concept of a work summary starts (`Ad`, `gd`): ", ", a
  * verb bb lowercased, "plan" after it for a plan update ("updated plan 2
  * times"), and a count; or bb's one concept without a count, "updating
  * plan" (`kd`). A count after ", " continues its concept ("…, 1 search"),
- * so exploration's and web research's own lists stay whole. Any word is
- * taken for the verb, not only bb 0.52's ("Ran", "Explored", "Edited",
- * …): a concept a later bb adds then has no template, and the summary
- * stays English whole instead of going to "Ran {name}".
+ * so exploration's and web research's own lists stay whole.
  */
 const NEXT_CONCEPT = new RegExp(String.raw`, (?=[a-z]+(?: plan)? \d+ [a-z]|updating plan(?:, |$))`);
-/** A later concept, lowercased as bb wrote it: its verb and counts, or "updating plan". */
-const SUMMARY_CONCEPT = new RegExp(`^(?:[a-z]+(?: plan)? ${SUMMARY_COUNTS}|updating plan)$`);
 /**
- * What a work summary starts with: its first concept ("Explored 3 files, 1
- * search", "Updated plan 2 times", "Updating plan"); or, in the rest of a
- * group's header after its verb (bb's `Fd` splits the summary at its first
- * space), the first concept's counts ("3 files, 1 search"), or the "plan"
- * of a plan update ("plan 2 times", "plan"). Anything else, "Ran npm test"
- * or a section named "Ran diagnostics", is no summary, whatever follows.
+ * A later concept, lowercased as bb wrote it, after a first concept of
+ * bb's: its verb and counts, or "updating plan". Any word is taken for the
+ * verb, not only bb 0.52's: a concept a later bb adds then has no
+ * template, and the summary stays English whole instead of going to "Ran
+ * {name}".
  */
-const SUMMARY_HEAD = new RegExp(
-  `^(?:[A-Z][a-z]+(?: plan)? ${SUMMARY_COUNTS}|Updating plan|${SUMMARY_COUNTS}|plan(?: ${SUMMARY_COUNT})?)$`,
-);
+const SUMMARY_CONCEPT = new RegExp(`^(?:[a-z]+(?: plan)? ${SUMMARY_COUNTS}|updating plan)$`);
+/** A later concept of bb 0.52's own verbs, after a head without one. */
+const BB_CONCEPT = new RegExp(`^(?:(?:${SUMMARY_VERBS.toLowerCase()})(?: plan)? ${SUMMARY_COUNTS}|updating plan)$`);
+/**
+ * What a work summary starts with: its first concept, one of bb's verbs
+ * and counts ("Explored 3 files, 1 search", "Updated plan 2 times"), or
+ * "Updating plan". Any other start, "Ran npm test", a section named "Ran
+ * diagnostics", a panel "Show 1 project", is no summary, whatever follows.
+ */
+const SUMMARY_HEAD = new RegExp(`^(?:(?:${SUMMARY_VERBS})(?: plan)? ${SUMMARY_COUNTS}|Updating plan)$`);
+/**
+ * The rest of a group's header after its verb (bb's `Fd` splits the
+ * summary at its first space): the first concept's counts ("3 files, 1
+ * search"), or the "plan" of a plan update ("plan 2 times", "plan"). Its
+ * later concepts must have bb's own verbs (`BB_CONCEPT`): counts alone say
+ * too little ("1 project, last 7 days" is a name).
+ */
+const SUMMARY_REST = new RegExp(`^(?:${SUMMARY_COUNTS}|plan(?: ${SUMMARY_COUNT})?)$`);
 /** bb's one concept without a count, with its capital (`kd`): the one part `translateLabel` reads. */
 const COUNTLESS_CONCEPT = "Updating plan";
 
@@ -705,8 +744,9 @@ export function compilePatterns(
   const splitSummary = (key: string): { readonly head: string; readonly concepts: readonly string[] } | null => {
     if (!workSummaries || !key.includes(LIST_SEPARATOR)) return null;
     const [head, ...concepts] = key.split(NEXT_CONCEPT);
-    if (head === undefined || concepts.length === 0 || !SUMMARY_HEAD.test(head)) return null;
-    if (!concepts.every((concept) => SUMMARY_CONCEPT.test(concept))) return null;
+    if (head === undefined || concepts.length === 0) return null;
+    const later = SUMMARY_HEAD.test(head) ? SUMMARY_CONCEPT : SUMMARY_REST.test(head) ? BB_CONCEPT : null;
+    if (later === null || !concepts.every((concept) => later.test(concept))) return null;
     return { head, concepts };
   };
 

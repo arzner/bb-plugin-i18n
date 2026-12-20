@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 45 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 180 |
+| templates | 181 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 59 |
+| sentences translated as one unit | 69 |
 | window titles | 39 |
 
 ## Strings
@@ -258,6 +258,7 @@ examples of the numbers it is used for.
 | Generating `{n}` image<br>Generating `{n}` images | **0, 1:** Gerando `{n}` imagem<br>**1000000, 2, 3, 4:** Gerando `{n}` imagens |
 | Updated plan `{n}` time<br>Updated plan `{n}` times | **0, 1:** Plano atualizado `{n}` vez<br>**1000000, 2, 3, 4:** Plano atualizado `{n}` vezes |
 | `{n}` search query<br>`{n}` search queries | **0, 1:** `{n}` consulta de busca<br>**1000000, 2, 3, 4:** `{n}` consultas de busca |
+| `{n}` plugin step<br>`{n}` plugin steps | **0, 1:** `{n}` etapa de plugin<br>**1000000, 2, 3, 4:** `{n}` etapas de plugin |
 | Researched {list} | Pesquisou {list} |
 | Researching {list} | Pesquisando {list} |
 | `{n}` file change<br>`{n}` file changes | **0, 1:** `{n}` alteração de arquivo<br>**1000000, 2, 3, 4:** `{n}` alterações de arquivos |
@@ -447,6 +448,16 @@ Lines of the English column are spellings of the same sentence.
 | Researching │ {list} | Pesquisando │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
 | Waiting │ for approval on {list} | Aguardando │ aprovação para {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
 | Denied │ {list} | Negado: │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
+| Running │ `{n}` command<br>Running │ `{n}` commands | **0, 1:** Executando │ `{n}` comando<br>**1000000, 2, 3, 4:** Executando │ `{n}` comandos | timeline: header of a group of running commands (bb splits "Running 2 commands" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare «Em execução» takes no count. |
+| Running │ `{n}` subagent<br>Running │ `{n}` subagents | **0, 1:** Executando │ `{n}` subagente<br>**1000000, 2, 3, 4:** Executando │ `{n}` subagentes | timeline: header of a group of running subagents (bb splits "Running 2 subagents" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare «Em execução» takes no count. |
+| Running │ `{n}` tool<br>Running │ `{n}` tools | **0, 1:** Executando │ `{n}` ferramenta<br>**1000000, 2, 3, 4:** Executando │ `{n}` ferramentas | timeline: header of a group of running tools (bb splits "Running 2 tools" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare «Em execução» takes no count. |
+| Running │ `{n}` plugin step<br>Running │ `{n}` plugin steps | **0, 1:** Executando │ `{n}` etapa de plugin<br>**1000000, 2, 3, 4:** Executando │ `{n}` etapas de plugin | timeline: header of a group of running plugin steps (bb splits "Running 2 plugin steps" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare «Em execução» takes no count. |
+| Created │ `{n}` file<br>Created │ `{n}` files | **0, 1:** Criou │ `{n}` arquivo<br>**1000000, 2, 3, 4:** Criou │ `{n}` arquivos | timeline: header of a group of created files (bb splits "Created 2 files" at its first space); more concepts of the summary may follow the count (#263). The preterite without a subject, as «Explorou» and «Executou». |
+| Deleted │ `{n}` file<br>Deleted │ `{n}` files | **0, 1:** Excluiu │ `{n}` arquivo<br>**1000000, 2, 3, 4:** Excluiu │ `{n}` arquivos | timeline: header of a group of deleted files (bb splits "Deleted 2 files" at its first space); more concepts of the summary may follow the count (#263). The preterite without a subject, as «Explorou» and «Executou». |
+| Edited │ `{n}` file<br>Edited │ `{n}` files | **0, 1:** Editou │ `{n}` arquivo<br>**1000000, 2, 3, 4:** Editou │ `{n}` arquivos | timeline: header of a group of edited files (bb splits "Edited 2 files" at its first space); more concepts of the summary may follow the count (#263). The preterite without a subject, as «Explorou» and «Executou». |
+| Renamed │ `{n}` file<br>Renamed │ `{n}` files | **0, 1:** Renomeou │ `{n}` arquivo<br>**1000000, 2, 3, 4:** Renomeou │ `{n}` arquivos | timeline: header of a group of renamed files (bb splits "Renamed 2 files" at its first space); more concepts of the summary may follow the count (#263). The preterite without a subject, as «Explorou» and «Executou». |
+| Viewed │ `{n}` image<br>Viewed │ `{n}` images | **0, 1:** Viu │ `{n}` imagem<br>**1000000, 2, 3, 4:** Viu │ `{n}` imagens | timeline: header of a group of viewed images (bb splits "Viewed 2 images" at its first space); more concepts of the summary may follow the count (#263). The preterite without a subject, as «Explorou» and «Executou». |
+| Generated │ `{n}` image<br>Generated │ `{n}` images | **0, 1:** Gerou │ `{n}` imagem<br>**1000000, 2, 3, 4:** Gerou │ `{n}` imagens | timeline: header of a group of generated images (bb splits "Generated 2 images" at its first space); more concepts of the summary may follow the count (#263). The preterite without a subject, as «Explorou» and «Executou». |
 | Searched files │ for `{name}` in `{name2}` | Buscou │ “`{name}`” em `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | Buscou │ “`{name}`” | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
 | Searching files │ for `{name}` in `{name2}` | Buscando │ “`{name}`” em `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |

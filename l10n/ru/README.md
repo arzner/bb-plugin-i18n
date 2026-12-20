@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 181 |
+| templates | 182 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -263,6 +263,7 @@ examples of the numbers it is used for.
 | Generating `{n}` image<br>Generating `{n}` images | **1, 21, 31:** Генерирует `{n}` изображение<br>**2, 3, 4:** Генерирует `{n}` изображения<br>**0, 5, 6, 0.5:** Генерирует `{n}` изображений |
 | Updated plan `{n}` time<br>Updated plan `{n}` times | **1, 21, 31:** План обновлён `{n}` раз<br>**2, 3, 4:** План обновлён `{n}` раза<br>**0, 5, 6, 0.5:** План обновлён `{n}` раз |
 | `{n}` search query<br>`{n}` search queries | **1, 21, 31:** `{n}` поисковый запрос<br>**2, 3, 4:** `{n}` поисковых запроса<br>**0, 5, 6, 0.5:** `{n}` поисковых запросов |
+| `{n}` plugin step<br>`{n}` plugin steps | **1, 21, 31:** `{n}` шаг плагина<br>**2, 3, 4:** `{n}` шага плагина<br>**0, 5, 6, 0.5:** `{n}` шагов плагина |
 | Researched {list} | Исследовано в интернете: {list} |
 | Researching {list} | Исследует в интернете: {list} |
 | `{n}` file change<br>`{n}` file changes | **1, 21, 31:** `{n}` изменение в файлах<br>**2, 3, 4:** `{n}` изменения в файлах<br>**0, 5, 6, 0.5:** `{n}` изменений в файлах |

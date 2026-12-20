@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 182 |
+| templates | 183 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
@@ -258,6 +258,7 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Generating `{n}` image<br>Generating `{n}` images | 正在生成 `{n}` 張圖片 |
 | Updated plan `{n}` time<br>Updated plan `{n}` times | 已更新計畫 `{n}` 次 |
 | `{n}` search query<br>`{n}` search queries | `{n}` 個搜尋查詢 |
+| `{n}` plugin step<br>`{n}` plugin steps | `{n}` 個外掛步驟 |
 | Researched {list} | 已研究 {list} |
 | Researching {list} | 正在研究 {list} |
 | `{n}` file change<br>`{n}` file changes | `{n}` 項檔案變更 |

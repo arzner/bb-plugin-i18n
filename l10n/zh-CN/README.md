@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 182 |
+| templates | 183 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
@@ -260,6 +260,7 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Generating `{n}` image<br>Generating `{n}` images | 正在生成 `{n}` 张图片 |
 | Updated plan `{n}` time<br>Updated plan `{n}` times | 已更新计划 `{n}` 次 |
 | `{n}` search query<br>`{n}` search queries | `{n}` 个搜索查询 |
+| `{n}` plugin step<br>`{n}` plugin steps | `{n}` 个插件步骤 |
 | Researched {list} | 已调研 {list} |
 | Researching {list} | 正在调研 {list} |
 | `{n}` file change<br>`{n}` file changes | `{n}` 项文件更改 |

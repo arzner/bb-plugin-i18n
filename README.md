@@ -1329,17 +1329,20 @@ the usual header of a closed step after a turn (#263). No template can
 express that, so the language's templates read it concept by concept
 (`src/patterns.ts`, `CompileOptions.workSummaries`):
 
-- Only bb's shape is a summary: each concept a verb ("plan" after it for
-  a plan update) and counts, "2 files", "1 search query" (a number and a
-  noun of one or two words); "Ran npm test, edited 2 files" or a section
-  named "Ran diagnostics, edited 2 files" reads as before. A later concept
+- Only bb's shape is a summary: it starts with one of bb's verbs and
+  counts ("Explored 3 files, 1 search"; counts a number and a noun of one
+  or two words, "1 search query"), and each later concept is a verb
+  ("plan" after it for a plan update) and counts; "Ran npm test, edited 2
+  files", a section named "Ran diagnostics, edited 2 files" or a panel
+  "Show 1 project, last 7 days panel" reads as before. A later concept
   starts after ", " with a lowercase verb and a count; a count after ", "
   continues its concept ("…, 1 search"), so exploration's own list stays
-  whole. Any word is taken for the verb, so a concept a later bb adds
-  ("…, indexed 1 folder") leaves the summary English whole, see below.
-  Such a summary may run past a label's 240 characters (every concept with
-  its largest lists); it is read as long as each concept is a label's
-  length.
+  whole. After one of bb's verbs any word is taken for a later verb, so a
+  concept a later bb adds ("…, indexed 1 folder") leaves the summary
+  English whole, see below. The rest of a group's header, counts first,
+  goes on only with bb's own verbs. Templates read labels of up to 240
+  characters; a summary may run to 480 (every concept with its largest
+  lists), each of its concepts a label's length.
 - Each concept, with bb's capital again, is translated by a template of
   counts: one whose slots are `{n}` or `{list}` ("Ran {n} command|Ran {n}
   commands", "Explored {list}"), never one with a `{name}` or a `{label}`;
@@ -2181,10 +2184,12 @@ section.
 - A [work summary of several concepts](#work-summaries-of-several-concepts)
   ("Explored 3 files, 1 search, edited 2 files, ran 1 command", #263)
   stays English whole where one of its concepts has no template of counts
-  in the language: a concept a later bb adds, until the dictionary has it.
-  In a group's header without a row for its first concept ("Ran" + "2
-  commands, …"), the verb and the rest read as two labels, in English's
-  order.
+  in the language (a concept a later bb adds, until the dictionary has
+  it), as a closed step's header and in a row's hint; in a group's header
+  bb's verb is still translated and the rest stays English ("Выполнено" +
+  "2 commands, indexed 1 folder"). In a group's header without a row for
+  its first concept ("Ran" + "2 commands, …"), the verb and the rest read
+  as two labels, in English's order.
 - A sidebar hint with a name is translated by a template while the whole
   hint is 240 characters or shorter, the ceiling of every template; a
   thread title (up to 200 characters in bb) fits in "Collapse <title>

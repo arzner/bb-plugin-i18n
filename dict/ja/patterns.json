@@ -239,6 +239,7 @@
   { "en": "Generating {n} image|Generating {n} images", "ja": "生成中：{n}枚の画像" },
   { "en": "Updated plan {n} time|Updated plan {n} times", "ja": "プランを更新しました：{n}回" },
   { "en": "{n} search query|{n} search queries", "ja": "{n}件の検索クエリ" },
+  { "en": "{n} plugin step|{n} plugin steps", "ja": "{n}件のプラグインステップ" },
   { "en": "Researched {list}", "ja": "調査しました：{list}" },
   { "en": "Researching {list}", "ja": "調査中：{list}" },
   { "en": "{n} file change|{n} file changes", "ja": "{n}件のファイル変更" },
