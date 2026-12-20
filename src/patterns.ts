@@ -188,6 +188,12 @@ interface CompiledPattern {
   readonly countsOnly: boolean;
   /** The `{label…}` slot the template starts with, or `null`. */
   readonly leadingLabel: string | null;
+  /**
+   * The first character of an English that starts with a literal, which
+   * every key it matches starts with (the regex is anchored); `null` where
+   * it starts with a placeholder.
+   */
+  readonly first: string | null;
 }
 
 const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
@@ -571,6 +577,7 @@ function compileAlternative(
       return kind === "number" || kind === "list";
     }),
     leadingLabel: slotKind(slots[0]!) === "label" && en.indexOf(`{${slots[0]}}`) === 0 ? slots[0]! : null,
+    first: en.startsWith("{") ? null : en.charAt(0),
   };
 }
 
@@ -637,6 +644,17 @@ export function compilePatterns(
     const index = categories.indexOf(rules.select(count));
     return pattern.forms[Math.min(index, pattern.forms.length - 1)] ?? pattern.forms[pattern.forms.length - 1]!;
   };
+
+  // The templates a key may match, by its first character, each list in
+  // the order of `compiled`: those whose English starts with that
+  // character, and those that start with a placeholder (`anyFirst`). A
+  // template that starts with a literal matches no key that starts
+  // otherwise, so a key skips most templates without a look.
+  const anyFirst = compiled.filter((pattern) => pattern.first === null);
+  const byFirst = new Map<string, CompiledPattern[]>();
+  for (const first of new Set(compiled.map((pattern) => pattern.first))) {
+    if (first !== null) byFirst.set(first, compiled.filter((pattern) => pattern.first === null || pattern.first === first));
+  }
 
   // The count templates, the most specific first, as `compiled`.
   const countItems = compiled.filter((pattern) => pattern.countItem);
@@ -762,7 +780,7 @@ export function compilePatterns(
     source?: SlotSource,
     countsOnly = false,
   ): PatternMatch | null => {
-    for (const pattern of compiled) {
+    for (const pattern of byFirst.get(key.charAt(0)) ?? anyFirst) {
       if (countsOnly && !pattern.countsOnly) continue;
       if (pattern.anchor.length > 0 && !key.includes(pattern.anchor)) continue;
       if (grouped && pattern.grouped === null) continue;
