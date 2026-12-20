@@ -884,3 +884,24 @@ repository. The choices of the menu and of the select on an issue's page
 are the issue's states, 開啟 and 已關閉, like the button's word. The toasts
 name the issue (Issue #12 已關閉); the number is the issue's, not a count.
 The list's column header 負責人 fits its 80 px column.
+
+## GitHub plugin's sync line, a body's first line, checks, assign toasts and the list's times (#253, #254, #257)
+
+| English | Traditional Chinese |
+|---|---|
+| {n} repo · synced {label} / {n} repos · synced {label} (the sync line in the plugin's page header; `{label}` is a time, "5m ago") | {n} 個存放庫 · 同步於 {label} |
+| {n} repo · synced never (the same line before the first sync) | {n} 個存放庫 · 從未同步 |
+| &lt;login&gt; opened this issue · updated &lt;time&gt; (the first line of an issue's body, a row entry; the login stays as written) | &lt;login&gt; 建立了此 Issue · 更新於 5 分鐘前 |
+| &lt;login&gt; opened this pull request · updated &lt;time&gt; (the first line of a pull request's body, a row entry) | &lt;login&gt; 建立了此 Pull Request · 更新於 1 天前 |
+| &lt;n&gt;/&lt;all&gt; passing (the summary of a pull request's checks, a row entry) | 12/14 通過 |
+| &lt;n&gt;/&lt;all&gt; passing · &lt;n&gt; failing (the same with failing checks, a row entry) | 12/14 通過 · 2 失敗 |
+| Assigned to #{n} (the toast after "Assign to me" in a row's menu) | 已將 Issue #{n} 指派給你 |
+| Unassigned from #{n} (the toast after "Unassign me") | 已取消將 Issue #{n} 指派給你 |
+
+The login opens the body's first line and stays as written; 建立了 follows the
+hint 建立者 ("opened by"). The checks' summary keeps bb's "12/14" with 通過 and
+失敗, the words of 檢查通過 / 檢查失敗. The toasts name the issue like
+Issue #12 已關閉 and follow 指派給我 / 取消指派給我. The list's column
+"Updated" keeps the general times: «44 分鐘前» (55 px) fits its 56 px. Titles,
+labels, check names and logins in the plugin stay as their authors wrote
+them (#257).

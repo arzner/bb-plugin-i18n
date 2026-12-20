@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 196 |
+| templates | 200 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
-| sentences translated as one unit | 60 |
+| sentences translated as one unit | 68 |
 | window titles | 40 |
 
 ## Strings
@@ -240,6 +240,10 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Change issue #`{n}` state, currently closed | 更改 Issue #`{n}` 的状态，当前为已关闭状态 |
 | #`{n}` closed | Issue #`{n}` 已关闭 |
 | #`{n}` reopened | Issue #`{n}` 已重新打开 |
+| `{n}` repo · synced {label}<br>`{n}` repos · synced {label} | `{n}` 个仓库 · 同步于 {label} |
+| `{n}` repo · synced never<br>`{n}` repos · synced never | `{n}` 个仓库 · 从未同步 |
+| Assigned to #`{n}` | 已将 Issue #`{n}` 分配给你 |
+| Unassigned from #`{n}` | 已取消将 Issue #`{n}` 分配给你 |
 | `{n}` list<br>`{n}` lists | `{n}` 个列表 |
 | Explored {list} | 已探索 {list} |
 | Exploring {list} | 正在探索 {list} |
@@ -487,6 +491,14 @@ Lines of the English column are spellings of the same sentence.
 | Showing the first │ \[…\] │ changed files. Additional changes are omitted. | 仅显示前 │ \[…\] │ 个已更改的文件，其余更改已省略。 | Diff tab: a diff with more files than bb lists; bb writes "Showing the first ", the number of files it shows and " changed files. Additional changes are omitted." as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230) |
 | Showing the first │ \[…\] │ entries; this project is larger. | 仅显示前 │ \[…\] │ 个条目；此项目还有更多内容。 | Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes "Showing the first ", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and " entries; this project is larger." as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230) |
 | `{n}`+ file │ · shown<br>`{n}`+ files │ · shown | `{n}`+ 个文件 │ · 显示部分 | Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes "\<n\>+ file(s)" (the number of files it shows, raw, the plural s by English rules) and " · shown " as two text nodes of the summary span, then its own element with "+\<i\> -\<d\>", which stays as written; alone (no insertions or deletions) the count is the template "{n}+ file\|{n}+ files" (#236) |
+| opened this issue · updated │ `{n}`m ago | 创建了此 Issue · 更新于 │ `{n}` 分钟前 | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in minutes ("{n}m ago") as two text nodes (#253) |
+| opened this issue · updated │ `{n}`h ago | 创建了此 Issue · 更新于 │ `{n}` 小时前 | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in hours ("{n}h ago") as two text nodes (#253) |
+| opened this issue · updated │ `{n}`d ago | 创建了此 Issue · 更新于 │ `{n}` 天前 | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`m ago | 创建了此 Pull Request · 更新于 │ `{n}` 分钟前 | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in minutes ("{n}m ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`h ago | 创建了此 Pull Request · 更新于 │ `{n}` 小时前 | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in hours ("{n}h ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`d ago | 创建了此 Pull Request · 更新于 │ `{n}` 天前 | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
+| `{n}` │ / │ `{n2}` │ passing | `{n}` │ / │ `{n2}` │ 通过 | GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, "/", the count of checks and " passing" as four text nodes (#253) |
+| `{n}` │ / │ `{n2}` │ passing │ · `{n3}` failing | `{n}` │ / │ `{n2}` │ 通过 │ · `{n3}` 失败 | GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, "/", the count of checks, " passing" and " · \<n\> failing" as five text nodes (#253) |
 
 ## Window titles
 

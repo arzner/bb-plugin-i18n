@@ -690,3 +690,29 @@ one form. The list's uppercase column header "Assignee" is 80 px wide:
 «Кому» (the list's header only, `markup: github-list-header`); "Assignee"
 elsewhere stays «Исполнитель». «Обновлено» is wider than its 56 px column
 too, but the column after it has no header, so nothing collides.
+
+## GitHub plugin's sync line, a body's first line, checks, assign toasts and the list's times (#253, #254, #257)
+
+| English | Russian |
+|---|---|
+| {n} repo · synced {label} / {n} repos · synced {label} (the sync line in the plugin's page header; `{label}` is a time, "5m ago") | {n} репозиторий · синхронизировано {label} (repos: «{n} репозитория», «{n} репозиториев») |
+| {n} repo · synced never (the same line before the first sync) | {n} репозиторий · ещё не синхронизировано |
+| &lt;login&gt; opened this issue · updated &lt;time&gt; (the first line of an issue's body, a row entry; the login stays as written) | &lt;login&gt; открыл задачу · обновлена 5 мин назад |
+| &lt;login&gt; opened this pull request · updated &lt;time&gt; (the first line of a pull request's body, a row entry) | &lt;login&gt; открыл пул-реквест · обновлён 1 дн. назад |
+| &lt;n&gt;/&lt;all&gt; passing (the summary of a pull request's checks, a row entry) | 12/14 пройдено |
+| &lt;n&gt;/&lt;all&gt; passing · &lt;n&gt; failing (the same with failing checks, a row entry) | 12/14 пройдено · не пройдено: 2 |
+| Assigned to #{n} (the toast after "Assign to me" in a row's menu) | Задача #{n} назначена на тебя |
+| Unassigned from #{n} (the toast after "Unassign me") | Задача #{n} больше не назначена на тебя |
+| {n}m ago / {n}h ago / {n}d ago (the time in the column "Updated" of the list of issues and pull requests; `"place": "github-list-time"`) | {n} мин / {n} ч / {n} дн. |
+
+The login opens the body's first line and stays as written; the verb
+after it is masculine like the review states («одобрил», «прокомментировал»),
+and «обновлена» / «обновлён» agrees with «задача» / «пул-реквест». The
+checks' summary keeps bb's "12/14" and names the failing ones after a colon
+(«не пройдено: 2»), so no word agrees with a count. The toasts name the
+issue, like «Задача #12 закрыта», and address the reader with «ты»
+(«Назначить на меня» → «Задача #12 назначена на тебя»). The list's column
+"Updated" («Обновлено», 56 px) holds a short time («12 ч», «44 мин»,
+«3 дн.», `"place": "github-list-time"`): «12 ч назад» does not fit and
+wraps; every other time keeps «назад». Titles, labels, check names and
+logins in the plugin stay as their authors wrote them (#257).

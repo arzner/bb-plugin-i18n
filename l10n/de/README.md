@@ -55,11 +55,12 @@ generated from the dictionary files named in the column File by
 | same as English | 133 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 194 |
+| templates | 198 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
+| short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 67 |
+| sentences translated as one unit | 75 |
 | window titles | 37 |
 
 ## Strings
@@ -240,6 +241,10 @@ examples of the numbers it is used for.
 | Change issue #`{n}` state, currently closed | Status von Issue #`{n}` ändern, aktuell geschlossen |
 | #`{n}` closed | Issue #`{n}` geschlossen |
 | #`{n}` reopened | Issue #`{n}` wieder geöffnet |
+| `{n}` repo · synced {label}<br>`{n}` repos · synced {label} | **1:** `{n}` Repository · synchronisiert {label}<br>**0, 2, 3:** `{n}` Repositorys · synchronisiert {label} |
+| `{n}` repo · synced never<br>`{n}` repos · synced never | **1:** `{n}` Repository · nie synchronisiert<br>**0, 2, 3:** `{n}` Repositorys · nie synchronisiert |
+| Assigned to #`{n}` | Issue #`{n}` dir zugewiesen |
+| Unassigned from #`{n}` | Issue #`{n}` nicht mehr dir zugewiesen |
 | `{n}` list<br>`{n}` lists | **1:** `{n}` Liste<br>**0, 2, 3:** `{n}` Listen |
 | Explored {list} | Erkundet: {list} |
 | Exploring {list} | Wird erkundet: {list} |
@@ -384,6 +389,21 @@ part translated by its own entry ("Weekly limit", "{n}% used", "Resets in
 | `{label}` · `{label2}` | `{label}` · `{label2}` |
 | `{label}`: `{label2}`. `{label3}` | `{label}`: `{label2}`. `{label3}` |
 
+## The GitHub plugin's list: column "Updated"
+
+The time in the column "Updated" of the GitHub plugin's list of issues and
+pull requests (`dict/de/patterns.json`, the entries with
+`"place": "github-list-time"`). The column is 56 px wide, too narrow for
+the general times above ("12h ago"), which would wrap to two lines; these
+shorter forms hold in that column only, under its header "Updated". Every
+other time keeps the general templates.
+
+| English | Translation |
+|---|---|
+| `{n}`m ago | `{n}` Min. |
+| `{n}`h ago | `{n}` Std. |
+| `{n}`d ago | `{n}` Tg. |
+
 ## Context-dependent translations
 
 Strings translated differently in one place of bb
@@ -401,7 +421,7 @@ else the string's own row applies.
 | merged | as the word of bb's markup "github-pr-state" | gemergt | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it |
 | closed | as the word of bb's markup "github-pr-state" | geschlossen | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it |
 | open | as the word of bb's markup "github-issue-state" | offen | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) |
-| closed | as the word of bb's markup "github-issue-state" | geschlossen | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) |
+| closed | as the word of bb's markup "github-issue-state" | geschl. | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221); abbreviated, since the button's column leaves its word about 48 px and „geschlossen“ (71 px) ran into the column Updated (#254); its aria-label and the menu's choice say „geschlossen“, „Geschlossen“ |
 | approved | as the word of bb's markup "github-review-decision" | freigegeben | the GitHub plugin: a pull request's review decision badge after its state badge, next to "changes requested" and "review required" (#221) |
 | approved | as the word of bb's markup "github-review-state" | hat freigegeben | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity ("alice approved · 2d ago") and in its list of reviewers, like "requested changes" (#221) |
 | commented | as the word of bb's markup "github-review-state" | hat kommentiert | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) |
@@ -495,6 +515,14 @@ Lines of the English column are spellings of the same sentence.
 | Showing the first │ \[…\] │ changed files. Additional changes are omitted. | Die ersten geänderten Dateien werden angezeigt: │ \[…\] │ – weitere Änderungen werden ausgelassen. | Diff tab: a diff with more files than bb lists; bb writes "Showing the first ", the number of files it shows and " changed files. Additional changes are omitted." as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230) |
 | Showing the first │ \[…\] │ entries; this project is larger. | Die ersten Einträge werden angezeigt: │ \[…\] │ – das Projekt ist größer. | Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes "Showing the first ", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and " entries; this project is larger." as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230) |
 | `{n}`+ file │ · shown<br>`{n}`+ files │ · shown | **1:** `{n}`+ Datei │ · angezeigt:<br>**0, 2, 3:** `{n}`+ Dateien │ · angezeigt: | Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes "\<n\>+ file(s)" (the number of files it shows, raw, the plural s by English rules) and " · shown " as two text nodes of the summary span, then its own element with "+\<i\> -\<d\>", which stays as written; alone (no insertions or deletions) the count is the template "{n}+ file\|{n}+ files" (#236) |
+| opened this issue · updated │ `{n}`m ago | hat das Issue geöffnet · aktualisiert │ vor `{n}` Min. | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in minutes ("{n}m ago") as two text nodes (#253) |
+| opened this issue · updated │ `{n}`h ago | hat das Issue geöffnet · aktualisiert │ vor `{n}` Std. | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in hours ("{n}h ago") as two text nodes (#253) |
+| opened this issue · updated │ `{n}`d ago | **1:** hat das Issue geöffnet · aktualisiert │ vor `{n}` Tag<br>**0, 2, 3:** hat das Issue geöffnet · aktualisiert │ vor `{n}` Tagen | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`m ago | hat den Pull Request geöffnet · aktualisiert │ vor `{n}` Min. | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in minutes ("{n}m ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`h ago | hat den Pull Request geöffnet · aktualisiert │ vor `{n}` Std. | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in hours ("{n}h ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`d ago | **1:** hat den Pull Request geöffnet · aktualisiert │ vor `{n}` Tag<br>**0, 2, 3:** hat den Pull Request geöffnet · aktualisiert │ vor `{n}` Tagen | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
+| `{n}` │ / │ `{n2}` │ passing | `{n}` │ / │ `{n2}` │ bestanden | GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, "/", the count of checks and " passing" as four text nodes (#253) |
+| `{n}` │ / │ `{n2}` │ passing │ · `{n3}` failing | `{n}` │ / │ `{n2}` │ bestanden │ · `{n3}` fehlgeschlagen | GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, "/", the count of checks, " passing" and " · \<n\> failing" as five text nodes (#253) |
 
 ## Window titles
 

@@ -6,6 +6,7 @@
  */
 
 import type { ContextEntry } from "../context.js";
+import type { ListTimeEntry } from "../github-list-time.js";
 import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
@@ -4594,6 +4595,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Change issue #{n} state, currently closed", text: "變更 Issue #{n} 的狀態，目前為已關閉狀態" },
   { en: "#{n} closed", text: "Issue #{n} 已關閉" },
   { en: "#{n} reopened", text: "Issue #{n} 已重新開啟" },
+  { en: "{n} repo · synced {label}|{n} repos · synced {label}", text: "{n} 個存放庫 · 同步於 {label}" },
+  { en: "{n} repo · synced never|{n} repos · synced never", text: "{n} 個存放庫 · 從未同步" },
+  { en: "Assigned to #{n}", text: "已將 Issue #{n} 指派給你" },
+  { en: "Unassigned from #{n}", text: "已取消將 Issue #{n} 指派給你" },
   { en: "{n} list|{n} lists", text: "{n} 個清單" },
   { en: "Explored {list}", text: "已探索 {list}" },
   { en: "Exploring {list}", text: "正在探索 {list}" },
@@ -4715,6 +4720,8 @@ export const usageWindow: readonly UsageWindowEntry[] = [
   { en: "{label} · {label2}", text: "{label} · {label2}" },
   { en: "{label}: {label2}. {label3}", text: "{label}：{label2}。{label3}" },
 ];
+
+export const githubListTime: readonly ListTimeEntry[] = [];
 
 export const context: readonly ContextEntry[] = [
   { en: "New", text: "新訊息", condition: "ancestorAriaLabel", value: "New messages", note: "the divider above unread messages in a thread; elsewhere \"New\" is a file or a plugin (新)" },
@@ -4845,4 +4852,12 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__changed files. Additional changes are omitted.", text: "__BB_NODE_A__僅顯示前 __BB_FIXED_B__ __BB_NODE_C__個已變更的檔案，其餘變更已省略。", note: "Diff tab: a diff with more files than bb lists; bb writes \"Showing the first \", the number of files it shows and \" changed files. Additional changes are omitted.\" as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230)" },
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__entries; this project is larger.", text: "__BB_NODE_A__僅顯示前 __BB_FIXED_B__ __BB_NODE_C__個項目；此專案還有更多內容。", note: "Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes \"Showing the first \", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and \" entries; this project is larger.\" as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230)" },
   { en: "__BB_NODE_A__{n}+ file__BB_NODE_B__· shown|__BB_NODE_A__{n}+ files__BB_NODE_B__· shown", text: "__BB_NODE_A__{n}+ 個檔案 __BB_NODE_B__· 顯示部分", note: "Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes \"<n>+ file(s)\" (the number of files it shows, raw, the plural s by English rules) and \" · shown \" as two text nodes of the summary span, then its own element with \"+<i> -<d>\", which stays as written; alone (no insertions or deletions) the count is the template \"{n}+ file|{n}+ files\" (#236)" },
+  { en: "__BB_NODE_A__opened this issue · updated__BB_NODE_B__{n}m ago", text: "__BB_NODE_A__建立了此 Issue · 更新於 __BB_NODE_B__{n} 分鐘前", note: "GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes \"opened this issue · updated \" and the time in minutes (\"{n}m ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this issue · updated__BB_NODE_B__{n}h ago", text: "__BB_NODE_A__建立了此 Issue · 更新於 __BB_NODE_B__{n} 小時前", note: "GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes \"opened this issue · updated \" and the time in hours (\"{n}h ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this issue · updated__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__建立了此 Issue · 更新於 __BB_NODE_B__{n} 天前", note: "GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes \"opened this issue · updated \" and the time in days (\"{n}d ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}m ago", text: "__BB_NODE_A__建立了此 Pull Request · 更新於 __BB_NODE_B__{n} 分鐘前", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in minutes (\"{n}m ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}h ago", text: "__BB_NODE_A__建立了此 Pull Request · 更新於 __BB_NODE_B__{n} 小時前", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in hours (\"{n}h ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__建立了此 Pull Request · 更新於 __BB_NODE_B__{n} 天前", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in days (\"{n}d ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__passing", text: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__ 通過", note: "GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, \"/\", the count of checks and \" passing\" as four text nodes (#253)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__passing__BB_NODE_E__· {n3} failing", text: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__ 通過 __BB_NODE_E__· {n3} 失敗", note: "GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, \"/\", the count of checks, \" passing\" and \" · <n> failing\" as five text nodes (#253)" },
 ];

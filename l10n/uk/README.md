@@ -55,11 +55,12 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 195 |
+| templates | 199 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
+| short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 61 |
+| sentences translated as one unit | 69 |
 | window titles | 40 |
 
 ## Strings
@@ -239,6 +240,10 @@ examples of the numbers it is used for.
 | Change issue #`{n}` state, currently closed | Змінити статус задачі #`{n}`, зараз закрито |
 | #`{n}` closed | Задачу #`{n}` закрито |
 | #`{n}` reopened | Задачу #`{n}` знову відкрито |
+| `{n}` repo · synced {label}<br>`{n}` repos · synced {label} | **1, 21, 31:** `{n}` репозиторій · синхронізовано {label}<br>**2, 3, 4:** `{n}` репозиторії · синхронізовано {label}<br>**0, 5, 6:** `{n}` репозиторіїв · синхронізовано {label}<br>**0.5:** `{n}` репозиторію · синхронізовано {label} |
+| `{n}` repo · synced never<br>`{n}` repos · synced never | **1, 21, 31:** `{n}` репозиторій · ще не синхронізовано<br>**2, 3, 4:** `{n}` репозиторії · ще не синхронізовано<br>**0, 5, 6:** `{n}` репозиторіїв · ще не синхронізовано<br>**0.5:** `{n}` репозиторію · ще не синхронізовано |
+| Assigned to #`{n}` | Задачу #`{n}` призначено тобі |
+| Unassigned from #`{n}` | Задачу #`{n}` більше не призначено тобі |
 | `{n}` list<br>`{n}` lists | **1, 21, 31:** `{n}` список<br>**2, 3, 4:** `{n}` списки<br>**0, 5, 6:** `{n}` списків<br>**0.5:** `{n}` списку |
 | Explored {list} | Досліджено: {list} |
 | Exploring {list} | Досліджує {list} |
@@ -383,6 +388,21 @@ part translated by its own entry ("Weekly limit", "{n}% used", "Resets in
 | `{label}` · `{label2}` | `{label}` · `{label2}` |
 | `{label}`: `{label2}`. `{label3}` | `{label}`: `{label2}`. `{label3}` |
 
+## The GitHub plugin's list: column "Updated"
+
+The time in the column "Updated" of the GitHub plugin's list of issues and
+pull requests (`dict/uk/patterns.json`, the entries with
+`"place": "github-list-time"`). The column is 56 px wide, too narrow for
+the general times above ("12h ago"), which would wrap to two lines; these
+shorter forms hold in that column only, under its header "Updated". Every
+other time keeps the general templates.
+
+| English | Translation |
+|---|---|
+| `{n}`m ago | `{n}` хв |
+| `{n}`h ago | `{n}` год |
+| `{n}`d ago | `{n}` дн. |
+
 ## Context-dependent translations
 
 Strings translated differently in one place of bb
@@ -489,6 +509,14 @@ Lines of the English column are spellings of the same sentence.
 | Showing the first │ \[…\] │ changed files. Additional changes are omitted. | Показано перші змінені файли: │ \[…\] │ — решту змін пропущено. | Diff tab: a diff with more files than bb lists; bb writes "Showing the first ", the number of files it shows and " changed files. Additional changes are omitted." as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230) |
 | Showing the first │ \[…\] │ entries; this project is larger. | Показано перші елементи: │ \[…\] │ — у проєкті їх більше. | Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes "Showing the first ", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and " entries; this project is larger." as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230) |
 | `{n}`+ file │ · shown<br>`{n}`+ files │ · shown | **1, 21, 31:** `{n}`+ файл │ · показано:<br>**2, 3, 4:** `{n}`+ файли │ · показано:<br>**0, 5, 6:** `{n}`+ файлів │ · показано:<br>**0.5:** `{n}`+ файлу │ · показано: | Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes "\<n\>+ file(s)" (the number of files it shows, raw, the plural s by English rules) and " · shown " as two text nodes of the summary span, then its own element with "+\<i\> -\<d\>", which stays as written; alone (no insertions or deletions) the count is the template "{n}+ file\|{n}+ files" (#236) |
+| opened this issue · updated │ `{n}`m ago | відкрив задачу · оновлено │ `{n}` хв тому | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in minutes ("{n}m ago") as two text nodes (#253) |
+| opened this issue · updated │ `{n}`h ago | відкрив задачу · оновлено │ `{n}` год тому | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in hours ("{n}h ago") as two text nodes (#253) |
+| opened this issue · updated │ `{n}`d ago | відкрив задачу · оновлено │ `{n}` дн. тому | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`m ago | відкрив пул-реквест · оновлено │ `{n}` хв тому | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in minutes ("{n}m ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`h ago | відкрив пул-реквест · оновлено │ `{n}` год тому | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in hours ("{n}h ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`d ago | відкрив пул-реквест · оновлено │ `{n}` дн. тому | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
+| `{n}` │ / │ `{n2}` │ passing | `{n}` │ / │ `{n2}` │ пройдено | GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, "/", the count of checks and " passing" as four text nodes (#253) |
+| `{n}` │ / │ `{n2}` │ passing │ · `{n3}` failing | `{n}` │ / │ `{n2}` │ пройдено │ · не пройдено: `{n3}` | GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, "/", the count of checks, " passing" and " · \<n\> failing" as five text nodes (#253) |
 
 ## Window titles
 

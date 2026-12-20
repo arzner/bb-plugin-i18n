@@ -18,6 +18,7 @@ import {
   REGISTRY,
   nameHintsFor,
   usagePanelFor,
+  githubListTimeFor,
 } from "./engine.js";
 import { compilePluginNames, type PluginNameEntry } from "./plugin-names.js";
 import { ADJACENT_NAMES, describePlace, namesIn, readingsIn, type NamePlace } from "./name-hints.js";
@@ -146,6 +147,13 @@ export interface Explanation {
    * match. Absent when there is nothing.
    */
   readonly usagePanel?: readonly UsagePanelExplanation[];
+  /**
+   * What the column "Updated" of the GitHub plugin's list shows for the
+   * text, a time of bb's, in the language's short form there (#254,
+   * github-list-time.ts); anywhere else these entries never match. Absent
+   * when there is none, and when the user dictionary has the text.
+   */
+  readonly githubListTime?: { readonly translation: string; readonly file: string };
 }
 
 const fileMaps = new Map<DictionaryLocale, ReadonlyMap<string, string>>();
@@ -237,6 +245,8 @@ export function explain(
   };
   const nameHints = userEntry ? [] : nameHintsOf(locale, text, shownPlugin, label, known);
   const usagePanel = usagePanelOf(locale, text, overrides);
+  const listTime = githubListTimeFor(locale, overrides)?.(text) ?? null;
+  const githubListTime = listTime === null ? {} : { githubListTime: { translation: listTime, file: `dict/${locale}/patterns.json` } };
   if (resolution.skipped !== undefined) {
     return {
       locale,
@@ -247,6 +257,7 @@ export function explain(
       reason: resolution.skipped,
       ...(nameHints.length > 0 ? { nameHints } : {}),
       ...(usagePanel.length > 0 ? { usagePanel } : {}),
+      ...githubListTime,
     };
   }
   const context = contextEntriesOf(locale, text, resolution.key, dictionary, overrides);
@@ -259,6 +270,7 @@ export function explain(
     ...(context.length > 0 ? { context } : {}),
     ...(nameHints.length > 0 ? { nameHints } : {}),
     ...(usagePanel.length > 0 ? { usagePanel } : {}),
+    ...githubListTime,
     // The ids as bb names the plugins; "<marketplace>/<id>" is only an address.
     ...(plugin !== undefined && translated
       ? { pluginName: { ids: [...plugin.ids].filter((id) => !id.includes("/")).sort() } }
@@ -487,12 +499,16 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
     lines.push(`translation: ${REASONS[explanation.reason](explanation.locale)}`);
   } else if (
     explanation.source === null &&
-    (explanation.context !== undefined || explanation.nameHints !== undefined || explanation.usagePanel !== undefined)
+    (explanation.context !== undefined ||
+      explanation.nameHints !== undefined ||
+      explanation.usagePanel !== undefined ||
+      explanation.githubListTime !== undefined)
   ) {
     const places = [
       explanation.context && "context",
       explanation.nameHints && "name hint",
       explanation.usagePanel && "usage panel",
+      explanation.githubListTime && "GitHub list",
     ]
       .filter(Boolean)
       .join(" and ");
@@ -530,6 +546,12 @@ export function formatExplanation(explanation: Explanation, options: FormatOptio
     const window = entry.window === undefined ? "" : ` when its window is ${JSON.stringify(entry.window)}`;
     lines.push(`${label}${entry.translation}, ${USAGE_PANEL_PLACES[entry.where]} in the sidebar's usage panel${window} (${entry.file})`);
   });
+  if (explanation.githubListTime !== undefined) {
+    lines.push(
+      `GitHub list: ${explanation.githubListTime.translation}, as the time in the column "Updated" of the GitHub plugin's list ` +
+        `of issues and pull requests (${explanation.githubListTime.file})`,
+    );
+  }
   if (explanation.pluginName !== undefined) {
     const ids = explanation.pluginName.ids.join(", ");
     lines.push(

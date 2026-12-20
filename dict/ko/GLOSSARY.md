@@ -798,3 +798,25 @@ and of the select on an issue's page are the issue's states, 열림 and 닫힘,
 like the button's word (the general "Open" is the action 열기). The toasts
 name the issue (이슈 #12 닫힘); the number is the issue's, not a count. The
 list's column header 담당자 fits its 80 px column.
+
+## GitHub plugin's sync line, a body's first line, checks, assign toasts and the list's times (#253, #254, #257)
+
+| English | Korean |
+|---|---|
+| {n} repo · synced {label} / {n} repos · synced {label} (the sync line in the plugin's page header; `{label}` is a time, "5m ago") | 리포지토리 {n}개 · {label} 동기화됨 |
+| {n} repo · synced never (the same line before the first sync) | 리포지토리 {n}개 · 동기화 안 됨 |
+| &lt;login&gt; opened this issue · updated &lt;time&gt; (the first line of an issue's body, a row entry; the login stays as written) | &lt;login&gt; 님이 이 이슈를 작성함 · 5분 전 업데이트됨 |
+| &lt;login&gt; opened this pull request · updated &lt;time&gt; (the first line of a pull request's body, a row entry) | &lt;login&gt; 님이 이 풀 리퀘스트를 작성함 · 1일 전 업데이트됨 |
+| &lt;n&gt;/&lt;all&gt; passing (the summary of a pull request's checks, a row entry) | 12/14 통과 |
+| &lt;n&gt;/&lt;all&gt; passing · &lt;n&gt; failing (the same with failing checks, a row entry) | 12/14 통과 · 2 실패 |
+| Assigned to #{n} (the toast after "Assign to me" in a row's menu) | 이슈 #{n} 나에게 할당됨 |
+| Unassigned from #{n} (the toast after "Unassign me") | 이슈 #{n} 나에게서 할당 해제됨 |
+
+The login opens the body's first line and stays as written; 님이 follows it
+(a login takes no particle of its own), 작성함 the hint 작성자 ("opened by")
+and the -함 of the review states (승인함). The checks' summary keeps bb's
+"12/14" with 통과 and 실패 (검사 통과 / 검사 실패). The toasts name the issue like
+이슈 #12 닫힘 and follow 나에게 할당 / 나에게서 할당 해제. The list's column
+"Updated" keeps the general times: 20시간 전 (51 px) fits its 56 px. Titles,
+labels, check names and logins in the plugin stay as their authors wrote
+them (#257).

@@ -762,3 +762,24 @@ the select on an issue's page are the issue's states, オープン and クロー
 the button's word (the general "Open" is the action 開く). The toasts name
 the issue (Issue #12 をクローズしました); the number is the issue's, not a count.
 The list's column header 担当者 fits its 80 px column.
+
+## GitHub plugin's sync line, a body's first line, checks, assign toasts and the list's times (#253, #254, #257)
+
+| English | Japanese |
+|---|---|
+| {n} repo · synced {label} / {n} repos · synced {label} (the sync line in the plugin's page header; `{label}` is a time, "5m ago") | リポジトリ {n}件 · {label}に同期 |
+| {n} repo · synced never (the same line before the first sync) | リポジトリ {n}件 · 未同期 |
+| &lt;login&gt; opened this issue · updated &lt;time&gt; (the first line of an issue's body, a row entry; the login stays as written) | &lt;login&gt; がこの Issue を作成 · 5分前に更新 |
+| &lt;login&gt; opened this pull request · updated &lt;time&gt; (the first line of a pull request's body, a row entry) | &lt;login&gt; がこのプルリクエストを作成 · 1日前に更新 |
+| &lt;n&gt;/&lt;all&gt; passing (the summary of a pull request's checks, a row entry) | 12/14 成功 |
+| &lt;n&gt;/&lt;all&gt; passing · &lt;n&gt; failing (the same with failing checks, a row entry) | 12/14 成功 · 2 失敗 |
+| Assigned to #{n} (the toast after "Assign to me" in a row's menu) | Issue #{n} を自分に割り当てました |
+| Unassigned from #{n} (the toast after "Unassign me") | Issue #{n} の自分の割り当てを解除しました |
+
+The login opens the body's first line and stays as written; が and 作成 follow
+the hint 作成者 ("opened by"), the time ends the line as 5分前に更新. The checks'
+summary keeps bb's "12/14" with 成功 and 失敗 (チェック成功 / チェック失敗). The
+toasts name the issue like Issue #12 をクローズしました and follow 自分に割り当て.
+The list's column "Updated" keeps the general times: 20時間前 (51 px) fits its
+56 px. Titles, labels, check names and logins in the plugin stay as their
+authors wrote them (#257).
