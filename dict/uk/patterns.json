@@ -262,5 +262,11 @@
   { "en": "Needs recovery: {message}", "uk": "Потрібне відновлення: {message}" },
   { "en": "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", "uk": "Потрібне відновлення: {message} Перевір теку середовища, потім виконай bb environment cleanup {name} --recover." },
   { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", "uk": "Збій провайдера машин «{name}» (плагін «{name2}»): {message}" },
-  { "en": "Creating {name}…", "uk": "Створення {name}…" }
+  { "en": "Creating {name}…", "uk": "Створення {name}…" },
+  { "en": "{n}+ file|{n}+ files", "uk": "{n}+ файл|{n}+ файли|{n}+ файлів|{n}+ файлу" },
+  { "en": "{n} of {n2} files", "uk": "{n} з {n2} файлу|{n} з {n2} файлів|{n} з {n2} файлів|{n} з {n2} файлу" },
+  { "en": "{n} of {n2}+ files", "uk": "{n} з {n2}+ файлу|{n} з {n2}+ файлів|{n} з {n2}+ файлів|{n} з {n2}+ файлу" },
+  { "en": "{n} of {n2} changed files match the filter", "uk": "Змінених файлів, що відповідають фільтру: {n} з {n2}" },
+  { "en": "{n} of {n2}+ changed files match the filter", "uk": "Змінених файлів, що відповідають фільтру: {n} з {n2}+" },
+  { "en": "No files match “{name}”", "uk": "Немає файлів, що відповідають «{name}»" }
 ]

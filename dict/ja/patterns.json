@@ -260,5 +260,11 @@
   { "en": "Needs recovery: {message}", "ja": "復旧が必要です：{message}" },
   { "en": "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", "ja": "復旧が必要です：{message} 環境のフォルダーを確認してから、bb environment cleanup {name} --recover を実行してください。" },
   { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", "ja": "マシンプロバイダー「{name}」（プラグイン「{name2}」）が失敗しました：{message}" },
-  { "en": "Creating {name}…", "ja": "{name} を作成しています…" }
+  { "en": "Creating {name}…", "ja": "{name} を作成しています…" },
+  { "en": "{n}+ file|{n}+ files", "ja": "{n}+個のファイル" },
+  { "en": "{n} of {n2} files", "ja": "{n2}個中{n}個のファイル" },
+  { "en": "{n} of {n2}+ files", "ja": "{n2}+個中{n}個のファイル" },
+  { "en": "{n} of {n2} changed files match the filter", "ja": "変更されたファイル {n2} 件中 {n} 件がフィルターに一致しています" },
+  { "en": "{n} of {n2}+ changed files match the filter", "ja": "変更されたファイル {n2}+ 件中 {n} 件がフィルターに一致しています" },
+  { "en": "No files match “{name}”", "ja": "「{name}」に一致するファイルはありません" }
 ]

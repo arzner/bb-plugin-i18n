@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 194 |
+| templates | 200 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
-| sentences translated as one unit | 69 |
+| sentences translated as one unit | 70 |
 | window titles | 40 |
 
 ## Strings
@@ -282,6 +282,12 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | 復旧が必要です：{message} 環境のフォルダーを確認してから、bb environment cleanup `{name}` --recover を実行してください。 |
 | The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | マシンプロバイダー「`{name}`」（プラグイン「`{name2}`」）が失敗しました：{message} |
 | Creating `{name}`… | `{name}` を作成しています… |
+| `{n}`+ file<br>`{n}`+ files | `{n}`+個のファイル |
+| `{n}` of `{n2}` files | `{n2}`個中`{n}`個のファイル |
+| `{n}` of `{n2}`+ files | `{n2}`+個中`{n}`個のファイル |
+| `{n}` of `{n2}` changed files match the filter | 変更されたファイル `{n2}` 件中 `{n}` 件がフィルターに一致しています |
+| `{n}` of `{n2}`+ changed files match the filter | 変更されたファイル `{n2}`+ 件中 `{n}` 件がフィルターに一致しています |
+| No files match “`{name}`” | 「`{name}`」に一致するファイルはありません |
 
 ## Hints with the name their place shows
 
@@ -484,6 +490,7 @@ Lines of the English column are spellings of the same sentence.
 | Too large to display ( │ \[…\] │ changed lines). | 差分が大きすぎて表示できません（ │ \[…\] │ 行の変更）。 | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
 | Showing the first │ \[…\] │ changed files. Additional changes are omitted. | 最初の │ \[…\] │ 件の変更されたファイルを表示しています。残りの変更は省略されています。 | Diff tab: a diff with more files than bb lists; bb writes "Showing the first ", the number of files it shows and " changed files. Additional changes are omitted." as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230) |
 | Showing the first │ \[…\] │ entries; this project is larger. | 最初の │ \[…\] │ 件の項目を表示しています。このプロジェクトにはさらに項目があります。 | Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes "Showing the first ", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and " entries; this project is larger." as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230) |
+| `{n}`+ file │ · shown<br>`{n}`+ files │ · shown | `{n}`+個のファイル │ · 表示部分 | Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes "\<n\>+ file(s)" (the number of files it shows, raw, the plural s by English rules) and " · shown " as two text nodes of the summary span, then its own element with "+\<i\> -\<d\>", which stays as written; alone (no insertions or deletions) the count is the template "{n}+ file\|{n}+ files" (#236) |
 | opened this issue · updated │ `{n}`m ago | がこの Issue を作成 · │ `{n}`分前に更新 | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in minutes ("{n}m ago") as two text nodes (#253) |
 | opened this issue · updated │ `{n}`h ago | がこの Issue を作成 · │ `{n}`時間前に更新 | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in hours ("{n}h ago") as two text nodes (#253) |
 | opened this issue · updated │ `{n}`d ago | がこの Issue を作成 · │ `{n}`日前に更新 | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in days ("{n}d ago") as two text nodes (#253) |

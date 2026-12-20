@@ -55,12 +55,12 @@ generated from the dictionary files named in the column File by
 | same as English | 133 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 192 |
+| templates | 198 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 74 |
+| sentences translated as one unit | 75 |
 | window titles | 37 |
 
 ## Strings
@@ -285,6 +285,12 @@ examples of the numbers it is used for.
 | Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Wiederherstellung erforderlich: {message} Prüfe den Ordner der Umgebung und führe dann bb environment cleanup `{name}` --recover aus. |
 | The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | Rechneranbieter „`{name}`“ (Plugin „`{name2}`“) fehlgeschlagen: {message} |
 | Creating `{name}`… | `{name}` wird erstellt… |
+| `{n}`+ file<br>`{n}`+ files | **1:** `{n}`+ Datei<br>**0, 2, 3:** `{n}`+ Dateien |
+| `{n}` of `{n2}` files | **1:** `{n}` von `{n2}` Datei<br>**0, 2, 3:** `{n}` von `{n2}` Dateien |
+| `{n}` of `{n2}`+ files | **1:** `{n}` von `{n2}`+ Datei<br>**0, 2, 3:** `{n}` von `{n2}`+ Dateien |
+| `{n}` of `{n2}` changed files match the filter | Zum Filter passende geänderte Dateien: `{n}` von `{n2}` |
+| `{n}` of `{n2}`+ changed files match the filter | Zum Filter passende geänderte Dateien: `{n}` von `{n2}`+ |
+| No files match “`{name}`” | Keine Dateien passen zu „`{name}`“ |
 
 ## Hints with the name their place shows
 
@@ -508,6 +514,7 @@ Lines of the English column are spellings of the same sentence.
 | Too large to display ( │ \[…\] │ changed lines). | Diff zu groß für die Anzeige ( │ \[…\] │ geänderte Zeilen). | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
 | Showing the first │ \[…\] │ changed files. Additional changes are omitted. | Die ersten geänderten Dateien werden angezeigt: │ \[…\] │ – weitere Änderungen werden ausgelassen. | Diff tab: a diff with more files than bb lists; bb writes "Showing the first ", the number of files it shows and " changed files. Additional changes are omitted." as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230) |
 | Showing the first │ \[…\] │ entries; this project is larger. | Die ersten Einträge werden angezeigt: │ \[…\] │ – das Projekt ist größer. | Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes "Showing the first ", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and " entries; this project is larger." as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230) |
+| `{n}`+ file │ · shown<br>`{n}`+ files │ · shown | **1:** `{n}`+ Datei │ · angezeigt:<br>**0, 2, 3:** `{n}`+ Dateien │ · angezeigt: | Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes "\<n\>+ file(s)" (the number of files it shows, raw, the plural s by English rules) and " · shown " as two text nodes of the summary span, then its own element with "+\<i\> -\<d\>", which stays as written; alone (no insertions or deletions) the count is the template "{n}+ file\|{n}+ files" (#236) |
 | opened this issue · updated │ `{n}`m ago | hat das Issue geöffnet · aktualisiert │ vor `{n}` Min. | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in minutes ("{n}m ago") as two text nodes (#253) |
 | opened this issue · updated │ `{n}`h ago | hat das Issue geöffnet · aktualisiert │ vor `{n}` Std. | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in hours ("{n}h ago") as two text nodes (#253) |
 | opened this issue · updated │ `{n}`d ago | **1:** hat das Issue geöffnet · aktualisiert │ vor `{n}` Tag<br>**0, 2, 3:** hat das Issue geöffnet · aktualisiert │ vor `{n}` Tagen | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in days ("{n}d ago") as two text nodes (#253) |

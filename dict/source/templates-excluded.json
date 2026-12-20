@@ -110,6 +110,13 @@
     "why": "A machine's lifecycle message that bb's server builds with a fixed sentence in a slot (`needsRecoveryMessage` with the recovery hint of an environment whose cleanup needs recovery, #268): the template \"Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.\" spells the hint out, so the shape check cannot see it; the message without the hint is \"Needs recovery: {message}\".",
     "shapes": [
       "Needs recovery: {} {}"
+      ]
+    },
+    {
+    "why": "Translated by two templates each, one without and one with the \"+\" bb writes after the total of a diff it cut off (the Git plugin's toolbar summary of a filtered diff, #236): \"{n} of {n2} files\" and \"{n} of {n2}+ files\", \"{n} of {n2} changed files match the filter\" and \"{n} of {n2}+ changed files match the filter\"; the shape's slot right after the total is that \"+\" or nothing, which the shape check reads as a placeholder no template has.",
+    "shapes": [
+      "{} of {}{} changed files match the filter",
+      "{} of {}{} files"
     ]
   },
   {
@@ -600,7 +607,6 @@
       "No cell found around position {}",
       "No cell with offset {} found",
       "No cookies were imported from {}",
-      "No files match “{}”",
       "No files of {} or more in archived threads.",
       "No group element found for id \"{}\"",
       "No group found for id \"{}\"",
@@ -1215,8 +1221,6 @@
       "{} of {} or more sit in the thread storage of {}. Deleting them keeps smaller files like reports, and conversation history isn’t affected.",
       "{} of {} tools.",
       "{} of {} {} complete",
-      "{} of {}{} changed files match the filter",
-      "{} of {}{} files",
       "{} offline.",
       "{} on for agents",
       "{} on no branch",
@@ -1301,7 +1305,6 @@
       "{}#msg={}",
       "{}'s GitHub avatar",
       "{}'s avatar",
-      "{}+ file{}",
       "{}+ results",
       "{}, automatically",
       "{}, but this provider offers no models for that kind of sign-in",

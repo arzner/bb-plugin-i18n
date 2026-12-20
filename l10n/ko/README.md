@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 194 |
+| templates | 200 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 67 |
+| sentences translated as one unit | 68 |
 | window titles | 40 |
 
 ## Strings
@@ -282,6 +282,12 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | 복구 필요: {message} 환경 폴더를 확인한 다음 bb environment cleanup `{name}` --recover를 실행하세요. |
 | The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | 머신 공급자 "`{name}`"(플러그인 "`{name2}`") 실패: {message} |
 | Creating `{name}`… | `{name}` 만드는 중… |
+| `{n}`+ file<br>`{n}`+ files | 파일 `{n}`+개 |
+| `{n}` of `{n2}` files | 파일 `{n2}`개 중 `{n}`개 |
+| `{n}` of `{n2}`+ files | 파일 `{n2}`+개 중 `{n}`개 |
+| `{n}` of `{n2}` changed files match the filter | 변경된 파일 `{n2}`개 중 `{n}`개가 필터와 일치합니다 |
+| `{n}` of `{n2}`+ changed files match the filter | 변경된 파일 `{n2}`+개 중 `{n}`개가 필터와 일치합니다 |
+| No files match “`{name}`” | “`{name}`”에 일치하는 파일 없음 |
 
 ## Hints with the name their place shows
 
@@ -483,6 +489,7 @@ Lines of the English column are spellings of the same sentence.
 | Too large to display ( │ \[…\] │ changed lines). | diff가 너무 커서 표시할 수 없습니다( │ \[…\] │ 줄 변경됨). | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
 | Showing the first │ \[…\] │ changed files. Additional changes are omitted. | 처음 │ \[…\] │ 개의 변경된 파일만 표시합니다. 나머지 변경 사항은 생략되었습니다. | Diff tab: a diff with more files than bb lists; bb writes "Showing the first ", the number of files it shows and " changed files. Additional changes are omitted." as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230) |
 | Showing the first │ \[…\] │ entries; this project is larger. | 처음 │ \[…\] │ 개 항목만 표시합니다. 이 프로젝트에는 항목이 더 있습니다. | Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes "Showing the first ", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and " entries; this project is larger." as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230) |
+| `{n}`+ file │ · shown<br>`{n}`+ files │ · shown | 파일 `{n}`+개 │ · 표시된 부분 | Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes "\<n\>+ file(s)" (the number of files it shows, raw, the plural s by English rules) and " · shown " as two text nodes of the summary span, then its own element with "+\<i\> -\<d\>", which stays as written; alone (no insertions or deletions) the count is the template "{n}+ file\|{n}+ files" (#236) |
 | opened this issue · updated │ `{n}`m ago | 님이 이 이슈를 작성함 · │ `{n}`분 전 업데이트됨 | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in minutes ("{n}m ago") as two text nodes (#253) |
 | opened this issue · updated │ `{n}`h ago | 님이 이 이슈를 작성함 · │ `{n}`시간 전 업데이트됨 | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in hours ("{n}h ago") as two text nodes (#253) |
 | opened this issue · updated │ `{n}`d ago | 님이 이 이슈를 작성함 · │ `{n}`일 전 업데이트됨 | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
