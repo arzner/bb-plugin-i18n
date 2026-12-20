@@ -3,6 +3,23 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.39 (bb 0.52.0)
+
+- Russian, three labels of the thread page that stayed English (#258,
+  contributed by themaddoxed in #259):
+  - The compact label of the permission mode "Accept Edits" in a narrow
+    composer, "Edits", reads «Правки», the word of the full label
+    «Принятие правок».
+  - A provider's session mode "Build" (OpenCode's default agent, next to
+    "Plan") reads «Сборка», and the mode button's hints "Session Mode:
+    Build" and "Session Mode: Plan" read «Режим сессии: Сборка» and
+    «Режим сессии: План», like the button.
+  - The workspace's open button and its command, "Open folder in
+    Sublime Text (⌘ O)" and "Open folder in Sublime Text", have templates;
+    the app's name stays as bb writes it.
+  - The glossary has a section for the composer's permission and session
+    modes.
+
 ## 0.12.38 (bb 0.52.0)
 
 - The GitHub plugin's filter and list of issues (#235), in all nine
