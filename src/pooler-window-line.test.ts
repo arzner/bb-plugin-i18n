@@ -183,7 +183,7 @@ describe.each(REGISTRY)("the Account Pooler's window line \"… · other account
     }
   });
 
-  it("uses the reset's wording of the usage views for the hours and minutes", () => {
+  it("uses the reset's wording of the usage views for the hours, the minutes and the date", () => {
     // The usage views write "Resets in 2 hr 5 min"; the pool writes "resets
     // in 2h 5m". The line says it in the same words as the usage views.
     const views = usual("Resets in 2 hr 5 min");
@@ -192,6 +192,10 @@ describe.each(REGISTRY)("the Account Pooler's window line \"… · other account
     expect(own.toLowerCase()).toBe(views.toLowerCase());
     const minutes = show(pieces("42%", "resets in 45m", 90)).split(" · ")[1]!;
     expect(minutes.toLowerCase()).toBe(usual("Resets in 45 min").toLowerCase());
+    for (const date of ["Dec 22", "22 дек.", "12月22日"]) {
+      const day = show(pieces("7%", `resets ${date}`, 90)).split(" · ")[1]!;
+      expect(day.toLowerCase(), date).toBe(usual(`Resets ${date}`).toLowerCase());
+    }
   });
 
   it("translates each window of the dialog, and the window's label as usual", () => {

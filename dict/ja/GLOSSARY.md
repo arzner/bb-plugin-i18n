@@ -672,8 +672,8 @@ machine's name stay as bb wrote them: "3時間前 · Server".
 
 The same dialog's line under each usage window (#241) is a row entry: bb's usage
 ("42%" or "—") stays as written, then the reset if the window has one, then
-"· other accounts preferred from <n>%" as "{n}%以上でほかのアカウントを優先". The reset in the words of the usage views' “…後にリセット”:
-"— · 98%以上でほかのアカウントを優先", "42% · 2時間5分後にリセット · 90%以上でほかのアカウントを優先"; the other forms “45分後にリセット”, “リセット：Dec 22” (the date in the
+"· other accounts preferred from <n>%" as "{n}%以上でほかのアカウントを優先". The reset in the words of the usage views' 「…後にリセット」:
+"— · 98%以上でほかのアカウントを優先", "42% · 2時間5分後にリセット · 90%以上でほかのアカウントを優先"; the other forms 「45分後にリセット」, 「リセット：Dec 22」 (the date in the
 browser's format, kept as written).
 
 ## Question card with several questions (#180)
