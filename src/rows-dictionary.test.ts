@@ -1525,7 +1525,11 @@ describe.each(REGISTRY)("a row bb moves after a row that holds a piece of anothe
  * to the second: the first row comes apart, and a first render gives "New"
  * to "branch" ("New branch"), leaving "assigned to" alone. So does the
  * plugin, whatever order bb puts the two rows back in and whether the
- * second one stood there already, in every language.
+ * second one stood there already, in every language. Two more shapes
+ * (review 1): bb adds words before both rows, so that a third row takes
+ * the first one's lead after "branch" was read in the same pass; and bb
+ * fills the first row's element past what a row can hold, with "New" and
+ * the second row in an element inside it.
  */
 describe.each(REGISTRY)("a row that comes apart beside a row that would take its piece (#250) in %s", (locale) => {
   const PAGE =
@@ -1535,9 +1539,10 @@ describe.each(REGISTRY)("a row that comes apart beside a row that would take its
   /** bb's change to the first row `r1` off the page. */
   const change = (r1: Element) => r1.children[1]!.before("other ");
   /** bb's updates; `pause` lets the plugin see each one. */
-  const CASES: readonly [string, (pause: () => Promise<void>) => Promise<void>][] = [
+  const CASES: readonly (readonly [string, string, (pause: () => Promise<void>) => Promise<void>])[] = [
     [
       "both rows put back side by side in a new element (the issue)",
+      PAGE,
       async (pause) => {
         const [r1, r2] = [byId("r1"), byId("r2")];
         r1.remove();
@@ -1549,6 +1554,7 @@ describe.each(REGISTRY)("a row that comes apart beside a row that would take its
     ],
     [
       "the second row put back first, the first before it",
+      PAGE,
       async (pause) => {
         const [r1, r2] = [byId("r1"), byId("r2")];
         r1.remove();
@@ -1561,6 +1567,7 @@ describe.each(REGISTRY)("a row that comes apart beside a row that would take its
     ],
     [
       "the first row put back before the second, which stood there already",
+      PAGE,
       async (pause) => {
         byId("c").append(byId("r2"));
         await pause();
@@ -1574,6 +1581,7 @@ describe.each(REGISTRY)("a row that comes apart beside a row that would take its
     ],
     [
       "both rows moved on into an element of their own",
+      PAGE,
       async (pause) => {
         byId("c").append(byId("r2"));
         await pause();
@@ -1586,24 +1594,49 @@ describe.each(REGISTRY)("a row that comes apart beside a row that would take its
         byId("c").append(box);
       },
     ],
+    [
+      "words added before both rows, read after the second row's word",
+      `<main>Waiting for approval <div id="p"><span>Waiting for approval <i>to run</i> <b><i>New</i></b></span> ` +
+        `<span>branch <i>assigned to</i> parent</span></div></main>`,
+      async (pause) => {
+        byId("p").append(" ");
+        await pause();
+        byId("p").before("to run ");
+        byId("p").append(" ");
+      },
+    ],
+    [
+      "the first row's element filled past a row, the second row put inside it beside New",
+      `<div id="r1">Waiting for approval <i>to run</i> <div id="p"><b><i><u>New</u></i></b></div></div>` +
+        `<span id="r2">branch <i>assigned to</i> parent</span>`,
+      async (pause) => {
+        const [r1, r2, p] = [byId("r1"), byId("r2"), byId("p")];
+        r1.remove();
+        r2.remove();
+        await pause();
+        p.append(" ", r2);
+        r1.append(...Array.from({ length: 65 }, () => " "));
+        document.body.append(r1);
+      },
+    ],
   ];
 
   describe.each(USERS)("%s", (_, user) => {
-    it.each(CASES)("reads as a first render: %s", async (_case, steps) => {
-      document.body.innerHTML = PAGE;
+    it.each(CASES)("reads as a first render: %s", async (_case, page, steps) => {
+      document.body.innerHTML = page;
       const tr = begin(locale, user);
       await steps(() => settle(tr));
       for (let flush = 0; flush < 4; flush += 1) await settle(tr);
       const late = shown();
       tr.stop();
       translator = null;
-      document.body.innerHTML = PAGE;
+      document.body.innerHTML = page;
       await steps(async () => {});
-      const page = document.body.cloneNode(true) as HTMLElement;
-      const first = firstRender(locale, user, () => document.body.replaceChildren(...page.childNodes));
+      const final = document.body.cloneNode(true) as HTMLElement;
+      const first = firstRender(locale, user, () => document.body.replaceChildren(...final.childNodes));
       expect(late).toEqual(first);
       // "New branch" as one row, its two pieces translated.
-      expect(first).toEqual(expect.arrayContaining([...NEW_BRANCH_SHOWN[locale]!]));
+      expect(first.map((text) => text.trim())).toEqual(expect.arrayContaining([...NEW_BRANCH_SHOWN[locale]!]));
     });
   });
 });

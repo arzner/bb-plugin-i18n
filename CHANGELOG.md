@@ -14,7 +14,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   button's `title` and value still "branch". The branch picker's own
   "New branch" (one button, two spans) stays one row, and a value in a
   control of its own (a thread's link, the recipient's mention after
-  "Sent to") still completes the row around it.
+  "Sent to") still completes the row around it. A link that gets or
+  loses its address, or an element that gets or loses a control's role,
+  has the rows around it read again.
 - A row word whose row is held by a row before it, or that finds no row
   while bb's moved row is checked, waits where it looked, as on a first
   render (#250). When bb takes that row apart in the same update, the
@@ -22,8 +24,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   page and put back beside "branch assigned to parent", now reads
   «Ожидание одобрения other to run Новая ветка назначено parent», as a
   first render does, whatever order bb puts the rows back in and whether
-  the second row stood there already. README → Known limitations no
-  longer lists it.
+  the second row stood there already, also where the word was read
+  earlier in the same update and where the first row's element grew too
+  large to read whole. README → Known limitations no longer lists it.
 
 ## 0.12.60 (bb 0.52.0)
 

@@ -393,6 +393,19 @@ describe("a row and the controls bb renders (#164)", () => {
     expect(shown()).toEqual(["Ожидание одобрения", "на запуск", "ls"]);
   });
 
+  it.each([
+    ["gives a link its address", `<a id="x">`, "</a>", (x: Element) => x.setAttribute("href", "/x")],
+    ["takes a link's address away", `<a id="x" href="/x">`, "</a>", (x: Element) => x.removeAttribute("href")],
+    ["gives an element a control's role", `<span id="x">`, "</span>", (x: Element) => x.setAttribute("role", "button")],
+    ["takes a control's role away", `<span id="x" role="button">`, "</span>", (x: Element) => x.removeAttribute("role")],
+    ["turns a control's role into another control's", `<span id="x" role="button">`, "</span>", (x: Element) => x.setAttribute("role", "option")],
+  ])("reads the row again as on a first render when bb %s around a translated piece", async (_, open, close, change) => {
+    const build = () =>
+      void (root.innerHTML = `<div><span id="list">${open}<span>Waiting for approval</span>${close} <span>to run</span> <span>ls</span></span></div>`);
+    const { late, first } = await lateAndFirst(() => start(), build, () => change(document.getElementById("x")!));
+    expect(late).toEqual(first);
+  });
+
   it("does not join a button bb adds beside a row word's button later, as on a first render", async () => {
     const button = (text: string) => `<button type="button"><span>${text}</span></button>`;
     const build = () => void (root.innerHTML = `<div id="list">${button(PIECES[0]!)}${button(PIECES[1]!)}</div>`);
