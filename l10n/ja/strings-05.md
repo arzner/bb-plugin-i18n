@@ -918,6 +918,6 @@
 | → compare side by side | → 並べて比較 | ToolsView (text) | `src/bb-0.51-07.json` |
 | → fix thread opened | → 修正用のスレッドを開きました | ToolsView (text) | `src/bb-0.51-07.json` |
 | → rendering first cut | → 初稿をレンダリング中 | ToolsView (text) | `src/bb-0.51-07.json` |
-| ⚡ agent | ⚡ エージェント | plugin github (text) | `core.json` |
+| ⚡ agent | *kept in English on purpose* | plugin github (text) | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md)

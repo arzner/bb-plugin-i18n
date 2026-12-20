@@ -17,7 +17,10 @@
  * - "details ↗", the link after a check's name (`Nl`), and "⚡ agent", the
  *   badge of a thread linked to an issue or a pull request (`Yt`: list,
  *   pull request header, aside), with " 2" after it when several threads
- *   are linked: exact keys; the number is a text of its own.
+ *   are linked: exact keys; the number is a text of its own. Japanese and
+ *   Traditional Chinese keep bb's badge: their words are much wider, and bb
+ *   lines every linked thread's badge up beside the list's title without
+ *   wrapping or shrinking them.
  *
  * Titles, labels, check names and logins around them stay as written
  * (#257): a check named "details ↗" and a label "⚡ agent" keep their words.
@@ -113,7 +116,7 @@ const activity = (id: string, count: number) =>
   `<div class="flex flex-col gap-2"><h3 id="${id}" class="text-xs font-semibold text-muted-foreground">Activity · ${CUT}${count}</h3>` +
   `<div class="rounded-lg border border-border bg-card p-3"><p class="mb-1.5 flex items-center gap-2 text-xs text-muted-foreground">${avatar("bob")}` +
   `<span class="font-medium text-foreground">bob</span> ${CUT}· ${CUT}3h ago</p>` +
-  `<div data-markdown-preview=""><p>Activity · 3</p></div></div></div>`;
+  `<div data-markdown-preview=""><p>Activity · ${CUT}3</p><p>⚡ agent</p><p>details ↗</p><p>Files changed · ${CUT}5</p></div></div></div>`;
 
 /** The additions and deletions (`ms`), two spans of a sign and a count. */
 const changes = (additions: number, deletions: number) =>
@@ -160,79 +163,81 @@ interface Expected {
   readonly activity: string;
   readonly files: string;
   /**
-   * The header's summary after "+12 −3 " for 1, 2, 5 and 21 files. Japanese
+   * The header's summary after "+12 −3 " for 0, 1, 2, 5, 11 and 21 files
+   * (bb writes "files" for 0; Brazilian Portuguese takes its singular). Japanese
    * and Korean put their counter word right after the count, so bb's
    * " file" keeps only its leading space, at the end of the span, where the
    * line ends and the browser shows no space.
    */
-  readonly summary: readonly [string, string, string, string];
+  readonly summary: readonly [string, string, string, string, string, string];
   readonly details: string;
+  /** bb's badge; Japanese and Traditional Chinese keep it on purpose (see their glossaries). */
   readonly agent: string;
 }
 
-const FILES = [1, 2, 5, 21] as const;
+const FILES = [0, 1, 2, 5, 11, 21] as const;
 
 const EXPECTED: Readonly<Record<DictionaryLocale, Expected>> = {
   ru: {
     activity: "Активность · ",
     files: "Изменённые файлы · ",
-    summary: ["· 1 файл", "· 2 файла", "· 5 файлов", "· 21 файл"],
+    summary: ["· 0 файлов", "· 1 файл", "· 2 файла", "· 5 файлов", "· 11 файлов", "· 21 файл"],
     details: "подробнее ↗",
     agent: "⚡ агент",
   },
   uk: {
     activity: "Активність · ",
     files: "Змінені файли · ",
-    summary: ["· 1 файл", "· 2 файли", "· 5 файлів", "· 21 файл"],
+    summary: ["· 0 файлів", "· 1 файл", "· 2 файли", "· 5 файлів", "· 11 файлів", "· 21 файл"],
     details: "подробиці ↗",
     agent: "⚡ агент",
   },
   de: {
     activity: "Aktivität · ",
     files: "Geänderte Dateien · ",
-    summary: ["· 1 Datei", "· 2 Dateien", "· 5 Dateien", "· 21 Dateien"],
+    summary: ["· 0 Dateien", "· 1 Datei", "· 2 Dateien", "· 5 Dateien", "· 11 Dateien", "· 21 Dateien"],
     details: "Details ↗",
     agent: "⚡ Agent",
   },
   es: {
     activity: "Actividad · ",
     files: "Archivos cambiados · ",
-    summary: ["· 1 archivo", "· 2 archivos", "· 5 archivos", "· 21 archivos"],
+    summary: ["· 0 archivos", "· 1 archivo", "· 2 archivos", "· 5 archivos", "· 11 archivos", "· 21 archivos"],
     details: "detalles ↗",
     agent: "⚡ agente",
   },
   "pt-BR": {
     activity: "Atividade · ",
     files: "Arquivos alterados · ",
-    summary: ["· 1 arquivo", "· 2 arquivos", "· 5 arquivos", "· 21 arquivos"],
+    summary: ["· 0 arquivo", "· 1 arquivo", "· 2 arquivos", "· 5 arquivos", "· 11 arquivos", "· 21 arquivos"],
     details: "detalhes ↗",
     agent: "⚡ agente",
   },
   "zh-CN": {
     activity: "动态 · ",
     files: "已更改的文件 · ",
-    summary: ["· 1 个文件", "· 2 个文件", "· 5 个文件", "· 21 个文件"],
+    summary: ["· 0 个文件", "· 1 个文件", "· 2 个文件", "· 5 个文件", "· 11 个文件", "· 21 个文件"],
     details: "详情 ↗",
     agent: "⚡ 智能体",
   },
   "zh-TW": {
     activity: "活動 · ",
     files: "已變更的檔案 · ",
-    summary: ["· 1 個檔案", "· 2 個檔案", "· 5 個檔案", "· 21 個檔案"],
+    summary: ["· 0 個檔案", "· 1 個檔案", "· 2 個檔案", "· 5 個檔案", "· 11 個檔案", "· 21 個檔案"],
     details: "詳細資訊 ↗",
-    agent: "⚡ 代理程式",
+    agent: "⚡ agent",
   },
   ja: {
     activity: "アクティビティ · ",
     files: "変更されたファイル · ",
-    summary: ["· 1個のファイル ", "· 2個のファイル ", "· 5個のファイル ", "· 21個のファイル "],
+    summary: ["· 0個のファイル ", "· 1個のファイル ", "· 2個のファイル ", "· 5個のファイル ", "· 11個のファイル ", "· 21個のファイル "],
     details: "詳細 ↗",
-    agent: "⚡ エージェント",
+    agent: "⚡ agent",
   },
   ko: {
     activity: "활동 · ",
     files: "변경된 파일 · ",
-    summary: ["· 파일 1개 ", "· 파일 2개 ", "· 파일 5개 ", "· 파일 21개 "],
+    summary: ["· 파일 0개 ", "· 파일 1개 ", "· 파일 2개 ", "· 파일 5개 ", "· 파일 11개 ", "· 파일 21개 "],
     details: "세부 정보 ↗",
     agent: "⚡ 에이전트",
   },
@@ -245,11 +250,13 @@ it("has the expected words of every language", () => {
 describe.each(REGISTRY)("the GitHub plugin's counts and badges in %s (#290)", (locale) => {
   const expected = EXPECTED[locale];
 
-  it("translates the Activity heading with its count; a comment's Markdown keeps its words", () => {
+  it("translates the Activity heading with its count; a comment's Markdown with the same texts keeps its words", () => {
     start(locale, root(activity("issue-activity", 3) + activity("pull-activity", 12)));
     expect(textOf("issue-activity")).toBe(`${expected.activity}3`);
     expect(textOf("pull-activity")).toBe(`${expected.activity}12`);
-    for (const preview of document.querySelectorAll("[data-markdown-preview]")) expect(preview.textContent).toBe("Activity · 3");
+    for (const preview of document.querySelectorAll("[data-markdown-preview]")) {
+      expect(preview.textContent).toBe("Activity · 3⚡ agentdetails ↗Files changed · 5");
+    }
   });
 
   it("translates the Files changed heading; the additions and deletions stay", () => {
@@ -265,7 +272,7 @@ describe.each(REGISTRY)("the GitHub plugin's counts and badges in %s (#290)", (l
 
   it("translates the header row's summary and badges, the label as written", () => {
     start(locale, root(headerRow("header", 5, "⚡ agent", 2)));
-    expect(textOf("header")).toBe(`+12 −3 ${expected.summary[2]}`);
+    expect(textOf("header")).toBe(`+12 −3 ${expected.summary[3]}`);
     expect(textOf("header-label")).toBe("⚡ agent");
     expect(textOf("header-badge-0")).toBe(`${expected.agent} 1`);
     expect(textOf("header-badge-1")).toBe(`${expected.agent} 2`);
@@ -297,7 +304,7 @@ describe.each(REGISTRY)("the GitHub plugin's counts and badges in %s (#290)", (l
     await settle();
     expect(textOf("activity")).toBe(`${expected.activity}4`);
     expect(textOf("files")).toBe(`${expected.files}6+12 −3`);
-    expect(textOf("summary")).toBe(`+12 −3 ${expected.summary[1]}`);
+    expect(textOf("summary")).toBe(`+12 −3 ${expected.summary[2]}`);
     translator!.stop();
     translator = null;
     expect(textOf("activity")).toBe("Activity · 4");

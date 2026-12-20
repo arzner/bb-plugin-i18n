@@ -4879,7 +4879,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "→ compare side by side": "→ 並べて比較",
   "→ fix thread opened": "→ 修正用のスレッドを開きました",
   "→ rendering first cut": "→ 初稿をレンダリング中",
-  "⚡ agent": "⚡ エージェント",
 };
 
 export default dictionary;

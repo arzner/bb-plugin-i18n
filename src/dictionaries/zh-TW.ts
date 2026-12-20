@@ -4446,7 +4446,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "→ compare side by side": "→ 並排比較",
   "→ fix thread opened": "→ 已開啟修正對話",
   "→ rendering first cut": "→ 正在渲染初剪",
-  "⚡ agent": "⚡ 代理程式",
 };
 
 export default dictionary;

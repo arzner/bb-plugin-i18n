@@ -484,6 +484,6 @@
 | → compare side by side | → 並排比較 | ToolsView (text) | `src/bb-0.51-07.json` |
 | → fix thread opened | → 已開啟修正對話 | ToolsView (text) | `src/bb-0.51-07.json` |
 | → rendering first cut | → 正在渲染初剪 | ToolsView (text) | `src/bb-0.51-07.json` |
-| ⚡ agent | ⚡ 代理程式 | plugin github (text) | `core.json` |
+| ⚡ agent | *kept in English on purpose* | plugin github (text) | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md)

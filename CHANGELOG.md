@@ -12,9 +12,12 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "+12 −3 · 5 files" in its header with the count's plural form
   («+12 −3 · 5 файлов», «· 21 файл»), the link "details ↗" after a
   check's name («подробнее ↗») and the badge "⚡ agent" of a thread linked
-  to an issue or a pull request («⚡ агент», «⚡ агент 2»). The last two
-  were listed in `dict/source/not-ui.json` by mistake. Check names,
-  labels and titles beside them stay as written.
+  to an issue or a pull request («⚡ агент», «⚡ агент 2»; Japanese and
+  Traditional Chinese keep bb's "⚡ agent": their words are much wider,
+  and bb lines every linked thread's badge up beside the list's title
+  without wrapping or shrinking them). The last two were listed in
+  `dict/source/not-ui.json` by mistake. Check names, labels and titles
+  beside them stay as written.
 
 ## 0.12.56 (bb 0.52.0)
 
