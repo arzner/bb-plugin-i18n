@@ -1309,6 +1309,10 @@ export const PLUGIN_RESOURCE_NAME_SELECTOR = [
   '[data-bb-plugin="automations"] [data-resource-row] > span:nth-child(2) > button:first-child > span > span:first-child',
   '[data-bb-plugin="automations"] h1.truncate:first-child',
   '[data-bb-plugin="bb--skills"] h1.truncate:first-child',
+  // The path on a skill's page, its button's and its link's text (#245):
+  // a path may read like a label or end in another template's words.
+  '[data-bb-plugin="bb--skills"] button > span.truncate.font-mono:first-child',
+  '[data-bb-plugin="bb--skills"] a[target="_blank"] > span.truncate.font-mono:first-child',
   // A skill's row in the library (My skills): its name, before the badge
   // whose hint names it (#245).
   '[data-bb-plugin="bb--skills"] [data-resource-row] > span:nth-child(2) > button:first-child > span > span:first-child',

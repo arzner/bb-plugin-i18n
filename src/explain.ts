@@ -372,9 +372,12 @@ function nameHintsOf(
       // A skill's badge holds the providers bb names as its `{label}`, kept
       // as written as on the page (#245).
       const asWritten = entry.place === "skill" ? (value: string) => value : null;
+      // bb's words for the plugin a skill comes with hold no bracket; the
+      // provider's name after them may ("Tools (Codex (Beta) plugin)").
+      const fits = (reading: readonly string[]) => entry.place !== "skill" || reading.slice(1).every((name) => !/[()]/.test(name));
       const names =
         readingsIn(entry.en, text).find(
-          (reading) => rules.translate(entry.place, text, reading, shownOf(reading), asWritten ?? known) !== null,
+          (reading) => fits(reading) && rules.translate(entry.place, text, reading, shownOf(reading), asWritten ?? known) !== null,
         ) ?? namesIn(entry.en, text);
       const translation = names === null ? null : rules.translate(entry.place, text, names, shownOf(names), asWritten ?? label);
       if (names !== null && translation !== null) {

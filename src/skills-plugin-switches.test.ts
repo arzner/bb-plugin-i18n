@@ -42,7 +42,7 @@ const pageHeader = (name: string, badge: string, path = "/home/me/.claude/skills
   `<div><div><div><div><span><svg aria-hidden="true"></svg></span><div><div><h1 id="page-name" class="min-w-0 truncate text-base font-semibold">${escape(name)}</h1>` +
   `<span><span id="badge" aria-label="${escape(badge)}" tabindex="0" data-state="closed"><span><span>Shared</span></span></span></span></div>` +
   `<div><button type="button" id="path" aria-label="Copy skill path: ${escape(path)}" data-state="closed">` +
-  `<span>${escape(path.replace("/home/me", "~"))}</span><svg aria-hidden="true"></svg></button></div></div></div></div>` +
+  `<span id="path-text" class="truncate font-mono">${escape(path.replace("/home/me", "~"))}</span><svg aria-hidden="true"></svg></button></div></div></div></div>` +
   `<div><section data-resource-detail-section="definition"><div><h2>SKILL.md</h2></div>` +
   `<div><div role="alert"><svg aria-hidden="true"></svg><p id="file-error">Failed to load SKILL.md.</p></div>` +
   `<button type="button">Retry</button></div></section></div></div>`;
@@ -259,6 +259,13 @@ describe.each(REGISTRY)("the skills plugin's texts and the plugin switches in %s
       await Promise.resolve();
       instance.flush();
       expect(hint("badge")).toBe("QA is BB Official");
+      // Also one whose end reads like another template's.
+      const other = restart(SKILLS(pageHeader("git", "git is shared by QA section actions")));
+      expect(hint("badge")).not.toBe("git is shared by QA section actions");
+      document.getElementById("page-name")!.remove();
+      await Promise.resolve();
+      other.flush();
+      expect(hint("badge")).toBe("git is shared by QA section actions");
     });
 
     it("explains a badge's hint as the page shows it, the providers as written", () => {
@@ -269,6 +276,10 @@ describe.each(REGISTRY)("the skills plugin's texts and the plugin switches in %s
         (found) => found.template === "{name} is included with {name2} ({label} plugin)",
       );
       expect(included?.names).toEqual(["git", "Bb git"]);
+      const nested = explain(locale, "git is included with Tools (Codex (Beta) plugin)").nameHints?.find(
+        (found) => found.template === "{name} is included with {name2} ({label} plugin)",
+      );
+      expect(nested?.names).toEqual(["git", "Tools"]);
     });
 
     it("translates the tooltip of an \"Included\" badge whole, the plugin as bb wrote it", () => {
@@ -298,10 +309,15 @@ describe.each(REGISTRY)("the skills plugin's texts and the plugin switches in %s
       for (const path of ["/home/me/.claude/skills/git", "/home/me/.claude/skills/QA update available", "/tmp/QA CLI not installed"]) {
         restart(SKILLS(pageHeader("git", "git is BB Official", path)));
         expectPlaced("path", "skill", `Copy skill path: ${path}`, path);
+        expect(text("path-text")).toBe(path.replace("/home/me", "~"));
         restart(
-          SKILLS(`<div><a href="https://github.com/acme" id="open" aria-label="Open ${escape(path)} in a new tab"><span>${escape(path)}</span></a></div>`),
+          SKILLS(
+            `<div><a href="https://github.com/acme" target="_blank" id="open" aria-label="Open ${escape(path)} in a new tab">` +
+              `<span id="open-text" class="truncate font-mono">${escape(path)}</span></a></div>`,
+          ),
         );
         expectPlaced("open", "skill", `Open ${path} in a new tab`, path);
+        expect(text("open-text")).toBe(path);
       }
       restart(`<button type="button" id="path" aria-label="Copy skill path: /tmp/x"></button>`);
       expect(hint("path")).toBe("Copy skill path: /tmp/x");
@@ -324,6 +340,12 @@ describe.each(REGISTRY)("the skills plugin's texts and the plugin switches in %s
       expect(text("summary")).toBe("Read by thousands of developers.");
       restart(SKILLS(`<div><button type="button" aria-pressed="false"><span id="file">Read by me.md</span></button></div>`));
       expect(text("file")).toBe("Read by me.md");
+      // A provider named so in the "Imported" badge's tooltip of three parts stays its name.
+      restart(
+        SKILLS(pageHeader("git", "git is imported from Read by QA")) +
+          includedTooltip("Read by QA").replace("Included with", "Discovered from"),
+      );
+      expect(text("tip-name")).toBe("Read by QA");
     });
 
     it.each(NAMES)("translates a registry card's byline around the source %j as written", (source) => {
@@ -358,6 +380,19 @@ describe.each(REGISTRY)("the skills plugin's texts and the plugin switches in %s
       const instance = start(SKILLS(`<div role="status" id="loading" aria-label="Loading Settings"><span id="loading-words"></span></div>`));
       expect(hint("loading")).toBe("Loading Settings");
       document.getElementById("loading-words")!.append("Loading ", "Settings");
+      await Promise.resolve();
+      instance.flush();
+      expectPlaced("loading", "skill", "Loading Settings", "Settings");
+      expect(document.getElementById("loading-words")!.lastChild!.textContent).toBe("Settings");
+    });
+
+    it("keeps the placeholder's name as written when bb gives the card its hint after its words", async () => {
+      const instance = start(SKILLS(`<div role="status" id="loading"><span id="loading-words"></span></div>`));
+      translator!.stop();
+      document.getElementById("loading-words")!.append("Loading ", "Settings");
+      translator!.start();
+      expect(document.getElementById("loading-words")!.lastChild!.textContent).toBe("Settings");
+      document.getElementById("loading")!.setAttribute("aria-label", "Loading Settings");
       await Promise.resolve();
       instance.flush();
       expectPlaced("loading", "skill", "Loading Settings", "Settings");
@@ -409,6 +444,25 @@ describe.each(REGISTRY)("the skills plugin's texts and the plugin switches in %s
       });
       expectPlaced("switch", "plugin", "Enable acme", "acme", "Settings");
       expect(text("settings-name")).toBe("Settings");
+    });
+
+    it("keeps the heading's third-party name when bb adds the switch later, and on an address spelled otherwise", async () => {
+      const pluginNames = compilePluginNames([{ name: "Settings", ids: ["acme"], descriptions: ["A plugin."] }]);
+      window.history.replaceState(null, "", "/settings/plugins/acme");
+      const markup = settingsHeader("Settings", null, "Enable acme");
+      const instance = start(markup.replace(/<button aria-label="Enable acme"[\s\S]*<\/button><\/header>$/, "</header>"), { pluginNames });
+      const header = document.querySelector("header")!;
+      header.insertAdjacentHTML("beforeend", markup.slice(markup.indexOf('<button aria-label="Enable acme"'), -"</header>".length));
+      await Promise.resolve();
+      instance.flush();
+      expect(text("settings-name")).toBe("Settings");
+      expectPlaced("switch", "plugin", "Enable acme", "acme", "Settings");
+      for (const path of ["/Settings/PLUGINS/acme", "/settings/%70lugins/acme"]) {
+        window.history.replaceState(null, "", path);
+        restart(markup, { pluginNames });
+        expect(text("settings-name"), path).toBe("Settings");
+        expectPlaced("switch", "plugin", "Enable acme", "acme", "Settings");
+      }
     });
 
     it("gives the settings' switch its English back when the heading goes", async () => {
@@ -486,6 +540,16 @@ describe.each(REGISTRY)("the skills plugin's texts and the plugin switches in %s
       document.querySelector('[role="dialog"]')!.removeAttribute("aria-describedby");
       await settle();
       expect(title()).toBe(general("Remove Settings?") ?? "Remove Settings?");
+
+      // Titled by none and again: an alert dialog too, a title an exact key reads otherwise.
+      restart(removeDialog("Remove project?").replace('role="dialog"', 'role="alertdialog"'));
+      const dialog = document.querySelector('[role="alertdialog"]')!;
+      expectPlacedText(title(), "marketplace", "Remove project?", "project");
+      dialog.removeAttribute("aria-labelledby");
+      await settle();
+      dialog.setAttribute("aria-labelledby", "radix-_r_f_");
+      await settle();
+      expectPlacedText(title(), "marketplace", "Remove project?", "project");
 
       window.history.replaceState(null, "", "/projects");
       restart(toast("Added Settings", "12 plugins listed. Adding a marketplace installs nothing."));
