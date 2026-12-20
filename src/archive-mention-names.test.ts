@@ -241,7 +241,7 @@ describe.each(REGISTRY)("project names in Settings → Archived threads and the 
       // (its hint the command's name) that turns into a project's of the
       // same label is read again by the icon's `data-icon` alone, before
       // any change of its hint, and back.
-      start(mentionMenu(mentionGroup("Commands", [mentionRow("row", "Terminal", "Plan", "Plan")])));
+      start(mentionMenu(mentionGroup("Projects", [mentionRow("row", "Terminal", "Plan", "Plan")])));
       expect(byId("row-label").textContent).toBe(bbText("Plan"));
       byId("row").querySelector("[data-icon]")!.setAttribute("data-icon", "Folder");
       await settle();

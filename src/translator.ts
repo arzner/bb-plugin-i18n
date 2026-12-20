@@ -334,14 +334,25 @@ const MENTION_ROW_LABEL = ":scope > div > :first-child + span";
  * bb's words before the name in the hint of a mention row, by the row's
  * icon (composer `Wv`): "Project: <name>", "Section: <name>", "Attachment:
  * <name>", and a path's "Folder: <path>" or "Thread storage: <path>" (the
- * path ends in the row's label).
+ * path ends in the row's label); each with the heading bb gives the group
+ * of that kind (plugin-frontend `w2`, `T2`, `E2`, composer's attachments),
+ * where a plugin's provider's group has the provider's label (#303).
  */
-const MENTION_HINT_PREFIXES: Readonly<Record<string, readonly string[]>> = {
-  Folder: ["Project: ", "Folder: ", "Thread storage: "],
-  File: ["Folder: ", "Thread storage: "],
-  SectionAdd: ["Section: "],
-  Paperclip: ["Attachment: "],
+const MENTION_HINT_PREFIXES: Readonly<Record<string, readonly (readonly [prefix: string, heading: string])[]>> = {
+  Folder: [
+    ["Project: ", "Projects"],
+    ["Folder: ", "Folder"],
+    ["Thread storage: ", "Thread storage"],
+  ],
+  File: [
+    ["Folder: ", "Folder"],
+    ["Thread storage: ", "Thread storage"],
+  ],
+  SectionAdd: [["Section: ", "Sections"]],
+  Paperclip: [["Attachment: ", "Attachments"]],
 };
+/** The label in a group's heading of the mention menu (composer `qv`), from the group's list of rows. */
+const MENTION_GROUP_HEADING = ":scope > span:first-child > span:first-child";
 const MENTION_PATH_PREFIXES: readonly string[] = ["Folder: ", "Thread storage: "];
 /**
  * A thread's row in the mention menu: its title after UserRound, the
@@ -4478,10 +4489,14 @@ export class Translator {
    * (`MENTION_HINT_PREFIXES`: Folder's "Project: ", SectionAdd's "Section:
    * ", Paperclip's "Attachment: ") and that label; for a folder's or a
    * file's row "Folder: " or "Thread storage: " and its path, which ends
-   * in the label: the whole path is the name then. `null` for any other
-   * element and hint: a plugin's item reads "<provider>: <label>", also
-   * one with one of these icons that trails with a subtitle, which none of
-   * bb's kinds has (`mentionRowHint`, #303).
+   * in the label: the whole path is the name then; in a group under bb's
+   * heading of that kind ("Projects", "Sections", "Attachments", "Folder",
+   * "Thread storage"). `null` for any other element and hint: a plugin's
+   * item reads "<provider>: <label>" under the provider's label, also one
+   * with one of these icons, and one that trails with a subtitle, which
+   * none of bb's kinds has (`mentionRowHint`, #303). Only a provider named
+   * "Folder" or "Thread storage" whose item has Folder or File and no
+   * subtitle reads as bb's path.
    */
   private mentionHintName(element: Element, attribute: string, english: string): string | null {
     if (attribute !== "title" || !element.matches(MENTION_ROW)) return null;
@@ -4490,8 +4505,14 @@ export class Translator {
     if (pluginSubtitle(label)) return null;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     if (name.trim().length === 0) return null;
-    for (const prefix of MENTION_HINT_PREFIXES[label.previousElementSibling!.getAttribute("data-icon")!] ?? []) {
+    let heading: string | null | undefined;
+    for (const [prefix, group] of MENTION_HINT_PREFIXES[label.previousElementSibling!.getAttribute("data-icon")!] ?? []) {
       if (!english.startsWith(prefix)) continue;
+      // The group's heading tells bb's kind from a plugin's provider named
+      // like it ("Section: Today" under "Section", not bb's "Sections"); a
+      // row without bb's heading above it goes by its icon and hint.
+      heading ??= this.mentionGroupHeading(element);
+      if (heading !== null && heading !== group) continue;
       const value = english.slice(prefix.length);
       if (value === name || (MENTION_PATH_PREFIXES.includes(prefix) && value.endsWith(`/${name}`))) return value;
     }
@@ -4518,10 +4539,9 @@ export class Translator {
    * "<provider>: <item>", the provider's label and its item's, neither of
    * them bb's words to read around a name. `undefined` for any other row,
    * for a row of one of bb's kinds shaped like it whose hint reads its
-   * kind's words around the label (`mentionHintName`: a project's
-   * "Project: <name>"; so does a plugin's item with Folder and no subtitle
-   * whose provider is named "Project"), and for a hint the user's own
-   * entry reads as a whole (#191).
+   * kind's words around the label under bb's heading of the kind
+   * (`mentionHintName`: a project's "Project: <name>" under "Projects"),
+   * and for a hint the user's own entry reads as a whole (#191).
    */
   private mentionPluginHint(element: Element, english: string): null | undefined {
     if (!this.mentionPluginRow(element, english)) return undefined;
@@ -4543,6 +4563,17 @@ export class Translator {
     if (label.nextElementSibling?.hasAttribute("dir") === true) return false;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     return name.trim().length > 0 && english.length > name.length + 2 && english.endsWith(`: ${name}`);
+  }
+
+  /**
+   * The heading of the group of the composer's mention menu that holds
+   * `row`, as bb wrote it (composer `pO`: the heading `qv`, then the rows'
+   * list), or `null` where the row has no such heading.
+   */
+  private mentionGroupHeading(row: Element): string | null {
+    const header = row.parentElement?.previousElementSibling ?? null;
+    const label = header?.querySelector(MENTION_GROUP_HEADING) ?? null;
+    return label === null ? null : this.englishTextOf(label, true);
   }
 
   /**

@@ -252,8 +252,10 @@ export const MENTION_PLUGIN_LABEL_SELECTOR = `${MENTION_ROW_CONTENT}:has(> span.
  * the item's icon. A row of this shape is a plugin's item only where its
  * hint is bb's "<provider>: <label>" (composer `Wv`), which the translator
  * reads as bb wrote it (`namedByBb`): a command's row in the `/` menu has
- * the command's name or description there, and its name is read the usual
- * way. A row of one of bb's kinds shaped the same way (a project's, a
+ * the command's name or description there, and its name is read as
+ * before: the usual way, or kept where one of bb's icons of a name leads it
+ * (a plugin's command may pick Folder, `MENTION_NAME_LABEL_SELECTOR`;
+ * #313). A row of one of bb's kinds shaped the same way (a project's, a
  * section's, an attachment's, a file's at the top of its folder) keeps its
  * label anyway (`MENTION_NAME_LABEL_SELECTOR`). The provider's label, the
  * group's heading, is read the usual way.

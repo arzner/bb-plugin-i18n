@@ -273,6 +273,31 @@ describe.each(REGISTRY)("the composer's mention menu in %s (#302, #303)", (local
       expect(byId("folder").getAttribute("title")).toBe("Project: Today");
     });
 
+    it.each([
+      ["Section", "SectionAdd"],
+      ["Project", "Folder"],
+      ["Attachment", "Paperclip"],
+    ])("keeps the hint of a provider named %j whose item has bb's icon %s, told by the group's heading", async (provider, iconName) => {
+      start(
+        list(
+          group(provider, [pluginRow("row", provider, "Today", null, icon(iconName))]),
+          group(`${provider}s`, [row("bb", icon(iconName), label("bb", "Today"), `${provider}: Today`)], "kind"),
+        ),
+      );
+      expect(byId("row-label").textContent).toBe("Today");
+      expect(byId("row").getAttribute("title")).toBe(`${provider}: Today`);
+      // bb's own row of that kind under bb's heading: translated around the name.
+      expect(byId("bb-label").textContent).toBe("Today");
+      expect(byId("bb").getAttribute("title")).toBe(bbText(`${provider}: Atlas`).replace("Atlas", "Today"));
+      // A subtitle coming and going changes nothing.
+      byId("row-label").insertAdjacentHTML("afterend", subtitle("row", "Docs"));
+      await settle();
+      expect(byId("row").getAttribute("title")).toBe(`${provider}: Today`);
+      byId("row-subtitle").remove();
+      await settle();
+      expect(byId("row").getAttribute("title")).toBe(`${provider}: Today`);
+    });
+
     it("lets the user's own entry for the whole hint win, the label kept", () => {
       start(list(group("Tasks", [pluginRow("row", "Tasks", "Today", "Plan")])), { "Tasks: Today": "My day", Today: "Mine" });
       expect(byId("row").getAttribute("title")).toBe("My day");

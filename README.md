@@ -434,10 +434,13 @@ end in what the row shows is kept whole, and your own entry for such a
 whole hint wins (not for a title alone). A plugin's mention item's row
 (#303), its hint bb's "<provider>: <label>", keeps its hint as written:
 the provider's label and its item's are no words of bb's to read around
-a name (a provider named "Section" keeps "Section: Today"); a row led by
-Folder that reads "Project: " and its label and trails with nothing is a
-project's, also when a plugin gave its item that icon and named its
-provider "Project". A row's hint is read again
+a name (a provider named "Section" keeps "Section: Today", also with
+bb's SectionAdd icon: its group's heading is the provider's label, not
+bb's "Sections"). A row of bb's kinds is told by its icon, its hint's
+words and its group's heading ("Projects", "Sections", "Attachments",
+"Folder", "Thread storage"); only a provider named "Folder" or "Thread
+storage" whose item has bb's Folder or File icon and no subtitle reads as
+bb's path. A row's hint is read again
 when the row's text or children change (bb may leave a hint whose
 English stays the same, a badge gone) and when its icon turns in place (bb 0.52 keys its rows by kind and id, so only a
 later bb reusing a row would do that).
