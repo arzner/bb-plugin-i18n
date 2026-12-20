@@ -82,6 +82,33 @@ const GROUP_CUSTOMIZE_NAME_SELECTOR = [
 ].join(",");
 
 /**
+ * A project's name in bb's OptionDisplay of the project (bb 0.52, #262):
+ * under a thread's composer (`div[title="Project: <name>"]`) and in the
+ * footer of an automation's prompt. bb's display holds its leading icon, its label for
+ * screen readers ("Project: "), the value and the compact value, both the
+ * project's name. Only the project's display is led by bb's Folder icon,
+ * and it comes first: under a thread's composer before the environment
+ * (whose display has no icon there) and the branch; in the automations
+ * plugin's footer before the display of the environment, which may lead
+ * with a Folder too ("Default", "Personal folder") but always comes last,
+ * alone when the project is Personal (which bb does not show there, nor
+ * under a thread's composer). The label for screen readers and the
+ * display's `title` ("Project: {name}", the name as written) are bb's,
+ * and so are the other displays and the composer's menus ("Edits",
+ * "Plan"). Part of `USER_CONTENT_SELECTOR`.
+ */
+export const PROJECT_DISPLAY_NAME_SELECTOR = [
+  ":not([data-automation-prompt-footer]) > div > [data-option-display]:first-child",
+  "[data-automation-prompt-footer] > div > [data-option-display]:first-child:not(:last-child)",
+]
+  .flatMap((display) =>
+    ["data-promptbox-full-label", "data-promptbox-compact-label"].map(
+      (label) => `${display} > span > [data-icon="Folder"]:first-child ~ span[${label}]`,
+    ),
+  )
+  .join(",");
+
+/**
  * A machine's row of the concurrency limit's settings (Settings → Plugins
  * → Concurrency limit, bb 0.52): the rows of its second section, "Host
  * limits", whose heading the first section ("Overall limit") lacks. A row
@@ -1045,6 +1072,9 @@ export const USER_CONTENT_SELECTOR = [
   // A project in the composer's project picker: its value is the project's
   // id. "All projects", "New project" and "No project" have other values.
   '[role="option"][data-value^="proj_"]:not([data-value="proj_personal"])',
+  // The project under a thread's composer and above an automation's
+  // prompt: bb's OptionDisplay led by the Folder icon.
+  PROJECT_DISPLAY_NAME_SELECTOR,
   // The branch of a thread's workspace under its composer. Only a branch
   // (or a detached commit) is a button, copied on click; "detached HEAD",
   // "empty repo" and the like are a plain span.
