@@ -3,6 +3,20 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.53 (bb 0.52.0)
+
+- A person's project named "No project" or "Personal" keeps its name in
+  its hint "Project: <name>" in every language (#279): the `title` of the
+  project's display under a thread's composer and in an automation's
+  prompt, and the `aria-label` of the composer's project button on the
+  new thread screen got bb's word from the exact entries "Project: No
+  project" and "Project: Personal" (ru «Проект: Без проекта», «Проект:
+  Личное»). The name is read from what bb shows there, the protected
+  display of #262 and the button led by bb's Folder icon, so bb's own "No
+  project" choice and Personal in Settings → Archived threads keep their
+  translated hints; the button's hint is read again when bb turns only
+  its icon. No dictionary changed.
+
 ## 0.12.52 (bb 0.52.0)
 
 - A machine's lifecycle messages with a value in them read in every
