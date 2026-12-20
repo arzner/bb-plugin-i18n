@@ -48,6 +48,7 @@ Decided before translating, and binding for every string:
 | thread | 스레드 | an agent conversation, as Slack and AI tools in Korean say |
 | new thread | 새 스레드 | |
 | child thread / parent thread | 하위 스레드 / 상위 스레드 | the bare key "Parent" is 상위 |
+| parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | 상위 스레드; 같은 환경 | like 하위 스레드; 같은 환경 is short already |
 | conversation | 대화 | where English says conversation |
 | side chat | 사이드 채팅 | also the plugin name |
 | turn | 턴 | "this turn" → 이번 턴 |

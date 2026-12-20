@@ -24,6 +24,7 @@ whole interface. Language code `ja` (directory `dict/ja/`, dictionary field
 | thread | スレッド | an agent conversation; both sources and Japanese AI tools say スレッド |
 | new thread | 新しいスレッド | button: 新規スレッド where space is short |
 | child thread / parent thread | 子スレッド / 親スレッド | the bare key "Parent" is 親 |
+| parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | 親スレッド; 同じ環境 | like 子スレッド; 同じ環境 is short already |
 | conversation | 会話 | where English says conversation |
 | side chat | サイドチャット | also the plugin name |
 | turn | ターン | "this turn" → このターン |

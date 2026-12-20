@@ -690,6 +690,7 @@
 | Panel | Панель | thread-detail, workspace-route (label, text) | `src/bb-0.51-05.json` |
 | Panel tab | Вкладка панелі | ThreadSecondaryPanel (text) | `src/bb-0.51-05.json` |
 | Parent | Батьківський | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-05.json` |
+| parent | батьківський тред<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
 | Parent thread | Батьківський тред | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Parent thread unavailable | Батьківський тред недоступний | index (text) | `src/bb-0.51-05.json` |
 | Pass --origin with the address you open bb at. | Передай --origin з адресою, за якою ти відкриваєш bb. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |

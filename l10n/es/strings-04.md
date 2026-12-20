@@ -249,6 +249,7 @@
 | Runs git on the environment's machine. Mark files Viewed the way the Diff tab does. | Ejecuta git en la máquina del entorno. Marca archivos como Visto igual que la pestaña Diff. | plugin git (description) | `src/bb-0.51-11.json` |
 | Said | Mensaje | thread-detail (text) | `src/bb-0.52-01.json` |
 | Same as default | Igual que por defecto | plugin push-notifications (inherit) | `src/bb-0.51-10.json` |
+| same env | mismo entorno | plugin composer (same-environment) | `src/bb-0.51-11.json` |
 | same environment | mismo entorno | plugin composer (same-environment) | `src/bb-0.51-11.json` |
 | Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | El mismo sandbox de carpetas, con las solicitudes revisadas automáticamente. Las acciones de alto riesgo aún pueden volver a ti. | thread-and-compose (description) | `src/bb-0.52-01.json` |
 | same parent | mismo padre | plugin composer (same-parent) | `src/bb-0.51-11.json` |
@@ -1006,6 +1007,5 @@
 | This thread is unavailable while its machine is being removed. Its history will be preserved. | Este hilo no está disponible mientras se quita su máquina. Su historial se conservará. | plugin-frontend (removing) | `src/bb-0.51-07.json` |
 | This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | Este hilo no está disponible mientras la limpieza de la máquina esté pendiente. Reintenta la limpieza en los ajustes de la máquina o quita la máquina sin limpieza si ya no existe. | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
 | This thread only | Solo este hilo | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| This thread was deleted. | Este hilo se eliminó. | index (body) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

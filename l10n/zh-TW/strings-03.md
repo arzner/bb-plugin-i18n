@@ -689,6 +689,7 @@
 | Panel | 面板 | thread-detail, workspace-route (label, text) | `src/bb-0.51-05.json` |
 | Panel tab | 面板分頁 | ThreadSecondaryPanel (text) | `src/bb-0.51-05.json` |
 | Parent | 父項 | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-05.json` |
+| parent | 父對話<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
 | Parent thread | 父對話 | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Parent thread unavailable | 父對話無法使用 | index (text) | `src/bb-0.51-05.json` |
 | Pass --origin with the address you open bb at. | 用 --origin 傳入你開啟 bb 的位址。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |

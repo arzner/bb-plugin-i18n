@@ -763,6 +763,7 @@
 | panel === null ? null : ( | *same as English* |  | `src/wave2-12.json` |
 | Panel tab | Вкладка панели | ThreadSecondaryPanel (text) | `src/wave2-10.json` |
 | Parent | Родитель | ThreadInfoEntries, thread-detail (label, verb) | `src/batch3.json` |
+| parent | родительский тред<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
 | Parent Account Pooler available | Доступен родительский Account Pooler | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
 | Parent change operation message requires a status | Сообщению об операции смены родителя нужен статус |  | `src/wave2-10.json` |
 | Parent thread | Родительский тред | ThreadInfoEntries, thread-detail (text, title) | `src/wave2-01.json` |

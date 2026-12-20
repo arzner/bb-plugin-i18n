@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5996 |
+| translated | 5997 |
 | kept in English on purpose | 25 |
 | same as English | 133 |
 | not used: sentence fragment | 1 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 22 |
+| context-dependent translations | 23 |
 | sentences translated as one unit | 88 |
 | window titles | 37 |
 
@@ -73,9 +73,9 @@ In alphabetical order of the English text.
 | [2](strings-02.md) | Command expired | Failed to update experiments. |
 | [3](strings-03.md) | Failed to update general settings. | More sidebar navigation |
 | [4](strings-04.md) | More terminal keys | Queued |
-| [5](strings-05.md) | Queued message | Spawned a subagent: |
-| [6](strings-06.md) | Spawned agent | Which plugin draws your threads in the s… |
-| [7](strings-07.md) | Which profile's cookies should be copied… | 🧠 Extended |
+| [5](strings-05.md) | Queued message | Spawned 2 workers |
+| [6](strings-06.md) | Spawned a subagent: | Which connections agents can use in this… |
+| [7](strings-07.md) | Which plugin draws your threads in the s… | 🧠 Extended |
 
 ## Templates
 
@@ -468,6 +468,7 @@ else the string's own row applies.
 | Closed | as the word of bb's markup "github-issue-state-choice" | Geschlossen | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
 | error | as the word of bb's markup "timeline-row-status" | Fehler | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
 | interrupted | as the word of bb's markup "timeline-row-status" | unterbrochen | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
+| parent | as the word of bb's markup "mention-relation" | übergeordneter Thread | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
 
 ## Sentences translated as one unit
 

@@ -61,6 +61,7 @@ interface.
 | queue / queued | Warteschlange / einreihen | |
 | child thread | Unter-Thread | |
 | parent thread | übergeordneter Thread | the bare key „Parent“ in the thread info panel is „Eltern“: „Übergeordnet“ gets cut off there |
+| parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | übergeordneter Thread; gleiche Umg. | lowercase like „gleiche Umgebung“; „Umg.“ is Duden's abbreviation |
 | workspace | Arbeitsbereich | |
 | Automatic (…) (a file viewer option) | Auto (…) | „Automatisch (PDF-Viewer)“ gets cut off in Settings → Files |
 | preset | Voreinstellung | |

@@ -585,6 +585,7 @@
 | Panel | 面板 | thread-detail, workspace-route (label, text) | `src/bb-0.51-14.json` |
 | Panel tab | 面板标签页 | ThreadSecondaryPanel (text) | `src/bb-0.51-14.json` |
 | Parent | 父级 | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-14.json` |
+| parent | 父对话<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
 | Parent Account Pooler available | 有可用的父级 Account Pooler | plugin account-pool (label) | `src/bb-0.51-03.json` |
 | Parent change operation message requires a status | 父级变更操作消息需要状态 |  | `src/bb-0.51-03.json` |
 | Parent thread | 父对话 | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-14.json` |

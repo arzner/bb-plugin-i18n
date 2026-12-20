@@ -689,6 +689,7 @@
 | Panel | Painel | thread-detail, workspace-route (label, text) | `src/bb-0.51-05.json` |
 | Panel tab | Aba do painel | ThreadSecondaryPanel (text) | `src/bb-0.51-05.json` |
 | Parent | Mãe | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-05.json` |
+| parent | conversa mãe<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
 | Parent thread | Conversa mãe | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Parent thread unavailable | Conversa mãe indisponível | index (text) | `src/bb-0.51-05.json` |
 | Pass --origin with the address you open bb at. | Passe --origin com o endereço em que você abre o bb. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |

@@ -577,6 +577,7 @@
 | Runs unavailable. | 実行履歴を利用できません。 | plugin automations (text) | `src/bb-0.52-03.json` |
 | Said | メッセージ | thread-detail (text) | `src/bb-0.52-01.json` |
 | Same as default | デフォルトと同じ | plugin push-notifications (inherit) | `src/bb-0.51-09.json` |
+| same env | 同じ環境 | plugin composer (same-environment) | `src/bb-0.51-09.json` |
 | same environment | 同じ環境 | plugin composer (same-environment) | `src/bb-0.51-09.json` |
 | Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | 同じフォルダーのサンドボックスで、リクエストは自動で審査されます。リスクの高い操作は確認を求められる場合があります。 | thread-and-compose (description) | `src/bb-0.52-01.json` |
 | same parent | 同じ親 | plugin composer (same-parent) | `src/bb-0.51-09.json` |
@@ -1005,6 +1006,5 @@
 | Spread load | 負荷を分散 | plugin account-pool (spread) | `src/bb-0.52-03.json` |
 | Squash merge | スカッシュマージ | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | Squash merging pull request | プルリクエストをスカッシュマージしています | plugin github-pr-status (squash) | `src/bb-0.51-09.json` |
-| Squash-merge check incomplete; counts may include already-merged commits. | スカッシュマージの確認が完了していません。件数にマージ済みのコミットが含まれている可能性があります。 | plugin git (text) | `src/bb-0.52-03.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread was deleted. | 이 스레드는 삭제되었습니다. | index (body) | `src/bb-0.51-07.json` |
 | This thread was forked from | 이 스레드의 포크 원본: | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread's model options are still loading. | 이 스레드의 모델 옵션을 아직 불러오는 중입니다. | thread-detail (text) | `src/bb-0.51-07.json` |
 | This thread’s machine was removed. You can still view its history. | 이 스레드의 머신이 제거되었습니다. 기록은 계속 볼 수 있습니다. | plugin-frontend (removed) | `src/bb-0.51-07.json` |

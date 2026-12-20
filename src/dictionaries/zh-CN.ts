@@ -6014,6 +6014,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "review required": "需要审阅",
   "reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first": "审阅 GitHub PR，检查更改的文件，运行针对性测试，并优先返回阻塞性问题",
   "rules, hooks that answer \"ask\", and Claude Code's own safety checks.": "规则、回答“ask”的钩子，以及 Claude Code 自身的安全检查。",
+  "same env": "同一环境",
   "same environment": "同一环境",
   "same parent": "同一父级",
   "scan to open on another device": "扫描以在其他设备上打开",
@@ -6389,6 +6390,7 @@ export const context: readonly ContextEntry[] = [
   { en: "Closed", text: "已关闭", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
   { en: "error", text: "错误", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that failed, in a thread's timeline (\"Ran command npm test 3s error\", #271); the same word elsewhere (a plugin's state or value) stays as written" },
   { en: "interrupted", text: "已中断", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written" },
+  { en: "parent", text: "父对话", condition: "markup", value: "mention-relation", note: "a thread's relation badge in the composer's mention menu (`@`), the thread being the parent of the one being written, like \"child thread\", \"same parent\" (#302); the row's hint \"<title> · parent\" reads it so too. A timeline row's lone \"parent\" is no badge (rows.json)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

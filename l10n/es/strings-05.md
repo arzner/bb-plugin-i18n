@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread was deleted. | Este hilo se eliminó. | index (body) | `src/bb-0.51-07.json` |
 | This thread was forked from | Este hilo es un fork de | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread's model options are still loading. | Las opciones de modelo de este hilo aún se están cargando. | thread-detail (text) | `src/bb-0.51-07.json` |
 | This thread’s machine was removed. You can still view its history. | La máquina de este hilo se quitó. Aún puedes ver su historial. | plugin-frontend (removed) | `src/bb-0.51-07.json` |

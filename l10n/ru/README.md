@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6106 |
+| translated | 6107 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 25 |
+| context-dependent translations | 26 |
 | sentences translated as one unit | 86 |
 | window titles | 40 |
 
@@ -73,9 +73,9 @@ In alphabetical order of the English text.
 | [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to merge pull request |
 | [3](strings-03.md) | Failed to move thread. | Memory (MiB) |
 | [4](strings-04.md) | Memory details | Project id, as \`bb project list\` prints… |
-| [5](strings-05.md) | Project ids whose rows are collapsed. | Show plugin metadata, such as pull reque… |
-| [6](strings-06.md) | Show project groups that have no visible… | Use an API key or header |
-| [7](strings-07.md) | Use bb away from this computer | 🧠 Extended |
+| [5](strings-05.md) | Project ids whose rows are collapsed. | Show pairing code |
+| [6](strings-06.md) | Show plugin metadata, such as pull reque… | Use a worktree you already have |
+| [7](strings-07.md) | Use an API key or header | 🧠 Extended |
 
 ## Templates
 
@@ -472,6 +472,7 @@ else the string's own row applies.
 | Assignee | as the word of bb's markup "github-list-header" | Кому | the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Исполнитель» is wider than the column and runs into the next header, "Status" (#240) |
 | error | as the word of bb's markup "timeline-row-status" | ошибка | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
 | interrupted | as the word of bb's markup "timeline-row-status" | прервано | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
+| parent | as the word of bb's markup "mention-relation" | родительский тред | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
 
 ## Sentences translated as one unit
 

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4394 |
+| translated | 4395 |
 | kept in English on purpose | 53 |
 | same as English | 36 |
 | not used: sentence fragment | 0 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 23 |
+| context-dependent translations | 24 |
 | sentences translated as one unit | 95 |
 | window titles | 39 |
 
@@ -72,8 +72,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Current: |
 | [2](strings-02.md) | Cursor | Loading file preview |
 | [3](strings-03.md) | Loading files… | Release idle agent sessions |
-| [4](strings-04.md) | Release notes | This thread was deleted. |
-| [5](strings-05.md) | This thread was forked from | ⚡ agent |
+| [4](strings-04.md) | Release notes | This thread only |
+| [5](strings-05.md) | This thread was deleted. | ⚡ agent |
 
 ## Templates
 
@@ -472,6 +472,7 @@ else the string's own row applies.
 | Assignee | as the word of bb's markup "github-list-header" | Asignado | the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Responsable» is wider than the column and runs into the next header, "Status" (#240) |
 | error | as the word of bb's markup "timeline-row-status" | *kept in English on purpose* | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
 | interrupted | as the word of bb's markup "timeline-row-status" | interrumpido | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
+| parent | as the word of bb's markup "mention-relation" | hilo padre | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
 
 ## Sentences translated as one unit
 

@@ -648,6 +648,7 @@
 | Panel | Bereich | thread-detail, workspace-route (label, text) | `src/bb-0.50-26.json` |
 | Panel tab | Tab im Seitenbereich | ThreadSecondaryPanel (text) | `src/bb-0.50-24.json` |
 | Parent | Eltern | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.50-23.json` |
+| parent | übergeordneter Thread<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
 | Parent Account Pooler available | Übergeordneter Account Pooler verfügbar | plugin account-pool (label) | `src/bb-0.50-27.json` |
 | Parent change operation message requires a status | Eine Nachricht über den Wechsel des übergeordneten Threads braucht einen Status |  | `src/bb-0.50-11.json` |
 | Parent thread | Übergeordneter Thread | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.50-23.json` |

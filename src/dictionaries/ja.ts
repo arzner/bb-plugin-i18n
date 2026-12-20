@@ -4843,6 +4843,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "review requested": "レビュー依頼済み",
   "review required": "レビューが必要",
   "reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first": "GitHub の PR をレビューし、変更されたファイルを確認し、対象を絞ったテストを実行して、ブロッカーとなる指摘から先に返します",
+  "same env": "同じ環境",
   "same environment": "同じ環境",
   "same parent": "同じ親",
   "semver range": "semver 範囲",
@@ -5210,6 +5211,7 @@ export const context: readonly ContextEntry[] = [
   { en: "Closed", text: "クローズ", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
   { en: "error", text: "エラー", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that failed, in a thread's timeline (\"Ran command npm test 3s error\", #271); the same word elsewhere (a plugin's state or value) stays as written" },
   { en: "interrupted", text: "中断", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written" },
+  { en: "parent", text: "親スレッド", condition: "markup", value: "mention-relation", note: "a thread's relation badge in the composer's mention menu (`@`), the thread being the parent of the one being written, like \"child thread\", \"same parent\" (#302); the row's hint \"<title> · parent\" reads it so too. A timeline row's lone \"parent\" is no badge (rows.json)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

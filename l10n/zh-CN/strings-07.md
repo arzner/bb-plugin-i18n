@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Writing plan | 正在编写计划 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Writing visualization… | 正在编写可视化内容… | plugin inline-vis (text) | `src/bb-0.51-09.json` |
 | Written in models.json | 写在 models.json 中 |  | `src/bb-0.51-05.json` |
 | Written when you use the Commit action. | 在你使用“提交”操作时生成。 | SettingsView (hint) | `src/bb-0.51-13.json` |

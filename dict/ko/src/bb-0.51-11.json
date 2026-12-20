@@ -72,6 +72,11 @@
   "ko": "같은 환경"
  },
  {
+  "en": "same env",
+  "ko": "같은 환경",
+  "context": "plugin:composer/app · same-environment (the relation badge's short word in a narrow mention menu, #302)"
+ },
+ {
   "en": "same parent",
   "ko": "같은 상위 스레드"
  },

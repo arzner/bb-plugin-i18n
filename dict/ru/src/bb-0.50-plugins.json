@@ -5090,6 +5090,11 @@
   "context": "plugin:composer/app · same-environment"
  },
  {
+  "en": "same env",
+  "ru": "то же окружение",
+  "context": "plugin:composer/app · same-environment (the relation badge's short word in a narrow mention menu, #302)"
+ },
+ {
   "en": "same parent",
   "ru": "тот же родитель",
   "context": "plugin:composer/app · same-parent"
