@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 203 |
+| templates | 207 |
 | hints with the name their place shows | 61 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
@@ -176,6 +176,10 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Collapse `{name}` threads | 收起“`{name}`”的对话 |
 | Expand `{name}` threads | 展开“`{name}`”的对话 |
 | Project: `{name}` | 项目：`{name}` |
+| Section: `{name}` | 分区：`{name}` |
+| Attachment: `{name}` | 附件：`{name}` |
+| Folder: `{name}` | 文件夹：`{name}` |
+| Thread storage: `{name}` | 对话存储：`{name}` |
 | Environment: `{name}` | 环境：`{name}` |
 | Nothing to update on `{name}`. | `{name}` 上没有需要更新的内容。 |
 | Nothing to update on all `{n}` machines. | 所有 `{n}` 台机器上都没有需要更新的内容。 |

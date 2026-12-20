@@ -236,10 +236,10 @@ describe.each(REGISTRY)("project names in Settings → Archived threads and the 
 
     it("reads a row anew when its icon turns in place, the icon alone", async () => {
       // bb 0.52 keys its rows by the suggestion's kind and id, so this does
-      // not happen there; should a later bb reuse a row, a section's row
+      // not happen there; should a later bb reuse a row, a plugin's item
       // that turns into a project's of the same label is read again by the
       // icon's `data-icon` alone, before any change of its hint.
-      start(mentionMenu(mentionGroup("Sections", [mentionRow("row", "SectionAdd", "Plan", "Section: Plan")])));
+      start(mentionMenu(mentionGroup("Plugin", [mentionRow("row", "Zap", "Plan", "Plugin: Plan")])));
       expect(byId("row-label").textContent).toBe(bbText("Plan"));
       byId("row").querySelector("[data-icon]")!.setAttribute("data-icon", "Folder");
       await settle();
@@ -248,7 +248,7 @@ describe.each(REGISTRY)("project names in Settings → Archived threads and the 
       await settle();
       expect(byId("row-label").textContent).toBe("Plan");
       expect(byId("row").getAttribute("title")).toBe(nameHint("Plan"));
-      byId("row").querySelector("[data-icon]")!.setAttribute("data-icon", "SectionAdd");
+      byId("row").querySelector("[data-icon]")!.setAttribute("data-icon", "Zap");
       await settle();
       expect(byId("row-label").textContent).toBe(bbText("Plan"));
     });
@@ -260,13 +260,13 @@ describe.each(REGISTRY)("project names in Settings → Archived threads and the 
   });
 });
 
-describe("which labels of the mention menu are a name (#291)", () => {
+describe("which labels of the mention menu are a name (#291, #295)", () => {
   it.each([
     ["a project", "Folder", true],
     ["a workspace folder", "Folder", true],
-    ["a section", "SectionAdd", false],
-    ["a file", "File", false],
-    ["an attachment", "Paperclip", false],
+    ["a section", "SectionAdd", true],
+    ["a file", "File", true],
+    ["an attachment", "Paperclip", true],
     ["a plugin's item", "Zap", false],
   ])("%s (%s) is %s", (_, iconName, kept) => {
     document.body.innerHTML = mentionMenu(mentionGroup("Group", [mentionRow("row", iconName, "Plan", "Kind: Plan")]));
