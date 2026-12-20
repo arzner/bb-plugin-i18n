@@ -72,17 +72,17 @@ describe.each(REGISTRY)("bb i18n translate in %s", (locale) => {
   // names the entry (#301). A new language may start with an empty core.json:
   // then there is nothing to check. The plugin's own strings come from its
   // message catalog and win.
-  it.each(coreEntries(locale).filter(([en]) => !(en in pluginEntries(locale))))(
-    "names core.json for the core entry %j",
-    (en, text) => {
+  // A plain `it` per entry: `it.each` would read `%` and `$5` in a key as its own placeholders.
+  for (const [en, text] of coreEntries(locale).filter(([key]) => !(key in pluginEntries(locale)))) {
+    it(`names core.json for the core entry ${JSON.stringify(en)}`, () => {
       expect(explain(locale, en)).toMatchObject({
         translation: text,
         source: "core",
         key: en,
         file: `dict/${locale}/core.json`,
       });
-    },
-  );
+    });
+  }
 
   it("matches a key without the trailing mark, as the translator does", () => {
     const key = srcKey(locale);

@@ -111,9 +111,9 @@ describe.each(REGISTRY)("row entries of %s", (locale) => {
   // vitest's worker reads the answers to its RPC calls (60 s timeout) only
   // then, and these cases alone run for half a minute or more under load.
   beforeEach(() => new Promise<void>((resolve) => setImmediate(resolve)));
-  it.each(entries.map((entry) => [titleOf(entry.en), entry] as const))(
-    "%s fills its slots on bb's DOM and nothing else, and is restored",
-    (_, entry) => {
+  // A plain `it` per entry: `it.each` would read `%` and `$5` in an entry's English as its own placeholders.
+  for (const entry of entries) {
+    it(`${titleOf(entry.en)} fills its slots on bb's DOM and nothing else, and is restored`, () => {
       for (const english of entry.en.split("|")) {
         for (const count of COUNTS) {
           const row = rowOf(english, count, entry.trailingSibling === true);
@@ -148,8 +148,8 @@ describe.each(REGISTRY)("row entries of %s", (locale) => {
           expect([...row.childNodes].map((node) => node.textContent), label).toEqual(before);
         }
       }
-    },
-  );
+    });
+  }
 });
 
 /**
