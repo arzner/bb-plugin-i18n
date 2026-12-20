@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 182 |
+| templates | 189 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
@@ -79,7 +79,9 @@ In alphabetical order of the English text.
 Labels that bb builds with a number or a name (`dict/uk/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
 (a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
-labels, translated on their own ("Online", "2m ago"), `{list}` for counts
+labels, translated on their own ("Online", "2m ago"), `{message}`,
+`{message2}`, … for a server's or a provider's message (an error), kept as
+written unless it is one of bb's own messages, `{list}` for counts
 bb joins with ", " ("2 files, 1 search"), each translated by its own count
 template below. Lines of the English column are spellings
 of the same label. Lines of the translation are its plural forms
@@ -270,6 +272,13 @@ examples of the numbers it is used for.
 | {list} | {list} |
 | Open folder in `{name}` | Відкрити теку в `{name}` |
 | Open folder in `{name}` (`{name2}`) | Відкрити теку в `{name}` (`{name2}`) |
+| Cleanup failed: {message} | Не вдалося очистити: {message} |
+| Machine resume failed: {message} | Не вдалося відновити машину: {message} |
+| Machine suspension failed: {message} | Не вдалося призупинити машину: {message} |
+| Needs recovery: {message} | Потрібне відновлення: {message} |
+| Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Потрібне відновлення: {message} Перевір теку середовища, потім виконай bb environment cleanup `{name}` --recover. |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | Збій провайдера машин «`{name}`» (плагін «`{name2}`»): {message} |
+| Creating `{name}`… | Створення `{name}`… |
 
 ## Hints with the name their place shows
 

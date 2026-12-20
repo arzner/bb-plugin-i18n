@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 182 |
+| templates | 189 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -81,7 +81,9 @@ In alphabetical order of the English text.
 Labels that bb builds with a number or a name (`dict/ru/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
 (a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
-labels, translated on their own ("Online", "2m ago"), `{list}` for counts
+labels, translated on their own ("Online", "2m ago"), `{message}`,
+`{message2}`, … for a server's or a provider's message (an error), kept as
+written unless it is one of bb's own messages, `{list}` for counts
 bb joins with ", " ("2 files, 1 search"), each translated by its own count
 template below. Lines of the English column are spellings
 of the same label. Lines of the translation are its plural forms
@@ -272,6 +274,13 @@ examples of the numbers it is used for.
 | `{n}` error<br>`{n}` errors | **1, 21, 31:** `{n}` ошибка<br>**2, 3, 4:** `{n}` ошибки<br>**0, 5, 6, 0.5:** `{n}` ошибок |
 | `{n}` interrupted | прервано: `{n}` |
 | {list} | {list} |
+| Cleanup failed: {message} | Очистка не удалась: {message} |
+| Machine resume failed: {message} | Не удалось возобновить работу машины: {message} |
+| Machine suspension failed: {message} | Не удалось приостановить машину: {message} |
+| Needs recovery: {message} | Требуется восстановление: {message} |
+| Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Требуется восстановление: {message} Проверь папку окружения, затем выполни bb environment cleanup `{name}` --recover. |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | Сбой провайдера машин «`{name}`» (плагин «`{name2}`»): {message} |
+| Creating `{name}`… | Создание `{name}`… |
 
 ## Hints with the name their place shows
 

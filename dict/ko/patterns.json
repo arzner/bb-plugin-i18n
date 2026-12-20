@@ -249,5 +249,12 @@
   { "en": "{n} interrupted", "ko": "중단 {n}개" },
   { "en": "{list}", "ko": "{list}" },
   { "en": "Open folder in {name}", "ko": "{name}에서 폴더 열기" },
-  { "en": "Open folder in {name} ({name2})", "ko": "{name}에서 폴더 열기 ({name2})" }
+  { "en": "Open folder in {name} ({name2})", "ko": "{name}에서 폴더 열기 ({name2})" },
+  { "en": "Cleanup failed: {message}", "ko": "정리 실패: {message}" },
+  { "en": "Machine resume failed: {message}", "ko": "머신 재개 실패: {message}" },
+  { "en": "Machine suspension failed: {message}", "ko": "머신 일시 중지 실패: {message}" },
+  { "en": "Needs recovery: {message}", "ko": "복구 필요: {message}" },
+  { "en": "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", "ko": "복구 필요: {message} 환경 폴더를 확인한 다음 bb environment cleanup {name} --recover를 실행하세요." },
+  { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", "ko": "머신 공급자 \"{name}\"(플러그인 \"{name2}\") 실패: {message}" },
+  { "en": "Creating {name}…", "ko": "{name} 만드는 중…" }
 ]

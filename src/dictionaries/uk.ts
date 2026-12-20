@@ -4625,6 +4625,13 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{list}", text: "{list}" },
   { en: "Open folder in {name}", text: "Відкрити теку в {name}" },
   { en: "Open folder in {name} ({name2})", text: "Відкрити теку в {name} ({name2})" },
+  { en: "Cleanup failed: {message}", text: "Не вдалося очистити: {message}" },
+  { en: "Machine resume failed: {message}", text: "Не вдалося відновити машину: {message}" },
+  { en: "Machine suspension failed: {message}", text: "Не вдалося призупинити машину: {message}" },
+  { en: "Needs recovery: {message}", text: "Потрібне відновлення: {message}" },
+  { en: "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", text: "Потрібне відновлення: {message} Перевір теку середовища, потім виконай bb environment cleanup {name} --recover." },
+  { en: "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", text: "Збій провайдера машин «{name}» (плагін «{name2}»): {message}" },
+  { en: "Creating {name}…", text: "Створення {name}…" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [

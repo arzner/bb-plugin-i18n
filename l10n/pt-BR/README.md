@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 45 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 181 |
+| templates | 188 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
@@ -79,7 +79,9 @@ In alphabetical order of the English text.
 Labels that bb builds with a number or a name (`dict/pt-BR/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
 (a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
-labels, translated on their own ("Online", "2m ago"), `{list}` for counts
+labels, translated on their own ("Online", "2m ago"), `{message}`,
+`{message2}`, … for a server's or a provider's message (an error), kept as
+written unless it is one of bb's own messages, `{list}` for counts
 bb joins with ", " ("2 files, 1 search"), each translated by its own count
 template below. Lines of the English column are spellings
 of the same label. Lines of the translation are its plural forms
@@ -269,6 +271,13 @@ examples of the numbers it is used for.
 | {list} | {list} |
 | Open folder in `{name}` | Abrir pasta em `{name}` |
 | Open folder in `{name}` (`{name2}`) | Abrir pasta em `{name}` (`{name2}`) |
+| Cleanup failed: {message} | Falha na limpeza: {message} |
+| Machine resume failed: {message} | Não foi possível retomar a máquina: {message} |
+| Machine suspension failed: {message} | Não foi possível pausar a máquina: {message} |
+| Needs recovery: {message} | Precisa de recuperação: {message} |
+| Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Precisa de recuperação: {message} Verifique a pasta do ambiente e depois execute bb environment cleanup `{name}` --recover. |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | O provedor de máquinas “`{name}`” (plugin “`{name2}`”) falhou: {message} |
+| Creating `{name}`… | Criando `{name}`… |
 
 ## Hints with the name their place shows
 

@@ -248,5 +248,12 @@
   { "en": "Denied {list}", "ru": "Отклонено: {list}" },
   { "en": "{n} error|{n} errors", "ru": "{n} ошибка|{n} ошибки|{n} ошибок" },
   { "en": "{n} interrupted", "ru": "прервано: {n}" },
-  { "en": "{list}", "ru": "{list}" }
+  { "en": "{list}", "ru": "{list}" },
+  { "en": "Cleanup failed: {message}", "ru": "Очистка не удалась: {message}" },
+  { "en": "Machine resume failed: {message}", "ru": "Не удалось возобновить работу машины: {message}" },
+  { "en": "Machine suspension failed: {message}", "ru": "Не удалось приостановить машину: {message}" },
+  { "en": "Needs recovery: {message}", "ru": "Требуется восстановление: {message}" },
+  { "en": "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", "ru": "Требуется восстановление: {message} Проверь папку окружения, затем выполни bb environment cleanup {name} --recover." },
+  { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", "ru": "Сбой провайдера машин «{name}» (плагин «{name2}»): {message}" },
+  { "en": "Creating {name}…", "ru": "Создание {name}…" }
 ]
