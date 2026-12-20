@@ -805,6 +805,7 @@
 | Execution environment | Ausführungsumgebung | plugin tasks (aria-label, label) | `src/bb-0.50-34.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | Ausführungseinstellungen geändert; die Claude-Sitzung wurde neu aufgebaut, um sie anzuwenden. | plugin provider-claude-code (reason) | `src/bb-0.50-36.json` |
 | Exercise and inspect bb plugin API surfaces during development. | Probiere die API-Oberflächen für bb-Plugins während der Entwicklung aus und untersuche sie. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.50-27.json` |
+| Exhausted | Limit erreicht |  | `core.json` |
 | Existing environment id, or a folder path on the calling thread's machine (hostless threads must pass --host) | ID einer bestehenden Umgebung oder ein Ordnerpfad auf dem Rechner des aufrufenden Threads (Threads ohne Host müssen --host angeben) | plugin automations (description) | `src/bb-0.52-02.json` |
 | Existing thread | Bestehender Thread | plugin automations (value) | `src/bb-0.50-28.json` |
 | Existing worktree | Bestehender Worktree | plugin environment-git-worktree (text) | `src/bb-0.50-29.json` |
@@ -1009,6 +1010,5 @@
 | Failed to update appearance. | Darstellung konnte nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update environment. | Umgebung konnte nicht aktualisiert werden. |  | `src/bb-0.50-08.json` |
 | Failed to update experiments. | Experimente konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update general settings. | Allgemeine Einstellungen konnten nicht aktualisiert werden. | sortable-settings-rows (errorMessage) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

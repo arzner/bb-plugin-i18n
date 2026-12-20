@@ -669,6 +669,20 @@ The same dialog's line under each usage window (#241) is a row entry: bb's usage
 "— · з 98% перевагу мають інші облікові записи", "42% · скидання через 2 год 5 хв · з 90% перевагу мають інші облікові записи"; the other forms «скидання через 45 хв», «скидання: Dec 22» (the date in the
 browser's format, kept as written).
 
+An account's state (#300), in its row and as the dialog's last badge: "Exhausted" as
+«Ліміт вичерпано», "Held" as «Призупинено»; with the reset worded as in the window's line above
+(«Ліміт вичерпано · скидання через 2 год 5 хв», «Ліміт вичерпано · скидання: Dec 22») or the time of the next try, kept as the browser
+writes it («Призупинено · повтор о 14:05»). A Codex window named by its length, "3 hour",
+"30 minute", "2 day": «3 години, 30 хвилин, 2 дні».
+
+The row's "used" and the time since the account was last used (#306) is a row entry
+per form of the time: «використано 3 год тому», «використано щойно».
+
+The account's plan (#307), the first badge after the label in the row and in the
+dialog ("Max", "Ultra", "Pro", "Team"), is the provider's name and stays as
+written, as on Settings → Usage. bb's own "API key" and "OAuth" in its place, for an
+account without a plan, are labels.
+
 ## Question card with several questions (#180)
 
 | English | Ukrainian |

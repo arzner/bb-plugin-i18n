@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Spawned a subagent: | Subagent gestartet: |  | `src/bb-0.50-13.json` |
+| Spawned agent | Agent erzeugt | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | Spawning agent | Erzeugt Agent | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
 | Spawns a new worktree | Erzeugt einen neuen Worktree | plugin tasks (aria-label, text) | `src/bb-0.50-34.json` |
 | Speak settings | Einstellungen für Sprachausgabe |  | `src/bb-0.50-13.json` |
@@ -1005,7 +1007,5 @@
 | Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological. | Ob benachbarte Threads mit gemeinsamem Worktree zu einer Zeile zusammengefasst werden. auto gruppiert sie in jeder Ordnung außer der chronologischen. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Whether sibling threads sharing a worktree environment collapse into one row. auto groups them in every organization mode except Custom. | Ob benachbarte Threads mit gemeinsamer Worktree-Umgebung in einer Zeile zusammengefasst werden. auto gruppiert sie in allen Anordnungen außer Custom. | index (text) | `src/bb-0.50-04.json` |
 | Which connections agents can use in this project. A thread can still switch one off for itself. | Welche Verbindungen Agents in diesem Projekt nutzen können. Ein Thread kann eine trotzdem für sich ausschalten. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Which plugin draws your threads in the sidebar. | Welches Plugin deine Threads in der Seitenleiste darstellt. | PluginChoiceSettings (description) | `src/bb-0.50-21.json` |
-| Which profile's cookies should be copied into the BB browser? | Die Cookies welches Profils sollen in den BB-Browser kopiert werden? | SettingsView (text) | `src/bb-0.50-21.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

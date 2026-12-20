@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading files… | Cargando archivos… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
+| Loading folders… | Cargando carpetas… | root-compose (message) | `src/bb-0.51-03.json` |
 | Loading footer customization | Cargando personalización del pie | index (aria-label) | `src/bb-0.51-03.json` |
 | Loading hosts… | Cargando hosts… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
 | Loading image | Cargando imagen | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
@@ -1013,7 +1015,5 @@
 | Relaunch failed | Error al reiniciar | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release details are unavailable. You can still download the APK. | Los detalles de la versión no están disponibles. Aún puedes descargar el APK. | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release idle agent sessions | Liberar sesiones de agente inactivas | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
-| Release notes | Notas de la versión | plugin skills (label) | `src/bb-0.51-05.json` |
-| released from | liberado de | thread-detail (release) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to update general settings. | Allgemeine Einstellungen konnten nicht aktualisiert werden. | sortable-settings-rows (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update keyboard shortcuts. | Tastenkürzel konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update local source. | Lokale Quelle konnte nicht aktualisiert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update merge base | Merge-Basis konnte nicht aktualisiert werden | index, plugin git (text) | `src/bb-0.50-04.json` |
@@ -318,6 +319,7 @@
 | Headless browser | Headless-Browser | plugin browser-automation (text) | `src/bb-0.50-28.json` |
 | Headroom | *same as English* |  | `src/bb-0.50-09.json` |
 | Headroom plugin details | Details zum Plugin Headroom |  | `src/bb-0.50-09.json` |
+| Held | Pausiert |  | `core.json` |
 | Help | Hilfe | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | Hilfe \& Community | index (label) | `src/bb-0.52-01.json` |
 | Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts. | Dem Nutzer helfen, das aktuelle Thema visuell zu verstehen – mit knappen Diagrammen, Skizzen der Codestruktur und gezielten HTML-Artefakten. |  | `src/bb-0.50-09.json` |
@@ -1009,7 +1011,5 @@
 | More plugin actions | Weitere Plugin-Aktionen | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.50-16.json` |
 | More plugins | Weitere Plugins | index (label) | `src/bb-0.50-03.json` |
 | More sidebar navigation | Weitere Navigation der Seitenleiste |  | `src/bb-0.50-10.json` |
-| More terminal keys | Weitere Terminaltasten | ThreadTerminalView (label) | `src/bb-0.50-24.json` |
-| More update options | Weitere Update-Optionen | SettingsView (triggerLabel) | `src/bb-0.50-20.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

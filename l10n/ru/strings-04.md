@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Memory details | Подробности памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
+| Memory files | Файлы памяти |  | `src/wave6.json` |
 | Memory importance | Важность памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Memory kind | Вид памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Memory summary | Краткое содержание памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
@@ -1013,7 +1015,5 @@
 | Project folder not found | Папка проекта не найдена |  | `src/batch2.json` |
 | Project ID | ID проекта | ProjectDetailSettingsView (label) | `src/bb-0.50.json` |
 | Project id, as \`bb project list\` prints it | ID проекта, как его выводит \`bb project list\` | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
-| Project ids whose rows are collapsed. | Свёрнутые строки проектов (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Project information | Информация о проекте | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

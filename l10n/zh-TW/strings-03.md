@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading files… | 正在載入檔案… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
+| Loading folders… | 正在載入資料夾… | root-compose (message) | `src/bb-0.51-03.json` |
 | Loading footer customization | 正在載入頁尾自訂 | index (aria-label) | `src/bb-0.51-03.json` |
 | Loading hosts… | 正在載入主機… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
 | Loading image | 正在載入圖片 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
@@ -1013,7 +1015,5 @@
 | Relaunch failed | 重新啟動失敗 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release details are unavailable. You can still download the APK. | 版本詳細資訊無法使用。你仍然可以下載 APK。 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release idle agent sessions | 釋放閒置的代理程式工作階段 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
-| Release notes | 版本資訊 | plugin skills (label) | `src/bb-0.51-05.json` |
-| released from | 已脫離 | thread-detail (release) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

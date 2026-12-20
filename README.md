@@ -162,7 +162,7 @@ Matches are exact and only outside protected subtrees:
 | names you gave: a thread's title, a section's, a project's, a branch's or a machine's name | `.bb-thread-title` and the other places listed in [Names you gave](#names-you-gave) |
 | the window title of a thread, a project or a plugin's panel | the title is the thread's title, the project's or the panel's name; see [Window title](#window-title) |
 | an agent's question and options, a provider's reason for an approval | the question card and the approval card of a waiting thread; see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) |
-| the plan a provider names for an account ("Max", "Team") | its badge on Settings → Usage: `section[class~="@container/usage-settings"] section[aria-labelledby] > div:first-child > span:last-child` (`PROVIDER_PLAN_SELECTOR`), and beside the account in the sidebar's usage panel: `[data-provider-usage-header] ~ [role="tabpanel"] section[aria-label] > div:first-child > h3 + span` (`USAGE_PANEL_PLAN_SELECTOR`) |
+| the plan a provider names for an account ("Max", "Team") | its badge on Settings → Usage: `section[class~="@container/usage-settings"] section[aria-labelledby] > div:first-child > span:last-child` (`PROVIDER_PLAN_SELECTOR`), and beside the account in the sidebar's usage panel: `[data-provider-usage-header] ~ [role="tabpanel"] section[aria-label] > div:first-child > h3 + span` (`USAGE_PANEL_PLAN_SELECTOR`); and an account's plan in the Account Pooler ("Max", "Ultra", "Pro", #307), the first badge after the label (and the e-mail) in an account's row and the first badge of its details dialog: `span.rounded-sm` in the row's first line and in `[role="dialog"][data-bb-plugin="account-pool"] div.flex.items-center.gap-2` (`ACCOUNT_PLAN_SELECTOR`); bb's own "API key" and "OAuth" there, for an account without a plan, are labels |
 | a CSV file's cells in its preview (bb 0.52) | the text of a body cell (`tr[data-index] > td[title]`) and of a column's header (`th[scope="col"]` with a `title` that is not empty), bb's `span.block.max-w-full.truncate` there, a span no other place of bb's has (`CSV_CELL_SELECTOR`); the cell's `title` with it |
 
 An agent answering "Done" is an answer, not a "Done" button, and a thread
@@ -191,6 +191,17 @@ is never touched. The one exception is the inside of the prompt editor
 (`.ProseMirror *`, `.tiptap *`): Tiptap re-renders any attribute change, which
 would start an endless mutation loop, so the plugin never writes there, not
 even to put back the English of a hint it translated elsewhere.
+
+Where bb's layout has no room for a longer translation, a second stylesheet
+(`<style data-bb-i18n-layout>`, `src/layout-style.ts`) lets bb's own boxes
+wrap or keep to their container while the plugin translates, and is taken out
+when translation is off. It holds two rules, both for the Account Pooler
+(#300): its row's state (`max-width: 100%`, so "Exhausted · resets in 2h 5m"
+in a longer language stays in its column instead of running into the
+windows' percentages) and its details dialog's badges (`flex-wrap: wrap`, so
+the state does not leave a phone's drawer). Labels that already fit keep
+their layout. Translators of one page share the stylesheet, and it leaves
+with the last of them.
 
 The grey placeholder of the prompt editor ("Ask anything.") is translated
 without touching the editor. bb draws it with CSS

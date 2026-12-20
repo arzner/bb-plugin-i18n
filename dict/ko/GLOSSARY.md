@@ -713,6 +713,20 @@ The same dialog's line under each usage window (#241) is a row entry: bb's usage
 "— · 98%부터 다른 계정 우선", "42% · 2시간 5분 후 초기화 · 90%부터 다른 계정 우선"; the other forms “45분 후 초기화”, “초기화: Dec 22” (the date in the
 browser's format, kept as written).
 
+An account's state (#300), in its row and as the dialog's last badge: "Exhausted" as
+“한도 소진”, "Held" as “보류됨”; with the reset worded as in the window's line above
+(“한도 소진 · 2시간 5분 후 초기화”, “한도 소진 · 초기화: Dec 22”) or the time of the next try, kept as the browser
+writes it (“보류됨 · 14:05에 다시 시도”). A Codex window named by its length, "3 hour",
+"30 minute", "2 day": “3시간, 30분, 2일”.
+
+The row's "used" and the time since the account was last used (#306) is a row entry
+per form of the time: “마지막 사용: 3시간 전”, “마지막 사용: 방금”.
+
+The account's plan (#307), the first badge after the label in the row and in the
+dialog ("Max", "Ultra", "Pro", "Team"), is the provider's name and stays as
+written, as on Settings → Usage. bb's own "API key" and "OAuth" in its place, for an
+account without a plan, are labels.
+
 ## Question card with several questions (#180)
 
 | English | Korean |

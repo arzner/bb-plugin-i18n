@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4435 |
+| translated | 4437 |
 | kept in English on purpose | 47 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 217 |
+| templates | 224 |
 | hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 77 |
+| sentences translated as one unit | 81 |
 | window titles | 40 |
 
 ## Strings
@@ -69,10 +69,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Current: |
-| [2](strings-02.md) | Cursor | Loading folders… |
-| [3](strings-03.md) | Loading footer customization | released from |
-| [4](strings-04.md) | Relevance | This thread was forked from |
-| [5](strings-05.md) | This thread's model options are still lo… | ⚡ agent |
+| [2](strings-02.md) | Cursor | Loading file preview |
+| [3](strings-03.md) | Loading files… | Release idle agent sessions |
+| [4](strings-04.md) | Release notes | This thread only |
+| [5](strings-05.md) | This thread was deleted. | ⚡ agent |
 
 ## Templates
 
@@ -214,6 +214,13 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Daily limit · `{name}` | 일일 한도 · `{name}` |
 | `{n}` day limit | `{n}`일 한도 |
 | `{n}` hour limit | `{n}`시간 한도 |
+| Exhausted · resets in `{n}`h `{n2}`m | 한도 소진 · `{n}`시간 `{n2}`분 후 초기화 |
+| Exhausted · resets in `{n}`m | 한도 소진 · `{n}`분 후 초기화 |
+| Exhausted · resets `{name}` | 한도 소진 · 초기화: `{name}` |
+| Held · retry at `{name}` | 보류됨 · `{name}`에 다시 시도 |
+| `{n}` hour | `{n}`시간 |
+| `{n}` minute | `{n}`분 |
+| `{n}` day | `{n}`일 |
 | Column `{n}` | 열 `{n}` |
 | Showing the first `{n}` rows. | 행 `{n}`개까지만 표시합니다. |
 | Showing the first `{n}` columns. | 열 `{n}`개까지만 표시합니다. |
@@ -533,6 +540,10 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ · resets in `{n}`h `{n2}`m │ · other accounts preferred from │ `{n3}` │ % | \[…\] │ · `{n}`시간 `{n2}`분 후 초기화 │ · │ `{n3}` │ %부터 다른 계정 우선 | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<h\>h \<m\>m", " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 | \[…\] │ · resets in `{n}`m │ · other accounts preferred from │ `{n2}` │ % | \[…\] │ · `{n}`분 후 초기화 │ · │ `{n2}` │ %부터 다른 계정 우선 | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<m\>m" (under an hour), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 | \[…\] │ · resets `{name}` │ · other accounts preferred from │ `{n}` │ % | \[…\] │ · 초기화: `{name}` │ · │ `{n}` │ %부터 다른 계정 우선 | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets \<date\>" (a day or more away; the date in the browser's format, kept as written), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
+| used │ just now | 마지막 사용: │ 방금 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); just now |
+| used │ `{n}` min ago | 마지막 사용: │ `{n}`분 전 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under an hour |
+| used │ `{n}`h ago | 마지막 사용: │ `{n}`시간 전 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under a day |
+| used │ `{n}`d ago | 마지막 사용: │ `{n}`일 전 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
 
 ## Window titles
 

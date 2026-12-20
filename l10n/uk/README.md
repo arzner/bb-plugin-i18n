@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4435 |
+| translated | 4437 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 216 |
+| templates | 223 |
 | hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 24 |
-| sentences translated as one unit | 78 |
+| sentences translated as one unit | 82 |
 | window titles | 40 |
 
 ## Strings
@@ -70,10 +70,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Current: |
-| [2](strings-02.md) | Cursor | Loading files… |
-| [3](strings-03.md) | Loading folders… | Release notes |
-| [4](strings-04.md) | released from | This thread was deleted. |
-| [5](strings-05.md) | This thread was forked from | ⚡ agent |
+| [2](strings-02.md) | Cursor | Loading environments |
+| [3](strings-03.md) | Loading file preview | Release details are unavailable. You can… |
+| [4](strings-04.md) | Release idle agent sessions | This thread is unavailable while machine… |
+| [5](strings-05.md) | This thread only | ⚡ agent |
 
 ## Templates
 
@@ -216,6 +216,13 @@ examples of the numbers it is used for.
 | Daily limit · `{name}` | Денний ліміт · `{name}` |
 | `{n}` day limit | **1, 21, 31:** Ліміт на `{n}` день<br>**2, 3, 4:** Ліміт на `{n}` дні<br>**0, 5, 6:** Ліміт на `{n}` днів<br>**0.5:** Ліміт на `{n}` дня |
 | `{n}` hour limit | **1, 21, 31:** Ліміт на `{n}` годину<br>**2, 3, 4:** Ліміт на `{n}` години<br>**0, 5, 6:** Ліміт на `{n}` годин<br>**0.5:** Ліміт на `{n}` години |
+| Exhausted · resets in `{n}`h `{n2}`m | Ліміт вичерпано · скидання через `{n}` год `{n2}` хв |
+| Exhausted · resets in `{n}`m | Ліміт вичерпано · скидання через `{n}` хв |
+| Exhausted · resets `{name}` | Ліміт вичерпано · скидання: `{name}` |
+| Held · retry at `{name}` | Призупинено · повтор о `{name}` |
+| `{n}` hour | **1, 21, 31:** `{n}` година<br>**2, 3, 4:** `{n}` години<br>**0, 5, 6:** `{n}` годин<br>**0.5:** `{n}` години |
+| `{n}` minute | **1, 21, 31:** `{n}` хвилина<br>**2, 3, 4:** `{n}` хвилини<br>**0, 5, 6:** `{n}` хвилин<br>**0.5:** `{n}` хвилини |
+| `{n}` day | **1, 21, 31:** `{n}` день<br>**2, 3, 4:** `{n}` дні<br>**0, 5, 6:** `{n}` днів<br>**0.5:** `{n}` дня |
 | Column `{n}` | Стовпець `{n}` |
 | Showing the first `{n}` rows. | Показано перші рядки (`{n}`). |
 | Showing the first `{n}` columns. | Показано перші стовпці (`{n}`). |
@@ -552,6 +559,10 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ · resets in `{n}`h `{n2}`m │ · other accounts preferred from │ `{n3}` │ % | \[…\] │ · скидання через `{n}` год `{n2}` хв │ · з │ `{n3}` │ % перевагу мають інші облікові записи | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<h\>h \<m\>m", " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 | \[…\] │ · resets in `{n}`m │ · other accounts preferred from │ `{n2}` │ % | \[…\] │ · скидання через `{n}` хв │ · з │ `{n2}` │ % перевагу мають інші облікові записи | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<m\>m" (under an hour), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 | \[…\] │ · resets `{name}` │ · other accounts preferred from │ `{n}` │ % | \[…\] │ · скидання: `{name}` │ · з │ `{n}` │ % перевагу мають інші облікові записи | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets \<date\>" (a day or more away; the date in the browser's format, kept as written), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
+| used │ just now | використано │ щойно | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); just now |
+| used │ `{n}` min ago | використано │ `{n}` хв тому | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under an hour |
+| used │ `{n}`h ago | використано │ `{n}` год тому | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under a day |
+| used │ `{n}`d ago | використано │ `{n}` дн. тому | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
 
 ## Window titles
 
