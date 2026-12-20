@@ -1399,6 +1399,11 @@ export class Translator {
         // A sortable row's handle names another label now: the row's
         // controls read their label through it (#243).
         if (places !== null && record.attributeName === "aria-label") this.queueSortRowControls(record.target as Element, true);
+        // A provider's notice named again: its title and button read the
+        // section's notice (#294).
+        if (places !== null && record.attributeName === "aria-label" && (record.target as Element).localName === "section") {
+          this.queueProviderNotice(record.target, true);
+        }
         // A machine group's name (`title`) or open menu button's hint
         // changed: a touch sheet it titles is read again.
         if (places !== null && !places.groups && (record.target as Element).matches(MACHINE_SHEET_NAMERS)) places.groups = true;
@@ -1417,6 +1422,11 @@ export class Translator {
           if (places !== null) this.queueProviderNotice(record.target);
           for (const removed of record.removedNodes) {
             places?.removed(removed, record.target);
+            // A provider's notice lost its alert: the section's hint is
+            // read again, no longer the place's (#294).
+            if (places !== null && removed.nodeType === Node.ELEMENT_NODE && (removed as Element).matches('[role="alert"]')) {
+              this.queueProviderNoticeSection(record.target);
+            }
             this.queueUsagePanelWithout(removed, record.target);
             // A sortable row lost its handle: its controls name no label
             // of the place any more (#243).
@@ -1481,12 +1491,12 @@ export class Translator {
    * done. Each reads the title and the description together
    * (`providerNoticeName`), which bb may write one after the other, and a
    * text that left the notice and came back has its English from the move
-   * out. A section that lost its alert has its hint read again too.
+   * out. A section whose hint changed is `added` too: its alert is the one
+   * below it.
    */
   private queueProviderNotice(node: Node, added = false): void {
     const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
     if (element == null) return;
-    if (element.localName === "section" && element.hasAttribute("aria-label")) this.queue.add(element);
     const own = element.closest(PROVIDER_NOTICE);
     const alerts = own !== null ? [own] : added ? element.querySelectorAll(PROVIDER_NOTICE) : [];
     for (const alert of alerts) {
@@ -1496,6 +1506,18 @@ export class Translator {
       const button = alert.querySelector(PROVIDER_NOTICE_OWN_BUTTON);
       if (button !== null) this.requeueTexts(button);
     }
+  }
+
+  /**
+   * An alert went from `parent`: where that is a section with a hint (a
+   * provider's notice, `PROVIDER_NOTICE`), the section is read again, its
+   * hint no longer the place's. Only for an alert right in such a section,
+   * not for any change in a labelled section (bb's side panel is one).
+   */
+  private queueProviderNoticeSection(parent: Node): void {
+    if (parent.nodeType !== Node.ELEMENT_NODE) return;
+    const section = parent as Element;
+    if (section.localName === "section" && section.hasAttribute("aria-label")) this.queue.add(section);
   }
 
   /**

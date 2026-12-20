@@ -269,6 +269,19 @@ describe.each(REGISTRY)("a provider's CLI notices in the compose area in %s (#29
       expect(text("notice-button")).toBe(button);
     });
 
+    it("reads the title and the button again when the section's hint comes back", async () => {
+      const title = hints.translate("provider-notice", "Pi not installed", "Pi");
+      const instance = start(notice("Pi not installed", ["Install Pi before starting a thread."], "Install Pi"));
+      const section = document.getElementById("notice")!;
+      section.removeAttribute("aria-label");
+      await settle(instance);
+      section.setAttribute("aria-label", "Pi not installed");
+      await settle(instance);
+      expect(attribute("notice")).toBe(title);
+      expect(text("notice-title")).toBe(title);
+      expect(text("notice-button")).toBe(hints.translate("provider-notice", "Install Pi", "Pi"));
+    });
+
     it("leaves the title and the button English where the description names another provider or another action", () => {
       for (const description of ["Install Codex before starting a thread.", "Update Pi before starting a thread.", "Pi is missing."]) {
         start(notice("Pi not installed", [description], "Install Pi"));
