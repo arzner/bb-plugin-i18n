@@ -96,7 +96,12 @@ const mentionMenu = (...groups: string[]) =>
   `<div class="@container/mention-menu flex flex-col overflow-hidden rounded-md border"><div class="max-h-48 min-h-0 overflow-y-auto">` +
   `<div class="pb-1">${groups.join("")}</div></div></div></div>`;
 
-/** The menu's long list (composer `gO`): each row in an absolutely placed slot. */
+/**
+ * The menu's virtualized list (composer `gO`): each row in an absolutely
+ * placed slot. bb 0.52 uses it for the commands (`/`) only, its project rows
+ * come from `pO`; kept to show the selector does not hang on the list's
+ * wrapper.
+ */
 const virtualMentionMenu = (rows: string[]) =>
   mentionMenu(
     `<div><div class="flex flex-col gap-px px-1"><div class="relative [overflow-anchor:none]">` +
@@ -205,7 +210,7 @@ describe.each(REGISTRY)("project names in Settings → Archived threads and the 
       expect(byId("heading").textContent).toBe(bbText("Projects"));
     });
 
-    it("keeps the rows of a long, virtualized list", () => {
+    it("keeps the rows in the menu's virtualized layout too", () => {
       start(virtualMentionMenu([projectRow("plan", "Plan"), projectRow("personal", "Personal")]));
       expect(byId("plan-label").textContent).toBe("Plan");
       expect(byId("plan").getAttribute("title")).toBe(nameHint("Plan"));
@@ -229,15 +234,23 @@ describe.each(REGISTRY)("project names in Settings → Archived threads and the 
       expect(byId("row").getAttribute("title")).toBe(nameHint("Personal"));
     });
 
-    it("reads a row anew when bb turns its icon in place into a project's", async () => {
-      // A section's row turns into a project's of the same label as the
-      // person types: bb updates the icon's `data-icon` and the hint.
+    it("reads a row anew when its icon turns in place, the icon alone", async () => {
+      // bb 0.52 keys its rows by the suggestion's kind and id, so this does
+      // not happen there; should a later bb reuse a row, a section's row
+      // that turns into a project's of the same label is read again by the
+      // icon's `data-icon` alone, before any change of its hint.
       start(mentionMenu(mentionGroup("Sections", [mentionRow("row", "SectionAdd", "Plan", "Section: Plan")])));
+      expect(byId("row-label").textContent).toBe(bbText("Plan"));
       byId("row").querySelector("[data-icon]")!.setAttribute("data-icon", "Folder");
+      await settle();
+      expect(byId("row-label").textContent).toBe("Plan");
       byId("row").setAttribute("title", "Project: Plan");
       await settle();
       expect(byId("row-label").textContent).toBe("Plan");
       expect(byId("row").getAttribute("title")).toBe(nameHint("Plan"));
+      byId("row").querySelector("[data-icon]")!.setAttribute("data-icon", "SectionAdd");
+      await settle();
+      expect(byId("row-label").textContent).toBe(bbText("Plan"));
     });
 
     it("leaves the same shape outside the mention menu to the usual reading", () => {

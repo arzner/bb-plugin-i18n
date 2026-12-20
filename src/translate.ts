@@ -184,7 +184,10 @@ export const PROJECT_NAME_FALLBACKS: readonly string[] = ["Unknown project"];
  * the same way under the same name ("Personal", hint "Project: Personal")
  * and orders by name and id, so nothing in the markup tells bb's Personal
  * from a person's project named "Personal": the label is kept as written
- * there too.
+ * there too. A plugin's mention provider may give its items bb's Folder
+ * icon as well (`PluginMentionItem.icon`, rendered by bb's same Icon); its
+ * item's title is the provider's content (a resource's, a document's
+ * name), kept as written like any name.
  */
 export const MENTION_FOLDER_NAME_SELECTOR =
   '[data-promptbox-typeahead-menu] button[title] > div > [data-icon="Folder"]:first-child + span.truncate';
