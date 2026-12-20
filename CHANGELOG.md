@@ -3,17 +3,19 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.54 (bb 0.52.0)
+## 0.12.55 (bb 0.52.0)
 
 - The composer's project button keeps a person's project's name as
   written (#282): on the new thread screen and in Settings → Archived
   threads' project filter a project "Plan" read «План», "Personal"
   «Личное». Its full and compact labels after bb's Folder icon are a
   name now. In the filter bb's Personal and "All projects" are led by
-  Folder too and bb keeps the selection in React state only: the open
-  menu tells them from a person's project of the same name (the item
-  with `aria-current`, its `data-value`), and what it showed is
-  remembered for the button. Where the markup cannot tell (the menu never
+  Folder too and bb keeps the selection in React state only: the menu,
+  open or closing (on a phone its drawer, which stays), tells them from
+  a person's project of the same name (the item with `aria-current`, its
+  `data-value`), and the selection is remembered for the button, also
+  when the project is renamed or the language changes. Where the markup
+  cannot tell (the menu never
   opened, or two projects named "Personal" and the menu gone before it
   showed which), the label is kept as written, Personal too; "All
   projects", where the filter starts, stays bb's.
@@ -23,6 +25,27 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   No project" (now in all languages) and "Project: Personal" (now in es)
   agree with the label shown («Проект: Все проекты», not «Проект: All
   projects»).
+
+## 0.12.54 (bb 0.52.0)
+
+- The Diff toolbar's summary of a cut-off or a filtered diff reads in all
+  nine languages (#236): "300+ files · shown +12 -3" («300+ файлов ·
+  показано: +12 -3», „300+ Dateien · angezeigt: +12 -3“, as short as
+  bb's, which clips the summary at phone width), "300+ files" alone,
+  "12 of 300+ files" («12 из 300+ файлов», „12 von 300+ Dateien“) and its
+  hint "12 of 300+ changed files match the filter" («Изменённых файлов, подходящих под фильтр: 12 из 300+»). The
+  count before "· shown" and the total of a filter take their plural
+  forms; bb's insertions and deletions stay as written. A row for the
+  cut-off summary's two texts, templates with and without bb's "+" for
+  the filter's; "· shown" stays in dict/exclude.json, so it is never
+  translated alone.
+- The Monaco editor's file list that a filter leaves empty reads in all
+  nine languages (#237): "No files match “src”" → «Нет файлов, подходящих
+  под «src»», „Keine Dateien passen zu „src““, 「「src」に一致するファイルはありません」,
+  the filter as typed, in each language's quotes.
+- dict/source/templates-excluded.json: the four shapes leave the group
+  not looked at yet; the filter's two, whose optional "+" the shape check
+  reads as a placeholder, get a group of their own with the reason.
 
 ## 0.12.53 (bb 0.52.0)
 

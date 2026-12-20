@@ -256,5 +256,11 @@
   { "en": "Needs recovery: {message}", "zh-CN": "需要恢复：{message}" },
   { "en": "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", "zh-CN": "需要恢复：{message} 检查环境的文件夹，然后运行 bb environment cleanup {name} --recover。" },
   { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", "zh-CN": "机器提供商“{name}”（插件“{name2}”）失败：{message}" },
-  { "en": "Creating {name}…", "zh-CN": "正在创建 {name}…" }
+  { "en": "Creating {name}…", "zh-CN": "正在创建 {name}…" },
+  { "en": "{n}+ file|{n}+ files", "zh-CN": "{n}+ 个文件" },
+  { "en": "{n} of {n2} files", "zh-CN": "{n} / {n2} 个文件" },
+  { "en": "{n} of {n2}+ files", "zh-CN": "{n} / {n2}+ 个文件" },
+  { "en": "{n} of {n2} changed files match the filter", "zh-CN": "{n2} 个已更改的文件中有 {n} 个符合筛选条件" },
+  { "en": "{n} of {n2}+ changed files match the filter", "zh-CN": "{n2}+ 个已更改的文件中有 {n} 个符合筛选条件" },
+  { "en": "No files match “{name}”", "zh-CN": "没有符合“{name}”的文件" }
 ]

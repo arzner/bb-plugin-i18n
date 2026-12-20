@@ -254,5 +254,11 @@
   { "en": "Needs recovery: {message}", "de": "Wiederherstellung erforderlich: {message}" },
   { "en": "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", "de": "Wiederherstellung erforderlich: {message} Prüfe den Ordner der Umgebung und führe dann bb environment cleanup {name} --recover aus." },
   { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", "de": "Rechneranbieter „{name}“ (Plugin „{name2}“) fehlgeschlagen: {message}" },
-  { "en": "Creating {name}…", "de": "{name} wird erstellt…" }
+  { "en": "Creating {name}…", "de": "{name} wird erstellt…" },
+  { "en": "{n}+ file|{n}+ files", "de": "{n}+ Datei|{n}+ Dateien" },
+  { "en": "{n} of {n2} files", "de": "{n} von {n2} Datei|{n} von {n2} Dateien" },
+  { "en": "{n} of {n2}+ files", "de": "{n} von {n2}+ Datei|{n} von {n2}+ Dateien" },
+  { "en": "{n} of {n2} changed files match the filter", "de": "Zum Filter passende geänderte Dateien: {n} von {n2}" },
+  { "en": "{n} of {n2}+ changed files match the filter", "de": "Zum Filter passende geänderte Dateien: {n} von {n2}+" },
+  { "en": "No files match “{name}”", "de": "Keine Dateien passen zu „{name}“" }
 ]

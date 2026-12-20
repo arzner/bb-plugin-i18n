@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 189 |
+| templates | 195 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
-| sentences translated as one unit | 64 |
+| sentences translated as one unit | 65 |
 | window titles | 40 |
 
 ## Strings
@@ -281,6 +281,12 @@ examples of the numbers it is used for.
 | Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Требуется восстановление: {message} Проверь папку окружения, затем выполни bb environment cleanup `{name}` --recover. |
 | The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | Сбой провайдера машин «`{name}`» (плагин «`{name2}`»): {message} |
 | Creating `{name}`… | Создание `{name}`… |
+| `{n}`+ file<br>`{n}`+ files | **1, 21, 31:** `{n}`+ файл<br>**2, 3, 4:** `{n}`+ файла<br>**0, 5, 6, 0.5:** `{n}`+ файлов |
+| `{n}` of `{n2}` files | **1, 21, 31:** `{n}` из `{n2}` файла<br>**2, 3, 4:** `{n}` из `{n2}` файлов<br>**0, 5, 6, 0.5:** `{n}` из `{n2}` файлов |
+| `{n}` of `{n2}`+ files | **1, 21, 31:** `{n}` из `{n2}`+ файла<br>**2, 3, 4:** `{n}` из `{n2}`+ файлов<br>**0, 5, 6, 0.5:** `{n}` из `{n2}`+ файлов |
+| `{n}` of `{n2}` changed files match the filter | Изменённых файлов, подходящих под фильтр: `{n}` из `{n2}` |
+| `{n}` of `{n2}`+ changed files match the filter | Изменённых файлов, подходящих под фильтр: `{n}` из `{n2}`+ |
+| No files match “`{name}`” | Нет файлов, подходящих под «`{name}`» |
 
 ## Hints with the name their place shows
 
@@ -490,6 +496,7 @@ Lines of the English column are spellings of the same sentence.
 | Too large to display ( │ \[…\] │ changed lines). | Дифф слишком большой для показа ( │ \[…\] │ — число изменённых строк). | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
 | Showing the first │ \[…\] │ changed files. Additional changes are omitted. | Показаны первые изменённые файлы: │ \[…\] │ — остальные изменения опущены. | Diff tab: a diff with more files than bb lists; bb writes "Showing the first ", the number of files it shows and " changed files. Additional changes are omitted." as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230) |
 | Showing the first │ \[…\] │ entries; this project is larger. | Показаны первые элементы: │ \[…\] │ — в проекте их больше. | Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes "Showing the first ", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and " entries; this project is larger." as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230) |
+| `{n}`+ file │ · shown<br>`{n}`+ files │ · shown | **1, 21, 31:** `{n}`+ файл │ · показано:<br>**2, 3, 4:** `{n}`+ файла │ · показано:<br>**0, 5, 6, 0.5:** `{n}`+ файлов │ · показано: | Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes "\<n\>+ file(s)" (the number of files it shows, raw, the plural s by English rules) and " · shown " as two text nodes of the summary span, then its own element with "+\<i\> -\<d\>", which stays as written; alone (no insertions or deletions) the count is the template "{n}+ file\|{n}+ files" (#236) |
 
 ## Window titles
 
