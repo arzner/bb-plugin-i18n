@@ -124,20 +124,15 @@
 | Add label | ラベルを追加 | plugin tasks (submitLabel) | `src/bb-0.51-07.json` |
 | Add labels… | ラベルを追加… | plugin tasks (placeholder) | `src/bb-0.51-07.json` |
 | Add local path | ローカルパスを追加 | index (text) | `src/bb-0.51-01.json` |
-| Add Mobile apps to footer | 「モバイルアプリ」をフッターに追加 |  | `src/bb-0.52-04.json` |
 | Add mobile device | モバイルデバイスを追加 | plugin connect (text) | `src/bb-0.52-03.json` |
 | Add persistent custom instructions to agent tasks on this bb host. | この bb ホストのエージェントのタスクに、永続的なカスタム指示を追加します。 | marketplace, plugin custom-instructions (description, manifest.description) | `src/bb-0.51-07.json` |
 | Add plugin | プラグインを追加 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Add preset | プリセットを追加 | plugin environment-modal-sandbox (text) | `src/bb-0.51-07.json` |
 | Add project | プロジェクトを追加 | ProjectPathDialog (text) | `src/bb-0.51-01.json` |
 | Add project source | プロジェクトのソースを追加 | ProjectPathDialog (text) | `src/bb-0.51-01.json` |
-| Add Provider usage to footer | 「プロバイダーの使用量」をフッターに追加 |  | `src/bb-0.52-04.json` |
 | Add reaction | リアクションを追加 | plugin tasks (aria-label) | `src/bb-0.51-07.json` |
-| Add Report a bug to footer | 「バグを報告」をフッターに追加 |  | `src/bb-0.52-04.json` |
 | Add secrets | シークレットを追加 | plugin secrets (text, title) | `src/bb-0.51-07.json` |
-| Add Servers to footer | 「サーバー」をフッターに追加 |  | `src/bb-0.52-04.json` |
 | Add server… | サーバーを追加… | plugin server-switcher (text) | `src/bb-0.51-07.json` |
-| Add Settings to footer | 「設定」をフッターに追加 |  | `src/bb-0.52-04.json` |
 | Add source | ソースを追加 | ProjectPathDialog (text) | `src/bb-0.51-01.json` |
 | Add sub-task | サブタスクを追加 | plugin tasks (text) | `src/bb-0.51-07.json` |
 | Add this file to a Docs vault before uploading images | 画像をアップロードする前に、このファイルを Docs の保管庫に追加してください | plugin docs (text) | `src/bb-0.51-07.json` |
@@ -1013,5 +1008,10 @@
 | Could not revoke that device. | そのデバイスを取り消せませんでした。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not save the keys. | キーを保存できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not save the name. Try again. | 名前を保存できませんでした。もう一度お試しください。 | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
+| Could not save this setting | この設定を保存できませんでした | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not save — unsaved changes | 保存できませんでした — 未保存の変更があります | plugin monaco-editor (text) | `src/bb-0.51-07.json` |
+| Could not scan this machine. | このマシンをスキャンできませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not send this response. Try again or stop the turn. | この応答を送信できませんでした。もう一度試すか、ターンを停止してください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
+| Could not start the download. | ダウンロードを開始できませんでした。 | plugin-frontend (description) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

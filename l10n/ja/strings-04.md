@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plugin details | プラグインの詳細 | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-04.json` |
-| Plugin Development | プラグイン開発 | marketplace (displayName) | `src/bb-0.51-08.json` |
-| Plugin dispatch hook failed | プラグインディスパッチフックに失敗しました | index (title) | `src/bb-0.51-04.json` |
-| Plugin examples | プラグインの例 | ToolsView (tablistLabel) | `src/bb-0.51-04.json` |
-| Plugin files are missing. | プラグインのファイルが見つかりません。 | ToolsView (text) | `src/bb-0.51-04.json` |
 | Plugin Guide is unavailable in the catalog. | カタログにプラグインガイドがありません。 | ToolsView (text) | `src/bb-0.51-04.json` |
 | Plugin install cancelled | プラグインのインストールをキャンセルしました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin installation failed | プラグインのインストールに失敗しました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
@@ -324,19 +319,14 @@
 | Remove instance | インスタンスを削除 | plugin storage-retention (label) | `src/bb-0.51-08.json` |
 | Remove instances | インスタンスを削除 | plugin storage-retention (action) | `src/bb-0.51-08.json` |
 | Remove machine | マシンを削除 | MachineRenameDialog, MachineSettingsView (text, label) | `src/bb-0.51-05.json` |
-| Remove Mobile apps from footer | 「モバイルアプリ」をフッターから削除 |  | `src/bb-0.52-04.json` |
 | Remove orphans | 孤立したファイルを削除 | plugin storage-retention (action) | `src/bb-0.51-08.json` |
 | Remove plugin from bb? | プラグインを bb から削除しますか？ | ToolsView (title) | `src/bb-0.51-05.json` |
 | Remove project | プロジェクトを削除 | ProjectDeleteDialog, plugin thread-list (confirmLabel) | `src/bb-0.51-05.json` |
 | Remove project? | プロジェクトを削除しますか？ | ProjectDeleteDialog (title) | `src/bb-0.51-05.json` |
-| Remove Provider usage from footer | 「プロバイダーの使用量」をフッターから削除 |  | `src/bb-0.52-04.json` |
-| Remove Report a bug from footer | 「バグを報告」をフッターから削除 |  | `src/bb-0.52-04.json` |
 | Remove section | セクションを削除 | plugin thread-list (confirmLabel) | `src/bb-0.51-08.json` |
 | Remove section? | セクションを削除しますか？ | plugin thread-list (title) | `src/bb-0.51-08.json` |
 | Remove selected | 選択した項目を削除 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Remove send time | 送信時刻を削除 | QueuedMessagesList (text) | `src/bb-0.51-05.json` |
-| Remove Servers from footer | 「サーバー」をフッターから削除 |  | `src/bb-0.52-04.json` |
-| Remove Settings from footer | 「設定」をフッターから削除 |  | `src/bb-0.52-04.json` |
 | Remove source | ソースを削除 | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.51-05.json` |
 | Remove source? | ソースを削除しますか？ | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 | Remove split | 分割を解除 | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-05.json` |
@@ -1006,5 +996,15 @@
 | Squash merge | スカッシュマージ | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | Squash merging pull request | プルリクエストをスカッシュマージしています | plugin github-pr-status (squash) | `src/bb-0.51-09.json` |
 | Squash-merge check incomplete; counts may include already-merged commits. | スカッシュマージの確認が完了していません。件数にマージ済みのコミットが含まれている可能性があります。 | plugin git (text) | `src/bb-0.52-03.json` |
+| Stale worktrees | 古いワークツリー | plugin automations (label) | `src/bb-0.52-03.json` |
+| Star | スター | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Star current draft | 現在の下書きにスターを付ける | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Star draft | 下書きにスターを付ける | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Star on GitHub | GitHub でスターを付ける | plugin github-star (text) | `src/bb-0.51-09.json` |
+| Star prompt | プロンプトにスターを付ける | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
+| Starred | スター付き | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Start | 開始 | plugin github (text) | `src/bb-0.51-09.json` |
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 環境のリポジトリで origin（origin がない場合は唯一のリモート）のフェッチをバックグラウンドで開始します。リポジトリごとに最大30秒に1回です。更新されたブランチは branches で届きます。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-05.json` |
+| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | デスクでタスクを始めて、どこからでも進み具合を確認できます。これらは後で設定から変更できます。 | OnboardingFirstRun (description) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

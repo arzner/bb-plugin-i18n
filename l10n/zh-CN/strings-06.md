@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Steer when ready | 就绪时引导 | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
-| Steer when ready (Enter) | 就绪时引导（Enter） |  | `core.json` |
-| Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-05.json` |
-| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 停止空闲达到此时长的智能体以释放内存。对话会保留历史，并在你发送下一条消息时继续。每 5 分钟检查一次。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| Stop all and move | 全部停止并迁移 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Stop and add text | 停止并添加文本 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-08.json` |
 | Stop and add to draft | 停止并添加到草稿 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Stop and remove | 停止并删除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
@@ -1006,5 +1001,10 @@
 | Written in models.json | 写在 models.json 中 |  | `src/bb-0.51-05.json` |
 | Written when you use the Commit action. | 在你使用“提交”操作时生成。 | SettingsView (hint) | `src/bb-0.51-13.json` |
 | Wrote | 已写入 |  | `src/bb-0.51-05.json` |
+| Wrote a failing test | 已编写一个失败的测试 |  | `src/bb-0.51-05.json` |
+| Wrote file | 已写入文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
+| Wrote files | 已写入文件 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
+| Wrote plan | 已编写计划 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| wrote plugin: tasks | 已编写插件：tasks |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

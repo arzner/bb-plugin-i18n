@@ -20,6 +20,10 @@
  *   and ends with a non-space, up to the 240 characters of a whole label
  *   (`LABEL_CEILING`). It passes through as written: with a `SlotSource`,
  *   as bb wrote it, inner spaces included (a no-break space, two spaces).
+ *   A name may stand twice in the English where bb writes the same name
+ *   twice ("Install {name} so bb can start {name} sessions.", #244): the
+ *   template holds only where both are the same text. Every other
+ *   placeholder stands once.
  * - `{label}`, `{label2}`, … capture text on one line that starts and ends
  *   with a non-space, up to the 240 characters of a whole label: bb's own
  *   text, a label from another helper ("Online", "2m ago"), or several
@@ -572,13 +576,25 @@ function compileAlternative(
     if (kind === null) {
       throw new Error(`"${en}": unknown placeholder {${name}}; use {n…}, {name…}, {label…}, {message…} or {list…}`);
     }
-    if (slots.includes(name)) {
+    const again = slots.includes(name);
+    // Only a name may stand twice: bb writes the same name in both places
+    // ("Install {name} so bb can start {name} sessions.", #244).
+    if (again && kind !== "name") {
       throw new Error(`"${en}": placeholder {${name}} appears twice`);
     }
     if (slots.length > 0 && match.index === last) {
       throw new Error(`"${en}": placeholders {${slots[slots.length - 1]}} and {${name}} touch`);
     }
     addLiteral(en.slice(last, match.index));
+    if (again) {
+      // The second time it is the text of the first: a backreference,
+      // which captures nothing of its own, so each slot keeps its group.
+      const reference = `\\${slots.indexOf(name) + 1}`;
+      source += reference;
+      groupedSource += reference;
+      last = match.index + match[0].length;
+      continue;
+    }
     // A `{message}` and a `{list}` read like a `{label}`: one line of up to
     // 240 characters; a list's items decide whether it matches.
     const words = kind === "label" || kind === "message" || kind === "list" ? labelSlot : nameSlot;

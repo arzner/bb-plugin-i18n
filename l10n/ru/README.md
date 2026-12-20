@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6101 |
+| translated | 6096 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 195 |
-| hints with the name their place shows | 57 |
+| templates | 198 |
+| hints with the name their place shows | 61 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
 | sentences translated as one unit | 65 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex authorization returned an invalid… |
-| [2](strings-02.md) | Codex authorization was declined. Start… | Failed to merge pull request |
-| [3](strings-03.md) | Failed to move thread. | Memory importance |
-| [4](strings-04.md) | Memory kind | Project name |
-| [5](strings-05.md) | Project name: | Show provider environment resolution and… |
-| [6](strings-06.md) | Show pull request above the composer | Use bb in Russian, German, Simplified Ch… |
-| [7](strings-07.md) | Use bb in Russian, German, Simplified Ch… | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex is authenticated with an API key,… |
+| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to move threads. |
+| [3](strings-03.md) | Failed to open file externally | Memory summary |
+| [4](strings-04.md) | Memory tags | Project path |
+| [5](strings-05.md) | Project path must be an absolute path. | Show right panel |
+| [6](strings-06.md) | Show right panel (Ctrl + J) | Use Command, Control, or Alt with a key,… |
+| [7](strings-07.md) | Use Command, Control, or Alt with a key. | 🧠 Extended |
 
 ## Templates
 
@@ -237,6 +237,9 @@ examples of the numbers it is used for.
 | Sort: {label}, ascending | Сортировка: {label}, по возрастанию |
 | Sort: {label}, descending | Сортировка: {label}, по убыванию |
 | `{name}` update available | Доступно обновление `{name}` |
+| `{name}` CLI not installed | CLI `{name}` не установлен |
+| `{name}` update needed | Нужно обновление `{name}` |
+| Install `{name}` so bb can start `{name}` sessions. | Установи `{name}`, чтобы bb мог запускать сессии `{name}`. |
 | Change issue #`{n}` state, currently open | Изменить статус задачи #`{n}`, сейчас открыта |
 | Change issue #`{n}` state, currently closed | Изменить статус задачи #`{n}`, сейчас закрыта |
 | #`{n}` closed | Задача #`{n}` закрыта |
@@ -353,7 +356,11 @@ in its place, never for another label of the same shape.
 | View details for `{name}` | the header of a skill's page and its card in the skills registry | Подробнее о навыке «`{name}`» |
 | Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | Форкнуть «`{name}`» в новый навык bb |
 | Fork `{name}` | the header of a skill's page and its card in the skills registry | Форкнуть «`{name}`» |
-| Reorder `{name}` | the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Переместить «`{name}`» |
+| Reorder `{name}` | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Переместить «`{name}`» |
+| Show `{name}` in sidebar | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Показать «`{name}`» на боковой панели |
+| Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Показать «`{name}`» в подвале |
+| Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Добавить «`{name}`» в подвал |
+| Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Убрать «`{name}`» из подвала |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Включить маркетплейс «`{name}`» |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Обновить маркетплейс «`{name}`» |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Убрать маркетплейс «`{name}`» |

@@ -408,20 +408,12 @@
   "de": "Fügt im Menü Anordnen → Zeilen der integrierten Thread-Liste „Metadaten“ hinzu. Ist der Eintrag aktiviert, können Plugins Details wie den Pull Request eines Threads in einer zweiten Zeile unter seinem Titel anzeigen."
  },
  {
-  "en": "Add Mobile apps to footer",
-  "de": "„Mobile Apps“ zur Fußzeile hinzufügen"
- },
- {
   "en": "Add on a machine",
   "de": "Auf einem Rechner hinzufügen"
  },
  {
   "en": "Add provider",
   "de": "Anbieter hinzufügen"
- },
- {
-  "en": "Add Report a bug to footer",
-  "de": "„Fehler melden“ zur Fußzeile hinzufügen"
  },
  {
   "en": "Add the required configuration, then reload the plugin.",

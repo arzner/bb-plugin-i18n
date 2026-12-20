@@ -280,10 +280,6 @@
   "zh-CN": "在内置对话列表的“整理 → 行”菜单中添加“元数据”。勾选后，插件可在对话标题下方第二行显示详细信息，例如对话的 Pull Request。"
  },
  {
-  "en": "Add Mobile apps to footer",
-  "zh-CN": "在页脚添加“移动应用”"
- },
- {
   "en": "Add mobile device",
   "zh-CN": "添加移动设备"
  },
@@ -294,10 +290,6 @@
  {
   "en": "Add provider",
   "zh-CN": "添加提供商"
- },
- {
-  "en": "Add Report a bug to footer",
-  "zh-CN": "在页脚添加“报告错误”"
  },
  {
   "en": "Add the required configuration, then reload the plugin.",

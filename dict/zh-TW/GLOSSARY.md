@@ -62,6 +62,7 @@ a few Taiwanese words read better there than Simplified characters or English.
 | panel | 面板 | |
 | pane | 窗格 | |
 | sidebar | 側邊欄 | |
+| footer (sidebar footer) | 頁尾 | |
 | tab | 分頁 | 標籤頁 is mainland |
 | toolbar / title bar / status bar | 工具列 / 標題列 / 狀態列 | a bar is 列 in Taiwan |
 | composer | 輸入框 | |
@@ -474,6 +475,13 @@ format is described in the README ("Templates with numbers and names").
     marketplace's row in Settings → Plugin marketplaces 啟用外掛市集「{name}」,
     重新整理外掛市集「{name}」, 移除外掛市集「{name}」 (`{name}` is the marketplace's display name
     as written).
+    The controls of those rows name the same label (#243): 在側邊欄中顯示「{name}」 (the
+    checkbox of the sidebar's customize lists), 在頁尾顯示「{name}」 (Settings →
+    Sidebar footer), 在頁尾新增「{name}」 and 從頁尾移除「{name}」 (the footer's customize
+    list); `{name}` is the row's label as the row shows it, like the handle's. A
+    provider's CLI notices (#244): 未安裝 {name} CLI, its description 安裝 {name}，讓
+    bb 能啟動 {name} 工作階段。 (the same provider's name twice), and {name} 需要更新; the
+    provider's name as written.
 
 ## Context-dependent entries (context.json)
 

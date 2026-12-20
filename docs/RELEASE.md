@@ -227,7 +227,13 @@ every `Reorder ${…}` handle (`NewTabPage-*.js`,
 its own beside it; the footer's own icons `data-footer-icon`, the label
 in a tooltip only; the thread list's customize list keys a group's row
 `data-sidebar-customize-item="section:…"`, `project:…` or `machine:…`,
-whose title translate.ts keeps as written). A new handle, a new install
+whose title translate.ts keeps as written), and the controls of those
+rows that name the same label (#243: `Show ${…} in sidebar`, the checkbox
+in a `label` of `SidebarVisibilityCustomize-*.js` and the thread list's
+`my`; `Show ${…} in footer`, the switch of `SettingsView-*.js`;
+`Add ${…} to footer` in a `span`, `Remove ${…} from footer` beside a
+footer icon, `SidebarFooterCustomize-*.js`: each a child or a grandchild
+of the handle's row). A new handle, a new install
 state or another tail after " — " needs an entry or a check there. The
 marketplace rows (`SettingsView-*.js`: the display name as the first text
 before `span.font-mono`, kept as written) and the wrapper around an
@@ -238,7 +244,9 @@ count is `toLocaleString()` of the browser's locale; the skills cards'
 compact counts ("1.2K installs") are not. The ordinary templates of
 #162 (the shortcut recorder in `SettingsView-*.js`, the sort menus in
 `resource-list-*.js` and the plugins' chunks, the provider CLI notices in
-`root-compose-*.js`) are checked like any template: a new or reworded one
+`root-compose-*.js`, its builder `to`: "… update available", "… CLI not
+installed" with its description that names the provider twice, "… update
+needed", #244) are checked like any template: a new or reworded one
 is a new template in step 1; grep the bundle for the literal around the
 slot.
 

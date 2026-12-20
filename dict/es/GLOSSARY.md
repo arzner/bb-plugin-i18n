@@ -63,6 +63,7 @@ end. The dictionary awaits a review by a native speaker.
 | compute (a cloud machine's running resource) | recursos de cómputo | plural: «detener los recursos de cómputo» |
 | panel / pane | panel | |
 | sidebar | barra lateral | |
+| footer (sidebar footer) | pie | |
 | composer | cuadro de mensaje | the message box |
 | timeline | historial | |
 | attachment | adjunto | |
@@ -429,6 +430,14 @@ format is described in the README ("Templates with numbers and names").
     marketplace's row in Settings → Plugin marketplaces «Activar el marketplace
     «{name}»», «Actualizar el marketplace «{name}»», «Quitar el marketplace
     «{name}»» (`{name}` is the marketplace's display name as written).
+    The controls of those rows name the same label (#243): «Mostrar «{name}» en
+    la barra lateral» (the checkbox of the sidebar's customize lists), «Mostrar
+    «{name}» en el pie» (Settings → Sidebar footer), «Añadir «{name}» al pie»
+    and «Quitar «{name}» del pie» (the footer's customize list); `{name}` is the
+    row's label as the row shows it, like the handle's. A provider's CLI notices
+    (#244): «CLI de {name} no instalada», its description «Instala {name} para
+    que bb pueda iniciar sesiones de {name}.» (the same provider's name twice),
+    and «{name} requiere actualización»; the provider's name as written.
 
 ## Sentences split into pieces (rows.json)
 

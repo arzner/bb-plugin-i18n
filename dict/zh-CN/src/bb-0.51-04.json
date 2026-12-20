@@ -316,18 +316,6 @@
   "zh-CN": "移除 bb CLI"
  },
  {
-  "en": "Remove Provider usage from footer",
-  "zh-CN": "从页脚移除“提供商用量”"
- },
- {
-  "en": "Remove Servers from footer",
-  "zh-CN": "从页脚移除“服务器”"
- },
- {
-  "en": "Remove Settings from footer",
-  "zh-CN": "从页脚移除“设置”"
- },
- {
   "en": "Remove the plugin, then install it again from its source.",
   "zh-CN": "移除插件，然后从其来源重新安装。"
  },

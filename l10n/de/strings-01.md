@@ -162,7 +162,6 @@
 | Add machine | Rechner hinzufügen |  | `src/bb-0.50-05.json` |
 | Add machines from bb Settings → Machines. | Rechner fügst du in bb unter Einstellungen → Rechner hinzu. |  | `src/bb-0.50-05.json` |
 | Add Metadata to the built-in thread list's Organize → Rows menu. When it is checked, plugins can show details such as a thread's pull request on a second line under its title. | Fügt im Menü Anordnen → Zeilen der integrierten Thread-Liste „Metadaten“ hinzu. Ist der Eintrag aktiviert, können Plugins Details wie den Pull Request eines Threads in einer zweiten Zeile unter seinem Titel anzeigen. |  | `src/bb-0.50-05.json` |
-| Add Mobile apps to footer | „Mobile Apps“ zur Fußzeile hinzufügen |  | `src/bb-0.50-05.json` |
 | Add mobile device | Mobilgerät hinzufügen | plugin connect (text) | `src/bb-0.50-29.json` |
 | Add on a machine | Auf einem Rechner hinzufügen |  | `src/bb-0.50-05.json` |
 | Add persistent custom instructions to agent tasks on this bb host. | Fügt Agent-Aufgaben auf diesem bb-Host dauerhafte eigene Anweisungen hinzu. | marketplace, plugin custom-instructions (description, manifest.description) | `src/bb-0.50-26.json` |
@@ -172,7 +171,6 @@
 | Add project source | Projektquelle hinzufügen | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
 | Add provider | Anbieter hinzufügen |  | `src/bb-0.50-05.json` |
 | Add reaction | Reaktion hinzufügen | plugin tasks (aria-label) | `src/bb-0.50-33.json` |
-| Add Report a bug to footer | „Fehler melden“ zur Fußzeile hinzufügen |  | `src/bb-0.50-05.json` |
 | Add secrets | Secrets hinzufügen | plugin secrets (text, title) | `src/bb-0.50-32.json` |
 | Add server… | Server hinzufügen… | plugin server-switcher (text) | `src/bb-0.51.json` |
 | Add source | Quelle hinzufügen | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
@@ -1012,5 +1010,7 @@
 | Color | Farbe | plugin tasks, plugin theme-preview (aria-label, label, title) | `src/bb-0.50-34.json` |
 | comma, separated | durch Kommas getrennt | plugin memory (placeholder) | `src/bb-0.50-31.json` |
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Kommagetrennte Liste „owner/repo“, die zusätzlich zu den aus BB-Projekten erkannten Repositorys verfolgt wird. | plugin github (description) | `src/bb-0.50-35.json` |
+| Command | Befehl | index (text) | `src/bb-0.50-02.json` |
+| Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

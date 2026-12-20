@@ -4,26 +4,6 @@
   "ja": "（空のメッセージ）"
  },
  {
-  "en": "Add Mobile apps to footer",
-  "ja": "「モバイルアプリ」をフッターに追加"
- },
- {
-  "en": "Add Provider usage to footer",
-  "ja": "「プロバイダーの使用量」をフッターに追加"
- },
- {
-  "en": "Add Report a bug to footer",
-  "ja": "「バグを報告」をフッターに追加"
- },
- {
-  "en": "Add Servers to footer",
-  "ja": "「サーバー」をフッターに追加"
- },
- {
-  "en": "Add Settings to footer",
-  "ja": "「設定」をフッターに追加"
- },
- {
   "en": "Address",
   "ja": "アドレス"
  },
@@ -386,26 +366,6 @@
  {
   "en": "Queued message not found",
   "ja": "キュー内のメッセージが見つかりません"
- },
- {
-  "en": "Remove Mobile apps from footer",
-  "ja": "「モバイルアプリ」をフッターから削除"
- },
- {
-  "en": "Remove Provider usage from footer",
-  "ja": "「プロバイダーの使用量」をフッターから削除"
- },
- {
-  "en": "Remove Report a bug from footer",
-  "ja": "「バグを報告」をフッターから削除"
- },
- {
-  "en": "Remove Servers from footer",
-  "ja": "「サーバー」をフッターから削除"
- },
- {
-  "en": "Remove Settings from footer",
-  "ja": "「設定」をフッターから削除"
  },
  {
   "en": "Reset shortcut for Archive thread",

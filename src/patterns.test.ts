@@ -428,6 +428,24 @@ describe("compiling templates", () => {
     expect(() => compilePatterns("de", [{ en: "{n} · {n2}", text: "{n}" }], { requireWords: false })).toThrow(/English words/);
   });
 
+  it("take a name twice only where both are the same text, and no other placeholder twice (#244)", () => {
+    const matcher = compilePatterns("de", [
+      { en: "Install {name} so bb can start {name} sessions.", text: "Installiere {name}, damit bb Sitzungen mit {name} starten kann." },
+      { en: "{n} of {name} on {name2}, again {name}", text: "{name}: {n} auf {name2}" },
+    ]);
+    expect(matcher.translate("Install Claude Code so bb can start Claude Code sessions.")).toBe(
+      "Installiere Claude Code, damit bb Sitzungen mit Claude Code starten kann.",
+    );
+    expect(matcher.translate("Install Pi so bb can start Codex sessions.")).toBeNull();
+    expect(matcher.translate("Install Pi so bb can start pi sessions.")).toBeNull();
+    // The later slots keep their own values after a name read twice.
+    expect(matcher.translate("3 of Acme on studio, again Acme")).toBe("Acme: 3 auf studio");
+    expect(matcher.translate("3 of Acme on studio, again studio")).toBeNull();
+    expect(() => compilePatterns("de", [{ en: "{n} of {n} files", text: "{n} Dateien" }])).toThrow(/appears twice/);
+    expect(() => compilePatterns("de", [{ en: "{label} and {label}", text: "{label}" }])).toThrow(/appears twice/);
+    expect(() => compilePatterns("de", [{ en: "Copy {name}{name}", text: "{name}" }])).toThrow(/touch/);
+  });
+
   it("rejects placeholders that touch each other", () => {
     expect(() => compilePatterns("de", [{ en: "{n}{n2} files", text: "{n}{n2} Dateien" }])).toThrow(
       /touch/,

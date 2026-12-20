@@ -3,6 +3,31 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.55 (bb 0.52.0)
+
+- The customize lists' hints beside a row's drag handle read in all nine
+  languages (#243): "Show <label> in sidebar" (the checkbox of the
+  sidebar's customize lists and of the thread list's groups), "Show
+  <label> in footer" (Settings → Sidebar footer), "Add <label> to footer"
+  and "Remove <label> from footer" (the footer's customize list) →
+  «Показать «Серверы» на боковой панели», „„Server“ zur Fußzeile
+  hinzufügen“. They are name hints of the place `sortable`, like the
+  handle: the row's handle tells the label, which reads as the row shows
+  it, bb's own in the language's words, a section's or a project's name
+  ("Settings", "QA section") as written. The 25 exact keys of the footer's
+  buttons in de, ja, ru and zh-CN are gone; they would rename a section or
+  a plugin's item of the same name.
+- A provider's CLI notices in the compose area read in all nine languages
+  (#244): "<provider> CLI not installed" («CLI Pi не установлен»), its
+  description "Install <provider> so bb can start <provider> sessions."
+  and "<provider> update needed", the provider's name as written.
+- Templates: a `{name}` may stand twice where bb writes the same name
+  twice; the template matches only where both are the same text.
+- Glossaries: "footer" in every language's table; the decision item of
+  name hints lists the new entries.
+- dict/source/templates-excluded.json: the seven shapes leave the group
+  not looked at yet.
+
 ## 0.12.54 (bb 0.52.0)
 
 - The Diff toolbar's summary of a cut-off or a filtered diff reads in all

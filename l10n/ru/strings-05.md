@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Project name: | Имя проекта: | ProjectPathDialog (text) | `src/batch4.json` |
-| Project path | Путь к проекту | ProjectPathDialog, RemotePathBrowser (aria-label) | `core.json` |
 | Project path must be an absolute path. | Путь проекта должен быть абсолютным. | index (text) | `src/bb-0.50.json` |
 | Project path must point to a project directory, not the filesystem root. | Путь проекта должен указывать на папку проекта, а не на корень файловой системы. | index (text) | `src/bb-0.50.json` |
 | Project settings | Настройки проекта | index, plugin thread-list (aria-label, text) | `src/batch1.json` |
@@ -345,13 +343,10 @@
 | Remove plugin from bb? | Убрать плагин из bb? | ToolsView (title) | `src/wave2-04.json` |
 | Remove project | Удалить проект | ProjectDeleteDialog, plugin thread-list (confirmLabel) | `src/wave2-10.json` |
 | Remove project? | Удалить проект? | ProjectDeleteDialog (title) | `src/batch4.json` |
-| Remove Provider usage from footer | Убрать «Расход провайдеров» из подвала |  | `src/wave6.json` |
 | Remove section | Удалить раздел | plugin thread-list (confirmLabel) | `src/wave2-10.json` |
 | Remove section? | Удалить раздел? | plugin thread-list (title) | `src/batch4.json` |
 | Remove selected | Удалить выбранное | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Remove send time | Убрать время отправки | QueuedMessagesList (text) | `src/bb-0.50.json` |
-| Remove Servers from footer | Убрать «Серверы» из подвала |  | `src/wave6.json` |
-| Remove Settings from footer | Убрать «Настройки» из подвала |  | `src/wave6.json` |
 | Remove source | Удалить источник | ProjectDetailSettingsView (confirmLabel) | `src/wave2-10.json` |
 | Remove source? | Удалить источник? | ProjectDetailSettingsView (title) | `src/batch4.json` |
 | Remove split | Убрать разделение | ThreadSecondaryPanel (aria-label) | `src/bb-0.50.json` |
@@ -1007,5 +1002,10 @@
 | Show projects that keep warm worktrees | Показать проекты с готовыми рабочими деревьями | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
 | Show provider CLI updates in the sidebar | Показывать обновления CLI провайдеров в боковой панели | SettingsView (text) | `src/bb-0.51.json` |
 | Show provider environment resolution and unhandled provider events for troubleshooting. | Показывать разрешение окружения провайдера и необработанные события провайдера для диагностики. | SettingsView (description) | `src/wave5.json` |
+| Show pull request above the composer | Показывать пул-реквест над полем ввода | plugin github-pr-status (label) | `src/wave5.json` |
+| Show QR for phone | Показать QR-код для телефона |  | `src/wave2-07.json` |
+| Show queued messages | Показать сообщения в очереди |  | `src/wave2-01.json` |
+| Show raw provider events bb does not recognize. Development builds always show these events. | Показывать необработанные события провайдера, которые не распознаёт bb. В сборках для разработки такие события показываются всегда. |  | `src/wave2-02.json` |
+| Show right panel | Показать правую панель | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

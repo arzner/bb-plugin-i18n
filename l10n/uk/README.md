@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 195 |
-| hints with the name their place shows | 57 |
+| templates | 198 |
+| hints with the name their place shows | 61 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
 | sentences translated as one unit | 61 |
@@ -235,6 +235,9 @@ examples of the numbers it is used for.
 | Sort: {label}, ascending | Сортування: {label}, за зростанням |
 | Sort: {label}, descending | Сортування: {label}, за спаданням |
 | `{name}` update available | Доступне оновлення `{name}` |
+| `{name}` CLI not installed | CLI `{name}` не встановлено |
+| `{name}` update needed | Потрібне оновлення `{name}` |
+| Install `{name}` so bb can start `{name}` sessions. | Встанови `{name}`, щоб bb міг запускати сеанси `{name}`. |
 | Change issue #`{n}` state, currently open | Змінити статус задачі #`{n}`, зараз відкрито |
 | Change issue #`{n}` state, currently closed | Змінити статус задачі #`{n}`, зараз закрито |
 | #`{n}` closed | Задачу #`{n}` закрито |
@@ -351,7 +354,11 @@ in its place, never for another label of the same shape.
 | View details for `{name}` | the header of a skill's page and its card in the skills registry | Подробиці про навичку «`{name}`» |
 | Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | Форкнути «`{name}`» у нову навичку bb |
 | Fork `{name}` | the header of a skill's page and its card in the skills registry | Форкнути «`{name}`» |
-| Reorder `{name}` | the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Перемістити «`{name}`» |
+| Reorder `{name}` | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Перемістити «`{name}`» |
+| Show `{name}` in sidebar | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Показати «`{name}`» на бічній панелі |
+| Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Показати «`{name}`» на нижній панелі |
+| Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Додати «`{name}`» на нижню панель |
+| Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Прибрати «`{name}`» з нижньої панелі |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Увімкнути маркетплейс «`{name}`» |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Оновити маркетплейс «`{name}`» |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Прибрати маркетплейс «`{name}`» |
