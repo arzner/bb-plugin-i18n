@@ -39,6 +39,7 @@ import {
 } from "./plugin-names.js";
 import { isAgentRowPiece, isBbChildPrompt, rowHoldsAgentWords, type ChildCardKind } from "./agent-words.js";
 import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
+import { joinSummaryStatus, splitSummaryStatus } from "./summary-status.js";
 import {
   ACCOUNT_DIALOG_SELECTOR,
   AGENT_TITLE_SELECTOR,
@@ -502,6 +503,12 @@ const INLINE_CARD = 'section[data-presentation="inline"]';
 const CHILD_PROMPT_IN_PANEL = ":scope > div:first-child > p > a + span:last-child";
 /** The pieces of a timeline row read to tell a question's row: the lead, the question, the answer. */
 const ROW_PIECES_READ = 3;
+/**
+ * bb 0.52's status of a work summary's steps after the summary (`yL`'s
+ * `summary-status`, summary-status.ts): a wrapper whose one span holds the
+ * counts in the font of a decoration (`mL`).
+ */
+const SUMMARY_STATUS_SELECTOR = 'span[class~="whitespace-pre"]:has(> span[class~="opacity-75"]:only-child)';
 /** Text read from such a piece: longer than any lead of bb's. */
 const ROW_PIECE_TEXT = 64;
 /**
@@ -1922,6 +1929,7 @@ export class Translator {
       const placed = usage !== undefined ? usage : this.nameHint(element, attribute, english);
       let output: string | null;
       let missing = false;
+      let missingText = english;
       if (placed !== undefined) {
         output = placed;
       } else {
@@ -1949,13 +1957,20 @@ export class Translator {
             resolution = this.wholeNameTemplate(english, name);
           }
         }
+        // A work summary's hint that ends in bb's status of its steps is
+        // translated in two parts, or not at all (`summaryStatusHint`); the
+        // user's own entry for the whole hint still wins.
+        const status =
+          named || this.userEntry(resolution.entry) ? null : this.summaryStatusHint(element, attribute, english);
         output =
-          named ||
-          (resolution.output !== null &&
-            this.pluginNames?.userEntry(resolution.entry) === false &&
-            this.showsPlugin(resolution.key, element, element))
-            ? null
-            : resolution.output;
+          status !== null
+            ? status.output
+            : named ||
+                (resolution.output !== null &&
+                  this.pluginNames?.userEntry(resolution.entry) === false &&
+                  this.showsPlugin(resolution.key, element, element))
+              ? null
+              : resolution.output;
         // A hint of ours that is kept as bb wrote it goes back and is bb's
         // again: moved where it is a label, it is translated anew.
         if (named && ours) {
@@ -1963,11 +1978,12 @@ export class Translator {
           if (english !== value) this.writeAttribute(element, attribute, english);
           continue;
         }
-        missing = !known && !named;
+        missing = status !== null ? !status.known : !known && !named;
+        if (status !== null) missingText = status.summary;
       }
       const next = output ?? (ours ? english : null);
       if (next === null) {
-        if (missing) this.recordMissing(english, element, true);
+        if (missing) this.recordMissing(missingText, element, true);
         continue;
       }
       if (next === value) continue;
@@ -4043,6 +4059,59 @@ export class Translator {
     const ariaLabel = button === null ? null : this.englishAttribute(button, "aria-label");
     const window = title === null || ariaLabel === null ? null : (splitUsageHints(title, ariaLabel)?.window ?? null);
     return this.usagePanel.text("name", english, window);
+  }
+
+  /**
+   * The translation of `english`, the `title` of a timeline row
+   * (`TIMELINE_TITLE_SELECTOR`), when it is a work summary's hint with bb's
+   * status of its steps after it: "Ran 2 commands (1 error)", "Explored 2
+   * files, 1 search (2 errors, 1 interrupted)" (summary-status.ts, #264).
+   * The summary is translated as a label of its own (an exact key, a
+   * template), the status by the count templates or the lone `{list}` that
+   * translate it in the row, and the two are joined as bb joins them
+   * (`joinSummaryStatus`); where either stays English, so does the whole
+   * hint (`output` `null`), also where only a template with a name or a
+   * label reads the summary ("Ran {name}" would take "2 commands, explored
+   * 1 file" for a name). `known` says whether an entry knows the summary,
+   * the label that goes missing otherwise. `null` for any other hint, and
+   * for a hint whose row shows no such status as its last element
+   * (`SUMMARY_STATUS_SELECTOR`, reading the same): an agent's title "Build
+   * (1 error)" stays the agent's.
+   */
+  private summaryStatusHint(
+    element: Element,
+    attribute: string,
+    english: string,
+  ): { readonly output: string | null; readonly summary: string; readonly known: boolean } | null {
+    if (attribute !== "title" || !element.matches(TIMELINE_TITLE_SELECTOR)) return null;
+    const split = splitSummaryStatus(english);
+    if (split === null) return null;
+    // bb's status is a decoration of its own, the row's last element after
+    // its pieces, that reads the same: an agent's one-piece title "Build (1
+    // error)" has none and is no summary.
+    const decoration = element.lastElementChild;
+    if (
+      decoration === null ||
+      decoration === element.firstElementChild ||
+      !decoration.matches(SUMMARY_STATUS_SELECTOR) ||
+      this.pieceEnglish(decoration) !== split.status
+    ) {
+      return null;
+    }
+    const summary = resolveValue(this.dictionary, split.summary, this.templates, this.contextAt(element, element));
+    const status = resolveValue(this.dictionary, split.status, this.templates);
+    const text = (resolution: Resolution) =>
+      resolution.via === undefined || resolution.hit === undefined || resolution.hit.length === 0 ? null : resolution.hit;
+    // bb's summary holds counts, never a name: a template that would pass
+    // the rest through as one ("Ran {name}" of "Ran 2 commands, explored 1
+    // file", #263) leaves it English, and the hint with it.
+    const summaryText = summary.template !== undefined && /\{(?:name|label)\d*\}/.test(summary.template) ? null : text(summary);
+    const statusText = text(status);
+    return {
+      output: summaryText === null || statusText === null ? null : joinSummaryStatus(summaryText, statusText),
+      summary: split.summary,
+      known: summary.via !== undefined,
+    };
   }
 
   /**

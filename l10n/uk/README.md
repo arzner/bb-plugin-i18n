@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 150 |
+| templates | 153 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
@@ -238,6 +238,9 @@ examples of the numbers it is used for.
 | `{n}` list<br>`{n}` lists | **1, 21, 31:** `{n}` список<br>**2, 3, 4:** `{n}` списки<br>**0, 5, 6:** `{n}` списків<br>**0.5:** `{n}` списку |
 | Explored {list} | Досліджено: {list} |
 | Exploring {list} | Досліджує {list} |
+| `{n}` error<br>`{n}` errors | **1, 21, 31:** `{n}` помилка<br>**2, 3, 4:** `{n}` помилки<br>**0, 5, 6:** `{n}` помилок<br>**0.5:** `{n}` помилки |
+| `{n}` interrupted | перервано: `{n}` |
+| {list} | {list} |
 
 ## Hints with the name their place shows
 

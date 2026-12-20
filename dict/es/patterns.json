@@ -220,5 +220,8 @@
   { "en": "#{n} reopened", "es": "Incidencia #{n} reabierta" },
   { "en": "{n} list|{n} lists", "es": "{n} lista|{n} listas" },
   { "en": "Explored {list}", "es": "Explorado: {list}" },
-  { "en": "Exploring {list}", "es": "Explorando {list}" }
+  { "en": "Exploring {list}", "es": "Explorando {list}" },
+  { "en": "{n} error|{n} errors", "es": "{n} error|{n} errores" },
+  { "en": "{n} interrupted", "es": "{n} interrumpido|{n} interrumpidos" },
+  { "en": "{list}", "es": "{list}" }
 ]

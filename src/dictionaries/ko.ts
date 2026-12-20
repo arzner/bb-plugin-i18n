@@ -4587,6 +4587,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} list|{n} lists", text: "목록 {n}개" },
   { en: "Explored {list}", text: "탐색함: {list}" },
   { en: "Exploring {list}", text: "탐색 중: {list}" },
+  { en: "{n} error|{n} errors", text: "오류 {n}개" },
+  { en: "{n} interrupted", text: "중단 {n}개" },
+  { en: "{list}", text: "{list}" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [

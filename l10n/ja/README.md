@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 151 |
+| templates | 154 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 19 |
@@ -237,6 +237,9 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` list<br>`{n}` lists | `{n}`件の一覧 |
 | Explored {list} | 探索しました：{list} |
 | Exploring {list} | 探索中：{list} |
+| `{n}` error<br>`{n}` errors | `{n}`件のエラー |
+| `{n}` interrupted | `{n}`件の中断 |
+| {list} | {list} |
 
 ## Hints with the name their place shows
 

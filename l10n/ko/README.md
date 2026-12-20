@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 151 |
+| templates | 154 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 20 |
@@ -237,6 +237,9 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{n}` list<br>`{n}` lists | 목록 `{n}`개 |
 | Explored {list} | 탐색함: {list} |
 | Exploring {list} | 탐색 중: {list} |
+| `{n}` error<br>`{n}` errors | 오류 `{n}`개 |
+| `{n}` interrupted | 중단 `{n}`개 |
+| {list} | {list} |
 
 ## Hints with the name their place shows
 
