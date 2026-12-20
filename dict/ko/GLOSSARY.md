@@ -478,6 +478,23 @@ format is described in the README ("Templates with numbers and names").
     이상 버전이 필요합니다.” (no particle after `{name}`, rule 4); the provider's name as
     written.
 
+13. **The skills plugin's texts and the plugin switches** (#245, #246):
+    a skill's badge ““{name}” 스킬은 BB Official입니다”, ““{name}” 스킬은 {label}에서 공유됩니다”, ““{name}” 스킬은 {label}에서 가져왔습니다”, ““{name}” 스킬은 “{name2}” 플러그인에 포함되어 있으며 {label}에서 읽습니다”, ““{name}” 스킬은 “{name2}” 플러그인({label} 플러그인)에 포함되어 있습니다”
+    (`{name}` is the skill, `{name2}` bb's words for the plugin it comes
+    with, `{label}` the providers, all as written); the badge's tooltip
+    “포함 위치: “{name}” 플러그인.”, “포함 위치: “{name}” 플러그인, {name2}에서 읽음.” (rows), “읽는 공급자: {name}”, and a
+    provider's skill's menu “{name}에 포함됨”; the registry card's byline “제공: {name}”
+    (the source as written), its counts “별표 {n}개”, “설치 {n}K회” and bb's short
+    forms “별표 {n}K개”, “설치 {n}M회” (one form: a thousand of anything), the
+    placeholder ““{name}” 스킬 불러오는 중”, a file's note “{name}을(를) 불러오지 못했습니다.”, the path's hints
+    “스킬 경로 복사: {name}”, “새 탭에서 {name} 열기”, the delete dialog “현재 위치에서 “{name}”을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.”, and a person's
+    search ““{name}”과(와) 일치하는 스킬이 없습니다”, “이 필터에서 “{name}”과(와) 일치하는 스킬이 없습니다.”, ““{name}”과(와) 일치하는 skills.sh 리소스가 없습니다”, ““{name}”과(와) 일치하는 플러그인이 없습니다”. A plugin's switch that
+    bb words with its id says the plugin's name as its card or heading shows
+    it: ““{name}” 플러그인 사용 안 함(오류, 실행 중 아님)” (also with “incompatible” and “missing”); the
+    first-run guide's cards ““{name}” 플러그인 켜기”, ““{name}” 플러그인 끄기”. A marketplace's toast
+    ““{name}” 마켓플레이스를 추가했습니다” with “플러그인 {n}개가 등록되어 있습니다. 마켓플레이스를 추가해도 아무것도 설치되지 않습니다.”, and its remove dialog ““{name}” 마켓플레이스를 제거하시겠습니까?” (the
+    marketplace's name as written).
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/ko/rows.json`;

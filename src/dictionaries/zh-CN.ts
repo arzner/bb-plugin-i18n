@@ -6273,6 +6273,22 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} of {n2} changed files match the filter", text: "{n2} 个已更改的文件中有 {n} 个符合筛选条件" },
   { en: "{n} of {n2}+ changed files match the filter", text: "{n2}+ 个已更改的文件中有 {n} 个符合筛选条件" },
   { en: "No files match “{name}”", text: "没有符合“{name}”的文件" },
+  { en: "{n} star|{n} stars", text: "{n} 个星标" },
+  { en: "{n}K stars", text: "{n}K 个星标" },
+  { en: "{n}M stars", text: "{n}M 个星标" },
+  { en: "{n}K installs", text: "{n}K 次安装" },
+  { en: "{n}M installs", text: "{n}M 次安装" },
+  { en: "No skills match \"{name}\"", text: "没有与“{name}”匹配的技能" },
+  { en: "No skills match \"{name}\" with these filters.", text: "在这些筛选条件下没有与“{name}”匹配的技能。" },
+  { en: "No skills.sh resources match \"{name}\"", text: "没有与“{name}”匹配的 skills.sh 资源" },
+  { en: "No plugins match \"{name}\"", text: "没有与“{name}”匹配的插件" },
+  { en: "No plugins match \"{name}\" with these filters.", text: "在这些筛选条件下没有与“{name}”匹配的插件。" },
+  { en: "Delete \"{name}\" from its current location? This cannot be undone.", text: "要从当前位置删除“{name}”吗？此操作无法撤销。" },
+  { en: "Copy skill path: {name}", text: "复制技能路径：{name}" },
+  { en: "Open {name} in a new tab", text: "在新标签页中打开 {name}" },
+  { en: "Read by {name}", text: "读取的提供商：{name}" },
+  { en: "Bundled with {name}", text: "随 {name} 附带" },
+  { en: "{n} plugins listed. Adding a marketplace installs nothing.", text: "已列出 {n} 个插件。添加插件市场不会安装任何内容。" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -6341,6 +6357,21 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Enable {name}", text: "启用插件市场“{name}”", place: "marketplace" },
   { en: "Refresh {name}", text: "刷新插件市场“{name}”", place: "marketplace" },
   { en: "Remove {name}", text: "移除插件市场“{name}”", place: "marketplace" },
+  { en: "by {name}", text: "来自 {name}", place: "skill" },
+  { en: "Failed to load {name}.", text: "无法加载 {name}。", place: "skill" },
+  { en: "Loading {name}", text: "正在加载技能“{name}”", place: "skill" },
+  { en: "{name} is BB Official", text: "技能“{name}”为 BB Official", place: "skill" },
+  { en: "{name} is shared by {label}", text: "技能“{name}”由 {label} 共享", place: "skill" },
+  { en: "{name} is imported from {label}", text: "技能“{name}”导入自 {label}", place: "skill" },
+  { en: "{name} is included with {name2} plugin, read by {label}", text: "技能“{name}”包含于插件“{name2}”，由 {label} 读取", place: "skill" },
+  { en: "{name} is included with {name2} ({label} plugin)", text: "技能“{name}”包含于插件“{name2}”（{label} 插件）", place: "skill" },
+  { en: "Disable {name} (error, not running)", text: "停用插件“{name}”（错误，未运行）", place: "plugin" },
+  { en: "Disable {name} (incompatible, not running)", text: "停用插件“{name}”（不兼容，未运行）", place: "plugin" },
+  { en: "Disable {name} (missing, not running)", text: "停用插件“{name}”（缺失，未运行）", place: "plugin" },
+  { en: "Turn on {name}", text: "开启插件“{name}”", place: "plugin" },
+  { en: "Turn off {name}", text: "关闭插件“{name}”", place: "plugin" },
+  { en: "Added {name}", text: "已添加插件市场“{name}”", place: "marketplace" },
+  { en: "Remove {name}?", text: "要移除插件市场“{name}”吗？", place: "marketplace" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
@@ -6505,4 +6536,6 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_FIXED_A____BB_NODE_B__· resets in {n}h {n2}m__BB_NODE_C__· other accounts preferred from__BB_NODE_D__{n3}__BB_NODE_E__%", text: "__BB_FIXED_A____BB_NODE_B__· {n} 小时 {n2} 分钟后重置 __BB_NODE_C__· 用量达到 __BB_NODE_D__{n3}__BB_NODE_E__% 时优先使用其他账号", note: "Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage (\"42%\" or \"—\", kept as written), then \" · resets in <h>h <m>m\", \" \", \"· other accounts preferred from \", the threshold and \"%\" as text nodes (#241)" },
   { en: "__BB_FIXED_A____BB_NODE_B__· resets in {n}m__BB_NODE_C__· other accounts preferred from__BB_NODE_D__{n2}__BB_NODE_E__%", text: "__BB_FIXED_A____BB_NODE_B__· {n} 分钟后重置 __BB_NODE_C__· 用量达到 __BB_NODE_D__{n2}__BB_NODE_E__% 时优先使用其他账号", note: "Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage (\"42%\" or \"—\", kept as written), then \" · resets in <m>m\" (under an hour), \" \", \"· other accounts preferred from \", the threshold and \"%\" as text nodes (#241)" },
   { en: "__BB_FIXED_A____BB_NODE_B__· resets {name}__BB_NODE_C__· other accounts preferred from__BB_NODE_D__{n}__BB_NODE_E__%", text: "__BB_FIXED_A____BB_NODE_B__· 重置时间：{name} __BB_NODE_C__· 用量达到 __BB_NODE_D__{n}__BB_NODE_E__% 时优先使用其他账号", note: "Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage (\"42%\" or \"—\", kept as written), then \" · resets <date>\" (a day or more away; the date in the browser's format, kept as written), \" \", \"· other accounts preferred from \", the threshold and \"%\" as text nodes (#241)" },
+  { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin.", text: "__BB_NODE_A__包含于__BB_NODE_B__插件“{name}”。", note: "skills plugin: the tooltip of a skill's \"Included\" badge, \"Included with\", the plugin's icon, then bb's words for the plugin's id and \" plugin.\" (#245)" },
+  { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin, read by {name2}.", text: "__BB_NODE_A__包含于__BB_NODE_B__插件“{name}”，由 {name2} 读取。", note: "skills plugin: the tooltip of a shared skill's \"Included\" badge, \"Included with\", an icon, then the plugin and the providers that read the skill (#245)" },
 ];

@@ -5094,6 +5094,22 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} of {n2} changed files match the filter", text: "変更されたファイル {n2} 件中 {n} 件がフィルターに一致しています" },
   { en: "{n} of {n2}+ changed files match the filter", text: "変更されたファイル {n2}+ 件中 {n} 件がフィルターに一致しています" },
   { en: "No files match “{name}”", text: "「{name}」に一致するファイルはありません" },
+  { en: "{n} star|{n} stars", text: "{n}件のスター" },
+  { en: "{n}K stars", text: "{n}K件のスター" },
+  { en: "{n}M stars", text: "{n}M件のスター" },
+  { en: "{n}K installs", text: "{n}K件のインストール" },
+  { en: "{n}M installs", text: "{n}M件のインストール" },
+  { en: "No skills match \"{name}\"", text: "「{name}」に一致するスキルはありません" },
+  { en: "No skills match \"{name}\" with these filters.", text: "これらのフィルターで「{name}」に一致するスキルはありません。" },
+  { en: "No skills.sh resources match \"{name}\"", text: "「{name}」に一致する skills.sh のリソースはありません" },
+  { en: "No plugins match \"{name}\"", text: "「{name}」に一致するプラグインはありません" },
+  { en: "No plugins match \"{name}\" with these filters.", text: "これらのフィルターで「{name}」に一致するプラグインはありません。" },
+  { en: "Delete \"{name}\" from its current location? This cannot be undone.", text: "「{name}」を現在の場所から削除しますか？この操作は取り消せません。" },
+  { en: "Copy skill path: {name}", text: "スキルのパスをコピー：{name}" },
+  { en: "Open {name} in a new tab", text: "{name} を新しいタブで開く" },
+  { en: "Read by {name}", text: "読み取るプロバイダー：{name}" },
+  { en: "Bundled with {name}", text: "{name} に同梱" },
+  { en: "{n} plugins listed. Adding a marketplace installs nothing.", text: "{n}件のプラグインが掲載されています。マーケットプレイスを追加しても何もインストールされません。" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -5162,6 +5178,21 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Enable {name}", text: "マーケットプレイス「{name}」を有効にする", place: "marketplace" },
   { en: "Refresh {name}", text: "マーケットプレイス「{name}」を更新", place: "marketplace" },
   { en: "Remove {name}", text: "マーケットプレイス「{name}」を削除", place: "marketplace" },
+  { en: "by {name}", text: "提供元：{name}", place: "skill" },
+  { en: "Failed to load {name}.", text: "{name} を読み込めませんでした。", place: "skill" },
+  { en: "Loading {name}", text: "スキル「{name}」を読み込み中", place: "skill" },
+  { en: "{name} is BB Official", text: "スキル「{name}」は BB Official です", place: "skill" },
+  { en: "{name} is shared by {label}", text: "スキル「{name}」は {label} で共有されています", place: "skill" },
+  { en: "{name} is imported from {label}", text: "スキル「{name}」は {label} からインポートされました", place: "skill" },
+  { en: "{name} is included with {name2} plugin, read by {label}", text: "スキル「{name}」はプラグイン「{name2}」に同梱され、{label} が読み取ります", place: "skill" },
+  { en: "{name} is included with {name2} ({label} plugin)", text: "スキル「{name}」はプラグイン「{name2}」（{label} のプラグイン）に同梱されています", place: "skill" },
+  { en: "Disable {name} (error, not running)", text: "プラグイン「{name}」を無効にする（エラー、停止中）", place: "plugin" },
+  { en: "Disable {name} (incompatible, not running)", text: "プラグイン「{name}」を無効にする（互換性なし、停止中）", place: "plugin" },
+  { en: "Disable {name} (missing, not running)", text: "プラグイン「{name}」を無効にする（見つからない、停止中）", place: "plugin" },
+  { en: "Turn on {name}", text: "プラグイン「{name}」をオンにする", place: "plugin" },
+  { en: "Turn off {name}", text: "プラグイン「{name}」をオフにする", place: "plugin" },
+  { en: "Added {name}", text: "マーケットプレイス「{name}」を追加しました", place: "marketplace" },
+  { en: "Remove {name}?", text: "マーケットプレイス「{name}」を削除しますか？", place: "marketplace" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
@@ -5328,4 +5359,6 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_FIXED_A____BB_NODE_B__· resets in {n}h {n2}m__BB_NODE_C__· other accounts preferred from__BB_NODE_D__{n3}__BB_NODE_E__%", text: "__BB_FIXED_A____BB_NODE_B__· {n}時間{n2}分後にリセット __BB_NODE_C__· __BB_NODE_D__{n3}__BB_NODE_E__%以上でほかのアカウントを優先", note: "Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage (\"42%\" or \"—\", kept as written), then \" · resets in <h>h <m>m\", \" \", \"· other accounts preferred from \", the threshold and \"%\" as text nodes (#241)" },
   { en: "__BB_FIXED_A____BB_NODE_B__· resets in {n}m__BB_NODE_C__· other accounts preferred from__BB_NODE_D__{n2}__BB_NODE_E__%", text: "__BB_FIXED_A____BB_NODE_B__· {n}分後にリセット __BB_NODE_C__· __BB_NODE_D__{n2}__BB_NODE_E__%以上でほかのアカウントを優先", note: "Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage (\"42%\" or \"—\", kept as written), then \" · resets in <m>m\" (under an hour), \" \", \"· other accounts preferred from \", the threshold and \"%\" as text nodes (#241)" },
   { en: "__BB_FIXED_A____BB_NODE_B__· resets {name}__BB_NODE_C__· other accounts preferred from__BB_NODE_D__{n}__BB_NODE_E__%", text: "__BB_FIXED_A____BB_NODE_B__· リセット：{name} __BB_NODE_C__· __BB_NODE_D__{n}__BB_NODE_E__%以上でほかのアカウントを優先", note: "Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage (\"42%\" or \"—\", kept as written), then \" · resets <date>\" (a day or more away; the date in the browser's format, kept as written), \" \", \"· other accounts preferred from \", the threshold and \"%\" as text nodes (#241)" },
+  { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin.", text: "__BB_NODE_A__同梱元：__BB_NODE_B__プラグイン「{name}」。", note: "skills plugin: the tooltip of a skill's \"Included\" badge, \"Included with\", the plugin's icon, then bb's words for the plugin's id and \" plugin.\" (#245)" },
+  { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin, read by {name2}.", text: "__BB_NODE_A__同梱元：__BB_NODE_B__プラグイン「{name}」。{name2} が読み取ります。", note: "skills plugin: the tooltip of a shared skill's \"Included\" badge, \"Included with\", an icon, then the plugin and the providers that read the skill (#245)" },
 ];

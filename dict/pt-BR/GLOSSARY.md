@@ -493,6 +493,23 @@ the format is described in the README ("Templates with numbers and names").
     versão mais nova.», «É necessária a versão {name} ou mais nova.»; the
     provider's name as written.
 
+14. **The skills plugin's texts and the plugin switches** (#245, #246):
+    a skill's badge “A habilidade “{name}” é BB Official”, “A habilidade “{name}” é compartilhada por {label}”, “A habilidade “{name}” foi importada de {label}”, “A habilidade “{name}” vem incluída no plugin “{name2}”, lida por {label}”, “A habilidade “{name}” vem incluída no plugin “{name2}” (plugin do {label})”
+    (`{name}` is the skill, `{name2}` bb's words for the plugin it comes
+    with, `{label}` the providers, all as written); the badge's tooltip
+    “Incluída com o plugin “{name}”.”, “Incluída com o plugin “{name}”, lida por {name2}.” (rows), “Lida por {name}”, and a
+    provider's skill's menu “Incluída com {name}”; the registry card's byline “de {name}”
+    (the source as written), its counts “{n} estrela|{n} estrelas”, “{n}K instalações” and bb's short
+    forms “{n}K estrelas”, “{n}M de instalações” (one form: a thousand of anything), the
+    placeholder “Carregando a habilidade “{name}””, a file's note “Falha ao carregar {name}.”, the path's hints
+    “Copiar caminho da habilidade: {name}”, “Abrir {name} em uma nova aba”, the delete dialog “Excluir “{name}” do local atual? Esta ação não pode ser desfeita.”, and a person's
+    search “Nenhuma habilidade corresponde a “{name}””, “Nenhuma habilidade corresponde a “{name}” com estes filtros.”, “Nenhum recurso do skills.sh corresponde a “{name}””, “Nenhum plugin corresponde a “{name}””. A plugin's switch that
+    bb words with its id says the plugin's name as its card or heading shows
+    it: “Desativar o plugin “{name}” (erro, não está rodando)” (also with “incompatible” and “missing”); the
+    first-run guide's cards “Ativar o plugin “{name}””, “Desativar o plugin “{name}””. A marketplace's toast
+    “Marketplace “{name}” adicionado” with “{n} plugin listado. Adicionar um marketplace não instala nada.|{n} plugins listados. Adicionar um marketplace não instala nada.”, and its remove dialog “Remover o marketplace “{name}”?” (the
+    marketplace's name as written).
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/pt-BR/rows.json`;

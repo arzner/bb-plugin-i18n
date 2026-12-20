@@ -6340,6 +6340,22 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} of {n2} changed files match the filter", text: "Изменённых файлов, подходящих под фильтр: {n} из {n2}" },
   { en: "{n} of {n2}+ changed files match the filter", text: "Изменённых файлов, подходящих под фильтр: {n} из {n2}+" },
   { en: "No files match “{name}”", text: "Нет файлов, подходящих под «{name}»" },
+  { en: "{n} star|{n} stars", text: "{n} звезда|{n} звезды|{n} звёзд" },
+  { en: "{n}K stars", text: "{n}K звёзд" },
+  { en: "{n}M stars", text: "{n}M звёзд" },
+  { en: "{n}K installs", text: "{n}K установок" },
+  { en: "{n}M installs", text: "{n}M установок" },
+  { en: "No skills match \"{name}\"", text: "Нет навыков, подходящих под «{name}»" },
+  { en: "No skills match \"{name}\" with these filters.", text: "Нет навыков, подходящих под «{name}» с этими фильтрами." },
+  { en: "No skills.sh resources match \"{name}\"", text: "Нет ресурсов skills.sh, подходящих под «{name}»" },
+  { en: "No plugins match \"{name}\"", text: "Нет плагинов, подходящих под «{name}»" },
+  { en: "No plugins match \"{name}\" with these filters.", text: "Нет плагинов, подходящих под «{name}» с этими фильтрами." },
+  { en: "Delete \"{name}\" from its current location? This cannot be undone.", text: "Удалить «{name}» из текущего расположения? Это действие нельзя отменить." },
+  { en: "Copy skill path: {name}", text: "Копировать путь навыка: {name}" },
+  { en: "Open {name} in a new tab", text: "Открыть {name} в новой вкладке" },
+  { en: "Read by {name}", text: "Читают: {name}" },
+  { en: "Bundled with {name}", text: "Поставляется с {name}" },
+  { en: "{n} plugins listed. Adding a marketplace installs nothing.", text: "Плагинов в каталоге: {n}. Добавление маркетплейса ничего не устанавливает." },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -6408,6 +6424,21 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Enable {name}", text: "Включить маркетплейс «{name}»", place: "marketplace" },
   { en: "Refresh {name}", text: "Обновить маркетплейс «{name}»", place: "marketplace" },
   { en: "Remove {name}", text: "Убрать маркетплейс «{name}»", place: "marketplace" },
+  { en: "by {name}", text: "от {name}", place: "skill" },
+  { en: "Failed to load {name}.", text: "Не удалось загрузить {name}.", place: "skill" },
+  { en: "Loading {name}", text: "Загрузка навыка «{name}»", place: "skill" },
+  { en: "{name} is BB Official", text: "Навык «{name}»: BB Official", place: "skill" },
+  { en: "{name} is shared by {label}", text: "Навык «{name}» общий для {label}", place: "skill" },
+  { en: "{name} is imported from {label}", text: "Навык «{name}» импортирован из {label}", place: "skill" },
+  { en: "{name} is included with {name2} plugin, read by {label}", text: "Навык «{name}» входит в состав плагина «{name2}», его читают {label}", place: "skill" },
+  { en: "{name} is included with {name2} ({label} plugin)", text: "Навык «{name}» входит в состав плагина «{name2}» (плагин {label})", place: "skill" },
+  { en: "Disable {name} (error, not running)", text: "Отключить плагин «{name}» (ошибка, не запущен)", place: "plugin" },
+  { en: "Disable {name} (incompatible, not running)", text: "Отключить плагин «{name}» (несовместим, не запущен)", place: "plugin" },
+  { en: "Disable {name} (missing, not running)", text: "Отключить плагин «{name}» (отсутствует, не запущен)", place: "plugin" },
+  { en: "Turn on {name}", text: "Включить плагин «{name}»", place: "plugin" },
+  { en: "Turn off {name}", text: "Выключить плагин «{name}»", place: "plugin" },
+  { en: "Added {name}", text: "Маркетплейс «{name}» добавлен", place: "marketplace" },
+  { en: "Remove {name}?", text: "Убрать маркетплейс «{name}»?", place: "marketplace" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
@@ -6585,4 +6616,6 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_FIXED_A____BB_NODE_B__· resets in {n}h {n2}m__BB_NODE_C__· other accounts preferred from__BB_NODE_D__{n3}__BB_NODE_E__%", text: "__BB_FIXED_A____BB_NODE_B__· сброс через {n} ч {n2} мин __BB_NODE_C__· с __BB_NODE_D__{n3}__BB_NODE_E__% предпочитаются другие аккаунты", note: "Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage (\"42%\" or \"—\", kept as written), then \" · resets in <h>h <m>m\", \" \", \"· other accounts preferred from \", the threshold and \"%\" as text nodes (#241)" },
   { en: "__BB_FIXED_A____BB_NODE_B__· resets in {n}m__BB_NODE_C__· other accounts preferred from__BB_NODE_D__{n2}__BB_NODE_E__%", text: "__BB_FIXED_A____BB_NODE_B__· сброс через {n} мин __BB_NODE_C__· с __BB_NODE_D__{n2}__BB_NODE_E__% предпочитаются другие аккаунты", note: "Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage (\"42%\" or \"—\", kept as written), then \" · resets in <m>m\" (under an hour), \" \", \"· other accounts preferred from \", the threshold and \"%\" as text nodes (#241)" },
   { en: "__BB_FIXED_A____BB_NODE_B__· resets {name}__BB_NODE_C__· other accounts preferred from__BB_NODE_D__{n}__BB_NODE_E__%", text: "__BB_FIXED_A____BB_NODE_B__· сброс: {name} __BB_NODE_C__· с __BB_NODE_D__{n}__BB_NODE_E__% предпочитаются другие аккаунты", note: "Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage (\"42%\" or \"—\", kept as written), then \" · resets <date>\" (a day or more away; the date in the browser's format, kept as written), \" \", \"· other accounts preferred from \", the threshold and \"%\" as text nodes (#241)" },
+  { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin.", text: "__BB_NODE_A__Входит в состав __BB_NODE_B__плагина «{name}».", note: "skills plugin: the tooltip of a skill's \"Included\" badge, \"Included with\", the plugin's icon, then bb's words for the plugin's id and \" plugin.\" (#245)" },
+  { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin, read by {name2}.", text: "__BB_NODE_A__Входит в состав __BB_NODE_B__плагина «{name}», его читают {name2}.", note: "skills plugin: the tooltip of a shared skill's \"Included\" badge, \"Included with\", an icon, then the plugin and the providers that read the skill (#245)" },
 ];

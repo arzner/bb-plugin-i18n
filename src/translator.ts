@@ -465,6 +465,45 @@ const SKILLS = '[data-bb-plugin="bb--skills"]';
 const SKILL_CARD_NAME = ":scope > button:first-child + span > span:first-child";
 const ROW_ACTION = "[data-row-action]";
 /**
+ * The words bb 0.52's skills plugin writes into a skill badge's hint after
+ * the skill's name (`skillBadgeNames`): "<skill> is BB Official", "… is
+ * shared by <providers>", "… is imported from <provider>", "… is included
+ * with <plugin> plugin, read by <providers>", "… is included with <plugin>
+ * (<provider> plugin)".
+ */
+const SKILL_BADGE_INCLUDED = " is included with ";
+const SKILL_BADGE_READ_BY = " plugin, read by ";
+const SKILL_BADGE_PROVIDER_PLUGIN = /^(.+) \([^()]+ plugin\)$/s;
+/** The byline of a skill's card in the registry ("by <source>", `skillCardByline`). */
+const SKILL_BYLINE = "by ";
+/** The skills plugin's note that a skill's file did not load ("Failed to load <path>.", `skillFileError`). */
+const SKILL_FILE_ERROR = ["Failed to load ", "."] as const;
+/** The placeholder card of a registry skill while bb forks it ("Loading <skill>", its words for screen readers). */
+const SKILL_LOADING = "Loading ";
+/**
+ * An installed plugin's card among the installed plugins (bb 0.52
+ * ToolsView): the card's wrapper names the plugin's id, which its switch's
+ * hint holds ("Enable account-pool", `pluginItemName`).
+ */
+const PLUGIN_ROW_ID = "plugin-row-";
+/** The first-run guide (bb 0.52 OnboardingFirstRun): its plugin step lists catalog cards. */
+const ONBOARDING = '[data-testid="onboarding"]';
+/** A plugin's settings page (Settings → Plugins → <plugin>, `pluginSettingsSwitch`). */
+const PLUGIN_SETTINGS_PATH = /\/settings\/plugins\/[^/]+\/?$/;
+/**
+ * bb 0.52's toast after a marketplace is added (SettingsView): its title
+ * "Added <marketplace>" and this description (`marketplaceToastName`).
+ */
+const MARKETPLACE_ADDED = "Added ";
+const MARKETPLACE_ADDED_DESCRIPTION = /^\d+ plugins listed\. Adding a marketplace installs nothing\.$/;
+/**
+ * The dialog that removes a plugin marketplace (bb 0.52 SettingsView): its
+ * title "Remove <marketplace>?" and this description (`marketplaceDialogName`).
+ */
+const MARKETPLACE_REMOVE = ["Remove ", "?"] as const;
+const MARKETPLACE_REMOVE_DESCRIPTION =
+  "Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source.";
+/**
  * An account's label in its row of the Account Pooler: the first span in
  * the row's button ("Open <label>"), before the email and the plan.
  */
@@ -835,6 +874,12 @@ interface NamedPlace {
    * hold there); without it any of bb's labels.
    */
   readonly label?: string | null;
+  /**
+   * The `{label}` is no label of bb's but names bb wrote there (a skill
+   * badge's providers, `skillBadgeNames`): kept as written, never read as a
+   * key.
+   */
+  readonly labelAsWritten?: true;
 }
 
 /**
@@ -2081,6 +2126,8 @@ export class Translator {
     if (placed === undefined) placed = this.accountLastUsed(node, english);
     if (placed === undefined) placed = this.usageNotice(node, english);
     if (placed === undefined) placed = this.providerNotice(node, english);
+    if (placed === undefined) placed = this.skillText(node, english);
+    if (placed === undefined) placed = this.marketplaceText(node, english);
     if (placed !== undefined) {
       const next = placed ?? (ours ? english : null);
       if (next !== null) this.writeTranslation(node, english, next);
@@ -2398,6 +2445,7 @@ export class Translator {
    * the one the place tells (`NamedPlace.label`), or none, or any.
    */
   private placeLabel(place: NamedPlace): (value: string) => string | null {
+    if (place.labelAsWritten === true) return (value) => value;
     const expected = place.label;
     if (expected === undefined) return this.labelValue;
     return (value) => (value === expected ? this.labelValue(value) : null);
@@ -2622,8 +2670,10 @@ export class Translator {
    * - `plugin`: the header of a plugin's page (`pluginPageName`), a plugin's
    *   card in the catalog (any of its buttons), its row among an author's
    *   plugins and its row in the banner of plugins that are not running
-   *   (`pluginItemName`); `shown` gives the plugin's name as the page shows
-   *   it.
+   *   (`pluginItemName`), the first-run guide's plugin cards too, and the
+   *   switch of a plugin's settings (`pluginSettingsSwitch`); `shown` gives
+   *   the plugin's name as the page shows it, also for a switch that holds
+   *   the plugin's id (#246).
    * - `terminal`: the `title` of the machine a terminal starts on, its
    *   value or its menu's button (`terminalMachine`).
    * - `warm-worktrees`: a count menu or a folder's checkbox of a project's
@@ -2632,7 +2682,9 @@ export class Translator {
    * - `account`: an account's row in the Account Pooler (`accountRowName`).
    * - `connection`: an MCP connection's row (`connectionRowName`).
    * - `skill`: the menu in the header of a skill's page (`resourcePageName`)
-   *   and the buttons of a skill's card in the registry (`skillCardName`).
+   *   and the buttons of a skill's card in the registry (`skillCardName`),
+   *   its placeholder card (`skillLoadingName`) and a skill's badge
+   *   (`skillBadgeNames`, its providers a `{label}` kept as written, #245).
    * - `automation`: an automation's row and the menu in the header of its
    *   page (`automationName`).
    * - `csv`: the `aria-label` of a CSV file's table in its preview
@@ -2679,9 +2731,20 @@ export class Translator {
     if (checkout !== null) return { place: "checkout", names: [checkout] };
     const folder = this.folderRowPath(element);
     if (folder !== null) return { place: "folder", names: [folder] };
-    const plugin = this.pluginPageName(element, english) ?? (attribute === "aria-label" ? this.pluginItemName(element, english) : null);
+    const plugin =
+      this.pluginPageName(element, english) ??
+      (attribute === "aria-label" ? (this.pluginItemName(element, english) ?? this.pluginSettingsSwitch(element)) : null);
     if (plugin !== null) {
-      return { place: "plugin", names: plugin.names, shown: (name) => this.shownPluginName(name, plugin.heading) };
+      // A switch that names the plugin by its id ("Enable account-pool",
+      // #246) says the plugin's name as its card or page shows it.
+      const id = plugin.id;
+      const names = id === undefined || plugin.names.includes(id) ? plugin.names : [...plugin.names, id];
+      const title = id === undefined ? null : this.englishTextOf(plugin.heading, true, NAME_TEXT_LENGTH);
+      return {
+        place: "plugin",
+        names,
+        shown: (name) => this.shownPluginName(name === id && title !== null ? title : name, plugin.heading),
+      };
     }
     const machine = this.terminalMachine(element, attribute);
     if (machine !== null) return { place: "terminal", names: [machine] };
@@ -2694,8 +2757,10 @@ export class Translator {
     if (account !== null) return { place: "account", names: [account] };
     const connection = this.connectionRowName(element);
     if (connection !== null) return { place: "connection", names: [connection] };
-    const skill = this.resourcePageName(element, SKILLS) ?? this.skillCardName(element);
+    const skill = this.resourcePageName(element, SKILLS) ?? this.skillCardName(element) ?? this.skillLoadingName(element);
     if (skill !== null) return { place: "skill", names: [skill] };
+    const badge = this.skillBadgeNames(element, english);
+    if (badge !== null) return { place: "skill", names: badge, labelAsWritten: true };
     const automation = this.automationName(element);
     if (automation !== null) return { place: "automation", names: [automation], label: this.lifecycleReason(element, english) };
     const marketplace = this.marketplaceRowName(element);
@@ -3052,6 +3117,117 @@ export class Translator {
   }
 
   /**
+   * The translation of `english`, a text of the skills plugin (bb 0.52)
+   * around a name bb wrote into it (#245): the byline of a skill's card in
+   * the registry, "by <source>" (`skillCardByline`), and the note that a
+   * file of a skill's page did not load, "Failed to load <path>."
+   * (`skillFileError`). By the `skill` name hints with the name as bb wrote
+   * it, or `null` (English) where no entry gives the text; never an exact
+   * key or an ordinary template (a source named "Settings"). `undefined`
+   * for any other text, and for a text the user's own entries translate as
+   * a whole (`userLabel`).
+   */
+  private skillText(node: Text, english: string): string | null | undefined {
+    const parent = node.parentElement;
+    if (parent === null || parent.childNodes.length !== 1) return undefined;
+    const name = this.skillCardByline(parent, english) ?? this.skillFileError(parent, english);
+    if (name === null || this.userLabel(node, parent, english)) return undefined;
+    return this.nameHints?.translate("skill", english, name) ?? null;
+  }
+
+  /**
+   * The source in `english`, the text of `element`, when it is the byline
+   * of a skill's card in the registry ("by acme/tools", bb 0.52's resource
+   * card): a span of its own in a part of the card after its title, not the
+   * title (`SKILL_CARD_NAME`), the description (a text right in its part)
+   * or the corner's fork button. `null` anywhere else.
+   */
+  private skillCardByline(element: Element, english: string): string | null {
+    if (!english.startsWith(SKILL_BYLINE) || english.length === SKILL_BYLINE.length || element.localName !== "span") return null;
+    const part = element.parentElement;
+    const card = part?.parentElement;
+    if (part == null || card == null || part.localName !== "span" || part.childNodes.length !== 1) return null;
+    // Not the title's part, right after the card's button, nor the corner's.
+    if (part.matches(ROW_ACTION) || part.previousElementSibling === card.firstElementChild || skillCardOf(part) !== card) return null;
+    const name = english.slice(SKILL_BYLINE.length);
+    return name.trim().length === 0 || name.length > NAME_TEXT_LENGTH ? null : name;
+  }
+
+  /**
+   * The path in `english`, the text of `element`, when it is the skills
+   * plugin's note that a file of a skill's page did not load ("Failed to
+   * load SKILL.md.", bb 0.52: a `p` right in an alert, beside its icon).
+   * `null` anywhere else.
+   */
+  private skillFileError(element: Element, english: string): string | null {
+    const [before, after] = SKILL_FILE_ERROR;
+    if (english.length <= before.length + after.length || !english.startsWith(before) || !english.endsWith(after)) return null;
+    if (element.localName !== "p" || element.parentElement?.matches('[role="alert"]') !== true || element.closest(SKILLS) === null) {
+      return null;
+    }
+    const name = english.slice(before.length, english.length - after.length);
+    return name.trim().length === 0 || name.length > NAME_TEXT_LENGTH ? null : name;
+  }
+
+  /**
+   * The translation of `english`, the title of bb's toast after a plugin
+   * marketplace is added ("Added <marketplace>", `marketplaceToastName`) or
+   * of the dialog that removes one ("Remove <marketplace>?",
+   * `marketplaceDialogName`, #246): by the `marketplace` name hints with
+   * the marketplace's name as bb wrote it, or `null` (English) where no
+   * entry gives the title; never an exact key or an ordinary template (a
+   * marketplace named "Settings"). `undefined` for any other text, and for
+   * a title the user's own entries translate as a whole (`userLabel`).
+   */
+  private marketplaceText(node: Text, english: string): string | null | undefined {
+    const parent = node.parentElement;
+    if (parent === null || parent.childNodes.length !== 1) return undefined;
+    const name = this.marketplaceToastName(parent, english) ?? this.marketplaceDialogName(parent, english);
+    if (name === null || this.userLabel(node, parent, english)) return undefined;
+    return this.nameHints?.translate("marketplace", english, name) ?? null;
+  }
+
+  /**
+   * The marketplace in `english`, the text of `element`, when it is the
+   * title of bb's toast after a marketplace is added: "Added <name>", the
+   * toast's description bb's count of the plugins it lists
+   * (`MARKETPLACE_ADDED_DESCRIPTION`), which no other toast says. `null`
+   * anywhere else.
+   */
+  private marketplaceToastName(element: Element, english: string): string | null {
+    if (!english.startsWith(MARKETPLACE_ADDED) || english.length === MARKETPLACE_ADDED.length || !element.matches(TOAST_TITLE)) {
+      return null;
+    }
+    const toast = element.closest("[data-sonner-toast]");
+    const description = toast?.querySelectorAll(TOAST_DESCRIPTION);
+    if (description?.length !== 1) return null;
+    if (!MARKETPLACE_ADDED_DESCRIPTION.test(this.englishTextOf(description[0]!, true).trim())) return null;
+    const name = english.slice(MARKETPLACE_ADDED.length);
+    return name.trim().length === 0 || name.length > NAME_TEXT_LENGTH ? null : name;
+  }
+
+  /**
+   * The marketplace in `english`, the text of `element`, when it is the
+   * title of the dialog that removes a plugin marketplace: "Remove
+   * <name>?", the heading that labels a dialog whose description is bb's
+   * sentence about removing a marketplace (`MARKETPLACE_REMOVE_DESCRIPTION`),
+   * which no other dialog says. `null` anywhere else.
+   */
+  private marketplaceDialogName(element: Element, english: string): string | null {
+    const [before, after] = MARKETPLACE_REMOVE;
+    if (english.length <= before.length + after.length || !english.startsWith(before) || !english.endsWith(after)) return null;
+    if (!element.matches("h2[id]")) return null;
+    const dialog = element.closest('[role="dialog"],[role="alertdialog"]');
+    if (dialog === null || !(dialog.getAttribute("aria-labelledby") ?? "").split(/\s+/).includes(element.id)) return null;
+    const described = (dialog.getAttribute("aria-describedby") ?? "").split(/\s+/).filter((id) => id.length > 0);
+    const description = described.length === 1 ? dialog.ownerDocument.getElementById(described[0]!) : null;
+    if (description === null || !dialog.contains(description)) return null;
+    if (this.englishTextOf(description, true, MARKETPLACE_REMOVE_DESCRIPTION.length + 1).trim() !== MARKETPLACE_REMOVE_DESCRIPTION) return null;
+    const name = english.slice(before.length, english.length - after.length);
+    return name.trim().length === 0 || name.length > NAME_TEXT_LENGTH ? null : name;
+  }
+
+  /**
    * `usageNotice` in bb 0.43's paragraph `notice` of the usage panel: bb's
    * only sentence there ("<machine> is offline. Usage will refresh when it
    * reconnects."), one text right in the tab panel, the name and the
@@ -3169,10 +3345,12 @@ export class Translator {
   private pluginItemName(
     element: Element,
     hint: string,
-  ): { readonly heading: Element; readonly names: readonly string[] } | null {
+  ): { readonly heading: Element; readonly names: readonly string[]; readonly id?: string } | null {
     if (!element.matches("button")) return null;
     const holder = element.parentElement;
-    const catalog = element.closest(CATALOG_RESULTS) !== null;
+    // The first-run guide's plugin step shows the catalog's cards too
+    // ("Turn on <plugin>", "Enable <plugin>", #246).
+    const catalog = element.closest(CATALOG_RESULTS) !== null || element.closest(ONBOARDING) !== null;
     let name: Element | null = null;
     // Any other button of a card names the card's plugin: its switch, its
     // install button (also while it installs), in the card's footer. The
@@ -3183,6 +3361,14 @@ export class Translator {
       name = holder.querySelector(CATALOG_CARD_NAME);
     } else if (card !== null) {
       name = card.querySelector(CATALOG_CARD_NAME);
+      // An installed plugin's card names the plugin's id in its wrapper:
+      // its switch's hint holds the id, not the name ("Enable
+      // account-pool", "Disable acme (error, not running)", #246).
+      const id = name === null ? null : installedPluginId(card);
+      if (id !== null) {
+        const found = this.pluginNamesAt(name!, hint);
+        return found === null ? null : { ...found, id };
+      }
     } else if (holder?.parentElement?.matches(RESOURCE_ROW) === true && holder.firstElementChild === element) {
       // Only in bb's section "More from this author" (a plugin's page, its
       // pane among the installed plugins): a plugin's own panel or settings
@@ -3426,6 +3612,78 @@ export class Translator {
   }
 
   /**
+   * The name of the registry skill whose placeholder card `element` is
+   * while bb forks it (bb 0.52's skills plugin, `_i`: a `role="status"`
+   * card, "Loading <skill>"), as the card's words for screen readers write
+   * it after bb's "Loading ", exactly as bb wrote it; `null` anywhere else.
+   */
+  private skillLoadingName(element: Element): string | null {
+    if (!element.matches('[role="status"][aria-label]') || element.closest(SKILLS) === null) return null;
+    const words = element.firstElementChild;
+    if (words?.localName !== "span" || words.childNodes.length !== 2) return null;
+    const [lead, value] = [...words.childNodes];
+    if (lead!.nodeType !== Node.TEXT_NODE || value!.nodeType !== Node.TEXT_NODE) return null;
+    if (this.englishOf(lead as Text) !== SKILL_LOADING) return null;
+    const name = this.englishOf(value as Text);
+    return name.trim().length === 0 || name.length > NAME_TEXT_LENGTH ? null : name;
+  }
+
+  /**
+   * The names a skill's badge (bb 0.52's skills plugin: "Included",
+   * "Shared", "Imported", "BB Official" beside the skill's name in its
+   * row of the library and in the header of its page) may hold in its hint
+   * `hint`: the skill's name as the row or the page shows it, exactly as
+   * bb wrote it, and for a skill included with a plugin also the plugin
+   * bb names after it ("<skill> is included with <plugin> plugin, read by
+   * <providers>", "… with <plugin> (<provider> plugin)"; bb's words for
+   * the plugin's id). The providers are what is left: the entries' `{label}`,
+   * kept as written. `null` for any other element, and where the hint does
+   * not start with the name.
+   */
+  private skillBadgeNames(element: Element, hint: string): PlaceNames[] | null {
+    const meta = element.parentElement;
+    const name = meta?.previousElementSibling;
+    if (meta == null || name == null || !element.matches("span[aria-label]") || meta.childElementCount !== 1) return null;
+    if (meta.localName !== "span" || meta.parentElement?.childElementCount !== 2 || element.closest(SKILLS) === null) return null;
+    if (name.localName !== "h1" && name.localName !== "span") return null;
+    const skill = this.englishTextOf(name, true, NAME_TEXT_LENGTH);
+    if (skill.trim().length === 0 || !hint.startsWith(`${skill} is `)) return null;
+    const names: PlaceNames[] = [skill];
+    const included = `${skill}${SKILL_BADGE_INCLUDED}`;
+    if (hint.startsWith(included)) {
+      const rest = hint.slice(included.length);
+      const read = rest.indexOf(SKILL_BADGE_READ_BY);
+      if (read > 0) names.push([skill, rest.slice(0, read)]);
+      const provider = SKILL_BADGE_PROVIDER_PLUGIN.exec(rest);
+      if (provider !== null) names.push([skill, provider[1]!]);
+    }
+    return names;
+  }
+
+  /**
+   * The switch in the header of a plugin's settings (Settings → Plugins →
+   * <plugin>, bb 0.52 ToolsView, `PLUGIN_SETTINGS_PATH`): bb names the
+   * plugin by its id there ("Enable account-pool", #246), the address's
+   * last part; the heading (`h1`) shows the plugin's name, its tag in a
+   * span after it. `null` anywhere else.
+   */
+  private pluginSettingsSwitch(
+    element: Element,
+  ): { readonly heading: Element; readonly names: readonly string[]; readonly id: string } | null {
+    if (!element.matches('button[role="switch"]')) return null;
+    const header = element.parentElement;
+    if (header?.localName !== "header" || header.lastElementChild !== element) return null;
+    const path = element.ownerDocument.defaultView?.location.pathname ?? "";
+    const id = pluginIdOfPath(path);
+    if (id === null || !PLUGIN_SETTINGS_PATH.test(path)) return null;
+    const headings = header.querySelectorAll("h1");
+    if (headings.length !== 1) return null;
+    const heading = headings[0]!.firstElementChild?.localName === "span" ? headings[0]!.firstElementChild! : headings[0]!;
+    const name = this.englishTextOf(heading, true, NAME_TEXT_LENGTH);
+    return name.trim().length === 0 ? null : { heading, names: [], id };
+  }
+
+  /**
    * The header of a plugin's page (ToolsView of bb 0.52, on `…/plugins/<id>`)
    * that holds `element` among its controls ("<plugin> actions", "<plugin>
    * settings", "Disable <plugin>"), its heading, and the names bb may write
@@ -3435,7 +3693,7 @@ export class Translator {
   private pluginPageName(
     element: Element,
     hint: string,
-  ): { readonly heading: Element; readonly names: readonly string[] } | null {
+  ): { readonly heading: Element; readonly names: readonly string[]; readonly id?: string } | null {
     const controls = element.parentElement;
     const header = controls?.parentElement;
     const heading = header?.querySelector("h1");
@@ -5991,6 +6249,10 @@ class NamedPlaces {
         (deep ? element.querySelector("h1") : null);
       const controls = heading == null ? null : pluginHeaderControls(heading);
       if (controls !== null) this.hints.set(controls, "[aria-label]");
+      // A plugin's settings: the switch beside the heading names the plugin
+      // by its id and says its name as the heading shows it (#246).
+      const header = PLUGIN_SETTINGS_PATH.test(this.path) ? heading?.closest("header") : null;
+      if (header != null) this.read(header, ':scope > button[role="switch"][aria-label]');
     }
     // Something changed in a row whose hints read its name (an account's,
     // an MCP connection's, an automation's, a plugin's among its author's
@@ -6019,6 +6281,9 @@ class NamedPlaces {
     const heading = element.closest("h1") ?? (deep ? element.querySelector("h1") : null);
     const controls = heading === null ? null : resourceHeaderControls(heading);
     if (controls !== null) this.hints.set(controls, "[aria-label]");
+    // A skill's page: its badge beside the heading names the skill too (#245).
+    const badge = heading?.closest(SKILLS) == null ? null : heading.nextElementSibling;
+    if (badge != null) this.read(badge, "[aria-label]");
   }
 
   /** `selector`'s hints in `container` are read again, besides what else is read there. */
@@ -6084,7 +6349,7 @@ const SHEET_NAMERS = `${PROJECT_GROUP_NAME},${MACHINE_SHEET_NAMERS}`;
 function namedItemOf(element: Element): { readonly container: Element; readonly read: string } | null {
   const row = element.closest(RESOURCE_ROW) ?? element.closest(`${MCP_GATEWAY} li`) ?? accountRowOf(element) ?? skillCardOf(element);
   if (row !== null) return { container: row, read: "[aria-label]" };
-  const card = element.closest(CATALOG_RESULTS) === null ? null : catalogCardOf(element);
+  const card = element.closest(CATALOG_RESULTS) === null && element.closest(ONBOARDING) === null ? null : catalogCardOf(element);
   return card === null ? null : { container: card, read: `[aria-label],${CATALOG_CARD_NAME}` };
 }
 
@@ -6227,6 +6492,18 @@ function resourceHeaderControls(heading: Element): Element | null {
     if (first !== last && first?.contains(heading) === true && last?.querySelector('button[aria-haspopup="menu"]') != null) return last;
   }
   return null;
+}
+
+/**
+ * The id of the plugin whose card among the installed plugins is `card`
+ * (`catalogCardOf`): bb 0.52 ToolsView names it in the card's wrapper,
+ * `data-testid="plugin-row-<id>"`; `null` for any other card.
+ */
+function installedPluginId(card: Element): string | null {
+  const id = card.parentElement?.getAttribute("data-testid");
+  if (id == null || !id.startsWith(PLUGIN_ROW_ID) || card.parentElement!.firstElementChild !== card) return null;
+  const plugin = id.slice(PLUGIN_ROW_ID.length);
+  return plugin.length === 0 ? null : plugin;
 }
 
 /**
