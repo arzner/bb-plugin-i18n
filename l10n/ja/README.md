@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4854 |
-| kept in English on purpose | 46 |
+| translated | 4855 |
+| kept in English on purpose | 47 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 61 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
-| sentences translated as one unit | 71 |
+| sentences translated as one unit | 75 |
 | window titles | 40 |
 
 ## Strings
@@ -69,10 +69,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Could not start the download. |
-| [2](strings-02.md) | Could not stop this turn. Try again. | Installing… |
-| [3](strings-03.md) | Installs | Plugin files are missing. |
-| [4](strings-04.md) | Plugin Guide is unavailable in the catal… | Star on GitHub |
-| [5](strings-05.md) | Star prompt | → rendering first cut |
+| [2](strings-02.md) | Could not stop this turn. Try again. | Installing plugin… |
+| [3](strings-03.md) | Installing… | Plugin examples |
+| [4](strings-04.md) | Plugin files are missing. | Star draft |
+| [5](strings-05.md) | Star on GitHub | ⚡ agent |
 
 ## Templates
 
@@ -507,6 +507,10 @@ Lines of the English column are spellings of the same sentence.
 | opened this pull request · updated │ `{n}`d ago | がこのプルリクエストを作成 · │ `{n}`日前に更新 | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
 | `{n}` │ / │ `{n2}` │ passing | `{n}` │ / │ `{n2}` │ 成功 | GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, "/", the count of checks and " passing" as four text nodes (#253) |
 | `{n}` │ / │ `{n2}` │ passing │ · `{n3}` failing | `{n}` │ / │ `{n2}` │ 成功 │ · `{n3}` 失敗 | GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, "/", the count of checks, " passing" and " · \<n\> failing" as five text nodes (#253) |
+| Activity · │ `{n}` | アクティビティ · │ `{n}` | GitHub plugin: the heading over an issue's comments and a pull request's activity: bb writes "Activity · " and the count as two text nodes (#290) |
+| Files changed · │ `{n}` | 変更されたファイル · │ `{n}` | GitHub plugin: the heading over a pull request's changed files: bb writes "Files changed · " and the count as two text nodes, then the additions and deletions (#290) |
+| · │ `{n}` │ file | · │ `{n}`個のファイル │ ∅ | GitHub plugin: a pull request's header, the change summary "+12 −3 · 1 file" after the additions and deletions: bb writes "· ", the count and " file" as three text nodes (#290) |
+| · │ `{n}` │ file │ s | · │ `{n}`個のファイル │ ∅ │ ∅ | GitHub plugin: a pull request's header, the change summary "+12 −3 · 5 files" after the additions and deletions: bb writes "· ", the count, " file" and "s" as four text nodes (#290) |
 
 ## Window titles
 

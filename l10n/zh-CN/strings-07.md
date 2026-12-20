@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Wrote a failing test | 已编写一个失败的测试 |  | `src/bb-0.51-05.json` |
 | Wrote file | 已写入文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
 | Wrote files | 已写入文件 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
 | Wrote plan | 已编写计划 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
@@ -67,6 +68,7 @@
 | → compare side by side | → 并排比较 | ToolsView (text) | `src/bb-0.51-14.json` |
 | → fix thread opened | → 已打开修复对话 | ToolsView (text) | `src/bb-0.51-14.json` |
 | → rendering first cut | → 正在渲染初剪 | ToolsView (text) | `src/bb-0.51-14.json` |
+| ⚡ agent | ⚡ 智能体 | plugin github (text) | `core.json` |
 | 🧠 Extended | 🧠 扩展 |  | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [← Page 6](strings-06.md)

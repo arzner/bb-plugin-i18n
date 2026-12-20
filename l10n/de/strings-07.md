@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread. | Während du bb auf dem Handy, im Browser oder in der Desktop-App nutzt, wird diese Geräteart sofort benachrichtigt und die anderen 90 Sekunden später, nur wenn der Thread dann noch ungelesen ist. | plugin push-notifications (description) | `src/bb-0.51.json` |
 | Who can use it | Wer es nutzen kann | plugin mcp-gateway (aria-label, text, label) | `src/bb-0.52-02.json` |
 | Window and layout | Fenster und Layout | app-command-metadata (label) | `src/bb-0.50-04.json` |
 | Windows (via WSL), Linux \& remote machines | Windows (über WSL), Linux \& entfernte Rechner |  | `src/bb-0.50-15.json` |
@@ -154,6 +155,7 @@
 | → compare side by side | → nebeneinander vergleichen | ToolsView (text) | `src/bb-0.50-24.json` |
 | → fix thread opened | → Thread für die Korrektur geöffnet | ToolsView (text) | `src/bb-0.50-24.json` |
 | → rendering first cut | → erster Entwurf wird gerendert | ToolsView (text) | `src/bb-0.50-24.json` |
+| ⚡ agent | ⚡ Agent | plugin github (text) | `core.json` |
 | 🧠 Extended | 🧠 Erweitert |  | `src/bb-0.50-05.json` |
 
 [Index](README.md) · [← Page 6](strings-06.md)

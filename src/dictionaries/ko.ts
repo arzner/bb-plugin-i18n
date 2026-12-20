@@ -4390,6 +4390,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "collects logs, recent deploys, and failing checks before proposing the smallest fix": "로그, 최근 배포, 실패한 검사를 모은 뒤 가장 작은 수정을 제안합니다",
   "comma, separated": "쉼표로 구분",
   "detached HEAD": "분리된 HEAD",
+  "details ↗": "세부 정보 ↗",
   "e.g. Sonnet · high": "예: Sonnet · high",
   "e.g. Tasks Plugin": "예: Tasks Plugin",
   "empty repo": "빈 리포지토리",
@@ -4873,4 +4874,8 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__님이 이 풀 리퀘스트를 작성함 · __BB_NODE_B__{n}일 전 업데이트됨", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in days (\"{n}d ago\") as two text nodes (#253)" },
   { en: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__passing", text: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__ 통과", note: "GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, \"/\", the count of checks and \" passing\" as four text nodes (#253)" },
   { en: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__passing__BB_NODE_E__· {n3} failing", text: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__ 통과 __BB_NODE_E__· {n3} 실패", note: "GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, \"/\", the count of checks, \" passing\" and \" · <n> failing\" as five text nodes (#253)" },
+  { en: "__BB_NODE_A__Activity ·__BB_NODE_B__{n}", text: "__BB_NODE_A__활동 · __BB_NODE_B__{n}", note: "GitHub plugin: the heading over an issue's comments and a pull request's activity: bb writes \"Activity · \" and the count as two text nodes (#290)" },
+  { en: "__BB_NODE_A__Files changed ·__BB_NODE_B__{n}", text: "__BB_NODE_A__변경된 파일 · __BB_NODE_B__{n}", note: "GitHub plugin: the heading over a pull request's changed files: bb writes \"Files changed · \" and the count as two text nodes, then the additions and deletions (#290)" },
+  { en: "__BB_NODE_A__·__BB_NODE_B__{n}__BB_NODE_C__file", text: "__BB_NODE_A__· 파일 __BB_NODE_B__{n}개__BB_NODE_C__", note: "GitHub plugin: a pull request's header, the change summary \"+12 −3 · 1 file\" after the additions and deletions: bb writes \"· \", the count and \" file\" as three text nodes (#290)" },
+  { en: "__BB_NODE_A__·__BB_NODE_B__{n}__BB_NODE_C__file__BB_NODE_D__s", text: "__BB_NODE_A__· 파일 __BB_NODE_B__{n}개__BB_NODE_C____BB_NODE_D__", note: "GitHub plugin: a pull request's header, the change summary \"+12 −3 · 5 files\" after the additions and deletions: bb writes \"· \", the count, \" file\" and \"s\" as four text nodes (#290)" },
 ];

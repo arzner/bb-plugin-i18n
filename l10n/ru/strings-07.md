@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском или бразильском португальском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском, бразильском португальском или корейском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском, бразильском португальском, корейском или традиционном китайском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
 | Use branch name | Использовать имя ветки |  | `src/batch4.json` |
@@ -386,6 +387,7 @@
 | → compare side by side | → сравнить бок о бок | ToolsView (text) | `src/wave2-12.json` |
 | → fix thread opened | → тред с исправлением открыт | ToolsView (text) | `src/wave2-12.json` |
 | → rendering first cut | → рендерим первый вариант | ToolsView (text) | `src/wave2-12.json` |
+| ⚡ agent | ⚡ агент | plugin github (text) | `core.json` |
 | 🧠 Extended | 🧠 Расширенное |  | `src/wave6.json` |
 
 [Index](README.md) · [← Page 6](strings-06.md)

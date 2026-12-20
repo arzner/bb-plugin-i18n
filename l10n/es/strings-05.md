@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This version of the bb app can't sign in to bb on its own. | Esta versión de la app de bb no puede iniciar sesión en bb por sí sola. | root-compose (updateReason) | `src/bb-0.52-01.json` |
 | This will open an application on this device. | Esto abrirá una aplicación en este dispositivo. | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
 | This will stop current work. | Esto detendrá el trabajo en curso. | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
 | This workflow panel has invalid run parameters. | Este panel de flujo de trabajo tiene parámetros de ejecución no válidos. | plugin workflows (text) | `src/bb-0.51-10.json` |
@@ -483,5 +484,6 @@
 | → compare side by side | → comparar lado a lado | ToolsView (text) | `src/bb-0.51-07.json` |
 | → fix thread opened | → hilo de corrección abierto | ToolsView (text) | `src/bb-0.51-07.json` |
 | → rendering first cut | → renderizando el primer corte | ToolsView (text) | `src/bb-0.51-07.json` |
+| ⚡ agent | ⚡ agente | plugin github (text) | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md)

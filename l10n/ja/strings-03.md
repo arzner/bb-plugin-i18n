@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Installing… | インストールしています… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
 | Installs | インストール数 | ToolsView (most-installed) | `src/bb-0.51-03.json` |
 | Installs itself when you're idle | 操作がないときに自動でインストールされます | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Installs when bb restarts | bb の再起動時にインストールされます | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
@@ -1013,6 +1014,5 @@
 | Plugin Development | プラグイン開発 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Plugin dispatch hook failed | プラグインディスパッチフックに失敗しました | index (title) | `src/bb-0.51-04.json` |
 | Plugin examples | プラグインの例 | ToolsView (tablistLabel) | `src/bb-0.51-04.json` |
-| Plugin files are missing. | プラグインのファイルが見つかりません。 | ToolsView (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

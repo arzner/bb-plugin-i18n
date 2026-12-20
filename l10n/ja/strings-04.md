@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin files are missing. | プラグインのファイルが見つかりません。 | ToolsView (text) | `src/bb-0.51-04.json` |
 | Plugin Guide is unavailable in the catalog. | カタログにプラグインガイドがありません。 | ToolsView (text) | `src/bb-0.51-04.json` |
 | Plugin install cancelled | プラグインのインストールをキャンセルしました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin installation failed | プラグインのインストールに失敗しました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
@@ -1005,6 +1006,5 @@
 | Star | スター | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Star current draft | 現在の下書きにスターを付ける | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Star draft | 下書きにスターを付ける | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Star on GitHub | GitHub でスターを付ける | plugin github-star (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

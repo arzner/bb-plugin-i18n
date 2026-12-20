@@ -522,6 +522,7 @@
 | Details | *same as English* | PluginNotificationDescription, SidebarUpdatesBadge, ToolsView +3 (anchor, text, label +1) | `src/bb-0.50-26.json` |
 | Details — source, versions | Details – Quelle, Versionen | ToolsView (summary) | `src/bb-0.50-25.json` |
 | Details — source, versions, range | Details – Quelle, Versionen, Bereich | ToolsView (summary) | `src/bb-0.50-25.json` |
+| details ↗ | Details ↗ | plugin github (text) | `core.json` |
 | Detecting processors… | Prozessoren werden erkannt… | plugin concurrency-limit (meta) | `src/bb-0.50-28.json` |
 | Dev data path | Pfad der Entwicklungsdaten | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Dev server running at last scan | Entwicklungsserver lief beim letzten Scan | plugin storage-retention (text) | `src/bb-0.50-33.json` |
@@ -1009,6 +1010,5 @@
 | Failed to update environment. | Umgebung konnte nicht aktualisiert werden. |  | `src/bb-0.50-08.json` |
 | Failed to update experiments. | Experimente konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update general settings. | Allgemeine Einstellungen konnten nicht aktualisiert werden. | sortable-settings-rows (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update keyboard shortcuts. | Tastenkürzel konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

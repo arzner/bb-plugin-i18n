@@ -334,5 +334,13 @@
   {
     "en": "Session Mode: Plan",
     "de": "Sitzungsmodus: Plan"
+  },
+  {
+    "en": "details ↗",
+    "de": "Details ↗"
+  },
+  {
+    "en": "⚡ agent",
+    "de": "⚡ Agent"
   }
 ]

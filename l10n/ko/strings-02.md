@@ -109,6 +109,7 @@
 | Details | 세부 정보 | PluginNotificationDescription, SidebarUpdatesBadge, ToolsView +3 (anchor, text, label +1) | `src/bb-0.51-02.json` |
 | Details — source, versions | 세부 정보 — 소스, 버전 | ToolsView (summary) | `src/bb-0.51-02.json` |
 | Details — source, versions, range | 세부 정보 — 소스, 버전, 범위 | ToolsView (summary) | `src/bb-0.51-02.json` |
+| details ↗ | 세부 정보 ↗ | plugin github (text) | `core.json` |
 | Detecting processors… | 프로세서를 감지하는 중… | plugin concurrency-limit (meta) | `src/bb-0.51-08.json` |
 | Dev data path | 개발 데이터 경로 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Dev server running at last scan | 마지막 검사 시 개발 서버 실행 중 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -1011,6 +1012,5 @@
 | Loading folders… | 폴더 불러오는 중… | root-compose (message) | `src/bb-0.51-03.json` |
 | Loading footer customization | 바닥글 사용자 지정 불러오는 중 | index (aria-label) | `src/bb-0.51-03.json` |
 | Loading hosts… | 호스트 불러오는 중… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
-| Loading image | 이미지 불러오는 중 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

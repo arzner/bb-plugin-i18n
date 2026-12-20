@@ -1581,7 +1581,6 @@
  "defaultLevel must be one of supportedLevels",
  "delete operation should not have an associated response",
  "desktop drives a connected browser instance; local runs headless on the host",
- "details ↗",
  "email address",
  "environment,host",
  "execution, agent, and script updates cannot be combined",
@@ -1734,6 +1733,5 @@
  "vault file was deleted while the local copy changed",
  "whatever you need",
  "workflow-preview requires exactly one valid run attribute, e.g.",
- "worktrees and externalWorktrees: also remove checkouts with uncommitted changes (externalWorktrees also removes locked ones and ones with commits on no branch)",
- "⚡ agent"
+ "worktrees and externalWorktrees: also remove checkouts with uncommitted changes (externalWorktrees also removes locked ones and ones with commits on no branch)"
 ]
