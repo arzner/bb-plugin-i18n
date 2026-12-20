@@ -60,7 +60,7 @@ generated from the dictionary files named in the column File by
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 86 |
+| sentences translated as one unit | 87 |
 | window titles | 39 |
 
 ## Strings
@@ -535,6 +535,7 @@ Lines of the English column are spellings of the same sentence.
 | `{n}` thread │ selected<br>`{n}` threads │ selected | **1:** `{n}` hilo │ seleccionado<br>**1000000, 0, 2, 3:** `{n}` hilos │ seleccionados | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | ¿Abrir │ \[…\] │ y descartar los cambios sin guardar? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 | `{n}` │ to fix | `{n}` │ por corregir | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |
+| `{n}` │ thread<br>`{n}` │ threads | **1:** `{n}` │ hilo<br>**1000000, 0, 2, 3:** `{n}` │ hilos | Settings → Archived threads: the count in the header of a project's group; bb renders the count, a space and "thread" or "threads" as three text nodes of one span (#289) |
 | This permanently deletes the database, settings and plugin data │ \[…\] │ kept when the server moved to │ \[…\] │ . The server on │ \[…\] │ is not affected. | Esto elimina para siempre la base de datos, los ajustes y los datos de plugins que │ \[…\] │ conservó al trasladar el servidor a │ \[…\] │ . El servidor en │ \[…\] │ no se ve afectado. | Settings → Machines → the machine the server moved away from → Delete old copy: the confirmation; bb renders the sentence as text nodes around the machine's name and the new server's name (twice), which stay as they are (#153) |
 | `{n}` │ of │ `{n2}` | `{n}` │ de │ `{n2}` | question card with several questions: the counter next to the tabs ("1 of 3"); bb renders the position, " of " and the count as three text nodes |
 | Sent to │ \[…\] | Enviado a │ \[…\] | thread timeline: a message this thread's agent sent to another thread (bb thread tell); bb renders "Sent to" in its own span and the recipient's link right after it, outside that span, so the entry takes that one element as its last slot (trailingSibling, #189); the recipient's title stays as it is |
