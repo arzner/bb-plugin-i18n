@@ -58,6 +58,8 @@ import {
   CSV_CELL_SELECTOR,
   EDITOR_INSIDE_SELECTOR,
   FILE_PATH_TITLE_SELECTOR,
+  GITHUB_LIST_TIME_SELECTOR,
+  GITHUB_LOGIN_TEXT_SELECTOR,
   MACHINE_CHECKBOX_NAME,
   MACHINE_CHECKBOX_SELECTOR,
   MACHINE_CUSTOMIZE_NAME_SELECTOR,
@@ -153,6 +155,13 @@ export interface TranslatorOptions {
    * whole. Without them those stay English.
    */
   usagePanel?: UsagePanelRules | null;
+  /**
+   * The short form of a time in the column "Updated" of the GitHub plugin's
+   * list (github-list-time.ts, engine.ts `githubListTimeFor`), or `null`
+   * for a text it has none of. Without it that column shows the general
+   * times.
+   */
+  githubListTime?: ((english: string) => string | null) | null;
   /** Context entries (dict/<lang>/context.json), compiled once per language. */
   context?: ContextRules | null;
   /** Row entries (dict/<lang>/rows.json), compiled once per language. */
@@ -1019,6 +1028,7 @@ export class Translator {
   private readonly approvalLabels: ApprovalLabels | null;
   private readonly nameHints: NameHintRules | null;
   private readonly usagePanel: UsagePanelRules | null;
+  private readonly githubListTime: ((english: string) => string | null) | null;
   private readonly context: ContextRules | null;
   private readonly titles: TitleRules | null;
   private readonly rows: RowRules | null;
@@ -1137,6 +1147,7 @@ export class Translator {
     this.approvalLabels = options.approvalLabels ?? null;
     this.nameHints = options.nameHints ?? null;
     this.usagePanel = options.usagePanel ?? null;
+    this.githubListTime = options.githubListTime ?? null;
     this.createCollector = options.collector;
     this.context = options.context ?? null;
     this.titles = options.titles ?? null;
@@ -1853,6 +1864,16 @@ export class Translator {
     const usage = this.usageText(node, english);
     if (usage !== null) {
       this.writeTranslation(node, english, usage);
+      this.placedTexts.add(node);
+      return;
+    }
+    // A time in the GitHub plugin's column "Updated" ("12h ago"): the
+    // language's short form for that narrow column (#254), where it has
+    // one; the same time anywhere else keeps the general template. Looked
+    // at again wherever bb moves it.
+    const listTime = this.listTime(node, english);
+    if (listTime !== null) {
+      this.writeTranslation(node, english, listTime);
       this.placedTexts.add(node);
       return;
     }
@@ -4128,6 +4149,19 @@ export class Translator {
   }
 
   /**
+   * The short form of `node`'s time (`english`) in the column "Updated" of
+   * the GitHub plugin's list (`GITHUB_LIST_TIME_SELECTOR`); `null` for any
+   * other text, and for a time the language has no short form of.
+   */
+  private listTime(node: Text, english: string): string | null {
+    if (this.githubListTime === null) return null;
+    const short = this.githubListTime(english);
+    if (short === null) return null;
+    const parent = node.parentElement;
+    return parent !== null && parent.matches(GITHUB_LIST_TIME_SELECTOR) ? short : null;
+  }
+
+  /**
    * The translation of `english`, the `title` of a timeline row
    * (`TIMELINE_TITLE_SELECTOR`), when it ends in bb's status: a work
    * summary's hint with the status of its steps after it, "Ran 2 commands
@@ -4337,13 +4371,17 @@ export class Translator {
    * The sentence of bb's around a name that `node` is a piece of: the text
    * nodes of its element read a sentence of `NAME_SENTENCES` (bb's English,
    * exactly as written), and `names` marks the pieces in a name's place.
-   * The own text of `MACHINE_NAME_TEXT_SELECTOR` is a name by itself. `null`
-   * for anything else.
+   * The own text of `MACHINE_NAME_TEXT_SELECTOR` is a name by itself, and
+   * so is the first own text of `GITHUB_LOGIN_TEXT_SELECTOR`, a login before
+   * bb's " (you)". `null` for anything else.
    */
   private sentenceOf(node: Text): NameSentence | null {
     const parent = node.parentElement;
     if (parent === null || this.englishOf(node).trim().length === 0) return null;
     if (parent.matches(MACHINE_NAME_TEXT_SELECTOR)) return { texts: [node], names: [true], at: 0 };
+    if (parent.matches(GITHUB_LOGIN_TEXT_SELECTOR) && this.firstOwnText(parent) === node) {
+      return { texts: [node], names: [true], at: 0 };
+    }
     if (node.previousSibling === null && node.nextSibling === null) return null;
     const texts: Text[] = [];
     let read = 0;
@@ -4358,6 +4396,14 @@ export class Translator {
     if (at < 0 || texts.length < 2) return null;
     const names = sentenceNames(texts.map((text) => this.englishOf(text)));
     return names === null ? null : { texts, names, at };
+  }
+
+  /** The first text of `element`'s own that is not whitespace only, or `null`. */
+  private firstOwnText(element: Element): Text | null {
+    for (let child = element.firstChild; child !== null; child = child.nextSibling) {
+      if (child.nodeType === Node.TEXT_NODE && this.englishOf(child as Text).trim().length > 0) return child as Text;
+    }
+    return null;
   }
 
   /** The English of a text node: our translation reads as its original. */

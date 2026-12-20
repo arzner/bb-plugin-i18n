@@ -255,6 +255,8 @@ in every language:
 | a folder's name | the name above a folder's path on a project's settings page (a machine's checkout of the project and its extra folders, bb 0.52) | the first span of the row's title (`div.break-words`) in a settings row (`[role="listitem"]`) whose description is the path in `span.block.truncate.font-mono`, a shape no other settings row has (`FOLDER_ROW_NAME_SELECTOR`) |
 | a value of the GitHub plugin's search suggestions (bb 0.52, #221) | under the plugin's filter: a qualifier ("is:"), a state ("open"), a person ("@me", a login), a label, a repository, each what the query gets | `span.min-w-0.truncate.font-medium` in a button of `[data-bb-plugin="github"]`, the plugin's only span with these classes (`GITHUB_SUGGESTION_SELECTOR`); the hint beside it is bb's |
 | a person's login in the GitHub plugin (bb 0.52) | an avatar's `alt` and `title`: in a suggestion of `assignee:` or `author:`, in Activity and Reviewers, in a list's row; an image's `alt` in a body's Markdown | every `img` in `[data-bb-plugin="github"]` (`GITHUB_IMAGE_SELECTOR`), which draws no image of bb's own |
+| | the login after its avatar (#257): an issue's or a pull request's author and a commenter's or a reviewer's in Activity, an assignee or a reviewer in the aside of an issue's or a pull request's page, and the logins a row's assignees list in their `title`; in the menu of assignable users ("Edit" beside "Assignees") the login before bb's " (you)", which is translated | `img.rounded-full + span.font-medium`, `p > img.rounded-full + span.truncate` and the avatars' `span.-space-x-1.5` in `[data-bb-plugin="github"]` (`GITHUB_CONTENT_SELECTOR`); in a `[role="menuitemcheckbox"]`, the first text of the `span.truncate` after the avatar (`GITHUB_LOGIN_TEXT_SELECTOR`) |
+| an issue's or a pull request's title, a label, a check's name (bb 0.52, #257) | the GitHub plugin: a title in the list, heading its page and in the pull request picker of a thread's "GitHub PR" tab; a label in the list, in a pull request's header, in the aside of an issue's or a pull request's page and in the menu that edits an issue's labels; a check's name in a pull request's checks; a changed file's path and a review thread's path; a pull request's branches ("main ← feature"). Each may read like a label of bb's ("Settings", "Done") or like one of its templates ("#12 closed", the toast after closing an issue) | in `[data-bb-plugin="github"]` (`GITHUB_CONTENT_SELECTOR`): the list row's only `span.line-clamp-3`; the page's `h2.min-w-0` (bb's "New issue" heading has no `min-w-0`); the plugin's `min-w-0 flex-1 truncate` elements (a picker's title, a check's name, a file's path); a label's Badge, `div.rounded-md.font-normal` in the labels' `span.gap-1` (the agent's badge "⚡ agent" beside them is bold), and a label menu item's `span.min-w-0.truncate` (`[role="menuitemcheckbox"]`); the branches' `span.font-mono` in the header's `div.flex-wrap`, the spans of a review thread's `p.font-mono`. A repository's name ("owner/name") holds a slash, which no label of bb's and no template has around a name: it stays unmarked |
 | a commit's subject (bb 0.52) | the Info panel's "Commits": a commit's row, with its hint | the name's button in a tree row led by the commit's dot (`li:has(> span > span[class~="size-[7px]"])`, a size no other place of bb's uses) in `section[data-info-section]` (`COMMIT_SUBJECT_SELECTOR`) |
 | | the commit chip of the notice "Commit created" ("a1b2c3d · Fix the parser"), with its hint, and a commit in the Diff tab's picker of what to show: its button, and its item in the picker's menu with the hint "<sha> <subject>" | the short sha and the subject after it in an element that holds the two and nothing else of bb's (`COMMIT_SELECTOR`), and that element's `title`: the chip's `span[title]` with a `font-mono` sha, a dot and a `truncate` subject, all `whitespace-pre`; the picker's `span.items-baseline` with a `font-mono text-muted-foreground` sha and a `truncate` subject; each only while the sha reads a short sha (lowercase hex, 4 to 64 characters: git's least with `core.abbrev`, seven by default, a whole SHA-256 sha with `core.abbrev=no`), and read again when bb adds or drops the sha before a label that reads the same. bb's choices of the picker ("All changes", "Uncommitted changes") come without a sha |
 | an account's label, an MCP connection's name, an automation's or a skill's name | their rows in the Account Pooler, the MCP gateway and the automations, and the heading of an automation's or a skill's page (bb 0.52), whose hints hold the names (see the name hints below); the title of the Account Pooler's dialog of an account's details, the label alone (#209) | the label first in an account's button after the handle that reorders it (`button[aria-roledescription="sortable"]`) in `[data-bb-plugin="account-pool"]`; the name above the address in a connection's one button (`li > button:only-child`) in `[data-bb-plugin="bb--mcp-gateway"]`; the name in a row's button (`[data-resource-row]`) in `[data-bb-plugin="automations"]`; `h1.truncate` in `[data-bb-plugin="automations"]` and `[data-bb-plugin="bb--skills"]`, whose only `h1` is the page's title (`PLUGIN_RESOURCE_NAME_SELECTOR`); the `h2` that labels a dialog of the Account Pooler (`[role="dialog"][data-bb-plugin="account-pool"]`, `ACCOUNT_DIALOG_SELECTOR`, a phone's drawer too) that holds the account's facts (`dl`: "Kind", "Priority", "Last used"; no other dialog of the plugin has one), the title read again when the facts come after it; the plugin's other titles ("Set priority", "Sign in to Claude") are bb's, and the two that hold a label are name hints |
@@ -1328,8 +1330,10 @@ placeholders:
   Portuguese `one|many|other` (`one` covers 0 and 1); Chinese,
   Japanese and Korean have only `other`, so their translations are a single form. The form
   is chosen by `Intl.PluralRules` for the last number in the English text (the
-  one the noun follows). A category without its own form uses the last form;
-  a single form means no plural.
+  one the noun follows); a number inside a `{label}` does not count, so the
+  GitHub plugin's sync line "3 repos · synced 5m ago" (`{n} repos · synced
+  {label}`) takes the form of 3. A category without its own form uses the
+  last form; a single form means no plural.
 
 Matching is strict: the whole label must match (anchored at both ends), exact
 keys are tried first, templates only run on strings up to 240 characters (a
@@ -1337,6 +1341,31 @@ keys are tried first, templates only run on strings up to 240 characters (a
 protected subtrees are skipped exactly as for exact keys. Templates are
 compiled once per language. A malformed template fails `npm run dict` or the
 dictionary tests. Placeholders in any other dictionary file are an error.
+
+One narrow column has short forms of bb's times of its own (#254): the
+column "Updated" of the GitHub plugin's list of issues and pull requests
+(`hl`, 56 px wide), where bb writes "5m ago", "12h ago", "3d ago" (`Oe`).
+bb's English fits there; the general times of several languages do not
+and wrap to two lines, which makes the row taller than its neighbours
+(at bb's 12 px Inter: «44 мин назад» 82 px, „vor 44 Min.“ 66 px, «há 44
+min» 57 px). Entries of `dict/<lang>/patterns.json` with `"place":
+"github-list-time"` give the time there a shorter form, and hold in that
+column only (`GITHUB_LIST_TIME_SELECTOR`, `src/github-list-time.ts`); the
+same time anywhere else keeps the general template:
+
+```json
+[
+  { "en": "{n}h ago", "ru": "{n} ч", "place": "github-list-time" },
+  { "en": "{n}d ago", "de": "{n} Tag|{n} Tage", "place": "github-list-time" }
+]
+```
+
+An entry's English is one of bb's three times there, each form of its
+translation holds `{n}` and nothing else, and a language without such
+entries shows its general times in the column: Russian, Ukrainian,
+German, Spanish and Brazilian Portuguese have them, Chinese, Japanese and
+Korean fit without («44 分钟前» 55 px). A user's entry for a time ("12h
+ago") wins there as anywhere.
 
 #### Work summaries of several concepts
 
@@ -1632,8 +1661,9 @@ holds such entries, each with exactly one condition:
   query gets (`is:open`), and a label of an issue may be named "open"
   (a Badge without a dot): neither is one of the shapes, so both stay as
   written. A suggestion's value (a state, a person, a label, a
-  repository) is kept as written against any entry, the user's included
-  (`GITHUB_SUGGESTION_SELECTOR`, see [Names you gave](#names-you-gave)). Every language translates all the words of a shape at once, so
+  repository), and a label, a title or a login anywhere in the plugin,
+  is kept as written against any entry, the user's included
+  (`GITHUB_SUGGESTION_SELECTOR`, `GITHUB_CONTENT_SELECTOR`, see [Names you gave](#names-you-gave)). Every language translates all the words of a shape at once, so
   a badge never mixes languages. A new shape needs code: a markup's name
   is checked by `npm run dict`.
 
@@ -2312,9 +2342,6 @@ section.
   qualifiers ("state — open, closed, merged", #235) are translated, the
   values they list (`open`, `@me`, `assignee`, …) kept English in every
   language: they are what one types.
-- The GitHub plugin's titles and labels are translated where they read
-  like one of bb's labels (an issue titled "Settings", a label "Done",
-  a title "#12 closed" by the toasts' templates of #235): #257.
 - A parent change that names no parent reads as one sentence (#213), but
   its hover hint (`title`) stays bb's English ("Docs assigned to parent"),
   like the hint of every row that holds a thread's title.

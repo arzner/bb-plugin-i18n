@@ -608,7 +608,7 @@ ersten Zeilen werden angezeigt: 5.000 von 12.000 insgesamt.“
 | merged (a pull request's state; `markup: github-pr-state`) | gemergt |
 | closed (a pull request's state; `markup: github-pr-state`) | geschlossen |
 | open (an issue's state, its menu button in the list; `markup: github-issue-state`) | offen |
-| closed (an issue's state; `markup: github-issue-state`) | geschlossen |
+| closed (an issue's state on its button in the list; `markup: github-issue-state`; abbreviated for the button's column, #254) | geschl. |
 | approved (a pull request's review decision, the badge after its state; `markup: github-review-decision`) | freigegeben |
 | approved (a review's state after the reviewer's name in Activity and Reviewers; `markup: github-review-state`) | hat freigegeben |
 | commented (a review's state; `markup: github-review-state`) | hat kommentiert |
@@ -666,3 +666,31 @@ issue's page are the issue's states, capitalized like the glossary's
 wieder geöffnet“ (the menu's „Issue wieder öffnen“); the number is the
 issue's, not a count, so one form. The list's column header „Zuständig“
 fits its 80 px column (69 px at 11 px, uppercase).
+
+## GitHub plugin's sync line, a body's first line, checks, assign toasts and the list's times (#253, #254, #257)
+
+| English | German |
+|---|---|
+| {n} repo · synced {label} / {n} repos · synced {label} (the sync line in the plugin's page header; `{label}` is a time, "5m ago") | {n} Repository · synchronisiert {label} / {n} Repositorys · synchronisiert {label} |
+| {n} repo · synced never (the same line before the first sync) | {n} Repository · nie synchronisiert |
+| &lt;login&gt; opened this issue · updated &lt;time&gt; (the first line of an issue's body, a row entry; the login stays as written) | &lt;login&gt; hat das Issue geöffnet · aktualisiert vor 5 Min. |
+| &lt;login&gt; opened this pull request · updated &lt;time&gt; (the first line of a pull request's body, a row entry) | &lt;login&gt; hat den Pull Request geöffnet · aktualisiert vor 1 Tag |
+| &lt;n&gt;/&lt;all&gt; passing (the summary of a pull request's checks, a row entry) | 12/14 bestanden |
+| &lt;n&gt;/&lt;all&gt; passing · &lt;n&gt; failing (the same with failing checks, a row entry) | 12/14 bestanden · 2 fehlgeschlagen |
+| Assigned to #{n} (the toast after "Assign to me" in a row's menu) | Issue #{n} dir zugewiesen |
+| Unassigned from #{n} (the toast after "Unassign me") | Issue #{n} nicht mehr dir zugewiesen |
+| {n}m ago / {n}h ago / {n}d ago (the time in the column "Updated" of the list of issues and pull requests; `"place": "github-list-time"`) | {n} Min. / {n} Std. / {n} Tag / {n} Tage |
+
+The login opens the body's first line and stays as written; „hat … geöffnet“
+follows the review states („hat freigegeben“). The checks' participles agree
+with nothing („bestanden“, „fehlgeschlagen“, like „Checks bestanden“). The
+toasts name the issue like „Issue #12 geschlossen“ and say „dir“ („Mir
+zuweisen“). The list's column "Updated" („Aktualisiert“, 56 px) holds a
+short time („12 Std.“, „44 Min.“, „3 Tage“, `"place": "github-list-time"`):
+„vor 12 Std.“ does not fit and wraps; every other time keeps „vor“. On the
+list's state button an issue's closed state reads „geschl.“ (#254): the
+button leaves its word about 48 px of its 96 px column, and „geschlossen“
+(71 px at 12 px) ran into the column "Updated"; the button's hint („aktuell
+geschlossen“), its menu („Geschlossen“) and a pull request's badge keep the
+full word. Titles, labels, check names and logins in the plugin stay as
+their authors wrote them (#257).

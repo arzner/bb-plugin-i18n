@@ -792,3 +792,28 @@ reads «Asignado» (the list's header only, `markup: github-list-header`);
 "Assignee" elsewhere stays «Responsable». «Actualizado» is wider than its
 56 px column too, but the column after it has no header, so nothing
 collides.
+
+## GitHub plugin's sync line, a body's first line, checks, assign toasts and the list's times (#253, #254, #257)
+
+| English | Spanish |
+|---|---|
+| {n} repo · synced {label} / {n} repos · synced {label} (the sync line in the plugin's page header; `{label}` is a time, "5m ago") | {n} repositorio · sincronizado {label} / {n} repositorios · sincronizado {label} |
+| {n} repo · synced never (the same line before the first sync) | {n} repositorio · nunca sincronizado |
+| &lt;login&gt; opened this issue · updated &lt;time&gt; (the first line of an issue's body, a row entry; the login stays as written) | &lt;login&gt; abrió esta incidencia · actualizada hace 5 min |
+| &lt;login&gt; opened this pull request · updated &lt;time&gt; (the first line of a pull request's body, a row entry) | &lt;login&gt; abrió esta pull request · actualizada hace 1 d |
+| &lt;n&gt;/&lt;all&gt; passing (the summary of a pull request's checks, a row entry) | 12/14 superadas (one: 1/1 superada) |
+| &lt;n&gt;/&lt;all&gt; passing · &lt;n&gt; failing (the same with failing checks, a row entry) | 12/14 superadas · 2 fallidas (one: · 1 fallida) |
+| Assigned to #{n} (the toast after "Assign to me" in a row's menu) | Incidencia #{n} asignada a ti |
+| Unassigned from #{n} (the toast after "Unassign me") | Incidencia #{n} ya no está asignada a ti |
+| {n}m ago / {n}h ago / {n}d ago (the time in the column "Updated" of the list of issues and pull requests; `"place": "github-list-time"`) | {n} min / {n} h / {n} d |
+
+The login opens the body's first line and stays as written; «abrió» follows
+the review states («aprobó»), «actualizada» agrees with «incidencia» and
+with «pull request», feminine like the states («abierta»). The checks'
+summary agrees with «comprobaciones»: «superadas», «fallidas», singular
+for one. The toasts name the issue like «Incidencia #12 cerrada» and say
+«ti». The list's column "Updated" («Actualizado», 56 px) holds a short time
+(«12 h», «44 min», «3 d», `"place": "github-list-time"`): «hace 44 min»
+does not fit and wraps; every other time keeps «hace». Titles, labels,
+check names and logins in the plugin stay as their authors wrote them
+(#257).

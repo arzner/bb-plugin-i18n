@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 190 |
+| templates | 194 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 59 |
+| sentences translated as one unit | 67 |
 | window titles | 40 |
 
 ## Strings
@@ -238,6 +238,10 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Change issue #`{n}` state, currently closed | 이슈 #`{n}` 상태 변경, 현재 닫힘 |
 | #`{n}` closed | 이슈 #`{n}` 닫힘 |
 | #`{n}` reopened | 이슈 #`{n}` 다시 열림 |
+| `{n}` repo · synced {label}<br>`{n}` repos · synced {label} | 리포지토리 `{n}`개 · {label} 동기화됨 |
+| `{n}` repo · synced never<br>`{n}` repos · synced never | 리포지토리 `{n}`개 · 동기화 안 됨 |
+| Assigned to #`{n}` | 이슈 #`{n}` 나에게 할당됨 |
+| Unassigned from #`{n}` | 이슈 #`{n}` 나에게서 할당 해제됨 |
 | `{n}` list<br>`{n}` lists | 목록 `{n}`개 |
 | Explored {list} | 탐색함: {list} |
 | Exploring {list} | 탐색 중: {list} |
@@ -479,6 +483,14 @@ Lines of the English column are spellings of the same sentence.
 | Too large to display ( │ \[…\] │ changed lines). | diff가 너무 커서 표시할 수 없습니다( │ \[…\] │ 줄 변경됨). | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
 | Showing the first │ \[…\] │ changed files. Additional changes are omitted. | 처음 │ \[…\] │ 개의 변경된 파일만 표시합니다. 나머지 변경 사항은 생략되었습니다. | Diff tab: a diff with more files than bb lists; bb writes "Showing the first ", the number of files it shows and " changed files. Additional changes are omitted." as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230) |
 | Showing the first │ \[…\] │ entries; this project is larger. | 처음 │ \[…\] │ 개 항목만 표시합니다. 이 프로젝트에는 항목이 더 있습니다. | Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes "Showing the first ", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and " entries; this project is larger." as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230) |
+| opened this issue · updated │ `{n}`m ago | 님이 이 이슈를 작성함 · │ `{n}`분 전 업데이트됨 | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in minutes ("{n}m ago") as two text nodes (#253) |
+| opened this issue · updated │ `{n}`h ago | 님이 이 이슈를 작성함 · │ `{n}`시간 전 업데이트됨 | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in hours ("{n}h ago") as two text nodes (#253) |
+| opened this issue · updated │ `{n}`d ago | 님이 이 이슈를 작성함 · │ `{n}`일 전 업데이트됨 | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`m ago | 님이 이 풀 리퀘스트를 작성함 · │ `{n}`분 전 업데이트됨 | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in minutes ("{n}m ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`h ago | 님이 이 풀 리퀘스트를 작성함 · │ `{n}`시간 전 업데이트됨 | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in hours ("{n}h ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`d ago | 님이 이 풀 리퀘스트를 작성함 · │ `{n}`일 전 업데이트됨 | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
+| `{n}` │ / │ `{n2}` │ passing | `{n}` │ / │ `{n2}` │ 통과 | GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, "/", the count of checks and " passing" as four text nodes (#253) |
+| `{n}` │ / │ `{n2}` │ passing │ · `{n3}` failing | `{n}` │ / │ `{n2}` │ 통과 │ · `{n3}` 실패 | GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, "/", the count of checks, " passing" and " · \<n\> failing" as five text nodes (#253) |
 
 ## Window titles
 

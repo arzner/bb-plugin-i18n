@@ -6,6 +6,7 @@
  */
 
 import type { ContextEntry } from "../context.js";
+import type { ListTimeEntry } from "../github-list-time.js";
 import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
@@ -4594,6 +4595,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Change issue #{n} state, currently closed", text: "이슈 #{n} 상태 변경, 현재 닫힘" },
   { en: "#{n} closed", text: "이슈 #{n} 닫힘" },
   { en: "#{n} reopened", text: "이슈 #{n} 다시 열림" },
+  { en: "{n} repo · synced {label}|{n} repos · synced {label}", text: "리포지토리 {n}개 · {label} 동기화됨" },
+  { en: "{n} repo · synced never|{n} repos · synced never", text: "리포지토리 {n}개 · 동기화 안 됨" },
+  { en: "Assigned to #{n}", text: "이슈 #{n} 나에게 할당됨" },
+  { en: "Unassigned from #{n}", text: "이슈 #{n} 나에게서 할당 해제됨" },
   { en: "{n} list|{n} lists", text: "목록 {n}개" },
   { en: "Explored {list}", text: "탐색함: {list}" },
   { en: "Exploring {list}", text: "탐색 중: {list}" },
@@ -4709,6 +4714,8 @@ export const usageWindow: readonly UsageWindowEntry[] = [
   { en: "{label} · {label2}", text: "{label} · {label2}" },
   { en: "{label}: {label2}. {label3}", text: "{label}: {label2}. {label3}" },
 ];
+
+export const githubListTime: readonly ListTimeEntry[] = [];
 
 export const context: readonly ContextEntry[] = [
   { en: "New", text: "새 메시지", condition: "ancestorAriaLabel", value: "New messages", note: "the divider above unread messages in a thread; elsewhere \"New\" is a file or a plugin (신규)" },
@@ -4838,4 +4845,12 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Too large to display (__BB_FIXED_B____BB_NODE_C__changed lines).", text: "__BB_NODE_A__diff가 너무 커서 표시할 수 없습니다(__BB_FIXED_B__ __BB_NODE_C__줄 변경됨).", note: "Diff tab: a file with more than 20,000 changed lines; bb writes \"Too large to display (\", the count and \" changed lines).\" as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link \"Open file\" follows outside the span (#222)" },
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__changed files. Additional changes are omitted.", text: "__BB_NODE_A__처음 __BB_FIXED_B__ __BB_NODE_C__개의 변경된 파일만 표시합니다. 나머지 변경 사항은 생략되었습니다.", note: "Diff tab: a diff with more files than bb lists; bb writes \"Showing the first \", the number of files it shows and \" changed files. Additional changes are omitted.\" as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230)" },
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__entries; this project is larger.", text: "__BB_NODE_A__처음 __BB_FIXED_B__ __BB_NODE_C__개 항목만 표시합니다. 이 프로젝트에는 항목이 더 있습니다.", note: "Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes \"Showing the first \", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and \" entries; this project is larger.\" as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230)" },
+  { en: "__BB_NODE_A__opened this issue · updated__BB_NODE_B__{n}m ago", text: "__BB_NODE_A__님이 이 이슈를 작성함 · __BB_NODE_B__{n}분 전 업데이트됨", note: "GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes \"opened this issue · updated \" and the time in minutes (\"{n}m ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this issue · updated__BB_NODE_B__{n}h ago", text: "__BB_NODE_A__님이 이 이슈를 작성함 · __BB_NODE_B__{n}시간 전 업데이트됨", note: "GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes \"opened this issue · updated \" and the time in hours (\"{n}h ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this issue · updated__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__님이 이 이슈를 작성함 · __BB_NODE_B__{n}일 전 업데이트됨", note: "GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes \"opened this issue · updated \" and the time in days (\"{n}d ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}m ago", text: "__BB_NODE_A__님이 이 풀 리퀘스트를 작성함 · __BB_NODE_B__{n}분 전 업데이트됨", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in minutes (\"{n}m ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}h ago", text: "__BB_NODE_A__님이 이 풀 리퀘스트를 작성함 · __BB_NODE_B__{n}시간 전 업데이트됨", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in hours (\"{n}h ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__님이 이 풀 리퀘스트를 작성함 · __BB_NODE_B__{n}일 전 업데이트됨", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in days (\"{n}d ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__passing", text: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__ 통과", note: "GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, \"/\", the count of checks and \" passing\" as four text nodes (#253)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__passing__BB_NODE_E__· {n3} failing", text: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__ 통과 __BB_NODE_E__· {n3} 실패", note: "GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, \"/\", the count of checks, \" passing\" and \" · <n> failing\" as five text nodes (#253)" },
 ];

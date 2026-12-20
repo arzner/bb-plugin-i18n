@@ -215,7 +215,6 @@
       "Array must contain at most {} matching {}",
       "Ask the person to connect a remote MCP server to bb. bb shows them a card with exactly what will be added; nothing is added until they approve. {} If the server needs an API key, declare it in secrets and the person types it into a masked form; if it uses OAuth, declare nothing: the person signs in after approving. The result arrives later as a message: do not call again while waiting.",
       "Asked by the agent through {}",
-      "Assigned to #{}",
       "At most {} entries",
       "At most {} paths can be listed at once.",
       "Attachment only ({} files)",
@@ -906,7 +905,6 @@
       "Turn {} {} to use this model",
       "Unable to preload CSS for {}",
       "Unarchive {}",
-      "Unassigned from #{}",
       "Unenforceable entry was kept: {}; it can never match a marketplace source, but marketplace restrictions stay active",
       "Unexpected , in {}",
       "Unexpected empty item in {}",
@@ -1235,7 +1233,6 @@
       "{} pull requests{}",
       "{} relative my-1 pl-3 pr-2 before:pointer-events-none before:absolute before:bottom-1 before:left-1.5 before:top-0 before:w-px before:bg-border-seam before:content-['']",
       "{} removed · {} freed",
-      "{} repo{} · synced {}",
       "{} requests are sent to the pool on {}.",
       "{} requires {} scope but received {} scope",
       "{} resumed",
@@ -1428,7 +1425,6 @@
       "{}|s={}|p={}|l={}|sort={}",
       "{}–{} of {}",
       "· subdirectory {}",
-      "· {} failing",
       "· {} viewing remotely",
       "· {} with uncommitted changes"
     ]

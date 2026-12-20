@@ -459,6 +459,32 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   (the "Assignee" entries, `markup: github-list-header`, the spans of the
   `uppercase tracking-wider` header row, exist where the general word is
   wider than 80 px at 11 px uppercase).
+- The GitHub plugin's content and the sentences around it (#253, #254,
+  #257), read in `github/dist/app.js`: what it shows of GitHub is user
+  content (`GITHUB_CONTENT_SELECTOR`, `GITHUB_LOGIN_TEXT_SELECTOR`), each
+  anchored by a class that must stay the plugin's only one of its kind;
+  grep them: `line-clamp-3` (a title in the list, `hl`), `h2` with
+  `min-w-0` (the title heading `yl`, `ms`; "New issue" has none), `min-w-0
+  flex-1 truncate` (the picker's title `Vl`, a check's name `Nl`, a file's
+  path `_l`: no element of bb's words), the labels' Badge with
+  `font-normal` in `Qt`'s `gap-1` span (the agent's badge `Yt` beside them
+  must stay without `font-normal`), the avatar `ce` (`rounded-full`) before
+  a login's span, `-space-x-1.5` (`gl`), the branches' `font-mono` span and
+  `Il`'s `p.font-mono`, and the menu items of `Cl` and `wl`
+  (`role="menuitemcheckbox"`, `Cl`'s login before bb's " (you)"). The
+  sync line of `Kl` (`{} repo{} · synced {}` and "never") and the toasts
+  of `vl` ("Assigned to #{}", "Unassigned from #{}") are templates, the
+  body's first line ("opened this issue · updated " and `Oe`'s time) and
+  the checks' summary of `Nl` (`o`, "/", `e.length`, " passing", " · {}
+  failing") rows: a changed wording or a changed split leaves them English
+  (`npm run strings` lists the templates' shapes). `Oe`'s forms ("{n}m
+  ago", "{n}h ago", "{n}d ago") are `GITHUB_LIST_TIMES` in
+  `src/github-list-time.ts`, and the column "Updated" (`J.updated`, `w-14
+  text-right`) is `GITHUB_LIST_TIME_SELECTOR`: a new form, a changed
+  width or a changed class wants the short times measured again (the
+  languages whose general time is wider than the column at 12 px have
+  them), and so does a changed `J.status` (`w-24`) the German state word
+  „geschl.“ on the state button.
 - bb's notes around a count and the right panel's tab hints are read in
   bb's bundles (how bb builds them from pieces, and its markup), not in the
   snapshot of strings (#218, #222, #224): in

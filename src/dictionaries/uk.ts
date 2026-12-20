@@ -6,6 +6,7 @@
  */
 
 import type { ContextEntry } from "../context.js";
+import type { ListTimeEntry } from "../github-list-time.js";
 import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
@@ -4592,6 +4593,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Change issue #{n} state, currently closed", text: "Змінити статус задачі #{n}, зараз закрито" },
   { en: "#{n} closed", text: "Задачу #{n} закрито" },
   { en: "#{n} reopened", text: "Задачу #{n} знову відкрито" },
+  { en: "{n} repo · synced {label}|{n} repos · synced {label}", text: "{n} репозиторій · синхронізовано {label}|{n} репозиторії · синхронізовано {label}|{n} репозиторіїв · синхронізовано {label}|{n} репозиторію · синхронізовано {label}" },
+  { en: "{n} repo · synced never|{n} repos · synced never", text: "{n} репозиторій · ще не синхронізовано|{n} репозиторії · ще не синхронізовано|{n} репозиторіїв · ще не синхронізовано|{n} репозиторію · ще не синхронізовано" },
+  { en: "Assigned to #{n}", text: "Задачу #{n} призначено тобі" },
+  { en: "Unassigned from #{n}", text: "Задачу #{n} більше не призначено тобі" },
   { en: "{n} list|{n} lists", text: "{n} список|{n} списки|{n} списків|{n} списку" },
   { en: "Explored {list}", text: "Досліджено: {list}" },
   { en: "Exploring {list}", text: "Досліджує {list}" },
@@ -4706,6 +4711,12 @@ export const usageWindow: readonly UsageWindowEntry[] = [
   { en: "{n}d usage", text: "Використання за {n} дн." },
   { en: "{label} · {label2}", text: "{label} · {label2}" },
   { en: "{label}: {label2}. {label3}", text: "{label}: {label2}. {label3}" },
+];
+
+export const githubListTime: readonly ListTimeEntry[] = [
+  { en: "{n}m ago", text: "{n} хв" },
+  { en: "{n}h ago", text: "{n} год" },
+  { en: "{n}d ago", text: "{n} дн." },
 ];
 
 export const context: readonly ContextEntry[] = [
@@ -4838,4 +4849,12 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Too large to display (__BB_FIXED_B____BB_NODE_C__changed lines).", text: "__BB_NODE_A__Диф завеликий для показу (__BB_FIXED_B__ __BB_NODE_C__— кількість змінених рядків).", note: "Diff tab: a file with more than 20,000 changed lines; bb writes \"Too large to display (\", the count and \" changed lines).\" as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link \"Open file\" follows outside the span (#222)" },
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__changed files. Additional changes are omitted.", text: "__BB_NODE_A__Показано перші змінені файли: __BB_FIXED_B__ __BB_NODE_C__— решту змін пропущено.", note: "Diff tab: a diff with more files than bb lists; bb writes \"Showing the first \", the number of files it shows and \" changed files. Additional changes are omitted.\" as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230)" },
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__entries; this project is larger.", text: "__BB_NODE_A__Показано перші елементи: __BB_FIXED_B__ __BB_NODE_C__— у проєкті їх більше.", note: "Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes \"Showing the first \", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and \" entries; this project is larger.\" as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230)" },
+  { en: "__BB_NODE_A__opened this issue · updated__BB_NODE_B__{n}m ago", text: "__BB_NODE_A__відкрив задачу · оновлено __BB_NODE_B__{n} хв тому", note: "GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes \"opened this issue · updated \" and the time in minutes (\"{n}m ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this issue · updated__BB_NODE_B__{n}h ago", text: "__BB_NODE_A__відкрив задачу · оновлено __BB_NODE_B__{n} год тому", note: "GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes \"opened this issue · updated \" and the time in hours (\"{n}h ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this issue · updated__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__відкрив задачу · оновлено __BB_NODE_B__{n} дн. тому", note: "GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes \"opened this issue · updated \" and the time in days (\"{n}d ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}m ago", text: "__BB_NODE_A__відкрив пул-реквест · оновлено __BB_NODE_B__{n} хв тому", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in minutes (\"{n}m ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}h ago", text: "__BB_NODE_A__відкрив пул-реквест · оновлено __BB_NODE_B__{n} год тому", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in hours (\"{n}h ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__відкрив пул-реквест · оновлено __BB_NODE_B__{n} дн. тому", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in days (\"{n}d ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__passing", text: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__ пройдено", note: "GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, \"/\", the count of checks and \" passing\" as four text nodes (#253)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__passing__BB_NODE_E__· {n3} failing", text: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__ пройдено __BB_NODE_E__· не пройдено: {n3}", note: "GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, \"/\", the count of checks, \" passing\" and \" · <n> failing\" as five text nodes (#253)" },
 ];

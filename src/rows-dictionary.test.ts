@@ -61,12 +61,14 @@ const COUNTS = [1, 2, 5, 21];
 
 /**
  * English words a language's glossary keeps on purpose, so a translated slot
- * may show them: Brazilian Portuguese says "branch" («Nova branch»), Spanish
- * "plan" («Actualizando» + «plan»), both "plugin" («paso de plugin»).
+ * may show them: Brazilian Portuguese says "branch" («Nova branch») and
+ * "issue" («abriu esta issue»), Spanish "plan" («Actualizando» + «plan»),
+ * both "plugin" («paso de plugin») and "pull request" (the GitHub plugin's
+ * «abrió esta pull request», #253).
  */
 const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
-  "pt-BR": ["branch", "plugin"],
-  es: ["plan", "plugin"],
+  "pt-BR": ["branch", "plugin", "issue", "pull", "request"],
+  es: ["plan", "plugin", "pull", "request"],
 };
 
 describe.each(REGISTRY)("row entries of %s", (locale) => {
