@@ -767,3 +767,27 @@ fills it to the edge, so the column reads «Кому» (the list's header only,
 `markup: github-list-header`), like ru; "Assignee" elsewhere stays
 «Виконавець». «Оновлено» is wider than its 56 px column too, but the
 column after it has no header, so nothing collides.
+
+## GitHub plugin's sync line, a body's first line, checks, assign toasts and the list's times (#253, #254, #257)
+
+| English | Ukrainian |
+|---|---|
+| {n} repo · synced {label} / {n} repos · synced {label} (the sync line in the plugin's page header; `{label}` is a time, "5m ago") | {n} репозиторій · синхронізовано {label} (repos: «{n} репозиторії», «{n} репозиторіїв») |
+| {n} repo · synced never (the same line before the first sync) | {n} репозиторій · ще не синхронізовано |
+| &lt;login&gt; opened this issue · updated &lt;time&gt; (the first line of an issue's body, a row entry; the login stays as written) | &lt;login&gt; відкрив задачу · оновлено 5 хв тому |
+| &lt;login&gt; opened this pull request · updated &lt;time&gt; (the first line of a pull request's body, a row entry) | &lt;login&gt; відкрив пул-реквест · оновлено 1 дн. тому |
+| &lt;n&gt;/&lt;all&gt; passing (the summary of a pull request's checks, a row entry) | 12/14 пройдено |
+| &lt;n&gt;/&lt;all&gt; passing · &lt;n&gt; failing (the same with failing checks, a row entry) | 12/14 пройдено · не пройдено: 2 |
+| Assigned to #{n} (the toast after "Assign to me" in a row's menu) | Задачу #{n} призначено тобі |
+| Unassigned from #{n} (the toast after "Unassign me") | Задачу #{n} більше не призначено тобі |
+| {n}m ago / {n}h ago / {n}d ago (the time in the column "Updated" of the list of issues and pull requests; `"place": "github-list-time"`) | {n} хв / {n} год / {n} дн. |
+
+The login opens the body's first line and stays as written; the verb
+after it is masculine like the review states («схвалив», «прокоментував»),
+«оновлено» impersonal like the issue's state («відкрито»). The checks'
+summary names the failing ones after a colon («не пройдено: 2»). The toasts
+name the issue in the impersonal form of «Задачу #12 закрито» and address
+the reader with «ти». The list's column "Updated" («Оновлено», 56 px) holds
+a short time («12 год», «44 хв», «3 дн.», `"place": "github-list-time"`);
+every other time keeps «тому». Titles, labels, check names and logins in the
+plugin stay as their authors wrote them (#257).

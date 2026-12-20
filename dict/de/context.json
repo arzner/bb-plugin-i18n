@@ -43,9 +43,9 @@
   },
   {
     "en": "closed",
-    "de": "geschlossen",
+    "de": "geschl.",
     "markup": "github-issue-state",
-    "note": "the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221)"
+    "note": "the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221); abbreviated, since the button's column leaves its word about 48 px and „geschlossen“ (71 px) ran into the column Updated (#254); its aria-label and the menu's choice say „geschlossen“, „Geschlossen“"
   },
   {
     "en": "approved",

@@ -958,6 +958,104 @@ export const GITHUB_SUGGESTION_SELECTOR = `${GITHUB_PLUGIN} button > span[class~
  */
 export const GITHUB_IMAGE_SELECTOR = `${GITHUB_PLUGIN} img`;
 
+/** A person's avatar in the GitHub plugin (bb 0.52 `ce`), round. */
+const GITHUB_AVATAR = "img.rounded-full";
+
+/**
+ * What the GitHub plugin shows of GitHub as GitHub has it (#257, bb 0.52
+ * builtin-plugins/github/dist/app.js): the words people wrote there, each
+ * of which may read like a label of bb's ("Settings", "Done") or like one
+ * of its templates ("#12 closed"). Part of `USER_CONTENT_SELECTOR`, with
+ * the suggestions' values and the images above. Each place is an element
+ * that holds the words and nothing of bb's:
+ *
+ * - an issue's or a pull request's title: in the list (`hl`, the row's only
+ *   `line-clamp-3` span), heading its page (`yl`, `ms`: the `h2` that holds
+ *   the title, a space and the number in a span; bb's "New issue" heading
+ *   has no `min-w-0`), and in the pull request picker of a thread's
+ *   "GitHub PR" tab (`Vl` of `Fl`);
+ * - a check's name in a pull request's checks (`Nl`) and a changed file's
+ *   path (`_l`, a span or bb's file link): with the picker's titles, the
+ *   plugin's `min-w-0 flex-1 truncate` elements, no other;
+ * - a label (`Qt`): bb's Badge (`div.rounded-md`) with the plugin's
+ *   `font-normal`, in the labels' `gap-1` span, in a row of the list, in a
+ *   pull request's header and in the aside of an issue's or a pull
+ *   request's page; the agent's badge beside them ("⚡ agent", `Yt`) is
+ *   bold. And a label in the menu that edits an issue's labels (`wl`), the
+ *   item's `min-w-0 truncate` span;
+ * - a person's login after their avatar: an issue's or a pull request's
+ *   author and a comment's or a review's (`span.font-medium`, the review's
+ *   state after it is bb's, `github-review-state`), an assignee or a
+ *   reviewer in the aside (`p > img + span.truncate`); the logins a row's
+ *   assignees list in their `title` (`gl`, the avatars' `-space-x-1.5`
+ *   span). The menu of assignable users holds bb's " (you)" after the
+ *   viewer's login, so its login is a text, `GITHUB_LOGIN_TEXT_SELECTOR`;
+ * - a pull request's branches ("main ← feature", the header's `font-mono`
+ *   span) and the path of a review's thread with its line (`Il`, the
+ *   spans of a `p.font-mono`);
+ * - a repository ("owner/name"): the crumb above an issue's or a pull
+ *   request's title ("owner/name · #12", the first span of the crumbs'
+ *   `gap-1 text-xs` row, `yl`, `ms`) and the repository beside a pull
+ *   request in the picker (`Vl`, the span shown from the picker's 32rem).
+ *   In the plugin's selects of a repository (`Hl`, `$l`) the repository
+ *   is an option's text beside bb's own ("All repositories"), so it is
+ *   told by its form, `GITHUB_REPO_TEXT_SELECTOR`.
+ *
+ * A body or a comment is bb's Markdown, a message already
+ * (`PROTECTED_SELECTOR`).
+ */
+export const GITHUB_CONTENT_SELECTOR = [
+  `${GITHUB_PLUGIN} span[class~="line-clamp-3"]`,
+  `${GITHUB_PLUGIN} h2[class~="min-w-0"]`,
+  `${GITHUB_PLUGIN} [class~="min-w-0"][class~="flex-1"][class~="truncate"]`,
+  `${GITHUB_PLUGIN} span[class~="gap-1"] > div[class~="rounded-md"][class~="font-normal"]`,
+  `${GITHUB_PLUGIN} [role="menuitemcheckbox"] > span[class~="min-w-0"][class~="truncate"]`,
+  `${GITHUB_PLUGIN} ${GITHUB_AVATAR} + span[class~="font-medium"]`,
+  `${GITHUB_PLUGIN} p > ${GITHUB_AVATAR} + span[class~="truncate"]`,
+  `${GITHUB_PLUGIN} span[class~="-space-x-1.5"]`,
+  `${GITHUB_PLUGIN} div[class~="flex-wrap"] > span[class~="font-mono"]`,
+  `${GITHUB_PLUGIN} p[class~="font-mono"] > span`,
+  `${GITHUB_PLUGIN} div[class~="gap-1"][class~="text-xs"] > span:not([class~="flex-1"])`,
+  `${GITHUB_PLUGIN} span[class~="@min-[32rem]/github-picker:block"]`,
+].join(",");
+
+/**
+ * The text of an option, or of the trigger that shows the chosen one, in
+ * the GitHub plugin's selects (bb's Select: an option's span, the
+ * trigger's value span): the repository selects of the pull request picker
+ * (`Hl`: "This project (<n> repos)", each repository, "All repositories")
+ * and of a new issue (`$l`), and the select of an issue's state. A text
+ * there that reads a repository's full name (`GITHUB_REPOSITORY`, the
+ * slash GitHub puts between owner and name) is a name (translator.ts
+ * `sentenceOf`); bb's own choices have no slash and stay labels.
+ */
+export const GITHUB_REPO_TEXT_SELECTOR = `${GITHUB_PLUGIN} [role="option"] span,${GITHUB_PLUGIN} [role="combobox"] span`;
+
+/**
+ * A repository's full name, an owner, a slash and a name, as the GitHub
+ * plugin's server takes one (bb 0.52 `isRepoName`, also for the setting
+ * `extraRepos`).
+ */
+export const GITHUB_REPOSITORY = /^[\w.-]+\/[\w.-]+$/;
+
+/**
+ * The time in the column "Updated" of the GitHub plugin's list of issues and
+ * pull requests (#254, bb 0.52 `hl`, `J.updated`): a span 56 px wide
+ * (`w-14 text-right`) in a row's span of columns; the header's "Updated" is
+ * the same column's span right in the header row (a `div`). Its time takes
+ * the language's short form, where it has one (github-list-time.ts).
+ */
+export const GITHUB_LIST_TIME_SELECTOR = `${GITHUB_PLUGIN} span > span[class~="w-14"][class~="text-right"]`;
+
+/**
+ * A login in the GitHub plugin's menu of assignable users (bb 0.52 `Cl`,
+ * "Edit" beside an issue's "Assignees"): the item's span after the avatar
+ * holds the login as its first text, and bb's " (you)" as a second one after
+ * the viewer's (`[login, " (you)"]`). The first text is a name (translator.ts
+ * `sentenceOf`, like `MACHINE_NAME_TEXT_SELECTOR`), the second bb's label.
+ */
+export const GITHUB_LOGIN_TEXT_SELECTOR = `${GITHUB_PLUGIN} [role="menuitemcheckbox"] ${GITHUB_AVATAR} + span[class~="truncate"]`;
+
 /**
  * The shapes a context entry's `markup` condition names (context.ts,
  * `CONTEXT_MARKUPS`), as the element that holds the label's text (bb 0.52's
@@ -1163,9 +1261,11 @@ export const USER_CONTENT_SELECTOR = [
   // A CSV file's cells in its preview.
   CSV_CELL_SELECTOR,
   // The GitHub plugin's search suggestions: what the query gets; its
-  // avatars and Markdown images, whose hints are logins or an author's.
+  // avatars and Markdown images, whose hints are logins or an author's;
+  // titles, labels, check names, logins, paths and branches as on GitHub.
   GITHUB_SUGGESTION_SELECTOR,
   GITHUB_IMAGE_SELECTOR,
+  GITHUB_CONTENT_SELECTOR,
   MACHINE_NAME_SELECTOR,
   AGENT_CONTENT_SELECTOR,
   PROVIDER_PLAN_SELECTOR,
@@ -1215,6 +1315,9 @@ export const UNCOLLECTED_SELECTOR = [
   "[data-updates-machine]",
   // The heading of a machine's group in the machine list.
   MACHINE_NAME_TEXT_SELECTOR,
+  // A login in the GitHub plugin's menu of assignable users, with bb's
+  // " (you)" after the viewer's.
+  GITHUB_LOGIN_TEXT_SELECTOR,
   // The machine a new tab's terminal starts on: its `title` is "Machine:
   // <name>".
   TERMINAL_HOST_SELECTOR,

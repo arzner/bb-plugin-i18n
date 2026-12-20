@@ -3,6 +3,7 @@
  */
 
 import type { ContextEntry } from "../context.js";
+import type { ListTimeEntry } from "../github-list-time.js";
 import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
@@ -10,6 +11,7 @@ import type { TitleEntry } from "../titles.js";
 import type { UsageWindowEntry } from "../usage-panel.js";
 import de, {
   context as deContext,
+  githubListTime as deGithubListTime,
   nameHints as deNameHints,
   patterns as dePatterns,
   rows as deRows,
@@ -18,6 +20,7 @@ import de, {
 } from "./de.js";
 import es, {
   context as esContext,
+  githubListTime as esGithubListTime,
   nameHints as esNameHints,
   patterns as esPatterns,
   rows as esRows,
@@ -26,6 +29,7 @@ import es, {
 } from "./es.js";
 import ja, {
   context as jaContext,
+  githubListTime as jaGithubListTime,
   nameHints as jaNameHints,
   patterns as jaPatterns,
   rows as jaRows,
@@ -34,6 +38,7 @@ import ja, {
 } from "./ja.js";
 import ko, {
   context as koContext,
+  githubListTime as koGithubListTime,
   nameHints as koNameHints,
   patterns as koPatterns,
   rows as koRows,
@@ -42,6 +47,7 @@ import ko, {
 } from "./ko.js";
 import ptBR, {
   context as ptBRContext,
+  githubListTime as ptBRGithubListTime,
   nameHints as ptBRNameHints,
   patterns as ptBRPatterns,
   rows as ptBRRows,
@@ -50,6 +56,7 @@ import ptBR, {
 } from "./pt-BR.js";
 import ru, {
   context as ruContext,
+  githubListTime as ruGithubListTime,
   nameHints as ruNameHints,
   patterns as ruPatterns,
   rows as ruRows,
@@ -58,6 +65,7 @@ import ru, {
 } from "./ru.js";
 import uk, {
   context as ukContext,
+  githubListTime as ukGithubListTime,
   nameHints as ukNameHints,
   patterns as ukPatterns,
   rows as ukRows,
@@ -66,6 +74,7 @@ import uk, {
 } from "./uk.js";
 import zhCN, {
   context as zhCNContext,
+  githubListTime as zhCNGithubListTime,
   nameHints as zhCNNameHints,
   patterns as zhCNPatterns,
   rows as zhCNRows,
@@ -74,6 +83,7 @@ import zhCN, {
 } from "./zh-CN.js";
 import zhTW, {
   context as zhTWContext,
+  githubListTime as zhTWGithubListTime,
   nameHints as zhTWNameHints,
   patterns as zhTWPatterns,
   rows as zhTWRows,
@@ -139,6 +149,23 @@ export const USAGE_WINDOW: Readonly<Record<DictionaryLocale, readonly UsageWindo
   uk: ukUsageWindow,
   "zh-CN": zhCNUsageWindow,
   "zh-TW": zhTWUsageWindow,
+};
+
+/**
+ * The short times of the column "Updated" in the GitHub plugin's list of
+ * issues and pull requests, per language (dict/<lang>/patterns.json, the
+ * entries with `"place": "github-list-time"`).
+ */
+export const GITHUB_LIST_TIME: Readonly<Record<DictionaryLocale, readonly ListTimeEntry[]>> = {
+  de: deGithubListTime,
+  es: esGithubListTime,
+  ja: jaGithubListTime,
+  ko: koGithubListTime,
+  "pt-BR": ptBRGithubListTime,
+  ru: ruGithubListTime,
+  uk: ukGithubListTime,
+  "zh-CN": zhCNGithubListTime,
+  "zh-TW": zhTWGithubListTime,
 };
 
 /**

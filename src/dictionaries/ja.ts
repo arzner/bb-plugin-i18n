@@ -6,6 +6,7 @@
  */
 
 import type { ContextEntry } from "../context.js";
+import type { ListTimeEntry } from "../github-list-time.js";
 import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
@@ -5032,6 +5033,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Change issue #{n} state, currently closed", text: "Issue #{n} のステータスを変更、現在はクローズ" },
   { en: "#{n} closed", text: "Issue #{n} をクローズしました" },
   { en: "#{n} reopened", text: "Issue #{n} を再オープンしました" },
+  { en: "{n} repo · synced {label}|{n} repos · synced {label}", text: "リポジトリ {n}件 · {label}に同期" },
+  { en: "{n} repo · synced never|{n} repos · synced never", text: "リポジトリ {n}件 · 未同期" },
+  { en: "Assigned to #{n}", text: "Issue #{n} を自分に割り当てました" },
+  { en: "Unassigned from #{n}", text: "Issue #{n} の自分の割り当てを解除しました" },
   { en: "{n} list|{n} lists", text: "{n}件の一覧" },
   { en: "Explored {list}", text: "探索しました：{list}" },
   { en: "Exploring {list}", text: "探索中：{list}" },
@@ -5153,6 +5158,8 @@ export const usageWindow: readonly UsageWindowEntry[] = [
   { en: "{label} · {label2}", text: "{label} · {label2}" },
   { en: "{label}: {label2}. {label3}", text: "{label}：{label2}。{label3}" },
 ];
+
+export const githubListTime: readonly ListTimeEntry[] = [];
 
 export const context: readonly ContextEntry[] = [
   { en: "open", text: "開く", condition: "siblingIcon", value: "ArrowUpRight", note: "the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it" },
@@ -5284,4 +5291,12 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__changed files. Additional changes are omitted.", text: "__BB_NODE_A__最初の __BB_FIXED_B__ __BB_NODE_C__件の変更されたファイルを表示しています。残りの変更は省略されています。", note: "Diff tab: a diff with more files than bb lists; bb writes \"Showing the first \", the number of files it shows and \" changed files. Additional changes are omitted.\" as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230)" },
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__entries; this project is larger.", text: "__BB_NODE_A__最初の __BB_FIXED_B__ __BB_NODE_C__件の項目を表示しています。このプロジェクトにはさらに項目があります。", note: "Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes \"Showing the first \", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and \" entries; this project is larger.\" as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230)" },
   { en: "__BB_NODE_A__{n}+ file__BB_NODE_B__· shown|__BB_NODE_A__{n}+ files__BB_NODE_B__· shown", text: "__BB_NODE_A__{n}+個のファイル __BB_NODE_B__· 表示部分", note: "Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes \"<n>+ file(s)\" (the number of files it shows, raw, the plural s by English rules) and \" · shown \" as two text nodes of the summary span, then its own element with \"+<i> -<d>\", which stays as written; alone (no insertions or deletions) the count is the template \"{n}+ file|{n}+ files\" (#236)" },
+  { en: "__BB_NODE_A__opened this issue · updated__BB_NODE_B__{n}m ago", text: "__BB_NODE_A__がこの Issue を作成 · __BB_NODE_B__{n}分前に更新", note: "GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes \"opened this issue · updated \" and the time in minutes (\"{n}m ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this issue · updated__BB_NODE_B__{n}h ago", text: "__BB_NODE_A__がこの Issue を作成 · __BB_NODE_B__{n}時間前に更新", note: "GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes \"opened this issue · updated \" and the time in hours (\"{n}h ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this issue · updated__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__がこの Issue を作成 · __BB_NODE_B__{n}日前に更新", note: "GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes \"opened this issue · updated \" and the time in days (\"{n}d ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}m ago", text: "__BB_NODE_A__がこのプルリクエストを作成 · __BB_NODE_B__{n}分前に更新", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in minutes (\"{n}m ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}h ago", text: "__BB_NODE_A__がこのプルリクエストを作成 · __BB_NODE_B__{n}時間前に更新", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in hours (\"{n}h ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__がこのプルリクエストを作成 · __BB_NODE_B__{n}日前に更新", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in days (\"{n}d ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__passing", text: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__ 成功", note: "GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, \"/\", the count of checks and \" passing\" as four text nodes (#253)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__passing__BB_NODE_E__· {n3} failing", text: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__ 成功 __BB_NODE_E__· {n3} 失敗", note: "GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, \"/\", the count of checks, \" passing\" and \" · <n> failing\" as five text nodes (#253)" },
 ];

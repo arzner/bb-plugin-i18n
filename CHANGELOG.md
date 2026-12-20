@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.55 (bb 0.52.0)
+## 0.12.56 (bb 0.52.0)
 
 - The composer's project button keeps a person's project's name as
   written (#282): on the new thread screen and in Settings → Archived
@@ -25,6 +25,41 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   No project" (now in all languages) and "Project: Personal" (now in es)
   agree with the label shown («Проект: Все проекты», not «Проект: All
   projects»).
+
+## 0.12.55 (bb 0.52.0)
+
+- The GitHub plugin keeps what it shows of GitHub as written (#257): an
+  issue's or a pull request's title (in the list, heading its page, in the
+  pull request picker of a thread's "GitHub PR" tab), a label (in the
+  list, a pull request's header, an issue's or a pull request's aside, the
+  menu that edits labels), a check's name, a changed file's and a review
+  thread's path, a pull request's branches, and a login after its avatar
+  (an author, a commenter, a reviewer, an assignee, the menu of assignable
+  users, the `title` of a row's assignees). A title "Settings", a label
+  "Done" or a title "#12 closed" (the toast's template) no longer reads
+  «Настройки», «Готово» or «Задача #12 закрыта»; the user's entries reach
+  none of them. bb's own words beside them stay translated ("Checks",
+  "Labels", a review's state, " (you)" after the viewer's login).
+  Repository names stay as written too (the crumb above a title, the
+  picker, the selects of a repository), even when they match a user's
+  entry ("CI/CD").
+- The GitHub plugin's sentences around a count, a login or a time read in
+  every language (#253): the page header's sync line ("3 repos · synced 5m
+  ago", "… synced never" → «3 репозитория · синхронизировано 5 мин
+  назад»), a body's first line ("<login> opened this issue · updated 5m
+  ago", the login as written), the checks' summary ("12/14 passing · 2
+  failing" → «12/14 пройдено · не пройдено: 2») and the toasts after
+  "Assign to me" and "Unassign me" ("Assigned to #12" → «Задача #12
+  назначена на тебя»).
+- The column "Updated" of the GitHub plugin's list shows a short time
+  where the language's general one would wrap in its 56 px (#254):
+  Russian «12 ч», Ukrainian «12 год», German „12 Std.“, „3 Tg.“, Spanish and
+  Brazilian Portuguese "12 h", by new entries of `patterns.json` with
+  `"place": "github-list-time"` that hold in that column only; every other
+  time keeps the general form («12 ч назад»). Chinese, Japanese and Korean
+  times fit and stay as they are. German shows an issue's closed state on
+  the list's state button as „geschl.“, which fits its column; its hint
+  and its menu keep „geschlossen“.
 
 ## 0.12.54 (bb 0.52.0)
 

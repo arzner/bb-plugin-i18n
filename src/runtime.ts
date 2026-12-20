@@ -18,6 +18,7 @@ import {
   settingsSearchIndexFor,
   nameHintsFor,
   usagePanelFor,
+  githubListTimeFor,
   titlesFor,
 } from "./engine.js";
 import {
@@ -196,6 +197,7 @@ function switchTo(next: Locale | null, force = false, keepSearch = false): void 
       approvalLabels: approvalLabelsFor(locale),
       nameHints: nameHintsFor(locale),
       usagePanel: usagePanelFor(locale, overrides),
+      githubListTime: githubListTimeFor(locale, overrides),
       context: contextFor(locale, overrides),
       titles: titlesFor(locale, overrides, names),
       rows: rowsFor(locale, overrides),

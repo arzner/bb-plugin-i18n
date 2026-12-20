@@ -6,6 +6,7 @@
  */
 
 import type { ContextEntry } from "../context.js";
+import type { ListTimeEntry } from "../github-list-time.js";
 import type { NameHintEntry } from "../name-hints.js";
 import type { PatternEntry } from "../patterns.js";
 import type { RowEntry } from "../rows.js";
@@ -6161,6 +6162,10 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Change issue #{n} state, currently closed", text: "Status von Issue #{n} ändern, aktuell geschlossen" },
   { en: "#{n} closed", text: "Issue #{n} geschlossen" },
   { en: "#{n} reopened", text: "Issue #{n} wieder geöffnet" },
+  { en: "{n} repo · synced {label}|{n} repos · synced {label}", text: "{n} Repository · synchronisiert {label}|{n} Repositorys · synchronisiert {label}" },
+  { en: "{n} repo · synced never|{n} repos · synced never", text: "{n} Repository · nie synchronisiert|{n} Repositorys · nie synchronisiert" },
+  { en: "Assigned to #{n}", text: "Issue #{n} dir zugewiesen" },
+  { en: "Unassigned from #{n}", text: "Issue #{n} nicht mehr dir zugewiesen" },
   { en: "{n} list|{n} lists", text: "{n} Liste|{n} Listen" },
   { en: "Explored {list}", text: "Erkundet: {list}" },
   { en: "Exploring {list}", text: "Wird erkundet: {list}" },
@@ -6283,6 +6288,12 @@ export const usageWindow: readonly UsageWindowEntry[] = [
   { en: "{label}: {label2}. {label3}", text: "{label}: {label2}. {label3}" },
 ];
 
+export const githubListTime: readonly ListTimeEntry[] = [
+  { en: "{n}m ago", text: "{n} Min." },
+  { en: "{n}h ago", text: "{n} Std." },
+  { en: "{n}d ago", text: "{n} Tg." },
+];
+
 export const context: readonly ContextEntry[] = [
   { en: "Read", text: "Gelesen", condition: "timelineRow", value: "lead", note: "the lead of a timeline row, a file the agent has read (\"Read src/app.ts\"); elsewhere \"Read\" is an action and keeps the general entry" },
   { en: "open", text: "öffnen", condition: "siblingIcon", value: "ArrowUpRight", note: "the hover hint of a recent file in a new tab's file search and of a recent page in a browser tab: bb's arrow icon ArrowUpRight and the word, in place of the time (#212); the GitHub plugin's state badges have entries of their own (markup, #221), and its search suggestion is:open stays as bb wrote it" },
@@ -6291,7 +6302,7 @@ export const context: readonly ContextEntry[] = [
   { en: "merged", text: "gemergt", condition: "markup", value: "github-pr-state", note: "the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it" },
   { en: "closed", text: "geschlossen", condition: "markup", value: "github-pr-state", note: "the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it" },
   { en: "open", text: "offen", condition: "markup", value: "github-issue-state", note: "the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221)" },
-  { en: "closed", text: "geschlossen", condition: "markup", value: "github-issue-state", note: "the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221)" },
+  { en: "closed", text: "geschl.", condition: "markup", value: "github-issue-state", note: "the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221); abbreviated, since the button's column leaves its word about 48 px and „geschlossen“ (71 px) ran into the column Updated (#254); its aria-label and the menu's choice say „geschlossen“, „Geschlossen“" },
   { en: "approved", text: "freigegeben", condition: "markup", value: "github-review-decision", note: "the GitHub plugin: a pull request's review decision badge after its state badge, next to \"changes requested\" and \"review required\" (#221)" },
   { en: "approved", text: "hat freigegeben", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity (\"alice approved · 2d ago\") and in its list of reviewers, like \"requested changes\" (#221)" },
   { en: "commented", text: "hat kommentiert", condition: "markup", value: "github-review-state", note: "the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221)" },
@@ -6416,4 +6427,12 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__changed files. Additional changes are omitted.", text: "__BB_NODE_A__Die ersten geänderten Dateien werden angezeigt: __BB_FIXED_B__ __BB_NODE_C__– weitere Änderungen werden ausgelassen.", note: "Diff tab: a diff with more files than bb lists; bb writes \"Showing the first \", the number of files it shows and \" changed files. Additional changes are omitted.\" as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230)" },
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__entries; this project is larger.", text: "__BB_NODE_A__Die ersten Einträge werden angezeigt: __BB_FIXED_B__ __BB_NODE_C__– das Projekt ist größer.", note: "Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes \"Showing the first \", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and \" entries; this project is larger.\" as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230)" },
   { en: "__BB_NODE_A__{n}+ file__BB_NODE_B__· shown|__BB_NODE_A__{n}+ files__BB_NODE_B__· shown", text: "__BB_NODE_A__{n}+ Datei __BB_NODE_B__· angezeigt:|__BB_NODE_A__{n}+ Dateien __BB_NODE_B__· angezeigt:", note: "Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes \"<n>+ file(s)\" (the number of files it shows, raw, the plural s by English rules) and \" · shown \" as two text nodes of the summary span, then its own element with \"+<i> -<d>\", which stays as written; alone (no insertions or deletions) the count is the template \"{n}+ file|{n}+ files\" (#236)" },
+  { en: "__BB_NODE_A__opened this issue · updated__BB_NODE_B__{n}m ago", text: "__BB_NODE_A__hat das Issue geöffnet · aktualisiert __BB_NODE_B__vor {n} Min.", note: "GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes \"opened this issue · updated \" and the time in minutes (\"{n}m ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this issue · updated__BB_NODE_B__{n}h ago", text: "__BB_NODE_A__hat das Issue geöffnet · aktualisiert __BB_NODE_B__vor {n} Std.", note: "GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes \"opened this issue · updated \" and the time in hours (\"{n}h ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this issue · updated__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__hat das Issue geöffnet · aktualisiert __BB_NODE_B__vor {n} Tag|__BB_NODE_A__hat das Issue geöffnet · aktualisiert __BB_NODE_B__vor {n} Tagen", note: "GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes \"opened this issue · updated \" and the time in days (\"{n}d ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}m ago", text: "__BB_NODE_A__hat den Pull Request geöffnet · aktualisiert __BB_NODE_B__vor {n} Min.", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in minutes (\"{n}m ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}h ago", text: "__BB_NODE_A__hat den Pull Request geöffnet · aktualisiert __BB_NODE_B__vor {n} Std.", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in hours (\"{n}h ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__hat den Pull Request geöffnet · aktualisiert __BB_NODE_B__vor {n} Tag|__BB_NODE_A__hat den Pull Request geöffnet · aktualisiert __BB_NODE_B__vor {n} Tagen", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in days (\"{n}d ago\") as two text nodes (#253)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__passing", text: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__ bestanden", note: "GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, \"/\", the count of checks and \" passing\" as four text nodes (#253)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__passing__BB_NODE_E__· {n3} failing", text: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__ bestanden __BB_NODE_E__· {n3} fehlgeschlagen", note: "GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, \"/\", the count of checks, \" passing\" and \" · <n> failing\" as five text nodes (#253)" },
 ];
