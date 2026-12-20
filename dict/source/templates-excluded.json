@@ -107,6 +107,12 @@
     ]
   },
   {
+    "why": "A machine's lifecycle message that bb's server builds with a fixed sentence in a slot (`needsRecoveryMessage` with the recovery hint of an environment whose cleanup needs recovery, #268): the template \"Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.\" spells the hint out, so the shape check cannot see it; the message without the hint is \"Needs recovery: {message}\".",
+    "shapes": [
+      "Needs recovery: {} {}"
+    ]
+  },
+  {
     "why": "Not looked at yet: bb 0.52.0's templates that had no template in any language when this list began (#273). Take a shape out when it gets a template, or move it to a group with its reason.",
     "shapes": [
       "\"availableModels\" contained a non-string entry ({}); the entry was ignored.",
@@ -267,7 +273,6 @@
       "Claude Code native binary not found at {}. Please ensure Claude Code is installed via native installer or specify a valid path with options.pathToClaudeCodeExecutable.",
       "Claude Code {} at {} exists but failed to launch. The spawn failed (ENOENT) because its working directory does not exist: {}. Check options.cwd.",
       "Claude Code {} is no longer available on this host.",
-      "Cleanup failed: {}",
       "Cleanup retried for {}",
       "Clear stored files of any size from {}. Pinned and running threads are skipped. Conversations and uploaded attachments are kept.",
       "Clear {}",
@@ -324,7 +329,6 @@
       "Couldn't send to {}",
       "Couldn't set up {} on {}.",
       "Create a new branch from {}",
-      "Creating {}…",
       "Ctrl-{}",
       "Current ({})",
       "Current: {}",
@@ -547,8 +551,6 @@
       "Local {} extension '{}' is not in schemaSpec",
       "MCP server \"{}\" needs you to sign in again",
       "Machine is {}",
-      "Machine resume failed: {}",
-      "Machine suspension failed: {}",
       "Managed MCP server was ignored: {}",
       "Managed settings document ({}) could not be read: {}; none of its settings are in effect.",
       "Managed settings document ({}) {}",
@@ -836,7 +838,6 @@
       "Test {}",
       "Test: “{}” from {} in {} ms.",
       "That folder no longer exists on {}.",
-      "The \"{}\" machine provider (plugin \"{}\") failed: {}",
       "The Account Pooler cannot route plugin \"{}\".",
       "The agent did not apply {}",
       "The agent's storage failed and could not be reopened: {}",

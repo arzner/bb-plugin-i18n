@@ -20,6 +20,7 @@
  *
  * Templates use placeholders: `{n}` for a number, `{name}` for a short name,
  * `{label}` for bb's own labels joined with " · " (each piece translated),
+ * `{message}` for a server's or provider's message (translated whole or kept),
  * `{list}` for a comma-separated list of counts, each item matched and
  * declined by the language's own count template ("Explored 2 files, 1 search"),
  * `|` between English alternatives and between plural forms of the
@@ -171,7 +172,7 @@ function readEntries(path, lang) {
 
 /** Same syntax as src/patterns.ts. */
 const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
-const KNOWN_PLACEHOLDER = /^(?:n|name|label|list)\d*$/;
+const KNOWN_PLACEHOLDER = /^(?:n|name|label|message|list)\d*$/;
 
 function placeholders(value) {
   return [...value.matchAll(PLACEHOLDER)].map((match) => match[1]);
@@ -212,7 +213,7 @@ function readPatterns(path, lang) {
     }
     for (const name of names) {
       if (!KNOWN_PLACEHOLDER.test(name)) {
-        throw new Error(`${path}: "${en}" uses {${name}}; use {n…}, {name…}, {label…} or {list…}`);
+        throw new Error(`${path}: "${en}" uses {${name}}; use {n…}, {name…}, {label…}, {message…} or {list…}`);
       }
     }
     for (const name of placeholders(text)) {

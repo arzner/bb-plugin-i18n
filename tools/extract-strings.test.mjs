@@ -210,6 +210,44 @@ describe("extract", () => {
         '  report.step(("Waiting for the box") || x);',
         '  report.step(state === "Not a step either" ? a : b);',
         "}",
+        // A function whose result is a machine's message (#268): what it
+        // returns is read, with the string constants its templates name.
+        'var NEEDS_RECOVERY_PREFIX = "Needs recovery:";',
+        'var SHADOWED = "Not a constant:";',
+        "function needsRecoveryMessage(failure2, recovery) {",
+        "  const sentence = /[.!?]$/u.test(failure2) ? failure2 : `${failure2}.`;",
+        "  return recovery === null ? `${NEEDS_RECOVERY_PREFIX} ${sentence}` : `${NEEDS_RECOVERY_PREFIX} ${sentence} ${recovery}`;",
+        "}",
+        'function hostFallback() { return "Machine needs a look"; }',
+        "function shadow(SHADOWED) { return `${SHADOWED} ${x} shadowed`; }",
+        'function envMessage(m) { return `Environment message ${m} here`; }',
+        'function mode() { return "Testing mode"; }',
+        'function outer() { function hostFallback() { return "Nested namesake"; } return hostFallback(); }',
+        'var REASSIGNED = "Initial:";',
+        'REASSIGNED = "Updated:";',
+        "function reassigned() { return `${REASSIGNED} ${x} changed`; }",
+        'var APPENDED = "Old:";',
+        'APPENDED += " retry";',
+        'var SERVICE = "daemon";',
+        "function appended() { return `${APPENDED} ${x} appended`; }",
+        'function format() { return "Unrelated format text"; }',
+        "function record(deps, hostId, format) { updateHost(deps.db, deps.hub, hostId, { statusMessage: format() }); }",
+        "function save({ format }) { updateHost(db, hub, id, { statusMessage: format() }); }",
+        'function hostLine() { return "Host line from the top level"; }',
+        "function later(x) { if (x) { const hostLine = 1; } updateHost(db, hub, id, { statusMessage: hostLine() }); }",
+        'var DESTRUCTURED = "Starting";',
+        "({ prefix: DESTRUCTURED } = config);",
+        "function destructured() { return `State: ${DESTRUCTURED} ${x}`; }",
+        "  updateHost(db, hub, id, { statusMessage: destructured() });",
+        "function recordFailure(deps, hostId, failure2) {",
+        "  updateHost(deps.db, deps.hub, hostId, { statusMessage: needsRecovery ? needsRecoveryMessage(failure2.message, null) : failure2.message });",
+        "  updateHost(deps.db, deps.hub, hostId, { statusMessage: other ?? hostFallback() });",
+        "  updateHost(deps.db, deps.hub, hostId, { statusMessage: shadow(a) });",
+        "  updateEnvironment(deps, { statusMessage: envMessage(m) });",
+        "  updateHost(deps.db, deps.hub, hostId, { statusMessage: mode() ? reassigned() : null });",
+        "  updateHost(deps.db, deps.hub, hostId, { statusMessage: appended() });",
+        "  updateHost(deps.db, deps.hub, hostId, { statusMessage: `Waiting for ${SERVICE}` });",
+        "}",
         // Environments, errors and logs of the server are not read.
         'function env(tx) { tx.update(environments).set({ statusMessage: "Setting up project on machine" }); }',
         'function retry(deps) { updateEnvironment(deps, { statusMessage: "Retrying environment setup" }); }',
@@ -312,7 +350,26 @@ describe("extract", () => {
         as: ["report.step"],
       });
     }
+    // A `const` in a block that ends before the call does not hide the
+    // top-level writer.
+    expect(byText.get("Host line from the top level")?.as).toEqual(["statusMessage"]);
+    // A template whose every slot is a string constant.
+    expect(byText.get("Waiting for daemon")).toEqual({ en: "Waiting for daemon", where: ["server"], as: ["statusMessage"] });
+    // What a function returns where its result is a machine's message (#268).
+    expect(byText.get("Machine needs a look")).toEqual({
+      en: "Machine needs a look",
+      where: ["server"],
+      as: ["statusMessage"],
+    });
     for (const absent of [
+      // A call in the condition picks the branch; a nested namesake of a
+      // writer is another function.
+      "Testing mode",
+      "Nested namesake",
+      // A writer called through a parameter, also a destructured one, is
+      // not the top-level namesake.
+      "Unrelated format text",
+      "State: Starting",
       "Setting up project on machine",
       "Retrying environment setup",
       "Host not found",
@@ -367,6 +424,25 @@ describe("extract", () => {
       as: ["statusMessage"],
     });
     expect(tierOf(byShape.get("Machine suspension failed: {}"))).toBe(1);
+    // What a function returns where its result is a machine's message, with
+    // the string constants it names spelled out (#268); a name that is also
+    // a parameter is a slot, and an environment's message is not read.
+    for (const shape of ["Needs recovery: {} {}", "Needs recovery: {}", "{} {} shadowed"]) {
+      expect(byShape.get(shape), shape).toEqual({ shape, where: ["server"], as: ["statusMessage"] });
+    }
+    expect(byShape.has("{}.")).toBe(false);
+    expect([...byShape.keys()].filter((shape) => /Not a constant|Environment message/.test(shape))).toEqual([]);
+    // A constant assigned again is a slot: the shape cannot know its text.
+    expect(byShape.get("{} {} changed")).toEqual({ shape: "{} {} changed", where: ["server"], as: ["statusMessage"] });
+    expect([...byShape.keys()].filter((shape) => /Initial|Updated/.test(shape))).toEqual([]);
+    // Also one a compound assignment changes.
+    expect(byShape.get("{} {} appended")?.as).toEqual(["statusMessage"]);
+    // And a destructuring assignment.
+    expect(byShape.get("State: {} {}")?.as).toEqual(["statusMessage"]);
+    expect([...byShape.keys()].filter((shape) => /Old:/.test(shape))).toEqual([]);
+    // A template whose every slot is a constant is a string, not a shape.
+    expect(byShape.has("Waiting for daemon")).toBe(false);
+    expect([...byShape.keys()].every((shape) => shape.includes("{}"))).toBe(true);
     expect(byShape.get("Building {} image")).toEqual({
       shape: "Building {} image",
       where: ["plugin:environment-modal-sandbox/server"],
@@ -521,6 +597,14 @@ describe("templateOf", () => {
   it("gives a template's shape and the text the filters read", () => {
     const [template] = nodes("x=`  ${n} of\t${m} ready `;").map(templateOf).filter(Boolean);
     expect(template).toEqual({ shape: "{} of {} ready", raw: "  0 of\t0 ready " });
+  });
+
+  it("spells out the string constants it is given", () => {
+    const constants = new Map([["PREFIX", "Needs recovery:"]]);
+    const [template] = nodes("x=`${PREFIX} ${sentence}`;")
+      .map((node) => templateOf(node, constants))
+      .filter(Boolean);
+    expect(template).toEqual({ shape: "Needs recovery: {}", raw: "Needs recovery: 0" });
   });
 
   it("has none for a plain literal or a tagged template", () => {

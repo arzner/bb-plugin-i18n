@@ -976,8 +976,12 @@ chunk's hash never shows up in the snapshot. Of bb's own server
 (`server/dist/start-server.js`) it reads only a machine's lifecycle
 messages, the `statusMessage` the server passes to `updateHost` or
 `insertHost` ("Saving the filesystem before terminating compute.", filed
-under `server`); the interface shows them in the machine's status line, its
-notice and its entry among the issues in Settings (#174). The steps a
+under `server`), also what a function of the server returns where its
+result is that `statusMessage` (`needsRecoveryMessage`, #268), a string
+constant its template names spelled out ("Needs recovery: {}" of
+`` `${NEEDS_RECOVERY_PREFIX} ${sentence}` ``); the interface shows them in
+the machine's status line, its notice and its entry among the issues in
+Settings (#174). The steps a
 provider reports, `report.step("Snapshotting the filesystem…")`, are read
 from every bundle (`as: report.step`): a machine provider's step is a
 machine's lifecycle message, an environment provider's a step of a thread's
@@ -1249,6 +1253,24 @@ placeholders:
   2m ago" is `{label} · paired {label2}`. A capitalized piece that reads
   lowercase inside the sentence ("Yesterday") takes an entry of its own
   with the word written out, which wins as the longer literal.
+- `{message}`, `{message2}`, … stand for a server's or a provider's
+  message inside one of bb's sentences ("Machine resume failed:
+  {message}", "Cleanup failed: {message}", #268): one line of up to 240
+  characters like a `{label}`, but translated only as a whole, never
+  split at ` · `. One of bb's own messages takes its translation (an
+  exact key, the key without its trailing mark, or another template with
+  a `{message}`: "Cleanup failed: Environment cleanup failed", "Cleanup
+  failed: Needs recovery: …"); any other text, a provider's or the
+  system's error, stays as bb wrote it, also one with ` · ` or a word of
+  bb's in it ("ssh exited 1 · Retry"), and also one that another kind of
+  template would read ("Creating Modal Sandbox…" after "Cleanup failed: "
+  stays English). Templates with a `{message}` are tried before all
+  others, and one whose words match claims the label: a message it cannot
+  hold (several lines, too long) leaves the label as bb wrote it. So a
+  name that starts with the words before a message is read as that
+  message: a machine provider named "Cleanup failed: QA" shows its update
+  notice as «Очистка не удалась: QA update available» (an error is free
+  text, a provider's name is chosen; #268).
 - `{list}`, `{list2}`, … stand for counts that bb joins with ", " into one
   label ("Explored 2 files, 1 search", #122). Each item must match a count
   template of the language, one whose English starts with its only
@@ -2136,6 +2158,29 @@ section.
   be translated piece by piece, unless `rows.json` has an
   [entry](#sentences-split-into-pieces) for it. Such pieces are listed in
   `dict/exclude.json` and stay English as a whole, on purpose.
+- A machine's lifecycle message with a value in it (`Machine resume
+  failed: <error>`, `Needs recovery: <error>`, the machine provider's
+  failure, `Creating <provider>…`, Settings' `Cleanup failed: <message>`,
+  #268) is translated around the value, a `{message}`, which stays as bb
+  wrote it unless it is one of bb's own messages as a whole: the error
+  comes from a provider or the system. Templates read labels of up to
+  240 characters, counted with every run of whitespace collapsed into one
+  space, and a `{message}` must be one line as bb wrote it: a message
+  longer than that or with a line break inside its error stays English
+  whole (a line break right after bb's "failed: ", outside the value, is
+  read as a space and the message is translated on one line); the
+  machine's status line holds the message
+  with its status, platform and pairing time, so it reaches that limit
+  sooner (a 213-character message is translated in the notice, its
+  246-character status line stays English). The status line is split at
+  bb's " · " before its pieces are read, so an error with " · " in it is
+  read there piece by piece: a piece that is one of bb's labels ("Retry")
+  is translated, and "Needs recovery: … Inspect its folder, then run …"
+  keeps the hint English when the error before it has a " · ". The
+  notice and Settings take the message whole. The machine's wait reason
+  among the steps of a thread's setup ("Creating Modal Sandbox…",
+  "Preparing Worktree…") stays English with the rest of that transcript,
+  which bb shows like a command's output.
 - Labels built from a template are only translated when `patterns.json` has
   that template. Labels split across several text nodes (a count in one
   `<span>`, the noun in the next) are translated as a whole only where

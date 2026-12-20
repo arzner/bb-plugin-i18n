@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 133 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 181 |
+| templates | 188 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
@@ -81,7 +81,9 @@ In alphabetical order of the English text.
 Labels that bb builds with a number or a name (`dict/de/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
 (a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
-labels, translated on their own ("Online", "2m ago"), `{list}` for counts
+labels, translated on their own ("Online", "2m ago"), `{message}`,
+`{message2}`, … for a server's or a provider's message (an error), kept as
+written unless it is one of bb's own messages, `{list}` for counts
 bb joins with ", " ("2 files, 1 search"), each translated by its own count
 template below. Lines of the English column are spellings
 of the same label. Lines of the translation are its plural forms
@@ -271,6 +273,13 @@ examples of the numbers it is used for.
 | {list} | {list} |
 | Open folder in `{name}` | Ordner in `{name}` öffnen |
 | Open folder in `{name}` (`{name2}`) | Ordner in `{name}` öffnen (`{name2}`) |
+| Cleanup failed: {message} | Aufräumen fehlgeschlagen: {message} |
+| Machine resume failed: {message} | Fortsetzen des Rechners fehlgeschlagen: {message} |
+| Machine suspension failed: {message} | Pausieren des Rechners fehlgeschlagen: {message} |
+| Needs recovery: {message} | Wiederherstellung erforderlich: {message} |
+| Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Wiederherstellung erforderlich: {message} Prüfe den Ordner der Umgebung und führe dann bb environment cleanup `{name}` --recover aus. |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | Rechneranbieter „`{name}`“ (Plugin „`{name2}`“) fehlgeschlagen: {message} |
+| Creating `{name}`… | `{name}` wird erstellt… |
 
 ## Hints with the name their place shows
 

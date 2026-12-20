@@ -3,6 +3,37 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.52 (bb 0.52.0)
+
+- A machine's lifecycle messages with a value in them read in every
+  language (#268): `Machine resume failed: <error>`, `Machine suspension
+  failed: <error>`, `Needs recovery: <error>` (also with the recovery hint
+  of an environment, `… Inspect its folder, then run bb environment
+  cleanup <id> --recover.`), the machine provider's failure `The "<id>"
+  machine provider (plugin "<plugin>") failed: <error>`, `Creating
+  <provider>…`, and Settings' own `Cleanup failed: <message>` of several
+  machines («Не удалось возобновить работу машины: sandbox sb-1 not
+  found»). The words around the value are translated; the error stays as
+  written unless it is one of bb's own messages as a whole ("Cleanup
+  failed: Environment cleanup failed" → «Очистка не удалась: Не удалось
+  очистить окружение»), and provider ids, plugin ids and display names
+  stay as bb wrote them. In the machine's status line, its notice and its
+  entry among the issues in Settings. The machine's wait reason among the
+  steps of a thread's setup stays English with the rest of that
+  transcript.
+- Templates take a `{message}`: a server's or a provider's message, one
+  line of up to 240 characters like a `{label}`, translated only as a
+  whole (one of bb's own messages) and never split at ` · `, so a word of
+  bb's inside an error ("ssh exited 1 · Retry") stays the error's.
+- A machine's name in Settings' card of several machines that need
+  attention is kept as written, also one that reads like bb's text
+  ("Creating Lab…", "Settings").
+- `npm run strings` reads what a top-level server function returns where
+  its result is a machine's `statusMessage` (`needsRecoveryMessage`), with
+  the string constants its template names spelled out (declared once and
+  never assigned again): bb 0.52.0's template snapshot gains `Needs
+  recovery: {}` and `Needs recovery: {} {}`.
+
 ## 0.12.51 (bb 0.52.0)
 
 - A work summary of several concepts reads in the interface language in

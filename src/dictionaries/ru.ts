@@ -6301,6 +6301,13 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} error|{n} errors", text: "{n} ошибка|{n} ошибки|{n} ошибок" },
   { en: "{n} interrupted", text: "прервано: {n}" },
   { en: "{list}", text: "{list}" },
+  { en: "Cleanup failed: {message}", text: "Очистка не удалась: {message}" },
+  { en: "Machine resume failed: {message}", text: "Не удалось возобновить работу машины: {message}" },
+  { en: "Machine suspension failed: {message}", text: "Не удалось приостановить машину: {message}" },
+  { en: "Needs recovery: {message}", text: "Требуется восстановление: {message}" },
+  { en: "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", text: "Требуется восстановление: {message} Проверь папку окружения, затем выполни bb environment cleanup {name} --recover." },
+  { en: "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", text: "Сбой провайдера машин «{name}» (плагин «{name2}»): {message}" },
+  { en: "Creating {name}…", text: "Создание {name}…" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
