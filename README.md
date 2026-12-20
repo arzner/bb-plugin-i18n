@@ -975,8 +975,12 @@ chunk's hash never shows up in the snapshot. Of bb's own server
 (`server/dist/start-server.js`) it reads only a machine's lifecycle
 messages, the `statusMessage` the server passes to `updateHost` or
 `insertHost` ("Saving the filesystem before terminating compute.", filed
-under `server`); the interface shows them in the machine's status line, its
-notice and its entry among the issues in Settings (#174). The steps a
+under `server`), also what a function of the server returns where its
+result is that `statusMessage` (`needsRecoveryMessage`, #268), a string
+constant its template names spelled out ("Needs recovery: {}" of
+`` `${NEEDS_RECOVERY_PREFIX} ${sentence}` ``); the interface shows them in
+the machine's status line, its notice and its entry among the issues in
+Settings (#174). The steps a
 provider reports, `report.step("Snapshotting the filesystem…")`, are read
 from every bundle (`as: report.step`): a machine provider's step is a
 machine's lifecycle message, an environment provider's a step of a thread's
@@ -2071,6 +2075,16 @@ section.
   be translated piece by piece, unless `rows.json` has an
   [entry](#sentences-split-into-pieces) for it. Such pieces are listed in
   `dict/exclude.json` and stay English as a whole, on purpose.
+- A machine's lifecycle message with a value in it ("Machine resume
+  failed: <error>", "Needs recovery: <error>", the machine provider's
+  failure, "Creating <provider>…", Settings' "Cleanup failed: <message>",
+  #268) is translated around the value, which stays as bb wrote it unless
+  it is one of bb's own messages: the error comes from a provider or the
+  system. A message over 240 characters stays English whole, as every
+  label a template would read. The machine's wait reason among the steps
+  of a thread's setup ("Creating Modal Sandbox…", "Preparing Worktree…")
+  stays English with the rest of that transcript, which bb shows like a
+  command's output.
 - Labels built from a template are only translated when `patterns.json` has
   that template. Labels split across several text nodes (a count in one
   `<span>`, the noun in the next) are translated as a whole only where

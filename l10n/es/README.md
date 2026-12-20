@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 36 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 161 |
+| templates | 168 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
@@ -249,6 +249,13 @@ examples of the numbers it is used for.
 | {list} | {list} |
 | Open folder in `{name}` | Abrir carpeta en `{name}` |
 | Open folder in `{name}` (`{name2}`) | Abrir carpeta en `{name}` (`{name2}`) |
+| Cleanup failed: {label} | Error al limpiar: {label} |
+| Machine resume failed: {label} | No se pudo reanudar la máquina: {label} |
+| Machine suspension failed: {label} | No se pudo pausar la máquina: {label} |
+| Needs recovery: {label} | Necesita recuperación: {label} |
+| Needs recovery: {label} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Necesita recuperación: {label} Revisa la carpeta del entorno y luego ejecuta bb environment cleanup `{name}` --recover. |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {label} | Falló el proveedor de máquinas «`{name}`» (plugin «`{name2}`»): {label} |
+| Creating `{name}`… | Creando `{name}`… |
 
 ## Hints with the name their place shows
 

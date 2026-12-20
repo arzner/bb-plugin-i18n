@@ -224,5 +224,12 @@
   { "en": "{n} interrupted", "zh-TW": "{n} 個已中斷" },
   { "en": "{list}", "zh-TW": "{list}" },
   { "en": "Open folder in {name}", "zh-TW": "在 {name} 中開啟資料夾" },
-  { "en": "Open folder in {name} ({name2})", "zh-TW": "在 {name} 中開啟資料夾（{name2}）" }
+  { "en": "Open folder in {name} ({name2})", "zh-TW": "在 {name} 中開啟資料夾（{name2}）" },
+  { "en": "Cleanup failed: {label}", "zh-TW": "清理失敗：{label}" },
+  { "en": "Machine resume failed: {label}", "zh-TW": "無法繼續機器：{label}" },
+  { "en": "Machine suspension failed: {label}", "zh-TW": "無法暫停機器：{label}" },
+  { "en": "Needs recovery: {label}", "zh-TW": "需要復原：{label}" },
+  { "en": "Needs recovery: {label} Inspect its folder, then run bb environment cleanup {name} --recover.", "zh-TW": "需要復原：{label} 檢查環境的資料夾，然後執行 bb environment cleanup {name} --recover。" },
+  { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {label}", "zh-TW": "機器提供者「{name}」（外掛「{name2}」）失敗：{label}" },
+  { "en": "Creating {name}…", "zh-TW": "正在建立 {name}…" }
 ]

@@ -502,6 +502,89 @@ export function isHostStatusMessage(node) {
 }
 
 /**
+ * Climbs from an expression to the value it is part of: through parentheses,
+ * the branches of `a ? "x" : "y"` (never its condition) and a fallback
+ * (`a ?? "x"`, `a || "x"`).
+ */
+function valueOf(node) {
+  let value = node;
+  for (;;) {
+    const parent = value.parent;
+    if (!parent) return value;
+    if (ts.isParenthesizedExpression(parent)) value = parent;
+    else if (ts.isConditionalExpression(parent) && parent.condition !== value) value = parent;
+    else if (
+      ts.isBinaryExpression(parent) &&
+      [ts.SyntaxKind.BarBarToken, ts.SyntaxKind.QuestionQuestionToken].includes(parent.operatorToken.kind)
+    )
+      value = parent;
+    else return value;
+  }
+}
+
+/**
+ * What a server bundle says about its machines' lifecycle messages beyond the
+ * literals at `updateHost`/`insertHost` (#268):
+ *
+ * - `writers`: the functions declared in the bundle whose result is a
+ *   machine's `statusMessage` (`statusMessage: needsRecovery ?
+ *   needsRecoveryMessage(failure.message, null) : failure.message`). What
+ *   such a function returns is a lifecycle message too.
+ * - `constants`: the string constants a template may hold
+ *   (`` `${NEEDS_RECOVERY_PREFIX} ${sentence}` ``, `var
+ *   NEEDS_RECOVERY_PREFIX = "Needs recovery:"`), so the template's shape
+ *   reads "Needs recovery: {} {}" and not "{} {}", which the filters drop.
+ *   Only a name the bundle declares once, at the top level, with a string
+ *   literal: esbuild renames every other binding of the same name, so it
+ *   cannot stand for anything else.
+ */
+export function serverLifecycle(file) {
+  const writers = new Set();
+  const declared = new Map();
+  const constants = new Map();
+  const visit = (node) => {
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && isHostStatusMessage(node)) {
+      writers.add(node.expression.text);
+    }
+    if (
+      (ts.isVariableDeclaration(node) || ts.isParameter(node) || ts.isFunctionDeclaration(node) || ts.isBindingElement(node)) &&
+      node.name &&
+      ts.isIdentifier(node.name)
+    ) {
+      const name = node.name.text;
+      declared.set(name, (declared.get(name) ?? 0) + 1);
+      if (
+        ts.isVariableDeclaration(node) &&
+        node.initializer &&
+        ts.isStringLiteral(node.initializer) &&
+        ts.isVariableStatement(node.parent.parent) &&
+        ts.isSourceFile(node.parent.parent.parent)
+      ) {
+        constants.set(name, node.initializer.text);
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  for (const name of [...constants.keys()]) if (declared.get(name) !== 1) constants.delete(name);
+  return { writers, constants };
+}
+
+/**
+ * Whether an expression is what one of `writers` (`serverLifecycle`)
+ * returns: the expression of a `return` of the function declaration of that
+ * name, also a branch of a conditional or a fallback there.
+ */
+export function isReturnedBy(node, writers) {
+  const value = valueOf(node);
+  const statement = value.parent;
+  if (!statement || !ts.isReturnStatement(statement) || statement.expression !== value) return false;
+  let scope = statement.parent;
+  while (scope && !ts.isFunctionLike(scope)) scope = scope.parent;
+  return scope !== undefined && ts.isFunctionDeclaration(scope) && scope.name !== undefined && writers.has(scope.name.text);
+}
+
+/**
  * Whether a literal is the text a provider reports as its current step,
  * `report.step("Snapshotting the filesystem…")`. A machine provider's step
  * becomes the machine's lifecycle message (#174), an environment provider's
@@ -512,19 +595,7 @@ export function isReportedStep(node) {
   // fallback (`a ?? "x"`) and parentheses, never through a condition
   // (bb 0.52's enrollment: `state === "enrolled" ? "Starting enrolled
   // machine" : "Bootstrapping machine"`).
-  let argument = node;
-  for (;;) {
-    const parent = argument.parent;
-    if (!parent) return false;
-    if (ts.isParenthesizedExpression(parent)) argument = parent;
-    else if (ts.isConditionalExpression(parent) && parent.condition !== argument) argument = parent;
-    else if (
-      ts.isBinaryExpression(parent) &&
-      [ts.SyntaxKind.BarBarToken, ts.SyntaxKind.QuestionQuestionToken].includes(parent.operatorToken.kind)
-    )
-      argument = parent;
-    else break;
-  }
+  const argument = valueOf(node);
   const call = argument.parent;
   if (!call || !ts.isCallExpression(call) || call.arguments[0] !== argument) return false;
   const callee = call.expression;
@@ -547,18 +618,25 @@ const SLOT_FILLER = "0";
 /**
  * A template literal with substitutions (`` `${n} processors` ``): its
  * shape, each `${…}` replaced by `SLOT` ("{} processors"), and the text the
- * filters of plain strings read (`SLOT_FILLER` in each slot); `null` for
+ * filters of plain strings read (`SLOT_FILLER` in each slot), a
+ * substitution that names one of `constants` (a `Map` of name to text,
+ * `serverLifecycle`) as its text; `null` for
  * any other node and for a tagged template (`` css`…` ``, `String.raw`),
  * which is code. Whitespace is collapsed as in a string's key.
  */
-export function templateOf(node) {
+export function templateOf(node, constants) {
   if (!ts.isTemplateExpression(node)) return null;
   if (node.parent && ts.isTaggedTemplateExpression(node.parent)) return null;
-  const pieces = [node.head.text, ...node.templateSpans.map((span) => span.literal.text)];
-  return {
-    shape: pieces.join(SLOT).replace(/\s+/g, " ").trim(),
-    raw: pieces.join(SLOT_FILLER),
-  };
+  // A substitution that names one of `constants` is its text, not a slot.
+  let shape = node.head.text;
+  let raw = node.head.text;
+  for (const span of node.templateSpans) {
+    const constant =
+      constants instanceof Map && ts.isIdentifier(span.expression) ? constants.get(span.expression.text) : undefined;
+    shape += (constant ?? SLOT) + span.literal.text;
+    raw += (constant ?? SLOT_FILLER) + span.literal.text;
+  }
+  return { shape: shape.replace(/\s+/g, " ").trim(), raw };
 }
 
 function extractFrom(bundle, found, templates) {
@@ -578,9 +656,10 @@ function extractFrom(bundle, found, templates) {
   // which an exact-match key cannot translate, so such a label gets a
   // template in dict/<lang>/patterns.json (the Links hint of #79, "Delete 3
   // threads?"), and the list of shapes shows what a release added (#198).
+  const lifecycle = kind === "server" ? serverLifecycle(file) : null;
   const visit = (node) => {
     const literal = literalText(node);
-    const template = literal === null ? templateOf(node) : null;
+    const template = literal === null ? templateOf(node, lifecycle?.constants) : null;
     const raw = literal ?? template?.raw ?? null;
     if (raw !== null) {
       const into = template === null ? found : templates;
@@ -588,7 +667,7 @@ function extractFrom(bundle, found, templates) {
       if (isReportedStep(node)) {
         if (looksLikeText(raw)) record(into, key, bundle.where, "report.step");
       } else if (kind === "server") {
-        if (looksLikeText(raw) && isHostStatusMessage(node)) {
+        if (looksLikeText(raw) && (isHostStatusMessage(node) || isReturnedBy(node, lifecycle.writers))) {
           record(into, key, bundle.where, "statusMessage");
         }
       } else {

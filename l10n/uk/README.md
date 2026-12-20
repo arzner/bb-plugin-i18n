@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 157 |
+| templates | 164 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
@@ -245,6 +245,13 @@ examples of the numbers it is used for.
 | {list} | {list} |
 | Open folder in `{name}` | Відкрити теку в `{name}` |
 | Open folder in `{name}` (`{name2}`) | Відкрити теку в `{name}` (`{name2}`) |
+| Cleanup failed: {label} | Не вдалося очистити: {label} |
+| Machine resume failed: {label} | Не вдалося відновити машину: {label} |
+| Machine suspension failed: {label} | Не вдалося призупинити машину: {label} |
+| Needs recovery: {label} | Потрібне відновлення: {label} |
+| Needs recovery: {label} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Потрібне відновлення: {label} Перевір папку середовища, потім виконай bb environment cleanup `{name}` --recover. |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {label} | Збій провайдера машин «`{name}`» (плагін «`{name2}`»): {label} |
+| Creating `{name}`… | Створення `{name}`… |
 
 ## Hints with the name their place shows
 

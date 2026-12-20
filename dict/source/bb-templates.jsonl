@@ -549,6 +549,8 @@
 {"shape":"Named callout must have one or two arguments \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Named callout must have three arguments \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Named callout tag with empty value not allowed \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Needs recovery: {}","where":["server"],"as":["statusMessage"]}
+{"shape":"Needs recovery: {} {}","where":["server"],"as":["statusMessage"]}
 {"shape":"Needs update · daemon protocol {} · server protocol 297","where":["root-compose"],"as":["text"]}
 {"shape":"Needs version {} or newer","where":["OnboardingFirstRun"],"as":["detail"]}
 {"shape":"New branch from: {}","where":["plugin:environment-project-checkout/app"],"as":["text"]}

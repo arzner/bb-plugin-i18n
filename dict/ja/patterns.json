@@ -224,5 +224,12 @@
   { "en": "{n} interrupted", "ja": "{n}件の中断" },
   { "en": "{list}", "ja": "{list}" },
   { "en": "Open folder in {name}", "ja": "{name} でフォルダーを開く" },
-  { "en": "Open folder in {name} ({name2})", "ja": "{name} でフォルダーを開く（{name2}）" }
+  { "en": "Open folder in {name} ({name2})", "ja": "{name} でフォルダーを開く（{name2}）" },
+  { "en": "Cleanup failed: {label}", "ja": "クリーンアップに失敗しました：{label}" },
+  { "en": "Machine resume failed: {label}", "ja": "マシンを再開できませんでした：{label}" },
+  { "en": "Machine suspension failed: {label}", "ja": "マシンを一時停止できませんでした：{label}" },
+  { "en": "Needs recovery: {label}", "ja": "復旧が必要です：{label}" },
+  { "en": "Needs recovery: {label} Inspect its folder, then run bb environment cleanup {name} --recover.", "ja": "復旧が必要です：{label} 環境のフォルダーを確認してから、bb environment cleanup {name} --recover を実行してください。" },
+  { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {label}", "ja": "マシンプロバイダー「{name}」（プラグイン「{name2}」）が失敗しました：{label}" },
+  { "en": "Creating {name}…", "ja": "{name} を作成しています…" }
 ]

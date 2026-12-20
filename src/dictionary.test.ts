@@ -1682,7 +1682,9 @@ describe("the machine status line in Settings → Machines → a machine (#168)"
     ["Pausing", "Machine suspension was interrupted; recovery will use the last persisted provider resource."],
     ["Cleanup failed", "Environment cleanup failed"],
   ] as const;
-  const unknown = "Machine resume failed: sandbox sb-1 not found";
+  // A provider's own message, which no template reads (bb's messages with a
+  // value, "Machine resume failed: …", are templates since #268).
+  const unknown = "sandbox sb-1 not found";
   const expected: Record<string, readonly string[]> = {
     ru: [
       "В сети · Linux · сопряжена 2 мин назад",
@@ -1781,8 +1783,8 @@ describe("the machine status line in Settings → Machines → a machine (#168)"
             .replace(" · Linux · ", ` · ${words} · Linux · `),
         );
       }
-      // A message bb's server does not write itself stays English, the rest
-      // of the line is translated around it.
+      // A message bb's server does not write itself (a provider's step)
+      // stays English, the rest of the line is translated around it.
       expect(translateValue(DICTIONARIES[key], `Pausing · ${unknown} · Linux · paired 2m ago`, matcher)).toBe(
         translated[0]!
           .replace(online, translateValue(DICTIONARIES[key], "Pausing") ?? "Pausing")

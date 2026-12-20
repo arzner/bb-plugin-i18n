@@ -223,5 +223,12 @@
   { "en": "{n} interrupted", "uk": "перервано: {n}" },
   { "en": "{list}", "uk": "{list}" },
   { "en": "Open folder in {name}", "uk": "Відкрити теку в {name}" },
-  { "en": "Open folder in {name} ({name2})", "uk": "Відкрити теку в {name} ({name2})" }
+  { "en": "Open folder in {name} ({name2})", "uk": "Відкрити теку в {name} ({name2})" },
+  { "en": "Cleanup failed: {label}", "uk": "Не вдалося очистити: {label}" },
+  { "en": "Machine resume failed: {label}", "uk": "Не вдалося відновити машину: {label}" },
+  { "en": "Machine suspension failed: {label}", "uk": "Не вдалося призупинити машину: {label}" },
+  { "en": "Needs recovery: {label}", "uk": "Потрібне відновлення: {label}" },
+  { "en": "Needs recovery: {label} Inspect its folder, then run bb environment cleanup {name} --recover.", "uk": "Потрібне відновлення: {label} Перевір папку середовища, потім виконай bb environment cleanup {name} --recover." },
+  { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {label}", "uk": "Збій провайдера машин «{name}» (плагін «{name2}»): {label}" },
+  { "en": "Creating {name}…", "uk": "Створення {name}…" }
 ]

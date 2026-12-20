@@ -222,5 +222,12 @@
   { "en": "{n} interrupted", "de": "{n} unterbrochen" },
   { "en": "{list}", "de": "{list}" },
   { "en": "Open folder in {name}", "de": "Ordner in {name} öffnen" },
-  { "en": "Open folder in {name} ({name2})", "de": "Ordner in {name} öffnen ({name2})" }
+  { "en": "Open folder in {name} ({name2})", "de": "Ordner in {name} öffnen ({name2})" },
+  { "en": "Cleanup failed: {label}", "de": "Aufräumen fehlgeschlagen: {label}" },
+  { "en": "Machine resume failed: {label}", "de": "Fortsetzen des Rechners fehlgeschlagen: {label}" },
+  { "en": "Machine suspension failed: {label}", "de": "Pausieren des Rechners fehlgeschlagen: {label}" },
+  { "en": "Needs recovery: {label}", "de": "Wiederherstellung erforderlich: {label}" },
+  { "en": "Needs recovery: {label} Inspect its folder, then run bb environment cleanup {name} --recover.", "de": "Wiederherstellung erforderlich: {label} Prüfe den Ordner der Umgebung und führe dann bb environment cleanup {name} --recover aus." },
+  { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {label}", "de": "Rechneranbieter „{name}“ (Plugin „{name2}“) fehlgeschlagen: {label}" },
+  { "en": "Creating {name}…", "de": "{name} wird erstellt…" }
 ]

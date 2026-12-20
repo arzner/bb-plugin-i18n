@@ -222,5 +222,12 @@
   { "en": "{n} interrupted", "pt-BR": "{n} interrompido|{n} interrompidos" },
   { "en": "{list}", "pt-BR": "{list}" },
   { "en": "Open folder in {name}", "pt-BR": "Abrir pasta em {name}" },
-  { "en": "Open folder in {name} ({name2})", "pt-BR": "Abrir pasta em {name} ({name2})" }
+  { "en": "Open folder in {name} ({name2})", "pt-BR": "Abrir pasta em {name} ({name2})" },
+  { "en": "Cleanup failed: {label}", "pt-BR": "Falha na limpeza: {label}" },
+  { "en": "Machine resume failed: {label}", "pt-BR": "Não foi possível retomar a máquina: {label}" },
+  { "en": "Machine suspension failed: {label}", "pt-BR": "Não foi possível pausar a máquina: {label}" },
+  { "en": "Needs recovery: {label}", "pt-BR": "Precisa de recuperação: {label}" },
+  { "en": "Needs recovery: {label} Inspect its folder, then run bb environment cleanup {name} --recover.", "pt-BR": "Precisa de recuperação: {label} Verifique a pasta do ambiente e depois execute bb environment cleanup {name} --recover." },
+  { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {label}", "pt-BR": "O provedor de máquinas “{name}” (plugin “{name2}”) falhou: {label}" },
+  { "en": "Creating {name}…", "pt-BR": "Criando {name}…" }
 ]

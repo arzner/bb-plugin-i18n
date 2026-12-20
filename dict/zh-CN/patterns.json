@@ -224,5 +224,12 @@
   { "en": "{n} interrupted", "zh-CN": "{n} 个已中断" },
   { "en": "{list}", "zh-CN": "{list}" },
   { "en": "Open folder in {name}", "zh-CN": "在 {name} 中打开文件夹" },
-  { "en": "Open folder in {name} ({name2})", "zh-CN": "在 {name} 中打开文件夹（{name2}）" }
+  { "en": "Open folder in {name} ({name2})", "zh-CN": "在 {name} 中打开文件夹（{name2}）" },
+  { "en": "Cleanup failed: {label}", "zh-CN": "清理失败：{label}" },
+  { "en": "Machine resume failed: {label}", "zh-CN": "无法恢复机器：{label}" },
+  { "en": "Machine suspension failed: {label}", "zh-CN": "无法暂停机器：{label}" },
+  { "en": "Needs recovery: {label}", "zh-CN": "需要恢复：{label}" },
+  { "en": "Needs recovery: {label} Inspect its folder, then run bb environment cleanup {name} --recover.", "zh-CN": "需要恢复：{label} 检查环境的文件夹，然后运行 bb environment cleanup {name} --recover。" },
+  { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {label}", "zh-CN": "机器提供商“{name}”（插件“{name2}”）失败：{label}" },
+  { "en": "Creating {name}…", "zh-CN": "正在创建 {name}…" }
 ]

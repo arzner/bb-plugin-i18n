@@ -3,6 +3,28 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.50 (bb 0.52.0)
+
+- A machine's lifecycle messages with a value in them read in every
+  language (#268): "Machine resume failed: <error>", "Machine suspension
+  failed: <error>", "Needs recovery: <error>" (also with the recovery hint
+  of an environment, "… Inspect its folder, then run bb environment
+  cleanup <id> --recover."), the machine provider's failure 'The "<id>"
+  machine provider (plugin "<plugin>") failed: <error>', "Creating
+  <provider>…", and Settings' own "Cleanup failed: <message>" of several
+  machines («Не удалось возобновить работу машины: sandbox sb-1 not
+  found»). The words around the value are translated; the error stays as
+  written unless it is one of bb's own messages ("Cleanup failed:
+  Environment cleanup failed" → «Очистка не удалась: Не удалось очистить
+  окружение»), and provider ids, plugin ids and display names stay as bb
+  wrote them. In the machine's status line, its notice and its entry among
+  the issues in Settings. The machine's wait reason among the steps of a
+  thread's setup stays English with the rest of that transcript.
+- `npm run strings` reads what a server function returns where its result
+  is a machine's `statusMessage` (`needsRecoveryMessage`), with the string
+  constants its template names spelled out: bb 0.52.0's template snapshot
+  gains "Needs recovery: {}" and "Needs recovery: {} {}".
+
 ## 0.12.49 (bb 0.52.0)
 
 - The child threads card's toggle reads in every language (#270): its

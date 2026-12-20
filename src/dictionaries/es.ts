@@ -4561,6 +4561,13 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{list}", text: "{list}" },
   { en: "Open folder in {name}", text: "Abrir carpeta en {name}" },
   { en: "Open folder in {name} ({name2})", text: "Abrir carpeta en {name} ({name2})" },
+  { en: "Cleanup failed: {label}", text: "Error al limpiar: {label}" },
+  { en: "Machine resume failed: {label}", text: "No se pudo reanudar la máquina: {label}" },
+  { en: "Machine suspension failed: {label}", text: "No se pudo pausar la máquina: {label}" },
+  { en: "Needs recovery: {label}", text: "Necesita recuperación: {label}" },
+  { en: "Needs recovery: {label} Inspect its folder, then run bb environment cleanup {name} --recover.", text: "Necesita recuperación: {label} Revisa la carpeta del entorno y luego ejecuta bb environment cleanup {name} --recover." },
+  { en: "The \"{name}\" machine provider (plugin \"{name2}\") failed: {label}", text: "Falló el proveedor de máquinas «{name}» (plugin «{name2}»): {label}" },
+  { en: "Creating {name}…", text: "Creando {name}…" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [

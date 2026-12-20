@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 158 |
+| templates | 165 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
@@ -244,6 +244,13 @@ of the same label. ja has no plural forms: a translation is a single line.
 | {list} | {list} |
 | Open folder in `{name}` | `{name}` でフォルダーを開く |
 | Open folder in `{name}` (`{name2}`) | `{name}` でフォルダーを開く（`{name2}`） |
+| Cleanup failed: {label} | クリーンアップに失敗しました：{label} |
+| Machine resume failed: {label} | マシンを再開できませんでした：{label} |
+| Machine suspension failed: {label} | マシンを一時停止できませんでした：{label} |
+| Needs recovery: {label} | 復旧が必要です：{label} |
+| Needs recovery: {label} Inspect its folder, then run bb environment cleanup `{name}` --recover. | 復旧が必要です：{label} 環境のフォルダーを確認してから、bb environment cleanup `{name}` --recover を実行してください。 |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {label} | マシンプロバイダー「`{name}`」（プラグイン「`{name2}`」）が失敗しました：{label} |
+| Creating `{name}`… | `{name}` を作成しています… |
 
 ## Hints with the name their place shows
 

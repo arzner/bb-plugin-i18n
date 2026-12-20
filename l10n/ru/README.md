@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 157 |
+| templates | 164 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -247,6 +247,13 @@ examples of the numbers it is used for.
 | `{n}` error<br>`{n}` errors | **1, 21, 31:** `{n}` ошибка<br>**2, 3, 4:** `{n}` ошибки<br>**0, 5, 6, 0.5:** `{n}` ошибок |
 | `{n}` interrupted | прервано: `{n}` |
 | {list} | {list} |
+| Cleanup failed: {label} | Очистка не удалась: {label} |
+| Machine resume failed: {label} | Не удалось возобновить работу машины: {label} |
+| Machine suspension failed: {label} | Не удалось приостановить машину: {label} |
+| Needs recovery: {label} | Требуется восстановление: {label} |
+| Needs recovery: {label} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Требуется восстановление: {label} Проверь папку окружения, затем выполни bb environment cleanup `{name}` --recover. |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {label} | Сбой провайдера машин «`{name}`» (плагин «`{name2}`»): {label} |
+| Creating `{name}`… | Создание `{name}`… |
 
 ## Hints with the name their place shows
 

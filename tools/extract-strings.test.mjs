@@ -210,6 +210,23 @@ describe("extract", () => {
         '  report.step(("Waiting for the box") || x);',
         '  report.step(state === "Not a step either" ? a : b);',
         "}",
+        // A function whose result is a machine's message (#268): what it
+        // returns is read, with the string constants its templates name.
+        'var NEEDS_RECOVERY_PREFIX = "Needs recovery:";',
+        'var SHADOWED = "Not a constant:";',
+        "function needsRecoveryMessage(failure2, recovery) {",
+        "  const sentence = /[.!?]$/u.test(failure2) ? failure2 : `${failure2}.`;",
+        "  return recovery === null ? `${NEEDS_RECOVERY_PREFIX} ${sentence}` : `${NEEDS_RECOVERY_PREFIX} ${sentence} ${recovery}`;",
+        "}",
+        'function hostFallback() { return "Machine needs a look"; }',
+        "function shadow(SHADOWED) { return `${SHADOWED} ${x} shadowed`; }",
+        'function envMessage(m) { return `Environment message ${m} here`; }',
+        "function recordFailure(deps, hostId, failure2) {",
+        "  updateHost(deps.db, deps.hub, hostId, { statusMessage: needsRecovery ? needsRecoveryMessage(failure2.message, null) : failure2.message });",
+        "  updateHost(deps.db, deps.hub, hostId, { statusMessage: other ?? hostFallback() });",
+        "  updateHost(deps.db, deps.hub, hostId, { statusMessage: shadow(a) });",
+        "  updateEnvironment(deps, { statusMessage: envMessage(m) });",
+        "}",
         // Environments, errors and logs of the server are not read.
         'function env(tx) { tx.update(environments).set({ statusMessage: "Setting up project on machine" }); }',
         'function retry(deps) { updateEnvironment(deps, { statusMessage: "Retrying environment setup" }); }',
@@ -312,6 +329,12 @@ describe("extract", () => {
         as: ["report.step"],
       });
     }
+    // What a function returns where its result is a machine's message (#268).
+    expect(byText.get("Machine needs a look")).toEqual({
+      en: "Machine needs a look",
+      where: ["server"],
+      as: ["statusMessage"],
+    });
     for (const absent of [
       "Setting up project on machine",
       "Retrying environment setup",
@@ -367,6 +390,14 @@ describe("extract", () => {
       as: ["statusMessage"],
     });
     expect(tierOf(byShape.get("Machine suspension failed: {}"))).toBe(1);
+    // What a function returns where its result is a machine's message, with
+    // the string constants it names spelled out (#268); a name that is also
+    // a parameter is a slot, and an environment's message is not read.
+    for (const shape of ["Needs recovery: {} {}", "Needs recovery: {}", "{} {} shadowed"]) {
+      expect(byShape.get(shape), shape).toEqual({ shape, where: ["server"], as: ["statusMessage"] });
+    }
+    expect(byShape.has("{}.")).toBe(false);
+    expect([...byShape.keys()].filter((shape) => /Not a constant|Environment message/.test(shape))).toEqual([]);
     expect(byShape.get("Building {} image")).toEqual({
       shape: "Building {} image",
       where: ["plugin:environment-modal-sandbox/server"],
@@ -521,6 +552,14 @@ describe("templateOf", () => {
   it("gives a template's shape and the text the filters read", () => {
     const [template] = nodes("x=`  ${n} of\t${m} ready `;").map(templateOf).filter(Boolean);
     expect(template).toEqual({ shape: "{} of {} ready", raw: "  0 of\t0 ready " });
+  });
+
+  it("spells out the string constants it is given", () => {
+    const constants = new Map([["PREFIX", "Needs recovery:"]]);
+    const [template] = nodes("x=`${PREFIX} ${sentence}`;")
+      .map((node) => templateOf(node, constants))
+      .filter(Boolean);
+    expect(template).toEqual({ shape: "Needs recovery: {}", raw: "Needs recovery: 0" });
   });
 
   it("has none for a plain literal or a tagged template", () => {
