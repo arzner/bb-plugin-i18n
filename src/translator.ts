@@ -526,6 +526,12 @@ const SUMMARY_STATUS_SELECTOR = 'span[class~="whitespace-pre"]:has(> span[class~
  * `status` and `summary-status`): a wrapper whose last span is the status
  * (`TIMELINE_ROW_STATUS_SELECTOR`), a single row's duration before it.
  */
+/**
+ * A system row's error (thread-detail `Ap`, `Mf("error", null, { emphasis })`):
+ * bb's word in the destructive colour after the provider's or the server's
+ * message.
+ */
+const SYSTEM_ROW_STATUS = 'span[class~="text-destructive-text"]';
 /** The duration before a single row's status word in its decoration (`yL`, case `status`). */
 const ROW_DURATION = 'span[class~="tabular-nums"]';
 /**
@@ -4143,8 +4149,10 @@ export class Translator {
    * decoration's last span, `TIMELINE_ROW_STATUS_SELECTOR`, bb's duration
    * span alone before it): an agent's title "Build (1 error)" stays the
    * agent's. A single row's hint is read only around one of bb's labels
-   * (`SINGLE_ROW_LABELS`): a command's description "Build (3s, error)" is
-   * the agent's.
+   * (`SINGLE_ROW_LABELS`), not after a system row's message
+   * (`SYSTEM_ROW_STATUS`); otherwise it stays whole as written (`output`
+   * `null`, `known`): a command's description "Build (3s, error)" or "Ran
+   * (3s, error)" is the agent's.
    */
   private summaryStatusHint(
     element: Element,
@@ -4159,13 +4167,18 @@ export class Translator {
     // error)" has none and is no summary.
     const decoration = element.lastElementChild;
     if (decoration === null || decoration === element.firstElementChild) return null;
-    // A single row's hint is bb's only around one of bb's labels: a
-    // command's description (`Hf`) or a system row's message is no label of
-    // bb's, even where it reads like a key ("Build (3s, error)").
-    if (split.single && !SINGLE_ROW_LABELS.has(split.summary)) return null;
     const word = split.single ? this.rowStatusWord(decoration, split.status, split.duration) : null;
     if (split.single ? word === null : !decoration.matches(SUMMARY_STATUS_SELECTOR) || this.pieceEnglish(decoration) !== split.status) {
       return null;
+    }
+    // A single row's hint is bb's only around one of bb's labels: a
+    // command's description (`Hf`) or a system row's message (`Ap`, its
+    // error in the destructive colour) is the agent's or the provider's,
+    // even where it reads like a key ("Build (3s, error)") or a template
+    // ("Ran {name}" of "Ran (3s, error)"): the whole hint stays as written,
+    // and it is no missing string.
+    if (word !== null && (!SINGLE_ROW_LABELS.has(split.summary) || word.matches(SYSTEM_ROW_STATUS))) {
+      return { output: null, summary: split.summary, known: true };
     }
     const summary = resolveValue(this.dictionary, split.summary, this.templates, this.contextAt(element, element));
     // A single row's word reads as the row shows it, by its context entry.

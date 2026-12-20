@@ -1294,8 +1294,11 @@ placeholders:
   изображение (ошибка)», «Файл прочитан (3s, ошибка)»,
   «ファイルを読み取りました（3s、エラー）»); a row that holds an agent's
   words (a command, a path, a command's description, a system row's
-  message) keeps its hint as written whole, also one that reads like a
-  key ("Build (3s, error)").
+  message, whose error bb writes in the destructive colour) keeps its
+  hint as written whole, also one that reads like a key ("Build (3s,
+  error)") or a template ("Ran (3s, error)"). A command's description that
+  reads exactly like a provider's label ("Read file") cannot be told from
+  that label and is read as it.
 - `|` in `en` separates English spellings (singular and plural); any of them
   matches.
 - `|` in the translation separates plural forms in the CLDR order of the

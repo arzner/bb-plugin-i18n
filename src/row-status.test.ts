@@ -245,11 +245,17 @@ describe.each(REGISTRY)("a single timeline row's status (#271) in %s", (locale) 
     start(
       statusRow("build", { pieces: ["Build"], status: "error", duration: "3s" }) +
         statusRow("settings", { pieces: ["Settings"], status: "interrupted" }) +
-        statusRow("message", { pieces: ["Image generation failed again"], status: "error", emphasis: true }),
+        // A description that a general template reads ("Ran {name}").
+        statusRow("ran", { pieces: ["Ran"], status: "error", duration: "3s" }) +
+        statusRow("message", { pieces: ["Image generation failed again"], status: "error", emphasis: true }) +
+        // A system row's message that reads like one of bb's labels.
+        statusRow("system", { pieces: ["Read file"], status: "error", emphasis: true }),
     );
     expect(title("build")).toBe("Build (3s, error)");
     expect(title("settings")).toBe("Settings (interrupted)");
+    expect(title("ran")).toBe("Ran (3s, error)");
     expect(title("message")).toBe("Image generation failed again (error)");
+    expect(title("system")).toBe("Read file (error)");
     // bb's status word is bb's there too.
     expect(byId("build-status").textContent).toBe(word("error"));
     expect(byId("settings-status").textContent).toBe(word("interrupted"));
