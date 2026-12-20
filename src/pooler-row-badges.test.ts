@@ -465,22 +465,62 @@ describe.each(REGISTRY)("the Account Pooler's account row and details in %s (#30
   });
 
   it("gives the translated state room in the row and the dialog's badges a wrapping line, while translating", () => {
-    showRow("Max", "Exhausted · resets in 2h 5m");
-    expect(document.querySelector(ACCOUNT_ROW_STATE_SELECTOR)).toBe(byId("row-state"));
     const style = () => document.querySelectorAll(`style[${LAYOUT_STYLE_ATTRIBUTE}]`);
-    expect(style()).toHaveLength(1);
+    for (const options of [{}, { email: null, active: false, extra: true }] as const) {
+      showRow("Max", "Exhausted · resets in 2h 5m", options);
+      // Exactly the state's span, nothing else of the row.
+      expect([...document.querySelectorAll(ACCOUNT_ROW_STATE_SELECTOR)]).toEqual([byId("row-state")]);
+      expect([...document.querySelectorAll(ACCOUNT_DIALOG_BADGES_SELECTOR)]).toEqual([]);
+      expect(style()).toHaveLength(1);
+    }
     expect(style()[0]!.textContent).toContain(`${ACCOUNT_ROW_STATE_SELECTOR} { max-width: 100%; }`);
     expect(style()[0]!.textContent).toContain(`${ACCOUNT_DIALOG_BADGES_SELECTOR} { flex-wrap: wrap; }`);
     for (const drawer of [false, true]) {
-      showDialog("Max", "Held · retry at 14:05", "", drawer);
-      expect(document.querySelector(ACCOUNT_DIALOG_BADGES_SELECTOR)).toBe(byId("dlg-plan").parentElement);
+      showDialog("Max", "Held · retry at 14:05", windowRow("win", "3 hour"), drawer);
+      expect([...document.querySelectorAll(ACCOUNT_DIALOG_BADGES_SELECTOR)], String(drawer)).toEqual([byId("dlg-plan").parentElement]);
+      expect([...document.querySelectorAll(ACCOUNT_ROW_STATE_SELECTOR)], String(drawer)).toEqual([]);
       expect(style()).toHaveLength(1);
     }
-    // Nothing else of the row or the dialog takes the rules.
-    expect(document.querySelectorAll(ACCOUNT_DIALOG_BADGES_SELECTOR)).toHaveLength(1);
     translator!.stop();
     translator = null;
     expect(style()).toHaveLength(0);
+  });
+
+  it("shares the layout stylesheet between translators of one page, whichever stops first", () => {
+    const style = () => document.querySelectorAll(`style[${LAYOUT_STYLE_ATTRIBUTE}]`);
+    const make = (root: Element) =>
+      new Translator({
+        dictionary,
+        templates,
+        nameHints: nameHintsFor(locale),
+        usagePanel: usagePanelFor(locale),
+        context: contextFor(locale),
+        rows: rowsFor(locale),
+        userEntries: null,
+        root,
+        editorPlaceholders: [],
+      });
+    for (const order of ["first", "second"] as const) {
+      document.body.innerHTML = `<div id="a"></div><div id="b"></div>`;
+      const a = make(byId("a"));
+      const b = make(byId("b"));
+      a.start();
+      b.start();
+      expect(style()).toHaveLength(1);
+      const [early, late] = order === "first" ? [a, b] : [b, a];
+      early.stop();
+      expect(style(), order).toHaveLength(1);
+      early.stop();
+      expect(style(), `${order}, stopped twice`).toHaveLength(1);
+      // Something took the stylesheet out: the next start puts it back once.
+      style()[0]!.remove();
+      early.start();
+      expect(style(), order).toHaveLength(1);
+      early.stop();
+      expect(style(), order).toHaveLength(1);
+      late.stop();
+      expect(style(), order).toHaveLength(0);
+    }
   });
 
   it("puts bb's English back when translation is turned off", () => {

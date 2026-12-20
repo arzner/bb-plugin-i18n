@@ -199,8 +199,9 @@ when translation is off. It holds two rules, both for the Account Pooler
 (#300): its row's state (`max-width: 100%`, so "Exhausted · resets in 2h 5m"
 in a longer language stays in its column instead of running into the
 windows' percentages) and its details dialog's badges (`flex-wrap: wrap`, so
-the state does not leave a phone's drawer). With bb's English, which fits,
-nothing moves.
+the state does not leave a phone's drawer). Labels that already fit keep
+their layout. Translators of one page share the stylesheet, and it leaves
+with the last of them.
 
 The grey placeholder of the prompt editor ("Ask anything.") is translated
 without touching the editor. bb draws it with CSS
