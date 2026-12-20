@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 213 |
+| templates | 217 |
 | hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
@@ -178,6 +178,10 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | New thread in `{name}` section | 在「`{name}`」區段中建立新對話 |
 | `{name}` section actions | 「`{name}`」區段操作 |
 | Project: `{name}` | 專案：`{name}` |
+| Section: `{name}` | 區段：`{name}` |
+| Attachment: `{name}` | 附件：`{name}` |
+| Folder: `{name}` | 資料夾：`{name}` |
+| Thread storage: `{name}` | 對話儲存：`{name}` |
 | Environment: `{name}` | 環境：`{name}` |
 | Nothing to update on `{name}`. | `{name}` 上沒有需要更新的項目。 |
 | Nothing to update on all `{n}` machines. | 所有 `{n}` 台機器上都沒有需要更新的項目。 |

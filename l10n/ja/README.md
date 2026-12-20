@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 213 |
+| templates | 217 |
 | hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
@@ -172,6 +172,10 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Collapse `{name}` threads | 「`{name}`」のスレッドを折りたたむ |
 | Expand `{name}` threads | 「`{name}`」のスレッドを展開 |
 | Project: `{name}` | プロジェクト：`{name}` |
+| Section: `{name}` | セクション：`{name}` |
+| Attachment: `{name}` | 添付ファイル：`{name}` |
+| Folder: `{name}` | フォルダー：`{name}` |
+| Thread storage: `{name}` | スレッドのストレージ：`{name}` |
 | Environment: `{name}` | 環境：`{name}` |
 | Nothing to update on `{name}`. | `{name}` には更新がありません。 |
 | Nothing to update on all `{n}` machines. | `{n}` 台すべてのマシンに更新がありません。 |

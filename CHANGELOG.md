@@ -3,6 +3,21 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.62 (bb 0.52.0)
+
+- The composer's mention menu (`@`) keeps every name a person gave in
+  bb's own rows (#295; a plugin provider's items are #303), told by
+  bb's icon and the row's slot, never by the text: a
+  section's name (a section "Today" read «Сегодня»), a file's and a
+  folder's name and the parent path its row trails with, an
+  attachment's name, and the project a thread's row trails with. Their
+  hints are translated around the name ("Section: <name>",
+  "Attachment: <name>", "Folder: <path>", "Thread storage: <path>",
+  new templates in every language); a thread's hint "<title> ·
+  <project> · <relation>" keeps the names and translates only the
+  relation, as its badge reads. bb's group headings and notices stay
+  translated.
+
 ## 0.12.61 (bb 0.52.0)
 
 - The Account Pooler's details dialog: the line under each usage window,
