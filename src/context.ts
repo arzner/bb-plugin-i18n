@@ -145,8 +145,11 @@ export interface ContextProbe {
   timelineRowPart(): TimelineRowPart | null;
   /** The names (`data-icon`) of bb's icons next to the label and next to its element. */
   siblingIcons(): Iterable<string>;
-  /** The shape of bb's markup the label's text is the word of (`CONTEXT_MARKUPS`), or `null`. */
-  markup(): ContextMarkup | null;
+  /**
+   * Whether the label's text is the word of this shape of bb's markup
+   * (`CONTEXT_MARKUPS`); asked only for the shape an entry names.
+   */
+  inMarkup(markup: ContextMarkup): boolean;
 }
 
 function holds(entry: ContextEntry, probe: ContextProbe): boolean {
@@ -171,7 +174,7 @@ function holds(entry: ContextEntry, probe: ContextProbe): boolean {
       }
       return false;
     case "markup":
-      return probe.markup() === entry.value;
+      return probe.inMarkup(entry.value as ContextMarkup);
   }
 }
 

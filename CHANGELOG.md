@@ -20,10 +20,11 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   (`markup: timeline-row-status`, the decoration's last span in a row's
   title) translates it, not a general key: a plugin's lowercase "error"
   stays as written. The row's hint "(error)", "(3s, error)" is read like a
-  summary's where the row is bb's words («Не удалось сгенерировать
-  изображение (ошибка)», «Файл прочитан (3s, ошибка)»); a row with an
-  agent's command or path keeps its hint as written, and a provider's
-  label alone ("Read file") with a status is no longer taken for one.
+  summary's where the row shows one of bb's labels alone («Не удалось
+  сгенерировать изображение (ошибка)», «Файл прочитан (3s, ошибка)»); a
+  row with an agent's command, path or description keeps its hint as
+  written, and a provider's label alone ("Read file") with a status is no
+  longer taken for one.
 
 ## 0.12.48 (bb 0.52.0)
 

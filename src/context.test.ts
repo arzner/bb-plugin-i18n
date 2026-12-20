@@ -31,7 +31,7 @@ function probe(
     settingsSection: () => parts.section ?? null,
     timelineRowPart: () => parts.row ?? null,
     siblingIcons: () => parts.icons ?? [],
-    markup: () => parts.markup ?? null,
+    inMarkup: (markup) => parts.markup === markup,
   };
 }
 
@@ -232,7 +232,7 @@ describe("compileContext", () => {
       siblingIcons: () => {
         throw new Error("not needed");
       },
-      markup: () => {
+      inMarkup: () => {
         throw new Error("not needed");
       },
     };

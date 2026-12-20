@@ -1288,10 +1288,14 @@ placeholders:
   by a [context entry](#context-dependent-translations) of every language
   (`markup: timeline-row-status`), not by a general key, which would take
   every other lowercase "error" too; its hint "(error)", "(3s, error)" is
-  read like a summary's, the duration as bb wrote it («Не удалось
-  сгенерировать изображение (ошибка)», «Файл прочитан (3s, ошибка)»,
-  «ファイルを読み取りました（3s、エラー）»), and a row that holds an
-  agent's words (a command, a path) keeps its hint as written whole.
+  read like a summary's where the row shows one of bb's labels alone (a
+  provider's label of a tool that ran, an image's failed or interrupted
+  generation), the duration as bb wrote it («Не удалось сгенерировать
+  изображение (ошибка)», «Файл прочитан (3s, ошибка)»,
+  «ファイルを読み取りました（3s、エラー）»); a row that holds an agent's
+  words (a command, a path, a command's description, a system row's
+  message) keeps its hint as written whole, also one that reads like a
+  key ("Build (3s, error)").
 - `|` in `en` separates English spellings (singular and plural); any of them
   matches.
 - `|` in the translation separates plural forms in the CLDR order of the

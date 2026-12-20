@@ -13,7 +13,7 @@
 import { isBbApprovalTitle, translateApprovalLine, type ApprovalKind, type ApprovalLabels } from "./approval-card.js";
 import { bbStrings } from "./collection.js";
 import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
-import { CONTEXT_MARKUPS, type ContextMarkup, type ContextProbe, type ContextRules } from "./context.js";
+import type { ContextMarkup, ContextProbe, ContextRules } from "./context.js";
 import type { RowEntry, RowMatch, RowPiece, RowRules } from "./rows.js";
 import type { NamePlace, NameHintRules, PlaceNames } from "./name-hints.js";
 import { LABEL_SEPARATOR, LINE_BREAK } from "./patterns.js";
@@ -38,6 +38,7 @@ import {
   type PluginNameRules,
 } from "./plugin-names.js";
 import { isAgentRowPiece, isBbChildPrompt, rowHoldsAgentWords, type ChildCardKind } from "./agent-words.js";
+import { BB_TOOL_DONE_LABELS } from "./dictionaries/bb-strings.js";
 import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
 import { joinRowStatus, joinSummaryStatus, splitSummaryStatus } from "./summary-status.js";
 import {
@@ -525,6 +526,21 @@ const SUMMARY_STATUS_SELECTOR = 'span[class~="whitespace-pre"]:has(> span[class~
  * `status` and `summary-status`): a wrapper whose last span is the status
  * (`TIMELINE_ROW_STATUS_SELECTOR`), a single row's duration before it.
  */
+/** The duration before a single row's status word in its decoration (`yL`, case `status`). */
+const ROW_DURATION = 'span[class~="tabular-nums"]';
+/**
+ * bb's labels that a single row with a status shows alone, whose hint "…
+ * (error)" is translated (#271): a provider's label of a tool once it ran
+ * (`Bf` without a title, `presentation.label.completed`), and an image's
+ * generation that failed or was interrupted. Anything else alone before a
+ * status (a command's description, `Hf`; a system row's message, `Ap`) is
+ * the agent's or the provider's, and its hint stays as written.
+ */
+const SINGLE_ROW_LABELS: ReadonlySet<string> = new Set([
+  ...BB_TOOL_DONE_LABELS,
+  "Image generation failed",
+  "Interrupted image generation",
+]);
 const ROW_STATUS_DECORATION =
   'span[class~="whitespace-pre"]:has(> span[class~="font-mono"][class~="ml-px"][class~="opacity-75"]:last-child)';
 /** Text read from such a piece: longer than any lead of bb's. */
@@ -570,14 +586,15 @@ function isRowLead(piece: Element): boolean {
 }
 
 /**
- * The shape of bb's markup (`CONTEXT_MARKUPS`) whose word is the text node
- * `self` in `element`, or `null`: only a text node's own element counts, so
- * a hint (an attribute) is in none, and neither is a word in an element
- * beside the shape's.
+ * Whether the text node `self` in `element` is the word of `markup`, a shape
+ * of bb's markup (`CONTEXT_MARKUPS`): only a text node's own element counts,
+ * so a hint (an attribute) is in none, and neither is a word in an element
+ * beside the shape's. Only the shape an entry names is matched.
  */
-function markupOf(self: Node, element: Element | null): ContextMarkup | null {
-  if (element === null || self === element || self.nodeType !== Node.TEXT_NODE) return null;
-  return CONTEXT_MARKUPS.find((markup) => element.matches(CONTEXT_MARKUP_SELECTORS[markup]!)) ?? null;
+function inMarkup(self: Node, element: Element | null, markup: ContextMarkup): boolean {
+  if (element === null || self === element || self.nodeType !== Node.TEXT_NODE) return false;
+  const selector = CONTEXT_MARKUP_SELECTORS[markup];
+  return selector !== undefined && element.matches(selector);
 }
 
 /**
@@ -4123,8 +4140,11 @@ export class Translator {
    * the label that goes missing otherwise. `null` for any other hint, and
    * for a hint whose row shows no such status as its last element, reading
    * the same (`SUMMARY_STATUS_SELECTOR`; a single row's word as the
-   * decoration's last span, `TIMELINE_ROW_STATUS_SELECTOR`, the duration
-   * alone before it): an agent's title "Build (1 error)" stays the agent's.
+   * decoration's last span, `TIMELINE_ROW_STATUS_SELECTOR`, bb's duration
+   * span alone before it): an agent's title "Build (1 error)" stays the
+   * agent's. A single row's hint is read only around one of bb's labels
+   * (`SINGLE_ROW_LABELS`): a command's description "Build (3s, error)" is
+   * the agent's.
    */
   private summaryStatusHint(
     element: Element,
@@ -4139,6 +4159,10 @@ export class Translator {
     // error)" has none and is no summary.
     const decoration = element.lastElementChild;
     if (decoration === null || decoration === element.firstElementChild) return null;
+    // A single row's hint is bb's only around one of bb's labels: a
+    // command's description (`Hf`) or a system row's message is no label of
+    // bb's, even where it reads like a key ("Build (3s, error)").
+    if (split.single && !SINGLE_ROW_LABELS.has(split.summary)) return null;
     const word = split.single ? this.rowStatusWord(decoration, split.status, split.duration) : null;
     if (split.single ? word === null : !decoration.matches(SUMMARY_STATUS_SELECTOR) || this.pieceEnglish(decoration) !== split.status) {
       return null;
@@ -4201,7 +4225,12 @@ export class Translator {
     if (status === null || !status.matches(TIMELINE_ROW_STATUS_SELECTOR) || this.pieceEnglish(status) !== word) return null;
     const before = status.previousElementSibling;
     if (duration === null) return before === null ? status : null;
-    return before !== null && before.previousElementSibling === null && this.pieceEnglish(before) === duration ? status : null;
+    return before !== null &&
+      before.previousElementSibling === null &&
+      before.matches(ROW_DURATION) &&
+      this.pieceEnglish(before) === duration
+      ? status
+      : null;
   }
 
   /**
@@ -4739,7 +4768,7 @@ export class Translator {
       },
       timelineRowPart: () => (self !== element && element !== null && isRowLead(element) ? "lead" : null),
       siblingIcons: () => this.siblingIcons(self, element),
-      markup: () => markupOf(self, element),
+      inMarkup: (markup) => inMarkup(self, element, markup),
     };
   }
 

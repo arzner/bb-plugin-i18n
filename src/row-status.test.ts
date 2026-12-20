@@ -222,11 +222,37 @@ describe.each(REGISTRY)("a single timeline row's status (#271) in %s", (locale) 
         statusRow("missing", { pieces: ["Read file"], status: "error", hint: "Read file (3s, error)" }) +
         statusRow("extra", { pieces: ["Read file"], status: "error", duration: "3s", hint: "Read file (error)" }),
     );
-    for (const id of ["agent", "other", "duration", "missing", "extra"]) {
-      expect(title(id), id).toBe(byId(`${id}-title`).getAttribute("title"));
-      expect(title(id), id).toMatch(/\((3s, )?error\)$/);
-    }
-    expect(title("other")).toBe(translateValue(dictionary, "Image generation failed (error)", templates) ?? "Image generation failed (error)");
+    const whole = (hint: string) => translateValue(dictionary, hint, templates) ?? hint;
+    expect(title("agent")).toBe(whole("Image generation failed (error)"));
+    expect(title("other")).toBe(whole("Image generation failed (error)"));
+    expect(title("duration")).toBe("Read file (3s, error)");
+    expect(title("missing")).toBe("Read file (3s, error)");
+    expect(title("extra")).toBe("Read file (error)");
+  });
+
+  it("reads no duration but bb's span before the word", () => {
+    start(
+      `<div data-timeline-row-id="em"><span id="em-title" title="Read file (3s, error)">` +
+        `<span class="${PLAIN}">Read file</span> <span class="${DECORATION}"><em>3s</em><span id="em-status" class="${WORD}">error</span></span></span></div>`,
+    );
+    expect(byId("em-status").textContent).toBe(word("error"));
+    expect(title("em")).toBe("Read file (3s, error)");
+  });
+
+  it("keeps the hint of a command's description or a system row's message as written, also one that reads like a key", () => {
+    // `Hf`: a command with the agent's description shows the description
+    // alone before the status; `Ap`: a system row shows its message.
+    start(
+      statusRow("build", { pieces: ["Build"], status: "error", duration: "3s" }) +
+        statusRow("settings", { pieces: ["Settings"], status: "interrupted" }) +
+        statusRow("message", { pieces: ["Image generation failed again"], status: "error", emphasis: true }),
+    );
+    expect(title("build")).toBe("Build (3s, error)");
+    expect(title("settings")).toBe("Settings (interrupted)");
+    expect(title("message")).toBe("Image generation failed again (error)");
+    // bb's status word is bb's there too.
+    expect(byId("build-status").textContent).toBe(word("error"));
+    expect(byId("settings-status").textContent).toBe(word("interrupted"));
   });
 
   it("keeps the word when bb writes the row's lead again", async () => {
