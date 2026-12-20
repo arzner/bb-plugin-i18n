@@ -100,6 +100,30 @@
     "es": "Acciones de la sección «Personal»"
   },
   {
+    "en": "Project: No project",
+    "es": "Proyecto: Sin proyecto"
+  },
+  {
+    "en": "Project: Personal",
+    "es": "Proyecto: Personal"
+  },
+  {
+    "en": "Project: All projects",
+    "es": "Proyecto: Todos los proyectos"
+  },
+  {
+    "en": "Project: Agent chooses",
+    "es": "Proyecto: Lo elige el agente"
+  },
+  {
+    "en": "Project: Loading projects…",
+    "es": "Proyecto: Cargando proyectos…"
+  },
+  {
+    "en": "Project: Work in a project",
+    "es": "Proyecto: Trabajar en un proyecto"
+  },
+  {
     "en": "Environment: Project checkout",
     "es": "Entorno: Copia del proyecto"
   },

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload bb | Перезавантажити bb | index (text) | `src/bb-0.51-05.json` |
+| Reload failed | Не вдалося перезавантажити | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
+| Reload from disk | Перезавантажити з диска | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
+| Reload from disk and discard your unsaved changes? | Перезавантажити з диска й відкинути незбережені зміни? | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
+| Reload page | Перезавантажити сторінку | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload provider usage | Оновити використання провайдера | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload the active embedded browser page. | Перезавантажити активну сторінку вбудованого браузера. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window, bypassing the cache. | Перезавантажити поточне вікно bb без кешу. | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -1002,10 +1007,5 @@
 | This thread's model options are still loading. | Параметри моделі цього треду ще завантажуються. | thread-detail (text) | `src/bb-0.51-07.json` |
 | This thread’s machine was removed. You can still view its history. | Машину цього треду прибрано. Його історію все одно можна переглядати. | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | Ця версія несумісна з bb. | ToolsView (text) | `src/bb-0.51-07.json` |
-| This version of the bb app can't sign in to bb on its own. | Ця версія застосунку bb не може сама увійти в bb. | root-compose (updateReason) | `src/bb-0.52-01.json` |
-| This will open an application on this device. | Буде відкрито застосунок на цьому пристрої. | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
-| This will stop current work. | Це зупинить поточну роботу. | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
-| This workflow panel has invalid run parameters. | Ця панель робочого процесу має неприпустимі параметри запуску. | plugin workflows (text) | `src/bb-0.51-10.json` |
-| Thought | Подумав | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -856,7 +856,12 @@
 | Project path must point to a project directory, not the filesystem root. | 프로젝트 경로는 파일 시스템 루트가 아닌 프로젝트 디렉터리를 가리켜야 합니다. | index (text) | `src/bb-0.51-05.json` |
 | Project settings | 프로젝트 설정 | index, plugin thread-list (aria-label, text) | `src/bb-0.51-05.json` |
 | Project worktree counts on this machine | 이 머신의 프로젝트별 워크트리 수 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Project: Agent chooses | 프로젝트: 에이전트가 선택 |  | `core.json` |
+| Project: All projects | 프로젝트: 모든 프로젝트 |  | `core.json` |
+| Project: Loading projects… | 프로젝트: 프로젝트 불러오는 중… |  | `core.json` |
+| Project: No project | 프로젝트: 프로젝트 없음 |  | `core.json` |
 | Project: Personal | 프로젝트: 개인 |  | `core.json` |
+| Project: Work in a project | 프로젝트: 프로젝트에서 작업 |  | `core.json` |
 | Projects | 프로젝트 | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.51-05.json` |
 | Projects group tasks under a shared key prefix. | 프로젝트는 공통 키 접두사 아래에 작업을 묶습니다. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Prompt actions | 프롬프트 작업 | plugin composer (aria-label, mobileTitle) | `src/bb-0.51-09.json` |
@@ -1009,10 +1014,5 @@
 | Relevance | 관련성 | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | 다시 불러오기 | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | bb 다시 불러오기 | index (text) | `src/bb-0.51-05.json` |
-| Reload failed | 다시 불러오기 실패 | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
-| Reload from disk | 디스크에서 다시 불러오기 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
-| Reload from disk and discard your unsaved changes? | 디스크에서 다시 불러오고 저장하지 않은 변경 사항을 버리시겠습니까? | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
-| Reload page | 페이지 다시 불러오기 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload provider usage | 공급자 사용량 다시 불러오기 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

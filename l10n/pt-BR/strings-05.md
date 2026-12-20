@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This will open an application on this device. | Isto vai abrir um aplicativo neste dispositivo. | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
+| This will stop current work. | Isto vai parar o trabalho atual. | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
+| This workflow panel has invalid run parameters. | Este painel de fluxo de trabalho tem parâmetros de execução inválidos. | plugin workflows (text) | `src/bb-0.51-10.json` |
+| Thought | Pensou | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-07.json` |
+| Thread | Conversa | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
 | Thread actions | Ações da conversa | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
 | Thread already running | A conversa já está rodando | index (title) | `src/bb-0.51-07.json` |
 | Thread archive confirmation | Confirmação de arquivamento | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |

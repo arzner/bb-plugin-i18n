@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Splits for everyone | すべての人に分割表示を | SettingsView (headline) | `src/bb-0.51-05.json` |
+| Spread load | 負荷を分散 | plugin account-pool (spread) | `src/bb-0.52-03.json` |
+| Squash merge | スカッシュマージ | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
+| Squash merging pull request | プルリクエストをスカッシュマージしています | plugin github-pr-status (squash) | `src/bb-0.51-09.json` |
+| Squash-merge check incomplete; counts may include already-merged commits. | スカッシュマージの確認が完了していません。件数にマージ済みのコミットが含まれている可能性があります。 | plugin git (text) | `src/bb-0.52-03.json` |
 | Stale worktrees | 古いワークツリー | plugin automations (label) | `src/bb-0.52-03.json` |
 | Star | スター | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Star current draft | 現在の下書きにスターを付ける | plugin prompt-library (text) | `src/bb-0.51-09.json` |

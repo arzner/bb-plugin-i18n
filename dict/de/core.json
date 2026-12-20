@@ -92,6 +92,22 @@
     "de": "Projekt: Persönlich"
   },
   {
+    "en": "Project: All projects",
+    "de": "Projekt: Alle Projekte"
+  },
+  {
+    "en": "Project: Agent chooses",
+    "de": "Projekt: Agent entscheidet"
+  },
+  {
+    "en": "Project: Loading projects…",
+    "de": "Projekt: Projekte werden geladen…"
+  },
+  {
+    "en": "Project: Work in a project",
+    "de": "Projekt: In einem Projekt arbeiten"
+  },
+  {
     "en": "Environment: Personal folder",
     "de": "Umgebung: Persönlicher Ordner"
   },

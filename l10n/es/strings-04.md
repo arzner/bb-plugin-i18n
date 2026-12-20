@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload failed | Error al recargar | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
+| Reload from disk | Recargar del disco | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
+| Reload from disk and discard your unsaved changes? | ¿Recargar del disco y descartar los cambios sin guardar? | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
+| Reload page | Recargar página | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload provider usage | Recargar uso de proveedores | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Reload the active embedded browser page. | Recarga la página activa del navegador integrado. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window, bypassing the cache. | Recarga la ventana de escritorio actual de bb sin usar la caché. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window. | Recarga la ventana de escritorio actual de bb. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload usage data | Recargar datos de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
@@ -1001,11 +1007,5 @@
 | This thread’s machine was removed. You can still view its history. | La máquina de este hilo se quitó. Aún puedes ver su historial. | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | Esta versión no es compatible con bb. | ToolsView (text) | `src/bb-0.51-07.json` |
 | This version of the bb app can't sign in to bb on its own. | Esta versión de la app de bb no puede iniciar sesión en bb por sí sola. | root-compose (updateReason) | `src/bb-0.52-01.json` |
-| This will open an application on this device. | Esto abrirá una aplicación en este dispositivo. | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
-| This will stop current work. | Esto detendrá el trabajo en curso. | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
-| This workflow panel has invalid run parameters. | Este panel de flujo de trabajo tiene parámetros de ejecución no válidos. | plugin workflows (text) | `src/bb-0.51-10.json` |
-| Thought | Pensado | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-07.json` |
-| Thread | Hilo | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
-| Thread actions | Acciones del hilo | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

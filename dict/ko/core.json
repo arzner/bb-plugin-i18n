@@ -104,6 +104,26 @@
     "ko": "프로젝트: 개인"
   },
   {
+    "en": "Project: No project",
+    "ko": "프로젝트: 프로젝트 없음"
+  },
+  {
+    "en": "Project: All projects",
+    "ko": "프로젝트: 모든 프로젝트"
+  },
+  {
+    "en": "Project: Agent chooses",
+    "ko": "프로젝트: 에이전트가 선택"
+  },
+  {
+    "en": "Project: Loading projects…",
+    "ko": "프로젝트: 프로젝트 불러오는 중…"
+  },
+  {
+    "en": "Project: Work in a project",
+    "ko": "프로젝트: 프로젝트에서 작업"
+  },
+  {
     "en": "Environment: Worktree",
     "ko": "환경: 워크트리"
   },

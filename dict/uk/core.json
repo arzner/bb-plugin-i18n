@@ -104,6 +104,26 @@
     "uk": "Проєкт: Особисте"
   },
   {
+    "en": "Project: No project",
+    "uk": "Проєкт: Без проєкту"
+  },
+  {
+    "en": "Project: All projects",
+    "uk": "Проєкт: Усі проєкти"
+  },
+  {
+    "en": "Project: Agent chooses",
+    "uk": "Проєкт: На вибір агента"
+  },
+  {
+    "en": "Project: Loading projects…",
+    "uk": "Проєкт: Завантаження проєктів…"
+  },
+  {
+    "en": "Project: Work in a project",
+    "uk": "Проєкт: Працювати в проєкті"
+  },
+  {
     "en": "Environment: Worktree",
     "uk": "Середовище: Робоче дерево"
   },
