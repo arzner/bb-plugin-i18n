@@ -72,6 +72,11 @@
  * scripts/review-sheet.mjs). Run with `npm run dict`. The output is committed:
  * a Git install of the plugin only runs `bb plugin build`, and a reviewer reads
  * the sheets on GitHub.
+ *
+ * It also checks bb's label templates (dict/source/bb-templates.jsonl,
+ * tools/snapshot.mjs): it warns about one that no language's template
+ * covers and dict/source/templates-excluded.json does not exclude, and
+ * fails on a malformed exclusion list.
  */
 
 import {
@@ -94,6 +99,14 @@ import { checkUsageWindowEntry, USAGE_TEXT_PATTERN_OPTIONS, USAGE_WINDOW_PLACE }
 import { parseTitleEntries, TITLE_PATTERN_OPTIONS } from "../src/titles.ts";
 import { MAX_STRING_LENGTH, translateValue } from "../src/translate.ts";
 import { collectRows, renderReviewSheet, renderSheetIndex } from "./review-sheet.mjs";
+import {
+  checkTemplates,
+  EXCLUSIONS_FILE,
+  languageShapes,
+  readExclusions,
+  readJsonl,
+  templateReport,
+} from "../tools/snapshot.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dictDir = join(root, "dict");
@@ -736,3 +749,26 @@ ${toolDoneLabels.map((en) => `  ${JSON.stringify(en)},`).join("\n")}
 `,
   "utf8",
 );
+
+// bb's label templates (dict/source/bb-templates.jsonl, #198): the ones that
+// no language's template covers and dict/source/templates-excluded.json does
+// not exclude, as a warning. A malformed exclusion list fails the build.
+const bbTemplates = readJsonl(join(dictDir, "source", "bb-templates.jsonl"));
+const templateExclusions = readExclusions(join(root, EXCLUSIONS_FILE));
+// meta.json counts the templates of a snapshot that has them: the file
+// must be there and whole, or the check would pass on nothing.
+const templateCount = JSON.parse(readFileSync(join(dictDir, "source", "meta.json"), "utf8")).templates;
+if (templateCount !== undefined && bbTemplates?.length !== templateCount) {
+  throw new Error(
+    `dict/source/bb-templates.jsonl: meta.json counts ${templateCount} templates of bb ${bbVersion}, ` +
+      `the file has ${bbTemplates === null ? "none (it is missing)" : bbTemplates.length}; run npm run strings -- --write`,
+  );
+}
+if (bbTemplates !== null) {
+  const [summary, ...warnings] = templateReport(
+    checkTemplates(bbTemplates, languageShapes(dictDir), templateExclusions),
+    bbVersion,
+  );
+  console.log(summary);
+  for (const line of warnings) console.warn(line);
+}
