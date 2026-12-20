@@ -437,6 +437,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    own: «Досліджено: 2 файли, 1 пошук» (`{list}`, #122). A summary that also
    names other work ("…, edited 2 files, ran 1 command") stays English (#263);
    in a group's header, only after the verb.
+   The status of a summary's steps after it ("1 error", "2 errors, 1
+   interrupted", #264): «{n} помилка / помилки / помилок», «перервано: {n}»
+   (the steps are of any kind, so the colon spares the agreement), both
+   joined with a comma: «2 помилки, перервано: 1».
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: «Знайдено файли за шаблоном «{name}» у
    {name2}» (done), «Шукає файли за шаблоном «{name}»» (in progress).

@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 153 |
+| templates | 156 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 20 |
@@ -237,6 +237,9 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | `{n}` list<br>`{n}` lists | `{n}` 個清單 |
 | Explored {list} | 已探索 {list} |
 | Exploring {list} | 正在探索 {list} |
+| `{n}` error<br>`{n}` errors | `{n}` 個錯誤 |
+| `{n}` interrupted | `{n}` 個已中斷 |
+| {list} | {list} |
 | Open folder in `{name}` | 在 `{name}` 中開啟資料夾 |
 | Open folder in `{name}` (`{name2}`) | 在 `{name}` 中開啟資料夾（`{name2}`） |
 

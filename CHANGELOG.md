@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.46 (bb 0.52.0)
+## 0.12.47 (bb 0.52.0)
 
 - German, Spanish, Japanese, Korean, Brazilian Portuguese, Ukrainian and
   both Chinese: the thread-page labels #258 translated for Russian (#261).
@@ -26,6 +26,22 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
     app's name and its shortcut stay as bb writes them.
   - Each glossary's "Permission modes" section becomes "Permission and
     session modes" with the compact label, Build and Session Mode.
+
+## 0.12.46 (bb 0.52.0)
+
+- A work summary's status of its steps reads in the interface language in
+  all nine languages (#264): "1 error", "3 errors", "1 interrupted" and
+  "2 errors, 1 interrupted" after a summary in the timeline («2 ошибки,
+  прервано: 1», „2 Fehler, 1 unterbrochen“, «2件のエラー、1件の中断»), each
+  count with its own plural form. New count templates `{n} error|{n}
+  errors` and `{n} interrupted`, and a lone `{list}`: a template of counts
+  that bb joins as a label of their own, whose words are its items'. The
+  row's hint, which holds the status in parentheses after the summary
+  ("Ran 2 commands (1 error)"), is translated in two parts and joined again
+  («Выполнено: 2 команды (1 ошибка)», «已运行 2 条命令（1 个错误）»); where
+  the summary stays English, so does the hint, rather than "Ran {name}"
+  reading "2 commands (1 error)" as a name. The status word of a single
+  row ("error", "interrupted") stays English (#271).
 
 ## 0.12.45 (bb 0.52.0)
 

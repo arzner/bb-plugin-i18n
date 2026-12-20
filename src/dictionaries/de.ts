@@ -6158,6 +6158,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} list|{n} lists", text: "{n} Liste|{n} Listen" },
   { en: "Explored {list}", text: "Erkundet: {list}" },
   { en: "Exploring {list}", text: "Wird erkundet: {list}" },
+  { en: "{n} error|{n} errors", text: "{n} Fehler" },
+  { en: "{n} interrupted", text: "{n} unterbrochen" },
+  { en: "{list}", text: "{list}" },
   { en: "Open folder in {name}", text: "Ordner in {name} öffnen" },
   { en: "Open folder in {name} ({name2})", text: "Ordner in {name} öffnen ({name2})" },
 ];

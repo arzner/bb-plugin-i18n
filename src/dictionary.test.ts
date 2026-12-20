@@ -788,6 +788,129 @@ describe("exploration group headers (#117, #122)", () => {
   }
 });
 
+describe("work summary status (#264)", () => {
+  // bb 0.52 writes how many of a work summary's steps ended in an error or
+  // were interrupted after the summary, as a text node of its own (`yL`):
+  // one count, or both joined with ", " (a lone `{list}`, each count with
+  // its own plural form). "Interrupted" counts steps of any kind (commands,
+  // reads, searches), so the languages that agree a participle with its
+  // noun avoid it: Russian and Ukrainian with a colon, Spanish and
+  // Brazilian Portuguese with the generic masculine.
+  const cases: Record<string, Record<string, string>> = {
+    ru: {
+      "1 error": "1 ошибка",
+      "3 errors": "3 ошибки",
+      "5 errors": "5 ошибок",
+      "21 errors": "21 ошибка",
+      "1 interrupted": "прервано: 1",
+      "4 interrupted": "прервано: 4",
+      "2 errors, 1 interrupted": "2 ошибки, прервано: 1",
+      "1 error, 5 interrupted": "1 ошибка, прервано: 5",
+    },
+    uk: {
+      "1 error": "1 помилка",
+      "3 errors": "3 помилки",
+      "5 errors": "5 помилок",
+      "21 errors": "21 помилка",
+      "1 interrupted": "перервано: 1",
+      "4 interrupted": "перервано: 4",
+      "2 errors, 1 interrupted": "2 помилки, перервано: 1",
+      "1 error, 5 interrupted": "1 помилка, перервано: 5",
+    },
+    de: {
+      "1 error": "1 Fehler",
+      "3 errors": "3 Fehler",
+      "1 interrupted": "1 unterbrochen",
+      "4 interrupted": "4 unterbrochen",
+      "2 errors, 1 interrupted": "2 Fehler, 1 unterbrochen",
+    },
+    es: {
+      "1 error": "1 error",
+      "3 errors": "3 errores",
+      "1 interrupted": "1 interrumpido",
+      "4 interrupted": "4 interrumpidos",
+      "2 errors, 1 interrupted": "2 errores, 1 interrumpido",
+      "1 error, 5 interrupted": "1 error, 5 interrumpidos",
+    },
+    "pt-BR": {
+      "1 error": "1 erro",
+      "3 errors": "3 erros",
+      "1 interrupted": "1 interrompido",
+      "4 interrupted": "4 interrompidos",
+      "2 errors, 1 interrupted": "2 erros, 1 interrompido",
+      "1 error, 5 interrupted": "1 erro, 5 interrompidos",
+    },
+    ja: {
+      "1 error": "1件のエラー",
+      "3 errors": "3件のエラー",
+      "1 interrupted": "1件の中断",
+      "2 errors, 1 interrupted": "2件のエラー、1件の中断",
+    },
+    ko: {
+      "1 error": "오류 1개",
+      "3 errors": "오류 3개",
+      "1 interrupted": "중단 1개",
+      "2 errors, 1 interrupted": "오류 2개, 중단 1개",
+    },
+    "zh-CN": {
+      "1 error": "1 个错误",
+      "3 errors": "3 个错误",
+      "1 interrupted": "1 个已中断",
+      "2 errors, 1 interrupted": "2 个错误、1 个已中断",
+    },
+    "zh-TW": {
+      "1 error": "1 個錯誤",
+      "3 errors": "3 個錯誤",
+      "1 interrupted": "1 個已中斷",
+      "2 errors, 1 interrupted": "2 個錯誤、1 個已中斷",
+    },
+  };
+
+  it("has a table for every language", () => {
+    expect(Object.keys(cases).sort()).toEqual(Object.keys(DICTIONARIES).sort());
+  });
+
+  for (const [locale, expected] of Object.entries(cases)) {
+    it(`translates the status in ${locale}, with templates only`, () => {
+      const matcher = compilePatterns(locale, PATTERNS[locale as keyof typeof PATTERNS]);
+      for (const [english, translated] of Object.entries(expected)) {
+        expect(matcher.translate(english), english).toBe(translated);
+      }
+      // One kind is a count template's, both a lone `{list}`.
+      expect(matcher.match("2 errors")?.template).toBe("{n} error|{n} errors");
+      expect(matcher.match("1 interrupted")?.template).toBe("{n} interrupted");
+      expect(matcher.match("2 errors, 1 interrupted")?.template).toBe("{list}");
+    });
+
+    it(`keeps every other template's reading in ${locale}`, () => {
+      const matcher = compilePatterns(locale, PATTERNS[locale as keyof typeof PATTERNS]);
+      const without = compilePatterns(
+        locale,
+        PATTERNS[locale as keyof typeof PATTERNS].filter(
+          ({ en }) => !["{n} error|{n} errors", "{n} interrupted", "{list}"].includes(en),
+        ),
+      );
+      // Every template's English with sample values reads as before, the
+      // exploration headers' lists included; a list with anything but
+      // counts in it is still nobody's.
+      for (const { en } of PATTERNS[locale as keyof typeof PATTERNS]) {
+        if (["{n} error|{n} errors", "{n} interrupted", "{list}"].includes(en)) continue;
+        for (const alternative of en.split("|")) {
+          const sample = alternative
+            .replace(/\{name\d*\}/g, "acme-prod-7")
+            .replace(/\{label\d*\}/g, "Online")
+            .replace(/\{n\d*\}/g, "3")
+            .replace(/\{list\d*\}/g, "2 files, 1 search");
+          expect(matcher.translate(sample), sample).toBe(without.translate(sample));
+        }
+      }
+      for (const text of ["2 files, Settings", "Settings, 1 error", "2 errors, ran 1 command", "error", "1 error,", "errors, 1 interrupted"]) {
+        expect(matcher.translate(text), text).toBeNull();
+      }
+    });
+  }
+});
+
 describe("server-move warning as one sentence in every language (#153)", () => {
   // bb assembles the old-copy warning from text nodes around two names:
   // "This permanently deletes the database, settings and plugin data <machine>

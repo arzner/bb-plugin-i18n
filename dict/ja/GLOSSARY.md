@@ -446,6 +446,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    search") joins the counts with 、: 探索しました：2個のファイル、1回の検索 (`{list}`, #122). A
    summary that also names other work ("…, edited 2 files, ran 1 command")
    stays English (#263); in a group's header, only after the verb.
+   The status of a summary's steps after it ("1 error", "2 errors, 1
+   interrupted", #264): {n}件のエラー, {n}件の中断, joined with 、:
+   2件のエラー、1件の中断; in the row's hint in full-width parentheses after the
+   summary: 実行しました：2件のコマンド（1件のエラー）.
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: ファイルを見つけました：{name2} 内のパターン「{name}」
    (done), ファイルを検索中：パターン「{name}」 (in progress).

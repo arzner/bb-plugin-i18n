@@ -354,6 +354,9 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    Suche“ (`{list}`, #122). A summary that also names other work ("…, edited 2
    files, ran 1 command") stays English (#263); in a group's header, only
    after the verb.
+   The status of a summary's steps after it ("1 error", "2 errors, 1
+   interrupted", #264): „{n} Fehler“, „{n} unterbrochen“, both joined with
+   a comma: „2 Fehler, 1 unterbrochen“.
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: „Dateien gefunden passend zu „{name}“ in
    {name2}“ (done), „Sucht Dateien passend zu „{name}““ (in progress).

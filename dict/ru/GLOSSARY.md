@@ -375,6 +375,11 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    «Исследовано: 2 файла, 1 поиск» (`{list}`, #122). A summary that also names
    other work ("…, edited 2 files, ran 1 command") stays English (#263); in a
    group's header, only after the verb.
+   The status of a summary's steps after it ("1 error", "2 errors, 1
+   interrupted", #264): «{n} ошибка / ошибки / ошибок», «прервано: {n}» (the
+   steps are of any kind, so the colon spares the agreement), both joined
+   with a comma: «2 ошибки, прервано: 1»; the row's hint «Выполнено: 2
+   команды (1 ошибка)».
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: «Найдены файлы по шаблону «{name}» в
    {name2}» (done), «Ищет файлы по шаблону «{name}»» (in progress).

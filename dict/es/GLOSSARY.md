@@ -457,6 +457,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    «Explorado: 2 archivos, 1 búsqueda» (`{list}`, #122). A summary that also
    names other work ("…, edited 2 files, ran 1 command") stays English (#263);
    in a group's header, only after the verb.
+   The status of a summary's steps after it ("1 error", "2 errors, 1
+   interrupted", #264): «{n} error(es)», «{n} interrumpido(s)», the generic
+   masculine for steps of any kind (commands, reads, searches), both joined
+   with a comma: «2 errores, 1 interrumpido».
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: «Archivos encontrados con el patrón
    «{name}» en {name2}» (done), «Buscando archivos con el patrón «{name}»»

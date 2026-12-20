@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 36 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 156 |
+| templates | 159 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
@@ -242,6 +242,9 @@ examples of the numbers it is used for.
 | `{n}` list<br>`{n}` lists | **1:** `{n}` lista<br>**1000000, 0, 2, 3:** `{n}` listas |
 | Explored {list} | Explorado: {list} |
 | Exploring {list} | Explorando {list} |
+| `{n}` error<br>`{n}` errors | **1:** `{n}` error<br>**1000000, 0, 2, 3:** `{n}` errores |
+| `{n}` interrupted | **1:** `{n}` interrumpido<br>**1000000, 0, 2, 3:** `{n}` interrumpidos |
+| {list} | {list} |
 | Open folder in `{name}` | Abrir carpeta en `{name}` |
 | Open folder in `{name}` (`{name2}`) | Abrir carpeta en `{name}` (`{name2}`) |
 

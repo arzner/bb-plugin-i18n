@@ -6202,6 +6202,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} list|{n} lists", text: "{n} 个列表" },
   { en: "Explored {list}", text: "已探索 {list}" },
   { en: "Exploring {list}", text: "正在探索 {list}" },
+  { en: "{n} error|{n} errors", text: "{n} 个错误" },
+  { en: "{n} interrupted", text: "{n} 个已中断" },
+  { en: "{list}", text: "{list}" },
   { en: "Open folder in {name}", text: "在 {name} 中打开文件夹" },
   { en: "Open folder in {name} ({name2})", text: "在 {name} 中打开文件夹（{name2}）" },
 ];

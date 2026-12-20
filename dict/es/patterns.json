@@ -221,6 +221,9 @@
   { "en": "{n} list|{n} lists", "es": "{n} lista|{n} listas" },
   { "en": "Explored {list}", "es": "Explorado: {list}" },
   { "en": "Exploring {list}", "es": "Explorando {list}" },
+  { "en": "{n} error|{n} errors", "es": "{n} error|{n} errores" },
+  { "en": "{n} interrupted", "es": "{n} interrumpido|{n} interrumpidos" },
+  { "en": "{list}", "es": "{list}" },
   { "en": "Open folder in {name}", "es": "Abrir carpeta en {name}" },
   { "en": "Open folder in {name} ({name2})", "es": "Abrir carpeta en {name} ({name2})" }
 ]

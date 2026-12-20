@@ -218,6 +218,9 @@
   { "en": "{n} list|{n} lists", "ja": "{n}件の一覧" },
   { "en": "Explored {list}", "ja": "探索しました：{list}" },
   { "en": "Exploring {list}", "ja": "探索中：{list}" },
+  { "en": "{n} error|{n} errors", "ja": "{n}件のエラー" },
+  { "en": "{n} interrupted", "ja": "{n}件の中断" },
+  { "en": "{list}", "ja": "{list}" },
   { "en": "Open folder in {name}", "ja": "{name} でフォルダーを開く" },
   { "en": "Open folder in {name} ({name2})", "ja": "{name} でフォルダーを開く（{name2}）" }
 ]
