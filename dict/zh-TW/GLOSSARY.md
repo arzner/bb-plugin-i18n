@@ -503,6 +503,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    counts with the enumeration comma 、: 已探索 2 個檔案、1 次搜尋 (`{list}`, #122). A
    summary that also names other work ("…, edited 2 files, ran 1 command")
    stays English (#263); in a group's header, only after the verb.
+   The status of a summary's steps after it ("1 error", "2 errors, 1
+   interrupted", #264): {n} 個錯誤, {n} 個已中斷, joined with 、: 2 個錯誤、1
+   個已中斷; in the row's hint in full-width parentheses after the summary:
+   已執行 2 個命令（1 個錯誤）.
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: 已找到 {name2} 中符合「{name}」的檔案 (done),
    正在尋找符合「{name}」的檔案 (in progress).

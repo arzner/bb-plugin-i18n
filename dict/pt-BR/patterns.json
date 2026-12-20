@@ -215,5 +215,8 @@
   { "en": "#{n} reopened", "pt-BR": "Issue #{n} reaberta" },
   { "en": "{n} list|{n} lists", "pt-BR": "{n} lista|{n} listas" },
   { "en": "Explored {list}", "pt-BR": "Explorou {list}" },
-  { "en": "Exploring {list}", "pt-BR": "Explorando {list}" }
+  { "en": "Exploring {list}", "pt-BR": "Explorando {list}" },
+  { "en": "{n} error|{n} errors", "pt-BR": "{n} erro|{n} erros" },
+  { "en": "{n} interrupted", "pt-BR": "{n} interrompido|{n} interrompidos" },
+  { "en": "{list}", "pt-BR": "{list}" }
 ]

@@ -6155,6 +6155,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} list|{n} lists", text: "{n} Liste|{n} Listen" },
   { en: "Explored {list}", text: "Erkundet: {list}" },
   { en: "Exploring {list}", text: "Wird erkundet: {list}" },
+  { en: "{n} error|{n} errors", text: "{n} Fehler" },
+  { en: "{n} interrupted", text: "{n} unterbrochen" },
+  { en: "{list}", text: "{list}" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [

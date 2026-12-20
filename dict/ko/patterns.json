@@ -217,5 +217,8 @@
   { "en": "#{n} reopened", "ko": "이슈 #{n} 다시 열림" },
   { "en": "{n} list|{n} lists", "ko": "목록 {n}개" },
   { "en": "Explored {list}", "ko": "탐색함: {list}" },
-  { "en": "Exploring {list}", "ko": "탐색 중: {list}" }
+  { "en": "Exploring {list}", "ko": "탐색 중: {list}" },
+  { "en": "{n} error|{n} errors", "ko": "오류 {n}개" },
+  { "en": "{n} interrupted", "ko": "중단 {n}개" },
+  { "en": "{list}", "ko": "{list}" }
 ]
