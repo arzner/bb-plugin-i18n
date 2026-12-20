@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload the active embedded browser page. | Recarregar a página ativa do navegador embutido. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload the current bb desktop window, bypassing the cache. | Recarregar a janela atual do bb para desktop, ignorando o cache. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload the current bb desktop window. | Recarregar a janela atual do bb para desktop. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload usage data | Recarregar dados de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload window | Recarregar janela | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reloading file | Recarregando arquivo | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
@@ -430,6 +433,11 @@
 | Session cost | Custo da sessão | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant | Permissão da sessão | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant: Network access | Permissão da sessão: acesso à rede |  | `core.json` |
+| Session Mode: Build | Modo da sessão: Build |  | `core.json` |
+| Session Mode: build | Modo da sessão: build |  | `core.json` |
+| Session Mode: Bypass Permissions | Modo da sessão: Ignorar permissões |  | `core.json` |
+| Session Mode: Code | Modo da sessão: Code |  | `core.json` |
+| Session Mode: Plan | Modo da sessão: Plano |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | Defina um subdiretório quando o repositório guarda o marketplace.json fora da raiz. | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | Definir prazo | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | Definir quantos worktrees prontos um projeto mantém | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -999,13 +1007,5 @@
 | This workflow panel has invalid run parameters. | Este painel de fluxo de trabalho tem parâmetros de execução inválidos. | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Thought | Pensou | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-07.json` |
 | Thread | Conversa | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
-| Thread actions | Ações da conversa | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
-| Thread already running | A conversa já está rodando | index (title) | `src/bb-0.51-07.json` |
-| Thread archive confirmation | Confirmação de arquivamento | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
-| Thread archived | Conversa arquivada | index (text, title) | `src/bb-0.51-07.json` |
-| Thread Content | Conteúdo das conversas | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Thread context | Contexto da conversa | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
-| Thread context before sending | Contexto da conversa antes de enviar | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Thread defaults | Padrões de conversa | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

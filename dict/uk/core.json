@@ -354,5 +354,37 @@
   {
     "en": "Usage has not been observed for this account. Showing last update.",
     "uk": "Дані про використання цього облікового запису ще не отримано. Показано останнє оновлення."
+  },
+  {
+    "en": "Edits",
+    "uk": "Правки"
+  },
+  {
+    "en": "Build",
+    "uk": "Збірка"
+  },
+  {
+    "en": "Session Mode: Build",
+    "uk": "Режим сеансу: Збірка"
+  },
+  {
+    "en": "Session Mode: Plan",
+    "uk": "Режим сеансу: План"
+  },
+  {
+    "en": "Session Mode: build",
+    "uk": "Режим сеансу: build"
+  },
+  {
+    "en": "Session Mode: Code",
+    "uk": "Режим сеансу: Code"
+  },
+  {
+    "en": "Session Mode: Bypass Permissions",
+    "uk": "Режим сеансу: Обхід дозволів"
+  },
+  {
+    "en": "Bypass Permissions",
+    "uk": "Обхід дозволів"
   }
 ]

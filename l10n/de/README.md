@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5988 |
+| translated | 5991 |
 | kept in English on purpose | 25 |
-| same as English | 132 |
+| same as English | 133 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 176 |
+| templates | 178 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 20 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command |
-| [2](strings-02.md) | Command descriptions | Failed to update keyboard shortcuts. |
-| [3](strings-03.md) | Failed to update local source. | Move |
-| [4](strings-04.md) | Move a session between agents and machin… | Quieter updates and safer approvals |
-| [5](strings-05.md) | Quit the browser first so its cookie dat… | Speed |
-| [6](strings-06.md) | Spend control | Windows (via WSL), Linux \& remote machin… |
-| [7](strings-07.md) | Windows network paths are not supported.… | 🧠 Extended |
+| [1](strings-01.md) | % left | Comma-separated "owner/repo" list to tra… |
+| [2](strings-02.md) | Command | Failed to update experiments. |
+| [3](strings-03.md) | Failed to update general settings. | Most first |
+| [4](strings-04.md) | Mount only nearby rows in long timelines… | Quick open file |
+| [5](strings-05.md) | Quick palette | Speak settings |
+| [6](strings-06.md) | Speak to check your microphone. | While this plugin is enabled, bb serves… |
+| [7](strings-07.md) | While you're using bb on a phone, browse… | 🧠 Extended |
 
 ## Templates
 
@@ -266,6 +266,8 @@ examples of the numbers it is used for.
 | `{n}` error<br>`{n}` errors | `{n}` Fehler |
 | `{n}` interrupted | `{n}` unterbrochen |
 | {list} | {list} |
+| Open folder in `{name}` | Ordner in `{name}` öffnen |
+| Open folder in `{name}` (`{name2}`) | Ordner in `{name}` öffnen (`{name2}`) |
 
 ## Hints with the name their place shows
 

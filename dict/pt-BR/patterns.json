@@ -242,5 +242,7 @@
   { "en": "Denied {list}", "pt-BR": "Negado: {list}" },
   { "en": "{n} error|{n} errors", "pt-BR": "{n} erro|{n} erros" },
   { "en": "{n} interrupted", "pt-BR": "{n} interrompido|{n} interrompidos" },
-  { "en": "{list}", "pt-BR": "{list}" }
+  { "en": "{list}", "pt-BR": "{list}" },
+  { "en": "Open folder in {name}", "pt-BR": "Abrir pasta em {name}" },
+  { "en": "Open folder in {name} ({name2})", "pt-BR": "Abrir pasta em {name} ({name2})" }
 ]

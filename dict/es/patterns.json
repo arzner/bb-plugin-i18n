@@ -247,5 +247,7 @@
   { "en": "Denied {list}", "es": "Denegado: {list}" },
   { "en": "{n} error|{n} errors", "es": "{n} error|{n} errores" },
   { "en": "{n} interrupted", "es": "{n} interrumpido|{n} interrumpidos" },
-  { "en": "{list}", "es": "{list}" }
+  { "en": "{list}", "es": "{list}" },
+  { "en": "Open folder in {name}", "es": "Abrir carpeta en {name}" },
+  { "en": "Open folder in {name} ({name2})", "es": "Abrir carpeta en {name} ({name2})" }
 ]

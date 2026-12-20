@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6029 |
+| translated | 6033 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 178 |
+| templates | 180 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 19 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Commit changes |
-| [2](strings-02.md) | Commit created | Fetching page |
-| [3](strings-03.md) | Fetching URL | Needs configuration |
-| [4](strings-04.md) | Needs input | Ready to code? |
-| [5](strings-05.md) | Ready to connect devices. | Stop agents that have been idle this lon… |
-| [6](strings-06.md) | Stop all and move | Wrote plan |
-| [7](strings-07.md) | wrote plugin: tasks | 🧠 Extended |
+| [1](strings-01.md) | % left | Commit and squash merge |
+| [2](strings-02.md) | Commit changes | Fetched: |
+| [3](strings-03.md) | Fetching | Needs attention |
+| [4](strings-04.md) | needs attention | Ready |
+| [5](strings-05.md) | Ready routes | Steer running threads on Enter |
+| [6](strings-06.md) | Steer when ready | Wrote |
+| [7](strings-07.md) | Wrote a failing test | 🧠 Extended |
 
 ## Templates
 
@@ -266,6 +266,8 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{n}` error<br>`{n}` errors | `{n}` 个错误 |
 | `{n}` interrupted | `{n}` 个已中断 |
 | {list} | {list} |
+| Open folder in `{name}` | 在 `{name}` 中打开文件夹 |
+| Open folder in `{name}` (`{name2}`) | 在 `{name}` 中打开文件夹（`{name2}`） |
 
 ## Hints with the name their place shows
 

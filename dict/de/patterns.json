@@ -242,5 +242,7 @@
   { "en": "Denied {list}", "de": "Abgelehnt: {list}" },
   { "en": "{n} error|{n} errors", "de": "{n} Fehler" },
   { "en": "{n} interrupted", "de": "{n} unterbrochen" },
-  { "en": "{list}", "de": "{list}" }
+  { "en": "{list}", "de": "{list}" },
+  { "en": "Open folder in {name}", "de": "Ordner in {name} öffnen" },
+  { "en": "Open folder in {name} ({name2})", "de": "Ordner in {name} öffnen ({name2})" }
 ]

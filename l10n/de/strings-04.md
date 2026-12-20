@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Mount only nearby rows in long timelines and expanded timeline details. | In langen Verläufen und aufgeklappten Verlaufsdetails nur Zeilen in der Nähe rendern. |  | `src/bb-0.50-10.json` |
+| Move | Verschieben | workspace-route (text) | `src/bb-0.50-26.json` |
 | Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread. | Eine Sitzung zwischen Agents und Rechnern verschieben, in beide Richtungen – einen bb-Thread an einen anderen Anbieter übergeben (optional auch an einen anderen registrierten Rechner, samt nicht committeter Arbeit) oder eine externe Sitzung von Claude Code / Codex / Gemini CLI / OpenCode, lokal oder remote, als bb-Thread übernehmen. |  | `src/bb-0.50-10.json` |
 | Move an archived thread to cold storage: write it to a file and remove it from bb's database | Einen archivierten Thread in den Kaltspeicher verschieben: in eine Datei schreiben und aus der Datenbank von bb entfernen | plugin storage-retention (summary) | `src/bb-0.51.json` |
 | Move archived threads to cold storage | Archivierte Threads in den Kaltspeicher verschieben | plugin storage-retention (coldStoreAfterDays, label) | `src/bb-0.51.json` |
@@ -1009,7 +1011,5 @@
 | Queued to merge | Zum Mergen eingereiht | plugin github-pr-status (text) | `src/bb-0.50-31.json` |
 | Queued — goes to the agent with your next message | Eingereiht – geht mit deiner nächsten Nachricht an den Agent |  | `src/bb-0.50-12.json` |
 | Quick open file | Datei schnell öffnen | app-command-metadata (text) | `src/bb-0.50-03.json` |
-| Quick palette | Schnellpalette | CommandPaletteDialog, plugin plugin-api-docs (anchor, text) | `src/bb-0.50-05.json` |
-| Quieter updates and safer approvals | Leisere Updates und sicherere Freigaben | SettingsView (headline) | `src/bb-0.50-20.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

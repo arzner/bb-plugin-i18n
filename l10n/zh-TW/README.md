@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4418 |
+| translated | 4426 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 178 |
+| templates | 180 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 20 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom |
-| [2](strings-02.md) | Custom agents | Loading launch options… |
-| [3](strings-03.md) | Loading limits… | Reload the current bb desktop window. |
-| [4](strings-04.md) | Reload usage data | Thread defaults |
-| [5](strings-05.md) | Thread deleted | → rendering first cut |
+| [1](strings-01.md) | % left | Current: |
+| [2](strings-02.md) | Cursor | Loading image |
+| [3](strings-03.md) | Loading image… | Reload provider usage |
+| [4](strings-04.md) | Reload the active embedded browser page. | Thread |
+| [5](strings-05.md) | Thread actions | → rendering first cut |
 
 ## Templates
 
@@ -264,6 +264,8 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | `{n}` error<br>`{n}` errors | `{n}` 個錯誤 |
 | `{n}` interrupted | `{n}` 個已中斷 |
 | {list} | {list} |
+| Open folder in `{name}` | 在 `{name}` 中開啟資料夾 |
+| Open folder in `{name}` (`{name2}`) | 在 `{name}` 中開啟資料夾（`{name2}`） |
 
 ## Hints with the name their place shows
 

@@ -244,5 +244,7 @@
   { "en": "Denied {list}", "zh-CN": "已拒绝 {list}" },
   { "en": "{n} error|{n} errors", "zh-CN": "{n} 个错误" },
   { "en": "{n} interrupted", "zh-CN": "{n} 个已中断" },
-  { "en": "{list}", "zh-CN": "{list}" }
+  { "en": "{list}", "zh-CN": "{list}" },
+  { "en": "Open folder in {name}", "zh-CN": "在 {name} 中打开文件夹" },
+  { "en": "Open folder in {name} ({name2})", "zh-CN": "在 {name} 中打开文件夹（{name2}）" }
 ]

@@ -556,6 +556,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Browsers": "浏览器",
   "Browsers on this machine": "这台机器上的浏览器",
   "Bug fixes": "错误修复",
+  "Build": "构建",
   "Build a tasks plugin": "构建一个任务插件",
   "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR.": "构建并完善项目的领域模型。在讨论代码库术语、编写或编辑 CONTEXT.md，或记录、编辑 ADR 时使用。",
   "Built an empty-cart fixture": "已构建空购物车测试夹具",
@@ -1608,6 +1609,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Editing message": "正在编辑消息",
   "Editing notebook": "正在编辑笔记本",
   "Editing…": "正在编辑…",
+  "Edits": "编辑",
   "Element type is invalid": "元素类型无效",
   "Email": "电子邮件",
   "Email address": "电子邮件地址",
@@ -4528,8 +4530,10 @@ const dictionary: Readonly<Record<string, string>> = {
   "Servers": "服务器",
   "Service": "服务",
   "Service URL": "服务 URL",
+  "Session Mode: Build": "会话模式：构建",
   "Session Mode: Bypass Permissions": "会话模式：绕过权限",
   "Session Mode: Code": "会话模式：Code",
+  "Session Mode: Plan": "会话模式：计划",
   "Session Mode: build": "会话模式：build",
   "Session cost": "会话费用",
   "Session grant": "会话授权",
@@ -6225,6 +6229,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} error|{n} errors", text: "{n} 个错误" },
   { en: "{n} interrupted", text: "{n} 个已中断" },
   { en: "{list}", text: "{list}" },
+  { en: "Open folder in {name}", text: "在 {name} 中打开文件夹" },
+  { en: "Open folder in {name} ({name2})", text: "在 {name} 中打开文件夹（{name2}）" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [

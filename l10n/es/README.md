@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4375 |
+| translated | 4382 |
 | kept in English on purpose | 53 |
-| same as English | 35 |
+| same as English | 36 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 181 |
+| templates | 183 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom |
-| [2](strings-02.md) | Custom agents | Loading launch options… |
-| [3](strings-03.md) | Loading limits… | Reload usage data |
-| [4](strings-04.md) | Reload window | Thread deleted |
-| [5](strings-05.md) | Thread deleted from cold storage | → rendering first cut |
+| [1](strings-01.md) | % left | Current: |
+| [2](strings-02.md) | Cursor | Loading image |
+| [3](strings-03.md) | Loading image… | Reload the active embedded browser page. |
+| [4](strings-04.md) | Reload the current bb desktop window, by… | Thread actions |
+| [5](strings-05.md) | Thread already running | → rendering first cut |
 
 ## Templates
 
@@ -269,6 +269,8 @@ examples of the numbers it is used for.
 | `{n}` error<br>`{n}` errors | **1:** `{n}` error<br>**1000000, 0, 2, 3:** `{n}` errores |
 | `{n}` interrupted | **1:** `{n}` interrumpido<br>**1000000, 0, 2, 3:** `{n}` interrumpidos |
 | {list} | {list} |
+| Open folder in `{name}` | Abrir carpeta en `{name}` |
+| Open folder in `{name}` (`{name2}`) | Abrir carpeta en `{name}` (`{name2}`) |
 
 ## Hints with the name their place shows
 

@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading image | Завантаження зображення | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
+| Loading image… | Завантаження зображення… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
+| Loading latest messages… | Завантаження останніх повідомлень… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading launch options… | Завантаження параметрів запуску… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Loading limits… | Завантаження лімітів… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
 | Loading memories… | Завантаження спогадів… | plugin memory (text) | `src/bb-0.51-09.json` |
@@ -1011,8 +1014,5 @@
 | Reload from disk | Перезавантажити з диска | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reload from disk and discard your unsaved changes? | Перезавантажити з диска й відкинути незбережені зміни? | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
 | Reload page | Перезавантажити сторінку | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload provider usage | Оновити використання провайдера | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Reload the active embedded browser page. | Перезавантажити активну сторінку вбудованого браузера. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload the current bb desktop window, bypassing the cache. | Перезавантажити поточне вікно bb без кешу. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

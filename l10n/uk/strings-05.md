@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread | Тред | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
+| Thread actions | Дії з тредом | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
+| Thread already running | Тред уже виконується | index (title) | `src/bb-0.51-07.json` |
+| Thread archive confirmation | Підтвердження архівування треду | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
+| Thread archived | Тред архівовано | index (text, title) | `src/bb-0.51-07.json` |
+| Thread Content | Вміст тредів | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Thread context | Контекст треду | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
+| Thread context before sending | Контекст треду перед надсиланням | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
 | Thread defaults | Типові параметри тредів | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
 | Thread deleted | Тред видалено | index (title) | `src/bb-0.51-07.json` |
 | Thread deleted from cold storage | Тред видалено з холодного сховища | plugin storage-retention (text) | `src/bb-0.51-10.json` |

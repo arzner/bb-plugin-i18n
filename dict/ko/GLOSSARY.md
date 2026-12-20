@@ -149,16 +149,21 @@ Decided before translating, and binding for every string:
 | gateway (MCP gateway) | 게이트웨이 | |
 | Early access (tag after a plugin name) | 얼리 액세스 | |
 
-## Permission modes
+## Permission and session modes
+
+The composer's mode button. A narrow composer shows a mode's compact label
+(`data-promptbox-compact-label`), which keeps the word of the full one.
 
 | English | Korean |
 |---|---|
 | Default | 기본값 |
 | Plan | 계획 |
-| Accept Edits | 편집 자동 승인 |
+| Accept Edits; Edits (its compact label) | 편집 자동 승인; “편집” |
 | Approve for me | 대신 승인 |
 | Full Access | 전체 액세스 |
 | Bypass Permissions | 권한 우회 |
+| Build (a provider's session mode next to Plan, OpenCode's default agent; "Session Mode: Build") | 빌드, the loanword a build reads elsewhere (OpenCode's Korean docs keep Build in Latin, but Plan is 계획 here); “세션 모드: 빌드”, “세션 모드: 계획” |
+| Session Mode (the mode button's hint) | 세션 모드; a mode bb shows lowercase as the provider wrote it ("Session Mode: build") and one without a word of ours ("Code") stay as written |
 
 ## Git and developer terms
 
@@ -708,6 +713,7 @@ The verb of a parent change names the parent thread and ends in a colon before i
 |---|---|
 | open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212; the GitHub plugin's badges have entries of their own, #221) | 열기 |
 | Open file / Show full diff (the Diff tab's links after its notices, #215) | 파일 열기 / 전체 diff 표시 |
+| Open folder in {name} / Open folder in {name} ({name2}) (the workspace's open button and its command, #261; `{name}` is the app, `{name2}` its shortcut, both as bb writes them) | {name}에서 폴더 열기 / {name}에서 폴더 열기 ({name2}) |
 
 ## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
 

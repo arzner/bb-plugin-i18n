@@ -244,5 +244,7 @@
   { "en": "Denied {list}", "ko": "거부됨: {list}" },
   { "en": "{n} error|{n} errors", "ko": "오류 {n}개" },
   { "en": "{n} interrupted", "ko": "중단 {n}개" },
-  { "en": "{list}", "ko": "{list}" }
+  { "en": "{list}", "ko": "{list}" },
+  { "en": "Open folder in {name}", "ko": "{name}에서 폴더 열기" },
+  { "en": "Open folder in {name} ({name2})", "ko": "{name}에서 폴더 열기 ({name2})" }
 ]

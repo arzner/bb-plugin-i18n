@@ -244,5 +244,7 @@
   { "en": "Denied {list}", "zh-TW": "已拒絕 {list}" },
   { "en": "{n} error|{n} errors", "zh-TW": "{n} 個錯誤" },
   { "en": "{n} interrupted", "zh-TW": "{n} 個已中斷" },
-  { "en": "{list}", "zh-TW": "{list}" }
+  { "en": "{list}", "zh-TW": "{list}" },
+  { "en": "Open folder in {name}", "zh-TW": "在 {name} 中開啟資料夾" },
+  { "en": "Open folder in {name} ({name2})", "zh-TW": "在 {name} 中開啟資料夾（{name2}）" }
 ]

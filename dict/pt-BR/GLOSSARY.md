@@ -148,16 +148,21 @@ conectar», «Ela se fecha sozinha».
 | gateway (MCP gateway) | gateway (o gateway) | |
 | Early access (tag after a plugin name) | Acesso prévio | short: the tag shares the settings sidebar row with the plugin name; the full «Acesso antecipado» stays in the plugin name |
 
-## Permission modes
+## Permission and session modes
+
+The composer's mode button. A narrow composer shows a mode's compact label
+(`data-promptbox-compact-label`), which keeps the word of the full one.
 
 | English | Portuguese |
 |---|---|
 | Default | Padrão |
 | Plan | Plano |
-| Accept Edits | Aceitar edições |
+| Accept Edits; Edits (its compact label) | Aceitar edições; «Edições» |
 | Approve for me | Aprove por mim |
 | Full Access | Acesso total |
 | Bypass Permissions | Ignorar permissões |
+| Build (a provider's session mode next to Plan, OpenCode's default agent; "Session Mode: Build") | Build, as OpenCode's Brazilian docs name the agent («Agente Build») and the loanword a build reads elsewhere («saídas de build»); «Modo da sessão: Build», «Modo da sessão: Plano» |
+| Session Mode (the mode button's hint) | Modo da sessão; a mode bb shows lowercase as the provider wrote it ("Session Mode: build") and one without a word of ours ("Code") stay as written |
 
 ## Git and VCS
 
@@ -733,6 +738,7 @@ The verbs of a parent change agree with «conversa» (feminine). bb's fallback "
 |---|---|
 | open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212; the GitHub plugin's badges have entries of their own, #221) | abrir |
 | Open file / Show full diff (the Diff tab's links after its notices, #215) | Abrir arquivo / Mostrar diff completo |
+| Open folder in {name} / Open folder in {name} ({name2}) (the workspace's open button and its command, #261; `{name}` is the app, `{name2}` its shortcut, both as bb writes them) | Abrir pasta em {name} / Abrir pasta em {name} ({name2}) |
 
 ## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
 
