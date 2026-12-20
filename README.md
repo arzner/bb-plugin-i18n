@@ -2076,9 +2076,9 @@ section.
   step's header, one text node, entirely; as a group's header, the verb
   and the rest, only the verb is translated. An exploration header that
   counts several kinds ("Explored 2 files, 1 search") is translated, each
-  count with its own plural form (`{list}`, #122). The status after such a
-  summary is translated ("1 error", #264); the row's hint, which holds the
-  summary and the status, stays English.
+  count with its own plural form (`{list}`, #122). The status after a
+  summary of several kinds of work is translated ("1 error", #264); that
+  row's hint, which holds the summary and the status, stays English.
 - The status word of a single row of an agent's work that failed or was
   interrupted ("error", "interrupted" after "Ran command npm test") stays
   English (#271); a work summary's status ("1 error", "2 errors, 1
