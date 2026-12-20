@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Memory kind | Вид памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Memory summary | Краткое содержание памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Memory tags | Теги памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Mention a task or thread | Упомянуть задачу или тред | plugin tasks (aria-label) | `src/bb-0.50-plugins.json` |
@@ -1013,6 +1014,5 @@
 | Project ids whose rows are collapsed. | Свёрнутые строки проектов (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Project information | Информация о проекте | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
 | Project name | Название проекта | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
-| Project name: | Имя проекта: | ProjectPathDialog (text) | `src/batch4.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

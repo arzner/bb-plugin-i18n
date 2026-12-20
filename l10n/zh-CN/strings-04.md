@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Needs input | 需要输入 | thread-detail (aria-label) | `src/bb-0.51-13.json` |
 | Needs input only | 仅在需要输入时 | plugin push-notifications (input-only) | `src/bb-0.51-10.json` |
 | Needs its plugin's control | 需要其插件的控件 | root-compose (text) | `src/bb-0.51-08.json` |
 | Needs Keychain access to read its cookie encryption key. Approve the prompt and try again. | 需要钥匙串访问权限以读取其 Cookie 加密密钥。请批准提示后重试。 | plugin-frontend (needsKeychainApproval) | `src/bb-0.51-08.json` |
@@ -1010,6 +1011,5 @@
 | Ready | 就绪 | OnboardingFirstRun, plugin account-pool, plugin github-pr-status +1 (text, label) | `src/bb-0.51-07.json` |
 | Ready routes | 可用路由 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
 | Ready to code? | 准备好开始编码了吗？ | thread-detail (text) | `src/bb-0.51-13.json` |
-| Ready to connect devices. | 已准备好连接设备。 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

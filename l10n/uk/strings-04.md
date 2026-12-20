@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload the current bb desktop window. | Перезавантажити поточне вікно bb. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload usage data | Оновити дані про використання | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload window | Перезавантажити вікно | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reloading file | Перезавантаження файлу | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
@@ -656,6 +657,7 @@
 | Started workflow | Робочий процес запущено | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
 | Starting | Запуск | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
 | Starting background command | Запускає фонову команду | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Starting enrolled machine | Запуск зареєстрованої машини | server (report.step) | `src/bb-0.52-03.json` |
 | Starting sign in… | Початок входу… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
 | Starting terminal | Запуск термінала | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
 | Starting terminal… | Запуск термінала… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
@@ -1005,7 +1007,5 @@
 | Thread Content | Вміст тредів | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread context | Контекст треду | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
 | Thread context before sending | Контекст треду перед надсиланням | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Thread defaults | Типові параметри тредів | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
-| Thread deleted | Тред видалено | index (title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

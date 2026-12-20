@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5986 |
+| translated | 5988 |
 | kept in English on purpose | 25 |
 | same as English | 132 |
 | not used: sentence fragment | 1 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command descriptions |
-| [2](strings-02.md) | Command expired | Failed to update local source. |
-| [3](strings-03.md) | Failed to update merge base | Move a session between agents and machin… |
-| [4](strings-04.md) | Move an archived thread to cold storage:… | Quit the browser first so its cookie dat… |
-| [5](strings-05.md) | Quota switch threshold | Spend control |
-| [6](strings-06.md) | Split | Wire up the tasks CLI |
-| [7](strings-07.md) | Won't fix | 🧠 Extended |
+| [1](strings-01.md) | % left | Command |
+| [2](strings-02.md) | Command descriptions | Failed to update keyboard shortcuts. |
+| [3](strings-03.md) | Failed to update local source. | Move |
+| [4](strings-04.md) | Move a session between agents and machin… | Quieter updates and safer approvals |
+| [5](strings-05.md) | Quit the browser first so its cookie dat… | Speed |
+| [6](strings-06.md) | Spend control | Windows (via WSL), Linux \& remote machin… |
+| [7](strings-07.md) | Windows network paths are not supported.… | 🧠 Extended |
 
 ## Templates
 

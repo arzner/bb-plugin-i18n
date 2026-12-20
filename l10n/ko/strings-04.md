@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload usage data | 사용량 데이터 다시 불러오기 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload window | 창 다시 불러오기 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reloading file | 파일 다시 불러오는 중 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reloading usage data | 사용량 데이터 다시 불러오는 중 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
@@ -655,6 +656,7 @@
 | Started workflow | 워크플로 시작함 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
 | Starting | 시작하는 중 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
 | Starting background command | 백그라운드 명령 시작 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Starting enrolled machine | 등록된 머신을 시작하는 중 | server (report.step) | `src/bb-0.52-03.json` |
 | Starting sign in… | 로그인을 시작하는 중… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
 | Starting terminal | 터미널 시작하는 중 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
 | Starting terminal… | 터미널을 시작하는 중… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
@@ -1005,7 +1007,5 @@
 | Thread context | 스레드 컨텍스트 | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
 | Thread context before sending | 보내기 전 스레드 컨텍스트 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
 | Thread defaults | 스레드 기본값 | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
-| Thread deleted | 스레드 삭제됨 | index (title) | `src/bb-0.51-07.json` |
-| Thread deleted from cold storage | 콜드 스토리지에서 스레드 삭제됨 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

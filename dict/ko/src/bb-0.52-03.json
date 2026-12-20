@@ -1,5 +1,9 @@
 [
  {
+  "en": "Bootstrapping machine",
+  "ko": "머신을 설정하는 중"
+ },
+ {
   "en": "Creating the sandbox…",
   "ko": "샌드박스를 만드는 중…"
  },
@@ -46,6 +50,10 @@
  {
   "en": "Snapshotting the filesystem…",
   "ko": "파일 시스템 스냅샷을 만드는 중…"
+ },
+ {
+  "en": "Starting enrolled machine",
+  "ko": "등록된 머신을 시작하는 중"
  },
  {
   "en": "Waiting for machine connection",

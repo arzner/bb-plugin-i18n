@@ -1,5 +1,9 @@
 [
  {
+  "en": "Bootstrapping machine",
+  "de": "Rechner wird eingerichtet"
+ },
+ {
   "en": "Creating the sandbox…",
   "de": "Sandbox wird erstellt…"
  },
@@ -46,6 +50,10 @@
  {
   "en": "Snapshotting the filesystem…",
   "de": "Snapshot des Dateisystems wird erstellt…"
+ },
+ {
+  "en": "Starting enrolled machine",
+  "de": "Registrierter Rechner wird gestartet"
  },
  {
   "en": "Waiting for machine connection",

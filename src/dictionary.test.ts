@@ -1555,7 +1555,8 @@ describe("the machine status line in Settings → Machines → a machine (#168)"
     ["Pausing", "Snapshotting the filesystem…"],
     ["Resuming", "Resuming…"],
     ["Resuming", "Restoring the sandbox…"],
-    ["Paused", "Machine suspension was interrupted; recovery will use the last persisted provider resource."],
+    // Written while the phase is still `suspending`, before bb resumes the machine.
+    ["Pausing", "Machine suspension was interrupted; recovery will use the last persisted provider resource."],
     ["Cleanup failed", "Environment cleanup failed"],
   ] as const;
   const unknown = "Machine resume failed: sandbox sb-1 not found";

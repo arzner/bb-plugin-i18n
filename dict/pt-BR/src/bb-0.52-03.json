@@ -1,5 +1,9 @@
 [
  {
+  "en": "Bootstrapping machine",
+  "pt-BR": "Inicializando a máquina"
+ },
+ {
   "en": "Creating the sandbox…",
   "pt-BR": "Criando o sandbox…"
  },
@@ -37,7 +41,7 @@
  },
  {
   "en": "Saving the filesystem before terminating compute.",
-  "pt-BR": "Salvando o sistema de arquivos antes de encerrar a computação."
+  "pt-BR": "Salvando o sistema de arquivos antes de encerrar os recursos computacionais."
  },
  {
   "en": "Setup runs again in the warm worktree after its folders moved",
@@ -46,6 +50,10 @@
  {
   "en": "Snapshotting the filesystem…",
   "pt-BR": "Criando um snapshot do sistema de arquivos…"
+ },
+ {
+  "en": "Starting enrolled machine",
+  "pt-BR": "Iniciando a máquina registrada"
  },
  {
   "en": "Waiting for machine connection",

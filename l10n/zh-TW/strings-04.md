@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload usage data | 重新載入用量資料 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload window | 重新載入視窗 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reloading file | 正在重新載入檔案 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reloading usage data | 正在重新載入用量資料 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
@@ -655,6 +656,7 @@
 | Started workflow | 已啟動工作流程 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
 | Starting | 正在啟動 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
 | Starting background command | 正在啟動背景命令 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Starting enrolled machine | 正在啟動已註冊的機器 | server (report.step) | `src/bb-0.52-03.json` |
 | Starting sign in… | 正在開始登入… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
 | Starting terminal | 正在啟動終端機 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
 | Starting terminal… | 正在啟動終端機… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
@@ -1005,7 +1007,5 @@
 | Thread context | 對話上下文 | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
 | Thread context before sending | 傳送前的對話上下文 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
 | Thread defaults | 對話預設設定 | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
-| Thread deleted | 對話已刪除 | index (title) | `src/bb-0.51-07.json` |
-| Thread deleted from cold storage | 已從冷儲存中刪除對話 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

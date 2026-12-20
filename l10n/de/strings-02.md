@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 | Command expired | Befehl abgelaufen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Command expires in | Befehl läuft ab in | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Command finished without reporting success. | Der Befehl wurde beendet, ohne Erfolg zu melden. | root-compose (text) | `src/bb-0.50-02.json` |
@@ -1008,6 +1009,5 @@
 | Failed to update experiments. | Experimente konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update general settings. | Allgemeine Einstellungen konnten nicht aktualisiert werden. | sortable-settings-rows (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update keyboard shortcuts. | Tastenkürzel konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update local source. | Lokale Quelle konnte nicht aktualisiert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop all and move | 全部停止并迁移 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Stop and add text | 停止并添加文本 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-08.json` |
 | Stop and add to draft | 停止并添加到草稿 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Stop and remove | 停止并删除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Stop and transcribe recording | 停止并转写录音 |  | `src/bb-0.51-04.json` |
@@ -1004,7 +1006,5 @@
 | Wrote file | 已写入文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
 | Wrote files | 已写入文件 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
 | Wrote plan | 已编写计划 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
-| wrote plugin: tasks | 已编写插件：tasks |  | `src/bb-0.51-05.json` |
-| XHigh | 极高 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

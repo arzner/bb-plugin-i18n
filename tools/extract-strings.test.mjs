@@ -189,6 +189,9 @@ describe("extract", () => {
         '  updateHost(deps.db, deps.hub, hostId, { statusMessage: failed.teardownMessage ?? "Environment cleanup failed" });',
         '  insertHost(deps.db, { id, phase: "creating", statusMessage: "Creating the machine\\u2026" });',
         '  context2.report.step("Preparing machine enrollment");',
+        '  request2.report.step(enrollment.state === "enrolled" ? "Starting enrolled machine" : "Bootstrapping machine");',
+        '  report.step(("Waiting for the box") || x);',
+        '  report.step(state === "Not a step either" ? a : b);',
         "}",
         // Environments, errors and logs of the server are not read.
         'function env(tx) { tx.update(environments).set({ statusMessage: "Setting up project on machine" }); }',
@@ -274,11 +277,15 @@ describe("extract", () => {
       expect(byText.get(text), text).toEqual({ en: text, where: ["server"], as: ["statusMessage"] });
       expect(tierOf(byText.get(text)), text).toBe(1);
     }
-    expect(byText.get("Preparing machine enrollment")).toEqual({
-      en: "Preparing machine enrollment",
-      where: ["server"],
-      as: ["report.step"],
-    });
+    // Also each branch of a conditional step, and a parenthesized fallback.
+    for (const text of [
+      "Preparing machine enrollment",
+      "Starting enrolled machine",
+      "Bootstrapping machine",
+      "Waiting for the box",
+    ]) {
+      expect(byText.get(text), text).toEqual({ en: text, where: ["server"], as: ["report.step"] });
+    }
     for (const text of ["Snapshotting the filesystem…", "Creating the sandbox…"]) {
       expect(byText.get(text), text).toEqual({
         en: text,
@@ -294,6 +301,8 @@ describe("extract", () => {
       "Server message",
       "Snapshot log line",
       "Not a report step",
+      "Not a step either",
+      "enrolled",
     ]) {
       expect(byText.has(absent), absent).toBe(false);
     }

@@ -411,6 +411,7 @@
 | Blue | Синій | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-01.json` |
 | Board | Дошка | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Bold | Жирний | core, plugin tasks (label, text) | `src/bb-0.51-08.json` |
+| Bootstrapping machine | Початкове налаштування машини | server (report.step) | `src/bb-0.52-03.json` |
 | Branch | Гілка | PluginBranchPicker, plugin environment-project-checkout, plugin git +3 (anchor, aria-label, label +3) | `src/bb-0.51-01.json` |
 | Branch changes are unavailable because this checkout could not be inspected. | Зміни гілки недоступні, бо цю робочу копію не вдалося перевірити. | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
 | Branch from: | Гілка-джерело: | PluginBranchPicker, plugin environment-git-worktree, plugin environment-project-checkout +1 (label, text) | `src/bb-0.51-01.json` |
@@ -1013,6 +1014,5 @@
 | Current: | Поточна: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | Власні | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
-| Custom agents | Власні агенти | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

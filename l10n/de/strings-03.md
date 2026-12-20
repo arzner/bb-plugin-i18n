@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to update local source. | Lokale Quelle konnte nicht aktualisiert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update merge base | Merge-Basis konnte nicht aktualisiert werden | index, plugin git (text) | `src/bb-0.50-04.json` |
 | Failed to update merge base branch | Branch der Merge-Basis konnte nicht aktualisiert werden | plugin git (text) | `src/bb-0.50-30.json` |
 | Failed to update notifications | Benachrichtigungen konnten nicht aktualisiert werden | plugin push-notifications (text) | `src/bb-0.50-32.json` |
@@ -1009,6 +1010,5 @@
 | Most first | Meiste zuerst | ToolsView (desc) | `src/bb-0.50-25.json` |
 | Mount only nearby rows in long timelines and expanded timeline details. | In langen Verläufen und aufgeklappten Verlaufsdetails nur Zeilen in der Nähe rendern. |  | `src/bb-0.50-10.json` |
 | Move | Verschieben | workspace-route (text) | `src/bb-0.50-26.json` |
-| Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread. | Eine Sitzung zwischen Agents und Rechnern verschieben, in beide Richtungen – einen bb-Thread an einen anderen Anbieter übergeben (optional auch an einen anderen registrierten Rechner, samt nicht committeter Arbeit) oder eine externe Sitzung von Claude Code / Codex / Gemini CLI / OpenCode, lokal oder remote, als bb-Thread übernehmen. |  | `src/bb-0.50-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

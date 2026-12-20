@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Custom agents | Agentes personalizados | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Custom date and time | Fecha y hora personalizadas | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | Entornos personalizados, plugins de máquina y control del navegador | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | Instrucciones propias | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
@@ -1009,6 +1010,5 @@
 | Loading image… | Cargando imagen… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
 | Loading latest messages… | Cargando los últimos mensajes… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading launch options… | Cargando opciones de inicio… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
-| Loading limits… | Cargando límites… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

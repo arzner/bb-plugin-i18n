@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload usage data | Recarregar dados de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload window | Recarregar janela | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reloading file | Recarregando arquivo | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reloading usage data | Recarregando dados de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
@@ -256,7 +257,7 @@
 | Saved drafts, browser annotations, and live browser previews | Rascunhos salvos, anotações do navegador e prévias ao vivo do navegador | SettingsView (headline) | `src/bb-0.51-05.json` |
 | Saved secret · enter to replace | Segredo salvo · digite para substituir | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
 | Saving name | Salvando nome | inline-rename-editor, plugin thread-list (aria-label, text) | `src/bb-0.51-05.json` |
-| Saving the filesystem before terminating compute. | Salvando o sistema de arquivos antes de encerrar a computação. | server (statusMessage) | `src/bb-0.52-03.json` |
+| Saving the filesystem before terminating compute. | Salvando o sistema de arquivos antes de encerrar os recursos computacionais. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Saving… | Salvando… | AddMachineDialog, ProjectsSettingsSection, QueuedMessagesList +7 (text, label) | `src/bb-0.51-05.json` |
 | Scan | Varrer | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan again | Procurar de novo | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
@@ -655,6 +656,7 @@
 | Started workflow | Fluxo de trabalho iniciado | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
 | Starting | Iniciando | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
 | Starting background command | Iniciando comando em segundo plano | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Starting enrolled machine | Iniciando a máquina registrada | server (report.step) | `src/bb-0.52-03.json` |
 | Starting sign in… | Iniciando o login… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
 | Starting terminal | Iniciando terminal | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
 | Starting terminal… | Iniciando terminal… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
@@ -808,7 +810,7 @@
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | A cópia local é excluída, incluindo os arquivos ignorados. A branch dela é mantida. Isto não pode ser desfeito. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | O ID do cliente de um app OAuth que você registrou no serviço de login do servidor, para serviços que não deixam o bb se registrar sozinho | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | Não foi possível carregar a caixa de mensagem. | index (message) | `src/bb-0.51-06.json` |
-| The compute and its saved snapshots are deleted. Its environments remain as read-only history. | A computação e seus snapshots salvos são excluídos. Os ambientes dela permanecem como histórico somente leitura. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Os recursos computacionais e seus snapshots salvos são excluídos. Os ambientes permanecem como histórico somente leitura. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
 | The copied image could not be attached | Não foi possível anexar a imagem copiada | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | A conta atual do Account Pooler está temporariamente limitada. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | The definition changed or is no longer available. | A definição mudou ou não está mais disponível. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -1005,7 +1007,5 @@
 | Thread context | Contexto da conversa | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
 | Thread context before sending | Contexto da conversa antes de enviar | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
 | Thread defaults | Padrões de conversa | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
-| Thread deleted | Conversa excluída | index (title) | `src/bb-0.51-07.json` |
-| Thread deleted from cold storage | Conversa excluída do armazenamento frio | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

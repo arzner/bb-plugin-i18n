@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show pull request above the composer | Показывать пул-реквест над полем ввода | plugin github-pr-status (label) | `src/wave5.json` |
 | Show QR for phone | Показать QR-код для телефона |  | `src/wave2-07.json` |
 | Show queued messages | Показать сообщения в очереди |  | `src/wave2-01.json` |
 | Show raw provider events bb does not recognize. Development builds always show these events. | Показывать необработанные события провайдера, которые не распознаёт bb. В сборках для разработки такие события показываются всегда. |  | `src/wave2-02.json` |
@@ -212,6 +213,7 @@
 | Started workflow | Воркфлоу запущен | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.50-plugins.json` |
 | Starting | Запуск | ToolsView, plugin tasks (label) | `src/bb-0.50.json` |
 | Starting background command | Запускает фоновую команду | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
+| Starting enrolled machine | Запуск подключённой машины | server (report.step) | `src/bb-0.52-03.json` |
 | Starting sign in… | Начало входа… | OnboardingFirstRun (startingSignIn) | `src/wave6.json` |
 | Starting sign-in… | Начало входа… | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Starting terminal | Запуск терминала | ThreadTerminalPanel (aria-label) | `src/bb-0.50.json` |
@@ -1005,7 +1007,5 @@
 | Use bb from your phone | Пользуйся bb с телефона |  | `src/bb-0.50.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском или украинском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском или испанском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском или бразильском португальском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском, бразильском португальском или корейском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются. |  | `core.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

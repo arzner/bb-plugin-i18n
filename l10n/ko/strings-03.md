@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading limits… | 한도 불러오는 중… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
 | Loading memories… | 메모리 불러오는 중… | plugin memory (text) | `src/bb-0.51-09.json` |
 | Loading microphones | 마이크 불러오는 중 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | 마이크를 불러오는 중입니다. | SettingsView (text) | `src/bb-0.51-04.json` |
@@ -1013,6 +1014,5 @@
 | Reload the active embedded browser page. | 활성 내장 브라우저 페이지를 다시 불러옵니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window, bypassing the cache. | 캐시를 무시하고 현재 bb 데스크톱 창을 다시 불러옵니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window. | 현재 bb 데스크톱 창을 다시 불러옵니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload usage data | 사용량 데이터 다시 불러오기 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

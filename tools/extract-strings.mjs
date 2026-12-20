@@ -489,8 +489,25 @@ export function isHostStatusMessage(node) {
  * the step of a thread's setup.
  */
 export function isReportedStep(node) {
-  const call = node.parent;
-  if (!call || !ts.isCallExpression(call) || call.arguments[0] !== node) return false;
+  // Climb to the argument through the branches of `a ? "x" : "y"`, a
+  // fallback (`a ?? "x"`) and parentheses, never through a condition
+  // (bb 0.52's enrollment: `state === "enrolled" ? "Starting enrolled
+  // machine" : "Bootstrapping machine"`).
+  let argument = node;
+  for (;;) {
+    const parent = argument.parent;
+    if (!parent) return false;
+    if (ts.isParenthesizedExpression(parent)) argument = parent;
+    else if (ts.isConditionalExpression(parent) && parent.condition !== argument) argument = parent;
+    else if (
+      ts.isBinaryExpression(parent) &&
+      [ts.SyntaxKind.BarBarToken, ts.SyntaxKind.QuestionQuestionToken].includes(parent.operatorToken.kind)
+    )
+      argument = parent;
+    else break;
+  }
+  const call = argument.parent;
+  if (!call || !ts.isCallExpression(call) || call.arguments[0] !== argument) return false;
   const callee = call.expression;
   if (!ts.isPropertyAccessExpression(callee) || callee.name.text !== "step") return false;
   const target = callee.expression;

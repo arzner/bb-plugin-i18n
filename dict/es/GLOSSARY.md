@@ -60,7 +60,7 @@ end. The dictionary awaits a review by a native speaker.
 | terminal | terminal | la terminal |
 | filesystem | sistema de archivos | |
 | snapshot (of a sandbox or a filesystem) | instantánea | |
-| compute (a cloud machine's running resource) | equipo de cómputo | |
+| compute (a cloud machine's running resource) | recursos de cómputo | plural: «detener los recursos de cómputo» |
 | panel / pane | panel | |
 | sidebar | barra lateral | |
 | composer | cuadro de mensaje | the message box |

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Spend control | Ausgabenkontrolle | plugin provider-codex (label) | `src/bb-0.50-36.json` |
 | Split | Geteilt | plugin git, plugin theme-preview (text, label) | `src/bb-0.50-30.json` |
 | Split diff view | Geteilte Diff-Ansicht |  | `src/bb-0.50-13.json` |
 | Split sizes must match its child count | Die Größen der Aufteilung müssen der Anzahl ihrer Elemente entsprechen | index (message) | `src/bb-0.50-04.json` |
@@ -54,6 +55,7 @@
 | Started workflow | Workflow gestartet | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.50-36.json` |
 | Starting | Wird gestartet | ToolsView, plugin tasks (label) | `src/bb-0.50-05.json` |
 | Starting background command | Startet Hintergrundbefehl | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
+| Starting enrolled machine | Registrierter Rechner wird gestartet | server (report.step) | `src/bb-0.52-03.json` |
 | Starting sign in… | Anmeldung wird gestartet… | OnboardingFirstRun (startingSignIn) | `src/bb-0.50-16.json` |
 | Starting sign-in… | Anmeldung wird gestartet… | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Starting terminal | Terminal wird gestartet | ThreadTerminalPanel (aria-label) | `src/bb-0.50-24.json` |
@@ -1005,7 +1007,5 @@
 | Who can use it | Wer es nutzen kann | plugin mcp-gateway (aria-label, text, label) | `src/bb-0.52-02.json` |
 | Window and layout | Fenster und Layout | app-command-metadata (label) | `src/bb-0.50-04.json` |
 | Windows (via WSL), Linux \& remote machines | Windows (über WSL), Linux \& entfernte Rechner |  | `src/bb-0.50-15.json` |
-| Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo. | Windows-Netzwerkpfade werden nicht unterstützt. Verbinde die Freigabe mit einem Laufwerksbuchstaben und verwende einen Pfad wie C:\\Users\\me\\repo. | index (text) | `src/bb-0.50-04.json` |
-| Wire up the tasks CLI | Die Tasks-CLI anbinden |  | `src/bb-0.50-15.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

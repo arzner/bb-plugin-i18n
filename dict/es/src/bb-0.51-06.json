@@ -1005,7 +1005,7 @@
  },
  {
   "en": "The compute and its saved snapshots are deleted. Its environments remain as read-only history.",
-  "es": "Se eliminan el equipo de cómputo y sus instantáneas guardadas. Sus entornos quedan como historial de solo lectura."
+  "es": "Se eliminan los recursos de cómputo y sus instantáneas guardadas. Sus entornos quedan como historial de solo lectura."
  },
  {
   "en": "The file target is not available on its declared host.",

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 環境のリポジトリで origin（origin がない場合は唯一のリモート）のフェッチをバックグラウンドで開始します。リポジトリごとに最大30秒に1回です。更新されたブランチは branches で届きます。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-05.json` |
 | Start a task at your desk, then check on it from anywhere. Change these later in Settings. | デスクでタスクを始めて、どこからでも進み具合を確認できます。これらは後で設定から変更できます。 | OnboardingFirstRun (description) | `src/bb-0.51-05.json` |
 | Start a thread in the active project. | 現在のプロジェクトでスレッドを開始します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Start again | 最初からやり直す | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
@@ -27,6 +28,7 @@
 | Started workflow | ワークフローを開始しました | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-10.json` |
 | Starting | 起動中 | ToolsView, plugin tasks (label) | `src/bb-0.51-05.json` |
 | Starting background command | バックグラウンドコマンドを開始中 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Starting enrolled machine | 登録済みのマシンを起動しています | server (report.step) | `src/bb-0.52-05.json` |
 | Starting sign in… | サインインを開始しています… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-05.json` |
 | Starting sign-in… | サインインを開始中… | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Starting terminal | ターミナルを起動中 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-05.json` |

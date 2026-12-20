@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ready to connect devices. | 已准备好连接设备。 |  | `src/bb-0.51-04.json` |
 | Ready to merge | 可以合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | Reasoning | 推理 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks (aria-label, text, label) | `src/bb-0.51-07.json` |
 | Rebase | 变基 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
@@ -981,6 +982,7 @@
 | Started workflow | 已启动工作流 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-10.json` |
 | Starting | 正在启动 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
 | Starting background command | 正在启动后台命令 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Starting enrolled machine | 正在启动已注册的机器 | server (report.step) | `src/bb-0.52-03.json` |
 | Starting sign in… | 正在开始登录… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-07.json` |
 | Starting sign-in… | 正在开始登录… | plugin account-pool (text) | `src/bb-0.51-04.json` |
 | Starting terminal | 正在启动终端 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-14.json` |
@@ -1005,7 +1007,5 @@
 | Steer when ready (Enter) | 就绪时引导（Enter） |  | `core.json` |
 | Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-05.json` |
 | Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 停止空闲达到此时长的智能体以释放内存。对话会保留历史，并在你发送下一条消息时继续。每 5 分钟检查一次。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| Stop all and move | 全部停止并迁移 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| Stop and add text | 停止并添加文本 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

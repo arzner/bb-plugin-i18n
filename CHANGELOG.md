@@ -14,8 +14,11 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   issues in Settings. The snapshot of bb's strings now reads these messages
   from the server bundle (`statusMessage` of `updateHost`/`insertHost`) and
   the steps providers report (`report.step(…)`, the Modal sandbox's
-  "Snapshotting the filesystem…", the manual machine's enrollment steps), so
-  a new bb release brings its new messages along: 13 strings in bb 0.52.0.
+  "Snapshotting the filesystem…", the manual machine's enrollment steps, also
+  each branch of a conditional step), so a new bb release brings its new
+  messages along: 15 strings in bb 0.52.0. Spanish and Brazilian Portuguese
+  word a cloud machine's compute as «recursos de cómputo» and «recursos
+  computacionais», also in the existing warning about removing a machine.
   A message with an error inside ("Machine resume failed: …") stays
   English, the line around it translated.
 

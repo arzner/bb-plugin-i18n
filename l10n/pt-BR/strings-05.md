@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread deleted | Conversa excluída | index (title) | `src/bb-0.51-07.json` |
+| Thread deleted from cold storage | Conversa excluída do armazenamento frio | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread details | Detalhes da conversa | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
 | Thread failed | A conversa falhou | index (title) | `src/bb-0.51-07.json` |
 | Thread file links are only available when the thread has an environment. | Links de arquivos da conversa só estão disponíveis quando a conversa tem um ambiente. | thread-detail (text) | `src/bb-0.51-07.json` |

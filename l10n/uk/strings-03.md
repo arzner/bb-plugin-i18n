@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading launch options… | Завантаження параметрів запуску… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Loading limits… | Завантаження лімітів… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
 | Loading memories… | Завантаження спогадів… | plugin memory (text) | `src/bb-0.51-09.json` |
 | Loading microphones | Завантаження мікрофонів | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
@@ -1013,6 +1014,5 @@
 | Reload provider usage | Оновити використання провайдера | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload the active embedded browser page. | Перезавантажити активну сторінку вбудованого браузера. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window, bypassing the cache. | Перезавантажити поточне вікно bb без кешу. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload the current bb desktop window. | Перезавантажити поточне вікно bb. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

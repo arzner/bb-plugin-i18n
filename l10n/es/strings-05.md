@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread deleted from cold storage | Hilo eliminado del almacenamiento en frío | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Thread details | Detalles del hilo | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
 | Thread failed | El hilo falló | index (title) | `src/bb-0.51-07.json` |
 | Thread file links are only available when the thread has an environment. | Los enlaces a archivos del hilo solo están disponibles cuando el hilo tiene un entorno. | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread file links must use absolute file paths. | Los enlaces a archivos del hilo deben usar rutas absolutas. | thread-detail (text) | `src/bb-0.51-07.json` |

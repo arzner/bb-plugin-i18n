@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread deleted | 스레드 삭제됨 | index (title) | `src/bb-0.51-07.json` |
+| Thread deleted from cold storage | 콜드 스토리지에서 스레드 삭제됨 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread details | 스레드 세부 정보 | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
 | Thread failed | 스레드 실패 | index (title) | `src/bb-0.51-07.json` |
 | Thread file links are only available when the thread has an environment. | 스레드 파일 링크는 스레드에 환경이 있을 때만 사용할 수 있습니다. | thread-detail (text) | `src/bb-0.51-07.json` |

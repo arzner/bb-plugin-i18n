@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin examples | プラグインの例 | ToolsView (tablistLabel) | `src/bb-0.51-04.json` |
 | Plugin files are missing. | プラグインのファイルが見つかりません。 | ToolsView (text) | `src/bb-0.51-04.json` |
 | Plugin Guide is unavailable in the catalog. | カタログにプラグインガイドがありません。 | ToolsView (text) | `src/bb-0.51-04.json` |
 | Plugin install cancelled | プラグインのインストールをキャンセルしました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
@@ -470,7 +471,7 @@
 | Resumed agent | エージェントを再開しました | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Resuming | 再開中 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 | Resuming agent | エージェントを再開中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
-| Resuming… | 再開しています… | server (statusMessage) | `src/bb-0.52-05.json` |
+| Resuming… | 再開中… | server (statusMessage) | `src/bb-0.52-05.json` |
 | Retention (days) | データ保持期間（日） | plugin workflows (label) | `src/bb-0.51-10.json` |
 | Retention days | 保持日数 | plugin workflows (label) | `src/bb-0.51-10.json` |
 | Retry | 再試行 | OnboardingFirstRun, SettingsView, ThreadTerminalPanel +16 (action, actionTooltip, buttonLabel +3) | `src/bb-0.51-05.json` |
@@ -1005,6 +1006,5 @@
 | Star prompt | プロンプトにスターを付ける | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
 | Starred | スター付き | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Start | 開始 | plugin github (text) | `src/bb-0.51-09.json` |
-| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 環境のリポジトリで origin（origin がない場合は唯一のリモート）のフェッチをバックグラウンドで開始します。リポジトリごとに最大30秒に1回です。更新されたブランチは branches で届きます。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

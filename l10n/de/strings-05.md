@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Quit the browser first so its cookie database can be read. | Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann. | plugin-frontend (browserRunning) | `src/bb-0.50-22.json` |
 | Quota switch threshold | Schwelle für den Kontingentwechsel | plugin account-pool (aria-label, label) | `src/bb-0.50-27.json` |
 | Quota used | Kontingent genutzt | plugin provider-usage (text) | `src/bb-0.52-01.json` |
 | Quote | Zitat | plugin tasks, thread-detail (label, text) | `src/bb-0.50-18.json` |
@@ -1006,6 +1007,5 @@
 | Special Case Handling | Behandlung von Sonderfällen |  | `src/bb-0.50-13.json` |
 | Specific hosts | Bestimmte Hosts | plugin keep-awake (aria-label, text) | `src/bb-0.50-31.json` |
 | Speed | Geschwindigkeit | ModelReasoningMenu (aria-label, text) | `src/bb-0.50-16.json` |
-| Spend control | Ausgabenkontrolle | plugin provider-codex (label) | `src/bb-0.50-36.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

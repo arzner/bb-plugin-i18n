@@ -1,5 +1,9 @@
 [
  {
+  "en": "Bootstrapping machine",
+  "uk": "Початкове налаштування машини"
+ },
+ {
   "en": "Creating the sandbox…",
   "uk": "Створення пісочниці…"
  },
@@ -46,6 +50,10 @@
  {
   "en": "Snapshotting the filesystem…",
   "uk": "Створення знімка файлової системи…"
+ },
+ {
+  "en": "Starting enrolled machine",
+  "uk": "Запуск зареєстрованої машини"
  },
  {
   "en": "Waiting for machine connection",

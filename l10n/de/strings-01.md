@@ -575,6 +575,7 @@
 | Blue | Blau | SettingsView, plugin tasks (blue, label) | `src/bb-0.50-21.json` |
 | Board | *same as English* | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Bold | Fett | core, plugin tasks (label, text) | `src/bb-0.50-34.json` |
+| Bootstrapping machine | Rechner wird eingerichtet | server (report.step) | `src/bb-0.52-03.json` |
 | Branch | *same as English* | PluginBranchPicker, plugin environment-project-checkout, plugin git +3 (anchor, aria-label, label +3) | `src/bb-0.50-17.json` |
 | Branch changes are unavailable because this checkout could not be inspected. | Branch-Änderungen sind nicht verfügbar, weil dieser Checkout nicht untersucht werden konnte. | plugin environment-project-checkout (guidance) | `src/bb-0.50-30.json` |
 | Branch checkout is unavailable right now. | Das Auschecken von Branches ist gerade nicht verfügbar. |  | `src/bb-0.50-06.json` |
@@ -1011,6 +1012,5 @@
 | comma, separated | durch Kommas getrennt | plugin memory (placeholder) | `src/bb-0.50-31.json` |
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Kommagetrennte Liste „owner/repo“, die zusätzlich zu den aus BB-Projekten erkannten Repositorys verfolgt wird. | plugin github (description) | `src/bb-0.50-35.json` |
 | Command | Befehl | index (text) | `src/bb-0.50-02.json` |
-| Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

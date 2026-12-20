@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading limits… | Carregando limites… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
 | Loading memories… | Carregando memórias… | plugin memory (text) | `src/bb-0.51-09.json` |
 | Loading microphones | Carregando microfones | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | Carregando microfones. | SettingsView (text) | `src/bb-0.51-04.json` |
@@ -1013,6 +1014,5 @@
 | Reload the active embedded browser page. | Recarregar a página ativa do navegador embutido. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window, bypassing the cache. | Recarregar a janela atual do bb para desktop, ignorando o cache. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window. | Recarregar a janela atual do bb para desktop. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload usage data | Recarregar dados de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

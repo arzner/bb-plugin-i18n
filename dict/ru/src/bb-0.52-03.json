@@ -1,5 +1,9 @@
 [
  {
+  "en": "Bootstrapping machine",
+  "ru": "Первичная настройка машины"
+ },
+ {
   "en": "Creating the sandbox…",
   "ru": "Создание песочницы…"
  },
@@ -46,6 +50,10 @@
  {
   "en": "Snapshotting the filesystem…",
   "ru": "Создание снимка файловой системы…"
+ },
+ {
+  "en": "Starting enrolled machine",
+  "ru": "Запуск подключённой машины"
  },
  {
   "en": "Waiting for machine connection",

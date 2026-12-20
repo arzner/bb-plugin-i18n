@@ -6,10 +6,11 @@
  * under the breadcrumb of the machine's page ("Pausing · <message> · Linux ·
  * paired 2m ago", MachineSettingsView), the notice below it (`role="status"`,
  * "Machine maintenance") and the machine's entry among the issues in Settings
- * (SettingsView). bb's own messages are in the snapshot
- * (tools/extract-strings.mjs reads them from the server bundle) and are
- * translated in every language; a message bb does not write itself (a
- * provider's error) stays as written, with the line translated around it.
+ * (SettingsView, a single machine whose cleanup failed). bb's own messages
+ * are in the snapshot (tools/extract-strings.mjs reads them from the server
+ * bundle) and are translated in every language; a message bb does not write
+ * itself (a provider's error) stays as written, with the line translated
+ * around it.
  */
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -41,7 +42,8 @@ const MESSAGES = [
   ["Pausing", "Snapshotting the filesystem…"],
   ["Resuming", "Resuming…"],
   ["Resuming", "Restoring the sandbox…"],
-  ["Removing", "Machine suspension was interrupted; recovery will use the last persisted provider resource."],
+  // Written while the phase is still `suspending`, before bb resumes the machine.
+  ["Pausing", "Machine suspension was interrupted; recovery will use the last persisted provider resource."],
   ["Cleanup failed", "Environment cleanup failed"],
 ] as const;
 
@@ -77,13 +79,21 @@ describe.each(REGISTRY)("a machine's lifecycle message in %s (#174)", (locale) =
     return `${head} · ${message} · ${plain.slice(head.length + 3)}`;
   };
 
-  it.each(MESSAGES)("translates %s with bb's message \"%s\" on the page and in Settings", (status, message) => {
+  it.each(MESSAGES)("translates %s with bb's message \"%s\" on the machine's page", (status, message) => {
     const translated = words(message);
     expect(translated).not.toBe(message);
-    start(machinePage(`${status} · ${message} · Linux · paired 2m ago`, message) + issue(message));
+    start(machinePage(`${status} · ${message} · Linux · paired 2m ago`, message));
     expect(text("line")).toBe(lineAround(status, translated));
     expect(text("notice")).toBe(translated);
-    expect(text("issue")).toBe(translated);
+  });
+
+  it("translates the message of a machine whose cleanup failed among the issues in Settings", () => {
+    // Settings shows the bare message for a single machine whose cleanup
+    // failed; a pause or a resume is no issue there.
+    const message = "Environment cleanup failed";
+    start(issue(message));
+    expect(text("issue")).toBe(words(message));
+    expect(text("issue")).not.toBe(message);
   });
 
   it("keeps a message bb does not write itself, and translates the line around it", () => {

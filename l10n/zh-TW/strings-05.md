@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread deleted | 對話已刪除 | index (title) | `src/bb-0.51-07.json` |
+| Thread deleted from cold storage | 已從冷儲存中刪除對話 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread details | 對話詳細資訊 | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
 | Thread failed | 對話失敗 | index (title) | `src/bb-0.51-07.json` |
 | Thread file links are only available when the thread has an environment. | 只有當對話有環境時，對話中的檔案連結才可用。 | thread-detail (text) | `src/bb-0.51-07.json` |

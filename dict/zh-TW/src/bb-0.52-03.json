@@ -1,5 +1,9 @@
 [
  {
+  "en": "Bootstrapping machine",
+  "zh-TW": "正在初始化機器"
+ },
+ {
   "en": "Creating the sandbox…",
   "zh-TW": "正在建立沙箱…"
  },
@@ -46,6 +50,10 @@
  {
   "en": "Snapshotting the filesystem…",
   "zh-TW": "正在為檔案系統建立快照…"
+ },
+ {
+  "en": "Starting enrolled machine",
+  "zh-TW": "正在啟動已註冊的機器"
  },
  {
   "en": "Waiting for machine connection",

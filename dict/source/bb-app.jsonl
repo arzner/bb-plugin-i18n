@@ -672,6 +672,7 @@
 {"en":"Book a dentist appointment","where":["plugin:tasks/server"],"as":["title"]}
 {"en":"Bool","where":["thread-detail"],"as":["text"]}
 {"en":"Boolean","where":["thread-detail"],"as":["text"]}
+{"en":"Bootstrapping machine","where":["server"],"as":["report.step"]}
 {"en":"Bot","where":["plugin-ui","plugin:provider-usage/app","plugin:tasks/app"],"as":["agents-and-providers","fallback"]}
 {"en":"Brain","where":["plugin-ui"],"as":["memory-and-context"]}
 {"en":"Branch","where":["PluginBranchPicker","plugin:environment-project-checkout/app","plugin:git/app","plugin:plugin-api-docs/app","plugin:theme-preview/app","thread-detail"],"as":["anchor","aria-label","label","mobileTitle","rowLabel","text"]}
@@ -5541,6 +5542,7 @@
 {"en":"Started workflow","where":["plugin:provider-claude-code/host","plugin:workflows/server"],"as":["completed"]}
 {"en":"Starting","where":["ToolsView","plugin:tasks/app"],"as":["label"]}
 {"en":"Starting background command","where":["plugin:provider-claude-code/host"],"as":["pending"]}
+{"en":"Starting enrolled machine","where":["server"],"as":["report.step"]}
 {"en":"Starting sign in…","where":["OnboardingFirstRun"],"as":["startingSignIn"]}
 {"en":"Starting sign-in…","where":["plugin:account-pool/app"],"as":["children"]}
 {"en":"Starting terminal","where":["ThreadTerminalPanel"],"as":["aria-label"]}

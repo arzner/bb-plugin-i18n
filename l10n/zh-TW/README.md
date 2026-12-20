@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4416 |
+| translated | 4418 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom agents |
-| [2](strings-02.md) | Custom date and time | Loading limits… |
-| [3](strings-03.md) | Loading memories… | Reload usage data |
-| [4](strings-04.md) | Reload window | Thread deleted from cold storage |
-| [5](strings-05.md) | Thread details | → rendering first cut |
+| [1](strings-01.md) | % left | Custom |
+| [2](strings-02.md) | Custom agents | Loading launch options… |
+| [3](strings-03.md) | Loading limits… | Reload the current bb desktop window. |
+| [4](strings-04.md) | Reload usage data | Thread defaults |
+| [5](strings-05.md) | Thread deleted | → rendering first cut |
 
 ## Templates
 

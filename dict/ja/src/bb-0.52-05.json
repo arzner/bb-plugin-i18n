@@ -1,5 +1,9 @@
 [
  {
+  "en": "Bootstrapping machine",
+  "ja": "マシンをセットアップしています"
+ },
+ {
   "en": "Creating the sandbox…",
   "ja": "サンドボックスを作成しています…"
  },
@@ -29,7 +33,7 @@
  },
  {
   "en": "Resuming…",
-  "ja": "再開しています…"
+  "ja": "再開中…"
  },
  {
   "en": "Run the enrollment command shown below",
@@ -46,6 +50,10 @@
  {
   "en": "Snapshotting the filesystem…",
   "ja": "ファイルシステムのスナップショットを作成しています…"
+ },
+ {
+  "en": "Starting enrolled machine",
+  "ja": "登録済みのマシンを起動しています"
  },
  {
   "en": "Waiting for machine connection",

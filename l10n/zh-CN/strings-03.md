@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Fetching URL | 正在获取 URL |  | `src/bb-0.51-02.json` |
 | Fetching: | 正在获取： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Fewer models | 更少模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Fewest first | 最少的在前 | ToolsView (asc) | `src/bb-0.51-14.json` |
@@ -1009,6 +1010,5 @@
 | Needs attention | 需要关注 | ToolsView (label) | `src/bb-0.51-06.json` |
 | needs attention | 需要关注 |  | `core.json` |
 | Needs configuration | 需要配置 | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-06.json` |
-| Needs input | 需要输入 | thread-detail (aria-label) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

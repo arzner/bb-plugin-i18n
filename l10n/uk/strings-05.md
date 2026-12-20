@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread defaults | Типові параметри тредів | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
+| Thread deleted | Тред видалено | index (title) | `src/bb-0.51-07.json` |
 | Thread deleted from cold storage | Тред видалено з холодного сховища | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread details | Подробиці треду | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
 | Thread failed | Тред завершився з помилкою | index (title) | `src/bb-0.51-07.json` |

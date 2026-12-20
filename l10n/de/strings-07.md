@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo. | Windows-Netzwerkpfade werden nicht unterstützt. Verbinde die Freigabe mit einem Laufwerksbuchstaben und verwende einen Pfad wie C:\\Users\\me\\repo. | index (text) | `src/bb-0.50-04.json` |
+| Wire up the tasks CLI | Die Tasks-CLI anbinden |  | `src/bb-0.50-15.json` |
 | Won't fix | Wird nicht behoben |  | `src/bb-0.50-15.json` |
 | Work in a project | In einem Projekt arbeiten | root-compose (text) | `src/bb-0.50-17.json` |
 | Work in a project checkout on this machine. | In einem Projekt-Checkout auf diesem Rechner arbeiten. | plugin environment-project-checkout (description) | `src/bb-0.50-35.json` |

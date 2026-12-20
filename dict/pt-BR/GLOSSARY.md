@@ -80,7 +80,7 @@ conectar», «Ela se fecha sozinha».
 | terminal | terminal | o terminal |
 | filesystem | sistema de arquivos | |
 | snapshot (of a sandbox or a filesystem) | snapshot | o snapshot |
-| compute (a cloud machine's running resource) | computação | |
+| compute (a cloud machine's running resource) | recursos computacionais | plural: «encerrar os recursos computacionais» |
 | panel / pane | painel | |
 | sidebar | barra lateral | |
 | composer | caixa de mensagem | the message box |
