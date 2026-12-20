@@ -450,6 +450,109 @@ describe("a row's {list} (#122)", () => {
   });
 });
 
+describe("a work summary's later concepts after a row's last piece (#263)", () => {
+  const TEMPLATES = compilePatterns(
+    "ru",
+    [
+      { en: "{n} file|{n} files", text: "{n} файл|{n} файла|{n} файлов" },
+      { en: "{n} search|{n} searches", text: "{n} поиск|{n} поиска|{n} поисков" },
+      { en: "Edited {n} file|Edited {n} files", text: "Изменено: {n} файл|Изменено: {n} файла|Изменено: {n} файлов" },
+      { en: "Ran {n} command|Ran {n} commands", text: "Выполнено: {n} команда|Выполнено: {n} команды|Выполнено: {n} команд" },
+      { en: "Running {n} command|Running {n} commands", text: "Выполняется: {n} команда|Выполняется: {n} команды|Выполняется: {n} команд" },
+    ],
+    { workSummaries: true },
+  );
+  const EXPLORED: RowEntry = { en: `${A}Explored ${B}{list}`, text: `${A}Исследовано: ${B}{list}` };
+  const UPDATED: RowEntry = {
+    en: `${A}Updated ${B}plan {n} time|${A}Updated ${B}plan {n} times`,
+    text: `${A}План обновлён ${B}{n} раз|${A}План обновлён ${B}{n} раза|${A}План обновлён ${B}{n} раз`,
+  };
+  const UPDATING: RowEntry = { en: `${A}Updating ${B}plan`, text: `${A}Обновление ${B}плана` };
+  const SEARCHED: RowEntry = { en: `${A}Searched ${B}for {name}`, text: `${A}Выполнен поиск ${B}«{name}»` };
+  const options = {
+    list: (value: string) => TEMPLATES.translateList(value),
+    summaryTail: (key: string) => TEMPLATES.summaryTail(key),
+    onInvalid: (error: Error) => {
+      throw error;
+    },
+  };
+  const rules = compileRows("ru", [EXPLORED, UPDATED, UPDATING, SEARCHED], options)!;
+
+  it("shows the row of the first concept with the later concepts after its last piece", () => {
+    expect(rules.match(pieces("Explored", "3 files, 1 search, edited 2 files, ran 1 command"), 0)?.texts).toEqual([
+      "Исследовано:",
+      "3 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда",
+    ]);
+    expect(rules.match(pieces("Updated", "plan 2 times, ran 1 command"), 0)?.texts).toEqual([
+      "План обновлён",
+      "2 раза; выполнено: 1 команда",
+    ]);
+    expect(rules.match(pieces("Updating", "plan, running 2 commands"), 1)?.texts).toEqual([
+      "Обновление",
+      "плана; выполняется: 2 команды",
+    ]);
+  });
+
+  it("knows the piece with later concepts for the slot it fits", () => {
+    expect(rules.slotsOf("3 files, 1 search, edited 2 files", "3 files, 1 search, edited 2 files")).toBe(
+      rules.slotsOf("3 files, 1 search", "3 files, 1 search"),
+    );
+    expect(rules.slotsOf("plan 2 times, ran 1 command", "plan 2 times, ran 1 command")).toBe(
+      rules.slotsOf("plan 2 times", "plan 2 times"),
+    );
+    expect(rules.slotsOf("plan, running 1 command", "plan, running 1 command")).toBe(rules.slotsOf("plan", "plan"));
+    expect(rules.triggers("plan 2 times, ran 1 command")).toBe(true);
+  });
+
+  it("takes no later concept without a translation, after a name, or without the option", () => {
+    expect(rules.match(pieces("Explored", "3 files, viewed 1 image"), 0)).toBeNull();
+    expect(rules.slotsOf("3 files, viewed 1 image", "3 files, viewed 1 image")).toBe("");
+    // A query is the agent's: "for x, ran 1 command" stays one name.
+    expect(rules.match(pieces("Searched", "for x, ran 1 command"), 0)?.texts).toEqual([
+      "Выполнен поиск",
+      "«x, ran 1 command»",
+    ]);
+    const bare = compileRows("ru", [EXPLORED, UPDATED], { list: options.list })!;
+    expect(bare.match(pieces("Explored", "3 files, edited 2 files"), 0)).toBeNull();
+    expect(bare.match(pieces("Updated", "plan 2 times, ran 1 command"), 0)).toBeNull();
+  });
+
+  it("reads the row piece by piece where the user's entry translates the whole piece (#276 review)", () => {
+    const mine = compileRows("ru", [UPDATING], { ...options, overridden: { "plan, running 2 commands": "МОЁ" } })!;
+    const found = mine.match(pieces("Updating", "plan, running 2 commands"), 0);
+    expect(found?.pieceWise).toBe(true);
+    expect(found?.texts).toEqual(["Updating", "plan, running 2 commands"]);
+    expect(mine.match(pieces("Updating", "plan, running 1 command"), 0)?.pieceWise).toBeUndefined();
+  });
+
+  it("splits a piece's later concepts off once, whatever entries are laid over it (#276 review)", () => {
+    let calls = 0;
+    const counted = compileRows("ru", [EXPLORED, UPDATED, UPDATING, SEARCHED], {
+      ...options,
+      summaryTail: (key: string) => {
+        calls += 1;
+        return TEMPLATES.summaryTail(key);
+      },
+    })!;
+    for (let index = 0; index < 10; index += 1) {
+      counted.slotsOf("3 files, 1 search, edited 2 files, ran 1 command", "3 files, 1 search, edited 2 files, ran 1 command");
+      counted.match(pieces("Explored", "3 files, 1 search, edited 2 files, ran 1 command"), 0);
+      counted.match(pieces("Explored", "3 files, 1 search, edited 2 files, ran 1 command"), 1);
+    }
+    expect(calls).toBe(1);
+    // A text without ", " is never split.
+    counted.match(pieces("Updated", "plan 2 times"), 0);
+    expect(calls).toBe(1);
+  });
+
+  it("reads the rest of a row read piece by piece as a label of its own", () => {
+    const mine = compileRows("ru", [EXPLORED], { ...options, overridden: { Explored: "Изучено" } })!;
+    const found = mine.match(pieces("Explored", "3 files, edited 2 files"), 0);
+    expect(found?.pieceWise).toBe(true);
+    expect(found?.texts).toEqual(["Explored", "3 files, edited 2 files"]);
+  });
+});
+
 describe("parseRowEntries", () => {
   const parse = (items: unknown) => parseRowEntries(items, { lang: "ru", source: "dict/ru/rows.json" });
 

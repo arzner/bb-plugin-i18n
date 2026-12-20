@@ -52,6 +52,33 @@
  *   (a work summary's status, "2 errors, 1 interrupted", #264), its words
  *   those of its items. Row entries take a `{list}` too (rows.ts,
  *   `PatternMatcher.translateList`).
+ * - A work summary of several concepts (`CompileOptions.workSummaries`,
+ *   #263) is no template of its own: bb 0.52 builds it (thread-detail `Pd`,
+ *   `Ad`) from one summary per concept of work ("Explored 3 files, 1
+ *   search", "Ran 1 command", "Edited 2 files", …), joined with ", ", each
+ *   one after the first lowercased: "Explored 3 files, 1 search, edited 2
+ *   files, ran 1 command". A text is such a summary only in bb's shape:
+ *   it starts with one of bb's verbs and counts (`SUMMARY_HEAD`; or, the
+ *   rest of a group's header, with counts and goes on with bb's verbs,
+ *   `SUMMARY_REST`), and every later concept is a verb (and "plan" for a
+ *   plan update) and counts, "2 files", "1 search query"
+ *   (`SUMMARY_CONCEPT`); "Ran npm test, edited 2 files" or "Show 1
+ *   project, last 7 days panel" is none and reads as before. The matcher splits
+ *   it where a concept starts (", " and a lowercase verb before a count,
+ *   `NEXT_CONCEPT`), reads each
+ *   concept with bb's capital again, translates it by a template of counts
+ *   (no `{name}`, no `{label}`: "Ran {n} command", not "Ran {name}"), or,
+ *   for "Updating plan", the one concept without a count, by
+ *   `translateLabel` (its exact entry), and joins the translations as the
+ *   language writes such a list (`SUMMARY_JOINS`): a separator of its own,
+ *   and the first letter of a later concept lowercased where the language
+ *   writes the verb so inside a sentence. A summary so split is read so
+ *   or not at all: no other template reads it ("Ran {name}" would take "2
+ *   commands, explored 1 file" for a name). The same holds for the rest of
+ *   a group's header after its verb ("Ran" + "2 commands, explored 1
+ *   file"): its first piece is counts, translated by a count template or
+ *   a lone `{list}`; a row entry takes it with its own first piece and
+ *   the concepts after it (`PatternMatcher.summaryTail`, rows.ts).
  * - `|` in `en` lists alternative English spellings (singular and plural);
  *   each is matched on its own.
  * - `|` in the translation lists plural forms in the CLDR order of the
@@ -117,6 +144,26 @@ export interface PatternMatcher {
    * every item has one.
    */
   translateList(value: string): string | null;
+  /**
+   * A text that ends in the later concepts of a work summary ("3 files, 1
+   * search, edited 2 files, ran 1 command", the rest of a group's header
+   * after its verb): what comes before them as bb wrote it (`head`, "3
+   * files, 1 search"), and their translation joined as the language joins
+   * concepts, its separator first (`text`, «; изменено: 2 файла;
+   * выполнено: 1 команда»). `null` without such concepts, where one of
+   * them has no translation, or where the matcher reads no work summaries
+   * (`CompileOptions.workSummaries`). `translateLabel` translates a
+   * concept without a count ("updating plan"), as `match` takes it.
+   */
+  summaryTail(text: string, translateLabel?: LabelTranslator): { readonly head: string; readonly text: string } | null;
+  /**
+   * Whether a key longer than a label's 240 characters is a work summary
+   * of several concepts, which `match` reads concept by concept, each a
+   * label's length: bb 0.52's longest, every concept with its largest
+   * lists, runs past 240 characters. Up to twice that (`LABEL_CEILING`);
+   * `false` where the matcher reads no work summaries.
+   */
+  isLongSummary(key: string): boolean;
 }
 
 type SlotKind = "number" | "name" | "label" | "list";
@@ -149,8 +196,19 @@ interface CompiledPattern {
   readonly listSlots: readonly string[];
   /** A count template, "{n} file": the template of an item of a `{list}`. */
   readonly countItem: boolean;
+  /**
+   * Every slot a number or a `{list}`, no `{name}` or `{label}`: a template
+   * that may read a concept of a work summary ("Ran {n} command").
+   */
+  readonly countsOnly: boolean;
   /** The `{label…}` slot the template starts with, or `null`. */
   readonly leadingLabel: string | null;
+  /**
+   * The first character of an English that starts with a literal, which
+   * every key it matches starts with (the regex is anchored); `null` where
+   * it starts with a placeholder.
+   */
+  readonly first: string | null;
 }
 
 const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
@@ -175,6 +233,124 @@ const COUNT_ITEM = /^\{n\d*\} [^{}]*$/;
  * writes ASCII marks.
  */
 const ENDS_IN_CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]$/u;
+
+/**
+ * A count as bb writes it in a work summary (thread-detail `Qu`): digits,
+ * a space and a noun of one or two lowercase words ("1 file", "2 search
+ * queries", "3 plugin steps").
+ */
+const SUMMARY_COUNT = String.raw`\d+ [a-z]+(?: [a-z]+)?`;
+/** Counts bb joined with ", " in one concept ("3 files, 1 search"). */
+const SUMMARY_COUNTS = `${SUMMARY_COUNT}(?:, ${SUMMARY_COUNT})*`;
+/**
+ * A count of what bb 0.52 counts in a work summary (`Qu` in `xd`, `Od`,
+ * `kd`, `Dd`, `jd`, `Md`, `Nd`): files, searches, lists, commands,
+ * subagents, tools, plugin steps, search queries, web pages, images, the
+ * plan's times. "1 check" or "1 project" is none.
+ */
+const BB_COUNT = String.raw`\d+ (?:files?|search(?:es)?|lists?|commands?|subagents?|tools?|plugin steps?|search quer(?:y|ies)|web pages?|images?|times?)`;
+const BB_COUNTS = `${BB_COUNT}(?:, ${BB_COUNT})*`;
+/**
+ * The verbs bb 0.52 starts a concept's summary with (thread-detail `Od`,
+ * `kd`, `Dd`, `jd`, `Md`, `Nd`): done and in progress; "Updated plan 2
+ * times" and "Updating plan" start with "Updated" and "Updating".
+ */
+const SUMMARY_VERBS = [
+  "Ran",
+  "Running",
+  "Explored",
+  "Exploring",
+  "Created",
+  "Creating",
+  "Deleted",
+  "Deleting",
+  "Edited",
+  "Editing",
+  "Renamed",
+  "Renaming",
+  "Researched",
+  "Researching",
+  "Viewed",
+  "Viewing",
+  "Generated",
+  "Generating",
+  "Updated",
+  "Updating",
+].join("|");
+/**
+ * Where a later concept of a work summary starts (`Ad`, `gd`): ", ", a
+ * verb bb lowercased, "plan" after it for a plan update ("updated plan 2
+ * times"), and a count; or bb's one concept without a count, "updating
+ * plan" (`kd`). A count after ", " continues its concept ("…, 1 search"),
+ * so exploration's and web research's own lists stay whole.
+ */
+const NEXT_CONCEPT = new RegExp(String.raw`, (?=[a-z]+(?: plan)? \d+ [a-z]|updating plan(?:, |$))`);
+/**
+ * A later concept, lowercased as bb wrote it, after a first concept of
+ * bb's: its verb and counts, or "updating plan". Any word is taken for the
+ * verb, not only bb 0.52's: a concept a later bb adds then has no
+ * template, and the summary stays English whole instead of going to "Ran
+ * {name}".
+ */
+const SUMMARY_CONCEPT = new RegExp(`^(?:[a-z]+(?: plan)? ${SUMMARY_COUNTS}|updating plan)$`);
+/** A later concept of bb 0.52's own verbs, after a head without one. */
+const BB_CONCEPT = new RegExp(`^(?:(?:${SUMMARY_VERBS.toLowerCase()})(?: plan)? ${BB_COUNTS}|updating plan)$`);
+/**
+ * What a work summary starts with: its first concept, one of bb's verbs
+ * and counts of what bb counts ("Explored 3 files, 1 search", "Updated
+ * plan 2 times"), or "Updating plan". Any other start, "Ran npm test", a
+ * section named "Ran diagnostics" or "Ran 1 check", a panel "Show 1
+ * project", is no summary, whatever follows.
+ */
+const SUMMARY_HEAD = new RegExp(`^(?:(?:${SUMMARY_VERBS})(?: plan)? ${BB_COUNTS}|Updating plan)$`);
+/**
+ * The rest of a group's header after its verb (bb's `Fd` splits the
+ * summary at its first space): the first concept's counts ("3 files, 1
+ * search"), or the "plan" of a plan update ("plan 2 times", "plan"). Its
+ * later concepts must have bb's own verbs (`BB_CONCEPT`): counts alone say
+ * too little ("1 project, last 7 days" is a name).
+ */
+const SUMMARY_REST = new RegExp(`^(?:${BB_COUNTS}|plan(?: ${BB_COUNT})?)$`);
+/** bb's one concept without a count, with its capital (`kd`): the one part `translateLabel` reads. */
+const COUNTLESS_CONCEPT = "Updating plan";
+
+/**
+ * How a language joins the concepts of a work summary (#263): the
+ * separator, and whether a later concept's first letter is lowercased, as
+ * bb lowercases its verb: always where a capital is no acronym (`first`);
+ * in German only where the concept starts with its verb before a colon
+ * („Erkundet: …“, „Wird erkundet: …“), since a German noun keeps its
+ * capital („Plan 2-mal aktualisiert“) (`verb`); never in Chinese,
+ * Japanese and Korean. A list inside a concept ("3 files, 1 search")
+ * keeps ", " (`{list}`), so languages that write the semicolon between
+ * the parts of a list whose parts hold commas use it here; Chinese
+ * joins clauses with "，" (its "、" joins the items of one list),
+ * Japanese with "、"; Korean keeps ASCII marks.
+ */
+interface SummaryJoin {
+  readonly separator: string;
+  readonly lowercase: "first" | "verb" | "never";
+}
+const SUMMARY_JOINS: Readonly<Record<string, SummaryJoin>> = {
+  de: { separator: "; ", lowercase: "verb" },
+  es: { separator: "; ", lowercase: "first" },
+  ja: { separator: "、", lowercase: "never" },
+  ko: { separator: ", ", lowercase: "never" },
+  pt: { separator: "; ", lowercase: "first" },
+  ru: { separator: "; ", lowercase: "first" },
+  uk: { separator: "; ", lowercase: "first" },
+  zh: { separator: "，", lowercase: "never" },
+};
+/** bb's own way, for a language without a rule of its own. */
+const ENGLISH_JOIN: SummaryJoin = { separator: LIST_SEPARATOR, lowercase: "first" };
+/** A capital that starts a word, not an acronym ("CLI"). */
+const LEADING_CAPITAL = /^\p{Lu}(?!\p{Lu})/u;
+/** German: a capitalized verb (or two words) before a colon, „Ausgeführt:“, „Wird erkundet:“. */
+const LEADING_VERB = /^\p{Lu}\p{Ll}*(?: \p{Ll}+)?:/u;
+
+function summaryJoinOf(locale: string): SummaryJoin {
+  return SUMMARY_JOINS[locale.split("-")[0]!.toLowerCase()] ?? ENGLISH_JOIN;
+}
 
 /**
  * A number as bb writes it: thousands separated ("1,024"), or digits with
@@ -314,6 +490,13 @@ export interface CompileOptions {
    * value passes through as written.
    */
   readonly numberLocale?: string;
+  /**
+   * Whether a work summary of several concepts is read concept by concept
+   * and joined as the language joins them (#263; see the module's doc).
+   * The translator's templates do (engine.ts); window titles, the usage
+   * panel and the collection, which only names templates, do not.
+   */
+  readonly workSummaries?: boolean;
 }
 
 /** CLDR order of plural categories; forms in a translation follow it. */
@@ -442,7 +625,12 @@ function compileAlternative(
     labelSlots: slots.filter((name) => slotKind(name) === "label"),
     listSlots,
     countItem: COUNT_ITEM.test(en),
+    countsOnly: slots.every((name) => {
+      const kind = slotKind(name);
+      return kind === "number" || kind === "list";
+    }),
     leadingLabel: slotKind(slots[0]!) === "label" && en.indexOf(`{${slots[0]}}`) === 0 ? slots[0]! : null,
+    first: en.startsWith("{") ? null : en.charAt(0),
   };
 }
 
@@ -460,6 +648,7 @@ export function compilePatterns(
     splitLabels = true,
     requireWords = true,
     numberLocale,
+    workSummaries = false,
   }: CompileOptions = {},
 ): PatternMatcher {
   const separator = splitLabels ? LABEL_SEPARATOR : null;
@@ -509,6 +698,17 @@ export function compilePatterns(
     return pattern.forms[Math.min(index, pattern.forms.length - 1)] ?? pattern.forms[pattern.forms.length - 1]!;
   };
 
+  // The templates a key may match, by its first character, each list in
+  // the order of `compiled`: those whose English starts with that
+  // character, and those that start with a placeholder (`anyFirst`). A
+  // template that starts with a literal matches no key that starts
+  // otherwise, so a key skips most templates without a look.
+  const anyFirst = compiled.filter((pattern) => pattern.first === null);
+  const byFirst = new Map<string, CompiledPattern[]>();
+  for (const first of new Set(compiled.map((pattern) => pattern.first))) {
+    if (first !== null) byFirst.set(first, compiled.filter((pattern) => pattern.first === null || pattern.first === first));
+  }
+
   // The count templates, the most specific first, as `compiled`.
   const countItems = compiled.filter((pattern) => pattern.countItem);
 
@@ -536,7 +736,86 @@ export function compilePatterns(
     return text;
   };
 
+  const join = summaryJoinOf(locale);
+  const lowercase = (text: string): string => {
+    const lower =
+      join.lowercase === "first" ? LEADING_CAPITAL.test(text) : join.lowercase === "verb" && LEADING_VERB.test(text);
+    return lower ? `${text.charAt(0).toLocaleLowerCase(locale)}${text.slice(1)}` : text;
+  };
+
+  /**
+   * A work summary of several concepts as bb wrote it: what comes before
+   * the later concepts (the first concept, or the rest of a group's header
+   * after its verb), and the later concepts, lowercased as bb wrote them.
+   * `null` for any other text, also where the matcher reads no work
+   * summaries. Cheap where the text holds no ", ".
+   */
+  const splitSummary = (key: string): { readonly head: string; readonly concepts: readonly string[] } | null => {
+    if (!workSummaries || !key.includes(LIST_SEPARATOR)) return null;
+    const [head, ...concepts] = key.split(NEXT_CONCEPT);
+    if (head === undefined || concepts.length === 0) return null;
+    const later = SUMMARY_HEAD.test(head) ? SUMMARY_CONCEPT : SUMMARY_REST.test(head) ? BB_CONCEPT : null;
+    if (later === null || !concepts.every((concept) => later.test(concept))) return null;
+    return { head, concepts };
+  };
+
+  /**
+   * One part of a work summary (its head, or a concept with bb's capital
+   * again): its translation by a template of counts, or, for bb's one
+   * concept without a count ("Updating plan"), by `translateLabel` (its
+   * exact entry); `null` where neither has one, or the translation keeps
+   * it English.
+   */
+  const translatePart = (part: string, translateLabel?: LabelTranslator): PatternMatch | null => {
+    const found = matchOnce(part, false, undefined, undefined, true);
+    if (found !== null) return found;
+    if (part !== COUNTLESS_CONCEPT || translateLabel === undefined) return null;
+    const text = translateLabel(part);
+    return text === null || text.length === 0 || text === part ? null : { template: part, text };
+  };
+
+  /** The later concepts of a summary translated, each with the language's separator before it. */
+  const translateConcepts = (
+    concepts: readonly string[],
+    translateLabel?: LabelTranslator,
+  ): { readonly text: string; readonly templates: readonly string[] } | null => {
+    let text = "";
+    const templates: string[] = [];
+    for (const concept of concepts) {
+      const found = translatePart(`${concept.charAt(0).toUpperCase()}${concept.slice(1)}`, translateLabel);
+      if (found === null) return null;
+      text += join.separator + lowercase(found.text);
+      templates.push(found.template);
+    }
+    return { text, templates };
+  };
+
+  /** A work summary of several concepts, translated whole or not at all. */
+  const matchSummary = (
+    summary: { readonly head: string; readonly concepts: readonly string[] },
+    translateLabel?: LabelTranslator,
+  ): PatternMatch | null => {
+    const head = translatePart(summary.head, translateLabel);
+    if (head === null) return null;
+    const rest = translateConcepts(summary.concepts, translateLabel);
+    if (rest === null) return null;
+    // The templates that read it, in order: what `explain` names.
+    return { template: [head.template, ...rest.templates].join(" + "), text: head.text + rest.text };
+  };
+
+  const summaryTail = (text: string, translateLabel?: LabelTranslator) => {
+    const key = text.replace(/\s+/g, " ").trim();
+    const summary = splitSummary(key);
+    if (summary === null) return null;
+    const rest = translateConcepts(summary.concepts, translateLabel);
+    return rest === null ? null : { head: summary.head, text: rest.text };
+  };
+
   const match = (key: string, translateLabel?: LabelTranslator, source?: SlotSource): PatternMatch | null => {
+    // A work summary of several concepts is read concept by concept, or not
+    // at all: "Ran {name}" would read the rest as a name (#263).
+    const summary = splitSummary(key);
+    if (summary !== null) return matchSummary(summary, translateLabel);
     // Every template reads the key as it reads numbers first; a count
     // grouped with a space or an apostrophe only after none did, so a label
     // that matched before matches the same way, a name that reads like a
@@ -553,8 +832,10 @@ export function compilePatterns(
     grouped: boolean,
     translateLabel?: LabelTranslator,
     source?: SlotSource,
+    countsOnly = false,
   ): PatternMatch | null => {
-    for (const pattern of compiled) {
+    for (const pattern of byFirst.get(key.charAt(0)) ?? anyFirst) {
+      if (countsOnly && !pattern.countsOnly) continue;
       if (pattern.anchor.length > 0 && !key.includes(pattern.anchor)) continue;
       if (grouped && pattern.grouped === null) continue;
       const found = (grouped ? pattern.grouped! : source === undefined ? pattern.regex : pattern.indexed).exec(key);
@@ -637,6 +918,8 @@ export function compilePatterns(
     translate: (key: string): string | null => match(key)?.text ?? null,
     match,
     translateList,
+    summaryTail,
+    isLongSummary: (key: string): boolean => key.length <= 2 * LABEL_CEILING && splitSummary(key) !== null,
   };
 }
 
@@ -646,4 +929,6 @@ export const NO_PATTERNS: PatternMatcher = {
   translate: () => null,
   match: () => null,
   translateList: () => null,
+  summaryTail: () => null,
+  isLongSummary: () => false,
 };

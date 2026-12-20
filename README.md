@@ -1275,7 +1275,7 @@ placeholders:
   list («探索しました：2個のファイル、1回の検索»; Korean keeps the comma).
   A list with an item no count template matches leaves the template
   unmatched: "Explored 2 files, ran 1 command", a summary of several kinds
-  of work, stays English (#263, [Known limitations](#known-limitations)). A `{list}` takes up to 240 characters on
+  of work, is no list but a [work summary](#work-summaries-of-several-concepts). A `{list}` takes up to 240 characters on
   one line. A template with a `{list}` takes one form (no `|` plural forms)
   and at most one `{list}`. A [row entry](#sentences-split-into-pieces)
   takes a `{list}` too: bb renders the header of an exploration group as
@@ -1287,10 +1287,7 @@ placeholders:
   summary's status of its steps so, after the summary ("1 error", "2
   errors, 1 interrupted", #264), which the count templates `{n} error|{n}
   errors` and `{n} interrupted` and the lone `{list}` translate («2
-  ошибки, прервано: 1»); the lone `{list}` also takes the counts after the
-  verb of a denied approval group's header ("Denied" "1 command, 1 tool"),
-  as the count template takes one count there ("Denied" itself has no
-  entry yet, #263). The
+  ошибки, прервано: 1»). The
   row's hint holds the status in parentheses after the summary ("Ran 2
   commands (1 error)"): where the row shows that status as its last
   element, the summary and the status are translated apart and joined
@@ -1328,10 +1325,73 @@ placeholders:
   a single form means no plural.
 
 Matching is strict: the whole label must match (anchored at both ends), exact
-keys are tried first, templates only run on strings up to 240 characters, and
+keys are tried first, templates only run on strings up to 240 characters (a
+[work summary](#work-summaries-of-several-concepts) up to 480), and
 protected subtrees are skipped exactly as for exact keys. Templates are
 compiled once per language. A malformed template fails `npm run dict` or the
 dictionary tests. Placeholders in any other dictionary file are an error.
+
+#### Work summaries of several concepts
+
+bb 0.52 sums up an agent's work by concept (thread-detail `Pd`): one
+summary per concept, "Explored 3 files, 1 search" (exploration, a
+`{list}`), "Ran 1 command", "Edited 2 files" (also Created, Deleted,
+Renamed), "Researched 2 search queries, 1 web page" (a `{list}` of web
+research), "Viewed 1 image", "Generated 1 image", "Ran 1 subagent", "Ran 1
+tool", "Ran 1 plugin step", "Updated plan 2 times", and their forms in
+progress ("Exploring …", "Running …", "Editing …", "Updating plan").
+Several concepts are joined with ", ", each one after the first
+lowercased: "Explored 3 files, 1 search, edited 2 files, ran 1 command",
+the usual header of a closed step after a turn (#263). No template can
+express that, so the language's templates read it concept by concept
+(`src/patterns.ts`, `CompileOptions.workSummaries`):
+
+- Only bb's shape is a summary: it starts with one of bb's verbs and
+  counts of what bb counts ("Explored 3 files, 1 search"; files, searches,
+  lists, commands, subagents, tools, plugin steps, search queries, web
+  pages, images, the plan's times), and each later concept is a verb
+  ("plan" after it for a plan update) and counts; "Ran npm test, edited 2
+  files", a section named "Ran diagnostics, edited 2 files" or a panel
+  "Show 1 project, last 7 days panel" reads as before (a count after a
+  later verb is a number and a noun of one or two words). A later concept
+  starts after ", " with a lowercase verb and a count; a count after ", "
+  continues its concept ("…, 1 search"), so exploration's own list stays
+  whole. After one of bb's verbs any word is taken for a later verb, so a
+  concept a later bb adds ("…, indexed 1 folder") leaves the summary
+  English whole, see below. The rest of a group's header, counts first,
+  goes on only with bb's own verbs. Templates read labels of up to 240
+  characters; a summary may run to 480 (every concept with its largest
+  lists), each of its concepts a label's length.
+- Each concept, with bb's capital again, is translated by a template of
+  counts: one whose slots are `{n}` or `{list}` ("Ran {n} command|Ran {n}
+  commands", "Explored {list}"), never one with a `{name}` or a `{label}`;
+  "Updating plan", bb's one concept without a count, by its exact entry.
+- The translations are joined as the language writes such a list: Russian,
+  Ukrainian, German, Spanish and Brazilian Portuguese with "; " (the
+  concepts hold the lists' commas), Chinese with "，" (its "、" joins the
+  items of one list), Japanese with "、", Korean with ", ". A concept after
+  the first starts lowercase where the language writes it so inside a
+  sentence: always in Russian, Ukrainian, Spanish and Portuguese (a
+  capital followed by another, an acronym, stays); in German only where
+  the concept starts with its verb before a colon („erkundet: …“, „wird
+  erkundet: …“), since a noun keeps its capital („Plan 2-mal
+  aktualisiert“).
+- A summary so split is translated whole or not at all: where a concept
+  has no template, it stays English, and no other template reads it
+  ("Ran {name}" would take "2 commands, explored 1 file" for a name).
+
+As a closed step's header the summary is one text node: «Исследовано: 3
+файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда». A group's
+header is two pieces, bb's verb and the rest ("Explored" + "3 files, 1
+search, edited 2 files, ran 1 command"): the [row](#sentences-split-into-pieces)
+of the first concept translates them as it does alone, and the later
+concepts follow in the last piece, translated and joined as above
+(«Исследовано:» + «3 файла, 1 поиск; изменено: 2 файла; выполнено: 1
+команда»); without such a row, the verb reads as a label of its own and
+the rest, counts first, as above («Выполнено» + «2 команды; исследовано: 1
+файл»). The row's hint, the whole summary, reads as the closed step's
+header, with the [status of its steps](#templates-with-numbers-and-names)
+after it where there is one.
 
 Use `{name}` sparingly: "On {name}" also turns any unknown "On …" label into
 "Auf …". Prefer a number slot or a longer literal context when there is a
@@ -1622,7 +1682,11 @@ translates such a row as one unit:
   shows slot X of the translation. Words move between slots to fit the language's word
   order (Japanese «実行の承認を» + «待っています：» + command). A slot may
   be empty, but an empty piece still takes room where bb spaces its pieces
-  with CSS, so entries avoid it.
+  with CSS, so entries avoid it. A row's last slot without a `{name}`
+  also takes a piece that goes on with the later concepts of a [work
+  summary](#work-summaries-of-several-concepts) ("Explored" + "3 files, 1
+  search, edited 2 files"): it matches what comes before them and shows
+  their translation after its own.
 - `__BB_FIXED_X__`: a value (a command, a tool, a path). It matches any text
   and keeps it unchanged; the slot is empty in `en` and in the translation.
   A count that bb writes in the browser's number format ("20,001",
@@ -2136,14 +2200,18 @@ section.
   `for <query> in <folder>`, so a query that itself contains " in " is cut
   at the last " in ": a folder with " in " in its name reads as part of
   the query.
-- A work summary that names several kinds of work ("Explored 3 files, 1
-  search, edited 2 files, ran 1 command", #263) stays English: as a closed
-  step's header, one text node, entirely; as a group's header, the verb
-  and the rest, only the verb is translated. An exploration header that
-  counts several kinds ("Explored 2 files, 1 search") is translated, each
-  count with its own plural form (`{list}`, #122). The status after a
-  summary of several kinds of work is translated ("1 error", #264); that
-  row's hint, which holds the summary and the status, stays English.
+- A [work summary of several concepts](#work-summaries-of-several-concepts)
+  ("Explored 3 files, 1 search, edited 2 files, ran 1 command", #263)
+  stays English whole where one of its concepts has no template of counts
+  in the language (a concept a later bb adds, until the dictionary has
+  it), as a closed step's header and in a row's hint; in a group's header
+  bb's verb is still translated and the rest stays English ("Выполнено" +
+  "2 commands, indexed 1 folder"). A name that reads like a summary to
+  the end of a hint (a section named "Ran 2 commands, phase 2": "Ran 2
+  commands, phase 2 section actions") is taken for one and its hint stays
+  English. In a group's header without a row for its first concept ("Ran"
+  + "2 commands, …"), the verb and the rest read as two labels, in
+  English's order.
 - A sidebar hint with a name is translated by a template while the whole
   hint is 240 characters or shorter, the ceiling of every template; a
   thread title (up to 200 characters in bb) fits in "Collapse <title>

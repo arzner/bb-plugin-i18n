@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 157 |
+| templates | 182 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 53 |
+| sentences translated as one unit | 60 |
 | window titles | 40 |
 
 ## Strings
@@ -240,6 +240,31 @@ examples of the numbers it is used for.
 | `{n}` list<br>`{n}` lists | **1, 21, 31:** `{n}` список<br>**2, 3, 4:** `{n}` списки<br>**0, 5, 6:** `{n}` списків<br>**0.5:** `{n}` списку |
 | Explored {list} | Досліджено: {list} |
 | Exploring {list} | Досліджує {list} |
+| Created `{n}` file<br>Created `{n}` files | **1, 21, 31:** Створено: `{n}` файл<br>**2, 3, 4:** Створено: `{n}` файли<br>**0, 5, 6:** Створено: `{n}` файлів<br>**0.5:** Створено: `{n}` файлу |
+| Deleted `{n}` file<br>Deleted `{n}` files | **1, 21, 31:** Видалено: `{n}` файл<br>**2, 3, 4:** Видалено: `{n}` файли<br>**0, 5, 6:** Видалено: `{n}` файлів<br>**0.5:** Видалено: `{n}` файлу |
+| Edited `{n}` file<br>Edited `{n}` files | **1, 21, 31:** Змінено: `{n}` файл<br>**2, 3, 4:** Змінено: `{n}` файли<br>**0, 5, 6:** Змінено: `{n}` файлів<br>**0.5:** Змінено: `{n}` файлу |
+| Renamed `{n}` file<br>Renamed `{n}` files | **1, 21, 31:** Перейменовано: `{n}` файл<br>**2, 3, 4:** Перейменовано: `{n}` файли<br>**0, 5, 6:** Перейменовано: `{n}` файлів<br>**0.5:** Перейменовано: `{n}` файлу |
+| Creating `{n}` file<br>Creating `{n}` files | **1, 21, 31:** Створює `{n}` файл<br>**2, 3, 4:** Створює `{n}` файли<br>**0, 5, 6:** Створює `{n}` файлів<br>**0.5:** Створює `{n}` файлу |
+| Deleting `{n}` file<br>Deleting `{n}` files | **1, 21, 31:** Видаляє `{n}` файл<br>**2, 3, 4:** Видаляє `{n}` файли<br>**0, 5, 6:** Видаляє `{n}` файлів<br>**0.5:** Видаляє `{n}` файлу |
+| Editing `{n}` file<br>Editing `{n}` files | **1, 21, 31:** Редагує `{n}` файл<br>**2, 3, 4:** Редагує `{n}` файли<br>**0, 5, 6:** Редагує `{n}` файлів<br>**0.5:** Редагує `{n}` файлу |
+| Renaming `{n}` file<br>Renaming `{n}` files | **1, 21, 31:** Перейменовує `{n}` файл<br>**2, 3, 4:** Перейменовує `{n}` файли<br>**0, 5, 6:** Перейменовує `{n}` файлів<br>**0.5:** Перейменовує `{n}` файлу |
+| Running `{n}` command<br>Running `{n}` commands | **1, 21, 31:** Виконується: `{n}` команда<br>**2, 3, 4:** Виконується: `{n}` команди<br>**0, 5, 6:** Виконується: `{n}` команд<br>**0.5:** Виконується: `{n}` команди |
+| Ran `{n}` subagent<br>Ran `{n}` subagents | **1, 21, 31:** Запущено: `{n}` субагент<br>**2, 3, 4:** Запущено: `{n}` субагенти<br>**0, 5, 6:** Запущено: `{n}` субагентів<br>**0.5:** Запущено: `{n}` субагента |
+| Running `{n}` subagent<br>Running `{n}` subagents | **1, 21, 31:** Виконується: `{n}` субагент<br>**2, 3, 4:** Виконується: `{n}` субагенти<br>**0, 5, 6:** Виконується: `{n}` субагентів<br>**0.5:** Виконується: `{n}` субагента |
+| Running `{n}` tool<br>Running `{n}` tools | **1, 21, 31:** Виконується: `{n}` інструмент<br>**2, 3, 4:** Виконується: `{n}` інструменти<br>**0, 5, 6:** Виконується: `{n}` інструментів<br>**0.5:** Виконується: `{n}` інструмента |
+| Running `{n}` plugin step<br>Running `{n}` plugin steps | **1, 21, 31:** Виконується: `{n}` крок плагіна<br>**2, 3, 4:** Виконується: `{n}` кроки плагіна<br>**0, 5, 6:** Виконується: `{n}` кроків плагіна<br>**0.5:** Виконується: `{n}` кроку плагіна |
+| Viewed `{n}` image<br>Viewed `{n}` images | **1, 21, 31:** Переглянуто: `{n}` зображення<br>**2, 3, 4:** Переглянуто: `{n}` зображення<br>**0, 5, 6:** Переглянуто: `{n}` зображень<br>**0.5:** Переглянуто: `{n}` зображення |
+| Viewing `{n}` image<br>Viewing `{n}` images | **1, 21, 31:** Переглядає `{n}` зображення<br>**2, 3, 4:** Переглядає `{n}` зображення<br>**0, 5, 6:** Переглядає `{n}` зображень<br>**0.5:** Переглядає `{n}` зображення |
+| Generated `{n}` image<br>Generated `{n}` images | **1, 21, 31:** Згенеровано: `{n}` зображення<br>**2, 3, 4:** Згенеровано: `{n}` зображення<br>**0, 5, 6:** Згенеровано: `{n}` зображень<br>**0.5:** Згенеровано: `{n}` зображення |
+| Generating `{n}` image<br>Generating `{n}` images | **1, 21, 31:** Генерує `{n}` зображення<br>**2, 3, 4:** Генерує `{n}` зображення<br>**0, 5, 6:** Генерує `{n}` зображень<br>**0.5:** Генерує `{n}` зображення |
+| Updated plan `{n}` time<br>Updated plan `{n}` times | **1, 21, 31:** План оновлено `{n}` раз<br>**2, 3, 4:** План оновлено `{n}` рази<br>**0, 5, 6:** План оновлено `{n}` разів<br>**0.5:** План оновлено `{n}` раза |
+| `{n}` search query<br>`{n}` search queries | **1, 21, 31:** `{n}` пошуковий запит<br>**2, 3, 4:** `{n}` пошукові запити<br>**0, 5, 6:** `{n}` пошукових запитів<br>**0.5:** `{n}` пошукового запиту |
+| `{n}` plugin step<br>`{n}` plugin steps | **1, 21, 31:** `{n}` крок плагіна<br>**2, 3, 4:** `{n}` кроки плагіна<br>**0, 5, 6:** `{n}` кроків плагіна<br>**0.5:** `{n}` кроку плагіна |
+| Researched {list} | Досліджено в інтернеті: {list} |
+| Researching {list} | Досліджує в інтернеті: {list} |
+| `{n}` file change<br>`{n}` file changes | **1, 21, 31:** `{n}` зміна у файлах<br>**2, 3, 4:** `{n}` зміни у файлах<br>**0, 5, 6:** `{n}` змін у файлах<br>**0.5:** `{n}` зміни у файлах |
+| Waiting for approval on {list} | Очікування схвалення: {list} |
+| Denied {list} | Відхилено: {list} |
 | `{n}` error<br>`{n}` errors | **1, 21, 31:** `{n}` помилка<br>**2, 3, 4:** `{n}` помилки<br>**0, 5, 6:** `{n}` помилок<br>**0.5:** `{n}` помилки |
 | `{n}` interrupted | перервано: `{n}` |
 | {list} | {list} |
@@ -418,6 +443,13 @@ Lines of the English column are spellings of the same sentence.
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1, 21, 31:** Досліджує │ `{n}` пошук<br>**2, 3, 4:** Досліджує │ `{n}` пошуки<br>**0, 5, 6:** Досліджує │ `{n}` пошуків<br>**0.5:** Досліджує │ `{n}` пошуку | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1, 21, 31:** Досліджує │ `{n}` список<br>**2, 3, 4:** Досліджує │ `{n}` списки<br>**0, 5, 6:** Досліджує │ `{n}` списків<br>**0.5:** Досліджує │ `{n}` списку | timeline: header of a running group of file listings |
 | Exploring │ {list} | Досліджує │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
+| Updated │ plan `{n}` time<br>Updated │ plan `{n}` times | **1, 21, 31:** План оновлено │ `{n}` раз<br>**2, 3, 4:** План оновлено │ `{n}` рази<br>**0, 5, 6:** План оновлено │ `{n}` разів<br>**0.5:** План оновлено │ `{n}` раза | timeline: header of a finished group of plan updates (bb splits "Updated plan 2 times" at its first space); more concepts of the summary may follow the count (#263) |
+| Updating │ plan | Оновлення │ плану | timeline: header of a running group of plan updates ("Updating plan" split at its first space); more concepts of the summary may follow (#263) |
+| Researched │ {list} | Досліджено в інтернеті: │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Researching │ {list} | Досліджує в інтернеті: │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Waiting │ for approval on {list} | Очікування │ схвалення: {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
+| Denied │ {list} | Відхилено: │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
+| Generating │ `{n}` image<br>Generating │ `{n}` images | **1, 21, 31:** Генерує │ `{n}` зображення<br>**2, 3, 4:** Генерує │ `{n}` зображення<br>**0, 5, 6:** Генерує │ `{n}` зображень<br>**0.5:** Генерує │ `{n}` зображення | timeline: header of a group of images being generated (bb splits "Generating 2 images" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare noun «Генерація» takes no count in the nominative. |
 | Searched files │ for `{name}` in `{name2}` | Виконано пошук │ «`{name}`» у `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | Виконано пошук │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
 | Searching files │ for `{name}` in `{name2}` | Шукає │ «`{name}`» у `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |

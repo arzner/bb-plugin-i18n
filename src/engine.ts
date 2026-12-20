@@ -87,7 +87,7 @@ const compiledPatterns = new Map<DictionaryLocale, PatternMatcher>();
 export function patternsFor(locale: DictionaryLocale): PatternMatcher {
   let matcher = compiledPatterns.get(locale);
   if (matcher === undefined) {
-    matcher = compilePatterns(locale, PATTERNS[locale], { labels: bbStrings() });
+    matcher = compilePatterns(locale, PATTERNS[locale], { labels: bbStrings(), workSummaries: true });
     compiledPatterns.set(locale, matcher);
   }
   return matcher;
@@ -249,15 +249,22 @@ export function rowsFor(
 ): RowRules | null {
   // A row's `{list}` takes its items' translations from the templates.
   const list = (value: string) => patternsFor(locale).translateList(value);
+  // A work summary's later concepts after a group header's last piece, by
+  // the templates; "Updating plan", without a count, by its entry (#263).
+  const tailOf = (dictionary: Readonly<Record<string, string>>) => (key: string) =>
+    patternsFor(locale).summaryTail(key, (concept) => resolveValue(dictionary, concept).hit ?? null);
   if (overrides !== undefined && Object.keys(overrides).length > 0) {
     const dictionary = dictionaryFor(locale, overrides);
     return compileRows(locale, ROWS[locale], {
       overridden: overrides,
       resolve: (key) => resolveValue(dictionary, key).entry,
       list,
+      summaryTail: tailOf(dictionary),
     });
   }
-  if (!compiledRows.has(locale)) compiledRows.set(locale, compileRows(locale, ROWS[locale], { list }));
+  if (!compiledRows.has(locale)) {
+    compiledRows.set(locale, compileRows(locale, ROWS[locale], { list, summaryTail: tailOf(dictionaryFor(locale)) }));
+  }
   return compiledRows.get(locale) ?? null;
 }
 
