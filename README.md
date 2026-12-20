@@ -192,6 +192,16 @@ is never touched. The one exception is the inside of the prompt editor
 would start an endless mutation loop, so the plugin never writes there, not
 even to put back the English of a hint it translated elsewhere.
 
+Where bb's layout has no room for a longer translation, a second stylesheet
+(`<style data-bb-i18n-layout>`, `src/layout-style.ts`) lets bb's own boxes
+wrap or keep to their container while the plugin translates, and is taken out
+when translation is off. It holds two rules, both for the Account Pooler
+(#300): its row's state (`max-width: 100%`, so "Exhausted · resets in 2h 5m"
+in a longer language stays in its column instead of running into the
+windows' percentages) and its details dialog's badges (`flex-wrap: wrap`, so
+the state does not leave a phone's drawer). With bb's English, which fits,
+nothing moves.
+
 The grey placeholder of the prompt editor ("Ask anything.") is translated
 without touching the editor. bb draws it with CSS
 `content: attr(data-placeholder)` on the empty first paragraph, so the plugin
