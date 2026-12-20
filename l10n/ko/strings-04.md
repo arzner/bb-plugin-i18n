@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Relevance | 관련성 | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | 다시 불러오기 | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | bb 다시 불러오기 | index (text) | `src/bb-0.51-05.json` |
 | Reload failed | 다시 불러오기 실패 | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
@@ -1006,6 +1007,5 @@
 | This thread was deleted. | 이 스레드는 삭제되었습니다. | index (body) | `src/bb-0.51-07.json` |
 | This thread was forked from | 이 스레드의 포크 원본: | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread's model options are still loading. | 이 스레드의 모델 옵션을 아직 불러오는 중입니다. | thread-detail (text) | `src/bb-0.51-07.json` |
-| This thread’s machine was removed. You can still view its history. | 이 스레드의 머신이 제거되었습니다. 기록은 계속 볼 수 있습니다. | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

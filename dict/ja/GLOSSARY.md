@@ -806,3 +806,23 @@ toasts name the issue like Issue #12 をクローズしました and follow 自�
 The list's column "Updated" keeps the general times: 20時間前 (51 px) fits its
 56 px. Titles, labels, check names and logins in the plugin stay as their
 authors wrote them (#257).
+
+## GitHub plugin's counts, change summary, check link and agent badge (#290)
+
+| English | Japanese |
+|---|---|
+| Activity · &lt;n&gt; (the heading over an issue's comments and a pull request's activity, a row entry) | アクティビティ · 3 |
+| Files changed · &lt;n&gt; (the heading over a pull request's files, a row entry; bb's "+12 −3" after it stays) | 変更されたファイル · 5 |
+| +12 −3 · &lt;n&gt; file(s) (a pull request's change summary in its header, two row entries: one file, several) | +12 −3 · 5個のファイル |
+| details ↗ (the link after a check's name in a pull request's checks) | 詳細 ↗ |
+| ⚡ agent (the badge of a thread linked to an issue or a pull request; " 2" after it when several are, a text of its own) | kept English on purpose (empty translation): ⚡ agent, ⚡ agent 2 |
+
+The headings keep the words of the general entries (アクティビティ, 変更されたファイル) with
+bb's count after ·; the change summary follows {n}個のファイル, the counter word
+right after the count (bb's space before "file" ends its span, where it does
+not show). The badge stays bb's "⚡ agent": bb puts every linked thread's
+badge in one row that does not wrap or shrink, beside the list's title; ⚡
+エージェント is about 40 px wider per badge, and with three linked threads the
+title vanishes and the badges run into the assignee column (#296's review).
+A native reviewer may overrule (#77). Check names and labels beside them
+stay as their authors wrote them (#257).

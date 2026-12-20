@@ -842,3 +842,24 @@ and the -함 of the review states (승인함). The checks' summary keeps bb's
 "Updated" keeps the general times: 20시간 전 (51 px) fits its 56 px. Titles,
 labels, check names and logins in the plugin stay as their authors wrote
 them (#257).
+
+## GitHub plugin's counts, change summary, check link and agent badge (#290)
+
+| English | Korean |
+|---|---|
+| Activity · &lt;n&gt; (the heading over an issue's comments and a pull request's activity, a row entry) | 활동 · 3 |
+| Files changed · &lt;n&gt; (the heading over a pull request's files, a row entry; bb's "+12 −3" after it stays) | 변경된 파일 · 5 |
+| +12 −3 · &lt;n&gt; file(s) (a pull request's change summary in its header, two row entries: one file, several) | +12 −3 · 파일 5개 |
+| details ↗ (the link after a check's name in a pull request's checks) | 세부 정보 ↗ |
+| ⚡ agent (the badge of a thread linked to an issue or a pull request; " 2" after it when several are, a text of its own) | kept English on purpose (empty translation): ⚡ agent, ⚡ agent 2 |
+
+The headings keep the words of the general entries (활동, 변경된 파일) with bb's
+count after ·; the change summary follows 파일 {n}개, 개 right after the count
+(bb's space before "file" ends its span, where it does not show). The badge
+stays bb's "⚡ agent": bb puts every linked thread's badge in one row that
+does not wrap or shrink, beside the list's title; ⚡ 에이전트 is about 11 px
+wider per badge, and with three linked threads the title kept less than half
+of its room in English (30 of 63 px on a 770 px list), with four it vanished
+and the badges ran into the assignee column (#296's review). A native
+reviewer may overrule (#98). Check names and labels beside them stay as
+their authors wrote them (#257).

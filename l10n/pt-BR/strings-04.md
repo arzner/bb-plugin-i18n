@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Relevance | Relevância | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | Recarregar | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | Recarregar o bb | index (text) | `src/bb-0.51-05.json` |
 | Reload failed | Falha ao recarregar | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
@@ -1006,6 +1007,5 @@
 | This thread was deleted. | Esta conversa foi excluída. | index (body) | `src/bb-0.51-07.json` |
 | This thread was forked from | Esta conversa é um fork de | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread's model options are still loading. | As opções de modelo desta conversa ainda estão carregando. | thread-detail (text) | `src/bb-0.51-07.json` |
-| This thread’s machine was removed. You can still view its history. | A máquina desta conversa foi removida. Você ainda pode ver o histórico. | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -722,3 +722,17 @@ Issue #12 已关闭 and follow 分配给我 / 取消分配给我. The list's col
 "Updated" keeps the general times: «44 分钟前» (55 px) fits its 56 px. Titles,
 labels, check names and logins in the plugin stay as their authors wrote
 them (#257).
+
+## GitHub plugin's counts, change summary, check link and agent badge (#290)
+
+| English | Simplified Chinese |
+|---|---|
+| Activity · &lt;n&gt; (the heading over an issue's comments and a pull request's activity, a row entry) | 动态 · 3 |
+| Files changed · &lt;n&gt; (the heading over a pull request's files, a row entry; bb's "+12 −3" after it stays) | 已更改的文件 · 5 |
+| +12 −3 · &lt;n&gt; file(s) (a pull request's change summary in its header, two row entries: one file, several) | +12 −3 · 5 个文件 |
+| details ↗ (the link after a check's name in a pull request's checks) | 详情 ↗ |
+| ⚡ agent (the badge of a thread linked to an issue or a pull request; " 2" after it when several are, a text of its own) | ⚡ 智能体, ⚡ 智能体 2 |
+
+The headings keep the words of the general entries (动态, 已更改的文件) with bb's
+count after «·»; the change summary follows «{n} 个文件». Check names and
+labels beside them stay as their authors wrote them (#257).

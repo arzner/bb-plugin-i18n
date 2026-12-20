@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Most first | Meiste zuerst | ToolsView (desc) | `src/bb-0.50-25.json` |
 | Mount only nearby rows in long timelines and expanded timeline details. | In langen Verläufen und aufgeklappten Verlaufsdetails nur Zeilen in der Nähe rendern. |  | `src/bb-0.50-10.json` |
 | Move | Verschieben | workspace-route (text) | `src/bb-0.50-26.json` |
 | Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread. | Eine Sitzung zwischen Agents und Rechnern verschieben, in beide Richtungen – einen bb-Thread an einen anderen Anbieter übergeben (optional auch an einen anderen registrierten Rechner, samt nicht committeter Arbeit) oder eine externe Sitzung von Claude Code / Codex / Gemini CLI / OpenCode, lokal oder remote, als bb-Thread übernehmen. |  | `src/bb-0.50-10.json` |
@@ -1010,6 +1011,5 @@
 | Queued | In der Warteschlange | ToolsView, plugin github-pr-status, plugin workflows (label, queued, text) | `src/bb-0.50-26.json` |
 | Queued message | Nachricht in der Warteschlange | thread-detail (text) | `src/bb-0.50-23.json` |
 | Queued message failed to send | Nachricht aus der Warteschlange konnte nicht gesendet werden | plugin-frontend (queued-failed) | `src/bb-0.50-17.json` |
-| Queued message not found | Nachricht in der Warteschlange nicht gefunden |  | `src/bb-0.50-12.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

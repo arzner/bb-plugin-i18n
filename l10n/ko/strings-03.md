@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading footer customization | 바닥글 사용자 지정 불러오는 중 | index (aria-label) | `src/bb-0.51-03.json` |
 | Loading hosts… | 호스트 불러오는 중… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
 | Loading image | 이미지 불러오는 중 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
 | Loading image… | 이미지 불러오는 중… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
@@ -1013,6 +1014,5 @@
 | Release idle agent sessions | 유휴 에이전트 세션 해제 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 | Release notes | 릴리스 노트 | plugin skills (label) | `src/bb-0.51-05.json` |
 | released from | 상위 스레드에서 해제됨: | thread-detail (release) | `src/bb-0.51-07.json` |
-| Relevance | 관련성 | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -4390,6 +4390,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "collects logs, recent deploys, and failing checks before proposing the smallest fix": "збирає журнали, нещодавні розгортання й невдалі перевірки, перш ніж запропонувати найменше виправлення",
   "comma, separated": "через кому",
   "detached HEAD": "від’єднаний HEAD",
+  "details ↗": "подробиці ↗",
   "e.g. Sonnet · high": "напр. Sonnet · high",
   "e.g. Tasks Plugin": "напр. Tasks Plugin",
   "empty repo": "порожній репозиторій",
@@ -4446,6 +4447,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "→ compare side by side": "→ порівняти пліч-о-пліч",
   "→ fix thread opened": "→ тред із виправленням відкрито",
   "→ rendering first cut": "→ рендеринг першої версії",
+  "⚡ agent": "⚡ агент",
 };
 
 export default dictionary;
@@ -4892,4 +4894,8 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__opened this pull request · updated__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__відкрив пул-реквест · оновлено __BB_NODE_B__{n} дн. тому", note: "GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes \"opened this pull request · updated \" and the time in days (\"{n}d ago\") as two text nodes (#253)" },
   { en: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__passing", text: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__ пройдено", note: "GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, \"/\", the count of checks and \" passing\" as four text nodes (#253)" },
   { en: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__passing__BB_NODE_E__· {n3} failing", text: "__BB_NODE_A__{n}__BB_NODE_B__/__BB_NODE_C__{n2}__BB_NODE_D__ пройдено __BB_NODE_E__· не пройдено: {n3}", note: "GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, \"/\", the count of checks, \" passing\" and \" · <n> failing\" as five text nodes (#253)" },
+  { en: "__BB_NODE_A__Activity ·__BB_NODE_B__{n}", text: "__BB_NODE_A__Активність · __BB_NODE_B__{n}", note: "GitHub plugin: the heading over an issue's comments and a pull request's activity: bb writes \"Activity · \" and the count as two text nodes (#290)" },
+  { en: "__BB_NODE_A__Files changed ·__BB_NODE_B__{n}", text: "__BB_NODE_A__Змінені файли · __BB_NODE_B__{n}", note: "GitHub plugin: the heading over a pull request's changed files: bb writes \"Files changed · \" and the count as two text nodes, then the additions and deletions (#290)" },
+  { en: "__BB_NODE_A__·__BB_NODE_B__{n}__BB_NODE_C__file", text: "__BB_NODE_A__· __BB_NODE_B__{n}__BB_NODE_C__ файл", note: "GitHub plugin: a pull request's header, the change summary \"+12 −3 · 1 file\" after the additions and deletions: bb writes \"· \", the count and \" file\" as three text nodes (#290)" },
+  { en: "__BB_NODE_A__·__BB_NODE_B__{n}__BB_NODE_C__file__BB_NODE_D__s", text: "__BB_NODE_A__· __BB_NODE_B__{n}__BB_NODE_C__ файл__BB_NODE_D__|__BB_NODE_A__· __BB_NODE_B__{n}__BB_NODE_C__ файли__BB_NODE_D__|__BB_NODE_A__· __BB_NODE_B__{n}__BB_NODE_C__ файлів__BB_NODE_D__|__BB_NODE_A__· __BB_NODE_B__{n}__BB_NODE_C__ файлу__BB_NODE_D__", note: "GitHub plugin: a pull request's header, the change summary \"+12 −3 · 5 files\" after the additions and deletions: bb writes \"· \", the count, \" file\" and \"s\" as four text nodes (#290)" },
 ];

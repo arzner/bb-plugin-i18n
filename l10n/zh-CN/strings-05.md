@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reading shell output | 正在读取 shell 输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Reading task | 正在读取任务 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Reading task output | 正在读取任务输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Reading todos | 正在读取待办事项 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
@@ -1006,6 +1007,5 @@
 | Steer | 引导 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-13.json` |
 | Steer current run (Enter) | 引导当前运行（Enter） |  | `src/bb-0.51-04.json` |
 | Steer failed | 引导失败 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Steer pending | 引导待处理 | thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

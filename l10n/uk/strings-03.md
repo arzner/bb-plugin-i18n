@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading folders… | Завантаження тек… | root-compose (message) | `src/bb-0.51-03.json` |
 | Loading footer customization | Завантаження налаштувань нижньої панелі | index (aria-label) | `src/bb-0.51-03.json` |
 | Loading hosts… | Завантаження хостів… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
 | Loading image | Завантаження зображення | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
@@ -1013,6 +1014,5 @@
 | Release details are unavailable. You can still download the APK. | Подробиці випуску недоступні. APK все одно можна завантажити. | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release idle agent sessions | Звільняти сеанси агентів, що простоюють | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 | Release notes | Нотатки до випуску | plugin skills (label) | `src/bb-0.51-05.json` |
-| released from | звільнено від | thread-detail (release) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

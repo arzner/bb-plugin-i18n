@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread’s machine was removed. You can still view its history. | A máquina desta conversa foi removida. Você ainda pode ver o histórico. | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | Esta versão é incompatível com o bb. | ToolsView (text) | `src/bb-0.51-07.json` |
 | This version of the bb app can't sign in to bb on its own. | Esta versão do app do bb não consegue entrar no bb sozinha. | root-compose (updateReason) | `src/bb-0.52-01.json` |
 | This will open an application on this device. | Isto vai abrir um aplicativo neste dispositivo. | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
@@ -485,5 +486,6 @@
 | → compare side by side | → comparar lado a lado | ToolsView (text) | `src/bb-0.51-07.json` |
 | → fix thread opened | → conversa de correção aberta | ToolsView (text) | `src/bb-0.51-07.json` |
 | → rendering first cut | → renderizando primeiro corte | ToolsView (text) | `src/bb-0.51-07.json` |
+| ⚡ agent | ⚡ agente | plugin github (text) | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md)

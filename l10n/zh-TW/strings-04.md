@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Relevance | 相關性 | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | 重新載入 | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | 重新載入 bb | index (text) | `src/bb-0.51-05.json` |
 | Reload failed | 重新載入失敗 | plugin monaco-editor (message) | `src/bb-0.51-10.json` |
@@ -1006,6 +1007,5 @@
 | This thread was deleted. | 此對話已被刪除。 | index (body) | `src/bb-0.51-07.json` |
 | This thread was forked from | 此對話分叉自 | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread's model options are still loading. | 此對話的模型選項仍在載入。 | thread-detail (text) | `src/bb-0.51-07.json` |
-| This thread’s machine was removed. You can still view its history. | 此對話所在的機器已被移除。你仍然可以檢視其歷史記錄。 | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

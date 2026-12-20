@@ -499,8 +499,12 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   of `vl` ("Assigned to #{}", "Unassigned from #{}") are templates, the
   body's first line ("opened this issue · updated " and `Oe`'s time) and
   the checks' summary of `Nl` (`o`, "/", `e.length`, " passing", " · {}
-  failing") rows: a changed wording or a changed split leaves them English
-  (`npm run strings` lists the templates' shapes). `Oe`'s forms ("{n}m
+  failing") rows, and so are the headings "Activity · " with its count
+  (`yl`, `Ml`) and "Files changed · " with its count (`ms`) and the change
+  summary of `ms`'s header ("· ", `c.changedFiles`, " file", "s" or "",
+  #290): a changed wording or a changed split leaves them English
+  (`npm run strings` lists the templates' shapes). "details ↗" (`Nl`) and
+  "⚡ agent" (`Yt`, its " <n>" a text of its own) are exact keys. `Oe`'s forms ("{n}m
   ago", "{n}h ago", "{n}d ago") are `GITHUB_LIST_TIMES` in
   `src/github-list-time.ts`, and the column "Updated" (`J.updated`, `w-14
   text-right`) is `GITHUB_LIST_TIME_SELECTOR`: a new form, a changed

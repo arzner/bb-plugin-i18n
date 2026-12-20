@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread's model options are still loading. | Параметри моделі цього треду ще завантажуються. | thread-detail (text) | `src/bb-0.51-07.json` |
 | This thread’s machine was removed. You can still view its history. | Машину цього треду прибрано. Його історію все одно можна переглядати. | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | Ця версія несумісна з bb. | ToolsView (text) | `src/bb-0.51-07.json` |
 | This version of the bb app can't sign in to bb on its own. | Ця версія застосунку bb не може сама увійти в bb. | root-compose (updateReason) | `src/bb-0.52-01.json` |
@@ -486,5 +487,6 @@
 | → compare side by side | → порівняти пліч-о-пліч | ToolsView (text) | `src/bb-0.51-07.json` |
 | → fix thread opened | → тред із виправленням відкрито | ToolsView (text) | `src/bb-0.51-07.json` |
 | → rendering first cut | → рендеринг першої версії | ToolsView (text) | `src/bb-0.51-07.json` |
+| ⚡ agent | ⚡ агент | plugin github (text) | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md)

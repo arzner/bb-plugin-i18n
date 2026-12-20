@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread’s machine was removed. You can still view its history. | 此對話所在的機器已被移除。你仍然可以檢視其歷史記錄。 | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | 此版本與 bb 不相容。 | ToolsView (text) | `src/bb-0.51-07.json` |
 | This version of the bb app can't sign in to bb on its own. | 此版本的 bb 應用程式無法自行登入 bb。 | root-compose (updateReason) | `src/bb-0.52-01.json` |
 | This will open an application on this device. | 這將在此裝置上開啟一個應用程式。 | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |
@@ -485,5 +486,6 @@
 | → compare side by side | → 並排比較 | ToolsView (text) | `src/bb-0.51-07.json` |
 | → fix thread opened | → 已開啟修正對話 | ToolsView (text) | `src/bb-0.51-07.json` |
 | → rendering first cut | → 正在渲染初剪 | ToolsView (text) | `src/bb-0.51-07.json` |
+| ⚡ agent | *kept in English on purpose* | plugin github (text) | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md)

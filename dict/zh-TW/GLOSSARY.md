@@ -923,3 +923,21 @@ Issue #12 已關閉 and follow 指派給我 / 取消指派給我. The list's col
 "Updated" keeps the general times: «44 分鐘前» (55 px) fits its 56 px. Titles,
 labels, check names and logins in the plugin stay as their authors wrote
 them (#257).
+
+## GitHub plugin's counts, change summary, check link and agent badge (#290)
+
+| English | Traditional Chinese |
+|---|---|
+| Activity · &lt;n&gt; (the heading over an issue's comments and a pull request's activity, a row entry) | 活動 · 3 |
+| Files changed · &lt;n&gt; (the heading over a pull request's files, a row entry; bb's "+12 −3" after it stays) | 已變更的檔案 · 5 |
+| +12 −3 · &lt;n&gt; file(s) (a pull request's change summary in its header, two row entries: one file, several) | +12 −3 · 5 個檔案 |
+| details ↗ (the link after a check's name in a pull request's checks) | 詳細資訊 ↗ |
+| ⚡ agent (the badge of a thread linked to an issue or a pull request; " 2" after it when several are, a text of its own) | kept English on purpose (empty translation): ⚡ agent, ⚡ agent 2 |
+
+The headings keep the words of the general entries (活動, 已變更的檔案) with bb's
+count after «·»; the change summary follows «{n} 個檔案». The badge stays bb's
+"⚡ agent": bb puts every linked thread's badge in one row that does not wrap
+or shrink, beside the list's title; ⚡ 代理程式 is about 15 px wider per badge
+and leaves the title almost no room with three linked threads, and a bare 代理
+reads as a proxy (#296's review). A native reviewer may overrule (#102).
+Check names and labels beside them stay as their authors wrote them (#257).
