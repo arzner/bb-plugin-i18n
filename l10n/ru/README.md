@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 212 |
+| templates | 216 |
 | hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -177,6 +177,10 @@ examples of the numbers it is used for.
 | Collapse `{name}` threads | Свернуть треды «`{name}`» |
 | Expand `{name}` threads | Развернуть треды «`{name}`» |
 | Project: `{name}` | Проект: `{name}` |
+| Section: `{name}` | Раздел: `{name}` |
+| Attachment: `{name}` | Вложение: `{name}` |
+| Folder: `{name}` | Папка: `{name}` |
+| Thread storage: `{name}` | Хранилище треда: `{name}` |
 | Environment: `{name}` | Окружение: `{name}` |
 | Nothing to update on `{name}`. | Нечего обновлять на `{name}`. |
 | Nothing to update on all `{n}` machines. | Нечего обновлять на всех машинах (`{n}`). |

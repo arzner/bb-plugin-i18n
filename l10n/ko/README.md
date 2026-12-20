@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 213 |
+| templates | 217 |
 | hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
@@ -178,6 +178,10 @@ of the same label. ko has no plural forms: a translation is a single line.
 | New thread in `{name}` section | “`{name}`” 섹션에 새 스레드 |
 | `{name}` section actions | “`{name}`” 섹션 작업 |
 | Project: `{name}` | 프로젝트: `{name}` |
+| Section: `{name}` | 섹션: `{name}` |
+| Attachment: `{name}` | 첨부 파일: `{name}` |
+| Folder: `{name}` | 폴더: `{name}` |
+| Thread storage: `{name}` | 스레드 저장소: `{name}` |
 | Environment: `{name}` | 환경: `{name}` |
 | Nothing to update on `{name}`. | `{name}`에는 업데이트할 항목이 없습니다. |
 | Nothing to update on all `{n}` machines. | 머신 `{n}`대 모두 업데이트할 항목이 없습니다. |
