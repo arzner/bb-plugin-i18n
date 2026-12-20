@@ -404,9 +404,11 @@ bb's Folder icon, not `aria-busy` while the projects load;
 `PROJECT_CONTROL_NAME_SELECTOR`). The name is the value the element
 shows, so a project named "No project" or "Personal" keeps its name in
 «Проект: Personal», while bb's own "No project" choice (led by
-FolderMinus), its other choices and the button's Personal in Settings →
-Archived threads (where the list holds Personal and "All projects" with
-Folder too) keep the entries «Проект: Без проекта», «Проект: Личное».
+FolderMinus) and the button's Personal in Settings → Archived threads
+(where the list holds Personal and "All projects" with Folder too) keep
+the entries «Проект: Без проекта», «Проект: Личное». bb's Icon turns
+into another in place (`data-icon`), so the button's hint is read again
+when only its icon changes.
 The child threads card's own toggle above the composer
 (`#thread-prompt-banner-child-threads-toggle`) has the hint "3 active
 child threads", a count template like any label's; while a child waits

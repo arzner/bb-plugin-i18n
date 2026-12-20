@@ -159,6 +159,27 @@ describe.each(REGISTRY)("a person's project named like bb's choice in its hint i
     await settle();
     expect(byId("button").getAttribute("aria-label")).toBe(bbHint("Project: No project"));
   });
+
+  it("reads the hint anew when only the button's icon turns, the hint the same", async () => {
+    // bb's Icon updates its `svg` in place: the person's project "No
+    // project" and bb's "No project" differ in `data-icon` alone.
+    start(newThreadFooter(projectButton("No project", "No project", "Folder", "button")));
+    const svg = () => byId("button").querySelector("[data-icon]")!;
+    expect(byId("button").getAttribute("aria-label")).toBe(nameHint("No project"));
+    svg().setAttribute("data-icon", "FolderMinus");
+    await settle();
+    expect(byId("button").getAttribute("aria-label")).toBe(bbHint("Project: No project"));
+    svg().setAttribute("data-icon", "Folder");
+    await settle();
+    expect(byId("button").getAttribute("aria-label")).toBe(nameHint("No project"));
+    // An icon bb puts in place of the other.
+    svg().outerHTML = icon("FolderMinus");
+    await settle();
+    expect(byId("button").getAttribute("aria-label")).toBe(bbHint("Project: No project"));
+    svg().outerHTML = icon("Folder");
+    await settle();
+    expect(byId("button").getAttribute("aria-label")).toBe(nameHint("No project"));
+  });
 });
 
 describe("the exact entries the name keeps out (#279)", () => {

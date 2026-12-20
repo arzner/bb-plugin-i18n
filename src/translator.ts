@@ -1210,7 +1210,10 @@ export class Translator {
       // `aria-labelledby`: a menu names its label (`machineInPicker`).
       // `aria-expanded`: a machine group's menu opens its touch sheet
       // (`openMachineSheetName`).
-      attributeFilter: [...TRANSLATABLE_ATTRIBUTES, "aria-describedby", "aria-labelledby", "aria-expanded"],
+      // `data-icon`: bb's Icon turns into another in place, which tells a
+      // person's project from bb's choice in the project button
+      // (`projectHintName`).
+      attributeFilter: [...TRANSLATABLE_ATTRIBUTES, "aria-describedby", "aria-labelledby", "aria-expanded", "data-icon"],
       attributeOldValue: true,
       // A text that turns from whitespace into words or back changes which
       // texts are a row's pieces (`rowTextChanged`).
@@ -1280,6 +1283,15 @@ export class Translator {
         // again (a machine's name in a menu labelled "Machine").
         if (record.attributeName === "aria-labelledby") {
           if ((record.target as Element).matches('[role="menu"],[role="dialog"]')) this.queue.add(record.target);
+          continue;
+        }
+        // bb's Icon turned into another: in the composer's project button
+        // its hint is read again (Folder for a person's project named "No
+        // project", FolderMinus for bb's choice, the same hint), nowhere
+        // else.
+        if (record.attributeName === "data-icon") {
+          const control = (record.target as Element).closest(PROJECT_CONTROL);
+          if (control !== null) this.queue.add(control);
           continue;
         }
         // A machine group's menu opened: the touch sheet it opens is
@@ -1980,6 +1992,10 @@ export class Translator {
         !this.dependsOnPlace(english) &&
         this.nameHints?.fits(english) !== true &&
         this.hintName(element, attribute, english) === null &&
+        // The project button's hint is read again too: it may have held a
+        // person's project's name before, which now is bb's choice with
+        // the same English (`projectHintName`).
+        !element.matches(PROJECT_CONTROL) &&
         this.usageHinted.get(element)?.has(attribute) !== true &&
         !this.inUsageWindow(element, attribute)
       ) {
@@ -5317,6 +5333,13 @@ class NamedPlaces {
     const picker = element.closest(PICKER_TITLE);
     if (picker !== null && picker !== element) {
       this.own.add(picker);
+      return;
+    }
+    // The composer's project button: its hint holds the name it shows
+    // after bb's Folder icon (`projectHintName`).
+    const control = element.closest(PROJECT_CONTROL);
+    if (control !== null && control !== element) {
+      this.own.add(control);
       return;
     }
     // A row of the warm worktrees: its checkbox and the rows nested in it
