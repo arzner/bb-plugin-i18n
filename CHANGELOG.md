@@ -3,6 +3,16 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.49 (bb 0.52.0)
+
+- A project's name under a thread's composer and above an automation's
+  prompt stays as written in every language (#262): bb's display of the
+  project (`[data-option-display]` led by its Folder icon) showed a project
+  named "Plan", "Docs", "Build" or "Edits" in the language's words. Its
+  hint ("Project: <name>") is still translated around the name, and bb's
+  words beside it, the environment, the permission mode's "Edits" and Plan
+  Mode's "Plan", still are. No dictionary changed.
+
 ## 0.12.48 (bb 0.52.0)
 
 - The snapshot of a bb release lists bb's label templates (#198), so a new
