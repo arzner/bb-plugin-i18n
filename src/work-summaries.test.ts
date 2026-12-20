@@ -318,8 +318,12 @@ describe.each(REGISTRY)("work summaries of several concepts (#263) in %s", (loca
     expect(label(section)).toContain("Ran diagnostics, edited 2 files");
     expect(byId("section").getAttribute("aria-label")).toBe(label(section));
     expect(byId("command").textContent).toBe(label(command) ?? command);
-    // A summary with a concept no template knows stays English whole as one
-    // node and in its hint; in a group's header only bb's verb is translated.
+    // Nor do counts followed by other words: a panel named "1 project, last 7 days".
+    const panel = "Show 1 project, last 7 days panel";
+    expect(label(panel)).toBe(translateValue(dictionary, panel, patternsWithout(locale)));
+  });
+
+  it("leaves a summary with a concept no template knows English whole, but for bb's verb in a group's header", () => {
     const unknown = "Ran 2 commands, indexed 1 folder";
     expect(label(unknown)).toBeNull();
     start(summaryRow("unknown", [unknown], "step") + summaryRow("unknown-group", header(unknown), "closed"));
@@ -327,9 +331,6 @@ describe.each(REGISTRY)("work summaries of several concepts (#263) in %s", (loca
     expect(byId("unknown-group-title").getAttribute("title")).toBe(unknown);
     expect(byId("unknown-group-0").textContent).toBe(label("Ran") ?? "Ran");
     expect(byId("unknown-group-1").textContent).toBe("2 commands, indexed 1 folder");
-    // Nor do counts followed by other words: a panel named "1 project, last 7 days".
-    const panel = "Show 1 project, last 7 days panel";
-    expect(label(panel)).toBe(translateValue(dictionary, panel, patternsWithout(locale)));
   });
 
   it("keeps the user's own entry for the rest of a group's header (#276 review)", () => {

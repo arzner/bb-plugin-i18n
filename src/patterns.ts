@@ -243,6 +243,14 @@ const SUMMARY_COUNT = String.raw`\d+ [a-z]+(?: [a-z]+)?`;
 /** Counts bb joined with ", " in one concept ("3 files, 1 search"). */
 const SUMMARY_COUNTS = `${SUMMARY_COUNT}(?:, ${SUMMARY_COUNT})*`;
 /**
+ * A count of what bb 0.52 counts in a work summary (`Qu` in `xd`, `Od`,
+ * `kd`, `Dd`, `jd`, `Md`, `Nd`): files, searches, lists, commands,
+ * subagents, tools, plugin steps, search queries, web pages, images, the
+ * plan's times. "1 check" or "1 project" is none.
+ */
+const BB_COUNT = String.raw`\d+ (?:files?|search(?:es)?|lists?|commands?|subagents?|tools?|plugin steps?|search quer(?:y|ies)|web pages?|images?|times?)`;
+const BB_COUNTS = `${BB_COUNT}(?:, ${BB_COUNT})*`;
+/**
  * The verbs bb 0.52 starts a concept's summary with (thread-detail `Od`,
  * `kd`, `Dd`, `jd`, `Md`, `Nd`): done and in progress; "Updated plan 2
  * times" and "Updating plan" start with "Updated" and "Updating".
@@ -286,14 +294,15 @@ const NEXT_CONCEPT = new RegExp(String.raw`, (?=[a-z]+(?: plan)? \d+ [a-z]|updat
  */
 const SUMMARY_CONCEPT = new RegExp(`^(?:[a-z]+(?: plan)? ${SUMMARY_COUNTS}|updating plan)$`);
 /** A later concept of bb 0.52's own verbs, after a head without one. */
-const BB_CONCEPT = new RegExp(`^(?:(?:${SUMMARY_VERBS.toLowerCase()})(?: plan)? ${SUMMARY_COUNTS}|updating plan)$`);
+const BB_CONCEPT = new RegExp(`^(?:(?:${SUMMARY_VERBS.toLowerCase()})(?: plan)? ${BB_COUNTS}|updating plan)$`);
 /**
  * What a work summary starts with: its first concept, one of bb's verbs
- * and counts ("Explored 3 files, 1 search", "Updated plan 2 times"), or
- * "Updating plan". Any other start, "Ran npm test", a section named "Ran
- * diagnostics", a panel "Show 1 project", is no summary, whatever follows.
+ * and counts of what bb counts ("Explored 3 files, 1 search", "Updated
+ * plan 2 times"), or "Updating plan". Any other start, "Ran npm test", a
+ * section named "Ran diagnostics" or "Ran 1 check", a panel "Show 1
+ * project", is no summary, whatever follows.
  */
-const SUMMARY_HEAD = new RegExp(`^(?:(?:${SUMMARY_VERBS})(?: plan)? ${SUMMARY_COUNTS}|Updating plan)$`);
+const SUMMARY_HEAD = new RegExp(`^(?:(?:${SUMMARY_VERBS})(?: plan)? ${BB_COUNTS}|Updating plan)$`);
 /**
  * The rest of a group's header after its verb (bb's `Fd` splits the
  * summary at its first space): the first concept's counts ("3 files, 1
@@ -301,7 +310,7 @@ const SUMMARY_HEAD = new RegExp(`^(?:(?:${SUMMARY_VERBS})(?: plan)? ${SUMMARY_CO
  * later concepts must have bb's own verbs (`BB_CONCEPT`): counts alone say
  * too little ("1 project, last 7 days" is a name).
  */
-const SUMMARY_REST = new RegExp(`^(?:${SUMMARY_COUNTS}|plan(?: ${SUMMARY_COUNT})?)$`);
+const SUMMARY_REST = new RegExp(`^(?:${BB_COUNTS}|plan(?: ${BB_COUNT})?)$`);
 /** bb's one concept without a count, with its capital (`kd`): the one part `translateLabel` reads. */
 const COUNTLESS_CONCEPT = "Updating plan";
 

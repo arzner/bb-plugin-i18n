@@ -617,6 +617,11 @@ describe("work summaries of several concepts (#263)", () => {
     );
     expect(panel.translate("Show 1 project, last 7 days panel")).toBe("Показать панель «1 project, last 7 days»");
     expect(panel.translate("1 project, last 7 days")).toBeNull();
+    // What bb counts, not only its verbs (#276 review 3).
+    const section = compilePatterns("ru", [...RU_ENTRIES, { en: "{name} section actions", text: "Действия с разделом «{name}»" }, { en: "{n} project|{n} projects", text: "{n} проект|{n} проекта|{n} проектов" }], { workSummaries: true });
+    expect(section.translate("Ran 1 check, phase 2 section actions")).toBe("Действия с разделом «Ran 1 check, phase 2»");
+    expect(section.translate("1 project, running 2 commands")).toBeNull();
+    expect(section.summaryTail("1 project, running 2 commands")).toBeNull();
     expect(panel.summaryTail("1 project, last 7 days")).toBeNull();
     // After counts, bb's own verbs go on with a summary; after one of bb's verbs, any.
     expect(panel.summaryTail("2 commands, explored 1 file")?.head).toBe("2 commands");

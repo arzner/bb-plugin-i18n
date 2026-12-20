@@ -1310,7 +1310,8 @@ placeholders:
   a single form means no plural.
 
 Matching is strict: the whole label must match (anchored at both ends), exact
-keys are tried first, templates only run on strings up to 240 characters, and
+keys are tried first, templates only run on strings up to 240 characters (a
+[work summary](#work-summaries-of-several-concepts) up to 480), and
 protected subtrees are skipped exactly as for exact keys. Templates are
 compiled once per language. A malformed template fails `npm run dict` or the
 dictionary tests. Placeholders in any other dictionary file are an error.
@@ -1331,11 +1332,13 @@ express that, so the language's templates read it concept by concept
 (`src/patterns.ts`, `CompileOptions.workSummaries`):
 
 - Only bb's shape is a summary: it starts with one of bb's verbs and
-  counts ("Explored 3 files, 1 search"; counts a number and a noun of one
-  or two words, "1 search query"), and each later concept is a verb
+  counts of what bb counts ("Explored 3 files, 1 search"; files, searches,
+  lists, commands, subagents, tools, plugin steps, search queries, web
+  pages, images, the plan's times), and each later concept is a verb
   ("plan" after it for a plan update) and counts; "Ran npm test, edited 2
   files", a section named "Ran diagnostics, edited 2 files" or a panel
-  "Show 1 project, last 7 days panel" reads as before. A later concept
+  "Show 1 project, last 7 days panel" reads as before (a count after a
+  later verb is a number and a noun of one or two words). A later concept
   starts after ", " with a lowercase verb and a count; a count after ", "
   continues its concept ("…, 1 search"), so exploration's own list stays
   whole. After one of bb's verbs any word is taken for a later verb, so a
@@ -2188,9 +2191,12 @@ section.
   in the language (a concept a later bb adds, until the dictionary has
   it), as a closed step's header and in a row's hint; in a group's header
   bb's verb is still translated and the rest stays English ("Выполнено" +
-  "2 commands, indexed 1 folder"). In a group's header without a row for
-  its first concept ("Ran" + "2 commands, …"), the verb and the rest read
-  as two labels, in English's order.
+  "2 commands, indexed 1 folder"). A name that reads like a summary to
+  the end of a hint (a section named "Ran 2 commands, phase 2": "Ran 2
+  commands, phase 2 section actions") is taken for one and its hint stays
+  English. In a group's header without a row for its first concept ("Ran"
+  + "2 commands, …"), the verb and the rest read as two labels, in
+  English's order.
 - A sidebar hint with a name is translated by a template while the whole
   hint is 240 characters or shorter, the ceiling of every template; a
   thread title (up to 200 characters in bb) fits in "Collapse <title>
