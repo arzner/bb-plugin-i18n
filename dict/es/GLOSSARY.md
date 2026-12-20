@@ -699,7 +699,7 @@ browser's format, kept as written).
 An account's state (#300), in its row and as the dialog's last badge: "Exhausted" as
 «Límite agotado», "Held" as «En pausa»; with the reset worded as in the window's line above
 («Límite agotado · reinicio en 2 h 5 min», «Límite agotado · reinicio: Dec 22») or the time of the next try, kept as the browser
-writes it («En pausa · reintento a las 14:05»). A Codex window named by its length, "3 hour",
+writes it («En pausa · reintento: 14:05»). A Codex window named by its length, "3 hour",
 "30 minute", "2 day": «3 horas, 30 minutos, 2 días».
 
 The row's "used" and the time since the account was last used (#306) is a row entry

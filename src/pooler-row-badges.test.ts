@@ -16,6 +16,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 
 import { contextFor, dictionaryFor, nameHintsFor, patternsFor, REGISTRY, rowsFor, usagePanelFor } from "./engine.js";
+import { ACCOUNT_DIALOG_BADGES_SELECTOR, ACCOUNT_ROW_STATE_SELECTOR, LAYOUT_STYLE_ATTRIBUTE } from "./layout-style.js";
 import { translateValue } from "./translate.js";
 import { Translator } from "./translator.js";
 
@@ -230,7 +231,7 @@ const EXPECTED: Record<string, Readonly<Record<string, string>>> = {
     "Exhausted · resets in 45m": "Límite agotado · reinicio en 45 min",
     "Exhausted · resets Dec 22": "Límite agotado · reinicio: Dec 22",
     Held: "En pausa",
-    "Held · retry at 14:05": "En pausa · reintento a las 14:05",
+    "Held · retry at 14:05": "En pausa · reintento: 14:05",
     "3 hour": "3 horas",
     "30 minute": "30 minutos",
     "2 day": "2 días",
@@ -245,7 +246,7 @@ const EXPECTED: Record<string, Readonly<Record<string, string>>> = {
     "Exhausted · resets in 45m": "Limite esgotado · redefinição em 45 min",
     "Exhausted · resets Dec 22": "Limite esgotado · redefinição: Dec 22",
     Held: "Em pausa",
-    "Held · retry at 14:05": "Em pausa · nova tentativa às 14:05",
+    "Held · retry at 14:05": "Em pausa · nova tentativa: 14:05",
     "3 hour": "3 horas",
     "30 minute": "30 minutos",
     "2 day": "2 dias",
@@ -461,6 +462,25 @@ describe.each(REGISTRY)("the Account Pooler's account row and details in %s (#30
     expect(byId("other").textContent).toBe(usual("Max"));
     expect(byId("dlg-state").textContent).toBe(usual("Max"));
     expect(byId("dlg-plan").textContent).toBe("Pro");
+  });
+
+  it("gives the translated state room in the row and the dialog's badges a wrapping line, while translating", () => {
+    showRow("Max", "Exhausted · resets in 2h 5m");
+    expect(document.querySelector(ACCOUNT_ROW_STATE_SELECTOR)).toBe(byId("row-state"));
+    const style = () => document.querySelectorAll(`style[${LAYOUT_STYLE_ATTRIBUTE}]`);
+    expect(style()).toHaveLength(1);
+    expect(style()[0]!.textContent).toContain(`${ACCOUNT_ROW_STATE_SELECTOR} { max-width: 100%; }`);
+    expect(style()[0]!.textContent).toContain(`${ACCOUNT_DIALOG_BADGES_SELECTOR} { flex-wrap: wrap; }`);
+    for (const drawer of [false, true]) {
+      showDialog("Max", "Held · retry at 14:05", "", drawer);
+      expect(document.querySelector(ACCOUNT_DIALOG_BADGES_SELECTOR)).toBe(byId("dlg-plan").parentElement);
+      expect(style()).toHaveLength(1);
+    }
+    // Nothing else of the row or the dialog takes the rules.
+    expect(document.querySelectorAll(ACCOUNT_DIALOG_BADGES_SELECTOR)).toHaveLength(1);
+    translator!.stop();
+    translator = null;
+    expect(style()).toHaveLength(0);
   });
 
   it("puts bb's English back when translation is turned off", () => {

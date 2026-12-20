@@ -19,6 +19,7 @@ import type { NamePlace, NameHintRules, PlaceNames } from "./name-hints.js";
 import { LABEL_SEPARATOR, LINE_BREAK } from "./patterns.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
+import { installLayoutStyle } from "./layout-style.js";
 import type { TitleRules } from "./titles.js";
 import {
   EDITOR_PLACEHOLDER_SELECTOR,
@@ -1127,6 +1128,8 @@ export class Translator {
   private collectMissing: boolean;
   private enabled = false;
   private removePlaceholderStyle: (() => void) | null = null;
+  /** Takes out the layout rules for longer labels (layout-style.ts). */
+  private removeLayoutStyle: (() => void) | null = null;
   private observer: MutationObserver | null = null;
   private titleTranslator: TitleTranslator | null = null;
 
@@ -1273,6 +1276,8 @@ export class Translator {
     if (this.enabled) return;
     this.enabled = true;
     this.installPlaceholderStyle();
+    this.removeLayoutStyle?.();
+    this.removeLayoutStyle = installLayoutStyle(this.root.ownerDocument);
     if (this.titles !== null) {
       // The title follows the rules of the page's text: translate="no" and
       // the protected areas keep it as bb wrote it.
@@ -5390,6 +5395,8 @@ export class Translator {
   revert(): void {
     this.removePlaceholderStyle?.();
     this.removePlaceholderStyle = null;
+    this.removeLayoutStyle?.();
+    this.removeLayoutStyle = null;
 
     for (const node of this.touchedText) this.restoreText(node);
     this.touchedText.clear();

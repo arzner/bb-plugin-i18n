@@ -214,7 +214,7 @@ examples of the numbers it is used for.
 | Exhausted · resets in `{n}`h `{n2}`m | Limite esgotado · redefinição em `{n}` h `{n2}` min |
 | Exhausted · resets in `{n}`m | Limite esgotado · redefinição em `{n}` min |
 | Exhausted · resets `{name}` | Limite esgotado · redefinição: `{name}` |
-| Held · retry at `{name}` | Em pausa · nova tentativa às `{name}` |
+| Held · retry at `{name}` | Em pausa · nova tentativa: `{name}` |
 | `{n}` hour | **0, 1:** `{n}` hora<br>**1000000, 2, 3, 4:** `{n}` horas |
 | `{n}` minute | **0, 1:** `{n}` minuto<br>**1000000, 2, 3, 4:** `{n}` minutos |
 | `{n}` day | **0, 1:** `{n}` dia<br>**1000000, 2, 3, 4:** `{n}` dias |

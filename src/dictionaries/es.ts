@@ -4541,7 +4541,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Exhausted · resets in {n}h {n2}m", text: "Límite agotado · reinicio en {n} h {n2} min" },
   { en: "Exhausted · resets in {n}m", text: "Límite agotado · reinicio en {n} min" },
   { en: "Exhausted · resets {name}", text: "Límite agotado · reinicio: {name}" },
-  { en: "Held · retry at {name}", text: "En pausa · reintento a las {name}" },
+  { en: "Held · retry at {name}", text: "En pausa · reintento: {name}" },
   { en: "{n} hour", text: "{n} hora|{n} horas" },
   { en: "{n} minute", text: "{n} minuto|{n} minutos" },
   { en: "{n} day", text: "{n} día|{n} días" },

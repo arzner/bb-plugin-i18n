@@ -344,8 +344,11 @@ compare these helpers of the `account-pool` chunk with
   `` ` · ${ml(…)}` `` or nothing, "Held" with `` ` · retry at ${time}` ``
   or nothing. Exact entries for the bare states, a template per form
   ("Exhausted · resets in {n}h {n2}m", "… in {n}m", "… {name}", "Held ·
-  retry at {name}", the time in the browser's format). A new state or
-  suffix stays English until it gets its entry.
+  retry at {name}", the time in the browser's format). A new state
+  stays English until it gets its entry, but a new form of the reset can
+  be read wrong, as in the window line above: "Exhausted · resets {name}"
+  takes any words after "resets " ("Exhausted · resets in 2h" would read
+  «Лимит исчерпан · сброс: in 2h»). Give a new form its own entry.
 - `op`, a Codex window's label: "Weekly", "Usage limit", "Secondary
   limit", "{n} day", "{n} hour", "{n} minute" (templates).
 - The row's "used" span, `["used ", zn(lastUsedAt)]`: a row entry per

@@ -219,7 +219,7 @@ examples of the numbers it is used for.
 | Exhausted · resets in `{n}`h `{n2}`m | Límite agotado · reinicio en `{n}` h `{n2}` min |
 | Exhausted · resets in `{n}`m | Límite agotado · reinicio en `{n}` min |
 | Exhausted · resets `{name}` | Límite agotado · reinicio: `{name}` |
-| Held · retry at `{name}` | En pausa · reintento a las `{name}` |
+| Held · retry at `{name}` | En pausa · reintento: `{name}` |
 | `{n}` hour | **1:** `{n}` hora<br>**1000000, 0, 2, 3:** `{n}` horas |
 | `{n}` minute | **1:** `{n}` minuto<br>**1000000, 0, 2, 3:** `{n}` minutos |
 | `{n}` day | **1:** `{n}` día<br>**1000000, 0, 2, 3:** `{n}` días |

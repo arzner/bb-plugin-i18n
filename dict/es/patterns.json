@@ -127,7 +127,7 @@
   { "en": "Exhausted · resets in {n}h {n2}m", "es": "Límite agotado · reinicio en {n} h {n2} min" },
   { "en": "Exhausted · resets in {n}m", "es": "Límite agotado · reinicio en {n} min" },
   { "en": "Exhausted · resets {name}", "es": "Límite agotado · reinicio: {name}" },
-  { "en": "Held · retry at {name}", "es": "En pausa · reintento a las {name}" },
+  { "en": "Held · retry at {name}", "es": "En pausa · reintento: {name}" },
   { "en": "{n} hour", "es": "{n} hora|{n} horas" },
   { "en": "{n} minute", "es": "{n} minuto|{n} minutos" },
   { "en": "{n} day", "es": "{n} día|{n} días" },
