@@ -6281,7 +6281,7 @@ export const usageWindow: readonly UsageWindowEntry[] = [
 export const githubListTime: readonly ListTimeEntry[] = [
   { en: "{n}m ago", text: "{n} Min." },
   { en: "{n}h ago", text: "{n} Std." },
-  { en: "{n}d ago", text: "{n} Tag|{n} Tage" },
+  { en: "{n}d ago", text: "{n} Tg." },
 ];
 
 export const context: readonly ContextEntry[] = [

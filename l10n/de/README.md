@@ -396,7 +396,7 @@ other time keeps the general templates.
 |---|---|
 | `{n}`m ago | `{n}` Min. |
 | `{n}`h ago | `{n}` Std. |
-| `{n}`d ago | `{n}` Tag\|`{n}` Tage |
+| `{n}`d ago | `{n}` Tg. |
 
 ## Context-dependent translations
 

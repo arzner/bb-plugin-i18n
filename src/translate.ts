@@ -975,11 +975,17 @@ const GITHUB_AVATAR = "img.rounded-full";
  *   viewer's login, so its login is a text, `GITHUB_LOGIN_TEXT_SELECTOR`;
  * - a pull request's branches ("main ← feature", the header's `font-mono`
  *   span) and the path of a review's thread with its line (`Il`, the
- *   spans of a `p.font-mono`).
+ *   spans of a `p.font-mono`);
+ * - a repository ("owner/name"): the crumb above an issue's or a pull
+ *   request's title ("owner/name · #12", the first span of the crumbs'
+ *   `gap-1 text-xs` row, `yl`, `ms`) and the repository beside a pull
+ *   request in the picker (`Vl`, the span shown from the picker's 32rem).
+ *   In the plugin's selects of a repository (`Hl`, `$l`) the repository
+ *   is an option's text beside bb's own ("All repositories"), so it is
+ *   told by its form, `GITHUB_REPO_TEXT_SELECTOR`.
  *
- * A repository ("owner/name") always holds a slash, which no label of
- * bb's and no template has around a name; it stays unmarked. A body or a
- * comment is bb's Markdown, a message already (`PROTECTED_SELECTOR`).
+ * A body or a comment is bb's Markdown, a message already
+ * (`PROTECTED_SELECTOR`).
  */
 export const GITHUB_CONTENT_SELECTOR = [
   `${GITHUB_PLUGIN} span[class~="line-clamp-3"]`,
@@ -992,7 +998,24 @@ export const GITHUB_CONTENT_SELECTOR = [
   `${GITHUB_PLUGIN} span[class~="-space-x-1.5"]`,
   `${GITHUB_PLUGIN} div[class~="flex-wrap"] > span[class~="font-mono"]`,
   `${GITHUB_PLUGIN} p[class~="font-mono"] > span`,
+  `${GITHUB_PLUGIN} div[class~="gap-1"][class~="text-xs"] > span:not([class~="flex-1"])`,
+  `${GITHUB_PLUGIN} span[class~="@min-[32rem]/github-picker:block"]`,
 ].join(",");
+
+/**
+ * The text of an option, or of the trigger that shows the chosen one, in
+ * the GitHub plugin's selects (bb's Select: an option's span, the
+ * trigger's value span): the repository selects of the pull request picker
+ * (`Hl`: "This project (<n> repos)", each repository, "All repositories")
+ * and of a new issue (`$l`), and the select of an issue's state. A text
+ * there that reads a repository's full name (`GITHUB_REPOSITORY`, the
+ * slash GitHub puts between owner and name) is a name (translator.ts
+ * `sentenceOf`); bb's own choices have no slash and stay labels.
+ */
+export const GITHUB_REPO_TEXT_SELECTOR = `${GITHUB_PLUGIN} [role="option"] span,${GITHUB_PLUGIN} [role="combobox"] span`;
+
+/** A repository's full name as GitHub writes it: an owner, a slash, a name. */
+export const GITHUB_REPOSITORY = /^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9._-]+$/;
 
 /**
  * The time in the column "Updated" of the GitHub plugin's list of issues and

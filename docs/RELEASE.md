@@ -470,8 +470,12 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
   `font-normal` in `Qt`'s `gap-1` span (the agent's badge `Yt` beside them
   must stay without `font-normal`), the avatar `ce` (`rounded-full`) before
   a login's span, `-space-x-1.5` (`gl`), the branches' `font-mono` span and
-  `Il`'s `p.font-mono`, and the menu items of `Cl` and `wl`
-  (`role="menuitemcheckbox"`, `Cl`'s login before bb's " (you)"). The
+  `Il`'s `p.font-mono`, the menu items of `Cl` and `wl`
+  (`role="menuitemcheckbox"`, `Cl`'s login before bb's " (you)"), the
+  crumbs' `gap-1 text-xs` row (`yl`, `ms`, the repository first) and the
+  picker's `@min-[32rem]/github-picker:block` span; a repository in the
+  selects of `Hl` and `$l` is told by its "owner/name" form, so none of
+  bb's choices there may hold a slash. The
   sync line of `Kl` (`{} repo{} · synced {}` and "never") and the toasts
   of `vl` ("Assigned to #{}", "Unassigned from #{}") are templates, the
   body's first line ("opened this issue · updated " and `Oe`'s time) and

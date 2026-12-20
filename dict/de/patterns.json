@@ -221,7 +221,7 @@
   { "en": "Unassigned from #{n}", "de": "Issue #{n} nicht mehr dir zugewiesen" },
   { "en": "{n}m ago", "de": "{n} Min.", "place": "github-list-time" },
   { "en": "{n}h ago", "de": "{n} Std.", "place": "github-list-time" },
-  { "en": "{n}d ago", "de": "{n} Tag|{n} Tage", "place": "github-list-time" },
+  { "en": "{n}d ago", "de": "{n} Tg.", "place": "github-list-time" },
   { "en": "{n} list|{n} lists", "de": "{n} Liste|{n} Listen" },
   { "en": "Explored {list}", "de": "Erkundet: {list}" },
   { "en": "Exploring {list}", "de": "Wird erkundet: {list}" },

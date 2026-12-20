@@ -679,15 +679,17 @@ fits its 80 px column (69 px at 11 px, uppercase).
 | &lt;n&gt;/&lt;all&gt; passing · &lt;n&gt; failing (the same with failing checks, a row entry) | 12/14 bestanden · 2 fehlgeschlagen |
 | Assigned to #{n} (the toast after "Assign to me" in a row's menu) | Issue #{n} dir zugewiesen |
 | Unassigned from #{n} (the toast after "Unassign me") | Issue #{n} nicht mehr dir zugewiesen |
-| {n}m ago / {n}h ago / {n}d ago (the time in the column "Updated" of the list of issues and pull requests; `"place": "github-list-time"`) | {n} Min. / {n} Std. / {n} Tag / {n} Tage |
+| {n}m ago / {n}h ago / {n}d ago (the time in the column "Updated" of the list of issues and pull requests; `"place": "github-list-time"`) | {n} Min. / {n} Std. / {n} Tg. |
 
 The login opens the body's first line and stays as written; „hat … geöffnet“
 follows the review states („hat freigegeben“). The checks' participles agree
 with nothing („bestanden“, „fehlgeschlagen“, like „Checks bestanden“). The
 toasts name the issue like „Issue #12 geschlossen“ and say „dir“ („Mir
 zuweisen“). The list's column "Updated" („Aktualisiert“, 56 px) holds a
-short time („12 Std.“, „44 Min.“, „3 Tage“, `"place": "github-list-time"`):
-„vor 12 Std.“ does not fit and wraps; every other time keeps „vor“. On the
+short time („12 Std.“, „44 Min.“, „3 Tg.“, `"place": "github-list-time"`):
+„vor 12 Std.“ does not fit and wraps, and „Tg.“ keeps „1000 Tg.“ (49 px)
+in the column where „1000 Tage“ (59 px) would wrap; every other time keeps
+„vor“. On the
 list's state button an issue's closed state reads „geschl.“ (#254): the
 button leaves its word about 48 px of its 96 px column, and „geschlossen“
 (71 px at 12 px) ran into the column "Updated"; the button's hint („aktuell

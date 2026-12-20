@@ -239,8 +239,8 @@ examples of the numbers it is used for.
 | Change issue #`{n}` state, currently closed | Alterar status da issue #`{n}`, atualmente fechada |
 | #`{n}` closed | Issue #`{n}` fechada |
 | #`{n}` reopened | Issue #`{n}` reaberta |
-| `{n}` repo · synced {label}<br>`{n}` repos · synced {label} | **0, 1:** `{n}` repositório · sincronizado {label}<br>**1000000, 2, 3, 4:** `{n}` repositórios · sincronizado {label} |
-| `{n}` repo · synced never<br>`{n}` repos · synced never | **0, 1:** `{n}` repositório · nunca sincronizado<br>**1000000, 2, 3, 4:** `{n}` repositórios · nunca sincronizado |
+| `{n}` repo · synced {label}<br>`{n}` repos · synced {label} | **0, 1:** `{n}` repositório · sincronizado {label}<br>**1000000, 2, 3, 4:** `{n}` repositórios · sincronizados {label} |
+| `{n}` repo · synced never<br>`{n}` repos · synced never | **0, 1:** `{n}` repositório · nunca sincronizado<br>**1000000, 2, 3, 4:** `{n}` repositórios · nunca sincronizados |
 | Assigned to #`{n}` | Issue #`{n}` atribuída a você |
 | Unassigned from #`{n}` | Issue #`{n}` não está mais atribuída a você |
 | `{n}` list<br>`{n}` lists | **0, 1:** `{n}` lista<br>**1000000, 2, 3, 4:** `{n}` listas |

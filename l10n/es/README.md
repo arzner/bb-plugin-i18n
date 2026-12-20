@@ -244,8 +244,8 @@ examples of the numbers it is used for.
 | Change issue #`{n}` state, currently closed | Cambiar estado de la incidencia #`{n}`, actualmente cerrada |
 | #`{n}` closed | Incidencia #`{n}` cerrada |
 | #`{n}` reopened | Incidencia #`{n}` reabierta |
-| `{n}` repo · synced {label}<br>`{n}` repos · synced {label} | **1:** `{n}` repositorio · sincronizado {label}<br>**1000000, 0, 2, 3:** `{n}` repositorios · sincronizado {label} |
-| `{n}` repo · synced never<br>`{n}` repos · synced never | **1:** `{n}` repositorio · nunca sincronizado<br>**1000000, 0, 2, 3:** `{n}` repositorios · nunca sincronizado |
+| `{n}` repo · synced {label}<br>`{n}` repos · synced {label} | **1:** `{n}` repositorio · sincronizado {label}<br>**1000000, 0, 2, 3:** `{n}` repositorios · sincronizados {label} |
+| `{n}` repo · synced never<br>`{n}` repos · synced never | **1:** `{n}` repositorio · nunca sincronizado<br>**1000000, 0, 2, 3:** `{n}` repositorios · nunca sincronizados |
 | Assigned to #`{n}` | Incidencia #`{n}` asignada a ti |
 | Unassigned from #`{n}` | Incidencia #`{n}` ya no está asignada a ti |
 | `{n}` list<br>`{n}` lists | **1:** `{n}` lista<br>**1000000, 0, 2, 3:** `{n}` listas |
@@ -525,8 +525,8 @@ Lines of the English column are spellings of the same sentence.
 | opened this pull request · updated │ `{n}`m ago | abrió esta pull request · actualizada │ hace `{n}` min | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in minutes ("{n}m ago") as two text nodes (#253) |
 | opened this pull request · updated │ `{n}`h ago | abrió esta pull request · actualizada │ hace `{n}` h | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in hours ("{n}h ago") as two text nodes (#253) |
 | opened this pull request · updated │ `{n}`d ago | abrió esta pull request · actualizada │ hace `{n}` d | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
-| `{n}` │ / │ `{n2}` │ passing | **1:** `{n}` │ / │ `{n2}` │ superada<br>**1000000, 0, 2, 3:** `{n}` │ / │ `{n2}` │ superadas | GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, "/", the count of checks and " passing" as four text nodes (#253) |
-| `{n}` │ / │ `{n2}` │ passing │ · `{n3}` failing | **1:** `{n}` │ / │ `{n2}` │ superadas │ · `{n3}` fallida<br>**1000000, 0, 2, 3:** `{n}` │ / │ `{n2}` │ superadas │ · `{n3}` fallidas | GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, "/", the count of checks, " passing" and " · \<n\> failing" as five text nodes (#253) |
+| `{n}` │ / │ `{n2}` │ passing | `{n}` │ / │ `{n2}` │ con éxito | GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, "/", the count of checks and " passing" as four text nodes (#253) |
+| `{n}` │ / │ `{n2}` │ passing │ · `{n3}` failing | **1:** `{n}` │ / │ `{n2}` │ con éxito │ · `{n3}` fallida<br>**1000000, 0, 2, 3:** `{n}` │ / │ `{n2}` │ con éxito │ · `{n3}` fallidas | GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, "/", the count of checks, " passing" and " · \<n\> failing" as five text nodes (#253) |
 
 ## Window titles
 

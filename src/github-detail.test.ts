@@ -206,30 +206,30 @@ const EXPECTED: Readonly<Record<DictionaryLocale, Expected>> = {
     ],
     checks: ["12/14 bestanden", "1/1 bestanden", "12/14 bestanden · 2 fehlgeschlagen", "0/3 bestanden · 1 fehlgeschlagen"],
     toasts: ["Issue #12 dir zugewiesen", "Issue #3 nicht mehr dir zugewiesen"],
-    column: ["12 Std.", "44 Min.", "1 Tag", "444 Tage"],
+    column: ["12 Std.", "44 Min.", "1 Tg.", "444 Tg."],
   },
   es: {
     sync: [
       "1 repositorio · sincronizado hace 5 min",
-      "3 repositorios · sincronizado hace 12 h",
-      "21 repositorios · sincronizado hace 3 d",
-      "2 repositorios · nunca sincronizado",
+      "3 repositorios · sincronizados hace 12 h",
+      "21 repositorios · sincronizados hace 3 d",
+      "2 repositorios · nunca sincronizados",
     ],
     opened: [
       "abrió esta incidencia · actualizada hace 5 min",
       "abrió esta pull request · actualizada hace 1 d",
       "abrió esta pull request · actualizada hace 21 d",
     ],
-    checks: ["12/14 superadas", "1/1 superada", "12/14 superadas · 2 fallidas", "0/3 superadas · 1 fallida"],
+    checks: ["12/14 con éxito", "1/1 con éxito", "12/14 con éxito · 2 fallidas", "0/3 con éxito · 1 fallida"],
     toasts: ["Incidencia #12 asignada a ti", "Incidencia #3 ya no está asignada a ti"],
     column: ["12 h", "44 min", "1 d", "444 d"],
   },
   "pt-BR": {
     sync: [
       "1 repositório · sincronizado há 5 min",
-      "3 repositórios · sincronizado há 12 h",
-      "21 repositórios · sincronizado há 3 d",
-      "2 repositórios · nunca sincronizado",
+      "3 repositórios · sincronizados há 12 h",
+      "21 repositórios · sincronizados há 3 d",
+      "2 repositórios · nunca sincronizados",
     ],
     opened: [
       "abriu esta issue · atualizada há 5 min",
@@ -375,6 +375,32 @@ describe.each(REGISTRY)("the GitHub plugin's list column \"Updated\" in %s (#254
     expect(textOf("col")).toBe("2h ago");
   });
 
+  it("reads a time bb moves into the column or out of it for where it is now", async () => {
+    // Without rows: nothing else makes the time a word to read again.
+    document.body.innerHTML = `<main>${root(rowColumns("col", "1d ago") + comment("comment", "12h ago"))}</main>`;
+    cut(document.body);
+    translator = new Translator({
+      dictionary: dictionaryFor(locale),
+      templates: patternsFor(locale),
+      context: contextFor(locale),
+      rows: null,
+      githubListTime: githubListTimeFor(locale),
+      root: document.body,
+      editorPlaceholders: [],
+    });
+    translator.start();
+    const short = (time: string) => (expected.column === null ? generalTime(locale, time) : githubListTimeFor(locale)!(time));
+    const into = byId("comment").lastChild!;
+    const out = byId("col").firstChild!;
+    expect(into.textContent).toBe(generalTime(locale, "12h ago"));
+    expect(out.textContent).toBe(short("1d ago"));
+    byId("col").replaceChildren(into);
+    byId("comment").append(out);
+    await settle();
+    expect(textOf("col")).toBe(short("12h ago"));
+    expect(byId("comment").lastChild!.textContent).toBe(generalTime(locale, "1d ago"));
+  });
+
   it("gives the column the user's entry for a time", () => {
     start(locale, root(rowColumns("col", "12h ago") + rowColumns("other", "44m ago")), { "12h ago": "[12h]" });
     expect(textOf("col")).toBe("[12h]");
@@ -418,7 +444,10 @@ describe("the entries of place github-list-time", () => {
       for (const entry of GITHUB_LIST_TIME[locale]) {
         const general = PATTERNS[locale].find((template) => template.en.split("|").includes(entry.en));
         expect(general, `${locale}: ${entry.en}`).toBeDefined();
-        expect(entry.text.split("|").length, `${locale}: ${entry.en}`).toBe(general!.text.split("|").length);
+        for (const n of [1, 12, 444, 4444]) {
+          const time = entry.en.replace("{n}", String(n));
+          expect(githubListTimeFor(locale)!(time)!.length, `${locale}: ${time}`).toBeLessThan(patternsFor(locale).translate(time)!.length);
+        }
       }
     }
   });

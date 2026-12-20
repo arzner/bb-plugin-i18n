@@ -60,6 +60,8 @@ import {
   FILE_PATH_TITLE_SELECTOR,
   GITHUB_LIST_TIME_SELECTOR,
   GITHUB_LOGIN_TEXT_SELECTOR,
+  GITHUB_REPO_TEXT_SELECTOR,
+  GITHUB_REPOSITORY,
   MACHINE_CHECKBOX_NAME,
   MACHINE_CHECKBOX_SELECTOR,
   MACHINE_CUSTOMIZE_NAME_SELECTOR,
@@ -4424,13 +4426,23 @@ export class Translator {
    * exactly as written), and `names` marks the pieces in a name's place.
    * The own text of `MACHINE_NAME_TEXT_SELECTOR` is a name by itself, and
    * so is the first own text of `GITHUB_LOGIN_TEXT_SELECTOR`, a login before
-   * bb's " (you)". `null` for anything else.
+   * bb's " (you)", and the only own text of `GITHUB_REPO_TEXT_SELECTOR` that
+   * reads a repository's full name ("owner/name"). `null` for anything
+   * else.
    */
   private sentenceOf(node: Text): NameSentence | null {
     const parent = node.parentElement;
     if (parent === null || this.englishOf(node).trim().length === 0) return null;
     if (parent.matches(MACHINE_NAME_TEXT_SELECTOR)) return { texts: [node], names: [true], at: 0 };
     if (parent.matches(GITHUB_LOGIN_TEXT_SELECTOR) && this.firstOwnText(parent) === node) {
+      return { texts: [node], names: [true], at: 0 };
+    }
+    if (
+      GITHUB_REPOSITORY.test(this.englishOf(node).trim()) &&
+      parent.matches(GITHUB_REPO_TEXT_SELECTOR) &&
+      node.nextSibling === null &&
+      node.previousSibling === null
+    ) {
       return { texts: [node], names: [true], at: 0 };
     }
     if (node.previousSibling === null && node.nextSibling === null) return null;
@@ -4636,10 +4648,12 @@ export class Translator {
 
   /**
    * Whether a label's translation may depend on where it is: its English has
-   * a context entry (its key, or the key without its mark) or is a plugin
-   * name.
+   * a context entry (its key, or the key without its mark), is a plugin
+   * name, or is a time the GitHub plugin's column "Updated" shortens
+   * (`listTime`).
    */
   private dependsOnPlace(english: string): boolean {
+    if (this.githubListTime !== null && this.githubListTime(english) !== null) return true;
     if (this.context === null && this.pluginNames === null) return false;
     const key = normalizeKey(english);
     if (this.pluginNames?.has(key) === true) return true;

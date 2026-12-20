@@ -844,8 +844,8 @@ the column after it has no header, so nothing collides.
 
 | English | Brazilian Portuguese |
 |---|---|
-| {n} repo · synced {label} / {n} repos · synced {label} (the sync line in the plugin's page header; `{label}` is a time, "5m ago") | {n} repositório · sincronizado {label} / {n} repositórios · sincronizado {label} |
-| {n} repo · synced never (the same line before the first sync) | {n} repositório · nunca sincronizado |
+| {n} repo · synced {label} / {n} repos · synced {label} (the sync line in the plugin's page header; `{label}` is a time, "5m ago") | {n} repositório · sincronizado {label} / {n} repositórios · sincronizados {label} |
+| {n} repo · synced never (the same line before the first sync) | {n} repositório · nunca sincronizado / {n} repositórios · nunca sincronizados |
 | &lt;login&gt; opened this issue · updated &lt;time&gt; (the first line of an issue's body, a row entry; the login stays as written) | &lt;login&gt; abriu esta issue · atualizada há 5 min |
 | &lt;login&gt; opened this pull request · updated &lt;time&gt; (the first line of a pull request's body, a row entry) | &lt;login&gt; abriu este pull request · atualizado há 1 d |
 | &lt;n&gt;/&lt;all&gt; passing (the summary of a pull request's checks, a row entry) | 12/14 passando |
@@ -857,7 +857,9 @@ the column after it has no header, so nothing collides.
 The login opens the body's first line and stays as written; «abriu» follows
 the review states («aprovou»), and the participle agrees with «issue»
 (feminine) or «pull request» (masculine), as the states do. The checks'
-gerunds agree with nothing, like «checagens passando». The toasts name the
+gerunds agree with nothing, like «checagens passando». The sync line's
+participle agrees with the repositories («3 repositórios ·
+sincronizados»). The toasts name the
 issue like «Issue #12 fechada» and say «você». The list's column "Updated"
 («Atualizado», 56 px) holds a short time («12 h», «44 min», «3 d»,
 `"place": "github-list-time"`): «há 44 min» (57 px) does not fit and wraps;

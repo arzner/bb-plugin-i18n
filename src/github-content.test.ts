@@ -171,11 +171,24 @@ const pullPage = (item: { title: string; check: string; reviewer: string; branch
   `<span id="aside-state" class="ml-auto shrink-0 text-xs text-green-600 dark:text-green-400">approved</span></p></div></aside></div>`;
 
 /** The pull request picker of a thread's "GitHub PR" tab (`Vl`): a pull request per button. */
-const picker = (title: string) =>
+const picker = (title: string, repo = "arzner/bb-plugin-i18n") =>
   `<div class="@container/github-picker overflow-hidden rounded-lg border border-border bg-card"><div class="divide-y divide-border">` +
   `<button class="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-accent/50">${dot()}` +
   `<span class="shrink-0 font-mono text-xs text-muted-foreground">#${CUT}7</span><span id="picker-title" class="min-w-0 flex-1 truncate text-sm text-foreground">${title}</span>` +
-  `<span class="hidden shrink-0 text-xs text-muted-foreground @min-[32rem]/github-picker:block">arzner/bb-plugin-i18n</span></button></div></div>`;
+  `<span id="picker-repo" class="hidden shrink-0 text-xs text-muted-foreground @min-[32rem]/github-picker:block">${repo}</span></button></div></div>`;
+
+/** The crumbs above an item's title (`yl`; `ms` gives the span `min-w-0 truncate`): back, the repository and the number, a link. */
+const crumbs = (repo: string, compact = false) =>
+  `<div class="flex items-center gap-1 text-xs text-muted-foreground"><button id="crumb-back" class="h-7 px-2">← Issues</button>` +
+  `<span id="crumb"${compact ? ' class="min-w-0 truncate"' : ""}>${repo}${CUT} · #${CUT}12</span><span class="flex-1"></span>` +
+  `<a class="underline hover:text-foreground">Open on GitHub ↗</a></div>`;
+
+/** The picker's repository select (`Hl`): bb's Select, its trigger showing the choice, and its options. */
+const repoSelect = (repo: string) =>
+  `<button id="repo-trigger" type="button" role="combobox" aria-label="Repository" class="flex h-9 w-full items-center justify-between h-8 w-full text-sm"><span style="pointer-events: none;">${repo}</span></button>` +
+  `<div role="listbox"><div role="option" aria-selected="false" class="relative flex w-full items-center rounded-sm py-1.5 pl-2 pr-8 text-sm"><span class="absolute right-2 flex size-3.5 items-center justify-center"></span><span id="option-project">This project (${CUT}2${CUT} repos)</span></div>` +
+  `<div role="option" aria-selected="true" class="relative flex w-full items-center rounded-sm py-1.5 pl-2 pr-8 text-sm"><span class="absolute right-2 flex size-3.5 items-center justify-center"></span><span id="option-repo">${repo}</span></div>` +
+  `<div role="option" aria-selected="false" class="relative flex w-full items-center rounded-sm py-1.5 pl-2 pr-8 text-sm"><span class="absolute right-2 flex size-3.5 items-center justify-center"></span><span id="option-all">All repositories</span></div></div>`;
 
 /** A Radix checkbox item of a menu (`At`): the check's span, then the item's content. */
 const checkboxItem = (content: string, checked = false) =>
@@ -350,6 +363,39 @@ describe.each(REGISTRY)("the GitHub plugin's content in %s (#257)", (locale) => 
     expect(textOf("labels-heading")).toBe("[Labels]");
     expect(textOf("menu-viewer")).toBe(`${KEY} [you]`);
     expect(textOf("menu-other")).toBe(LABEL);
+  });
+
+  it("keeps a repository's name against the user's entries, bb's choices beside it translated", () => {
+    const user = { "CI/CD": "[pipeline]", "Settings/Done": "[settings]" };
+    const dictionary = dictionaryFor(locale, user);
+    start(
+      locale,
+      root(crumbs("CI/CD") + picker(KEY, "Settings/Done") + repoSelect("CI/CD")) + root(crumbs("Settings/Done", true)),
+      user,
+    );
+    expect(document.querySelectorAll("#crumb")[0]!.textContent).toBe("CI/CD · #12");
+    expect(document.querySelectorAll("#crumb")[1]!.textContent).toBe("Settings/Done · #12");
+    expect(textOf("picker-repo")).toBe("Settings/Done");
+    expect(textOf("repo-trigger")).toBe("CI/CD");
+    expect(textOf("option-repo")).toBe("CI/CD");
+    expect(textOf("option-all")).toBe(dictionary["All repositories"] ?? "All repositories");
+    expect(textOf("crumb-back")).toBe(dictionary["← Issues"] ?? "← Issues");
+  });
+
+  it("gives the user's entry to the same words outside the plugin's places of a repository", () => {
+    start(locale, root(`<p id="elsewhere">CI/CD</p>`) + `<span id="outside">CI/CD</span>`, { "CI/CD": "[pipeline]" });
+    expect(textOf("elsewhere")).toBe("[pipeline]");
+    expect(textOf("outside")).toBe("[pipeline]");
+  });
+
+  it("keeps a repository that bb chooses later in the select's trigger", async () => {
+    const user = { "CI/CD": "[pipeline]" };
+    start(locale, root(repoSelect("arzner/bb-plugin-i18n")), user);
+    byId("repo-trigger").firstElementChild!.textContent = "CI/CD";
+    byId("option-all").textContent = "CI/CD";
+    await settle();
+    expect(textOf("repo-trigger")).toBe("CI/CD");
+    expect(textOf("option-all")).toBe("CI/CD");
   });
 
   it("translates the same words outside the plugin and in bb's own places of it", () => {
