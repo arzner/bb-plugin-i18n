@@ -126,6 +126,13 @@
     ]
   },
   {
+    "why": "Translated by an exact entry for the bare state and a template per form of the suffix bb's helper puts in the slot (account-pool `hl` with `ml`'s reset or the hold's time, #300): \"Exhausted\" with \"Exhausted · resets in {n}h {n2}m\", \"Exhausted · resets in {n}m\" and \"Exhausted · resets {name}\"; \"Held\" with \"Held · retry at {name}\". The slot right after the state's word is a whole \" · …\" part, which the shape check reads as a word's ending no template has.",
+    "shapes": [
+      "Exhausted{}",
+      "Held{}"
+      ]
+    },
+    {
     "why": "Translated by name hints of the place `skill` and rows that spell out the value of one of the skills plugin's helpers in a slot (`Cn`: \"<plugin> plugin, read by <providers>\" or \"<plugin> (<provider> plugin)\", #245): the badge's hint \"{name} is included with {name2} plugin, read by {label}\", \"{name} is included with {name2} ({label} plugin)\" and the rows of its tooltip \"Included with\" + \"{name} plugin.\", \"Included with\" + \"{name} plugin, read by {name2}.\"; a template's words stand where bb's shape has a slot, so the shape check cannot see it.",
     "shapes": [
       "{} ({} plugin)",
@@ -407,7 +414,6 @@
       "Every machine and app is switching over to {}. The move can't be cancelled now.",
       "Every thread in {} on {} can read and write this folder. Pick a folder outside the project's checkout.",
       "Execution timed out after {} ms",
-      "Exhausted{}",
       "Expected '1.1', '1.2' or null as first argument, but found: {}",
       "Expected YAML collection at {}. Remaining path: {}",
       "Expected [key, value] tuple: {}",
@@ -468,7 +474,6 @@
       "Go to {} on {}",
       "HTTP error! status: {}",
       "Held by {} · {}",
-      "Held{}",
       "Hidden {}",
       "Hide threads under {}",
       "History unavailable: {}",
@@ -1121,7 +1126,6 @@
       "{} could not restore the previous session; continuing in a fresh session without in-agent history.",
       "{} crashed",
       "{} data is undefined",
-      "{} day",
       "{} days",
       "{} deleted",
       "{} didn't confirm that it took over, so this server stays up but read-only. bb keeps checking and finishes the move as soon as {} answers.",
@@ -1144,7 +1148,6 @@
       "{} has no accounts available right now, so nothing is being sent there. Requests fall back to each provider's own credentials.",
       "{} has no changes to expand",
       "{} has no model to use yet",
-      "{} hour",
       "{} hover:bg-state-hover active:bg-state-active data-[state=open]:bg-state-active data-[state=open]:hover:bg-state-active",
       "{} image preview",
       "{} image: {}",
@@ -1179,9 +1182,7 @@
       "{} isn’t compatible with this bb.",
       "{} labels",
       "{} memory MiB",
-      "{} minute",
       "{} minutes",
-      "{} minute{}",
       "{} mode",
       "{} more {} not shown",
       "{} move to the top level. No tasks are deleted.",

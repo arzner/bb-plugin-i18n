@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to move thread. | Не удалось переместить тред. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Failed to move threads. | Не удалось переместить треды. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Failed to open file externally | Не удалось открыть файл во внешней программе | AppFileExternalNavigationDispatcher (text) | `src/wave2-09.json` |
 | Failed to open file locally | Не удалось открыть файл локально | plugin-frontend, thread-detail (text) | `src/wave2-01.json` |
@@ -388,6 +389,7 @@
 | Headless browser | Безголовый браузер | plugin browser-automation (text) | `src/bb-0.50-plugins.json` |
 | Headroom | Запас квоты |  | `src/wave6.json` |
 | Headroom plugin details | Сведения о плагине Headroom |  | `src/wave2-02.json` |
+| Held | Приостановлен |  | `core.json` |
 | Help | Помощь | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | Помощь и сообщество | index (label) | `src/bb-0.52-01.json` |
 | Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts. | Помощь пользователю в визуальном понимании темы через понятные диаграммы, наброски кода и HTML-артефакты. |  | `src/wave6.json` |
@@ -1007,7 +1009,5 @@
 | Memory | Память | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `core.json` |
 | Memory \& Context | Память и контекст | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Memory (MiB) | Память (МиБ) | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
-| Memory details | Подробности памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
-| Memory files | Файлы памяти |  | `src/wave6.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

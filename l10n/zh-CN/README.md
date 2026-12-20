@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6037 |
+| translated | 6039 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 233 |
+| templates | 240 |
 | hints with the name their place shows | 80 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 79 |
+| sentences translated as one unit | 83 |
 | window titles | 40 |
 
 ## Strings
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Commit created |
-| [2](strings-02.md) | Commit failed | Fetching |
-| [3](strings-03.md) | Fetching page | Needs a key |
-| [4](strings-04.md) | Needs attention | Reading file |
-| [5](strings-05.md) | Reading shell output | Steer current run (Enter) |
-| [6](strings-06.md) | Steer failed | Writing visualization… |
-| [7](strings-07.md) | Written in models.json | 🧠 Extended |
+| [2](strings-02.md) | Commit failed | Fetched: |
+| [3](strings-03.md) | Fetching | Navigation couldn't load. |
+| [4](strings-04.md) | Navigation rail, reusable prompts, and n… | Reading |
+| [5](strings-05.md) | Reading and decrypting cookies. macOS ma… | Stays on if bb stops or this plugin is t… |
+| [6](strings-06.md) | Steer | Writing files |
+| [7](strings-07.md) | Writing plan | 🧠 Extended |
 
 ## Templates
 
@@ -216,6 +216,13 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Daily limit · `{name}` | 每日限额 · `{name}` |
 | `{n}` day limit | `{n}` 天限额 |
 | `{n}` hour limit | `{n}` 小时限额 |
+| Exhausted · resets in `{n}`h `{n2}`m | 限额已用尽 · `{n}` 小时 `{n2}` 分钟后重置 |
+| Exhausted · resets in `{n}`m | 限额已用尽 · `{n}` 分钟后重置 |
+| Exhausted · resets `{name}` | 限额已用尽 · 重置时间：`{name}` |
+| Held · retry at `{name}` | 已暂停 · `{name}` 重试 |
+| `{n}` hour | `{n}` 小时 |
+| `{n}` minute | `{n}` 分钟 |
+| `{n}` day | `{n}` 天 |
 | Column `{n}` | 列 `{n}` |
 | Showing the first `{n}` rows. | 仅显示前 `{n}` 行。 |
 | Showing the first `{n}` columns. | 仅显示前 `{n}` 列。 |
@@ -565,6 +572,10 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ · resets in `{n}`h `{n2}`m │ · other accounts preferred from │ `{n3}` │ % | \[…\] │ · `{n}` 小时 `{n2}` 分钟后重置 │ · 用量达到 │ `{n3}` │ % 时优先使用其他账号 | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<h\>h \<m\>m", " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 | \[…\] │ · resets in `{n}`m │ · other accounts preferred from │ `{n2}` │ % | \[…\] │ · `{n}` 分钟后重置 │ · 用量达到 │ `{n2}` │ % 时优先使用其他账号 | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<m\>m" (under an hour), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 | \[…\] │ · resets `{name}` │ · other accounts preferred from │ `{n}` │ % | \[…\] │ · 重置时间：`{name}` │ · 用量达到 │ `{n}` │ % 时优先使用其他账号 | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets \<date\>" (a day or more away; the date in the browser's format, kept as written), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
+| used │ just now | 上次使用 │ 刚刚 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); just now |
+| used │ `{n}` min ago | 上次使用 │ `{n}` 分钟前 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under an hour |
+| used │ `{n}`h ago | 上次使用 │ `{n}` 小时前 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under a day |
+| used │ `{n}`d ago | 上次使用 │ `{n}` 天前 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
 | Included with │ `{name}` plugin. | 包含于 │ 插件“`{name}`”。 | skills plugin: the tooltip of a skill's "Included" badge, "Included with", the plugin's icon, then bb's words for the plugin's id and " plugin." (#245) |
 | Included with │ `{name}` plugin, read by `{name2}`. | 包含于 │ 插件“`{name}`”，由 `{name2}` 读取。 | skills plugin: the tooltip of a shared skill's "Included" badge, "Included with", an icon, then the plugin and the providers that read the skill (#245) |
 

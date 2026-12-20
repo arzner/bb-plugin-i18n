@@ -308,6 +308,7 @@
 | Execution environment | Ambiente de execução | plugin tasks (aria-label, label) | `src/bb-0.51-08.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | Os ajustes de execução mudaram; a sessão do Claude foi refeita para aplicá-los. | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Exercise and inspect bb plugin API surfaces during development. | Exercitar e inspecionar as superfícies da API de plugins do bb durante o desenvolvimento. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-08.json` |
+| Exhausted | Limite esgotado |  | `core.json` |
 | Existing environment id, or a folder path on the calling thread's machine (hostless threads must pass --host) | ID de um ambiente existente ou caminho de uma pasta na máquina da conversa que chama (conversas sem host precisam passar --host) | plugin automations (description) | `src/bb-0.52-02.json` |
 | Existing worktree | Worktree existente | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Existing worktree: | Worktree existente: | plugin environment-git-worktree (label) | `src/bb-0.51-08.json` |
@@ -705,6 +706,7 @@
 | Headers supplied by a command cannot be imported. | Cabeçalhos fornecidos por um comando não podem ser importados. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | Título | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Headless browser | Navegador headless | plugin browser-automation (text) | `src/bb-0.51-09.json` |
+| Held | Em pausa |  | `core.json` |
 | Help | Ajuda | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | Ajuda e comunidade | index (label) | `src/bb-0.52-01.json` |
 | Hibernate after idle (minutes) | Hibernar após inatividade (minutos) | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
@@ -1010,7 +1012,5 @@
 | Loading embedded HTML | Carregando HTML embutido | thread-detail (aria-label) | `src/bb-0.51-03.json` |
 | Loading environments | Carregando ambientes | root-compose (text, label) | `src/bb-0.51-03.json` |
 | Loading file preview | Carregando prévia do arquivo | workspace-route (aria-label) | `src/bb-0.51-03.json` |
-| Loading files… | Carregando arquivos… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
-| Loading folders… | Carregando pastas… | root-compose (message) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

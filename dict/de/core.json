@@ -342,5 +342,13 @@
   {
     "en": "⚡ agent",
     "de": "⚡ Agent"
+  },
+  {
+    "en": "Exhausted",
+    "de": "Limit erreicht"
+  },
+  {
+    "en": "Held",
+    "de": "Pausiert"
   }
 ]

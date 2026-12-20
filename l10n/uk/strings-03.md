@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading file preview | Завантаження перегляду файлу | workspace-route (aria-label) | `src/bb-0.51-03.json` |
+| Loading files… | Завантаження файлів… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Loading folders… | Завантаження тек… | root-compose (message) | `src/bb-0.51-03.json` |
 | Loading footer customization | Завантаження налаштувань нижньої панелі | index (aria-label) | `src/bb-0.51-03.json` |
 | Loading hosts… | Завантаження хостів… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
@@ -1013,7 +1015,5 @@
 | Relaunch bb to finish updating | Перезапусти bb, щоб завершити оновлення | SettingsView (actionLabel) | `src/bb-0.51-05.json` |
 | Relaunch failed | Не вдалося перезапустити | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release details are unavailable. You can still download the APK. | Подробиці випуску недоступні. APK все одно можна завантажити. | SettingsView (text) | `src/bb-0.51-05.json` |
-| Release idle agent sessions | Звільняти сеанси агентів, що простоюють | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
-| Release notes | Нотатки до випуску | plugin skills (label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

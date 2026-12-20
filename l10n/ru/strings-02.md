@@ -858,6 +858,7 @@
 | Execution environment | Среда выполнения | plugin tasks (aria-label, label) | `src/bb-0.50-plugins.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | Настройки выполнения изменились; сессия Claude пересоздана, чтобы их применить. | plugin provider-claude-code (reason) | `src/bb-0.50-plugins.json` |
 | Exercise and inspect bb plugin API surfaces during development. | Используй и проверяй точки расширения API плагинов bb во время разработки. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.50-plugins.json` |
+| Exhausted | Лимит исчерпан |  | `core.json` |
 | Existing environment id, or a folder path on the calling thread's machine (hostless threads must pass --host) | ID существующего окружения или путь к папке на машине вызывающего треда (треды без хоста должны передать --host) | plugin automations (description) | `src/bb-0.52-02.json` |
 | Existing thread | Существующий тред | plugin automations (value) | `src/bb-0.50-plugins.json` |
 | Existing worktree | Существующее рабочее дерево | plugin environment-git-worktree (text) | `src/batch1.json` |
@@ -1010,6 +1011,5 @@
 | Failed to mark threads read | Не удалось отметить треды прочитанными | index (text) | `src/bb-0.50.json` |
 | Failed to mark threads unread | Не удалось отметить треды непрочитанными | index (text) | `src/bb-0.50.json` |
 | Failed to merge pull request | Не удалось влить пул-реквест | plugin github-pr-status (failure) | `src/wave2-09.json` |
-| Failed to move thread. | Не удалось переместить тред. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

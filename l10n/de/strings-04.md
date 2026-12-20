@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| More terminal keys | Weitere Terminaltasten | ThreadTerminalView (label) | `src/bb-0.50-24.json` |
+| More update options | Weitere Update-Optionen | SettingsView (triggerLabel) | `src/bb-0.50-20.json` |
 | Most first | Meiste zuerst | ToolsView (desc) | `src/bb-0.50-25.json` |
 | Mount only nearby rows in long timelines and expanded timeline details. | In langen Verläufen und aufgeklappten Verlaufsdetails nur Zeilen in der Nähe rendern. |  | `src/bb-0.50-10.json` |
 | Move | Verschieben | workspace-route (text) | `src/bb-0.50-26.json` |
@@ -1010,7 +1012,5 @@
 | Queue for after the stop (Enter) | Für nach dem Stopp einreihen (Enter) | thread-detail (text) | `src/bb-0.50-23.json` |
 | Queue for when the host is back | Einreihen, bis der Host zurück ist | thread-detail (text) | `src/bb-0.50-23.json` |
 | Queued | In der Warteschlange | ToolsView, plugin github-pr-status, plugin workflows (label, queued, text) | `src/bb-0.50-26.json` |
-| Queued message | Nachricht in der Warteschlange | thread-detail (text) | `src/bb-0.50-23.json` |
-| Queued message failed to send | Nachricht aus der Warteschlange konnte nicht gesendet werden | plugin-frontend (queued-failed) | `src/bb-0.50-17.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

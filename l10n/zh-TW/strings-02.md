@@ -309,6 +309,7 @@
 | Execution environment | 執行環境 | plugin tasks (aria-label, label) | `src/bb-0.51-08.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | 執行設定已變更；已重建 Claude 工作階段以套用這些設定。 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Exercise and inspect bb plugin API surfaces during development. | 在開發期間試用和檢查 bb 外掛 API 介面。 | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-08.json` |
+| Exhausted | 限額已用盡 |  | `core.json` |
 | Existing environment id, or a folder path on the calling thread's machine (hostless threads must pass --host) | 現有環境 ID，或呼叫對話所在機器上的資料夾路徑（沒有主機的對話必須傳入 --host） | plugin automations (description) | `src/bb-0.52-02.json` |
 | Existing worktree | 現有工作樹 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Existing worktree: | 現有工作樹： | plugin environment-git-worktree (label) | `src/bb-0.51-08.json` |
@@ -706,6 +707,7 @@
 | Headers supplied by a command cannot be imported. | 無法匯入由命令提供的標頭。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | 標題 | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Headless browser | 無頭瀏覽器 | plugin browser-automation (text) | `src/bb-0.51-09.json` |
+| Held | 已暫停 |  | `core.json` |
 | Help | 說明 | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | 說明與社群 | index (label) | `src/bb-0.52-01.json` |
 | Hibernate after idle (minutes) | 閒置後休眠（分鐘） | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
@@ -1010,7 +1012,5 @@
 | Loading embedded HTML | 正在載入內嵌的 HTML | thread-detail (aria-label) | `src/bb-0.51-03.json` |
 | Loading environments | 正在載入環境 | root-compose (text, label) | `src/bb-0.51-03.json` |
 | Loading file preview | 正在載入檔案預覽 | workspace-route (aria-label) | `src/bb-0.51-03.json` |
-| Loading files… | 正在載入檔案… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
-| Loading folders… | 正在載入資料夾… | root-compose (message) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -1261,6 +1261,34 @@ export const ACCOUNT_LABEL_SELECTOR =
 export const ACCOUNT_DIALOG_SELECTOR = '[role="dialog"][data-bb-plugin="account-pool"]';
 
 /**
+ * The first line of an account's row in the Account Pooler: the label
+ * (`ACCOUNT_LABEL_SELECTOR`), the account's email where it differs from
+ * the label, then bb's badges (`Mo`, `vl`: `span.rounded-sm`): the plan,
+ * "Active", "Extra usage available".
+ */
+const ACCOUNT_ROW_HEAD =
+  '[data-bb-plugin="account-pool"] div:has(> button[aria-roledescription="sortable"]:first-child) > div:last-child > button:first-child > div:first-child > div:first-child';
+
+/**
+ * An account's plan in the Account Pooler (bb 0.52 `account-pool`, `bl`):
+ * the first badge after the label (and the email) in the account's row,
+ * and the first badge of an account's details dialog (the plan, "Active",
+ * the state). It is "Ultra", "Max" or the provider's subscription type
+ * with a capital ("Pro", "Team"), a name like `PROVIDER_PLAN_SELECTOR`
+ * (#307); without one it is bb's "API key" or "OAuth"
+ * (`ACCOUNT_PLAN_FALLBACKS`), which stays a label. Part of
+ * `USER_CONTENT_SELECTOR`.
+ */
+export const ACCOUNT_PLAN_SELECTOR = [
+  `${ACCOUNT_ROW_HEAD} > span:first-child + span.rounded-sm`,
+  `${ACCOUNT_ROW_HEAD} > span:first-child + span:not(.rounded-sm) + span.rounded-sm`,
+  `${ACCOUNT_DIALOG_SELECTOR} div.flex.items-center.gap-2 > span.rounded-sm:first-child`,
+].join(",");
+
+/** What bb writes as an account's plan where the provider names none (`bl`): its own labels. */
+export const ACCOUNT_PLAN_FALLBACKS: readonly string[] = ["API key", "OAuth"];
+
+/**
  * Names a person gives in bb's built-in plugins, where the name hints of
  * #195 read them (translator.ts `namePlace`), in bb 0.52's markup: an
  * account's label in its Account Pooler row (the handle that reorders it,
@@ -1297,7 +1325,7 @@ export const PLUGIN_RESOURCE_NAME_SELECTOR = [
  * file's cells (`CSV_CELL_SELECTOR`); the words an agent wrote into the card
  * of its question (`AGENT_CONTENT_SELECTOR`); and the plan and the account a
  * provider names (`PROVIDER_PLAN_SELECTOR`, `USAGE_PANEL_PLAN_SELECTOR`,
- * `ACCOUNT_NAME_SELECTOR`). Such a name or answer
+ * `ACCOUNT_PLAN_SELECTOR`, `ACCOUNT_NAME_SELECTOR`). Such a name or answer
  * may read exactly like a label ("Question", "Settings", "Today"), so a
  * dictionary hit there proves nothing, and a translated name is one its
  * owner no longer recognizes.
@@ -1413,6 +1441,9 @@ export const USER_CONTENT_SELECTOR = [
   AGENT_CONTENT_SELECTOR,
   PROVIDER_PLAN_SELECTOR,
   USAGE_PANEL_PLAN_SELECTOR,
+  // An account's plan in the Account Pooler's row and details dialog;
+  // bb's "API key" and "OAuth" there are labels (`namedByBb`).
+  ACCOUNT_PLAN_SELECTOR,
   // An account's name in the usage panel and on Settings → Usage.
   ACCOUNT_NAME_SELECTOR,
 ].join(",");

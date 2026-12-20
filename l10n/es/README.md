@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4393 |
+| translated | 4395 |
 | kept in English on purpose | 53 |
 | same as English | 36 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 236 |
+| templates | 243 |
 | hints with the name their place shows | 80 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 24 |
-| sentences translated as one unit | 93 |
+| sentences translated as one unit | 97 |
 | window titles | 39 |
 
 ## Strings
@@ -70,10 +70,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Current: |
-| [2](strings-02.md) | Cursor | Loading folders… |
-| [3](strings-03.md) | Loading footer customization | released from |
-| [4](strings-04.md) | Relevance | This thread was forked from |
-| [5](strings-05.md) | This thread's model options are still lo… | ⚡ agent |
+| [2](strings-02.md) | Cursor | Loading file preview |
+| [3](strings-03.md) | Loading files… | Release idle agent sessions |
+| [4](strings-04.md) | Release notes | This thread only |
+| [5](strings-05.md) | This thread was deleted. | ⚡ agent |
 
 ## Templates
 
@@ -220,6 +220,13 @@ examples of the numbers it is used for.
 | Daily limit · `{name}` | Límite diario · `{name}` |
 | `{n}` day limit | **1:** Límite de `{n}` día<br>**1000000, 0, 2, 3:** Límite de `{n}` días |
 | `{n}` hour limit | **1:** Límite de `{n}` hora<br>**1000000, 0, 2, 3:** Límite de `{n}` horas |
+| Exhausted · resets in `{n}`h `{n2}`m | Límite agotado · reinicio en `{n}` h `{n2}` min |
+| Exhausted · resets in `{n}`m | Límite agotado · reinicio en `{n}` min |
+| Exhausted · resets `{name}` | Límite agotado · reinicio: `{name}` |
+| Held · retry at `{name}` | En pausa · reintento: `{name}` |
+| `{n}` hour | **1:** `{n}` hora<br>**1000000, 0, 2, 3:** `{n}` horas |
+| `{n}` minute | **1:** `{n}` minuto<br>**1000000, 0, 2, 3:** `{n}` minutos |
+| `{n}` day | **1:** `{n}` día<br>**1000000, 0, 2, 3:** `{n}` días |
 | Column `{n}` | Columna `{n}` |
 | Showing the first `{n}` rows. | Mostrando las primeras `{n}` filas. |
 | Showing the first `{n}` columns. | Mostrando las primeras `{n}` columnas. |
@@ -600,6 +607,10 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ · resets in `{n}`h `{n2}`m │ · other accounts preferred from │ `{n3}` │ % | \[…\] │ · reinicio en `{n}` h `{n2}` min │ · a partir del │ `{n3}` │ % se prefieren otras cuentas | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<h\>h \<m\>m", " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 | \[…\] │ · resets in `{n}`m │ · other accounts preferred from │ `{n2}` │ % | \[…\] │ · reinicio en `{n}` min │ · a partir del │ `{n2}` │ % se prefieren otras cuentas | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<m\>m" (under an hour), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 | \[…\] │ · resets `{name}` │ · other accounts preferred from │ `{n}` │ % | \[…\] │ · reinicio: `{name}` │ · a partir del │ `{n}` │ % se prefieren otras cuentas | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets \<date\>" (a day or more away; the date in the browser's format, kept as written), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
+| used │ just now | usada │ hace un momento | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); just now |
+| used │ `{n}` min ago | usada │ hace `{n}` min | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under an hour |
+| used │ `{n}`h ago | usada │ hace `{n}` h | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under a day |
+| used │ `{n}`d ago | usada │ hace `{n}` d | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
 | Included with │ `{name}` plugin. | Incluida con │ el plugin «`{name}`». | skills plugin: the tooltip of a skill's "Included" badge, "Included with", the plugin's icon, then bb's words for the plugin's id and " plugin." (#245) |
 | Included with │ `{name}` plugin, read by `{name2}`. | Incluida con │ el plugin «`{name}`», la leen `{name2}`. | skills plugin: the tooltip of a shared skill's "Included" badge, "Included with", an icon, then the plugin and the providers that read the skill (#245) |
 
