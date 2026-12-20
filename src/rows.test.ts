@@ -432,6 +432,21 @@ describe("a row's {list} (#122)", () => {
   it("reads the counts from the key, bb's text as written only checked", () => {
     const raw: RowPiece = { text: "2 files, 1 search", raw: " 2 files,\u00a01 search ", locked: false };
     expect(rules.match([piece("Explored"), raw], 0)?.texts).toEqual(["Исследовано:", "2 файла, 1 поиск"]);
+    // No line break, as a template's {list} (#260 review).
+    const broken: RowPiece = { text: "2 files, 1 search", raw: "2 files,\r1 search", locked: false };
+    expect(rules.match([piece("Explored"), broken], 0)).toBeNull();
+  });
+
+  it("reads a list as a template does, whatever count comes first (#260 review)", () => {
+    expect(rules.match(pieces("Explored", "1,024 files, 1 search"), 0)?.texts).toEqual([
+      "Исследовано:",
+      "1,024 файла, 1 поиск",
+    ]);
+    expect(rules.match(pieces("Explored", "1 search, 1,024 files"), 0)?.texts).toEqual([
+      "Исследовано:",
+      "1 поиск, 1,024 файла",
+    ]);
+    expect(ITEMS.translate("1,024 files")).toBe("1,024 файла");
   });
 });
 

@@ -253,12 +253,13 @@ const NUMBER_SOURCE = String.raw`(\d{1,3}(?:,\d{3})+|\d{1,12}(?:\.\d{1,6})?)`;
 /** A `{name}`: up to the 240 characters of a whole label, as in patterns.ts. */
 const NAME_SOURCE = String.raw`(\S(?:[^\n]{0,238}\S)?)`;
 /**
- * A `{list}`: counts bb joined with ", " ("2 files, 1 search"), up to the
- * 240 characters of a label. It starts with a count, so the check fails at
- * once on most texts; the count templates decide on the items
+ * A `{list}`: counts bb joined with ", " ("2 files, 1 search"), one line of
+ * up to the 240 characters of a label, as a template's `{list}` reads it
+ * (patterns.ts). It starts with a digit, as every count does, so the check
+ * fails at once on most texts; the count templates decide on the items
  * (`CompileRowsOptions.list`).
  */
-const LIST_SOURCE = String.raw`(\d{1,12} \S(?:[^\n]{0,224}\S)?)`;
+const LIST_SOURCE = String.raw`(\d(?:[^\n\r\u2028\u2029]{0,238}\S)?)`;
 const sourceOf = (name: string): string =>
   NUMBER_SLOT.test(name) ? NUMBER_SOURCE : LIST_SLOT.test(name) ? LIST_SOURCE : NAME_SOURCE;
 const CLDR_ORDER: readonly Intl.LDMLPluralRule[] = ["zero", "one", "two", "few", "many", "other"];
