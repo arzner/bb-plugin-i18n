@@ -43,8 +43,12 @@ offline dictionaries. Read `README.md` for how it works.
   files too.
 - `dict/<lang>/GLOSSARY.md` is binding: terms, plugin names, form of address.
   A new recurring term goes into the glossary in the same pull request.
-- `dict/source/bb-app.jsonl` is the snapshot of bb's strings, `meta.json` its
-  bb version. Only `npm run strings -- --write` changes them.
+- `dict/source/bb-app.jsonl` is the snapshot of bb's strings,
+  `bb-templates.jsonl` of its label templates, `meta.json` their bb version.
+  Only `npm run strings -- --write` changes them.
+  `dict/source/templates-excluded.json` lists the templates without a
+  template on purpose, in groups with the reason; `npm run strings` and
+  `npm run dict` warn about a template that has neither.
 
 ## Checks
 

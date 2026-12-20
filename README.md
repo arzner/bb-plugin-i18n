@@ -969,8 +969,17 @@ from every bundle (`as: report.step`): a machine provider's step is a
 machine's lifecycle message, an environment provider's a step of a thread's
 setup. A test fails until every language translates all of them. A label that bb builds from a
 template literal with a value in it ("Delete 3 threads?", the Links hint
-with its two URLs) is not in the snapshot; it gets a template in
-`patterns.json`.
+with its two URLs) is not among the strings: it gets a template in
+`patterns.json`. Such template literals are listed apart (#198), under the
+same filters and ranking, by their shape with `{}` for each value
+(`dict/source/bb-templates.jsonl`: `{"shape": "{} processors", "where":
+["plugin:concurrency-limit/app"], "as": ["meta"]}`); the minified code does
+not tell a number from a name, so the shape has no placeholder kind.
+`npm run strings` and `npm run dict` warn about a template that no
+language's template covers and `dict/source/templates-excluded.json` does
+not exclude. That file lists the templates without a template on purpose,
+in groups, each with its reason (errors of libraries, bb 0.52.0's
+templates not looked at yet, #273).
 
 ```sh
 npm run strings                      # bb-app@latest from npm, report only
@@ -980,9 +989,10 @@ npm run strings -- --todo ru --out /tmp/todo-ru.json
 
 `--write` updates the committed snapshot `dict/source/bb-app.jsonl` (one
 candidate per line with the bundle it came from and the property it is
-assigned to) and `dict/source/meta.json` (the bb version). The diff of the
-snapshot in a pull request is the list of strings a bb release added or
-removed.
+assigned to), `dict/source/bb-templates.jsonl` (the templates) and
+`dict/source/meta.json` (the bb version and the counts). The diff of the
+snapshot in a pull request is the list of strings and templates a bb
+release added or removed.
 
 `--todo <lang>` lists candidates the language neither translates nor excludes,
 ranked by visibility: `tier` 1 is bb itself, 2 the interface of a built-in

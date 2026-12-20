@@ -2,9 +2,11 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
+import ts from "typescript";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { extract, importsOf, looksLikePhrase, looksLikeText, tierOf } from "./extract-strings.mjs";
+import { extract, extractTemplates, importsOf, looksLikePhrase, looksLikeText, templateOf } from "./extract-strings.mjs";
+import { tierOf } from "./snapshot.mjs";
 
 describe("looksLikeText", () => {
   it.each([
@@ -44,17 +46,6 @@ describe("looksLikePhrase", () => {
     expect(looksLikePhrase("proxy auth")).toBe(false);
     expect(looksLikePhrase("QTS_DefineProp")).toBe(false);
     expect(looksLikePhrase("HIDE")).toBe(false);
-  });
-});
-
-describe("tierOf", () => {
-  it("ranks bb itself first and developer plugins last", () => {
-    expect(tierOf({ where: ["SettingsView"] })).toBe(1);
-    expect(tierOf({ where: ["plugin:git/app"] })).toBe(2);
-    expect(tierOf({ where: ["marketplace"] })).toBe(2);
-    expect(tierOf({ where: ["plugin:git/server"] })).toBe(3);
-    expect(tierOf({ where: ["plugin:plugin-api-docs/app"] })).toBe(4);
-    expect(tierOf({ where: ["plugin:plugin-api-docs/app", "index"] })).toBe(1);
   });
 });
 
@@ -121,11 +112,23 @@ describe("extract", () => {
         "export const i=(0,$.jsx)(`div`,{\"data-state\":open?`open`:`closed`,children:[`draft`,`merged`]});",
         "export const j={state:`pending`,children:[`queued`]};",
         "export const k=(0,$.jsxs)(`span`,{children:[icon,`x`]});",
+        // Label templates (#198), by shape, under the filters of strings.
+        "export const t1=(0,$.jsx)(`button`,{className:`${base} text-xs`,title:`Delete ${n} threads?`});",
+        "export const t2={meta:`${n.availableParallelism} processors`,placeholder:`Auto (${n.automaticLimit})`};",
+        "export const t3=tag`Tagged ${x} label`;",
+        "export const t4=navigate(`/threads/${id}`);",
+        "export const t5=`${a} ${b}`;",
+        "export const t6=x===`Compact ${y}`;",
+        "export const t7=busy?`Saving ${name}…`:`Save ${name}`;",
+        "export const t8=`Nothing to update ${host?`on ${host}`:`Everywhere ${z}`}.`;",
+        "export const t9={children:[n,` of ${total} files`]};",
+        "export const t10={label:`Waiting  for\n ${x}`,width:`${w}px wide`};",
+        "export const t11=items[`Key ${k}`];",
       ].join("\n"),
     );
     file(
       "app/dist/assets/boot-vendor-Oh_yRdtO.js",
-      "export const v={label:`Vendor label`};",
+      "export const v={label:`Vendor label`,title:`Vendor ${x} title`};",
     );
     file(
       "app/dist/assets/flowDiagram-HODETNUW.js",
@@ -141,11 +144,14 @@ describe("extract", () => {
     });
     file(
       "server/dist/builtin-plugins/git/dist/app.js",
-      "export const g={children:`Merge base`};",
+      "export const g={children:`Merge base`,title:`${n} ready`};",
     );
     file(
       "server/dist/builtin-plugins/git/dist/server.js",
-      "export const s={label:`Show Commit button`,detail:`Internal detail`};throw new Error(`Spawn failed badly`);",
+      [
+        "export const s={label:`Show Commit button`,detail:`Internal detail`};throw new Error(`Spawn failed badly`);",
+        "export const s2={label:`Show ${n} commits`,detail:`Internal ${d} detail`};throw new Error(`Spawn ${c} failed badly`);",
+      ].join("\n"),
     );
     // Since bb 0.51 a built-in plugin's interface may live in shared chunks
     // that its entries import statically or lazily (bb 0.52.0: account-pool,
@@ -161,7 +167,10 @@ describe("extract", () => {
     );
     file(`${connect}/chunks/chunk-BBBB2222.js`, "export const b={children:`Phone paired`};");
     file(`${connect}/chunks/chunk-CCCC3333.js`, "export const c={title:`Shared ports`};");
-    file(`${connect}/chunks/chunk-DDDD4444.js`, "export const d={children:`Orphan chunk label`};");
+    file(
+      `${connect}/chunks/chunk-DDDD4444.js`,
+      "export const d={children:`Orphan chunk label`,title:`Orphan ${n} title`};",
+    );
     file(`${connect}/server.js`, 'import{e}from"./chunks/chunk-EEEE5555.js";');
     file(
       `${connect}/chunks/chunk-EEEE5555.js`,
@@ -196,6 +205,8 @@ describe("extract", () => {
         // Environments, errors and logs of the server are not read.
         'function env(tx) { tx.update(environments).set({ statusMessage: "Setting up project on machine" }); }',
         'function retry(deps) { updateEnvironment(deps, { statusMessage: "Retrying environment setup" }); }',
+        "function env2(tx) { tx.update(environments).set({ statusMessage: `Setting up ${p} on machine` }); }",
+        "const label2 = { label: `Server ${x} label` };",
         'throw new ApiError(404, "host_not_found", "Host not found");',
         'const label = { label: "Server label", message: "Server message" };',
       ].join("\n"),
@@ -313,5 +324,94 @@ describe("extract", () => {
   it("returns a sorted, stable list", () => {
     const texts = extract(dir).map((entry) => entry.en);
     expect(texts).toEqual([...texts].sort());
+  });
+
+  it("lists label templates by shape, under the filters of strings (#198)", () => {
+    const byShape = new Map(extractTemplates(dir).map((entry) => [entry.shape, entry]));
+    expect(byShape.get("Delete {} threads?")).toEqual({
+      shape: "Delete {} threads?",
+      where: ["SettingsView"],
+      as: ["title"],
+    });
+    expect(byShape.get("{} processors")?.as).toEqual(["meta"]);
+    expect(byShape.get("Auto ({})")?.as).toEqual(["placeholder"]);
+    // Each branch of a conditional, and a template within a template.
+    expect(byShape.get("Saving {}…")?.as).toEqual(["text"]);
+    expect(byShape.get("Save {}")?.as).toEqual(["text"]);
+    expect(byShape.get("Nothing to update {}.")?.as).toEqual(["text"]);
+    expect(byShape.get("Everywhere {}")?.as).toEqual(["text"]);
+    // Words glued to a value in a JSX child, and whitespace collapsed.
+    expect(byShape.get("of {} files")?.as).toEqual(["children"]);
+    expect(byShape.get("Waiting for {}")?.as).toEqual(["label"]);
+    expect(byShape.get("{} files changed")?.where).toEqual(["SettingsView"]);
+    // Ranked like strings: a plugin's interface, its server.
+    expect(byShape.get("{} ready")).toEqual({ shape: "{} ready", where: ["plugin:git/app"], as: ["title"] });
+    expect(tierOf(byShape.get("{} ready"))).toBe(2);
+    expect(byShape.get("Show {} commits")).toEqual({
+      shape: "Show {} commits",
+      where: ["plugin:git/server"],
+      as: ["label"],
+    });
+    // A machine's lifecycle message and a provider's step.
+    expect(byShape.get("Machine suspension failed: {}")).toEqual({
+      shape: "Machine suspension failed: {}",
+      where: ["server"],
+      as: ["statusMessage"],
+    });
+    expect(tierOf(byShape.get("Machine suspension failed: {}"))).toBe(1);
+    expect(byShape.get("Building {} image")).toEqual({
+      shape: "Building {} image",
+      where: ["plugin:environment-modal-sandbox/server"],
+      as: ["report.step"],
+    });
+  });
+
+  it("leaves out templates that are code, values or out of reach", () => {
+    const shapes = extractTemplates(dir).map((entry) => entry.shape);
+    for (const absent of [
+      "{} text-xs", // a class name
+      "Tagged {} label", // a tagged template is code
+      "/threads/{}", // a path
+      "{} {}", // values alone
+      "Compact {}", // a comparison
+      "Key {}", // a key
+      "on {}", // a lowercase fragment in a bare position
+      "{}px wide", // a style
+      "Vendor {} title", // a vendor chunk
+      "Internal {} detail", // backend text outside the text properties
+      "Spawn {} failed badly",
+      "Orphan {} title", // a chunk no entry loads
+      "Setting up {} on machine", // an environment's status, not a machine's
+      "Server {} label", // bb's server: lifecycle messages only
+    ]) {
+      expect(shapes, absent).not.toContain(absent);
+    }
+    // Never among the strings, never a string among them.
+    const strings = extract(dir).map((entry) => entry.en);
+    expect(strings.filter((text) => text.includes("{}") || /processors|ready/.test(text))).toEqual([]);
+    expect(shapes.every((shape) => shape.includes("{}"))).toBe(true);
+    expect(shapes).toEqual([...shapes].sort());
+  });
+});
+
+describe("templateOf", () => {
+  const nodes = (source) => {
+    const file = ts.createSourceFile("x.js", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+    const found = [];
+    const visit = (node) => {
+      found.push(node);
+      ts.forEachChild(node, visit);
+    };
+    visit(file);
+    return found;
+  };
+
+  it("gives a template's shape and the text the filters read", () => {
+    const [template] = nodes("x=`  ${n} of\t${m} ready `;").map(templateOf).filter(Boolean);
+    expect(template).toEqual({ shape: "{} of {} ready", raw: "  0 of\t0 ready " });
+  });
+
+  it("has none for a plain literal or a tagged template", () => {
+    expect(nodes("x=`plain`;y=\"plain\";z=css`a ${b} c`;").map(templateOf).filter(Boolean)).toEqual([]);
   });
 });
