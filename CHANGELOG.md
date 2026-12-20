@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.45 (bb 0.52.0)
+## 0.12.46 (bb 0.52.0)
 
 - German, Spanish, Japanese, Korean, Brazilian Portuguese, Ukrainian and
   both Chinese: the thread-page labels #258 translated for Russian (#261).
@@ -26,6 +26,22 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
     app's name and its shortcut stay as bb writes them.
   - Each glossary's "Permission modes" section becomes "Permission and
     session modes" with the compact label, Build and Session Mode.
+
+## 0.12.45 (bb 0.52.0)
+
+- The sidebar's toggle of a thread with child threads keeps the thread's
+  title whole in all nine languages (#154). bb writes its hint as
+  "Collapse <title> threads", so a thread titled "3 child" got the words of
+  the child threads card of a thread with three children, "Collapse 3 child
+  threads", and the card's count template read it as a count («Свернуть
+  дочерние треды (3)»). The toggle is now read like the buttons of a
+  group's header: a template must put the row's title back whole
+  («Свернуть треды «3 child»»); the card keeps its count. No dictionary
+  changed. A name that is also one of the hint's words (a thread titled
+  "threads" or "Collapse Collapse", a section named "section": "Collapse
+  section section") is read at the place that makes it a name; in a
+  group's header such a hint used to stay English.
+
 ## 0.12.44 (bb 0.52.0)
 
 - A machine's lifecycle message is translated in all nine languages (#174):
