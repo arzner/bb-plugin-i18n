@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.61 (bb 0.52.0)
+## 0.12.62 (bb 0.52.0)
 
 - A row never takes its pieces from separate controls (#164): a
   translated piece in a button, a link, or an element with the role of
@@ -27,6 +27,17 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   the second row stood there already, also where the word was read
   earlier in the same update and where the first row's element grew too
   large to read whole. README → Known limitations no longer lists it.
+
+## 0.12.61 (bb 0.52.0)
+
+- The Account Pooler's details dialog: the line under each usage window,
+  "42% · resets in 2h 5m · other accounts preferred from 98%", reads in
+  all nine languages (#241): «42% · сброс через 2 ч 5 мин · с 98%
+  предпочитаются другие аккаунты», „— · andere Konten bevorzugt ab 98%“.
+  bb writes it as several text nodes, so it is a row entry per form of
+  the reset ("resets in <h>h <m>m", "resets in <m>m", "resets <date>")
+  and one without a reset; the reset is worded as in the usage views. The
+  usage ("42%", "—") and the date stay as bb wrote them.
 
 ## 0.12.60 (bb 0.52.0)
 

@@ -322,7 +322,19 @@ in the facts' `dl`, one text, the relative time of `zn` ("just now",
 "<n> min ago", "<n>h ago", "<n>d ago", `ACCOUNT_LAST_USED_TIME` in
 `src/translator.ts`) and `` ` · ${lastUsedHostName}` `` after it;
 compare it with `src/pooler-messages-last-used.test.ts` and follow a new
-time form, separator or term there.
+time form, separator or term there. The same dialog's line under each
+usage window (`ll`, #241) is a row: the usage (`pl`, "42%" or "—", a fixed
+slot), `` ` · ${ml(t.resetAt)}` `` or nothing, " ", "· other accounts
+preferred from ", the threshold and "%", one text node each. `ml` writes
+"resets in <h>h <m>m", "resets in <m>m" or "resets <date>" (the date in
+the browser's format, a `{name}`), one row entry per form and one without
+a reset; compare `ll` and `ml` with `src/pooler-window-line.test.ts`. A
+changed split or a changed fragment leaves the line English, but a new
+form of the reset can be read wrong: the date's `{name}` takes any words
+after "resets " ("resets in 2h" would read «сброс: in 2h»), and where the
+reset no longer starts with "resets " the entry without a reset takes it
+as its fixed slot and translates the rest of the line around the English
+reset. Give a new form its own entry.
 
 For every language:
 

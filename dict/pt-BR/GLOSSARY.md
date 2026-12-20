@@ -738,6 +738,12 @@ when it knows it, " · " and the machine the account was last used on (#231). Th
 time is translated by its own entries ("{n}h ago", "just now"); the " · " and the
 machine's name stay as bb wrote them: "há 3 h · Server".
 
+The same dialog's line under each usage window (#241) is a row entry: bb's usage
+("42%" or "—") stays as written, then the reset if the window has one, then
+"· other accounts preferred from <n>%" as "a partir de {n}% outras contas têm preferência". The reset in the words of the usage views' “Redefinição em …” in lower case:
+"— · a partir de 98% outras contas têm preferência", "42% · redefinição em 2 h 5 min · a partir de 90% outras contas têm preferência"; the other forms “redefinição em 45 min”, “redefinição: Dec 22” (the date in the
+browser's format, kept as written).
+
 ## Question card with several questions (#180)
 
 | English | Brazilian Portuguese |

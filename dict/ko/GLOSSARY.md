@@ -706,6 +706,12 @@ when it knows it, " · " and the machine the account was last used on (#231). Th
 time is translated by its own entries ("{n}h ago", "just now"); the " · " and the
 machine's name stay as bb wrote them: "3시간 전 · Server".
 
+The same dialog's line under each usage window (#241) is a row entry: bb's usage
+("42%" or "—") stays as written, then the reset if the window has one, then
+"· other accounts preferred from <n>%" as "{n}%부터 다른 계정 우선". The reset in the words of the usage views' “… 후 초기화”:
+"— · 98%부터 다른 계정 우선", "42% · 2시간 5분 후 초기화 · 90%부터 다른 계정 우선"; the other forms “45분 후 초기화”, “초기화: Dec 22” (the date in the
+browser's format, kept as written).
+
 ## Question card with several questions (#180)
 
 | English | Korean |

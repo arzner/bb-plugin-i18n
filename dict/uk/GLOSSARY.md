@@ -662,6 +662,12 @@ when it knows it, " · " and the machine the account was last used on (#231). Th
 time is translated by its own entries ("{n}h ago", "just now"); the " · " and the
 machine's name stay as bb wrote them: "3 год тому · Server".
 
+The same dialog's line under each usage window (#241) is a row entry: bb's usage
+("42%" or "—") stays as written, then the reset if the window has one, then
+"· other accounts preferred from <n>%" as "з {n}% перевагу мають інші облікові записи". The reset in the words of the usage views' «Скидання через …» in lower case:
+"— · з 98% перевагу мають інші облікові записи", "42% · скидання через 2 год 5 хв · з 90% перевагу мають інші облікові записи"; the other forms «скидання через 45 хв», «скидання: Dec 22» (the date in the
+browser's format, kept as written).
+
 ## Question card with several questions (#180)
 
 | English | Ukrainian |
