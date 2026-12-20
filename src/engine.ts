@@ -2,7 +2,8 @@
  * What the translator of a language is built from: the shipped dictionary,
  * the plugin's own strings that bb renders, the user's entries on top, the
  * compiled templates, the name hints, the context entries, the row
- * entries, the window title entries and the usage panel's entries. Shared by the frontend (runtime.ts) and the server's
+ * entries, the window title entries, the usage panel's entries and the
+ * short times of the GitHub plugin's list. Shared by the frontend (runtime.ts) and the server's
  * `bb i18n translate`, so both see one engine. Pure: no DOM.
  */
 
@@ -12,6 +13,7 @@ import { BB_STRINGS } from "./dictionaries/bb-strings.js";
 import {
   CONTEXT,
   DICTIONARIES,
+  GITHUB_LIST_TIME,
   PATTERNS,
   ROWS,
   NAME_HINTS,
@@ -206,6 +208,36 @@ export function usagePanelFor(
     reset: (reset) => userPart(reset) ?? usagePart(reset, resolveValue(resetNames, reset, resetTemplates)),
     userEntry: (english) => Object.prototype.hasOwnProperty.call(user, normalizeKey(english)),
   });
+}
+
+const compiledListTimes = new Map<DictionaryLocale, PatternMatcher | null>();
+
+/**
+ * A language's short times for the column "Updated" of the GitHub plugin's
+ * list (the entries of dict/<lang>/patterns.json with `"place":
+ * "github-list-time"`, github-list-time.ts), compiled on first use: the
+ * short form of a time of bb's there ("12h ago" → Russian «12 ч»), or
+ * `null` for any other text. A time the user's entries for `locale` have
+ * is theirs, a label like any other: `null`, so the general lookup gives
+ * the user's word. `null` when the language has none: that column shows
+ * the general times.
+ */
+export function githubListTimeFor(
+  locale: DictionaryLocale,
+  overrides?: Readonly<Record<string, string>>,
+): ((english: string) => string | null) | null {
+  let matcher = compiledListTimes.get(locale);
+  if (matcher === undefined) {
+    const entries = GITHUB_LIST_TIME[locale];
+    matcher = entries.length === 0 ? null : compilePatterns(locale, entries);
+    compiledListTimes.set(locale, matcher);
+  }
+  if (matcher === null) return null;
+  const times = matcher;
+  const user = overrides ?? {};
+  const none: Readonly<Record<string, string>> = {};
+  return (english) =>
+    Object.prototype.hasOwnProperty.call(user, normalizeKey(english)) ? null : resolveValue(none, english, times).output;
 }
 
 /**

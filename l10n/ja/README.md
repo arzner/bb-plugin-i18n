@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 199 |
+| templates | 203 |
 | hints with the name their place shows | 61 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
-| sentences translated as one unit | 62 |
+| sentences translated as one unit | 70 |
 | window titles | 40 |
 
 ## Strings
@@ -241,6 +241,10 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Change issue #`{n}` state, currently closed | Issue #`{n}` のステータスを変更、現在はクローズ |
 | #`{n}` closed | Issue #`{n}` をクローズしました |
 | #`{n}` reopened | Issue #`{n}` を再オープンしました |
+| `{n}` repo · synced {label}<br>`{n}` repos · synced {label} | リポジトリ `{n}`件 · {label}に同期 |
+| `{n}` repo · synced never<br>`{n}` repos · synced never | リポジトリ `{n}`件 · 未同期 |
+| Assigned to #`{n}` | Issue #`{n}` を自分に割り当てました |
+| Unassigned from #`{n}` | Issue #`{n}` の自分の割り当てを解除しました |
 | `{n}` list<br>`{n}` lists | `{n}`件の一覧 |
 | Explored {list} | 探索しました：{list} |
 | Exploring {list} | 探索中：{list} |
@@ -494,6 +498,14 @@ Lines of the English column are spellings of the same sentence.
 | Showing the first │ \[…\] │ changed files. Additional changes are omitted. | 最初の │ \[…\] │ 件の変更されたファイルを表示しています。残りの変更は省略されています。 | Diff tab: a diff with more files than bb lists; bb writes "Showing the first ", the number of files it shows and " changed files. Additional changes are omitted." as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230) |
 | Showing the first │ \[…\] │ entries; this project is larger. | 最初の │ \[…\] │ 件の項目を表示しています。このプロジェクトにはさらに項目があります。 | Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes "Showing the first ", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and " entries; this project is larger." as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230) |
 | `{n}`+ file │ · shown<br>`{n}`+ files │ · shown | `{n}`+個のファイル │ · 表示部分 | Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes "\<n\>+ file(s)" (the number of files it shows, raw, the plural s by English rules) and " · shown " as two text nodes of the summary span, then its own element with "+\<i\> -\<d\>", which stays as written; alone (no insertions or deletions) the count is the template "{n}+ file\|{n}+ files" (#236) |
+| opened this issue · updated │ `{n}`m ago | がこの Issue を作成 · │ `{n}`分前に更新 | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in minutes ("{n}m ago") as two text nodes (#253) |
+| opened this issue · updated │ `{n}`h ago | がこの Issue を作成 · │ `{n}`時間前に更新 | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in hours ("{n}h ago") as two text nodes (#253) |
+| opened this issue · updated │ `{n}`d ago | がこの Issue を作成 · │ `{n}`日前に更新 | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`m ago | がこのプルリクエストを作成 · │ `{n}`分前に更新 | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in minutes ("{n}m ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`h ago | がこのプルリクエストを作成 · │ `{n}`時間前に更新 | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in hours ("{n}h ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`d ago | がこのプルリクエストを作成 · │ `{n}`日前に更新 | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
+| `{n}` │ / │ `{n2}` │ passing | `{n}` │ / │ `{n2}` │ 成功 | GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, "/", the count of checks and " passing" as four text nodes (#253) |
+| `{n}` │ / │ `{n2}` │ passing │ · `{n3}` failing | `{n}` │ / │ `{n2}` │ 成功 │ · `{n3}` 失敗 | GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, "/", the count of checks, " passing" and " · \<n\> failing" as five text nodes (#253) |
 
 ## Window titles
 

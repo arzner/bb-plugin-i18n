@@ -267,6 +267,8 @@ const COUNTED = [
  *   patterns.json with `place`, in file order
  * @param {readonly { en: string, text: string }[]} [options.usageWindow] the
  *   entries of patterns.json with `"place": "usage-window"`, in file order
+ * @param {readonly { en: string, text: string }[]} [options.listTimes] the
+ *   entries of patterns.json with `"place": "github-list-time"`, in file order
  * @param {readonly ContextEntry[]} [options.context] context.json, in file order
  * @param {readonly TitleEntry[]} [options.titles] titles.json, in file order
  * @param {readonly RowEntry[]} [options.rowEntries] rows.json, in file order
@@ -285,6 +287,7 @@ export function renderReviewSheet({
   templates,
   nameHints = [],
   usageWindow = [],
+  listTimes = [],
   context = [],
   titles = [],
   rowEntries = [],
@@ -421,6 +424,27 @@ part translated by its own entry ("Weekly limit", "{n}% used", "Resets in
 | English | Translation |
 |---|---|
 ${usageWindowRows.join("\n")}`
+      : "";
+
+  const listTimeRows = listTimes.map((entry) => `| ${cell(entry.en)} | ${cell(entry.text)} |`);
+  const listTimeCount =
+    listTimes.length > 0 ? `\n| short times of the GitHub plugin's list | ${listTimes.length} |` : "";
+  const listTimeSection =
+    listTimes.length > 0
+      ? `
+
+## The GitHub plugin's list: column "Updated"
+
+The time in the column "Updated" of the GitHub plugin's list of issues and
+pull requests (\`dict/${lang}/patterns.json\`, the entries with
+\`"place": "github-list-time"\`). The column is 56 px wide, too narrow for
+the general times above ("12h ago"), which would wrap to two lines; these
+shorter forms hold in that column only, under its header "Updated". Every
+other time keeps the general templates.
+
+| English | Translation |
+|---|---|
+${listTimeRows.join("\n")}`
       : "";
 
   const glossary = hasGlossary
@@ -578,7 +602,7 @@ generated from the dictionary files named in the column File by
 |---|---|
 ${counts.join("\n")}
 | no translation of its own, but ${DERIVED} | ${derived} |
-| templates | ${templates.length} |${nameHintCount}${usageWindowCount}${contextCount}${rowCount}${titleCount}
+| templates | ${templates.length} |${nameHintCount}${usageWindowCount}${listTimeCount}${contextCount}${rowCount}${titleCount}
 
 ## Strings
 
@@ -602,7 +626,7 @@ of the same label. ${pluralNote}
 
 | English | Translation |
 |---|---|
-${templateRows.join("\n")}${nameHintSection}${usageWindowSection}${contextSection}${rowSection}${titleSection}
+${templateRows.join("\n")}${nameHintSection}${usageWindowSection}${listTimeSection}${contextSection}${rowSection}${titleSection}
 `;
 
   return [{ path: "README.md", content: readme }, ...files];

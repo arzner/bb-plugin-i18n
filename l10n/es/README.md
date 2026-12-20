@@ -55,11 +55,12 @@ generated from the dictionary files named in the column File by
 | same as English | 36 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 202 |
+| templates | 206 |
 | hints with the name their place shows | 61 |
 | texts and hints of the sidebar's usage panel | 11 |
+| short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 74 |
+| sentences translated as one unit | 82 |
 | window titles | 39 |
 
 ## Strings
@@ -246,6 +247,10 @@ examples of the numbers it is used for.
 | Change issue #`{n}` state, currently closed | Cambiar estado de la incidencia #`{n}`, actualmente cerrada |
 | #`{n}` closed | Incidencia #`{n}` cerrada |
 | #`{n}` reopened | Incidencia #`{n}` reabierta |
+| `{n}` repo · synced {label}<br>`{n}` repos · synced {label} | **1:** `{n}` repositorio · sincronizado {label}<br>**1000000, 0, 2, 3:** `{n}` repositorios · sincronizados {label} |
+| `{n}` repo · synced never<br>`{n}` repos · synced never | **1:** `{n}` repositorio · nunca sincronizado<br>**1000000, 0, 2, 3:** `{n}` repositorios · nunca sincronizados |
+| Assigned to #`{n}` | Incidencia #`{n}` asignada a ti |
+| Unassigned from #`{n}` | Incidencia #`{n}` ya no está asignada a ti |
 | `{n}` list<br>`{n}` lists | **1:** `{n}` lista<br>**1000000, 0, 2, 3:** `{n}` listas |
 | Explored {list} | Explorado: {list} |
 | Exploring {list} | Explorando {list} |
@@ -394,6 +399,21 @@ part translated by its own entry ("Weekly limit", "{n}% used", "Resets in
 | `{label}` · `{label2}` | `{label}` · `{label2}` |
 | `{label}`: `{label2}`. `{label3}` | `{label}`: `{label2}`. `{label3}` |
 
+## The GitHub plugin's list: column "Updated"
+
+The time in the column "Updated" of the GitHub plugin's list of issues and
+pull requests (`dict/es/patterns.json`, the entries with
+`"place": "github-list-time"`). The column is 56 px wide, too narrow for
+the general times above ("12h ago"), which would wrap to two lines; these
+shorter forms hold in that column only, under its header "Updated". Every
+other time keeps the general templates.
+
+| English | Translation |
+|---|---|
+| `{n}`m ago | `{n}` min |
+| `{n}`h ago | `{n}` h |
+| `{n}`d ago | `{n}` d |
+
 ## Context-dependent translations
 
 Strings translated differently in one place of bb
@@ -513,6 +533,14 @@ Lines of the English column are spellings of the same sentence.
 | Showing the first │ \[…\] │ changed files. Additional changes are omitted. | Mostrando los primeros archivos cambiados: │ \[…\] │ — se omiten los demás cambios. | Diff tab: a diff with more files than bb lists; bb writes "Showing the first ", the number of files it shows and " changed files. Additional changes are omitted." as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230) |
 | Showing the first │ \[…\] │ entries; this project is larger. | Mostrando las primeras entradas: │ \[…\] │ — el proyecto es más grande. | Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes "Showing the first ", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and " entries; this project is larger." as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230) |
 | `{n}`+ file │ · shown<br>`{n}`+ files │ · shown | **1:** `{n}`+ archivo │ · mostrado:<br>**1000000, 0, 2, 3:** `{n}`+ archivos │ · mostrado: | Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes "\<n\>+ file(s)" (the number of files it shows, raw, the plural s by English rules) and " · shown " as two text nodes of the summary span, then its own element with "+\<i\> -\<d\>", which stays as written; alone (no insertions or deletions) the count is the template "{n}+ file\|{n}+ files" (#236) |
+| opened this issue · updated │ `{n}`m ago | abrió esta incidencia · actualizada │ hace `{n}` min | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in minutes ("{n}m ago") as two text nodes (#253) |
+| opened this issue · updated │ `{n}`h ago | abrió esta incidencia · actualizada │ hace `{n}` h | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in hours ("{n}h ago") as two text nodes (#253) |
+| opened this issue · updated │ `{n}`d ago | abrió esta incidencia · actualizada │ hace `{n}` d | GitHub plugin: the first line of an issue's body, after the author's login (kept as written): bb writes "opened this issue · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`m ago | abrió esta pull request · actualizada │ hace `{n}` min | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in minutes ("{n}m ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`h ago | abrió esta pull request · actualizada │ hace `{n}` h | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in hours ("{n}h ago") as two text nodes (#253) |
+| opened this pull request · updated │ `{n}`d ago | abrió esta pull request · actualizada │ hace `{n}` d | GitHub plugin: the first line of a pull request's body, after the author's login (kept as written): bb writes "opened this pull request · updated " and the time in days ("{n}d ago") as two text nodes (#253) |
+| `{n}` │ / │ `{n2}` │ passing | `{n}` │ / │ `{n2}` │ con éxito | GitHub plugin: the summary of a pull request's checks, all passing or pending: bb writes the passing count, "/", the count of checks and " passing" as four text nodes (#253) |
+| `{n}` │ / │ `{n2}` │ passing │ · `{n3}` failing | **1:** `{n}` │ / │ `{n2}` │ con éxito │ · `{n3}` fallida<br>**1000000, 0, 2, 3:** `{n}` │ / │ `{n2}` │ con éxito │ · `{n3}` fallidas | GitHub plugin: the summary of a pull request's checks with failing ones: the passing count, "/", the count of checks, " passing" and " · \<n\> failing" as five text nodes (#253) |
 
 ## Window titles
 

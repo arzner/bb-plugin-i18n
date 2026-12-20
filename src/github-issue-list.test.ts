@@ -194,6 +194,9 @@ function templateOf(locale: DictionaryLocale, en: string, n: number): string {
   return entry.text.replace("{n}", String(n));
 }
 
+/** A word without the dot of its abbreviation („geschl.“ → „geschl“). */
+const stem = (word: string) => word.replace(/\.$/, "");
+
 /** Whether `text` holds `word` as a word of its own, not inside a longer one. */
 const holdsWord = (text: string, word: string) =>
   new RegExp(`(?<![\\p{L}\\p{N}_@:])${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}_])`, "u").test(text);
@@ -270,9 +273,10 @@ describe.each(REGISTRY)("the GitHub plugin's filter and issue list in %s (#235, 
     expect(open).not.toBe("Change issue #7 state, currently open");
     expect(byId("a").getAttribute("aria-label")).toBe(open);
     expect(byId("b").getAttribute("aria-label")).toBe(closed);
-    // The state word agrees with the issue, as on the button itself.
-    expect(open).toContain(wordOf(locale, "github-issue-state", "open"));
-    expect(closed).toContain(wordOf(locale, "github-issue-state", "closed"));
+    // The state word agrees with the issue, as on the button itself (whose
+    // word may be the hint's abbreviated: German „geschl.“, #254).
+    expect(open).toContain(stem(wordOf(locale, "github-issue-state", "open")));
+    expect(closed).toContain(stem(wordOf(locale, "github-issue-state", "closed")));
     expect(textOf("a-word")).toBe(wordOf(locale, "github-issue-state", "open"));
 
     // React writes the new state after a change.
@@ -317,9 +321,11 @@ describe.each(REGISTRY)("the GitHub plugin's filter and issue list in %s (#235, 
     expect(textOf("option-open")).toBe(` ${open}`);
     expect(textOf("option-closed")).toBe(` ${closed}`);
     // They read as the button's state, capitalized: the same word as the
-    // issue's state in the list, never the action "Open".
+    // issue's state in the list (written out where the button abbreviates
+    // it, #254), never the action "Open".
     expect(open.toLocaleLowerCase(locale)).toBe(wordOf(locale, "github-issue-state", "open").toLocaleLowerCase(locale));
-    expect(closed.toLocaleLowerCase(locale)).toBe(wordOf(locale, "github-issue-state", "closed").toLocaleLowerCase(locale));
+    expect(closed.toLocaleLowerCase(locale).startsWith(stem(wordOf(locale, "github-issue-state", "closed")).toLocaleLowerCase(locale))).toBe(true);
+    expect(closed.toLocaleLowerCase(locale).length).toBeGreaterThanOrEqual(stem(wordOf(locale, "github-issue-state", "closed")).length);
   });
 
   it("leaves \"Open\" and \"Closed\" elsewhere to their general entries", () => {
@@ -348,8 +354,12 @@ describe.each(REGISTRY)("the GitHub plugin's filter and issue list in %s (#235, 
     const dictionary = dictionaryFor(locale);
     start(
       locale,
-      root(columnHeader() + stateSelect() + labels(["label-assignee", "Assignee"], ["label-status", "Status"])) +
-        `<p><span id="elsewhere">Assignee</span></p>`,
+      root(
+        columnHeader() +
+          stateSelect() +
+          labels(["label-assignee", "Assignee"], ["label-status", "Status"]) +
+          `<div class="flex items-center gap-3"><span id="pair-assignee">Assignee</span><span>Status</span></div>`,
+      ) + `<p><span id="elsewhere">Assignee</span></p>`,
     );
     const header = CONTEXT[locale].find((entry) => entry.en === "Assignee");
     if (SHORT_HEADER.includes(locale)) {
@@ -363,8 +373,10 @@ describe.each(REGISTRY)("the GitHub plugin's filter and issue list in %s (#235, 
     }
     expect(textOf("col-assignee")).not.toBe("Assignee");
     expect(textOf("elsewhere")).toBe(dictionary.Assignee);
-    // A label "Assignee" beside a label "Status" is a label, not the column.
-    expect(textOf("label-assignee")).toBe(dictionary.Assignee);
+    // "Assignee" beside "Status" outside the header row is not the column;
+    // a label "Assignee" is a label someone gave, kept as written (#257).
+    expect(textOf("pair-assignee")).toBe(dictionary.Assignee);
+    expect(textOf("label-assignee")).toBe("Assignee");
     // The other columns and the issue page's headings keep their words.
     expect(textOf("col-status")).toBe(dictionary.Status ?? "Status");
     expect(textOf("col-updated")).toBe(dictionary.Updated ?? "Updated");
