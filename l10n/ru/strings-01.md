@@ -168,7 +168,6 @@
 | Add machine | Добавить машину |  | `src/wave2-02.json` |
 | Add machines from bb Settings → Machines. | Добавляй машины в bb в меню «Настройки» → «Машины». |  | `src/wave2-07.json` |
 | Add Metadata to the built-in thread list's Organize → Rows menu. When it is checked, plugins can show details such as a thread's pull request on a second line under its title. | Добавляет «Метаданные» в меню «Упорядочить» → «Строки» встроенного списка тредов. Когда пункт отмечен, плагины могут показывать детали вроде пул-реквеста треда на второй строке под его заголовком. |  | `src/wave5.json` |
-| Add Mobile apps to footer | Добавить «Мобильные приложения» в подвал |  | `src/wave6.json` |
 | Add mobile device | Добавить мобильное устройство | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Add on a machine | Добавить на машину |  | `src/batch2.json` |
 | Add persistent custom instructions to agent tasks on this bb host. | Добавляет постоянные пользовательские инструкции к задачам агентов на этом хосте bb. | marketplace, plugin custom-instructions (description, manifest.description) | `core.json` |
@@ -178,7 +177,6 @@
 | Add project source | Добавить источник проекта | ProjectPathDialog (text) | `src/wave2-07.json` |
 | Add provider | Добавить провайдера |  | `src/pi-gateways.json` |
 | Add reaction | Добавить реакцию | plugin tasks (aria-label) | `src/wave5.json` |
-| Add Report a bug to footer | Добавить «Сообщить об ошибке» в подвал |  | `src/wave6.json` |
 | Add secrets | Добавить секреты | plugin secrets (text, title) | `src/wave5.json` |
 | Add server… | Добавить сервер… | plugin server-switcher (text) | `src/bb-0.51.json` |
 | Add source | Добавить источник | ProjectPathDialog (text) | `src/wave2-04.json` |
@@ -1013,5 +1011,7 @@
 | Codex account could not be saved. Start again. | Не удалось сохранить аккаунт Codex. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Codex and Claude Code updates available | Доступны обновления Codex и Claude Code |  | `src/wave5.json` |
 | Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Codex authorization was declined. Start again. | Авторизация Codex отклонена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Codex is authenticated with an API key, which has no subscription usage limits. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. | plugin provider-codex (message) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

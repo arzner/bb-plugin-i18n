@@ -484,6 +484,6 @@
 | → compare side by side | → 나란히 비교 | ToolsView (text) | `src/bb-0.51-07.json` |
 | → fix thread opened | → 수정 스레드 열림 | ToolsView (text) | `src/bb-0.51-07.json` |
 | → rendering first cut | → 첫 편집본 렌더링 중 | ToolsView (text) | `src/bb-0.51-07.json` |
-| ⚡ agent | ⚡ 에이전트 | plugin github (text) | `core.json` |
+| ⚡ agent | *kept in English on purpose* | plugin github (text) | `core.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md)

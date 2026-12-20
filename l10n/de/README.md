@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5997 |
+| translated | 5992 |
 | kept in English on purpose | 25 |
 | same as English | 133 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 198 |
-| hints with the name their place shows | 57 |
+| templates | 201 |
+| hints with the name their place shows | 61 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 22 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Comma-separated "owner/repo" list to tra… |
-| [2](strings-02.md) | Command | Failed to update environment. |
-| [3](strings-03.md) | Failed to update experiments. | More update options |
-| [4](strings-04.md) | Most first | Queued message failed to send |
-| [5](strings-05.md) | Queued message not found | Spawned 2 workers |
-| [6](strings-06.md) | Spawned a subagent: | Which connections agents can use in this… |
-| [7](strings-07.md) | Which plugin draws your threads in the s… | 🧠 Extended |
+| [1](strings-01.md) | % left | Command descriptions |
+| [2](strings-02.md) | Command expired | Failed to update general settings. |
+| [3](strings-03.md) | Failed to update keyboard shortcuts. | Mount only nearby rows in long timelines… |
+| [4](strings-04.md) | Move | Queued messages |
+| [5](strings-05.md) | Queued to merge | Speak settings |
+| [6](strings-06.md) | Speak to check your microphone. | While this plugin is enabled, bb serves… |
+| [7](strings-07.md) | While you're using bb on a phone, browse… | 🧠 Extended |
 
 ## Templates
 
@@ -237,6 +237,9 @@ examples of the numbers it is used for.
 | Sort: {label}, ascending | Sortierung: {label}, aufsteigend |
 | Sort: {label}, descending | Sortierung: {label}, absteigend |
 | `{name}` update available | Update für `{name}` verfügbar |
+| `{name}` CLI not installed | `{name}` CLI nicht installiert |
+| `{name}` update needed | Update für `{name}` erforderlich |
+| Install `{name}` so bb can start `{name}` sessions. | Installiere `{name}`, damit bb Sitzungen mit `{name}` starten kann. |
 | Change issue #`{n}` state, currently open | Status von Issue #`{n}` ändern, aktuell offen |
 | Change issue #`{n}` state, currently closed | Status von Issue #`{n}` ändern, aktuell geschlossen |
 | #`{n}` closed | Issue #`{n}` geschlossen |
@@ -357,7 +360,11 @@ in its place, never for another label of the same shape.
 | View details for `{name}` | the header of a skill's page and its card in the skills registry | Details zum Skill „`{name}`“ ansehen |
 | Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | „`{name}`“ als neuen bb-Skill forken |
 | Fork `{name}` | the header of a skill's page and its card in the skills registry | „`{name}`“ forken |
-| Reorder `{name}` | the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | „`{name}`“ verschieben |
+| Reorder `{name}` | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | „`{name}`“ verschieben |
+| Show `{name}` in sidebar | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | „`{name}`“ in der Seitenleiste anzeigen |
+| Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | „`{name}`“ in der Fußzeile anzeigen |
+| Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | „`{name}`“ zur Fußzeile hinzufügen |
+| Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | „`{name}`“ aus der Fußzeile entfernen |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Marktplatz „`{name}`“ aktivieren |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Marktplatz „`{name}`“ aktualisieren |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Marktplatz „`{name}`“ entfernen |

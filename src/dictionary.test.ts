@@ -1196,13 +1196,18 @@ describe("Japanese runtime strings of bb 0.52.0 (#78)", () => {
       "Provider usage": "プロバイダーの使用量",
       Servers: "サーバー",
     };
+    const hints = nameHintsFor("ja")!;
     for (const [item, label] of Object.entries(items)) {
-      expect(ja(`Add ${item} to footer`)).toBe(`「${label}」をフッターに追加`);
-      expect(ja(`Remove ${item} from footer`)).toBe(`「${label}」をフッターから削除`);
-      // The handle is a name hint of the row's label as the row shows it
-      // (`sortable`, #208): a section named "Settings" keeps its name there.
-      expect(ja(`Reorder ${item}`)).toBeNull();
-      expect(nameHintsFor("ja")!.translate("sortable", `Reorder ${item}`, item, label)).toBe(`「${label}」を並べ替え`);
+      expect(ja(item)).toBe(label);
+      // The buttons and the handle are name hints of the row's label as
+      // the row shows it (`sortable`, #208, #243): a section or a plugin's
+      // item named "Settings" keeps its name there.
+      for (const english of [`Add ${item} to footer`, `Remove ${item} from footer`, `Reorder ${item}`]) {
+        expect(ja(english), english).toBeNull();
+      }
+      expect(hints.translate("sortable", `Add ${item} to footer`, item, label)).toBe(`「${label}」をフッターに追加`);
+      expect(hints.translate("sortable", `Remove ${item} from footer`, item, label)).toBe(`「${label}」をフッターから削除`);
+      expect(hints.translate("sortable", `Reorder ${item}`, item, label)).toBe(`「${label}」を並べ替え`);
     }
   });
 
@@ -1884,8 +1889,16 @@ describe.each(REGISTRY)("hints around a name in %s (#162, #208)", (locale) => {
       const value = DICTIONARIES[locale][normalizeKey(english)];
       if (value !== undefined) expect(value, english).toContain(name);
     }
-    for (const english of ["Reorder Settings", "Reorder Servers", "Reorder Mobile apps"]) {
-      expect(DICTIONARIES[locale][normalizeKey(english)], english).toBeUndefined();
+    for (const item of ["Settings", "Servers", "Mobile apps", "Report a bug", "Provider usage"]) {
+      for (const english of [
+        `Reorder ${item}`,
+        `Show ${item} in sidebar`,
+        `Show ${item} in footer`,
+        `Add ${item} to footer`,
+        `Remove ${item} from footer`,
+      ]) {
+        expect(DICTIONARIES[locale][normalizeKey(english)], english).toBeUndefined();
+      }
     }
   });
 });

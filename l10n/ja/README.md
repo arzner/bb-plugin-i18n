@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4865 |
+| translated | 4855 |
 | kept in English on purpose | 47 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 200 |
-| hints with the name their place shows | 57 |
+| templates | 203 |
+| hints with the name their place shows | 61 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
 | sentences translated as one unit | 74 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not save the name. Try again. |
-| [2](strings-02.md) | Could not save this setting | Installed by |
-| [3](strings-03.md) | Installed plugins | Plugin categories |
-| [4](strings-04.md) | Plugin commands | Split sizes must match its child count |
-| [5](strings-05.md) | Split sizes must sum to 1 | ⚡ agent |
+| [1](strings-01.md) | % left | Could not start the download. |
+| [2](strings-02.md) | Could not stop this turn. Try again. | Installing plugin… |
+| [3](strings-03.md) | Installing… | Plugin examples |
+| [4](strings-04.md) | Plugin files are missing. | Star draft |
+| [5](strings-05.md) | Star on GitHub | ⚡ agent |
 
 ## Templates
 
@@ -234,6 +234,9 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Sort: {label}, ascending | 並べ替え：{label}、昇順 |
 | Sort: {label}, descending | 並べ替え：{label}、降順 |
 | `{name}` update available | `{name}` のアップデートがあります |
+| `{name}` CLI not installed | `{name}` CLI がインストールされていません |
+| `{name}` update needed | `{name}` のアップデートが必要です |
+| Install `{name}` so bb can start `{name}` sessions. | bb で `{name}` のセッションを開始するには `{name}` をインストールしてください。 |
 | Change issue #`{n}` state, currently open | Issue #`{n}` のステータスを変更、現在はオープン |
 | Change issue #`{n}` state, currently closed | Issue #`{n}` のステータスを変更、現在はクローズ |
 | #`{n}` closed | Issue #`{n}` をクローズしました |
@@ -354,7 +357,11 @@ in its place, never for another label of the same shape.
 | View details for `{name}` | the header of a skill's page and its card in the skills registry | スキル「`{name}`」の詳細を見る |
 | Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | 「`{name}`」を新しい bb スキルとしてフォーク |
 | Fork `{name}` | the header of a skill's page and its card in the skills registry | 「`{name}`」をフォーク |
-| Reorder `{name}` | the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 「`{name}`」を並べ替え |
+| Reorder `{name}` | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 「`{name}`」を並べ替え |
+| Show `{name}` in sidebar | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 「`{name}`」をサイドバーに表示 |
+| Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 「`{name}`」をフッターに表示 |
+| Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 「`{name}`」をフッターに追加 |
+| Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 「`{name}`」をフッターから削除 |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | マーケットプレイス「`{name}`」を有効にする |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | マーケットプレイス「`{name}`」を更新 |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | マーケットプレイス「`{name}`」を削除 |

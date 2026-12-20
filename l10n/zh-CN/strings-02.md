@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Commit changes | 提交更改 | plugin git (text) | `src/bb-0.51-01.json` |
-| Commit created | 提交已创建 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit failed | 提交失败 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit messages | 提交信息 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
 | Commit or stash the uncommitted changes in this checkout to create or switch branches. | 请提交或贮藏此工作副本中未提交的更改，以创建或切换分支。 | plugin environment-project-checkout (guidance) | `src/bb-0.51-09.json` |
@@ -1009,5 +1007,7 @@
 | February | 二月 | plugin automations (text) | `src/bb-0.51-02.json` |
 | Fetched | 已获取 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
 | Fetched page | 已获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-09.json` |
+| Fetched: | 已获取： | thread-detail (text) | `src/bb-0.51-13.json` |
+| Fetching | 正在获取 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

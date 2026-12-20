@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Installed plugins | インストール済みプラグイン | index (label) | `src/bb-0.51-03.json` |
-| Installed version unknown | インストール済みのバージョンは不明です | root-compose (text) | `src/bb-0.51-03.json` |
-| Installed: | インストール済み： |  | `src/bb-0.51-03.json` |
-| Installing | インストール中 | plugin skills (text) | `src/bb-0.51-03.json` |
-| Installing plugin… | プラグインをインストールしています… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
 | Installing… | インストールしています… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
 | Installs | インストール数 | ToolsView (most-installed) | `src/bb-0.51-03.json` |
 | Installs itself when you're idle | 操作がないときに自動でインストールされます | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
@@ -1014,5 +1009,10 @@
 | Plugin authoring skill | プラグイン作成のスキル | plugin bb-guide (label) | `src/bb-0.51-10.json` |
 | Plugin cache is already clean | プラグインのキャッシュはすでにクリーンです | index (text) | `src/bb-0.51-04.json` |
 | Plugin categories | プラグインのカテゴリ | ToolsView (aria-label) | `src/bb-0.51-04.json` |
+| Plugin commands | プラグインコマンド | SettingsView (label) | `src/bb-0.51-04.json` |
+| Plugin details | プラグインの詳細 | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-04.json` |
+| Plugin Development | プラグイン開発 | marketplace (displayName) | `src/bb-0.51-08.json` |
+| Plugin dispatch hook failed | プラグインディスパッチフックに失敗しました | index (title) | `src/bb-0.51-04.json` |
+| Plugin examples | プラグインの例 | ToolsView (tablistLabel) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Reading shell output | 正在读取 shell 输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Reading task | 正在读取任务 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Reading task output | 正在读取任务输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Reading todos | 正在读取待办事项 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Ready | 就绪 | OnboardingFirstRun, plugin account-pool, plugin github-pr-status +1 (text, label) | `src/bb-0.51-07.json` |
@@ -147,13 +145,10 @@
 | Remove plugin from bb? | 从 bb 中移除插件？ | ToolsView (title) | `src/bb-0.51-14.json` |
 | Remove project | 删除项目 | ProjectDeleteDialog, plugin thread-list (confirmLabel) | `src/bb-0.51-11.json` |
 | Remove project? | 删除项目？ | ProjectDeleteDialog (title) | `src/bb-0.51-11.json` |
-| Remove Provider usage from footer | 从页脚移除“提供商用量” |  | `src/bb-0.51-04.json` |
 | Remove section | 删除分区 | plugin thread-list (confirmLabel) | `src/bb-0.51-11.json` |
 | Remove section? | 删除分区？ | plugin thread-list (title) | `src/bb-0.51-11.json` |
 | Remove selected | 删除所选 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Remove send time | 移除发送时间 | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
-| Remove Servers from footer | 从页脚移除“服务器” |  | `src/bb-0.51-04.json` |
-| Remove Settings from footer | 从页脚移除“设置” |  | `src/bb-0.51-04.json` |
 | Remove source | 删除来源 | ProjectDetailSettingsView (confirmLabel) | `src/bb-0.51-11.json` |
 | Remove source? | 删除来源？ | ProjectDetailSettingsView (title) | `src/bb-0.51-11.json` |
 | Remove split | 移除分屏 | ThreadSecondaryPanel (aria-label) | `src/bb-0.51-14.json` |
@@ -1007,5 +1002,10 @@
 | Status unavailable | 状态不可用 | MachineSettingsView (text) | `src/bb-0.51-07.json` |
 | Stay in the loop. | 随时了解最新动态。 |  | `src/bb-0.51-04.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb 停止或此插件关闭后仍会保持开启。点击“删除”可将其关闭。 | plugin tailscale (text) | `src/bb-0.51-11.json` |
+| Steer | 引导 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-13.json` |
+| Steer current run (Enter) | 引导当前运行（Enter） |  | `src/bb-0.51-04.json` |
+| Steer failed | 引导失败 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Steer pending | 引导待处理 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Steer running threads on Enter | 按 Enter 引导正在运行的对话 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

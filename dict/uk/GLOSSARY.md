@@ -52,6 +52,7 @@ at the end. The dictionary awaits a review by a native speaker.
 | panel | панель | |
 | pane | область | |
 | sidebar | бічна панель | |
+| footer (sidebar footer) | нижня панель | the bare word, as in «Налаштувати нижню панель», «Прибрати з нижньої панелі»; the settings title "Sidebar footer" spells the whole place out: «Нижня частина бічної панелі» |
 | composer | поле введення | the message box |
 | timeline | стрічка | |
 | attachment | вкладення | |
@@ -408,6 +409,15 @@ format is described in the README ("Templates with numbers and names").
     marketplaces «Увімкнути маркетплейс «{name}»», «Оновити маркетплейс
     «{name}»», «Прибрати маркетплейс «{name}»» (`{name}` is the marketplace's
     display name as written).
+    The controls of those rows name the same label (#243): «Показати «{name}» на
+    бічній панелі» (the checkbox of the sidebar's customize lists), «Показати
+    «{name}» на нижній панелі» (Settings → Sidebar footer), «Додати «{name}» на
+    нижню панель» and «Прибрати «{name}» з нижньої панелі» (the footer's
+    customize list); `{name}` is the row's label as the row shows it, like the
+    handle's. A provider's CLI notices (#244): «CLI {name} не встановлено», its
+    description «Встанови {name}, щоб bb міг запускати сеанси {name}.» (the same
+    provider's name twice), and «Потрібне оновлення {name}»; the provider's name
+    as written.
 
 ## Sentences split into pieces (rows.json)
 

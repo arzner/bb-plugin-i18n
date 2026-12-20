@@ -17,10 +17,10 @@
  * - "details ↗", the link after a check's name (`Nl`), and "⚡ agent", the
  *   badge of a thread linked to an issue or a pull request (`Yt`: list,
  *   pull request header, aside), with " 2" after it when several threads
- *   are linked: exact keys; the number is a text of its own. Japanese and
- *   Traditional Chinese keep bb's badge: their words are much wider, and bb
- *   lines every linked thread's badge up beside the list's title without
- *   wrapping or shrinking them.
+ *   are linked: exact keys; the number is a text of its own. Japanese,
+ *   Traditional Chinese and Korean keep bb's badge: their words are much
+ *   wider, and bb lines every linked thread's badge up beside the list's
+ *   title without wrapping or shrinking them.
  *
  * Titles, labels, check names and logins around them stay as written
  * (#257): a check named "details ↗" and a label "⚡ agent" keep their words.
@@ -171,7 +171,7 @@ interface Expected {
    */
   readonly summary: readonly [string, string, string, string, string, string];
   readonly details: string;
-  /** bb's badge; Japanese and Traditional Chinese keep it on purpose (see their glossaries). */
+  /** bb's badge; Japanese, Traditional Chinese and Korean keep it on purpose (see their glossaries). */
   readonly agent: string;
 }
 
@@ -239,7 +239,7 @@ const EXPECTED: Readonly<Record<DictionaryLocale, Expected>> = {
     files: "변경된 파일 · ",
     summary: ["· 파일 0개 ", "· 파일 1개 ", "· 파일 2개 ", "· 파일 5개 ", "· 파일 11개 ", "· 파일 21개 "],
     details: "세부 정보 ↗",
-    agent: "⚡ 에이전트",
+    agent: "⚡ agent",
   },
 };
 

@@ -323,6 +323,15 @@ format is described in the README ("Templates with numbers and names").
     „Marktplatz „{name}“ aktivieren“, „Marktplatz „{name}“ aktualisieren“,
     „Marktplatz „{name}“ entfernen“ (`{name}` is the marketplace's display name
     as written).
+    The controls of those rows name the same label (#243): „„{name}“ in der
+    Seitenleiste anzeigen“ (the checkbox of the sidebar's customize lists),
+    „„{name}“ in der Fußzeile anzeigen“ (Settings → Sidebar footer), „„{name}“
+    zur Fußzeile hinzufügen“ and „„{name}“ aus der Fußzeile entfernen“ (the
+    footer's customize list); `{name}` is the row's label as the row shows it,
+    like the handle's. A provider's CLI notices (#244): „{name} CLI nicht
+    installiert“, its description „Installiere {name}, damit bb Sitzungen mit
+    {name} starten kann.“ (the same provider's name twice), and „Update für
+    {name} erforderlich“; the provider's name as written.
 
 ## Sentences split into pieces (rows.json)
 

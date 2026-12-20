@@ -84,6 +84,7 @@ Decided before translating, and binding for every string:
 | pane | 창 | as VS Code in Korean |
 | window | 창 | |
 | sidebar | 사이드바 | |
+| footer (sidebar footer) | 바닥글 | |
 | composer | 입력창 | the message box |
 | timeline | 타임라인 | |
 | attachment | 첨부 파일 | |
@@ -454,6 +455,14 @@ format is described in the README ("Templates with numbers and names").
     업데이트 있음. A plugin marketplace's row in Settings → Plugin marketplaces
     “{name}” 마켓플레이스 사용, “{name}” 마켓플레이스 새로 고침, “{name}” 마켓플레이스 제거 (`{name}` is
     the marketplace's display name as written).
+    The controls of those rows name the same label (#243): 사이드바에 “{name}” 표시
+    (the checkbox of the sidebar's customize lists), 바닥글에 “{name}” 표시 (Settings
+    → Sidebar footer), 바닥글에 “{name}” 추가 and 바닥글에서 “{name}” 제거 (the footer's
+    customize list); `{name}` is the row's label as the row shows it, like the
+    handle's. A provider's CLI notices (#244): {name} CLI가 설치되지 않음, its
+    description bb에서 {name} 세션을 시작하려면 {name} 설치가 필요합니다. (the same provider's
+    name twice; no particle after `{name}`: 설치 follows it as a noun, rule 4),
+    and {name} 업데이트 필요; the provider's name as written.
 
 ## Sentences split into pieces (rows.json)
 
@@ -829,9 +838,15 @@ them (#257).
 | Files changed · &lt;n&gt; (the heading over a pull request's files, a row entry; bb's "+12 −3" after it stays) | 변경된 파일 · 5 |
 | +12 −3 · &lt;n&gt; file(s) (a pull request's change summary in its header, two row entries: one file, several) | +12 −3 · 파일 5개 |
 | details ↗ (the link after a check's name in a pull request's checks) | 세부 정보 ↗ |
-| ⚡ agent (the badge of a thread linked to an issue or a pull request; " 2" after it when several are, a text of its own) | ⚡ 에이전트, ⚡ 에이전트 2 |
+| ⚡ agent (the badge of a thread linked to an issue or a pull request; " 2" after it when several are, a text of its own) | kept English on purpose (empty translation): ⚡ agent, ⚡ agent 2 |
 
 The headings keep the words of the general entries (활동, 변경된 파일) with bb's
 count after ·; the change summary follows 파일 {n}개, 개 right after the count
-(bb's space before "file" ends its span, where it does not show). Check
-names and labels beside them stay as their authors wrote them (#257).
+(bb's space before "file" ends its span, where it does not show). The badge
+stays bb's "⚡ agent": bb puts every linked thread's badge in one row that
+does not wrap or shrink, beside the list's title; ⚡ 에이전트 is about 11 px
+wider per badge, and with three linked threads the title kept less than half
+of its room in English (30 of 63 px on a 770 px list), with four it vanished
+and the badges ran into the assignee column (#296's review). A native
+reviewer may overrule (#98). Check names and labels beside them stay as
+their authors wrote them (#257).

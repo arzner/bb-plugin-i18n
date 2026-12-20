@@ -415,6 +415,14 @@ format is described in the README ("Templates with numbers and names").
     のアップデートがあります. A plugin marketplace's row in Settings → Plugin marketplaces
     マーケットプレイス「{name}」を有効にする, マーケットプレイス「{name}」を更新, マーケットプレイス「{name}」を削除
     (`{name}` is the marketplace's display name as written).
+    The controls of those rows name the same label (#243): 「{name}」をサイドバーに表示
+    (the checkbox of the sidebar's customize lists), 「{name}」をフッターに表示 (Settings
+    → Sidebar footer), 「{name}」をフッターに追加 and 「{name}」をフッターから削除 (the footer's
+    customize list); `{name}` is the row's label as the row shows it, like the
+    handle's. A provider's CLI notices (#244): {name} CLI がインストールされていません, its
+    description bb で {name} のセッションを開始するには {name} をインストールしてください。 (the same
+    provider's name twice), and {name} のアップデートが必要です; the provider's name as
+    written.
 
 ## Sentences split into pieces (rows.json)
 
@@ -491,17 +499,18 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    timeline prefix "Listed files in …". The timeline is on every thread, so
    it reads **一覧表示しました**, like 検索しました for "Searched".
 10. Labels that bb builds around one of its own labels (a shortcut's
-    action, a footer item, a task status: "Clear shortcut for Archive
-    thread", "Remove Settings from footer") are exact entries with the
-    inner label in 「」, as the dictionary translates it elsewhere. Product
+    action, a task status: "Clear shortcut for Archive thread") are exact
+    entries with the inner label in 「」, as the dictionary translates it
+    elsewhere. Product
     names stay bare: GitHub の詳細を開く. Not so around a plugin's name
     ("Open Memory details", "Memory plugin details", "Memory settings"): a
     third-party plugin may carry the same name, which stays English on its
     card, and an exact key cannot tell whose it is. Those are name hints of
     the place `plugin` (#162, #208): the page or the card tells whose name
     it is, and the hint writes it as the card shows it. The footer items'
-    drag handles ("Reorder Settings") are name hints of the place
-    `sortable`: the row shows the label.
+    drag handles ("Reorder Settings") and their rows' buttons ("Add
+    Settings to footer", "Remove Settings from footer", #243) are name
+    hints of the place `sortable`: the row shows the label.
 
 ## Approval card and editor prompt (#135, #136)
 

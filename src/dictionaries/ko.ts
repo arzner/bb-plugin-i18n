@@ -4446,7 +4446,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "→ compare side by side": "→ 나란히 비교",
   "→ fix thread opened": "→ 수정 스레드 열림",
   "→ rendering first cut": "→ 첫 편집본 렌더링 중",
-  "⚡ agent": "⚡ 에이전트",
 };
 
 export default dictionary;
@@ -4598,6 +4597,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Sort: {label}, ascending", text: "정렬: {label}, 오름차순" },
   { en: "Sort: {label}, descending", text: "정렬: {label}, 내림차순" },
   { en: "{name} update available", text: "{name} 업데이트 있음" },
+  { en: "{name} CLI not installed", text: "{name} CLI가 설치되지 않음" },
+  { en: "{name} update needed", text: "{name} 업데이트 필요" },
+  { en: "Install {name} so bb can start {name} sessions.", text: "bb에서 {name} 세션을 시작하려면 {name} 설치가 필요합니다." },
   { en: "Change issue #{n} state, currently open", text: "이슈 #{n} 상태 변경, 현재 열림" },
   { en: "Change issue #{n} state, currently closed", text: "이슈 #{n} 상태 변경, 현재 닫힘" },
   { en: "#{n} closed", text: "이슈 #{n} 닫힘" },
@@ -4709,6 +4711,10 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Fork {name} into a new bb skill", text: "“{name}” 스킬을 새 bb 스킬로 포크", place: "skill" },
   { en: "Fork {name}", text: "“{name}” 스킬 포크", place: "skill" },
   { en: "Reorder {name}", text: "“{name}” 순서 변경", place: "sortable" },
+  { en: "Show {name} in sidebar", text: "사이드바에 “{name}” 표시", place: "sortable" },
+  { en: "Show {name} in footer", text: "바닥글에 “{name}” 표시", place: "sortable" },
+  { en: "Add {name} to footer", text: "바닥글에 “{name}” 추가", place: "sortable" },
+  { en: "Remove {name} from footer", text: "바닥글에서 “{name}” 제거", place: "sortable" },
   { en: "Enable {name}", text: "“{name}” 마켓플레이스 사용", place: "marketplace" },
   { en: "Refresh {name}", text: "“{name}” 마켓플레이스 새로 고침", place: "marketplace" },
   { en: "Remove {name}", text: "“{name}” 마켓플레이스 제거", place: "marketplace" },

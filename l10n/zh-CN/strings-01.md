@@ -161,7 +161,6 @@
 | Add machine | 添加机器 |  | `src/bb-0.51-01.json` |
 | Add machines from bb Settings → Machines. | 在 bb 设置 → 机器中添加机器。 |  | `src/bb-0.51-01.json` |
 | Add Metadata to the built-in thread list's Organize → Rows menu. When it is checked, plugins can show details such as a thread's pull request on a second line under its title. | 在内置对话列表的“整理 → 行”菜单中添加“元数据”。勾选后，插件可在对话标题下方第二行显示详细信息，例如对话的 Pull Request。 |  | `src/bb-0.51-01.json` |
-| Add Mobile apps to footer | 在页脚添加“移动应用” |  | `src/bb-0.51-01.json` |
 | Add mobile device | 添加移动设备 | plugin connect (text) | `src/bb-0.51-01.json` |
 | Add on a machine | 在机器上添加 |  | `src/bb-0.51-01.json` |
 | Add persistent custom instructions to agent tasks on this bb host. | 为此 bb 主机上的智能体任务添加持久的自定义指令。 | marketplace, plugin custom-instructions (description, manifest.description) | `src/bb-0.51-07.json` |
@@ -171,7 +170,6 @@
 | Add project source | 添加项目来源 | ProjectPathDialog (text) | `src/bb-0.51-11.json` |
 | Add provider | 添加提供商 |  | `src/bb-0.51-01.json` |
 | Add reaction | 添加回应 | plugin tasks (aria-label) | `src/bb-0.51-11.json` |
-| Add Report a bug to footer | 在页脚添加“报告错误” |  | `src/bb-0.51-01.json` |
 | Add secrets | 添加机密 | plugin secrets (text, title) | `src/bb-0.51-10.json` |
 | Add server… | 添加服务器… | plugin server-switcher (text) | `src/bb-0.51-10.json` |
 | Add source | 添加来源 | ProjectPathDialog (text) | `src/bb-0.51-11.json` |
@@ -1013,5 +1011,7 @@
 | Commit | 提交 | plugin git (label, title) | `src/bb-0.51-09.json` |
 | Commit + squash merge | 提交 + Squash 合并 |  | `src/bb-0.51-01.json` |
 | Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
+| Commit changes | 提交更改 | plugin git (text) | `src/bb-0.51-01.json` |
+| Commit created | 提交已创建 | plugin git (text) | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)
