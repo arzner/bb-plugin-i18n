@@ -134,33 +134,82 @@ export function screenRoutes(positionals) {
 export const slug = (route) => route.replace(/[^a-z0-9]+/gi, "_").replace(/^_+|_+$/g, "") || "home";
 
 /**
+ * A count template, whose forms are the items of a `{list}` (src/patterns.ts
+ * `COUNT_ITEM`): an English spelling starts with its only placeholder, a
+ * number, and a space ("{n} file").
+ */
+const COUNT_ITEM = /^\{n\d*\} [^{}]*$/;
+/**
+ * An item the plugin joins to the next one with 、: it ends in Han or kana
+ * (src/patterns.ts `ENDS_IN_CJK`); any other item takes ", ".
+ */
+const ENDS_IN_CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]$/u;
+
+/**
+ * The regex source of a `{list}` whose items read one of `forms`, each
+ * joined to the next as the plugin joins it: with 、 after an item that
+ * ends in Han or kana, with ", " after any other (all of bb's English
+ * ones). Matches nothing without forms.
+ */
+function listSource(forms) {
+  if (forms.length === 0) return "(?!)";
+  const unique = [...new Set(forms)];
+  const any = (list) => `(?:${list.map((form) => formSource(form, "(?!)")).join("|")})`;
+  const wide = unique.filter((form) => ENDS_IN_CJK.test(form));
+  const narrow = unique.filter((form) => !ENDS_IN_CJK.test(form));
+  const joined = [...(wide.length > 0 ? [`${any(wide)}、`] : []), ...(narrow.length > 0 ? [`${any(narrow)}, `] : [])];
+  return `(?:${joined.join("|")})*${any(unique)}`;
+}
+
+/**
+ * The regex sources of a `{list}` from the count templates among `patterns`
+ * (a language's patterns.json, as src/patterns.ts takes them): `en` reads
+ * the English spellings bb joins with ", ", `text` the translated forms,
+ * joined as the plugin joins them.
+ */
+export function listSources(patterns) {
+  const english = [];
+  const translated = [];
+  for (const { en, text } of patterns) {
+    const items = (en ?? "").split("|").map((spelling) => spelling.trim()).filter((spelling) => COUNT_ITEM.test(spelling));
+    if (items.length === 0) continue;
+    english.push(...items);
+    translated.push(...text.split("|").map((form) => form.trim()));
+  }
+  return { en: listSource(english), text: listSource(translated) };
+}
+
+/** One form of a template as regex source, unanchored; `list` stands for a `{list}`. */
+function formSource(form, list) {
+  return form
+    .trim()
+    .split(/(\{[a-z][a-z0-9]*\})/)
+    .map((part) =>
+      /^\{n\d*\}$/.test(part)
+        ? String.raw`[\d.,]+`
+        : // A {name} takes up to the 240 characters of a label (src/patterns.ts).
+          /^\{name\d*\}$/.test(part)
+          ? String.raw`\S(?:.{0,238}\S)?`
+          : // A {label} is translated, and a translation may run longer.
+            /^\{label\d*\}$/.test(part)
+            ? String.raw`\S(?:.*\S)?`
+            : // A {list} holds counts, each translated by a count template.
+              /^\{list\d*\}$/.test(part)
+              ? list
+              : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+    )
+    .join("");
+}
+
+/**
  * A label translated by a template ("12 Projekte") is not a dictionary value,
  * so every plural form of every template becomes an anchored regex, with the
- * same number, name and label slots as src/patterns.ts.
+ * same number, name, label and list slots as src/patterns.ts. A `{list}` is
+ * `list`, a regex source: by default the translated counts of the count
+ * templates among `patterns` (`listSources`).
  */
-export function templateSources(patterns) {
-  return patterns.flatMap(({ text }) =>
-    text.split("|").map(
-      (form) =>
-        "^" +
-        form
-          .trim()
-          .split(/(\{[a-z][a-z0-9]*\})/)
-          .map((part) =>
-            /^\{n\d*\}$/.test(part)
-              ? String.raw`[\d.,]+`
-              : // A {name} takes up to the 240 characters of a label (src/patterns.ts).
-                /^\{name\d*\}$/.test(part)
-                ? String.raw`\S(?:.{0,238}\S)?`
-                : // A {label} is translated, and a translation may run longer.
-                  /^\{label\d*\}$/.test(part)
-                  ? String.raw`\S(?:.*\S)?`
-                  : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
-          )
-          .join("") +
-        "$",
-    ),
-  );
+export function templateSources(patterns, list = listSources(patterns).text) {
+  return patterns.flatMap(({ text }) => text.split("|").map((form) => `^${formSource(form, list)}$`));
 }
 
 /**
@@ -171,7 +220,8 @@ export function templateSources(patterns) {
  * counts such a piece as translated and can put its English back. Fixed and
  * empty slots are left out, and so are slots without a word of their own
  * (Japanese `{name}` after "Listed"): as a template they would match any
- * text and count every label on the page as translated.
+ * text and count every label on the page as translated. A `{list}` alone
+ * stays: it matches only the language's translated counts.
  */
 export function rowSlotEntries(rows) {
   const slotsOf = (value) => {
@@ -187,8 +237,10 @@ export function rowSlotEntries(rows) {
         slotsOf(form).forEach((slot, index) => {
           if (source[index]?.kind !== "NODE" || slot.kind !== "NODE") return;
           // A slot that is only a value would match any text; one that adds
-          // words or quotes around it («{name}», 「{name}」) is a translation.
-          if (!/[\p{L}«»„“”「」『』]/u.test(slot.text.replace(/\{(?:n|name)\d*\}/g, ""))) return;
+          // words or quotes around it («{name}», 「{name}」) is a translation,
+          // and so is a {list}: its items are the language's counts.
+          const own = slot.text.replace(/\{(?:n|name)\d*\}/g, "");
+          if (!/\{list\d*\}/.test(own) && !/[\p{L}«»„“”「」『』]/u.test(own)) return;
           pairs.set(JSON.stringify([source[index].text, slot.text]), { en: source[index].text, text: slot.text });
         });
       }
@@ -243,12 +295,16 @@ export function translatedMatcher({ list, punctuation, sources }) {
   };
 }
 
-/** [English regex, translated regex] of every template, all plural forms each. */
-export function templatePairSources(patterns) {
+/**
+ * [English regex, translated regex] of every template, all plural forms
+ * each; a `{list}` reads `lists` (`listSources`), by default from the count
+ * templates among `patterns`.
+ */
+export function templatePairSources(patterns, lists = listSources(patterns)) {
   const anyForm = (sources) => sources.map((source) => `(?:${source})`).join("|");
   return patterns.map(({ en, text }) => [
-    anyForm(templateSources([{ text: en }])),
-    anyForm(templateSources([{ text }])),
+    anyForm(templateSources([{ text: en }], lists.en)),
+    anyForm(templateSources([{ text }], lists.text)),
   ]);
 }
 

@@ -4567,6 +4567,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Change issue #{n} state, currently closed", text: "Змінити статус задачі #{n}, зараз закрито" },
   { en: "#{n} closed", text: "Задачу #{n} закрито" },
   { en: "#{n} reopened", text: "Задачу #{n} знову відкрито" },
+  { en: "{n} list|{n} lists", text: "{n} список|{n} списки|{n} списків|{n} списку" },
+  { en: "Explored {list}", text: "Досліджено: {list}" },
+  { en: "Exploring {list}", text: "Досліджує {list}" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4736,9 +4739,11 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Explored__BB_NODE_B__{n} file|__BB_NODE_A__Explored__BB_NODE_B__{n} files", text: "__BB_NODE_A__Досліджено: __BB_NODE_B__{n} файл|__BB_NODE_A__Досліджено: __BB_NODE_B__{n} файли|__BB_NODE_A__Досліджено: __BB_NODE_B__{n} файлів|__BB_NODE_A__Досліджено: __BB_NODE_B__{n} файлу", note: "timeline: header of a finished group of files read" },
   { en: "__BB_NODE_A__Explored__BB_NODE_B__{n} search|__BB_NODE_A__Explored__BB_NODE_B__{n} searches", text: "__BB_NODE_A__Досліджено: __BB_NODE_B__{n} пошук|__BB_NODE_A__Досліджено: __BB_NODE_B__{n} пошуки|__BB_NODE_A__Досліджено: __BB_NODE_B__{n} пошуків|__BB_NODE_A__Досліджено: __BB_NODE_B__{n} пошуку", note: "timeline: header of a finished group of searches" },
   { en: "__BB_NODE_A__Explored__BB_NODE_B__{n} list|__BB_NODE_A__Explored__BB_NODE_B__{n} lists", text: "__BB_NODE_A__Досліджено: __BB_NODE_B__{n} список|__BB_NODE_A__Досліджено: __BB_NODE_B__{n} списки|__BB_NODE_A__Досліджено: __BB_NODE_B__{n} списків|__BB_NODE_A__Досліджено: __BB_NODE_B__{n} списку", note: "timeline: header of a finished group of file listings" },
+  { en: "__BB_NODE_A__Explored__BB_NODE_B__{list}", text: "__BB_NODE_A__Досліджено: __BB_NODE_B__{list}", note: "timeline: header of a finished group that counts several kinds (files read, searches, file listings)" },
   { en: "__BB_NODE_A__Exploring__BB_NODE_B__{n} file|__BB_NODE_A__Exploring__BB_NODE_B__{n} files", text: "__BB_NODE_A__Досліджує __BB_NODE_B__{n} файл|__BB_NODE_A__Досліджує __BB_NODE_B__{n} файли|__BB_NODE_A__Досліджує __BB_NODE_B__{n} файлів|__BB_NODE_A__Досліджує __BB_NODE_B__{n} файлу", note: "timeline: header of a running group of files read" },
   { en: "__BB_NODE_A__Exploring__BB_NODE_B__{n} search|__BB_NODE_A__Exploring__BB_NODE_B__{n} searches", text: "__BB_NODE_A__Досліджує __BB_NODE_B__{n} пошук|__BB_NODE_A__Досліджує __BB_NODE_B__{n} пошуки|__BB_NODE_A__Досліджує __BB_NODE_B__{n} пошуків|__BB_NODE_A__Досліджує __BB_NODE_B__{n} пошуку", note: "timeline: header of a running group of searches" },
   { en: "__BB_NODE_A__Exploring__BB_NODE_B__{n} list|__BB_NODE_A__Exploring__BB_NODE_B__{n} lists", text: "__BB_NODE_A__Досліджує __BB_NODE_B__{n} список|__BB_NODE_A__Досліджує __BB_NODE_B__{n} списки|__BB_NODE_A__Досліджує __BB_NODE_B__{n} списків|__BB_NODE_A__Досліджує __BB_NODE_B__{n} списку", note: "timeline: header of a running group of file listings" },
+  { en: "__BB_NODE_A__Exploring__BB_NODE_B__{list}", text: "__BB_NODE_A__Досліджує __BB_NODE_B__{list}", note: "timeline: header of a running group that counts several kinds (files read, searches, file listings)" },
   { en: "__BB_NODE_A__Searched files__BB_NODE_B__for {name} in {name2}", text: "__BB_NODE_A__Виконано пошук __BB_NODE_B__«{name}» у {name2}", note: "timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file" },
   { en: "__BB_NODE_A__Searched files__BB_NODE_B__for {name}", text: "__BB_NODE_A__Виконано пошук __BB_NODE_B__«{name}»", note: "timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query" },
   { en: "__BB_NODE_A__Searching files__BB_NODE_B__for {name} in {name2}", text: "__BB_NODE_A__Шукає __BB_NODE_B__«{name}» у {name2}", note: "timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file" },

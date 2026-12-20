@@ -25,8 +25,8 @@ afterEach(() => {
 
 /**
  * A row as bb renders it: each piece in its own span, a " " text node
- * between two pieces. Placeholders get `count` and a folder, a fixed piece
- * a command. The last piece of an entry with `trailingSibling` is a mention
+ * between two pieces. Placeholders get `count` and a folder, a list counts
+ * of two kinds, a fixed piece a command. The last piece of an entry with `trailingSibling` is a mention
  * (the recipient's thread link), the one shape that entry takes.
  */
 function rowOf(english: string, count: number, trailingSibling = false): HTMLElement {
@@ -40,7 +40,11 @@ function rowOf(english: string, count: number, trailingSibling = false): HTMLEle
     span.textContent =
       slot.kind === "FIXED"
         ? "ls -la"
-        : slot.raw.trim().replace(/\{n\d*\}/g, String(count)).replace(/\{name\d*\}/g, "src/app");
+        : slot.raw
+            .trim()
+            .replace(/\{list\d*\}/g, `${count} ${count === 1 ? "file" : "files"}, 1 search`)
+            .replace(/\{n\d*\}/g, String(count))
+            .replace(/\{name\d*\}/g, "src/app");
     row.append(span);
   });
   return row;
@@ -228,12 +232,16 @@ describe.each(REGISTRY)("the rows of #14 and #73 in %s", (locale) => {
 });
 
 /**
- * The search rows of #113 and the exploration group headers of #117, as bb
- * renders them in the timeline: a verb and a content piece. Per language:
- * query and folder, query, folder, neither, a search in progress, and a
- * group header done and in progress.
+ * The search rows of #113 and the exploration group headers of #117 and
+ * #122, as bb renders them in the timeline: a verb and a content piece. Per
+ * language: query and folder, query, folder, neither, a search in progress,
+ * a group header of one kind done and in progress, and one of several kinds
+ * done and in progress.
  */
-const SEARCH_SHOWN: Record<string, readonly [string, string, string, string, string, string, string]> = {
+const SEARCH_SHOWN: Record<
+  string,
+  readonly [string, string, string, string, string, string, string, string, string]
+> = {
   ru: [
     "Выполнен поиск «useState» в src",
     "Выполнен поиск «useState»",
@@ -242,6 +250,8 @@ const SEARCH_SHOWN: Record<string, readonly [string, string, string, string, str
     "Ищет «useState» в src",
     "Исследовано: 3 файла",
     "Исследует 1 поиск",
+    "Исследовано: 2 файла, 1 поиск",
+    "Исследует 1 файл, 2 поиска, 5 списков",
   ],
   uk: [
     "Виконано пошук «useState» у src",
@@ -251,6 +261,8 @@ const SEARCH_SHOWN: Record<string, readonly [string, string, string, string, str
     "Шукає «useState» у src",
     "Досліджено: 3 файли",
     "Досліджує 1 пошук",
+    "Досліджено: 2 файли, 1 пошук",
+    "Досліджує 1 файл, 2 пошуки, 5 списків",
   ],
   de: [
     "Gesucht nach „useState“ in src",
@@ -260,6 +272,8 @@ const SEARCH_SHOWN: Record<string, readonly [string, string, string, string, str
     "Sucht nach „useState“ in src",
     "Erkundet: 3 Dateien",
     "Wird erkundet: 1 Suche",
+    "Erkundet: 2 Dateien, 1 Suche",
+    "Wird erkundet: 1 Datei, 2 Suchen, 5 Listen",
   ],
   es: [
     "Se buscó «useState» en src",
@@ -269,6 +283,8 @@ const SEARCH_SHOWN: Record<string, readonly [string, string, string, string, str
     "Buscando «useState» en src",
     "Explorado: 3 archivos",
     "Explorando 1 búsqueda",
+    "Explorado: 2 archivos, 1 búsqueda",
+    "Explorando 1 archivo, 2 búsquedas, 5 listas",
   ],
   "pt-BR": [
     "Buscou “useState” em src",
@@ -278,6 +294,8 @@ const SEARCH_SHOWN: Record<string, readonly [string, string, string, string, str
     "Buscando “useState” em src",
     "Explorou 3 arquivos",
     "Explorando 1 busca",
+    "Explorou 2 arquivos, 1 busca",
+    "Explorando 1 arquivo, 2 buscas, 5 listas",
   ],
   ja: [
     "検索しました：src 内の「useState」",
@@ -287,6 +305,8 @@ const SEARCH_SHOWN: Record<string, readonly [string, string, string, string, str
     "検索中：src 内の「useState」",
     "探索しました：3個のファイル",
     "探索中：1回の検索",
+    "探索しました：2個のファイル、1回の検索",
+    "探索中：1個のファイル、2回の検索、5件の一覧",
   ],
   ko: [
     "검색함: src에서 “useState”",
@@ -296,6 +316,8 @@ const SEARCH_SHOWN: Record<string, readonly [string, string, string, string, str
     "검색 중: src에서 “useState”",
     "탐색함: 파일 3개",
     "탐색 중: 검색 1회",
+    "탐색함: 파일 2개, 검색 1회",
+    "탐색 중: 파일 1개, 검색 2회, 목록 5개",
   ],
   "zh-CN": [
     "已搜索 src 中的“useState”",
@@ -305,6 +327,8 @@ const SEARCH_SHOWN: Record<string, readonly [string, string, string, string, str
     "正在搜索 src 中的“useState”",
     "已探索 3 个文件",
     "正在探索 1 次搜索",
+    "已探索 2 个文件、1 次搜索",
+    "正在探索 1 个文件、2 次搜索、5 个列表",
   ],
   "zh-TW": [
     "已搜尋 src 中的「useState」",
@@ -314,10 +338,12 @@ const SEARCH_SHOWN: Record<string, readonly [string, string, string, string, str
     "正在搜尋 src 中的「useState」",
     "已探索 3 個檔案",
     "正在探索 1 次搜尋",
+    "已探索 2 個檔案、1 次搜尋",
+    "正在探索 1 個檔案、2 次搜尋、5 個清單",
   ],
 };
 
-describe.each(REGISTRY)("search rows and exploration headers (#113, #117) in %s", (locale) => {
+describe.each(REGISTRY)("search rows and exploration headers (#113, #117, #122) in %s", (locale) => {
   const timeline = (verb: string, content: string) => render([verb], " ", [content]);
 
   it("read as one translated sentence", () => {
@@ -331,6 +357,9 @@ describe.each(REGISTRY)("search rows and exploration headers (#113, #117) in %s"
       timeline("Searching", "for useState in src"),
       timeline("Explored", "3 files"),
       timeline("Exploring", "1 search"),
+      // Several kinds: a `{list}` (#122).
+      timeline("Explored", "2 files, 1 search"),
+      timeline("Exploring", "1 file, 2 searches, 5 lists"),
     ];
     start(locale);
     expect(rows.map((element) => element.textContent)).toEqual(expected);

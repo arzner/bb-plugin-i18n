@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 35 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 151 |
+| templates | 154 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
-| sentences translated as one unit | 51 |
+| sentences translated as one unit | 53 |
 | window titles | 39 |
 
 ## Strings
@@ -79,7 +79,9 @@ In alphabetical order of the English text.
 Labels that bb builds with a number or a name (`dict/es/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
 (a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
-labels, translated on their own ("Online", "2m ago"). Lines of the English column are spellings
+labels, translated on their own ("Online", "2m ago"), `{list}` for counts
+bb joins with ", " ("2 files, 1 search"), each translated by its own count
+template below. Lines of the English column are spellings
 of the same label. Lines of the translation are its plural forms
 (one, many, other in es), each led by
 examples of the numbers it is used for.
@@ -237,6 +239,9 @@ examples of the numbers it is used for.
 | Change issue #`{n}` state, currently closed | Cambiar estado de la incidencia #`{n}`, actualmente cerrada |
 | #`{n}` closed | Incidencia #`{n}` cerrada |
 | #`{n}` reopened | Incidencia #`{n}` reabierta |
+| `{n}` list<br>`{n}` lists | **1:** `{n}` lista<br>**1000000, 0, 2, 3:** `{n}` listas |
+| Explored {list} | Explorado: {list} |
+| Exploring {list} | Explorando {list} |
 
 ## Hints with the name their place shows
 
@@ -403,9 +408,11 @@ Lines of the English column are spellings of the same sentence.
 | Explored │ `{n}` file<br>Explored │ `{n}` files | **1:** Explorado: │ `{n}` archivo<br>**1000000, 0, 2, 3:** Explorado: │ `{n}` archivos | timeline: header of a finished group of files read |
 | Explored │ `{n}` search<br>Explored │ `{n}` searches | **1:** Explorado: │ `{n}` búsqueda<br>**1000000, 0, 2, 3:** Explorado: │ `{n}` búsquedas | timeline: header of a finished group of searches |
 | Explored │ `{n}` list<br>Explored │ `{n}` lists | **1:** Explorado: │ `{n}` lista<br>**1000000, 0, 2, 3:** Explorado: │ `{n}` listas | timeline: header of a finished group of file listings |
+| Explored │ {list} | Explorado: │ {list} | timeline: header of a finished group that counts several kinds (files read, searches, file listings) |
 | Exploring │ `{n}` file<br>Exploring │ `{n}` files | **1:** Explorando │ `{n}` archivo<br>**1000000, 0, 2, 3:** Explorando │ `{n}` archivos | timeline: header of a running group of files read |
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1:** Explorando │ `{n}` búsqueda<br>**1000000, 0, 2, 3:** Explorando │ `{n}` búsquedas | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1:** Explorando │ `{n}` lista<br>**1000000, 0, 2, 3:** Explorando │ `{n}` listas | timeline: header of a running group of file listings |
+| Exploring │ {list} | Explorando │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
 | Searched files │ for `{name}` in `{name2}` | Se buscó │ «`{name}`» en `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | Se buscó │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
 | Searching files │ for `{name}` in `{name2}` | Buscando │ «`{name}`» en `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |

@@ -4569,6 +4569,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Change issue #{n} state, currently closed", text: "이슈 #{n} 상태 변경, 현재 닫힘" },
   { en: "#{n} closed", text: "이슈 #{n} 닫힘" },
   { en: "#{n} reopened", text: "이슈 #{n} 다시 열림" },
+  { en: "{n} list|{n} lists", text: "목록 {n}개" },
+  { en: "Explored {list}", text: "탐색함: {list}" },
+  { en: "Exploring {list}", text: "탐색 중: {list}" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4737,9 +4740,11 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Explored__BB_NODE_B__{n} file|__BB_NODE_A__Explored__BB_NODE_B__{n} files", text: "__BB_NODE_A__탐색함: __BB_NODE_B__파일 {n}개", note: "timeline: header of a finished group of files read" },
   { en: "__BB_NODE_A__Explored__BB_NODE_B__{n} search|__BB_NODE_A__Explored__BB_NODE_B__{n} searches", text: "__BB_NODE_A__탐색함: __BB_NODE_B__검색 {n}회", note: "timeline: header of a finished group of searches" },
   { en: "__BB_NODE_A__Explored__BB_NODE_B__{n} list|__BB_NODE_A__Explored__BB_NODE_B__{n} lists", text: "__BB_NODE_A__탐색함: __BB_NODE_B__목록 {n}개", note: "timeline: header of a finished group of file listings" },
+  { en: "__BB_NODE_A__Explored__BB_NODE_B__{list}", text: "__BB_NODE_A__탐색함: __BB_NODE_B__{list}", note: "timeline: header of a finished group that counts several kinds (files read, searches, file listings)" },
   { en: "__BB_NODE_A__Exploring__BB_NODE_B__{n} file|__BB_NODE_A__Exploring__BB_NODE_B__{n} files", text: "__BB_NODE_A__탐색 중: __BB_NODE_B__파일 {n}개", note: "timeline: header of a running group of files read" },
   { en: "__BB_NODE_A__Exploring__BB_NODE_B__{n} search|__BB_NODE_A__Exploring__BB_NODE_B__{n} searches", text: "__BB_NODE_A__탐색 중: __BB_NODE_B__검색 {n}회", note: "timeline: header of a running group of searches" },
   { en: "__BB_NODE_A__Exploring__BB_NODE_B__{n} list|__BB_NODE_A__Exploring__BB_NODE_B__{n} lists", text: "__BB_NODE_A__탐색 중: __BB_NODE_B__목록 {n}개", note: "timeline: header of a running group of file listings" },
+  { en: "__BB_NODE_A__Exploring__BB_NODE_B__{list}", text: "__BB_NODE_A__탐색 중: __BB_NODE_B__{list}", note: "timeline: header of a running group that counts several kinds (files read, searches, file listings)" },
   { en: "__BB_NODE_A__Searched files__BB_NODE_B__for {name} in {name2}", text: "__BB_NODE_A__검색함: __BB_NODE_B__{name2}에서 “{name}”", note: "timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file" },
   { en: "__BB_NODE_A__Searched files__BB_NODE_B__for {name}", text: "__BB_NODE_A__검색함: __BB_NODE_B__“{name}”", note: "timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query" },
   { en: "__BB_NODE_A__Searching files__BB_NODE_B__for {name} in {name2}", text: "__BB_NODE_A__검색 중: __BB_NODE_B__{name2}에서 “{name}”", note: "timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file" },

@@ -237,7 +237,7 @@ export function describeCondition(entry: Pick<ContextEntry, "condition" | "value
   }
 }
 
-const PLACEHOLDER = /\{(?:n|name)\d*\}/;
+const PLACEHOLDER = /\{(?:n|name|label|list)\d*\}/;
 
 /**
  * Checks and normalizes the entries of one `dict/<lang>/context.json` and
@@ -252,9 +252,9 @@ const PLACEHOLDER = /\{(?:n|name)\d*\}/;
  *   HTML entities, as for the other dictionary files.
  * - The translation is not empty: an entry that keeps the label English in
  *   its place says so with the English text itself.
- * - No placeholders (`{n}`, `{name}`) in the key, the translation or the
- *   condition: context entries are exact labels, and a placeholder would be
- *   shown or looked for literally.
+ * - No placeholders (`{n}`, `{name}`, `{label}`, `{list}`) in the key, the
+ *   translation or the condition: context entries are exact labels, and a
+ *   placeholder would be shown or looked for literally.
  * - No key from `excluded` (dict/exclude.json): a sentence fragment stays
  *   English in every place.
  * - A `timelineRow` condition names one of `TIMELINE_ROW_PARTS`.

@@ -105,6 +105,7 @@ import {
   screenRoutes,
   slug,
   approvalLineEntries,
+  listSources,
   rowSlotEntries,
   templatePairSources,
   templateSources,
@@ -154,8 +155,10 @@ for (const code of locales) {
   const slots = rowSlotEntries(rows);
   // A detail line of the approval card keeps a value of any length.
   const lines = approvalLineEntries(patterns);
-  templates[code] = templateSources([...patterns, ...slots, ...lines]);
-  templatePairs[code] = templatePairSources([...patterns, ...slots, ...lines]);
+  // A {list} takes the counts of the language's templates, as the plugin does.
+  const lists = listSources(patterns);
+  templates[code] = templateSources([...patterns, ...slots, ...lines], lists.text);
+  templatePairs[code] = templatePairSources([...patterns, ...slots, ...lines], lists);
 }
 
 const bbVersion =

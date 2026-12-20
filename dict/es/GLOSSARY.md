@@ -445,8 +445,10 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    lista(s)» (done), «Explorando {n} archivo(s)» (in progress); the colon
    keeps «Explorado» from agreeing with the count. The same text serves the
    header as one text node (`patterns.json`). A header that counts several
-   kinds ("Explored 2 files, 1 search") stays English after the verb: a
-   template has one plural slot (#122).
+   kinds ("Explored 2 files, 1 search") gives every count its own form:
+   «Explorado: 2 archivos, 1 búsqueda» (`{list}`, #122). A summary that also
+   names other work ("…, edited 2 files, ran 1 command") stays English (#263);
+   in a group's header, only after the verb.
 7. **Tools with their own label:** Claude Code's Grep ("Searched files" +
    "for …") reads as item 5; Glob: «Archivos encontrados con el patrón
    «{name}» en {name2}» (done), «Buscando archivos con el patrón «{name}»»
@@ -502,7 +504,8 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    and the file name are data and are never translated; only the label
    before them is. A grant that lists several permissions ("Session grant:
    Read 1 path, Write 2 paths") stays English as a whole: a template has one
-   plural slot (as for the exploration headers, #122).
+   plural slot, and a `{list}`
+   (#122) takes counts only, not "Read 1 path".
 2. **The provider's reason stays English.** When the agent's provider gives a
    reason for an approval ("Path is outside allowed working directories"),
    bb shows it as the card's title. Claude Code writes it at run time; it is

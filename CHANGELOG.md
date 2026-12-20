@@ -3,6 +3,22 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.42 (bb 0.52.0)
+
+- Exploration headers that count several kinds read as one translated label
+  in all nine languages (#122, contributed by themaddoxed in #260):
+  "Explored 2 files, 1 search" («Исследовано: 2 файла, 1 поиск»), "Exploring
+  1 file, 2 searches, 5 lists". A new placeholder, `{list}`, takes the
+  counts bb joins with `, `; each is translated by the language's count
+  template ("{n} file|{n} files", "{n} search|{n} searches", the new "{n}
+  list|{n} lists"), so every count takes its own plural form. Chinese and
+  Japanese join the counts with 、. The header of a closed step, one text
+  node, takes the templates "Explored {list}" and "Exploring {list}"; a
+  group's header, the verb and the counts as two pieces, takes row entries
+  of the same words. A summary that also names other work ("Explored 3
+  files, 1 search, edited 2 files, ran 1 command", #263) stays English:
+  entirely as a closed step's header, after the verb as a group's.
+
 ## 0.12.41 (bb 0.52.0)
 
 - Settings search: when two entries of a dictionary have English words and

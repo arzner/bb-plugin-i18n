@@ -97,6 +97,16 @@ describe("parseContextEntries", () => {
       [{ en: "New", ru: "Новые", ancestorAriaLabel: "{n} new messages" }],
       /ancestorAriaLabel has a placeholder/,
     ],
+    [
+      "a {list} in the translation (#122)",
+      [{ en: "Explored", ru: "Исследовано: {list}", timelineRow: "lead" }],
+      /the translation has a placeholder/,
+    ],
+    [
+      "a {label} in the translation",
+      [{ en: "New", ru: "{label} новых", siblingText: "x" }],
+      /the translation has a placeholder/,
+    ],
     ["a note that is not text", [{ en: "New", ru: "Новые", siblingText: "x", note: 1 }], /"note" must be a string/],
     [
       "a part of a timeline row that is not one",

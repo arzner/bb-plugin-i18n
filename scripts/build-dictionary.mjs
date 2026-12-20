@@ -20,6 +20,8 @@
  *
  * Templates use placeholders: `{n}` for a number, `{name}` for a short name,
  * `{label}` for bb's own labels joined with " · " (each piece translated),
+ * `{list}` for a comma-separated list of counts, each item matched and
+ * declined by the language's own count template ("Explored 2 files, 1 search"),
  * `|` between English alternatives and between plural forms of the
  * translation, e.g. `{"en": "{n} project|{n} projects",
  * "ru": "{n} проект|{n} проекта|{n} проектов"}`. They live in patterns.json
@@ -156,7 +158,7 @@ function readEntries(path, lang) {
 
 /** Same syntax as src/patterns.ts. */
 const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
-const KNOWN_PLACEHOLDER = /^(?:n|name|label)\d*$/;
+const KNOWN_PLACEHOLDER = /^(?:n|name|label|list)\d*$/;
 
 function placeholders(value) {
   return [...value.matchAll(PLACEHOLDER)].map((match) => match[1]);
@@ -197,7 +199,7 @@ function readPatterns(path, lang) {
     }
     for (const name of names) {
       if (!KNOWN_PLACEHOLDER.test(name)) {
-        throw new Error(`${path}: "${en}" uses {${name}}; use {n…}, {name…} or {label…}`);
+        throw new Error(`${path}: "${en}" uses {${name}}; use {n…}, {name…}, {label…} or {list…}`);
       }
     }
     for (const name of placeholders(text)) {

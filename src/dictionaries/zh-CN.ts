@@ -6180,6 +6180,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Change issue #{n} state, currently closed", text: "更改 Issue #{n} 的状态，当前为已关闭状态" },
   { en: "#{n} closed", text: "Issue #{n} 已关闭" },
   { en: "#{n} reopened", text: "Issue #{n} 已重新打开" },
+  { en: "{n} list|{n} lists", text: "{n} 个列表" },
+  { en: "Explored {list}", text: "已探索 {list}" },
+  { en: "Exploring {list}", text: "正在探索 {list}" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -6347,9 +6350,11 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Explored__BB_NODE_B__{n} file|__BB_NODE_A__Explored__BB_NODE_B__{n} files", text: "__BB_NODE_A__已探索 __BB_NODE_B__{n} 个文件", note: "timeline: header of a finished group of files read" },
   { en: "__BB_NODE_A__Explored__BB_NODE_B__{n} search|__BB_NODE_A__Explored__BB_NODE_B__{n} searches", text: "__BB_NODE_A__已探索 __BB_NODE_B__{n} 次搜索", note: "timeline: header of a finished group of searches" },
   { en: "__BB_NODE_A__Explored__BB_NODE_B__{n} list|__BB_NODE_A__Explored__BB_NODE_B__{n} lists", text: "__BB_NODE_A__已探索 __BB_NODE_B__{n} 个列表", note: "timeline: header of a finished group of file listings" },
+  { en: "__BB_NODE_A__Explored__BB_NODE_B__{list}", text: "__BB_NODE_A__已探索 __BB_NODE_B__{list}", note: "timeline: header of a finished group that counts several kinds (files read, searches, file listings)" },
   { en: "__BB_NODE_A__Exploring__BB_NODE_B__{n} file|__BB_NODE_A__Exploring__BB_NODE_B__{n} files", text: "__BB_NODE_A__正在探索 __BB_NODE_B__{n} 个文件", note: "timeline: header of a running group of files read" },
   { en: "__BB_NODE_A__Exploring__BB_NODE_B__{n} search|__BB_NODE_A__Exploring__BB_NODE_B__{n} searches", text: "__BB_NODE_A__正在探索 __BB_NODE_B__{n} 次搜索", note: "timeline: header of a running group of searches" },
   { en: "__BB_NODE_A__Exploring__BB_NODE_B__{n} list|__BB_NODE_A__Exploring__BB_NODE_B__{n} lists", text: "__BB_NODE_A__正在探索 __BB_NODE_B__{n} 个列表", note: "timeline: header of a running group of file listings" },
+  { en: "__BB_NODE_A__Exploring__BB_NODE_B__{list}", text: "__BB_NODE_A__正在探索 __BB_NODE_B__{list}", note: "timeline: header of a running group that counts several kinds (files read, searches, file listings)" },
   { en: "__BB_NODE_A__Searched files__BB_NODE_B__for {name} in {name2}", text: "__BB_NODE_A__已搜索 __BB_NODE_B__{name2} 中的“{name}”", note: "timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file" },
   { en: "__BB_NODE_A__Searched files__BB_NODE_B__for {name}", text: "__BB_NODE_A__已搜索__BB_NODE_B__“{name}”", note: "timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query" },
   { en: "__BB_NODE_A__Searching files__BB_NODE_B__for {name} in {name2}", text: "__BB_NODE_A__正在搜索 __BB_NODE_B__{name2} 中的“{name}”", note: "timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file" },

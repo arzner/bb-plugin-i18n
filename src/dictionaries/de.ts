@@ -6137,6 +6137,9 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Change issue #{n} state, currently closed", text: "Status von Issue #{n} ändern, aktuell geschlossen" },
   { en: "#{n} closed", text: "Issue #{n} geschlossen" },
   { en: "#{n} reopened", text: "Issue #{n} wieder geöffnet" },
+  { en: "{n} list|{n} lists", text: "{n} Liste|{n} Listen" },
+  { en: "Explored {list}", text: "Erkundet: {list}" },
+  { en: "Exploring {list}", text: "Wird erkundet: {list}" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -6302,9 +6305,11 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Explored__BB_NODE_B__{n} file|__BB_NODE_A__Explored__BB_NODE_B__{n} files", text: "__BB_NODE_A__Erkundet: __BB_NODE_B__{n} Datei|__BB_NODE_A__Erkundet: __BB_NODE_B__{n} Dateien", note: "timeline: header of a finished group of files read" },
   { en: "__BB_NODE_A__Explored__BB_NODE_B__{n} search|__BB_NODE_A__Explored__BB_NODE_B__{n} searches", text: "__BB_NODE_A__Erkundet: __BB_NODE_B__{n} Suche|__BB_NODE_A__Erkundet: __BB_NODE_B__{n} Suchen", note: "timeline: header of a finished group of searches" },
   { en: "__BB_NODE_A__Explored__BB_NODE_B__{n} list|__BB_NODE_A__Explored__BB_NODE_B__{n} lists", text: "__BB_NODE_A__Erkundet: __BB_NODE_B__{n} Liste|__BB_NODE_A__Erkundet: __BB_NODE_B__{n} Listen", note: "timeline: header of a finished group of file listings" },
+  { en: "__BB_NODE_A__Explored__BB_NODE_B__{list}", text: "__BB_NODE_A__Erkundet: __BB_NODE_B__{list}", note: "timeline: header of a finished group that counts several kinds (files read, searches, file listings)" },
   { en: "__BB_NODE_A__Exploring__BB_NODE_B__{n} file|__BB_NODE_A__Exploring__BB_NODE_B__{n} files", text: "__BB_NODE_A__Wird erkundet: __BB_NODE_B__{n} Datei|__BB_NODE_A__Wird erkundet: __BB_NODE_B__{n} Dateien", note: "timeline: header of a running group of files read" },
   { en: "__BB_NODE_A__Exploring__BB_NODE_B__{n} search|__BB_NODE_A__Exploring__BB_NODE_B__{n} searches", text: "__BB_NODE_A__Wird erkundet: __BB_NODE_B__{n} Suche|__BB_NODE_A__Wird erkundet: __BB_NODE_B__{n} Suchen", note: "timeline: header of a running group of searches" },
   { en: "__BB_NODE_A__Exploring__BB_NODE_B__{n} list|__BB_NODE_A__Exploring__BB_NODE_B__{n} lists", text: "__BB_NODE_A__Wird erkundet: __BB_NODE_B__{n} Liste|__BB_NODE_A__Wird erkundet: __BB_NODE_B__{n} Listen", note: "timeline: header of a running group of file listings" },
+  { en: "__BB_NODE_A__Exploring__BB_NODE_B__{list}", text: "__BB_NODE_A__Wird erkundet: __BB_NODE_B__{list}", note: "timeline: header of a running group that counts several kinds (files read, searches, file listings)" },
   { en: "__BB_NODE_A__Searched files__BB_NODE_B__for {name} in {name2}", text: "__BB_NODE_A__Gesucht __BB_NODE_B__nach „{name}“ in {name2}", note: "timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file" },
   { en: "__BB_NODE_A__Searched files__BB_NODE_B__for {name}", text: "__BB_NODE_A__Gesucht __BB_NODE_B__nach „{name}“", note: "timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query" },
   { en: "__BB_NODE_A__Searching files__BB_NODE_B__for {name} in {name2}", text: "__BB_NODE_A__Sucht __BB_NODE_B__nach „{name}“ in {name2}", note: "timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file" },
