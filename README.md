@@ -1855,8 +1855,19 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   the whole row. An element with more than 16 pieces or 64 text nodes (a
   list, a whole page) is not searched, and when a smaller element already
   holds all the translated pieces, a value from outside it (a button next
-  to a paragraph) never completes the row. One exception, for an entry
-  marked `"trailingSibling": true`: its last slot, a fixed one, may be the
+  to a paragraph) never completes the row. Nor does a row cross the
+  controls bb renders (#164): a translated piece in a button, a link
+  (`a[href]`) or an element with the role of one control (an item of a
+  list, a menu or a tree, a tab, a checkbox, a radio, a switch) has the
+  whole row in that control. Two
+  buttons side by side, such as the Git panel's branches "New" and
+  "branch", are two labels, never «Новая ветка»; a value in a control of
+  its own (a thread's link, a mention) still completes the row around it.
+  Where bb gives a link its address or takes it away, or gives an element
+  a control's role or takes it away, the rows around it are read again,
+  as where bb adds or removes a node there.
+  One exception, for an entry marked `"trailingSibling": true`: its last
+  slot, a fixed one, may be the
   element right after the element of its other pieces ("Sent to" in its
   span, then the recipient's thread link), when nothing but whitespace
   stands between the two, that element is a mention (bb's link to a
@@ -1913,8 +1924,13 @@ the plugin loads (an invalid entry is dropped, the row stays English):
   row a word finds waits for a piece before that word that shows a row of
   its own first (bb filled "assigned to" before "branch"), unless a row
   read before that piece holds a piece of its row; a piece of the row the
-  earlier piece shows (a count) stays that row's. Then the pieces of the
-  rows taken apart and the words that found a row are read in document
+  earlier piece shows (a count) stays that row's. Such a piece waits
+  where it looked for its row, as on a first render, and so does one that
+  finds no row there: when bb takes the row that holds its piece apart,
+  in the same update too, it takes its row (bb puts "Waiting for approval
+  to run New", changed off the page, back beside "branch assigned to
+  parent": «Новая ветка», as on a first render, #250). Then the pieces
+  of the rows taken apart and the words that found a row are read in document
   order: the page reads as a first render of it would. A row bb moves is
   read again where it reads otherwise than when it was found, or is no
   longer found as it was from its first translated piece (a mention that
@@ -2316,8 +2332,9 @@ section.
   256 elements when the words were read, a list) is found only when bb
   renders one of its words again. A row word whose search stopped at a
   match it refused (a "Sent to" shape without a mention, a value outside
-  the words' element) waits only in the elements it searched: where its
-  row could form above them later with a piece of a row standing there,
+  the words' element, pieces in two controls) waits only in the elements
+  it searched: where its row could form above them later with a piece of
+  a row standing there,
   that row is not taken apart and the order of bb's updates decides; it
   takes two entries that compete for the same pieces so, and no shipped
   entry does. An element with more than 256 elements
@@ -2331,14 +2348,17 @@ section.
     element that removes itself when the plugin writes its hint keeps
     what it read: the walk through what bb put back stops at that element
     (#251).
-  - Two rows that bb takes off the page, changes and puts back side by
-    side in a new element can leave a word with the second row that a
-    first render gives to a third: "New" in «Новое» + "branch assigned to
-    parent", where a first render reads «Новая ветка» (#250).
   - A row word that bb removes off the page leaves its element waiting,
     so later changes there read their old value. A long text is
     sometimes searched twice in one update, or read more than once in
     one pass (#252).
+  - A row word that gave its piece to a row read before it does not look
+    again once that piece became a translated piece of a third row, when
+    bb then changes the piece (#311).
+  - A row the plugin takes apart as it reads a text, not in a reading of
+    the rows around bb's changes (bb put its first words in an element of
+    their own off the page), leaves the row words waiting above its
+    pieces as they were (#317).
 
   bb 0.52 renders no custom element like that and makes none of these
   changes.

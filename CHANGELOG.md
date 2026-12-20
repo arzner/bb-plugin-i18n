@@ -3,6 +3,32 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.65 (bb 0.52.0)
+
+- A row never takes its pieces from separate controls (#164): a
+  translated piece in a button, a link, or an element with the role of
+  one control (an item of a list, a menu or a tree, a tab, a checkbox, a
+  radio, a switch) has the whole row in that control. In the Git panel's
+  branch list, branches named "New" and "branch" side by side read as two
+  labels, as each does alone, no longer as «Новая ветка» with the
+  button's `title` and value still "branch". The branch picker's own
+  "New branch" (one button, two spans) stays one row, and a value in a
+  control of its own (a thread's link, the recipient's mention after
+  "Sent to") still completes the row around it. A link that gets or
+  loses its address, or an element that gets or loses a control's role,
+  both at once too, has the rows around it read again.
+- A row word whose row is held by a row before it, or that finds no row
+  while bb's moved row is checked, waits where it looked, as on a first
+  render (#250). When bb takes that row apart in the same update, the
+  word takes its row: "Waiting for approval to run New", changed off the
+  page and put back beside "branch assigned to parent", now reads
+  «Ожидание одобрения other to run Новая ветка назначено parent», as a
+  first render does, whatever order bb puts the rows back in and whether
+  the second row stood there already, also where the word was read
+  earlier in the same update and where the first row's element grew too
+  large to read whole. README → Known limitations no longer lists it,
+  and lists two narrower cases instead (#311, #317).
+
 ## 0.12.64 (bb 0.52.0)
 
 - The Account Pooler's account state reads in all nine languages, in an
