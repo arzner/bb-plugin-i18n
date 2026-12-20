@@ -2251,7 +2251,7 @@ section.
   template for each of the eight ways bb spells its plurals; its counts
   are raw digits. The toolbar's summary of such a diff ("300+ files ·
   shown +12 -3", #236) is a row of its first two texts, the count a
-  `{n}` whose plural form it takes («300+ файлов · в показанной части:»),
+  `{n}` whose plural form it takes («300+ файлов · показано:»),
   and the template "{n}+ file|{n}+ files" where bb shows no insertions
   or deletions; bb's "+12 -3" stays as written. A filtered diff's summary
   ("12 of 300+ files") and its hint ("… changed files match the filter")

@@ -6,9 +6,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 ## 0.12.52 (bb 0.52.0)
 
 - The Diff toolbar's summary of a cut-off or a filtered diff reads in all
-  nine languages (#236): "300+ files · shown +12 -3" («300+ файлов · в
-  показанной части: +12 -3», „300+ Dateien · im angezeigten Teil: +12
-  -3“), "300+ files" alone, "12 of 300+ files" («12 из 300+ файлов»,
+  nine languages (#236): "300+ files · shown +12 -3" («300+ файлов ·
+  показано: +12 -3», „300+ Dateien · angezeigt: +12 -3“, as short as
+  bb's, which clips the summary at phone width), "300+ files" alone, "12 of 300+ files" («12 из 300+ файлов»,
   „12 von 300+ Dateien“) and its hint "12 of 300+ changed files match the
   filter" («Изменённых файлов, подходящих под фильтр: 12 из 300+»). The
   count before "· shown" and the total of a filter take their plural
