@@ -260,7 +260,7 @@ function countOf(value: string, dots: boolean): number {
  */
 const LABEL_CEILING = 240;
 /** What ends a line: a `{name}` or `{label}` holds none, also as bb wrote it. */
-const LINE_BREAK = /[\n\r\u2028\u2029]/;
+export const LINE_BREAK = /[\n\r\u2028\u2029]/;
 /** What a `{name}` may not start or end with (CompileOptions.nameEdges). */
 const NAME_EDGE = { "any-space": String.raw`\S`, "ascii-space": String.raw`[^\t\n\f\r ]` } as const;
 const nameSource = (length: number, edge: string) =>

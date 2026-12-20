@@ -186,6 +186,14 @@ describe.each(REGISTRY)("the child threads card and a thread's sidebar toggle in
     expect(label("t1-toggle")).toBe(named("Collapse {name} threads", "Threads"));
   });
 
+  it.each(["3\u2028child", "3\nchild"])("leaves the toggle of a title on two lines (%j) English in both states", (title) => {
+    // A `{name}` holds one line; no template puts such a title back, and
+    // the card's count template does not read it either.
+    start(threadRow(title) + threadRow(title, { collapsed: true, id: "t2" }));
+    expect(label("t1-toggle")).toBe(`Collapse ${title} threads`);
+    expect(label("t2-toggle")).toBe(`Expand ${title} threads`);
+  });
+
   it("keeps the row's menu bb's in a thread titled like it", () => {
     start(threadRow("Thread"));
     expect(label("t1-menu")).toBe(translateValue(dictionary, "Thread actions"));

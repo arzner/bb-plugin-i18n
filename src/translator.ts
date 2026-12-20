@@ -16,7 +16,7 @@ import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import { CONTEXT_MARKUPS, type ContextMarkup, type ContextProbe, type ContextRules } from "./context.js";
 import type { RowEntry, RowMatch, RowPiece, RowRules } from "./rows.js";
 import type { NamePlace, NameHintRules, PlaceNames } from "./name-hints.js";
-import { LABEL_SEPARATOR } from "./patterns.js";
+import { LABEL_SEPARATOR, LINE_BREAK } from "./patterns.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
 import type { TitleRules } from "./titles.js";
@@ -3970,24 +3970,26 @@ export class Translator {
    * not "Open workspace in {name}"). A name that is also one of the hint's
    * own words stands there more than once ("Collapse threads threads" of a
    * thread titled "threads"): where no template reads every place as the
-   * name, each place alone is tried, from the first. A hint that does not
-   * hold the name as bb wrote it is matched as it reads.
+   * name, each place alone is tried, from the first. A name on several lines
+   * is no template's `{name}` (patterns.ts), so none puts it back: the
+   * stand-in would hide its line break. A hint that does not hold the name
+   * as bb wrote it is matched as it reads.
    */
   private wholeNameTemplate(english: string, name: string): Resolution {
-    const readings = english.includes(NAME_STAND_IN) ? [] : wordReadings(english, name, NAME_STAND_IN);
-    if (readings.length === 0) {
-      const found = resolveValue(NO_ENTRIES, english, this.templates, null);
-      return found.output !== null && found.output.includes(name) ? found : { ...found, output: null };
-    }
+    if (LINE_BREAK.test(name)) return { key: normalizeKey(english), output: null };
     let first: Resolution | null = null;
-    for (const standIn of readings) {
-      const found = resolveValue(NO_ENTRIES, standIn, this.templates, null);
-      if (found.output !== null && found.output.includes(NAME_STAND_IN)) {
-        return { ...found, output: found.output.split(NAME_STAND_IN).join(name) };
+    if (!english.includes(NAME_STAND_IN)) {
+      for (const standIn of wordReadings(english, name, NAME_STAND_IN)) {
+        const found = resolveValue(NO_ENTRIES, standIn, this.templates, null);
+        if (found.output !== null && found.output.includes(NAME_STAND_IN)) {
+          return { ...found, output: found.output.split(NAME_STAND_IN).join(name) };
+        }
+        first ??= found;
       }
-      first ??= found;
     }
-    return { ...first!, output: null };
+    if (first !== null) return { ...first, output: null };
+    const found = resolveValue(NO_ENTRIES, english, this.templates, null);
+    return found.output !== null && found.output.includes(name) ? found : { ...found, output: null };
   }
 
   /**
@@ -5566,9 +5568,10 @@ function childCardKind(card: Element): ChildCardKind | null {
  * the ends, as `holdsWord` reads it) written as `by`, a place that overlaps
  * one taken before left as it is; where it stands at several places
  * (overlapping ones too), then `text` with each of them alone written as
- * `by`, in order. None where it stands nowhere.
+ * `by`, in order, each built when the caller asks for it. None where it
+ * stands nowhere.
  */
-function wordReadings(text: string, word: string, by: string): string[] {
+function* wordReadings(text: string, word: string, by: string): Generator<string> {
   // Every place, also one that overlaps the one before: a title "Collapse
   // Collapse" stands in "Collapse Collapse Collapse threads" from the first
   // word and from the second.
@@ -5588,16 +5591,21 @@ function wordReadings(text: string, word: string, by: string): string[] {
     }
     return out + text.slice(last);
   };
-  if (places.length === 0) return [];
+  if (places.length === 0) return;
   // Every place at once, from the first, skipping a place that overlaps one
-  // taken; then each place alone, where there are several.
+  // taken; then each place alone, where there are several, one by one as
+  // the caller asks for them.
   const apart: number[] = [];
   for (const place of places) {
     if (apart.length === 0 || place >= apart[apart.length - 1]! + word.length) apart.push(place);
   }
   const all = written(apart);
-  if (places.length === 1) return [all];
-  return [all, ...places.map((place) => written([place])).filter((reading) => reading !== all)];
+  yield all;
+  if (places.length === 1) return;
+  for (const place of places) {
+    const reading = written([place]);
+    if (reading !== all) yield reading;
+  }
 }
 
 function holdsWord(text: string, word: string): boolean {

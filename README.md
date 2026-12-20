@@ -375,20 +375,19 @@ own words stands there twice ("Collapse section section" of a section
 named "section"): where no template reads both places as the name, each
 place alone is tried, from the first, also places that overlap ("Collapse
 Collapse Collapse threads" of a thread titled "Collapse Collapse"). A
-hint no template covers that way
+name on several lines is no template's `{name}`. A hint no template
+covers that way
 stays English there. The one entry for the whole hint that does apply is
 [your own](#your-own-translations) (#191): it means that label everywhere,
 so a user entry "Atlas thread limit" → "Atlas thread limit" keeps the field
 of a machine named "Atlas" English, and one for "Collapse Threads section"
 reads the section a person named "Threads" too. A thread's row is not
 such a header: its own buttons ("Thread actions", "Archive") are
-translated whatever its title. Besides the link over the row ("Open
-<title>", a name hint, see below), only the toggle of a thread with child
-threads holds the title, "Collapse <title> threads" or "Expand <title>
-threads" (bb's `button[data-sidebar-rename-anchor][aria-expanded]` in the
-span right after the row's link; the title is the `title` of the row's
-`.bb-thread-title`), and the toggle is read like a group header's hints
-(#154): a thread titled "3 child" makes bb's hint
+translated whatever its title. The toggle of a thread with child threads
+holds the title, "Collapse <title> threads" or "Expand <title> threads"
+(bb's `button[data-sidebar-rename-anchor][aria-expanded]` in the span
+right after the row's link; the title is the `title` of the row's
+`.bb-thread-title`), and is read like a group header's hints (#154): a thread titled "3 child" makes bb's hint
 "Collapse 3 child threads", the words of the child threads card of a
 thread with three children, and reads «Свернуть треды «3 child»», not the
 card's «Свернуть дочерние треды (3)». While the title is being edited the
