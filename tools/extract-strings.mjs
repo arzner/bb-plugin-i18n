@@ -42,6 +42,7 @@ import {
   mkdtempSync,
   readFileSync,
   readdirSync,
+  renameSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -728,6 +729,39 @@ function languages(dictDir) {
 // ---------------------------------------------------------------------------
 
 /**
+ * Writes files that belong together (the snapshot of strings, of templates
+ * and their meta.json): each into a temporary file next to it first, then
+ * each into place. A failure leaves every file as it was, so the next run
+ * still compares the release with the previous snapshot.
+ */
+export function replaceTogether(files) {
+  const temporary = files.map(([path]) => `${path}.${process.pid}.tmp`);
+  const before = files.map(([path]) => (existsSync(path) ? readFileSync(path) : null));
+  const replaced = [];
+  try {
+    files.forEach(([, body], index) => writeFileSync(temporary[index], body));
+    files.forEach(([path], index) => {
+      renameSync(temporary[index], path);
+      replaced.push(index);
+    });
+  } catch (error) {
+    for (const index of replaced) {
+      const [path] = files[index];
+      if (before[index] === null) rmSync(path, { force: true });
+      else writeFileSync(path, before[index]);
+    }
+    for (const path of temporary) {
+      try {
+        rmSync(path, { force: true });
+      } catch {
+        // Not ours to remove (a directory in the way): the error says why.
+      }
+    }
+    throw error;
+  }
+}
+
+/**
  * `npm run strings`: `args` as on the command line, `root` the repository
  * whose dict/ it reads and, with `--write`, updates, `log` where the report
  * goes (stderr). Everything that can fail on the repository's files (a
@@ -799,17 +833,8 @@ export function main(args = process.argv.slice(2), { root = REPOSITORY, log = (l
     const check = checkTemplates(templates, languageShapes(dictDir), readExclusions(join(root, EXCLUSIONS_FILE)));
     for (const line of templateReport(check, version)) log(line);
 
-    if (values.write) {
-      const lines = (rows) => rows.map((entry) => JSON.stringify(entry)).join("\n") + "\n";
-      writeFileSync(snapshotPath, lines(strings));
-      writeFileSync(templatesPath, lines(templates));
-      writeFileSync(
-        metaPath,
-        JSON.stringify({ bbApp: version, strings: strings.length, templates: templates.length }, null, 2) + "\n",
-      );
-      log(`wrote ${relative(root, snapshotPath)} and ${relative(root, templatesPath)}`);
-    }
-
+    // The todo list first: a `--out` that cannot be written fails before
+    // the snapshot changes.
     if (values.todo) {
       const known = knownKeys(dictDir, values.todo);
       const todo = strings
@@ -823,6 +848,16 @@ export function main(args = process.argv.slice(2), { root = REPOSITORY, log = (l
       const body = JSON.stringify(todo, null, 1) + "\n";
       if (values.out) writeFileSync(values.out, body);
       else process.stdout.write(body);
+    }
+
+    if (values.write) {
+      const lines = (rows) => rows.map((entry) => JSON.stringify(entry)).join("\n") + "\n";
+      replaceTogether([
+        [snapshotPath, lines(strings)],
+        [templatesPath, lines(templates)],
+        [metaPath, JSON.stringify({ bbApp: version, strings: strings.length, templates: templates.length }, null, 2) + "\n"],
+      ]);
+      log(`wrote ${relative(root, snapshotPath)} and ${relative(root, templatesPath)}`);
     }
   } finally {
     fetched?.cleanup();

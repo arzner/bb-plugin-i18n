@@ -558,10 +558,9 @@ drawer and a thread's long-press menu). Both follow the same rules:
 - **English strings left**: translate what is a whole interface string in the
   snapshot. A label with a number or a name ("2 files") gets a template
   (`patterns.json`), a sentence bb splits into several text nodes a row
-  (`rows.json`), as in step 2. What neither can express (a time like "8:40
-  PM", a piece of a sentence that no row holds) cannot be fixed in a
-  dictionary: list it in the pull request under "Engine limits", do not
-  invent workarounds.
+  (`rows.json`), as in step 2. What neither can express (a piece of a
+  sentence that no row holds) cannot be fixed in a dictionary: list it in
+  the pull request under "Engine limits", do not invent workarounds.
 - Compare the coverage with the previous release pull request. A drop of more
   than two points needs an explanation in the pull request.
 

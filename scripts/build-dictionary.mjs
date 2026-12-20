@@ -755,6 +755,15 @@ ${toolDoneLabels.map((en) => `  ${JSON.stringify(en)},`).join("\n")}
 // not exclude, as a warning. A malformed exclusion list fails the build.
 const bbTemplates = readJsonl(join(dictDir, "source", "bb-templates.jsonl"));
 const templateExclusions = readExclusions(join(root, EXCLUSIONS_FILE));
+// meta.json counts the templates of a snapshot that has them: the file
+// must be there and whole, or the check would pass on nothing.
+const templateCount = JSON.parse(readFileSync(join(dictDir, "source", "meta.json"), "utf8")).templates;
+if (templateCount !== undefined && bbTemplates?.length !== templateCount) {
+  throw new Error(
+    `dict/source/bb-templates.jsonl: meta.json counts ${templateCount} templates of bb ${bbVersion}, ` +
+      `the file has ${bbTemplates === null ? "none (it is missing)" : bbTemplates.length}; run npm run strings -- --write`,
+  );
+}
 if (bbTemplates !== null) {
   const [summary, ...warnings] = templateReport(
     checkTemplates(bbTemplates, languageShapes(dictDir), templateExclusions),

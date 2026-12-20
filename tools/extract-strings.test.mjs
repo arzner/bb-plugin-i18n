@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
@@ -430,6 +430,33 @@ describe("extract", () => {
       put("dict/source/templates-excluded.json", [{ why: "", shapes: ["Save {}"] }]);
       expect(() => main(["--bb-app", dir, "--write"], { root: repo, log: () => {} })).toThrow(/must say why/);
       for (const [path, body] of Object.entries(PREVIOUS)) expect(read(path), path).toBe(body);
+    });
+
+    it("writes nothing when the todo list cannot be written", () => {
+      for (const [path, body] of Object.entries(PREVIOUS)) put(path, body);
+      put("dict/source/templates-excluded.json", [{ why: "Not looked at yet.", shapes: ["Save {}"] }]);
+      const out = join(repo, "missing", "todo-ru.json");
+      expect(() =>
+        main(["--bb-app", dir, "--write", "--todo", "ru", "--out", out], { root: repo, log: () => {} }),
+      ).toThrow(/ENOENT/);
+      for (const [path, body] of Object.entries(PREVIOUS)) expect(read(path), path).toBe(body);
+    });
+
+    it("leaves all three files as they were when one of them cannot be written", () => {
+      for (const [path, body] of Object.entries(PREVIOUS)) put(path, body);
+      put("dict/source/templates-excluded.json", [{ why: "Not looked at yet.", shapes: ["Save {}"] }]);
+      // The second file's temporary copy cannot be written: a directory is in the way.
+      const blocked = join(repo, "dict/source", `bb-templates.jsonl.${process.pid}.tmp`);
+      mkdirSync(blocked);
+      try {
+        expect(() => main(["--bb-app", dir, "--write"], { root: repo, log: () => {} })).toThrow(/EISDIR/);
+        for (const [path, body] of Object.entries(PREVIOUS)) expect(read(path), path).toBe(body);
+        expect(readdirSync(join(repo, "dict/source")).sort()).toEqual(
+          ["bb-app.jsonl", "bb-templates.jsonl", `bb-templates.jsonl.${process.pid}.tmp`, "meta.json", "templates-excluded.json"].sort(),
+        );
+      } finally {
+        rmSync(blocked, { recursive: true, force: true });
+      }
     });
 
     it("writes both snapshots, lists the templates a release added and removed, and warns", () => {
