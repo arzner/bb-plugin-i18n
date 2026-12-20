@@ -1044,6 +1044,14 @@
   "pt-BR": "Versão instalada desconhecida"
  },
  {
+  "en": "Installed version unknown; requires a newer version",
+  "pt-BR": "Versão instalada desconhecida; requer uma versão mais nova"
+ },
+ {
+  "en": "Installed version unknown; newer release available",
+  "pt-BR": "Versão instalada desconhecida; há uma versão mais nova"
+ },
+ {
   "en": "Installed:",
   "pt-BR": "Instalado:"
  },

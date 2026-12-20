@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread's model options are still loading. | Параметри моделі цього треду ще завантажуються. | thread-detail (text) | `src/bb-0.51-07.json` |
+| This thread’s machine was removed. You can still view its history. | Машину цього треду прибрано. Його історію все одно можна переглядати. | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | Ця версія несумісна з bb. | ToolsView (text) | `src/bb-0.51-07.json` |
 | This version of the bb app can't sign in to bb on its own. | Ця версія застосунку bb не може сама увійти в bb. | root-compose (updateReason) | `src/bb-0.52-01.json` |
 | This will open an application on this device. | Буде відкрито застосунок на цьому пристрої. | ApplicationUrlDialogView (text) | `src/bb-0.51-07.json` |

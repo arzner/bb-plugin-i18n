@@ -1008,8 +1008,8 @@
 | Installed by | インストール元 | ToolsView (label) | `src/bb-0.52-01.json` |
 | Installed plugins | インストール済みプラグイン | index (label) | `src/bb-0.51-03.json` |
 | Installed version unknown | インストール済みのバージョンは不明です | root-compose (text) | `src/bb-0.51-03.json` |
+| Installed version unknown; newer release available | インストール済みのバージョンは不明です（新しいリリースがあります） |  | `src/bb-0.51-03.json` |
+| Installed version unknown; requires a newer version | インストール済みのバージョンは不明です（より新しいバージョンが必要です） |  | `src/bb-0.51-03.json` |
 | Installed: | インストール済み： |  | `src/bb-0.51-03.json` |
-| Installing | インストール中 | plugin skills (text) | `src/bb-0.51-03.json` |
-| Installing plugin… | プラグインをインストールしています… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

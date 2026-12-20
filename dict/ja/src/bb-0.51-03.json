@@ -644,6 +644,14 @@
   "ja": "インストール済みのバージョンは不明です"
  },
  {
+  "en": "Installed version unknown; requires a newer version",
+  "ja": "インストール済みのバージョンは不明です（より新しいバージョンが必要です）"
+ },
+ {
+  "en": "Installed version unknown; newer release available",
+  "ja": "インストール済みのバージョンは不明です（新しいリリースがあります）"
+ },
+ {
   "en": "Installed:",
   "ja": "インストール済み："
  },

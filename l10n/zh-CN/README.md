@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6034 |
+| translated | 6036 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 203 |
-| hints with the name their place shows | 61 |
+| templates | 213 |
+| hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
 | sentences translated as one unit | 73 |
@@ -70,11 +70,11 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Commit created |
 | [2](strings-02.md) | Commit failed | Fetching |
-| [3](strings-03.md) | Fetching page | needs attention |
-| [4](strings-04.md) | Needs configuration | Reading task |
-| [5](strings-05.md) | Reading task output | Steer running threads on Enter |
-| [6](strings-06.md) | Steer when ready | Wrote |
-| [7](strings-07.md) | Wrote a failing test | 🧠 Extended |
+| [3](strings-03.md) | Fetching page | Needs a key |
+| [4](strings-04.md) | Needs attention | Reading file |
+| [5](strings-05.md) | Reading shell output | Steer failed |
+| [6](strings-06.md) | Steer pending | Written in models.json |
+| [7](strings-07.md) | Written when you use the Commit action. | 🧠 Extended |
 
 ## Templates
 
@@ -239,6 +239,16 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{name}` CLI not installed | 未安装 `{name}` CLI |
 | `{name}` update needed | `{name}` 需要更新 |
 | Install `{name}` so bb can start `{name}` sessions. | 安装 `{name}`，以便 bb 启动 `{name}` 会话。 |
+| `{name}`; required `{name2}`+ | `{name}`；需要 `{name2}`+ |
+| Installed version unknown; required `{name}`+ | 已安装版本未知；需要 `{name}`+ |
+| `{name}`; requires a newer version | `{name}`；需要更新的版本 |
+| `{name}`; newer release available | `{name}`；有更新的发布 |
+| Installed version unknown -\> `{name}` | 已安装版本未知 -\> `{name}` |
+| Install `{name}` before starting a thread. | 开始对话前请先安装 `{name}`。 |
+| Update `{name}` before starting a thread. | 开始对话前请先更新 `{name}`。 |
+| Installed `{name}`; version `{name2}` or newer is required. | 已安装 `{name}`；需要 `{name2}` 或更高版本。 |
+| Installed `{name}`; a newer version is required. | 已安装 `{name}`；需要更新的版本。 |
+| Version `{name}` or newer is required. | 需要 `{name}` 或更高版本。 |
 | Change issue #`{n}` state, currently open | 更改 Issue #`{n}` 的状态，当前为打开状态 |
 | Change issue #`{n}` state, currently closed | 更改 Issue #`{n}` 的状态，当前为已关闭状态 |
 | #`{n}` closed | Issue #`{n}` 已关闭 |
@@ -364,6 +374,10 @@ in its place, never for another label of the same shape.
 | Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 在页脚显示“`{name}`” |
 | Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 在页脚添加“`{name}`” |
 | Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 从页脚移除“`{name}`” |
+| `{name}` not installed | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | 未安装 `{name}` |
+| `{name}` update required | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 需要更新 |
+| Install `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | 安装 `{name}` |
+| Update `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | 更新 `{name}` |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 启用插件市场“`{name}`” |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 刷新插件市场“`{name}`” |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 移除插件市场“`{name}`” |

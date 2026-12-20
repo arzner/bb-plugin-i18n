@@ -1044,6 +1044,14 @@
   "uk": "Встановлена версія невідома"
  },
  {
+  "en": "Installed version unknown; requires a newer version",
+  "uk": "Встановлена версія невідома; потрібна новіша версія"
+ },
+ {
+  "en": "Installed version unknown; newer release available",
+  "uk": "Встановлена версія невідома; доступний новіший випуск"
+ },
+ {
   "en": "Installed:",
   "uk": "Встановлено:"
  },

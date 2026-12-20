@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading footer customization | Carregando personalização do rodapé | index (aria-label) | `src/bb-0.51-03.json` |
+| Loading hosts… | Carregando hosts… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
 | Loading image | Carregando imagem | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
 | Loading image… | Carregando imagem… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
 | Loading latest messages… | Carregando mensagens mais recentes… | thread-detail (text) | `src/bb-0.51-03.json` |
@@ -1012,7 +1014,5 @@
 | Release idle agent sessions | Liberar sessões ociosas de agentes | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 | Release notes | Notas da versão | plugin skills (label) | `src/bb-0.51-05.json` |
 | released from | liberada de | thread-detail (release) | `src/bb-0.51-07.json` |
-| Relevance | Relevância | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
-| Reload | Recarregar | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
