@@ -58,6 +58,11 @@
  * offered too, since bb's search matches a plugin setting by its
  * description, and all of a description's words find it there.
  *
+ * Entries whose English keys and translations fold the same are one entry
+ * of the index, the better one (`preferred`): a label over a fragment or a
+ * message ("Loading models" over ": Loading models..."), a key without
+ * leading punctuation, the shorter key.
+ *
  * What is not offered: entries whose English key already contains the query
  * as bb's own search compares it (`bbNormalize`: brand names, English words
  * kept in a translation; bb finds those as typed), and entries kept in
@@ -127,6 +132,7 @@ export const MAX_LABEL_LENGTH = 64;
 export const DEFAULT_LIMIT = 6;
 
 const WORD_CHAR = /[\p{L}\p{N}\p{M}]/u;
+const WORD_START = /^[\p{L}\p{N}\p{M}]/u;
 const SEPARATORS = /[^\p{L}\p{N}\p{M}]+/gu;
 const MARKS = /\p{M}+/gu;
 /** Scripts whose marks are diacritics (`é`, `ё`), dropped when folding. */
@@ -358,6 +364,22 @@ export function isLabelKey(key: string): boolean {
   );
 }
 
+/**
+ * Whether an entry with the trimmed English key `key` is better than `kept`,
+ * the entry of the index whose key and translation fold the same: a label
+ * over a description or a message (`isLabelKey`), then a key that starts
+ * with a word over one that starts with punctuation ("Archived" over
+ * "(archived)"; a collected fragment like ": Loading models..." starts with
+ * it), then the shorter key, which bb's own search matches more widely
+ * ("Creating…" over "Creating..."). On a tie the first entry stays.
+ */
+function preferred(key: string, label: boolean, kept: IndexEntry): boolean {
+  if (label !== kept.label) return label;
+  const word = WORD_START.test(key);
+  if (word !== WORD_START.test(kept.key)) return word;
+  return key.length < kept.key.length;
+}
+
 interface PreparedToken extends Token {
   readonly stem: Stem | null;
 }
@@ -392,7 +414,8 @@ export function buildSettingsSearchIndex(
   entries: Iterable<readonly [string, string]>,
 ): SettingsSearchIndex {
   const index: IndexEntry[] = [];
-  const seen = new Set<string>();
+  /** Where in `index` the entry of a folded key and translation is. */
+  const slots = new Map<string, number>();
   for (const [key, value] of entries) {
     if (typeof value !== "string" || !LETTER.test(key)) continue;
     const v = fold(value, locale);
@@ -403,10 +426,19 @@ export function buildSettingsSearchIndex(
     // bb means equal folded too, so only those need bb's comparison.)
     if (v.length === 0 || (v === k && bbNormalize(value) === b)) continue;
     const id = `${k}\u0000${v}`;
-    if (seen.has(id)) continue;
-    seen.add(id);
+    const slot = slots.get(id);
+    const trimmed = key.trim();
+    const label = isLabelKey(key);
+    if (slot !== undefined && !preferred(trimmed, label, index[slot]!)) continue;
     const query = key.replace(SEPARATORS, " ").trim();
-    index.push({ key: key.trim(), query, value: value.trim(), v, k, b, label: isLabelKey(key) });
+    const entry: IndexEntry = { key: trimmed, query, value: value.trim(), v, k, b, label };
+    if (slot === undefined) {
+      slots.set(id, index.length);
+      index.push(entry);
+    } else {
+      // The better of the two keeps the first one's place in dictionary order.
+      index[slot] = entry;
+    }
   }
 
   return {
