@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 240 |
-| hints with the name their place shows | 80 |
+| templates | 236 |
+| hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
 | sentences translated as one unit | 85 |
@@ -323,10 +323,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | No plugins match "`{name}`" | 「`{name}`」に一致するプラグインはありません |
 | No plugins match "`{name}`" with these filters. | これらのフィルターで「`{name}`」に一致するプラグインはありません。 |
 | Delete "`{name}`" from its current location? This cannot be undone. | 「`{name}`」を現在の場所から削除しますか？この操作は取り消せません。 |
-| Copy skill path: `{name}` | スキルのパスをコピー：`{name}` |
-| Open `{name}` in a new tab | `{name}` を新しいタブで開く |
-| Read by `{name}` | 読み取るプロバイダー：`{name}` |
-| Bundled with `{name}` | `{name}` に同梱 |
 | `{n}` plugins listed. Adding a marketplace installs nothing. | `{n}`件のプラグインが掲載されています。マーケットプレイスを追加しても何もインストールされません。 |
 
 ## Hints with the name their place shows
@@ -406,6 +402,10 @@ in its place, never for another label of the same shape.
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | マーケットプレイス「`{name}`」を有効にする |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | マーケットプレイス「`{name}`」を更新 |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | マーケットプレイス「`{name}`」を削除 |
+| Copy skill path: `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | スキルのパスをコピー：`{name}` |
+| Open `{name}` in a new tab | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | `{name}` を新しいタブで開く |
+| Read by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 読み取るプロバイダー：`{name}` |
+| Bundled with `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | `{name}` に同梱 |
 | by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 提供元：`{name}` |
 | Failed to load `{name}`. | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | `{name}` を読み込めませんでした。 |
 | Loading `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | スキル「`{name}`」を読み込み中 |

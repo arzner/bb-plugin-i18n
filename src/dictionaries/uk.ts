@@ -4690,10 +4690,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "No plugins match \"{name}\"", text: "Немає плагінів, що відповідають «{name}»" },
   { en: "No plugins match \"{name}\" with these filters.", text: "Немає плагінів, що відповідають «{name}» з цими фільтрами." },
   { en: "Delete \"{name}\" from its current location? This cannot be undone.", text: "Видалити «{name}» з поточного розташування? Цю дію не можна скасувати." },
-  { en: "Copy skill path: {name}", text: "Копіювати шлях навички: {name}" },
-  { en: "Open {name} in a new tab", text: "Відкрити {name} у новій вкладці" },
-  { en: "Read by {name}", text: "Читають: {name}" },
-  { en: "Bundled with {name}", text: "Постачається з {name}" },
   { en: "{n} plugins listed. Adding a marketplace installs nothing.", text: "Плагінів у каталозі: {n}. Додавання маркетплейсу нічого не встановлює." },
 ];
 
@@ -4763,6 +4759,10 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Enable {name}", text: "Увімкнути маркетплейс «{name}»", place: "marketplace" },
   { en: "Refresh {name}", text: "Оновити маркетплейс «{name}»", place: "marketplace" },
   { en: "Remove {name}", text: "Прибрати маркетплейс «{name}»", place: "marketplace" },
+  { en: "Copy skill path: {name}", text: "Копіювати шлях навички: {name}", place: "skill" },
+  { en: "Open {name} in a new tab", text: "Відкрити {name} у новій вкладці", place: "skill" },
+  { en: "Read by {name}", text: "Читають: {name}", place: "skill" },
+  { en: "Bundled with {name}", text: "Постачається з {name}", place: "skill" },
   { en: "by {name}", text: "від {name}", place: "skill" },
   { en: "Failed to load {name}.", text: "Не вдалося завантажити {name}.", place: "skill" },
   { en: "Loading {name}", text: "Завантаження навички «{name}»", place: "skill" },

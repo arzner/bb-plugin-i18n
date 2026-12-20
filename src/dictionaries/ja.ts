@@ -5114,10 +5114,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "No plugins match \"{name}\"", text: "「{name}」に一致するプラグインはありません" },
   { en: "No plugins match \"{name}\" with these filters.", text: "これらのフィルターで「{name}」に一致するプラグインはありません。" },
   { en: "Delete \"{name}\" from its current location? This cannot be undone.", text: "「{name}」を現在の場所から削除しますか？この操作は取り消せません。" },
-  { en: "Copy skill path: {name}", text: "スキルのパスをコピー：{name}" },
-  { en: "Open {name} in a new tab", text: "{name} を新しいタブで開く" },
-  { en: "Read by {name}", text: "読み取るプロバイダー：{name}" },
-  { en: "Bundled with {name}", text: "{name} に同梱" },
   { en: "{n} plugins listed. Adding a marketplace installs nothing.", text: "{n}件のプラグインが掲載されています。マーケットプレイスを追加しても何もインストールされません。" },
 ];
 
@@ -5187,6 +5183,10 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Enable {name}", text: "マーケットプレイス「{name}」を有効にする", place: "marketplace" },
   { en: "Refresh {name}", text: "マーケットプレイス「{name}」を更新", place: "marketplace" },
   { en: "Remove {name}", text: "マーケットプレイス「{name}」を削除", place: "marketplace" },
+  { en: "Copy skill path: {name}", text: "スキルのパスをコピー：{name}", place: "skill" },
+  { en: "Open {name} in a new tab", text: "{name} を新しいタブで開く", place: "skill" },
+  { en: "Read by {name}", text: "読み取るプロバイダー：{name}", place: "skill" },
+  { en: "Bundled with {name}", text: "{name} に同梱", place: "skill" },
   { en: "by {name}", text: "提供元：{name}", place: "skill" },
   { en: "Failed to load {name}.", text: "{name} を読み込めませんでした。", place: "skill" },
   { en: "Loading {name}", text: "スキル「{name}」を読み込み中", place: "skill" },

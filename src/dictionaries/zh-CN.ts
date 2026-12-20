@@ -6293,10 +6293,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "No plugins match \"{name}\"", text: "没有与“{name}”匹配的插件" },
   { en: "No plugins match \"{name}\" with these filters.", text: "在这些筛选条件下没有与“{name}”匹配的插件。" },
   { en: "Delete \"{name}\" from its current location? This cannot be undone.", text: "要从当前位置删除“{name}”吗？此操作无法撤销。" },
-  { en: "Copy skill path: {name}", text: "复制技能路径：{name}" },
-  { en: "Open {name} in a new tab", text: "在新标签页中打开 {name}" },
-  { en: "Read by {name}", text: "读取的提供商：{name}" },
-  { en: "Bundled with {name}", text: "随 {name} 附带" },
   { en: "{n} plugins listed. Adding a marketplace installs nothing.", text: "已列出 {n} 个插件。添加插件市场不会安装任何内容。" },
 ];
 
@@ -6366,6 +6362,10 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Enable {name}", text: "启用插件市场“{name}”", place: "marketplace" },
   { en: "Refresh {name}", text: "刷新插件市场“{name}”", place: "marketplace" },
   { en: "Remove {name}", text: "移除插件市场“{name}”", place: "marketplace" },
+  { en: "Copy skill path: {name}", text: "复制技能路径：{name}", place: "skill" },
+  { en: "Open {name} in a new tab", text: "在新标签页中打开 {name}", place: "skill" },
+  { en: "Read by {name}", text: "读取的提供商：{name}", place: "skill" },
+  { en: "Bundled with {name}", text: "随 {name} 附带", place: "skill" },
   { en: "by {name}", text: "来自 {name}", place: "skill" },
   { en: "Failed to load {name}.", text: "无法加载 {name}。", place: "skill" },
   { en: "Loading {name}", text: "正在加载技能“{name}”", place: "skill" },

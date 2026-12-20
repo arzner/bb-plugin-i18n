@@ -486,9 +486,9 @@ format is described in the README ("Templates with numbers and names").
     provider's skill's menu “{name}에 포함됨”; the registry card's byline “제공: {name}”
     (the source as written), its counts “별표 {n}개”, “설치 {n}K회” and bb's short
     forms “별표 {n}K개”, “설치 {n}M회” (one form: a thousand of anything), the
-    placeholder ““{name}” 스킬 불러오는 중”, a file's note “{name}을(를) 불러오지 못했습니다.”, the path's hints
-    “스킬 경로 복사: {name}”, “새 탭에서 {name} 열기”, the delete dialog “현재 위치에서 “{name}”을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.”, and a person's
-    search ““{name}”과(와) 일치하는 스킬이 없습니다”, “이 필터에서 “{name}”과(와) 일치하는 스킬이 없습니다.”, ““{name}”과(와) 일치하는 skills.sh 리소스가 없습니다”, ““{name}”과(와) 일치하는 플러그인이 없습니다”. A plugin's switch that
+    placeholder ““{name}” 스킬 불러오는 중”, a file's note “파일을 불러오지 못했습니다: {name}.”, the path's hints
+    “스킬 경로 복사: {name}”, “새 탭에서 {name} 열기”, the delete dialog “"{name}" 스킬을 현재 위치에서 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.”, and a person's
+    search “"{name}"에 일치하는 스킬이 없습니다”, “이 필터에서 "{name}"에 일치하는 스킬이 없습니다.”, “"{name}"에 일치하는 skills.sh 리소스가 없습니다”, “"{name}"에 일치하는 플러그인이 없습니다”. A plugin's switch that
     bb words with its id says the plugin's name as its card or heading shows
     it: ““{name}” 플러그인 사용 안 함(오류, 실행 중 아님)” (also with “incompatible” and “missing”); the
     first-run guide's cards ““{name}” 플러그인 켜기”, ““{name}” 플러그인 끄기”. A marketplace's toast

@@ -369,12 +369,23 @@ function nameHintsOf(
     // piece by piece ("Disable QA. Already ran. Edit to reschedule.": the
     // automation "QA" and bb's reason), else the longest name.
     if (!ADJACENT_NAMES.has(entry.place) && entry.en.includes("{label}")) {
+      // A skill's badge holds the providers bb names as its `{label}`, kept
+      // as written as on the page (#245).
+      const asWritten = entry.place === "skill" ? (value: string) => value : null;
       const names =
-        readingsIn(entry.en, text).find((reading) => rules.translate(entry.place, text, reading, shownOf(reading), known) !== null) ??
-        namesIn(entry.en, text);
-      const translation = names === null ? null : rules.translate(entry.place, text, names, shownOf(names), label);
+        readingsIn(entry.en, text).find(
+          (reading) => rules.translate(entry.place, text, reading, shownOf(reading), asWritten ?? known) !== null,
+        ) ?? namesIn(entry.en, text);
+      const translation = names === null ? null : rules.translate(entry.place, text, names, shownOf(names), asWritten ?? label);
       if (names !== null && translation !== null) {
-        found.push({ translation, place: entry.place, name: names[0]!, template: entry.en, file: `dict/${locale}/patterns.json` });
+        found.push({
+          translation,
+          place: entry.place,
+          name: names[0]!,
+          ...(names.length > 1 ? { names } : {}),
+          template: entry.en,
+          file: `dict/${locale}/patterns.json`,
+        });
       }
       continue;
     }

@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 240 |
-| hints with the name their place shows | 80 |
+| templates | 236 |
+| hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
 | sentences translated as one unit | 83 |
@@ -317,16 +317,12 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{n}`M stars | 별표 `{n}`M개 |
 | `{n}`K installs | 설치 `{n}`K회 |
 | `{n}`M installs | 설치 `{n}`M회 |
-| No skills match "`{name}`" | “`{name}`”과(와) 일치하는 스킬이 없습니다 |
-| No skills match "`{name}`" with these filters. | 이 필터에서 “`{name}`”과(와) 일치하는 스킬이 없습니다. |
-| No skills.sh resources match "`{name}`" | “`{name}`”과(와) 일치하는 skills.sh 리소스가 없습니다 |
-| No plugins match "`{name}`" | “`{name}`”과(와) 일치하는 플러그인이 없습니다 |
-| No plugins match "`{name}`" with these filters. | 이 필터에서 “`{name}`”과(와) 일치하는 플러그인이 없습니다. |
-| Delete "`{name}`" from its current location? This cannot be undone. | 현재 위치에서 “`{name}`”을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다. |
-| Copy skill path: `{name}` | 스킬 경로 복사: `{name}` |
-| Open `{name}` in a new tab | 새 탭에서 `{name}` 열기 |
-| Read by `{name}` | 읽는 공급자: `{name}` |
-| Bundled with `{name}` | `{name}`에 포함됨 |
+| No skills match "`{name}`" | "`{name}`"에 일치하는 스킬이 없습니다 |
+| No skills match "`{name}`" with these filters. | 이 필터에서 "`{name}`"에 일치하는 스킬이 없습니다. |
+| No skills.sh resources match "`{name}`" | "`{name}`"에 일치하는 skills.sh 리소스가 없습니다 |
+| No plugins match "`{name}`" | "`{name}`"에 일치하는 플러그인이 없습니다 |
+| No plugins match "`{name}`" with these filters. | 이 필터에서 "`{name}`"에 일치하는 플러그인이 없습니다. |
+| Delete "`{name}`" from its current location? This cannot be undone. | "`{name}`" 스킬을 현재 위치에서 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다. |
 | `{n}` plugins listed. Adding a marketplace installs nothing. | 플러그인 `{n}`개가 등록되어 있습니다. 마켓플레이스를 추가해도 아무것도 설치되지 않습니다. |
 
 ## Hints with the name their place shows
@@ -406,8 +402,12 @@ in its place, never for another label of the same shape.
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | “`{name}`” 마켓플레이스 사용 |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | “`{name}`” 마켓플레이스 새로 고침 |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | “`{name}`” 마켓플레이스 제거 |
+| Copy skill path: `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 스킬 경로 복사: `{name}` |
+| Open `{name}` in a new tab | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 새 탭에서 `{name}` 열기 |
+| Read by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 읽는 공급자: `{name}` |
+| Bundled with `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | `{name}`에 포함됨 |
 | by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 제공: `{name}` |
-| Failed to load `{name}`. | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | `{name}`을(를) 불러오지 못했습니다. |
+| Failed to load `{name}`. | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 파일을 불러오지 못했습니다: `{name}`. |
 | Loading `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | “`{name}`” 스킬 불러오는 중 |
 | `{name}` is BB Official | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | “`{name}`” 스킬은 BB Official입니다 |
 | `{name}` is shared by {label} | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | “`{name}`” 스킬은 {label}에서 공유됩니다 |

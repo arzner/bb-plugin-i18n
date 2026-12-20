@@ -4691,10 +4691,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "No plugins match \"{name}\"", text: "沒有與「{name}」相符的外掛" },
   { en: "No plugins match \"{name}\" with these filters.", text: "在這些篩選條件下沒有與「{name}」相符的外掛。" },
   { en: "Delete \"{name}\" from its current location? This cannot be undone.", text: "要從目前位置刪除「{name}」嗎？此操作無法復原。" },
-  { en: "Copy skill path: {name}", text: "複製技能路徑：{name}" },
-  { en: "Open {name} in a new tab", text: "在新分頁中開啟 {name}" },
-  { en: "Read by {name}", text: "讀取的提供者：{name}" },
-  { en: "Bundled with {name}", text: "隨 {name} 附帶" },
   { en: "{n} plugins listed. Adding a marketplace installs nothing.", text: "已列出 {n} 個外掛。新增外掛市集不會安裝任何內容。" },
 ];
 
@@ -4764,6 +4760,10 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Enable {name}", text: "啟用外掛市集「{name}」", place: "marketplace" },
   { en: "Refresh {name}", text: "重新整理外掛市集「{name}」", place: "marketplace" },
   { en: "Remove {name}", text: "移除外掛市集「{name}」", place: "marketplace" },
+  { en: "Copy skill path: {name}", text: "複製技能路徑：{name}", place: "skill" },
+  { en: "Open {name} in a new tab", text: "在新分頁中開啟 {name}", place: "skill" },
+  { en: "Read by {name}", text: "讀取的提供者：{name}", place: "skill" },
+  { en: "Bundled with {name}", text: "隨 {name} 附帶", place: "skill" },
   { en: "by {name}", text: "來自 {name}", place: "skill" },
   { en: "Failed to load {name}.", text: "無法載入 {name}。", place: "skill" },
   { en: "Loading {name}", text: "正在載入技能「{name}」", place: "skill" },

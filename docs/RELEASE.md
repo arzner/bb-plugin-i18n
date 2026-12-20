@@ -253,7 +253,11 @@ page's `h1`; its hint `${name} is …`, the plugin part from `Cn`), the
 byline (`rn`'s `byline`, a span in a span after the title), the
 placeholder card while bb forks a skill (`_i`: `role="status"` with
 "Loading " and the name as two texts), and the alert of a file that did
-not load (`Failed to load ${path}.`, a `p` in `[role="alert"]`). The
+not load (`Failed to load ${path}.`, a `p` in `[role="alert"]`), the
+path's button and link on a skill's page (`rc`: `Copy skill path: ${path}`,
+`Open ${path} in a new tab`), and the plugin's tooltips around providers
+(`Read by …`, a disabled menu item's `Bundled with …`: Radix's content
+marked with the plugin's root). The
 plugin switches of #246: an installed plugin's card names the id in its
 wrapper (`data-testid="plugin-row-<id>"`) and its switch says
 `${Disable|Enable} ${id}` with ` (${status}, not running)` for the

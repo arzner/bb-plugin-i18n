@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 240 |
-| hints with the name their place shows | 80 |
+| templates | 236 |
+| hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
 | sentences translated as one unit | 83 |
@@ -323,10 +323,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | No plugins match "`{name}`" | 沒有與「`{name}`」相符的外掛 |
 | No plugins match "`{name}`" with these filters. | 在這些篩選條件下沒有與「`{name}`」相符的外掛。 |
 | Delete "`{name}`" from its current location? This cannot be undone. | 要從目前位置刪除「`{name}`」嗎？此操作無法復原。 |
-| Copy skill path: `{name}` | 複製技能路徑：`{name}` |
-| Open `{name}` in a new tab | 在新分頁中開啟 `{name}` |
-| Read by `{name}` | 讀取的提供者：`{name}` |
-| Bundled with `{name}` | 隨 `{name}` 附帶 |
 | `{n}` plugins listed. Adding a marketplace installs nothing. | 已列出 `{n}` 個外掛。新增外掛市集不會安裝任何內容。 |
 
 ## Hints with the name their place shows
@@ -406,6 +402,10 @@ in its place, never for another label of the same shape.
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | 啟用外掛市集「`{name}`」 |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | 重新整理外掛市集「`{name}`」 |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | 移除外掛市集「`{name}`」 |
+| Copy skill path: `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 複製技能路徑：`{name}` |
+| Open `{name}` in a new tab | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 在新分頁中開啟 `{name}` |
+| Read by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 讀取的提供者：`{name}` |
+| Bundled with `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 隨 `{name}` 附帶 |
 | by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 來自 `{name}` |
 | Failed to load `{name}`. | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 無法載入 `{name}`。 |
 | Loading `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 正在載入技能「`{name}`」 |

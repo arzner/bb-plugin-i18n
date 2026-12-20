@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 239 |
-| hints with the name their place shows | 80 |
+| templates | 235 |
+| hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 24 |
@@ -325,10 +325,6 @@ examples of the numbers it is used for.
 | No plugins match "`{name}`" | Немає плагінів, що відповідають «`{name}`» |
 | No plugins match "`{name}`" with these filters. | Немає плагінів, що відповідають «`{name}`» з цими фільтрами. |
 | Delete "`{name}`" from its current location? This cannot be undone. | Видалити «`{name}`» з поточного розташування? Цю дію не можна скасувати. |
-| Copy skill path: `{name}` | Копіювати шлях навички: `{name}` |
-| Open `{name}` in a new tab | Відкрити `{name}` у новій вкладці |
-| Read by `{name}` | Читають: `{name}` |
-| Bundled with `{name}` | Постачається з `{name}` |
 | `{n}` plugins listed. Adding a marketplace installs nothing. | Плагінів у каталозі: `{n}`. Додавання маркетплейсу нічого не встановлює. |
 
 ## Hints with the name their place shows
@@ -408,6 +404,10 @@ in its place, never for another label of the same shape.
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Увімкнути маркетплейс «`{name}`» |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Оновити маркетплейс «`{name}`» |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Прибрати маркетплейс «`{name}`» |
+| Copy skill path: `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Копіювати шлях навички: `{name}` |
+| Open `{name}` in a new tab | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Відкрити `{name}` у новій вкладці |
+| Read by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Читають: `{name}` |
+| Bundled with `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Постачається з `{name}` |
 | by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | від `{name}` |
 | Failed to load `{name}`. | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Не вдалося завантажити `{name}`. |
 | Loading `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Завантаження навички «`{name}`» |

@@ -6249,10 +6249,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "No plugins match \"{name}\"", text: "Keine Plugins passen zu „{name}“" },
   { en: "No plugins match \"{name}\" with these filters.", text: "Keine Plugins passen zu „{name}“ mit diesen Filtern." },
   { en: "Delete \"{name}\" from its current location? This cannot be undone.", text: "„{name}“ von seinem aktuellen Ort löschen? Diese Aktion lässt sich nicht rückgängig machen." },
-  { en: "Copy skill path: {name}", text: "Skill-Pfad kopieren: {name}" },
-  { en: "Open {name} in a new tab", text: "{name} in neuem Tab öffnen" },
-  { en: "Read by {name}", text: "Gelesen von {name}" },
-  { en: "Bundled with {name}", text: "Mit {name} ausgeliefert" },
   { en: "{n} plugins listed. Adding a marketplace installs nothing.", text: "{n} Plugin gelistet. Ein Marktplatz installiert beim Hinzufügen nichts.|{n} Plugins gelistet. Ein Marktplatz installiert beim Hinzufügen nichts." },
 ];
 
@@ -6322,6 +6318,10 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Enable {name}", text: "Marktplatz „{name}“ aktivieren", place: "marketplace" },
   { en: "Refresh {name}", text: "Marktplatz „{name}“ aktualisieren", place: "marketplace" },
   { en: "Remove {name}", text: "Marktplatz „{name}“ entfernen", place: "marketplace" },
+  { en: "Copy skill path: {name}", text: "Skill-Pfad kopieren: {name}", place: "skill" },
+  { en: "Open {name} in a new tab", text: "{name} in neuem Tab öffnen", place: "skill" },
+  { en: "Read by {name}", text: "Gelesen von {name}", place: "skill" },
+  { en: "Bundled with {name}", text: "Mit {name} ausgeliefert", place: "skill" },
   { en: "by {name}", text: "von {name}", place: "skill" },
   { en: "Failed to load {name}.", text: "{name} konnte nicht geladen werden.", place: "skill" },
   { en: "Loading {name}", text: "Skill „{name}“ wird geladen", place: "skill" },

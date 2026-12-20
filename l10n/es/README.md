@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 36 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 243 |
-| hints with the name their place shows | 80 |
+| templates | 239 |
+| hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 24 |
@@ -329,10 +329,6 @@ examples of the numbers it is used for.
 | No plugins match "`{name}`" | Ningún plugin coincide con «`{name}`» |
 | No plugins match "`{name}`" with these filters. | Ningún plugin coincide con «`{name}`» con estos filtros. |
 | Delete "`{name}`" from its current location? This cannot be undone. | ¿Eliminar «`{name}`» de su ubicación actual? Esta acción no se puede deshacer. |
-| Copy skill path: `{name}` | Copiar la ruta de la habilidad: `{name}` |
-| Open `{name}` in a new tab | Abrir `{name}` en una pestaña nueva |
-| Read by `{name}` | Leída por `{name}` |
-| Bundled with `{name}` | Incluida con `{name}` |
 | `{n}` plugins listed. Adding a marketplace installs nothing. | **1:** `{n}` plugin en el catálogo. Añadir un marketplace no instala nada.<br>**1000000, 0, 2, 3:** `{n}` plugins en el catálogo. Añadir un marketplace no instala nada. |
 
 ## Hints with the name their place shows
@@ -412,6 +408,10 @@ in its place, never for another label of the same shape.
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Activar el marketplace «`{name}`» |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Actualizar el marketplace «`{name}`» |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Quitar el marketplace «`{name}`» |
+| Copy skill path: `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Copiar la ruta de la habilidad: `{name}` |
+| Open `{name}` in a new tab | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Abrir `{name}` en una pestaña nueva |
+| Read by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Leída por `{name}` |
+| Bundled with `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Incluida con `{name}` |
 | by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | de `{name}` |
 | Failed to load `{name}`. | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | No se pudo cargar `{name}`. |
 | Loading `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Cargando la habilidad «`{name}`» |
