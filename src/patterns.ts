@@ -621,6 +621,11 @@ export function compilePatterns(
         const text = source(start, end);
         if (text.length > limit || LINE_BREAK.test(text)) fits = false;
       });
+      // A template with a `{message}` that matched bb's words around it
+      // claims the label: a message it cannot hold (several lines, too
+      // long) leaves the whole label as bb wrote it, not to another template
+      // that would read the message's words as a name (#268).
+      if (!fits && pattern.messageSlots.length > 0) return null;
       if (!fits) continue;
       // A list holds only where a count template takes each of its items;
       // its counts are digits, read from the key.

@@ -556,14 +556,28 @@ export function serverLifecycle(file) {
       )
         writers.add(node.expression.text);
     }
-    // A name assigned after its declaration (`=`, `+=`, …) is no constant.
+    // A name assigned after its declaration (`=`, `+=`, …, also inside a
+    // destructuring target, `({ prefix: PREFIX } = config)`) is no constant.
     if (
       ts.isBinaryExpression(node) &&
       node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
-      node.operatorToken.kind <= ts.SyntaxKind.LastAssignment &&
-      ts.isIdentifier(node.left)
+      node.operatorToken.kind <= ts.SyntaxKind.LastAssignment
     ) {
-      declared.set(node.left.text, (declared.get(node.left.text) ?? 0) + 1);
+      const assigned = (target) => {
+        if (ts.isIdentifier(target)) declared.set(target.text, (declared.get(target.text) ?? 0) + 1);
+        else if (ts.isParenthesizedExpression(target)) assigned(target.expression);
+        else if (ts.isArrayLiteralExpression(target)) target.elements.forEach(assigned);
+        else if (ts.isSpreadElement(target) || ts.isSpreadAssignment(target)) assigned(target.expression);
+        else if (ts.isObjectLiteralExpression(target))
+          for (const property of target.properties) {
+            if (ts.isPropertyAssignment(property)) assigned(property.initializer);
+            else if (ts.isShorthandPropertyAssignment(property)) assigned(property.name);
+            else if (ts.isSpreadAssignment(property)) assigned(property.expression);
+          }
+        else if (ts.isBinaryExpression(target) && target.operatorToken.kind === ts.SyntaxKind.EqualsToken)
+          assigned(target.left);
+      };
+      assigned(node.left);
     }
     if (
       (ts.isVariableDeclaration(node) || ts.isParameter(node) || ts.isFunctionDeclaration(node) || ts.isBindingElement(node)) &&
@@ -597,18 +611,38 @@ export function serverLifecycle(file) {
  */
 function boundLocally(identifier) {
   const name = identifier.text;
-  const declares = (node) =>
-    (ts.isVariableDeclaration(node) || ts.isParameter(node) || ts.isFunctionDeclaration(node) || ts.isBindingElement(node)) &&
-    node.name !== undefined &&
-    ts.isIdentifier(node.name) &&
-    node.name.text === name;
+  const names = (binding, into = []) => {
+    if (ts.isIdentifier(binding)) into.push(binding.text);
+    else if (ts.isObjectBindingPattern(binding) || ts.isArrayBindingPattern(binding))
+      for (const element of binding.elements) if (!ts.isOmittedExpression(element)) names(element.name, into);
+    return into;
+  };
+  // Where a declaration holds: `var` and a parameter in their function,
+  // `let`, `const` and a function declared in a block in that block.
+  const holds = (declaration) => {
+    const blockScoped =
+      ts.isFunctionDeclaration(declaration) ||
+      (ts.getCombinedNodeFlags(declaration) & ts.NodeFlags.BlockScoped) !== 0;
+    const isScope = (node) =>
+      ts.isSourceFile(node) ||
+      ts.isFunctionLike(node) ||
+      (blockScoped &&
+        (ts.isBlock(node) || ts.isCaseBlock(node) || ts.isForStatement(node) || ts.isForInStatement(node) || ts.isForOfStatement(node)));
+    let scope = declaration.parent;
+    while (scope && !isScope(scope)) scope = scope.parent;
+    return scope !== undefined && identifier.pos >= scope.pos && identifier.end <= scope.end;
+  };
   for (let scope = identifier.parent; scope && !ts.isSourceFile(scope); scope = scope.parent) {
     if (!ts.isFunctionLike(scope)) continue;
-    if (scope.parameters.some(declares)) return true;
+    if (scope.parameters.some((parameter) => names(parameter.name).includes(name))) return true;
     let found = false;
     const visit = (node) => {
       if (found) return;
-      if (declares(node)) found = true;
+      const declared =
+        ((ts.isVariableDeclaration(node) && names(node.name).includes(name)) ||
+          (ts.isFunctionDeclaration(node) && node.name?.text === name)) &&
+        holds(node);
+      if (declared) found = true;
       // A function declared in the scope binds its name here; what it holds
       // is its own scope.
       else if (!ts.isFunctionLike(node)) ts.forEachChild(node, visit);

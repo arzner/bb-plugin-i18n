@@ -273,8 +273,12 @@ describe.each(REGISTRY)("a machine's lifecycle message in %s (#174)", (locale) =
     // A template's value is one line; bb shows the line breaks of an error
     // (`whitespace-pre-wrap`), so such a message stays as written whole.
     const message = "Machine resume failed: ssh exited 1\npermission denied";
-    start(issue(message));
+    // Nor does another template take it, reading the error's words as a
+    // name ("{name} update available").
+    const cleanup = "Cleanup failed: dependency\nupdate available";
+    start(issue(message) + issues([["Cloud box 1", cleanup]]));
     expect(text("issue")).toBe(message);
+    expect(text("issue-1")).toBe(cleanup);
   });
 
   it("reads a message up to the 240 characters of a label, and the status line up to its own 240", () => {

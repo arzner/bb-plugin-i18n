@@ -232,6 +232,13 @@ describe("extract", () => {
         "function appended() { return `${APPENDED} ${x} appended`; }",
         'function format() { return "Unrelated format text"; }',
         "function record(deps, hostId, format) { updateHost(deps.db, deps.hub, hostId, { statusMessage: format() }); }",
+        "function save({ format }) { updateHost(db, hub, id, { statusMessage: format() }); }",
+        'function hostLine() { return "Host line from the top level"; }',
+        "function later(x) { if (x) { const hostLine = 1; } updateHost(db, hub, id, { statusMessage: hostLine() }); }",
+        'var DESTRUCTURED = "Starting";',
+        "({ prefix: DESTRUCTURED } = config);",
+        "function destructured() { return `State: ${DESTRUCTURED} ${x}`; }",
+        "  updateHost(db, hub, id, { statusMessage: destructured() });",
         "function recordFailure(deps, hostId, failure2) {",
         "  updateHost(deps.db, deps.hub, hostId, { statusMessage: needsRecovery ? needsRecoveryMessage(failure2.message, null) : failure2.message });",
         "  updateHost(deps.db, deps.hub, hostId, { statusMessage: other ?? hostFallback() });",
@@ -343,6 +350,9 @@ describe("extract", () => {
         as: ["report.step"],
       });
     }
+    // A `const` in a block that ends before the call does not hide the
+    // top-level writer.
+    expect(byText.get("Host line from the top level")?.as).toEqual(["statusMessage"]);
     // A template whose every slot is a string constant.
     expect(byText.get("Waiting for daemon")).toEqual({ en: "Waiting for daemon", where: ["server"], as: ["statusMessage"] });
     // What a function returns where its result is a machine's message (#268).
@@ -356,8 +366,10 @@ describe("extract", () => {
       // writer is another function.
       "Testing mode",
       "Nested namesake",
-      // A writer called through a parameter is not the top-level namesake.
+      // A writer called through a parameter, also a destructured one, is
+      // not the top-level namesake.
       "Unrelated format text",
+      "State: Starting",
       "Setting up project on machine",
       "Retrying environment setup",
       "Host not found",
@@ -425,6 +437,8 @@ describe("extract", () => {
     expect([...byShape.keys()].filter((shape) => /Initial|Updated/.test(shape))).toEqual([]);
     // Also one a compound assignment changes.
     expect(byShape.get("{} {} appended")?.as).toEqual(["statusMessage"]);
+    // And a destructuring assignment.
+    expect(byShape.get("State: {} {}")?.as).toEqual(["statusMessage"]);
     expect([...byShape.keys()].filter((shape) => /Old:/.test(shape))).toEqual([]);
     // A template whose every slot is a constant is a string, not a shape.
     expect(byShape.has("Waiting for daemon")).toBe(false);

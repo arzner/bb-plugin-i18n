@@ -1258,11 +1258,19 @@ placeholders:
   {message}", "Cleanup failed: {message}", #268): one line of up to 240
   characters like a `{label}`, but translated only as a whole, never
   split at ` · `. One of bb's own messages takes its translation (an
-  exact key, the key without its trailing mark, or a template: "Cleanup
-  failed: Environment cleanup failed", "Cleanup failed: Needs recovery:
-  …"); any other text, a provider's or the system's error, stays as bb
-  wrote it, also one with ` · ` or a word of bb's in it ("ssh exited 1 ·
-  Retry").
+  exact key, the key without its trailing mark, or another template with
+  a `{message}`: "Cleanup failed: Environment cleanup failed", "Cleanup
+  failed: Needs recovery: …"); any other text, a provider's or the
+  system's error, stays as bb wrote it, also one with ` · ` or a word of
+  bb's in it ("ssh exited 1 · Retry"), and also one that another kind of
+  template would read ("Creating Modal Sandbox…" after "Cleanup failed: "
+  stays English). Templates with a `{message}` are tried before all
+  others, and one whose words match claims the label: a message it cannot
+  hold (several lines, too long) leaves the label as bb wrote it. So a
+  name that starts with the words before a message is read as that
+  message: a machine provider named "Cleanup failed: QA" shows its update
+  notice as «Очистка не удалась: QA update available» (an error is free
+  text, a provider's name is chosen; #268).
 - `{list}`, `{list2}`, … stand for counts that bb joins with ", " into one
   label ("Explored 2 files, 1 search", #122). Each item must match a count
   template of the language, one whose English starts with its only
