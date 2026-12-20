@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
+| Custom | 自訂 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | 自訂代理程式 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Custom date and time | 自訂日期和時間 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | 自訂環境、機器外掛和瀏覽器控制 | SettingsView (headline) | `src/bb-0.51-02.json` |
@@ -224,6 +226,7 @@
 | Editing message | 正在編輯訊息 | thread-detail (label) | `src/bb-0.51-02.json` |
 | Editing notebook | 正在編輯筆記本 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Editing… | 正在編輯… | QueuedMessagesList (text) | `src/bb-0.51-02.json` |
+| Edits | 編輯 | thread-and-compose (text) | `core.json` |
 | Empty | 空 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Empty file. | 空檔案。 | FilePreview (message) | `src/bb-0.51-02.json` |
 | Empty projects | 空專案 | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -1007,8 +1010,5 @@
 | Loading footer customization | 正在載入頁尾自訂 | index (aria-label) | `src/bb-0.51-03.json` |
 | Loading hosts… | 正在載入主機… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
 | Loading image | 正在載入圖片 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
-| Loading image… | 正在載入圖片… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
-| Loading latest messages… | 正在載入最新訊息… | thread-detail (text) | `src/bb-0.51-03.json` |
-| Loading launch options… | 正在載入啟動選項… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

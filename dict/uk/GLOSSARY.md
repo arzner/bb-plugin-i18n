@@ -115,16 +115,21 @@ at the end. The dictionary awaits a review by a native speaker.
 | gateway (MCP gateway) | шлюз | |
 | Early access (tag after a plugin name) | Бета | short: the tag shares the settings sidebar row with the plugin name; the full «Ранній доступ» stays in the plugin name |
 
-## Permission modes
+## Permission and session modes
+
+The composer's mode button. A narrow composer shows a mode's compact label
+(`data-promptbox-compact-label`), which keeps the word of the full one.
 
 | English | Ukrainian |
 |---|---|
 | Default | Типово |
 | Plan | План |
-| Accept Edits | Приймати правки |
+| Accept Edits; Edits (its compact label) | Приймати правки; «Правки» |
 | Approve for me | Схвалюй за мене |
 | Full Access | Повний доступ |
 | Bypass Permissions | Обхід дозволів |
+| Build (a provider's session mode next to Plan, OpenCode's default agent; "Session Mode: Build") | Збірка, the word of a build elsewhere («новіша збірка»), next to План; «Режим сеансу: Збірка», «Режим сеансу: План» |
+| Session Mode (the mode button's hint) | Режим сеансу; a mode bb shows lowercase as the provider wrote it ("Session Mode: build") and one without a word of ours ("Code") stay as written |
 
 ## Git and VCS
 
@@ -644,6 +649,7 @@ The leads report what happened in the neuter, like «Змінено», «Про�
 |---|---|
 | open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212; the GitHub plugin's badges have entries of their own, #221) | відкрити |
 | Open file / Show full diff (the Diff tab's links after its notices, #215) | Відкрити файл / Показати повний диф |
+| Open folder in {name} / Open folder in {name} ({name2}) (the workspace's open button and its command, #261; `{name}` is the app, `{name2}` its shortcut, both as bb writes them) | Відкрити теку в {name} / Відкрити теку в {name} ({name2}) |
 
 ## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
 

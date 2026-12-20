@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload the active embedded browser page. | 활성 내장 브라우저 페이지를 다시 불러옵니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload the current bb desktop window, bypassing the cache. | 캐시를 무시하고 현재 bb 데스크톱 창을 다시 불러옵니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload the current bb desktop window. | 현재 bb 데스크톱 창을 다시 불러옵니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload usage data | 사용량 데이터 다시 불러오기 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload window | 창 다시 불러오기 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reloading file | 파일 다시 불러오는 중 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
@@ -430,6 +433,11 @@
 | Session cost | 세션 비용 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant | 세션 허용 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant: Network access | 세션 허용: 네트워크 액세스 |  | `core.json` |
+| Session Mode: Build | 세션 모드: 빌드 |  | `core.json` |
+| Session Mode: build | 세션 모드: build |  | `core.json` |
+| Session Mode: Bypass Permissions | 세션 모드: 권한 우회 |  | `core.json` |
+| Session Mode: Code | 세션 모드: Code |  | `core.json` |
+| Session Mode: Plan | 세션 모드: 계획 |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | 리포지토리 루트 밖에 marketplace.json이 있으면 하위 디렉터리를 지정하세요. | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | 마감일 설정 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | 프로젝트가 유지할 준비된 워크트리 수 설정 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -999,13 +1007,5 @@
 | This workflow panel has invalid run parameters. | 이 워크플로 패널의 실행 매개 변수가 올바르지 않습니다. | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Thought | 생각함 | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-07.json` |
 | Thread | 스레드 | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
-| Thread actions | 스레드 작업 | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
-| Thread already running | 스레드가 이미 실행 중임 | index (title) | `src/bb-0.51-07.json` |
-| Thread archive confirmation | 스레드 보관 확인 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
-| Thread archived | 스레드 보관됨 | index (text, title) | `src/bb-0.51-07.json` |
-| Thread Content | 스레드 콘텐츠 | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Thread context | 스레드 컨텍스트 | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
-| Thread context before sending | 보내기 전 스레드 컨텍스트 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Thread defaults | 스레드 기본값 | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

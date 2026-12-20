@@ -3,6 +3,30 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.47 (bb 0.52.0)
+
+- German, Spanish, Japanese, Korean, Brazilian Portuguese, Ukrainian and
+  both Chinese: the thread-page labels #258 translated for Russian (#261).
+  - The compact label of the permission mode "Accept Edits" in a narrow
+    composer, "Edits", keeps the word of each language's full label:
+    „Bearbeitungen“, «Ediciones», 「編集」, “편집”, «Edições», «Правки»,
+    “编辑”, 「編輯」.
+  - A provider's session mode "Build" (OpenCode's default agent, next to
+    "Plan") pairs with each language's Plan: Build in German, Spanish and
+    Brazilian Portuguese, as OpenCode's own docs in those languages name
+    the agent; ビルド, 빌드, «Збірка», 构建, 建置 elsewhere, the word of a
+    build in each dictionary. The mode button's hints "Session Mode:
+    Build" and "Session Mode: Plan" read like the button, and the six
+    languages that lacked them get the other hints too ("Session Mode:
+    build", "Session Mode: Code", "Session Mode: Bypass Permissions"), each
+    reading like its button; their dictionaries also get the button
+    "Bypass Permissions", the glossary's term.
+  - The workspace's open button and its command, "Open folder in Sublime
+    Text (⌘ O)" and "Open folder in Sublime Text", have templates; the
+    app's name and its shortcut stay as bb writes them.
+  - Each glossary's "Permission modes" section becomes "Permission and
+    session modes" with the compact label, Build and Session Mode.
+
 ## 0.12.46 (bb 0.52.0)
 
 - A work summary's status of its steps reads in the interface language in

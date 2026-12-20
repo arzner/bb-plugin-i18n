@@ -200,16 +200,21 @@ a few Taiwanese words read better there than Simplified characters or English.
 | gateway (MCP gateway) | 閘道 | |
 | Early access (tag after a plugin name) | 搶先體驗 | |
 
-## Permission modes
+## Permission and session modes
+
+The composer's mode button. A narrow composer shows a mode's compact label
+(`data-promptbox-compact-label`), which keeps the word of the full one.
 
 | English | Chinese |
 |---|---|
 | Default | 預設 |
 | Plan | 計畫 |
-| Accept Edits | 接受編輯 |
+| Accept Edits; Edits (its compact label) | 接受編輯；「編輯」 |
 | Approve for me | 替我核准 |
 | Full Access | 完整存取 |
 | Bypass Permissions | 略過權限 |
+| Build (a provider's session mode next to Plan, OpenCode's default agent; "Session Mode: Build") | 建置, the glossary's build; OpenCode's Chinese docs keep Build in Latin, but Plan is 計畫 here; 「工作階段模式：建置」、「工作階段模式：計畫」 |
+| Session Mode (the mode button's hint) | 工作階段模式; a mode bb shows lowercase as the provider wrote it ("Session Mode: build") stays as written; any other mode reads like its button (「工作階段模式：程式碼」、「工作階段模式：略過權限」) |
 
 ## Git
 
@@ -786,6 +791,7 @@ bb's fallback "parent" (a change that names no parent) is a row entry per verb (
 |---|---|
 | open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212; the GitHub plugin's badges have entries of their own, #221) | 開啟 |
 | Open file / Show full diff (the Diff tab's links after its notices, #215) | 開啟檔案 / 顯示完整差異 |
+| Open folder in {name} / Open folder in {name} ({name2}) (the workspace's open button and its command, #261; `{name}` is the app, `{name2}` its shortcut, both as bb writes them) | 在 {name} 中開啟資料夾 / 在 {name} 中開啟資料夾（{name2}） |
 
 ## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
 

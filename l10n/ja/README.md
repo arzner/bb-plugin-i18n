@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4851 |
+| translated | 4859 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 154 |
+| templates | 156 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 19 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not save — unsaved changes |
-| [2](strings-02.md) | Could not scan this machine. | Installing |
-| [3](strings-03.md) | Installing plugin… | Plugin dispatch hook failed |
-| [4](strings-04.md) | Plugin examples | Start |
-| [5](strings-05.md) | Start a background fetch of origin, or o… | → rendering first cut |
+| [1](strings-01.md) | % left | Could not save the name. Try again. |
+| [2](strings-02.md) | Could not save this setting | Installed plugins |
+| [3](strings-03.md) | Installed version unknown | Plugin commands |
+| [4](strings-04.md) | Plugin details | Squash-merge check incomplete; counts ma… |
+| [5](strings-05.md) | Stale worktrees | → rendering first cut |
 
 ## Templates
 
@@ -240,6 +240,8 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` error<br>`{n}` errors | `{n}`件のエラー |
 | `{n}` interrupted | `{n}`件の中断 |
 | {list} | {list} |
+| Open folder in `{name}` | `{name}` でフォルダーを開く |
+| Open folder in `{name}` (`{name2}`) | `{name}` でフォルダーを開く（`{name2}`） |
 
 ## Hints with the name their place shows
 

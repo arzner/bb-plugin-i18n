@@ -413,6 +413,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "By machine": "Por máquina",
   "By project": "Por projeto",
   "By read status": "Por status de leitura",
+  "Bypass Permissions": "Ignorar permissões",
   "CI pass": "CI aprovado",
   "CLI command": "Comando da CLI",
   "CLI not found": "CLI não encontrada",
@@ -1156,6 +1157,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Editing message": "Editando mensagem",
   "Editing notebook": "Editando notebook",
   "Editing…": "Editando…",
+  "Edits": "Edições",
   "Empty": "Vazio",
   "Empty file.": "Arquivo vazio.",
   "Empty projects": "Projetos vazios",
@@ -3288,6 +3290,11 @@ const dictionary: Readonly<Record<string, string>> = {
   "Server switcher": "Seletor de servidor",
   "Servers": "Servidores",
   "Service": "Serviço",
+  "Session Mode: Build": "Modo da sessão: Build",
+  "Session Mode: Bypass Permissions": "Modo da sessão: Ignorar permissões",
+  "Session Mode: Code": "Modo da sessão: Code",
+  "Session Mode: Plan": "Modo da sessão: Plano",
+  "Session Mode: build": "Modo da sessão: build",
   "Session cost": "Custo da sessão",
   "Session grant": "Permissão da sessão",
   "Session grant: Network access": "Permissão da sessão: acesso à rede",
@@ -4539,6 +4546,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} error|{n} errors", text: "{n} erro|{n} erros" },
   { en: "{n} interrupted", text: "{n} interrompido|{n} interrompidos" },
   { en: "{list}", text: "{list}" },
+  { en: "Open folder in {name}", text: "Abrir pasta em {name}" },
+  { en: "Open folder in {name} ({name2})", text: "Abrir pasta em {name} ({name2})" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [

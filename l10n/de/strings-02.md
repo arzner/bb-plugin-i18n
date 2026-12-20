@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Command | Befehl | index (text) | `src/bb-0.50-02.json` |
 | Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 | Command expired | Befehl abgelaufen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Command expires in | Befehl läuft ab in | AddMachineDialog (text) | `src/bb-0.50-01.json` |
@@ -701,6 +702,7 @@
 | Editing message | Nachricht wird bearbeitet | thread-detail (label) | `src/bb-0.50-22.json` |
 | Editing notebook | Bearbeitet Notebook | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Editing… | Wird bearbeitet… | QueuedMessagesList (text) | `src/bb-0.50-19.json` |
+| Edits | Bearbeitungen | thread-and-compose (text) | `core.json` |
 | Element type is invalid | Ungültiger Elementtyp |  | `src/bb-0.50-08.json` |
 | Email | E-Mail | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Email address | E-Mail-Adresse |  | `src/bb-0.50-08.json` |
@@ -1007,7 +1009,5 @@
 | Failed to update appearance. | Darstellung konnte nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update environment. | Umgebung konnte nicht aktualisiert werden. |  | `src/bb-0.50-08.json` |
 | Failed to update experiments. | Experimente konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update general settings. | Allgemeine Einstellungen konnten nicht aktualisiert werden. | sortable-settings-rows (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update keyboard shortcuts. | Tastenkürzel konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

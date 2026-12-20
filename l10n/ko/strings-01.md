@@ -438,6 +438,7 @@
 | Browser tabs need the desktop app | 브라우저 탭을 사용하려면 데스크톱 앱이 필요합니다 | BrowserTabDeck (text, title) | `src/bb-0.51-01.json` |
 | Browsers | 브라우저 |  | `src/bb-0.51-01.json` |
 | Browsers on this machine | 이 머신의 브라우저 | SettingsView (title) | `src/bb-0.52-01.json` |
+| Build | 빌드 |  | `core.json` |
 | Built in | 기본 제공 | plugin-ui, plugin provider-acp (accessibleLabel, built-in, display) | `src/bb-0.51-01.json` |
 | Built-in | 기본 제공 | plugin skills (bb-builtin) | `src/bb-0.51-01.json` |
 | Built-in preview | 기본 제공 미리 보기 | PluginChoiceSettings (title) | `src/bb-0.51-01.json` |
@@ -453,6 +454,7 @@
 | By machine | 머신별 | plugin thread-list (label) | `src/bb-0.51-08.json` |
 | By project | 프로젝트별 | plugin mcp-gateway, plugin thread-list (text, label) | `src/bb-0.51-08.json` |
 | By read status | 읽음 상태별 | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Bypass Permissions | 권한 우회 |  | `core.json` |
 | Cache hits | 캐시 적중 | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Call a tool by the name \`bb mcp-gateway tools\` shows | \`bb mcp-gateway tools\`에 표시되는 이름으로 도구 호출 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Called an MCP tool | MCP 도구 호출함 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -1011,7 +1013,5 @@
 | Current server | 현재 서버 | plugin server-switcher (aria-label) | `src/bb-0.51-08.json` |
 | Current session | 현재 세션 |  | `core.json` |
 | Current: | 현재: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
-| Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
-| Custom | 사용자 지정 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

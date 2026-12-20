@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading image… | 이미지 불러오는 중… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
+| Loading latest messages… | 최신 메시지 불러오는 중… | thread-detail (text) | `src/bb-0.51-03.json` |
+| Loading launch options… | 실행 옵션 불러오는 중… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Loading limits… | 한도 불러오는 중… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
 | Loading memories… | 메모리 불러오는 중… | plugin memory (text) | `src/bb-0.51-09.json` |
 | Loading microphones | 마이크 불러오는 중 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
@@ -1011,8 +1014,5 @@
 | Reload from disk and discard your unsaved changes? | 디스크에서 다시 불러오고 저장하지 않은 변경 사항을 버리시겠습니까? | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
 | Reload page | 페이지 다시 불러오기 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload provider usage | 공급자 사용량 다시 불러오기 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Reload the active embedded browser page. | 활성 내장 브라우저 페이지를 다시 불러옵니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload the current bb desktop window, bypassing the cache. | 캐시를 무시하고 현재 bb 데스크톱 창을 다시 불러옵니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload the current bb desktop window. | 현재 bb 데스크톱 창을 다시 불러옵니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

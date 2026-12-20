@@ -598,6 +598,7 @@
 | Browsers | 浏览器 |  | `src/bb-0.51-12.json` |
 | Browsers on this machine | 这台机器上的浏览器 | SettingsView (title) | `src/bb-0.52-01.json` |
 | Bug fixes | 错误修复 |  | `src/bb-0.51-01.json` |
+| Build | 构建 |  | `core.json` |
 | Build a tasks plugin | 构建一个任务插件 |  | `src/bb-0.51-01.json` |
 | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR. | 构建并完善项目的领域模型。在讨论代码库术语、编写或编辑 CONTEXT.md，或记录、编辑 ADR 时使用。 |  | `src/bb-0.51-01.json` |
 | Built an empty-cart fixture | 已构建空购物车测试夹具 |  | `src/bb-0.51-01.json` |
@@ -1012,6 +1013,5 @@
 | Commit | 提交 | plugin git (label, title) | `src/bb-0.51-09.json` |
 | Commit + squash merge | 提交 + Squash 合并 |  | `src/bb-0.51-01.json` |
 | Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
-| Commit changes | 提交更改 | plugin git (text) | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

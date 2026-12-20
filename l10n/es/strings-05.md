@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread already running | El hilo ya está en curso | index (title) | `src/bb-0.51-07.json` |
+| Thread archive confirmation | Confirmación al archivar hilos | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
+| Thread archived | Hilo archivado | index (text, title) | `src/bb-0.51-07.json` |
+| Thread Content | Contenido del hilo | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Thread context | Contexto del hilo | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
+| Thread context before sending | Contexto del hilo antes de enviar | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Thread defaults | Valores por defecto de los hilos | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
+| Thread deleted | Hilo eliminado | index (title) | `src/bb-0.51-07.json` |
 | Thread deleted from cold storage | Hilo eliminado del almacenamiento en frío | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread details | Detalles del hilo | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
 | Thread failed | El hilo falló | index (title) | `src/bb-0.51-07.json` |

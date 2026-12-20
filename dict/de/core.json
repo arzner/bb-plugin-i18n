@@ -302,5 +302,21 @@
   {
     "en": "Usage has not been observed for this account. Showing last update.",
     "de": "Für dieses Konto wurde noch keine Nutzung beobachtet. Der letzte Stand wird angezeigt."
+  },
+  {
+    "en": "Edits",
+    "de": "Bearbeitungen"
+  },
+  {
+    "en": "Build",
+    "de": "Build"
+  },
+  {
+    "en": "Session Mode: Build",
+    "de": "Sitzungsmodus: Build"
+  },
+  {
+    "en": "Session Mode: Plan",
+    "de": "Sitzungsmodus: Plan"
   }
 ]

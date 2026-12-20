@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
+| Custom | Personalizado | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | Agentes personalizados | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Custom date and time | Data e hora personalizadas | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | Ambientes personalizados, plugins de máquina e controle do navegador | SettingsView (headline) | `src/bb-0.51-02.json` |
@@ -224,6 +226,7 @@
 | Editing message | Editando mensagem | thread-detail (label) | `src/bb-0.51-02.json` |
 | Editing notebook | Editando notebook | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Editing… | Editando… | QueuedMessagesList (text) | `src/bb-0.51-02.json` |
+| Edits | Edições | thread-and-compose (text) | `core.json` |
 | Empty | Vazio | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Empty file. | Arquivo vazio. | FilePreview (message) | `src/bb-0.51-02.json` |
 | Empty projects | Projetos vazios | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -1007,8 +1010,5 @@
 | Loading footer customization | Carregando personalização do rodapé | index (aria-label) | `src/bb-0.51-03.json` |
 | Loading hosts… | Carregando hosts… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
 | Loading image | Carregando imagem | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
-| Loading image… | Carregando imagem… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
-| Loading latest messages… | Carregando mensagens mais recentes… | thread-detail (text) | `src/bb-0.51-03.json` |
-| Loading launch options… | Carregando opções de inicialização… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

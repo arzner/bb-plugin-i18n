@@ -127,16 +127,21 @@ end. The dictionary awaits a review by a native speaker.
 | gateway (MCP gateway) | pasarela | |
 | Early access (tag after a plugin name) | Acceso previo | short: the tag shares the settings sidebar row with the plugin name; the full «Acceso anticipado» stays in the plugin name |
 
-## Permission modes
+## Permission and session modes
+
+The composer's mode button. A narrow composer shows a mode's compact label
+(`data-promptbox-compact-label`), which keeps the word of the full one.
 
 | English | Spanish |
 |---|---|
 | Default | Por defecto |
 | Plan | Plan |
-| Accept Edits | Aceptar ediciones |
+| Accept Edits; Edits (its compact label) | Aceptar ediciones; «Ediciones» |
 | Approve for me | Aprueba por mí |
 | Full Access | Acceso total |
 | Bypass Permissions | Omitir permisos |
+| Build (a provider's session mode next to Plan, OpenCode's default agent; "Session Mode: Build") | Build, like Plan and as OpenCode's Spanish docs name the agent («Agente Build»); not «Compilación», a build's output; «Modo de sesión: Build», «Modo de sesión: Plan» |
+| Session Mode (the mode button's hint) | Modo de sesión; a mode bb shows lowercase as the provider wrote it ("Session Mode: build") and one without a word of ours ("Code") stay as written |
 
 ## Git and VCS
 
@@ -669,6 +674,7 @@ The verbs of a parent change agree with «hilo» (masculine). bb's fallback "par
 |---|---|
 | open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212; the GitHub plugin's badges have entries of their own, #221) | abrir |
 | Open file / Show full diff (the Diff tab's links after its notices, #215) | Abrir archivo / Mostrar diff completo |
+| Open folder in {name} / Open folder in {name} ({name2}) (the workspace's open button and its command, #261; `{name}` is the app, `{name2}` its shortcut, both as bb writes them) | Abrir carpeta en {name} / Abrir carpeta en {name} ({name2}) |
 
 ## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
 

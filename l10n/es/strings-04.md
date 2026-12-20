@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload the current bb desktop window, bypassing the cache. | Recarga la ventana de escritorio actual de bb sin usar la caché. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload the current bb desktop window. | Recarga la ventana de escritorio actual de bb. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload usage data | Recargar datos de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload window | Recargar ventana | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reloading file | Recargando archivo | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reloading usage data | Recargando datos de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
@@ -429,6 +432,11 @@
 | Session cost | Coste de la sesión | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant | Permiso de sesión | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant: Network access | Permiso de sesión: acceso a la red |  | `core.json` |
+| Session Mode: Build | Modo de sesión: Build |  | `core.json` |
+| Session Mode: build | Modo de sesión: build |  | `core.json` |
+| Session Mode: Bypass Permissions | Modo de sesión: Omitir permisos |  | `core.json` |
+| Session Mode: Code | Modo de sesión: Code |  | `core.json` |
+| Session Mode: Plan | Modo de sesión: Plan |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | Indica un subdirectorio si el repositorio guarda marketplace.json fuera de su raíz. | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | Fijar fecha límite | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | Fija cuántos worktrees listos mantiene un proyecto | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -999,13 +1007,5 @@
 | Thought | Pensado | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-07.json` |
 | Thread | Hilo | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
 | Thread actions | Acciones del hilo | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
-| Thread already running | El hilo ya está en curso | index (title) | `src/bb-0.51-07.json` |
-| Thread archive confirmation | Confirmación al archivar hilos | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
-| Thread archived | Hilo archivado | index (text, title) | `src/bb-0.51-07.json` |
-| Thread Content | Contenido del hilo | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Thread context | Contexto del hilo | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
-| Thread context before sending | Contexto del hilo antes de enviar | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Thread defaults | Valores por defecto de los hilos | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
-| Thread deleted | Hilo eliminado | index (title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

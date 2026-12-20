@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4417 |
+| translated | 4425 |
 | kept in English on purpose | 48 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 153 |
+| templates | 155 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom |
-| [2](strings-02.md) | Custom agents | Loading latest messages… |
-| [3](strings-03.md) | Loading launch options… | Reload the current bb desktop window, by… |
-| [4](strings-04.md) | Reload the current bb desktop window. | Thread context before sending |
-| [5](strings-05.md) | Thread defaults | → rendering first cut |
+| [1](strings-01.md) | % left | Current: |
+| [2](strings-02.md) | Cursor | Loading hosts… |
+| [3](strings-03.md) | Loading image | Reload page |
+| [4](strings-04.md) | Reload provider usage | Thought |
+| [5](strings-05.md) | Thread | → rendering first cut |
 
 ## Templates
 
@@ -241,6 +241,8 @@ examples of the numbers it is used for.
 | `{n}` error<br>`{n}` errors | **1, 21, 31:** `{n}` помилка<br>**2, 3, 4:** `{n}` помилки<br>**0, 5, 6:** `{n}` помилок<br>**0.5:** `{n}` помилки |
 | `{n}` interrupted | перервано: `{n}` |
 | {list} | {list} |
+| Open folder in `{name}` | Відкрити теку в `{name}` |
+| Open folder in `{name}` (`{name2}`) | Відкрити теку в `{name}` (`{name2}`) |
 
 ## Hints with the name their place shows
 

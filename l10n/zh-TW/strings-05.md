@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread actions | 對話操作 | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
+| Thread already running | 對話已在執行 | index (title) | `src/bb-0.51-07.json` |
+| Thread archive confirmation | 封存對話確認 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
+| Thread archived | 對話已封存 | index (text, title) | `src/bb-0.51-07.json` |
+| Thread Content | 對話內容 | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Thread context | 對話上下文 | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
+| Thread context before sending | 傳送前的對話上下文 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Thread defaults | 對話預設設定 | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
 | Thread deleted | 對話已刪除 | index (title) | `src/bb-0.51-07.json` |
 | Thread deleted from cold storage | 已從冷儲存中刪除對話 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread details | 對話詳細資訊 | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |

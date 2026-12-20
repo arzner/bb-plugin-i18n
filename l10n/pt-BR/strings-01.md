@@ -439,6 +439,7 @@
 | Browser tabs need the desktop app | As abas do navegador precisam do app para desktop | BrowserTabDeck (text, title) | `src/bb-0.51-01.json` |
 | Browsers | Navegadores |  | `src/bb-0.51-01.json` |
 | Browsers on this machine | Navegadores nesta máquina | SettingsView (title) | `src/bb-0.52-01.json` |
+| Build | *same as English* |  | `core.json` |
 | Built in | Integrado | plugin-ui, plugin provider-acp (accessibleLabel, built-in, display) | `src/bb-0.51-01.json` |
 | Built-in | Integrado | plugin skills (bb-builtin) | `src/bb-0.51-01.json` |
 | Built-in preview | Prévia integrada | PluginChoiceSettings (title) | `src/bb-0.51-01.json` |
@@ -454,6 +455,7 @@
 | By machine | Por máquina | plugin thread-list (label) | `src/bb-0.51-08.json` |
 | By project | Por projeto | plugin mcp-gateway, plugin thread-list (text, label) | `src/bb-0.51-08.json` |
 | By read status | Por status de leitura | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Bypass Permissions | Ignorar permissões |  | `core.json` |
 | Cache hits | Acertos de cache | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Call a tool by the name \`bb mcp-gateway tools\` shows | Chamar uma ferramenta pelo nome que \`bb mcp-gateway tools\` mostra | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Called an MCP tool | Chamou uma ferramenta MCP | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -1012,7 +1014,5 @@
 | Current server | Servidor atual | plugin server-switcher (aria-label) | `src/bb-0.51-08.json` |
 | Current session | Sessão atual |  | `core.json` |
 | Current: | Atual: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
-| Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
-| Custom | Personalizado | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

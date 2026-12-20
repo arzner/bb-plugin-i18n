@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload provider usage | Оновити використання провайдера | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
+| Reload the active embedded browser page. | Перезавантажити активну сторінку вбудованого браузера. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload the current bb desktop window, bypassing the cache. | Перезавантажити поточне вікно bb без кешу. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload the current bb desktop window. | Перезавантажити поточне вікно bb. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload usage data | Оновити дані про використання | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload window | Перезавантажити вікно | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -431,6 +434,11 @@
 | Session cost | Вартість сеансу | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant | Дозвіл на сеанс | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant: Network access | Дозвіл на сеанс: доступ до мережі |  | `core.json` |
+| Session Mode: Build | Режим сеансу: Збірка |  | `core.json` |
+| Session Mode: build | Режим сеансу: build |  | `core.json` |
+| Session Mode: Bypass Permissions | Режим сеансу: Обхід дозволів |  | `core.json` |
+| Session Mode: Code | Режим сеансу: Code |  | `core.json` |
+| Session Mode: Plan | Режим сеансу: План |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | Вкажи підкаталог, якщо репозиторій зберігає marketplace.json не в корені. | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | Задати термін | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | Задати, скільки готових робочих дерев тримає проєкт | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -999,13 +1007,5 @@
 | This will stop current work. | Це зупинить поточну роботу. | ThreadArchiveDialog (text) | `src/bb-0.51-07.json` |
 | This workflow panel has invalid run parameters. | Ця панель робочого процесу має неприпустимі параметри запуску. | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Thought | Подумав | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-07.json` |
-| Thread | Тред | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
-| Thread actions | Дії з тредом | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
-| Thread already running | Тред уже виконується | index (title) | `src/bb-0.51-07.json` |
-| Thread archive confirmation | Підтвердження архівування треду | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
-| Thread archived | Тред архівовано | index (text, title) | `src/bb-0.51-07.json` |
-| Thread Content | Вміст тредів | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Thread context | Контекст треду | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
-| Thread context before sending | Контекст треду перед надсиланням | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

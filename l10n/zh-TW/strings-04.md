@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reload the active embedded browser page. | 重新載入使用中的內嵌瀏覽器頁面。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload the current bb desktop window, bypassing the cache. | 略過快取重新載入目前 bb 桌面視窗。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Reload the current bb desktop window. | 重新載入目前 bb 桌面視窗。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload usage data | 重新載入用量資料 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reload window | 重新載入視窗 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reloading file | 正在重新載入檔案 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
@@ -430,6 +433,11 @@
 | Session cost | 工作階段費用 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant | 工作階段授權 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Session grant: Network access | 工作階段授權：網路存取 |  | `core.json` |
+| Session Mode: Build | 工作階段模式：建置 |  | `core.json` |
+| Session Mode: build | 工作階段模式：build |  | `core.json` |
+| Session Mode: Bypass Permissions | 工作階段模式：略過權限 |  | `core.json` |
+| Session Mode: Code | 工作階段模式：程式碼 |  | `core.json` |
+| Session Mode: Plan | 工作階段模式：計畫 |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | 如果存放庫的 marketplace.json 不在根目錄，請設定子目錄。 | SettingsView (text) | `src/bb-0.51-06.json` |
 | Set due date | 設定截止日期 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Set how many warm worktrees a project keeps | 設定專案保留多少個預熱工作樹 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
@@ -999,13 +1007,5 @@
 | This workflow panel has invalid run parameters. | 此工作流程面板的執行參數無效。 | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Thought | 已思考 | plugin provider-acp, plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-07.json` |
 | Thread | 對話 | index, plugin automations, plugin plugin-api-docs +2 (text, label, thread +1) | `src/bb-0.51-07.json` |
-| Thread actions | 對話操作 | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
-| Thread already running | 對話已在執行 | index (title) | `src/bb-0.51-07.json` |
-| Thread archive confirmation | 封存對話確認 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
-| Thread archived | 對話已封存 | index (text, title) | `src/bb-0.51-07.json` |
-| Thread Content | 對話內容 | marketplace (displayName) | `src/bb-0.51-10.json` |
-| Thread context | 對話上下文 | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
-| Thread context before sending | 傳送前的對話上下文 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
-| Thread defaults | 對話預設設定 | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

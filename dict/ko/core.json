@@ -350,5 +350,37 @@
   {
     "en": "Usage has not been observed for this account. Showing last update.",
     "ko": "이 계정의 사용량이 아직 확인되지 않았습니다. 마지막 업데이트를 표시합니다."
+  },
+  {
+    "en": "Edits",
+    "ko": "편집"
+  },
+  {
+    "en": "Build",
+    "ko": "빌드"
+  },
+  {
+    "en": "Session Mode: Build",
+    "ko": "세션 모드: 빌드"
+  },
+  {
+    "en": "Session Mode: Plan",
+    "ko": "세션 모드: 계획"
+  },
+  {
+    "en": "Session Mode: build",
+    "ko": "세션 모드: build"
+  },
+  {
+    "en": "Session Mode: Code",
+    "ko": "세션 모드: Code"
+  },
+  {
+    "en": "Session Mode: Bypass Permissions",
+    "ko": "세션 모드: 권한 우회"
+  },
+  {
+    "en": "Bypass Permissions",
+    "ko": "권한 우회"
   }
 ]

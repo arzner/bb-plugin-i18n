@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading image… | 正在載入圖片… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
+| Loading latest messages… | 正在載入最新訊息… | thread-detail (text) | `src/bb-0.51-03.json` |
+| Loading launch options… | 正在載入啟動選項… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 | Loading limits… | 正在載入上限… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
 | Loading memories… | 正在載入記憶… | plugin memory (text) | `src/bb-0.51-09.json` |
 | Loading microphones | 正在載入麥克風 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
@@ -1011,8 +1014,5 @@
 | Reload from disk and discard your unsaved changes? | 從磁碟重新載入並捨棄未儲存的變更？ | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
 | Reload page | 重新載入頁面 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reload provider usage | 重新載入提供者用量 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Reload the active embedded browser page. | 重新載入使用中的內嵌瀏覽器頁面。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload the current bb desktop window, bypassing the cache. | 略過快取重新載入目前 bb 桌面視窗。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Reload the current bb desktop window. | 重新載入目前 bb 桌面視窗。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
