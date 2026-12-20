@@ -5032,7 +5032,13 @@ export class Translator {
    * row anew. `except` is left to the caller.
    */
   private dissolveRow(row: RowState, except: Text | null): void {
-    for (const member of this.takeApartRow(row, except)) this.translateTextNode(member);
+    for (const member of this.takeApartRow(row, except)) {
+      // A row word that waits above the piece may take it now, as on a
+      // first render: looked at in this flush or the next (`rereadRows`).
+      const parent = member.parentElement;
+      if (parent !== null) this.touch(parent, false);
+      this.translateTextNode(member);
+    }
   }
 
   /**
@@ -6259,16 +6265,17 @@ function keepsToControls(found: RowPieces, match: RowMatch): boolean {
 
 /**
  * Whether bb's change of `name` (`href` or `role`, its old value `old`)
- * made `element` a control (`ROW_CONTROL`) or one no longer.
+ * may have made `element` a control (`ROW_CONTROL`) or one no longer: the
+ * attribute counts for a control then and not now, or the other way
+ * round. Each record is weighed against the attribute's value now, not
+ * against the other attribute's old value: bb may change both in one
+ * batch (a link that gets its address and the role "link" at once).
  */
 function controlChanged(element: Element, name: "href" | "role", old: string | null): boolean {
-  const tag = element.localName;
-  const role = name === "role" ? old : element.getAttribute("role");
-  const before =
-    tag === "button" ||
-    (tag === "a" && (name === "href" ? old !== null : element.hasAttribute("href"))) ||
-    (role !== null && CONTROL_ROLES.has(role));
-  return before !== element.matches(ROW_CONTROL);
+  if (element.localName === "button") return false;
+  if (name === "href") return element.localName === "a" && (old !== null) !== element.hasAttribute("href");
+  const role = element.getAttribute("role");
+  return (old !== null && CONTROL_ROLES.has(old)) !== (role !== null && CONTROL_ROLES.has(role));
 }
 
 /**

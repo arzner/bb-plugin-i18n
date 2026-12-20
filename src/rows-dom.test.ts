@@ -399,6 +399,24 @@ describe("a row and the controls bb renders (#164)", () => {
     ["gives an element a control's role", `<span id="x">`, "</span>", (x: Element) => x.setAttribute("role", "button")],
     ["takes a control's role away", `<span id="x" role="button">`, "</span>", (x: Element) => x.removeAttribute("role")],
     ["turns a control's role into another control's", `<span id="x" role="button">`, "</span>", (x: Element) => x.setAttribute("role", "option")],
+    [
+      "gives a link its address and a link's role at once",
+      `<a id="x">`,
+      "</a>",
+      (x: Element) => {
+        x.setAttribute("href", "/x");
+        x.setAttribute("role", "link");
+      },
+    ],
+    [
+      "takes a link's address and its role away at once",
+      `<a id="x" href="/x" role="link">`,
+      "</a>",
+      (x: Element) => {
+        x.removeAttribute("role");
+        x.removeAttribute("href");
+      },
+    ],
   ])("reads the row again as on a first render when bb %s around a translated piece", async (_, open, close, change) => {
     const build = () =>
       void (root.innerHTML = `<div><span id="list">${open}<span>Waiting for approval</span>${close} <span>to run</span> <span>ls</span></span></div>`);

@@ -1529,7 +1529,10 @@ describe.each(REGISTRY)("a row bb moves after a row that holds a piece of anothe
  * (review 1): bb adds words before both rows, so that a third row takes
  * the first one's lead after "branch" was read in the same pass; and bb
  * fills the first row's element past what a row can hold, with "New" and
- * the second row in an element inside it.
+ * the second row in an element inside it. And one more (review 2): bb puts
+ * the first row's lead in an element of its own off the page, which takes
+ * the row apart as soon as the plugin reads it, not in a reading of the
+ * rows around bb's changes.
  */
 describe.each(REGISTRY)("a row that comes apart beside a row that would take its piece (#250) in %s", (locale) => {
   const PAGE =
@@ -1617,6 +1620,22 @@ describe.each(REGISTRY)("a row that comes apart beside a row that would take its
         p.append(" ", r2);
         r1.append(...Array.from({ length: 65 }, () => " "));
         document.body.append(r1);
+      },
+    ],
+    [
+      "the first row's lead put in an element of its own off the page, the second row put back first",
+      PAGE,
+      async (pause) => {
+        const [r1, r2] = [byId("r1"), byId("r2")];
+        r1.remove();
+        r2.remove();
+        await pause();
+        const lead = r1.firstElementChild!;
+        const code = document.createElement("code");
+        lead.replaceWith(code);
+        code.append(lead);
+        byId("c").append(r2);
+        byId("c").prepend(r1, " ");
       },
     ],
   ];
