@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading limits… | 正在載入上限… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
 | Loading memories… | 正在載入記憶… | plugin memory (text) | `src/bb-0.51-09.json` |
 | Loading microphones | 正在載入麥克風 | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | 正在載入麥克風。 | SettingsView (text) | `src/bb-0.51-04.json` |
@@ -1013,6 +1014,5 @@
 | Reload window | 重新載入視窗 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Reloading file | 正在重新載入檔案 | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reloading usage data | 正在重新載入用量資料 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Reloading… | 正在重新載入… | ToolsView (label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -453,6 +453,7 @@
 | By machine | 머신별 | plugin thread-list (label) | `src/bb-0.51-08.json` |
 | By project | 프로젝트별 | plugin mcp-gateway, plugin thread-list (text, label) | `src/bb-0.51-08.json` |
 | By read status | 읽음 상태별 | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Bypass Permissions | 권한 우회 |  | `core.json` |
 | Cache hits | 캐시 적중 | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Call a tool by the name \`bb mcp-gateway tools\` shows | \`bb mcp-gateway tools\`에 표시되는 이름으로 도구 호출 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Called an MCP tool | MCP 도구 호출함 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -1012,6 +1013,5 @@
 | Current: | 현재: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | 사용자 지정 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
-| Custom agents | 사용자 지정 에이전트 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

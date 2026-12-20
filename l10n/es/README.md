@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4366 |
+| translated | 4367 |
 | kept in English on purpose | 53 |
 | same as English | 36 |
 | not used: sentence fragment | 0 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom agents |
-| [2](strings-02.md) | Custom date and time | Loading limits… |
-| [3](strings-03.md) | Loading memories… | Remote |
-| [4](strings-04.md) | Remote access | Thread has a message waiting to send |
-| [5](strings-05.md) | Thread has unsubmitted draft | → rendering first cut |
+| [1](strings-01.md) | % left | Custom |
+| [2](strings-02.md) | Custom agents | Loading launch options… |
+| [3](strings-03.md) | Loading limits… | Reloading… |
+| [4](strings-04.md) | Remote | Thread files deleted |
+| [5](strings-05.md) | Thread has a message waiting to send | → rendering first cut |
 
 ## Templates
 

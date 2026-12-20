@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread files deleted | Arquivos da conversa excluídos | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
 | Thread has a message waiting to send | A conversa tem uma mensagem esperando para ser enviada | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
 | Thread has unsubmitted draft | A conversa tem um rascunho não enviado | plugin-frontend (draft) | `src/bb-0.51-07.json` |
 | Thread header title | Título no cabeçalho da conversa | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |

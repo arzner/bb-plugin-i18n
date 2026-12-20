@@ -374,5 +374,9 @@
   {
     "en": "Session Mode: Bypass Permissions",
     "es": "Modo de sesión: Omitir permisos"
+  },
+  {
+    "en": "Bypass Permissions",
+    "es": "Omitir permisos"
   }
 ]

@@ -361,10 +361,14 @@
   },
   {
     "en": "Session Mode: Code",
-    "ja": "セッションモード：Code"
+    "ja": "セッションモード：コード"
   },
   {
     "en": "Session Mode: Bypass Permissions",
     "ja": "セッションモード：権限をバイパス"
+  },
+  {
+    "en": "Bypass Permissions",
+    "ja": "権限をバイパス"
   }
 ]

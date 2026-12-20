@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading limits… | Cargando límites… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
 | Loading memories… | Cargando recuerdos… | plugin memory (text) | `src/bb-0.51-09.json` |
 | Loading microphones | Cargando micrófonos | SettingsView, plugin-frontend (label, text) | `src/bb-0.51-04.json` |
 | Loading microphones. | Cargando micrófonos. | SettingsView (text) | `src/bb-0.51-04.json` |
@@ -1013,6 +1014,5 @@
 | Reloading file | Recargando archivo | plugin monaco-editor (label) | `src/bb-0.51-10.json` |
 | Reloading usage data | Recargando datos de uso | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reloading… | Recargando… | ToolsView (label) | `src/bb-0.51-05.json` |
-| Remote | Remoto | plugin-frontend (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

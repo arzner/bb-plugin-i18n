@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4843 |
+| translated | 4844 |
 | kept in English on purpose | 46 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not save — unsaved changes |
-| [2](strings-02.md) | Could not scan this machine. | Installing plugin… |
-| [3](strings-03.md) | Installing… | Plugin Guide is unavailable in the catal… |
-| [4](strings-04.md) | Plugin install cancelled | Start fresh context in this thread |
-| [5](strings-05.md) | Start from an example | → rendering first cut |
+| [1](strings-01.md) | % left | Could not save this setting |
+| [2](strings-02.md) | Could not save — unsaved changes | Installing |
+| [3](strings-03.md) | Installing plugin… | Plugin files are missing. |
+| [4](strings-04.md) | Plugin Guide is unavailable in the catal… | Start Claude Code with the Claude in Chr… |
+| [5](strings-05.md) | Start fresh context in this thread | → rendering first cut |
 
 ## Templates
 

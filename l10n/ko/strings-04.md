@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reloading… | 다시 불러오는 중… | ToolsView (label) | `src/bb-0.51-05.json` |
 | Remote | 원격 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Remote access | 원격 액세스 | plugin connect (label) | `src/bb-0.51-11.json` |
 | Remote access and hosted services start once it does. | 그 작업이 끝나면 원격 액세스와 호스팅 서비스가 시작됩니다. | plugin bb-account (text) | `src/bb-0.51-10.json` |
@@ -1006,6 +1007,5 @@
 | Thread failed | 스레드 실패 | index (title) | `src/bb-0.51-07.json` |
 | Thread file links are only available when the thread has an environment. | 스레드 파일 링크는 스레드에 환경이 있을 때만 사용할 수 있습니다. | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread file links must use absolute file paths. | 스레드 파일 링크는 절대 파일 경로를 사용해야 합니다. | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread files deleted | 스레드 파일 삭제됨 | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

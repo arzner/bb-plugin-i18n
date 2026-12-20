@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread files deleted | 스레드 파일 삭제됨 | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
 | Thread has a message waiting to send | 전송 대기 중인 메시지가 있는 스레드 | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
 | Thread has unsubmitted draft | 제출하지 않은 임시 메시지가 있는 스레드 | plugin-frontend (draft) | `src/bb-0.51-07.json` |
 | Thread header title | 스레드 헤더 제목 | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |

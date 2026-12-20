@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reloading usage data | Оновлення даних про використання | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Reloading… | Перезавантаження… | ToolsView (label) | `src/bb-0.51-05.json` |
 | Remote | Віддалено | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Remote access | Віддалений доступ | plugin connect (label) | `src/bb-0.51-11.json` |
@@ -1006,6 +1007,5 @@
 | Thread details | Подробиці треду | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |
 | Thread failed | Тред завершився з помилкою | index (title) | `src/bb-0.51-07.json` |
 | Thread file links are only available when the thread has an environment. | Посилання на файли треду доступні, лише якщо тред має середовище. | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread file links must use absolute file paths. | Посилання на файли треду мають використовувати абсолютні шляхи. | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

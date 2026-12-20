@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Custom agents | 自訂代理程式 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Custom date and time | 自訂日期和時間 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | 自訂環境、機器外掛和瀏覽器控制 | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | 自訂指令 | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
@@ -1009,6 +1010,5 @@
 | Loading image… | 正在載入圖片… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
 | Loading latest messages… | 正在載入最新訊息… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading launch options… | 正在載入啟動選項… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
-| Loading limits… | 正在載入上限… | plugin concurrency-limit (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

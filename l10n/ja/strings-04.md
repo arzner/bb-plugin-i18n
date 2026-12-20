@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin Guide is unavailable in the catalog. | カタログにプラグインガイドがありません。 | ToolsView (text) | `src/bb-0.51-04.json` |
 | Plugin install cancelled | プラグインのインストールをキャンセルしました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin installation failed | プラグインのインストールに失敗しました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin installation queued | プラグインのインストールをキューに追加しました | PluginInstallJobsHost (text) | `src/bb-0.51-04.json` |
@@ -774,7 +775,7 @@
 | Session Mode: Build | セッションモード：ビルド |  | `core.json` |
 | Session Mode: build | セッションモード：build |  | `core.json` |
 | Session Mode: Bypass Permissions | セッションモード：権限をバイパス |  | `core.json` |
-| Session Mode: Code | セッションモード：Code |  | `core.json` |
+| Session Mode: Code | セッションモード：コード |  | `core.json` |
 | Session Mode: Plan | セッションモード：プラン |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | リポジトリのルート外に marketplace.json がある場合は、サブディレクトリを指定してください。 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Set due date | 期日を設定 | plugin tasks (text) | `src/bb-0.51-09.json` |
@@ -1005,6 +1006,5 @@
 | Start a thread in the active project. | 現在のプロジェクトでスレッドを開始します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Start again | 最初からやり直す | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude in Chrome のブラウザーツール付きで Claude Code を起動します。ホストに Chrome 拡張機能と claude.ai へのログインが必要です。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
-| Start fresh context in this thread | このスレッドで新しいコンテキストを開始 |  | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

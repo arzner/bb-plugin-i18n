@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread has a message waiting to send | El hilo tiene un mensaje esperando para enviarse | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
 | Thread has unsubmitted draft | El hilo tiene un borrador sin enviar | plugin-frontend (draft) | `src/bb-0.51-07.json` |
 | Thread header title | Título en la cabecera del hilo | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |
 | Thread history | Historial del hilo | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |

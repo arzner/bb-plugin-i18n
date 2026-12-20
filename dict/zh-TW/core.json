@@ -373,10 +373,14 @@
   },
   {
     "en": "Session Mode: Code",
-    "zh-TW": "工作階段模式：Code"
+    "zh-TW": "工作階段模式：程式碼"
   },
   {
     "en": "Session Mode: Bypass Permissions",
     "zh-TW": "工作階段模式：略過權限"
+  },
+  {
+    "en": "Bypass Permissions",
+    "zh-TW": "略過權限"
   }
 ]

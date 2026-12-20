@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reloading… | Recarregando… | ToolsView (label) | `src/bb-0.51-05.json` |
 | Remote | Remoto | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Remote access | Acesso remoto | plugin connect (label) | `src/bb-0.51-11.json` |
 | Remote access and hosted services start once it does. | O acesso remoto e os serviços hospedados começam quando isso acontecer. | plugin bb-account (text) | `src/bb-0.51-10.json` |
@@ -1006,6 +1007,5 @@
 | Thread failed | A conversa falhou | index (title) | `src/bb-0.51-07.json` |
 | Thread file links are only available when the thread has an environment. | Links de arquivos da conversa só estão disponíveis quando a conversa tem um ambiente. | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread file links must use absolute file paths. | Links de arquivos da conversa devem usar caminhos absolutos. | thread-detail (text) | `src/bb-0.51-07.json` |
-| Thread files deleted | Arquivos da conversa excluídos | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

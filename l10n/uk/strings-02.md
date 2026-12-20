@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Custom agents | Власні агенти | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Custom date and time | Власні дата й час | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | Власні середовища, плагіни машин і керування браузером | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | Власні інструкції | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
@@ -1009,6 +1010,5 @@
 | Loading image | Завантаження зображення | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
 | Loading image… | Завантаження зображення… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
 | Loading latest messages… | Завантаження останніх повідомлень… | thread-detail (text) | `src/bb-0.51-03.json` |
-| Loading launch options… | Завантаження параметрів запуску… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

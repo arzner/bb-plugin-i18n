@@ -454,6 +454,7 @@
 | By machine | Por máquina | plugin thread-list (label) | `src/bb-0.51-08.json` |
 | By project | Por proyecto | plugin mcp-gateway, plugin thread-list (text, label) | `src/bb-0.51-08.json` |
 | By read status | Por estado de lectura | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Bypass Permissions | Omitir permisos |  | `core.json` |
 | Cache hits | Aciertos de caché | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Call a tool by the name \`bb mcp-gateway tools\` shows | Llamar a una herramienta por el nombre que muestra \`bb mcp-gateway tools\` | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Called an MCP tool | Herramienta MCP llamada | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -1013,6 +1014,5 @@
 | Current: | Actual: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | Personalizado | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
-| Custom agents | Agentes personalizados | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

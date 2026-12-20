@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread files deleted | 已刪除對話檔案 | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
 | Thread has a message waiting to send | 對話中有等待傳送的訊息 | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
 | Thread has unsubmitted draft | 對話中有未送出的草稿 | plugin-frontend (draft) | `src/bb-0.51-07.json` |
 | Thread header title | 對話標題列 | PluginChoiceSettings, SettingsSidebar, plugin plugin-api-docs +1 (label, text, title) | `src/bb-0.51-07.json` |

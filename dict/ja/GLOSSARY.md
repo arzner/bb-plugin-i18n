@@ -140,7 +140,7 @@ The composer's mode button. A narrow composer shows a mode's compact label
 | Full Access | フルアクセス |
 | Bypass Permissions | 権限をバイパス |
 | Build (a provider's session mode next to Plan, OpenCode's default agent; "Session Mode: Build") | ビルド, katakana like プラン, as OpenCode's Japanese docs write the agent (ビルドエージェント) and as a build reads elsewhere; 「セッションモード：ビルド」、「セッションモード：プラン」 |
-| Session Mode (the mode button's hint) | セッションモード; a mode bb shows lowercase as the provider wrote it ("Session Mode: build") and one without a word of ours ("Code") stay as written |
+| Session Mode (the mode button's hint) | セッションモード; a mode bb shows lowercase as the provider wrote it ("Session Mode: build") stays as written; any other mode reads like its button (「セッションモード：コード」, 「セッションモード：権限をバイパス」) |
 
 ## Git
 

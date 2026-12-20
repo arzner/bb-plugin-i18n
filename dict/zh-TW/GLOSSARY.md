@@ -211,7 +211,7 @@ The composer's mode button. A narrow composer shows a mode's compact label
 | Full Access | 完整存取 |
 | Bypass Permissions | 略過權限 |
 | Build (a provider's session mode next to Plan, OpenCode's default agent; "Session Mode: Build") | 建置, the glossary's build; OpenCode's Chinese docs keep Build in Latin, but Plan is 計畫 here; 「工作階段模式：建置」、「工作階段模式：計畫」 |
-| Session Mode (the mode button's hint) | 工作階段模式; a mode bb shows lowercase as the provider wrote it ("Session Mode: build") and one without a word of ours ("Code") stay as written |
+| Session Mode (the mode button's hint) | 工作階段模式; a mode bb shows lowercase as the provider wrote it ("Session Mode: build") stays as written; any other mode reads like its button (「工作階段模式：程式碼」、「工作階段模式：略過權限」) |
 
 ## Git
 

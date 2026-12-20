@@ -511,6 +511,7 @@
 | By machine | マシン別 | plugin thread-list (label) | `src/bb-0.51-07.json` |
 | By project | プロジェクト別 | plugin mcp-gateway, plugin thread-list (text, label) | `src/bb-0.51-07.json` |
 | By read status | 既読状態別 | plugin thread-list (text) | `src/bb-0.51-07.json` |
+| Bypass Permissions | 権限をバイパス |  | `core.json` |
 | Cache hits | キャッシュヒット | plugin workflows (text) | `src/bb-0.51-07.json` |
 | Calendar | カレンダー | plugin automations (text) | `src/bb-0.52-03.json` |
 | Call a tool by the name \`bb mcp-gateway tools\` shows | \`bb mcp-gateway tools\` に表示される名前でツールを呼び出す | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
@@ -1012,6 +1013,5 @@
 | Could not save the keys. | キーを保存できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not save the name. Try again. | 名前を保存できませんでした。もう一度お試しください。 | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
 | Could not save this setting | この設定を保存できませんでした | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
-| Could not save — unsaved changes | 保存できませんでした — 未保存の変更があります | plugin monaco-editor (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

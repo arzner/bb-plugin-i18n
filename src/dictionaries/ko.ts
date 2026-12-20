@@ -419,6 +419,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "By machine": "머신별",
   "By project": "프로젝트별",
   "By read status": "읽음 상태별",
+  "Bypass Permissions": "권한 우회",
   "CI pass": "CI 통과",
   "CLI command": "CLI 명령",
   "CLI not found": "CLI를 찾을 수 없음",

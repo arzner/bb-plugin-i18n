@@ -454,6 +454,7 @@
 | By machine | За машинами | plugin thread-list (label) | `src/bb-0.51-08.json` |
 | By project | За проєктами | plugin mcp-gateway, plugin thread-list (text, label) | `src/bb-0.51-08.json` |
 | By read status | За статусом прочитання | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Bypass Permissions | Обхід дозволів |  | `core.json` |
 | Cache hits | Влучання в кеш | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Call a tool by the name \`bb mcp-gateway tools\` shows | Викликати інструмент за назвою, яку показує \`bb mcp-gateway tools\` | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Called an MCP tool | Викликано інструмент MCP | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -1013,6 +1014,5 @@
 | Current: | Поточна: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | Власні | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
-| Custom agents | Власні агенти | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

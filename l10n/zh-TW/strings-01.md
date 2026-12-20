@@ -453,6 +453,7 @@
 | By machine | 依機器 | plugin thread-list (label) | `src/bb-0.51-08.json` |
 | By project | 依專案 | plugin mcp-gateway, plugin thread-list (text, label) | `src/bb-0.51-08.json` |
 | By read status | 依閱讀狀態 | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Bypass Permissions | 略過權限 |  | `core.json` |
 | Cache hits | 快取命中 | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Call a tool by the name \`bb mcp-gateway tools\` shows | 依 \`bb mcp-gateway tools\` 顯示的名稱呼叫工具 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Called an MCP tool | 已呼叫 MCP 工具 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -1012,6 +1013,5 @@
 | Current: | 目前： | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | 自訂 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
-| Custom agents | 自訂代理程式 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

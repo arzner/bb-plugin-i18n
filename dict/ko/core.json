@@ -378,5 +378,9 @@
   {
     "en": "Session Mode: Bypass Permissions",
     "ko": "세션 모드: 권한 우회"
+  },
+  {
+    "en": "Bypass Permissions",
+    "ko": "권한 우회"
   }
 ]

@@ -415,6 +415,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "By machine": "Por máquina",
   "By project": "Por proyecto",
   "By read status": "Por estado de lectura",
+  "Bypass Permissions": "Omitir permisos",
   "CI pass": "CI superada",
   "CLI command": "Comando de CLI",
   "CLI not found": "CLI no encontrada",

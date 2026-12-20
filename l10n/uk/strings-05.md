@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread file links must use absolute file paths. | Посилання на файли треду мають використовувати абсолютні шляхи. | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread files deleted | Файли треду видалено | plugin storage-retention (completed) | `src/bb-0.51-10.json` |
 | Thread has a message waiting to send | У треді є повідомлення, що чекає на надсилання | plugin-frontend (queued-waiting) | `src/bb-0.51-07.json` |
 | Thread has unsubmitted draft | У треді є ненадіслана чернетка | plugin-frontend (draft) | `src/bb-0.51-07.json` |

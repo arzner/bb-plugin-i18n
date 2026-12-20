@@ -1876,6 +1876,13 @@ describe("the other languages' thread page: the compact mode label, a session mo
       expect(tr("Session Mode: build")).toBe(expected.sessionLowercase);
     });
 
+    it("reads every other mode's hint like its button", () => {
+      const prefix = expected.sessionPlan.slice(0, -expected.plan.length);
+      for (const mode of ["Build", "Plan", "Code", "Bypass Permissions"]) {
+        expect(tr(`Session Mode: ${mode}`)).toBe(prefix + tr(mode));
+      }
+    });
+
     it("keeps the app's name and shortcut in the open-folder button and its command", () => {
       // bb 0.52.0: `Open folder in ${target.label} (${shortcut.label})` and
       // `Open folder in ${target.label}`.
