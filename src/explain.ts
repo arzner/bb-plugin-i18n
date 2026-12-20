@@ -378,7 +378,7 @@ function nameHintsOf(
       const names =
         readingsIn(entry.en, text).find(
           (reading) => fits(reading) && rules.translate(entry.place, text, reading, shownOf(reading), asWritten ?? known) !== null,
-        ) ?? namesIn(entry.en, text);
+        ) ?? [namesIn(entry.en, text)].find((reading) => reading !== null && fits(reading)) ?? null;
       const translation = names === null ? null : rules.translate(entry.place, text, names, shownOf(names), asWritten ?? label);
       if (names !== null && translation !== null) {
         found.push({

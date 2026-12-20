@@ -280,6 +280,10 @@ describe.each(REGISTRY)("the skills plugin's texts and the plugin switches in %s
         (found) => found.template === "{name} is included with {name2} ({label} plugin)",
       );
       expect(nested?.names).toEqual(["git", "Tools"]);
+      const bracketed = explain(locale, "git is included with Tools(Beta) (Codex plugin)").nameHints?.find(
+        (found) => found.template === "{name} is included with {name2} ({label} plugin)",
+      );
+      expect(bracketed).toBeUndefined();
     });
 
     it("translates the tooltip of an \"Included\" badge whole, the plugin as bb wrote it", () => {
@@ -346,6 +350,23 @@ describe.each(REGISTRY)("the skills plugin's texts and the plugin switches in %s
           includedTooltip("Read by QA").replace("Included with", "Discovered from"),
       );
       expect(text("tip-name")).toBe("Read by QA");
+      // Also one the badge names, linked to it, and one that ends in another template's words.
+      for (const provider of ["Read by git", "Read by QA update available"]) {
+        restart(
+          SKILLS(pageHeader("git", `git is imported from ${provider}`).replace('data-state="closed"', 'aria-describedby="radix-_r_1o_" data-state="delayed-open"')) +
+            includedTooltip(provider).replace("Included with", "Discovered from"),
+        );
+        expect(text("tip-name"), provider).toBe(provider);
+      }
+    });
+
+    it("gives a user's entry for a providers' tooltip its own words", () => {
+      const tip =
+        `<div data-radix-popper-content-wrapper=""><div role="tooltip" id="radix-_r_2_" data-bb-plugin-root="" data-bb-plugin="bb--skills">` +
+        `Read by QA</div></div>`;
+      const user = { "Read by QA": "Custom" };
+      start(SKILLS(tip), { dictionary: dictionaryFor(locale, user), userEntries: user });
+      expect(document.querySelector('[role="tooltip"]')!.textContent).toBe("Custom");
     });
 
     it.each(NAMES)("translates a registry card's byline around the source %j as written", (source) => {
@@ -380,6 +401,16 @@ describe.each(REGISTRY)("the skills plugin's texts and the plugin switches in %s
       const instance = start(SKILLS(`<div role="status" id="loading" aria-label="Loading Settings"><span id="loading-words"></span></div>`));
       expect(hint("loading")).toBe("Loading Settings");
       document.getElementById("loading-words")!.append("Loading ", "Settings");
+      await Promise.resolve();
+      instance.flush();
+      expectPlaced("loading", "skill", "Loading Settings", "Settings");
+      expect(document.getElementById("loading-words")!.lastChild!.textContent).toBe("Settings");
+    });
+
+    it("gives the placeholder's name back when bb writes \"Loading \" before it", async () => {
+      const instance = start(SKILLS(`<div role="status" id="loading"><span id="loading-words">Settings</span></div>`));
+      document.getElementById("loading-words")!.prepend("Loading ");
+      document.getElementById("loading")!.setAttribute("aria-label", "Loading Settings");
       await Promise.resolve();
       instance.flush();
       expectPlaced("loading", "skill", "Loading Settings", "Settings");
@@ -453,6 +484,15 @@ describe.each(REGISTRY)("the skills plugin's texts and the plugin switches in %s
       const instance = start(markup.replace(/<button aria-label="Enable acme"[\s\S]*<\/button><\/header>$/, "</header>"), { pluginNames });
       const header = document.querySelector("header")!;
       header.insertAdjacentHTML("beforeend", markup.slice(markup.indexOf('<button aria-label="Enable acme"'), -"</header>".length));
+      await Promise.resolve();
+      instance.flush();
+      expect(text("settings-name")).toBe("Settings");
+      expectPlaced("switch", "plugin", "Enable acme", "acme", "Settings");
+      // An element bb puts after the switch and takes away again: the switch reads again.
+      header.insertAdjacentHTML("beforeend", "<span id='extra'></span>");
+      await Promise.resolve();
+      instance.flush();
+      document.getElementById("extra")!.remove();
       await Promise.resolve();
       instance.flush();
       expect(text("settings-name")).toBe("Settings");
@@ -547,6 +587,7 @@ describe.each(REGISTRY)("the skills plugin's texts and the plugin switches in %s
       expectPlacedText(title(), "marketplace", "Remove project?", "project");
       dialog.removeAttribute("aria-labelledby");
       await settle();
+      expect(title()).toBe(general("Remove project?") ?? "Remove project?");
       dialog.setAttribute("aria-labelledby", "radix-_r_f_");
       await settle();
       expectPlacedText(title(), "marketplace", "Remove project?", "project");

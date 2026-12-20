@@ -522,6 +522,8 @@ const SKILL_BYLINE = "by ";
 const SKILL_FILE_ERROR = ["Failed to load ", "."] as const;
 /** The placeholder card of a registry skill while bb forks it ("Loading <skill>", its words for screen readers). */
 const SKILL_LOADING = "Loading ";
+/** The words before a provider's icon and name in the "Imported" badge's tooltip (`discoveredProvider`). */
+const SKILL_DISCOVERED_FROM = "Discovered from";
 /** The first-run guide (bb 0.52 OnboardingFirstRun): its plugin step lists catalog cards. */
 const ONBOARDING = '[data-testid="onboarding"]';
 /** A plugin's settings page (Settings → Plugins → <plugin>, `pluginSettingsSwitch`). */
@@ -3303,9 +3305,31 @@ export class Translator {
   private skillTooltip(node: Text, english: string): string | null | undefined {
     const parent = node.parentElement;
     if (parent === null || parent.childNodes.length !== 1) return undefined;
+    // The provider in the "Imported" badge's tooltip ("Discovered from",
+    // its icon, its name): a name, kept as written.
+    if (this.discoveredProvider(parent)) return null;
     const name = this.skillTooltipName(parent, english);
-    if (name === null || this.userLabel(node, parent, english)) return undefined;
+    if (name === null) return undefined;
+    // The user's own entry for the whole tooltip is theirs, read right here.
+    if (this.userLabel(node, parent, english)) {
+      return resolveValue(this.dictionary, english, null, this.contextAt(node, parent)).output;
+    }
     return this.nameHints?.translate("skill", english, name) ?? null;
+  }
+
+  /**
+   * Whether `element` is the provider's name in the skills plugin's
+   * tooltip "Discovered from" + the provider's icon + its name (bb 0.52
+   * `ra`, the "Imported" badge): the last span after the icon's, the first
+   * span bb's "Discovered from".
+   */
+  private discoveredProvider(element: Element): boolean {
+    const icon = element.previousElementSibling;
+    const tooltip = element.parentElement?.parentElement;
+    if (element.localName !== "span" || icon?.matches("[data-provider-icon]") !== true || element.nextElementSibling !== null) return false;
+    if (tooltip == null || !tooltip.matches(`[role="tooltip"]${SKILLS}`)) return false;
+    const lead = icon.previousElementSibling;
+    return lead !== null && this.englishTextOf(lead, true, 40).trim() === SKILL_DISCOVERED_FROM;
   }
 
   /**
@@ -6492,6 +6516,7 @@ class NamedPlaces {
       const header = element.closest("header");
       const heading = header?.querySelector("h1");
       if (heading != null && !heading.contains(element)) this.texts.add(heading);
+      if (header != null) this.read(header, ':scope > button[role="switch"][aria-label]');
     }
     // Something changed in a row whose hints read its name (an account's,
     // an MCP connection's, an automation's, a plugin's among its author's
@@ -6504,8 +6529,12 @@ class NamedPlaces {
     if (item !== null) this.hints.set(item.container, item.read);
     // The placeholder card of a skill bb forks: its hint says the name its
     // words for screen readers hold, which bb may write after it (#245).
-    const status = element.closest('[role="status"][aria-label]');
-    if (status !== null && status.closest(SKILLS) !== null) this.own.add(status);
+    const status = element.closest('[role="status"]');
+    if (status !== null && status.closest(SKILLS) !== null) {
+      if (status.hasAttribute("aria-label")) this.own.add(status);
+      // Its words too: a name bb moved into the name's place is kept as written.
+      if (status.firstElementChild !== null) this.texts.add(status.firstElementChild);
+    }
     // A marketplace's row in Settings → Plugin marketplaces, the banner's
     // row of a plugin that is not running, a row of a list sorted by
     // dragging: the hints of their controls read the name or the label the
