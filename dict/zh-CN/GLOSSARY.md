@@ -52,6 +52,7 @@ English rather than get the wrong script.
 | panel | 面板 | |
 | pane | 窗格 | |
 | sidebar | 侧边栏 | |
+| footer (sidebar footer) | 页脚 | as in 自定义页脚, 隐藏页脚, 更多页脚操作; the settings title "Sidebar footer" (侧边栏底部) and "Footer icons" (底部图标) keep their earlier wording, the same place |
 | composer | 输入框 | |
 | timeline | 时间线 | |
 | attachment | 附件 | |
@@ -365,6 +366,13 @@ format is described in the README ("Templates with numbers and names").
     marketplace's row in Settings → Plugin marketplaces 启用插件市场“{name}”,
     刷新插件市场“{name}”, 移除插件市场“{name}” (`{name}` is the marketplace's display name
     as written).
+    The controls of those rows name the same label (#243): 在侧边栏中显示“{name}” (the
+    checkbox of the sidebar's customize lists), 在页脚显示“{name}” (Settings →
+    Sidebar footer), 在页脚添加“{name}” and 从页脚移除“{name}” (the footer's customize
+    list); `{name}` is the row's label as the row shows it, like the handle's. A
+    provider's CLI notices (#244): 未安装 {name} CLI, its description 安装 {name}，以便
+    bb 启动 {name} 会话。 (the same provider's name twice), and {name} 需要更新; the
+    provider's name as written.
 
 ## Sentences split into pieces (rows.json)
 

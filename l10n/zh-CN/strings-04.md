@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| needs attention | 需要关注 |  | `core.json` |
-| Needs configuration | 需要配置 | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-06.json` |
 | Needs input | 需要输入 | thread-detail (aria-label) | `src/bb-0.51-13.json` |
 | Needs input only | 仅在需要输入时 | plugin push-notifications (input-only) | `src/bb-0.51-10.json` |
 | Needs its plugin's control | 需要其插件的控件 | root-compose (text) | `src/bb-0.51-08.json` |
@@ -1011,5 +1009,7 @@
 | Reading and decrypting cookies. macOS may ask for Keychain access. | 正在读取并解密 Cookie。macOS 可能会请求钥匙串访问权限。 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Reading file | 正在读取文件 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
 | Reading shell output | 正在读取 shell 输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Reading task | 正在读取任务 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Reading task output | 正在读取任务输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

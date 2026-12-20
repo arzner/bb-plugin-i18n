@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 45 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 198 |
-| hints with the name their place shows | 57 |
+| templates | 201 |
+| hints with the name their place shows | 61 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 23 |
@@ -235,6 +235,9 @@ examples of the numbers it is used for.
 | Sort: {label}, ascending | Ordem: {label}, crescente |
 | Sort: {label}, descending | Ordem: {label}, decrescente |
 | `{name}` update available | Atualização disponível de `{name}` |
+| `{name}` CLI not installed | CLI de `{name}` não instalada |
+| `{name}` update needed | Atualização necessária de `{name}` |
+| Install `{name}` so bb can start `{name}` sessions. | Instale `{name}` para que o bb possa iniciar sessões de `{name}`. |
 | Change issue #`{n}` state, currently open | Alterar status da issue #`{n}`, atualmente aberta |
 | Change issue #`{n}` state, currently closed | Alterar status da issue #`{n}`, atualmente fechada |
 | #`{n}` closed | Issue #`{n}` fechada |
@@ -355,7 +358,11 @@ in its place, never for another label of the same shape.
 | View details for `{name}` | the header of a skill's page and its card in the skills registry | Ver detalhes da habilidade “`{name}`” |
 | Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | Fazer fork de “`{name}`” numa nova habilidade do bb |
 | Fork `{name}` | the header of a skill's page and its card in the skills registry | Fazer fork de “`{name}`” |
-| Reorder `{name}` | the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Reordenar “`{name}`” |
+| Reorder `{name}` | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Reordenar “`{name}`” |
+| Show `{name}` in sidebar | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Mostrar “`{name}`” na barra lateral |
+| Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Mostrar “`{name}`” no rodapé |
+| Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Adicionar “`{name}`” ao rodapé |
+| Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Remover “`{name}`” do rodapé |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Ativar o marketplace “`{name}`” |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Atualizar o marketplace “`{name}`” |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Remover o marketplace “`{name}`” |

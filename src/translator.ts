@@ -365,6 +365,16 @@ const PROJECT_ROW_NAME = ':scope > a[href*="/settings/projects/"] > div > div:fi
 const SORT_HANDLE = 'button[aria-roledescription="sortable"]';
 /** bb's words before the label of the row a sortable handle moves (`Translator.sortableLabel`). */
 const REORDER_HINT = "Reorder ";
+/**
+ * The controls of a row in a list sorted by dragging, beside its handle or
+ * in a wrapper of their own, whose hints name the row's label too (bb 0.52:
+ * "Show <label> in sidebar", the checkbox in a `label` of the sidebar's
+ * customize lists; "Show <label> in footer", the switch of Settings →
+ * Sidebar footer; "Add <label> to footer", the button in a `span` of the
+ * footer's more list; "Remove <label> from footer", the button beside a
+ * footer icon, #243): relative to the row, the handle's parent.
+ */
+const SORT_ROW_CONTROLS = ":scope > :is(button, input)[aria-label], :scope > * > :is(button, input)[aria-label]";
 /** The footer's own icons in its customize mode (bb 0.52 SidebarFooterCustomize): their label is in a tooltip only. */
 const FOOTER_ICON = "button[data-footer-icon]";
 /**
@@ -1373,6 +1383,9 @@ export class Translator {
         this.queue.add(record.target);
         if (record.attributeName === "title") this.queueThreadLink(record.target);
         this.queueUsagePanel(record.target);
+        // A sortable row's handle names another label now: the row's
+        // controls read their label through it (#243).
+        if (places !== null && record.attributeName === "aria-label") this.queueSortRowControls(record.target as Element, true);
         // A machine group's name (`title`) or open menu button's hint
         // changed: a touch sheet it titles is read again.
         if (places !== null && !places.groups && (record.target as Element).matches(MACHINE_SHEET_NAMERS)) places.groups = true;
@@ -1390,6 +1403,11 @@ export class Translator {
           for (const removed of record.removedNodes) {
             places?.removed(removed, record.target);
             this.queueUsagePanelWithout(removed, record.target);
+            // A sortable row lost its handle: its controls name no label
+            // of the place any more (#243).
+            if (places !== null && removed.nodeType === Node.ELEMENT_NODE && (removed as Element).matches(SORT_HANDLE)) {
+              this.queueSortRowControls(record.target as Element, false);
+            }
           }
         }
         this.queueMachineCheckbox(record.target);
@@ -1535,7 +1553,7 @@ export class Translator {
    * The handles of the rows of lists sorted by dragging that hold one of
    * `changed`, bb's changes of one batch: a handle reads its row's label
    * (`sortableLabel`), which bb may write after the hint, at any depth of
-   * the row. The page's handles are looked up once a batch, and each
+   * the row; so do the row's controls (`SORT_ROW_CONTROLS`). The page's handles are looked up once a batch, and each
    * element above a change once, however many changes share it.
    */
   private queueSortableHandles(changed: ReadonlySet<Element>): void {
@@ -1550,8 +1568,28 @@ export class Translator {
     for (const element of changed) {
       for (let at: Element | null = element; at !== null && !seen.has(at); at = at.parentElement) {
         seen.add(at);
-        for (const handle of rows.get(at) ?? []) this.queue.add(handle);
+        const handles = rows.get(at);
+        if (handles === undefined) continue;
+        for (const handle of handles) this.queue.add(handle);
+        // The row's controls name its label too (#243).
+        // Each of them, also one that no longer reads a label (a second
+        // handle came), which gets its usual reading back.
+        for (const control of at.querySelectorAll(SORT_ROW_CONTROLS)) this.queue.add(control);
       }
+    }
+  }
+
+  /**
+   * The controls of a row in a list sorted by dragging (`SORT_ROW_CONTROLS`)
+   * are read again: the row of `element`, a handle whose hint changed
+   * (`handle`), or `element` itself, a row whose handle bb removed. A
+   * handful of elements, the row's children and grandchildren.
+   */
+  private queueSortRowControls(element: Element, handle: boolean): void {
+    const row = handle ? (element.matches(SORT_HANDLE) ? element.parentElement : null) : element;
+    if (row === null) return;
+    for (const control of row.querySelectorAll(SORT_ROW_CONTROLS)) {
+      if (control !== element) this.queue.add(control);
     }
   }
 
@@ -3145,16 +3183,24 @@ export class Translator {
    * alone (`FOOTER_ICON`): `label` is `null`. `null` anywhere else, and
    * where the row shows no such label. A project's handle and an account's
    * are their rows' (`projectRowName`, `accountRowName`).
+   *
+   * A control of the row (`SORT_ROW_CONTROLS`: "Show <label> in sidebar",
+   * "Add <label> to footer", …, #243) names the same label: the row's
+   * handle tells it (`sortRowHandle`), its hint as bb wrote it, and the
+   * row shows it the same way.
    */
   private sortableLabel(element: Element, english: string): { readonly name: string; readonly label: Element | null } | null {
-    if (!element.matches(SORT_HANDLE) || !english.startsWith(REORDER_HINT)) return null;
-    const name = english.slice(REORDER_HINT.length);
+    const handle = element.matches(SORT_HANDLE) ? element : sortRowHandle(element);
+    if (handle === null) return null;
+    const hint = handle === element ? english : this.englishAttribute(handle, "aria-label");
+    if (hint === null || !hint.startsWith(REORDER_HINT)) return null;
+    const name = hint.slice(REORDER_HINT.length);
     if (name.trim().length === 0) return null;
-    if (element.matches(FOOTER_ICON)) return { name, label: null };
-    const row = element.parentElement;
+    if (handle.matches(FOOTER_ICON)) return { name, label: null };
+    const row = handle.parentElement;
     if (row === null) return null;
     for (const candidate of row.querySelectorAll("span,p")) {
-      if (candidate.childElementCount > 0 || element.contains(candidate)) continue;
+      if (candidate.childElementCount > 0 || handle.contains(candidate) || element.contains(candidate)) continue;
       if (this.englishTextOf(candidate, true, NAME_TEXT_LENGTH) === name) return { name, label: candidate };
     }
     return null;
@@ -5466,6 +5512,24 @@ export class Translator {
  */
 function editorKept(editor: Element): boolean {
   return editor.parentElement?.closest(PLACEHOLDER_KEPT_SELECTOR) != null;
+}
+
+/**
+ * The handle of the row in a list sorted by dragging that `element`, one of
+ * the row's controls (`SORT_ROW_CONTROLS`), stands in: the one handle
+ * (`SORT_HANDLE`) among the children of the control's parent or, for a
+ * control in a wrapper of its own (a checkbox in its `label`, a button in
+ * its `span`), of the wrapper's parent. `null` for the handle itself, for
+ * any other element, and for a row with no handle or several.
+ */
+function sortRowHandle(element: Element): Element | null {
+  if (!element.matches(":is(button, input)[aria-label]") || element.matches(SORT_HANDLE)) return null;
+  for (let row = element.parentElement, depth = 0; row !== null && depth < 2; row = row.parentElement, depth++) {
+    const handles = [...row.children].filter((child) => child.matches(SORT_HANDLE));
+    if (handles.length > 1) return null;
+    if (handles.length === 1) return handles[0]!;
+  }
+  return null;
 }
 
 /**

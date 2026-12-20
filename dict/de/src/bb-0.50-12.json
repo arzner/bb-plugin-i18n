@@ -308,18 +308,6 @@
   "de": "bb CLI entfernen"
  },
  {
-  "en": "Remove Provider usage from footer",
-  "de": "„Anbieter-Nutzung“ aus der Fußzeile entfernen"
- },
- {
-  "en": "Remove Servers from footer",
-  "de": "„Server“ aus der Fußzeile entfernen"
- },
- {
-  "en": "Remove Settings from footer",
-  "de": "„Einstellungen“ aus der Fußzeile entfernen"
- },
- {
   "en": "Remove the plugin, then install it again from its source.",
   "de": "Entferne das Plugin und installiere es dann erneut aus seiner Quelle."
  },

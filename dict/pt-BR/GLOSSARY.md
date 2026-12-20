@@ -83,6 +83,7 @@ conectar», «Ela se fecha sozinha».
 | compute (a cloud machine's running resource) | recursos computacionais | plural: «encerrar os recursos computacionais» |
 | panel / pane | painel | |
 | sidebar | barra lateral | |
+| footer (sidebar footer) | rodapé | |
 | composer | caixa de mensagem | the message box |
 | timeline | histórico | |
 | attachment | anexo | |
@@ -465,6 +466,15 @@ the format is described in the README ("Templates with numbers and names").
     row in Settings → Plugin marketplaces «Ativar o marketplace “{name}”»,
     «Atualizar o marketplace “{name}”», «Remover o marketplace “{name}”»
     (`{name}` is the marketplace's display name as written).
+    The controls of those rows name the same label (#243): «Mostrar “{name}” na
+    barra lateral» (the checkbox of the sidebar's customize lists), «Mostrar
+    “{name}” no rodapé» (Settings → Sidebar footer), «Adicionar “{name}” ao
+    rodapé» and «Remover “{name}” do rodapé» (the footer's customize list);
+    `{name}` is the row's label as the row shows it, like the handle's. A
+    provider's CLI notices (#244): «CLI de {name} não instalada», its
+    description «Instale {name} para que o bb possa iniciar sessões de {name}.»
+    (the same provider's name twice), and «Atualização necessária de {name}»;
+    the provider's name as written.
 
 ## Sentences split into pieces (rows.json)
 

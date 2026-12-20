@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 200 |
-| hints with the name their place shows | 57 |
+| templates | 203 |
+| hints with the name their place shows | 61 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
 | sentences translated as one unit | 69 |
@@ -234,6 +234,9 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Sort: {label}, ascending | 排序：{label}，遞增 |
 | Sort: {label}, descending | 排序：{label}，遞減 |
 | `{name}` update available | `{name}` 有可用更新 |
+| `{name}` CLI not installed | 未安裝 `{name}` CLI |
+| `{name}` update needed | `{name}` 需要更新 |
+| Install `{name}` so bb can start `{name}` sessions. | 安裝 `{name}`，讓 bb 能啟動 `{name}` 工作階段。 |
 | Change issue #`{n}` state, currently open | 變更 Issue #`{n}` 的狀態，目前為開啟狀態 |
 | Change issue #`{n}` state, currently closed | 變更 Issue #`{n}` 的狀態，目前為已關閉狀態 |
 | #`{n}` closed | Issue #`{n}` 已關閉 |
@@ -354,7 +357,11 @@ in its place, never for another label of the same shape.
 | View details for `{name}` | the header of a skill's page and its card in the skills registry | 檢視技能「`{name}`」的詳細資訊 |
 | Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | 將「`{name}`」分叉為新的 bb 技能 |
 | Fork `{name}` | the header of a skill's page and its card in the skills registry | 分叉「`{name}`」 |
-| Reorder `{name}` | the handle of a row in a list sorted by dragging: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 調整「`{name}`」的順序 |
+| Reorder `{name}` | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 調整「`{name}`」的順序 |
+| Show `{name}` in sidebar | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 在側邊欄中顯示「`{name}`」 |
+| Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 在頁尾顯示「`{name}`」 |
+| Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 在頁尾新增「`{name}`」 |
+| Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 從頁尾移除「`{name}`」 |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 啟用外掛市集「`{name}`」 |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 重新整理外掛市集「`{name}`」 |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 移除外掛市集「`{name}`」 |
