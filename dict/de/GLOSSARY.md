@@ -380,7 +380,9 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     Suche; bearbeitet: 2 Dateien; Plan 2-mal aktualisiert“. So a new
     concept is worded „Partizip: …“ or starts with a noun or a count, never
     with a noun before a colon. A group's header keeps the pieces of its
-    first concept and adds the rest after the second piece. Approval groups
+    first concept and adds the rest after the second piece; files being
+    renamed read „Wird umbenannt:“ + „2 Dateien“ (the bare „Benennt um“
+    would put its particle before the count). Approval groups
     of several kinds: „Warte auf Freigabe für 1 Befehl, 2 Dateiänderungen“,
     „Abgelehnt: 1 Befehl, 1 Tool“.
 

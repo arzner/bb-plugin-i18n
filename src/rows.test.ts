@@ -517,6 +517,34 @@ describe("a work summary's later concepts after a row's last piece (#263)", () =
     expect(bare.match(pieces("Updated", "plan 2 times, ran 1 command"), 0)).toBeNull();
   });
 
+  it("reads the row piece by piece where the user's entry translates the whole piece (#276 review)", () => {
+    const mine = compileRows("ru", [UPDATING], { ...options, overridden: { "plan, running 2 commands": "МОЁ" } })!;
+    const found = mine.match(pieces("Updating", "plan, running 2 commands"), 0);
+    expect(found?.pieceWise).toBe(true);
+    expect(found?.texts).toEqual(["Updating", "plan, running 2 commands"]);
+    expect(mine.match(pieces("Updating", "plan, running 1 command"), 0)?.pieceWise).toBeUndefined();
+  });
+
+  it("splits a piece's later concepts off once, whatever entries are laid over it (#276 review)", () => {
+    let calls = 0;
+    const counted = compileRows("ru", [EXPLORED, UPDATED, UPDATING, SEARCHED], {
+      ...options,
+      summaryTail: (key: string) => {
+        calls += 1;
+        return TEMPLATES.summaryTail(key);
+      },
+    })!;
+    for (let index = 0; index < 10; index += 1) {
+      counted.slotsOf("3 files, 1 search, edited 2 files, ran 1 command", "3 files, 1 search, edited 2 files, ran 1 command");
+      counted.match(pieces("Explored", "3 files, 1 search, edited 2 files, ran 1 command"), 0);
+      counted.match(pieces("Explored", "3 files, 1 search, edited 2 files, ran 1 command"), 1);
+    }
+    expect(calls).toBe(1);
+    // A text without ", " is never split.
+    counted.match(pieces("Updated", "plan 2 times"), 0);
+    expect(calls).toBe(1);
+  });
+
   it("reads the rest of a row read piece by piece as a label of its own", () => {
     const mine = compileRows("ru", [EXPLORED], { ...options, overridden: { Explored: "Изучено" } })!;
     const found = mine.match(pieces("Explored", "3 files, edited 2 files"), 0);

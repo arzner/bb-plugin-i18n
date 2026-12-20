@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 59 |
+| sentences translated as one unit | 64 |
 | window titles | 40 |
 
 ## Strings
@@ -448,6 +448,11 @@ Lines of the English column are spellings of the same sentence.
 | Researching │ {list} | Исследует в интернете: │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
 | Waiting │ for approval on {list} | Ожидание │ одобрения: {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
 | Denied │ {list} | Отклонено: │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
+| Deleted │ `{n}` file<br>Deleted │ `{n}` files | **1, 21, 31:** Удалено: │ `{n}` файл<br>**2, 3, 4:** Удалено: │ `{n}` файла<br>**0, 5, 6, 0.5:** Удалено: │ `{n}` файлов | timeline: header of a group of deleted files (bb splits "Deleted 2 files" at its first space); more concepts of the summary may follow the count (#263). The bare «Удалён» is a single file's row and agrees with no count. |
+| Renamed │ `{n}` file<br>Renamed │ `{n}` files | **1, 21, 31:** Переименовано: │ `{n}` файл<br>**2, 3, 4:** Переименовано: │ `{n}` файла<br>**0, 5, 6, 0.5:** Переименовано: │ `{n}` файлов | timeline: header of a group of renamed files (bb splits "Renamed 2 files" at its first space); more concepts of the summary may follow the count (#263). The bare «Переименован» is a single file's row and agrees with no count. |
+| Deleting │ `{n}` file<br>Deleting │ `{n}` files | **1, 21, 31:** Удаляет │ `{n}` файл<br>**2, 3, 4:** Удаляет │ `{n}` файла<br>**0, 5, 6, 0.5:** Удаляет │ `{n}` файлов | timeline: header of a group of files being deleted (bb splits "Deleting 2 files" at its first space); more concepts of the summary may follow the count (#263). As the one-node template «Удаляет {n} файл»; the bare «Удаляется» agrees with no count. |
+| Renaming │ `{n}` file<br>Renaming │ `{n}` files | **1, 21, 31:** Переименовывает │ `{n}` файл<br>**2, 3, 4:** Переименовывает │ `{n}` файла<br>**0, 5, 6, 0.5:** Переименовывает │ `{n}` файлов | timeline: header of a group of files being renamed (bb splits "Renaming 2 files" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare «Переименовывается» agrees with no count. |
+| Generating │ `{n}` image<br>Generating │ `{n}` images | **1, 21, 31:** Генерирует │ `{n}` изображение<br>**2, 3, 4:** Генерирует │ `{n}` изображения<br>**0, 5, 6, 0.5:** Генерирует │ `{n}` изображений | timeline: header of a group of images being generated (bb splits "Generating 2 images" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare noun «Генерация» takes no count in the nominative. |
 | Searched files │ for `{name}` in `{name2}` | Выполнен поиск │ «`{name}`» в `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | Выполнен поиск │ «`{name}`» | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
 | Searching files │ for `{name}` in `{name2}` | Ищет │ «`{name}`» в `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |

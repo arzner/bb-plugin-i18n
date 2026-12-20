@@ -86,7 +86,8 @@ const CLOSED = [
   "Explored 3 files, 1 search, edited 2 files, ran 1 command",
   "Ran 2 commands, explored 1 file",
   "Edited 1 file, ran 3 commands, explored 2 files, 1 search, 4 lists",
-  "Created 1 file, deleted 2 files, renamed 1 file",
+  "Renamed 2 files, ran 1 command",
+  "Deleted 1 file, explored 2 files",
   "Researched 2 search queries, 1 web page, viewed 1 image, generated 2 images",
   "Updated plan 2 times, ran 1 command",
   "Ran 1 subagent, ran 2 tools, ran 1 plugin step",
@@ -95,7 +96,10 @@ const CLOSED = [
 const RUNNING = [
   "Exploring 2 files, running 1 command",
   "Running 1 command, updating plan",
-  "Editing 2 files, creating 1 file, deleting 1 file, renaming 1 file",
+  "Editing 2 files, running 1 command",
+  "Renaming 1 file, running 2 commands",
+  "Deleting 2 files, exploring 1 file",
+  "Generating 1 image, running 1 command",
   "Researching 1 search query, viewing 2 images, generating 1 image",
   "Running 2 subagents, running 1 tool, running 1 plugin step",
   "Updating plan, exploring 1 file",
@@ -120,10 +124,29 @@ const SINGLE = [
 ];
 
 /** What the plugin shows, as written down for three languages. */
-const EXPECTED: Readonly<Record<string, { readonly step: string; readonly headers: readonly (readonly [string, string, string])[] }>> = {
+const EXPECTED: Readonly<
+  Record<
+    string,
+    {
+      readonly step: string;
+      readonly steps: Readonly<Record<string, string>>;
+      readonly headers: readonly (readonly [string, string, string])[];
+    }
+  >
+> = {
   ru: {
     step: "Исследовано: 3 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда",
+    steps: {
+      "Renamed 2 files, ran 1 command": "Переименовано: 2 файла; выполнено: 1 команда",
+      "Deleted 1 file, explored 2 files": "Удалено: 1 файл; исследовано: 2 файла",
+      "Researched 2 search queries, 1 web page, viewed 1 image, generated 2 images":
+        "Исследовано в интернете: 2 поисковых запроса, 1 веб-страница; просмотрено: 1 изображение; сгенерировано: 2 изображения",
+      "Ran 1 subagent, ran 2 tools, ran 1 plugin step": "Запущено: 1 субагент; выполнено: 2 инструмента; выполнено: 1 шаг плагина",
+    },
     headers: [
+      ["Renamed 2 files, ran 1 command", "Переименовано:", "2 файла; выполнено: 1 команда"],
+      ["Deleting 2 files, exploring 1 file", "Удаляет", "2 файла; исследует 1 файл"],
+      ["Generating 1 image, running 1 command", "Генерирует", "1 изображение; выполняется: 1 команда"],
       ["Explored 3 files, 1 search, edited 2 files, ran 1 command", "Исследовано:", "3 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда"],
       ["Ran 2 commands, explored 1 file", "Выполнено", "2 команды; исследовано: 1 файл"],
       ["Updated plan 2 times, ran 1 command", "План обновлён", "2 раза; выполнено: 1 команда"],
@@ -134,7 +157,14 @@ const EXPECTED: Readonly<Record<string, { readonly step: string; readonly header
   },
   de: {
     step: "Erkundet: 3 Dateien, 1 Suche; bearbeitet: 2 Dateien; ausgeführt: 1 Befehl",
+    steps: {
+      "Renamed 2 files, ran 1 command": "Umbenannt: 2 Dateien; ausgeführt: 1 Befehl",
+      "Updated plan 2 times, ran 1 command": "Plan 2-mal aktualisiert; ausgeführt: 1 Befehl",
+      "Researched 2 search queries, 1 web page, viewed 1 image, generated 2 images":
+        "Recherchiert: 2 Suchanfragen, 1 Webseite; angesehen: 1 Bild; erzeugt: 2 Bilder",
+    },
     headers: [
+      ["Renaming 1 file, running 2 commands", "Wird umbenannt:", "1 Datei; läuft: 2 Befehle"],
       ["Explored 3 files, 1 search, edited 2 files, ran 1 command", "Erkundet:", "3 Dateien, 1 Suche; bearbeitet: 2 Dateien; ausgeführt: 1 Befehl"],
       ["Ran 2 commands, explored 1 file", "Ausgeführt", "2 Befehle; erkundet: 1 Datei"],
       ["Updated plan 2 times, ran 1 command", "Plan", "2-mal aktualisiert; ausgeführt: 1 Befehl"],
@@ -146,6 +176,11 @@ const EXPECTED: Readonly<Record<string, { readonly step: string; readonly header
   },
   ja: {
     step: "探索しました：3個のファイル、1回の検索、編集しました：2個のファイル、実行しました：1件のコマンド",
+    steps: {
+      "Renamed 2 files, ran 1 command": "名前を変更しました：2個のファイル、実行しました：1件のコマンド",
+      "Ran 1 subagent, ran 2 tools, ran 1 plugin step":
+        "実行しました：1件のサブエージェント、実行しました：2個のツール、実行しました：1件のプラグインステップ",
+    },
     headers: [
       ["Explored 3 files, 1 search, edited 2 files, ran 1 command", "探索しました：", "3個のファイル、1回の検索、編集しました：2個のファイル、実行しました：1件のコマンド"],
       ["Ran 2 commands, explored 1 file", "実行しました", "2件のコマンド、探索しました：1個のファイル"],
@@ -186,7 +221,12 @@ describe.each(REGISTRY)("work summaries of several concepts (#263) in %s", (loca
       expect(byId(`step-${index}-title`).getAttribute("title"), summary).toBe(shown);
     });
     const expected = EXPECTED[locale];
-    if (expected !== undefined) expect(byId("step-0-0").textContent).toBe(expected.step);
+    if (expected !== undefined) {
+      expect(byId("step-0-0").textContent).toBe(expected.step);
+      for (const [summary, shown] of Object.entries(expected.steps)) {
+        expect(byId(`step-${CLOSED.indexOf(summary)}-0`).textContent, summary).toBe(shown);
+      }
+    }
   });
 
   it("translates a group's header: its first concept's header, the later concepts after the rest", () => {
@@ -202,7 +242,7 @@ describe.each(REGISTRY)("work summaries of several concepts (#263) in %s", (loca
         .join(""),
     );
     summaries.forEach(([summary], index) => {
-      const [verb, rest] = header(summary);
+      const [, rest] = header(summary);
       const shownVerb = byId(`group-${index}-0`).textContent!;
       const shownRest = byId(`group-${index}-1`).textContent!;
       expect(shownVerb, summary).toBe(byId(`alone-${index}-0`).textContent);
@@ -213,7 +253,6 @@ describe.each(REGISTRY)("work summaries of several concepts (#263) in %s", (loca
       // The hint, the summary whole, reads as the closed step's summary.
       expect(byId(`group-${index}-title`).getAttribute("title"), summary).toBe(label(summary) ?? summary);
       expect(label(summary), summary).not.toBeNull();
-      void verb;
     });
     for (const [summary, verb, rest] of EXPECTED[locale]?.headers ?? []) {
       const index = summaries.findIndex(([english]) => english === summary);
@@ -240,6 +279,51 @@ describe.each(REGISTRY)("work summaries of several concepts (#263) in %s", (loca
     start(summaryRow("status", header(summary), "closed", "1 error"));
     expect(byId("status-title").getAttribute("title")).toBe(joinSummaryStatus(label(summary)!, label("1 error") ?? "1 error"));
     expect(byId("status-title").getAttribute("title")).not.toMatch(ENGLISH);
+  });
+
+  it("translates bb's longest summaries, past a label's 240 characters, and its hint (#276 review)", () => {
+    // Every concept of bb 0.52 in one closed step, each with its largest list.
+    const summary =
+      "Explored 100 files, 100 searches, 100 lists, ran 100 commands, renamed 100 files, researched 100 search " +
+      "queries, 100 web pages, generated 100 images, viewed 100 images, ran 100 subagents, ran 100 tools, updated " +
+      "plan 100 times, ran 100 plugin steps";
+    expect(summary.length).toBeGreaterThan(240);
+    start(summaryRow("long", [summary], "step") + summaryRow("long-group", header(summary), "closed"));
+    expect(byId("long-0").textContent).toBe(label(summary));
+    expect(byId("long-0").textContent).not.toMatch(ENGLISH);
+    expect(byId("long-title").getAttribute("title")).toBe(label(summary));
+    expect(byId("long-group-title").getAttribute("title")).toBe(label(summary));
+    expect(`${byId("long-group-0").textContent} ${byId("long-group-1").textContent}`).not.toMatch(ENGLISH);
+  });
+
+  it("leaves what only looks like a summary as before: a command, a section's name (#276 review)", () => {
+    const section = "Ran diagnostics, edited 2 files section actions";
+    const command = "Ran npm test, edited 2 files";
+    document.body.innerHTML = `<button id="section" aria-label="${section}">x</button><span id="command">${command}</span>`;
+    start(document.body.innerHTML);
+    // Read as before, by "{name} section actions" and "Ran {name}", the name whole.
+    expect(label(section), section).not.toBeNull();
+    expect(label(section)).toContain("Ran diagnostics, edited 2 files");
+    expect(byId("section").getAttribute("aria-label")).toBe(label(section));
+    expect(byId("command").textContent).toBe(label(command) ?? command);
+    // A summary with a concept no template knows stays English whole.
+    expect(label("Ran 2 commands, indexed 1 folder")).toBeNull();
+  });
+
+  it("keeps the user's own entry for the rest of a group's header (#276 review)", () => {
+    const userEntries = { "plan, running 2 commands": "MINE" };
+    document.body.innerHTML = summaryRow("mine", ["Updating", "plan, running 2 commands"], "running");
+    translator = new Translator({
+      dictionary: { ...dictionary, ...userEntries },
+      templates,
+      context: contextFor(locale),
+      rows: rowsFor(locale, userEntries),
+      root: document.body,
+      editorPlaceholders: [],
+      userEntries,
+    });
+    translator.start();
+    expect(byId("mine-1").textContent).toBe("MINE");
   });
 
   it("gives bb's English back when the plugin stops", () => {

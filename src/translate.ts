@@ -1290,6 +1290,13 @@ export interface TemplateMatcher {
     translateLabel?: (piece: string) => string | null,
     source?: (start: number, end: number) => string,
   ): { readonly template: string; readonly text: string } | null;
+  /**
+   * Whether `key`, longer than the templates' `MAX_STRING_LENGTH`, is a
+   * work summary of several concepts, which `match` reads concept by
+   * concept, each within the limit (patterns.ts, #263): bb 0.52's longest
+   * runs past 240 characters. `PatternMatcher` has it.
+   */
+  isLongSummary?(key: string): boolean;
 }
 
 /**
@@ -1445,7 +1452,11 @@ function resolveAt(
     }
   }
 
-  if (hit === undefined && templates !== null && key.length <= MAX_STRING_LENGTH) {
+  if (
+    hit === undefined &&
+    templates !== null &&
+    (key.length <= MAX_STRING_LENGTH || templates.isLongSummary?.(key) === true)
+  ) {
     if (templates.match !== undefined) {
       // A piece of a `{label}` value is a label of its own, without the
       // place's context entries: they are written for whole labels.

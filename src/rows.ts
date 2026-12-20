@@ -178,6 +178,9 @@ export const letterOf = (index: number): string => String.fromCharCode(65 + inde
 /** At most this many pieces in a row: one per letter. */
 export const MAX_ROW_SLOTS = 26;
 
+/** How many pieces' `summaryTail` a language's rows keep (`compileRows`). */
+const TAIL_MEMO = 1024;
+
 /** `MAX_STRING_LENGTH` of translate.ts: the longest English slot text. */
 export const MAX_SLOT_LENGTH = 240;
 
@@ -640,6 +643,22 @@ export function compileRows(
   const idOf = new Map(alternatives.map((alternative, index) => [alternative, index]));
 
   /**
+   * `summaryTail` of a key with ", ", once per key: a row's search lays
+   * every candidate entry over the same pieces. Forgotten all at once when
+   * it grows past `TAIL_MEMO`.
+   */
+  let tails = new Map<string, { readonly head: string; readonly text: string } | null>();
+  const tailOf = (key: string): { readonly head: string; readonly text: string } | null => {
+    if (!key.includes(", ")) return null;
+    let tail = tails.get(key);
+    if (tail === undefined) {
+      tail = summaryTail(key);
+      if (tails.size >= TAIL_MEMO) tails = new Map();
+      tails.set(key, tail);
+    }
+    return tail;
+  };
+  /**
    * The values a translated slot reads from a piece: none for a slot
    * without placeholders that reads the same, `null` where it does not
    * take the piece (`valuesOf`).
@@ -657,8 +676,7 @@ export function compileRows(
     slot: CompiledSlot,
     key: string,
   ): { readonly values: Map<string, string>; readonly text: string } | null => {
-    if (!key.includes(", ")) return null;
-    const tail = summaryTail(key);
+    const tail = tailOf(key);
     if (tail === null) return null;
     const values = read(slot, tail.head, undefined);
     return values === null ? null : { values, text: tail.text };
@@ -687,18 +705,22 @@ export function compileRows(
       const piece = pieces[start + index]!;
       if (piece.text === null) return null;
       let found = read(slot, piece.text, piece.raw);
+      let cut = false;
       if (found === null && index === last && alternative.takesTail) {
-        const cut = readTail(slot, piece.text);
-        if (cut !== null) {
-          found = cut.values;
-          tail = cut.text;
+        const rest = readTail(slot, piece.text);
+        if (rest !== null) {
+          found = rest.values;
+          tail = rest.text;
+          cut = true;
         }
       }
       if (found === null) return null;
+      // A slot without placeholders is the user's where its literal is
+      // (`overridden`); a piece that holds more, values or later concepts,
+      // is where its whole text is: the user's own entry for this very
+      // label wins over the row, which is read piece by piece.
+      if ((slot.literal === null || cut) && userTranslates(piece.text)) pieceWise = true;
       if (slot.literal !== null) continue;
-      // The user's own entry for this very label wins over the row: the
-      // row is read piece by piece.
-      if (userTranslates(piece.text)) pieceWise = true;
       for (const [name, value] of found) values.set(name, value);
     }
     // Last: whether a piece is locked is the costly question.
@@ -729,8 +751,8 @@ export function compileRows(
   );
   /** The last slots that take `key` with a work summary's later concepts cut off (`readTail`). */
   const tailFits = (key: string): [CompiledAlternative, number][] => {
-    if (tailSlots.length === 0 || !key.includes(", ")) return [];
-    const tail = summaryTail(key);
+    if (tailSlots.length === 0) return [];
+    const tail = tailOf(key);
     if (tail === null) return [];
     return tailSlots.filter(([alternative, index]) => read(alternative.slots[index]!, tail.head, undefined) !== null);
   };

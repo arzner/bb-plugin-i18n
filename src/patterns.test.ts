@@ -590,6 +590,52 @@ describe("work summaries of several concepts (#263)", () => {
     expect(RU.translate("explored 2 files, ran 1 command")).toBeNull();
   });
 
+  it("takes only bb's shape for a summary: a verb and counts, before and after (#276 review)", () => {
+    const named = compilePatterns(
+      "ru",
+      [...RU_ENTRIES, { en: "{name} section actions", text: "Действия с разделом «{name}»" }],
+      { workSummaries: true },
+    );
+    // A command, a section's name: what follows reads like a concept, the start does not.
+    expect(named.match("Ran npm test, edited 2 files")?.template).toBe("Ran {name}");
+    expect(named.translate("Ran npm test, edited 2 files")).toBe("Выполнено: npm test, edited 2 files");
+    expect(named.translate("Ran diagnostics, edited 2 files section actions")).toBe(
+      "Действия с разделом «Ran diagnostics, edited 2 files»",
+    );
+    expect(named.match("Ran 2 commands, edited 2 files section actions")?.template).toBe("{name} section actions");
+    // bb's one concept without a count is read by its entry, nothing else without one.
+    const label = (piece: string) => `<${piece}>`;
+    expect(named.match("Ran 2 commands, updating plan", label)?.text).toBe("Выполнено: 2 команды; <Updating plan>");
+    expect(named.match("Ran npm test, updating plan", label)?.template).toBe("Ran {name}");
+  });
+
+  it("leaves a summary with a verb no template knows English whole, not to \"Ran {name}\"", () => {
+    // A concept a later bb may add: the summary's shape, no template.
+    expect(RU.match("Ran 2 commands, indexed 1 folder")).toBeNull();
+    expect(RU.match("Indexed 1 folder, ran 2 commands")).toBeNull();
+    expect(RU.summaryTail("2 commands, indexed 1 folder")).toBeNull();
+  });
+
+  it("reads a summary longer than a label, every concept of bb's in it (isLongSummary, #276 review)", () => {
+    const long =
+      "Explored 100 files, 100 searches, 100 lists, ran 100 commands, renamed 100 files, researched 100 search " +
+      "queries, 100 web pages, generated 100 images, viewed 100 images, ran 100 subagents, ran 100 tools, updated " +
+      "plan 100 times, ran 100 plugin steps";
+    expect(long.length).toBeGreaterThan(240);
+    const ru = patternsFor("ru");
+    expect(ru.isLongSummary(long)).toBe(true);
+    expect(translateValue({}, long, ru)).toBe(
+      "Исследовано: 100 файлов, 100 поисков, 100 списков; выполнено: 100 команд; переименовано: 100 файлов; " +
+        "исследовано в интернете: 100 поисковых запросов, 100 веб-страниц; сгенерировано: 100 изображений; " +
+        "просмотрено: 100 изображений; запущено: 100 субагентов; выполнено: 100 инструментов; план обновлён 100 раз; " +
+        "выполнено: 100 шагов плагина",
+    );
+    // Only a summary goes past a label's length, and only to twice that.
+    expect(ru.isLongSummary(`Ran ${"x".repeat(300)}, edited 2 files`)).toBe(false);
+    expect(ru.isLongSummary(`${long}, ${long}`)).toBe(false);
+    expect(compilePatterns("ru", RU_ENTRIES).isLongSummary(long)).toBe(false);
+  });
+
   it("translates the rest of a group's header after its verb", () => {
     expect(RU.translate("2 commands, explored 1 file")).toBe("2 команды; исследовано: 1 файл");
     expect(RU.translate("3 files, 1 search, ran 1 command")).toBe("3 файла, 1 поиск; выполнено: 1 команда");
@@ -686,10 +732,14 @@ describe("work summaries of several concepts (#263)", () => {
     for (const summary of [
       "Explored 3 files, 1 search, edited 2 files, ran 1 command",
       "Ran 2 commands, explored 1 file, 2 lists",
-      "Created 1 file, deleted 2 files, renamed 1 file, edited 3 files",
+      "Renamed 2 files, ran 1 command",
+      "Deleted 1 file, explored 2 files",
+      "Created 3 files, ran 1 command",
       "Researched 2 search queries, 1 web page, viewed 1 image, generated 2 images, ran 1 subagent",
       "Updated plan 2 times, ran 1 tool, ran 1 plugin step",
-      "Exploring 2 files, running 1 command, editing 1 file, creating 1 file, deleting 1 file, renaming 1 file",
+      "Exploring 2 files, running 1 command, editing 1 file",
+      "Creating 1 file, deleting 2 files",
+      "Renaming 1 file, running 2 commands",
       "Researching 1 search query, viewing 2 images, generating 1 image, running 2 subagents, running 1 tool, running 1 plugin step",
     ]) {
       const translated = translateValue(dictionary, summary, templates);

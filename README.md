@@ -1300,9 +1300,17 @@ the usual header of a closed step after a turn (#263). No template can
 express that, so the language's templates read it concept by concept
 (`src/patterns.ts`, `CompileOptions.workSummaries`):
 
-- A concept starts after ", " with one of bb's verbs, lowercased; a count
-  after ", " continues its concept ("…, 1 search"), so exploration's own
-  list stays whole.
+- Only bb's shape is a summary: each concept a verb ("plan" after it for
+  a plan update) and counts, "2 files", "1 search query" (a number and a
+  noun of one or two words); "Ran npm test, edited 2 files" or a section
+  named "Ran diagnostics, edited 2 files" reads as before. A later concept
+  starts after ", " with a lowercase verb and a count; a count after ", "
+  continues its concept ("…, 1 search"), so exploration's own list stays
+  whole. Any word is taken for the verb, so a concept a later bb adds
+  ("…, indexed 1 folder") leaves the summary English whole, see below.
+  Such a summary may run past a label's 240 characters (every concept with
+  its largest lists); it is read as long as each concept is a label's
+  length.
 - Each concept, with bb's capital again, is translated by a template of
   counts: one whose slots are `{n}` or `{list}` ("Ran {n} command|Ran {n}
   commands", "Explored {list}"), never one with a `{name}` or a `{label}`;

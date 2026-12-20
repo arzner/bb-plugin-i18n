@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 20 |
-| sentences translated as one unit | 59 |
+| sentences translated as one unit | 60 |
 | window titles | 37 |
 
 ## Strings
@@ -444,6 +444,7 @@ Lines of the English column are spellings of the same sentence.
 | Researching │ {list} | Wird recherchiert: │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
 | Waiting │ for approval on {list} | Warte │ auf Freigabe für {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
 | Denied │ {list} | Abgelehnt: │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
+| Renaming │ `{n}` file<br>Renaming │ `{n}` files | **1:** Wird umbenannt: │ `{n}` Datei<br>**0, 2, 3:** Wird umbenannt: │ `{n}` Dateien | timeline: header of a group of files being renamed (bb splits "Renaming 2 files" at its first space); more concepts of the summary may follow the count (#263). The bare „Benennt um“ puts its particle before the count. |
 | Searched files │ for `{name}` in `{name2}` | Gesucht │ nach „`{name}`“ in `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | Gesucht │ nach „`{name}`“ | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
 | Searching files │ for `{name}` in `{name2}` | Sucht │ nach „`{name}`“ in `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |

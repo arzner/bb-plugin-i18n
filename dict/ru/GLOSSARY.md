@@ -406,7 +406,12 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     after the first: «Исследовано: 3 файла, 1 поиск; изменено: 2 файла;
     выполнено: 1 команда». A group's header keeps the pieces of its first
     concept and adds the rest after the second piece: «Исследовано:» + «3
-    файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда». Approval
+    файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда». Where the bare
+    verb of a single file's row agrees with no count («Удалён»,
+    «Переименован», «Удаляется», «Переименовывается», the noun
+    «Генерация»), the group's header has a row worded as its template:
+    «Удалено:» / «Переименовано:» + «2 файла», «Удаляет» / «Переименовывает»
+    + «2 файла», «Генерирует» + «1 изображение». Approval
     groups of several kinds: «Ожидание одобрения: 1 команда, 2 изменения в
     файлах», «Отклонено: 1 команда, 1 инструмент».
 
