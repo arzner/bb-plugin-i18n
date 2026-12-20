@@ -479,7 +479,7 @@ else the string's own row applies.
 | error | as the word of bb's markup "timeline-row-status" | ошибка | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
 | interrupted | as the word of bb's markup "timeline-row-status" | прервано | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 | parent | as the word of bb's markup "mention-relation" | родительский тред | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
-| Active | as the word of bb's markup "account-active" | Активен | the Account Pooler's badge of the one account new conversations go to, after the plan's badge in the account's row and in its details dialog (#315), one account; bb's general "Active" («Активные») names several things in bb's lists and filters (threads, automations, tasks) |
+| Active | as the word of bb's markup "account-active" | Активен | the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account; bb's general "Active" («Активные») names several things in bb's lists and filters (threads, automations, tasks) |
 
 ## Sentences translated as one unit
 

@@ -290,6 +290,7 @@ in every language:
 | | the dialog that adds a folder to a project: the machine menu's button and its items | the span after the status dot (an empty `span[aria-hidden="true"]`, not a plugin's icon) in the button first in the dialog's form and in a `[role="menuitem"]`; bb's "Select a machine" has no dot |
 | | Settings → Plugins → Worktree: a project's machines, when it has checkouts on several | the title of a row with a control in the list nested in a project's row of `[data-bb-plugin="environment-git-worktree"]` |
 | | the dialog that installs bb's CLI skills (Settings, with several machines): each machine's name and its checkbox's hint | the span after the status dot (an empty `span[aria-hidden="true"]`) after a `button[role="checkbox"]` in a `label` of a `[role="dialog"]`; the checkbox's `aria-label` while it is the name beside it |
+| | the Account Pooler's "Machine tokens" list (bb 0.52, the pool's hub settings → Advanced, #309): each machine's name (else its id) before its token's meta, which is translated ("issued 3h ago", "used 5 min ago", "never used") | the title of a row (`Xr`, `[role="listitem"] > div:first-child > div:first-child > span:first-child`) in the list nested in a setting's row of `[data-bb-plugin="account-pool"]`, the plugin's only nested list |
 | a name inside one of bb's sentences | the dialogs that remove, rename or add a machine and move the server ("Remove Server?", "Move the server to Desktop", "Server reconnected"), the old server copy's warning, "Update Server", "Set up Docs on Server", the tool of a tool call's ask ("Tool: Read") | none: React renders the name as a text node of its own between bb's words; `NAME_SENTENCES` in `src/name-sentences.ts` lists the sentences, and a piece in a name's place is a name |
 
 Everywhere else bb 0.52 shows a file's path through its path component,
@@ -1749,8 +1750,9 @@ holds such entries, each with exactly one condition:
   - `account-active`: the Account Pooler's badge "Active" (#315, bb 0.52
     `account-pool` `vl`), the filled `span.rounded-sm` right after the
     plan's badge in an account's row and in its details dialog
-    (`ACCOUNT_ACTIVE_SELECTOR`), on the one account new conversations go
-    to. bb's general "Active" names several things in its lists and
+    (`ACCOUNT_ACTIVE_SELECTOR`), on each account selected for new
+    conversations (one per provider, or several where the pool spreads
+    them), a badge of one account each. bb's general "Active" names several things in its lists and
     filters (threads, automations, tasks) and reads plural in Russian,
     Ukrainian and Spanish («Активные»); the badge reads as one account
     («Активен», «Активний», «Activa», Portuguese «Ativa» like «usada» of

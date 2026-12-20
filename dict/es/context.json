@@ -147,6 +147,6 @@
     "en": "Active",
     "es": "Activa",
     "markup": "account-active",
-    "note": "the Account Pooler's badge of the one account new conversations go to, after the plan's badge in the account's row and in its details dialog (#315), one account, agreeing with the account («cuenta», as «usada» in its row); bb's general \"Active\" («Activos») names several things in bb's lists and filters (threads, automations, tasks)"
+    "note": "the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account, agreeing with the account («cuenta», as «usada» in its row); bb's general \"Active\" («Activos») names several things in bb's lists and filters (threads, automations, tasks)"
   }
 ]

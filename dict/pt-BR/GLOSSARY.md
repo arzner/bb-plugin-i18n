@@ -764,7 +764,7 @@ The "Machine tokens" list of the pool's hub (#309): a machine's token "issued <t
 participle agreeing with «token» (masculine; the account's row of #306 reads «usada», the
 conta): «emitido há 3 h», «emitido agora mesmo», «usado há 5 min», «nunca usado».
 
-The badge "Active" of the one account new conversations go to (#315), after the plan in the
+An account's badge "Active", on each account selected for new conversations (#315), after the plan in the
 row and in the dialog, is one account: «Ativa», agreeing with «conta» as «usada» does (a
 context entry of its markup; bb's general "Active" of lists and filters stays «Ativo»).
 

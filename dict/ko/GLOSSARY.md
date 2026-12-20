@@ -731,7 +731,7 @@ The "Machine tokens" list of the pool's hub (#309): a machine's token "issued <t
 "used <time>" or "never used", the time as bb's relative times read on their own, "used" as
 the account's row of #306: 3시간 전 발급, 방금 발급, 마지막 사용: 5분 전, 사용한 적 없음.
 
-The badge "Active" of the one account new conversations go to (#315) reads 활성, the general
+An account's badge "Active", on each account selected for new conversations (#315), reads 활성, the general
 entry; it needs no entry of its own.
 
 ## Question card with several questions (#180)

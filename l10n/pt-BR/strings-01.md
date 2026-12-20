@@ -84,7 +84,7 @@
 | Actions | Ações | CommandPaletteBody, CommandPaletteDialog, NewTabPage +4 (actions, bucket, text +1) | `src/bb-0.51-01.json` |
 | actions\[\].component | *kept in English on purpose* | index (composerCustomizations) | `src/bb-0.51-07.json` |
 | Active | Ativo | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.51-01.json` |
-| Active | Ativa<br>*only as the word of bb's markup "account-active"* | the Account Pooler's badge of the one account new conversations go to, after the plan's badge in the account's row and in its details dialog (#315), one account, agreeing with the account («conta», as «usada» in its row); bb's general "Active" («Ativo») names several things in bb's lists and filters (threads, automations, tasks) | `context.json` |
+| Active | Ativa<br>*only as the word of bb's markup "account-active"* | the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account, agreeing with the account («conta», as «usada» in its row); bb's general "Active" («Ativo») names several things in bb's lists and filters (threads, automations, tasks) | `context.json` |
 | Active child threads | Conversas filhas ativas | thread-detail (text) | `src/bb-0.51-01.json` |
 | Active workflows | Fluxos de trabalho ativos | plugin workflows (aria-label) | `src/bb-0.51-08.json` |
 | Activity | Atividade | plugin tasks (aria-label, text) | `src/bb-0.51-08.json` |

@@ -688,7 +688,7 @@ The "Machine tokens" list of the pool's hub (#309): a machine's token "issued <t
 impersonal form as the account's row of #306: «видано 3 год тому», «видано щойно»,
 «використано 5 хв тому», «не використано».
 
-The badge "Active" of the one account new conversations go to (#315), after the plan in the
+An account's badge "Active", on each account selected for new conversations (#315), after the plan in the
 row and in the dialog, is one account (обліковий запис): «Активний» (a context entry of its
 markup; bb's general "Active" of lists and filters stays «Активні»).
 

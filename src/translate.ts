@@ -421,6 +421,11 @@ export const MACHINE_NAME_SELECTOR = [
   // control's marker is matched with its empty value: jsdom's selector
   // engine reads no bare attribute inside `:has()`.)
   '[data-bb-plugin="environment-git-worktree"] [role="list"][aria-label] > [role="listitem"] > [role="list"]:not([aria-label]) > [role="listitem"] > div:first-child:has(> div[data-settings-control=""]) > div:first-child > span:first-child',
+  // A machine's row in the Account Pooler's "Machine tokens" list (#309):
+  // the title of a row (`Xr`) in the list nested in the setting's row, the
+  // plugin's only nested list; its meta ("issued 3h ago", "never used")
+  // beside it are bb's words. The name is the machine's, else its id.
+  '[data-bb-plugin="account-pool"] [role="list"] > [role="listitem"] > [role="list"] > [role="listitem"] > div:first-child > div:first-child > span:first-child',
   // A machine in the dialog that installs bb's CLI skills on machines: the
   // name after the machine's checkbox and status dot.
   `${MACHINE_CHECKBOX_SELECTOR} ~ ${STATUS_DOT} + span`,
@@ -1233,9 +1238,10 @@ export const ACCOUNT_PLAN_SELECTOR = ACCOUNT_PLAN_PLACES.join(",");
 export const ACCOUNT_PLAN_FALLBACKS: readonly string[] = ["API key", "OAuth"];
 
 /**
- * The Account Pooler's badge "Active" (bb 0.52 `account-pool`, `vl`): the
- * account new conversations go to, one of the pool's accounts, right
- * after the plan's badge (`ACCOUNT_PLAN_SELECTOR`) in the account's row
+ * The Account Pooler's badge "Active" (bb 0.52 `account-pool`, `vl`) on an
+ * account selected for new conversations (one per provider, or several
+ * where the pool spreads them), one badge per account, right after the
+ * plan's badge (`ACCOUNT_PLAN_SELECTOR`) in the account's row
  * and in its details dialog, filled where the plan's badge is outlined
  * (`bg-foreground`). A context entry's `markup` "account-active" (#315):
  * bb's general "Active" names several things in its lists and filters.
@@ -1297,7 +1303,7 @@ export const CONTEXT_MARKUP_SELECTORS: Readonly<Record<string, string>> = {
   // `lO`): "parent", which a timeline row writes too (its fallback for a
   // change that names no parent, read by rows.json there).
   "mention-relation": MENTION_RELATION_SELECTOR,
-  // The Account Pooler's badge "Active" of the one account in use (#315,
+  // The Account Pooler's badge "Active" of an account in use (#315,
   // account-pool `vl`), right after the plan's badge in the account's row
   // and in its details dialog.
   "account-active": ACCOUNT_ACTIVE_SELECTOR,

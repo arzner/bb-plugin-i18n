@@ -596,7 +596,7 @@ The "Machine tokens" list of the pool's hub (#309): a machine's token "issued <t
 the account's row of #306: „ausgestellt vor 3 Std.“, „gerade eben ausgestellt“, „verwendet
 vor 5 Min.“, „gerade eben verwendet“, „nie verwendet“.
 
-The badge "Active" of the one account new conversations go to (#315) reads „Aktiv“, the
+An account's badge "Active", on each account selected for new conversations (#315), reads „Aktiv“, the
 general entry; it needs no entry of its own.
 
 ## Question card with several questions (#180)

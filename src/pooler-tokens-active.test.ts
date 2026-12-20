@@ -7,8 +7,8 @@
  *   token's meta, one text node each, `issued ${zn(mintedAt)}` and
  *   `used ${zn(lastUsedAt)}` or "never used"; `zn` writes "just now",
  *   "<n> min ago", "<n>h ago" or "<n>d ago";
- * - the badge "Active" (`vl`) of the one account new conversations go to,
- *   after the plan's badge in the account's row and in its details dialog
+ * - the badge "Active" (`vl`) of an account selected for new conversations,
+ *   one badge per account, after the plan's badge in the account's row and in its details dialog
  *   (#315): a context entry of its markup (`account-active`) where the
  *   language reads bb's general "Active" in the plural.
  */
@@ -262,6 +262,18 @@ describe.each(REGISTRY)("the Account Pooler's machine tokens and the badge \"Act
       expect(byId("machine-0").textContent).toBe("studio-mac");
     });
 
+    it("keeps a machine's name as written, also one that reads like bb's words", () => {
+      const names = ["never used", "used 3h ago", "issued just now", "Server", "Desktop", "Active", "host_01J9Z"];
+      show(tokensList(names.map((name) => [name, "issued 3h ago", "never used"] as const)));
+      names.forEach((name, index) => {
+        expect(byId(`machine-${index}`).textContent, name).toBe(name);
+        expect(byId(`issued-${index}`).textContent, name).toBe(expected["issued 3h ago"]);
+        expect(byId(`used-${index}`).textContent, name).toBe(expected["never used"]);
+      });
+      // The setting's own title stays bb's label.
+      expect(document.querySelector('[role="list"][aria-label] > [role="listitem"] span.font-medium')!.textContent).toBe(usual("Machine tokens"));
+    });
+
     it("translates \"never used\"", () => {
       show(tokensList([["studio-mac", "issued 3h ago", "never used"]]));
       expect(byId("used-0").textContent).toBe(expected["never used"]);
@@ -396,13 +408,17 @@ describe.each(REGISTRY)("the Account Pooler's machine tokens and the badge \"Act
         `<button type="button" id="filter">Active</button>` +
         ROOT(
           `<div class="min-w-0 break-words"><span class="text-foreground font-medium">Hub</span> ` +
-            `<span class="inline-flex align-middle"><span id="settings-badge" class="${BADGE}">Active</span></span></div>` +
-            // The dialog's badge row with "Active" first, where bb has no plan before it.
-            `<div class="flex items-center gap-2"><span id="first" class="${ACTIVE}">Active</span></div>`,
+            `<span class="inline-flex align-middle"><span id="settings-badge" class="${BADGE}">Active</span></span></div>`,
+        ) +
+        // The details dialog's badge row with a badge between the plan and "Active".
+        accountDialog("Max").replace(
+          /(<span id="dlg-active"[^>]*>Active<\/span>)(<span id="dlg-state"[^>]*>Ready<\/span>)/,
+          (_, badge: string, state: string) => state + badge.replace('id="dlg-active"', 'id="first"'),
         );
       show(elsewhere);
       for (const id of ["other-badge", "filter", "settings-badge"]) expect(byId(id).textContent, id).toBe(usual("Active"));
       expect(byId("first").textContent).toBe(usual("Active"));
+      expect(byId("first").closest('[role="dialog"][data-bb-plugin="account-pool"]')).not.toBeNull();
       expect(document.querySelectorAll(ACCOUNT_ACTIVE_SELECTOR)).toHaveLength(0);
     });
 

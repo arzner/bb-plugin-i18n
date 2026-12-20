@@ -814,7 +814,7 @@ The "Machine tokens" list of the pool's hub (#309): a machine's token "issued <t
 "used <time>" or "never used", the time as bb's relative times read on their own, "used" as
 the account's row of #306: 3 小時前簽發、剛剛簽發、上次使用 5 分鐘前、從未使用.
 
-The badge "Active" of the one account new conversations go to (#315) reads 使用中, the
+An account's badge "Active", on each account selected for new conversations (#315), reads 使用中, the
 general entry; it needs no entry of its own.
 
 ## Question card with several questions (#180)

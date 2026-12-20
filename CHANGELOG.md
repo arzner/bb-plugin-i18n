@@ -12,12 +12,13 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   5 Min.“, „nie verwendet“), every form of bb's relative time ("just
   now", "<n> min ago", "<n>h ago", "<n>d ago") worded as bb's relative
   times read on their own, "used" as in an account's row (0.12.64).
-- The Account Pooler's badge "Active" on the account new conversations
-  go to reads as one account (#315): «Активен», «Активний», «Activa»,
-  «Ativa», where bb's general "Active" of its lists and filters reads in
-  the plural («Активные», «Activos»). A context entry of the badge's
-  markup (`account-active`); German, Chinese, Japanese and Korean keep
-  the general word.
+- The Account Pooler's badge "Active" on an account selected for new
+  conversations reads as one account (#315): «Активен», «Активний»,
+  «Activa», where bb's general "Active" of its lists and filters reads in
+  the plural («Активные», «Активні», «Activos»); Portuguese «Ativa»
+  agrees with «conta» (the general «Ativo» is singular already). A
+  context entry of the badge's markup (`account-active`); German,
+  Chinese, Japanese and Korean keep the general word.
 
 ## 0.12.65 (bb 0.52.0)
 
