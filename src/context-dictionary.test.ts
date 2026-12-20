@@ -47,8 +47,24 @@ function placeOf(entry: ContextEntry): string {
     case "markup":
       return entry.value === "timeline-row-status"
         ? timelineRowStatus(escape(entry.en))
-        : githubMarkup(entry.value, escape(entry.en));
+        : entry.value === "mention-relation"
+          ? mentionRelation(escape(entry.en))
+          : githubMarkup(entry.value, escape(entry.en));
   }
+}
+
+/**
+ * A thread's row in the composer's mention menu (bb 0.52 composer `fO`,
+ * `of`, `lO`): its title and the relation badge, bb's word with id "label".
+ */
+function mentionRelation(word: string): string {
+  return (
+    `<div data-promptbox-typeahead-menu=""><button type="button" title="Plan \u00b7 ${word}">` +
+    `<div class="flex min-w-0 items-center gap-1.5"><svg data-icon="UserRound" data-icon-root=""></svg>` +
+    `<span class="bb-thread-title text-foreground">Plan</span><span class="ml-auto shrink-0">` +
+    `<span class="inline-flex items-center rounded border text-xs px-1.5 py-0 bg-secondary">` +
+    `<span id="label" class="min-w-0 truncate">${word}</span></span></span></div></button></div>`
+  );
 }
 
 /**

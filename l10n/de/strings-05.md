@@ -499,6 +499,7 @@
 | Safer files and updates: | Sicherere Dateien und Updates: |  | `src/bb-0.50-13.json` |
 | Said | Meldung | thread-detail (text) | `src/bb-0.52-01.json` |
 | Same as default | Wie Standard | plugin push-notifications (inherit) | `src/bb-0.50-32.json` |
+| same env | gleiche Umg. | plugin composer (same-environment) | `src/bb-0.50-28.json` |
 | same environment | gleiche Umgebung | plugin composer (same-environment) | `src/bb-0.50-28.json` |
 | Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | Dieselbe Ordner-Sandbox, Anfragen werden automatisch geprüft. Riskante Aktionen können trotzdem bei dir landen. | thread-and-compose (description) | `src/bb-0.52-01.json` |
 | same parent | gleicher übergeordneter Thread | plugin composer (same-parent) | `src/bb-0.50-28.json` |
@@ -1006,6 +1007,5 @@
 | Spawned 2 workers | 2 Worker gestartet |  | `src/bb-0.50-13.json` |
 | Spawned a subagent: | Subagent gestartet: |  | `src/bb-0.50-13.json` |
 | Spawned agent | Agent erzeugt | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
-| Spawning agent | Erzeugt Agent | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

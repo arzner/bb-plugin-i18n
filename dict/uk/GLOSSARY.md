@@ -17,6 +17,7 @@ at the end. The dictionary awaits a review by a native speaker.
 | thread | тред | тред, треду, тредом; треди, тредів; see Decisions |
 | new thread | новий тред | |
 | child thread / parent thread | дочірній тред / батьківський тред | the bare key "Parent" is «Батьківський» |
+| parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | батьківський тред; те саме середовище | like «дочірній тред»; no common short form of «середовище» |
 | conversation | розмова | |
 | side chat | бічний чат | also the plugin name |
 | turn | хід | «цей хід», «хід агента» |

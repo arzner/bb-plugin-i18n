@@ -73,6 +73,9 @@ import {
   MACHINE_NAME_TEXT_SELECTOR,
   MACHINE_PICKER_LABEL,
   MENTION_NAME_LABEL_SELECTOR,
+  MENTION_NAME_SELECTOR,
+  MENTION_PLUGIN_ITEM_SELECTOR,
+  MENTION_PLUGIN_LABEL_SELECTOR,
   PATH_LABEL_SELECTOR,
   PATH_MARK,
   PATH_TITLE_SELECTOR,
@@ -324,7 +327,7 @@ const TOOLTIP_CONTENT = "[data-radix-popper-content-wrapper]";
 const TOOLTIP = '[role="tooltip"][id]';
 /** bb's link to a thread, a file or a person in a text (the only trailing slot of a row, `trailingSiblingRow`). */
 const MENTION = "[data-prompt-mention]";
-/** A row of the composer's mention menu and its label (`mentionHintName`, `mentionThreadHint`). */
+/** A row of the composer's mention menu and its label (`mentionHintName`, `mentionRowHint`). */
 const MENTION_ROW = "[data-promptbox-typeahead-menu] button[title]";
 const MENTION_ROW_LABEL = ":scope > div > :first-child + span";
 /**
@@ -697,6 +700,17 @@ function rowPieces(row: Element): Element[] {
 function isRowLead(piece: Element): boolean {
   const row = piece.parentElement;
   return row !== null && row.firstElementChild === piece && row.matches(TIMELINE_TITLE_SELECTOR) && !piece.matches(ROW_LINK);
+}
+
+/**
+ * Whether the label of a row of the composer's mention menu trails with a
+ * plugin's mention item's subtitle (#303, `MENTION_PLUGIN_ITEM_SELECTOR`),
+ * which none of bb's own kinds has: a span after the label, not a path's
+ * (`span[dir="rtl"]`).
+ */
+function pluginSubtitle(label: Element): boolean {
+  const next = label.nextElementSibling;
+  return next !== null && !next.hasAttribute("dir");
 }
 
 /**
@@ -2223,9 +2237,9 @@ export class Translator {
       // name hints only, or not at all (`nameHint`); a usage window's hints
       // by the panel's frames only, as a whole, or not at all (`usageHint`).
       const usage = this.usageHint(element, attribute, english);
-      const thread = usage !== undefined ? undefined : this.mentionThreadHint(element, attribute, english);
+      const mention = usage !== undefined ? undefined : this.mentionRowHint(element, attribute, english);
       const placed =
-        usage !== undefined ? usage : thread !== undefined ? thread : this.nameHint(element, attribute, english);
+        usage !== undefined ? usage : mention !== undefined ? mention : this.nameHint(element, attribute, english);
       let output: string | null;
       let missing = false;
       let missingText = english;
@@ -4179,8 +4193,16 @@ export class Translator {
    * in that shape is bb's. The project button's labels after its Folder
    * icon (`PROJECT_CONTROL_LABEL_SELECTOR`) are bb's Personal or "All
    * projects" outside the new thread screen when `projectFilterByBb` says so.
+   * A label of the composer's mention menu shaped as a plugin's mention
+   * item and its trailing span (`MENTION_PLUGIN_ITEM_SELECTOR`) are bb's,
+   * read the usual way, unless the row is a plugin's item
+   * (`mentionPluginRow`, #303): a command's name in the `/` menu.
    */
   private namedByBb(element: Element): boolean {
+    if (element.matches(MENTION_PLUGIN_ITEM_SELECTOR) && !element.matches(MENTION_NAME_SELECTOR)) {
+      const row = element.closest(MENTION_ROW);
+      return row === null || !this.mentionPluginRow(row);
+    }
     if (element.matches(PROJECT_CONTROL_LABEL_SELECTOR)) {
       const control = element.closest(PROJECT_CONTROL);
       return control !== null && control.closest(NEW_THREAD_FOOTER) === null && this.projectFilterByBb(control);
@@ -4437,7 +4459,7 @@ export class Translator {
   /**
    * Queues the row of the composer's mention menu that `node` changed in
    * (its text, a child added or removed): the row's hint is read from what
-   * the row shows (`mentionHintName`, `mentionThreadHint`), and bb may
+   * the row shows (`mentionHintName`, `mentionRowHint`), and bb may
    * leave a hint whose English stays the same untouched while the row
    * around it changes (a thread's badge gone, its title now the whole
    * hint).
@@ -4457,12 +4479,15 @@ export class Translator {
    * ", Paperclip's "Attachment: ") and that label; for a folder's or a
    * file's row "Folder: " or "Thread storage: " and its path, which ends
    * in the label: the whole path is the name then. `null` for any other
-   * element and hint (a plugin's item reads "<provider>: <label>").
+   * element and hint: a plugin's item reads "<provider>: <label>", also
+   * one with one of these icons that trails with a subtitle, which none of
+   * bb's kinds has (`mentionRowHint`, #303).
    */
   private mentionHintName(element: Element, attribute: string, english: string): string | null {
     if (attribute !== "title" || !element.matches(MENTION_ROW)) return null;
     const label = element.querySelector(MENTION_ROW_LABEL);
     if (label === null || !label.matches(MENTION_NAME_LABEL_SELECTOR)) return null;
+    if (pluginSubtitle(label)) return null;
     const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
     if (name.trim().length === 0) return null;
     for (const prefix of MENTION_HINT_PREFIXES[label.previousElementSibling!.getAttribute("data-icon")!] ?? []) {
@@ -4474,6 +4499,53 @@ export class Translator {
   }
 
   /**
+   * The translation of `english`, the `title` of a row of the composer's
+   * mention menu, where the row's names decide it, or `null` to keep it as
+   * bb wrote it: a thread's (`mentionThreadHint`, #295) and a plugin's
+   * mention item's (`mentionPluginHint`, #303). `undefined` for any other
+   * element and hint, which go the usual way (a row of one of bb's kinds
+   * of a name, `mentionHintName`).
+   */
+  private mentionRowHint(element: Element, attribute: string, english: string): string | null | undefined {
+    if (attribute !== "title" || !element.matches(MENTION_ROW)) return undefined;
+    const thread = this.mentionThreadHint(element, english);
+    return thread !== undefined ? thread : this.mentionPluginHint(element, english);
+  }
+
+  /**
+   * `null` to keep `english`, the `title` of a plugin's mention item's row
+   * (`mentionPluginRow`), as bb wrote it (#303): bb's
+   * "<provider>: <item>", the provider's label and its item's, neither of
+   * them bb's words to read around a name. `undefined` for any other row,
+   * for a row of one of bb's kinds shaped like it whose hint reads its
+   * kind's words around the label (`mentionHintName`: a project's
+   * "Project: <name>"; so does a plugin's item with Folder and no subtitle
+   * whose provider is named "Project"), and for a hint the user's own
+   * entry reads as a whole (#191).
+   */
+  private mentionPluginHint(element: Element, english: string): null | undefined {
+    if (!this.mentionPluginRow(element, english)) return undefined;
+    if (this.mentionHintName(element, "title", english) !== null || this.userLabel(element, element, english)) return undefined;
+    return null;
+  }
+
+  /**
+   * Whether `row`, a row of the composer's mention menu, is a plugin's
+   * mention provider's item (#303): shaped as one
+   * (`MENTION_PLUGIN_LABEL_SELECTOR`, not a file's before its parent path),
+   * its hint (`english`, by default read as bb wrote it) bb's "<provider>:
+   * <label>" (composer `Wv`). A command's row in the `/` menu has the same
+   * shape and the command's name or description as its hint.
+   */
+  private mentionPluginRow(row: Element, english = this.originalAttribute(row, "title")): boolean {
+    const label = row.querySelector(MENTION_ROW_LABEL);
+    if (english === null || label === null || !label.matches(MENTION_PLUGIN_LABEL_SELECTOR)) return false;
+    if (label.nextElementSibling?.hasAttribute("dir") === true) return false;
+    const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
+    return name.trim().length > 0 && english.length > name.length + 2 && english.endsWith(`: ${name}`);
+  }
+
+  /**
    * The translation of `english`, the `title` of a thread's row in the
    * composer's mention menu (#295), or `null` to keep it as bb wrote it:
    * bb joins the thread's title, the project the row trails with and the
@@ -4481,14 +4553,12 @@ export class Translator {
    * the title optional). The title and the project are names, kept as
    * written; only the relation, read from the badge, is bb's word,
    * translated as the badge is. A hint that does not end in what the row
-   * shows is kept whole. `undefined` for any other element and hint, and
-   * for a hint with a project or a relation that the user's own entry
-   * reads as a whole (#191).
+   * shows is kept whole. `undefined` for any other row, and for a hint
+   * with a project or a relation that the user's own entry reads as a
+   * whole (#191).
    */
-  private mentionThreadHint(element: Element, attribute: string, english: string): string | null | undefined {
-    if (attribute !== "title" || !element.matches(MENTION_ROW) || element.querySelector(MENTION_THREAD_TITLE) === null) {
-      return undefined;
-    }
+  private mentionThreadHint(element: Element, english: string): string | null | undefined {
+    if (element.querySelector(MENTION_THREAD_TITLE) === null) return undefined;
     let rest = english;
     const badge = element.querySelector(MENTION_THREAD_BADGE);
     const project = element.querySelector(MENTION_THREAD_PROJECT);
@@ -4507,7 +4577,9 @@ export class Translator {
       return null;
     }
     if (relation === null) return null;
-    const output = resolveValue(this.dictionary, relation, this.templates, this.contextAt(word!, word!)).output;
+    // Read as the badge's text is, a context entry of its markup included
+    // ("parent", `mention-relation`, #302).
+    const output = resolveValue(this.dictionary, relation, this.templates, this.contextAt(word!.firstChild ?? word!, word!)).output;
     return output === null ? null : `${rest}${MENTION_HINT_SEPARATOR}${output}`;
   }
 

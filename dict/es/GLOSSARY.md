@@ -28,6 +28,7 @@ end. The dictionary awaits a review by a native speaker.
 | thread | hilo | el hilo, los hilos; see Decisions |
 | new thread | nuevo hilo | the button "New thread" → «Nuevo hilo» |
 | child thread / parent thread | hilo hijo / hilo padre | the bare key "Parent" is «Padre» |
+| parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | hilo padre; mismo entorno | lowercase like «hilo hijo»; «mismo entorno» is short already |
 | conversation | conversación | |
 | side chat | chat lateral | also the plugin name |
 | turn | turno | «este turno», «turno del agente» |

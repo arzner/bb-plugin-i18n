@@ -16,6 +16,7 @@ English rather than get the wrong script.
 | thread | 对话 | an agent conversation; “线程” is a programming thread and wrong here |
 | new thread | 新对话 | |
 | child thread / parent thread | 子对话 / 父对话 | the bare key "Parent" is 父级 |
+| parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | 父对话; 同一环境 | like 子对话; 同一环境 is short already |
 | conversation | 对话 | same thing as a thread in bb |
 | side chat | 侧边对话 | also the plugin name |
 | turn | 轮次 | "this turn" → 本轮 |

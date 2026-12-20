@@ -247,6 +247,7 @@
 | Runs git on the environment's machine. Mark files Viewed the way the Diff tab does. | Ejecuta git en la máquina del entorno. Marca archivos como Visto igual que la pestaña Diff. | plugin git (description) | `src/bb-0.51-11.json` |
 | Said | Mensaje | thread-detail (text) | `src/bb-0.52-01.json` |
 | Same as default | Igual que por defecto | plugin push-notifications (inherit) | `src/bb-0.51-10.json` |
+| same env | mismo entorno | plugin composer (same-environment) | `src/bb-0.51-11.json` |
 | same environment | mismo entorno | plugin composer (same-environment) | `src/bb-0.51-11.json` |
 | Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | El mismo sandbox de carpetas, con las solicitudes revisadas automáticamente. Las acciones de alto riesgo aún pueden volver a ti. | thread-and-compose (description) | `src/bb-0.52-01.json` |
 | same parent | mismo padre | plugin composer (same-parent) | `src/bb-0.51-11.json` |
@@ -1006,6 +1007,5 @@
 | This thread only | Solo este hilo | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
 | This thread was deleted. | Este hilo se eliminó. | index (body) | `src/bb-0.51-07.json` |
 | This thread was forked from | Este hilo es un fork de | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
-| This thread's model options are still loading. | Las opciones de modelo de este hilo aún se están cargando. | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

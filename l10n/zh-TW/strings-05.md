@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread's model options are still loading. | 此對話的模型選項仍在載入。 | thread-detail (text) | `src/bb-0.51-07.json` |
 | This thread’s machine was removed. You can still view its history. | 此對話所在的機器已被移除。你仍然可以檢視其歷史記錄。 | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | 此版本與 bb 不相容。 | ToolsView (text) | `src/bb-0.51-07.json` |
 | This version of the bb app can't sign in to bb on its own. | 此版本的 bb 應用程式無法自行登入 bb。 | root-compose (updateReason) | `src/bb-0.52-01.json` |

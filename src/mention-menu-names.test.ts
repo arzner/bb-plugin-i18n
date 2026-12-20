@@ -18,6 +18,7 @@
  */
 import { afterEach, describe, expect, it } from "vitest";
 
+import { CONTEXT } from "./dictionaries/index.js";
 import { contextFor, dictionaryFor, nameHintsFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
 import { translateValue, USER_CONTENT_SELECTOR } from "./translate.js";
 import { Translator } from "./translator.js";
@@ -139,6 +140,9 @@ describe.each(REGISTRY)("names in the composer's mention menu in %s (#295)", (lo
   const templates = patternsFor(locale);
   /** What `locale` makes of one of bb's labels the usual way: an entry, a template, or its English. */
   const bbText = (english: string) => translateValue(dictionary, english, templates) ?? english;
+  /** A relation in its badge: "parent" by its context entry (#302), the others by their entries. */
+  const relationText = (english: string) =>
+    CONTEXT[locale].find((entry) => entry.en === english && entry.value === "mention-relation")?.text ?? bbText(english);
   /** A hint "<prefix>: <name>" in `locale`: the template's words around the name as written. */
   const around = (prefix: string, name: string) => bbText(`${prefix}: Atlas`).replace("Atlas", name);
 
@@ -233,14 +237,16 @@ describe.each(REGISTRY)("names in the composer's mention menu in %s (#295)", (lo
       );
       expect(byId("row-title").textContent).toBe("Plan");
       expect(byId("row-project").textContent).toBe("Plan");
+      expect(relationText(full)).not.toBe(full);
+      expect(relationText(short)).not.toBe(short);
       if (full === short) {
-        expect(byId("row-badge").textContent).toBe(bbText(full));
+        expect(byId("row-badge").textContent).toBe(relationText(full));
       } else {
-        expect(byId("row-full").textContent).toBe(bbText(full));
-        expect(byId("row-short").textContent).toBe(bbText(short));
+        expect(byId("row-full").textContent).toBe(relationText(full));
+        expect(byId("row-short").textContent).toBe(relationText(short));
       }
-      expect(byId("row").getAttribute("title")).toBe(`Plan \u00b7 Plan \u00b7 ${bbText(full)}`);
-      expect(byId("bare").getAttribute("title")).toBe(`Settings \u00b7 ${bbText(full)}`);
+      expect(byId("row").getAttribute("title")).toBe(`Plan \u00b7 Plan \u00b7 ${relationText(full)}`);
+      expect(byId("bare").getAttribute("title")).toBe(`Settings \u00b7 ${relationText(full)}`);
     });
 
     it("keeps a thread's title alone as written, also one that reads as a label", () => {
@@ -328,25 +334,24 @@ describe.each(REGISTRY)("names in the composer's mention menu in %s (#295)", (lo
 
   it("reads a row anew when its icon turns into a name's in place", async () => {
     // bb 0.52 keys its rows by the suggestion's kind and id; a plugin's
-    // item (Zap) that turned into a section's row is read again by the
-    // icon's `data-icon` alone. A name that ends in another template's
-    // words ("{name} actions") reads differently as a section's.
+    // item (Zap, its hint kept as written, #303) that turned into a
+    // section's row is read again by the icon's `data-icon` alone. A name
+    // that ends in another template's words ("{name} actions") reads
+    // differently as a section's.
     const name = "QA section actions";
     const hint = `Section: ${name}`;
     expect(bbText(hint)).not.toBe(around("Section", name));
-    start(list(group("Sections", [row("row", "Zap", label("row", "Today"), hint)])));
-    expect(byId("row-label").textContent).toBe(bbText("Today"));
-    expect(byId("row").getAttribute("title")).toBe(bbText(hint));
+    start(list(group("Sections", [row("row", "Zap", label("row", name), hint)])));
+    expect(byId("row-label").textContent).toBe(name);
+    expect(byId("row").getAttribute("title")).toBe(hint);
     byId("row").querySelector("[data-icon]")!.setAttribute("data-icon", "SectionAdd");
-    byId("row-label").textContent = name;
     await settle();
     expect(byId("row-label").textContent).toBe(name);
     expect(byId("row").getAttribute("title")).toBe(around("Section", name));
     byId("row").querySelector("[data-icon]")!.setAttribute("data-icon", "Zap");
-    byId("row-label").textContent = "Today";
     await settle();
-    expect(byId("row-label").textContent).toBe(bbText("Today"));
-    expect(byId("row").getAttribute("title")).toBe(bbText(hint));
+    expect(byId("row-label").textContent).toBe(name);
+    expect(byId("row").getAttribute("title")).toBe(hint);
   });
 
   it("leaves the same shapes outside the mention menu to the usual reading", () => {
@@ -356,7 +361,7 @@ describe.each(REGISTRY)("names in the composer's mention menu in %s (#295)", (lo
   });
 });
 
-describe("which slots of the mention menu are a name (#291, #295)", () => {
+describe("which slots of the mention menu are a name (#291, #295, #303)", () => {
   const slots = () => ({
     label: byId("row-label").matches(USER_CONTENT_SELECTOR),
     path: document.getElementById("row-path")?.matches(USER_CONTENT_SELECTOR) ?? null,
@@ -367,8 +372,8 @@ describe("which slots of the mention menu are a name (#291, #295)", () => {
     ["a section", "SectionAdd", true],
     ["a file", "File", true],
     ["an attachment", "Paperclip", true],
-    ["a plugin's item", "Zap", false],
-    ["a command", "Terminal", false],
+    ["a plugin's item", "Zap", true],
+    ["a plugin's item with an icon of its own", "Puzzle", true],
   ])("the label of %s (%s): %s", (_, iconName, kept) => {
     document.body.innerHTML = list(group("Group", [row("row", iconName, label("row", "Plan"), "Kind: Plan")]));
     expect(slots().label).toBe(kept);
@@ -386,10 +391,11 @@ describe("which slots of the mention menu are a name (#291, #295)", () => {
     expect(byId("threads").matches(USER_CONTENT_SELECTOR)).toBe(false);
   });
 
-  it("a plugin item's trailing subtitle is not a thread's project", () => {
+  it("a plugin item's trailing subtitle, as its label (#303)", () => {
     document.body.innerHTML = list(
       group("GitHub", [row("row", "Zap", label("row", "Plan"), "GitHub: Plan", projectTrail("row", "Docs"))]),
     );
-    expect(byId("row-project").matches(USER_CONTENT_SELECTOR)).toBe(false);
+    expect(byId("row-label").matches(USER_CONTENT_SELECTOR)).toBe(true);
+    expect(byId("row-project").matches(USER_CONTENT_SELECTOR)).toBe(true);
   });
 });

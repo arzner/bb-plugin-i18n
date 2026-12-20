@@ -5964,6 +5964,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "review required": "Review erforderlich",
   "reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first": "prüft einen GitHub-PR, sieht sich geänderte Dateien an, führt gezielte Tests aus und meldet blockierende Befunde zuerst",
   "rules, hooks that answer \"ask\", and Claude Code's own safety checks.": "Regeln, Hooks, die mit „ask“ antworten, und die eigenen Sicherheitsprüfungen von Claude Code.",
+  "same env": "gleiche Umg.",
   "same environment": "gleiche Umgebung",
   "same parent": "gleicher übergeordneter Thread",
   "scan to open on another device": "scannen, um es auf einem anderen Gerät zu öffnen",
@@ -6341,6 +6342,7 @@ export const context: readonly ContextEntry[] = [
   { en: "Closed", text: "Geschlossen", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
   { en: "error", text: "Fehler", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that failed, in a thread's timeline (\"Ran command npm test 3s error\", #271); the same word elsewhere (a plugin's state or value) stays as written" },
   { en: "interrupted", text: "unterbrochen", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written" },
+  { en: "parent", text: "übergeordneter Thread", condition: "markup", value: "mention-relation", note: "a thread's relation badge in the composer's mention menu (`@`), the thread being the parent of the one being written, like \"child thread\", \"same parent\" (#302); the row's hint \"<title> · parent\" reads it so too. A timeline row's lone \"parent\" is no badge (rows.json)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

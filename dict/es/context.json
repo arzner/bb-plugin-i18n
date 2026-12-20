@@ -136,5 +136,11 @@
     "es": "interrumpido",
     "markup": "timeline-row-status",
     "note": "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written"
+  },
+  {
+    "en": "parent",
+    "es": "hilo padre",
+    "markup": "mention-relation",
+    "note": "a thread's relation badge in the composer's mention menu (`@`), the thread being the parent of the one being written, like \"child thread\", \"same parent\" (#302); the row's hint \"<title> · parent\" reads it so too. A timeline row's lone \"parent\" is no badge (rows.json)"
   }
 ]

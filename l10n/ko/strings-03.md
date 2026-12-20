@@ -687,6 +687,7 @@
 | Panel | 패널 | thread-detail, workspace-route (label, text) | `src/bb-0.51-05.json` |
 | Panel tab | 패널 탭 | ThreadSecondaryPanel (text) | `src/bb-0.51-05.json` |
 | Parent | 상위 | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-05.json` |
+| parent | 상위 스레드<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
 | Parent thread | 상위 스레드 | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Parent thread unavailable | 상위 스레드를 사용할 수 없음 | index (text) | `src/bb-0.51-05.json` |
 | Pass --origin with the address you open bb at. | bb를 여는 주소를 --origin으로 전달하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |

@@ -72,6 +72,11 @@
   "zh-TW": "同一環境"
  },
  {
+  "en": "same env",
+  "zh-TW": "同一環境",
+  "context": "plugin:composer/app · same-environment (the relation badge's short word in a narrow mention menu, #302)"
+ },
+ {
   "en": "same parent",
   "zh-TW": "同一父項"
  },

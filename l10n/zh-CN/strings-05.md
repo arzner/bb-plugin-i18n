@@ -430,6 +430,7 @@
 | Safer files and updates: | 更安全的文件和更新： |  | `src/bb-0.51-04.json` |
 | Said | 消息 | thread-detail (text) | `src/bb-0.52-01.json` |
 | Same as default | 与默认相同 | plugin push-notifications (inherit) | `src/bb-0.51-10.json` |
+| same env | 同一环境 | plugin composer (same-environment) | `src/bb-0.51-08.json` |
 | same environment | 同一环境 | plugin composer (same-environment) | `src/bb-0.51-08.json` |
 | Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | 同样的文件夹沙箱，请求会自动审核。高风险操作仍可能交给你决定。 | thread-and-compose (description) | `src/bb-0.52-01.json` |
 | same parent | 同一父级 | plugin composer (same-parent) | `src/bb-0.51-08.json` |
@@ -1006,6 +1007,5 @@
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb 停止或此插件关闭后仍会保持开启。点击“删除”可将其关闭。 | plugin tailscale (text) | `src/bb-0.51-11.json` |
 | Steer | 引导 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-13.json` |
 | Steer current run (Enter) | 引导当前运行（Enter） |  | `src/bb-0.51-04.json` |
-| Steer failed | 引导失败 | thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
