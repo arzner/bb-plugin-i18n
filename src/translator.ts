@@ -493,6 +493,12 @@ const INLINE_CARD = 'section[data-presentation="inline"]';
 const CHILD_PROMPT_IN_PANEL = ":scope > div:first-child > p > a + span:last-child";
 /** The pieces of a timeline row read to tell a question's row: the lead, the question, the answer. */
 const ROW_PIECES_READ = 3;
+/**
+ * bb 0.52's status of a work summary's steps after the summary (`yL`'s
+ * `summary-status`, summary-status.ts): a wrapper whose one span holds the
+ * counts in the font of a decoration (`mL`).
+ */
+const SUMMARY_STATUS_SELECTOR = 'span[class~="whitespace-pre"]:has(> span[class~="opacity-75"]:only-child)';
 /** Text read from such a piece: longer than any lead of bb's. */
 const ROW_PIECE_TEXT = 64;
 /**
@@ -4037,9 +4043,13 @@ export class Translator {
    * template), the status by the count templates or the lone `{list}` that
    * translate it in the row, and the two are joined as bb joins them
    * (`joinSummaryStatus`); where either stays English, so does the whole
-   * hint (`output` `null`), rather than "Ran {name}" taking "2 commands (1
-   * error)" for a name. `known` says whether an entry knows the summary,
-   * the label that goes missing otherwise. `null` for any other hint.
+   * hint (`output` `null`), also where only a template with a name or a
+   * label reads the summary ("Ran {name}" would take "2 commands, explored
+   * 1 file" for a name). `known` says whether an entry knows the summary,
+   * the label that goes missing otherwise. `null` for any other hint, and
+   * for a hint whose row shows no such status as its last element
+   * (`SUMMARY_STATUS_SELECTOR`, reading the same): an agent's title "Build
+   * (1 error)" stays the agent's.
    */
   private summaryStatusHint(
     element: Element,
@@ -4049,11 +4059,26 @@ export class Translator {
     if (attribute !== "title" || !element.matches(TIMELINE_TITLE_SELECTOR)) return null;
     const split = splitSummaryStatus(english);
     if (split === null) return null;
+    // bb's status is a decoration of its own, the row's last element after
+    // its pieces, that reads the same: an agent's one-piece title "Build (1
+    // error)" has none and is no summary.
+    const decoration = element.lastElementChild;
+    if (
+      decoration === null ||
+      decoration === element.firstElementChild ||
+      !decoration.matches(SUMMARY_STATUS_SELECTOR) ||
+      this.pieceEnglish(decoration) !== split.status
+    ) {
+      return null;
+    }
     const summary = resolveValue(this.dictionary, split.summary, this.templates, this.contextAt(element, element));
     const status = resolveValue(this.dictionary, split.status, this.templates);
     const text = (resolution: Resolution) =>
       resolution.via === undefined || resolution.hit === undefined || resolution.hit.length === 0 ? null : resolution.hit;
-    const summaryText = text(summary);
+    // bb's summary holds counts, never a name: a template that would pass
+    // the rest through as one ("Ran {name}" of "Ran 2 commands, explored 1
+    // file", #263) leaves it English, and the hint with it.
+    const summaryText = summary.template !== undefined && /\{(?:name|label)\d*\}/.test(summary.template) ? null : text(summary);
     const statusText = text(status);
     return {
       output: summaryText === null || statusText === null ? null : joinSummaryStatus(summaryText, statusText),

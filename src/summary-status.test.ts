@@ -158,7 +158,9 @@ describe.each(REGISTRY)("a work summary's status (#264) in %s", (locale) => {
         summaryRow("whole", ["Explored 3 files"], "5 errors") +
         // A summary no entry knows keeps its hint English whole (#263).
         summaryRow("several", ["Explored 3 files, 1 search, edited 2 files"], "1 error") +
-        summaryRow("edited", ["Edited", "3 files"], "4 interrupted"),
+        summaryRow("edited", ["Edited", "3 files"], "4 interrupted") +
+        // Only "Ran {name}" reads this one, the rest as a name: English too.
+        summaryRow("ran-several", ["Ran", "2 commands, explored 1 file"], "1 error"),
     );
     const title = (id: string) => byId(`${id}-title`).getAttribute("title");
     expect(title("ran")).toBe(hintOf("Ran 2 commands", "1 error"));
@@ -166,8 +168,32 @@ describe.each(REGISTRY)("a work summary's status (#264) in %s", (locale) => {
     expect(title("whole")).toBe(hintOf("Explored 3 files", "5 errors"));
     expect(title("several")).toBe("Explored 3 files, 1 search, edited 2 files (1 error)");
     expect(title("edited")).toBe("Edited 3 files (4 interrupted)");
+    expect(title("ran-several")).toBe("Ran 2 commands, explored 1 file (1 error)");
     // Every language translates these summaries ("1 error" is Spanish too).
     for (const id of ["ran", "explored", "whole"]) expect(title(id), id).not.toMatch(/Ran|Explored|errors|interrupted/);
+  });
+
+  it("reads no status in a hint whose row shows none", () => {
+    // A provider's label without a title shows the agent's description as
+    // the one piece (`Bf`), with no status of bb's after it.
+    const onePiece = (id: string, text: string, extra = "") =>
+      `<div data-timeline-row-id="${id}"><div class="flex min-w-0 items-center gap-2">` +
+      `<span id="${id}-title" class="min-w-0 max-w-full text-sm leading-5 inline-flex items-baseline gap-1 overflow-hidden whitespace-nowrap" title="${escape(text)}">` +
+      `<span id="${id}-0" class="${EMPHASIZED}">${escape(text)}</span>${extra}</span></div></div>`;
+    start(
+      onePiece("agent", "Ran 2 commands (1 error)") +
+        // A status that reads otherwise than the hint's is no match either.
+        onePiece(
+          "other",
+          "Ran 2 commands (1 error)",
+          ` <span class="${STATUS_OUTER}"><span class="${STATUS}">2 errors</span></span>`,
+        ),
+    );
+    const title = (id: string) => byId(`${id}-title`).getAttribute("title");
+    const whole = translateValue(dictionary, "Ran 2 commands (1 error)", templates) ?? "Ran 2 commands (1 error)";
+    expect(title("agent")).toBe(whole);
+    expect(title("other")).toBe(whole);
+    expect(title("agent")).not.toBe(hintOf("Ran 2 commands", "1 error"));
   });
 
   it("gives the hint its English back when the plugin stops", () => {

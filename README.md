@@ -1227,15 +1227,21 @@ placeholders:
   {list}" are both templates (a closed step's header, one text node) and
   rows (a group's header). A lone `{list}`, without words around it, is a
   template too, the one template whose words are all its items': counts
-  bb joins as a label of their own. bb 0.52 writes one such label, a work
-  summary's status of its steps after the summary ("1 error", "2 errors,
-  1 interrupted", #264), which the count templates `{n} error|{n} errors`
-  and `{n} interrupted` and the lone `{list}` translate («2 ошибки,
-  прервано: 1»). The row's hint holds the status in parentheses after the
-  summary ("Ran 2 commands (1 error)"): the summary and the status are
-  translated apart and joined again, with full-width parentheses after
-  Chinese or Japanese text («已执行 2 条命令（1 个错误）»), or, where the
-  summary stays English, the whole hint does (`src/summary-status.ts`).
+  bb joins as a label or a piece of their own. bb 0.52 writes a work
+  summary's status of its steps so, after the summary ("1 error", "2
+  errors, 1 interrupted", #264), which the count templates `{n} error|{n}
+  errors` and `{n} interrupted` and the lone `{list}` translate («2
+  ошибки, прервано: 1»); the lone `{list}` also takes the counts after the
+  verb of a denied approval group's header ("Denied" "1 command, 1 tool"),
+  as the count template takes one count there ("Denied" itself has no
+  entry yet, #263). The
+  row's hint holds the status in parentheses after the summary ("Ran 2
+  commands (1 error)"): where the row shows that status as its last
+  element, the summary and the status are translated apart and joined
+  again, with full-width parentheses after Chinese or Japanese text
+  («已运行 2 条命令（1 个错误）»), or, where the summary stays English or
+  only a template with a name reads it ("Ran {name}"), the whole hint
+  stays English (`src/summary-status.ts`).
 - `|` in `en` separates English spellings (singular and plural); any of them
   matches.
 - `|` in the translation separates plural forms in the CLDR order of the
@@ -2057,8 +2063,7 @@ section.
   counts several kinds ("Explored 2 files, 1 search") is translated, each
   count with its own plural form (`{list}`, #122). The status after such a
   summary is translated ("1 error", #264); the row's hint, which holds the
-  summary and the status, reads the summary as the hint without a status
-  does.
+  summary and the status, stays English.
 - The status word of a single row of an agent's work that failed or was
   interrupted ("error", "interrupted" after "Ran command npm test") stays
   English (#271); a work summary's status ("1 error", "2 errors, 1
