@@ -3,6 +3,18 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.41 (bb 0.52.0)
+
+- Settings search: when two entries of a dictionary have English words and
+  a translation that read the same to the search, the index keeps the better
+  one instead of the first (#167): a label over a message or a collected
+  piece of a longer text (`Loading models` over `: Loading models...`, so a
+  query lists it among the labels, ranked by its translation), then a key
+  without punctuation in front (`Archived` over `(archived)`), then the key
+  with less punctuation (`Creating…` over `Creating...`); otherwise the
+  first stays. The list then shows the kept entry's translation, without
+  the other's punctuation. Building the index costs the same.
+
 ## 0.12.39 (bb 0.52.0)
 
 - Russian, three labels of the thread page that stayed English (#258,
