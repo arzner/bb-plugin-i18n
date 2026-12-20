@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Release notes | 릴리스 노트 | plugin skills (label) | `src/bb-0.51-05.json` |
+| released from | 상위 스레드에서 해제됨: | thread-detail (release) | `src/bb-0.51-07.json` |
 | Relevance | 관련성 | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | 다시 불러오기 | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | bb 다시 불러오기 | index (text) | `src/bb-0.51-05.json` |
@@ -247,6 +249,7 @@
 | Runs git on the environment's machine. Mark files Viewed the way the Diff tab does. | 환경의 머신에서 Git을 실행합니다. diff 탭처럼 파일을 확인함으로 표시합니다. | plugin git (description) | `src/bb-0.51-11.json` |
 | Said | 메시지 | thread-detail (text) | `src/bb-0.52-01.json` |
 | Same as default | 기본값과 같음 | plugin push-notifications (inherit) | `src/bb-0.51-10.json` |
+| same env | 같은 환경 | plugin composer (same-environment) | `src/bb-0.51-11.json` |
 | same environment | 같은 환경 | plugin composer (same-environment) | `src/bb-0.51-11.json` |
 | Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | 같은 폴더 샌드박스에서 요청을 자동으로 검토합니다. 위험도가 높은 작업은 여전히 확인을 요청할 수 있습니다. | thread-and-compose (description) | `src/bb-0.52-01.json` |
 | same parent | 같은 상위 스레드 | plugin composer (same-parent) | `src/bb-0.51-11.json` |
@@ -1004,8 +1007,5 @@
 | This thread is unavailable while its machine is being removed. Its history will be preserved. | 머신을 제거하는 동안에는 이 스레드를 사용할 수 없습니다. 기록은 보존됩니다. | plugin-frontend (removing) | `src/bb-0.51-07.json` |
 | This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | 머신 정리가 대기 중이므로 이 스레드를 사용할 수 없습니다. 머신 설정에서 정리를 다시 시도하거나, 머신이 없어졌다면 정리 없이 제거하세요. | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
 | This thread only | 이 스레드만 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| This thread was deleted. | 이 스레드는 삭제되었습니다. | index (body) | `src/bb-0.51-07.json` |
-| This thread was forked from | 이 스레드의 포크 원본: | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
-| This thread's model options are still loading. | 이 스레드의 모델 옵션을 아직 불러오는 중입니다. | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

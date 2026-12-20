@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Release idle agent sessions | Звільняти сеанси агентів, що простоюють | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
+| Release notes | Нотатки до випуску | plugin skills (label) | `src/bb-0.51-05.json` |
 | released from | звільнено від | thread-detail (release) | `src/bb-0.51-07.json` |
 | Relevance | Релевантність | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | Перезавантажити | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
@@ -248,6 +250,7 @@
 | Runs git on the environment's machine. Mark files Viewed the way the Diff tab does. | Запускає git на машині середовища. Позначає файли як переглянуті так само, як вкладка «Диф». | plugin git (description) | `src/bb-0.51-11.json` |
 | Said | Повідомлення | thread-detail (text) | `src/bb-0.52-01.json` |
 | Same as default | Як типово | plugin push-notifications (inherit) | `src/bb-0.51-10.json` |
+| same env | те саме середовище | plugin composer (same-environment) | `src/bb-0.51-11.json` |
 | same environment | те саме середовище | plugin composer (same-environment) | `src/bb-0.51-11.json` |
 | Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | Та сама пісочниця за теками, але запити перевіряються автоматично. Дії з високим ризиком однаково можуть повернутися до тебе. | thread-and-compose (description) | `src/bb-0.52-01.json` |
 | same parent | той самий батьківський тред | plugin composer (same-parent) | `src/bb-0.51-11.json` |
@@ -1004,8 +1007,5 @@
 | This thread is no longer available. | Цей тред більше недоступний. | PluginThreadChat (text) | `src/bb-0.51-07.json` |
 | This thread is unavailable while its machine is being removed. Its history will be preserved. | Цей тред недоступний, поки його машина видаляється. Його історію буде збережено. | plugin-frontend (removing) | `src/bb-0.51-07.json` |
 | This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | Цей тред недоступний, поки очікується очищення машини. Повтори очищення в налаштуваннях машини або прибери машину без очищення, якщо її вже немає. | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
-| This thread only | Лише цей тред | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| This thread was deleted. | Цей тред видалено. | index (body) | `src/bb-0.51-07.json` |
-| This thread was forked from | Цей тред форкнуто з | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

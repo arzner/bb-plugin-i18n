@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.63 (bb 0.52.0)
+## 0.12.65 (bb 0.52.0)
 
 - A row never takes its pieces from separate controls (#164): a
   translated piece in a button, a link, or an element with the role of
@@ -29,6 +29,43 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   large to read whole, and where bb put the first row's words in an
   element of their own off the page. README → Known limitations no
   longer lists it.
+
+## 0.12.64 (bb 0.52.0)
+
+- The Account Pooler's account state reads in all nine languages, in an
+  account's row and in its details dialog (#300): "Exhausted", "Held",
+  "Exhausted · resets in 2h 5m" («Лимит исчерпан · сброс через 2 ч
+  5 мин»), "Exhausted · resets in 45m", "Exhausted · resets Dec 22",
+  "Held · retry at 14:05" („Pausiert · erneuter Versuch um 14:05“). The
+  reset is worded as in the window lines of 0.12.61; the date and the
+  time stay as the browser writes them. A Codex window named by its
+  length, "3 hour", "30 minute", "2 day", reads too («3 часа»).
+- An account's row: "used 3h ago" after the state reads as one sentence
+  («использован 3 ч назад», „verwendet vor 3 Std.“), for each form of
+  the time (#306).
+- An account's plan in the Account Pooler ("Max", "Ultra", "Pro", …), its
+  badge in the row and in the details dialog, stays as the provider names
+  it, as on Settings → Usage (#307); "Max" read «Максимальное» before.
+  bb's own "API key" and "OAuth" there keep their translation.
+- While translating, the Account Pooler's row keeps a longer state in its
+  column, where it wraps (at a wide row it ran into the windows'
+  percentages), and the details dialog's badges wrap on a phone: two CSS
+  rules, taken out again when translation is turned off.
+
+## 0.12.63 (bb 0.52.0)
+
+- The composer's mention menu (`@`): a thread's relation badge "parent"
+  and the short "same env" of a narrow menu read in every language
+  (#302), like "child thread": «родительский тред», „übergeordneter
+  Thread“, „gleiche Umg.“; so does the relation in the row's hint
+  "<title> · <project> · parent". "parent" is a context entry of the
+  badge's markup, so a lone "parent" elsewhere keeps its reading.
+- A plugin's mention provider's item there (an issue, a document, a
+  task) keeps its label, its subtitle and its hint "<provider>: <label>"
+  as written (#303), told by the row's slots and bb's hint, whatever its
+  icon: a task "Today" no longer reads «Сегодня». A command's row in the
+  `/` menu, the same row with the command's name or description as its
+  hint, reads as before.
 
 ## 0.12.62 (bb 0.52.0)
 

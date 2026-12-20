@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Steer | 引导 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-13.json` |
+| Steer current run (Enter) | 引导当前运行（Enter） |  | `src/bb-0.51-04.json` |
+| Steer failed | 引导失败 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Steer pending | 引导待处理 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Steer running threads on Enter | 按 Enter 引导正在运行的对话 |  | `src/bb-0.51-04.json` |
 | Steer when ready | 就绪时引导 | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
@@ -1003,8 +1006,5 @@
 | Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | 为智能体撰写文档。在创建或编辑技能，或修改 AGENTS.md 或 CLAUDE.md 时使用。 |  | `src/bb-0.51-05.json` |
 | Writing file | 正在写入文件 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
 | Writing files | 正在写入文件 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
-| Writing plan | 正在编写计划 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
-| Writing visualization… | 正在编写可视化内容… | plugin inline-vis (text) | `src/bb-0.51-09.json` |
-| Written in models.json | 写在 models.json 中 |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

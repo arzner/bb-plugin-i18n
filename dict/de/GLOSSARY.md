@@ -61,6 +61,7 @@ interface.
 | queue / queued | Warteschlange / einreihen | |
 | child thread | Unter-Thread | |
 | parent thread | übergeordneter Thread | the bare key „Parent“ in the thread info panel is „Eltern“: „Übergeordnet“ gets cut off there |
+| parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | übergeordneter Thread; gleiche Umg. | lowercase like „gleiche Umgebung“; „Umg.“ is Duden's abbreviation |
 | workspace | Arbeitsbereich | |
 | Automatic (…) (a file viewer option) | Auto (…) | „Automatisch (PDF-Viewer)“ gets cut off in Settings → Files |
 | preset | Voreinstellung | |
@@ -575,6 +576,20 @@ The same dialog's line under each usage window (#241) is a row entry: bb's usage
 "· other accounts preferred from <n>%" as "andere Konten bevorzugt ab {n}%". The reset in the words of the usage views' „Zurücksetzung in …“:
 "— · andere Konten bevorzugt ab 98%", "42% · Zurücksetzung in 2 Std. 5 Min. · andere Konten bevorzugt ab 90%"; the other forms „Zurücksetzung in 45 Min.“, „Zurücksetzung: Dec 22“ (the date in the
 browser's format, kept as written).
+
+An account's state (#300), in its row and as the dialog's last badge: "Exhausted" as
+„Limit erreicht“, "Held" as „Pausiert“; with the reset worded as in the window's line above
+(„Limit erreicht · Zurücksetzung in 2 Std. 5 Min.“, „Limit erreicht · Zurücksetzung: Dec 22“) or the time of the next try, kept as the browser
+writes it („Pausiert · erneuter Versuch um 14:05“). A Codex window named by its length, "3 hour",
+"30 minute", "2 day": „3 Stunden, 30 Minuten, 2 Tage“.
+
+The row's "used" and the time since the account was last used (#306) is a row entry
+per form of the time: „verwendet vor 3 Std.“, „gerade eben verwendet“.
+
+The account's plan (#307), the first badge after the label in the row and in the
+dialog ("Max", "Ultra", "Pro", "Team"), is the provider's name and stays as
+written, as on Settings → Usage. bb's own "API key" and "OAuth" in its place, for an
+account without a plan, are labels.
 
 ## Question card with several questions (#180)
 

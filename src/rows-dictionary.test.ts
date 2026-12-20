@@ -63,12 +63,14 @@ const COUNTS = [1, 2, 5, 21];
  * English words a language's glossary keeps on purpose, so a translated slot
  * may show them: Brazilian Portuguese says "branch" («Nova branch») and
  * "issue" («abriu esta issue»), Spanish "plan" («Actualizando» + «plan»),
- * both "plugin" («paso de plugin») and "pull request" (the GitHub plugin's
- * «abrió esta pull request», #253).
+ * both "plugin" («paso de plugin»), "pull request" (the GitHub plugin's
+ * «abrió esta pull request», #253) and "min", their own abbreviation of
+ * the minutes («hace 5 min», «há 5 min»; the Account Pooler's "used 5 min
+ * ago", #306).
  */
 const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
-  "pt-BR": ["branch", "plugin", "issue", "pull", "request"],
-  es: ["plan", "plugin", "pull", "request"],
+  "pt-BR": ["branch", "plugin", "issue", "pull", "request", "min"],
+  es: ["plan", "plugin", "pull", "request", "min"],
 };
 
 describe.each(REGISTRY)("row entries of %s", (locale) => {

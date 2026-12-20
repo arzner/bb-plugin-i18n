@@ -384,8 +384,12 @@ describe.each(REGISTRY)("settings search in %s", (locale) => {
       // One more letter or syllable at the end: a case ending, a particle.
       const inflected = word + chars[chars.length - 1]!;
       const hits = index.search(inflected, 1000);
+      // Each key once as bb compares it, as above: "OPEN" (ОТКРЫТ) may stand
+      // for "Open" (Открыть).
       expect(
-        hits.some((hit) => fold(hit.value, locale) === fold(value, locale)),
+        hits.some(
+          (hit) => fold(hit.value, locale) === fold(value, locale) || fold(hit.key, "en") === fold(key, "en"),
+        ),
         `${inflected} should find ${key} → ${value}`,
       ).toBe(true);
       checked += 1;

@@ -60,6 +60,7 @@ across the whole interface.
 | Laptop, Cloud (machine types in Settings → Machines → a machine → Machine type, next to Desktop and Server) | Ноутбук, Облако |
 | safe mode (plugins) | безопасный режим |
 | parent thread | родительский тред |
+| parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | родительский тред, like «дочерний тред»; «то же окружение» (no common short form) |
 | Parent (bare key in the thread info panel) | Родитель |
 | Default (an option) | Стандарт |
 | Default (badge of the default provider, Settings → Providers; `context.json`) | По умолчанию |
@@ -589,6 +590,20 @@ The same dialog's line under each usage window (#241) is a row entry: bb's usage
 "· other accounts preferred from <n>%" as "с {n}% предпочитаются другие аккаунты". The reset in the words of the usage views' «Сброс через …» in lower case:
 "— · с 98% предпочитаются другие аккаунты", "42% · сброс через 2 ч 5 мин · с 90% предпочитаются другие аккаунты"; the other forms «сброс через 45 мин», «сброс: Dec 22» (the date in the
 browser's format, kept as written).
+
+An account's state (#300), in its row and as the dialog's last badge: "Exhausted" as
+«Лимит исчерпан», "Held" as «Приостановлен»; with the reset worded as in the window's line above
+(«Лимит исчерпан · сброс через 2 ч 5 мин», «Лимит исчерпан · сброс: Dec 22») or the time of the next try, kept as the browser
+writes it («Приостановлен · повтор в 14:05»). A Codex window named by its length, "3 hour",
+"30 minute", "2 day": «3 часа, 30 минут, 2 дня».
+
+The row's "used" and the time since the account was last used (#306) is a row entry
+per form of the time: «использован 3 ч назад», «использован только что».
+
+The account's plan (#307), the first badge after the label in the row and in the
+dialog ("Max", "Ultra", "Pro", "Team"), is the provider's name and stays as
+written, as on Settings → Usage. bb's own "API key" and "OAuth" in its place, for an
+account without a plan, are labels.
 
 ## Question card with several questions (#180)
 

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Project ids whose rows are collapsed. | Свёрнутые строки проектов (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
+| Project information | Информация о проекте | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
 | Project name | Название проекта | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
 | Project name: | Имя проекта: | ProjectPathDialog (text) | `src/batch4.json` |
 | Project path | Путь к проекту | ProjectPathDialog, RemotePathBrowser (aria-label) | `core.json` |
@@ -638,6 +640,7 @@
 | Said | Сообщение | thread-detail (text) | `src/bb-0.52-01.json` |
 | Salem Sayed Abdel Gawad | *kept in English on purpose* |  | `src/wave2-04.json` |
 | Same as default | Как по умолчанию | plugin push-notifications (inherit) | `src/bb-0.50-plugins.json` |
+| same env | то же окружение | plugin composer (same-environment) | `src/bb-0.50-plugins.json` |
 | same environment | то же окружение | plugin composer (same-environment) | `src/bb-0.50-plugins.json` |
 | Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | Та же песочница по папкам, но запросы проверяются автоматически. Действия с высоким риском всё равно могут вернуться к тебе. | thread-and-compose (description) | `src/bb-0.52-01.json` |
 | same parent | тот же родитель | plugin composer (same-parent) | `src/bb-0.50-plugins.json` |
@@ -1004,8 +1007,5 @@
 | Show or hide the secondary panel. | Показать или скрыть дополнительную панель. | app-command-metadata (text) | `src/wave2-04.json` |
 | Show or replace the Keep Awake host selection | Показать или заменить выбор хостов для «Не давать уснуть» | plugin keep-awake (summary) | `core.json` |
 | Show pairing code | Показать код сопряжения | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Show plugin metadata, such as pull request status, on each thread row. | Показывать метаданные плагинов, например статус пул-реквеста, в каждой строке треда. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Show project groups that have no visible threads when organized by project. | Показывать группы проектов без видимых тредов при организации по проектам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Show projects that keep warm worktrees | Показать проекты с готовыми рабочими деревьями | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

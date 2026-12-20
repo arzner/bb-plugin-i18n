@@ -24,6 +24,7 @@ a few Taiwanese words read better there than Simplified characters or English.
 | thread | 對話 | an agent conversation; 執行緒 is a programming thread and wrong here |
 | new thread | 新對話 | |
 | child thread / parent thread | 子對話 / 父對話 | the bare key "Parent" is 父項 |
+| parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | 父對話; 同一環境 | like 子對話; 同一環境 is short already |
 | conversation | 對話 | same thing as a thread in bb |
 | side chat | 側邊對話 | also the plugin name |
 | turn | 回合 | "this turn" → 本回合 |
@@ -794,6 +795,20 @@ The same dialog's line under each usage window (#241) is a row entry: bb's usage
 "· other accounts preferred from <n>%" as "用量達到 {n}% 時優先使用其他帳號". The reset in the words of the usage views' 「…後重設」:
 "— · 用量達到 98% 時優先使用其他帳號", "42% · 2 小時 5 分鐘後重設 · 用量達到 90% 時優先使用其他帳號"; the other forms 「45 分鐘後重設」, 「重設時間：Dec 22」 (the date in the
 browser's format, kept as written).
+
+An account's state (#300), in its row and as the dialog's last badge: "Exhausted" as
+「限額已用盡」, "Held" as 「已暫停」; with the reset worded as in the window's line above
+(「限額已用盡 · 2 小時 5 分鐘後重設」, 「限額已用盡 · 重設時間：Dec 22」) or the time of the next try, kept as the browser
+writes it (「已暫停 · 14:05 重試」). A Codex window named by its length, "3 hour",
+"30 minute", "2 day": 「3 小時、30 分鐘、2 天」.
+
+The row's "used" and the time since the account was last used (#306) is a row entry
+per form of the time: 「上次使用 3 小時前」, 「上次使用 剛剛」.
+
+The account's plan (#307), the first badge after the label in the row and in the
+dialog ("Max", "Ultra", "Pro", "Team"), is the provider's name and stays as
+written, as on Settings → Usage. bb's own "API key" and "OAuth" in its place, for an
+account without a plan, are labels.
 
 ## Question card with several questions (#180)
 

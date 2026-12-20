@@ -48,6 +48,7 @@ conectar», «Ela se fecha sozinha».
 | new thread | nova conversa | the button "New thread" → «Nova conversa» |
 | New (the divider above unread messages in a thread; `context.json`) | Novas | agrees with the aria-label «Novas mensagens»; elsewhere "New" stays «Novo» |
 | child thread / parent thread | conversa filha / conversa mãe | the bare key "Parent" is «Mãe» |
+| parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | conversa mãe; mesmo ambiente | lowercase like «conversa filha»; no common short form of «ambiente» |
 | conversation | conversa | the same word: in bb a thread is a conversation |
 | side chat | chat lateral | also the plugin name |
 | turn | turno | «este turno», «turno do agente» |
@@ -743,6 +744,20 @@ The same dialog's line under each usage window (#241) is a row entry: bb's usage
 "· other accounts preferred from <n>%" as "a partir de {n}% outras contas têm preferência". The reset in the words of the usage views' “Redefinição em …” in lower case:
 "— · a partir de 98% outras contas têm preferência", "42% · redefinição em 2 h 5 min · a partir de 90% outras contas têm preferência"; the other forms “redefinição em 45 min”, “redefinição: Dec 22” (the date in the
 browser's format, kept as written).
+
+An account's state (#300), in its row and as the dialog's last badge: "Exhausted" as
+“Limite esgotado”, "Held" as “Em pausa”; with the reset worded as in the window's line above
+(“Limite esgotado · redefinição em 2 h 5 min”, “Limite esgotado · redefinição: Dec 22”) or the time of the next try, kept as the browser
+writes it (“Em pausa · nova tentativa: 14:05”). A Codex window named by its length, "3 hour",
+"30 minute", "2 day": “3 horas, 30 minutos, 2 dias”.
+
+The row's "used" and the time since the account was last used (#306) is a row entry
+per form of the time: “usada há 3 h”, “usada agora mesmo”.
+
+The account's plan (#307), the first badge after the label in the row and in the
+dialog ("Max", "Ultra", "Pro", "Team"), is the provider's name and stays as
+written, as on Settings → Usage. bb's own "API key" and "OAuth" in its place, for an
+account without a plan, are labels.
 
 ## Question card with several questions (#180)
 

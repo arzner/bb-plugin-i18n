@@ -1684,7 +1684,6 @@
  "requires environmentKind new-worktree",
  "retryOfRequestId and retryAttempt must be present together or absent together",
  "runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures",
- "same env",
  "script must be a string",
  "script must be at most 65536 characters",
  "script must be valid UTF-8 (no lone surrogates)",

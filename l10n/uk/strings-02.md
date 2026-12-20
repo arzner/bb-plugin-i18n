@@ -309,6 +309,7 @@
 | Execution environment | Середовище виконання | plugin tasks (aria-label, label) | `src/bb-0.51-08.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | Параметри виконання змінилися; сеанс Claude перебудовано, щоб застосувати їх. | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Exercise and inspect bb plugin API surfaces during development. | Випробовуй і досліджуй поверхні API плагінів bb під час розробки. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-08.json` |
+| Exhausted | Ліміт вичерпано |  | `core.json` |
 | Existing environment id, or a folder path on the calling thread's machine (hostless threads must pass --host) | ID наявного середовища або шлях до теки на машині треду, що викликає (треди без хоста мають передати --host) | plugin automations (description) | `src/bb-0.52-02.json` |
 | Existing worktree | Наявне робоче дерево | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Existing worktree: | Наявне робоче дерево: | plugin environment-git-worktree (label) | `src/bb-0.51-08.json` |
@@ -706,6 +707,7 @@
 | Headers supplied by a command cannot be imported. | Заголовки, які задає команда, імпортувати не можна. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | Заголовок | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Headless browser | Браузер без інтерфейсу | plugin browser-automation (text) | `src/bb-0.51-09.json` |
+| Held | Призупинено |  | `core.json` |
 | Help | Довідка | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | Довідка й спільнота | index (label) | `src/bb-0.52-01.json` |
 | Hibernate after idle (minutes) | Гібернація після простою (хвилини) | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
@@ -1010,7 +1012,5 @@
 | Loading earlier activity... | Завантаження попередньої активності... | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading embedded HTML | Завантаження вбудованого HTML | thread-detail (aria-label) | `src/bb-0.51-03.json` |
 | Loading environments | Завантаження середовищ | root-compose (text, label) | `src/bb-0.51-03.json` |
-| Loading file preview | Завантаження перегляду файлу | workspace-route (aria-label) | `src/bb-0.51-03.json` |
-| Loading files… | Завантаження файлів… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

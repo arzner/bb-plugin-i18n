@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Installed version unknown; requires a newer version | インストール済みのバージョンは不明です（より新しいバージョンが必要です） |  | `src/bb-0.51-03.json` |
+| Installed: | インストール済み： |  | `src/bb-0.51-03.json` |
 | Installing | インストール中 | plugin skills (text) | `src/bb-0.51-03.json` |
 | Installing plugin… | プラグインをインストールしています… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
 | Installing… | インストールしています… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
@@ -933,6 +935,7 @@
 | Panel | パネル | thread-detail, workspace-route (label, text) | `src/bb-0.51-04.json` |
 | Panel tab | パネルタブ | ThreadSecondaryPanel (text) | `src/bb-0.51-04.json` |
 | Parent | 親 | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-04.json` |
+| parent | 親スレッド<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
 | Parent Account Pooler available | 親の Account Pooler を利用可能 | plugin account-pool (label) | `src/bb-0.52-03.json` |
 | Parent thread | 親スレッド | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-04.json` |
 | Parent thread unavailable | 親スレッドを利用できません | index (text) | `src/bb-0.51-04.json` |
@@ -1012,7 +1015,5 @@
 | Plugin cache is already clean | プラグインのキャッシュはすでにクリーンです | index (text) | `src/bb-0.51-04.json` |
 | Plugin categories | プラグインのカテゴリ | ToolsView (aria-label) | `src/bb-0.51-04.json` |
 | Plugin commands | プラグインコマンド | SettingsView (label) | `src/bb-0.51-04.json` |
-| Plugin details | プラグインの詳細 | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-04.json` |
-| Plugin Development | プラグイン開発 | marketplace (displayName) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

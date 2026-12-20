@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6036 |
+| translated | 6039 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 217 |
+| templates | 224 |
 | hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 21 |
-| sentences translated as one unit | 77 |
+| context-dependent translations | 22 |
+| sentences translated as one unit | 81 |
 | window titles | 40 |
 
 ## Strings
@@ -69,12 +69,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Commit created |
-| [2](strings-02.md) | Commit failed | Fetching |
-| [3](strings-03.md) | Fetching page | Needs a key |
-| [4](strings-04.md) | Needs attention | Reading file |
-| [5](strings-05.md) | Reading shell output | Steer failed |
-| [6](strings-06.md) | Steer pending | Written in models.json |
-| [7](strings-07.md) | Written when you use the Commit action. | 🧠 Extended |
+| [2](strings-02.md) | Commit failed | Fetched: |
+| [3](strings-03.md) | Fetching | Navigation couldn't load. |
+| [4](strings-04.md) | Navigation rail, reusable prompts, and n… | Reading |
+| [5](strings-05.md) | Reading and decrypting cookies. macOS ma… | Stays on if bb stops or this plugin is t… |
+| [6](strings-06.md) | Steer | Writing files |
+| [7](strings-07.md) | Writing plan | 🧠 Extended |
 
 ## Templates
 
@@ -216,6 +216,13 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Daily limit · `{name}` | 每日限额 · `{name}` |
 | `{n}` day limit | `{n}` 天限额 |
 | `{n}` hour limit | `{n}` 小时限额 |
+| Exhausted · resets in `{n}`h `{n2}`m | 限额已用尽 · `{n}` 小时 `{n2}` 分钟后重置 |
+| Exhausted · resets in `{n}`m | 限额已用尽 · `{n}` 分钟后重置 |
+| Exhausted · resets `{name}` | 限额已用尽 · 重置时间：`{name}` |
+| Held · retry at `{name}` | 已暂停 · `{name}` 重试 |
+| `{n}` hour | `{n}` 小时 |
+| `{n}` minute | `{n}` 分钟 |
+| `{n}` day | `{n}` 天 |
 | Column `{n}` | 列 `{n}` |
 | Showing the first `{n}` rows. | 仅显示前 `{n}` 行。 |
 | Showing the first `{n}` columns. | 仅显示前 `{n}` 列。 |
@@ -444,6 +451,7 @@ else the string's own row applies.
 | Closed | as the word of bb's markup "github-issue-state-choice" | 已关闭 | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
 | error | as the word of bb's markup "timeline-row-status" | 错误 | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
 | interrupted | as the word of bb's markup "timeline-row-status" | 已中断 | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
+| parent | as the word of bb's markup "mention-relation" | 父对话 | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
 
 ## Sentences translated as one unit
 
@@ -533,6 +541,10 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ · resets in `{n}`h `{n2}`m │ · other accounts preferred from │ `{n3}` │ % | \[…\] │ · `{n}` 小时 `{n2}` 分钟后重置 │ · 用量达到 │ `{n3}` │ % 时优先使用其他账号 | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<h\>h \<m\>m", " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 | \[…\] │ · resets in `{n}`m │ · other accounts preferred from │ `{n2}` │ % | \[…\] │ · `{n}` 分钟后重置 │ · 用量达到 │ `{n2}` │ % 时优先使用其他账号 | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<m\>m" (under an hour), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 | \[…\] │ · resets `{name}` │ · other accounts preferred from │ `{n}` │ % | \[…\] │ · 重置时间：`{name}` │ · 用量达到 │ `{n}` │ % 时优先使用其他账号 | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets \<date\>" (a day or more away; the date in the browser's format, kept as written), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
+| used │ just now | 上次使用 │ 刚刚 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); just now |
+| used │ `{n}` min ago | 上次使用 │ `{n}` 分钟前 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under an hour |
+| used │ `{n}`h ago | 上次使用 │ `{n}` 小时前 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under a day |
+| used │ `{n}`d ago | 上次使用 │ `{n}` 天前 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
 
 ## Window titles
 

@@ -24,6 +24,7 @@ whole interface. Language code `ja` (directory `dict/ja/`, dictionary field
 | thread | スレッド | an agent conversation; both sources and Japanese AI tools say スレッド |
 | new thread | 新しいスレッド | button: 新規スレッド where space is short |
 | child thread / parent thread | 子スレッド / 親スレッド | the bare key "Parent" is 親 |
+| parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | 親スレッド; 同じ環境 | like 子スレッド; 同じ環境 is short already |
 | conversation | 会話 | where English says conversation |
 | side chat | サイドチャット | also the plugin name |
 | turn | ターン | "this turn" → このターン |
@@ -675,6 +676,20 @@ The same dialog's line under each usage window (#241) is a row entry: bb's usage
 "· other accounts preferred from <n>%" as "{n}%以上でほかのアカウントを優先". The reset in the words of the usage views' 「…後にリセット」:
 "— · 98%以上でほかのアカウントを優先", "42% · 2時間5分後にリセット · 90%以上でほかのアカウントを優先"; the other forms 「45分後にリセット」, 「リセット：Dec 22」 (the date in the
 browser's format, kept as written).
+
+An account's state (#300), in its row and as the dialog's last badge: "Exhausted" as
+「上限に到達」, "Held" as 「保留中」; with the reset worded as in the window's line above
+(「上限に到達 · 2時間5分後にリセット」, 「上限に到達 · リセット：Dec 22」) or the time of the next try, kept as the browser
+writes it (「保留中 · 14:05に再試行」). A Codex window named by its length, "3 hour",
+"30 minute", "2 day": 「3時間、30分、2日間」.
+
+The row's "used" and the time since the account was last used (#306) is a row entry
+per form of the time: 「最終使用 3時間前」, 「最終使用 たった今」.
+
+The account's plan (#307), the first badge after the label in the row and in the
+dialog ("Max", "Ultra", "Pro", "Team"), is the provider's name and stays as
+written, as on Settings → Usage. bb's own "API key" and "OAuth" in its place, for an
+account without a plan, are labels.
 
 ## Question card with several questions (#180)
 

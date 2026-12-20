@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Memory details | Подробности памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
+| Memory files | Файлы памяти |  | `src/wave6.json` |
 | Memory importance | Важность памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Memory kind | Вид памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Memory summary | Краткое содержание памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
@@ -761,6 +763,7 @@
 | panel === null ? null : ( | *same as English* |  | `src/wave2-12.json` |
 | Panel tab | Вкладка панели | ThreadSecondaryPanel (text) | `src/wave2-10.json` |
 | Parent | Родитель | ThreadInfoEntries, thread-detail (label, verb) | `src/batch3.json` |
+| parent | родительский тред<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
 | Parent Account Pooler available | Доступен родительский Account Pooler | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
 | Parent change operation message requires a status | Сообщению об операции смены родителя нужен статус |  | `src/wave2-10.json` |
 | Parent thread | Родительский тред | ThreadInfoEntries, thread-detail (text, title) | `src/wave2-01.json` |
@@ -1012,7 +1015,5 @@
 | Project folder not found | Папка проекта не найдена |  | `src/batch2.json` |
 | Project ID | ID проекта | ProjectDetailSettingsView (label) | `src/bb-0.50.json` |
 | Project id, as \`bb project list\` prints it | ID проекта, как его выводит \`bb project list\` | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
-| Project ids whose rows are collapsed. | Свёрнутые строки проектов (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
-| Project information | Информация о проекте | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

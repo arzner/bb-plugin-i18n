@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading files… | Carregando arquivos… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
+| Loading folders… | Carregando pastas… | root-compose (message) | `src/bb-0.51-03.json` |
 | Loading footer customization | Carregando personalização do rodapé | index (aria-label) | `src/bb-0.51-03.json` |
 | Loading hosts… | Carregando hosts… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
 | Loading image | Carregando imagem | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
@@ -687,6 +689,7 @@
 | Panel | Painel | thread-detail, workspace-route (label, text) | `src/bb-0.51-05.json` |
 | Panel tab | Aba do painel | ThreadSecondaryPanel (text) | `src/bb-0.51-05.json` |
 | Parent | Mãe | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-05.json` |
+| parent | conversa mãe<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
 | Parent thread | Conversa mãe | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Parent thread unavailable | Conversa mãe indisponível | index (text) | `src/bb-0.51-05.json` |
 | Pass --origin with the address you open bb at. | Passe --origin com o endereço em que você abre o bb. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
@@ -1012,7 +1015,5 @@
 | Relaunch failed | Falha ao reiniciar | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release details are unavailable. You can still download the APK. | Os detalhes da versão não estão disponíveis. Você ainda pode baixar o APK. | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release idle agent sessions | Liberar sessões ociosas de agentes | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
-| Release notes | Notas da versão | plugin skills (label) | `src/bb-0.51-05.json` |
-| released from | liberada de | thread-detail (release) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

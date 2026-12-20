@@ -213,17 +213,68 @@ export const MENTION_NAME_LABEL_SELECTOR = MENTION_NAME_ICONS.map(
  * bb renders the same way under the same name ("Personal", hint "Project:
  * Personal") and orders by name and id, so nothing in the markup tells
  * bb's Personal from a person's project named "Personal": the label is
- * kept as written there too. A plugin's mention provider may give its
- * items one of these icons as well (`PluginMentionItem.icon`, rendered by
- * bb's same Icon); its item's title is the provider's content (a
- * resource's, a document's name), kept as written like any name. bb's own
- * words there (the group headings, "No matching mentions", the relation
- * badge) are no such slot.
+ * kept as written there too. A plugin's mention provider's item (#303) is
+ * the provider's content, its label and its subtitle kept as written
+ * (`MENTION_PLUGIN_ITEM_SELECTOR`), whatever its icon. bb's own words there
+ * (the group headings, "No matching mentions", the relation badge) are no
+ * such slot.
  */
 export const MENTION_NAME_SELECTOR = [
   MENTION_NAME_LABEL_SELECTOR,
   `${MENTION_ROW_CONTENT} > span[dir="rtl"]`,
   `${MENTION_ROW_CONTENT} > [data-icon="UserRound"]:first-child + .bb-thread-title + span.truncate`,
+].join(", ");
+
+/**
+ * The label of a row of the composer's mention menu shaped as a plugin's
+ * mention provider's item (bb 0.52 composer `pO` and `of`, `kind:
+ * "plugin"`, #303; `MENTION_PLUGIN_ITEM_SELECTOR`): the span right after
+ * the row's icon, which bb renders for any item's icon
+ * (`PluginMentionItem.icon`: Zap by default, one of bb's icons, the
+ * plugin's own, or an image's mask, `data-plugin-icon-asset`), the row's
+ * last span or before a trailing span, the last. A thread's title is no
+ * such span
+ * (`.bb-thread-title`); a command's name with a description or an
+ * argument hint has them after it in a `span.flex` of their own. A
+ * command's name alone (the `/` menu, the same `of`) and a file's label
+ * before its parent path (`span.truncate[dir="rtl"]`) have this shape too:
+ * the translator tells a plugin's item by its hint (`namedByBb`,
+ * `mentionPluginHint`).
+ */
+export const MENTION_PLUGIN_LABEL_SELECTOR = `${MENTION_ROW_CONTENT}:has(> span.truncate:last-child) > :first-child + span.truncate:not(.bb-thread-title)`;
+
+/**
+ * A plugin's mention provider's item in the composer's mention menu (#303):
+ * its label (`MENTION_PLUGIN_LABEL_SELECTOR`) and the subtitle it may trail
+ * with (`PluginMentionItem.subtitle`, rendered like a thread's project, bb's
+ * `uO`, the row's last span): an issue's or a document's title, a resource's
+ * name, a note's folder, the provider's content, kept as written whatever
+ * the item's icon. A row of this shape is a plugin's item only where its
+ * hint is bb's "<provider>: <label>" (composer `Wv`), which the translator
+ * reads as bb wrote it (`namedByBb`): a command's row in the `/` menu has
+ * the command's name or description there, and its name is read as
+ * before: the usual way, or kept where one of bb's icons of a name leads it
+ * (a plugin's command may pick Folder, `MENTION_NAME_LABEL_SELECTOR`;
+ * #313). A row of one of bb's kinds shaped the same way (a project's, a
+ * section's, an attachment's, a file's at the top of its folder) keeps its
+ * label anyway (`MENTION_NAME_LABEL_SELECTOR`). The provider's label, the
+ * group's heading, is read the usual way.
+ */
+export const MENTION_PLUGIN_ITEM_SELECTOR = [
+  MENTION_PLUGIN_LABEL_SELECTOR,
+  `${MENTION_ROW_CONTENT} > :first-child + span.truncate:not(.bb-thread-title) + span.truncate:not([dir]):last-child`,
+].join(", ");
+
+/**
+ * The relation badge of a thread's row in the composer's mention menu
+ * (composer `lO`, words from `Kv` and `sO`, #302): bb's Badge pushed to the
+ * row's end, its word in `span.min-w-0`, or, where the short word for a
+ * narrow menu differs ("same environment", "same env"), the full and the
+ * short word in a span each.
+ */
+export const MENTION_RELATION_SELECTOR = [
+  "[data-promptbox-typeahead-menu] button[title] > div > span.ml-auto > span > span.min-w-0",
+  "[data-promptbox-typeahead-menu] button[title] > div > span.ml-auto > span > span.min-w-0 > span",
 ].join(", ");
 
 /**
@@ -1183,6 +1234,10 @@ export const CONTEXT_MARKUP_SELECTORS: Readonly<Record<string, string>> = {
   // last. A work summary's status ("1 error") is the same span, with
   // counts its templates read.
   "timeline-row-status": TIMELINE_ROW_STATUS_SELECTOR,
+  // A thread's relation badge in the composer's mention menu (#302, composer
+  // `lO`): "parent", which a timeline row writes too (its fallback for a
+  // change that names no parent, read by rows.json there).
+  "mention-relation": MENTION_RELATION_SELECTOR,
 };
 
 /**
@@ -1204,6 +1259,34 @@ export const ACCOUNT_LABEL_SELECTOR =
  * (`accountDialogTitle`).
  */
 export const ACCOUNT_DIALOG_SELECTOR = '[role="dialog"][data-bb-plugin="account-pool"]';
+
+/**
+ * The first line of an account's row in the Account Pooler: the label
+ * (`ACCOUNT_LABEL_SELECTOR`), the account's email where it differs from
+ * the label, then bb's badges (`Mo`, `vl`: `span.rounded-sm`): the plan,
+ * "Active", "Extra usage available".
+ */
+const ACCOUNT_ROW_HEAD =
+  '[data-bb-plugin="account-pool"] div:has(> button[aria-roledescription="sortable"]:first-child) > div:last-child > button:first-child > div:first-child > div:first-child';
+
+/**
+ * An account's plan in the Account Pooler (bb 0.52 `account-pool`, `bl`):
+ * the first badge after the label (and the email) in the account's row,
+ * and the first badge of an account's details dialog (the plan, "Active",
+ * the state). It is "Ultra", "Max" or the provider's subscription type
+ * with a capital ("Pro", "Team"), a name like `PROVIDER_PLAN_SELECTOR`
+ * (#307); without one it is bb's "API key" or "OAuth"
+ * (`ACCOUNT_PLAN_FALLBACKS`), which stays a label. Part of
+ * `USER_CONTENT_SELECTOR`.
+ */
+export const ACCOUNT_PLAN_SELECTOR = [
+  `${ACCOUNT_ROW_HEAD} > span:first-child + span.rounded-sm`,
+  `${ACCOUNT_ROW_HEAD} > span:first-child + span:not(.rounded-sm) + span.rounded-sm`,
+  `${ACCOUNT_DIALOG_SELECTOR} div.flex.items-center.gap-2 > span.rounded-sm:first-child`,
+].join(",");
+
+/** What bb writes as an account's plan where the provider names none (`bl`): its own labels. */
+export const ACCOUNT_PLAN_FALLBACKS: readonly string[] = ["API key", "OAuth"];
 
 /**
  * Names a person gives in bb's built-in plugins, where the name hints of
@@ -1238,7 +1321,7 @@ export const PLUGIN_RESOURCE_NAME_SELECTOR = [
  * file's cells (`CSV_CELL_SELECTOR`); the words an agent wrote into the card
  * of its question (`AGENT_CONTENT_SELECTOR`); and the plan and the account a
  * provider names (`PROVIDER_PLAN_SELECTOR`, `USAGE_PANEL_PLAN_SELECTOR`,
- * `ACCOUNT_NAME_SELECTOR`). Such a name or answer
+ * `ACCOUNT_PLAN_SELECTOR`, `ACCOUNT_NAME_SELECTOR`). Such a name or answer
  * may read exactly like a label ("Question", "Settings", "Today"), so a
  * dictionary hit there proves nothing, and a translated name is one its
  * owner no longer recognizes.
@@ -1303,8 +1386,9 @@ export const USER_CONTENT_SELECTOR = [
   ARCHIVED_GROUP_NAME_SELECTOR,
   // A project's, a section's, a folder's, a file's or an attachment's
   // name, a file's parent path and a thread's project in the composer's
-  // mention menu.
+  // mention menu; a plugin's mention item's label and subtitle there.
   MENTION_NAME_SELECTOR,
+  MENTION_PLUGIN_ITEM_SELECTOR,
   // The last crumb of a project's settings page: Settings › Projects ›
   // name (before the name is known, the crumbs end at "Projects").
   'li:has(> a[href$="/settings/projects"]) + li > [aria-current="page"]',
@@ -1353,6 +1437,9 @@ export const USER_CONTENT_SELECTOR = [
   AGENT_CONTENT_SELECTOR,
   PROVIDER_PLAN_SELECTOR,
   USAGE_PANEL_PLAN_SELECTOR,
+  // An account's plan in the Account Pooler's row and details dialog;
+  // bb's "API key" and "OAuth" there are labels (`namedByBb`).
+  ACCOUNT_PLAN_SELECTOR,
   // An account's name in the usage panel and on Settings → Usage.
   ACCOUNT_NAME_SELECTOR,
 ].join(",");

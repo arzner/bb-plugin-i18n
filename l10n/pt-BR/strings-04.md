@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Release notes | Notas da versão | plugin skills (label) | `src/bb-0.51-05.json` |
+| released from | liberada de | thread-detail (release) | `src/bb-0.51-07.json` |
 | Relevance | Relevância | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | Recarregar | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | Recarregar o bb | index (text) | `src/bb-0.51-05.json` |
@@ -247,6 +249,7 @@
 | Runs git on the environment's machine. Mark files Viewed the way the Diff tab does. | Roda o git na máquina do ambiente. Marque arquivos como Vistos do mesmo jeito que a aba Diff. | plugin git (description) | `src/bb-0.51-11.json` |
 | Said | Mensagem | thread-detail (text) | `src/bb-0.52-01.json` |
 | Same as default | Igual ao padrão | plugin push-notifications (inherit) | `src/bb-0.51-10.json` |
+| same env | mesmo ambiente | plugin composer (same-environment) | `src/bb-0.51-11.json` |
 | same environment | mesmo ambiente | plugin composer (same-environment) | `src/bb-0.51-11.json` |
 | Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | O mesmo sandbox de pastas, com solicitações revisadas automaticamente. Ações de alto risco ainda podem voltar para você. | thread-and-compose (description) | `src/bb-0.52-01.json` |
 | same parent | mesma mãe | plugin composer (same-parent) | `src/bb-0.51-11.json` |
@@ -1004,8 +1007,5 @@
 | This thread is unavailable while its machine is being removed. Its history will be preserved. | Esta conversa fica indisponível enquanto a máquina dela é removida. O histórico será preservado. | plugin-frontend (removing) | `src/bb-0.51-07.json` |
 | This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | Esta conversa fica indisponível enquanto a limpeza da máquina está pendente. Tente a limpeza de novo nos ajustes da máquina, ou remova a máquina sem limpeza se ela não existir mais. | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
 | This thread only | Só esta conversa | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| This thread was deleted. | Esta conversa foi excluída. | index (body) | `src/bb-0.51-07.json` |
-| This thread was forked from | Esta conversa é um fork de | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
-| This thread's model options are still loading. | As opções de modelo desta conversa ainda estão carregando. | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Navigation rail, reusable prompts, and notification controls | 导航侧轨、可复用的提示词和通知控制 | SettingsView (headline) | `src/bb-0.51-12.json` |
+| Needs a key | 需要密钥 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Needs attention | 需要关注 | ToolsView (label) | `src/bb-0.51-06.json` |
 | needs attention | 需要关注 |  | `core.json` |
 | Needs configuration | 需要配置 | ToolsView, plugin plugin-api-docs (anchor, text, label) | `src/bb-0.51-06.json` |
@@ -583,6 +585,7 @@
 | Panel | 面板 | thread-detail, workspace-route (label, text) | `src/bb-0.51-14.json` |
 | Panel tab | 面板标签页 | ThreadSecondaryPanel (text) | `src/bb-0.51-14.json` |
 | Parent | 父级 | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-14.json` |
+| parent | 父对话<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
 | Parent Account Pooler available | 有可用的父级 Account Pooler | plugin account-pool (label) | `src/bb-0.51-03.json` |
 | Parent change operation message requires a status | 父级变更操作消息需要状态 |  | `src/bb-0.51-03.json` |
 | Parent thread | 父对话 | ThreadInfoEntries, thread-detail (text, title) | `src/bb-0.51-14.json` |
@@ -1009,7 +1012,5 @@
 | Read x | 已读取 x |  | `src/bb-0.51-04.json` |
 | Read-only shared skill | 只读的共享技能 | plugin skills (text) | `src/bb-0.51-14.json` |
 | Reading | 正在读取 | thread-detail (prefix, text) | `src/bb-0.51-13.json` |
-| Reading and decrypting cookies. macOS may ask for Keychain access. | 正在读取并解密 Cookie。macOS 可能会请求钥匙串访问权限。 | SettingsView (text) | `src/bb-0.51-12.json` |
-| Reading file | 正在读取文件 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

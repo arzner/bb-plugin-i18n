@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Release notes | 版本資訊 | plugin skills (label) | `src/bb-0.51-05.json` |
+| released from | 已脫離 | thread-detail (release) | `src/bb-0.51-07.json` |
 | Relevance | 相關性 | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | 重新載入 | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | 重新載入 bb | index (text) | `src/bb-0.51-05.json` |
@@ -247,6 +249,7 @@
 | Runs git on the environment's machine. Mark files Viewed the way the Diff tab does. | 在環境所在的機器上執行 git。像「差異」分頁那樣將檔案標記為已檢視。 | plugin git (description) | `src/bb-0.51-11.json` |
 | Said | 訊息 | thread-detail (text) | `src/bb-0.52-01.json` |
 | Same as default | 與預設相同 | plugin push-notifications (inherit) | `src/bb-0.51-10.json` |
+| same env | 同一環境 | plugin composer (same-environment) | `src/bb-0.51-11.json` |
 | same environment | 同一環境 | plugin composer (same-environment) | `src/bb-0.51-11.json` |
 | Same folder sandbox, with requests reviewed automatically. High-risk actions can still come back to you. | 同樣的資料夾沙箱，要求會自動審查。高風險操作仍可能交給你決定。 | thread-and-compose (description) | `src/bb-0.52-01.json` |
 | same parent | 同一父項 | plugin composer (same-parent) | `src/bb-0.51-11.json` |
@@ -1004,8 +1007,5 @@
 | This thread is unavailable while its machine is being removed. Its history will be preserved. | 在移除其所在機器期間，此對話無法使用。其歷史記錄將被保留。 | plugin-frontend (removing) | `src/bb-0.51-07.json` |
 | This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | 在機器清理完成之前，此對話無法使用。請在機器設定中重試清理；如果機器已不存在，可以不清理直接移除。 | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
 | This thread only | 僅此對話 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| This thread was deleted. | 此對話已被刪除。 | index (body) | `src/bb-0.51-07.json` |
-| This thread was forked from | 此對話分叉自 | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
-| This thread's model options are still loading. | 此對話的模型選項仍在載入。 | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
