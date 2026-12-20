@@ -8,13 +8,22 @@
  * keeps literals that look like interface text, and writes a sorted snapshot
  * that is committed to the repository:
  *
- *   dict/source/bb-app.jsonl   one candidate per line: { en, where, as }
- *   dict/source/meta.json      the bb-app version the snapshot was taken from
+ *   dict/source/bb-app.jsonl        one candidate per line: { en, where, as }
+ *   dict/source/bb-templates.jsonl  one label template per line: { shape,
+ *                                   where, as }, a template literal with
+ *                                   substitutions under the same filters,
+ *                                   each `${…}` as `{}` (tools/snapshot.mjs)
+ *   dict/source/meta.json           the bb-app version the snapshot was
+ *                                   taken from
  *
  * Diffing two snapshots shows what a bb release added or removed, which is
  * what translators need. The snapshot is a superset: it also holds literals
  * that never reach the screen (log lines, internal ids that look like words).
- * Those are simply never translated.
+ * Those are simply never translated. A template is listed apart, never
+ * among the strings: every reader of bb-app.jsonl takes a line for an exact
+ * string. The tool warns about a template that no language's template
+ * covers and dict/source/templates-excluded.json does not exclude
+ * (`checkTemplates`).
  *
  * Usage:
  *   node tools/extract-strings.mjs [--version <v> | --bb-app <dir>] [--write]
@@ -33,21 +42,31 @@ import {
   mkdtempSync,
   readFileSync,
   readdirSync,
+  renameSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 import ts from "typescript";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dictDir = join(root, "dict");
-const sourceDir = join(dictDir, "source");
-const snapshotPath = join(sourceDir, "bb-app.jsonl");
-const metaPath = join(sourceDir, "meta.json");
+import {
+  checkTemplates,
+  EXCLUSIONS_FILE,
+  languageShapes,
+  normalizeKey,
+  readExclusions,
+  readJsonl,
+  SLOT,
+  templateReport,
+  tierOf,
+} from "./snapshot.mjs";
+
+/** The repository: its dict/ holds the dictionaries and the snapshot. */
+const REPOSITORY = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 // ---------------------------------------------------------------------------
 // Which literals count as interface text
@@ -517,7 +536,32 @@ export function isReportedStep(node) {
   );
 }
 
-function extractFrom(bundle, found) {
+/**
+ * What the filters read in place of each `${…}`: a digit, so a template
+ * with words around its values reads like the label bb shows ("0
+ * processors", "Machine: 0") and one of values and code alone (`${a}px`,
+ * `/threads/${id}`, `${a} ${b}`) like the value or the code it is.
+ */
+const SLOT_FILLER = "0";
+
+/**
+ * A template literal with substitutions (`` `${n} processors` ``): its
+ * shape, each `${…}` replaced by `SLOT` ("{} processors"), and the text the
+ * filters of plain strings read (`SLOT_FILLER` in each slot); `null` for
+ * any other node and for a tagged template (`` css`…` ``, `String.raw`),
+ * which is code. Whitespace is collapsed as in a string's key.
+ */
+export function templateOf(node) {
+  if (!ts.isTemplateExpression(node)) return null;
+  if (node.parent && ts.isTaggedTemplateExpression(node.parent)) return null;
+  const pieces = [node.head.text, ...node.templateSpans.map((span) => span.literal.text)];
+  return {
+    shape: pieces.join(SLOT).replace(/\s+/g, " ").trim(),
+    raw: pieces.join(SLOT_FILLER),
+  };
+}
+
+function extractFrom(bundle, found, templates) {
   const kind = bundleClass(bundle);
   if (kind === null) return;
   const source = readFileSync(bundle.path, "utf8");
@@ -528,24 +572,30 @@ function extractFrom(bundle, found) {
     true,
     ts.ScriptKind.JS,
   );
+  // A plain literal is a string of the snapshot (`found`). A template literal
+  // with substitutions is a template (`templates`), by its shape, under the
+  // same filters: bb renders it as one text node with variable content,
+  // which an exact-match key cannot translate, so such a label gets a
+  // template in dict/<lang>/patterns.json (the Links hint of #79, "Delete 3
+  // threads?"), and the list of shapes shows what a release added (#198).
   const visit = (node) => {
-    const raw = literalText(node);
+    const literal = literalText(node);
+    const template = literal === null ? templateOf(node) : null;
+    const raw = literal ?? template?.raw ?? null;
     if (raw !== null) {
+      const into = template === null ? found : templates;
+      const key = template === null ? raw : template.shape;
       if (isReportedStep(node)) {
-        if (looksLikeText(raw)) record(found, raw, bundle.where, "report.step");
+        if (looksLikeText(raw)) record(into, key, bundle.where, "report.step");
       } else if (kind === "server") {
         if (looksLikeText(raw) && isHostStatusMessage(node)) {
-          record(found, raw, bundle.where, "statusMessage");
+          record(into, key, bundle.where, "statusMessage");
         }
       } else {
         const position = positionOf(node);
-        if (accepts(kind, position, raw, besideElement(node))) record(found, raw, bundle.where, position);
+        if (accepts(kind, position, raw, besideElement(node))) record(into, key, bundle.where, position);
       }
     }
-    // Template literals with substitutions are skipped: bb renders them as one
-    // text node with variable content, which an exact-match dictionary cannot
-    // translate anyway. Such a label gets a template in
-    // dict/<lang>/patterns.json (the Links hint of #79, "Delete 3 threads?").
     ts.forEachChild(node, visit);
   };
   visit(file);
@@ -593,55 +643,49 @@ function extractManifests(appDir, found) {
   }
 }
 
-export function extract(appDir) {
-  const found = new Map();
-  for (const bundle of listBundles(appDir)) extractFrom(bundle, found);
-  extractManifests(appDir, found);
+/** Recorded entries as sorted snapshot lines, the text under `field`. */
+function snapshotLines(found, field) {
   return [...found.entries()]
     .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))
-    .map(([en, entry]) => ({
-      en,
+    .map(([text, entry]) => ({
+      [field]: text,
       where: [...entry.where].sort(),
       as: [...entry.as].sort(),
     }));
+}
+
+/**
+ * Both snapshots of a bb-app package from one pass over its bundles: the
+ * strings (`{ en, where, as }`) and the templates (`{ shape, where, as }`).
+ */
+export function extractSnapshot(appDir) {
+  const found = new Map();
+  const templates = new Map();
+  for (const bundle of listBundles(appDir)) extractFrom(bundle, found, templates);
+  extractManifests(appDir, found);
+  return { strings: snapshotLines(found, "en"), templates: snapshotLines(templates, "shape") };
+}
+
+/** The strings of a bb-app package (`extractSnapshot`). */
+export function extract(appDir) {
+  return extractSnapshot(appDir).strings;
+}
+
+/** The templates of a bb-app package (`extractSnapshot`). */
+export function extractTemplates(appDir) {
+  return extractSnapshot(appDir).templates;
 }
 
 // ---------------------------------------------------------------------------
 // Dictionaries
 // ---------------------------------------------------------------------------
 
-const ENTITIES = {
-  "&apos;": "'",
-  "&rsquo;": "’",
-  "&lsquo;": "‘",
-  "&quot;": '"',
-  "&ldquo;": "“",
-  "&rdquo;": "”",
-  "&nbsp;": " ",
-  "&mdash;": "—",
-  "&ndash;": "–",
-  "&hellip;": "…",
-  "&amp;": "&",
-  "&lt;": "<",
-  "&gt;": ">",
-};
-
-function normalizeKey(value) {
-  return value
-    .replace(
-      /&(?:apos|rsquo|lsquo|quot|ldquo|rdquo|nbsp|mdash|ndash|hellip|amp|lt|gt);/g,
-      (match) => ENTITIES[match],
-    )
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
 }
 
 /** Every English key a language has an opinion about (translated or not). */
-function knownKeys(lang) {
+function knownKeys(dictDir, lang) {
   const keys = new Set();
   const langDir = join(dictDir, lang);
   const files = [];
@@ -661,20 +705,20 @@ function knownKeys(lang) {
  * and candidates a translator confirmed never reach the screen
  * (dict/source/not-ui.json, a plain sorted list of strings).
  */
-function excludedKeys() {
+function excludedKeys(dictDir) {
   const keys = new Set();
   const exclude = join(dictDir, "exclude.json");
   if (existsSync(exclude)) {
     for (const entry of readJson(exclude)) keys.add(normalizeKey(entry.en));
   }
-  const notUi = join(sourceDir, "not-ui.json");
+  const notUi = join(dictDir, "source", "not-ui.json");
   if (existsSync(notUi)) {
     for (const text of readJson(notUi)) keys.add(normalizeKey(text));
   }
   return keys;
 }
 
-function languages() {
+function languages(dictDir) {
   return readdirSync(dictDir)
     .filter((name) => /^[a-z]{2,3}(?:-[A-Z]{2})?$/.test(name))
     .sort();
@@ -684,41 +728,50 @@ function languages() {
 // Main
 // ---------------------------------------------------------------------------
 
-/** Plugins that only plugin authors open; their text is translated last. */
-const DEVELOPER_PLUGINS = new Set([
-  "plugin-api-docs",
-  "plugin-api-tester",
-  "theme-preview",
-]);
+/**
+ * Writes files that belong together (the snapshot of strings, of templates
+ * and their meta.json): each into a temporary file next to it first, then
+ * each into place. A failure leaves every file as it was, so the next run
+ * still compares the release with the previous snapshot.
+ */
+export function replaceTogether(files) {
+  const temporary = files.map(([path]) => `${path}.${process.pid}.tmp`);
+  const before = files.map(([path]) => (existsSync(path) ? readFileSync(path) : null));
+  const replaced = [];
+  try {
+    files.forEach(([, body], index) => writeFileSync(temporary[index], body));
+    files.forEach(([path], index) => {
+      renameSync(temporary[index], path);
+      replaced.push(index);
+    });
+  } catch (error) {
+    for (const index of replaced) {
+      const [path] = files[index];
+      if (before[index] === null) rmSync(path, { force: true });
+      else writeFileSync(path, before[index]);
+    }
+    for (const path of temporary) {
+      try {
+        rmSync(path, { force: true });
+      } catch {
+        // Not ours to remove (a directory in the way): the error says why.
+      }
+    }
+    throw error;
+  }
+}
 
 /**
- * Translation priority of a candidate, by its most visible source:
- * 1 bb itself, 2 the interface of a built-in plugin or catalog text,
- * 3 text sent by a plugin server or host daemon, 4 developer-only plugins.
+ * `npm run strings`: `args` as on the command line, `root` the repository
+ * whose dict/ it reads and, with `--write`, updates, `log` where the report
+ * goes (stderr). Everything that can fail on the repository's files (a
+ * dictionary, the exclusion list) is read before anything is written, so a
+ * failed run leaves the previous snapshot in place, and with it the diff of
+ * the release.
  */
-export function tierOf(entry) {
-  let best = 4;
-  for (const where of entry.where) {
-    const match = /^plugin:([^/]+)(?:\/(.+))?$/.exec(where);
-    let tier;
-    if (!match) tier = where === "marketplace" ? 2 : 1;
-    else if (DEVELOPER_PLUGINS.has(match[1])) tier = 4;
-    else tier = match[2] === undefined || match[2] === "app" ? 2 : 3;
-    best = Math.min(best, tier);
-  }
-  return best;
-}
-
-function readSnapshot() {
-  if (!existsSync(snapshotPath)) return null;
-  return readFileSync(snapshotPath, "utf8")
-    .split("\n")
-    .filter(Boolean)
-    .map((line) => JSON.parse(line));
-}
-
-function main() {
+export function main(args = process.argv.slice(2), { root = REPOSITORY, log = (line) => process.stderr.write(`${line}\n`) } = {}) {
   const { values } = parseArgs({
+    args,
     options: {
       version: { type: "string" },
       "bb-app": { type: "string" },
@@ -727,28 +780,44 @@ function main() {
       out: { type: "string" },
     },
   });
+  const dictDir = join(root, "dict");
+  const sourceDir = join(dictDir, "source");
+  const snapshotPath = join(sourceDir, "bb-app.jsonl");
+  const templatesPath = join(sourceDir, "bb-templates.jsonl");
+  const metaPath = join(sourceDir, "meta.json");
 
   const fetched = values["bb-app"] ? null : fetchPackage(values.version ?? "latest");
   const appDir = values["bb-app"] ?? fetched.dir;
   try {
     const version = readJson(join(appDir, "package.json")).version;
-    const strings = extract(appDir);
+    const { strings, templates } = extractSnapshot(appDir);
     const current = new Set(strings.map((entry) => entry.en));
 
-    const previous = readSnapshot();
+    const previous = readJsonl(snapshotPath);
+    const previousTemplates = readJsonl(templatesPath);
     const previousMeta = existsSync(metaPath) ? readJson(metaPath) : null;
-    const log = (line) => process.stderr.write(`${line}\n`);
-    log(`bb-app ${version}: ${strings.length} candidate strings`);
+    log(`bb-app ${version}: ${strings.length} candidate strings, ${templates.length} templates`);
     if (previous) {
       const before = new Set(previous.map((entry) => entry.en));
       const added = strings.filter((entry) => !before.has(entry.en)).length;
       const removed = previous.filter((entry) => !current.has(entry.en)).length;
       log(`since snapshot of ${previousMeta?.bbApp ?? "?"}: +${added} −${removed}`);
     }
+    // The templates a release added or removed, in full: a handful, each
+    // wants a look at its template in patterns.json.
+    if (previousTemplates) {
+      const before = new Set(previousTemplates.map((entry) => entry.shape));
+      const now = new Set(templates.map((entry) => entry.shape));
+      const added = templates.filter((entry) => !before.has(entry.shape));
+      const removed = previousTemplates.filter((entry) => !now.has(entry.shape));
+      log(`templates since snapshot of ${previousMeta?.bbApp ?? "?"}: +${added.length} −${removed.length}`);
+      for (const entry of added) log(`  + ${JSON.stringify(entry.shape)}  (${entry.where.join(", ")})`);
+      for (const entry of removed) log(`  − ${JSON.stringify(entry.shape)}  (${entry.where.join(", ")})`);
+    }
 
-    const excluded = excludedKeys();
-    for (const lang of languages()) {
-      const known = knownKeys(lang);
+    const excluded = excludedKeys(dictDir);
+    for (const lang of languages(dictDir)) {
+      const known = knownKeys(dictDir, lang);
       const open = strings.filter(
         (entry) => !known.has(entry.en) && !excluded.has(entry.en),
       ).length;
@@ -758,20 +827,16 @@ function main() {
       );
     }
 
-    if (values.write) {
-      writeFileSync(
-        snapshotPath,
-        strings.map((entry) => JSON.stringify(entry)).join("\n") + "\n",
-      );
-      writeFileSync(
-        metaPath,
-        JSON.stringify({ bbApp: version, strings: strings.length }, null, 2) + "\n",
-      );
-      log(`wrote ${snapshotPath.replace(`${root}/`, "")}`);
-    }
+    // A new template that no language's template covers and nobody
+    // excluded: what the release has to look at (#198). A warning only; a
+    // malformed exclusion list fails here, before anything is written.
+    const check = checkTemplates(templates, languageShapes(dictDir), readExclusions(join(root, EXCLUSIONS_FILE)));
+    for (const line of templateReport(check, version)) log(line);
 
+    // The todo list first: a `--out` that cannot be written fails before
+    // the snapshot changes.
     if (values.todo) {
-      const known = knownKeys(values.todo);
+      const known = knownKeys(dictDir, values.todo);
       const todo = strings
         .filter((entry) => !known.has(entry.en) && !excluded.has(entry.en))
         .map((entry) => ({ tier: tierOf(entry), ...entry }))
@@ -783,6 +848,16 @@ function main() {
       const body = JSON.stringify(todo, null, 1) + "\n";
       if (values.out) writeFileSync(values.out, body);
       else process.stdout.write(body);
+    }
+
+    if (values.write) {
+      const lines = (rows) => rows.map((entry) => JSON.stringify(entry)).join("\n") + "\n";
+      replaceTogether([
+        [snapshotPath, lines(strings)],
+        [templatesPath, lines(templates)],
+        [metaPath, JSON.stringify({ bbApp: version, strings: strings.length, templates: templates.length }, null, 2) + "\n"],
+      ]);
+      log(`wrote ${relative(root, snapshotPath)} and ${relative(root, templatesPath)}`);
     }
   } finally {
     fetched?.cleanup();

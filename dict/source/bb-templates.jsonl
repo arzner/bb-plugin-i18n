@@ -1,0 +1,1541 @@
+{"shape":"\"availableModels\" contained a non-string entry ({}); the entry was ignored.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"crossSessionInbound\" {}. {}","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"default\" on the policyHelpers.{} entry is ignored — the per-entry static payload field is spelled \"defaultSettings\"; \"default\" is the MAP's any-platform catch-all key (a sibling of the OS entries). The intended fallback will NOT apply from here.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"enabledPlugins\" entries that enable a plugin, or name a built-in, are only honored from administrator-controlled managed settings and were ignored in {}, which the user account can write.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"hooks\" is written as nested arrays and holds {} more than {} levels deep that {} left out — {}. Write \"hooks\" as an object of event names.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"hooks\" must be an object mapping event names to matcher arrays; received a single matcher — {}.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"hooks\" must be an object mapping event names to matcher arrays; received {} — {}.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"hooks\" must be an object mapping event names to matcher arrays; received {}. This field was ignored.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"modelPricing\" must be an object; received {}. It was ignored.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"onFailure\" on the singular policyHelper is ignored — it is only honored on the policyHelpers per-OS entries (policyHelpers.{}); a failure of this helper REFUSES to start Claude Code whatever the value says.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"onFailure\": {} on the policyHelpers.{} entry is not a recognized value (\"continue\" or \"refuse\"); it is treated as \"refuse\" — a startup failure of this entry's helper with no static payload in its place will not start Claude Code.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"outputBehavior\" on the singular policyHelper is ignored — it is only honored on the policyHelpers per-OS entries (policyHelpers.{}); this helper's output REPLACES the policy tier whatever the value says.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"overrides\" must be an object mapping model ID to rates; received {}. It was ignored.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"policyHelpers\" could not be parsed: expected an object mapping OS keys ({}) to helper entries, plus an optional \"default\" settings payload ({}). When delivered from an OS-admin policy source (MDM or the managed settings file), Claude Code will not start until this is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"replaceBuiltInOptions\" must be true or false; received {}. This entry was ignored (the rows are added to the built-in lineup).","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"retries\" on the singular policyHelper is ignored — it is only honored on the policyHelpers per-OS entries (policyHelpers.{}); this helper is run ONCE per start or refresh, never re-run, whatever the value says.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"strictPluginOnlyCustomization\" lists {} {} this version does not recognize as a surface (known: {}); an unrecognized entry locks nothing, so check it for a typo.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"teammateMode\" must be one of {}; received {}. {}","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"wslInheritsWindowsSettings\" holds the string \"{}\" where a boolean belongs; reading it as {}. Write it without quotes.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" appears in more than one awsPairs slot (within or across pairs) — each variable can fill exactly one slot.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" directly on the policyHelpers map is ignored — helper configs go on a per-OS entry (policyHelpers.{}){}. No helper runs from this field here.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" directly on the policyHelpers map is ignored — static fallback payloads go on a per-OS entry's \"defaultSettings\" or the map's \"default\" key (a managed-settings object), and helper-output keys come from the helper's stdout. The intended content will NOT apply from here.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" holds nothing that could be applied as written and is this source's only policy content; its fail-closed reading binds (beside a lower managed settings source's policy, when one supplies it) until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" holds the string \"{}\" where a boolean belongs; reading it as {}. Write it without quotes.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" inside the policyHelpers map is ignored — \"policyHelper\" and \"policyHelpers\" are TOP-LEVEL settings keys; the map's keys are the per-OS entries and \"default\". The nested config will NOT apply from here.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" inside the singular policyHelper is ignored — \"policyHelper\" and \"policyHelpers\" are TOP-LEVEL settings keys; nothing nests inside the singular entry. The nested config will NOT apply from here.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" is an alias for \"{}\" and this file sets both; the \"{}\" value was ignored. Use only \"{}\".","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" is an invalid {}.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"\"{}\" is not a header name","where":["plugin:mcp-gateway/server"],"as":["message"]}
+{"shape":"\"{}\" is not a hook event, but it holds PreToolUse/PermissionRequest hooks — {}.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" is not a valid static settings payload: {}. When delivered from an OS-admin policy source (MDM or the managed settings file), Claude Code will not start until this is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" is not an array buffer.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"\"{}\" is only honored from administrator-controlled managed settings and was ignored in {}, which the user account can write.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" is only honored from managed settings and was ignored here.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" must be an array; a lone entry object was accepted as a one-element list. Wrap it in [ ] to silence this warning.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" must be an array; its lone entry object was invalid and was degraded to mode \"deny\". The credential stays blocked (not masked) until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" must be an array; received {}. This field was ignored.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" must be an object mapping marketplace names to declarations; received {}. This field was ignored.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" on the policyHelpers.{} entry is ignored — \"policyHelper\" and \"policyHelpers\" are TOP-LEVEL settings keys; nothing nests inside an entry. The nested config will NOT apply from here.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" on the policyHelpers.{} entry is ignored — helper output cannot be pre-seeded on an entry; a static fallback payload goes under this entry's \"defaultSettings\" (a managed-settings object). The intended content will NOT apply from here.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" on the policyHelpers.{} entry is ignored — per-OS entries are SIBLINGS on the policyHelpers map, not nested inside each other. The intended {} config will NOT apply from here.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" on the singular policyHelper is ignored — static fallback payloads belong on the policyHelpers per-OS entries (\"defaultSettings\") or the map's \"default\" key. The intended fallback will NOT apply from here.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" was null, which is read as key removal; this source does not set it.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" was present but invalid ({}) and was ignored, not treated as {}; it cannot take effect until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" was present but invalid ({}) and was ignored; it cannot take effect until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" was present but invalid ({}); treating it as {} until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" was present but invalid ({}); treating it as {}, its restrictive value, until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" was present but invalid; enforcing an empty allowlist ({}) until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" was present but invalid; treating it as {} (its restrictive value) until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" was present but not an object and was ignored; it cannot take effect until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" was present but not an object; treating its locks as their restrictive values ({}) until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" was set to false; reading it as absent (the key's only value is \"disable\"). Remove the key instead.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" was withheld because {} in the same block could not be read; it takes effect again once that is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" was withheld because {} in the same block could not be read; treating it as {} until that is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"\"{}\" will be permanently removed. Any references in the task description will be removed too. This cannot be undone.","where":["plugin:tasks/app"],"as":["description"]}
+{"shape":"\"{}\" will no longer be listed on this task. The thread itself is not deleted; re-attach it with bb tasks attach.","where":["plugin:tasks/app"],"as":["description"]}
+{"shape":"0 {}px","where":["plugin:theme-preview/app"],"as":["padding"]}
+{"shape":"12px {}px 18px","where":["plugin:theme-preview/app"],"as":["padding"]}
+{"shape":"1px solid {}","where":["plugin:theme-preview/app"],"as":["border","borderBottom","borderLeft","borderTop"]}
+{"shape":"2px solid {}","where":["plugin:theme-preview/app"],"as":["borderLeft","borderTop"]}
+{"shape":"56px {}px 16px","where":["plugin:theme-preview/app"],"as":["padding"]}
+{"shape":"@me ({})","where":["plugin:github/app"],"as":["label"]}
+{"shape":"A compatible update to {} is still available. Retry when you’re ready.","where":["ToolsView"],"as":["text"]}
+{"shape":"A whole number from 0 to {}; 0 turns warm worktrees off and removes the project's idle ones. With --host, `project` makes the machine follow the project's count again","where":["plugin:environment-git-worktree/server"],"as":["description"]}
+{"shape":"Abandon only if {} isn't running the server. If it already took over, two servers will run with the same data.","where":["ServerMoveOverlayController"],"as":["text"]}
+{"shape":"Action: {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Actions for {}","where":["SettingsView","plugin-frontend","plugin:bb-harness/app","plugin:storage-retention/app"],"as":["aria-label","text"]}
+{"shape":"Active{}","where":["plugin:storage-retention/app"],"as":["label"]}
+{"shape":"Add an API key for {}","where":["plugin:bb-harness/app"],"as":["aria-label"]}
+{"shape":"Add {}","where":["AddMachineDialog"],"as":["aria-label"]}
+{"shape":"Add {} to footer","where":["SidebarFooterCustomize"],"as":["text"]}
+{"shape":"Add {}?","where":["plugin:mcp-gateway/server"],"as":["title"]}
+{"shape":"Added {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Additional nested calls with truncated output: {}.","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Address and search bar ({})","where":["BrowserTabDeck"],"as":["text"]}
+{"shape":"Agents in {}, and nowhere else.","where":["plugin:mcp-gateway/app"],"as":["detail"]}
+{"shape":"All changes in {} worktrees: {}","where":["plugin:git/app"],"as":["title"]}
+{"shape":"All changes: {}","where":["plugin:git/app"],"as":["title"]}
+{"shape":"All projects but {}","where":["plugin:mcp-gateway/app"],"as":["text"]}
+{"shape":"All {} are offline.","where":["SettingsView"],"as":["message"]}
+{"shape":"Allow Full Disk Access for {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Already installed for use outside bb at {}, by npm.","where":["SettingsView"],"as":["text"]}
+{"shape":"Already sent to {}; resend only to the remaining threads.","where":["plugin:bulk-reply/server"],"as":["hint"]}
+{"shape":"Already used by {}.","where":["plugin:tasks/app"],"as":["text"]}
+{"shape":"Also listed in {}","where":["ToolsView"],"as":["title"]}
+{"shape":"Also published in {}","where":["ToolsView"],"as":["title"]}
+{"shape":"Alt-{}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"An agent in this thread wants to use {}.","where":["plugin:mcp-gateway/server"],"as":["reason"]}
+{"shape":"Anchor must not contain whitespace or control characters: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Anchors and tags must be after the {} indicator","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Another bb at {} comes first on your PATH. Remove it to install this one.","where":["SettingsView"],"as":["text"]}
+{"shape":"Another plugin with the ID “{}” is installed from {}. Remove it to install this one.","where":["index"],"as":["text"]}
+{"shape":"Applies to {} with a parent","where":["index"],"as":["hint"]}
+{"shape":"Archive {}","where":["index"],"as":["label"]}
+{"shape":"Archive {} threads?","where":["ThreadArchiveDialog"],"as":["text"]}
+{"shape":"Archived {}","where":["index"],"as":["description"]}
+{"shape":"Archived{}","where":["plugin:storage-retention/app"],"as":["label"]}
+{"shape":"Array items must be unique: element at index {} duplicates the one at index {}","where":["plugin:bb-harness/host","plugin:browser-automation/host","plugin:concurrency-limit/host","plugin:environment-git-worktree/host","plugin:environment-personal-workspace/host","plugin:environment-project-checkout/host","plugin:git/host","plugin:github-pr-status/host","plugin:keep-awake/host","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host","plugin:provider-pi/host","plugin:storage-retention/host"],"as":["message"]}
+{"shape":"Array must contain at least {} matching {}; found {}","where":["plugin:bb-harness/host","plugin:browser-automation/host","plugin:concurrency-limit/host","plugin:environment-git-worktree/host","plugin:environment-personal-workspace/host","plugin:environment-project-checkout/host","plugin:git/host","plugin:github-pr-status/host","plugin:keep-awake/host","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host","plugin:provider-pi/host","plugin:storage-retention/host"],"as":["message"]}
+{"shape":"Array must contain at most {} matching {}","where":["plugin:bb-harness/host","plugin:browser-automation/host","plugin:concurrency-limit/host","plugin:environment-git-worktree/host","plugin:environment-personal-workspace/host","plugin:environment-project-checkout/host","plugin:git/host","plugin:github-pr-status/host","plugin:keep-awake/host","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host","plugin:provider-pi/host","plugin:storage-retention/host"],"as":["message"]}
+{"shape":"Ask the person to connect a remote MCP server to bb. bb shows them a card with exactly what will be added; nothing is added until they approve. {} If the server needs an API key, declare it in secrets and the person types it into a masked form; if it uses OAuth, declare nothing: the person signs in after approving. The result arrives later as a message: do not call again while waiting.","where":["plugin:mcp-gateway/server"],"as":["description"]}
+{"shape":"Asked by the agent through {}","where":["thread-detail"],"as":["children"]}
+{"shape":"Assigned to #{}","where":["plugin:github/app"],"as":["text"]}
+{"shape":"At most {} entries","where":["index"],"as":["text"]}
+{"shape":"At most {} paths can be listed at once.","where":["plugin:git/server"],"as":["message"]}
+{"shape":"Attachment only ({} files)","where":["plugin-sdk-thread-members"],"as":["text"]}
+{"shape":"Attachment only ({})","where":["plugin-sdk-thread-members"],"as":["text"]}
+{"shape":"Attachment: {}","where":["plugin:composer/app"],"as":["text"]}
+{"shape":"Auto ({})","where":["plugin:concurrency-limit/app"],"as":["placeholder"]}
+{"shape":"Automatic continuation of the stream was interrupted: {}. The continuationToken can be used to resume (output yielded after a mid-hop checkpoint is re-generated).","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Automatic continuation was interrupted after {} completed hop(s): {}. The partial interaction (status 'requires_continuation') and its continuationToken can be used to resume.","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"BB request timed out after {}.","where":["index"],"as":["text"]}
+{"shape":"Backref \"{}\" greater than number of captures","where":["engine-javascript"],"as":["text"]}
+{"shape":"Bad Request: the request headers and body disagree: {}","where":["plugin:mcp-gateway/server","plugin:mcp/server"],"as":["message"]}
+{"shape":"Behind {}","where":["plugin:github-pr-status/app"],"as":["text"]}
+{"shape":"Block scalar header includes extra characters: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Block scalar lines must not be less indented than their {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Blocked by the \"{}\" plugin: {}","where":["index"],"as":["body"]}
+{"shape":"Browse to the project folder{}, or edit the path directly.","where":["ProjectPathDialog"],"as":["children"]}
+{"shape":"Browse {} plugins","where":["ToolsView"],"as":["aria-label"]}
+{"shape":"Browser preview controls: {}","where":["plugin:browser-automation/app"],"as":["aria-label"]}
+{"shape":"Browser preview: {}","where":["plugin:browser-automation/app"],"as":["aria-label"]}
+{"shape":"Build {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Building the {} Modal image (first launch)…","where":["plugin:environment-modal-sandbox/server"],"as":["report.step"]}
+{"shape":"Bundled with {}","where":["plugin:skills/app"],"as":["text"]}
+{"shape":"Can't import from {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Can't reach {}. Make sure bb is running there, then retry.","where":["OnboardingFirstRun"],"as":["text"]}
+{"shape":"Cancel installing {}","where":["ToolsView"],"as":["text"]}
+{"shape":"Cancel signing in to {}","where":["OnboardingFirstRun"],"as":["label"]}
+{"shape":"Cancelling the {} install","where":["ToolsView"],"as":["text"]}
+{"shape":"Cancelling {} install","where":["ToolsView"],"as":["text"]}
+{"shape":"Cannot assign to read only array index '{}'","where":["tokensToHtml"],"as":["text"]}
+{"shape":"Cannot replace node with {} parent","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Can’t be cleared: its {} checkout belongs to an environment that is being kept open. Delete that environment first.","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"Can’t be cleared: its {} checkout is still used by {}. Archive or move that work first.","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"Category: {}","where":["ToolsView"],"as":["text"]}
+{"shape":"Change issue #{} state, currently {}","where":["plugin:github/app"],"as":["aria-label"]}
+{"shape":"Change status, currently {}","where":["plugin:tasks/app"],"as":["aria-label"]}
+{"shape":"Change when queued message {} sends","where":["QueuedMessagesList"],"as":["aria-label"]}
+{"shape":"Change {}?","where":["plugin:mcp-gateway/server"],"as":["title"]}
+{"shape":"Changed files: {}, {}","where":["plugin:git/app"],"as":["ariaLabel"]}
+{"shape":"Changed files: {}, {}{}","where":["plugin:git/app"],"as":["ariaLabel"]}
+{"shape":"Changelog for bb {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Changelog request failed ({})","where":["SettingsView"],"as":["text"]}
+{"shape":"Changes · {} worktrees","where":["plugin:git/app"],"as":["label"]}
+{"shape":"Check {}'s CLIs again","where":["SettingsView"],"as":["text"]}
+{"shape":"Checking {}…","where":["SettingsView"],"as":["text"]}
+{"shape":"Checkout blocked by an in-progress {}","where":["plugin:environment-project-checkout/app"],"as":["reason"]}
+{"shape":"Checkout branch: {}","where":["plugin:environment-project-checkout/app"],"as":["text"]}
+{"shape":"Checkout: {}","where":["plugin:environment-project-checkout/app"],"as":["text"]}
+{"shape":"Checks {}","where":["plugin:github-pr-status/app"],"as":["text"]}
+{"shape":"Choose a plugin to show {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Choose answer {}","where":["app-command-metadata"],"as":["text"]}
+{"shape":"Choose at least {} options.","where":["plugin-frontend"],"as":["text"]}
+{"shape":"Choose at most {} options.","where":["plugin-frontend"],"as":["text"]}
+{"shape":"Choose at most {} row actions","where":["plugin:thread-list/app","plugin:thread-list/server"],"as":["message"]}
+{"shape":"Choose visible answer {} when bb asks a question.","where":["app-command-metadata"],"as":["text"]}
+{"shape":"Choose {}…","where":["plugin:tasks/app"],"as":["placeholder"]}
+{"shape":"Chooses {} ({}).","where":["PluginChoiceSettings"],"as":["description"]}
+{"shape":"Chooses {}.","where":["PluginChoiceSettings"],"as":["description"]}
+{"shape":"Claude Code executable at {} exists but failed to launch.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Claude Code executable not found at {}. Is options.pathToClaudeCodeExecutable set?","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Claude Code native binary at {} exists but failed to launch. This usually means the binary does not match this system's libc — e.g. spawning a musl-linked binary on a glibc Linux host fails because the musl dynamic loader (/lib/ld-musl-*) is missing. Specify a matching binary with options.pathToClaudeCodeExecutable.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Claude Code native binary not found at {}. Please ensure Claude Code is installed via native installer or specify a valid path with options.pathToClaudeCodeExecutable.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Claude Code {} at {} exists but failed to launch. The spawn failed (ENOENT) because its working directory does not exist: {}. Check options.cwd.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Claude Code {} is no longer available on this host.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Cleanup failed: {}","where":["SettingsView"],"as":["children"]}
+{"shape":"Cleanup retried for {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Clear shortcut for {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Clear stored files of any size from {}. Pinned and running threads are skipped. Conversations and uploaded attachments are kept.","where":["plugin:storage-retention/app"],"as":["description"]}
+{"shape":"Clear {}","where":["plugin:mcp-gateway/app","plugin:provider-claude-code/app","plugin:provider-codex/app"],"as":["aria-label"]}
+{"shape":"Close {}","where":["ThreadSecondaryPanel"],"as":["closeLabel"]}
+{"shape":"CodeView.{} cannot be used when CodeView is controlled. Use initialItems for imperative item updates.","where":["plugin-pierre-runtime"],"as":["text"]}
+{"shape":"Codex authorization failed (HTTP {}). Start again.","where":["plugin:account-pool/server"],"as":["message"]}
+{"shape":"Codex token exchange failed (HTTP {}). Start again.","where":["plugin:account-pool/server"],"as":["message"]}
+{"shape":"Codex usage request failed (HTTP {}).","where":["plugin:provider-codex/host"],"as":["message"]}
+{"shape":"Codex {} is no longer available on this host.","where":["plugin:provider-codex/host"],"as":["message"]}
+{"shape":"Collapse finished {} turns","where":["SettingsView"],"as":["text"]}
+{"shape":"Collapse workflow {}","where":["plugin:workflows/app","thread-detail"],"as":["label","text"]}
+{"shape":"Collapse {}","where":["plugin-frontend","thread-detail"],"as":["collapseLabel","text"]}
+{"shape":"Collapse {} section","where":["plugin:thread-list/app"],"as":["aria-label","collapseLabel"]}
+{"shape":"Collapse {} threads","where":["plugin:thread-list/app"],"as":["collapseLabel"]}
+{"shape":"Collapse {} workflows","where":["plugin:workflows/app","thread-detail"],"as":["label"]}
+{"shape":"Collapse {} {}","where":["thread-detail"],"as":["label"]}
+{"shape":"Column {}","where":["FilePreview"],"as":["children"]}
+{"shape":"Command exited after signal {}","where":["root-compose"],"as":["text"]}
+{"shape":"Command exited with code {}","where":["root-compose"],"as":["text"]}
+{"shape":"Command: {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Compact {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Compact {} tokens before sending","where":["thread-detail"],"as":["text"]}
+{"shape":"Compact {} tokens, then send (Enter)","where":["thread-detail"],"as":["text"]}
+{"shape":"Configure {}","where":["root-compose"],"as":["text"]}
+{"shape":"Configure {}.","where":["root-compose"],"as":["text"]}
+{"shape":"Conflicts with {}","where":["plugin:github-pr-status/app"],"as":["text"]}
+{"shape":"Connected to Modal ({})","where":["plugin:environment-modal-sandbox/server"],"as":["message"]}
+{"shape":"Connections in {}","where":["plugin:mcp-gateway/app"],"as":["aria-label","label"]}
+{"shape":"Context window {}% used","where":["thread-detail"],"as":["text"]}
+{"shape":"Continue from {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Copy branch name: {}","where":["plugin:git/app","thread-detail"],"as":["title"]}
+{"shape":"Copy path for {}","where":["TimelineFileDiffBlock","plugin:git/app"],"as":["label"]}
+{"shape":"Copy plugin path: {}","where":["ToolsView"],"as":["text"]}
+{"shape":"Copy share URL for port {}","where":["plugin:connect/app"],"as":["label"]}
+{"shape":"Copy skill path: {}","where":["plugin:skills/app"],"as":["aria-label"]}
+{"shape":"Copy {}","where":["AddMachineDialog","plugin:inline-vis/app"],"as":["aria-label","label"]}
+{"shape":"Copy {} authorization URL","where":["plugin:account-pool/app"],"as":["aria-label"]}
+{"shape":"Could not convert {} to an integer.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"Could not copy {}","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"Could not create a note: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Could not create cell with attrs {}","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"Could not delete {}: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Could not load models for {}.","where":["thread-and-compose"],"as":["text"]}
+{"shape":"Could not load the folder's contents: {}","where":["plugin:tasks/app"],"as":["text"]}
+{"shape":"Could not move {}: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Could not read {}'s cookies.","where":["SettingsView"],"as":["text"]}
+{"shape":"Could not reorder files: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Could not resolve tag: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Could not save a copy: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Couldn't change the permission limit for {}.","where":["MachineSettingsView"],"as":["fallbackMessage"]}
+{"shape":"Couldn't change the settings for {}.","where":["MachineSettingsView"],"as":["fallbackMessage"]}
+{"shape":"Couldn't check {}.","where":["MachineRenameDialog"],"as":["fallbackMessage"]}
+{"shape":"Couldn't confirm the switch to {}","where":["ServerMoveOverlayController"],"as":["text"]}
+{"shape":"Couldn't delete the old server copy on {}.","where":["MachineSettingsView"],"as":["fallbackMessage"]}
+{"shape":"Couldn't load automation: {}","where":["plugin:automations/app"],"as":["message"]}
+{"shape":"Couldn't move the server to {}","where":["ServerMoveOverlayController"],"as":["text"]}
+{"shape":"Couldn't refresh: {}. Showing the last known status.","where":["plugin:git/app"],"as":["text"]}
+{"shape":"Couldn't remove {}.","where":["MachineRenameDialog"],"as":["fallbackMessage"]}
+{"shape":"Couldn't save {}","where":["plugin-frontend"],"as":["text"]}
+{"shape":"Couldn't send to {}","where":["plugin:bulk-reply/app"],"as":["text"]}
+{"shape":"Couldn't set up {} on {}.","where":["root-compose"],"as":["fallbackMessage"]}
+{"shape":"Create a new branch from {}","where":["plugin:environment-project-checkout/app"],"as":["text"]}
+{"shape":"Create a worktree from {}","where":["plugin:environment-git-worktree/app"],"as":["text"]}
+{"shape":"Create a worktree from {}, and worktrees of {} from their default branches","where":["plugin:environment-git-worktree/app"],"as":["text"]}
+{"shape":"Creating {}…","where":["server"],"as":["statusMessage"]}
+{"shape":"Ctrl-{}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"Current ({})","where":["plugin:environment-project-checkout/app"],"as":["text"]}
+{"shape":"Current: {}","where":["plugin:environment-project-checkout/app"],"as":["text"]}
+{"shape":"Currently using {}.","where":["SettingsView"],"as":["description"]}
+{"shape":"Currently {}","where":["ToolsView"],"as":["text"]}
+{"shape":"Cwd: {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Decorations {} and {} intersect.","where":["core"],"as":["text"]}
+{"shape":"Default for {}: {}.","where":["MachineSettingsView"],"as":["text"]}
+{"shape":"Delete \"{}\" from its current location? This cannot be undone.","where":["plugin:skills/app"],"as":["description"]}
+{"shape":"Delete files of {} or more from {}. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone.","where":["plugin:storage-retention/app"],"as":["detail"]}
+{"shape":"Delete folder {}","where":["plugin:tasks/app"],"as":["aria-label"]}
+{"shape":"Delete folder “{}”?","where":["plugin:tasks/app"],"as":["title"]}
+{"shape":"Delete label {}","where":["plugin:tasks/app"],"as":["aria-label"]}
+{"shape":"Delete label “{}”?","where":["plugin:tasks/app"],"as":["title"]}
+{"shape":"Delete memory “{}”?","where":["plugin:memory/app"],"as":["text"]}
+{"shape":"Delete preset {}","where":["plugin:tasks/app"],"as":["aria-label"]}
+{"shape":"Delete queued message {}","where":["QueuedMessagesList"],"as":["aria-label"]}
+{"shape":"Delete their databases, logs, and thread files. Source checkouts are kept.{} This can’t be undone.","where":["plugin:storage-retention/app"],"as":["detail"]}
+{"shape":"Delete {}","where":["ThreadDeleteDialog","index"],"as":["label","text"]}
+{"shape":"Delete {} from cold storage permanently","where":["plugin:storage-retention/app"],"as":["aria-label"]}
+{"shape":"Delete {} large {} ({})?","where":["plugin:storage-retention/app"],"as":["title"]}
+{"shape":"Delete {} of stored files from {} on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone.","where":["plugin:storage-retention/app"],"as":["children"]}
+{"shape":"Delete {} of stored files from {} on this machine. This includes small files. Conversations and uploaded attachments will be kept. Pinned and running threads are skipped. This can’t be undone.","where":["plugin:storage-retention/app"],"as":["detail"]}
+{"shape":"Delete {}?","where":["ThreadDeleteDialog"],"as":["text"]}
+{"shape":"Deleted the old server copy on {}","where":["MachineSettingsView"],"as":["text"]}
+{"shape":"Deleted {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Deleted {} unused cached plugin version{}.","where":["index"],"as":["description"]}
+{"shape":"Deleting {} removes the project and every thread in it, including archived ones. Checkouts stay on disk.","where":["ProjectDetailSettingsView"],"as":["text"]}
+{"shape":"Denied {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Detach {}","where":["plugin:tasks/app"],"as":["aria-label"]}
+{"shape":"Detached HEAD: {}","where":["plugin:git/app","thread-detail"],"as":["title"]}
+{"shape":"Device flow failed: {}{}","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Dotenv file contains duplicate assignments for {}.","where":["plugin:secrets/app"],"as":["text"]}
+{"shape":"Drag handle element not found for id \"{}\"","where":["workspace-route"],"as":["text"]}
+{"shape":"Duplicate discriminator value \"{}\"","where":["plugin:composer/app"],"as":["text"]}
+{"shape":"Duplicate host override for {}","where":["plugin:concurrency-limit/server"],"as":["message"]}
+{"shape":"Duplicate local schema types: {}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"Duplicate override for {}","where":["index"],"as":["message"]}
+{"shape":"Duplicate tab id: {}","where":["index"],"as":["message"]}
+{"shape":"Edit annotation {}","where":["plugin:agent-annotations/app"],"as":["text"]}
+{"shape":"Edit label {}","where":["plugin:tasks/app"],"as":["aria-label"]}
+{"shape":"Edit preset {}","where":["plugin:tasks/app"],"as":["aria-label","title"]}
+{"shape":"Edit queued message {}","where":["QueuedMessagesList"],"as":["aria-label"]}
+{"shape":"Edit the bb automation {} (ID {}) in project {}. I want to","where":["plugin:automations/app"],"as":["text"]}
+{"shape":"Edit the bb plugin {} at","where":["ToolsView"],"as":["text"]}
+{"shape":"Edit the bb skill {} (ID {}) at","where":["plugin:skills/app"],"as":["text"]}
+{"shape":"Editing queued message {}","where":["QueuedMessagesList"],"as":["text"]}
+{"shape":"Embedded HTML: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Empty branch: {}","where":["plugin:git/app","thread-detail"],"as":["title"]}
+{"shape":"Enable {}","where":["OnboardingFirstRun","SettingsView"],"as":["aria-label","text"]}
+{"shape":"Enter a valid {} value.","where":["plugin-frontend"],"as":["text"]}
+{"shape":"Enter a value of at least {}.","where":["plugin-frontend"],"as":["text"]}
+{"shape":"Enter a value of at most {}.","where":["plugin-frontend"],"as":["text"]}
+{"shape":"Enter an absolute WSL path{} to the project folder, such as /home/me/repo or /mnt/c/...","where":["ProjectPathDialog"],"as":["description"]}
+{"shape":"Enter an absolute Windows path{} to the project folder, such as C:\\Users\\me\\repo.","where":["ProjectPathDialog"],"as":["description"]}
+{"shape":"Enter an absolute path{} to the project folder.","where":["ProjectPathDialog"],"as":["description"]}
+{"shape":"Enter at least {} characters.","where":["plugin-frontend"],"as":["text"]}
+{"shape":"Enter at most {} characters.","where":["plugin-frontend"],"as":["text"]}
+{"shape":"Enter {}","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Environment not found: {}","where":["plugin:git/server","plugin:github-pr-status/server"],"as":["message"]}
+{"shape":"Error reading localStorage key “{}”:","where":["plugin:git/app"],"as":["text"]}
+{"shape":"Error setting localStorage key “{}”:","where":["plugin:git/app"],"as":["text"]}
+{"shape":"Even with {}","where":["plugin:git/app"],"as":["text"]}
+{"shape":"Every entry of \"{}\" was invalid; enforcing an empty allowlist ({}) until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Every machine and app is switching over to {}. The move can't be cancelled now.","where":["ServerMoveOverlayController"],"as":["text"]}
+{"shape":"Every thread in {} on {} can read and write this folder. Pick a folder outside the project's checkout.","where":["ProjectPathDialog"],"as":["children"]}
+{"shape":"Execution timed out after {} ms","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Exhausted{}","where":["plugin:account-pool/app"],"as":["label"]}
+{"shape":"Expand {} section","where":["plugin:thread-list/app"],"as":["aria-label","expandLabel"]}
+{"shape":"Expand {} threads","where":["plugin:thread-list/app"],"as":["expandLabel"]}
+{"shape":"Expected \"{}\" to be a single code point","where":["engine-javascript"],"as":["text"]}
+{"shape":"Expected '1.1', '1.2' or null as first argument, but found: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Expected YAML collection at {}. Remaining path: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Expected [key, value] tuple: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Expected a flow scalar value, but found: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Expected a valid index, not {}.","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Expected boolean value for set(key, value) in a YAML set, not {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Expected tuple with one key, not {} keys","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Expected value of type {} for attribute {} on type {}, got {}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"Expected {} (\"{}\") to be an instance of {}.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"Expected {} to be one of: Null, Undefined, Object.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"Explored {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Exploring {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Expo push token the device reported, at most {} characters","where":["plugin:push-notifications/server"],"as":["description"]}
+{"shape":"Failed on {}.","where":["ToolsView"],"as":["text"]}
+{"shape":"Failed to attach {}: {}","where":["plugin-sdk-thread-members"],"as":["text"]}
+{"shape":"Failed to attach: {}","where":["plugin-sdk-thread-members"],"as":["text"]}
+{"shape":"Failed to delete automation: {}","where":["plugin:automations/app"],"as":["text"]}
+{"shape":"Failed to disable {}","where":["index"],"as":["text"]}
+{"shape":"Failed to find end index for decoration {}","where":["core"],"as":["text"]}
+{"shape":"Failed to find start index for decoration {}","where":["core"],"as":["text"]}
+{"shape":"Failed to load favicon image: {}","where":["index"],"as":["text"]}
+{"shape":"Failed to load the full output ({}).","where":["thread-detail"],"as":["text"]}
+{"shape":"Failed to load {}","where":["plugin:monaco-editor/app"],"as":["text"]}
+{"shape":"Failed to load {}.","where":["plugin:skills/app"],"as":["message"]}
+{"shape":"Failed to move {}.","where":["plugin:thread-list/app"],"as":["text"]}
+{"shape":"Failed to open target: HTTP {}","where":["index"],"as":["text"]}
+{"shape":"Failed to pin {}.","where":["plugin:thread-list/app"],"as":["text"]}
+{"shape":"Failed to resolve the code theme \"{}\"","where":["plugin-frontend"],"as":["text"]}
+{"shape":"Failed to run automation: {}","where":["plugin:automations/app"],"as":["text"]}
+{"shape":"Failed to send to main thread: {}","where":["plugin:side-chat/app"],"as":["text"]}
+{"shape":"Failed to start side chat: {}","where":["plugin:side-chat/app"],"as":["text"]}
+{"shape":"Failed to update automation: {}","where":["plugin:automations/app"],"as":["text"]}
+{"shape":"Failed to update {}.","where":["OnboardingFirstRun"],"as":["text"]}
+{"shape":"Failed to {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Failed to {} automation: {}","where":["plugin:automations/app"],"as":["text"]}
+{"shape":"Failed to {} plugin","where":["ToolsView"],"as":["text"]}
+{"shape":"Files named {}","where":["PluginChoiceSettings"],"as":["text"]}
+{"shape":"Filter and sort: {}, {}{}","where":["ThreadSearchPaletteMode"],"as":["text"]}
+{"shape":"Filter plugins by category: {}","where":["ToolsView"],"as":["text"]}
+{"shape":"Filters: {}","where":["plugin:automations/app","plugin:skills/app"],"as":["text"]}
+{"shape":"Find bb tools that are not in your tool list. Returns each matching tool's name, description and input schema. Leave query out to list them in order. Run a tool you found with {}.","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["description"]}
+{"shape":"Find in page ({})","where":["BrowserTabDeck"],"as":["text"]}
+{"shape":"Finish or abort the {} to change branches.","where":["plugin:environment-project-checkout/app"],"as":["guidance"]}
+{"shape":"Focus chat pane {}","where":["app-command-metadata"],"as":["text"]}
+{"shape":"Focus chat pane {} in reading order.","where":["app-command-metadata"],"as":["text"]}
+{"shape":"Folder path no longer exists: {}","where":["plugin:github-pr-status/host"],"as":["message"]}
+{"shape":"Folder “{}” was already deleted.","where":["plugin:tasks/app"],"as":["text"]}
+{"shape":"Fork {}","where":["plugin:skills/app"],"as":["tooltip"]}
+{"shape":"Fork {} into a new bb skill","where":["plugin:skills/app"],"as":["accessibleLabel"]}
+{"shape":"Found {} MCP {} on {}. Import some by calling again with names; the person approves first.","where":["plugin:mcp-gateway/server"],"as":["message"]}
+{"shape":"Free up {} from archived threads","where":["plugin:storage-retention/app"],"as":["title"]}
+{"shape":"Freed {}","where":["index"],"as":["text"]}
+{"shape":"From the {} plugin.","where":["PluginChoiceSettings","SettingsView"],"as":["description","text"]}
+{"shape":"From {}","where":["QueuedMessagesList"],"as":["title"]}
+{"shape":"Fulfilling input required by '{}' (round {})","where":["plugin:mcp-gateway/server","plugin:provider-acp/host","plugin:provider-acp/server"],"as":["message"]}
+{"shape":"GitHub CLI could not reach GitHub. Check your network or keychain; the plugin retries by itself. ({})","where":["plugin:github/app"],"as":["message"]}
+{"shape":"GitHub CLI is not available or not authenticated. Install it from cli.github.com, run `gh auth login`, then reload the plugin. ({})","where":["plugin:github/app"],"as":["message"]}
+{"shape":"GitHub rate limit: retry after {}","where":["plugin:github-pr-status/host"],"as":["message"]}
+{"shape":"Give this thread its own worktree of {}, started from that repository's default branch and named like the thread's branch, instead of the shared folder","where":["plugin:environment-git-worktree/app"],"as":["title"]}
+{"shape":"Gives bb a private HTTPS address at {}. Only devices on your tailnet can open it.","where":["plugin:tailscale/app"],"as":["body"]}
+{"shape":"Giving up on waiting for file {} to finish processing after {} milliseconds.","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Global value for {}","where":["ProjectsSettingsSection"],"as":["text"]}
+{"shape":"Global variable {}","where":["ProjectsSettingsSection"],"as":["text"]}
+{"shape":"Go to {} on this page","where":["plugin:plugin-api-docs/app"],"as":["aria-label"]}
+{"shape":"Go to {} on {}","where":["plugin:plugin-api-docs/app"],"as":["aria-label"]}
+{"shape":"Grammar for language \"{}\" not loaded","where":["shiki"],"as":["text"]}
+{"shape":"Grammar state language \"{}\" does not match highlight language \"{}\"","where":["core"],"as":["text"]}
+{"shape":"Grammar state themes \"{}\" do not contain highlight theme \"{}\"","where":["core"],"as":["text"]}
+{"shape":"Group name \"{}\" invalid in Oniguruma","where":["engine-javascript"],"as":["text"]}
+{"shape":"Group name not defined to the left \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"HTTP error! status: {}","where":["plugin-frontend"],"as":["text"]}
+{"shape":"Held by {} · {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Held{}","where":["plugin:account-pool/app"],"as":["label"]}
+{"shape":"Hidden {}","where":["plugin:thread-list/app"],"as":["listLabel"]}
+{"shape":"Hide threads under {}","where":["root-compose"],"as":["aria-label"]}
+{"shape":"HighlightsHighlighter.attachLanguages: The Highlights lexer \"{}\" declares the reserved alias \"{}\".","where":["highlights"],"as":["text"]}
+{"shape":"HighlightsHighlighter.attachLanguages: The Highlights lexer \"{}\" does not declare \"{}\" as an alias.","where":["highlights"],"as":["text"]}
+{"shape":"History unavailable: {}","where":["plugin:prompt-library/app"],"as":["text"]}
+{"shape":"Hook event \"{}\" must be an array of matchers; received {} — {}.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Hook event \"{}\" must be an array of matchers; received {}. This entry was ignored.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Host ids to keep awake, at most {}, or the single word \"all\"; omit every id to print the current selection","where":["plugin:keep-awake/server"],"as":["description"]}
+{"shape":"How many to list (default 50, at most {})","where":["plugin:storage-retention/server"],"as":["description"]}
+{"shape":"How many tools to return. Default {}.","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["description"]}
+{"shape":"If {} isn't running the server, abandon the move to keep the server here. If this server stops, run bb server unlock on this computer.","where":["ServerMoveOverlayController"],"as":["text"]}
+{"shape":"Image {}","where":["plugin:environment-modal-sandbox/app"],"as":["label","placeholder","text"]}
+{"shape":"Image {} name","where":["plugin:environment-modal-sandbox/app"],"as":["aria-label"]}
+{"shape":"Import from {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Import {}","where":["SettingsView"],"as":["children"]}
+{"shape":"Import {} {}","where":["OnboardingFirstRun"],"as":["text"]}
+{"shape":"Import {}?","where":["plugin:mcp-gateway/server"],"as":["title"]}
+{"shape":"Imported {} from {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Imported {} {}. For: {}.","where":["plugin:mcp-gateway/server"],"as":["message"]}
+{"shape":"Imported {}.","where":["plugin:mcp-gateway/app"],"as":["text"]}
+{"shape":"Importing from {}…","where":["SettingsView"],"as":["text"]}
+{"shape":"In project {}","where":["plugin:thread-list/app"],"as":["text"]}
+{"shape":"Incomplete or invalid Unicode property \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Incomplete or invalid escape \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Incomplete or invalid named callout \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Incomplete, invalid, or unsupported octal code point \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Inline script body, at most {} characters","where":["plugin:automations/server"],"as":["description"]}
+{"shape":"Input length: {}, exceeds maximum allowed length: {}","where":["plugin:git/app"],"as":["text"]}
+{"shape":"Install this {} plugin from its listed npm package.","where":["ToolsView"],"as":["text"]}
+{"shape":"Install this {} plugin from its listed source repository.","where":["ToolsView"],"as":["text"]}
+{"shape":"Install {}","where":["SettingsView","ToolsView"],"as":["aria-label","text"]}
+{"shape":"Install {} so bb can start {} sessions.","where":["root-compose"],"as":["description"]}
+{"shape":"Install {}?","where":["ToolsView"],"as":["text"]}
+{"shape":"Installed at {}, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb.","where":["SettingsView"],"as":["text"]}
+{"shape":"Installed at {}. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex.","where":["SettingsView"],"as":["text"]}
+{"shape":"Installed on {} machines","where":["SettingsView"],"as":["text"]}
+{"shape":"Installed on {} of {} machines","where":["SettingsView"],"as":["text"]}
+{"shape":"Installed the bb CLI skills on {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Installed {}; a newer version is required.","where":["root-compose"],"as":["text"]}
+{"shape":"Installed {}; version {} or newer is required.","where":["root-compose"],"as":["text"]}
+{"shape":"Installing {}. Click to cancel.","where":["ToolsView"],"as":["text"]}
+{"shape":"Interrupted while {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Invalid ACP model config option: {}","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["message"]}
+{"shape":"Invalid OpenAI Codex device auth token response: {}","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Invalid POSIX class \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Invalid RPC response for {}","where":["plugin-frontend"],"as":["message"]}
+{"shape":"Invalid annotation id: {}","where":["plugin:agent-annotations/app"],"as":["text"]}
+{"shape":"Invalid backref name \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Invalid capture transfer to \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Invalid collection of marks for node {}: {}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"Invalid content for node {}: {}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"Invalid decoration offset: {}. Code length: {}","where":["core"],"as":["text"]}
+{"shape":"Invalid decoration position {}. Line {} length: {}","where":["core"],"as":["text"]}
+{"shape":"Invalid decoration position {}. Lines length: {}","where":["core"],"as":["text"]}
+{"shape":"Invalid decoration range: {} - {}","where":["core"],"as":["text"]}
+{"shape":"Invalid discriminated union option at index \"{}\"","where":["plugin:composer/app"],"as":["text"]}
+{"shape":"Invalid element at key \"{}\": expected a Zod schema","where":["plugin:composer/app"],"as":["text"]}
+{"shape":"Invalid element found: {}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"Invalid entry was degraded to mode \"deny\": {}. The credential stays blocked (not masked) until the entry is fixed.{}","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Invalid entry was ignored ({}); it cannot take effect until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Invalid entry was ignored: {}","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Invalid entry was ignored: {}. This credential is NOT protected until the entry is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Invalid entry: its helper fields were ignored ({}), but its \"defaultSettings\" static payload was kept. No policy helper runs on {} from this entry.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Invalid escape sequence {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Invalid file path: {}","where":["index"],"as":["text"]}
+{"shape":"Invalid flag \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Invalid group name \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Invalid marketplace entry was ignored: {}","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Invalid mention provider id \"{}\".","where":["index"],"as":["text"]}
+{"shape":"Invalid named callout \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Invalid or unsupported group option \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Invalid pair was degraded to a non-functional suppressor: {}. It keeps implicit AWS auto-pairing suppressed but re-signs nothing until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Invalid pair was ignored: {}. SigV4 re-signing stays unconfigured for this pair until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Invalid pricing row was ignored ({}).","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Invalid quantifier \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Invalid response status code {}","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"Invalid schemaSpec field '{}.{}'","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"Invalid unmatched \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Invalid vault path: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Invalid {} panel layout: {}","where":["workspace-route"],"as":["text"]}
+{"shape":"It goes to {} only; the agent never sees it.","where":["plugin:mcp-gateway/server"],"as":["description"]}
+{"shape":"Item: {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Keep all {} tokens of history","where":["thread-detail"],"as":["text"]}
+{"shape":"Keep the {} with changes","where":["plugin:storage-retention/app"],"as":["action"]}
+{"shape":"Kept as direct installs: {}","where":["SettingsView"],"as":["description"]}
+{"shape":"Kept because it has {} uncommitted {}","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"Key {} already set","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Keyed read omitted key {}","where":["index"],"as":["text"]}
+{"shape":"Keys for {}","where":["plugin:mcp-gateway/server"],"as":["title"]}
+{"shape":"Keys with collection values will be stringified due to JS Object restrictions: {}. Set mapAsMap: true to use object keys.","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Kimi Code device token request failed (status {}){}","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Kimi Code device token request failed with status {}{}","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Known preferences: {}.","where":["plugin:thread-list/server"],"as":["hint"]}
+{"shape":"Language `{}` is not included in this bundle. You may want to load it from external source.","where":["core"],"as":["text"]}
+{"shape":"Language `{}` not found, you may need to load it first","where":["core"],"as":["text"]}
+{"shape":"Language name \"{}\" is shared by \"{}\" and \"{}\"","where":["thread-detail"],"as":["text"]}
+{"shape":"Last checked {} · {} archived · {} moved to cold storage · {} deleted{}","where":["plugin:storage-retention/app"],"as":["children"]}
+{"shape":"Last moved {}","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"Last refresh failed: {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Last used {}","where":["plugin:storage-retention/app"],"as":["children"]}
+{"shape":"Last view of {}","where":["plugin:browser-automation/app"],"as":["alt"]}
+{"shape":"Legacy navPanel.fixedTabs entry ignored: {}","where":["index"],"as":["text"]}
+{"shape":"Legacy threadPanelAction ignored: {}","where":["index"],"as":["text"]}
+{"shape":"Line {}: expected NAME=value.","where":["ProjectsSettingsSection"],"as":["text"]}
+{"shape":"Line {}: unexpected text after closing quote.","where":["ProjectsSettingsSection"],"as":["text"]}
+{"shape":"Line {}: unterminated {} quote.","where":["ProjectsSettingsSection"],"as":["text"]}
+{"shape":"List files in {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Listening for OAuth callback on {}","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Listening for OpenRouter OAuth callback on {}","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Live view of {}","where":["plugin:browser-automation/app"],"as":["alt"]}
+{"shape":"Loading document {}","where":["plugin:inline-vis/app"],"as":["aria-label"]}
+{"shape":"Loading task {}","where":["plugin:tasks/app"],"as":["aria-label"]}
+{"shape":"Loading the full output ({})…","where":["thread-detail"],"as":["text"]}
+{"shape":"Loading the {} form","where":["thread-detail"],"as":["aria-label"]}
+{"shape":"Loading visualization {}","where":["plugin:inline-vis/app"],"as":["aria-label"]}
+{"shape":"Loading {}","where":["plugin:pdf-preview/app","plugin:skills/app"],"as":["aria-label"]}
+{"shape":"Local time · {}","where":["QueuedMessagesList","plugin:scheduled-send/app"],"as":["text"]}
+{"shape":"Local time · {} ({})","where":["QueuedMessagesList","plugin:scheduled-send/app"],"as":["text"]}
+{"shape":"Local {} extension '{}' is not in schemaSpec","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"MCP server \"{}\" needs you to sign in again","where":["plugin:provider-claude-code/host","plugin:provider-codex/host"],"as":["summary"]}
+{"shape":"Machine is {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Machine resume failed: {}","where":["server"],"as":["statusMessage"]}
+{"shape":"Machine suspension failed: {}","where":["server"],"as":["statusMessage"]}
+{"shape":"Managed MCP server was ignored: {}","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Managed settings document ({}) could not be read: {}; none of its settings are in effect.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Managed settings document ({}) {}","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Managed settings document {}","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Map items must all be pairs; found {} instead","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Mark type `{}` not supported by Markdown renderer","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"Marketplace name \"{}\" is reserved for {}","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Marketplace to install {} from","where":["ToolsView"],"as":["text"]}
+{"shape":"Max depth must be integer between 2 and 100; used {}","where":["engine-javascript"],"as":["text"]}
+{"shape":"Mention \"{}\" has an empty id.","where":["index"],"as":["text"]}
+{"shape":"Mention \"{}\" has no kind and no plugin to resolve it.","where":["index"],"as":["text"]}
+{"shape":"Mention {} threads","where":["index"],"as":["label"]}
+{"shape":"Meta device token request failed with status {}{}","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Meta-{}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"Microphone {}","where":["thread-and-compose"],"as":["text"]}
+{"shape":"Milliseconds to wait for the script. If it has not finished by then, the call returns its output so far and a job id, and the script goes on in the background. Default {}, at most {}. 0: go to the background at once. null: never; wait for the result.","where":["plugin:bb-harness/server"],"as":["description"]}
+{"shape":"Missing , between {} items","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Missing , or : between {} items","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Missing color in color map - {}","where":["core"],"as":["text"]}
+{"shape":"Missing languages {}, required by {}","where":["core"],"as":["text"]}
+{"shape":"Missing prop `type` expected on `{}`","where":["ModelReasoningMenu"],"as":["text"]}
+{"shape":"Missing queryFn: '{}'","where":["plugin:automations/app","plugin:skills/app"],"as":["text"]}
+{"shape":"Missing required key \"{}\".","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"Missing space after : in {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Missing {}: \"{}\" - use \"\\\\{}\" to match literal characters","where":["plugin:git/app"],"as":["text"]}
+{"shape":"Mod-Alt-{}","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"Modal machine is {}.","where":["plugin:environment-modal-sandbox/server"],"as":["summary"]}
+{"shape":"Model: {}","where":["thread-detail"],"as":["title"]}
+{"shape":"Monaco: fold level {}","where":["plugin:monaco-editor/app"],"as":["text"]}
+{"shape":"More {}","where":["plugin:thread-list/app"],"as":["ariaLabel"]}
+{"shape":"More, {}","where":["plugin:navigation/app"],"as":["aria-label","label"]}
+{"shape":"Move {}","where":["index"],"as":["label"]}
+{"shape":"Moved the warm worktree from {} to {}; setup runs again","where":["plugin:environment-git-worktree/server"],"as":["report.step"]}
+{"shape":"Moved the warm worktree of {} from {} to {}; its setup runs again","where":["plugin:environment-git-worktree/server"],"as":["report.step"]}
+{"shape":"Moved {} to the top level","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Moved {} to {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Moved {} · {}","where":["plugin:storage-retention/app"],"as":["children"]}
+{"shape":"Moved {}, but could not preserve its drop position: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Moving server to {}","where":["ServerMoveOverlayController"],"as":["text"]}
+{"shape":"Multibyte code \"{}\" incomplete or invalid in Oniguruma","where":["engine-javascript"],"as":["text"]}
+{"shape":"Name must be {} characters or fewer.","where":["index","plugin:thread-list/app"],"as":["text"]}
+{"shape":"Name of {}","where":["plugin:bb-harness/app"],"as":["aria-label"]}
+{"shape":"Name shown for the device, at most {} characters","where":["plugin:push-notifications/server"],"as":["description"]}
+{"shape":"Named callout allows only one argument \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Named callout argument must be a number \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Named callout argument one must be a tag or number \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Named callout argument three must be a tag or number \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Named callout arguments not allowed \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Named callout must have one or two arguments \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Named callout must have three arguments \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Named callout tag with empty value not allowed \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Needs update · daemon protocol {} · server protocol 297","where":["root-compose"],"as":["text"]}
+{"shape":"Needs version {} or newer","where":["OnboardingFirstRun"],"as":["detail"]}
+{"shape":"New branch from: {}","where":["plugin:environment-project-checkout/app"],"as":["text"]}
+{"shape":"New thread in {}","where":["plugin:thread-list/app"],"as":["label"]}
+{"shape":"New {} account","where":["plugin:bb-harness/app"],"as":["title"]}
+{"shape":"New {} task","where":["plugin:tasks/app"],"as":["aria-label"]}
+{"shape":"Next {}","where":["ToolsView","plugin:automations/app"],"as":["detail","text"]}
+{"shape":"No MCP servers found on {}.","where":["plugin:mcp-gateway/server"],"as":["message"]}
+{"shape":"No automations match \"{}\"","where":["plugin:automations/app"],"as":["message"]}
+{"shape":"No automations match \"{}\" with these filters.","where":["plugin:automations/app"],"as":["message"]}
+{"shape":"No cell found around position {}","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"No cell with offset {} found","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"No cookies were imported from {}","where":["SettingsView"],"as":["text"]}
+{"shape":"No files match “{}”","where":["plugin:monaco-editor/app"],"as":["children"]}
+{"shape":"No files of {} or more in archived threads.","where":["plugin:storage-retention/app"],"as":["description"]}
+{"shape":"No group element found for id \"{}\"","where":["workspace-route"],"as":["text"]}
+{"shape":"No group found for id \"{}\"","where":["workspace-route"],"as":["text"]}
+{"shape":"No layout data found for index {}","where":["workspace-route"],"as":["text"]}
+{"shape":"No loader registered for theme \"{}\"","where":["tokensToHtml"],"as":["text"]}
+{"shape":"No local changes relative to {}.","where":["plugin:git/app"],"as":["text"]}
+{"shape":"No model is signed in. Sign in under {}.","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"No old server copy was left on {}","where":["MachineSettingsView"],"as":["text"]}
+{"shape":"No open pull requests in {}.","where":["plugin:github/app"],"as":["message"]}
+{"shape":"No panel constraints found for index {}","where":["workspace-route"],"as":["text"]}
+{"shape":"No panel data found for index \"{}\"","where":["workspace-route"],"as":["text"]}
+{"shape":"No panel data found for index {}","where":["workspace-route"],"as":["text"]}
+{"shape":"No plugins match \"{}\"","where":["ToolsView"],"as":["message"]}
+{"shape":"No plugins match \"{}\" with these filters.","where":["ToolsView"],"as":["message"]}
+{"shape":"No resize element found for id \"{}\"","where":["workspace-route"],"as":["text"]}
+{"shape":"No resize handle element found for id \"{}\"","where":["workspace-route"],"as":["text"]}
+{"shape":"No resize handles found for group id \"{}\"","where":["workspace-route"],"as":["text"]}
+{"shape":"No selection type {} defined","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"No skills match \"{}\"","where":["plugin:skills/app"],"as":["message"]}
+{"shape":"No skills match \"{}\" with these filters.","where":["plugin:skills/app"],"as":["message"]}
+{"shape":"No skills.sh resources match \"{}\"","where":["plugin:skills/app"],"as":["message"]}
+{"shape":"No step type {} defined","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"No threads in cold storage match “{}”.","where":["plugin:storage-retention/app"],"as":["children"]}
+{"shape":"No valid theme loader registered for \"{}\"","where":["tokensToHtml"],"as":["text"]}
+{"shape":"No {} annotation","where":["plugin:plugin-api-docs/app"],"as":["text"]}
+{"shape":"No {} in the tracked repos.","where":["plugin:github/app"],"as":["message"]}
+{"shape":"No {} match this filter.","where":["plugin:github/app"],"as":["message"]}
+{"shape":"Nobody answered the request to {} in time. Nothing changed.","where":["plugin:mcp-gateway/server"],"as":["message"]}
+{"shape":"Non-string value in {} array was removed","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Not a YAML token: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Not a valid tag: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Not available with {} set to {}","where":["workspace-route"],"as":["text"]}
+{"shape":"Not enough capturing groups defined to the left \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Not found on {}. Pick another machine above.","where":["ThreadSecondaryPanelTabContent"],"as":["text"]}
+{"shape":"Nothing to change on {}.","where":["plugin:mcp-gateway/server"],"as":["message"]}
+{"shape":"Nothing to update across {} plugins.","where":["SettingsView"],"as":["children"]}
+{"shape":"Nothing to update {}.{}","where":["SettingsView"],"as":["message"]}
+{"shape":"Notify {}","where":["plugin:tasks/app"],"as":["text"]}
+{"shape":"Number of lines in code element ({}) does not match the number of lines in the source ({}). Failed to apply decorations.","where":["core"],"as":["text"]}
+{"shape":"OAuth · {}","where":["plugin:account-pool/app"],"as":["children"]}
+{"shape":"Offline · last seen {}","where":["plugin:storage-retention/app"],"as":["children"]}
+{"shape":"On {}","where":["OnboardingFirstRun","plugin:plugin-api-docs/app","root-compose"],"as":["text","title"]}
+{"shape":"One of: {}","where":["plugin:tasks/server"],"as":["description"]}
+{"shape":"Open BB thread {}","where":["plugin:github/app"],"as":["title"]}
+{"shape":"Open folder in {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Open folder in {} ({})","where":["thread-detail"],"as":["text"]}
+{"shape":"Open image preview: {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Open in editor ({})","where":["FilePreview"],"as":["children","label"]}
+{"shape":"Open in sidebar {} to open in the browser","where":["plugin:inline-vis/app"],"as":["title"]}
+{"shape":"Open in {}","where":["thread-detail"],"as":["text","title"]}
+{"shape":"Open thread {}","where":["app-command-metadata"],"as":["text"]}
+{"shape":"Open visible sidebar thread {}.","where":["app-command-metadata"],"as":["text"]}
+{"shape":"Open with {}","where":["thread-detail"],"as":["label"]}
+{"shape":"Open workflow {} in side panel","where":["plugin:workflows/app"],"as":["aria-label"]}
+{"shape":"Open {}","where":["SettingsView","ThreadInfoEntries","ToolsView","plugin:account-pool/app","plugin:composer/app","plugin:git/app","plugin:mcp-gateway/app","plugin:provider-claude-code/app","plugin:provider-codex/app","plugin:thread-list/app"],"as":["aria-label","children","text","title"]}
+{"shape":"Open {} (unsubmitted draft)","where":["plugin:thread-list/app"],"as":["text"]}
+{"shape":"Open {} details","where":["ToolsView","plugin:account-pool/app"],"as":["aria-label","openLabel","text"]}
+{"shape":"Open {} in Tasks","where":["plugin:tasks/app"],"as":["label"]}
+{"shape":"Open {} in a new tab","where":["plugin:skills/app"],"as":["aria-label"]}
+{"shape":"Open {} in editor","where":["TimelineFileDiffBlock","plugin:git/app"],"as":["label"]}
+{"shape":"Open {} in full screen preview","where":["FilePreview"],"as":["text"]}
+{"shape":"Open {} in sidebar","where":["plugin:inline-vis/app"],"as":["aria-label"]}
+{"shape":"Open {} in tab","where":["plugin:docs/app"],"as":["aria-label"]}
+{"shape":"Open {} settings","where":["ProjectsSettingsSection"],"as":["text"]}
+{"shape":"Open {}: {}","where":["plugin:tasks/app"],"as":["aria-label"]}
+{"shape":"Open {}{}","where":["root-compose"],"as":["text"]}
+{"shape":"Open-in-app target discovery failed: HTTP {}","where":["index"],"as":["text"]}
+{"shape":"OpenAI Codex device auth failed with status {}{}","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Opening the server at {}…","where":["ServerMoveOverlayController"],"as":["text"]}
+{"shape":"Ordered maps must not include duplicate keys: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Output of {}","where":["thread-detail"],"as":["aria-label"]}
+{"shape":"Output truncated{}: {} lines, {} bytes dropped","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Over the 25 MB attachment limit ({})","where":["plugin:tasks/app"],"as":["error"]}
+{"shape":"Override {}","where":["ProjectsSettingsSection"],"as":["text"]}
+{"shape":"Ownership changed for {} threads","where":["thread-detail"],"as":["text"]}
+{"shape":"PDF request failed with status {}.","where":["plugin:pdf-preview/app"],"as":["text"]}
+{"shape":"POSIX class \"{}\" requires min target ES2024 or non-strict accuracy","where":["engine-javascript"],"as":["text"]}
+{"shape":"PR #{}","where":["plugin:github-pr-status/app"],"as":["mobileTitle"]}
+{"shape":"Panel constraints not found for index {}","where":["workspace-route"],"as":["text"]}
+{"shape":"Panel data not found for index {}","where":["workspace-route"],"as":["text"]}
+{"shape":"Panel size not found for panel \"{}\"","where":["workspace-route"],"as":["text"]}
+{"shape":"Parent of {}","where":["plugin:tasks/app"],"as":["aria-label"]}
+{"shape":"Path does not exist: {}","where":["plugin:docs/server","plugin:git/host"],"as":["message"]}
+{"shape":"Path is not a git repository: {}","where":["plugin:git/host"],"as":["message"]}
+{"shape":"Path must end with {}: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Permission granted {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Permission granted {}:","where":["thread-detail"],"as":["text"]}
+{"shape":"Permission: {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Pi {} is no longer available on this host.","where":["plugin:provider-pi/host"],"as":["message"]}
+{"shape":"PierreWorkerPoolGated({})","where":["plugin-pierre-runtime"],"as":["text"]}
+{"shape":"Plain value cannot start with {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Plan file: {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Plugin Guide surface: {} ({}).","where":["plugin:plugin-api-docs/app"],"as":["text"]}
+{"shape":"Plugin for {}","where":["PluginChoiceSettings"],"as":["triggerAriaLabel"]}
+{"shape":"Plugin that draws the thread outline at the top of the rail beside a thread's conversation: a plugin key, __builtin__ for bb's own outline, or __automatic__ for the first thread outline from a plugin you installed (by plugin id), then bb's own (bundled or from bb's official marketplace), then bb's built-in one. {}","where":["index"],"as":["text"]}
+{"shape":"Plugin that draws the thread title in the thread header: a plugin key, __builtin__ for bb's own title, or __automatic__ for the first header title from a plugin you installed (by plugin id), then bb's own (bundled or from bb's official marketplace), then bb's built-in one. {}","where":["index"],"as":["text"]}
+{"shape":"Plugin that renders file diffs: a plugin key, __builtin__ for bb's own diff, or __automatic__ for the first diff renderer from a plugin you installed (by plugin id), then bb's own (bundled or from bb's official marketplace), then bb's built-in one. {}","where":["index"],"as":["text"]}
+{"shape":"Plugin that renders source files: a plugin key, __builtin__ for bb's own viewer, or __automatic__ for the first source code renderer from a plugin you installed (by plugin id), then bb's own (bundled or from bb's official marketplace), then bb's built-in one. {}","where":["index"],"as":["text"]}
+{"shape":"Plugin {} used {} outside PluginActionContextProvider","where":["index"],"as":["text"]}
+{"shape":"Plugin {} used {}.{} outside PluginActionContextProvider","where":["index"],"as":["text"]}
+{"shape":"Plugin: {}","where":["SettingsView"],"as":["description"]}
+{"shape":"Position {} outside of fragment ({})","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"PreToolUse/PermissionRequest hooks are declared outside \"hooks\" (at the top level or under another key) — {}.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Prefetch failed: {}","where":["index"],"as":["text"]}
+{"shape":"Preparing the {} Modal image…","where":["plugin:environment-modal-sandbox/server"],"as":["report.step"]}
+{"shape":"Preset {}","where":["plugin:environment-modal-sandbox/app"],"as":["text"]}
+{"shape":"Preset {} name","where":["plugin:environment-modal-sandbox/app"],"as":["aria-label"]}
+{"shape":"Preview file not found: {}","where":["plugin:inline-vis/app"],"as":["message"]}
+{"shape":"Preview of {}. The full output exceeds the detail response limit.","where":["thread-detail"],"as":["text"]}
+{"shape":"Preview of {}. The full output is no longer available because its retention period ended.","where":["thread-detail"],"as":["text"]}
+{"shape":"Preview of {}. The full output loads when this finishes.","where":["thread-detail"],"as":["text"]}
+{"shape":"Previous layout not found for panel index {}","where":["workspace-route"],"as":["text"]}
+{"shape":"Primitive.{}","where":["plugin:account-pool/app","plugin:automations/app","plugin:environment-git-worktree/app","plugin:git/app","plugin:github/app","plugin:keep-awake/app","plugin:mcp-gateway/app","plugin:provider-claude-code/app","plugin:provider-codex/app","plugin:scheduled-send/app","plugin:secrets/app","plugin:skills/app","plugin:storage-retention/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app"],"as":["text"]}
+{"shape":"Project ({})","where":["plugin:environment-git-worktree/app"],"as":["followProjectLabel"]}
+{"shape":"Project: {}","where":["plugin:automations/app","plugin:composer/app","root-compose"],"as":["iconLabel","text"]}
+{"shape":"Prompt cache expired: compacting {} tokens before sending","where":["thread-detail"],"as":["text"]}
+{"shape":"Prompt cache expired: keeping all {} tokens","where":["thread-detail"],"as":["text"]}
+{"shape":"Provider, model and reasoning ({})","where":["thread-and-compose"],"as":["text"]}
+{"shape":"Pull request #{}","where":["plugin:github-pr-status/app"],"as":["text"]}
+{"shape":"Pull request #{}: {} ({})","where":["plugin:tasks/app"],"as":["aria-label"]}
+{"shape":"Pull request {}: {}","where":["plugin:github-pr-status/app"],"as":["aria-label"]}
+{"shape":"QR code to install bb on {}","where":["plugin:connect/app"],"as":["alt"]}
+{"shape":"Question {}","where":["plugin:provider-codex/app","thread-detail"],"as":["shortLabel","text"]}
+{"shape":"Queue follow-up (Enter){}","where":["thread-detail"],"as":["text"]}
+{"shape":"Queued message {} actions","where":["QueuedMessagesList"],"as":["aria-label"]}
+{"shape":"Ran {}","where":["plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host","thread-detail","workspace-route"],"as":["completed","text"]}
+{"shape":"Read by {}","where":["plugin:skills/app"],"as":["tooltip"]}
+{"shape":"Read on {}","where":["plugin:bb-harness/server"],"as":["completed"]}
+{"shape":"Read {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Read {} paths","where":["thread-detail"],"as":["text"]}
+{"shape":"Reading on {}","where":["plugin:bb-harness/server"],"as":["pending"]}
+{"shape":"Reconnecting to {}…","where":["ServerMoveOverlayController"],"as":["text"]}
+{"shape":"Record shortcut for {}, current shortcut {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Recording shortcut for {}. Press keys or Escape to cancel.","where":["SettingsView"],"as":["text"]}
+{"shape":"Reference URL: {}","where":["plugin:skills/app"],"as":["text"]}
+{"shape":"Reference name: {}","where":["plugin:skills/app"],"as":["text"]}
+{"shape":"Reference skill ID: {}","where":["plugin:skills/app"],"as":["text"]}
+{"shape":"Refresh {}","where":["SettingsView"],"as":["aria-label"]}
+{"shape":"Refreshed {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Release metadata request failed ({})","where":["SettingsView"],"as":["text"]}
+{"shape":"Relevant @get-bb/plugin-sdk symbols: {}.","where":["plugin:plugin-api-docs/app"],"as":["text"]}
+{"shape":"Remove \"{}\" and all of its threads? This cannot be undone.","where":["ProjectDeleteDialog"],"as":["text"]}
+{"shape":"Remove \"{}\" from bb and delete its settings, secrets, stored files, and schedules? Its source files stay on disk. To move it to another directory, install the new path instead; that keeps its settings.","where":["ToolsView"],"as":["text"]}
+{"shape":"Remove \"{}\" from this project? This cannot be undone.","where":["ProjectDetailSettingsView"],"as":["text"]}
+{"shape":"Remove all {}","where":["plugin:storage-retention/app"],"as":["action","aria-label"]}
+{"shape":"Remove {}","where":["AddMachineDialog","ProjectsSettingsSection","SettingsView","plugin:bulk-reply/app","plugin:composer/app","plugin:environment-modal-sandbox/app","plugin:provider-acp/app","plugin:storage-retention/app","plugin:tasks/app"],"as":["action","aria-label","label","text"]}
+{"shape":"Remove {} ({})?","where":["plugin:storage-retention/app"],"as":["title"]}
+{"shape":"Remove {} approval","where":["SettingsView"],"as":["aria-label"]}
+{"shape":"Remove {} from footer","where":["SidebarFooterCustomize"],"as":["text"]}
+{"shape":"Remove {} of orphaned storage?","where":["plugin:storage-retention/app"],"as":["title"]}
+{"shape":"Remove {}?","where":["SettingsView","plugin:account-pool/app","plugin:mcp-gateway/app","plugin:mcp-gateway/server","plugin:thread-list/app"],"as":["text","title"]}
+{"shape":"Remove {}{} ({})?","where":["plugin:storage-retention/app"],"as":["title"]}
+{"shape":"Remove “{}” anyway ({})?","where":["plugin:storage-retention/app"],"as":["title"]}
+{"shape":"Removed {} ({}).","where":["plugin:mcp-gateway/server"],"as":["message"]}
+{"shape":"Rename folder {}","where":["plugin:tasks/app"],"as":["aria-label"]}
+{"shape":"Rendering {}","where":["plugin:pdf-preview/app"],"as":["aria-label"]}
+{"shape":"Reorder queued message {}","where":["QueuedMessagesList"],"as":["text"]}
+{"shape":"Reorder {}","where":["NewTabPage","SettingsView","SidebarFooterCustomize","SidebarVisibilityCustomize","plugin:account-pool/app","plugin:thread-list/app","sortable-settings-rows"],"as":["aria-label","text"]}
+{"shape":"Replacement instructions, joined with single spaces; at most {} characters","where":["plugin:custom-instructions/server"],"as":["description"]}
+{"shape":"Reply to {}","where":["plugin:bulk-reply/app"],"as":["label"]}
+{"shape":"Request failed with status {}","where":["index"],"as":["message"]}
+{"shape":"Requested by {}","where":["thread-detail"],"as":["children"]}
+{"shape":"Reset shortcut for {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Resets in {} hr","where":["plugin:provider-usage/app"],"as":["text"]}
+{"shape":"Resets in {} hr {} min","where":["plugin:provider-usage/app"],"as":["text"]}
+{"shape":"Resets in {} min","where":["plugin:provider-usage/app"],"as":["text"]}
+{"shape":"Resets {}","where":["plugin:provider-usage/app"],"as":["text"]}
+{"shape":"Resource{}{}Section","where":["plugin:account-pool/app","plugin:automations/app","plugin:skills/app","resource-list"],"as":["text"]}
+{"shape":"Restart into bb {} now","where":["SidebarUpdatesBadge"],"as":["children"]}
+{"shape":"Resume after {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Retry failed turn from {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Retry failed updates on {}","where":["SettingsView"],"as":["actionLabel"]}
+{"shape":"Retry on {} now","where":["SettingsView"],"as":["text"]}
+{"shape":"Retry update to {}","where":["ToolsView"],"as":["aria-label","text"]}
+{"shape":"Retry upload of {}","where":["plugin:tasks/app"],"as":["aria-label"]}
+{"shape":"Retry {} on {}","where":["SettingsView"],"as":["actionLabel"]}
+{"shape":"Retry {} update to {}","where":["SettingsView"],"as":["actionLabel"]}
+{"shape":"Retrying the update on {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Retrying the update on {} machines","where":["SettingsView"],"as":["text"]}
+{"shape":"Review the update of {} to {}","where":["ToolsView"],"as":["text"]}
+{"shape":"Revoke all ({}) shared ports on {}","where":["plugin:connect/app"],"as":["aria-label"]}
+{"shape":"Revokes {}'s access to this server. {}","where":["MachineSettingsView"],"as":["text"]}
+{"shape":"Rotate the token for {}","where":["plugin:account-pool/app"],"as":["aria-label"]}
+{"shape":"Route {} threads","where":["plugin:account-pool/app"],"as":["aria-label"]}
+{"shape":"Row action {}: {}","where":["plugin:thread-list/app"],"as":["text"]}
+{"shape":"Run a bb tool by its exact name, as {} returns it, with arguments that match its input schema.","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["description"]}
+{"shape":"Run this command on {} to bring it back online. It keeps the machine's projects, environments and history.","where":["MachineRenameDialog"],"as":["text"]}
+{"shape":"Run timeout; a bare number is milliseconds (default {}, max {})","where":["plugin:automations/server"],"as":["description"]}
+{"shape":"Running {}","where":["plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host","thread-detail","workspace-route"],"as":["pending","text"]}
+{"shape":"Running {} background activities","where":["thread-detail"],"as":["text"]}
+{"shape":"Running {} {}{}","where":["thread-detail"],"as":["text"]}
+{"shape":"Runs {}","where":["plugin:provider-acp/app"],"as":["text"]}
+{"shape":"Sandbox bridge broken: {}. The script may have modified built-ins such as a prototype's toJSON.","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Sandbox host failed: {}","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Sandbox task {}","where":["plugin:environment-modal-sandbox/server"],"as":["label"]}
+{"shape":"Saved a copy as {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Scheduled for {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Screenshot {} of {}","where":["ToolsView"],"as":["aria-label"]}
+{"shape":"Scroll {}","where":["plugin:plugin-api-docs/app"],"as":["aria-label"]}
+{"shape":"SdkMember({})","where":["plugin-frontend"],"as":["text"]}
+{"shape":"Search for {}{}","where":["thread-detail"],"as":["text"]}
+{"shape":"Search in {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Search: {}","where":["plugin:automations/app","plugin:skills/app","resource-list"],"as":["tooltip"]}
+{"shape":"Seconds before the command is stopped. Default {}, at most {}; from a script that can go to the background, at most the time the script has left. More is refused.","where":["plugin:bb-harness/server"],"as":["description"]}
+{"shape":"Section: {}","where":["plugin:composer/app"],"as":["text"]}
+{"shape":"Select all {}","where":["plugin:storage-retention/app"],"as":["aria-label"]}
+{"shape":"Select {}","where":["plugin:storage-retention/app"],"as":["aria-label"]}
+{"shape":"Send a gateway token in the {} header; `bb mcp-gateway token` prints one","where":["plugin:mcp-gateway/server"],"as":["message"]}
+{"shape":"Send queued message {} now","where":["QueuedMessagesList"],"as":["text"]}
+{"shape":"Send to {} (Enter)","where":["plugin:bulk-reply/app"],"as":["submitLabel"]}
+{"shape":"Send with all {} tokens.","where":["thread-detail"],"as":["text"]}
+{"shape":"Sending data to {}","where":["server-move"],"as":["text"]}
+{"shape":"Sending {}","where":["QueuedMessagesList","plugin:scheduled-send/app"],"as":["text"]}
+{"shape":"Sent to {}","where":["plugin:bulk-reply/app"],"as":["text"]}
+{"shape":"Server moved to {}","where":["ServerMoveOverlayController"],"as":["text"]}
+{"shape":"Set priority, currently {}","where":["plugin:tasks/app"],"as":["aria-label"]}
+{"shape":"Set up on {}","where":["ProjectDetailSettingsView"],"as":["aria-label"]}
+{"shape":"Set up on {}…","where":["root-compose"],"as":["label"]}
+{"shape":"Set {} in the plugin's settings.","where":["plugin:environment-modal-sandbox/server"],"as":["message"]}
+{"shape":"Settings ({})","where":["index"],"as":["ariaLabel","text"]}
+{"shape":"Settings are unavailable while the plugin is {}.","where":["ToolsView"],"as":["children"]}
+{"shape":"Settings-sourced marketplace name must match its {} key (got key \"{}\" but source.name \"{}\")","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Shift-{}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"ShikiEditorTokenizer: line {} has no record","where":["shiki"],"as":["text"]}
+{"shape":"Show a warning in the sidebar while this machine is offline. {}","where":["MachineSettingsView"],"as":["text"]}
+{"shape":"Show image preview for {}","where":["plugin:git/app"],"as":["text"]}
+{"shape":"Show raw SVG diff for {}","where":["plugin:git/app"],"as":["text"]}
+{"shape":"Show threads under {}","where":["root-compose"],"as":["aria-label"]}
+{"shape":"Show {} in footer","where":["SettingsView"],"as":["text"]}
+{"shape":"Show {} in sidebar","where":["SidebarVisibilityCustomize","plugin:thread-list/app"],"as":["aria-label","text"]}
+{"shape":"Show {} more","where":["NewTabPage","plugin:bb-harness/app","plugin:storage-retention/app"],"as":["children","text"]}
+{"shape":"Show {} more lines","where":["thread-detail"],"as":["children"]}
+{"shape":"Show {} panel","where":["thread-detail"],"as":["ariaLabel"]}
+{"shape":"Show {} with","where":["thread-detail"],"as":["text"]}
+{"shape":"Showing a saved copy. The registry could not be reached: {}","where":["plugin:provider-acp/app"],"as":["children"]}
+{"shape":"Showing the first {} changed file{}; shown slice: {} insertion{}, {} deletion{}","where":["plugin:git/app"],"as":["title"]}
+{"shape":"Showing the first {}.","where":["FilePreview"],"as":["text"]}
+{"shape":"Sign in again to {}","where":["plugin:account-pool/app"],"as":["title"]}
+{"shape":"Sign in as {}.","where":["plugin:account-pool/app"],"as":["children"]}
+{"shape":"Sign in to another {} account","where":["plugin:bb-harness/app"],"as":["aria-label"]}
+{"shape":"Sign in to {}","where":["OnboardingFirstRun","plugin:account-pool/app","plugin:bb-harness/app","plugin:mcp-gateway/app"],"as":["aria-label","children","text","title"]}
+{"shape":"Sign in to {} again","where":["plugin:bb-harness/app"],"as":["aria-label"]}
+{"shape":"Sign in to {}:","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Signed in to {}","where":["plugin:mcp-gateway/server"],"as":["title"]}
+{"shape":"Signed in · until {}","where":["plugin:mcp-gateway/app"],"as":["text"]}
+{"shape":"Skills injected by bb ({}).","where":["plugin:provider-claude-code/host"],"as":["description"]}
+{"shape":"Skipped {}: it is no longer one of this project's folders","where":["plugin:environment-git-worktree/server"],"as":["report.step"]}
+{"shape":"Skipped: {}","where":["plugin:mcp-gateway/app"],"as":["text"]}
+{"shape":"Sort: {}","where":["ToolsView","plugin:automations/app","plugin:skills/app","resource-list"],"as":["text"]}
+{"shape":"Sort: {}, {}","where":["plugin:automations/app","plugin:skills/app","resource-list"],"as":["text"]}
+{"shape":"Split {}","where":["ThreadSecondaryPanel","index"],"as":["label"]}
+{"shape":"Starred {}","where":["plugin:prompt-library/app"],"as":["text"]}
+{"shape":"Starting the server on {}…","where":["ServerMoveOverlayController"],"as":["text"]}
+{"shape":"Steer current run (Enter){}","where":["thread-detail"],"as":["text"]}
+{"shape":"Steer queued message {} when ready","where":["QueuedMessagesList"],"as":["text"]}
+{"shape":"Steer when ready (Enter){}","where":["thread-detail"],"as":["text"]}
+{"shape":"Step {} of 3","where":["plugin:account-pool/app"],"as":["aria-label"]}
+{"shape":"Stop and remove “{}” ({})?","where":["plugin:storage-retention/app"],"as":["title"]}
+{"shape":"Stop {}: {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Sub-task of {}…","where":["plugin:tasks/app"],"as":["placeholder"]}
+{"shape":"Switch to {}","where":["CommandPaletteBody"],"as":["title"]}
+{"shape":"Switched from {} to {}.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Tag not resolved for {} value","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Tag {} not found","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Tailscale Funnel is on for this address, so anyone on the internet can reach bb. Turn it off with `tailscale funnel --https={} off`.","where":["plugin:tailscale/server"],"as":["message"]}
+{"shape":"Task item checkbox for {}","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"Terminal data must decode to {} bytes or less","where":["index"],"as":["message"]}
+{"shape":"Terminal error: {}","where":["ThreadTerminalView"],"as":["text"]}
+{"shape":"Terminal exited with code {}","where":["ThreadTerminalView"],"as":["text"]}
+{"shape":"Terminal input queue is full ({} bytes); input was not sent","where":["ThreadTerminalView"],"as":["text"]}
+{"shape":"Test failed: {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Test sent to connected {} clients with notification permission.","where":["plugin:push-notifications/app"],"as":["text"]}
+{"shape":"Test {}","where":["SettingsView"],"as":["aria-label"]}
+{"shape":"Test: “{}” from {} in {} ms.","where":["SettingsView"],"as":["text"]}
+{"shape":"That folder no longer exists on {}.","where":["root-compose"],"as":["text"]}
+{"shape":"The \"{}\" machine provider (plugin \"{}\") failed: {}","where":["server"],"as":["statusMessage"]}
+{"shape":"The Account Pooler cannot route plugin \"{}\".","where":["plugin:account-pool/server"],"as":["message"]}
+{"shape":"The agent did not apply {}","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["summary"]}
+{"shape":"The agent's storage failed and could not be reopened: {}","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"The bb machine on this computer added a bb at {} that can run an older bb. Install replaces it with this one.","where":["SettingsView"],"as":["text"]}
+{"shape":"The browser could not reach {}. Start the server, then reload.","where":["BrowserTabDeck"],"as":["text"]}
+{"shape":"The clipboard image request failed with {}","where":["index"],"as":["text"]}
+{"shape":"The comment posted, but {} attachment{} failed to upload — retry below.","where":["plugin:tasks/app"],"as":["text"]}
+{"shape":"The compaction could not be followed to its end: {}","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"The live interaction connection closed with code {}.","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"The marketplace now lists {}.","where":["ToolsView"],"as":["text"]}
+{"shape":"The most bytes of output to return. Default {}, at most {}.","where":["plugin:bb-harness/server"],"as":["description"]}
+{"shape":"The most bytes to return. Default {}, at most {}.","where":["plugin:bb-harness/server"],"as":["description"]}
+{"shape":"The new machine will connect to the bb server on {}. Keep that computer on so the new machine can keep working.","where":["AddMachineDialog"],"as":["text"]}
+{"shape":"The next send keeps all {} tokens. Click to compact first","where":["thread-detail"],"as":["text"]}
+{"shape":"The person declined to {}. Nothing changed.","where":["plugin:mcp-gateway/server"],"as":["message"]}
+{"shape":"The person did not sign in to {}.","where":["plugin:mcp-gateway/server"],"as":["message"]}
+{"shape":"The prompt cache expired. The next send compacts {} tokens first. Click to keep full history","where":["thread-detail"],"as":["text"]}
+{"shape":"The registry could not be reached: {}","where":["plugin:provider-acp/app"],"as":["children"]}
+{"shape":"The request to {} was closed ({}). Nothing changed.","where":["plugin:mcp-gateway/server"],"as":["message"]}
+{"shape":"The run ended without an answer ({})","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"The selection's {} is not valid.","where":["plugin-frontend"],"as":["text"]}
+{"shape":"The server keeps running here. If {} took over anyway, stop the server there.","where":["ServerMoveOverlayController"],"as":["text"]}
+{"shape":"The server moved from {} to {}. The old server data is still on {}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works.","where":["MachineSettingsView"],"as":["text"]}
+{"shape":"The server on {} is starting. This page opens {} as soon as it answers.","where":["ServerMoveOverlayController"],"as":["text"]}
+{"shape":"The server on {} is starting. This page reconnects as soon as it answers.","where":["ServerMoveOverlayController"],"as":["text"]}
+{"shape":"The server restarted before the move to {} finished, so nothing switched over.","where":["ServerMoveOverlayController"],"as":["text"]}
+{"shape":"The sign-in has run out. Sign in again to use {}.","where":["plugin:bb-harness/app"],"as":["text"]}
+{"shape":"The sign-ins could not be read: {}","where":["plugin:bb-harness/app"],"as":["children"]}
+{"shape":"The skills go in ~/.agents/skills and ~/.claude/skills on {}, replacing any copy already there.","where":["SettingsView"],"as":["text"]}
+{"shape":"The {} plugin is not loaded.","where":["SettingsView"],"as":["text"]}
+{"shape":"The {} plugin's composer stopped working.","where":["plugin-frontend"],"as":["description"]}
+{"shape":"The {} plugin's composer stopped working; showing {} until you reload it.","where":["plugin-frontend"],"as":["description"]}
+{"shape":"The {} plugin's thread list stopped working.","where":["index"],"as":["description"]}
+{"shape":"The {} plugin's thread list stopped working; showing {} until you reload it.","where":["index"],"as":["description"]}
+{"shape":"The {} tag has no suffix","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Theme \"{}\" cannot be resolved from a worker context. Themes must be pre-resolved on the main thread and passed to the worker via the resolvedThemes parameter.","where":["tokensToHtml"],"as":["text"]}
+{"shape":"Theme \"{}\" does not support Highlights","where":["highlights"],"as":["text"]}
+{"shape":"Theme \"{}\" does not support Shiki","where":["shiki"],"as":["text"]}
+{"shape":"Theme \"{}\" has not been resolved","where":["highlights","shiki","tokensToHtml"],"as":["text"]}
+{"shape":"Theme \"{}\" is a TextMate theme; register a Zed theme with registerCustomTheme(name, loader, 'zed') for Highlights.","where":["tokensToHtml"],"as":["text"]}
+{"shape":"Theme \"{}\" is a Zed theme; use preferredHighlighter: 'highlights' or register a TextMate theme for Shiki.","where":["tokensToHtml"],"as":["text"]}
+{"shape":"Theme \"{}\" is already registered","where":["tokensToHtml"],"as":["text"]}
+{"shape":"Theme \"{}\" is an empty Zed theme family.","where":["tokensToHtml"],"as":["text"]}
+{"shape":"Theme \"{}\" is only registered for TextMate; use registerCustomTheme(name, loader, 'zed') for Highlights.","where":["tokensToHtml"],"as":["text"]}
+{"shape":"Theme \"{}\" is only registered for Zed; use registerCustomTheme(name, loader, 'textmate') for Shiki.","where":["tokensToHtml"],"as":["text"]}
+{"shape":"Theme `{}` is not included in this bundle. You may want to load it from external source.","where":["core"],"as":["text"]}
+{"shape":"Theme `{}` not found, you may need to load it first","where":["core"],"as":["text"]}
+{"shape":"Theme collection already contains theme \"{}\"","where":["themes"],"as":["text"]}
+{"shape":"Theme collection does not contain theme \"{}\"","where":["themes"],"as":["text"]}
+{"shape":"Theme collection pick already includes theme \"{}\"","where":["themes"],"as":["text"]}
+{"shape":"There is no mark type named '{}'. Maybe you forgot to add the extension?","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"There is no mark type {} in this schema","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"There is no node type named '{}'. Maybe you forgot to add the extension?","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"There's no {}th edge in this content match","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"This computer, {},","where":["OnboardingFirstRun"],"as":["text"]}
+{"shape":"This directory belongs to environment {}; reuse that environment instead.","where":["plugin:environment-project-checkout/server"],"as":["message"]}
+{"shape":"This file is too large to edit ({} MB)","where":["plugin:monaco-editor/server"],"as":["reason"]}
+{"shape":"This project ({})","where":["plugin:mcp-gateway/server"],"as":["label"]}
+{"shape":"This server was started from a thread on {}. Turn this on to send Claude and Codex requests to its pool instead of using the accounts below.","where":["plugin:account-pool/app"],"as":["text"]}
+{"shape":"This thread is {}; re-run with bb pool bypass {}","where":["plugin:account-pool/server"],"as":["hint"]}
+{"shape":"This thread sat idle past its prompt cache, so your next message re-processes all {} tokens, which is slower and costs more.","where":["thread-detail"],"as":["text"]}
+{"shape":"This thread's project is {}; re-run with --project {}","where":["plugin:automations/server"],"as":["hint"]}
+{"shape":"Thread details: {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Thread {}","where":["ThreadInfoEntries","index"],"as":["text"]}
+{"shape":"Thread {} is in status {} and will not reach idle by waiting alone. Inspect it with 'bb thread show {}' and recover by sending a follow-up.","where":["index"],"as":["text"]}
+{"shape":"Thread: {}","where":["ThreadOutline"],"as":["text"]}
+{"shape":"Threads that use this account switch to {}.","where":["plugin:bb-harness/app"],"as":["text"]}
+{"shape":"Timed out waiting for thread {} event {}.","where":["index"],"as":["text"]}
+{"shape":"Timed out waiting for thread {} to reach status {}.","where":["index"],"as":["text"]}
+{"shape":"Tiptap Markdown: \"{}\" mark is only available in html mode","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"Tiptap Markdown: \"{}\" node is only available in html mode","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"To-do list: {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Toggle sidebar ({})","where":["index"],"as":["text"]}
+{"shape":"Tomorrow {}","where":["plugin-frontend"],"as":["text"]}
+{"shape":"Tool {} failed","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Tool {} returned an invalid park","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Tool {} threw","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Tool: {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Tried removing localStorage key “{}” even though environment is not a client","where":["plugin:git/app"],"as":["text"]}
+{"shape":"Tried setting localStorage key “{}” even though environment is not a client","where":["plugin:git/app"],"as":["text"]}
+{"shape":"Turn it on with `bb plugin config push-notifications set {}Enabled true`.","where":["plugin:push-notifications/server"],"as":["hint"]}
+{"shape":"Turn {} {} to use this model","where":["workspace-route"],"as":["text"]}
+{"shape":"Unable to preload CSS for {}","where":["index"],"as":["text"]}
+{"shape":"Unarchive {}","where":["index"],"as":["label"]}
+{"shape":"Unassigned from #{}","where":["plugin:github/app"],"as":["text"]}
+{"shape":"Unclosed character class{}","where":["engine-javascript"],"as":["text"]}
+{"shape":"Undefined callout name \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unenforceable entry was kept: {}; it can never match a marketplace source, but marketplace restrictions stay active","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Unexpected , in {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Unexpected absence function kind \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unexpected assertion kind \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unexpected character set kind \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unexpected directive kind \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unexpected empty item in {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Unexpected escape \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unexpected flag modifier \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unexpected group kind \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unexpected named callout kind \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unexpected node type \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unexpected target \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unexpected token in block scalar header: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Unexpected token type \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unexpected undefined{}","where":["plugin:git/app","useCompilerSafeVirtualizer"],"as":["text"]}
+{"shape":"Unexpected value: {}","where":["index","thread-detail"],"as":["text"]}
+{"shape":"Unexpected {} at node end","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Unexpected {} in {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Unexpected {} token","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Unexpected {} token in YAML document","where":["plugin:docs/app","plugin:docs/server","plugin:provider-acp/host","plugin:provider-acp/server"],"as":["message"]}
+{"shape":"Unexpected {} token in YAML stream","where":["plugin:docs/app","plugin:docs/server","plugin:provider-acp/host","plugin:provider-acp/server"],"as":["message"]}
+{"shape":"Unhandled realtime subscription target: {}","where":["index"],"as":["text"]}
+{"shape":"Unicode property \"{}\" can't be case-insensitive when other chars have specific case","where":["engine-javascript"],"as":["text"]}
+{"shape":"Uninstall \"{}\" and delete its managed files, settings, secrets, stored files, and schedules?","where":["ToolsView"],"as":["text"]}
+{"shape":"Unknown checkout: {}","where":["plugin:git/app","thread-detail"],"as":["title"]}
+{"shape":"Unknown custom tag {}; use one of {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Unknown directive {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Unknown global {}","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"Unknown hook event \"{}\" was ignored. Valid events: {}","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"Unknown option: {}","where":["plugin:provider-pi/app"],"as":["text"]}
+{"shape":"Unknown priority {} in scope selector","where":["core"],"as":["text"]}
+{"shape":"Unknown schema \"{}\"; use one of {} or define customTags array","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Unknown settings section \"{}\"","where":["index"],"as":["text"]}
+{"shape":"Unknown settings section {}","where":["index"],"as":["text"]}
+{"shape":"Unknown thread: {}","where":["plugin-frontend"],"as":["text"]}
+{"shape":"Unrecognized modifier name: {}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"Unresolved alias (the anchor must be set before the alias): {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Unresolved plain scalar {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Unresolved tag: {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Unsupported YAML version {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Unsupported absence function kind \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unsupported attribute {} for {} of type {}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"Unsupported callout \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unsupported conditional \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unsupported control character \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unsupported default string type {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Unsupported meta \"{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unsupported named callout \"(*{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unsupported text segment boundary \"\\{}\"","where":["engine-javascript"],"as":["text"]}
+{"shape":"Unsupported token (type: {})","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Unsupported token {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Update all {} CLI tool{}","where":["SettingsView"],"as":["label"]}
+{"shape":"Update all {} machines now","where":["SettingsView"],"as":["label"]}
+{"shape":"Update all {} plugin{}","where":["SettingsView"],"as":["label"]}
+{"shape":"Update retry requested for {}","where":["MachineSettingsView","SettingsView"],"as":["text"]}
+{"shape":"Update to {}","where":["ToolsView"],"as":["text"]}
+{"shape":"Update to {} failed","where":["index"],"as":["title"]}
+{"shape":"Update to {} failed and was rolled back.","where":["ToolsView"],"as":["detail"]}
+{"shape":"Update {} to {}","where":["SettingsView","ToolsView"],"as":["actionLabel","text"]}
+{"shape":"Update {} {}","where":["SidebarUpdatesBadge"],"as":["text"]}
+{"shape":"Updated bb to {}","where":["index"],"as":["title"]}
+{"shape":"Updated plan {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Updates once no thread has run for {}","where":["index"],"as":["text"]}
+{"shape":"Updates once no thread has run for {} ({} running)","where":["index"],"as":["text"]}
+{"shape":"Updates when all threads are idle ({} running)","where":["index"],"as":["text"]}
+{"shape":"Updating bb on {}","where":["server-move"],"as":["text"]}
+{"shape":"Updating {} of {}","where":["SettingsView"],"as":["text"]}
+{"shape":"Uploading {}","where":["plugin:composer/app"],"as":["aria-label"]}
+{"shape":"Usage request returned HTTP {}.","where":["plugin:provider-usage/app"],"as":["text"]}
+{"shape":"Use \"owner/repo\" for every entry. Invalid: {}","where":["plugin:github/server"],"as":["message"]}
+{"shape":"Use a whole number from 0 to {}, or leave blank.","where":["plugin:concurrency-limit/app"],"as":["text"]}
+{"shape":"Use an API key for {}","where":["plugin:bb-harness/app"],"as":["aria-label"]}
+{"shape":"Use an existing folder on {}","where":["root-compose"],"as":["title"]}
+{"shape":"Use template: {}","where":["plugin:automations/app"],"as":["label","openLabel"]}
+{"shape":"Use the repository's default branch. {} ready, so the thread starts right away.","where":["plugin:environment-git-worktree/app"],"as":["title"]}
+{"shape":"Use {}","where":["plugin:environment-project-checkout/app"],"as":["label","title"]}
+{"shape":"Use {}+Enter to open in split. Use Escape to return to commands.","where":["ThreadSearchPaletteMode"],"as":["text"]}
+{"shape":"Used by {} task{} — removing it detaches them.","where":["plugin:tasks/app"],"as":["description"]}
+{"shape":"Used {}","where":["plugin:prompt-library/app"],"as":["text"]}
+{"shape":"User question free text cannot exceed {} characters","where":["workspace-route"],"as":["text"]}
+{"shape":"Uses the same delivery as thread notifications: connected web and desktop clients with permission, and every registered mobile device. The title is cut to {} characters and the body to {}. With --thread, a click opens that thread; otherwise it opens bb.","where":["plugin:push-notifications/server"],"as":["description"]}
+{"shape":"Using a warm worktree at the last fetched {} ({}); it may be out of date","where":["plugin:environment-git-worktree/server"],"as":["report.step"]}
+{"shape":"Using a warm worktree at {} ({})","where":["plugin:environment-git-worktree/server"],"as":["report.step"]}
+{"shape":"Using the {} Modal image…","where":["plugin:environment-modal-sandbox/server"],"as":["report.step"]}
+{"shape":"Using {}.","where":["SettingsView"],"as":["text"]}
+{"shape":"Value for {}","where":["ProjectsSettingsSection"],"as":["text"]}
+{"shape":"Value may be parsed as either {} or {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Value must be between {}-{}, got {}.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"Variable name {}","where":["ProjectsSettingsSection"],"as":["text"]}
+{"shape":"Verbatim tags aren't resolved, so {} is invalid.","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"Version {} or newer is required.","where":["root-compose"],"as":["text"]}
+{"shape":"View all {}","where":["ToolsView"],"as":["aria-label"]}
+{"shape":"View details for {}","where":["ToolsView","plugin:skills/app"],"as":["aria-label","openLabel"]}
+{"shape":"View {}","where":["plugin:tasks/app"],"as":["aria-label"]}
+{"shape":"View {} update log","where":["SettingsView"],"as":["openLabel"]}
+{"shape":"Viewed {}","where":["plugin:git/app"],"as":["aria-label"]}
+{"shape":"Wait up to this long for output past offset, or for the script to end, before answering. Default 0, at most {}.","where":["plugin:bb-harness/server"],"as":["description"]}
+{"shape":"Waiting for approval on {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Waiting for {} to be ready","where":["thread-detail"],"as":["text"]}
+{"shape":"Waiting for {} to load.","where":["thread-detail"],"as":["text"]}
+{"shape":"WebRTC SDP signaling failed with HTTP status {}.","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"WebRTC SDP signaling failed with HTTP status {}: {}","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"What this script does, in a few plain words starting with a present participle, like \"Reading the config files\". At most {} characters. Shown to the person as the script's title.","where":["plugin:bb-harness/server"],"as":["description"]}
+{"shape":"What {} is doing","where":["thread-detail"],"as":["text"]}
+{"shape":"When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {} → {}","where":["PluginChoiceSettings"],"as":["text"]}
+{"shape":"Who can use {}","where":["plugin:mcp-gateway/app"],"as":["aria-label"]}
+{"shape":"Worker exited with code {} before the script settled","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"WorkerPoolManager.primeFileHighlightCache: priming highlight cache requires file.cacheKey; skipping \"{}\".","where":["pierre-worker-pool"],"as":["text"]}
+{"shape":"WorkerPoolManager: all {} worker slots failed","where":["pierre-worker-pool"],"as":["text"]}
+{"shape":"WorkerPoolManager: worker failed: {}","where":["pierre-worker-pool"],"as":["text"]}
+{"shape":"WorkerPoolManager: worker initialization timed out after {}ms","where":["pierre-worker-pool"],"as":["text"]}
+{"shape":"Workflow controls: {}","where":["plugin:workflows/app"],"as":["aria-label"]}
+{"shape":"Workflow: {}","where":["plugin:workflows/app","thread-detail"],"as":["aria-label","text"]}
+{"shape":"Working directory: {}","where":["plugin:automations/app"],"as":["text"]}
+{"shape":"Worktree {}","where":["plugin:github-pr-status/app"],"as":["text"]}
+{"shape":"Worktree · {} · {}","where":["plugin:tasks/app"],"as":["text"]}
+{"shape":"Write a follow-up for all {} threads","where":["plugin:bulk-reply/app"],"as":["placeholder"]}
+{"shape":"Write root: {}","where":["thread-detail"],"as":["text"]}
+{"shape":"Write {} paths","where":["thread-detail"],"as":["text"]}
+{"shape":"You can’t set content on a block node. Tried to set content on {} at {}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"You, from {}","where":["ToolsView"],"as":["children"]}
+{"shape":"Your {} account has reached its device limit. Revoke a device you no longer use in the dashboard to pair this phone.","where":["plugin:connect/app"],"as":["text"]}
+{"shape":"a retry ({}) is queued in thread {}","where":["plugin:automations/server","plugin:workflows/server"],"as":["reason"]}
+{"shape":"a retry of the failed turn ran in thread {}","where":["plugin:automations/server","plugin:workflows/server"],"as":["reason"]}
+{"shape":"add {}","where":["plugin:mcp-gateway/server"],"as":["summary"]}
+{"shape":"at {}","where":["plugin:connect/app"],"as":["children"]}
+{"shape":"auto {}px","where":["thread-detail"],"as":["containIntrinsicBlockSize"]}
+{"shape":"auto, or a whole number from 0 to {} (0 holds every new turn on that host); omit it to print the host's limit","where":["plugin:concurrency-limit/server"],"as":["description"]}
+{"shape":"bb cannot show the field \"{}\"","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["reason"]}
+{"shape":"bb cloud answered HTTP {}","where":["plugin:bb-ai/server"],"as":["message"]}
+{"shape":"bb couldn’t activate {} and restored {}.","where":["SettingsView"],"as":["reason"]}
+{"shape":"bb does not offer the \"{}\" elicitation mode","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["reason"]}
+{"shape":"bb shows at most {} questions and this form has {}","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["reason"]}
+{"shape":"bb {} has no changelog in the app.","where":["SettingsView"],"as":["children"]}
+{"shape":"by {}","where":["plugin:skills/app"],"as":["byline"]}
+{"shape":"change {}","where":["plugin:mcp-gateway/server"],"as":["summary"]}
+{"shape":"content is required when the body carries '{}' — another result family cannot default into an empty tools/call success","where":["plugin:mcp-gateway/server","plugin:mcp/server","plugin:provider-acp/host","plugin:provider-acp/server"],"as":["message"]}
+{"shape":"detached {}","where":["plugin:git/app","thread-detail"],"as":["label"]}
+{"shape":"diff --git a/{} b/{} --- a/{} +++ b/{} {}","where":["thread-detail"],"as":["patch"]}
+{"shape":"duplicate plugin id \"{}\"","where":["index"],"as":["message"]}
+{"shape":"exec {}","where":["plugin:environment-modal-sandbox/server"],"as":["label"]}
+{"shape":"expected name/value pair to be length 2, found {}.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"expected one of {}","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"extract is not a valid regular expression: {}","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"files in {}","where":["thread-detail"],"as":["content"]}
+{"shape":"for {}","where":["thread-detail"],"as":["content"]}
+{"shape":"for {} in {}","where":["thread-detail"],"as":["content"]}
+{"shape":"gh {} timed out after {}ms","where":["plugin:github-pr-status/host"],"as":["message"]}
+{"shape":"idleMinutes must be a whole number between 0 and {}, not {}.","where":["plugin:environment-modal-sandbox/server"],"as":["message"]}
+{"shape":"import {}","where":["plugin:mcp-gateway/server"],"as":["summary"]}
+{"shape":"in {}","where":["thread-detail"],"as":["content"]}
+{"shape":"inset 0 0 0 1px {}","where":["plugin:theme-preview/app"],"as":["boxShadow"]}
+{"shape":"inset 0 0 0 1px {}, 0 0 0 3px color-mix(in srgb, {} 25%, transparent)","where":["plugin:theme-preview/app"],"as":["boxShadow"]}
+{"shape":"inside {}","where":["plugin:docs/app"],"as":["children"]}
+{"shape":"issued {}","where":["plugin:account-pool/app"],"as":["meta"]}
+{"shape":"it is not on {}","where":["plugin:environment-git-worktree/host"],"as":["reason"]}
+{"shape":"it was used on {}","where":["plugin:environment-git-worktree/host"],"as":["reason"]}
+{"shape":"must not contain \"{}\" — a static payload is a managed-settings object, not a policyHelpers entry; entry fields ({}) belong on the per-OS entries (policyHelpers.{})","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"must not contain \"{}\" — a static payload is the VALUE of a policyHelpers key (a managed-settings object), never another policyHelpers map; don't paste the map or its \"{}\" line inside the slot","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"must not contain \"{}\" — a static payload is the managedSettings SUBTREE, not the helper's stdout envelope; paste the object your helper emits UNDER \"managedSettings\", not the envelope around it","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"must not contain \"{}\" — the default payload is applied as managed settings and cannot configure further policy helpers","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"no project \"{}\"","where":["plugin:mcp-gateway/server"],"as":["message"]}
+{"shape":"not a known provider name ({})","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"remove {}","where":["plugin:mcp-gateway/server"],"as":["summary"]}
+{"shape":"rpc \"{}\" got no response within {} seconds","where":["plugin-frontend"],"as":["message"]}
+{"shape":"rpc input validation failed for {}","where":["plugin-frontend"],"as":["message"]}
+{"shape":"rpc method \"{}\" isn't in the contract","where":["plugin-frontend"],"as":["message"]}
+{"shape":"span[{}]","where":["plugin:tasks/app"],"as":["tag"]}
+{"shape":"the agent does not advertise session/fork, but bb declared fork \"{}\"","where":["plugin:provider-acp/server"],"as":["reason"]}
+{"shape":"the gateway sets \"{}\" itself","where":["plugin:mcp-gateway/server"],"as":["message"]}
+{"shape":"this thread's bb project {} is linked to tracker project {}; re-run with --project {}","where":["plugin:tasks/server"],"as":["hint"]}
+{"shape":"unlimited, or a whole number from 0 to {} (0 holds every new turn); omit it to print the current limit","where":["plugin:concurrency-limit/server"],"as":["description"]}
+{"shape":"unresolved reference {}","where":["plugin:bb-harness/server"],"as":["message"]}
+{"shape":"url(\"{}\") center / contain no-repeat","where":["SettingsView"],"as":["mask"]}
+{"shape":"url({}) center / contain no-repeat","where":["ToolsView"],"as":["mask"]}
+{"shape":"useData:{}","where":["thread-detail"],"as":["instanceId"]}
+{"shape":"used {}","where":["plugin:account-pool/app"],"as":["meta"]}
+{"shape":"{} (\"{}\") is not an Object.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"{} (+{} commit{})","where":["index"],"as":["text"]}
+{"shape":"{} (Esc)","where":["PaletteInputBand"],"as":["text"]}
+{"shape":"{} (build {})","where":["root-compose"],"as":["label"]}
+{"shape":"{} (current thread)","where":["thread-and-compose"],"as":["title"]}
+{"shape":"{} (cut: this tool is too large to describe here)","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["description"]}
+{"shape":"{} (detected)","where":["MachineSettingsView"],"as":["text"]}
+{"shape":"{} (empty)","where":["plugin:git/app","thread-detail"],"as":["label"]}
+{"shape":"{} (from bb)","where":["PluginChoiceSettings"],"as":["title"]}
+{"shape":"{} (listed by the marketplace)","where":["ToolsView"],"as":["text"]}
+{"shape":"{} (not installed)","where":["plugin-frontend"],"as":["text"]}
+{"shape":"{} (required)","where":["plugin:tasks/server"],"as":["description"]}
+{"shape":"{} (skipped)","where":["OnboardingFirstRun"],"as":["aria-label"]}
+{"shape":"{} (tags {}vX.Y.Z)","where":["ToolsView"],"as":["value"]}
+{"shape":"{} (through bb)","where":["plugin:mcp-gateway/server"],"as":["title"]}
+{"shape":"{} ({} plugin)","where":["plugin:skills/app"],"as":["text"]}
+{"shape":"{} ({} threads)","where":["plugin:thread-list/app"],"as":["text"]}
+{"shape":"{} ({}) is not iterable.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"{} ({}) stopped working, so bb drew the {} header instead.","where":["index"],"as":["description"]}
+{"shape":"{} ({}) stopped working, so bb drew {} instead.","where":["index"],"as":["description"]}
+{"shape":"{} ({}) stopped working.","where":["index"],"as":["description"]}
+{"shape":"{} ({}MB) is too large to upload over this connection","where":["index"],"as":["text"]}
+{"shape":"{} / {} tokens","where":["plugin:provider-codex/app"],"as":["text"]}
+{"shape":"{} 1 0px","where":["ThreadSecondaryPanel","workspace-route"],"as":["flex","text"]}
+{"shape":"{} API key","where":["plugin:bb-harness/app"],"as":["aria-label"]}
+{"shape":"{} Accounts on this server are not used while this is on.","where":["plugin:account-pool/app"],"as":["text"]}
+{"shape":"{} Already done without asking: {}.","where":["plugin:mcp-gateway/server"],"as":["message"]}
+{"shape":"{} CLI not installed","where":["root-compose"],"as":["title"]}
+{"shape":"{} CPU","where":["plugin:environment-modal-sandbox/app"],"as":["aria-label"]}
+{"shape":"{} CSV preview","where":["FilePreview"],"as":["text"]}
+{"shape":"{} Disable that plugin to continue.","where":["index"],"as":["body"]}
+{"shape":"{} Dockerfile","where":["plugin:environment-modal-sandbox/app"],"as":["aria-label"]}
+{"shape":"{} If the script needs longer, pass a larger `--timeout` (maximum 120 seconds).","where":["plugin:browser-automation/server"],"as":["hint"]}
+{"shape":"{} It failed and {}; wait again to follow it.","where":["index"],"as":["text"]}
+{"shape":"{} Its \"onFailure\" requires the helper, so when delivered from an OS-admin policy source (MDM or the managed settings file), Claude Code will not start until this is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{} Its \"onFailure\" requires the helper; the \"policyHelpers.{}\" static payload serves in its place.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{} Modal image ID","where":["plugin:environment-modal-sandbox/app"],"as":["aria-label"]}
+{"shape":"{} PRs","where":["plugin:github-pr-status/app"],"as":["label"]}
+{"shape":"{} PRs · {} failing","where":["plugin:github-pr-status/app"],"as":["label"]}
+{"shape":"{} Showing last update.","where":["plugin:provider-usage/app"],"as":["text"]}
+{"shape":"{} Sidebar override: {}","where":["plugin:theme-preview/app"],"as":["text"]}
+{"shape":"{} Start again.","where":["plugin:account-pool/server"],"as":["message"]}
+{"shape":"{} Then, failed to dispose scope: {}","where":["plugin:mcp/server","plugin:workflows/server"],"as":["message"]}
+{"shape":"{} Updating restarts bb and interrupts {}.","where":["index"],"as":["text"]}
+{"shape":"{} Updating restarts bb, and {} after the update.","where":["index"],"as":["text"]}
+{"shape":"{} [&_[data-icon-root]]:size-[13px] max-md:pointer-coarse:[&_[data-icon-root]]:size-[16px]","where":["index","plugin:account-pool/app","plugin:agent-annotations/app","plugin:automations/app","plugin:bb-account/app","plugin:bb-harness/app","plugin:composer/app","plugin:concurrency-limit/app","plugin:connect/app","plugin:docs/app","plugin:environment-git-worktree/app","plugin:environment-modal-sandbox/app","plugin:environment-project-checkout/app","plugin:git/app","plugin:github-pr-status/app","plugin:github/app","plugin:mcp-gateway/app","plugin:memory/app","plugin:navigation/app","plugin:provider-acp/app","plugin:provider-claude-code/app","plugin:provider-codex/app","plugin:provider-usage/app","plugin:scheduled-send/app","plugin:secrets/app","plugin:skills/app","plugin:storage-retention/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app"],"as":["text"]}
+{"shape":"{} [&_[data-icon-root]]:size-[16px] max-md:pointer-coarse:[&_[data-icon-root]]:size-[20px]","where":["index","plugin:account-pool/app","plugin:agent-annotations/app","plugin:automations/app","plugin:bb-account/app","plugin:bb-harness/app","plugin:composer/app","plugin:concurrency-limit/app","plugin:connect/app","plugin:docs/app","plugin:environment-git-worktree/app","plugin:environment-modal-sandbox/app","plugin:environment-project-checkout/app","plugin:git/app","plugin:github-pr-status/app","plugin:github/app","plugin:mcp-gateway/app","plugin:memory/app","plugin:navigation/app","plugin:provider-acp/app","plugin:provider-claude-code/app","plugin:provider-codex/app","plugin:provider-usage/app","plugin:scheduled-send/app","plugin:secrets/app","plugin:skills/app","plugin:storage-retention/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app"],"as":["text"]}
+{"shape":"{} account","where":["plugin:bb-harness/server"],"as":["label"]}
+{"shape":"{} actions","where":["MachineSettingsView","ProjectDetailSettingsView","ProjectsSettingsSection","SettingsView","ToolsView","index","plugin:account-pool/app","plugin:automations/app","plugin:skills/app","plugin:thread-list/app"],"as":["aria-label","label","mobileTitle","text"]}
+{"shape":"{} active {}","where":["thread-detail"],"as":["aria-label"]}
+{"shape":"{} active {}, needs input: {}: {}","where":["thread-detail"],"as":["aria-label"]}
+{"shape":"{} agents","where":["plugin:tasks/app"],"as":["children"]}
+{"shape":"{} agents working","where":["plugin:tasks/app"],"as":["text"]}
+{"shape":"{} ahead","where":["plugin:git/app"],"as":["text"]}
+{"shape":"{} ahead of {}","where":["plugin:git/app"],"as":["text"]}
+{"shape":"{} ahead, {} behind","where":["plugin:git/app"],"as":["text"]}
+{"shape":"{} ahead, {} behind relative to {}","where":["plugin:git/app"],"as":["text"]}
+{"shape":"{} ahead, {} behind {}","where":["plugin:git/app"],"as":["text"]}
+{"shape":"{} and {}","where":["SettingsView"],"as":["text"]}
+{"shape":"{} and {} more","where":["SettingsView","plugin:mcp-gateway/app"],"as":["text"]}
+{"shape":"{} annotation: {}","where":["plugin:plugin-api-docs/app"],"as":["text"]}
+{"shape":"{} answer","where":["plugin:ask-user-question/app","plugin:provider-codex/app","plugin:provider-pi/app","thread-detail"],"as":["text"]}
+{"shape":"{} argument{} required, but{} {} found.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"{} at {}","where":["QueuedMessagesList","plugin:scheduled-send/app","thread-detail"],"as":["text"]}
+{"shape":"{} attachments","where":["QueuedMessagesList","ThreadOutline","plugin:tasks/app"],"as":["aria-label","text"]}
+{"shape":"{} authorization URL","where":["plugin:account-pool/app"],"as":["aria-label"]}
+{"shape":"{} authorization code","where":["OnboardingFirstRun"],"as":["label"]}
+{"shape":"{} automation","where":["plugin:automations/app"],"as":["label"]}
+{"shape":"{} behind","where":["plugin:git/app"],"as":["text"]}
+{"shape":"{} behind {}","where":["plugin:git/app"],"as":["text"]}
+{"shape":"{} cannot be a SharedArrayBuffer.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"{} cannot be a resizable ArrayBuffer.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"{} cannot be a resizable SharedArrayBuffer.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"{} cannot be a view on a resizable array buffer.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"{} cannot be a view on a shared array buffer.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"{} cannot be used with global recursion","where":["engine-javascript"],"as":["text"]}
+{"shape":"{} cannot be used with recursion of capturing groups","where":["engine-javascript"],"as":["text"]}
+{"shape":"{} changed lines.","where":["plugin:git/app"],"as":["children"]}
+{"shape":"{} characters","where":["plugin:prompt-library/app","thread-detail"],"as":["children","text"]}
+{"shape":"{} checkout actions","where":["ProjectDetailSettingsView"],"as":["text"]}
+{"shape":"{} checkouts couldn’t be removed. First error: {}","where":["plugin:storage-retention/server"],"as":["message"]}
+{"shape":"{} cleanup failed","where":["sidebar-update-preferences"],"as":["label"]}
+{"shape":"{} code blocks","where":["PluginChoiceSettings"],"as":["text"]}
+{"shape":"{} columns","where":["FilePreview"],"as":["text"]}
+{"shape":"{} completed","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"{} contrast ratio: {}","where":["plugin:theme-preview/app"],"as":["aria-label"]}
+{"shape":"{} controls","where":["plugin-frontend"],"as":["text"]}
+{"shape":"{} copied","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"{} could not be read: {}","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{} could not restore the previous session; continuing in a fresh session without in-agent history.","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["summary"]}
+{"shape":"{} crashed","where":["index","plugin-frontend"],"as":["text"]}
+{"shape":"{} data is undefined","where":["plugin:automations/app","plugin:skills/app"],"as":["text"]}
+{"shape":"{} day","where":["plugin:account-pool/app"],"as":["text"]}
+{"shape":"{} days","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"{} deleted","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"{} didn't confirm that it took over, so this server stays up but read-only. bb keeps checking and finishes the move as soon as {} answers.","where":["ServerMoveOverlayController"],"as":["text"]}
+{"shape":"{} didn't load.","where":["thread-detail"],"as":["text"]}
+{"shape":"{} directives","where":["PluginChoiceSettings"],"as":["text"]}
+{"shape":"{} disabled","where":["index"],"as":["text"]}
+{"shape":"{} disconnected","where":["thread-detail"],"as":["label"]}
+{"shape":"{} doesn't have this project yet. Pick how to get it there — this happens once.","where":["root-compose"],"as":["text"]}
+{"shape":"{} doesn't have this project yet. Point at the project folder on {} — this happens once.","where":["root-compose"],"as":["text"]}
+{"shape":"{} ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none","where":["workspace-route"],"as":["text"]}
+{"shape":"{} env {}","where":["plugin:automations/app"],"as":["text"]}
+{"shape":"{} environment {}: {}","where":["plugin:automations/app"],"as":["aria-label"]}
+{"shape":"{} error{}","where":["thread-detail"],"as":["text"]}
+{"shape":"{} failed","where":["SettingsView","plugin:github-pr-status/app","plugin:github-pr-status/host","thread-detail"],"as":["message","text"]}
+{"shape":"{} failed to slot onto its `Slottable`. Expected `Slottable` to receive a single React element child.","where":["plugin:account-pool/app","plugin:ask-user-question/app","plugin:automations/app","plugin:bb-account/app","plugin:bb-harness/app","plugin:browser-automation/app","plugin:bulk-reply/app","plugin:composer/app","plugin:connect/app","plugin:docs/app","plugin:environment-git-worktree/app","plugin:environment-modal-sandbox/app","plugin:environment-project-checkout/app","plugin:git/app","plugin:github-pr-status/app","plugin:github-star/app","plugin:github/app","plugin:keep-awake/app","plugin:mcp-gateway/app","plugin:memory/app","plugin:navigation/app","plugin:provider-acp/app","plugin:provider-claude-code/app","plugin:provider-codex/app","plugin:provider-pi/app","plugin:provider-usage/app","plugin:scheduled-send/app","plugin:secrets/app","plugin:skills/app","plugin:storage-retention/app","plugin:tailscale/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app","plugin:workflows/app"],"as":["text"]}
+{"shape":"{} failed to slot onto its children. Expected a single React element child or `Slottable`.","where":["plugin:account-pool/app","plugin:ask-user-question/app","plugin:automations/app","plugin:bb-account/app","plugin:bb-harness/app","plugin:browser-automation/app","plugin:bulk-reply/app","plugin:composer/app","plugin:connect/app","plugin:docs/app","plugin:environment-git-worktree/app","plugin:environment-modal-sandbox/app","plugin:environment-project-checkout/app","plugin:git/app","plugin:github-pr-status/app","plugin:github-star/app","plugin:github/app","plugin:keep-awake/app","plugin:mcp-gateway/app","plugin:memory/app","plugin:navigation/app","plugin:provider-acp/app","plugin:provider-claude-code/app","plugin:provider-codex/app","plugin:provider-pi/app","plugin:provider-usage/app","plugin:scheduled-send/app","plugin:secrets/app","plugin:skills/app","plugin:storage-retention/app","plugin:tailscale/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app","plugin:workflows/app"],"as":["text"]}
+{"shape":"{} failed: {}","where":["plugin:github-pr-status/host"],"as":["message"]}
+{"shape":"{} files","where":["PluginChoiceSettings","plugin:git/app"],"as":["children","text"]}
+{"shape":"{} file{}","where":["plugin:git/app"],"as":["text"]}
+{"shape":"{} for {}","where":["SettingsView","plugin:mcp-gateway/server"],"as":["aria-label","description"]}
+{"shape":"{} free","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"{} freed","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"{} has no accounts available right now, so nothing is being sent there. Requests fall back to each provider's own credentials.","where":["plugin:account-pool/app"],"as":["text"]}
+{"shape":"{} has no changes to expand","where":["TimelineFileDiffBlock","plugin:git/app"],"as":["aria-label"]}
+{"shape":"{} has no model to use yet","where":["root-compose"],"as":["title"]}
+{"shape":"{} hour","where":["plugin:account-pool/app"],"as":["text"]}
+{"shape":"{} hover:bg-state-hover active:bg-state-active data-[state=open]:bg-state-active data-[state=open]:hover:bg-state-active","where":["plugin:navigation/app","plugin:skills/app","plugin:thread-list/app"],"as":["text"]}
+{"shape":"{} image preview","where":["TimelineFileDiffBlock","plugin:git/app"],"as":["text","title"]}
+{"shape":"{} image: {}","where":["thread-detail"],"as":["text"]}
+{"shape":"{} in block collection must be sufficiently indented and end with a {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"{} in this thread","where":["plugin:mcp-gateway/app"],"as":["aria-label"]}
+{"shape":"{} in {}","where":["plugin:mcp-gateway/app","plugin:storage-retention/app"],"as":["aria-label","text"]}
+{"shape":"{} in ~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal.","where":["plugin:storage-retention/app"],"as":["description"]}
+{"shape":"{} input control crashed.","where":["root-compose"],"as":["blockedReason"]}
+{"shape":"{} install failed","where":["root-compose"],"as":["text"]}
+{"shape":"{} install log","where":["root-compose"],"as":["text"]}
+{"shape":"{} installed","where":["PluginInstallJobsHost","ToolsView"],"as":["text"]}
+{"shape":"{} installs","where":["plugin:skills/app"],"as":["accessibleLabel"]}
+{"shape":"{} interrupted","where":["thread-detail"],"as":["text"]}
+{"shape":"{} invalid stored data","where":["plugin:automations/app"],"as":["text"]}
+{"shape":"{} is BB Official","where":["plugin:skills/app"],"as":["accessibleLabel"]}
+{"shape":"{} is a prunable worktree; run `git worktree prune` or repair it first.","where":["plugin:environment-git-worktree/host"],"as":["message"]}
+{"shape":"{} is a symbol, which cannot be converted to a ByteString.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"{} is a symbol, which cannot be converted to a DOMString.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"{} is already signed in.","where":["plugin:mcp-gateway/server"],"as":["message"]}
+{"shape":"{} is asking for a response.","where":["plugin:mcp-gateway/server","plugin:provider-claude-code/host","plugin:provider-codex/host"],"as":["message"]}
+{"shape":"{} is available outside the version range {} this plugin follows.","where":["ToolsView"],"as":["text"]}
+{"shape":"{} is changing from {} to {}. Components should not switch from controlled to uncontrolled (or vice versa). Decide between using a controlled or uncontrolled value for the lifetime of the component.","where":["plugin:account-pool/app","plugin:environment-git-worktree/app","plugin:git/app","plugin:github/app","plugin:keep-awake/app","plugin:mcp-gateway/app","plugin:provider-claude-code/app","plugin:provider-codex/app","plugin:storage-retention/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app"],"as":["text"]}
+{"shape":"{} is imported from {}","where":["plugin:skills/app"],"as":["accessibleLabel"]}
+{"shape":"{} is included with {}","where":["plugin:skills/app"],"as":["accessibleLabel"]}
+{"shape":"{} is not a worktree of this repository that bb can adopt.","where":["plugin:environment-git-worktree/host"],"as":["message"]}
+{"shape":"{} is not an accepted type. Expected one of {}.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"{} is not at the commit the remote reported","where":["plugin:environment-git-worktree/host"],"as":["reason"]}
+{"shape":"{} is not iterable.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
+{"shape":"{} is offline","where":["sidebar-update-preferences"],"as":["label"]}
+{"shape":"{} is offline.","where":["SettingsView"],"as":["message"]}
+{"shape":"{} is offline. Showing last update.","where":["plugin:provider-usage/app"],"as":["text"]}
+{"shape":"{} is offline. Usage will refresh when it reconnects.","where":["plugin:provider-usage/app"],"as":["text"]}
+{"shape":"{} is paused","where":["plugin:git/app"],"as":["children"]}
+{"shape":"{} is shared by {}","where":["plugin:skills/app"],"as":["accessibleLabel"]}
+{"shape":"{} is switching over to the new server. This page opens it as soon as it's ready.","where":["ServerMoveOverlayController"],"as":["text"]}
+{"shape":"{} is {}","where":["index"],"as":["text"]}
+{"shape":"{} is {}: {}","where":["index"],"as":["text"]}
+{"shape":"{} is {}MB, over the {}MB attachment limit","where":["index"],"as":["text"]}
+{"shape":"{} isn't available. Start the machine and try again.","where":["plugin:github-pr-status/server"],"as":["message"]}
+{"shape":"{} isn’t compatible with this bb","where":["SettingsView"],"as":["text"]}
+{"shape":"{} isn’t compatible with this bb.","where":["ToolsView"],"as":["text"]}
+{"shape":"{} labels","where":["plugin:tasks/app"],"as":["children"]}
+{"shape":"{} machines are offline","where":["SettingsView"],"as":["title"]}
+{"shape":"{} machines need attention","where":["SettingsView","sidebar-update-preferences"],"as":["text","title"]}
+{"shape":"{} machine{}","where":["SettingsView"],"as":["text"]}
+{"shape":"{} memory MiB","where":["plugin:environment-modal-sandbox/app"],"as":["aria-label"]}
+{"shape":"{} min ago","where":["plugin:account-pool/app"],"as":["text"]}
+{"shape":"{} minute","where":["plugin:account-pool/app"],"as":["text"]}
+{"shape":"{} minutes","where":["SettingsView"],"as":["text"]}
+{"shape":"{} minute{}","where":["index"],"as":["text"]}
+{"shape":"{} mode","where":["ModelReasoningMenu"],"as":["text"]}
+{"shape":"{} more","where":["ThreadInfoEntries","plugin-frontend"],"as":["label"]}
+{"shape":"{} more {} not shown","where":["plugin:git/app"],"as":["text"]}
+{"shape":"{} move to the top level. No tasks are deleted.","where":["plugin:tasks/app"],"as":["text"]}
+{"shape":"{} moving","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"{} ms","where":["index"],"as":["text"]}
+{"shape":"{} must end with a {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"{} name","where":["ProjectRenameDialog"],"as":["text"]}
+{"shape":"{} name cannot be empty.","where":["ProjectRenameDialog"],"as":["text"]}
+{"shape":"{} names the same env var ('{}') as {} — each pair member must be a distinct variable.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{} needs configuration","where":["root-compose"],"as":["title"]}
+{"shape":"{} needs its plugin's control","where":["root-compose"],"as":["text"]}
+{"shape":"{} needs its plugin's control.","where":["root-compose"],"as":["text"]}
+{"shape":"{} needs more access","where":["plugin:mcp-gateway/app"],"as":["text"]}
+{"shape":"{} needs prompt missing prompt","where":["plugin:automations/app"],"as":["text"]}
+{"shape":"{} needs setting up.","where":["root-compose"],"as":["text"]}
+{"shape":"{} new commit{} on main","where":["SettingsView"],"as":["text"]}
+{"shape":"{} not installed","where":["root-compose"],"as":["text"]}
+{"shape":"{} of them {}","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"{} of {}","where":["ProjectDetailSettingsView","ThreadTerminalView","thread-detail"],"as":["text"]}
+{"shape":"{} of {} machines","where":["ProjectsSettingsSection"],"as":["text"]}
+{"shape":"{} of {} or more across {}. Smaller files and conversation history are kept.","where":["plugin:storage-retention/app"],"as":["description"]}
+{"shape":"{} of {} or more sit in the thread storage of {}. Deleting them keeps smaller files like reports, and conversation history isn’t affected.","where":["plugin:storage-retention/app"],"as":["description"]}
+{"shape":"{} of {} tools.","where":["plugin:mcp-gateway/app"],"as":["children"]}
+{"shape":"{} of {} {} complete","where":["thread-detail"],"as":["aria"]}
+{"shape":"{} of {}{} changed files match the filter","where":["plugin:git/app"],"as":["title"]}
+{"shape":"{} of {}{} files","where":["plugin:git/app"],"as":["text"]}
+{"shape":"{} offline.","where":["SettingsView"],"as":["text"]}
+{"shape":"{} on for agents","where":["plugin:mcp-gateway/app"],"as":["aria-label"]}
+{"shape":"{} on no branch","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"{} open tasks","where":["plugin:tasks/app"],"as":["label"]}
+{"shape":"{} options","where":["plugin:automations/app","plugin:navigation/app","plugin:skills/app","plugin:thread-list/app","resource-list"],"as":["aria-label","text"]}
+{"shape":"{} other machines have nothing to update","where":["SettingsView"],"as":["children"]}
+{"shape":"{} panel options","where":["plugin:navigation/app"],"as":["text"]}
+{"shape":"{} passed","where":["plugin:github-pr-status/app"],"as":["text"]}
+{"shape":"{} pending","where":["plugin:github-pr-status/app"],"as":["text"]}
+{"shape":"{} plugin details","where":["ToolsView"],"as":["text"]}
+{"shape":"{} plugin, read by {}","where":["plugin:skills/app"],"as":["text"]}
+{"shape":"{} plugin. {}","where":["PluginChoiceSettings"],"as":["description"]}
+{"shape":"{} plugins are not running","where":["index"],"as":["text"]}
+{"shape":"{} plugins aren’t running","where":["ToolsView"],"as":["text"]}
+{"shape":"{} plugins listed. Adding a marketplace installs nothing.","where":["SettingsView"],"as":["description"]}
+{"shape":"{} priority","where":["plugin:tasks/app"],"as":["text"]}
+{"shape":"{} processors","where":["plugin:concurrency-limit/app"],"as":["meta"]}
+{"shape":"{} project{}","where":["plugin:tasks/app"],"as":["text"]}
+{"shape":"{} pull requests{}","where":["plugin:github-pr-status/app"],"as":["aria-label"]}
+{"shape":"{} questions","where":["thread-detail"],"as":["text"]}
+{"shape":"{} ready","where":["plugin:environment-git-worktree/app"],"as":["text"]}
+{"shape":"{} relative my-1 pl-3 pr-2 before:pointer-events-none before:absolute before:bottom-1 before:left-1.5 before:top-0 before:w-px before:bg-border-seam before:content-['']","where":["thread-detail"],"as":["text"]}
+{"shape":"{} removed · {} freed","where":["plugin:storage-retention/app"],"as":["description"]}
+{"shape":"{} repo{} · synced {}","where":["plugin:github/app"],"as":["children"]}
+{"shape":"{} requests are sent to the pool on {}.","where":["plugin:account-pool/app"],"as":["text"]}
+{"shape":"{} requires {} scope but received {} scope","where":["plugin:bb-harness/server","plugin:environment-git-worktree/host","plugin:environment-project-checkout/host","plugin:git/host","plugin:github-pr-status/host","plugin:mcp-gateway/server","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host","plugin:provider-codex/server","plugin:provider-pi/host","workspace-route"],"as":["message"]}
+{"shape":"{} resumed","where":["SettingsView"],"as":["text"]}
+{"shape":"{} rows","where":["FilePreview"],"as":["text"]}
+{"shape":"{} running at the last scan {} stopped first.","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"{} screenshot {}","where":["ToolsView"],"as":["text"]}
+{"shape":"{} screenshots","where":["ToolsView"],"as":["text","title"]}
+{"shape":"{} search","where":["PaletteInputBand"],"as":["text"]}
+{"shape":"{} seconds","where":["index"],"as":["text"]}
+{"shape":"{} section","where":["plugin:thread-list/app"],"as":["label"]}
+{"shape":"{} setting up","where":["plugin:environment-git-worktree/app"],"as":["text"]}
+{"shape":"{} settings","where":["AddMachineDialog","CommandPaletteBody","ToolsView"],"as":["aria-label","label","title"]}
+{"shape":"{} setup log copied","where":["ProviderCliInstallLogDialog"],"as":["text"]}
+{"shape":"{} skipped{}","where":["SettingsView"],"as":["text"]}
+{"shape":"{} source","where":["plugin:environment-modal-sandbox/app"],"as":["aria-label"]}
+{"shape":"{} stars","where":["plugin:skills/app"],"as":["accessibleLabel"]}
+{"shape":"{} stopped working.","where":["index"],"as":["message"]}
+{"shape":"{} subfolder{}","where":["plugin:tasks/app"],"as":["text"]}
+{"shape":"{} surface","where":["plugin:plugin-api-docs/app"],"as":["aria-label"]}
+{"shape":"{} suspended","where":["SettingsView"],"as":["text"]}
+{"shape":"{} svg","where":["plugin:tasks/app"],"as":["text"]}
+{"shape":"{} swatch{}","where":["plugin:theme-preview/app"],"as":["aria-label"]}
+{"shape":"{} tab actions","where":["ThreadSecondaryPanel"],"as":["text"]}
+{"shape":"{} text-subtle-foreground hover:text-muted-foreground data-[state=open]:text-muted-foreground hover:bg-state-hover active:bg-state-active data-[state=open]:bg-state-active data-[state=open]:hover:bg-state-active relative m-0 shrink-0 cursor-pointer rounded-md p-0 outline-none","where":["index"],"as":["text"]}
+{"shape":"{} thread limit","where":["plugin:concurrency-limit/app"],"as":["aria-label"]}
+{"shape":"{} threads","where":["ThreadDeleteDialog","index","plugin-frontend","plugin:bulk-reply/app","plugin:thread-list/app"],"as":["text"]}
+{"shape":"{} threads updated","where":["thread-detail"],"as":["text"]}
+{"shape":"{} thread{} running","where":["index"],"as":["text"]}
+{"shape":"{} thread{} running.","where":["index"],"as":["text"]}
+{"shape":"{} timed out after {} seconds","where":["plugin:theme-preview/app"],"as":["text"]}
+{"shape":"{} tok","where":["plugin:workflows/app","thread-detail"],"as":["text"]}
+{"shape":"{} tokens","where":["plugin:provider-codex/app"],"as":["text"]}
+{"shape":"{} tools","where":["plugin:mcp-gateway/app"],"as":["text"]}
+{"shape":"{} unarchived threads on this machine:","where":["MachineRenameDialog"],"as":["text"]}
+{"shape":"{} uncommitted changes, a lock, or commits on no branch; that work is lost if removed.","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"{} uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.","where":["plugin:storage-retention/app"],"as":["detail"]}
+{"shape":"{} update available","where":["root-compose"],"as":["title"]}
+{"shape":"{} update failed","where":["root-compose"],"as":["text"]}
+{"shape":"{} update log","where":["root-compose"],"as":["text"]}
+{"shape":"{} update needed","where":["root-compose"],"as":["title"]}
+{"shape":"{} update required","where":["root-compose"],"as":["text"]}
+{"shape":"{} updates available","where":["SidebarUpdatesBadge"],"as":["text"]}
+{"shape":"{} uploading","where":["plugin:composer/app"],"as":["text"]}
+{"shape":"{} used for {} collection, but expects {}","where":["plugin:docs/app"],"as":["text"]}
+{"shape":"{} variable{} found.","where":["ProjectsSettingsSection"],"as":["text"]}
+{"shape":"{} warm worktrees","where":["plugin:environment-git-worktree/app"],"as":["label","text"]}
+{"shape":"{} warm worktrees on {}","where":["plugin:environment-git-worktree/app"],"as":["label"]}
+{"shape":"{} warm worktrees{}: worktree of {}","where":["plugin:environment-git-worktree/app"],"as":["aria-label"]}
+{"shape":"{} was denied automatically","where":["plugin:provider-claude-code/host"],"as":["summary"]}
+{"shape":"{} was not shown to the model","where":["plugin:bb-harness/server"],"as":["summary"]}
+{"shape":"{} weeks","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"{} workflows running. Show all","where":["plugin:workflows/app","thread-detail"],"as":["aria-label"]}
+{"shape":"{} years","where":["plugin:storage-retention/app"],"as":["text"]}
+{"shape":"{} {} before starting a thread.","where":["root-compose"],"as":["text"]}
+{"shape":"{} {} diff","where":["plugin:github/app"],"as":["aria-label"]}
+{"shape":"{} {} failed","where":["ToolsView"],"as":["text"]}
+{"shape":"{} {} has no accounts there, so those requests fall back to their own credentials.","where":["plugin:account-pool/app"],"as":["text"]}
+{"shape":"{} {} has to be online to delete it.","where":["MachineSettingsView"],"as":["text"]}
+{"shape":"{} {} is not available on this host.","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["message"]}
+{"shape":"{} {} is reserved by a known variant, but the value does not match that variant's schema","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["message"]}
+{"shape":"{} {} remains installed.","where":["ToolsView"],"as":["text"]}
+{"shape":"{} {} · protocol {} · {}","where":["plugin:mcp-gateway/app"],"as":["text"]}
+{"shape":"{} {}px","where":["plugin:theme-preview/app"],"as":["padding"]}
+{"shape":"{} · Archived","where":["index"],"as":["text"]}
+{"shape":"{} · Settings","where":["SettingsPageTitlePublisher"],"as":["windowTitle"]}
+{"shape":"{} · message","where":["index"],"as":["text"]}
+{"shape":"{} · not found","where":["plugin:tasks/app"],"as":["children"]}
+{"shape":"{} · off until turned on","where":["plugin:mcp-gateway/app"],"as":["text"]}
+{"shape":"{} · {} CPU · {} MiB","where":["plugin:environment-modal-sandbox/app"],"as":["label"]}
+{"shape":"{} · {} freed","where":["plugin:storage-retention/app"],"as":["description"]}
+{"shape":"{} · {} imported","where":["SettingsView"],"as":["details"]}
+{"shape":"{} — Previous version and data restored.","where":["PluginUpdateJobsHost"],"as":["description"]}
+{"shape":"{} — already installed","where":["ToolsView"],"as":["text"]}
+{"shape":"{} — contains a thread open in split","where":["plugin:thread-list/app"],"as":["label"]}
+{"shape":"{} — jump to details","where":["plugin:plugin-api-docs/app"],"as":["aria-label"]}
+{"shape":"{} — open in side panel","where":["plugin:tasks/app"],"as":["text"]}
+{"shape":"{} — open in split","where":["plugin:thread-list/app"],"as":["text"]}
+{"shape":"{} — open in split; {}","where":["plugin:thread-list/app"],"as":["text"]}
+{"shape":"{}#msg={}","where":["thread-detail"],"as":["source"]}
+{"shape":"{}% used","where":["plugin:provider-usage/app"],"as":["text"]}
+{"shape":"{}'s GitHub avatar","where":["plugin-ui"],"as":["text"]}
+{"shape":"{}'s avatar","where":["plugin-ui"],"as":["text"]}
+{"shape":"{}+ file{}","where":["plugin:git/app"],"as":["text"]}
+{"shape":"{}+ results","where":["ThreadTerminalView"],"as":["text"]}
+{"shape":"{}, automatically","where":["ToolsView"],"as":["children"]}
+{"shape":"{}, but this provider offers no models for that kind of sign-in","where":["plugin:bb-harness/app"],"as":["text"]}
+{"shape":"{}, open in split","where":["plugin:navigation/app"],"as":["label"]}
+{"shape":"{}, so Claude Code ignores {}{}. Reduce the nesting under \"{}\".","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{}, {} shared ports","where":["plugin:connect/app"],"as":["aria-label"]}
+{"shape":"{}, {}. Sort {}","where":["ThreadSearchPaletteMode","plugin:thread-list/app"],"as":["aria-label"]}
+{"shape":"{}. \"allowPlaintextInject\" was degraded to an explicit false; plaintext credential injection stays disabled (lower-precedence values cannot enable it) until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{}. \"awsPairs\" must be an array; its lone pair-shaped entry claimed no conventional AWS name and was ignored. SigV4 re-signing stays unconfigured until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{}. \"awsPairs\" was degraded to non-functional suppressor pair(s); implicit AWS auto-pairing stays suppressed but nothing re-signs until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{}. \"sigv4\" was degraded to an all-deny block (all shapes stay denied, and lower-precedence sigv4 values cannot take effect) until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{}. \"{}\" was degraded to an explicit deny; this SigV4 request shape stays denied until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{}. \"{}\" was ignored; these credential entries are NOT protected until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{}. Replaces every stored header","where":["plugin:mcp-gateway/server"],"as":["description"]}
+{"shape":"{}. The credentials block was degraded to a fail-closed skeleton (all-deny sigv4, implicit AWS auto-pairing suppressed, no masking) until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{}. The last catalog bb validated is still in use.","where":["SettingsView"],"as":["description"]}
+{"shape":"{}. This field was ignored.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{}. This field was ignored; read as unset.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{}. This row was ignored; the other rows still apply.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{}.Slot","where":["plugin:account-pool/app","plugin:ask-user-question/app","plugin:automations/app","plugin:bb-account/app","plugin:bb-harness/app","plugin:browser-automation/app","plugin:bulk-reply/app","plugin:composer/app","plugin:connect/app","plugin:docs/app","plugin:environment-git-worktree/app","plugin:environment-modal-sandbox/app","plugin:environment-project-checkout/app","plugin:git/app","plugin:github-pr-status/app","plugin:github-star/app","plugin:github/app","plugin:keep-awake/app","plugin:mcp-gateway/app","plugin:memory/app","plugin:navigation/app","plugin:provider-acp/app","plugin:provider-claude-code/app","plugin:provider-codex/app","plugin:provider-pi/app","plugin:provider-usage/app","plugin:scheduled-send/app","plugin:secrets/app","plugin:skills/app","plugin:storage-retention/app","plugin:tailscale/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app","plugin:workflows/app"],"as":["text"]}
+{"shape":"{}.Slottable","where":["plugin:account-pool/app","plugin:ask-user-question/app","plugin:automations/app","plugin:bb-account/app","plugin:bb-harness/app","plugin:browser-automation/app","plugin:bulk-reply/app","plugin:composer/app","plugin:connect/app","plugin:docs/app","plugin:environment-git-worktree/app","plugin:environment-modal-sandbox/app","plugin:environment-project-checkout/app","plugin:git/app","plugin:github-pr-status/app","plugin:github-star/app","plugin:github/app","plugin:keep-awake/app","plugin:mcp-gateway/app","plugin:memory/app","plugin:navigation/app","plugin:provider-acp/app","plugin:provider-claude-code/app","plugin:provider-codex/app","plugin:provider-pi/app","plugin:provider-usage/app","plugin:scheduled-send/app","plugin:secrets/app","plugin:skills/app","plugin:storage-retention/app","plugin:tailscale/app","plugin:tasks/app","plugin:theme-preview/app","plugin:thread-list/app","plugin:workflows/app"],"as":["text"]}
+{"shape":"{}.plusMenu","where":["index"],"as":["text"]}
+{"shape":"{}.richText.effects","where":["index"],"as":["text"]}
+{"shape":"{}.richText: \"onDraftChange\" must be a function when set","where":["index"],"as":["text"]}
+{"shape":"{}.richText: must be an object when set","where":["index"],"as":["text"]}
+{"shape":"{}.sendMenu","where":["index"],"as":["text"]}
+{"shape":"{}/childThreads","where":["index"],"as":["childThreads"]}
+{"shape":"{}/pair#code={}","where":["index"],"as":["text"]}
+{"shape":"{}/threadStorage","where":["index"],"as":["threadStorage"]}
+{"shape":"{}/{} agents","where":["thread-detail"],"as":["text"]}
+{"shape":"{}/{} agents ·","where":["plugin:workflows/app"],"as":["children"]}
+{"shape":"{}/{} complete","where":["thread-detail"],"as":["visible"]}
+{"shape":"{}/{} steps done","where":["thread-detail"],"as":["text"]}
+{"shape":"{}/{} · {} freed","where":["plugin:storage-retention/app"],"as":["description"]}
+{"shape":"{}/{}?view=installed","where":["index"],"as":["text"]}
+{"shape":"{}: \"banner\" must be an object","where":["index"],"as":["text"]}
+{"shape":"{}: \"banner.summary\" must be a React component function","where":["index"],"as":["text"]}
+{"shape":"{}: \"banner.useVisible\" must be a function","where":["index"],"as":["text"]}
+{"shape":"{}: \"banner.{}\" must be a React component function","where":["index"],"as":["text"]}
+{"shape":"{}: \"card\" must be an object","where":["index"],"as":["text"]}
+{"shape":"{}: \"card\" must have exactly one of \"row\" or \"section\"","where":["index"],"as":["text"]}
+{"shape":"{}: \"chrome\" must be \"card\" or \"bare\" when set","where":["index"],"as":["text"]}
+{"shape":"{}: \"component\" must be a React component function","where":["index"],"as":["text"]}
+{"shape":"{}: \"disabled\" must be a boolean or function when set","where":["index"],"as":["text"]}
+{"shape":"{}: \"environmentProviderId\" must match {}, got {}","where":["index"],"as":["text"]}
+{"shape":"{}: \"extensions\" must be an array of lowercase extensions without the dot","where":["index"],"as":["text"]}
+{"shape":"{}: \"headerComponent\" must be a React component function","where":["index"],"as":["text"]}
+{"shape":"{}: \"headerContent\" must be a React component function when set","where":["index"],"as":["text"]}
+{"shape":"{}: \"icon\" must be a non-blank string","where":["index"],"as":["text"]}
+{"shape":"{}: \"id\" must match {}, got {}","where":["index"],"as":["text"]}
+{"shape":"{}: \"isAvailable\" must be a function","where":["index"],"as":["text"]}
+{"shape":"{}: \"item\" must be a function","where":["index"],"as":["text"]}
+{"shape":"{}: \"kind\" must be \"action\" or \"disclosure\"","where":["index"],"as":["text"]}
+{"shape":"{}: \"label\" must be a non-blank string","where":["index"],"as":["text"]}
+{"shape":"{}: \"languages\" must be a non-empty array of lowercase info-string languages","where":["index"],"as":["text"]}
+{"shape":"{}: \"layout\" must be \"padded\" or \"flush\"","where":["index"],"as":["text"]}
+{"shape":"{}: \"mount\" must be a function","where":["index"],"as":["text"]}
+{"shape":"{}: \"name\" must not be blank","where":["index"],"as":["text"]}
+{"shape":"{}: \"onActivate\" must be a function","where":["index"],"as":["text"]}
+{"shape":"{}: \"order\" must be a finite number","where":["index"],"as":["text"]}
+{"shape":"{}: \"path\" must match {} (it becomes a URL segment), got {}","where":["index"],"as":["text"]}
+{"shape":"{}: \"placement\" must be \"above\" or \"actionRow\"","where":["index"],"as":["text"]}
+{"shape":"{}: \"placement\" must be \"menu\" or \"header\"","where":["index"],"as":["text"]}
+{"shape":"{}: \"placement\" must be \"rail\" or \"list\"","where":["index"],"as":["text"]}
+{"shape":"{}: \"providerId\" must match {}, got {}","where":["index"],"as":["text"]}
+{"shape":"{}: \"run\" must be a function","where":["index"],"as":["text"]}
+{"shape":"{}: \"run\" must be a function when set","where":["index"],"as":["text"]}
+{"shape":"{}: \"scopes\" must be an array when set","where":["index"],"as":["text"]}
+{"shape":"{}: \"summary\" must be a React component function","where":["index"],"as":["text"]}
+{"shape":"{}: \"tone\" must be \"default\", \"running\", \"success\", or \"error\" when set","where":["index"],"as":["text"]}
+{"shape":"{}: \"useData\" must be a function","where":["index"],"as":["text"]}
+{"shape":"{}: \"useVisible\" must be a function","where":["index"],"as":["text"]}
+{"shape":"{}: \"{}\" is not supported on a ThreadChat message action","where":["index"],"as":["text"]}
+{"shape":"{}: \"{}\" must be a React component function","where":["index"],"as":["text"]}
+{"shape":"{}: \"{}\" must be a function","where":["index"],"as":["text"]}
+{"shape":"{}: \"{}\" must be a function when set","where":["index"],"as":["text"]}
+{"shape":"{}: \"{}\" must be a non-empty string","where":["index"],"as":["text"]}
+{"shape":"{}: \"{}\" must be a string when set","where":["index"],"as":["text"]}
+{"shape":"{}: `asChild` expects a single React element child, so its props have been applied to the implicitly rendered content element instead. Wrap the children in a single element, or opt into `disableImplicitContentElement` and render a `ScrollArea.Content` inside the viewport.","where":["plugin:account-pool/app","plugin:automations/app","plugin:skills/app"],"as":["text"]}
+{"shape":"{}: an account usage window is at least {}% used.","where":["plugin:provider-usage/app"],"as":["title"]}
+{"shape":"{}: availability must be fixed or action","where":["index"],"as":["text"]}
+{"shape":"{}: duplicate icon name \"{}\"","where":["index"],"as":["text"]}
+{"shape":"{}: duplicate id \"{}\"","where":["index","thread-detail"],"as":["text"]}
+{"shape":"{}: duplicate language \"{}\"","where":["index"],"as":["text"]}
+{"shape":"{}: extensions must be lowercase alphanumerics with single underscores or hyphens between segments, without the dot, got {}","where":["index"],"as":["text"]}
+{"shape":"{}: give a \"banner\" part, a \"card\" part, or both","where":["index"],"as":["text"]}
+{"shape":"{}: id \"{}\" is already a thread context item","where":["index"],"as":["text"]}
+{"shape":"{}: id \"{}\" is already a thread context segment, card row or card section","where":["index"],"as":["text"]}
+{"shape":"{}: ignored because the plugin registers no navigation without a \"headerComponent\"","where":["index"],"as":["text"]}
+{"shape":"{}: invalid providerKind","where":["index"],"as":["text"]}
+{"shape":"{}: invalid scope kind {}","where":["index"],"as":["text"]}
+{"shape":"{}: languages must match {}, got {}","where":["index"],"as":["text"]}
+{"shape":"{}: loading preferences failed: {}","where":["plugin:thread-list/app"],"as":["text"]}
+{"shape":"{}: must be an array when set","where":["index"],"as":["text"]}
+{"shape":"{}: run and params require action availability","where":["index"],"as":["text"]}
+{"shape":"{}: the lexer cannot save its state; build it with buildHighlightsLexer","where":["highlights"],"as":["text"]}
+{"shape":"{}: unknown field \"{}\"","where":["index"],"as":["text"]}
+{"shape":"{}: unsupported token record format; rebuild the lexer with buildHighlightsLexer","where":["highlights"],"as":["text"]}
+{"shape":"{}: useVisible must be a function","where":["index"],"as":["text"]}
+{"shape":"{}: {} is required when query is enabled","where":["index"],"as":["text"]}
+{"shape":"{}: {} selected","where":["resource-list"],"as":["text"]}
+{"shape":"{}: {} · Model {}","where":["thread-detail"],"as":["text"]}
+{"shape":"{}:nth-of-type({})","where":["plugin:agent-annotations/app"],"as":["text"]}
+{"shape":"{}; entry ignored. Valid types: {}","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{}; newer release available","where":["root-compose"],"as":["text"]}
+{"shape":"{}; {} ignored.","where":["plugin:provider-claude-code/host"],"as":["message"]}
+{"shape":"{}?view={}","where":["plugin:tasks/app"],"as":["text"]}
+{"shape":"{}Label","where":["thread-detail"],"as":["text"]}
+{"shape":"{}Platform","where":["index"],"as":["text"]}
+{"shape":"{}[{}](streamdown:incomplete-link)","where":["thread-detail"],"as":["text"]}
+{"shape":"{}](streamdown:incomplete-link)","where":["thread-detail"],"as":["text"]}
+{"shape":"{}checks daily for stale worktrees and opens cleanup threads only after they exceed the team's retention window.","where":["plugin:automations/app"],"as":["prompt"]}
+{"shape":"{}checks the release branch hourly, summarizes blocking checks, and alerts only when the status changes.","where":["plugin:automations/app"],"as":["prompt"]}
+{"shape":"{}checks weekly for stale dependencies and opens an update thread when risk is low.","where":["plugin:automations/app"],"as":["prompt"]}
+{"shape":"{}d ago","where":["plugin-frontend","plugin:account-pool/app","plugin:github/app","plugin:prompt-library/app","plugin:storage-retention/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"{}h ago","where":["plugin-frontend","plugin:account-pool/app","plugin:github/app","plugin:prompt-library/app","plugin:storage-retention/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"{}m ago","where":["plugin-frontend","plugin:github/app","plugin:prompt-library/app","plugin:storage-retention/app","plugin:tasks/app"],"as":["text"]}
+{"shape":"{}px 0","where":["plugin-frontend"],"as":["text"]}
+{"shape":"{}px 0px","where":["plugin:thread-list/app"],"as":["rootMargin"]}
+{"shape":"{}px {}px","where":["plugin:theme-preview/app"],"as":["padding"]}
+{"shape":"{}px {}px {}","where":["plugin:theme-preview/app"],"as":["padding"]}
+{"shape":"{}runs every weekday morning, checks failed main-branch CI, and opens fixer threads only for new failures.","where":["plugin:automations/app"],"as":["prompt"]}
+{"shape":"{}saving preference {} failed: {}","where":["plugin:thread-list/app"],"as":["text"]}
+{"shape":"{}w ago","where":["plugin-frontend"],"as":["text"]}
+{"shape":"{}{} a document proposal","where":["plugin:docs/server"],"as":["summary"]}
+{"shape":"{}{}host-tailwind={}&css-scope=plugin-attribute-v1","where":["index"],"as":["text"]}
+{"shape":"{}|s={}|p={}|l={}|sort={}","where":["plugin:tasks/app"],"as":["text"]}
+{"shape":"{}–{} of {}","where":["plugin:automations/app"],"as":["children"]}
+{"shape":"· subdirectory {}","where":["SettingsView"],"as":["children"]}
+{"shape":"· {} failing","where":["plugin:github/app"],"as":["children"]}
+{"shape":"· {} viewing remotely","where":["plugin:connect/app"],"as":["children"]}
+{"shape":"· {} with uncommitted changes","where":["plugin:storage-retention/app"],"as":["children"]}

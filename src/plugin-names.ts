@@ -63,8 +63,9 @@ export const MIN_DESCRIPTION_LENGTH = 16;
  * name. It does not say which plugin's: a caption counts for every
  * discovered name, and only as the title of the notice or the banner that
  * holds the name (the translator's `inPluginSlot`). `{n}` is a number, as
- * in a template; the test against bb's strings snapshot covers only the
- * captions without one.
+ * in a template; a test checks the captions without one against bb's
+ * strings snapshot, and the ones with one against its templates
+ * (dict/source/bb-templates.jsonl, in `ToolsView`).
  */
 export const PLUGIN_CAPTIONS: readonly string[] = [
   "Plugin installation queued",

@@ -3,6 +3,20 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.48 (bb 0.52.0)
+
+- The snapshot of a bb release lists bb's label templates (#198), so a new
+  one no longer turns up only by chance. `npm run strings` reads the
+  template literals with a value in them under the filters and ranking of
+  the strings and writes them, by shape (`{} processors`, `{} warm
+  worktrees on {}`), to `dict/source/bb-templates.jsonl`, apart from the
+  strings: 1541 in bb 0.52.0. It prints the templates a release added and
+  removed, and with `npm run dict` it warns about each template that no
+  language's template covers and `dict/source/templates-excluded.json`
+  does not exclude. That list starts with the errors of the syntax
+  highlighters (95) and the 1325 templates of bb 0.52.0 nobody has looked
+  at yet (#273). No dictionary changed.
+
 ## 0.12.47 (bb 0.52.0)
 
 - German, Spanish, Japanese, Korean, Brazilian Portuguese, Ukrainian and
