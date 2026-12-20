@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stale worktrees | 古いワークツリー | plugin automations (label) | `src/bb-0.52-03.json` |
+| Star | スター | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Star current draft | 現在の下書きにスターを付ける | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Star draft | 下書きにスターを付ける | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Star on GitHub | GitHub でスターを付ける | plugin github-star (text) | `src/bb-0.51-09.json` |

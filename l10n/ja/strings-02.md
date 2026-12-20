@@ -451,6 +451,7 @@
 | Execution environment | 実行環境 | plugin tasks (aria-label, label) | `src/bb-0.51-07.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | 実行設定が変更されたため、反映のために Claude のセッションを作り直しました。 | plugin provider-claude-code (reason) | `src/bb-0.51-10.json` |
 | Exercise and inspect bb plugin API surfaces during development. | 開発中に bb のプラグイン API の各表示領域を試し、調べます。 | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-07.json` |
+| Exhausted | 上限に到達 |  | `core.json` |
 | Existing environment id, or a folder path on the calling thread's machine (hostless threads must pass --host) | 既存の環境 ID、または呼び出し元スレッドのマシン上のフォルダーパス（ホストのないスレッドは --host が必要） | plugin automations (description) | `src/bb-0.52-02.json` |
 | Existing thread | 既存のスレッド | plugin automations (value) | `src/bb-0.52-03.json` |
 | Existing worktree | 既存のワークツリー | plugin environment-git-worktree (text) | `src/bb-0.51-07.json` |
@@ -880,6 +881,7 @@
 | Headers supplied by a command cannot be imported. | コマンドが提供するヘッダーはインポートできません。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | 見出し | plugin tasks (label) | `src/bb-0.51-08.json` |
 | Headless browser | ヘッドレスブラウザー | plugin browser-automation (text) | `src/bb-0.51-08.json` |
+| Held | 保留中 |  | `core.json` |
 | Help | ヘルプ | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | ヘルプとコミュニティ | index (label) | `src/bb-0.52-01.json` |
 | Hibernate after idle (minutes) | アイドル後に休止するまでの時間（分） | plugin environment-modal-sandbox (label) | `src/bb-0.51-10.json` |
@@ -1009,7 +1011,5 @@
 | Installed plugins | インストール済みプラグイン | index (label) | `src/bb-0.51-03.json` |
 | Installed version unknown | インストール済みのバージョンは不明です | root-compose (text) | `src/bb-0.51-03.json` |
 | Installed version unknown; newer release available | インストール済みのバージョンは不明です（新しいリリースがあります） |  | `src/bb-0.51-03.json` |
-| Installed version unknown; requires a newer version | インストール済みのバージョンは不明です（より新しいバージョンが必要です） |  | `src/bb-0.51-03.json` |
-| Installed: | インストール済み： |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4857 |
+| translated | 4859 |
 | kept in English on purpose | 47 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 213 |
+| templates | 220 |
 | hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
-| sentences translated as one unit | 79 |
+| sentences translated as one unit | 83 |
 | window titles | 40 |
 
 ## Strings
@@ -69,10 +69,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Could not start the download. |
-| [2](strings-02.md) | Could not stop this turn. Try again. | Installed: |
-| [3](strings-03.md) | Installing | Plugin Development |
-| [4](strings-04.md) | Plugin dispatch hook failed | Star |
-| [5](strings-05.md) | Star current draft | ⚡ agent |
+| [2](strings-02.md) | Could not stop this turn. Try again. | Installed version unknown; newer release… |
+| [3](strings-03.md) | Installed version unknown; requires a ne… | Plugin commands |
+| [4](strings-04.md) | Plugin details | Squash-merge check incomplete; counts ma… |
+| [5](strings-05.md) | Stale worktrees | ⚡ agent |
 
 ## Templates
 
@@ -210,6 +210,13 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Daily limit · `{name}` | 1日上限 · `{name}` |
 | `{n}` day limit | `{n}`日上限 |
 | `{n}` hour limit | `{n}`時間上限 |
+| Exhausted · resets in `{n}`h `{n2}`m | 上限に到達 · `{n}`時間`{n2}`分後にリセット |
+| Exhausted · resets in `{n}`m | 上限に到達 · `{n}`分後にリセット |
+| Exhausted · resets `{name}` | 上限に到達 · リセット：`{name}` |
+| Held · retry at `{name}` | 保留中 · `{name}`に再試行 |
+| `{n}` hour | `{n}`時間 |
+| `{n}` minute | `{n}`分 |
+| `{n}` day | `{n}`日間 |
 | Column `{n}` | 列`{n}` |
 | Showing the first `{n}` rows. | 最初の`{n}`行を表示しています。 |
 | Showing the first `{n}` columns. | 最初の`{n}`列を表示しています。 |
@@ -529,6 +536,10 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ · resets in `{n}`h `{n2}`m │ · other accounts preferred from │ `{n3}` │ % | \[…\] │ · `{n}`時間`{n2}`分後にリセット │ · │ `{n3}` │ %以上でほかのアカウントを優先 | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<h\>h \<m\>m", " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 | \[…\] │ · resets in `{n}`m │ · other accounts preferred from │ `{n2}` │ % | \[…\] │ · `{n}`分後にリセット │ · │ `{n2}` │ %以上でほかのアカウントを優先 | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<m\>m" (under an hour), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 | \[…\] │ · resets `{name}` │ · other accounts preferred from │ `{n}` │ % | \[…\] │ · リセット：`{name}` │ · │ `{n}` │ %以上でほかのアカウントを優先 | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets \<date\>" (a day or more away; the date in the browser's format, kept as written), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
+| used │ just now | 最終使用 │ たった今 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); just now |
+| used │ `{n}` min ago | 最終使用 │ `{n}`分前 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under an hour |
+| used │ `{n}`h ago | 最終使用 │ `{n}`時間前 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under a day |
+| used │ `{n}`d ago | 最終使用 │ `{n}`日前 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
 
 ## Window titles
 

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin details | プラグインの詳細 | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-04.json` |
+| Plugin Development | プラグイン開発 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Plugin dispatch hook failed | プラグインディスパッチフックに失敗しました | index (title) | `src/bb-0.51-04.json` |
 | Plugin examples | プラグインの例 | ToolsView (tablistLabel) | `src/bb-0.51-04.json` |
 | Plugin files are missing. | プラグインのファイルが見つかりません。 | ToolsView (text) | `src/bb-0.51-04.json` |
@@ -1004,7 +1006,5 @@
 | Squash merge | スカッシュマージ | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | Squash merging pull request | プルリクエストをスカッシュマージしています | plugin github-pr-status (squash) | `src/bb-0.51-09.json` |
 | Squash-merge check incomplete; counts may include already-merged commits. | スカッシュマージの確認が完了していません。件数にマージ済みのコミットが含まれている可能性があります。 | plugin git (text) | `src/bb-0.52-03.json` |
-| Stale worktrees | 古いワークツリー | plugin automations (label) | `src/bb-0.52-03.json` |
-| Star | スター | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

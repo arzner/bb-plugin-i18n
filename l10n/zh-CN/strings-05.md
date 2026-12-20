@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reading and decrypting cookies. macOS may ask for Keychain access. | 正在读取并解密 Cookie。macOS 可能会请求钥匙串访问权限。 | SettingsView (text) | `src/bb-0.51-12.json` |
+| Reading file | 正在读取文件 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
 | Reading shell output | 正在读取 shell 输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Reading task | 正在读取任务 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Reading task output | 正在读取任务输出 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
@@ -1005,7 +1007,5 @@
 | Stay in the loop. | 随时了解最新动态。 |  | `src/bb-0.51-04.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb 停止或此插件关闭后仍会保持开启。点击“删除”可将其关闭。 | plugin tailscale (text) | `src/bb-0.51-11.json` |
 | Steer | 引导 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-13.json` |
-| Steer current run (Enter) | 引导当前运行（Enter） |  | `src/bb-0.51-04.json` |
-| Steer failed | 引导失败 | thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

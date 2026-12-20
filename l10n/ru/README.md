@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6104 |
+| translated | 6106 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 212 |
+| templates | 219 |
 | hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 25 |
-| sentences translated as one unit | 82 |
+| sentences translated as one unit | 86 |
 | window titles | 40 |
 
 ## Strings
@@ -70,12 +70,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Codex is authenticated with an API key,… |
-| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to move thread. |
-| [3](strings-03.md) | Failed to move threads. | Memory files |
-| [4](strings-04.md) | Memory importance | Project information |
-| [5](strings-05.md) | Project name | Show projects that keep warm worktrees |
-| [6](strings-06.md) | Show provider CLI updates in the sidebar | Use bb from your phone |
-| [7](strings-07.md) | Use bb in Russian, German, Simplified Ch… | 🧠 Extended |
+| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to merge pull request |
+| [3](strings-03.md) | Failed to move thread. | Memory (MiB) |
+| [4](strings-04.md) | Memory details | Project id, as \`bb project list\` prints… |
+| [5](strings-05.md) | Project ids whose rows are collapsed. | Show plugin metadata, such as pull reque… |
+| [6](strings-06.md) | Show project groups that have no visible… | Use an API key or header |
+| [7](strings-07.md) | Use bb away from this computer | 🧠 Extended |
 
 ## Templates
 
@@ -214,6 +214,13 @@ examples of the numbers it is used for.
 | Daily limit · `{name}` | Дневной лимит · `{name}` |
 | `{n}` day limit | **1, 21, 31:** Лимит на `{n}` день<br>**2, 3, 4:** Лимит на `{n}` дня<br>**0, 5, 6:** Лимит на `{n}` дней<br>**0.5:** Лимит на `{n}` дня |
 | `{n}` hour limit | **1, 21, 31:** Лимит на `{n}` час<br>**2, 3, 4:** Лимит на `{n}` часа<br>**0, 5, 6:** Лимит на `{n}` часов<br>**0.5:** Лимит на `{n}` часа |
+| Exhausted · resets in `{n}`h `{n2}`m | Лимит исчерпан · сброс через `{n}` ч `{n2}` мин |
+| Exhausted · resets in `{n}`m | Лимит исчерпан · сброс через `{n}` мин |
+| Exhausted · resets `{name}` | Лимит исчерпан · сброс: `{name}` |
+| Held · retry at `{name}` | Приостановлен · повтор в `{name}` |
+| `{n}` hour | **1, 21, 31:** `{n}` час<br>**2, 3, 4:** `{n}` часа<br>**0, 5, 6:** `{n}` часов<br>**0.5:** `{n}` часа |
+| `{n}` minute | **1, 21, 31:** `{n}` минута<br>**2, 3, 4:** `{n}` минуты<br>**0, 5, 6:** `{n}` минут<br>**0.5:** `{n}` минуты |
+| `{n}` day | **1, 21, 31:** `{n}` день<br>**2, 3, 4:** `{n}` дня<br>**0, 5, 6:** `{n}` дней<br>**0.5:** `{n}` дня |
 | Column `{n}` | Столбец `{n}` |
 | Showing the first `{n}` rows. | Показаны первые строки (`{n}`). |
 | Showing the first `{n}` columns. | Показаны первые столбцы (`{n}`). |
@@ -555,6 +562,10 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ · resets in `{n}`h `{n2}`m │ · other accounts preferred from │ `{n3}` │ % | \[…\] │ · сброс через `{n}` ч `{n2}` мин │ · с │ `{n3}` │ % предпочитаются другие аккаунты | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<h\>h \<m\>m", " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 | \[…\] │ · resets in `{n}`m │ · other accounts preferred from │ `{n2}` │ % | \[…\] │ · сброс через `{n}` мин │ · с │ `{n2}` │ % предпочитаются другие аккаунты | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<m\>m" (under an hour), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 | \[…\] │ · resets `{name}` │ · other accounts preferred from │ `{n}` │ % | \[…\] │ · сброс: `{name}` │ · с │ `{n}` │ % предпочитаются другие аккаунты | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets \<date\>" (a day or more away; the date in the browser's format, kept as written), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
+| used │ just now | использован │ только что | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); just now |
+| used │ `{n}` min ago | использован │ `{n}` мин назад | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under an hour |
+| used │ `{n}`h ago | использован │ `{n}` ч назад | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under a day |
+| used │ `{n}`d ago | использован │ `{n}` дн. назад | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
 
 ## Window titles
 

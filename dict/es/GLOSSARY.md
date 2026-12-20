@@ -696,6 +696,20 @@ The same dialog's line under each usage window (#241) is a row entry: bb's usage
 "— · a partir del 98% se prefieren otras cuentas", "42% · reinicio en 2 h 5 min · a partir del 90% se prefieren otras cuentas"; the other forms «reinicio en 45 min», «reinicio: Dec 22» (the date in the
 browser's format, kept as written).
 
+An account's state (#300), in its row and as the dialog's last badge: "Exhausted" as
+«Límite agotado», "Held" as «En pausa»; with the reset worded as in the window's line above
+(«Límite agotado · reinicio en 2 h 5 min», «Límite agotado · reinicio: Dec 22») or the time of the next try, kept as the browser
+writes it («En pausa · reintento a las 14:05»). A Codex window named by its length, "3 hour",
+"30 minute", "2 day": «3 horas, 30 minutos, 2 días».
+
+The row's "used" and the time since the account was last used (#306) is a row entry
+per form of the time: «usada hace 3 h», «usada hace un momento».
+
+The account's plan (#307), the first badge after the label in the row and in the
+dialog ("Max", "Ultra", "Pro", "Team"), is the provider's name and stays as
+written, as on Settings → Usage. bb's own "API key" and "OAuth" in its place, for an
+account without a plan, are labels.
+
 ## Question card with several questions (#180)
 
 | English | Spanish |

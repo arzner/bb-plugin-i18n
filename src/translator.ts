@@ -43,6 +43,8 @@ import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
 import { joinRowStatus, joinSummaryStatus, splitSummaryStatus } from "./summary-status.js";
 import {
   ACCOUNT_DIALOG_SELECTOR,
+  ACCOUNT_PLAN_FALLBACKS,
+  ACCOUNT_PLAN_SELECTOR,
   AGENT_TITLE_SELECTOR,
   APPROVAL_CARD_SELECTOR,
   APPROVAL_COMMAND_SELECTOR,
@@ -4136,7 +4138,9 @@ export class Translator {
    * words: the name of a machine's group that bb gives a machine it no
    * longer knows ("Unknown machine", `MACHINE_NAME_FALLBACKS`), the name of
    * an archived group's project it does not know ("Unknown project",
-   * `PROJECT_NAME_FALLBACKS`), bb's
+   * `PROJECT_NAME_FALLBACKS`), the plan bb gives an Account Pooler's
+   * account whose provider names none ("API key", "OAuth",
+   * `ACCOUNT_PLAN_FALLBACKS`), bb's
    * "Loading…" or "No machines" where a new tab's terminal shows its
    * machine as a plain value (`TERMINAL_HOST_FALLBACKS`; the menu's button
    * always names a machine), or the
@@ -4165,6 +4169,9 @@ export class Translator {
     }
     if (element.matches(ARCHIVED_GROUP_NAME_SELECTOR)) {
       return PROJECT_NAME_FALLBACKS.includes(this.englishTextOf(element, true));
+    }
+    if (element.matches(ACCOUNT_PLAN_SELECTOR)) {
+      return ACCOUNT_PLAN_FALLBACKS.includes(this.englishTextOf(element, true));
     }
     if (element.closest(TERMINAL_HOST_SELECTOR) !== null) {
       return element.closest(TERMINAL_HOST_DISPLAY) !== null && TERMINAL_HOST_FALLBACKS.includes(this.englishTextOf(element, true));

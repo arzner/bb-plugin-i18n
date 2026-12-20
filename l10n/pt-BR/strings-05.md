@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread was forked from | Esta conversa é um fork de | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
+| This thread's model options are still loading. | As opções de modelo desta conversa ainda estão carregando. | thread-detail (text) | `src/bb-0.51-07.json` |
 | This thread’s machine was removed. You can still view its history. | A máquina desta conversa foi removida. Você ainda pode ver o histórico. | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | Esta versão é incompatível com o bb. | ToolsView (text) | `src/bb-0.51-07.json` |
 | This version of the bb app can't sign in to bb on its own. | Esta versão do app do bb não consegue entrar no bb sozinha. | root-compose (updateReason) | `src/bb-0.52-01.json` |

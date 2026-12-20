@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Release notes | Notas de la versión | plugin skills (label) | `src/bb-0.51-05.json` |
+| released from | liberado de | thread-detail (release) | `src/bb-0.51-07.json` |
 | Relevance | Relevancia | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
 | Reload | Recargar | BrowserTabDeck, ToolsView, index +1 (action, text, label) | `src/bb-0.51-05.json` |
 | Reload bb | Recargar bb | index (text) | `src/bb-0.51-05.json` |
@@ -1005,7 +1007,5 @@
 | This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | Este hilo no está disponible mientras la limpieza de la máquina esté pendiente. Reintenta la limpieza en los ajustes de la máquina o quita la máquina sin limpieza si ya no existe. | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
 | This thread only | Solo este hilo | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
 | This thread was deleted. | Este hilo se eliminó. | index (body) | `src/bb-0.51-07.json` |
-| This thread was forked from | Este hilo es un fork de | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
-| This thread's model options are still loading. | Las opciones de modelo de este hilo aún se están cargando. | thread-detail (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

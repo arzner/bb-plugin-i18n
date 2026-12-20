@@ -774,6 +774,7 @@
 | Execution environment | 执行环境 | plugin tasks (aria-label, label) | `src/bb-0.51-11.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | 执行设置已更改；已重建 Claude 会话以应用这些设置。 | plugin provider-claude-code (reason) | `src/bb-0.51-10.json` |
 | Exercise and inspect bb plugin API surfaces during development. | 在开发期间试用和检查 bb 插件 API 接口。 | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-07.json` |
+| Exhausted | 限额已用尽 |  | `core.json` |
 | Existing environment id, or a folder path on the calling thread's machine (hostless threads must pass --host) | 现有环境 ID，或调用对话所在机器上的文件夹路径（没有主机的对话必须传入 --host） | plugin automations (description) | `src/bb-0.52-02.json` |
 | Existing thread | 现有对话 | plugin automations (value) | `src/bb-0.51-02.json` |
 | Existing worktree | 现有工作树 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
@@ -1008,6 +1009,5 @@
 | Fetched | 已获取 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
 | Fetched page | 已获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-09.json` |
 | Fetched: | 已获取： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Fetching | 正在获取 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

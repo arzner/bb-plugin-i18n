@@ -336,6 +336,29 @@ reset no longer starts with "resets " the entry without a reset takes it
 as its fixed slot and translates the rest of the line around the English
 reset. Give a new form its own entry.
 
+The Account Pooler's account row and details dialog (#300, #306, #307):
+compare these helpers of the `account-pool` chunk with
+`src/pooler-row-badges.test.ts`, whose fixtures copy bb 0.52's markup.
+- `hl`, the state, one text node (in the row after the dot, in the dialog
+  the last badge): "Ready", "Error", "Disabled", "Exhausted" with
+  `` ` · ${ml(…)}` `` or nothing, "Held" with `` ` · retry at ${time}` ``
+  or nothing. Exact entries for the bare states, a template per form
+  ("Exhausted · resets in {n}h {n2}m", "… in {n}m", "… {name}", "Held ·
+  retry at {name}", the time in the browser's format). A new state or
+  suffix stays English until it gets its entry.
+- `op`, a Codex window's label: "Weekly", "Usage limit", "Secondary
+  limit", "{n} day", "{n} hour", "{n} minute" (templates).
+- The row's "used" span, `["used ", zn(lastUsedAt)]`: a row entry per
+  form of `zn` ("just now", "<n> min ago", "<n>h ago", "<n>d ago"). A new
+  form or a changed split leaves "used " English.
+- `bl`, the plan: the first `Mo` badge (`span.rounded-sm`) after the label
+  and the e-mail in the row, and the first badge in the dialog
+  (`ACCOUNT_PLAN_SELECTOR`). `rl`'s "Ultra", "Max" and the provider's plan
+  stay as written; bb's fallbacks "API key" and "OAuth"
+  (`ACCOUNT_PLAN_FALLBACKS`) are labels. A new fallback goes there; a
+  badge put before the plan, or a plan moved out of the first badge,
+  needs the selector changed.
+
 For every language:
 
 ```sh

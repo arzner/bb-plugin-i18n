@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Fetching | 正在获取 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
 | Fetching page | 正在获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-09.json` |
 | Fetching URL | 正在获取 URL |  | `src/bb-0.51-02.json` |
 | Fetching: | 正在获取： | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -284,6 +285,7 @@
 | Headless browser | 无头浏览器 | plugin browser-automation (text) | `src/bb-0.51-08.json` |
 | Headroom | *same as English* |  | `src/bb-0.51-02.json` |
 | Headroom plugin details | Headroom 插件详情 |  | `src/bb-0.51-02.json` |
+| Held | 已暂停 |  | `core.json` |
 | Help | 帮助 | SettingsView (title) | `src/bb-0.52-01.json` |
 | Help \& community | 帮助与社区 | index (label) | `src/bb-0.52-01.json` |
 | Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts. | 用简洁的图表、代码结构草图和聚焦的 HTML 产物，帮助用户直观地理解当前主题。 |  | `src/bb-0.51-02.json` |
@@ -1009,7 +1011,5 @@
 | Navigate to threads on creation | 创建后跳转到对话 | SettingsView, thread-detail (text, title) | `src/bb-0.51-12.json` |
 | Navigation | 导航 | PluginChoiceSettings, SettingsSidebar, marketplace +5 (text, displayName, label +2) | `src/bb-0.51-11.json` |
 | Navigation couldn't load. | 无法加载导航。 | index (text) | `src/bb-0.51-06.json` |
-| Navigation rail, reusable prompts, and notification controls | 导航侧轨、可复用的提示词和通知控制 | SettingsView (headline) | `src/bb-0.51-12.json` |
-| Needs a key | 需要密钥 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

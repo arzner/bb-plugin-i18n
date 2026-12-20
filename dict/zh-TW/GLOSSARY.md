@@ -795,6 +795,20 @@ The same dialog's line under each usage window (#241) is a row entry: bb's usage
 "— · 用量達到 98% 時優先使用其他帳號", "42% · 2 小時 5 分鐘後重設 · 用量達到 90% 時優先使用其他帳號"; the other forms 「45 分鐘後重設」, 「重設時間：Dec 22」 (the date in the
 browser's format, kept as written).
 
+An account's state (#300), in its row and as the dialog's last badge: "Exhausted" as
+「限額已用盡」, "Held" as 「已暫停」; with the reset worded as in the window's line above
+(「限額已用盡 · 2 小時 5 分鐘後重設」, 「限額已用盡 · 重設時間：Dec 22」) or the time of the next try, kept as the browser
+writes it (「已暫停 · 14:05 重試」). A Codex window named by its length, "3 hour",
+"30 minute", "2 day": 「3 小時、30 分鐘、2 天」.
+
+The row's "used" and the time since the account was last used (#306) is a row entry
+per form of the time: 「上次使用 3 小時前」, 「上次使用 剛剛」.
+
+The account's plan (#307), the first badge after the label in the row and in the
+dialog ("Max", "Ultra", "Pro", "Team"), is the provider's name and stays as
+written, as on Settings → Usage. bb's own "API key" and "OAuth" in its place, for an
+account without a plan, are labels.
+
 ## Question card with several questions (#180)
 
 | English | Traditional Chinese |

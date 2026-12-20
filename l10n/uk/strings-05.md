@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread was deleted. | Цей тред видалено. | index (body) | `src/bb-0.51-07.json` |
+| This thread was forked from | Цей тред форкнуто з | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread's model options are still loading. | Параметри моделі цього треду ще завантажуються. | thread-detail (text) | `src/bb-0.51-07.json` |
 | This thread’s machine was removed. You can still view its history. | Машину цього треду прибрано. Його історію все одно можна переглядати. | plugin-frontend (removed) | `src/bb-0.51-07.json` |
 | This version is incompatible with bb. | Ця версія несумісна з bb. | ToolsView (text) | `src/bb-0.51-07.json` |

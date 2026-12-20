@@ -3,6 +3,24 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.62 (bb 0.52.0)
+
+- The Account Pooler's account state reads in all nine languages, in an
+  account's row and in its details dialog (#300): "Exhausted", "Held",
+  "Exhausted · resets in 2h 5m" («Лимит исчерпан · сброс через 2 ч
+  5 мин»), "Exhausted · resets in 45m", "Exhausted · resets Dec 22",
+  "Held · retry at 14:05" („Pausiert · erneuter Versuch um 14:05“). The
+  reset is worded as in the window lines of 0.12.61; the date and the
+  time stay as the browser writes them. A Codex window named by its
+  length, "3 hour", "30 minute", "2 day", reads too («3 часа»).
+- An account's row: "used 3h ago" after the state reads as one sentence
+  («использован 3 ч назад», „verwendet vor 3 Std.“), for each form of
+  the time (#306).
+- An account's plan in the Account Pooler ("Max", "Ultra", "Pro", …), its
+  badge in the row and in the details dialog, stays as the provider names
+  it, as on Settings → Usage (#307); "Max" read «Максимальное» before.
+  bb's own "API key" and "OAuth" there keep their translation.
+
 ## 0.12.61 (bb 0.52.0)
 
 - The Account Pooler's details dialog: the line under each usage window,

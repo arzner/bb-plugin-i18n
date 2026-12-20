@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 5994 |
+| translated | 5996 |
 | kept in English on purpose | 25 |
 | same as English | 133 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 211 |
+| templates | 218 |
 | hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 84 |
+| sentences translated as one unit | 88 |
 | window titles | 37 |
 
 ## Strings
@@ -70,12 +70,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Command descriptions |
-| [2](strings-02.md) | Command expired | Failed to update general settings. |
-| [3](strings-03.md) | Failed to update keyboard shortcuts. | More update options |
-| [4](strings-04.md) | Most first | Queued message failed to send |
-| [5](strings-05.md) | Queued message not found | Spawning agent |
-| [6](strings-06.md) | Spawns a new worktree | While it's on, older mobile apps connect… |
-| [7](strings-07.md) | While this plugin is enabled, bb serves… | 🧠 Extended |
+| [2](strings-02.md) | Command expired | Failed to update experiments. |
+| [3](strings-03.md) | Failed to update general settings. | More sidebar navigation |
+| [4](strings-04.md) | More terminal keys | Queued |
+| [5](strings-05.md) | Queued message | Spawned a subagent: |
+| [6](strings-06.md) | Spawned agent | Which plugin draws your threads in the s… |
+| [7](strings-07.md) | Which profile's cookies should be copied… | 🧠 Extended |
 
 ## Templates
 
@@ -213,6 +213,13 @@ examples of the numbers it is used for.
 | Daily limit · `{name}` | Tageslimit · `{name}` |
 | `{n}` day limit | `{n}`-Tage-Limit |
 | `{n}` hour limit | `{n}`-Stunden-Limit |
+| Exhausted · resets in `{n}`h `{n2}`m | Limit erreicht · Zurücksetzung in `{n}` Std. `{n2}` Min. |
+| Exhausted · resets in `{n}`m | Limit erreicht · Zurücksetzung in `{n}` Min. |
+| Exhausted · resets `{name}` | Limit erreicht · Zurücksetzung: `{name}` |
+| Held · retry at `{name}` | Pausiert · erneuter Versuch um `{name}` |
+| `{n}` hour | **1:** `{n}` Stunde<br>**0, 2, 3:** `{n}` Stunden |
+| `{n}` minute | **1:** `{n}` Minute<br>**0, 2, 3:** `{n}` Minuten |
+| `{n}` day | **1:** `{n}` Tag<br>**0, 2, 3:** `{n}` Tage |
 | Column `{n}` | Spalte `{n}` |
 | Showing the first `{n}` rows. | Die ersten `{n}` Zeilen werden angezeigt. |
 | Showing the first `{n}` columns. | Die ersten `{n}` Spalten werden angezeigt. |
@@ -553,6 +560,10 @@ Lines of the English column are spellings of the same sentence.
 | \[…\] │ · resets in `{n}`h `{n2}`m │ · other accounts preferred from │ `{n3}` │ % | \[…\] │ · Zurücksetzung in `{n}` Std. `{n2}` Min. │ · andere Konten bevorzugt ab │ `{n3}` │ % | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<h\>h \<m\>m", " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 | \[…\] │ · resets in `{n}`m │ · other accounts preferred from │ `{n2}` │ % | \[…\] │ · Zurücksetzung in `{n}` Min. │ · andere Konten bevorzugt ab │ `{n2}` │ % | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets in \<m\>m" (under an hour), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
 | \[…\] │ · resets `{name}` │ · other accounts preferred from │ `{n}` │ % | \[…\] │ · Zurücksetzung: `{name}` │ · andere Konten bevorzugt ab │ `{n}` │ % | Account Pooler: a usage window's line in an account's details dialog, under the window's bar: bb writes the usage ("42%" or "—", kept as written), then " · resets \<date\>" (a day or more away; the date in the browser's format, kept as written), " ", "· other accounts preferred from ", the threshold and "%" as text nodes (#241) |
+| used │ just now | gerade eben │ verwendet | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); just now |
+| used │ `{n}` min ago | verwendet │ vor `{n}` Min. | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under an hour |
+| used │ `{n}`h ago | verwendet │ vor `{n}` Std. | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under a day |
+| used │ `{n}`d ago | **1:** verwendet │ vor `{n}` Tag<br>**0, 2, 3:** verwendet │ vor `{n}` Tagen | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
 
 ## Window titles
 
