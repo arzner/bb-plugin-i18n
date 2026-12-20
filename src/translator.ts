@@ -49,6 +49,7 @@ import {
   APPROVAL_DETAIL_SELECTOR,
   APPROVAL_TITLE_SELECTOR,
   APPROVAL_TOOL_SELECTOR,
+  ARCHIVED_GROUP_NAME_SELECTOR,
   ATTRIBUTE_PROTECTED_SELECTOR,
   CHILD_PANEL_SELECTOR,
   CHILD_PROMPT_SELECTOR,
@@ -71,6 +72,7 @@ import {
   MACHINE_NAME_SELECTOR,
   MACHINE_NAME_TEXT_SELECTOR,
   MACHINE_PICKER_LABEL,
+  MENTION_FOLDER_NAME_SELECTOR,
   PATH_LABEL_SELECTOR,
   PATH_MARK,
   PATH_TITLE_SELECTOR,
@@ -85,6 +87,7 @@ import {
   PROTECTED_SELECTOR,
   PROJECT_CONTROL_NAME_SELECTOR,
   PROJECT_DISPLAY_NAME_SELECTOR,
+  PROJECT_NAME_FALLBACKS,
   MAX_STRING_LENGTH,
   SHORT_SHA,
   QUESTION_CARD_SELECTOR,
@@ -320,6 +323,10 @@ const TOOLTIP_CONTENT = "[data-radix-popper-content-wrapper]";
 const TOOLTIP = '[role="tooltip"][id]';
 /** bb's link to a thread, a file or a person in a text (the only trailing slot of a row, `trailingSiblingRow`). */
 const MENTION = "[data-prompt-mention]";
+/** A row of the composer's mention menu, its label and bb's hint of a project there (`mentionProjectName`). */
+const MENTION_ROW = "[data-promptbox-typeahead-menu] button[title]";
+const MENTION_ROW_LABEL = ":scope > div > :first-child + span";
+const MENTION_PROJECT_PREFIX = "Project: ";
 /** The actions of a page's header, and the header with its breadcrumb (bb 0.52). */
 const PAGE_HEADER_ACTIONS = '[data-testid="page-header-actions"]';
 const PAGE_HEADER = '[data-testid="app-page-header-content-row"]';
@@ -1306,10 +1313,12 @@ export class Translator {
         }
         // bb's Icon turned into another: in the composer's project button
         // its hint is read again (Folder for a person's project named "No
-        // project", FolderMinus for bb's choice, the same hint), nowhere
-        // else.
+        // project", FolderMinus for bb's choice, the same hint), and a row
+        // of the mention menu whole (only a label after Folder is kept as
+        // written there), nowhere else.
         if (record.attributeName === "data-icon") {
-          const control = (record.target as Element).closest(PROJECT_CONTROL);
+          const target = record.target as Element;
+          const control = target.closest(PROJECT_CONTROL) ?? target.closest(MENTION_ROW);
           if (control !== null) this.queue.add(control);
           continue;
         }
@@ -3909,7 +3918,9 @@ export class Translator {
   /**
    * Whether `element`, a place of `USER_CONTENT_SELECTOR`, holds bb's own
    * words: the name of a machine's group that bb gives a machine it no
-   * longer knows ("Unknown machine", `MACHINE_NAME_FALLBACKS`), bb's
+   * longer knows ("Unknown machine", `MACHINE_NAME_FALLBACKS`), the name of
+   * an archived group's project it does not know ("Unknown project",
+   * `PROJECT_NAME_FALLBACKS`), bb's
    * "Loading…" or "No machines" where a new tab's terminal shows its
    * machine as a plain value (`TERMINAL_HOST_FALLBACKS`; the menu's button
    * always names a machine), or the
@@ -3929,6 +3940,9 @@ export class Translator {
     }
     if (element.matches(MACHINE_GROUP_NAME_SELECTOR) || element.matches(MACHINE_CUSTOMIZE_NAME_SELECTOR)) {
       return MACHINE_NAME_FALLBACKS.includes(this.englishTextOf(element, true));
+    }
+    if (element.matches(ARCHIVED_GROUP_NAME_SELECTOR)) {
+      return PROJECT_NAME_FALLBACKS.includes(this.englishTextOf(element, true));
     }
     if (element.closest(TERMINAL_HOST_SELECTOR) !== null) {
       return element.closest(TERMINAL_HOST_DISPLAY) !== null && TERMINAL_HOST_FALLBACKS.includes(this.englishTextOf(element, true));
@@ -4060,14 +4074,16 @@ export class Translator {
    * short label of the question whose answer field it is ("<short label>
    * answer"); the name of a person's project whose display under the
    * composer holds it as its `title` ("Project: <name>") or whose button on
-   * the new thread screen as its `aria-label` (`projectHintName`, #279).
+   * the new thread screen as its `aria-label` (`projectHintName`, #279),
+   * or whose row of the composer's mention menu as its `title`
+   * (`mentionProjectName`, #291).
    * `null` elsewhere, and where the name is bb's own ("Unknown machine",
    * "Question 2" on the second question, "No project", Personal).
    */
   private hintName(element: Element, attribute: string, english: string): string | null {
     const place = personNamedGroup(element) ?? machineRowName(element, attribute);
     if (place !== null) return this.namedByBb(place.label) ? null : place.name;
-    const project = this.projectHintName(element, attribute);
+    const project = this.projectHintName(element, attribute) ?? this.mentionProjectName(element, attribute, english);
     if (project !== null) return project;
     const title = threadToggleTitle(element);
     if (title !== null) return title;
@@ -4098,6 +4114,22 @@ export class Translator {
     if (value === null || !value.matches(selector)) return null;
     const name = this.englishTextOf(value, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
+  }
+
+  /**
+   * The name of the project that a row of the composer's mention menu
+   * shows, which its `title` holds after bb's "Project: " (#291): the label
+   * after bb's Folder icon (`MENTION_FOLDER_NAME_SELECTOR`), exactly as bb
+   * wrote it, when the hint reads "Project: " and that label. A folder of
+   * the workspace has the same icon and its own hint ("Folder: <path>"),
+   * left to the usual reading: `null` for it and any other element and hint.
+   */
+  private mentionProjectName(element: Element, attribute: string, english: string): string | null {
+    if (attribute !== "title" || !element.matches(MENTION_ROW)) return null;
+    const label = element.querySelector(MENTION_ROW_LABEL);
+    if (label === null || !label.matches(MENTION_FOLDER_NAME_SELECTOR)) return null;
+    const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
+    return name.trim().length > 0 && english === `${MENTION_PROJECT_PREFIX}${name}` ? name : null;
   }
 
   /** Whether `entry`, the dictionary key a label matched (`Resolution.entry`), is one of the user's own. */

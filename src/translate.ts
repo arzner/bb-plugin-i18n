@@ -134,6 +134,45 @@ export const CONCURRENCY_HOST_ROW_SELECTOR =
   '[data-bb-plugin="concurrency-limit"] div:has(> h3) + div > [role="list"] > [role="listitem"]';
 
 /**
+ * A person's project's name in the header of its group in Settings →
+ * Archived threads (bb 0.52 SettingsView `xl`, #288): a `section` per
+ * project, its header bb's Folder icon, an `h3` with the name and bb's count
+ * ("1 thread"), then the group's threads, each a link to the thread. bb
+ * links a thread of Personal as `/threads/<id>` and a thread of any other
+ * project as `/projects/<id>/threads/<id>`, so a group whose links lead into
+ * a project is a person's project's; Personal's group stays bb's label.
+ * When bb does not know the project (its projects not loaded yet, or gone)
+ * the header reads bb's "Unknown project" (`PROJECT_NAME_FALLBACKS`).
+ */
+export const ARCHIVED_GROUP_NAME_SELECTOR =
+  'section:has(> div > div > a[href*="/projects/"][href*="/threads/"]) > div:first-child > [data-icon="Folder"]:first-child + h3';
+
+/**
+ * What bb itself writes in the header of an archived group
+ * (`ARCHIVED_GROUP_NAME_SELECTOR`) for a project it does not know: a label
+ * of bb's, translated as one. A project a person named exactly so reads as
+ * bb's label there, and only there.
+ */
+export const PROJECT_NAME_FALLBACKS: readonly string[] = ["Unknown project"];
+
+/**
+ * The composer's mention menu (bb 0.52 composer plugin, `@` in the prompt,
+ * inside bb's `[data-promptbox-typeahead-menu]`, #291): each suggestion a
+ * button whose `title` is bb's hint, its icon, the primary label and an
+ * optional trailing part. bb's mention icon is Folder for a project and for
+ * a folder of the workspace only (a thread has UserRound, a section
+ * SectionAdd, a file File, an attachment Paperclip), and the label of both
+ * is a name a person gave: the project's name, the folder's. The list of
+ * projects there is the person's projects and Personal, which bb renders
+ * the same way under the same name ("Personal", hint "Project: Personal")
+ * and orders by name and id, so nothing in the markup tells bb's Personal
+ * from a person's project named "Personal": the label is kept as written
+ * there too.
+ */
+export const MENTION_FOLDER_NAME_SELECTOR =
+  '[data-promptbox-typeahead-menu] button[title] > div > [data-icon="Folder"]:first-child + span.truncate';
+
+/**
  * The trailing slot of the new tab's "Start terminal" action (the right
  * panel's plugin `nav-panel`, bb 0.52 TerminalHostSelector): the machine
  * the terminal starts on, as a plain value ("Machine: <name>", or bb's
@@ -1201,6 +1240,11 @@ export const USER_CONTENT_SELECTOR = [
   // (worktree and checkout), with its `title`. The picker's actions ("New
   // branch", "Checkout", "Use …") and worktree rows have other values.
   'button[data-branch-picker-row][data-value^="branch:"]',
+  // A person's project in the header of its group in Settings → Archived
+  // threads; bb's "Unknown project" there is a label (`namedByBb`).
+  ARCHIVED_GROUP_NAME_SELECTOR,
+  // A project (or a workspace folder) in the composer's mention menu.
+  MENTION_FOLDER_NAME_SELECTOR,
   // The last crumb of a project's settings page: Settings › Projects ›
   // name (before the name is known, the crumbs end at "Projects").
   'li:has(> a[href$="/settings/projects"]) + li > [aria-current="page"]',
