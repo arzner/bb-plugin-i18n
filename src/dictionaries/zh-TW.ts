@@ -4634,6 +4634,12 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", text: "需要復原：{message} 檢查環境的資料夾，然後執行 bb environment cleanup {name} --recover。" },
   { en: "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", text: "機器提供者「{name}」（外掛「{name2}」）失敗：{message}" },
   { en: "Creating {name}…", text: "正在建立 {name}…" },
+  { en: "{n}+ file|{n}+ files", text: "{n}+ 個檔案" },
+  { en: "{n} of {n2} files", text: "{n} / {n2} 個檔案" },
+  { en: "{n} of {n2}+ files", text: "{n} / {n2}+ 個檔案" },
+  { en: "{n} of {n2} changed files match the filter", text: "{n2} 個已變更的檔案中有 {n} 個符合篩選條件" },
+  { en: "{n} of {n2}+ changed files match the filter", text: "{n2}+ 個已變更的檔案中有 {n} 個符合篩選條件" },
+  { en: "No files match “{name}”", text: "沒有符合「{name}」的檔案" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4838,4 +4844,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Too large to display (__BB_FIXED_B____BB_NODE_C__changed lines).", text: "__BB_NODE_A__差異過大，無法顯示（__BB_FIXED_B__ __BB_NODE_C__行已變更）。", note: "Diff tab: a file with more than 20,000 changed lines; bb writes \"Too large to display (\", the count and \" changed lines).\" as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link \"Open file\" follows outside the span (#222)" },
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__changed files. Additional changes are omitted.", text: "__BB_NODE_A__僅顯示前 __BB_FIXED_B__ __BB_NODE_C__個已變更的檔案，其餘變更已省略。", note: "Diff tab: a diff with more files than bb lists; bb writes \"Showing the first \", the number of files it shows and \" changed files. Additional changes are omitted.\" as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230)" },
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__entries; this project is larger.", text: "__BB_NODE_A__僅顯示前 __BB_FIXED_B__ __BB_NODE_C__個項目；此專案還有更多內容。", note: "Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes \"Showing the first \", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and \" entries; this project is larger.\" as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230)" },
+  { en: "__BB_NODE_A__{n}+ file__BB_NODE_B__· shown|__BB_NODE_A__{n}+ files__BB_NODE_B__· shown", text: "__BB_NODE_A__{n}+ 個檔案 __BB_NODE_B__· 顯示部分", note: "Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes \"<n>+ file(s)\" (the number of files it shows, raw, the plural s by English rules) and \" · shown \" as two text nodes of the summary span, then its own element with \"+<i> -<d>\", which stays as written; alone (no insertions or deletions) the count is the template \"{n}+ file|{n}+ files\" (#236)" },
 ];

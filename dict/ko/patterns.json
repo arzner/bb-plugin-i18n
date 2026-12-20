@@ -256,5 +256,11 @@
   { "en": "Needs recovery: {message}", "ko": "복구 필요: {message}" },
   { "en": "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", "ko": "복구 필요: {message} 환경 폴더를 확인한 다음 bb environment cleanup {name} --recover를 실행하세요." },
   { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", "ko": "머신 공급자 \"{name}\"(플러그인 \"{name2}\") 실패: {message}" },
-  { "en": "Creating {name}…", "ko": "{name} 만드는 중…" }
+  { "en": "Creating {name}…", "ko": "{name} 만드는 중…" },
+  { "en": "{n}+ file|{n}+ files", "ko": "파일 {n}+개" },
+  { "en": "{n} of {n2} files", "ko": "파일 {n2}개 중 {n}개" },
+  { "en": "{n} of {n2}+ files", "ko": "파일 {n2}+개 중 {n}개" },
+  { "en": "{n} of {n2} changed files match the filter", "ko": "변경된 파일 {n2}개 중 {n}개가 필터와 일치합니다" },
+  { "en": "{n} of {n2}+ changed files match the filter", "ko": "변경된 파일 {n2}+개 중 {n}개가 필터와 일치합니다" },
+  { "en": "No files match “{name}”", "ko": "“{name}”에 일치하는 파일 없음" }
 ]

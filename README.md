@@ -2309,7 +2309,16 @@ section.
   "the first changed files: 300"). The Diff toolbar's hint of a cut-off
   diff ("Showing the first 300 changed files; shown slice: …") has a
   template for each of the eight ways bb spells its plurals; its counts
-  are raw digits.
+  are raw digits. The toolbar's summary of such a diff ("300+ files ·
+  shown +12 -3", #236) is a row of its first two texts, the count a
+  `{n}` whose plural form it takes («300+ файлов · показано:»),
+  and the template "{n}+ file|{n}+ files" where bb shows no insertions
+  or deletions; bb's "+12 -3" stays as written. A filtered diff's summary
+  ("12 of 300+ files") and its hint ("… changed files match the filter")
+  have a template with and one without bb's "+", the plural form by the
+  total. The Monaco editor's "No files match “<filter>”" (#237) keeps the
+  filter as typed; a filter with a space at its edge (" src") leaves it
+  English, as any `{name}`.
 - The hint of a right panel tab whose plugin's title, lowercased, reads
   "diff", "thread info" or "right" is bb's own hint of that name and is
   translated as bb's ("Show diff panel"). A plugin's title in the hint is

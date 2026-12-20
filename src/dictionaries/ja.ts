@@ -5067,6 +5067,12 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", text: "復旧が必要です：{message} 環境のフォルダーを確認してから、bb environment cleanup {name} --recover を実行してください。" },
   { en: "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", text: "マシンプロバイダー「{name}」（プラグイン「{name2}」）が失敗しました：{message}" },
   { en: "Creating {name}…", text: "{name} を作成しています…" },
+  { en: "{n}+ file|{n}+ files", text: "{n}+個のファイル" },
+  { en: "{n} of {n2} files", text: "{n2}個中{n}個のファイル" },
+  { en: "{n} of {n2}+ files", text: "{n2}+個中{n}個のファイル" },
+  { en: "{n} of {n2} changed files match the filter", text: "変更されたファイル {n2} 件中 {n} 件がフィルターに一致しています" },
+  { en: "{n} of {n2}+ changed files match the filter", text: "変更されたファイル {n2}+ 件中 {n} 件がフィルターに一致しています" },
+  { en: "No files match “{name}”", text: "「{name}」に一致するファイルはありません" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -5272,4 +5278,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Too large to display (__BB_FIXED_B____BB_NODE_C__changed lines).", text: "__BB_NODE_A__差分が大きすぎて表示できません（__BB_FIXED_B__ __BB_NODE_C__行の変更）。", note: "Diff tab: a file with more than 20,000 changed lines; bb writes \"Too large to display (\", the count and \" changed lines).\" as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link \"Open file\" follows outside the span (#222)" },
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__changed files. Additional changes are omitted.", text: "__BB_NODE_A__最初の __BB_FIXED_B__ __BB_NODE_C__件の変更されたファイルを表示しています。残りの変更は省略されています。", note: "Diff tab: a diff with more files than bb lists; bb writes \"Showing the first \", the number of files it shows and \" changed files. Additional changes are omitted.\" as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230)" },
   { en: "__BB_NODE_A__Showing the first__BB_FIXED_B____BB_NODE_C__entries; this project is larger.", text: "__BB_NODE_A__最初の __BB_FIXED_B__ __BB_NODE_C__件の項目を表示しています。このプロジェクトにはさらに項目があります。", note: "Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes \"Showing the first \", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and \" entries; this project is larger.\" as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230)" },
+  { en: "__BB_NODE_A__{n}+ file__BB_NODE_B__· shown|__BB_NODE_A__{n}+ files__BB_NODE_B__· shown", text: "__BB_NODE_A__{n}+個のファイル __BB_NODE_B__· 表示部分", note: "Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes \"<n>+ file(s)\" (the number of files it shows, raw, the plural s by English rules) and \" · shown \" as two text nodes of the summary span, then its own element with \"+<i> -<d>\", which stays as written; alone (no insertions or deletions) the count is the template \"{n}+ file|{n}+ files\" (#236)" },
 ];

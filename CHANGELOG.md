@@ -3,6 +3,27 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.54 (bb 0.52.0)
+
+- The Diff toolbar's summary of a cut-off or a filtered diff reads in all
+  nine languages (#236): "300+ files · shown +12 -3" («300+ файлов ·
+  показано: +12 -3», „300+ Dateien · angezeigt: +12 -3“, as short as
+  bb's, which clips the summary at phone width), "300+ files" alone,
+  "12 of 300+ files" («12 из 300+ файлов», „12 von 300+ Dateien“) and its
+  hint "12 of 300+ changed files match the filter" («Изменённых файлов, подходящих под фильтр: 12 из 300+»). The
+  count before "· shown" and the total of a filter take their plural
+  forms; bb's insertions and deletions stay as written. A row for the
+  cut-off summary's two texts, templates with and without bb's "+" for
+  the filter's; "· shown" stays in dict/exclude.json, so it is never
+  translated alone.
+- The Monaco editor's file list that a filter leaves empty reads in all
+  nine languages (#237): "No files match “src”" → «Нет файлов, подходящих
+  под «src»», „Keine Dateien passen zu „src““, 「「src」に一致するファイルはありません」,
+  the filter as typed, in each language's quotes.
+- dict/source/templates-excluded.json: the four shapes leave the group
+  not looked at yet; the filter's two, whose optional "+" the shape check
+  reads as a placeholder, get a group of their own with the reason.
+
 ## 0.12.53 (bb 0.52.0)
 
 - A person's project named "No project" or "Personal" keeps its name in

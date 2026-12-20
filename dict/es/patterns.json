@@ -259,5 +259,11 @@
   { "en": "Needs recovery: {message}", "es": "Necesita recuperación: {message}" },
   { "en": "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", "es": "Necesita recuperación: {message} Revisa la carpeta del entorno y luego ejecuta bb environment cleanup {name} --recover." },
   { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", "es": "Falló el proveedor de máquinas «{name}» (plugin «{name2}»): {message}" },
-  { "en": "Creating {name}…", "es": "Creando {name}…" }
+  { "en": "Creating {name}…", "es": "Creando {name}…" },
+  { "en": "{n}+ file|{n}+ files", "es": "{n}+ archivo|{n}+ archivos" },
+  { "en": "{n} of {n2} files", "es": "{n} de {n2} archivo|{n} de {n2} archivos" },
+  { "en": "{n} of {n2}+ files", "es": "{n} de {n2}+ archivo|{n} de {n2}+ archivos" },
+  { "en": "{n} of {n2} changed files match the filter", "es": "Archivos cambiados que coinciden con el filtro: {n} de {n2}" },
+  { "en": "{n} of {n2}+ changed files match the filter", "es": "Archivos cambiados que coinciden con el filtro: {n} de {n2}+" },
+  { "en": "No files match “{name}”", "es": "Ningún archivo coincide con «{name}»" }
 ]

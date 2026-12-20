@@ -256,5 +256,11 @@
   { "en": "Needs recovery: {message}", "zh-TW": "需要復原：{message}" },
   { "en": "Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.", "zh-TW": "需要復原：{message} 檢查環境的資料夾，然後執行 bb environment cleanup {name} --recover。" },
   { "en": "The \"{name}\" machine provider (plugin \"{name2}\") failed: {message}", "zh-TW": "機器提供者「{name}」（外掛「{name2}」）失敗：{message}" },
-  { "en": "Creating {name}…", "zh-TW": "正在建立 {name}…" }
+  { "en": "Creating {name}…", "zh-TW": "正在建立 {name}…" },
+  { "en": "{n}+ file|{n}+ files", "zh-TW": "{n}+ 個檔案" },
+  { "en": "{n} of {n2} files", "zh-TW": "{n} / {n2} 個檔案" },
+  { "en": "{n} of {n2}+ files", "zh-TW": "{n} / {n2}+ 個檔案" },
+  { "en": "{n} of {n2} changed files match the filter", "zh-TW": "{n2} 個已變更的檔案中有 {n} 個符合篩選條件" },
+  { "en": "{n} of {n2}+ changed files match the filter", "zh-TW": "{n2}+ 個已變更的檔案中有 {n} 個符合篩選條件" },
+  { "en": "No files match “{name}”", "zh-TW": "沒有符合「{name}」的檔案" }
 ]
