@@ -247,7 +247,7 @@ export function describeCondition(entry: Pick<ContextEntry, "condition" | "value
   }
 }
 
-const PLACEHOLDER = /\{(?:n|name|label|list)\d*\}/;
+const PLACEHOLDER = /\{(?:n|name|label|message|list)\d*\}/;
 
 /**
  * Checks and normalizes the entries of one `dict/<lang>/context.json` and

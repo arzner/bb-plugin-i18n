@@ -107,6 +107,12 @@
     ]
   },
   {
+    "why": "A machine's lifecycle message that bb's server builds with a fixed sentence in a slot (`needsRecoveryMessage` with the recovery hint of an environment whose cleanup needs recovery, #268): the template \"Needs recovery: {message} Inspect its folder, then run bb environment cleanup {name} --recover.\" spells the hint out, so the shape check cannot see it; the message without the hint is \"Needs recovery: {message}\".",
+    "shapes": [
+      "Needs recovery: {} {}"
+      ]
+    },
+    {
     "why": "Translated by two templates each, one without and one with the \"+\" bb writes after the total of a diff it cut off (the Git plugin's toolbar summary of a filtered diff, #236): \"{n} of {n2} files\" and \"{n} of {n2}+ files\", \"{n} of {n2} changed files match the filter\" and \"{n} of {n2}+ changed files match the filter\"; the shape's slot right after the total is that \"+\" or nothing, which the shape check reads as a placeholder no template has.",
     "shapes": [
       "{} of {}{} changed files match the filter",
@@ -274,7 +280,6 @@
       "Claude Code native binary not found at {}. Please ensure Claude Code is installed via native installer or specify a valid path with options.pathToClaudeCodeExecutable.",
       "Claude Code {} at {} exists but failed to launch. The spawn failed (ENOENT) because its working directory does not exist: {}. Check options.cwd.",
       "Claude Code {} is no longer available on this host.",
-      "Cleanup failed: {}",
       "Cleanup retried for {}",
       "Clear stored files of any size from {}. Pinned and running threads are skipped. Conversations and uploaded attachments are kept.",
       "Clear {}",
@@ -331,7 +336,6 @@
       "Couldn't send to {}",
       "Couldn't set up {} on {}.",
       "Create a new branch from {}",
-      "Creating {}…",
       "Ctrl-{}",
       "Current ({})",
       "Current: {}",
@@ -554,8 +558,6 @@
       "Local {} extension '{}' is not in schemaSpec",
       "MCP server \"{}\" needs you to sign in again",
       "Machine is {}",
-      "Machine resume failed: {}",
-      "Machine suspension failed: {}",
       "Managed MCP server was ignored: {}",
       "Managed settings document ({}) could not be read: {}; none of its settings are in effect.",
       "Managed settings document ({}) {}",
@@ -842,7 +844,6 @@
       "Test {}",
       "Test: “{}” from {} in {} ms.",
       "That folder no longer exists on {}.",
-      "The \"{}\" machine provider (plugin \"{}\") failed: {}",
       "The Account Pooler cannot route plugin \"{}\".",
       "The agent did not apply {}",
       "The agent's storage failed and could not be reopened: {}",

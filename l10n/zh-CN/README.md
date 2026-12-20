@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 189 |
+| templates | 196 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
@@ -81,7 +81,9 @@ In alphabetical order of the English text.
 Labels that bb builds with a number or a name (`dict/zh-CN/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
 (a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
-labels, translated on their own ("Online", "2m ago"), `{list}` for counts
+labels, translated on their own ("Online", "2m ago"), `{message}`,
+`{message2}`, … for a server's or a provider's message (an error), kept as
+written unless it is one of bb's own messages, `{list}` for counts
 bb joins with ", " ("2 files, 1 search"), each translated by its own count
 template below. Lines of the English column are spellings
 of the same label. zh-CN has no plural forms: a translation is a single line.
@@ -271,6 +273,13 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | {list} | {list} |
 | Open folder in `{name}` | 在 `{name}` 中打开文件夹 |
 | Open folder in `{name}` (`{name2}`) | 在 `{name}` 中打开文件夹（`{name2}`） |
+| Cleanup failed: {message} | 清理失败：{message} |
+| Machine resume failed: {message} | 无法恢复机器：{message} |
+| Machine suspension failed: {message} | 无法暂停机器：{message} |
+| Needs recovery: {message} | 需要恢复：{message} |
+| Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | 需要恢复：{message} 检查环境的文件夹，然后运行 bb environment cleanup `{name}` --recover。 |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | 机器提供商“`{name}`”（插件“`{name2}`”）失败：{message} |
+| Creating `{name}`… | 正在创建 `{name}`… |
 | `{n}`+ file<br>`{n}`+ files | `{n}`+ 个文件 |
 | `{n}` of `{n2}` files | `{n}` / `{n2}` 个文件 |
 | `{n}` of `{n2}`+ files | `{n}` / `{n2}`+ 个文件 |

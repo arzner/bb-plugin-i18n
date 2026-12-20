@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 189 |
+| templates | 196 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
@@ -79,7 +79,9 @@ In alphabetical order of the English text.
 Labels that bb builds with a number or a name (`dict/ja/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
 (a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
-labels, translated on their own ("Online", "2m ago"), `{list}` for counts
+labels, translated on their own ("Online", "2m ago"), `{message}`,
+`{message2}`, … for a server's or a provider's message (an error), kept as
+written unless it is one of bb's own messages, `{list}` for counts
 bb joins with ", " ("2 files, 1 search"), each translated by its own count
 template below. Lines of the English column are spellings
 of the same label. ja has no plural forms: a translation is a single line.
@@ -269,6 +271,13 @@ of the same label. ja has no plural forms: a translation is a single line.
 | {list} | {list} |
 | Open folder in `{name}` | `{name}` でフォルダーを開く |
 | Open folder in `{name}` (`{name2}`) | `{name}` でフォルダーを開く（`{name2}`） |
+| Cleanup failed: {message} | クリーンアップに失敗しました：{message} |
+| Machine resume failed: {message} | マシンを再開できませんでした：{message} |
+| Machine suspension failed: {message} | マシンを一時停止できませんでした：{message} |
+| Needs recovery: {message} | 復旧が必要です：{message} |
+| Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | 復旧が必要です：{message} 環境のフォルダーを確認してから、bb environment cleanup `{name}` --recover を実行してください。 |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | マシンプロバイダー「`{name}`」（プラグイン「`{name2}`」）が失敗しました：{message} |
+| Creating `{name}`… | `{name}` を作成しています… |
 | `{n}`+ file<br>`{n}`+ files | `{n}`+個のファイル |
 | `{n}` of `{n2}` files | `{n2}`個中`{n}`個のファイル |
 | `{n}` of `{n2}`+ files | `{n2}`+個中`{n}`個のファイル |

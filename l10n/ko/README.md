@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 189 |
+| templates | 196 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
@@ -79,7 +79,9 @@ In alphabetical order of the English text.
 Labels that bb builds with a number or a name (`dict/ko/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
 (a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
-labels, translated on their own ("Online", "2m ago"), `{list}` for counts
+labels, translated on their own ("Online", "2m ago"), `{message}`,
+`{message2}`, … for a server's or a provider's message (an error), kept as
+written unless it is one of bb's own messages, `{list}` for counts
 bb joins with ", " ("2 files, 1 search"), each translated by its own count
 template below. Lines of the English column are spellings
 of the same label. ko has no plural forms: a translation is a single line.
@@ -269,6 +271,13 @@ of the same label. ko has no plural forms: a translation is a single line.
 | {list} | {list} |
 | Open folder in `{name}` | `{name}`에서 폴더 열기 |
 | Open folder in `{name}` (`{name2}`) | `{name}`에서 폴더 열기 (`{name2}`) |
+| Cleanup failed: {message} | 정리 실패: {message} |
+| Machine resume failed: {message} | 머신 재개 실패: {message} |
+| Machine suspension failed: {message} | 머신 일시 중지 실패: {message} |
+| Needs recovery: {message} | 복구 필요: {message} |
+| Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | 복구 필요: {message} 환경 폴더를 확인한 다음 bb environment cleanup `{name}` --recover를 실행하세요. |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | 머신 공급자 "`{name}`"(플러그인 "`{name2}`") 실패: {message} |
+| Creating `{name}`… | `{name}` 만드는 중… |
 | `{n}`+ file<br>`{n}`+ files | 파일 `{n}`+개 |
 | `{n}` of `{n2}` files | 파일 `{n2}`개 중 `{n}`개 |
 | `{n}` of `{n2}`+ files | 파일 `{n2}`+개 중 `{n}`개 |

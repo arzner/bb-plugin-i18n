@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 188 |
+| templates | 195 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
@@ -79,7 +79,9 @@ In alphabetical order of the English text.
 Labels that bb builds with a number or a name (`dict/uk/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
 (a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
-labels, translated on their own ("Online", "2m ago"), `{list}` for counts
+labels, translated on their own ("Online", "2m ago"), `{message}`,
+`{message2}`, … for a server's or a provider's message (an error), kept as
+written unless it is one of bb's own messages, `{list}` for counts
 bb joins with ", " ("2 files, 1 search"), each translated by its own count
 template below. Lines of the English column are spellings
 of the same label. Lines of the translation are its plural forms
@@ -270,6 +272,13 @@ examples of the numbers it is used for.
 | {list} | {list} |
 | Open folder in `{name}` | Відкрити теку в `{name}` |
 | Open folder in `{name}` (`{name2}`) | Відкрити теку в `{name}` (`{name2}`) |
+| Cleanup failed: {message} | Не вдалося очистити: {message} |
+| Machine resume failed: {message} | Не вдалося відновити машину: {message} |
+| Machine suspension failed: {message} | Не вдалося призупинити машину: {message} |
+| Needs recovery: {message} | Потрібне відновлення: {message} |
+| Needs recovery: {message} Inspect its folder, then run bb environment cleanup `{name}` --recover. | Потрібне відновлення: {message} Перевір теку середовища, потім виконай bb environment cleanup `{name}` --recover. |
+| The "`{name}`" machine provider (plugin "`{name2}`") failed: {message} | Збій провайдера машин «`{name}`» (плагін «`{name2}`»): {message} |
+| Creating `{name}`… | Створення `{name}`… |
 | `{n}`+ file<br>`{n}`+ files | **1, 21, 31:** `{n}`+ файл<br>**2, 3, 4:** `{n}`+ файли<br>**0, 5, 6:** `{n}`+ файлів<br>**0.5:** `{n}`+ файлу |
 | `{n}` of `{n2}` files | **1, 21, 31:** `{n}` з `{n2}` файлу<br>**2, 3, 4:** `{n}` з `{n2}` файлів<br>**0, 5, 6:** `{n}` з `{n2}` файлів<br>**0.5:** `{n}` з `{n2}` файлу |
 | `{n}` of `{n2}`+ files | **1, 21, 31:** `{n}` з `{n2}`+ файлу<br>**2, 3, 4:** `{n}` з `{n2}`+ файлів<br>**0, 5, 6:** `{n}` з `{n2}`+ файлів<br>**0.5:** `{n}` з `{n2}`+ файлу |
@@ -479,7 +488,7 @@ Lines of the English column are spellings of the same sentence.
 | Too large to display ( │ \[…\] │ changed lines). | Диф завеликий для показу ( │ \[…\] │ — кількість змінених рядків). | Diff tab: a file with more than 20,000 changed lines; bb writes "Too large to display (", the count and " changed lines)." as three text nodes of one span, the count in the browser's number format (toLocaleString: 20,001, 20.001, 20 001), so it is a fixed slot right after the parenthesis and the words after it need no agreement with it; the link "Open file" follows outside the span (#222) |
 | Showing the first │ \[…\] │ changed files. Additional changes are omitted. | Показано перші змінені файли: │ \[…\] │ — решту змін пропущено. | Diff tab: a diff with more files than bb lists; bb writes "Showing the first ", the number of files it shows and " changed files. Additional changes are omitted." as three text nodes of one status box, so the count is a fixed slot and no word agrees with it (bb's budget of bytes may cut the list at any length) (#230) |
 | Showing the first │ \[…\] │ entries; this project is larger. | Показано перші елементи: │ \[…\] │ — у проєкті їх більше. | Monaco editor: the note under the file list of a project with more files and folders than bb lists; bb writes "Showing the first ", the count in the browser's number format (toLocaleString: 1,000, 1.000, 1 000) and " entries; this project is larger." as three text nodes of one paragraph, so the count is a fixed slot and no word agrees with it (#230) |
-| `{n}`+ file │ · shown<br>`{n}`+ files │ · shown | **1, 21, 31:** `{n}`+ файл │ · у показаній частині:<br>**2, 3, 4:** `{n}`+ файли │ · у показаній частині:<br>**0, 5, 6:** `{n}`+ файлів │ · у показаній частині:<br>**0.5:** `{n}`+ файлу │ · у показаній частині: | Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes "\<n\>+ file(s)" (the number of files it shows, raw, the plural s by English rules) and " · shown " as two text nodes of the summary span, then its own element with "+\<i\> -\<d\>", which stays as written; alone (no insertions or deletions) the count is the template "{n}+ file\|{n}+ files" (#236) |
+| `{n}`+ file │ · shown<br>`{n}`+ files │ · shown | **1, 21, 31:** `{n}`+ файл │ · показано:<br>**2, 3, 4:** `{n}`+ файли │ · показано:<br>**0, 5, 6:** `{n}`+ файлів │ · показано:<br>**0.5:** `{n}`+ файлу │ · показано: | Diff tab: the toolbar summary of a diff bb cut off with insertions or deletions; bb writes "\<n\>+ file(s)" (the number of files it shows, raw, the plural s by English rules) and " · shown " as two text nodes of the summary span, then its own element with "+\<i\> -\<d\>", which stays as written; alone (no insertions or deletions) the count is the template "{n}+ file\|{n}+ files" (#236) |
 
 ## Window titles
 

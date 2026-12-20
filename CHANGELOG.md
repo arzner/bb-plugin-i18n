@@ -3,14 +3,14 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.52 (bb 0.52.0)
+## 0.12.53 (bb 0.52.0)
 
 - The Diff toolbar's summary of a cut-off or a filtered diff reads in all
   nine languages (#236): "300+ files · shown +12 -3" («300+ файлов ·
   показано: +12 -3», „300+ Dateien · angezeigt: +12 -3“, as short as
-  bb's, which clips the summary at phone width), "300+ files" alone, "12 of 300+ files" («12 из 300+ файлов»,
-  „12 von 300+ Dateien“) and its hint "12 of 300+ changed files match the
-  filter" («Изменённых файлов, подходящих под фильтр: 12 из 300+»). The
+  bb's, which clips the summary at phone width), "300+ files" alone,
+  "12 of 300+ files" («12 из 300+ файлов», „12 von 300+ Dateien“) and its
+  hint "12 of 300+ changed files match the filter" («Изменённых файлов, подходящих под фильтр: 12 из 300+»). The
   count before "· shown" and the total of a filter take their plural
   forms; bb's insertions and deletions stay as written. A row for the
   cut-off summary's two texts, templates with and without bb's "+" for
@@ -23,6 +23,37 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 - dict/source/templates-excluded.json: the four shapes leave the group
   not looked at yet; the filter's two, whose optional "+" the shape check
   reads as a placeholder, get a group of their own with the reason.
+
+## 0.12.52 (bb 0.52.0)
+
+- A machine's lifecycle messages with a value in them read in every
+  language (#268): `Machine resume failed: <error>`, `Machine suspension
+  failed: <error>`, `Needs recovery: <error>` (also with the recovery hint
+  of an environment, `… Inspect its folder, then run bb environment
+  cleanup <id> --recover.`), the machine provider's failure `The "<id>"
+  machine provider (plugin "<plugin>") failed: <error>`, `Creating
+  <provider>…`, and Settings' own `Cleanup failed: <message>` of several
+  machines («Не удалось возобновить работу машины: sandbox sb-1 not
+  found»). The words around the value are translated; the error stays as
+  written unless it is one of bb's own messages as a whole ("Cleanup
+  failed: Environment cleanup failed" → «Очистка не удалась: Не удалось
+  очистить окружение»), and provider ids, plugin ids and display names
+  stay as bb wrote them. In the machine's status line, its notice and its
+  entry among the issues in Settings. The machine's wait reason among the
+  steps of a thread's setup stays English with the rest of that
+  transcript.
+- Templates take a `{message}`: a server's or a provider's message, one
+  line of up to 240 characters like a `{label}`, translated only as a
+  whole (one of bb's own messages) and never split at ` · `, so a word of
+  bb's inside an error ("ssh exited 1 · Retry") stays the error's.
+- A machine's name in Settings' card of several machines that need
+  attention is kept as written, also one that reads like bb's text
+  ("Creating Lab…", "Settings").
+- `npm run strings` reads what a top-level server function returns where
+  its result is a machine's `statusMessage` (`needsRecoveryMessage`), with
+  the string constants its template names spelled out (declared once and
+  never assigned again): bb 0.52.0's template snapshot gains `Needs
+  recovery: {}` and `Needs recovery: {} {}`.
 
 ## 0.12.51 (bb 0.52.0)
 

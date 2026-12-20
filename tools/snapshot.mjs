@@ -16,7 +16,7 @@
  * strings' snapshot leaves it out. Its shape is its text with `SLOT` for
  * each `${…}` ("{} processors"): the minified code does not tell what a
  * value is (a number, a name, a label), so the placeholder of a template
- * in `patterns.json` (`{n}`, `{name}`, `{label}`, `{list}`) is for its
+ * in `patterns.json` (`{n}`, `{name}`, `{label}`, `{message}`, `{list}`) is for its
  * author to choose.
  */
 
