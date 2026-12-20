@@ -313,6 +313,60 @@ describe.each(REGISTRY)("the composer's project button in %s (#282, #283)", (loc
       expect(shown()).toEqual(["Personal", "Personal", hintOf("Personal")]);
     });
 
+    it("forgets bb's Personal when the menu opened, picked the namesake and went, all between two readings", async () => {
+      start(archivedFilters(projectButton("All projects", "All projects", "Folder")));
+      open([PERSONAL, NAMED_PERSONAL, ALL], ALL);
+      await settle();
+      pick(ALL, PERSONAL);
+      await settle();
+      menuGone();
+      await settle();
+      expect(shown()).toEqual([bb("Personal"), bb("Personal"), hintOf(bb("Personal"))]);
+      // Opened, the namesake picked, the menu gone: no reading between.
+      open([PERSONAL, NAMED_PERSONAL, ALL], PERSONAL);
+      pick(PERSONAL, NAMED_PERSONAL);
+      menuGone();
+      await settle();
+      expect(shown()).toEqual(["Personal", "Personal", hintOf("Personal")]);
+    });
+
+    it("reads the first project when the selected one is gone and the menu shows no selection", async () => {
+      start(archivedFilters(projectButton("All projects", "All projects", "Folder")));
+      open([PERSONAL, PLAN, ALL], ALL);
+      await settle();
+      pick(ALL, PLAN);
+      await settle();
+      menuGone();
+      await settle();
+      expect(shown()).toEqual(["Plan", "Plan", hintOf("Plan")]);
+      // Plan is deleted: bb shows the list's first project, bb's Personal.
+      show("Personal");
+      await settle();
+      expect(shown()).toEqual(["Personal", "Personal", hintOf("Personal")]);
+      open([PERSONAL, ALL], { value: "proj_gone", label: "" });
+      await settle();
+      expect(shown()).toEqual([bb("Personal"), bb("Personal"), hintOf(bb("Personal"))]);
+    });
+
+    it("keeps the selection while a search in the menu hides it", async () => {
+      start(archivedFilters(projectButton("All projects", "All projects", "Folder")));
+      open([PERSONAL, NAMED_PERSONAL, PLAN, ALL], ALL);
+      await settle();
+      pick(ALL, NAMED_PERSONAL);
+      await settle();
+      menuGone();
+      await settle();
+      expect(shown()).toEqual(["Personal", "Personal", hintOf("Personal")]);
+      // Reopened with a search that shows only Plan.
+      open([PLAN], NAMED_PERSONAL);
+      byId(MENU_ID).querySelector("[cmdk-root]")!.insertAdjacentHTML("afterbegin", '<input cmdk-input="" id="search" aria-label="Search projects">');
+      (byId("search") as HTMLInputElement).value = "pl";
+      byId("button").setAttribute("aria-expanded", "false");
+      byId("button").setAttribute("aria-expanded", "true");
+      await settle();
+      expect(shown()).toEqual(["Personal", "Personal", hintOf("Personal")]);
+    });
+
     it("keeps a person's project picked before when it is renamed like bb's Personal", async () => {
       start(archivedFilters(projectButton("All projects", "All projects", "Folder")));
       open([PERSONAL, PLAN, ALL], ALL);

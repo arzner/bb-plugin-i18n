@@ -515,6 +515,9 @@ const NEW_THREAD_FOOTER = "[data-new-thread-footer]";
 /** The items of the project button's open menu (cmdk), each value a project's id or bb's own ("all"), and the one selected now. */
 const PROJECT_MENU_ITEM = "[cmdk-item][data-value]";
 const PROJECT_MENU_CURRENT = '[cmdk-item][aria-current="true"]';
+const PROJECT_MENU_PROJECT = '[cmdk-item][data-value^="proj_"]';
+/** The menu's search field (more than five projects). */
+const PROJECT_MENU_SEARCH = "input[cmdk-input]";
 /**
  * The project button's menu on a phone (bb 0.52, `max-md:pointer-coarse`):
  * a drawer with no `aria-controls` to name it, which stays in the page
@@ -1326,8 +1329,14 @@ export class Translator {
         if (record.attributeName === "aria-expanded") {
           const target = record.target as Element;
           // The project button's menu opened or closed: what its labels
-          // show is read again (`projectFilterByBb`).
-          if (target.matches(PROJECT_CONTROL)) this.queue.add(target);
+          // show is read again (`projectFilterByBb`). A menu that opened
+          // and closed since the last reading may have changed the
+          // selection: it counts as open until read.
+          if (target.matches(PROJECT_CONTROL)) {
+            const filter = PROJECT_FILTERS.get(target);
+            if (filter !== undefined) filter.open = true;
+            this.queue.add(target);
+          }
           if (places !== null && target.getAttribute("aria-expanded") === "true" && target.closest(MACHINE_GROUP) !== null) {
             places.groups = true;
           }
@@ -4117,7 +4126,9 @@ export class Translator {
    * `aria-current`, its `data-value` a project's id ("proj_personal" for
    * Personal) or "all". The selection is remembered for the button
    * (`PROJECT_FILTERS`), also when the project is renamed: bb changes it
-   * only through the menu. A menu gone before it showed the pick leaves
+   * only through the menu (or, when the selected project is deleted, bb
+   * shows the list's first one: read from the next menu without a
+   * selection or a search). A menu gone before it showed the pick leaves
    * the label shown to tell, when only bb's choice or only a person's
    * project goes by it in the menu.
    * Without either the label shown is a person's project's name, kept as
@@ -4150,9 +4161,14 @@ export class Translator {
         if (values === undefined) items.set(name, [item.getAttribute("data-value")!]);
         else values.push(item.getAttribute("data-value")!);
       }
-      // The selected item may be searched away: the selection stays.
-      const current = menu.querySelector(PROJECT_MENU_CURRENT)?.getAttribute("data-value") ?? null;
-      PROJECT_FILTERS.set(control, { menuId, open, selected: current ?? seen?.selected ?? null, items });
+      // No item selected: searched away (the selection stays), or the
+      // selected project is gone, and bb shows the list's first project.
+      let current = menu.querySelector(PROJECT_MENU_CURRENT)?.getAttribute("data-value") ?? null;
+      if (current === null) {
+        const query = menu.querySelector<HTMLInputElement>(PROJECT_MENU_SEARCH)?.value ?? "";
+        current = query.length > 0 ? (seen?.selected ?? null) : (menu.querySelector(PROJECT_MENU_PROJECT)?.getAttribute("data-value") ?? null);
+      }
+      PROJECT_FILTERS.set(control, { menuId, open, selected: current, items });
     } else if (seen !== undefined && seen.open && !open) {
       // The menu went in the same go as it closed, before it showed what
       // the person picked: the label shown tells, if only bb's choice or
