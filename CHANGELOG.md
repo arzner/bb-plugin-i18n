@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.45 (bb 0.52.0)
+## 0.12.46 (bb 0.52.0)
 
 - A work summary's status of its steps reads in the interface language in
   all nine languages (#264): "1 error", "3 errors", "1 interrupted" and
@@ -18,6 +18,21 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   the summary stays English, so does the hint, rather than "Ran {name}"
   reading "2 commands (1 error)" as a name. The status word of a single
   row ("error", "interrupted") stays English (#271).
+
+## 0.12.45 (bb 0.52.0)
+
+- The sidebar's toggle of a thread with child threads keeps the thread's
+  title whole in all nine languages (#154). bb writes its hint as
+  "Collapse <title> threads", so a thread titled "3 child" got the words of
+  the child threads card of a thread with three children, "Collapse 3 child
+  threads", and the card's count template read it as a count («Свернуть
+  дочерние треды (3)»). The toggle is now read like the buttons of a
+  group's header: a template must put the row's title back whole
+  («Свернуть треды «3 child»»); the card keeps its count. No dictionary
+  changed. A name that is also one of the hint's words (a thread titled
+  "threads" or "Collapse Collapse", a section named "section": "Collapse
+  section section") is read at the place that makes it a name; in a
+  group's header such a hint used to stay English.
 
 ## 0.12.44 (bb 0.52.0)
 

@@ -7,6 +7,7 @@
  */
 import { afterEach, describe, expect, it } from "vitest";
 
+import { PATTERNS } from "./dictionaries/index.js";
 import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor, nameHintsFor } from "./engine.js";
 import type { NameHintRules } from "./name-hints.js";
 import { translateValue } from "./translate.js";
@@ -135,9 +136,9 @@ function groupHeader(kind: "section" | "project" | "builtin", name: string, id: 
   const header =
     `<div data-sidebar-sticky-group="" data-sidebar-rename-row=""${kind === "section" ? ` data-sidebar-section-id="${id}"` : ""}>` +
     `<div data-sidebar="group-label"><span><span title="${name}">${name}</span>` +
-    `<button type="button" id="${id}-toggle" data-sidebar-rename-anchor="" aria-label="${labels[0]}"></button></span>` +
+    `<button type="button" id="${id}-toggle" data-sidebar-rename-anchor="" aria-expanded="true" aria-label="${labels[0]}"></button></span>` +
     `<span data-sidebar-trailing-controls=""><button type="button" id="${id}-new" aria-label="${labels[1]}"></button>` +
-    `<button type="button" id="${id}-menu" data-sidebar-rename-anchor="" aria-label="${labels[2]}"></button></span></div>` +
+    `<button type="button" id="${id}-menu" data-sidebar-rename-anchor="" aria-haspopup="menu" aria-expanded="false" aria-label="${labels[2]}"></button></span></div>` +
     `<div class="mt-1"><div data-sidebar-rename-row="">` +
     `<a href="/threads/t1" data-sidebar-thread-id="t1" aria-label="Open ${threadTitle}"></a>` +
     `<span class="bb-thread-title" title="${threadTitle}"><span>${threadTitle}</span></span>` +
@@ -238,6 +239,15 @@ describe.each(REGISTRY)("sidebar labels that hold a name a person gave, in %s", 
       expect(label(id), english).toContain(name);
       expect(label(id), english).not.toBe(english);
     }
+  });
+
+  it("keeps a section named like a word of its hints, which stands there twice", () => {
+    // "Collapse section section", "section section actions": no template
+    // reads both places as the name; the one that reads either does.
+    start(groupHeader("section", "section", "sec_w"));
+    const entry = (english: string) => PATTERNS[locale].find((found) => found.en === english)!.text;
+    expect(label("sec_w-toggle")).toBe(entry("Collapse {name} section").replace("{name}", "section"));
+    expect(label("sec_w-menu")).toBe(entry("{name} section actions").replace("{name}", "section"));
   });
 
   it("translates a thread's own buttons whatever its title", () => {
