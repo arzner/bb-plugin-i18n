@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ready routes | 可用路由 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
+| Ready to code? | 准备好开始编码了吗？ | thread-detail (text) | `src/bb-0.51-13.json` |
 | Ready to connect devices. | 已准备好连接设备。 |  | `src/bb-0.51-04.json` |
 | Ready to merge | 可以合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | Reasoning | 推理 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks (aria-label, text, label) | `src/bb-0.51-07.json` |
@@ -663,9 +665,11 @@
 | Session cost | 会话费用 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Session grant | 会话授权 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Session grant: Network access | 会话授权：网络访问 |  | `core.json` |
+| Session Mode: Build | 会话模式：构建 |  | `core.json` |
 | Session Mode: build | 会话模式：build |  | `src/bb-0.51-04.json` |
 | Session Mode: Bypass Permissions | 会话模式：绕过权限 |  | `src/bb-0.51-04.json` |
 | Session Mode: Code | 会话模式：Code |  | `src/bb-0.51-04.json` |
+| Session Mode: Plan | 会话模式：计划 |  | `core.json` |
 | Set a goal — keep working until the condition is met | 设定目标 — 持续工作直到满足条件 |  | `src/bb-0.51-04.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | 如果仓库的 marketplace.json 不在根目录，请设置子目录。 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Set due date | 设置截止日期 | plugin tasks (text) | `src/bb-0.51-11.json` |
@@ -1003,9 +1007,5 @@
 | Steer failed | 引导失败 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Steer pending | 引导待处理 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Steer running threads on Enter | 按 Enter 引导正在运行的对话 |  | `src/bb-0.51-04.json` |
-| Steer when ready | 就绪时引导 | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
-| Steer when ready (Enter) | 就绪时引导（Enter） |  | `core.json` |
-| Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-05.json` |
-| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 停止空闲达到此时长的智能体以释放内存。对话会保留历史，并在你发送下一条消息时继续。每 5 分钟检查一次。 | SettingsView (description) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

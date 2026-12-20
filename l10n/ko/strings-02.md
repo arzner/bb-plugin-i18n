@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
+| Custom | 사용자 지정 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | 사용자 지정 에이전트 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Custom date and time | 사용자 지정 날짜 및 시간 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | 사용자 지정 환경, 머신 플러그인, 브라우저 제어 | SettingsView (headline) | `src/bb-0.51-02.json` |
@@ -224,6 +226,7 @@
 | Editing message | 메시지 편집 중 | thread-detail (label) | `src/bb-0.51-02.json` |
 | Editing notebook | 노트북 편집 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Editing… | 편집하는 중… | QueuedMessagesList (text) | `src/bb-0.51-02.json` |
+| Edits | 편집 | thread-and-compose (text) | `core.json` |
 | Empty | 비어 있음 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Empty file. | 빈 파일입니다. | FilePreview (message) | `src/bb-0.51-02.json` |
 | Empty projects | 빈 프로젝트 | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -1007,8 +1010,5 @@
 | Loading footer customization | 바닥글 사용자 지정 불러오는 중 | index (aria-label) | `src/bb-0.51-03.json` |
 | Loading hosts… | 호스트 불러오는 중… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
 | Loading image | 이미지 불러오는 중 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
-| Loading image… | 이미지 불러오는 중… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
-| Loading latest messages… | 최신 메시지 불러오는 중… | thread-detail (text) | `src/bb-0.51-03.json` |
-| Loading launch options… | 실행 옵션 불러오는 중… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
+| Custom | Personalizado | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | Agentes personalizados | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Custom date and time | Fecha y hora personalizadas | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | Entornos personalizados, plugins de máquina y control del navegador | SettingsView (headline) | `src/bb-0.51-02.json` |
@@ -224,6 +226,7 @@
 | Editing message | Editando mensaje | thread-detail (label) | `src/bb-0.51-02.json` |
 | Editing notebook | Editando notebook | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Editing… | Editando… | QueuedMessagesList (text) | `src/bb-0.51-02.json` |
+| Edits | Ediciones | thread-and-compose (text) | `core.json` |
 | Empty | Vacío | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Empty file. | Archivo vacío. | FilePreview (message) | `src/bb-0.51-02.json` |
 | Empty projects | Proyectos vacíos | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -1007,8 +1010,5 @@
 | Loading footer customization | Cargando personalización del pie | index (aria-label) | `src/bb-0.51-03.json` |
 | Loading hosts… | Cargando hosts… | plugin keep-awake (text) | `src/bb-0.51-09.json` |
 | Loading image | Cargando imagen | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-03.json` |
-| Loading image… | Cargando imagen… | plugin-sdk-thread-members (text) | `src/bb-0.51-03.json` |
-| Loading latest messages… | Cargando los últimos mensajes… | thread-detail (text) | `src/bb-0.51-03.json` |
-| Loading launch options… | Cargando opciones de inicio… | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

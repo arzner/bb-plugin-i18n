@@ -1915,3 +1915,150 @@ describe("Russian thread page: the compact mode label, a session mode, the open-
     expect(ru("Open folder in…")).toBe("Открыть папку в…");
   });
 });
+
+describe("the other languages' thread page: the compact mode label, a session mode, the open-folder button (#261)", () => {
+  // Each language's compact label keeps the word of its "Accept Edits"; Build
+  // pairs with that language's Plan; the app's name and shortcut stay as bb
+  // writes them.
+  const EXPECTED: Record<
+    string,
+    {
+      acceptEdits: string;
+      edits: string;
+      build: string;
+      plan: string;
+      sessionBuild: string;
+      sessionPlan: string;
+      sessionLowercase: string;
+      openWithShortcut: string;
+      open: string;
+    }
+  > = {
+    de: {
+      acceptEdits: "Bearbeitungen annehmen",
+      edits: "Bearbeitungen",
+      build: "Build",
+      plan: "Plan",
+      sessionBuild: "Sitzungsmodus: Build",
+      sessionPlan: "Sitzungsmodus: Plan",
+      sessionLowercase: "Sitzungsmodus: build",
+      openWithShortcut: "Ordner in Sublime Text öffnen (⌘ O)",
+      open: "Ordner in VS Code öffnen",
+    },
+    es: {
+      acceptEdits: "Aceptar ediciones",
+      edits: "Ediciones",
+      build: "Build",
+      plan: "Plan",
+      sessionBuild: "Modo de sesión: Build",
+      sessionPlan: "Modo de sesión: Plan",
+      sessionLowercase: "Modo de sesión: build",
+      openWithShortcut: "Abrir carpeta en Sublime Text (⌘ O)",
+      open: "Abrir carpeta en VS Code",
+    },
+    ja: {
+      acceptEdits: "編集を自動承認",
+      edits: "編集",
+      build: "ビルド",
+      plan: "プラン",
+      sessionBuild: "セッションモード：ビルド",
+      sessionPlan: "セッションモード：プラン",
+      sessionLowercase: "セッションモード：build",
+      openWithShortcut: "Sublime Text でフォルダーを開く（⌘ O）",
+      open: "VS Code でフォルダーを開く",
+    },
+    ko: {
+      acceptEdits: "편집 자동 승인",
+      edits: "편집",
+      build: "빌드",
+      plan: "계획",
+      sessionBuild: "세션 모드: 빌드",
+      sessionPlan: "세션 모드: 계획",
+      sessionLowercase: "세션 모드: build",
+      openWithShortcut: "Sublime Text에서 폴더 열기 (⌘ O)",
+      open: "VS Code에서 폴더 열기",
+    },
+    "pt-BR": {
+      acceptEdits: "Aceitar edições",
+      edits: "Edições",
+      build: "Build",
+      plan: "Plano",
+      sessionBuild: "Modo da sessão: Build",
+      sessionPlan: "Modo da sessão: Plano",
+      sessionLowercase: "Modo da sessão: build",
+      openWithShortcut: "Abrir pasta em Sublime Text (⌘ O)",
+      open: "Abrir pasta em VS Code",
+    },
+    uk: {
+      acceptEdits: "Приймати правки",
+      edits: "Правки",
+      build: "Збірка",
+      plan: "План",
+      sessionBuild: "Режим сеансу: Збірка",
+      sessionPlan: "Режим сеансу: План",
+      sessionLowercase: "Режим сеансу: build",
+      openWithShortcut: "Відкрити теку в Sublime Text (⌘ O)",
+      open: "Відкрити теку в VS Code",
+    },
+    "zh-CN": {
+      acceptEdits: "接受编辑",
+      edits: "编辑",
+      build: "构建",
+      plan: "计划",
+      sessionBuild: "会话模式：构建",
+      sessionPlan: "会话模式：计划",
+      sessionLowercase: "会话模式：build",
+      openWithShortcut: "在 Sublime Text 中打开文件夹（⌘ O）",
+      open: "在 VS Code 中打开文件夹",
+    },
+    "zh-TW": {
+      acceptEdits: "接受編輯",
+      edits: "編輯",
+      build: "建置",
+      plan: "計畫",
+      sessionBuild: "工作階段模式：建置",
+      sessionPlan: "工作階段模式：計畫",
+      sessionLowercase: "工作階段模式：build",
+      openWithShortcut: "在 Sublime Text 中開啟資料夾（⌘ O）",
+      open: "在 VS Code 中開啟資料夾",
+    },
+  };
+
+  it("covers every language but Russian, which #258 did", () => {
+    expect(Object.keys(EXPECTED).sort()).toEqual(REGISTRY.filter((locale) => locale !== "ru").sort());
+  });
+
+  describe.each(Object.keys(EXPECTED))("%s", (locale) => {
+    const expected = EXPECTED[locale]!;
+    const code = locale as (typeof REGISTRY)[number];
+    const tr = (english: string) => translateValue(DICTIONARIES[code], english, patternsFor(code)) ?? english;
+
+    it("reads the compact label of Accept Edits with the word of the full label", () => {
+      expect(tr("Accept Edits")).toBe(expected.acceptEdits);
+      expect(tr("Edits")).toBe(expected.edits);
+    });
+
+    it("reads a provider's Build mode next to Plan, on the button and in its hint", () => {
+      expect(tr("Build")).toBe(expected.build);
+      expect(tr("Plan")).toBe(expected.plan);
+      expect(tr("Session Mode: Build")).toBe(expected.sessionBuild);
+      expect(tr("Session Mode: Plan")).toBe(expected.sessionPlan);
+      // A mode bb shows as the provider wrote it keeps that spelling.
+      expect(tr("Session Mode: build")).toBe(expected.sessionLowercase);
+    });
+
+    it("reads every other mode's hint like its button", () => {
+      const prefix = expected.sessionPlan.slice(0, -expected.plan.length);
+      for (const mode of ["Build", "Plan", "Code", "Bypass Permissions"]) {
+        expect(tr(`Session Mode: ${mode}`)).toBe(prefix + tr(mode));
+      }
+    });
+
+    it("keeps the app's name and shortcut in the open-folder button and its command", () => {
+      // bb 0.52.0: `Open folder in ${target.label} (${shortcut.label})` and
+      // `Open folder in ${target.label}`.
+      expect(tr("Open folder in Sublime Text (⌘ O)")).toBe(expected.openWithShortcut);
+      expect(tr("Open folder in VS Code")).toBe(expected.open);
+    });
+  });
+});

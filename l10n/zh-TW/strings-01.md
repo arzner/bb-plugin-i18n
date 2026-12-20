@@ -438,6 +438,7 @@
 | Browser tabs need the desktop app | 瀏覽器分頁需要桌面應用程式 | BrowserTabDeck (text, title) | `src/bb-0.51-01.json` |
 | Browsers | 瀏覽器 |  | `src/bb-0.51-01.json` |
 | Browsers on this machine | 這台機器上的瀏覽器 | SettingsView (title) | `src/bb-0.52-01.json` |
+| Build | 建置 |  | `core.json` |
 | Built in | 內建 | plugin-ui, plugin provider-acp (accessibleLabel, built-in, display) | `src/bb-0.51-01.json` |
 | Built-in | 內建 | plugin skills (bb-builtin) | `src/bb-0.51-01.json` |
 | Built-in preview | 內建預覽 | PluginChoiceSettings (title) | `src/bb-0.51-01.json` |
@@ -453,6 +454,7 @@
 | By machine | 依機器 | plugin thread-list (label) | `src/bb-0.51-08.json` |
 | By project | 依專案 | plugin mcp-gateway, plugin thread-list (text, label) | `src/bb-0.51-08.json` |
 | By read status | 依閱讀狀態 | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Bypass Permissions | 略過權限 |  | `core.json` |
 | Cache hits | 快取命中 | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Call a tool by the name \`bb mcp-gateway tools\` shows | 依 \`bb mcp-gateway tools\` 顯示的名稱呼叫工具 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Called an MCP tool | 已呼叫 MCP 工具 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -1011,7 +1013,5 @@
 | Current server | 目前伺服器 | plugin server-switcher (aria-label) | `src/bb-0.51-08.json` |
 | Current session | 目前工作階段 |  | `core.json` |
 | Current: | 目前： | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
-| Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
-| Custom | 自訂 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

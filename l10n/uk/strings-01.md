@@ -439,6 +439,7 @@
 | Browser tabs need the desktop app | Для вкладок браузера потрібен застосунок для ПК | BrowserTabDeck (text, title) | `src/bb-0.51-01.json` |
 | Browsers | Браузери |  | `src/bb-0.51-01.json` |
 | Browsers on this machine | Браузери на цій машині | SettingsView (title) | `src/bb-0.52-01.json` |
+| Build | Збірка |  | `core.json` |
 | Built in | Вбудований | plugin-ui, plugin provider-acp (accessibleLabel, built-in, display) | `src/bb-0.51-01.json` |
 | Built-in | Вбудований | plugin skills (bb-builtin) | `src/bb-0.51-01.json` |
 | Built-in preview | Вбудований перегляд | PluginChoiceSettings (title) | `src/bb-0.51-01.json` |
@@ -454,6 +455,7 @@
 | By machine | За машинами | plugin thread-list (label) | `src/bb-0.51-08.json` |
 | By project | За проєктами | plugin mcp-gateway, plugin thread-list (text, label) | `src/bb-0.51-08.json` |
 | By read status | За статусом прочитання | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Bypass Permissions | Обхід дозволів |  | `core.json` |
 | Cache hits | Влучання в кеш | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Call a tool by the name \`bb mcp-gateway tools\` shows | Викликати інструмент за назвою, яку показує \`bb mcp-gateway tools\` | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Called an MCP tool | Викликано інструмент MCP | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -1012,7 +1014,5 @@
 | Current server | Поточний сервер | plugin server-switcher (aria-label) | `src/bb-0.51-08.json` |
 | Current session | Поточний сеанс |  | `core.json` |
 | Current: | Поточна: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
-| Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
-| Custom | Власні | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

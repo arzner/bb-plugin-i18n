@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread actions | Ações da conversa | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
+| Thread already running | A conversa já está rodando | index (title) | `src/bb-0.51-07.json` |
+| Thread archive confirmation | Confirmação de arquivamento | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
+| Thread archived | Conversa arquivada | index (text, title) | `src/bb-0.51-07.json` |
+| Thread Content | Conteúdo das conversas | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Thread context | Contexto da conversa | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
+| Thread context before sending | Contexto da conversa antes de enviar | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Thread defaults | Padrões de conversa | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
 | Thread deleted | Conversa excluída | index (title) | `src/bb-0.51-07.json` |
 | Thread deleted from cold storage | Conversa excluída do armazenamento frio | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread details | Detalhes da conversa | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |

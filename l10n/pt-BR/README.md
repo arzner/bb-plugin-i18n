@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4369 |
+| translated | 4376 |
 | kept in English on purpose | 51 |
-| same as English | 44 |
+| same as English | 45 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 152 |
+| templates | 154 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Custom |
-| [2](strings-02.md) | Custom agents | Loading launch options… |
-| [3](strings-03.md) | Loading limits… | Reload the current bb desktop window. |
-| [4](strings-04.md) | Reload usage data | Thread defaults |
-| [5](strings-05.md) | Thread deleted | → rendering first cut |
+| [1](strings-01.md) | % left | Current: |
+| [2](strings-02.md) | Cursor | Loading image |
+| [3](strings-03.md) | Loading image… | Reload provider usage |
+| [4](strings-04.md) | Reload the active embedded browser page. | Thread |
+| [5](strings-05.md) | Thread actions | → rendering first cut |
 
 ## Templates
 
@@ -240,6 +240,8 @@ examples of the numbers it is used for.
 | `{n}` error<br>`{n}` errors | **0, 1:** `{n}` erro<br>**1000000, 2, 3, 4:** `{n}` erros |
 | `{n}` interrupted | **0, 1:** `{n}` interrompido<br>**1000000, 2, 3, 4:** `{n}` interrompidos |
 | {list} | {list} |
+| Open folder in `{name}` | Abrir pasta em `{name}` |
+| Open folder in `{name}` (`{name2}`) | Abrir pasta em `{name}` (`{name2}`) |
 
 ## Hints with the name their place shows
 

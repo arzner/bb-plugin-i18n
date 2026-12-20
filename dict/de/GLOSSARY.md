@@ -93,14 +93,19 @@ interface.
 | gateway (MCP gateway) | Gateway | |
 | Early access (tag after a plugin name) | Vorabzugang | |
 
-## Permission modes
+## Permission and session modes
+
+The composer's mode button. A narrow composer shows a mode's compact label
+(`data-promptbox-compact-label`), which keeps the word of the full one.
 
 | English | German |
 |---|---|
-| Accept Edits | Bearbeitungen annehmen |
+| Accept Edits; Edits (its compact label) | Bearbeitungen annehmen; „Bearbeitungen“ |
 | Approve for me | Für mich freigeben |
 | Full Access | Vollzugriff |
 | Bypass Permissions | Berechtigungen umgehen |
+| Build (a provider's session mode next to Plan, OpenCode's default agent; "Session Mode: Build") | Build, like Plan and as OpenCode's German docs name the agent; „Sitzungsmodus: Build“, „Sitzungsmodus: Plan“ |
+| Session Mode (the mode button's hint) | Sitzungsmodus; a mode bb shows lowercase as the provider wrote it ("Session Mode: build") and one without a word of ours ("Code") stay as written |
 
 ## Git
 
@@ -547,6 +552,7 @@ The leads are participles like „Bearbeitet“, „Erstellt“: „Gelesen“. 
 | English | German |
 |---|---|
 | open (bb's hover hint beside the arrow icon of a recent file or page, in place of the time; a context entry, `siblingIcon: ArrowUpRight`; a lowercase "open" elsewhere stays English, #212; the GitHub plugin's badges have entries of their own, #221) | öffnen |
+| Open folder in {name} / Open folder in {name} ({name2}) (the workspace's open button and its command, #261; `{name}` is the app, `{name2}` its shortcut, both as bb writes them) | Ordner in {name} öffnen / Ordner in {name} öffnen ({name2}) |
 
 ## File preview, Diff tab and the right panel's tabs (#218, #222, #224)
 

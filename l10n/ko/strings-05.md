@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Thread actions | 스레드 작업 | plugin-frontend, plugin thread-list, thread-detail (aria-label, text) | `src/bb-0.51-07.json` |
+| Thread already running | 스레드가 이미 실행 중임 | index (title) | `src/bb-0.51-07.json` |
+| Thread archive confirmation | 스레드 보관 확인 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-07.json` |
+| Thread archived | 스레드 보관됨 | index (text, title) | `src/bb-0.51-07.json` |
+| Thread Content | 스레드 콘텐츠 | marketplace (displayName) | `src/bb-0.51-10.json` |
+| Thread context | 스레드 컨텍스트 | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-07.json` |
+| Thread context before sending | 보내기 전 스레드 컨텍스트 | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
+| Thread defaults | 스레드 기본값 | ProjectDetailSettingsView (title) | `src/bb-0.51-07.json` |
 | Thread deleted | 스레드 삭제됨 | index (title) | `src/bb-0.51-07.json` |
 | Thread deleted from cold storage | 콜드 스토리지에서 스레드 삭제됨 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread details | 스레드 세부 정보 | thread-detail (drawerLabel) | `src/bb-0.51-07.json` |

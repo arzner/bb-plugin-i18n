@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin details | プラグインの詳細 | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-04.json` |
+| Plugin Development | プラグイン開発 | marketplace (displayName) | `src/bb-0.51-08.json` |
+| Plugin dispatch hook failed | プラグインディスパッチフックに失敗しました | index (title) | `src/bb-0.51-04.json` |
 | Plugin examples | プラグインの例 | ToolsView (tablistLabel) | `src/bb-0.51-04.json` |
 | Plugin files are missing. | プラグインのファイルが見つかりません。 | ToolsView (text) | `src/bb-0.51-04.json` |
 | Plugin Guide is unavailable in the catalog. | カタログにプラグインガイドがありません。 | ToolsView (text) | `src/bb-0.51-04.json` |
@@ -780,6 +783,11 @@
 | Session cost | セッションの費用 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Session grant | セッション単位の許可 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Session grant: Network access | セッション単位の許可：ネットワークアクセス |  | `core.json` |
+| Session Mode: Build | セッションモード：ビルド |  | `core.json` |
+| Session Mode: build | セッションモード：build |  | `core.json` |
+| Session Mode: Bypass Permissions | セッションモード：権限をバイパス |  | `core.json` |
+| Session Mode: Code | セッションモード：コード |  | `core.json` |
+| Session Mode: Plan | セッションモード：プラン |  | `core.json` |
 | Set a subdirectory when the repository keeps marketplace.json outside its root. | リポジトリのルート外に marketplace.json がある場合は、サブディレクトリを指定してください。 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Set due date | 期日を設定 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Set how many warm worktrees a project keeps | プロジェクトが用意しておく準備済みワークツリーの数を設定 | plugin environment-git-worktree (summary) | `src/bb-0.51-10.json` |
@@ -998,13 +1006,5 @@
 | Squash merge | スカッシュマージ | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | Squash merging pull request | プルリクエストをスカッシュマージしています | plugin github-pr-status (squash) | `src/bb-0.51-09.json` |
 | Squash-merge check incomplete; counts may include already-merged commits. | スカッシュマージの確認が完了していません。件数にマージ済みのコミットが含まれている可能性があります。 | plugin git (text) | `src/bb-0.52-03.json` |
-| Stale worktrees | 古いワークツリー | plugin automations (label) | `src/bb-0.52-03.json` |
-| Star | スター | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Star current draft | 現在の下書きにスターを付ける | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Star draft | 下書きにスターを付ける | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Star on GitHub | GitHub でスターを付ける | plugin github-star (text) | `src/bb-0.51-09.json` |
-| Star prompt | プロンプトにスターを付ける | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
-| Starred | スター付き | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Start | 開始 | plugin github (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
