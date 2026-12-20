@@ -465,6 +465,9 @@ const PROVIDER_NOTICE_TITLES = [
 ] as const;
 const PROVIDER_NOTICE_DESCRIPTION = " before starting a thread.";
 const PROVIDER_NOTICE = 'section[aria-label] > [role="alert"]';
+/** The notice's title and its action's button, from the alert. */
+const PROVIDER_NOTICE_OWN_TITLE = ":scope > div:first-child > div > p:first-child";
+const PROVIDER_NOTICE_OWN_BUTTON = ":scope > div:nth-child(2):last-child > button";
 const PROVIDER_NOTICE_TITLE = `${PROVIDER_NOTICE} > div:first-child > div > p:first-child`;
 const PROVIDER_NOTICE_BUTTON = `${PROVIDER_NOTICE} > div:nth-child(2):last-child > button`;
 /**
@@ -1351,6 +1354,7 @@ export class Translator {
         places?.touched(record.target);
         this.queueMachineCheckbox(record.target);
         this.queueUsagePanel(record.target);
+        if (places !== null) this.queueProviderNotice(record.target);
       } else if (record.type === "attributes") {
         if (record.attributeName === "aria-describedby") {
           places?.linked(record.target, record.oldValue);
@@ -1406,9 +1410,11 @@ export class Translator {
           places?.touched(added, true);
           this.queueLabelledMenus(added);
           this.queueUsagePanel(added, true);
+          if (places !== null) this.queueProviderNotice(added, true);
         }
         if (record.removedNodes.length > 0) {
           places?.touched(record.target);
+          if (places !== null) this.queueProviderNotice(record.target);
           for (const removed of record.removedNodes) {
             places?.removed(removed, record.target);
             this.queueUsagePanelWithout(removed, record.target);
@@ -1465,6 +1471,31 @@ export class Translator {
     if (picker !== null) this.queue.add(picker);
     const panel = header.parentElement?.querySelector(`:scope > ${USAGE_PANEL_HEADER} ~ [role="tabpanel"]`);
     if (panel != null) this.queue.add(panel);
+  }
+
+  /**
+   * bb changed something in a provider's notice in the compose area
+   * (`node`: a changed text, an added node, the parent of a removed one),
+   * or added one (`added`): the notice's title, its button and the hint of
+   * the section around it are read again, also those of ours that look
+   * done. Each reads the title and the description together
+   * (`providerNoticeName`), which bb may write one after the other, and a
+   * text that left the notice and came back has its English from the move
+   * out. A section that lost its alert has its hint read again too.
+   */
+  private queueProviderNotice(node: Node, added = false): void {
+    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+    if (element == null) return;
+    if (element.localName === "section" && element.hasAttribute("aria-label")) this.queue.add(element);
+    const own = element.closest(PROVIDER_NOTICE);
+    const alerts = own !== null ? [own] : added ? element.querySelectorAll(PROVIDER_NOTICE) : [];
+    for (const alert of alerts) {
+      this.queue.add(alert.parentElement!);
+      const title = alert.querySelector(PROVIDER_NOTICE_OWN_TITLE);
+      if (title !== null) this.requeueTexts(title);
+      const button = alert.querySelector(PROVIDER_NOTICE_OWN_BUTTON);
+      if (button !== null) this.requeueTexts(button);
+    }
   }
 
   /**
@@ -2920,7 +2951,7 @@ export class Translator {
    * starting a thread."). `null` for any other notice.
    */
   private providerNoticeName(alert: Element): { name: string; title: string; verb: string } | null {
-    const heading = alert.querySelector(":scope > div:first-child > div > p:first-child");
+    const heading = alert.querySelector(PROVIDER_NOTICE_OWN_TITLE);
     const description = heading?.nextElementSibling;
     if (heading == null || description?.localName !== "p") return null;
     const title = heading.firstChild;

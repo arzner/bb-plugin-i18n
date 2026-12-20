@@ -373,10 +373,10 @@ in its place, never for another label of the same shape.
 | Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Mostrar “`{name}`” no rodapé |
 | Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Adicionar “`{name}`” ao rodapé |
 | Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Remover “`{name}`” do rodapé |
-| `{name}` not installed | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` não instalado |
-| `{name}` update required | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | Atualização necessária de `{name}` |
-| Install `{name}` | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | Instalar `{name}` |
-| Update `{name}` | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | Atualizar `{name}` |
+| `{name}` not installed | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` não instalado |
+| `{name}` update required | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | Atualização necessária de `{name}` |
+| Install `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | Instalar `{name}` |
+| Update `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | Atualizar `{name}` |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Ativar o marketplace “`{name}`” |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Atualizar o marketplace “`{name}`” |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Remover o marketplace “`{name}`” |

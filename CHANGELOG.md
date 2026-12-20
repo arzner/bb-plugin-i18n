@@ -12,14 +12,15 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   unknown" for the version, and "Installed version unknown -> 0.41.0".
   The versions stay as written; "0.30.1 -> 0.41.0" has no words and stays
   as it is.
-- The notice bb shows for a provider whose CLI it cannot use and has no
-  install action for reads in all nine languages (#294): its title and
+- The composer's notice for the chosen provider when its CLI is missing
+  or too old reads in all nine languages (#294): its title and
   hint "<provider> not installed" / "<provider> update required" («Pi не
   установлен»), its description "Install <provider> before starting a
   thread." / "Update <provider> before starting a thread." with bb's
   version sentence after it ("Installed 0.30.1; version 0.40.0 or newer
   is required.", "Version 0.40.0 or newer is required."), and its button
-  "Install <provider>" / "Update <provider>". The title and the button are
+  "Install <provider>" / "Update <provider>", which bb shows when it has
+  an install action for the provider. The title and the button are
   name hints of a new place, `provider-notice`: they read only in that
   notice, where the description names the same provider, so the same
   words elsewhere ("Task deploy is not installed", a plugin's install

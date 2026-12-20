@@ -372,10 +372,10 @@ in its place, never for another label of the same shape.
 | Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 「`{name}`」をフッターに表示 |
 | Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 「`{name}`」をフッターに追加 |
 | Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 「`{name}`」をフッターから削除 |
-| `{name}` not installed | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` がインストールされていません |
-| `{name}` update required | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` のアップデートが必要です |
-| Install `{name}` | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` をインストール |
-| Update `{name}` | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` を更新 |
+| `{name}` not installed | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` がインストールされていません |
+| `{name}` update required | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` のアップデートが必要です |
+| Install `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` をインストール |
+| Update `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` を更新 |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | マーケットプレイス「`{name}`」を有効にする |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | マーケットプレイス「`{name}`」を更新 |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | マーケットプレイス「`{name}`」を削除 |

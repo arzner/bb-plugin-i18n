@@ -372,10 +372,10 @@ in its place, never for another label of the same shape.
 | Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 바닥글에 “`{name}`” 표시 |
 | Add `{name}` to footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 바닥글에 “`{name}`” 추가 |
 | Remove `{name}` from footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 바닥글에서 “`{name}`” 제거 |
-| `{name}` not installed | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 미설치 |
-| `{name}` update required | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 업데이트 필요 |
-| Install `{name}` | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 설치 |
-| Update `{name}` | a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 업데이트 |
+| `{name}` not installed | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 미설치 |
+| `{name}` update required | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 업데이트 필요 |
+| Install `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 설치 |
+| Update `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 업데이트 |
 | Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | “`{name}`” 마켓플레이스 사용 |
 | Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | “`{name}`” 마켓플레이스 새로 고침 |
 | Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | “`{name}`” 마켓플레이스 제거 |

@@ -95,10 +95,10 @@
  *   label as the row shows it, bb's own in the language's words, a name a
  *   person gave as written. A project's handle and an account's are their
  *   places'.
- * - `provider-notice`: a provider's notice in the compose area when bb
- *   cannot use its CLI (#294): the notice's title and the `aria-label` of
+ * - `provider-notice`: the compose area's notice for the chosen provider
+ *   when its CLI is missing or too old (#294): the notice's title and the `aria-label` of
  *   the section around it ("<provider> not installed", "<provider> update
- *   required") and its button ("Install <provider>", "Update <provider>");
+ *   required") and its button, there when bb has an install action ("Install <provider>", "Update <provider>");
  *   `{name}` is the provider's display name, read from the title, which
  *   the notice's description repeats ("Install <provider> before starting
  *   a thread.").
@@ -317,7 +317,7 @@ export function describePlace(place: NamePlace): string {
         "the providers (the row's label as it shows it)"
       );
     case "provider-notice":
-      return "a provider's notice in the compose area when its CLI is missing or too old: its title and its button (the provider's name)";
+      return "the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name)";
   }
 }
 

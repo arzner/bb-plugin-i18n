@@ -481,15 +481,16 @@ the format is described in the README ("Templates with numbers and names").
     «Versão instalada desconhecida; requer {name}+», «Versão instalada
     desconhecida; requer uma versão mais nova», «Versão instalada desconhecida;
     há uma versão mais nova», «Versão instalada desconhecida -> {name}» ("0.30.1
-    -> 0.41.0" has no words and stays as it is). The notice of a provider bb has
-    no install action for (#294): its title «{name} não instalado», «Atualização
-    necessária de {name}» and its button «Instalar {name}», «Atualizar {name}»
-    (name hints of the place `provider-notice`), its description «Instale {name}
-    antes de iniciar uma conversa.», «Atualize {name} antes de iniciar uma
-    conversa.», and bb's version sentence after it «Versão instalada: {name}; é
-    necessária a versão {name2} ou mais nova.», «Versão instalada: {name}; é
-    necessária uma versão mais nova.», «É necessária a versão {name} ou mais
-    nova.»; the provider's name as written.
+    -> 0.41.0" has no words and stays as it is). The composer's notice of a
+    provider whose CLI is missing or too old (#294): its title «{name} não
+    instalado», «Atualização necessária de {name}» and its button «Instalar
+    {name}», «Atualizar {name}» (shown when bb has an install action; name hints
+    of the place `provider-notice`), its description «Instale {name} antes de
+    iniciar uma conversa.», «Atualize {name} antes de iniciar uma conversa.»,
+    and bb's version sentence after it «Versão instalada: {name}; é necessária a
+    versão {name2} ou mais nova.», «Versão instalada: {name}; é necessária uma
+    versão mais nova.», «É necessária a versão {name} ou mais nova.»; the
+    provider's name as written.
 
 ## Sentences split into pieces (rows.json)
 

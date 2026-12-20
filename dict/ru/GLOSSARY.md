@@ -361,15 +361,15 @@ format is described in the README ("Templates with numbers and names").
     «Установленная версия неизвестна; нужна версия {name}+», «Установленная
     версия неизвестна; нужна более новая версия», «Установленная версия
     неизвестна; доступен новый релиз», «Установленная версия неизвестна ->
-    {name}» ("0.30.1 -> 0.41.0" has no words and stays as it is). The notice of
-    a provider bb has no install action for (#294): its title «{name} не
-    установлен», «Нужно обновление {name}» and its button «Установить {name}»,
-    «Обновить {name}» (name hints of the place `provider-notice`), its
-    description «Установи {name}, прежде чем начинать тред.», «Обнови {name},
-    прежде чем начинать тред.», and bb's version sentence after it «Установлена
-    версия {name}; нужна версия {name2} или новее.», «Установлена версия {name};
-    нужна более новая версия.», «Нужна версия {name} или новее.»; the provider's
-    name as written.
+    {name}» ("0.30.1 -> 0.41.0" has no words and stays as it is). The composer's
+    notice of a provider whose CLI is missing or too old (#294): its title
+    «{name} не установлен», «Нужно обновление {name}» and its button «Установить
+    {name}», «Обновить {name}» (shown when bb has an install action; name hints
+    of the place `provider-notice`), its description «Установи {name}, прежде
+    чем начинать тред.», «Обнови {name}, прежде чем начинать тред.», and bb's
+    version sentence after it «Установлена версия {name}; нужна версия {name2}
+    или новее.», «Установлена версия {name}; нужна более новая версия.», «Нужна
+    версия {name} или новее.»; the provider's name as written.
 
 ## Sentences split into pieces (rows.json)
 

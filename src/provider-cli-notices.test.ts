@@ -10,8 +10,9 @@
  *   with "Installed version unknown" for the version, and "Installed version
  *   unknown -> 0.41.0". Templates; the versions stay as written. "0.30.1 ->
  *   0.41.0" has no words and stays as it is.
- * - The notice bb shows for a provider whose CLI it cannot use and has no
- *   install action for (`dl`, #294): the title and the section's
+ * - The composer's notice for the chosen provider when its CLI is missing
+ *   or too old (`dl`, #294; its button only when bb has an install action,
+ *   `to()` and `ro()`): the title and the section's
  *   `aria-label` "<provider> not installed" / "<provider> update required"
  *   and the button "Install <provider>" / "Update <provider>", name hints of
  *   the place `provider-notice` (the name read from the title, which the
@@ -198,6 +199,74 @@ describe.each(REGISTRY)("a provider's CLI notices in the compose area in %s (#29
       expect(attribute("notice")).toBe(title);
       expect(text("notice-description")).toBe(general("Install Grok Build before starting a thread."));
       expect(text("notice-button")).toBe(hints.translate("provider-notice", "Install Grok Build", "Grok Build"));
+    });
+
+    /** Lets the translator take bb's changes. */
+    async function settle(instance: Translator) {
+      for (let round = 0; round < 3; round += 1) {
+        await Promise.resolve();
+        instance.flush();
+      }
+    }
+
+    it("reads the title and the button again when bb writes the description after them, and the other way round", async () => {
+      const piTitle = hints.translate("provider-notice", "Pi not installed", "Pi");
+      const codexTitle = hints.translate("provider-notice", "Codex not installed", "Codex");
+      const codexButton = hints.translate("provider-notice", "Install Codex", "Codex");
+      // The title, the hint and the button first, the description in a later batch.
+      let instance = start(notice("Pi not installed", ["Install Pi before starting a thread."], "Install Pi"));
+      expect(text("notice-title")).toBe(piTitle);
+      document.getElementById("notice")!.setAttribute("aria-label", "Codex not installed");
+      (document.getElementById("notice-title")!.firstChild as Text).data = "Codex not installed";
+      (document.getElementById("notice-button")!.firstChild as Text).data = "Install Codex";
+      await settle(instance);
+      expect(text("notice-title")).toBe("Codex not installed");
+      (document.getElementById("notice-description")!.firstChild as Text).data = "Install Codex before starting a thread.";
+      await settle(instance);
+      expect(text("notice-title")).toBe(codexTitle);
+      expect(attribute("notice")).toBe(codexTitle);
+      expect(text("notice-button")).toBe(codexButton);
+      // The description first: the title and the button no longer name its provider.
+      instance = start(notice("Pi not installed", ["Install Pi before starting a thread."], "Install Pi"));
+      (document.getElementById("notice-description")!.firstChild as Text).data = "Install Codex before starting a thread.";
+      await settle(instance);
+      expect(text("notice-title")).toBe("Pi not installed");
+      expect(attribute("notice")).toBe("Pi not installed");
+      expect(text("notice-button")).toBe("Install Pi");
+      document.getElementById("notice")!.setAttribute("aria-label", "Codex not installed");
+      (document.getElementById("notice-title")!.firstChild as Text).data = "Codex not installed";
+      (document.getElementById("notice-button")!.firstChild as Text).data = "Install Codex";
+      await settle(instance);
+      expect(text("notice-title")).toBe(codexTitle);
+      expect(attribute("notice")).toBe(codexTitle);
+      expect(text("notice-button")).toBe(codexButton);
+    });
+
+    it("reads the button and the title again when they come back into the notice", async () => {
+      const title = hints.translate("provider-notice", "Pi not installed", "Pi");
+      const button = hints.translate("provider-notice", "Install Pi", "Pi");
+      const instance = start(notice("Pi not installed", ["Install Pi before starting a thread."], "Install Pi") + `<div id="elsewhere"></div>`);
+      const control = document.getElementById("notice-button")!;
+      const wrapper = control.parentElement!;
+      expect(control.textContent).toBe(button);
+      document.getElementById("elsewhere")!.append(control);
+      await settle(instance);
+      expect(control.textContent).toBe("Install Pi");
+      wrapper.append(control);
+      await settle(instance);
+      expect(control.textContent).toBe(button);
+      // The whole alert out of its section and back.
+      const alert = document.querySelector('[role="alert"]')!;
+      const section = document.getElementById("notice")!;
+      document.getElementById("elsewhere")!.append(alert);
+      await settle(instance);
+      expect(text("notice-title")).toBe("Pi not installed");
+      expect(attribute("notice")).toBe("Pi not installed");
+      section.append(alert);
+      await settle(instance);
+      expect(text("notice-title")).toBe(title);
+      expect(attribute("notice")).toBe(title);
+      expect(text("notice-button")).toBe(button);
     });
 
     it("leaves the title and the button English where the description names another provider or another action", () => {

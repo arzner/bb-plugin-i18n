@@ -429,13 +429,14 @@ format is described in the README ("Templates with numbers and names").
     version 「インストール済みのバージョンは不明です（{name} 以上が必要です）」,
     「インストール済みのバージョンは不明です（より新しいバージョンが必要です）」, 「インストール済みのバージョンは不明です（新しいリリースがあります）」,
     「インストール済みのバージョンは不明 -> {name}」 ("0.30.1 -> 0.41.0" has no words and stays as
-    it is). The notice of a provider bb has no install action for (#294): its
-    title 「{name} がインストールされていません」, 「{name} のアップデートが必要です」 and its button 「{name}
-    をインストール」, 「{name} を更新」 (name hints of the place `provider-notice`), its
-    description 「スレッドを開始する前に {name} をインストールしてください。」, 「スレッドを開始する前に {name}
-    を更新してください。」, and bb's version sentence after it 「インストール済みのバージョンは {name}
-    です。{name2} 以上が必要です。」, 「インストール済みのバージョンは {name} です。より新しいバージョンが必要です。」, 「バージョン
-    {name} 以上が必要です。」; the provider's name as written.
+    it is). The composer's notice of a provider whose CLI is missing or too old
+    (#294): its title 「{name} がインストールされていません」, 「{name} のアップデートが必要です」 and its
+    button 「{name} をインストール」, 「{name} を更新」 (shown when bb has an install action;
+    name hints of the place `provider-notice`), its description 「スレッドを開始する前に
+    {name} をインストールしてください。」, 「スレッドを開始する前に {name} を更新してください。」, and bb's version
+    sentence after it 「インストール済みのバージョンは {name} です。{name2} 以上が必要です。」,
+    「インストール済みのバージョンは {name} です。より新しいバージョンが必要です。」, 「バージョン {name} 以上が必要です。」; the
+    provider's name as written.
 
 ## Sentences split into pieces (rows.json)
 

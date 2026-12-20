@@ -424,14 +424,15 @@ format is described in the README ("Templates with numbers and names").
     version «Встановлена версія невідома; потрібна версія {name}+», «Встановлена
     версія невідома; потрібна новіша версія», «Встановлена версія невідома;
     доступний новіший випуск», «Встановлена версія невідома -> {name}» ("0.30.1
-    -> 0.41.0" has no words and stays as it is). The notice of a provider bb has
-    no install action for (#294): its title «{name} не встановлено», «Потрібне
-    оновлення {name}» and its button «Встановити {name}», «Оновити {name}» (name
-    hints of the place `provider-notice`), its description «Встанови {name},
-    перш ніж починати тред.», «Онови {name}, перш ніж починати тред.», and bb's
-    version sentence after it «Встановлено версію {name}; потрібна версія
-    {name2} або новіша.», «Встановлено версію {name}; потрібна новіша версія.»,
-    «Потрібна версія {name} або новіша.»; the provider's name as written.
+    -> 0.41.0" has no words and stays as it is). The composer's notice of a
+    provider whose CLI is missing or too old (#294): its title «{name} не
+    встановлено», «Потрібне оновлення {name}» and its button «Встановити
+    {name}», «Оновити {name}» (shown when bb has an install action; name hints
+    of the place `provider-notice`), its description «Встанови {name}, перш ніж
+    починати тред.», «Онови {name}, перш ніж починати тред.», and bb's version
+    sentence after it «Встановлено версію {name}; потрібна версія {name2} або
+    новіша.», «Встановлено версію {name}; потрібна новіша версія.», «Потрібна
+    версія {name} або новіша.»; the provider's name as written.
 
 ## Sentences split into pieces (rows.json)
 
