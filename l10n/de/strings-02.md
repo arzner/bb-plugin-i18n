@@ -780,6 +780,7 @@
 | Environments | Umgebungen | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Environments \& Cloud | Umgebungen \& Cloud | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Error | Fehler | plugin account-pool, thread-detail (label, text) | `src/bb-0.50-17.json` |
+| error | Fehler<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written | `context.json` |
 | Error details | Fehlerdetails | index (text) | `src/bb-0.50-02.json` |
 | Error event | Fehlerereignis |  | `src/bb-0.50-08.json` |
 | Estimated context | Geschätzter Kontext | thread-detail (text) | `src/bb-0.50-22.json` |

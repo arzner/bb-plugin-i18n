@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.49 (bb 0.52.0)
+## 0.12.50 (bb 0.52.0)
 
 - A work summary of several concepts reads in the interface language in
   all nine languages (#263): "Explored 3 files, 1 search, edited 2 files,
@@ -21,7 +21,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
     starts with its verb („Plan 2-mal aktualisiert“ keeps its noun's
     capital). A summary with a concept no template reads stays English
     whole: "Ran {name}" no longer takes "2 commands, explored 1 file" for a
-    name.
+    name. Only bb's shape is a summary (each concept a verb and counts):
+    a command or a section named "Ran npm test, edited 2 files" reads as
+    before. A summary past a label's 240 characters is read too.
   - A group's header shows its first concept's row, the later concepts
     after its last piece (`rows.ts`: a row's last slot takes a piece that
     goes on with them).
@@ -33,13 +35,38 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
     groups of several kinds ("Waiting for approval on 1 command, 2 file
     changes", "Denied 1 command, 1 tool"). Rows for the group headers of
     plan updates ("Updated" + "plan 2 times", which read 更新日時 in
-    Japanese), web research and approval groups, "Denied" included.
+    Japanese), web research and approval groups, "Denied" included; in
+    Russian for deleted, renamed and generated groups («Удалено:» + «2
+    файла», not «Удалён 2 файла»), in German for files being renamed.
   - The template matcher skips a template whose English starts with
     another character than the label: a label that reaches the templates
     is looked up about a third faster than before, with 44 more English
     templates per language.
   - The stale exact entries "Edited 1 file" and "Edited 2 files" (Russian,
     German) read as the new template does.
+
+## 0.12.49 (bb 0.52.0)
+
+- The child threads card's toggle reads in every language (#270): its
+  hint for screen readers "3 active child threads" («Активные дочерние
+  треды (3)», „3 aktive Unter-Threads“), worded like the card's "Collapse
+  3 child threads", and, while a child waits for an answer, "3 active
+  child threads, needs input: <title>: <question>" with bb's words
+  translated and the child's title and question kept exactly as written,
+  at any length and on several lines (a private-use stand-in in their
+  place while the template reads the rest).
+- The status word of a single timeline row that failed or was
+  interrupted reads in every language (#271): "Ran command npm test 3s
+  error" → «… 3s ошибка», „… 3s Fehler“, 「… 3s エラー」, with the words of
+  the work summary's status (#264). A context entry of a new shape
+  (`markup: timeline-row-status`, the decoration's last span in a row's
+  title) translates it, not a general key: a plugin's lowercase "error"
+  stays as written. The row's hint "(error)", "(3s, error)" is read like a
+  summary's where the row shows one of bb's labels alone («Не удалось
+  сгенерировать изображение (ошибка)», «Файл прочитан (3s, ошибка)»); a
+  row with an agent's command, path or description keeps its hint as
+  written, and a provider's label alone ("Read file") with a status is no
+  longer taken for one.
 
 ## 0.12.48 (bb 0.52.0)
 

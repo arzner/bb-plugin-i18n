@@ -291,6 +291,7 @@
 | Environments | Середовища | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Environments \& Cloud | Середовища й хмара | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Error | Помилка | plugin account-pool, thread-detail (label, text) | `src/bb-0.51-02.json` |
+| error | помилка<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written | `context.json` |
 | Error details | Подробиці помилки | index (text) | `src/bb-0.51-02.json` |
 | Estimated context | Приблизний контекст | thread-detail (text) | `src/bb-0.51-02.json` |
 | Even with main | На рівні з main |  | `src/bb-0.51-11.json` |
@@ -838,6 +839,7 @@
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
 | Interface | Інтерфейс | SettingsView (title) | `src/bb-0.51-03.json` |
 | Interrupt (Control C) | Перервати (Control C) | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
+| interrupted | перервано<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
 | Interrupted fetch: | Перерване отримання: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted image generation | Генерацію зображення перервано | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted subagent: | Субагента перервано: | thread-detail (text) | `src/bb-0.51-03.json` |

@@ -100,6 +100,13 @@
     ]
   },
   {
+    "why": "Translated by templates that spell out the value of one of bb's helpers in a slot (thread-detail `Xt`: \"child thread\" or \"child threads\", #270), so a template's words stand where bb's shape has a slot and the shape check cannot see it: \"{n} active child thread|{n} active child threads\", \"{n} active child thread, needs input: {name}|…\".",
+    "shapes": [
+      "{} active {}",
+      "{} active {}, needs input: {}: {}"
+    ]
+  },
+  {
     "why": "Not looked at yet: bb 0.52.0's templates that had no template in any language when this list began (#273). Take a shape out when it gets a template, or move it to a group with its reason.",
     "shapes": [
       "\"availableModels\" contained a non-string entry ({}); the entry was ignored.",
@@ -1084,8 +1091,6 @@
       "{} [&_[data-icon-root]]:size-[13px] max-md:pointer-coarse:[&_[data-icon-root]]:size-[16px]",
       "{} [&_[data-icon-root]]:size-[16px] max-md:pointer-coarse:[&_[data-icon-root]]:size-[20px]",
       "{} account",
-      "{} active {}",
-      "{} active {}, needs input: {}: {}",
       "{} agents",
       "{} agents working",
       "{} ahead",

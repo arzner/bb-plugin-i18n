@@ -48,6 +48,8 @@
   { "en": "Open workspace in {name}", "zh-TW": "在 {name} 中開啟工作區" },
   { "en": "Ran {n} tool|Ran {n} tools", "zh-TW": "已執行 {n} 個工具" },
   { "en": "Collapse {n} child thread|Collapse {n} child threads", "zh-TW": "收合 {n} 個子對話" },
+  { "en": "{n} active child thread|{n} active child threads", "zh-TW": "{n} 個進行中的子對話" },
+  { "en": "{n} active child thread, needs input: {name}|{n} active child threads, needs input: {name}", "zh-TW": "{n} 個進行中的子對話，需要輸入：{name}" },
   { "en": "Allow network connection to {name}?", "zh-TW": "允許與 {name} 建立網路連線？" },
   { "en": "Tool: {name}", "zh-TW": "工具：{name}" },
   { "en": "Permission: Read {n} path|Permission: Read {n} paths", "zh-TW": "權限：讀取 {n} 個路徑" },

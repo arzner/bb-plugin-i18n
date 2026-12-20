@@ -717,6 +717,7 @@ machine's name stay as bb wrote them: "há 3 h · Server".
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | Pergunta 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 de 3 |
 | {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 de 3, Pergunta 2 de 3 |
+| {n} active child thread(s), and while a child waits for an answer ", needs input: &lt;title&gt;: &lt;question&gt;" (the child threads card's toggle, its hint for screen readers, #270; the child's title and question stay as written) | 1 conversa filha ativa, 3 conversas filhas ativas; 3 conversas filhas ativas, aguardando resposta: &lt;title&gt;: &lt;question&gt; |
 
 ## The timeline's leads and parent changes (#201)
 
@@ -729,6 +730,7 @@ machine's name stay as bb wrote them: "há 3 h · Server".
 | file changes, web search | alterações de arquivos, busca na web |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | atribuída a, liberada de, transferida para |
 | &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | atribuída à conversa mãe, liberada da conversa mãe, transferida para a conversa mãe |
+| error / interrupted (bb's status after a single row of an agent's work that failed or was interrupted, "Ran command npm test 3s error"; a context entry, `markup: timeline-row-status`, no general entry: a plugin's lowercase "error" stays as written; #271) | erro, interrompido (as the summary's «{n} erro», «{n} interrompido»); the hint «Arquivo lido (3s, erro)» |
 
 The verbs of a parent change agree with «conversa» (feminine). bb's fallback "parent" (a change that names no parent) is a row entry per verb (#213); «a» and «de» contract with the article, so they move to the parent's piece: «atribuída» + «à conversa mãe», «liberada» + «da conversa mãe», «transferida para» + «a conversa mãe».
 

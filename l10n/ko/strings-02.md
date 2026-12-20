@@ -291,6 +291,7 @@
 | Environments | 환경 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Environments \& Cloud | 환경 및 클라우드 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Error | 오류 | plugin account-pool, thread-detail (label, text) | `src/bb-0.51-02.json` |
+| error | 오류<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written | `context.json` |
 | Error details | 오류 세부 정보 | index (text) | `src/bb-0.51-02.json` |
 | Estimated context | 예상 컨텍스트 | thread-detail (text) | `src/bb-0.51-02.json` |
 | Even with main | main과 같음 |  | `src/bb-0.51-11.json` |
@@ -838,6 +839,7 @@
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
 | Interface | 인터페이스 | SettingsView (title) | `src/bb-0.51-03.json` |
 | Interrupt (Control C) | 중단(Control C) | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
+| interrupted | 중단<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
 | Interrupted fetch: | 가져오기 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted image generation | 이미지 생성 중단됨 | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted subagent: | 하위 에이전트 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |

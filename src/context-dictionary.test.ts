@@ -45,8 +45,25 @@ function placeOf(entry: ContextEntry): string {
       // (launcherRow `h`); a label in an element of its own is no neighbour.
       return `<span id="label" aria-hidden="true"><svg data-icon="${escape(entry.value)}" data-icon-root=""></svg>${escape(entry.en)}</span>`;
     case "markup":
-      return githubMarkup(entry.value, escape(entry.en));
+      return entry.value === "timeline-row-status"
+        ? timelineRowStatus(escape(entry.en))
+        : githubMarkup(entry.value, escape(entry.en));
   }
+}
+
+/**
+ * A single timeline row of an agent's work that failed (bb 0.52
+ * thread-detail `bL`, `yL`, `mL`): the row's pieces, then its status
+ * decoration, the duration and bb's word with id "label".
+ */
+function timelineRowStatus(word: string): string {
+  return (
+    `<div data-timeline-row-id="row-1"><span class="min-w-0 max-w-full text-sm leading-5 inline-flex items-baseline gap-1 overflow-hidden whitespace-nowrap" title="Ran command npm test (3s, ${word})">` +
+    `<span class="shrink-0 whitespace-pre text-muted-foreground">Ran command</span> ` +
+    `<span class="min-w-0 truncate whitespace-pre font-medium text-foreground opacity-70">npm test</span> ` +
+    `<span class="shrink-0 whitespace-pre text-subtle-foreground inline-flex items-baseline gap-1"><span class="tabular-nums">3s</span>` +
+    `<span id="label" class="font-mono text-xs font-normal leading-none text-subtle-foreground ml-px opacity-75">${word}</span></span></span></div>`
+  );
 }
 
 /** The dot of bb 0.52's GitHub plugin (`Te`) before a state. */

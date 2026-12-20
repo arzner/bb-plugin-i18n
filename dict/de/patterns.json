@@ -91,6 +91,8 @@
   { "en": "Ran {n} command|Ran {n} commands", "de": "Ausgeführt: {n} Befehl|Ausgeführt: {n} Befehle" },
   { "en": "Ran {n} tool|Ran {n} tools", "de": "Ausgeführt: {n} Tool|Ausgeführt: {n} Tools" },
   { "en": "Collapse {n} child thread|Collapse {n} child threads", "de": "{n} Unter-Thread einklappen|{n} Unter-Threads einklappen" },
+  { "en": "{n} active child thread|{n} active child threads", "de": "{n} aktiver Unter-Thread|{n} aktive Unter-Threads" },
+  { "en": "{n} active child thread, needs input: {name}|{n} active child threads, needs input: {name}", "de": "{n} aktiver Unter-Thread, Eingabe erforderlich: {name}|{n} aktive Unter-Threads, Eingabe erforderlich: {name}" },
   { "en": "Ran {n} plugin step|Ran {n} plugin steps", "de": "Ausgeführt: {n} Plugin-Schritt|Ausgeführt: {n} Plugin-Schritte" },
   { "en": "Nothing to update on {n} machine. {n2} offline.|Nothing to update on {n} machines. {n2} offline.", "de": "Nichts zu aktualisieren auf den erreichbaren Rechnern ({n}). Offline: {n2}." },
   { "en": "Create a worktree from {name}, and worktrees of {name2} from their default branches", "de": "Worktree aus {name} erstellen, dazu Worktrees von {name2} aus ihren Standard-Branches" },

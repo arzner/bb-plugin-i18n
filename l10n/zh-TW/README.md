@@ -55,10 +55,10 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 180 |
+| templates | 182 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 20 |
+| context-dependent translations | 22 |
 | sentences translated as one unit | 59 |
 | window titles | 40 |
 
@@ -135,6 +135,8 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Open workspace in `{name}` | 在 `{name}` 中開啟工作區 |
 | Ran `{n}` tool<br>Ran `{n}` tools | 已執行 `{n}` 個工具 |
 | Collapse `{n}` child thread<br>Collapse `{n}` child threads | 收合 `{n}` 個子對話 |
+| `{n}` active child thread<br>`{n}` active child threads | `{n}` 個進行中的子對話 |
+| `{n}` active child thread, needs input: `{name}`<br>`{n}` active child threads, needs input: `{name}` | `{n}` 個進行中的子對話，需要輸入：`{name}` |
 | Allow network connection to `{name}`? | 允許與 `{name}` 建立網路連線？ |
 | Tool: `{name}` | 工具：`{name}` |
 | Permission: Read `{n}` path<br>Permission: Read `{n}` paths | 權限：讀取 `{n}` 個路徑 |
@@ -394,6 +396,8 @@ else the string's own row applies.
 | missing — assignee, label | as the word of bb's markup "github-suggestion-hint" | 缺少 — assignee、label | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) |
 | Open | as the word of bb's markup "github-issue-state-choice" | 開啟 | the GitHub plugin: the choice "Open" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "open" (github-issue-state); the general "Open" is the action (#235) |
 | Closed | as the word of bb's markup "github-issue-state-choice" | 已關閉 | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) |
+| error | as the word of bb's markup "timeline-row-status" | 錯誤 | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
+| interrupted | as the word of bb's markup "timeline-row-status" | 已中斷 | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 
 ## Sentences translated as one unit
 

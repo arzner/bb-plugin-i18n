@@ -670,6 +670,7 @@ machine's name stay as bb wrote them: "hace 3 h · Server".
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | Pregunta 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 de 3 |
 | {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 de 3, Pregunta 2 de 3 |
+| {n} active child thread(s), and while a child waits for an answer ", needs input: &lt;title&gt;: &lt;question&gt;" (the child threads card's toggle, its hint for screen readers, #270; the child's title and question stay as written) | 1 hilo hijo activo, 3 hilos hijo activos; 3 hilos hijo activos, requiere respuesta: &lt;title&gt;: &lt;question&gt; |
 
 ## The timeline's leads and parent changes (#201)
 
@@ -682,6 +683,7 @@ machine's name stay as bb wrote them: "hace 3 h · Server".
 | file changes, web search | cambios de archivos, búsqueda web |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | asignado a, liberado de, transferido a |
 | &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | asignado al hilo padre, liberado del hilo padre, transferido al hilo padre |
+| error / interrupted (bb's status after a single row of an agent's work that failed or was interrupted, "Ran command npm test 3s error"; a context entry, `markup: timeline-row-status`, no general entry: a plugin's lowercase "error" stays as written; #271) | error, interrumpido (as the summary's «{n} error», «{n} interrumpido»; «error» reads as bb's); the hint «Archivo leído (3s, error)» |
 
 The verbs of a parent change agree with «hilo» (masculine). bb's fallback "parent" (a change that names no parent) is a row entry per verb (#213); the preposition contracts with the article, so it moves to the parent's piece: «asignado» + «al hilo padre», «liberado» + «del hilo padre», «transferido» + «al hilo padre».
 

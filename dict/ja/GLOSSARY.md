@@ -655,6 +655,7 @@ machine's name stay as bb wrote them: "3時間前 · Server".
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | 質問 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 / 3 |
 | {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 / 3、質問 2 / 3 |
+| {n} active child thread(s), and while a child waits for an answer ", needs input: &lt;title&gt;: &lt;question&gt;" (the child threads card's toggle, its hint for screen readers, #270; the child's title and question stay as written) | 3件のアクティブな子スレッド; 3件のアクティブな子スレッド、入力が必要：&lt;title&gt;: &lt;question&gt; |
 
 ## The timeline's leads and parent changes (#201)
 
@@ -667,6 +668,7 @@ machine's name stay as bb wrote them: "3時間前 · Server".
 | file changes, web search | ファイルの変更, Web 検索 |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | を親スレッドに割り当て： / を親スレッドから解除： / を親スレッドに移動： |
 | &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | を親スレッドに割り当て, を親スレッドから解除, を親スレッドに移動 (the last piece empty) |
+| error / interrupted (bb's status after a single row of an agent's work that failed or was interrupted, "Ran command npm test 3s error"; a context entry, `markup: timeline-row-status`, no general entry: a plugin's lowercase "error" stays as written; #271) | エラー, 中断 (as the summary's {n}件のエラー, {n}件の中断); the hint ファイルを読み取りました（3s、エラー）, the duration as bb writes it, 、 before the word |
 
 The verb of a parent change follows the child thread's title and ends in a full-width colon before the parent's, so the sentence reads in Japanese order without moving the links. bb's fallback "parent" (a change that names no parent) is a row entry per verb (#213): the verb names the parent thread already, so it drops its colon and the piece of "parent" stays empty («を親スレッドに割り当て»).
 

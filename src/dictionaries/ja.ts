@@ -4970,6 +4970,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Ran {n} command|Ran {n} commands", text: "実行しました：{n}件のコマンド" },
   { en: "Ran {n} tool|Ran {n} tools", text: "実行しました：{n}個のツール" },
   { en: "Collapse {n} child thread|Collapse {n} child threads", text: "{n}件の子スレッドを折りたたむ" },
+  { en: "{n} active child thread|{n} active child threads", text: "{n}件のアクティブな子スレッド" },
+  { en: "{n} active child thread, needs input: {name}|{n} active child threads, needs input: {name}", text: "{n}件のアクティブな子スレッド、入力が必要：{name}" },
   { en: "Ran {n} plugin step|Ran {n} plugin steps", text: "実行しました：{n}件のプラグインステップ" },
   { en: "Nothing to update on {n} machine. {n2} offline.|Nothing to update on {n} machines. {n2} offline.", text: "オンラインのマシン（{n}）に更新はありません。オフライン：{n2}。" },
   { en: "Create a worktree from {name}, and worktrees of {name2} from their default branches", text: "{name} からワークツリーを作成し、{name2} はそれぞれのデフォルトブランチからワークツリーを作成" },
@@ -5153,6 +5155,8 @@ export const context: readonly ContextEntry[] = [
   { en: "missing — assignee, label", text: "未設定 — assignee、label", condition: "markup", value: "github-suggestion-hint", note: "the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235)" },
   { en: "Open", text: "オープン", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)" },
   { en: "Closed", text: "クローズ", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
+  { en: "error", text: "エラー", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that failed, in a thread's timeline (\"Ran command npm test 3s error\", #271); the same word elsewhere (a plugin's state or value) stays as written" },
+  { en: "interrupted", text: "中断", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written" },
 ];
 
 export const titles: readonly TitleEntry[] = [

@@ -4536,6 +4536,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Ran {n} command|Ran {n} commands", text: "Виконано: {n} команда|Виконано: {n} команди|Виконано: {n} команд|Виконано: {n} команди" },
   { en: "Ran {n} tool|Ran {n} tools", text: "Виконано: {n} інструмент|Виконано: {n} інструменти|Виконано: {n} інструментів|Виконано: {n} інструмента" },
   { en: "Collapse {n} child thread|Collapse {n} child threads", text: "Згорнути дочірні треди ({n})" },
+  { en: "{n} active child thread|{n} active child threads", text: "Активні дочірні треди ({n})" },
+  { en: "{n} active child thread, needs input: {name}|{n} active child threads, needs input: {name}", text: "Активні дочірні треди ({n}), потрібне введення: {name}" },
   { en: "Ran {n} plugin step|Ran {n} plugin steps", text: "Виконано: {n} крок плагіна|Виконано: {n} кроки плагіна|Виконано: {n} кроків плагіна|Виконано: {n} кроку плагіна" },
   { en: "Nothing to update on {n} machine. {n2} offline.|Nothing to update on {n} machines. {n2} offline.", text: "На машинах у мережі ({n}) нічого оновлювати. Не в мережі: {n2}." },
   { en: "Create a worktree from {name}, and worktrees of {name2} from their default branches", text: "Створити робоче дерево з {name}, а для {name2} — робочі дерева з їхніх гілок за замовчуванням" },
@@ -4720,6 +4722,8 @@ export const context: readonly ContextEntry[] = [
   { en: "Open", text: "Відкрито", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)" },
   { en: "Closed", text: "Закрито", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
   { en: "Assignee", text: "Кому", condition: "markup", value: "github-list-header", note: "the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Виконавець» is wider than the column and runs into the next header, \"Status\" (#240)" },
+  { en: "error", text: "помилка", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that failed, in a thread's timeline (\"Ran command npm test 3s error\", #271); the same word elsewhere (a plugin's state or value) stays as written" },
+  { en: "interrupted", text: "перервано", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written" },
 ];
 
 export const titles: readonly TitleEntry[] = [

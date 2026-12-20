@@ -749,6 +749,7 @@
 | Environments | 环境 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Environments \& Cloud | 环境与云 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Error | 错误 | plugin account-pool, thread-detail (label, text) | `src/bb-0.51-13.json` |
+| error | 错误<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written | `context.json` |
 | Error details | 错误详情 | index (text) | `src/bb-0.51-06.json` |
 | Error event | 错误事件 |  | `src/bb-0.51-02.json` |
 | Estimated context | 估计上下文 | thread-detail (text) | `src/bb-0.51-13.json` |

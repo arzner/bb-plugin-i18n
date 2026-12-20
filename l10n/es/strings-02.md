@@ -290,6 +290,7 @@
 | Environments | Entornos | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Environments \& Cloud | Entornos y nube | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Error | *same as English* | plugin account-pool, thread-detail (label, text) | `src/bb-0.51-02.json` |
+| error | *kept in English as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written | `context.json` |
 | Error details | Detalles del error | index (text) | `src/bb-0.51-02.json` |
 | Estimated context | Contexto estimado | thread-detail (text) | `src/bb-0.51-02.json` |
 | Even with main | Al día con main |  | `src/bb-0.51-11.json` |
@@ -837,6 +838,7 @@
 | Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
 | Interface | Interfaz | SettingsView (title) | `src/bb-0.51-03.json` |
 | Interrupt (Control C) | Interrumpir (Control C) | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
+| interrupted | interrumpido<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
 | Interrupted fetch: | Obtención interrumpida: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted image generation | Generación de imagen interrumpida | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted subagent: | Subagente interrumpido: | thread-detail (text) | `src/bb-0.51-03.json` |

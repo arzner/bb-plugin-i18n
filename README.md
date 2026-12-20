@@ -393,6 +393,18 @@ thread with three children, and reads «Свернуть треды «3 child»�
 card's «Свернуть дочерние треды (3)». While the title is being edited the
 row shows none, and a hint bb writes meanwhile (the toggle is hidden
 then) reads as it reads; it is read again when the title comes back.
+The child threads card's own toggle above the composer
+(`#thread-prompt-banner-child-threads-toggle`) has the hint "3 active
+child threads", a count template like any label's; while a child waits
+for an answer (the card folded) bb adds the child's title and its
+question, "3 active child threads, needs input: <title>: <question>"
+(#270). Both are a person's and an agent's words, at any length and on
+any number of lines: the template "{n} active child threads, needs input:
+{name}" reads bb's words with a private-use stand-in in their place, and
+they are put back exactly as bb wrote them («Активные дочерние треды (3),
+требуется ввод: Fix the login: Run the migration?»), or the hint stays
+English. A question that is bb's own prompt ("Plan ready for review")
+stays as written there too.
 
 Some of these hints have no "section" in them, and a template for them
 would match far too much: "Open <title>" over a thread's row, "New thread
@@ -1266,7 +1278,24 @@ placeholders:
   again, with full-width parentheses after Chinese or Japanese text
   («已运行 2 条命令（1 个错误）»), or, where the summary stays English or
   only a template with a name reads it ("Ran {name}"), the whole hint
-  stays English (`src/summary-status.ts`).
+  stays English (`src/summary-status.ts`). A single row of an agent's work
+  that failed or was interrupted ends the same way (#271): bb's word
+  "error" or "interrupted" as the decoration's last span, the duration
+  before it when bb knows it ("Ran command npm test 3s error"), translated
+  by a [context entry](#context-dependent-translations) of every language
+  (`markup: timeline-row-status`), not by a general key, which would take
+  every other lowercase "error" too; its hint "(error)", "(3s, error)" is
+  read like a summary's where the row shows one of bb's labels alone (a
+  provider's label of a tool that ran, an image's failed or interrupted
+  generation), the duration as bb wrote it («Не удалось сгенерировать
+  изображение (ошибка)», «Файл прочитан (3s, ошибка)»,
+  «ファイルを読み取りました（3s、エラー）»); a row that holds an agent's
+  words (a command, a path, a command's description, a system row's
+  message, whose error bb writes in the destructive colour) keeps its
+  hint as written whole, also one that reads like a key ("Build (3s,
+  error)") or a template ("Ran (3s, error)"). A command's description that
+  reads exactly like a provider's label ("Read file") cannot be told from
+  that label and is read as it.
 - `|` in `en` separates English spellings (singular and plural); any of them
   matches.
 - `|` in the translation separates plural forms in the CLDR order of the
@@ -1529,7 +1558,7 @@ holds such entries, each with exactly one condition:
 - `markup`: the label is the word of one of bb's shapes, named in
   `CONTEXT_MARKUPS` (`src/context.ts`), each a selector of the element
   that holds the word as a text node of its own (`CONTEXT_MARKUP_SELECTORS`
-  in `src/translate.ts`), all in the GitHub plugin
+  in `src/translate.ts`), all but the last in the GitHub plugin
   (`[data-bb-plugin="github"]`, #221):
   - `github-pr-state`: a pull request's state, in its header and in the
     list: bb's Badge (`div.rounded-md`) led by the state's dot, an empty
@@ -1561,6 +1590,13 @@ holds such entries, each with exactly one condition:
     requests, a span of its uppercase header row ("Assignee", #240,
     shorter where the general word is wider than its 80 px column); a
     label "Assignee" beside a label "Status" is none.
+  - `timeline-row-status`: bb's status after a single row of an agent's
+    work in a thread's timeline that failed or was interrupted ("error",
+    "interrupted", #271): the last span of the decoration right in the
+    row's title, mono and dimmed (`TIMELINE_ROW_STATUS_SELECTOR`, bb
+    0.52 thread-detail `yL`, `mL`), the duration before it in a span of
+    its own. A plugin's lowercase "error" (a state, a tone, a value) and
+    an agent's piece of a row that reads "error" are none.
 
   The search suggestions under the plugin's filter show "open", "closed"
   and "merged" after the same dot, in a plain button, as the values the
@@ -2149,10 +2185,6 @@ section.
   In a group's header without a row for its first concept ("Ran" + "2
   commands, …"), the verb and the rest read as two labels, in English's
   order.
-- The status word of a single row of an agent's work that failed or was
-  interrupted ("error", "interrupted" after "Ran command npm test") stays
-  English (#271); a work summary's status ("1 error", "2 errors, 1
-  interrupted") is translated (#264).
 - A sidebar hint with a name is translated by a template while the whole
   hint is 240 characters or shorter, the ceiling of every template; a
   thread title (up to 200 characters in bb) fits in "Collapse <title>

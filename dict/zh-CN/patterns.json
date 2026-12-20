@@ -94,6 +94,8 @@
   { "en": "Ran {n} command|Ran {n} commands", "zh-CN": "已运行 {n} 条命令" },
   { "en": "Ran {n} tool|Ran {n} tools", "zh-CN": "已运行 {n} 个工具" },
   { "en": "Collapse {n} child thread|Collapse {n} child threads", "zh-CN": "收起 {n} 个子对话" },
+  { "en": "{n} active child thread|{n} active child threads", "zh-CN": "{n} 个活跃的子对话" },
+  { "en": "{n} active child thread, needs input: {name}|{n} active child threads, needs input: {name}", "zh-CN": "{n} 个活跃的子对话，需要输入：{name}" },
   { "en": "Ran {n} plugin step|Ran {n} plugin steps", "zh-CN": "已运行 {n} 个插件步骤" },
   { "en": "Nothing to update on {n} machine. {n2} offline.|Nothing to update on {n} machines. {n2} offline.", "zh-CN": "{n} 台在线机器上都没有需要更新的内容。离线：{n2}。" },
   { "en": "Create a worktree from {name}, and worktrees of {name2} from their default branches", "zh-CN": "从 {name} 创建工作树，并从 {name2} 各自的默认分支创建工作树" },

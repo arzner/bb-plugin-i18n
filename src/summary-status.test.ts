@@ -58,13 +58,29 @@ describe("the status in a work summary's hint (summary-status.ts)", () => {
     ["Explored 2 files, 1 search (2 errors, 1 interrupted)", "Explored 2 files, 1 search", "2 errors, 1 interrupted"],
     ["Edited 3 files (4 interrupted)", "Edited 3 files", "4 interrupted"],
   ])("splits %j", (hint, summary, status) => {
-    expect(splitSummaryStatus(hint)).toEqual({ summary, status });
+    expect(splitSummaryStatus(hint)).toEqual({ summary, status, single: false, duration: null });
+  });
+
+  it.each([
+    ["Ran command npm test (error)", "Ran command npm test", "error", null],
+    ["Image generation failed (error)", "Image generation failed", "error", null],
+    ["Read file (3s, interrupted)", "Read file", "interrupted", "3s"],
+    ["Ran tool Bash (1m 5s, error)", "Ran tool Bash", "error", "1m 5s"],
+    ["Fetched: https://example.com (2h 7s, error)", "Fetched: https://example.com", "error", "2h 7s"],
+    ["Asked Which one? (interrupted)", "Asked Which one?", "interrupted", null],
+  ])("splits a single row's status in %j (#271)", (hint, summary, status, duration) => {
+    expect(splitSummaryStatus(hint)).toEqual({ summary, status, single: true, duration });
   });
 
   it.each([
     "Ran 2 commands",
     "Ran command npm test (3s)",
-    "Ran command npm test (error)",
+    "Ran command npm test (errors)",
+    "Ran command npm test (Error)",
+    "Ran command npm test (3s error)",
+    "Ran command npm test (3 s, error)",
+    "Ran command npm test (error, 3s)",
+    "Ran command npm test (1 error, interrupted)",
     "Ran subagent: Explore the code (Explore)",
     "Ran 2 commands (1 interrupted, 2 errors)",
     "Ran 2 commands (1 errors and more)",

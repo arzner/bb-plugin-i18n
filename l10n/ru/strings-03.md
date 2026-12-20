@@ -593,6 +593,7 @@
 | Interactive preview of the bb app | Интерактивный предпросмотр приложения bb |  | `src/wave2-03.json` |
 | Interface | Интерфейс | SettingsView (title) | `src/wave5.json` |
 | Interrupt (Control C) | Прервать (Control C) | ThreadTerminalView (label) | `src/bb-0.50.json` |
+| interrupted | прервано<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
 | Interrupted fetch: | Прерванное получение: | thread-detail (text) | `src/wave2-09.json` |
 | Interrupted image generation | Генерация изображения прервана | thread-detail (text) | `src/bb-0.50.json` |
 | Interrupted image view: | Прерванный просмотр изображения: |  | `src/wave2-09.json` |

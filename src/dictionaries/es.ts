@@ -4447,6 +4447,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Open workspace in {name}", text: "Abrir espacio de trabajo en {name}" },
   { en: "Ran {n} tool|Ran {n} tools", text: "{n} herramienta ejecutada|{n} herramientas ejecutadas" },
   { en: "Collapse {n} child thread|Collapse {n} child threads", text: "Contraer {n} hilo hijo|Contraer {n} hilos hijo" },
+  { en: "{n} active child thread|{n} active child threads", text: "{n} hilo hijo activo|{n} hilos hijo activos" },
+  { en: "{n} active child thread, needs input: {name}|{n} active child threads, needs input: {name}", text: "{n} hilo hijo activo, requiere respuesta: {name}|{n} hilos hijo activos, requiere respuesta: {name}" },
   { en: "Allow network connection to {name}?", text: "¿Permitir la conexión de red a {name}?" },
   { en: "Tool: {name}", text: "Herramienta: {name}" },
   { en: "Permission: Read {n} path|Permission: Read {n} paths", text: "Permiso: leer {n} ruta|Permiso: leer {n} rutas|Permiso: leer {n} rutas" },
@@ -4681,6 +4683,8 @@ export const context: readonly ContextEntry[] = [
   { en: "Open", text: "Abierta", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Open\" of an issue's state (a dot and the word) in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"open\" (github-issue-state); the general \"Open\" is the action (#235)" },
   { en: "Closed", text: "Cerrada", condition: "markup", value: "github-issue-state-choice", note: "the GitHub plugin: the choice \"Closed\" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's \"closed\" (github-issue-state) (#235)" },
   { en: "Assignee", text: "Asignado", condition: "markup", value: "github-list-header", note: "the GitHub plugin: the uppercase column header of the list of issues and pull requests, a column 80 px wide at 11 px; the general «Responsable» is wider than the column and runs into the next header, \"Status\" (#240)" },
+  { en: "error", text: "error", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that failed, in a thread's timeline (\"Ran command npm test 3s error\", #271); the same word elsewhere (a plugin's state or value) stays as written" },
+  { en: "interrupted", text: "interrumpido", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written" },
 ];
 
 export const titles: readonly TitleEntry[] = [

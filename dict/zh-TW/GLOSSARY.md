@@ -779,6 +779,7 @@ machine's name stay as bb wrote them: "3 小時前 · Server".
 | Question {n} (bb's label of a question's tab when the agent gave none; the agent's own short label stays as written) | 問題 2 |
 | {n} of {n} (the counter beside the tabs, a row entry) | 1 / 3 |
 | {n} of {n} and Question {n} of {n} (a parent thread with several child threads waiting: the counter between "Previous question" and "Next question", one text there, and the screen readers' announcement) | 1 / 3、問題 2 / 3 |
+| {n} active child thread(s), and while a child waits for an answer ", needs input: &lt;title&gt;: &lt;question&gt;" (the child threads card's toggle, its hint for screen readers, #270; the child's title and question stay as written) | 3 個進行中的子對話; 3 個進行中的子對話，需要輸入：&lt;title&gt;: &lt;question&gt; |
 
 ## The timeline's leads and parent changes (#201)
 
@@ -791,6 +792,7 @@ machine's name stay as bb wrote them: "3 小時前 · Server".
 | file changes, web search | 檔案變更, 網頁搜尋 |
 | &lt;thread&gt; assigned to / released from / transferred to &lt;parent&gt; (a parent change; both threads stay as written) | 已指派給, 已脫離, 已轉移給 |
 | &lt;thread&gt; assigned to / released from / transferred to parent (bb's fallback when a change names no parent; a row entry per verb, the thread kept) | 已指派給父對話, 已脫離父對話, 已轉移給父對話 (the last piece empty) |
+| error / interrupted (bb's status after a single row of an agent's work that failed or was interrupted, "Ran command npm test 3s error"; a context entry, `markup: timeline-row-status`, no general entry: a plugin's lowercase "error" stays as written; #271) | 錯誤, 已中斷 (as the summary's {n} 個錯誤, {n} 個已中斷); the hint 已讀取檔案（3s、錯誤）, the duration as bb writes it, 、 before the word |
 
 bb's fallback "parent" (a change that names no parent) is a row entry per verb (#213), the whole phrase in the verb's piece and the piece of "parent" empty, since bb spaces a timeline row's pieces with CSS: «已指派給父對話», «已脫離父對話», «已轉移給父對話».
 
