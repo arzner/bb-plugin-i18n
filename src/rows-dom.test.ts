@@ -335,6 +335,71 @@ describe("what a row never touches", () => {
   });
 });
 
+/**
+ * A row and the controls bb renders (#164): a button, a link, an item of a
+ * list or a menu, a tab is one label. A row's translated piece in one has
+ * the whole row in it; a value in a control of its own still completes the
+ * row around it.
+ */
+describe("a row and the controls bb renders (#164)", () => {
+  const PIECES = ["Waiting for approval", "to run", "ls"];
+  const ALONE = ["Ожидание одобрения (отдельно)", "to run", "ls"];
+  const shown = () => [...root.querySelectorAll("#list span")].map((span) => span.textContent);
+
+  it.each([
+    ["buttons", "button", ' type="button"'],
+    ["links", "a", ' href="/x"'],
+    ["elements with a button's role", "div", ' role="button"'],
+    ["elements with a link's role", "div", ' role="link"'],
+    ["options", "div", ' role="option"'],
+    ["menu items", "div", ' role="menuitem"'],
+    ["checkbox menu items", "div", ' role="menuitemcheckbox"'],
+    ["radio menu items", "div", ' role="menuitemradio"'],
+    ["tabs", "div", ' role="tab"'],
+  ])("never takes its pieces from %s side by side", (_, tag, attributes) => {
+    root.innerHTML = `<div id="list">${PIECES.map((text) => `<${tag}${attributes}><span>${text}</span></${tag}>`).join("")}</div>`;
+    start();
+    expect(shown()).toEqual(ALONE);
+  });
+
+  it("translates a row one control holds whole", () => {
+    root.innerHTML = `<div id="list"><button type="button"><span>Waiting for approval</span> <span>to run</span> <span>ls</span></button></div>`;
+    start();
+    expect(shown()).toEqual(["Ожидание одобрения", "на запуск", "ls"]);
+  });
+
+  it.each([
+    ["a link", `<a href="/x"><span>ls</span></a>`],
+    ["a button", `<button type="button"><span>ls</span></button>`],
+  ])("takes a value in %s of its own", (_, value) => {
+    root.innerHTML = `<div><span id="list"><span>Waiting for approval</span> <span>to run</span> ${value}</span></div>`;
+    start();
+    expect(shown()).toEqual(["Ожидание одобрения", "на запуск", "ls"]);
+  });
+
+  it("leaves a row whose translated piece is in a control that does not hold the row", () => {
+    root.innerHTML = `<div><span id="list"><a href="/x"><span>Waiting for approval</span></a> <span>to run</span> <span>ls</span></span></div>`;
+    start();
+    expect(shown()).toEqual(ALONE);
+  });
+
+  it("reads a link without an address as no control", () => {
+    root.innerHTML = `<div><span id="list"><a><span>Waiting for approval</span></a> <span>to run</span> <span>ls</span></span></div>`;
+    start();
+    expect(shown()).toEqual(["Ожидание одобрения", "на запуск", "ls"]);
+  });
+
+  it("does not join a button bb adds beside a row word's button later, as on a first render", async () => {
+    const button = (text: string) => `<button type="button"><span>${text}</span></button>`;
+    const build = () => void (root.innerHTML = `<div id="list">${button(PIECES[0]!)}${button(PIECES[1]!)}</div>`);
+    const { late, first } = await lateAndFirst(() => start(), build, () => {
+      document.getElementById("list")!.insertAdjacentHTML("beforeend", button(PIECES[2]!));
+    });
+    expect(first).toEqual(ALONE);
+    expect(late).toEqual(first);
+  });
+});
+
 describe("restoring and bb's later changes", () => {
   it("restores every piece when translation is turned off", () => {
     const row = timelineRow("Waiting for approval", "to run", "ls");

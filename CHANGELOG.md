@@ -3,6 +3,27 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.61 (bb 0.52.0)
+
+- A row never takes its pieces from separate controls (#164): a
+  translated piece in a button, a link, an item of a list or a menu, or a
+  tab has the whole row in that control. In the Git panel's branch list,
+  branches named "New" and "branch" side by side read as two labels, as
+  each does alone, no longer as «Новая ветка» with the button's `title`
+  and value still "branch". The branch picker's own "New branch" (one
+  button, two spans) stays one row, and a value in a control of its own
+  (a thread's link, the recipient's mention after "Sent to") still
+  completes the row around it.
+- A row word whose row is held by a row before it, or that finds no row
+  while bb's moved row is checked, waits where it looked, as on a first
+  render (#250). When bb takes that row apart in the same update, the
+  word takes its row: "Waiting for approval to run New", changed off the
+  page and put back beside "branch assigned to parent", now reads
+  «Ожидание одобрения other to run Новая ветка назначено parent», as a
+  first render does, whatever order bb puts the rows back in and whether
+  the second row stood there already. README → Known limitations no
+  longer lists it.
+
 ## 0.12.60 (bb 0.52.0)
 
 - The descriptions of a provider's update notices in the compose area
