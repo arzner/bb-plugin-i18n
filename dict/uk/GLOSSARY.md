@@ -434,9 +434,9 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    «Досліджує {n} файл» (in progress), one|few|many|other. The same text
    serves the header as one text node (`patterns.json`). A header that counts
    several kinds ("Explored 2 files, 1 search") declines every count on its
-   own: «Досліджено: 2 файли, 1 пошук» (`{list}`, #122). A summary that also
-   names other work ("…, edited 2 files, ran 1 command") stays English (#263);
-   in a group's header, only after the verb.
+   own: «Досліджено: 2 файли, 1 пошук» (`{list}`, #122).
+   A summary that also names other work ("…, edited 2 files, ran 1
+   command"): item 10.
    The status of a summary's steps after it ("1 error", "2 errors, 1
    interrupted", #264): «{n} помилка / помилки / помилок», «перервано: {n}»
    (the steps are of any kind, so the colon spares the agreement), both
@@ -451,6 +451,25 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    #189): «Надіслано в тред » + the recipient's thread link, the counterpart of
    «Повідомлення від» ("Message from"); the title is a fixed slot and stays as
    written.
+10. **Work summaries** (#263). One concept per kind of work, a colon after
+    the participle as in items 4 and 6: «Створено / Видалено / Змінено /
+    Перейменовано: {n} файл», «Переглянуто / Згенеровано: {n} зображення»,
+    «Запущено: {n} субагент», «Виконано: {n} інструмент / крок плагіна»,
+    «План оновлено {n} раз / рази / разів»; web research «Досліджено в
+    інтернеті: 2 пошукові запити, 1 вебсторінка» («в інтернеті» keeps it
+    apart from exploration). In progress, a verb with the count as its
+    object where the noun reads the same («Створює / Видаляє / Редагує /
+    Перейменовує {n} файл», «Переглядає / Генерує {n} зображення»,
+    «Досліджує в інтернеті: …»), a colon after «Виконується» («Виконується:
+    {n} команда / субагент / інструмент / крок плагіна»), «Оновлення
+    плану». A summary of several concepts joins them with «; » and
+    lowercases every one after the first: «Досліджено: 3 файли, 1 пошук;
+    змінено: 2 файли; виконано: 1 команда». A group's header keeps the
+    pieces of its first concept and adds the rest after the second piece;
+    images being generated read «Генерує» + «2 зображення» (the bare noun
+    «Генерація» takes no count). Approval groups of several kinds:
+    «Очікування схвалення: 1 команда, 2
+    зміни у файлах», «Відхилено: 1 команда, 1 інструмент».
 
 ## Decisions
 

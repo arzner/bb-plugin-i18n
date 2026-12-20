@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 133 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 163 |
+| templates | 188 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 53 |
+| sentences translated as one unit | 66 |
 | window titles | 37 |
 
 ## Strings
@@ -243,6 +243,31 @@ examples of the numbers it is used for.
 | `{n}` list<br>`{n}` lists | **1:** `{n}` Liste<br>**0, 2, 3:** `{n}` Listen |
 | Explored {list} | Erkundet: {list} |
 | Exploring {list} | Wird erkundet: {list} |
+| Created `{n}` file<br>Created `{n}` files | **1:** Erstellt: `{n}` Datei<br>**0, 2, 3:** Erstellt: `{n}` Dateien |
+| Deleted `{n}` file<br>Deleted `{n}` files | **1:** Gelöscht: `{n}` Datei<br>**0, 2, 3:** Gelöscht: `{n}` Dateien |
+| Edited `{n}` file<br>Edited `{n}` files | **1:** Bearbeitet: `{n}` Datei<br>**0, 2, 3:** Bearbeitet: `{n}` Dateien |
+| Renamed `{n}` file<br>Renamed `{n}` files | **1:** Umbenannt: `{n}` Datei<br>**0, 2, 3:** Umbenannt: `{n}` Dateien |
+| Creating `{n}` file<br>Creating `{n}` files | **1:** Wird erstellt: `{n}` Datei<br>**0, 2, 3:** Wird erstellt: `{n}` Dateien |
+| Deleting `{n}` file<br>Deleting `{n}` files | **1:** Wird gelöscht: `{n}` Datei<br>**0, 2, 3:** Wird gelöscht: `{n}` Dateien |
+| Editing `{n}` file<br>Editing `{n}` files | **1:** Wird bearbeitet: `{n}` Datei<br>**0, 2, 3:** Wird bearbeitet: `{n}` Dateien |
+| Renaming `{n}` file<br>Renaming `{n}` files | **1:** Wird umbenannt: `{n}` Datei<br>**0, 2, 3:** Wird umbenannt: `{n}` Dateien |
+| Running `{n}` command<br>Running `{n}` commands | **1:** Läuft: `{n}` Befehl<br>**0, 2, 3:** Läuft: `{n}` Befehle |
+| Ran `{n}` subagent<br>Ran `{n}` subagents | **1:** Ausgeführt: `{n}` Subagent<br>**0, 2, 3:** Ausgeführt: `{n}` Subagents |
+| Running `{n}` subagent<br>Running `{n}` subagents | **1:** Läuft: `{n}` Subagent<br>**0, 2, 3:** Läuft: `{n}` Subagents |
+| Running `{n}` tool<br>Running `{n}` tools | **1:** Läuft: `{n}` Tool<br>**0, 2, 3:** Läuft: `{n}` Tools |
+| Running `{n}` plugin step<br>Running `{n}` plugin steps | **1:** Läuft: `{n}` Plugin-Schritt<br>**0, 2, 3:** Läuft: `{n}` Plugin-Schritte |
+| Viewed `{n}` image<br>Viewed `{n}` images | **1:** Angesehen: `{n}` Bild<br>**0, 2, 3:** Angesehen: `{n}` Bilder |
+| Viewing `{n}` image<br>Viewing `{n}` images | **1:** Wird angesehen: `{n}` Bild<br>**0, 2, 3:** Wird angesehen: `{n}` Bilder |
+| Generated `{n}` image<br>Generated `{n}` images | **1:** Erzeugt: `{n}` Bild<br>**0, 2, 3:** Erzeugt: `{n}` Bilder |
+| Generating `{n}` image<br>Generating `{n}` images | **1:** Wird erzeugt: `{n}` Bild<br>**0, 2, 3:** Wird erzeugt: `{n}` Bilder |
+| Updated plan `{n}` time<br>Updated plan `{n}` times | Plan `{n}`-mal aktualisiert |
+| `{n}` search query<br>`{n}` search queries | **1:** `{n}` Suchanfrage<br>**0, 2, 3:** `{n}` Suchanfragen |
+| `{n}` plugin step<br>`{n}` plugin steps | **1:** `{n}` Plugin-Schritt<br>**0, 2, 3:** `{n}` Plugin-Schritte |
+| Researched {list} | Recherchiert: {list} |
+| Researching {list} | Wird recherchiert: {list} |
+| `{n}` file change<br>`{n}` file changes | **1:** `{n}` Dateiänderung<br>**0, 2, 3:** `{n}` Dateiänderungen |
+| Waiting for approval on {list} | Warte auf Freigabe für {list} |
+| Denied {list} | Abgelehnt: {list} |
 | `{n}` error<br>`{n}` errors | `{n}` Fehler |
 | `{n}` interrupted | `{n}` unterbrochen |
 | {list} | {list} |
@@ -427,6 +452,19 @@ Lines of the English column are spellings of the same sentence.
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | **1:** Wird erkundet: │ `{n}` Suche<br>**0, 2, 3:** Wird erkundet: │ `{n}` Suchen | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | **1:** Wird erkundet: │ `{n}` Liste<br>**0, 2, 3:** Wird erkundet: │ `{n}` Listen | timeline: header of a running group of file listings |
 | Exploring │ {list} | Wird erkundet: │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
+| Updated │ plan `{n}` time<br>Updated │ plan `{n}` times | Plan │ `{n}`-mal aktualisiert | timeline: header of a finished group of plan updates (bb splits "Updated plan 2 times" at its first space); more concepts of the summary may follow the count (#263) |
+| Updating │ plan | Plan │ wird aktualisiert | timeline: header of a running group of plan updates ("Updating plan" split at its first space); more concepts of the summary may follow (#263) |
+| Researched │ {list} | Recherchiert: │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Researching │ {list} | Wird recherchiert: │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Waiting │ for approval on {list} | Warte │ auf Freigabe für {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
+| Denied │ {list} | Abgelehnt: │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
+| Running │ `{n}` command<br>Running │ `{n}` commands | **1:** Läuft: │ `{n}` Befehl<br>**0, 2, 3:** Läuft: │ `{n}` Befehle | timeline: header of a group of running commands (bb splits "Running 2 commands" at its first space); more concepts of the summary may follow the count (#263). The colon spares the agreement of „Läuft“ with the count, as the one-node template. |
+| Running │ `{n}` subagent<br>Running │ `{n}` subagents | **1:** Läuft: │ `{n}` Subagent<br>**0, 2, 3:** Läuft: │ `{n}` Subagents | timeline: header of a group of running subagents (bb splits "Running 2 subagents" at its first space); more concepts of the summary may follow the count (#263). The colon spares the agreement of „Läuft“ with the count, as the one-node template. |
+| Running │ `{n}` tool<br>Running │ `{n}` tools | **1:** Läuft: │ `{n}` Tool<br>**0, 2, 3:** Läuft: │ `{n}` Tools | timeline: header of a group of running tools (bb splits "Running 2 tools" at its first space); more concepts of the summary may follow the count (#263). The colon spares the agreement of „Läuft“ with the count, as the one-node template. |
+| Running │ `{n}` plugin step<br>Running │ `{n}` plugin steps | **1:** Läuft: │ `{n}` Plugin-Schritt<br>**0, 2, 3:** Läuft: │ `{n}` Plugin-Schritte | timeline: header of a group of running plugin steps (bb splits "Running 2 plugin steps" at its first space); more concepts of the summary may follow the count (#263). The colon spares the agreement of „Läuft“ with the count, as the one-node template. |
+| Viewing │ `{n}` image<br>Viewing │ `{n}` images | **1:** Wird angesehen: │ `{n}` Bild<br>**0, 2, 3:** Wird angesehen: │ `{n}` Bilder | timeline: header of a group of images being viewed (bb splits "Viewing 2 images" at its first space); more concepts of the summary may follow the count (#263). As the one-node template; the bare „Sieht an“ puts its particle before the count. |
+| Generating │ `{n}` image<br>Generating │ `{n}` images | **1:** Wird erzeugt: │ `{n}` Bild<br>**0, 2, 3:** Wird erzeugt: │ `{n}` Bilder | timeline: header of a group of images being generated (bb splits "Generating 2 images" at its first space); more concepts of the summary may follow the count (#263). As the one-node template, the colon before the count. |
+| Renaming │ `{n}` file<br>Renaming │ `{n}` files | **1:** Wird umbenannt: │ `{n}` Datei<br>**0, 2, 3:** Wird umbenannt: │ `{n}` Dateien | timeline: header of a group of files being renamed (bb splits "Renaming 2 files" at its first space); more concepts of the summary may follow the count (#263). The bare „Benennt um“ puts its particle before the count. |
 | Searched files │ for `{name}` in `{name2}` | Gesucht │ nach „`{name}`“ in `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | Gesucht │ nach „`{name}`“ | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
 | Searching files │ for `{name}` in `{name2}` | Sucht │ nach „`{name}`“ in `{name2}` | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |

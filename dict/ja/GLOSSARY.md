@@ -443,9 +443,9 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
 6. **Exploration headers:** 探索しました：{n}個のファイル (also {n}回の検索, {n}件の一覧), 探索中：… in
    progress. The same text serves the header as one text node
    (`patterns.json`). A header that counts several kinds ("Explored 2 files, 1
-   search") joins the counts with 、: 探索しました：2個のファイル、1回の検索 (`{list}`, #122). A
-   summary that also names other work ("…, edited 2 files, ran 1 command")
-   stays English (#263); in a group's header, only after the verb.
+   search") joins the counts with 、: 探索しました：2個のファイル、1回の検索 (`{list}`, #122).
+   A summary that also names other work ("…, edited 2 files, ran 1
+   command"): item 10.
    The status of a summary's steps after it ("1 error", "2 errors, 1
    interrupted", #264): {n}件のエラー, {n}件の中断, joined with 、:
    2件のエラー、1件の中断; in the row's hint in full-width parentheses after the
@@ -459,6 +459,17 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    #189): 送信先： + the recipient's thread link, glued, the counterpart of 送信元：
    ("Message from"); the title is a fixed slot after the label and stays as
    written, so the order is a label, not a sentence.
+10. **Work summaries** (#263). The verb, ：, the count, as in item 6:
+    作成しました／削除しました／編集しました／名前を変更しました：{n}個のファイル,
+    表示しました／生成しました：{n}枚の画像, 実行しました：{n}件のサブエージェント,
+    プランを更新しました：{n}回, web research 調査しました：2件の検索クエリ、1件の Web ページ; in
+    progress 作成中／削除中／編集中／名前を変更中：…, 表示中／生成中：…, 実行中：{n}件のコマンド
+    (also 件のサブエージェント, 個のツール, 件のプラグインステップ), 調査中：…. A summary of
+    several concepts joins them with 、, as the counts of one list:
+    探索しました：3個のファイル、1回の検索、編集しました：2個のファイル、実行しました：1件のコマンド. A group's
+    header keeps the pieces of its first concept and adds the rest after
+    the second piece. Approval groups of several kinds:
+    承認を待っています：1件のコマンド、2件のファイル変更, 拒否しました：1件のコマンド、1個のツール.
 
 ## Decisions
 

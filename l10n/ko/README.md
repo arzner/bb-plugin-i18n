@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 165 |
+| templates | 190 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 53 |
+| sentences translated as one unit | 59 |
 | window titles | 40 |
 
 ## Strings
@@ -241,6 +241,31 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{n}` list<br>`{n}` lists | 목록 `{n}`개 |
 | Explored {list} | 탐색함: {list} |
 | Exploring {list} | 탐색 중: {list} |
+| Created `{n}` file<br>Created `{n}` files | 파일 `{n}`개 생성함 |
+| Deleted `{n}` file<br>Deleted `{n}` files | 파일 `{n}`개 삭제함 |
+| Edited `{n}` file<br>Edited `{n}` files | 파일 `{n}`개 편집함 |
+| Renamed `{n}` file<br>Renamed `{n}` files | 파일 `{n}`개 이름 변경함 |
+| Creating `{n}` file<br>Creating `{n}` files | 파일 `{n}`개 만드는 중 |
+| Deleting `{n}` file<br>Deleting `{n}` files | 파일 `{n}`개 삭제 중 |
+| Editing `{n}` file<br>Editing `{n}` files | 파일 `{n}`개 편집 중 |
+| Renaming `{n}` file<br>Renaming `{n}` files | 파일 `{n}`개 이름 변경 중 |
+| Running `{n}` command<br>Running `{n}` commands | 명령 `{n}`개 실행 중 |
+| Ran `{n}` subagent<br>Ran `{n}` subagents | 하위 에이전트 `{n}`개 실행함 |
+| Running `{n}` subagent<br>Running `{n}` subagents | 하위 에이전트 `{n}`개 실행 중 |
+| Running `{n}` tool<br>Running `{n}` tools | 도구 `{n}`개 실행 중 |
+| Running `{n}` plugin step<br>Running `{n}` plugin steps | 플러그인 단계 `{n}`개 실행 중 |
+| Viewed `{n}` image<br>Viewed `{n}` images | 이미지 `{n}`장 확인함 |
+| Viewing `{n}` image<br>Viewing `{n}` images | 이미지 `{n}`장 보는 중 |
+| Generated `{n}` image<br>Generated `{n}` images | 이미지 `{n}`장 생성함 |
+| Generating `{n}` image<br>Generating `{n}` images | 이미지 `{n}`장 생성 중 |
+| Updated plan `{n}` time<br>Updated plan `{n}` times | 계획 `{n}`회 업데이트함 |
+| `{n}` search query<br>`{n}` search queries | 검색어 `{n}`개 |
+| `{n}` plugin step<br>`{n}` plugin steps | 플러그인 단계 `{n}`개 |
+| Researched {list} | 조사함: {list} |
+| Researching {list} | 조사 중: {list} |
+| `{n}` file change<br>`{n}` file changes | 파일 변경 `{n}`개 |
+| Waiting for approval on {list} | 승인 기다리는 중: {list} |
+| Denied {list} | 거부됨: {list} |
 | `{n}` error<br>`{n}` errors | 오류 `{n}`개 |
 | `{n}` interrupted | 중단 `{n}`개 |
 | {list} | {list} |
@@ -425,6 +450,12 @@ Lines of the English column are spellings of the same sentence.
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | 탐색 중: │ 검색 `{n}`회 | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | 탐색 중: │ 목록 `{n}`개 | timeline: header of a running group of file listings |
 | Exploring │ {list} | 탐색 중: │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
+| Updated │ plan `{n}` time<br>Updated │ plan `{n}` times | 계획 │ `{n}`회 업데이트함 | timeline: header of a finished group of plan updates (bb splits "Updated plan 2 times" at its first space); more concepts of the summary may follow the count (#263) |
+| Updating │ plan | 계획 │ 업데이트 중 | timeline: header of a running group of plan updates ("Updating plan" split at its first space); more concepts of the summary may follow (#263) |
+| Researched │ {list} | 조사함: │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Researching │ {list} | 조사 중: │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Waiting │ for approval on {list} | 승인 기다리는 중: │ {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
+| Denied │ {list} | 거부됨: │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
 | Searched files │ for `{name}` in `{name2}` | 검색함: │ `{name2}`에서 “`{name}`” | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | 검색함: │ “`{name}`” | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
 | Searching files │ for `{name}` in `{name2}` | 검색 중: │ `{name2}`에서 “`{name}`” | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |

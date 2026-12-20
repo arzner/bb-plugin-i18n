@@ -481,8 +481,9 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    progress. The same text serves the header as one text node
    (`patterns.json`). A header that counts several kinds ("Explored 2 files, 1
    search") joins the counts with a comma: 탐색함: 파일 2개, 검색 1회 (`{list}`, #122).
-   A summary that also names other work ("…, edited 2 files, ran 1 command")
-   stays English (#263); in a group's header, only after the verb.
+  
+   A summary that also names other work ("…, edited 2 files, ran 1
+   command"): item 10.
    The status of a summary's steps after it ("1 error", "2 errors, 1
    interrupted", #264): 오류 {n}개, 중단 {n}개, joined with a comma: 오류 2개,
    중단 1개; in the row's hint in ASCII parentheses after the summary.
@@ -494,6 +495,15 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
    #189): 받는 사람: + the recipient's thread link, the counterpart of 보낸 사람:
    ("Message from"); the title is a fixed slot after the label and stays as
    written, so the order is a label, not a sentence.
+10. **Work summaries** (#263). The object, the count, the verb, as 명령 {n}개
+    실행함: 파일 {n}개 생성함／삭제함／편집함／이름 변경함, 이미지 {n}장 확인함／생성함, 하위 에이전트
+    {n}개 실행함, 계획 {n}회 업데이트함; web research as exploration: 조사함: 검색어 2개, 웹 페이지
+    1개. In progress 파일 {n}개 만드는 중／삭제 중／편집 중／이름 변경 중, 이미지 {n}장 보는 중／생성 중,
+    명령 {n}개 실행 중 (also 하위 에이전트, 도구, 플러그인 단계), 조사 중: …. A summary of several
+    concepts joins them with a comma, as the counts of one list: 탐색함: 파일 3개, 검색 1회,
+    파일 2개 편집함, 명령 1개 실행함. A group's header keeps the pieces of its first
+    concept and adds the rest after the second piece. Approval groups of
+    several kinds: 승인 기다리는 중: 명령 1개, 파일 변경 2개, 거부됨: 명령 1개, 도구 1개.
 
 ## Decisions
 

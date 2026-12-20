@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.51 (bb 0.52.0)
+## 0.12.52 (bb 0.52.0)
 
 - A machine's lifecycle messages with a value in them read in every
   language (#268): `Machine resume failed: <error>`, `Machine suspension
@@ -33,6 +33,54 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   the string constants its template names spelled out (declared once and
   never assigned again): bb 0.52.0's template snapshot gains `Needs
   recovery: {}` and `Needs recovery: {} {}`.
+
+## 0.12.51 (bb 0.52.0)
+
+- A work summary of several concepts reads in the interface language in
+  all nine languages (#263): "Explored 3 files, 1 search, edited 2 files,
+  ran 1 command", the usual header of a closed step after a turn, as one
+  text node («Исследовано: 3 файла, 1 поиск; изменено: 2 файла;
+  выполнено: 1 команда», „Erkundet: 3 Dateien, 1 Suche; bearbeitet: 2
+  Dateien; ausgeführt: 1 Befehl“, 「探索しました：3個のファイル、1回の検索、編集しました：2個のファイル、実行しました：1件のコマンド」),
+  as a group's header (the verb and the rest) and in the row's hint, with
+  the status of its steps where there is one.
+  - The templates read such a summary concept by concept, each by a
+    template of counts, and join the translations as the language writes
+    them: "; " in Russian, Ukrainian, German, Spanish and Brazilian
+    Portuguese, "，" in Chinese, "、" in Japanese, ", " in Korean; a
+    concept after the first starts lowercase, in German only where it
+    starts with its verb („Plan 2-mal aktualisiert“ keeps its noun's
+    capital). A summary with a concept no template reads stays English
+    whole: "Ran {name}" no longer takes "2 commands, explored 1 file" for a
+    name. Only bb's shape is a summary (each concept a verb and counts):
+    a command or a section named "Ran npm test, edited 2 files" reads as
+    before. A summary past a label's 240 characters is read too.
+  - A group's header shows its first concept's row, the later concepts
+    after its last piece (`rows.ts`: a row's last slot takes a piece that
+    goes on with them).
+  - New templates for the concepts that had none, done and in progress:
+    created, deleted, edited and renamed files, viewed and generated
+    images, subagents, tools and plugin steps running, plan updates ("Updated
+    plan 2 times"), web research ("Researched 2 search queries, 1 web
+    page"); count templates for search queries and file changes; approval
+    groups of several kinds ("Waiting for approval on 1 command, 2 file
+    changes", "Denied 1 command, 1 tool"). Rows for the group headers of
+    plan updates ("Updated" + "plan 2 times", which read 更新日時 in
+    Japanese), web research and approval groups, "Denied" included; and
+    where a group header's bare verb agrees with no count: Russian
+    deleted, renamed and generated groups («Удалено:» + «2 файла», not
+    «Удалён 2 файла»), Ukrainian «Генерує», German „Läuft:“, „Wird
+    angesehen:“, „Wird erzeugt:“, „Wird umbenannt:“, Spanish «Ejecutado:»,
+    «Ejecutando», «Creado:» and the other participles with a colon,
+    Brazilian Portuguese «Executando», «Criou» and the other preterites. A
+    count template for plugin steps, the rest after "Ran" when a plugin
+    step comes first.
+  - The template matcher skips a template whose English starts with
+    another character than the label: a label that reaches the templates
+    is looked up about a third faster than before, with 44 more English
+    templates per language.
+  - The stale exact entries "Edited 1 file" and "Edited 2 files" (Russian,
+    German) read as the new template does.
 
 ## 0.12.50 (bb 0.52.0)
 

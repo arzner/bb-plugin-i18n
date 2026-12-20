@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 165 |
+| templates | 190 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 21 |
-| sentences translated as one unit | 55 |
+| sentences translated as one unit | 61 |
 | window titles | 40 |
 
 ## Strings
@@ -241,6 +241,31 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` list<br>`{n}` lists | `{n}`件の一覧 |
 | Explored {list} | 探索しました：{list} |
 | Exploring {list} | 探索中：{list} |
+| Created `{n}` file<br>Created `{n}` files | 作成しました：`{n}`個のファイル |
+| Deleted `{n}` file<br>Deleted `{n}` files | 削除しました：`{n}`個のファイル |
+| Edited `{n}` file<br>Edited `{n}` files | 編集しました：`{n}`個のファイル |
+| Renamed `{n}` file<br>Renamed `{n}` files | 名前を変更しました：`{n}`個のファイル |
+| Creating `{n}` file<br>Creating `{n}` files | 作成中：`{n}`個のファイル |
+| Deleting `{n}` file<br>Deleting `{n}` files | 削除中：`{n}`個のファイル |
+| Editing `{n}` file<br>Editing `{n}` files | 編集中：`{n}`個のファイル |
+| Renaming `{n}` file<br>Renaming `{n}` files | 名前を変更中：`{n}`個のファイル |
+| Running `{n}` command<br>Running `{n}` commands | 実行中：`{n}`件のコマンド |
+| Ran `{n}` subagent<br>Ran `{n}` subagents | 実行しました：`{n}`件のサブエージェント |
+| Running `{n}` subagent<br>Running `{n}` subagents | 実行中：`{n}`件のサブエージェント |
+| Running `{n}` tool<br>Running `{n}` tools | 実行中：`{n}`個のツール |
+| Running `{n}` plugin step<br>Running `{n}` plugin steps | 実行中：`{n}`件のプラグインステップ |
+| Viewed `{n}` image<br>Viewed `{n}` images | 表示しました：`{n}`枚の画像 |
+| Viewing `{n}` image<br>Viewing `{n}` images | 表示中：`{n}`枚の画像 |
+| Generated `{n}` image<br>Generated `{n}` images | 生成しました：`{n}`枚の画像 |
+| Generating `{n}` image<br>Generating `{n}` images | 生成中：`{n}`枚の画像 |
+| Updated plan `{n}` time<br>Updated plan `{n}` times | プランを更新しました：`{n}`回 |
+| `{n}` search query<br>`{n}` search queries | `{n}`件の検索クエリ |
+| `{n}` plugin step<br>`{n}` plugin steps | `{n}`件のプラグインステップ |
+| Researched {list} | 調査しました：{list} |
+| Researching {list} | 調査中：{list} |
+| `{n}` file change<br>`{n}` file changes | `{n}`件のファイル変更 |
+| Waiting for approval on {list} | 承認を待っています：{list} |
+| Denied {list} | 拒否しました：{list} |
 | `{n}` error<br>`{n}` errors | `{n}`件のエラー |
 | `{n}` interrupted | `{n}`件の中断 |
 | {list} | {list} |
@@ -424,6 +449,12 @@ Lines of the English column are spellings of the same sentence.
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | 探索中： │ `{n}`回の検索 | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | 探索中： │ `{n}`件の一覧 | timeline: header of a running group of file listings |
 | Exploring │ {list} | 探索中： │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
+| Updated │ plan `{n}` time<br>Updated │ plan `{n}` times | プランを更新しました： │ `{n}`回 | timeline: header of a finished group of plan updates (bb splits "Updated plan 2 times" at its first space); more concepts of the summary may follow the count (#263) |
+| Updating │ plan | プランを │ 更新中 | timeline: header of a running group of plan updates ("Updating plan" split at its first space); more concepts of the summary may follow (#263) |
+| Researched │ {list} | 調査しました： │ {list} | timeline: header of a finished group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Researching │ {list} | 調査中： │ {list} | timeline: header of a running group of web research (search queries, web pages); more concepts of the summary may follow (#263) |
+| Waiting │ for approval on {list} | 承認を待っています： │ {list} | timeline: header of a group of approvals of several kinds (commands, file changes, tools) waiting (#263) |
+| Denied │ {list} | 拒否しました： │ {list} | timeline: header of a group of approvals the person denied, one kind or several (commands, file changes, tools) (#263) |
 | Searched files │ for `{name}` in `{name2}` | 検索しました： │ `{name2}` 内の「`{name}`」 | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | 検索しました： │ 「`{name}`」 | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
 | Searching files │ for `{name}` in `{name2}` | 検索中： │ `{name2}` 内の「`{name}`」 | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |
