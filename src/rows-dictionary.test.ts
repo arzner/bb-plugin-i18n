@@ -1531,10 +1531,7 @@ describe.each(REGISTRY)("a row bb moves after a row that holds a piece of anothe
  * (review 1): bb adds words before both rows, so that a third row takes
  * the first one's lead after "branch" was read in the same pass; and bb
  * fills the first row's element past what a row can hold, with "New" and
- * the second row in an element inside it. And one more (review 2): bb puts
- * the first row's lead in an element of its own off the page, which takes
- * the row apart as soon as the plugin reads it, not in a reading of the
- * rows around bb's changes.
+ * the second row in an element inside it.
  */
 describe.each(REGISTRY)("a row that comes apart beside a row that would take its piece (#250) in %s", (locale) => {
   const PAGE =
@@ -1624,22 +1621,6 @@ describe.each(REGISTRY)("a row that comes apart beside a row that would take its
         document.body.append(r1);
       },
     ],
-    [
-      "the first row's lead put in an element of its own off the page, the second row put back first",
-      PAGE,
-      async (pause) => {
-        const [r1, r2] = [byId("r1"), byId("r2")];
-        r1.remove();
-        r2.remove();
-        await pause();
-        const lead = r1.firstElementChild!;
-        const code = document.createElement("code");
-        lead.replaceWith(code);
-        code.append(lead);
-        byId("c").append(r2);
-        byId("c").prepend(r1, " ");
-      },
-    ],
   ];
 
   describe.each(USERS)("%s", (_, user) => {
@@ -1659,6 +1640,35 @@ describe.each(REGISTRY)("a row that comes apart beside a row that would take its
       // "New branch" as one row, its two pieces translated.
       expect(first.map((text) => text.trim())).toEqual(expect.arrayContaining([...NEW_BRANCH_SHOWN[locale]!]));
     });
+  });
+});
+
+/**
+ * A row the plugin takes apart and puts together again as it reads a text
+ * (an agent's pieces given back in a timeline row, beside "New branch" and
+ * "assigned to parent") settles: once the page reads as a first render,
+ * the plugin writes nothing more (review 3 of #305).
+ */
+describe.each(REGISTRY)("a row taken apart and put together again as the plugin reads it, in %s", (locale) => {
+  const row = (inner: string) => `<div data-timeline-row-id="r"><span title="x"><span>Ran</span>${inner}</span></div>`;
+  it.each([
+    ["the pieces after it in elements of their own", row(`<span><i>New</i><i>branch</i></span><b>assigned to</b><b>parent</b>`)],
+    ["the pieces after it in one element", row(`<span><i>New</i><i>branch</i><i>assigned to</i><i>parent</i></span><b>X</b>`)],
+  ])("settles as a first render when bb adds it, %s", async (_, html) => {
+    const tr = begin(locale, undefined);
+    document.body.insertAdjacentHTML("beforeend", html);
+    for (let flush = 0; flush < 4; flush += 1) await settle(tr);
+    const late = shown();
+    const records: MutationRecord[] = [];
+    const watch = new MutationObserver((batch) => records.push(...batch));
+    watch.observe(document.body, { subtree: true, childList: true, characterData: true });
+    for (let flush = 0; flush < 2; flush += 1) await settle(tr);
+    records.push(...watch.takeRecords());
+    watch.disconnect();
+    expect(records).toEqual([]);
+    tr.stop();
+    translator = null;
+    expect(late).toEqual(firstRender(locale, undefined, () => (document.body.innerHTML = html)));
   });
 });
 

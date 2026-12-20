@@ -2352,6 +2352,13 @@ section.
     so later changes there read their old value. A long text is
     sometimes searched twice in one update, or read more than once in
     one pass (#252).
+  - A row word that gave its piece to a row read before it does not look
+    again once that piece became a translated piece of a third row, when
+    bb then changes the piece (#311).
+  - A row the plugin takes apart as it reads a text, not in a reading of
+    the rows around bb's changes (bb put its first words in an element of
+    their own off the page), leaves the row words waiting above its
+    pieces as they were (#317).
 
   bb 0.52 renders no custom element like that and makes none of these
   changes.

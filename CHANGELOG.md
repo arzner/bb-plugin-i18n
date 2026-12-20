@@ -25,10 +25,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   «Ожидание одобрения other to run Новая ветка назначено parent», as a
   first render does, whatever order bb puts the rows back in and whether
   the second row stood there already, also where the word was read
-  earlier in the same update, where the first row's element grew too
-  large to read whole, and where bb put the first row's words in an
-  element of their own off the page. README → Known limitations no
-  longer lists it.
+  earlier in the same update and where the first row's element grew too
+  large to read whole. README → Known limitations no longer lists it,
+  and lists two narrower cases instead (#311, #317).
 
 ## 0.12.64 (bb 0.52.0)
 

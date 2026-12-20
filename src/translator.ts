@@ -5237,13 +5237,7 @@ export class Translator {
    * row anew. `except` is left to the caller.
    */
   private dissolveRow(row: RowState, except: Text | null): void {
-    for (const member of this.takeApartRow(row, except)) {
-      // A row word that waits above the piece may take it now, as on a
-      // first render: looked at in this flush or the next (`rereadRows`).
-      const parent = member.parentElement;
-      if (parent !== null) this.touch(parent, false);
-      this.translateTextNode(member);
-    }
+    for (const member of this.takeApartRow(row, except)) this.translateTextNode(member);
   }
 
   /**
