@@ -68,19 +68,21 @@ describe.each(REGISTRY)("bb i18n translate in %s", (locale) => {
     expect(result.file).toMatch(new RegExp(`^dict/${locale}/src/.+\\.json$`));
   });
 
-  it("names core.json for every core entry", () => {
-    // A new language may start with an empty core.json: then there is nothing to check.
-    for (const [en, text] of coreEntries(locale)) {
-      // The plugin's own strings come from its message catalog and win.
-      if (en in pluginEntries(locale)) continue;
+  // One case per core entry: a case stays small under host load, and a failure
+  // names the entry (#301). A new language may start with an empty core.json:
+  // then there is nothing to check. The plugin's own strings come from its
+  // message catalog and win.
+  it.each(coreEntries(locale).filter(([en]) => !(en in pluginEntries(locale))))(
+    "names core.json for the core entry %j",
+    (en, text) => {
       expect(explain(locale, en)).toMatchObject({
         translation: text,
         source: "core",
         key: en,
         file: `dict/${locale}/core.json`,
       });
-    }
-  });
+    },
+  );
 
   it("matches a key without the trailing mark, as the translator does", () => {
     const key = srcKey(locale);
