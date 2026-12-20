@@ -430,8 +430,10 @@ label, the whole path the name («Папка: docs/Plan»). A thread's row
 relation ("<title> · <project> · <relation>"): the names are kept as
 written and only the relation, read from the row's badge, is translated
 as the badge is («Plan · Plan · дочерний тред»); a hint that does not
-end in what the row shows is kept whole. A row is read again when its
-icon turns in place (bb 0.52 keys its rows by kind and id, so only a
+end in what the row shows is kept whole, and your own entry for such a
+whole hint wins (not for a title alone). A row's hint is read again
+when the row's text or children change (bb may leave a hint whose
+English stays the same, a badge gone) and when its icon turns in place (bb 0.52 keys its rows by kind and id, so only a
 later bb reusing a row would do that).
 The child threads card's own toggle above the composer
 (`#thread-prompt-banner-child-threads-toggle`) has the hint "3 active

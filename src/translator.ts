@@ -1380,6 +1380,7 @@ export class Translator {
     for (const record of records) {
       if (record.type === "characterData") {
         this.queue.add(record.target);
+        this.queueMentionRow(record.target);
         places?.touched(record.target);
         this.queueMachineCheckbox(record.target);
         this.queueUsagePanel(record.target);
@@ -1467,6 +1468,7 @@ export class Translator {
           }
         }
         this.queueMachineCheckbox(record.target);
+        this.queueMentionRow(record.target);
         this.queueCommitSubject(record);
         this.queueAccountDialog(record.target);
         this.queueUsagePanel(record.target);
@@ -4433,6 +4435,20 @@ export class Translator {
   }
 
   /**
+   * Queues the row of the composer's mention menu that `node` changed in
+   * (its text, a child added or removed): the row's hint is read from what
+   * the row shows (`mentionHintName`, `mentionThreadHint`), and bb may
+   * leave a hint whose English stays the same untouched while the row
+   * around it changes (a thread's badge gone, its title now the whole
+   * hint).
+   */
+  private queueMentionRow(node: Node): void {
+    const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
+    const row = element?.closest(MENTION_ROW) ?? null;
+    if (row !== null) this.queue.add(row);
+  }
+
+  /**
    * The name that a row of the composer's mention menu shows, which its
    * `title` holds after bb's words (#291, #295): the label after one of
    * bb's icons of a name (`MENTION_NAME_LABEL_SELECTOR`), exactly as bb
@@ -4465,7 +4481,9 @@ export class Translator {
    * the title optional). The title and the project are names, kept as
    * written; only the relation, read from the badge, is bb's word,
    * translated as the badge is. A hint that does not end in what the row
-   * shows is kept whole. `undefined` for any other element and hint.
+   * shows is kept whole. `undefined` for any other element and hint, and
+   * for a hint with a project or a relation that the user's own entry
+   * reads as a whole (#191).
    */
   private mentionThreadHint(element: Element, attribute: string, english: string): string | null | undefined {
     if (attribute !== "title" || !element.matches(MENTION_ROW) || element.querySelector(MENTION_THREAD_TITLE) === null) {
@@ -4473,6 +4491,11 @@ export class Translator {
     }
     let rest = english;
     const badge = element.querySelector(MENTION_THREAD_BADGE);
+    const project = element.querySelector(MENTION_THREAD_PROJECT);
+    // The user's own entry for the whole hint means that label everywhere
+    // (#191), a hint with a name too: read the usual way. A hint that is
+    // the thread's title alone is never a label.
+    if ((badge !== null || project !== null) && this.userLabel(element, element, english)) return undefined;
     // The badge's full word: its only text, or its first span of two.
     const word = badge === null ? null : (badge.firstElementChild ?? badge);
     const relation = word === null ? null : this.englishTextOf(word, true);
@@ -4480,7 +4503,6 @@ export class Translator {
       if (relation.length === 0 || !rest.endsWith(`${MENTION_HINT_SEPARATOR}${relation}`)) return null;
       rest = rest.slice(0, -(MENTION_HINT_SEPARATOR.length + relation.length));
     }
-    const project = element.querySelector(MENTION_THREAD_PROJECT);
     if (project !== null && !rest.endsWith(`${MENTION_HINT_SEPARATOR}${this.englishTextOf(project, true, NAME_TEXT_LENGTH)}`)) {
       return null;
     }

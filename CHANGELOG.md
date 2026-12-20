@@ -5,8 +5,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 
 ## 0.12.62 (bb 0.52.0)
 
-- The composer's mention menu (`@`) keeps every name a person gave
-  (#295), told by bb's icon and the row's slot, never by the text: a
+- The composer's mention menu (`@`) keeps every name a person gave in
+  bb's own rows (#295; a plugin provider's items are #303), told by
+  bb's icon and the row's slot, never by the text: a
   section's name (a section "Today" read «Сегодня»), a file's and a
   folder's name and the parent path its row trails with, an
   attachment's name, and the project a thread's row trails with. Their

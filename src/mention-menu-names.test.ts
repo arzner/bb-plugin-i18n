@@ -142,14 +142,15 @@ describe.each(REGISTRY)("names in the composer's mention menu in %s (#295)", (lo
   /** A hint "<prefix>: <name>" in `locale`: the template's words around the name as written. */
   const around = (prefix: string, name: string) => bbText(`${prefix}: Atlas`).replace("Atlas", name);
 
-  function start(markup: string) {
+  function start(markup: string, user?: Readonly<Record<string, string>>) {
     document.body.innerHTML = markup;
     translator = new Translator({
-      dictionary,
+      dictionary: user === undefined ? dictionary : dictionaryFor(locale, user),
       templates,
       nameHints: nameHintsFor(locale)!,
-      context: contextFor(locale),
-      rows: rowsFor(locale),
+      context: contextFor(locale, user),
+      rows: rowsFor(locale, user),
+      userEntries: user ?? null,
       root: document.body,
       editorPlaceholders: [],
     });
@@ -256,6 +257,46 @@ describe.each(REGISTRY)("names in the composer's mention menu in %s (#295)", (lo
       });
     });
 
+    it("keeps the hint whole once the badge is gone and the title is the whole hint", async () => {
+      // bb keys a thread's row by the thread: the row stays, and React
+      // leaves the hint alone when its English is the same.
+      start(list(group("Threads", [threadRow("row", "Plan", null, "child thread")])));
+      expect(byId("row").getAttribute("title")).toBe(`Plan \u00b7 ${bbText("child thread")}`);
+      byId("row-title").textContent = "Plan \u00b7 child thread";
+      byId("row").querySelector("span.ml-auto")!.remove();
+      await settle();
+      expect(byId("row-title").textContent).toBe("Plan \u00b7 child thread");
+      expect(byId("row").getAttribute("title")).toBe("Plan \u00b7 child thread");
+    });
+
+    it("translates the relation once its badge comes after the hint", async () => {
+      start(list(group("Threads", [threadRow("row", "Plan", "Docs", null)])));
+      byId("row").setAttribute("title", "Plan \u00b7 Docs \u00b7 child thread");
+      await settle();
+      expect(byId("row").getAttribute("title")).toBe("Plan \u00b7 Docs \u00b7 child thread");
+      byId("row").firstElementChild!.insertAdjacentHTML("beforeend", badge("row", "child thread"));
+      await settle();
+      expect(byId("row").getAttribute("title")).toBe(`Plan \u00b7 Docs \u00b7 ${bbText("child thread")}`);
+    });
+
+    it("lets the user's own entry for the whole hint win, not for a title alone (#191)", () => {
+      const hint = "Plan \u00b7 Docs \u00b7 child thread";
+      start(
+        list(
+          group("Threads", [
+            threadRow("custom", "Plan", "Docs", "child thread"),
+            threadRow("english", "Plan", "Docs", "same parent"),
+            threadRow("bare", "Settings", null, null),
+          ]),
+        ),
+        { [hint]: "My plan", "Plan \u00b7 Docs \u00b7 same parent": "Plan \u00b7 Docs \u00b7 same parent", Settings: "Mine" },
+      );
+      expect(byId("custom").getAttribute("title")).toBe("My plan");
+      expect(byId("english").getAttribute("title")).toBe("Plan \u00b7 Docs \u00b7 same parent");
+      expect(byId("bare-title").textContent).toBe("Settings");
+      expect(byId("bare").getAttribute("title")).toBe("Settings");
+    });
+
     it("reads the hint anew when bb changes the relation", async () => {
       start(list(group("Threads", [threadRow("row", "Plan", "Plan", "child thread")])));
       expect(byId("row").getAttribute("title")).toBe(`Plan \u00b7 Plan \u00b7 ${bbText("child thread")}`);
@@ -288,16 +329,24 @@ describe.each(REGISTRY)("names in the composer's mention menu in %s (#295)", (lo
   it("reads a row anew when its icon turns into a name's in place", async () => {
     // bb 0.52 keys its rows by the suggestion's kind and id; a plugin's
     // item (Zap) that turned into a section's row is read again by the
-    // icon's `data-icon` alone.
-    start(list(group("Sections", [row("row", "Zap", label("row", "Today"), "Section: Today")])));
+    // icon's `data-icon` alone. A name that ends in another template's
+    // words ("{name} actions") reads differently as a section's.
+    const name = "QA section actions";
+    const hint = `Section: ${name}`;
+    expect(bbText(hint)).not.toBe(around("Section", name));
+    start(list(group("Sections", [row("row", "Zap", label("row", "Today"), hint)])));
     expect(byId("row-label").textContent).toBe(bbText("Today"));
+    expect(byId("row").getAttribute("title")).toBe(bbText(hint));
     byId("row").querySelector("[data-icon]")!.setAttribute("data-icon", "SectionAdd");
+    byId("row-label").textContent = name;
     await settle();
-    expect(byId("row-label").textContent).toBe("Today");
-    expect(byId("row").getAttribute("title")).toBe(around("Section", "Today"));
+    expect(byId("row-label").textContent).toBe(name);
+    expect(byId("row").getAttribute("title")).toBe(around("Section", name));
     byId("row").querySelector("[data-icon]")!.setAttribute("data-icon", "Zap");
+    byId("row-label").textContent = "Today";
     await settle();
     expect(byId("row-label").textContent).toBe(bbText("Today"));
+    expect(byId("row").getAttribute("title")).toBe(bbText(hint));
   });
 
   it("leaves the same shapes outside the mention menu to the usual reading", () => {
