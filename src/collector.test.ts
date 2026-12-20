@@ -166,7 +166,10 @@ describe("templates", () => {
     for (const locale of REGISTRY) {
       for (const entry of PATTERNS[locale]) {
         for (const alternative of entry.en.split("|").map((value) => value.trim())) {
-          const sample = alternative.replace(/\{name\d*\}/g, "acme-prod-7").replace(/\{n\d*\}/g, "3");
+          const sample = alternative
+            .replace(/\{name\d*\}/g, "acme-prod-7")
+            .replace(/\{n\d*\}/g, "3")
+            .replace(/\{list\d*\}/g, "2 files, 1 search");
           expect(templateOf(sample), alternative).not.toBeNull();
           expect(isTemplate(alternative), alternative).toBe(true);
         }

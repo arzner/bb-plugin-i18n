@@ -217,5 +217,8 @@
   { "en": "Change issue #{n} state, currently open", "es": "Cambiar estado de la incidencia #{n}, actualmente abierta" },
   { "en": "Change issue #{n} state, currently closed", "es": "Cambiar estado de la incidencia #{n}, actualmente cerrada" },
   { "en": "#{n} closed", "es": "Incidencia #{n} cerrada" },
-  { "en": "#{n} reopened", "es": "Incidencia #{n} reabierta" }
+  { "en": "#{n} reopened", "es": "Incidencia #{n} reabierta" },
+  { "en": "{n} list|{n} lists", "es": "{n} lista|{n} listas" },
+  { "en": "Explored {list}", "es": "Explorado: {list}" },
+  { "en": "Exploring {list}", "es": "Explorando {list}" }
 ]

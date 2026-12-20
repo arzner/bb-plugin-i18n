@@ -1211,6 +1211,24 @@ placeholders:
   2m ago" is `{label} · paired {label2}`. A capitalized piece that reads
   lowercase inside the sentence ("Yesterday") takes an entry of its own
   with the word written out, which wins as the longer literal.
+- `{list}`, `{list2}`, … stand for counts that bb joins with ", " into one
+  label ("Explored 2 files, 1 search", #122). Each item must match a count
+  template of the language, one whose English starts with its only
+  placeholder, a `{n}`, and a space ("{n} file|{n} files", "{n} search|{n}
+  searches", "{n} list|{n} lists"), and is translated by it, so every count
+  takes its own plural form («Исследовано: 2 файла, 1 поиск»). The
+  translated items are joined with ", ", or with the enumeration comma "、"
+  after an item that ends in Han or kana, as Chinese and Japanese write a
+  list («探索しました：2個のファイル、1回の検索»; Korean keeps the comma).
+  A list with an item no count template matches leaves the template
+  unmatched: "Explored 2 files, ran 1 command", a summary of several kinds
+  of work, stays English (#263, [Known limitations](#known-limitations)). A `{list}` takes up to 240 characters on
+  one line. A template with a `{list}` takes one form (no `|` plural forms)
+  and at most one `{list}`. A [row entry](#sentences-split-into-pieces)
+  takes a `{list}` too: bb renders the header of an exploration group as
+  two pieces, the verb and the counts, so "Explored {list}" and "Exploring
+  {list}" are both templates (a closed step's header, one text node) and
+  rows (a group's header).
 - `|` in `en` separates English spellings (singular and plural); any of them
   matches.
 - `|` in the translation separates plural forms in the CLDR order of the
@@ -1505,9 +1523,10 @@ translates such a row as one unit:
   them, and opens a slot that runs up to the next marker. Letters go A, B,
   C, …; whitespace-only nodes between pieces are not pieces.
 - `__BB_NODE_X__text`: a piece bb writes. Its English must read `text`
-  (whole, after the same normalization as a key; `{n}` and `{name}` as in
-  [templates](#templates-with-numbers-and-names)); it then shows slot X of
-  the translation. Words move between slots to fit the language's word
+  (whole, after the same normalization as a key; `{n}`, `{name}` and
+  `{list}` as in [templates](#templates-with-numbers-and-names), a
+  `{list}`'s counts translated by the language's count templates); it then
+  shows slot X of the translation. Words move between slots to fit the language's word
   order (Japanese «実行の承認を» + «待っています：» + command). A slot may
   be empty, but an empty piece still takes room where bb spaces its pieces
   with CSS, so entries avoid it.
@@ -2024,10 +2043,12 @@ section.
   `for <query> in <folder>`, so a query that itself contains " in " is cut
   at the last " in ": a folder with " in " in its name reads as part of
   the query.
-- The header of an exploration group is translated when it counts one kind
-  ("Explored 3 files", "Explored 2 searches"); one that counts several
-  ("Explored 2 files, 1 search") stays English after the verb, since a
-  template takes its plural form from one number (#122).
+- A work summary that names several kinds of work ("Explored 3 files, 1
+  search, edited 2 files, ran 1 command", #263) stays English: as a closed
+  step's header, one text node, entirely; as a group's header, the verb
+  and the rest, only the verb is translated. An exploration header that
+  counts several kinds ("Explored 2 files, 1 search") is translated, each
+  count with its own plural form (`{list}`, #122).
 - A sidebar hint with a name is translated by a template while the whole
   hint is 240 characters or shorter, the ceiling of every template; a
   thread title (up to 200 characters in bb) fits in "Collapse <title>

@@ -214,5 +214,8 @@
   { "en": "Change issue #{n} state, currently open", "ja": "Issue #{n} のステータスを変更、現在はオープン" },
   { "en": "Change issue #{n} state, currently closed", "ja": "Issue #{n} のステータスを変更、現在はクローズ" },
   { "en": "#{n} closed", "ja": "Issue #{n} をクローズしました" },
-  { "en": "#{n} reopened", "ja": "Issue #{n} を再オープンしました" }
+  { "en": "#{n} reopened", "ja": "Issue #{n} を再オープンしました" },
+  { "en": "{n} list|{n} lists", "ja": "{n}件の一覧" },
+  { "en": "Explored {list}", "ja": "探索しました：{list}" },
+  { "en": "Exploring {list}", "ja": "探索中：{list}" }
 ]

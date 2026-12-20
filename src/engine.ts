@@ -247,14 +247,17 @@ export function rowsFor(
   locale: DictionaryLocale,
   overrides?: Readonly<Record<string, string>>,
 ): RowRules | null {
+  // A row's `{list}` takes its items' translations from the templates.
+  const list = (value: string) => patternsFor(locale).translateList(value);
   if (overrides !== undefined && Object.keys(overrides).length > 0) {
     const dictionary = dictionaryFor(locale, overrides);
     return compileRows(locale, ROWS[locale], {
       overridden: overrides,
       resolve: (key) => resolveValue(dictionary, key).entry,
+      list,
     });
   }
-  if (!compiledRows.has(locale)) compiledRows.set(locale, compileRows(locale, ROWS[locale]));
+  if (!compiledRows.has(locale)) compiledRows.set(locale, compileRows(locale, ROWS[locale], { list }));
   return compiledRows.get(locale) ?? null;
 }
 

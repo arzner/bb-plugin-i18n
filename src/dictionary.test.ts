@@ -663,10 +663,12 @@ describe("unread thread statuses in every language", () => {
   }
 });
 
-describe("exploration group headers (#117)", () => {
+describe("exploration group headers (#117, #122)", () => {
   // bb writes a closed step's header as one text node: `Explored ${summary}`,
-  // the summary counting files read, searches and file listings. Every
-  // language has templates with its plural forms; no counted exact keys.
+  // the summary counting files read, searches and file listings, several
+  // kinds joined with ", " (a `{list}`, each count with its own plural
+  // form). Every language has templates with its plural forms; no counted
+  // exact keys.
   const cases: Record<string, Record<string, string>> = {
     ru: {
       "Explored 1 file": "Исследовано: 1 файл",
@@ -676,6 +678,8 @@ describe("exploration group headers (#117)", () => {
       "Explored 2 searches": "Исследовано: 2 поиска",
       "Explored 1 list": "Исследовано: 1 список",
       "Exploring 5 files": "Исследует 5 файлов",
+      "Explored 2 files, 1 search": "Исследовано: 2 файла, 1 поиск",
+      "Exploring 1 file, 2 searches, 5 lists": "Исследует 1 файл, 2 поиска, 5 списков",
     },
     uk: {
       "Explored 1 file": "Досліджено: 1 файл",
@@ -685,6 +689,8 @@ describe("exploration group headers (#117)", () => {
       "Explored 2 searches": "Досліджено: 2 пошуки",
       "Explored 1 list": "Досліджено: 1 список",
       "Exploring 5 files": "Досліджує 5 файлів",
+      "Explored 2 files, 1 search": "Досліджено: 2 файли, 1 пошук",
+      "Exploring 1 file, 2 searches, 5 lists": "Досліджує 1 файл, 2 пошуки, 5 списків",
     },
     de: {
       "Explored 1 file": "Erkundet: 1 Datei",
@@ -692,6 +698,8 @@ describe("exploration group headers (#117)", () => {
       "Explored 2 searches": "Erkundet: 2 Suchen",
       "Explored 1 list": "Erkundet: 1 Liste",
       "Exploring 5 files": "Wird erkundet: 5 Dateien",
+      "Explored 2 files, 1 search": "Erkundet: 2 Dateien, 1 Suche",
+      "Exploring 1 file, 2 searches, 5 lists": "Wird erkundet: 1 Datei, 2 Suchen, 5 Listen",
     },
     es: {
       "Explored 1 file": "Explorado: 1 archivo",
@@ -699,6 +707,8 @@ describe("exploration group headers (#117)", () => {
       "Explored 2 searches": "Explorado: 2 búsquedas",
       "Explored 1 list": "Explorado: 1 lista",
       "Exploring 5 files": "Explorando 5 archivos",
+      "Explored 2 files, 1 search": "Explorado: 2 archivos, 1 búsqueda",
+      "Exploring 1 file, 2 searches, 5 lists": "Explorando 1 archivo, 2 búsquedas, 5 listas",
     },
     "pt-BR": {
       "Explored 1 file": "Explorou 1 arquivo",
@@ -706,6 +716,8 @@ describe("exploration group headers (#117)", () => {
       "Explored 2 searches": "Explorou 2 buscas",
       "Explored 1 list": "Explorou 1 lista",
       "Exploring 5 files": "Explorando 5 arquivos",
+      "Explored 2 files, 1 search": "Explorou 2 arquivos, 1 busca",
+      "Exploring 1 file, 2 searches, 5 lists": "Explorando 1 arquivo, 2 buscas, 5 listas",
     },
     ja: {
       "Explored 1 file": "探索しました：1個のファイル",
@@ -713,6 +725,8 @@ describe("exploration group headers (#117)", () => {
       "Explored 2 searches": "探索しました：2回の検索",
       "Explored 1 list": "探索しました：1件の一覧",
       "Exploring 5 files": "探索中：5個のファイル",
+      "Explored 2 files, 1 search": "探索しました：2個のファイル、1回の検索",
+      "Exploring 1 file, 2 searches, 5 lists": "探索中：1個のファイル、2回の検索、5件の一覧",
     },
     ko: {
       "Explored 1 file": "탐색함: 파일 1개",
@@ -720,6 +734,8 @@ describe("exploration group headers (#117)", () => {
       "Explored 2 searches": "탐색함: 검색 2회",
       "Explored 1 list": "탐색함: 목록 1개",
       "Exploring 5 files": "탐색 중: 파일 5개",
+      "Explored 2 files, 1 search": "탐색함: 파일 2개, 검색 1회",
+      "Exploring 1 file, 2 searches, 5 lists": "탐색 중: 파일 1개, 검색 2회, 목록 5개",
     },
     "zh-CN": {
       "Explored 1 file": "已探索 1 个文件",
@@ -727,6 +743,8 @@ describe("exploration group headers (#117)", () => {
       "Explored 2 searches": "已探索 2 次搜索",
       "Explored 1 list": "已探索 1 个列表",
       "Exploring 5 files": "正在探索 5 个文件",
+      "Explored 2 files, 1 search": "已探索 2 个文件、1 次搜索",
+      "Exploring 1 file, 2 searches, 5 lists": "正在探索 1 个文件、2 次搜索、5 个列表",
     },
     "zh-TW": {
       "Explored 1 file": "已探索 1 個檔案",
@@ -734,6 +752,8 @@ describe("exploration group headers (#117)", () => {
       "Explored 2 searches": "已探索 2 次搜尋",
       "Explored 1 list": "已探索 1 個清單",
       "Exploring 5 files": "正在探索 5 個檔案",
+      "Explored 2 files, 1 search": "已探索 2 個檔案、1 次搜尋",
+      "Exploring 1 file, 2 searches, 5 lists": "正在探索 1 個檔案、2 次搜尋、5 個清單",
     },
   };
 

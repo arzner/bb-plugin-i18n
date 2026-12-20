@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 
 import { TRAILING_PUNCTUATION } from "../src/translate.ts";
 import { DATA_LINE_LABELS } from "../src/approval-card.ts";
+import { PATTERNS, ROWS } from "../src/dictionaries/index.ts";
+import { patternsFor } from "../src/engine.ts";
 import {
   APPROVAL_DATA_LABELS,
   DEFAULT_ROUTES,
@@ -18,6 +20,7 @@ import {
   overlaysFor,
   pageScript,
   recordOriginals,
+  listSources,
   rowSlotEntries,
   templatePairSources,
   translationMatcher,
@@ -284,6 +287,121 @@ describe("rowSlotEntries of search rows (#113)", () => {
     });
     expect(isTranslation("for TODO42 in lib/v2", "lib/v2 内の「TODO42」")).toBe(true);
     expect(isTranslation("for TODO42 in lib/v2", "lib/v3 内の「TODO42」")).toBe(false);
+  });
+});
+
+describe("list slots (#122)", () => {
+  const patterns = [
+    { en: "{n} file|{n} files", text: "{n} Datei|{n} Dateien" },
+    { en: "{n} search|{n} searches", text: "{n} Suche|{n} Suchen" },
+    { en: "Step {n}", text: "Schritt {n}" },
+    { en: "Explored {list}", text: "Erkundet: {list}" },
+  ];
+  const rows = [{ en: "__BB_NODE_A__Explored __BB_NODE_B__{list}", text: "__BB_NODE_A__Erkundet: __BB_NODE_B__{list}" }];
+  const entries = [...patterns, ...rowSlotEntries(rows)];
+  const isTranslated = translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: templateSources(entries) });
+
+  it("count a list of translated counts as translated, alone and in a template", () => {
+    expect(rowSlotEntries(rows)).toContainEqual({ en: "{list}", text: "{list}" });
+    expect(isTranslated("2 Dateien, 1 Suche")).toBe(true);
+    expect(isTranslated("Erkundet: 1 Datei, 2 Suchen, 3 Dateien")).toBe(true);
+    expect(isTranslated("Erkundet: 1 Datei")).toBe(true);
+  });
+
+  it("take no English counts, no other text and no count without a count template", () => {
+    expect(isTranslated("2 files, 1 search")).toBe(false);
+    expect(isTranslated("Erkundet: 2 files")).toBe(false);
+    expect(isTranslated("Settings")).toBe(false);
+    expect(isTranslated("Schritt 3, 1 Suche")).toBe(false);
+  });
+
+  it("join Chinese and Japanese counts with 、", () => {
+    const ja = [
+      { en: "{n} file|{n} files", text: "{n}個のファイル" },
+      { en: "{n} search|{n} searches", text: "{n}回の検索" },
+      { en: "Explored {list}", text: "探索しました：{list}" },
+    ];
+    const translated = translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: templateSources(ja) });
+    expect(translated("探索しました：2個のファイル、1回の検索")).toBe(true);
+    // The plugin joins an item that ends in kana or Han with 、 only (#260 review).
+    expect(translated("探索しました：2個のファイル, 1回の検索")).toBe(false);
+    const isTranslation = translationMatcher({
+      entries: [],
+      punctuation: TRAILING_PUNCTUATION.source,
+      templatePairs: templatePairSources(ja),
+    });
+    expect(isTranslation("Explored 2 files, 1 search", "探索しました：2個のファイル、1回の検索")).toBe(true);
+    expect(isTranslation("Explored 2 files, 1 search", "探索しました：2個のファイル, 1回の検索")).toBe(false);
+    // An item that ends in Latin text takes ", " in Japanese too.
+    const mixed = [...ja, { en: "{n} pull request|{n} pull requests", text: "{n}件の PR" }];
+    const both = translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: templateSources(mixed) });
+    expect(both("探索しました：2件の PR, 1回の検索")).toBe(true);
+    expect(both("探索しました：2件の PR、1回の検索")).toBe(false);
+  });
+
+  it("let the clipping check put the English list back", () => {
+    const isTranslation = translationMatcher({
+      entries: [],
+      punctuation: TRAILING_PUNCTUATION.source,
+      templatePairs: templatePairSources(entries),
+    });
+    expect(isTranslation("2 files, 1 search", "2 Dateien, 1 Suche")).toBe(true);
+    expect(isTranslation("Explored 2 files, 1 search", "Erkundet: 2 Dateien, 1 Suche")).toBe(true);
+    expect(isTranslation("Explored 2 files, 1 search", "Erkundet: 2 Dateien, 3 Suchen")).toBe(false);
+    expect(isTranslation("Explored 2 files, ran 1 command", "Erkundet: 2 Dateien, 1 Suche")).toBe(false);
+    // The plugin joins German counts with a comma only; bb, English ones too.
+    expect(isTranslation("Explored 2 files, 1 search", "Erkundet: 2 Dateien、1 Suche")).toBe(false);
+    expect(isTranslation("Explored 2 files、1 search", "Erkundet: 2 Dateien, 1 Suche")).toBe(false);
+  });
+
+  it("take their items from the language's count templates, as the plugin, not from other entries", () => {
+    const rowSlots = rowSlotEntries([
+      {
+        en: "__BB_NODE_A__Its __BB_NODE_B__{n} child thread __BB_NODE_C__will be deleted too.",
+        text: "__BB_NODE_A__Seine __BB_NODE_B__{n} Unter-Thread __BB_NODE_C__wird ebenfalls gelöscht.",
+      },
+    ]);
+    const all = [...patterns, { en: "{n}m ago|{n} min ago", text: "vor {n} Min." }];
+    const lists = listSources(all);
+    const isTranslation = translationMatcher({
+      entries: [],
+      punctuation: TRAILING_PUNCTUATION.source,
+      templatePairs: templatePairSources([...all, ...rowSlots], lists),
+    });
+    // "{n} child thread" is a row's slot, no template: no item of a list.
+    expect(isTranslation("Explored 2 files, 1 child thread", "Erkundet: 2 Dateien, 1 Unter-Thread")).toBe(false);
+    // "{n} min ago" is a count template, "{n}m ago" a spelling that is none.
+    expect(isTranslation("Explored 2 files, 1 min ago", "Erkundet: 2 Dateien, vor 1 Min.")).toBe(true);
+    expect(isTranslation("Explored 2 files, 1m ago", "Erkundet: 2 Dateien, vor 1 Min.")).toBe(false);
+  });
+});
+
+describe("list slots of the shipped dictionaries (#122)", () => {
+  it.each(Object.keys(PATTERNS))("count what the plugin writes for a mixed header as translated in %s", (locale) => {
+    const patterns = PATTERNS[locale];
+    const slots = rowSlotEntries(ROWS[locale]);
+    const lists = listSources(patterns);
+    const isTranslated = translatedMatcher({
+      list: [],
+      punctuation: TRAILING_PUNCTUATION.source,
+      sources: templateSources([...patterns, ...slots], lists.text),
+    });
+    const isTranslation = translationMatcher({
+      entries: [],
+      punctuation: TRAILING_PUNCTUATION.source,
+      templatePairs: templatePairSources([...patterns, ...slots], lists),
+    });
+    const matcher = patternsFor(locale);
+    for (const english of ["Explored 2 files, 1 search", "Exploring 1 file, 2 searches, 5 lists"]) {
+      const header = matcher.translate(english);
+      expect(header, english).not.toBeNull();
+      expect(isTranslated(header), header).toBe(true);
+      expect(isTranslation(english, header), header).toBe(true);
+      const counts = english.replace(/^\S+ /, "");
+      const piece = matcher.translateList(counts);
+      expect(isTranslated(piece), piece).toBe(true);
+      expect(isTranslation(counts, piece), piece).toBe(true);
+    }
   });
 });
 

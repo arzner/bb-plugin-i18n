@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 148 |
+| templates | 151 |
 | hints with the name their place shows | 57 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 19 |
-| sentences translated as one unit | 53 |
+| sentences translated as one unit | 55 |
 | window titles | 40 |
 
 ## Strings
@@ -79,7 +79,9 @@ In alphabetical order of the English text.
 Labels that bb builds with a number or a name (`dict/ja/patterns.json`).
 `{n}`, `{n2}`, … stand for a number, `{name}`, `{name2}`, … for a name
 (a project, a machine, a plugin), `{label}`, `{label2}`, … for bb's own
-labels, translated on their own ("Online", "2m ago"). Lines of the English column are spellings
+labels, translated on their own ("Online", "2m ago"), `{list}` for counts
+bb joins with ", " ("2 files, 1 search"), each translated by its own count
+template below. Lines of the English column are spellings
 of the same label. ja has no plural forms: a translation is a single line.
 
 | English | Translation |
@@ -232,6 +234,9 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Change issue #`{n}` state, currently closed | Issue #`{n}` のステータスを変更、現在はクローズ |
 | #`{n}` closed | Issue #`{n}` をクローズしました |
 | #`{n}` reopened | Issue #`{n}` を再オープンしました |
+| `{n}` list<br>`{n}` lists | `{n}`件の一覧 |
+| Explored {list} | 探索しました：{list} |
+| Exploring {list} | 探索中：{list} |
 
 ## Hints with the name their place shows
 
@@ -396,9 +401,11 @@ Lines of the English column are spellings of the same sentence.
 | Explored │ `{n}` file<br>Explored │ `{n}` files | 探索しました： │ `{n}`個のファイル | timeline: header of a finished group of files read |
 | Explored │ `{n}` search<br>Explored │ `{n}` searches | 探索しました： │ `{n}`回の検索 | timeline: header of a finished group of searches |
 | Explored │ `{n}` list<br>Explored │ `{n}` lists | 探索しました： │ `{n}`件の一覧 | timeline: header of a finished group of file listings |
+| Explored │ {list} | 探索しました： │ {list} | timeline: header of a finished group that counts several kinds (files read, searches, file listings) |
 | Exploring │ `{n}` file<br>Exploring │ `{n}` files | 探索中： │ `{n}`個のファイル | timeline: header of a running group of files read |
 | Exploring │ `{n}` search<br>Exploring │ `{n}` searches | 探索中： │ `{n}`回の検索 | timeline: header of a running group of searches |
 | Exploring │ `{n}` list<br>Exploring │ `{n}` lists | 探索中： │ `{n}`件の一覧 | timeline: header of a running group of file listings |
+| Exploring │ {list} | 探索中： │ {list} | timeline: header of a running group that counts several kinds (files read, searches, file listings) |
 | Searched files │ for `{name}` in `{name2}` | 検索しました： │ `{name2}` 内の「`{name}`」 | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query, {name2} the folder or file |
 | Searched files │ for `{name}` | 検索しました： │ 「`{name}`」 | timeline: a search by a tool with its own label (Claude Code's Grep), finished; {name} is the query |
 | Searching files │ for `{name}` in `{name2}` | 検索中： │ `{name2}` 内の「`{name}`」 | timeline: a search by a tool with its own label (Claude Code's Grep), in progress; {name} is the query, {name2} the folder or file |
