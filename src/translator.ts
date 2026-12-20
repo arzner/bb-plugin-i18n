@@ -548,6 +548,22 @@ const ROW_FILE_PIECE = ".text-timeline-accent";
  * row's title (`TIMELINE_TITLE_SELECTOR`), bb's verb before what the agent
  * did, and not a link to a thread (a parent change starts with one).
  */
+/**
+ * The first pieces of the timeline row `row` (`TIMELINE_TITLE_SELECTOR`),
+ * up to `ROW_PIECES_READ`: its children but bb's status decoration after
+ * them (`ROW_STATUS_DECORATION`: "error", "3s" "error", "1 error"), which
+ * is bb's and no piece, so a provider's label alone with a status ("Read
+ * file" "3s error") holds no agent's words (#271).
+ */
+function rowPieces(row: Element): Element[] {
+  const pieces: Element[] = [];
+  for (const child of row.children) {
+    if (pieces.length === ROW_PIECES_READ) break;
+    if (!child.matches(ROW_STATUS_DECORATION)) pieces.push(child);
+  }
+  return pieces;
+}
+
 function isRowLead(piece: Element): boolean {
   const row = piece.parentElement;
   return row !== null && row.firstElementChild === piece && row.matches(TIMELINE_TITLE_SELECTOR) && !piece.matches(ROW_LINK);
@@ -3887,7 +3903,7 @@ export class Translator {
     }
     const row = element.parentElement;
     if (row === null || !row.matches(TIMELINE_TITLE_SELECTOR)) return false;
-    const pieces = [...row.children].slice(0, ROW_PIECES_READ);
+    const pieces = rowPieces(row);
     const index = pieces.indexOf(element);
     if (index < 1 || pieces[0]!.matches(ROW_LINK)) return false;
     if (element.matches(ROW_FILE_PIECE)) return true;
@@ -3939,7 +3955,7 @@ export class Translator {
   private releaseAgentPieces(node: Text): void {
     const row = node.parentElement?.parentElement;
     if (row == null || !row.matches(TIMELINE_TITLE_SELECTOR)) return;
-    for (const piece of [...row.children].slice(1, ROW_PIECES_READ)) {
+    for (const piece of rowPieces(row).slice(1)) {
       const walker = bbTextWalker(piece);
       for (let current = walker.nextNode(); current !== null; current = walker.nextNode()) {
         const text = current as Text;
@@ -4270,9 +4286,7 @@ export class Translator {
    */
   private agentRow(row: Element): boolean {
     if (row.firstElementChild?.matches(ROW_LINK) === true) return false;
-    // bb's status after the pieces ("error", "3s" "error") is no piece: a
-    // provider's label alone ("Read file") is bb's with it too (#271).
-    const pieces = [...row.children].filter((child) => !child.matches(ROW_STATUS_DECORATION)).slice(0, ROW_PIECES_READ);
+    const pieces = rowPieces(row);
     if (pieces.some((piece, index) => index > 0 && piece.matches(ROW_FILE_PIECE))) return true;
     return rowHoldsAgentWords(pieces.map((piece) => this.pieceEnglish(piece)));
   }

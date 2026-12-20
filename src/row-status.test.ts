@@ -229,6 +229,25 @@ describe.each(REGISTRY)("a single timeline row's status (#271) in %s", (locale) 
     expect(title("other")).toBe(translateValue(dictionary, "Image generation failed (error)", templates) ?? "Image generation failed (error)");
   });
 
+  it("keeps the word when bb writes the row's lead again", async () => {
+    // A provider's label alone (`Bf`): the status decoration right after
+    // the lead is no piece of the agent's, also when the lead is read again.
+    const running = start(
+      statusRow("label", { pieces: ["Read file"], status: "error", duration: "3s" }) +
+        statusRow("image", { pieces: ["Image generation failed"], status: "interrupted" }),
+    );
+    for (const id of ["label", "image"]) {
+      const lead = byId(`${id}-0`).firstChild as Text;
+      lead.data = id === "label" ? "Read file" : "Image generation failed";
+    }
+    await Promise.resolve();
+    running.flush();
+    expect(byId("label-status").textContent).toBe(word("error"));
+    expect(byId("image-status").textContent).toBe(word("interrupted"));
+    expect(byId("label-0").textContent).toBe(bbLabel("Read file"));
+    expect(byId("label-duration").textContent).toBe("3s");
+  });
+
   it("keeps a hint whose summary no entry knows English whole", () => {
     start(statusRow("unknown", { pieces: ["Frobnicated the widget"], status: "error", duration: "3s" }));
     expect(byId("unknown-status").textContent).toBe(word("error"));
