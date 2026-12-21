@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pull request was not updated | Pull Request wurde nicht aktualisiert | plugin github-pr-status (fallback) | `src/bb-0.50-31.json` |
+| Pull requests | Pull Requests | plugin github-pr-status, plugin github (text, label, mobileTitle +1) | `src/bb-0.50-31.json` |
+| Purple | Lila | SettingsView, plugin tasks (label, purple) | `src/bb-0.50-21.json` |
+| Push notifications | Push-Benachrichtigungen | marketplace, plugin plugin-api-docs, plugin push-notifications (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
+| Push to your phone via ntfy.sh when a thread needs your attention. | Per ntfy.sh eine Push-Nachricht ans Handy senden, wenn ein Thread deine Aufmerksamkeit braucht. |  | `src/bb-0.50-11.json` |
+| Pushed the guard and a follow-up. Re-running the suite. | Den Guard und eine Nachfrage gepusht. Testsuite läuft erneut. |  | `src/bb-0.50-11.json` |
+| Pushed timeline updates | Gepushte Verlaufs-Updates |  | `src/bb-0.50-11.json` |
 | Put the numbers your team actually checks on the bb homepage. | Bring die Zahlen, die dein Team wirklich prüft, auf die bb-Startseite. | thread-detail (hook) | `src/bb-0.50-25.json` |
 | Put your agents to work. | Lass deine Agents arbeiten. |  | `src/bb-0.50-12.json` |
 | QA override for Anthropic traffic. | QA-Überschreibung für Anthropic-Verkehr. |  | `src/bb-0.50-27.json` |
@@ -1000,12 +1007,5 @@
 | Skip this version | Diese Version überspringen | SettingsView (label) | `src/bb-0.50-21.json` |
 | Skipped | Übersprungen | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.50-19.json` |
 | Skipped until a newer version | Übersprungen bis zu einer neueren Version | SettingsView (text) | `src/bb-0.50-21.json` |
-| slash command and skill lists come from a cache instead of waiting on the machine for each new thread. | Listen von Slash-Befehlen und Skills kommen aus einem Cache, statt bei jedem neuen Thread auf den Rechner zu warten. |  | `src/bb-0.50-13.json` |
-| Smart skill index compaction — usage-ranked, budget-capped skill lists. | Intelligente Komprimierung des Skill-Index – nach Nutzung sortierte Skill-Listen mit Budgetgrenze. |  | `src/bb-0.50-13.json` |
-| Snappier UI: | Flottere Oberfläche: |  | `src/bb-0.50-13.json` |
-| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Eine untätige Sandbox nach dieser Zeit per Snapshot sichern und stoppen. Mit 0 läuft sie bis zum 24-Stunden-Limit für Sandboxes von Modal weiter. | plugin environment-modal-sandbox (description) | `src/bb-0.50-35.json` |
-| Snapshotting the filesystem… | Snapshot des Dateisystems wird erstellt… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
-| Some changes could not be saved. Your edits are retained; try saving again. | Einige Änderungen konnten nicht gespeichert werden. Deine Eingaben bleiben erhalten; versuche erneut zu speichern. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
-| Some plugins did not start | Einige Plugins wurden nicht gestartet | index (text) | `src/bb-0.50-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

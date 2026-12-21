@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4860 |
+| translated | 4867 |
 | kept in English on purpose | 49 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 247 |
-| hints with the name their place shows | 84 |
+| templates | 248 |
+| hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
 | sentences translated as one unit | 96 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not start the download. |
-| [2](strings-02.md) | Could not stop this turn. Try again. | Installed version unknown; newer release… |
-| [3](strings-03.md) | Installed version unknown; requires a ne… | Plugin categories |
-| [4](strings-04.md) | Plugin commands | Squash merge |
-| [5](strings-05.md) | Squash merging pull request | ⚡ agent |
+| [1](strings-01.md) | % left | Could not save the name. Try again. |
+| [2](strings-02.md) | Could not save this setting | Install the bb CLI for use outside bb. Y… |
+| [3](strings-03.md) | Install them into \~/.agents/skills and \~… | Please try again. |
+| [4](strings-04.md) | Please try opening the link again. | Speed |
+| [5](strings-05.md) | Spend control | ⚡ agent |
 
 ## Templates
 
@@ -203,6 +203,7 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Plugin: `{name}` | プラグイン：`{name}` |
 | Uploading `{name}` | `{name}` をアップロードしています |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb がワークツリー用に作成するすべてのブランチ名の先頭に付けます（例：`{name}`）。空欄にするとプレフィックスなしになります。 |
+| {label} (skipped) | {label}（スキップ済み） |
 | {label} · paired {label2} | {label} · ペアリング：{label2} |
 | last seen {label} | 最終オンライン：{label} |
 | `{n}` question<br>`{n}` questions | `{n}`件の質問 |
@@ -357,6 +358,7 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | 「`{name}`」セクションの操作 |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | マシン「`{name}`」を開く |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | マシン「`{name}`」の操作 |
+| Rotate the token for `{name}` | the Rotate button of a machine's row in the Account Pooler's "Machine tokens" list (the machine's name) | マシン「`{name}`」のトークンをローテーション |
 | Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | プロジェクト「`{name}`」の設定を開く |
 | `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | プロジェクト「`{name}`」の操作 |
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | プロジェクト「`{name}`」を並べ替え |

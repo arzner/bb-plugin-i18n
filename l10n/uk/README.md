@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4791 |
+| translated | 4798 |
 | kept in English on purpose | 50 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 251 |
-| hints with the name their place shows | 84 |
+| templates | 252 |
+| hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 26 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't prepare an enrollment command. |
-| [2](strings-02.md) | Couldn't reach getbb.app for a pairing c… | Issues |
-| [3](strings-03.md) | It did not come back to bb | Plugins that ship with bb. |
-| [4](strings-04.md) | Plus | Stop run |
-| [5](strings-05.md) | Stop turn | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't load this project. |
+| [2](strings-02.md) | Couldn't load this task | Invalid parent directory. |
+| [3](strings-03.md) | Invalid root directory. | Plugin uninstalled |
+| [4](strings-04.md) | Plugin update failed | Stop annotating |
+| [5](strings-05.md) | Stop editing queued message | ⚡ agent |
 
 ## Templates
 
@@ -209,6 +209,7 @@ examples of the numbers it is used for.
 | Signed in, `{n}` model<br>Signed in, `{n}` models | **1, 21, 31:** Вхід виконано, `{n}` модель<br>**2, 3, 4:** Вхід виконано, `{n}` моделі<br>**0, 5, 6:** Вхід виконано, `{n}` моделей<br>**0.5:** Вхід виконано, `{n}` моделі |
 | Uploading `{name}` | Вивантаження `{name}` |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb додає його на початок кожної гілки, яку створює для робочого дерева, наприклад `{name}`. Залиш поле порожнім, щоб обійтися без префікса. |
+| {label} (skipped) | {label} (крок пропущено) |
 | {label} · paired {label2} | {label} · сполучена {label2} |
 | {label} · paired Yesterday | {label} · сполучена вчора |
 | last seen {label} | була в мережі {label} |
@@ -364,6 +365,7 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Дії з розділом «`{name}`» |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | Відкрити машину «`{name}`» |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | Дії з машиною «`{name}`» |
+| Rotate the token for `{name}` | the Rotate button of a machine's row in the Account Pooler's "Machine tokens" list (the machine's name) | Замінити токен машини «`{name}`» |
 | Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Відкрити налаштування проєкту «`{name}`» |
 | `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Дії з проєктом «`{name}`» |
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Перемістити проєкт «`{name}`» |

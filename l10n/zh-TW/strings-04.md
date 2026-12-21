@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin uninstall failed | 解除安裝外掛失敗 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin uninstalled | 已解除安裝外掛 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin update failed | 外掛更新失敗 | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
+| Plugin update queued | 外掛更新已排入佇列 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin updated | 外掛已更新 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin updates | 外掛更新 | SettingsView (label) | `src/bb-0.51-05.json` |
+| Plugins | 外掛 | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | 外掛以完全受信任的程式碼執行，可以存取你的電腦。請只從你信任的來源安裝。 | plugin-ui (text) | `src/bb-0.51-05.json` |
 | Plugins that ship with bb. | bb 內建的外掛。 | marketplace (description) | `src/bb-0.51-09.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-05.json` |
@@ -1000,12 +1007,5 @@
 | Steer when ready | 就緒時引導 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Steer when ready (Enter) | 就緒時引導（Enter） |  | `core.json` |
 | Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
-| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 停止閒置達到此時長的代理程式以釋放記憶體。對話會保留歷史，並在你傳送下一則訊息時繼續。每 5 分鐘檢查一次。 | SettingsView (description) | `src/bb-0.51-06.json` |
-| Stop all and move | 全部停止並遷移 | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
-| Stop and add text | 停止並新增文字 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |
-| Stop and add to draft | 停止並新增到草稿 | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| Stop and remove | 停止並移除 | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Stop annotating | 停止註解 | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
-| Stop editing queued message | 停止編輯已排入佇列的訊息 | QueuedMessagesList (cancelLabel) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

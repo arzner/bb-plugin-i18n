@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | Parar agentes ociosos por esse tempo para liberar memória. As conversas mantêm o histórico e retomam na sua próxima mensagem. Verificado a cada 5 minutos. | SettingsView (description) | `src/bb-0.51-06.json` |
+| Stop all and move | Parar tudo e mudar | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| Stop and add text | Parar e adicionar texto | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |
+| Stop and add to draft | Parar e adicionar ao rascunho | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Stop and remove | Parar e remover | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Stop annotating | Parar de anotar | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
+| Stop editing queued message | Parar de editar a mensagem na fila | QueuedMessagesList (cancelLabel) | `src/bb-0.51-06.json` |
 | Stop editing sent message | Parar de editar a mensagem enviada | thread-detail (cancelLabel) | `src/bb-0.51-06.json` |
 | Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | Parar todos os plugins que você instalou, mantendo o ajuste de ativação de cada um. Os plugins incluídos com o bb continuam rodando. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Stop loading | Parar carregamento | BrowserTabDeck (text) | `src/bb-0.51-06.json` |

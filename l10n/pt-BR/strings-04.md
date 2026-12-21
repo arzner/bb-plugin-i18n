@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin uninstall failed | Falha ao desinstalar o plugin | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin uninstalled | Plugin desinstalado | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin update failed | Falha ao atualizar o plugin | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
+| Plugin update queued | Atualização do plugin na fila | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin updated | Plugin atualizado | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin updates | Atualizações de plugins | SettingsView (label) | `src/bb-0.51-05.json` |
+| Plugins | *same as English* | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | Os plugins rodam como código de confiança total, com acesso ao seu computador. Instale apenas de origens em que você confia. | plugin-ui (text) | `src/bb-0.51-05.json` |
 | Plugins that ship with bb. | Plugins que vêm com o bb. | marketplace (description) | `src/bb-0.51-09.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-05.json` |
@@ -1000,12 +1007,5 @@
 | Steer when ready | Guiar quando pronto | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Steer when ready (Enter) | Guiar quando pronto (Enter) |  | `core.json` |
 | Stop | Parar | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
-| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | Parar agentes ociosos por esse tempo para liberar memória. As conversas mantêm o histórico e retomam na sua próxima mensagem. Verificado a cada 5 minutos. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Stop all and move | Parar tudo e mudar | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
-| Stop and add text | Parar e adicionar texto | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |
-| Stop and add to draft | Parar e adicionar ao rascunho | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| Stop and remove | Parar e remover | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Stop annotating | Parar de anotar | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
-| Stop editing queued message | Parar de editar a mensagem na fila | QueuedMessagesList (cancelLabel) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

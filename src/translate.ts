@@ -378,6 +378,17 @@ const STATUS_DOT = 'span[aria-hidden="true"]:empty:not([data-icon-root])';
 export const MACHINE_CHECKBOX_NAME = `:scope > button[role="checkbox"] ~ ${STATUS_DOT} + span`;
 
 /**
+ * A machine's name in the Account Pooler's "Machine tokens" list (#309):
+ * the title of a row (`Xr`) in the list nested in the setting's row, the
+ * plugin's only nested list; its meta ("issued 3h ago", "never used")
+ * beside it are bb's words. The name is the machine's, else its id. The
+ * row's Rotate button holds it in its hint, "Rotate the token for <name>"
+ * (#320), a name hint of the place `machine-token`.
+ */
+export const MACHINE_TOKEN_NAME_SELECTOR =
+  '[data-bb-plugin="account-pool"] [role="list"] > [role="listitem"] > [role="list"] > [role="listitem"] > div:first-child > div:first-child > span:first-child';
+
+/**
  * Elements that hold a machine's name: the name a person gave the machine,
  * or the host name it reported when it was paired. bb renders it in many
  * places, mostly through one component (its icon, then the name), and the
@@ -457,11 +468,7 @@ export const MACHINE_NAME_SELECTOR = [
   // control's marker is matched with its empty value: jsdom's selector
   // engine reads no bare attribute inside `:has()`.)
   '[data-bb-plugin="environment-git-worktree"] [role="list"][aria-label] > [role="listitem"] > [role="list"]:not([aria-label]) > [role="listitem"] > div:first-child:has(> div[data-settings-control=""]) > div:first-child > span:first-child',
-  // A machine's row in the Account Pooler's "Machine tokens" list (#309):
-  // the title of a row (`Xr`) in the list nested in the setting's row, the
-  // plugin's only nested list; its meta ("issued 3h ago", "never used")
-  // beside it are bb's words. The name is the machine's, else its id.
-  '[data-bb-plugin="account-pool"] [role="list"] > [role="listitem"] > [role="list"] > [role="listitem"] > div:first-child > div:first-child > span:first-child',
+  MACHINE_TOKEN_NAME_SELECTOR,
   // A machine in the dialog that installs bb's CLI skills on machines: the
   // name after the machine's checkbox and status dot.
   `${MACHINE_CHECKBOX_SELECTOR} ~ ${STATUS_DOT} + span`,

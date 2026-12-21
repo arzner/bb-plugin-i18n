@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load this task | No se pudo cargar esta tarea | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Couldn't load thread defaults. | No se pudieron cargar los valores por defecto de los hilos. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't open application link | No se pudo abrir el enlace de la app | index (text) | `src/bb-0.51-02.json` |
+| Couldn't prepare a reconnect command. | No se pudo preparar un comando de reconexión. | MachineRenameDialog (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't prepare an enrollment command. | No se pudo preparar un comando de registro. | AddMachineDialog (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't reach getbb.app for a pairing code. bb keeps trying. | No se pudo contactar con getbb.app para obtener un código de vinculación. bb sigue intentándolo. | plugin connect (text) | `src/bb-0.52-04.json` |
 | Couldn't reach getbb.app to start sign-in. Check your connection, then try again. | No se pudo contactar con getbb.app para iniciar sesión. Revisa tu conexión e inténtalo de nuevo. | plugin connect (text) | `src/bb-0.52-04.json` |
 | Couldn't reach getbb.app. | No se pudo contactar con getbb.app. | plugin connect (lead) | `src/bb-0.52-04.json` |
@@ -230,6 +235,7 @@
 | Direct download for Android phones | Descarga directa para teléfonos Android |  | `src/bb-0.51-02.json` |
 | Direct download for Android phones. | Descarga directa para teléfonos Android. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Direct install | Instalación directa | ToolsView (label) | `src/bb-0.51-02.json` |
+| Direct tools only | Solo directo | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Directory | Directorio | ThreadInfoEntries, plugin theme-preview (label, text) | `src/bb-0.51-02.json` |
 | Directory copied | Directorio copiado | ThreadInfoEntries (text) | `src/bb-0.51-02.json` |
 | Directory default | Por defecto del directorio | SettingsView (label) | `src/bb-0.51-02.json` |
@@ -826,6 +832,7 @@
 | Goal paused | Objetivo en pausa | plugin provider-codex (paused) | `src/bb-0.51-09.json` |
 | Goal usage limited | Objetivo limitado por uso | plugin provider-codex (usageLimited) | `src/bb-0.51-09.json` |
 | Good to know | Conviene saber | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
+| Google AI Ultra plan | Plan Google AI Ultra |  | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | El acceso a Google Play está en revisión. Por ahora, vuelve aquí para buscar actualizaciones. | SettingsView (text) | `src/bb-0.51-03.json` |
 | Grant access… | Conceder acceso… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
 | Gray | Gris | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -1005,12 +1012,5 @@
 | Invalid git branch name | Nombre de rama de git no válido | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | Directorio superior no válido. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | Directorio raíz no válido. | plugin-frontend (text) | `src/bb-0.51-03.json` |
-| Invalid source. Check the marketplace listing. | Origen no válido. Revisa la ficha del marketplace. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Invalid task link. Expected a task key like TSK-4. | Enlace de tarea no válido. Se esperaba una clave de tarea como TSK-4. | plugin tasks (text) | `src/bb-0.51-09.json` |
-| Invalid voice recording | Grabación de voz no válida | thread-and-compose (text) | `src/bb-0.52-01.json` |
-| Issue created | Incidencia creada | plugin github (text) | `src/bb-0.51-09.json` |
-| issued just now | emitido hace un momento |  | `core.json` |
-| Issues | Incidencias | plugin github (text) | `src/bb-0.51-09.json` |
-| It did not come back to bb | No volvió a bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

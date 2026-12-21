@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin update failed | Не вдалося оновити плагін | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
+| Plugin update queued | Оновлення плагіна в черзі | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin updated | Плагін оновлено | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin updates | Оновлення плагінів | SettingsView (label) | `src/bb-0.51-05.json` |
+| Plugins | Плагіни | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
+| Plugins run as full-trust code with access to your computer. Only install from sources you trust. | Плагіни виконуються як код із повною довірою й мають доступ до твого комп’ютера. Встановлюй лише з джерел, яким довіряєш. | plugin-ui (text) | `src/bb-0.51-05.json` |
+| Plugins that ship with bb. | Плагіни, що постачаються з bb. | marketplace (description) | `src/bb-0.51-09.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-05.json` |
 | Port | Порт | plugin connect (placeholder) | `src/bb-0.52-04.json` |
 | Port must be an integer between 1 and 65535 | Порт має бути цілим числом від 1 до 65535 | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -1001,12 +1008,5 @@
 | Stop and add to draft | Зупинити й додати в чернетку | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Stop and remove | Зупинити й видалити | plugin storage-retention (action) | `src/bb-0.51-10.json` |
 | Stop annotating | Припинити анотування | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
-| Stop editing queued message | Завершити редагування повідомлення в черзі | QueuedMessagesList (cancelLabel) | `src/bb-0.51-06.json` |
-| Stop editing sent message | Завершити редагування надісланого повідомлення | thread-detail (cancelLabel) | `src/bb-0.51-06.json` |
-| Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | Зупинити всі встановлені тобою плагіни, зберігши налаштування ввімкнення кожного. Плагіни, що входять до bb, працюють далі. | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Stop loading | Зупинити завантаження | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
-| Stop offering a connection's tools without removing it | Припинити пропонувати інструменти підключення, не видаляючи його | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Stop requested | Запитано зупинку | thread-detail (title) | `src/bb-0.51-06.json` |
-| Stop run | Зупинити виконання | plugin composer (aria-label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

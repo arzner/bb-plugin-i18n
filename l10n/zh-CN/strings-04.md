@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Move to top level | 移到顶层 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Move top | 移到顶部 | workspace-route (label) | `src/bb-0.51-15.json` |
+| Move your server — experimental. | 迁移你的服务器 — 实验性。 |  | `src/bb-0.51-03.json` |
+| Moved file | 已移动文件 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
+| Moving attachments to the selected project... | 正在将附件移至所选项目… | root-compose (text) | `src/bb-0.51-08.json` |
+| Moving file | 正在移动文件 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
+| Moving stops every running turn and pauses scheduled automations. | 迁移会停止所有正在运行的轮次，并暂停计划的自动化。 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Moving… | 正在移动… | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Much smaller live updates: | 大幅缩小的实时更新： |  | `src/bb-0.51-03.json` |
 | Multi-machine picker — experimental. | 多机器选择器 — 实验性。 |  | `src/bb-0.51-03.json` |
@@ -1005,12 +1012,5 @@
 | Ran tool view\_file | 已运行工具 view\_file |  | `src/bb-0.51-04.json` |
 | Ran tool: | 已运行工具： | thread-detail (text) | `src/bb-0.52-01.json` |
 | Ran web search: | 已运行网页搜索： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Ran workflow: | 已运行工作流： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Rate limited | 已触发速率限制 | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
-| Raw | 原始 | FilePreview (text) | `src/bb-0.51-05.json` |
-| Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | 立即在 GitHub 上重新检查环境的 Pull Request（无论已保存记录有多旧），记录更新后完成。 | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-08.json` |
-| Re-checked the stack trace | 已重新检查堆栈跟踪 |  | `src/bb-0.51-04.json` |
-| Re-pair | 重新配对 |  | `src/bb-0.51-04.json` |
-| Reach machines over several routes | 通过多条路由连接机器 |  | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

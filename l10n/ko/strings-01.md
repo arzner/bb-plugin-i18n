@@ -68,6 +68,7 @@
 | A star on GitHub helps bb grow. | GitHub에서 스타를 누르면 bb가 성장하는 데 도움이 됩니다. | plugin github-star (text) | `src/bb-0.51-08.json` |
 | A thread cannot be its own parent. | 스레드는 자기 자신의 상위 스레드가 될 수 없습니다. | index (body) | `src/bb-0.51-01.json` |
 | A thread to send to; repeat for each thread | 보낼 스레드. 스레드마다 반복합니다 | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
+| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | 마지막 요청이 이 크기 이상이었던 스레드는 마지막 응답 후 약 10분 뒤, 공급자의 캐시에 아직 남아 있을 때 요약되어 다음 메시지가 작은 컨텍스트에서 시작됩니다. 캐시가 충분히 오래 유지되는 모델에서만 적용됩니다. 창이 더 작은 모델에서는 이 크기가 창의 최대 70%입니다. 0이면 꺼지며, 그 밖에는 아무것도 바뀌지 않습니다. 변경 사항은 스레드의 다음 응답부터 적용됩니다. |  | `src/bb-0.52-harness.json` |
 | A tool that is off is hidden from every agent. | 꺼진 도구는 모든 에이전트에게 숨겨집니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Abandon move | 이전 중단 | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
 | Abandon move… | 이전 중단… | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -566,6 +567,7 @@
 | Changing the AI service failed | AI 서비스를 변경하지 못했습니다 | SettingsView (text) | `src/bb-0.51-01.json` |
 | Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread. | 채널 설정은 이 bb 서버에 적용됩니다. 브라우저마다 권한이 필요합니다. 알림을 클릭하면 해당 스레드가 열립니다. | plugin push-notifications (text) | `src/bb-0.51-08.json` |
 | Chat with other bb users and follow development on GitHub. | 다른 bb 사용자와 대화하고 GitHub에서 개발 소식을 받아 보세요. |  | `src/bb-0.51-01.json` |
+| ChatGPT through Account Pooler | ChatGPT(Account Pooler 경유) |  | `src/bb-0.52-harness.json` |
 | Check | 확인 | AddMachineDialog, NotificationCenterPanel, OnboardingFirstRun +4 (buttonLabel, completed, text) | `src/bb-0.51-01.json` |
 | Check address | 주소 확인 | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | Check again | 다시 확인 | MachineRenameDialog, plugin tailscale (aria-label, text) | `src/bb-0.51-01.json` |
@@ -690,6 +692,7 @@
 | Claude Code writable folders changed | Claude Code 쓰기 가능 폴더 변경됨 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude in Chrome | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude session failed to initialize | Claude 세션을 초기화하지 못했습니다 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
+| Claude through Account Pooler | Claude(Account Pooler 경유) |  | `src/bb-0.52-harness.json` |
 | Clean up | 정리 | plugin storage-retention (action, title) | `src/bb-0.51-08.json` |
 | Clean up plugin cache | 플러그인 캐시 정리 | app-command-metadata (text) | `src/bb-0.51-01.json` |
 | Cleanup failed | 정리 실패 | SettingsView, plugin-frontend, plugin git (text) | `src/bb-0.51-01.json` |
@@ -763,6 +766,8 @@
 | Code expired | 코드 만료됨 | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
 | Code expired, start again. | 코드가 만료되었습니다. 다시 시작하세요. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Code expires in | 코드 만료까지 | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
+| Code mode and direct tools | 코드 모드와 직접 호출 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
+| Code mode only | 코드 모드만 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | 코드 모드만: 에이전트가 도구를 호출하는 스크립트를 작성합니다. 둘 다: 각 도구를 직접 호출할 수도 있습니다. 직접만: 스크립트를 사용하지 않습니다. 변경 사항은 스레드의 다음 메시지부터 적용됩니다. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | 코드 테마 JSON에는 비어 있지 않은 name이 있어야 합니다 | index (message) | `src/bb-0.51-01.json` |
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | 코드 테마 이름에는 문자, 숫자, '.', '\_', ':', '-'를 쓸 수 있으며 '.'으로 시작할 수 없습니다 | index (text) | `src/bb-0.51-01.json` |
@@ -1008,10 +1013,5 @@
 | Couldn't load surrounding context. | 주변 컨텍스트를 불러올 수 없습니다. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 | Couldn't load tasks | 작업을 불러올 수 없음 | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't load the changelog. | 변경 로그를 불러올 수 없습니다. | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't load the installed plugin. | 설치된 플러그인을 불러올 수 없습니다. | ToolsView (message) | `src/bb-0.51-02.json` |
-| Couldn't load this project. | 이 프로젝트를 불러올 수 없습니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't load this task | 이 작업을 불러올 수 없음 | plugin tasks (text) | `src/bb-0.51-08.json` |
-| Couldn't load thread defaults. | 스레드 기본값을 불러올 수 없습니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't open application link | 애플리케이션 링크를 열 수 없음 | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

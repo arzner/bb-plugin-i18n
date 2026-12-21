@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop editing sent message | Dejar de editar el mensaje enviado | thread-detail (cancelLabel) | `src/bb-0.51-06.json` |
+| Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | Detiene todos los plugins que instalaste, conservando el ajuste de activación de cada uno. Los plugins incluidos con bb siguen funcionando. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Stop loading | Detener carga | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
+| Stop offering a connection's tools without removing it | Dejar de ofrecer las herramientas de una conexión sin quitarla | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Stop requested | Detención solicitada | thread-detail (title) | `src/bb-0.51-06.json` |
+| Stop run | Detener ejecución | plugin composer (aria-label) | `src/bb-0.51-10.json` |
+| Stop turn | Detener turno | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-06.json` |
 | Stop workflow | Detener flujo de trabajo | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Stopped | Detenido | ToolsView (label) | `src/bb-0.51-06.json` |
 | Stopped manually | Detenido manualmente |  | `src/bb-0.52-05.json` |

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load the installed plugin. | 無法載入已安裝的外掛。 | ToolsView (message) | `src/bb-0.51-02.json` |
+| Couldn't load this project. | 無法載入此專案。 | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't load this task | 無法載入此任務 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Couldn't load thread defaults. | 無法載入對話預設設定。 | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't open application link | 無法開啟應用程式連結 | index (text) | `src/bb-0.51-02.json` |
 | Couldn't prepare a reconnect command. | 無法準備重新連線命令。 | MachineRenameDialog (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't prepare an enrollment command. | 無法準備註冊命令。 | AddMachineDialog (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't reach getbb.app for a pairing code. bb keeps trying. | 無法連線到 getbb.app 取得配對碼，bb 會持續嘗試。 | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -232,6 +237,7 @@
 | Direct download for Android phones | Android 手機直接下載 |  | `src/bb-0.51-02.json` |
 | Direct download for Android phones. | 適用於 Android 手機的直接下載。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | Direct install | 直接安裝 | ToolsView (label) | `src/bb-0.51-02.json` |
+| Direct tools only | 僅直接呼叫 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Directory | 目錄 | ThreadInfoEntries, plugin theme-preview (label, text) | `src/bb-0.51-02.json` |
 | Directory copied | 已複製目錄 | ThreadInfoEntries (text) | `src/bb-0.51-02.json` |
 | Directory default | 目錄預設 | SettingsView (label) | `src/bb-0.51-02.json` |
@@ -829,6 +835,7 @@
 | Goal paused | 目標已暫停 | plugin provider-codex (paused) | `src/bb-0.51-09.json` |
 | Goal usage limited | 目標受用量限制 | plugin provider-codex (usageLimited) | `src/bb-0.51-09.json` |
 | Good to know | 須知 | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
+| Google AI Ultra plan | Google AI Ultra 方案 |  | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | Google Play 管道仍在審核中。在此之前，請回到這裡取得更新。 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Grant access… | 授予存取權限… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
 | Gray | 灰色 | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -1005,12 +1012,5 @@
 | Invalid custom theme name | 自訂主題名稱無效 | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 差異目標無效 | index (text) | `src/bb-0.51-03.json` |
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無效的 Docs 連結。應包含保管庫以及 Markdown 或 HTML 路徑。 | plugin docs (text) | `src/bb-0.51-09.json` |
-| Invalid git branch name | Git 分支名稱無效 | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
-| Invalid parent directory. | 上層目錄無效。 | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
-| Invalid root directory. | 根目錄無效。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
-| Invalid source. Check the marketplace listing. | 來源無效。請檢查外掛市集中的項目。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Invalid task link. Expected a task key like TSK-4. | 任務連結無效。應為 TSK-4 這樣的任務編號。 | plugin tasks (text) | `src/bb-0.51-09.json` |
-| Invalid voice recording | 無效的語音錄音 | thread-and-compose (text) | `src/bb-0.52-01.json` |
-| Issue created | Issue 已建立 | plugin github (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

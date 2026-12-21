@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6079 |
+| translated | 6086 |
 | kept in English on purpose | 2 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 252 |
-| hints with the name their place shows | 84 |
+| templates | 253 |
+| hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
 | sentences translated as one unit | 94 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Commands without the wait: |
-| [2](strings-02.md) | Comment | Failed · try again |
-| [3](strings-03.md) | Fast | Moving stops every running turn and paus… |
-| [4](strings-04.md) | Moving… | Reach machines over several routes |
-| [5](strings-05.md) | Reach this bb at its next address (beta) | Start fresh context in this thread |
-| [6](strings-06.md) | Start from an example | Works with |
-| [7](strings-07.md) | Workspace | 🧠 Extended |
+| [1](strings-01.md) | % left | Command line |
+| [2](strings-02.md) | Command used | Failed to update thread. |
+| [3](strings-03.md) | Failed to update Viewed. | Move to section |
+| [4](strings-04.md) | Move to top level | Ran web search: |
+| [5](strings-05.md) | Ran workflow: | Start a corrective turn now, or it will… |
+| [6](strings-06.md) | Start a new conversation | Working directory unavailable |
+| [7](strings-07.md) | Working for you | 🧠 Extended |
 
 ## Templates
 
@@ -210,6 +210,7 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Signed in, `{n}` model<br>Signed in, `{n}` models | 已登录，`{n}` 个模型 |
 | Uploading `{name}` | 正在上传 `{name}` |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb 会把它加在为工作树创建的每个分支名称前面，例如 `{name}`。留空则不加前缀。 |
+| {label} (skipped) | {label}（已跳过） |
 | {label} · paired {label2} | {label} · {label2}配对 |
 | last seen {label} | 上次在线：{label} |
 | `{n}` question<br>`{n}` questions | `{n}` 个问题 |
@@ -364,6 +365,7 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | “`{name}`”分区操作 |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | 打开机器“`{name}`” |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | 机器“`{name}`”的操作 |
+| Rotate the token for `{name}` | the Rotate button of a machine's row in the Account Pooler's "Machine tokens" list (the machine's name) | 轮换机器“`{name}`”的令牌 |
 | Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | 打开项目“`{name}`”的设置 |
 | `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | 项目“`{name}`”的操作 |
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | 调整项目“`{name}`”的顺序 |

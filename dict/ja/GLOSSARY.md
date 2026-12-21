@@ -915,3 +915,13 @@ not 「、」.
 bb's other spaces at the edges of its text nodes stay too, like the one after a
 full-width colon above
 ("ハブ 受付中", "…1回だけ使えます。 スマートフォンの…").
+
+## First-run steps, a machine's token, bb harness (#318, #320, #335)
+
+| English | ja |
+|---|---|
+| &lt;step&gt; (skipped): the hint of a skipped step of the first-run guide (#318) | プロジェクト（スキップ済み） |
+| Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | マシン「studio-mac」のトークンをローテーション, the name as written |
+| &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | Claude（Account Pooler 経由）: the product first, both names kept as written |
+| Google AI Ultra plan (a model provider) | Google AI Ultra プラン |
+| tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | コードモードのみ、コードと直接呼び出し、直接呼び出しのみ |

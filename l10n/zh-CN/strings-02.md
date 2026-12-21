@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Command used | 已使用的命令 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Command: | 命令： | thread-detail (text) | `src/bb-0.51-13.json` |
+| Commands | 命令 | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.51-05.json` |
+| Commands and shortcuts. | 命令与快捷键。 |  | `src/bb-0.51-01.json` |
+| Commands without the wait: | 无需等待的命令： |  | `src/bb-0.51-01.json` |
 | Comment | 评论 | plugin github, plugin tasks (aria-label, text) | `src/bb-0.51-09.json` |
 | Comment body cannot be empty | 评论内容不能为空 | plugin tasks (message) | `src/bb-0.51-11.json` |
 | commented | 发表了评论<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) | `context.json` |
@@ -539,6 +544,7 @@
 | Direct download for Android phones | Android 手机直接下载 |  | `src/bb-0.51-12.json` |
 | Direct download for Android phones. | 适用于 Android 手机的直接下载。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | Direct install | 直接安装 | ToolsView (label) | `src/bb-0.51-14.json` |
+| Direct tools only | 仅直接调用 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Directory | 目录 | ThreadInfoEntries, plugin theme-preview (label, text) | `src/bb-0.51-13.json` |
 | Directory copied | 已复制目录 | ThreadInfoEntries (text) | `src/bb-0.51-13.json` |
 | Directory default | 目录默认 | SettingsView (label) | `src/bb-0.51-12.json` |
@@ -1004,11 +1010,5 @@
 | Failed to update queued message | 无法更新排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
 | Failed to update queued message. | 无法更新排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
 | Failed to update thread. | 无法更新对话。 | index (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to update Viewed. | 无法更新“已查看”。 | plugin git (text) | `src/bb-0.51-02.json` |
-| Failed to upload attachment. | 无法上传附件。 | index (errorMessage) | `src/bb-0.51-06.json` |
-| Failed tool: | 工具失败： | thread-detail (text) | `src/bb-0.52-01.json` |
-| Failed turn | 失败的轮次 | thread-detail (ariaLabel) | `src/bb-0.52-01.json` |
-| Failed workflow: | 工作流失败： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Failed · try again | 失败 · 重试 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -830,3 +830,13 @@ not “、”.
 bb's other spaces at the edges of its text nodes stay too, like the one after a
 full-width colon above
 ("中心节点 正在接受请求", "每个新代码只能使用一次。 你可以…").
+
+## First-run steps, a machine's token, bb harness (#318, #320, #335)
+
+| English | zh-CN |
+|---|---|
+| &lt;step&gt; (skipped): the hint of a skipped step of the first-run guide (#318) | 项目（已跳过） |
+| Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | 轮换机器“studio-mac”的令牌, the name as written |
+| &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | Claude（通过 Account Pooler）: the product first, both names kept as written |
+| Google AI Ultra plan (a model provider) | Google AI Ultra 套餐 |
+| tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | 仅代码模式、代码模式和直接调用、仅直接调用 |

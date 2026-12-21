@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | Обновления, пропущенные в карточке кнопки обновлений в боковой панели. Кнопка скрыта, пока все обновления, которые она показала бы, есть в этом списке, и появляется снова с новым обновлением; \[\] возвращает её. «Настройки» → «Обновления» и bb updates по-прежнему показывают пропущенные обновления. | index (text) | `src/bb-0.51.json` |
+| Updates with bb | Обновляется вместе с bb | ToolsView, plugin plugin-api-docs (text) | `src/wave2-04.json` |
+| Updating | Обновление | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.50.json` |
+| Updating bb | Обновление bb | SettingsView (text) | `src/bb-0.50.json` |
+| Updating bb to | Обновление bb до | AppUpdateHostViews (text) | `src/bb-0.50.json` |
+| Updating document… | Обновление документа… | plugin docs (text) | `src/bb-0.50-plugins.json` |
+| Updating plan | Обновление плана | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/wave2-07.json` |
 | Updating plugin… | Обновление плагина… | PluginUpdateJobsHost (text) | `src/bb-0.50.json` |
 | Updating results | Обновление результатов | plugin composer (aria-label) | `src/wave5.json` |
 | Updating task | Обновляет задачу | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
