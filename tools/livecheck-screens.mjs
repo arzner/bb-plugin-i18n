@@ -38,8 +38,8 @@ export const DEFAULT_ROUTES = Object.freeze([
 
 /**
  * What tools/livecheck.mjs turns on in its throwaway bb before the screens,
- * so that the settings of bb's experiments are there to check (#328); a bb
- * given with --base is never changed. `experiments`: keys of `bb settings
+ * so that the settings of bb's experiments are there to check (#328); on a
+ * bb given with --base nothing is turned on. `experiments`: keys of `bb settings
  * experiment <key> true` (Settings → Experiments); `plugins`: built-in
  * plugins bb ships switched off (`bb plugin enable <id>`).
  */
@@ -55,14 +55,19 @@ export const EXPERIMENTS = Object.freeze({
  *
  * - `expand`: collapsed sections opened before the route is scored (a
  *   selector of their triggers), so their labels count with the screen.
+ * - `shows`: labels that must be on the screen once it is expanded, so an
+ *   empty section is a problem and not a pass; `seeded`: the same for what
+ *   the check's own throwaway bb was given in setup (not on a bb given with
+ *   --base).
  * - `selects`: single-select menus, each found by its trigger's
  *   `aria-label`. The open menu is scored as a screen of its own,
  *   `<screen>-<name>`, with only what is in the menu. On the check's own
  *   throwaway bb each option is then picked once and the trigger, a fixed
  *   width that cuts its label with an ellipsis, is checked for clipped
- *   labels with every option (`<screen>-<name>-<n>`, not scored), and the
- *   option selected before is picked again. A bb given with --base is not
- *   changed: there the menu is only opened.
+ *   labels with every option (`<screen>-<name>-<n>`, not scored); the option
+ *   selected before is picked again in the end, and the check reloads the
+ *   route to see it is back. On a bb given with --base no option is picked:
+ *   there the menu is only opened.
  * - `panels`: an inline panel opened by a button with the label `open`,
  *   scored as a screen of its own (`<screen>-<name>`, only `panel`) and
  *   closed again with its button `close`; nothing is saved.
@@ -73,12 +78,16 @@ export const ROUTE_STEPS = Object.freeze({
   "/settings/plugins/account-pool": Object.freeze({
     // "Advanced": the quota switch threshold and the machine tokens.
     expand: '[data-bb-plugin="account-pool"] button[aria-expanded="false"]:not([aria-haspopup])',
+    shows: Object.freeze(["Quota switch threshold"]),
+    // The machine token tools/livecheck.mjs mints in setup: its row.
+    seeded: Object.freeze(["Rotate"]),
     selects: Object.freeze([Object.freeze({ label: "Account selection", name: "selection" })]),
   }),
   "/settings/plugins/bb--harness": Object.freeze({
     selects: Object.freeze([Object.freeze({ label: "How the agent calls tools", name: "tools" })]),
-    // The first provider's API key form; a subscription sign-in would start
-    // a real sign-in with the provider, so it is not opened.
+    // The API key form of the first provider that takes a key (the button
+    // opens the first in the list that has one); a subscription sign-in
+    // would start a real sign-in with the provider, so it is not opened.
     panels: Object.freeze([
       Object.freeze({
         open: "Use an API key",

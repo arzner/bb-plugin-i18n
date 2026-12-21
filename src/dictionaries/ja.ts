@@ -1411,7 +1411,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Expired automation; edit to reschedule": "期限切れのオートメーション。スケジュールし直すには編集してください",
   "Expired — edit to reschedule": "期限切れ — スケジュールし直すには編集してください",
   "Expires in": "有効期限まで",
-  "Expiring quota first": "期限が近いクォータを優先",
+  "Expiring quota first": "リセットが早い順",
   "Explore plugin capabilities": "プラグインの機能を調べる",
   "Explored": "探索しました",
   "Exploring": "探索中",

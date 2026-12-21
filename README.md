@@ -2230,23 +2230,27 @@ Two of its screens are the settings of experiments, Settings → Plugins →
 Account Pooler and → bb harness (#328): the throwaway bb turns on the bb
 harness experiment and the Account Pooler plugin, and gives its machine an
 Account Pooler token, before any screen (`EXPERIMENTS` in
-`tools/livecheck-screens.mjs`; a `--base` bb is not changed, so it needs
-them turned on already). On those pages the check opens Account Pooler's
-"Advanced" section, opens the account selection and bb harness's "How the
-agent calls tools" menus (each scored as a screen of its own,
-`<screen>-<name>`), picks every option once so that the select's fixed width
-is checked with each label, then picks the first choice again, and opens the
-API key form of bb harness's first model provider without saving anything
-(`ROUTE_STEPS`). Visible: the account selection, the switch threshold, the
-machine token ("issued … · never used"), the empty pool with its sign-in
-buttons, and bb harness's configuration and model providers, not signed
-in. Not visible: pool accounts (they need a real login, and every Claude
-Code thread of the run would go through them), a signed-in model provider of
-bb harness (a stored key would make bb harness an AI service for thread
-titles and commit messages), a subscription sign-in (it would start one with
-the provider), and the early-adopter note, which bb shows only while the
-experiment is off. The other menus of these pages are left to the popover
-pass (#132).
+`tools/livecheck-screens.mjs`). On those pages the check opens Account
+Pooler's "Advanced" section and expects the switch threshold and the token's
+row there, opens the account selection and bb harness's "How the agent calls
+tools" menus (each scored as a screen of its own, `<screen>-<name>`), picks
+every option once so that the select's fixed width is checked with each
+label, then picks the option selected before again and reloads the page to
+see that bb kept it, and opens the API key form of bb harness's first model
+provider that takes a key, without saving anything (`ROUTE_STEPS`). On a bb
+given with `--base` nothing is turned on and no option is picked (the
+experiments must be on there already; its agent threads and dialogs still
+run unless `--no-threads`). Visible: the account selection, the switch
+threshold, the machine token ("issued … · never used"), the empty pool with
+its sign-in buttons, and bb harness's configuration and model providers, not
+signed in. Not visible: pool accounts (they need a real login, and every
+Claude Code thread of the run would go through them), a signed-in model
+provider of bb harness (a stored key would make bb harness an AI service for
+thread titles and commit messages), a subscription sign-in (it would start
+one with the provider), and the early-adopter note, which bb shows only while
+the experiment is off. The other menus of these pages are left to the
+popover pass (#132), and the placeholders of the key form, like every
+placeholder, are not measured for clipping (#336).
 
 `npm run livecheck:docker` runs the same check in a container
 ([docker/livecheck/Dockerfile](docker/livecheck/Dockerfile): Node 24, Google

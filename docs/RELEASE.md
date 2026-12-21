@@ -703,12 +703,14 @@ The settings of Account Pooler and bb harness are screens too, with the
 experiment and plugin turned on in the throwaway bb, their single-select
 menus as screens of their own (`settings_plugins_account_pool-selection`,
 `settings_plugins_bb_harness-tools`), every option picked once on its
-trigger, and bb harness's API key form (`…-key`; see the README,
+trigger and the option selected before picked again, and bb harness's API
+key form (`…-key`; see the README,
 "Development"). When a release renames the experiment, moves a section or
 relabels a menu, the run says so under "Not checked" (an experiment not
 turned on, "nothing to expand", a menu or an option that did not open):
-update `EXPERIMENTS` and `ROUTE_STEPS` in `tools/livecheck-screens.mjs`, or
-drop a route whose experiment bb has shipped for everyone.
+update `EXPERIMENTS` and `ROUTE_STEPS` in `tools/livecheck-screens.mjs`.
+When bb ships an experiment for everyone, drop it from `EXPERIMENTS` and keep
+its route and steps.
 
 Repeat until nothing clipped is left and the English left is explained.
 

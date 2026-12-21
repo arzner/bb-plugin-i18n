@@ -349,7 +349,7 @@
  },
  {
   "en": "Expiring quota first",
-  "ja": "期限が近いクォータを優先"
+  "ja": "リセットが早い順"
  },
  {
   "en": "Expose",

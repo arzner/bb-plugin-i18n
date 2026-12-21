@@ -18,11 +18,14 @@
  * bb harness experiment, the Account Pooler plugin and a token of the
  * pool for its machine. On their routes the check does more than look
  * (ROUTE_STEPS): it opens Account Pooler's "Advanced" section before
- * scoring the page, opens the single-select menus of both pages (each menu
- * a screen of its own, `<screen>-<name>`), picks each option once to check
- * the trigger's fixed width for clipped labels and picks the first choice
- * again, and opens bb harness's API key form (nothing is saved). A bb given
- * with --base is not changed: nothing is turned on, no option is picked.
+ * scoring the page and expects the threshold and the token's row there,
+ * opens the single-select menus of both pages (each menu a screen of its
+ * own, `<screen>-<name>`), picks each option once to check the trigger's
+ * fixed width for clipped labels, picks the option selected before again and
+ * reloads the page to see it back, and opens the API key form of bb
+ * harness's first provider that takes a key (nothing is saved). On a bb given
+ * with --base nothing is turned on and no option is picked; its agent
+ * threads and dialogs still run there unless --no-threads.
  *
  * With agent threads, after every screen of every language, it opens bb's
  * dialogs and menus in each language (tools/livecheck-dialogs.mjs): thread
@@ -889,9 +892,14 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
       else noteClipped(target, `${name}@${width}`, scanned.clipped);
       return true;
     };
-    /** Notes the clipped labels inside `scope` under `name` and counts them; nothing is scored. */
+    /**
+     * Notes the clipped labels inside `scope` under `name` and counts them;
+     * nothing is scored. A scope without a label is an error: nothing was
+     * measured.
+     */
     const clipsOf = async (name, scope) => {
       const scanned = await scan(page, phone ? PHONE_HEADER_SELECTOR : null, scope);
+      if (!scanned.translated && !scanned.left.length) throw new Error(`no label to measure in ${scope}`);
       noteClipped(target, shots ? `${name}${suffix}` : `${name}@${width}`, scanned.clipped);
       return scanned.clipped.length;
     };
@@ -914,10 +922,20 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
     };
     for (const route of ROUTES) {
       const name = slug(route);
-      const { expand, selects = [], panels = [] } = routeSteps(route) ?? {};
-      const prepare = expand ? () => expandAll(page, expand, `${code} ${name}@${width}`) : null;
+      const { expand, shows = [], seeded = [], selects = [], panels = [] } = routeSteps(route) ?? {};
+      const where = `${code} ${name}@${width}`;
+      const prepare = expand
+        ? async () => {
+            await expandAll(page, expand, where);
+            await expectLabels(page, code, [...shows, ...(steps.change ? seeded : [])], where);
+          }
+        : null;
       if (!(await visit(route, name, [], prepare))) continue;
-      for (const select of selects) await checkSelect(page, select, name, steps);
+      const reopen = async () => {
+        await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
+        if (!(await settle(page))) throw new Error("no translated label appeared");
+      };
+      for (const select of selects) await checkSelect(page, select, name, { ...steps, reopen });
       for (const panel of panels) await checkPanel(page, panel, name, steps);
     }
     if (shots) {
@@ -1071,8 +1089,6 @@ async function expandAll(page, selector, where) {
   await settle(page);
 }
 
-/** Marks the trigger of the select being checked, so a scan can be held to it. */
-const TRIGGER_MARK = "data-livecheck-trigger";
 /** Marks the panel being checked, and the ones that were there before it opened. */
 const PANEL_MARK = "data-livecheck-panel";
 const SEEN_MARK = "data-livecheck-seen";
@@ -1080,19 +1096,50 @@ const OPEN_MENU = OPEN_MENUS.join(", ");
 const MENU_ITEMS = menuItems(OPEN_MENUS);
 
 /**
+ * After `expandAll`: every label of `labels` (bb's English) is on the page,
+ * in any of its spellings, so the section showed what it is meant to and
+ * not only a placeholder. A missing one is a problem.
+ */
+async function expectLabels(page, code, labels, where) {
+  for (const label of labels) {
+    const found = await page
+      .getByText(exactText(spellings(code, label)))
+      .filter({ visible: true })
+      .first()
+      .waitFor({ state: "visible", timeout: 5000 })
+      .then(() => true)
+      .catch(() => false);
+    if (!found) problem(`${where}: "${label}" is not shown`);
+  }
+}
+
+/**
  * A single-select menu of a route (ROUTE_STEPS `selects`): the open menu is
  * scored as the screen `<screen>-<name>`; with `change` (the check's own
  * throwaway bb) every option is then picked once and the trigger checked for
- * clipped labels with it, and the option selected before is picked again.
+ * clipped labels with it. Whatever happens, the option selected before is
+ * picked again at the end, and `reopen` (the route loaded anew) shows that
+ * bb kept it; that it did not is a problem of its own.
+ *
+ * The trigger is looked up by its label every time, not held: bb may put a
+ * new button in its place after a pick.
  */
-async function checkSelect(page, { label, name }, screen, { code, width, record, clipsOf, change }) {
+async function checkSelect(page, { label, name }, screen, { code, width, record, clipsOf, change, reopen }) {
   const where = `${code} ${screen}-${name}@${width}`;
-  const trigger = page
-    .locator(spellings(code, label).map((text) => `button[aria-haspopup="menu"][aria-label="${cssString(text)}"]`).join(", "))
-    .first();
+  const triggers = spellings(code, label)
+    .map((text) => `button[aria-haspopup="menu"][aria-label="${cssString(text)}"]`)
+    .join(", ");
+  const trigger = page.locator(triggers).first();
   const menu = page.locator(OPEN_MENU).first();
   const items = page.locator(MENU_ITEMS);
-  const marked = `[${TRIGGER_MARK}]`;
+  /** The label the trigger shows now; null without a trigger. */
+  const showing = async () => (await page.evaluate(readSelect, [triggers, null])).current;
+  /** Until the trigger shows `want`, in the plugin's words. */
+  const showsSoon = (want) =>
+    page.waitForFunction(`(${readSelect})(${JSON.stringify([triggers, null])}).current === ${JSON.stringify(want)}`, undefined, {
+      timeout: 5000,
+      polling: 200,
+    });
   let shown = null;
   const open = async () => {
     await trigger.click({ timeout: 5000 });
@@ -1111,48 +1158,57 @@ async function checkSelect(page, { label, name }, screen, { code, width, record,
     );
     await page.waitForTimeout(500);
   };
+  let titles = [];
+  let before = null;
+  let changed = false;
+  const pick = async (index) => {
+    await open();
+    changed = true;
+    await items.nth(index).click({ timeout: 5000 });
+    await closed();
+    await showsSoon(titles[index]);
+    await page.waitForTimeout(300);
+  };
   try {
     await trigger.scrollIntoViewIfNeeded({ timeout: 5000 });
-    await trigger.evaluate((element, mark) => element.setAttribute(mark, ""), TRIGGER_MARK);
     await open();
     await record(`${screen}-${name}`, false, [], OPEN_MENU);
-    const { current, titles } = await page.evaluate(readSelect, [marked, MENU_ITEMS]);
+    ({ current: before, titles } = await page.evaluate(readSelect, [triggers, MENU_ITEMS]));
     await page.keyboard.press("Escape");
     await closed();
-    if (!change) return;
     if (!titles.length) {
       problem(`${where}: the menu has no options`);
       return;
     }
-    const pick = async (index) => {
-      await open();
-      await items.nth(index).click({ timeout: 5000 });
-      await closed();
-      // bb saves the choice and the trigger shows it, in the plugin's words.
-      await page.waitForFunction(
-        `(${readSelect})(${JSON.stringify([marked, null])}).current === ${JSON.stringify(titles[index])}`,
-        undefined,
-        { timeout: 5000, polling: 200 },
-      );
-      await page.waitForTimeout(300);
-    };
+    if (!change) return;
+    if (!titles.includes(before)) {
+      problem(`${where}: the selected option ("${before}") is not in the menu; no option picked`);
+      return;
+    }
     let clipped = 0;
     for (let index = 0; index < titles.length; index += 1) {
       await pick(index);
-      clipped += await clipsOf(`${screen}-${name}-${index + 1}`, marked);
+      clipped += await clipsOf(`${screen}-${name}-${index + 1}`, triggers);
+      // Still this option: bb did not take the choice back while it was measured.
+      const after = await showing();
+      if (after !== titles[index]) throw new Error(`the trigger went back to "${after}" while option ${index + 1} was measured`);
     }
-    const before = titles.indexOf(current);
-    if (before < 0) problem(`${where}: the option selected before ("${current}") is not in the menu, not picked again`);
-    else await pick(before);
     log(`${code} ${`${screen}-${name}-1…${titles.length}@${width}`.padEnd(52)} each option picked, clipped ${clipped}`);
   } catch (error) {
     problem(`${where}: ${stepFailure(error)}`);
     await page.keyboard.press("Escape").catch(() => {});
   } finally {
-    await page
-      .locator(marked)
-      .evaluateAll((list, mark) => list.forEach((element) => element.removeAttribute(mark)), TRIGGER_MARK)
-      .catch(() => {});
+    if (changed) {
+      try {
+        await page.waitForTimeout(500);
+        await pick(titles.indexOf(before));
+        // bb saved it: the route loaded anew shows it too.
+        await reopen();
+        await showsSoon(before);
+      } catch (error) {
+        problem(`${where}: the option selected before ("${before}") may not be back: ${stepFailure(error)}`);
+      }
+    }
   }
 }
 

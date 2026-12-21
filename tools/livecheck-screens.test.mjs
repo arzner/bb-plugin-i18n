@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 import { JSDOM } from "jsdom";
@@ -625,6 +626,22 @@ describe("ROUTE_STEPS (#328)", () => {
         expect(() => document.querySelectorAll(`${within}, ${panel}`)).not.toThrow();
       }
     }
+  });
+
+  it("look for bb's English labels, and for shown labels only in a section they expand", () => {
+    const snapshot = new Set(
+      readFileSync(new URL("../dict/source/bb-app.jsonl", import.meta.url), "utf8")
+        .split("\n")
+        .filter(Boolean)
+        .map((line) => JSON.parse(line).en),
+    );
+    for (const [, { expand, shows = [], seeded = [], selects = [], panels = [] }] of steps) {
+      if (shows.length || seeded.length) expect(expand).toBeTruthy();
+      const labels = [...shows, ...seeded, ...selects.map(({ label }) => label), ...panels.flatMap(({ open, close }) => [open, close])];
+      for (const label of labels) expect(snapshot.has(label), label).toBe(true);
+    }
+    expect(ROUTE_STEPS["/settings/plugins/account-pool"].shows).toEqual(["Quota switch threshold"]);
+    expect(ROUTE_STEPS["/settings/plugins/account-pool"].seeded).toEqual(["Rotate"]);
   });
 
   it("expand the Advanced section of Account Pooler, not its menus or an open section", () => {

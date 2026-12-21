@@ -15,8 +15,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   selection and bb harness's "How the agent calls tools" menus are screens
   of their own; every option is picked once, so the select's fixed width
   is checked with each label (#325 found clipped strategies by hand), and
-  the first choice is picked again. bb harness's API key form is opened
-  and closed without saving. Pool accounts, a signed-in model provider and
+  the option selected before is picked again and checked after a reload.
+  bb harness's API key form is opened and closed without saving. Pool accounts, a signed-in model provider and
   a subscription sign-in stay out: they need real logins. The other menus
   are left to the popover pass (#132). New screens move the coverage.
 - Russian and Ukrainian: the "Experimental" badge of a plugin is
@@ -25,6 +25,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   «Експериментально» were cut in the badge next to Account Pooler's name
   in the settings sidebar and in the page header on a phone. The glossaries
   say so.
+- Japanese: Account Pooler's "Expiring quota first" is «リセットが早い順»;
+  «期限が近いクォータを優先» was cut in the account selection's trigger.
 
 ## 0.12.72 (bb 0.52.0)
 

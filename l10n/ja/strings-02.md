@@ -477,7 +477,7 @@
 | Expired automation; edit to reschedule | 期限切れのオートメーション。スケジュールし直すには編集してください | plugin automations (label) | `src/bb-0.52-03.json` |
 | Expired — edit to reschedule | 期限切れ — スケジュールし直すには編集してください | plugin automations (text) | `src/bb-0.52-03.json` |
 | Expires in | 有効期限まで | AddMachineDialog (text) | `src/bb-0.51-02.json` |
-| Expiring quota first | 期限が近いクォータを優先 | plugin account-pool (expiring-first) | `src/bb-0.52-03.json` |
+| Expiring quota first | リセットが早い順 | plugin account-pool (expiring-first) | `src/bb-0.52-03.json` |
 | Explore plugin capabilities | プラグインの機能を調べる | ToolsView (text) | `src/bb-0.51-02.json` |
 | Explored | 探索しました |  | `core.json` |
 | Exploring | 探索中 |  | `core.json` |
