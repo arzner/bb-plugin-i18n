@@ -1221,7 +1221,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Document content": "문서 내용",
   "Document copied": "문서 복사됨",
   "Document metadata": "문서 메타데이터",
-  "Don't have the app yet?": "아직 앱이 없으십니까?",
+  "Don't have the app yet?": "앱 설치 안내",
   "Don't see your agent? bb picks up other ACP agents once you have them installed.": "에이전트가 보이지 않나요? 다른 ACP 에이전트를 설치하면 bb가 자동으로 인식합니다.",
   "Don't work in a project": "프로젝트 없이 작업",
   "Done": "완료",

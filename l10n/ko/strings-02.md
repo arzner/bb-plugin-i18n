@@ -279,7 +279,7 @@
 | Document content | 문서 내용 | plugin docs (aria-label) | `src/bb-0.51-08.json` |
 | Document copied | 문서 복사됨 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Document metadata | 문서 메타데이터 | plugin docs (text) | `src/bb-0.51-08.json` |
-| Don't have the app yet? | 아직 앱이 없으십니까? | plugin connect (text) | `src/bb-0.52-04.json` |
+| Don't have the app yet? | 앱 설치 안내 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Don't see your agent? bb picks up other ACP agents once you have them installed. | 에이전트가 보이지 않나요? 다른 ACP 에이전트를 설치하면 bb가 자동으로 인식합니다. | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Don't work in a project | 프로젝트 없이 작업 | root-compose (text) | `src/bb-0.51-02.json` |
 | Done | 완료 | MachineRenameDialog, ServerMoveOverlayController, SettingsView +6 (aria-label, text, done +1) | `src/bb-0.51-02.json` |

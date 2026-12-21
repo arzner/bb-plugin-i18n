@@ -5,7 +5,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 
 ## 0.12.71 (bb 0.52.0)
 
-- Brazilian Portuguese and Korean translate the 284 strings of the bb 0.52.0
+- Brazilian Portuguese and Korean cover the 284 strings of the bb 0.52.0
   snapshot from the built-in plugins' chunks (#159, #161): the settings of
   Account Pooler and bb connect, the Git panel, Automations, bb harness's
   sign-in to a model provider. Open in tier 2 are the same 17 strings as in

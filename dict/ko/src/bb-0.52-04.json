@@ -297,7 +297,7 @@
  },
  {
   "en": "Don't have the app yet?",
-  "ko": "아직 앱이 없으십니까?"
+  "ko": "앱 설치 안내"
  },
  {
   "en": "Each machine reaches the pool with its own token. Rotate one if it may have leaked; the old token keeps working for ten minutes.",
