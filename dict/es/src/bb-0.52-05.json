@@ -1,0 +1,298 @@
+[
+ {
+  "en": "(empty message)",
+  "es": "(mensaje vacío)"
+ },
+ {
+  "en": "Address",
+  "es": "Dirección"
+ },
+ {
+  "en": "Agent tool",
+  "es": "Herramienta del agente"
+ },
+ {
+  "en": "App surface",
+  "es": "Superficie de la app"
+ },
+ {
+  "en": "Automations panel options",
+  "es": "Opciones del panel de automatizaciones"
+ },
+ {
+  "en": "Change status, currently Backlog",
+  "es": "Cambiar estado, actualmente: Pendientes"
+ },
+ {
+  "en": "Change status, currently Canceled",
+  "es": "Cambiar estado, actualmente: Cancelada"
+ },
+ {
+  "en": "Change status, currently Done",
+  "es": "Cambiar estado, actualmente: Listo"
+ },
+ {
+  "en": "Change status, currently In Progress",
+  "es": "Cambiar estado, actualmente: En curso"
+ },
+ {
+  "en": "Change status, currently In Review",
+  "es": "Cambiar estado, actualmente: En revisión"
+ },
+ {
+  "en": "Change status, currently Todo",
+  "es": "Cambiar estado, actualmente: Pendiente"
+ },
+ {
+  "en": "Configuration warning",
+  "es": "Advertencia de configuración"
+ },
+ {
+  "en": "Context clear interrupted",
+  "es": "Limpieza del contexto interrumpida"
+ },
+ {
+  "en": "Context cleared",
+  "es": "Contexto limpiado"
+ },
+ {
+  "en": "Context compacted",
+  "es": "Contexto compactado"
+ },
+ {
+  "en": "Context window exceeded",
+  "es": "Ventana de contexto superada"
+ },
+ {
+  "en": "Create a plugin options",
+  "es": "Opciones de «Crear un plugin»"
+ },
+ {
+  "en": "Deprecation notice",
+  "es": "Aviso de obsolescencia"
+ },
+ {
+  "en": "Error event",
+  "es": "Evento de error"
+ },
+ {
+  "en": "Failed to fetch",
+  "es": "No se pudo obtener"
+ },
+ {
+  "en": "Fast mode",
+  "es": "Modo rápido"
+ },
+ {
+  "en": "Filter plugins by category: All categories",
+  "es": "Filtrar plugins por categoría: Todas las categorías"
+ },
+ {
+  "en": "Goal controls",
+  "es": "Controles del objetivo"
+ },
+ {
+  "en": "Headers",
+  "es": "Encabezados"
+ },
+ {
+  "en": "Host disconnected",
+  "es": "Host desconectado"
+ },
+ {
+  "en": "Load failed",
+  "es": "Error al cargar"
+ },
+ {
+  "en": "Maximum turns reached",
+  "es": "Se alcanzó el máximo de turnos"
+ },
+ {
+  "en": "New automation options",
+  "es": "Opciones de nueva automatización"
+ },
+ {
+  "en": "New bb skill options",
+  "es": "Opciones de nueva habilidad de bb"
+ },
+ {
+  "en": "New plugin options",
+  "es": "Opciones de nuevo plugin"
+ },
+ {
+  "en": "New thread options",
+  "es": "Opciones de nuevo hilo"
+ },
+ {
+  "en": "Newest compatible",
+  "es": "Más reciente compatible"
+ },
+ {
+  "en": "Operation interrupted",
+  "es": "Operación interrumpida"
+ },
+ {
+  "en": "Operation update",
+  "es": "Actualización de la operación"
+ },
+ {
+  "en": "Ownership change completed",
+  "es": "Cambio de propietario completado"
+ },
+ {
+  "en": "Ownership change failed",
+  "es": "No se pudo cambiar el propietario"
+ },
+ {
+  "en": "Progress update",
+  "es": "Actualización del progreso"
+ },
+ {
+  "en": "Provider authorization failed",
+  "es": "Falló la autorización del proveedor"
+ },
+ {
+  "en": "Provider billing issue",
+  "es": "Problema de facturación del proveedor"
+ },
+ {
+  "en": "Provider budget exceeded",
+  "es": "Presupuesto del proveedor superado"
+ },
+ {
+  "en": "Provider connection failed",
+  "es": "No se pudo conectar con el proveedor"
+ },
+ {
+  "en": "Provider failed after too many attempts",
+  "es": "El proveedor falló tras demasiados intentos"
+ },
+ {
+  "en": "Provider internal error",
+  "es": "Error interno del proveedor"
+ },
+ {
+  "en": "Provider output token limit reached",
+  "es": "Se alcanzó el límite de tokens de salida del proveedor"
+ },
+ {
+  "en": "Provider policy blocked request",
+  "es": "La política del proveedor bloqueó la solicitud"
+ },
+ {
+  "en": "Provider rate limit reached",
+  "es": "Se alcanzó el límite de solicitudes del proveedor"
+ },
+ {
+  "en": "Provider rejected request",
+  "es": "El proveedor rechazó la solicitud"
+ },
+ {
+  "en": "Provider sandbox error",
+  "es": "Error del sandbox del proveedor"
+ },
+ {
+  "en": "Provider session was replaced; provider-side context was lost.",
+  "es": "Se reemplazó la sesión del proveedor; se perdió el contexto del lado del proveedor."
+ },
+ {
+  "en": "Provider stream disconnected",
+  "es": "Se desconectó el stream del proveedor"
+ },
+ {
+  "en": "Provider turn stopped responding",
+  "es": "El turno del proveedor dejó de responder"
+ },
+ {
+  "en": "Provisioning thread",
+  "es": "Preparando el hilo"
+ },
+ {
+  "en": "Provisioning thread failed",
+  "es": "No se pudo preparar el hilo"
+ },
+ {
+  "en": "Provisioning thread interrupted",
+  "es": "Preparación del hilo interrumpida"
+ },
+ {
+  "en": "Queued message not found",
+  "es": "No se encontró el mensaje en cola"
+ },
+ {
+  "en": "Signed in with a subscription, but this provider offers no models for that kind of sign-in",
+  "es": "Sesión iniciada con una suscripción, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión"
+ },
+ {
+  "en": "Signed in with an API key, but this provider offers no models for that kind of sign-in",
+  "es": "Sesión iniciada con una clave de API, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión"
+ },
+ {
+  "en": "Signed in, but this provider offers no models for that kind of sign-in",
+  "es": "Sesión iniciada, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión"
+ },
+ {
+  "en": "Stopped manually",
+  "es": "Detenido manualmente"
+ },
+ {
+  "en": "Stopped — host daemon restarted",
+  "es": "Detenido: se reinició el daemon del host"
+ },
+ {
+  "en": "Stopped — provider turn stopped responding",
+  "es": "Detenido: el turno del proveedor dejó de responder"
+ },
+ {
+  "en": "Structured output retries exhausted",
+  "es": "Se agotaron los reintentos de salida estructurada"
+ },
+ {
+  "en": "System error",
+  "es": "Error del sistema"
+ },
+ {
+  "en": "Tasks panel options",
+  "es": "Opciones del panel de tareas"
+ },
+ {
+  "en": "Thread details: Project checkout",
+  "es": "Detalles del hilo: Copia del proyecto"
+ },
+ {
+  "en": "Thread integration",
+  "es": "Integración con hilos"
+ },
+ {
+  "en": "Thread interrupted because the host daemon disconnected",
+  "es": "Hilo interrumpido porque se desconectó el daemon del host"
+ },
+ {
+  "en": "Thread rollback failed",
+  "es": "No se pudo revertir el hilo"
+ },
+ {
+  "en": "Tool execution interrupted",
+  "es": "Ejecución de la herramienta interrumpida"
+ },
+ {
+  "en": "Turn is not steerable",
+  "es": "Este turno no se puede guiar"
+ },
+ {
+  "en": "Voice transcription was cancelled",
+  "es": "Se canceló la transcripción de voz"
+ },
+ {
+  "en": "bb (built-in)",
+  "es": "bb (integrado)"
+ },
+ {
+  "en": "built-in",
+  "es": "integrado"
+ },
+ {
+  "en": "offline",
+  "es": "sin conexión"
+ }
+]

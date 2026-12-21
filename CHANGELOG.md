@@ -3,6 +3,43 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.71 (bb 0.52.0)
+
+- Ukrainian and Spanish translate what Japanese got in 0.12.8 (#161, part
+  2): the settings and panels of the built-in plugins that bb 0.52.0
+  loads from shared chunks (Account Pooler, bb connect, the Git panel,
+  Automations, bb harness sign-in) in `dict/<lang>/src/bb-0.52-04.json`,
+  and the runtime strings bb 0.52.0 still renders outside the snapshot,
+  71 each in `bb-0.52-05.json` (status rows the bb server sends such as
+  "Context compacted" and "Provider rate limit reached", "Change status,
+  currently <status>", the "… options" menus, "Fast mode", "offline").
+  The other keys of ja's list were translated already by templates (the
+  shortcut recorder's "Clear/Reset shortcut for <action>", "<provider>
+  update available") or by name hints ("Open GitHub details" on a
+  plugin's card).
+- Both languages get the bulk-archive notice "Archived <n> threads"
+  («Архівовано 5 тредів», «5 hilos archivados») and a plugin command's
+  description in Settings → Keyboard, "Plugin: <plugin id>" («Плагін:
+  bb--git»; Spanish keeps "Plugin: bb--git" on purpose), as templates;
+  bb harness's sign-in status with its count of models, as in 0.12.69.
+- Rows in both languages: bb connect's remote-access-off sentence with this
+  bb's address in it (as in Japanese), its sign-in hint with the private
+  URL, and the texts that end in a name bb puts after them ("Sign out of
+  <account>", "Signed in again to <account>", "Connected <account>",
+  "Couldn't read changes in <repository>: <error>"), so an account or a
+  repository named like one of bb's labels keeps its name; an account named
+  "Email" keeps it as its title in bb harness's list of signed-in accounts
+  too (a context entry).
+- The footer of the Account Pooler's account dialog fits a 390 px phone:
+  "Refresh usage" is «Оновити»; there "Sign in again" reads «Увійти»,
+  «Entrar» and Spanish "Refresh usage" «Actualizar» (context entries, the
+  general words unchanged); the account-selection strategies are short
+  enough for their 160 px select.
+- Two strings stay English in both languages, so their lines do not mix
+  languages: the link "Revoke a device you no longer use" inside an English
+  message, and the Account Pooler hub's "not accepting" and "· refreshing…".
+- README: Ukrainian ~4800, Spanish ~4750 strings.
+
 ## 0.12.70 (bb 0.52.0)
 
 - The composer's mention menu reads a plugin's mention provider's label
