@@ -872,3 +872,31 @@ badge in one row that does not wrap or shrink, beside the list's title; ⚡
 title vanishes and the badges run into the assignee column (#296's review).
 A native reviewer may overrule (#77). Check names and labels beside them
 stay as their authors wrote them (#257).
+
+## Names after bb's words and lines bb builds around a value (#330, #324)
+
+Texts that bb renders as several text nodes around a name or a value. Each is
+a `rows.json` entry (or the template `Sign in as {name}.`) that keeps the name,
+the host, the count and the machines as bb wrote them: an account named
+"Email" or a repository named "Schedule" keeps its name.
+
+| English | Japanese |
+|---|---|
+| Sign out of &lt;name&gt; (bb harness: the provider's or the account's name) | サインアウト： &lt;name&gt; |
+| Signed in again to &lt;account&gt;; Connected &lt;account&gt; (Account Pooler, the heading after a sign-in) | 再サインインしました： &lt;account&gt;、接続しました： &lt;account&gt; |
+| Couldn't read changes in &lt;repository&gt;: &lt;error&gt; (Git panel) | 変更を読み取れませんでした： &lt;repository&gt;: &lt;error&gt; |
+| … a private URL like you.&lt;domain&gt;. Your code and data stay on this machine. (bb connect, signed out) | …プライベート URL が割り当てられます：you.getbb.app。コードとデータはこのマシンに残ります。 |
+| You can revoke your phone’s access from the &lt;host&gt; dashboard. (bb connect, a phone's pairing code) | スマートフォンのアクセスは getbb.app のダッシュボードから取り消せます。 |
+| Hub accepting · &lt;n&gt; in flight · used by &lt;machines&gt;; Hub not accepting · … · no machines · refreshing… (the Account Pooler's hub line) | ハブ 受付中 · 3件処理中 · 使用マシン： Server、ハブ 受付停止中 · 0件処理中 · 使用マシン： なし · 更新中… |
+| Open the &lt;provider&gt; sign-in page (bb harness, signing in to a model provider, #324) | Anthropic のサインインページを開く |
+| Sign in as &lt;account&gt;. (Account Pooler, signing in to an account again) | &lt;account&gt; としてサインインしてください。 |
+
+An account's title in bb harness's list of signed-in accounts is a name place
+(#330) and stays as written, like the name in "Sign out of <name>" beside it.
+"not accepting" has an empty plain entry: only the hub line's rows translate
+it. "· refreshing…" after them is an exact entry.
+
+Kept English on purpose, so that a line does not mix languages: bb connect's
+line about the machine limit, whose link "Revoke a device you no longer use"
+has an empty value (a row cannot cross a link, #164), and the tail " and try
+again." after the link "Get a new code" of a rejected pairing.

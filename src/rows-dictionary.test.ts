@@ -74,10 +74,17 @@ const COUNTS = [1, 2, 5, 21];
  * ago", #306).
  */
 const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
-  "pt-BR": ["branch", "plugin", "issue", "pull", "request", "min", "URL"],
-  es: ["plan", "plugin", "pull", "request", "min", "URL"],
+  "pt-BR": ["branch", "plugin", "issue", "pull", "request", "min", "URL", "Hub"],
+  es: ["plan", "plugin", "pull", "request", "min", "URL", "Hub"],
   // Kept as written by the glossary's rule 1 (bb connect's "private URL like …").
   uk: ["URL"],
+  // bb connect's "private URL like …" (#330), German's adjective spelled
+  // as the English one («eine private URL»); German, Spanish and Brazilian
+  // Portuguese say "Hub" for the Account Pooler's hub, as in its settings.
+  ru: ["URL"],
+  de: ["URL", "private", "Hub"],
+  "zh-CN": ["URL"],
+  ja: ["URL"],
 };
 
 /**
@@ -620,61 +627,6 @@ describe.each(Object.keys(CONNECT_OFF_SHOWN) as DictionaryLocale[])("the remote-
   });
 });
 
-/**
- * bb's texts that end in a name it puts after them (#161, #330): the name is
- * an account's or a repository's and stays as written, even where it reads
- * like one of bb's labels ("Email", "Schedule"); bb connect's sign-in hint
- * reads as one sentence around the private URL.
- */
-const NAMED_TEXTS_PT_KO: Record<"pt-BR" | "ko", Record<"signOut" | "signedInAgain" | "changes" | "privateUrl", string>> = {
-  "pt-BR": {
-    signOut: "Sair de Email",
-    signedInAgain: "Login refeito em Email",
-    changes: "Não foi possível ler as alterações em Schedule: permission denied",
-    privateUrl:
-      "O acesso remoto usa sua conta bb. Depois que você entrar, este bb recebe uma URL privada como you.getbb.app. Seu código e seus dados ficam nesta máquina.",
-  },
-  ko: {
-    signOut: "로그아웃: Email",
-    signedInAgain: "다시 로그인함: Email",
-    changes: "변경 사항을 읽을 수 없음: Schedule: permission denied",
-    privateUrl:
-      "원격 액세스는 bb 계정을 사용합니다. 로그인하면 이 bb에 다음과 같은 비공개 URL이 부여됩니다: you.getbb.app. 코드와 데이터는 이 머신에 그대로 남습니다.",
-  },
-};
-
-describe.each(["pt-BR", "ko"] as const)("bb's texts that end in a name, in %s (#161)", (locale) => {
-  it("keeps an account's and a repository's name as written", () => {
-    const button = document.createElement("button");
-    button.append("Sign out of ", "Email");
-    document.body.append(button);
-    const heading = document.createElement("h3");
-    heading.append("Signed in again to ", "Email");
-    document.body.append(heading);
-    const status = render("Couldn't read changes in ", "Schedule", ": ", "permission denied");
-    start(locale);
-    expect(button.textContent).toBe(NAMED_TEXTS_PT_KO[locale].signOut);
-    expect(heading.textContent).toBe(NAMED_TEXTS_PT_KO[locale].signedInAgain);
-    expect(status.textContent).toBe(NAMED_TEXTS_PT_KO[locale].changes);
-  });
-
-  it("reads bb connect's sign-in hint with the private URL as one sentence", () => {
-    const paragraph = document.createElement("p");
-    const url = document.createElement("span");
-    url.append("you.", "getbb.app");
-    paragraph.append(
-      "Remote access uses your bb account. Once you sign in, this bb gets a private URL like",
-      " ",
-      url,
-      ". Your code and data stay on this machine.",
-    );
-    document.body.append(paragraph);
-    start(locale);
-    expect(paragraph.textContent).toBe(NAMED_TEXTS_PT_KO[locale].privateUrl);
-    expect(url.textContent).toBe("you.getbb.app");
-  });
-});
-
 /** The same sentence in uk and es (#161): with the address, and without. */
 const REMOTE_ACCESS_OFF: Record<"uk" | "es", readonly [string, string]> = {
   uk: [
@@ -706,92 +658,13 @@ describe.each(["uk", "es"] as const)("the remote-access-off sentence of bb conne
   });
 });
 
-/**
- * bb's texts that end in a name it puts after them (#161): the name is an
- * account's or a repository's and stays as written, even where it reads
- * like one of bb's labels ("Email", "Schedule").
- */
-const NAMED_TEXTS: Record<"uk" | "es", Record<"signOut" | "signedInAgain" | "connected" | "changes" | "privateUrl", string>> = {
-  uk: {
-    signOut: "Вийти з Email",
-    signedInAgain: "Знову виконано вхід у Email",
-    connected: "Під’єднано Email",
-    changes: "Не вдалося прочитати зміни в Schedule: permission denied",
-    privateUrl:
-      "Віддалений доступ використовує твій обліковий запис bb. Після входу цей bb отримає приватну URL-адресу на кшталт you.getbb.app. Твій код і дані залишаються на цій машині.",
-  },
-  es: {
-    signOut: "Cerrar sesión en Email",
-    signedInAgain: "Sesión iniciada de nuevo en Email",
-    connected: "Conectado Email",
-    changes: "No se pudieron leer los cambios de Schedule: permission denied",
-    privateUrl:
-      "El acceso remoto usa tu cuenta de bb. Al iniciar sesión, este bb obtiene una URL privada como you.getbb.app. Tu código y tus datos se quedan en esta máquina.",
-  },
-};
-
 /** The footer of the Account Pooler's account dialog on a 390 px phone (#161): Disable, Refresh usage, Sign in again, Remove. */
 const ACCOUNT_FOOTER: Record<"uk" | "es", readonly string[]> = {
   uk: ["Вимкнути", "Оновити", "Увійти", "Прибрати"],
   es: ["Desactivar", "Actualizar", "Entrar", "Quitar"],
 };
 
-describe.each(["uk", "es"] as const)("bb's texts that end in a name, in %s (#161)", (locale) => {
-  it("keeps an account's and a repository's name as written", () => {
-    const button = document.createElement("button");
-    button.append("Sign out of ", "Email");
-    document.body.append(button);
-    const heading = document.createElement("h3");
-    heading.append("Signed in again to ", "Email");
-    document.body.append(heading);
-    const connected = document.createElement("h3");
-    connected.append("Connected ", "Email");
-    document.body.append(connected);
-    const status = render("Couldn't read changes in ", "Schedule", ": ", "permission denied");
-    start(locale);
-    expect(button.textContent).toBe(NAMED_TEXTS[locale].signOut);
-    expect(heading.textContent).toBe(NAMED_TEXTS[locale].signedInAgain);
-    expect(connected.textContent).toBe(NAMED_TEXTS[locale].connected);
-    expect(status.textContent).toBe(NAMED_TEXTS[locale].changes);
-  });
-
-  it("reads bb connect's sign-in hint with the private URL as one sentence", () => {
-    const paragraph = document.createElement("p");
-    const url = document.createElement("span");
-    url.append("you.", "getbb.app");
-    paragraph.append("Remote access uses your bb account. Once you sign in, this bb gets a private URL like", " ", url, ". Your code and data stay on this machine.");
-    document.body.append(paragraph);
-    start(locale);
-    expect(paragraph.textContent).toBe(NAMED_TEXTS[locale].privateUrl);
-    expect(url.textContent).toBe("you.getbb.app");
-  });
-
-  it("keeps an account's title in bb harness's list of signed-in accounts as written", () => {
-    // The title and the button "Sign out of <name>" beside it name the same
-    // account; "Email" is a label of bb's (the Account Pooler's details).
-    const list = document.createElement("div");
-    list.setAttribute("aria-label", "Signed in");
-    const title = document.createElement("span");
-    title.textContent = "Email";
-    const button = document.createElement("button");
-    button.append("Sign out of ", "Email");
-    const row = document.createElement("div");
-    row.append(title, button);
-    list.append(row);
-    document.body.append(list);
-    translator = new Translator({
-      dictionary: dictionaryFor(locale),
-      templates: patternsFor(locale),
-      rows: rowsFor(locale),
-      context: contextFor(locale),
-      root: document.body,
-      editorPlaceholders: [],
-    });
-    translator.start();
-    expect(title.textContent).toBe("Email");
-    expect(button.textContent).toBe(NAMED_TEXTS[locale].signOut);
-  });
-
+describe.each(["uk", "es"] as const)("the Account Pooler's account dialog footer in %s (#161)", (locale) => {
   it("gives the Account Pooler's account dialog footer its short words", () => {
     const footer = document.createElement("div");
     for (const label of ["Disable", "Refresh usage", "Sign in again"]) {
@@ -814,6 +687,314 @@ describe.each(["uk", "es"] as const)("bb's texts that end in a name, in %s (#161
     });
     translator.start();
     expect([...footer.querySelectorAll("button")].map((button) => button.textContent)).toEqual(ACCOUNT_FOOTER[locale]);
+  });
+});
+
+/**
+ * bb's texts around a name or a value (#161, #324, #330), as bb 0.52
+ * renders them: a name bb puts after its own words (an account's, a
+ * repository's, a provider's) stays as written, even where it reads like one
+ * of bb's labels ("Email", "Schedule", "Settings"); bb connect's sign-in
+ * hint reads as one sentence around the private URL, its phone pairing note
+ * around the dashboard's host, the Account Pooler's hub line around its
+ * count and its machines, and bb harness's sign-in link around the
+ * provider. zh-TW gets them with its own pull request (#161 part 4).
+ */
+const NAMED_TEXTS: Record<
+  Exclude<DictionaryLocale, "zh-TW">,
+  Record<
+    | "signOut"
+    | "signedInAgain"
+    | "connected"
+    | "changes"
+    | "privateUrl"
+    | "phone"
+    | "hubOn"
+    | "hubOffNone"
+    | "signInPage"
+    | "signInAs",
+    string
+  >
+> = {
+  ru: {
+    signOut: "Выйти из Email",
+    signedInAgain: "Снова выполнен вход в Email",
+    connected: "Подключено: Email",
+    changes: "Не удалось прочитать изменения в Schedule: permission denied",
+    privateUrl: "Удалённый доступ использует твой аккаунт bb. После входа этот bb получит личный URL вида you.getbb.app. Твой код и данные остаются на этой машине.",
+    phone: "Каждый новый код срабатывает один раз. Доступ телефона можно отозвать в панели управления getbb.app.",
+    hubOn: "Хаб принимает запросы · 3 в работе · используют: Server, Settings",
+    hubOffNone: "Хаб не принимает запросы · 0 в работе · ни одна машина не использует · обновление…",
+    signInPage: "Открыть страницу входа Anthropic ",
+    signInAs: "Войди как Settings. Войди на claude.ai, затем вставь код с последней страницы.",
+  },
+  de: {
+    signOut: "Abmelden von Email",
+    signedInAgain: "Erneut angemeldet bei Email",
+    connected: "Verbunden: Email",
+    changes: "Fehler beim Lesen der Änderungen in Schedule: permission denied",
+    privateUrl: "Der Fernzugriff verwendet dein bb-Konto. Sobald du dich anmeldest, erhält dieses bb eine private URL wie you.getbb.app. Dein Code und deine Daten bleiben auf diesem Rechner.",
+    phone: "Jeder neue Code funktioniert nur einmal. Den Zugriff deines Handys kannst du im Dashboard von getbb.app widerrufen.",
+    hubOn: "Hub nimmt Anfragen an · 3 in Bearbeitung · genutzt von Server, Settings",
+    hubOffNone: "Hub nimmt keine Anfragen an · 0 in Bearbeitung · von keinem Rechner genutzt · wird aktualisiert…",
+    signInPage: "Anmeldeseite von Anthropic öffnen",
+    signInAs: "Melde dich als Settings an. Melde dich bei claude.ai an und füge dann den Code von der letzten Seite ein.",
+  },
+  "zh-CN": {
+    signOut: "退出登录 Email",
+    signedInAgain: "已重新登录到 Email",
+    connected: "已连接 Email",
+    changes: "无法读取更改： Schedule: permission denied",
+    privateUrl: "远程访问使用你的 bb 账号。登录后，此 bb 会获得一个私有 URL，例如 you.getbb.app。你的代码和数据会保留在这台机器上。",
+    phone: "每个新代码只能使用一次。 你可以在 getbb.app 仪表板中撤销手机的访问权限。",
+    hubOn: "中心节点 正在接受请求 · 3 个请求进行中 · 使用的机器： Server, Settings",
+    hubOffNone: "中心节点 未接受请求 · 0 个请求进行中 · 没有机器使用 · 正在刷新…",
+    signInPage: "打开 Anthropic 登录页面",
+    signInAs: "以 Settings 身份登录。 在 claude.ai 登录，然后粘贴最后一页上的代码。",
+  },
+  ja: {
+    signOut: "サインアウト： Email",
+    signedInAgain: "再サインインしました： Email",
+    connected: "接続しました： Email",
+    changes: "変更を読み取れませんでした： Schedule: permission denied",
+    privateUrl: "リモートアクセスには bb アカウントを使います。サインインすると、この bb に次のようなプライベート URL が割り当てられます：you.getbb.app。コードとデータはこのマシンに残ります。",
+    phone: "新しいコードはそれぞれ1回だけ使えます。 スマートフォンのアクセスは getbb.app のダッシュボードから取り消せます。",
+    hubOn: "ハブ 受付中 · 3件処理中 · 使用マシン： Server, Settings",
+    hubOffNone: "ハブ 受付停止中 · 0件処理中 · 使用マシン： なし · 更新中…",
+    signInPage: " Anthropic のサインインページを開く",
+    signInAs: "Settings としてサインインしてください。 claude.ai でサインインし、最後のページに表示されたコードを貼り付けてください。",
+  },
+  uk: {
+    signOut: "Вийти з Email",
+    signedInAgain: "Знову виконано вхід у Email",
+    connected: "Під’єднано Email",
+    changes: "Не вдалося прочитати зміни в Schedule: permission denied",
+    privateUrl: "Віддалений доступ використовує твій обліковий запис bb. Після входу цей bb отримає приватну URL-адресу на кшталт you.getbb.app. Твій код і дані залишаються на цій машині.",
+    phone: "Кожен новий код діє один раз. Доступ телефона можна відкликати на панелі керування getbb.app.",
+    hubOn: "Хаб приймає запити · 3 в роботі · використовують: Server, Settings",
+    hubOffNone: "Хаб не приймає запити · 0 в роботі · жодна машина не використовує · оновлення…",
+    signInPage: "Відкрити сторінку входу Anthropic ",
+    signInAs: "Увійди як Settings. Увійди на claude.ai, потім встав код з останньої сторінки.",
+  },
+  es: {
+    signOut: "Cerrar sesión en Email",
+    signedInAgain: "Sesión iniciada de nuevo en Email",
+    connected: "Conectado Email",
+    changes: "No se pudieron leer los cambios de Schedule: permission denied",
+    privateUrl: "El acceso remoto usa tu cuenta de bb. Al iniciar sesión, este bb obtiene una URL privada como you.getbb.app. Tu código y tus datos se quedan en esta máquina.",
+    phone: "Cada código nuevo funciona una sola vez. Puedes revocar el acceso de tu teléfono desde el panel de getbb.app.",
+    hubOn: "Hub acepta solicitudes · 3 en curso · lo usan: Server, Settings",
+    hubOffNone: "Hub no acepta solicitudes · 0 en curso · ninguna máquina lo usa · actualizando…",
+    signInPage: "Abrir la página de inicio de sesión de Anthropic ",
+    signInAs: "Inicia sesión como Settings. Inicia sesión en claude.ai y luego pega el código de la última página.",
+  },
+  "pt-BR": {
+    signOut: "Sair de Email",
+    signedInAgain: "Login refeito em Email",
+    connected: "Conta conectada: Email",
+    changes: "Não foi possível ler as alterações em Schedule: permission denied",
+    privateUrl: "O acesso remoto usa sua conta bb. Depois que você entrar, este bb recebe uma URL privada como you.getbb.app. Seu código e seus dados ficam nesta máquina.",
+    phone: "Cada código novo funciona uma vez. Você pode revogar o acesso do seu celular no painel do getbb.app.",
+    hubOn: "Hub aceita solicitações · 3 em andamento · usado por: Server, Settings",
+    hubOffNone: "Hub não aceita solicitações · 0 em andamento · nenhuma máquina o usa · atualizando…",
+    signInPage: "Abrir a página de login de Anthropic ",
+    signInAs: "Entre como Settings. Entre no claude.ai e depois cole o código da página final.",
+  },
+  ko: {
+    signOut: "로그아웃: Email",
+    signedInAgain: "다시 로그인함: Email",
+    connected: "연결됨: Email",
+    changes: "변경 사항을 읽을 수 없음: Schedule: permission denied",
+    privateUrl: "원격 액세스는 bb 계정을 사용합니다. 로그인하면 이 bb에 다음과 같은 비공개 URL이 부여됩니다: you.getbb.app. 코드와 데이터는 이 머신에 그대로 남습니다.",
+    phone: "새 코드는 각각 한 번만 사용할 수 있습니다. 휴대폰의 액세스 권한은 getbb.app 대시보드에서 해지할 수 있습니다.",
+    hubOn: "허브 요청 수락 중 · 3건 처리 중 · 사용 머신: Server, Settings",
+    hubOffNone: "허브 요청 수락 안 함 · 0건 처리 중 · 사용 머신: 없음 · 새로 고치는 중…",
+    signInPage: " Anthropic 로그인 페이지 열기",
+    signInAs: "Settings 계정으로 로그인하세요. claude.ai에서 로그인한 다음 마지막 페이지의 코드를 붙여넣으세요.",
+  },
+};
+
+/** A text node per part, as bb renders an element's children: strings as text, `[tag, …parts]` as an element. */
+function element(tag: string, ...parts: (string | Node)[]): HTMLElement {
+  const node = document.createElement(tag);
+  node.append(...parts);
+  document.body.append(node);
+  return node;
+}
+
+function startAll(locale: DictionaryLocale): Translator {
+  translator = new Translator({
+    dictionary: dictionaryFor(locale),
+    templates: patternsFor(locale),
+    rows: rowsFor(locale),
+    context: contextFor(locale),
+    root: document.body,
+    editorPlaceholders: [],
+  });
+  translator.start();
+  return translator;
+}
+
+describe.each(Object.keys(NAMED_TEXTS) as (keyof typeof NAMED_TEXTS)[])("bb's texts around a name or a value, in %s (#330)", (locale) => {
+  const shown = NAMED_TEXTS[locale];
+
+  it("keeps an account's and a repository's name after bb's words as written", () => {
+    // bb harness's "Sign out of <name>" (bb-harness `Pr`), the Account
+    // Pooler's headings after a sign-in, the Git panel's error line.
+    const button = element("button", "Sign out of ", "Email");
+    const again = element("h3", "Signed in again to ", "Email");
+    const connected = element("h3", "Connected ", "Email");
+    const changes = element("p", "Couldn't read changes in ", "Schedule", ": ", "permission denied");
+    startAll(locale);
+    expect(button.textContent).toBe(shown.signOut);
+    expect(again.textContent).toBe(shown.signedInAgain);
+    expect(connected.textContent).toBe(shown.connected);
+    expect(changes.textContent).toBe(shown.changes);
+    expect(button.childNodes[1]!.textContent).toBe("Email");
+    expect(changes.childNodes[1]!.textContent).toBe("Schedule");
+    translator!.stop();
+    translator = null;
+    expect(button.textContent).toBe("Sign out of Email");
+    expect(changes.textContent).toBe("Couldn't read changes in Schedule: permission denied");
+  });
+
+  it("reads bb connect's sign-in hint with the private URL as one sentence", () => {
+    const url = document.createElement("span");
+    url.append("you.", "getbb.app");
+    const paragraph = element(
+      "p",
+      "Remote access uses your bb account. Once you sign in, this bb gets a private URL like",
+      " ",
+      url,
+      ". Your code and data stay on this machine.",
+    );
+    startAll(locale);
+    expect(paragraph.textContent).toBe(shown.privateUrl);
+    expect(url.textContent).toBe("you.getbb.app");
+  });
+
+  it("reads bb connect's phone pairing note with the dashboard's host as one sentence", () => {
+    // connect `Ga`: the note's six children, the host a text of its own.
+    const note = element("p", "Each new code works once.", " ", "You can revoke your phone’s access from the ", "getbb.app", " ", "dashboard.");
+    startAll(locale);
+    expect(note.textContent).toBe(shown.phone);
+    expect(note.childNodes[3]!.textContent).toBe("getbb.app");
+    translator!.stop();
+    translator = null;
+    expect(note.textContent).toBe("Each new code works once. You can revoke your phone’s access from the getbb.app dashboard.");
+  });
+
+  it("reads the Account Pooler's hub line whole, the machines' names as written", () => {
+    // account-pool: "Hub ", the state, " ·", " ", the count, " in flight ·
+    // used by ", the machines joined with ", " or "no machines", then
+    // " · refreshing…" while bb refreshes.
+    const on = element("p", "Hub ", "accepting", " ·", " ", "3", " in flight · used by ", "Server, Settings");
+    const off = element("p", "Hub ", "not accepting", " ·", " ", "0", " in flight · used by ", "no machines", " · refreshing…");
+    startAll(locale);
+    expect(on.textContent).toBe(shown.hubOn);
+    expect(off.textContent).toBe(shown.hubOffNone);
+    expect(on.textContent).not.toMatch(/accepting|in flight|used by/);
+    expect(off.textContent).not.toMatch(/accepting|in flight|no machines|refreshing/);
+    translator!.stop();
+    translator = null;
+    expect(on.textContent).toBe("Hub accepting · 3 in flight · used by Server, Settings");
+    expect(off.textContent).toBe("Hub not accepting · 0 in flight · used by no machines · refreshing…");
+  });
+
+  it("reads bb harness's sign-in link around the provider's name (#324)", () => {
+    // bb-harness: the link button's children "Open the ", the provider's
+    // name, " sign-in page" and the ExternalLink icon.
+    const link = element("a", "Open the ", "Settings", " sign-in page", document.createElementNS("http://www.w3.org/2000/svg", "svg"));
+    link.setAttribute("href", "https://claude.ai/oauth/authorize");
+    const provider = element("a", "Open the ", "Anthropic", " sign-in page");
+    provider.setAttribute("href", "https://claude.ai/oauth/authorize");
+    startAll(locale);
+    expect(provider.textContent).toBe(shown.signInPage);
+    expect(link.childNodes[1]!.textContent).toBe("Settings");
+    expect(link.textContent).toBe(shown.signInPage.replace("Anthropic", "Settings"));
+    expect(link.querySelector("svg")).not.toBeNull();
+    translator!.stop();
+    translator = null;
+    expect(provider.textContent).toBe("Open the Anthropic sign-in page");
+  });
+
+  it("reads the Account Pooler's \"Sign in as <account>.\" with the account as written", () => {
+    // account-pool: `Sign in as ${email ?? label}. ` before the provider's
+    // instruction, two text nodes of one paragraph.
+    const paragraph = element("p", "Sign in as Settings. ", "Sign in at claude.ai, then paste the code from the final page.");
+    startAll(locale);
+    expect(paragraph.textContent).toBe(shown.signInAs);
+  });
+
+  it("keeps bb connect's machine-limit line English, its link too", () => {
+    // connect: "Your <host> account has reached its machine limit." and
+    // "in the dashboard, then try again." around a link: a row cannot cross
+    // the link (#164), so the link is not translated alone either.
+    const link = document.createElement("a");
+    link.href = "https://getbb.app/dashboard";
+    link.textContent = "Revoke a device you no longer use";
+    const line = element("p", "Your ", "getbb.app", " account has reached its machine limit.", " ", link, " ", "in the dashboard, then try again.");
+    startAll(locale);
+    expect(line.textContent).toBe(
+      "Your getbb.app account has reached its machine limit. Revoke a device you no longer use in the dashboard, then try again.",
+    );
+  });
+});
+
+/**
+ * bb harness's list of signed-in accounts (bb 0.52 `bb--harness`, #330):
+ * with several accounts of a provider, each account's row (`Ae` from `Pr`)
+ * is titled with the account's label, followed by its meta (the provider's
+ * name, "Default"); its button "Sign out of <label>" when signing out. A
+ * label that reads like one of bb's labels stays as written there; bb's
+ * row "New <provider> account" and the meta's "Default" are bb's words.
+ */
+function harnessRow(title: string, meta: readonly string[], control = ""): string {
+  const metas = meta
+    .map(
+      (value) =>
+        `<span class="text-xs text-subtle-foreground"><span aria-hidden="true" class="ml-1.5 pr-0.5">·</span> <span class="whitespace-nowrap">${value}</span></span>`,
+    )
+    .join("");
+  return (
+    `<div role="listitem" class="text-sm py-2.5"><div class="grid items-center gap-x-3">` +
+    `<div class="min-w-0 break-words"><span class="text-foreground font-medium">${title}</span>${metas}</div>` +
+    (control === "" ? "" : `<div data-settings-control="" class="flex items-center gap-2">${control}</div>`) +
+    `</div></div>`
+  );
+}
+
+describe.each(REGISTRY)("bb harness's signed-in accounts in %s (#330)", (locale) => {
+  it("keeps an account's title as written, bb's words beside it translated", () => {
+    document.body.innerHTML =
+      `<div data-bb-plugin-root="" data-bb-plugin="bb--harness"><div class="space-y-3"><h3 class="text-xs font-medium text-foreground">Signed in</h3>` +
+      `<div class="rounded-lg border"><div role="list" aria-label="Signed in" class="@container/settings-list divide-y divide-border">` +
+      harnessRow("Email", ["Anthropic", "Default"], `<button type="button" id="sign-out">Sign out of Email</button>`) +
+      harnessRow("Settings", ["Anthropic"]) +
+      harnessRow("New Anthropic account", []) +
+      `</div></div></div></div>`;
+    // bb renders "Sign out of " and the label as two text nodes.
+    const button = document.getElementById("sign-out")!;
+    button.replaceChildren("Sign out of ", "Email");
+    startAll(locale);
+    const titles = [...document.querySelectorAll('[role="listitem"] span.text-foreground')].map((span) => span.textContent);
+    expect(titles.slice(0, 2)).toEqual(["Email", "Settings"]);
+    expect(button.childNodes[1]!.textContent).toBe("Email");
+    const meta = [...document.querySelectorAll("span.whitespace-nowrap")].map((span) => span.textContent);
+    expect(meta[0]).toBe("Anthropic");
+    const translated = (english: string) => translateValue(dictionaryFor(locale), english, patternsFor(locale)) ?? english;
+    expect(meta[1]).toBe(translated("Default"));
+    expect(titles[2]).toBe(translated("New Anthropic account"));
+  });
+
+  it("translates a title of the same words outside bb harness's account rows", () => {
+    document.body.innerHTML =
+      `<div data-bb-plugin-root="" data-bb-plugin="acme"><div role="list">${harnessRow("Settings", ["Anthropic"])}</div></div>` +
+      `<div data-bb-plugin-root="" data-bb-plugin="bb--harness"><div role="list">${harnessRow("Settings", [])}</div></div>`;
+    startAll(locale);
+    const titles = [...document.querySelectorAll('[role="listitem"] span.text-foreground')].map((span) => span.textContent);
+    const settings = translateValue(dictionaryFor(locale), "Settings", patternsFor(locale)) ?? "Settings";
+    expect(titles).toEqual([settings, settings]);
   });
 });
 

@@ -518,7 +518,7 @@
 | Reviewers | レビュアー | plugin github (text) | `src/bb-0.51-09.json` |
 | reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first | GitHub の PR をレビューし、変更されたファイルを確認し、対象を絞ったテストを実行して、ブロッカーとなる指摘から先に返します | plugin skills (description) | `src/bb-0.51-07.json` |
 | Revoke | 取り消す | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
-| Revoke a device you no longer use | 使わなくなったデバイスを取り消す | plugin connect (text) | `src/bb-0.52-03.json` |
+| Revoke a device you no longer use | *kept in English on purpose* | plugin connect (text) | `src/bb-0.52-03.json` |
 | Revoking takes effect once sign-in is required. | 取り消しは、サインインが必須になった時点で有効になります。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Rewrite localhost links | localhost リンクを自動書き換え | SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Right panel | 右パネル | PluginPanelRightPanelHost, root-compose (drawerLabel) | `src/bb-0.51-05.json` |

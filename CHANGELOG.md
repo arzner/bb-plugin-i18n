@@ -3,6 +3,36 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.73 (bb 0.52.0)
+
+- Names after bb's words keep their spelling in Russian, German, Chinese
+  (Simplified) and Japanese too (#330): "Sign out of <name>", "Signed in
+  again to <account>", "Connected <account>" and "Couldn't read changes in
+  <repository>: <error>" are rows with the name as a fixed slot, so an
+  account named "Email" or a repository named "Schedule" keeps its name;
+  Brazilian Portuguese and Korean get the row for "Connected <account>".
+  bb connect's sign-in hint reads as one sentence around the private URL
+  in these four languages as well.
+- bb harness's list of signed-in accounts keeps an account's title as
+  written in every language: the title is a name place now (#330), which
+  replaces the Ukrainian and Spanish context entry that kept "Email" only.
+- New rows in every language but Traditional Chinese (#330): bb connect's
+  phone pairing note "You can revoke your phone's access from the <host>
+  dashboard." and the Account Pooler's hub line "Hub accepting · <n> in
+  flight · used by <machines>" (with "not accepting", "no machines" and
+  "· refreshing…") read whole, the host, the count and the machines as
+  written. The template "Sign in as <account>." translates the Account
+  Pooler's line before its sign-in instruction.
+- bb harness's button "Open the <provider> sign-in page" is translated
+  around the provider's name, a row in every language but Traditional
+  Chinese (#324).
+- bb connect's machine-limit message stays English whole in every
+  language: its link "Revoke a device you no longer use" now has an empty
+  value in Russian, German, Chinese (Simplified) and Japanese too, since a
+  row cannot cross the link (#164).
+- Glossaries: a section on these texts in every language but Traditional
+  Chinese.
+
 ## 0.12.72 (bb 0.52.0)
 
 - Brazilian Portuguese and Korean cover the 284 strings of the bb 0.52.0

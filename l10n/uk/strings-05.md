@@ -834,7 +834,7 @@
 | · locked | · заблоковано | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
 | · provisioning failed | · підготовка не вдалася | ThreadInfoEntries (text) | `src/bb-0.51-07.json` |
 | · prunable | · можна прибрати | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| · refreshing… | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| · refreshing… | · оновлення… | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | — bb keeps retrying, and remote access starts once it does. | — bb і далі пробує, і віддалений доступ запуститься, щойно це вдасться. | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — check which account this bb uses under bb account. | — перевір у bb account, який обліковий запис використовує цей bb. | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — check your connection, then try again. | — перевір з’єднання й спробуй ще раз. | plugin connect (tail) | `src/bb-0.52-04.json` |

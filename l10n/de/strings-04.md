@@ -322,7 +322,7 @@
 | None detected | Nichts erkannt | ProjectDetailSettingsView (text) | `src/bb-0.50-18.json` |
 | None installed | Nichts installiert | MachineSettingsView (text) | `src/bb-0.50-15.json` |
 | None yet | Noch keine | plugin github (text) | `src/bb-0.50-31.json` |
-| not accepting | nimmt nicht an | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| not accepting | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Not an issue | Kein Problem |  | `src/bb-0.50-10.json` |
 | Not available | Nicht verfügbar | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 | Not available on this server. | Auf diesem Server nicht verfügbar. | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |

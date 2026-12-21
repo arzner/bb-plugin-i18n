@@ -150,12 +150,6 @@
     "note": "the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account, agreeing with the account («cuenta», as «usada» in its row); bb's general \"Active\" («Activos») names several things in bb's lists and filters (threads, automations, tasks)"
   },
   {
-    "en": "Email",
-    "es": "Email",
-    "ancestorAriaLabel": "Signed in",
-    "note": "bb harness's list of signed-in accounts (aria-label \"Signed in\"): an account's title is its label as the person wrote it; an account named like this label keeps its name, as in the button \"Sign out of <name>\" beside it (#161)"
-  },
-  {
     "en": "Refresh usage",
     "es": "Actualizar",
     "siblingText": "Disable",
