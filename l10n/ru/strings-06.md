@@ -309,7 +309,7 @@
 | Storage | Хранилище | index, plugin plugin-api-docs (text, title) | `src/bb-0.50.json` |
 | Storage \& retention | Хранилище и сроки хранения | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
 | Storage \& retention (Experimental) finds and removes worktrees created outside bb, also with | Storage \& retention (Experimental) находит и удаляет рабочие деревья, созданные вне bb, а также с |  | `src/wave5.json` |
-| Storage \& retention \[Experimental\] | Хранилище и сроки хранения \[Экспериментально\] | marketplace, plugin plugin-api-docs, plugin storage-retention (displayName, firstParty, manifest.name) | `src/bb-0.50-plugins.json` |
+| Storage \& retention \[Experimental\] | Хранилище и сроки хранения \[Эксперимент\] | marketplace, plugin plugin-api-docs, plugin storage-retention (displayName, firstParty, manifest.name) | `src/bb-0.50-plugins.json` |
 | Storage breakdown | Разбивка хранилища | plugin storage-retention (aria-label) | `src/bb-0.50-plugins.json` |
 | Storage by category | Хранилище по категориям | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Storage scan completed | Сканирование хранилища завершено | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |

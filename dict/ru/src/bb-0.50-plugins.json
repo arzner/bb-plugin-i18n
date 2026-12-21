@@ -4216,7 +4216,7 @@
  },
  {
   "en": "Storage & retention [Experimental]",
-  "ru": "Хранилище и сроки хранения [Экспериментально]",
+  "ru": "Хранилище и сроки хранения [Эксперимент]",
   "context": "marketplace,plugin:plugin-api-docs/app · displayName,firstParty,manifest.name"
  },
  {
