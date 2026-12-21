@@ -68,6 +68,7 @@
 | A star on GitHub helps bb grow. | GitHub でスターを付けると、bb の成長を後押しできます。 | plugin github-star (text) | `src/bb-0.51-07.json` |
 | A thread cannot be its own parent. | スレッドを自分自身の親にすることはできません。 | index (body) | `src/bb-0.51-01.json` |
 | A thread to send to; repeat for each thread | 送信先のスレッド。スレッドごとに繰り返します | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
+| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | 最後のリクエストがこのサイズ以上だったスレッドは、最後の応答から約10分後、プロバイダーのキャッシュにまだ残っているうちに要約され、次のメッセージが小さなコンテキストから始まるようになります。キャッシュが十分に長く保持されるモデルでのみ有効です。ウィンドウが小さいモデルでは、サイズはウィンドウの最大70%です。0 でオフになります。それ以外は何も変わりません。変更はスレッドの次の応答から適用されます。 |  | `src/bb-0.52-harness.json` |
 | A tool that is off is hidden from every agent. | オフのツールはすべてのエージェントから隠されます。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Abandon move | 移行を中止 | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
 | Abandon move… | 移行を中止… | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -566,6 +567,7 @@
 | Changing the AI service failed | AI サービスを変更できませんでした | SettingsView (text) | `src/bb-0.51-01.json` |
 | Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread. | チャンネルの設定はこの bb サーバーに適用されます。ブラウザーごとに許可が必要です。通知をクリックすると、そのスレッドが開きます。 | plugin push-notifications (text) | `src/bb-0.51-07.json` |
 | Chat with other bb users and follow development on GitHub. | ほかの bb ユーザーと交流し、GitHub で開発を追いかけましょう。 |  | `src/bb-0.51-01.json` |
+| ChatGPT through Account Pooler | ChatGPT（Account Pooler 経由） |  | `src/bb-0.52-harness.json` |
 | Check | 確認 | AddMachineDialog, NotificationCenterPanel, OnboardingFirstRun +4 (buttonLabel, completed, text) | `src/bb-0.51-01.json` |
 | Check address | アドレスを確認 | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | Check again | 再確認 | MachineRenameDialog, plugin tailscale (aria-label, text) | `src/bb-0.51-01.json` |
@@ -691,6 +693,7 @@
 | Claude Code writable folders changed | Claude Code の書き込み可能なフォルダーが変更されました | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude in Chrome | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-09.json` |
 | Claude session failed to initialize | Claude のセッションを初期化できませんでした | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
+| Claude through Account Pooler | Claude（Account Pooler 経由） |  | `src/bb-0.52-harness.json` |
 | Clean up | クリーンアップ | plugin storage-retention (action, title) | `src/bb-0.51-07.json` |
 | Clean up plugin cache | プラグインのキャッシュをクリーンアップ | app-command-metadata (text) | `src/bb-0.51-01.json` |
 | Cleanup failed | クリーンアップに失敗しました | SettingsView, plugin-frontend, plugin git (text) | `src/bb-0.51-01.json` |
@@ -795,6 +798,8 @@
 | Code expired | コードの有効期限が切れました | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
 | Code expired, start again. | コードの期限が切れました。最初からやり直してください。 | plugin account-pool (message) | `src/bb-0.51-09.json` |
 | Code expires in | コードの残り時間： | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
+| Code mode and direct tools | コードモードと直接呼び出し | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Code mode only | コードモードのみ | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | コードモードのみ：エージェントはツールを呼び出すスクリプトを書きます。両方：各ツールを直接呼び出すこともできます。直接のみ：スクリプトを使いません。変更はスレッドの次のメッセージから適用されます。 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | コードテーマの JSON には空でない name が必要です | index (message) | `src/bb-0.51-01.json` |
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | コードテーマ名に使えるのは英字、数字、「.」「\_」「:」「-」で、「.」で始めることはできません | index (text) | `src/bb-0.51-01.json` |
@@ -1008,10 +1013,5 @@
 | Could not revoke that device. | そのデバイスを取り消せませんでした。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not save the keys. | キーを保存できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not save the name. Try again. | 名前を保存できませんでした。もう一度お試しください。 | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
-| Could not save this setting | この設定を保存できませんでした | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
-| Could not save — unsaved changes | 保存できませんでした — 未保存の変更があります | plugin monaco-editor (text) | `src/bb-0.51-07.json` |
-| Could not scan this machine. | このマシンをスキャンできませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not send this response. Try again or stop the turn. | この応答を送信できませんでした。もう一度試すか、ターンを停止してください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-07.json` |
-| Could not start the download. | ダウンロードを開始できませんでした。 | plugin-frontend (description) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

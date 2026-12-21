@@ -1000,3 +1000,13 @@ or shrink, beside the list's title; ⚡ 代理程式 is about 15 px wider per ba
 and leaves the title almost no room with three linked threads, and a bare 代理
 reads as a proxy (#296's review). A native reviewer may overrule (#102).
 Check names and labels beside them stay as their authors wrote them (#257).
+
+## First-run steps, a machine's token, bb harness (#318, #320, #335)
+
+| English | zh-TW |
+|---|---|
+| &lt;step&gt; (skipped): the hint of a skipped step of the first-run guide (#318) | 專案（已略過） |
+| Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | 輪替機器「studio-mac」的權杖, the name as written |
+| &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | Claude（透過 Account Pooler）: the product first, both names kept as written |
+| Google AI Ultra plan (a model provider) | Google AI Ultra 方案 |
+| tool modes: Code mode only, Code mode and direct tools, Direct tools only | 僅程式碼模式、程式碼模式和直接呼叫工具、僅直接呼叫工具 |

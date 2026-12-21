@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6041 |
+| translated | 6048 |
 | kept in English on purpose | 25 |
 | same as English | 131 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 249 |
-| hints with the name their place shows | 84 |
+| templates | 250 |
+| hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 23 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | collapsing a tool call, resizing, restor… |
-| [2](strings-02.md) | Collect CPU profiles and detailed perfor… | Failed to stop thread |
-| [3](strings-03.md) | Failed to stop thread. | Model sign-ins |
-| [4](strings-04.md) | Models | Pushed timeline updates |
-| [5](strings-05.md) | Put the numbers your team actually check… | Some plugins did not start |
-| [6](strings-06.md) | Some terminal output was unavailable aft… | Web Push Notify settings |
-| [7](strings-07.md) | web search | 🧠 Extended |
+| [1](strings-01.md) | % left | Collapse provider usage |
+| [2](strings-02.md) | Collapse queued messages | Failed to send queued message |
+| [3](strings-03.md) | Failed to send queued message. | Modal token id |
+| [4](strings-04.md) | Modal token secret | Pull request was not merged |
+| [5](strings-05.md) | Pull request was not updated | Skipped until a newer version |
+| [6](strings-06.md) | slash command and skill lists come from… | We do not sell your data. |
+| [7](strings-07.md) | We do not share it with advertisers. | 🧠 Extended |
 
 ## Templates
 
@@ -209,6 +209,7 @@ examples of the numbers it is used for.
 | Signed in, `{n}` model<br>Signed in, `{n}` models | **1:** Angemeldet, `{n}` Modell<br>**0, 2, 3:** Angemeldet, `{n}` Modelle |
 | Uploading `{name}` | `{name}` wird hochgeladen |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb setzt es vor jeden Branch, den es für einen Worktree erstellt, z. B. `{name}`. Lass das Feld leer, wenn du kein Präfix willst. |
+| {label} (skipped) | {label} (übersprungen) |
 | {label} · paired {label2} | {label} · gekoppelt {label2} |
 | {label} · paired Yesterday | {label} · gekoppelt gestern |
 | last seen {label} | zuletzt online {label} |
@@ -364,6 +365,7 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Aktionen für Abschnitt „`{name}`“ |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | Rechner „`{name}`“ öffnen |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | Aktionen für Rechner „`{name}`“ |
+| Rotate the token for `{name}` | a machine's row in Settings → Machines, and its settings page | Token für Rechner „`{name}`“ rotieren |
 | Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Einstellungen des Projekts „`{name}`“ öffnen |
 | `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Aktionen für Projekt „`{name}`“ |
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Projekt „`{name}`“ verschieben |

@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Invalid git branch name | 잘못된 Git 브랜치 이름 | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
+| Invalid parent directory. | 잘못된 상위 디렉터리입니다. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
+| Invalid root directory. | 잘못된 루트 디렉터리입니다. | plugin-frontend (text) | `src/bb-0.51-03.json` |
+| Invalid source. Check the marketplace listing. | 잘못된 소스입니다. 마켓플레이스 등록 정보를 확인하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Invalid task link. Expected a task key like TSK-4. | 잘못된 작업 링크입니다. TSK-4 같은 작업 키가 필요합니다. | plugin tasks (text) | `src/bb-0.51-09.json` |
+| Invalid voice recording | 잘못된 음성 녹음입니다 | thread-and-compose (text) | `src/bb-0.52-01.json` |
+| Issue created | 이슈 생성됨 | plugin github (text) | `src/bb-0.51-09.json` |
 | issued just now | 방금 발급 |  | `core.json` |
 | Issues | 이슈 | plugin github (text) | `src/bb-0.51-09.json` |
 | It did not come back to bb | bb로 돌아오지 않은 경우 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1008,12 +1015,5 @@
 | Plugin source | 플러그인 소스 | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 | Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | 입력창의 입력 상자를 그리는 플러그인: bb--composer/composer 같은 플러그인 키, 또는 설치한 플러그인의 첫 입력창을 쓰고 없으면 포함된 Composer 플러그인을 쓰는 \_\_automatic\_\_입니다. 플러그인이 사용 안 함이거나 제거된 플러그인 키는 \_\_automatic\_\_처럼 동작합니다. 사용 중인 입력창 플러그인이 없으면 입력창이 표시되지 않습니다. | index (text) | `src/bb-0.51-05.json` |
 | Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | 사이드바 스레드 목록을 렌더링하는 플러그인, 또는 포함된 thread-list/thread-list 이외에 처음 설치된 스레드 목록 플러그인을 쓰고 없으면 포함된 플러그인으로 돌아가는 \_\_automatic\_\_입니다. 이전 값 \_\_builtin\_\_은 thread-list/thread-list로 처리됩니다. 플러그인이 사용 안 함이거나 제거된 플러그인 키는 \_\_automatic\_\_처럼 동작합니다. | index (text) | `src/bb-0.51-05.json` |
-| Plugin uninstall failed | 플러그인 제거 실패 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin uninstalled | 플러그인 제거됨 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin update failed | 플러그인 업데이트 실패 | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
-| Plugin update queued | 플러그인 업데이트가 대기열에 추가됨 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin updated | 플러그인 업데이트됨 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin updates | 플러그인 업데이트 | SettingsView (label) | `src/bb-0.51-05.json` |
-| Plugins | 플러그인 | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

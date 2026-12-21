@@ -338,6 +338,9 @@ function literalText(node) {
   return null;
 }
 
+/** Objects of a settings schema that map an option's value to its label. */
+const OPTION_LABELS = new Set(["optionLabels", "experimental_optionLabels"]);
+
 /** Where a literal sits: the property it is assigned to, or `text`. */
 function positionOf(node) {
   let current = node;
@@ -360,6 +363,10 @@ function positionOf(node) {
       continue;
     }
     if (ts.isPropertyAssignment(parent) && parent.initializer === current) {
+      // A settings select's labels of its options, keyed by the option's
+      // value: `experimental_optionLabels: { "code-only": "Code mode only" }`.
+      const holder = parent.parent?.parent;
+      if (holder && ts.isPropertyAssignment(holder) && OPTION_LABELS.has(propertyName(holder) ?? "")) return "optionLabel";
       return propertyName(parent) ?? "text";
     }
     if (
@@ -402,6 +409,7 @@ const VENDOR_CHUNK =
  */
 const BACKEND_TEXT_PROPS = new Set([
   "label",
+  "optionLabel",
   "description",
   "title",
   "placeholder",

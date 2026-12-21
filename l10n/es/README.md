@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4746 |
+| translated | 4753 |
 | kept in English on purpose | 56 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 254 |
-| hints with the name their place shows | 84 |
+| templates | 255 |
+| hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 29 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't prepare an enrollment command. |
-| [2](strings-02.md) | Couldn't reach getbb.app for a pairing c… | It did not come back to bb |
-| [3](strings-03.md) | It is locked, which usually means a tool… | Plus |
-| [4](strings-04.md) | Port | Stop turn |
-| [5](strings-05.md) | Stop workflow | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't load this project. |
+| [2](strings-02.md) | Couldn't load this task | Invalid root directory. |
+| [3](strings-03.md) | Invalid source. Check the marketplace li… | Plugin update failed |
+| [4](strings-04.md) | Plugin update queued | Stop editing queued message |
+| [5](strings-05.md) | Stop editing sent message | ⚡ agent |
 
 ## Templates
 
@@ -212,6 +212,7 @@ examples of the numbers it is used for.
 | Signed in, `{n}` model<br>Signed in, `{n}` models | **1:** Sesión iniciada, `{n}` modelo<br>**1000000, 0, 2, 3:** Sesión iniciada, `{n}` modelos |
 | Uploading `{name}` | Subiendo `{name}` |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb lo antepone a cada rama que crea para un worktree, por ejemplo `{name}`. Déjalo vacío para no usar prefijo. |
+| {label} (skipped) | {label} (paso omitido) |
 | {label} · paired {label2} | {label} · vinculada {label2} |
 | {label} · paired Yesterday | {label} · vinculada ayer |
 | last seen {label} | última conexión {label} |
@@ -367,6 +368,7 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Acciones de la sección «`{name}`» |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | Abrir la máquina «`{name}`» |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | Acciones de la máquina «`{name}`» |
+| Rotate the token for `{name}` | a machine's row in Settings → Machines, and its settings page | Rotar el token de la máquina «`{name}`» |
 | Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Abrir los ajustes del proyecto «`{name}`» |
 | `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Acciones del proyecto «`{name}`» |
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Reordenar el proyecto «`{name}`» |

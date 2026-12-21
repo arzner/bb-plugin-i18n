@@ -3,6 +3,30 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.74 (bb 0.52.0)
+
+- The Account Pooler's Rotate button of a machine's token, "Rotate the
+  token for <machine>", is read in all nine languages (#320): a name hint
+  of the place `machine`, the machine's name read from its row in the
+  "Machine tokens" list and kept as written. A hint that does not hold the
+  row's name, or the same hint outside the list, stays English.
+- The first-run guide's hint of a skipped step, "Projects (skipped)", is a
+  template `{label} (skipped)` in all nine languages (#318), the step's
+  label in the language's words («Проекты (шаг пропущен)», „Projekte
+  (übersprungen)“, 项目（已跳过）).
+- bb harness's settings (#335), in all nine languages: the options of "How
+  the agent calls tools" ("Code mode only", "Code mode and direct tools",
+  "Direct tools only"), the description of "Compact a resting thread above
+  this many tokens", and the model providers "Claude through Account
+  Pooler", "ChatGPT through Account Pooler" and "Google AI Ultra plan",
+  the products' names kept as written («Claude через Account Pooler»).
+  `npm run strings` now reads a settings select's option labels in a
+  plugin's server (`experimental_optionLabels`), which adds the three
+  options to the bb 0.52.0 snapshot; the description (over the snapshot's
+  400 characters) and the providers' display names are runtime strings.
+- Glossaries: the skipped step's suffix, the Rotate hint, the pooled
+  providers and the tool modes, in every language.
+
 ## 0.12.73 (bb 0.52.0)
 
 - Traditional Chinese translates the 285 strings of the bb 0.52.0 snapshot

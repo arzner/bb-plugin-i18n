@@ -1,0 +1,30 @@
+[
+ {
+  "en": "Code mode only",
+  "uk": "Лише режим коду"
+ },
+ {
+  "en": "Code mode and direct tools",
+  "uk": "Режим коду і прямі виклики"
+ },
+ {
+  "en": "Direct tools only",
+  "uk": "Лише прямі виклики"
+ },
+ {
+  "en": "A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread.",
+  "uk": "Тред, чий останній запит був щонайменше такого розміру, стискається в підсумок приблизно через десять хвилин після останньої відповіді, поки провайдер ще тримає його в кеші, щоб наступне повідомлення починалося з невеликого контексту. Лише з моделлю, чий кеш зберігається достатньо довго. Для моделі з меншим вікном розмір не більший за 70% вікна. 0 вимикає це; більше нічого від цього не змінюється. Зміна застосовується з наступної відповіді треду."
+ },
+ {
+  "en": "Claude through Account Pooler",
+  "uk": "Claude через Account Pooler"
+ },
+ {
+  "en": "ChatGPT through Account Pooler",
+  "uk": "ChatGPT через Account Pooler"
+ },
+ {
+  "en": "Google AI Ultra plan",
+  "uk": "План Google AI Ultra"
+ }
+]

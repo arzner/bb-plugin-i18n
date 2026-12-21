@@ -1,0 +1,30 @@
+[
+ {
+  "en": "Code mode only",
+  "zh-CN": "仅代码模式"
+ },
+ {
+  "en": "Code mode and direct tools",
+  "zh-CN": "代码模式和直接调用工具"
+ },
+ {
+  "en": "Direct tools only",
+  "zh-CN": "仅直接调用工具"
+ },
+ {
+  "en": "A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread.",
+  "zh-CN": "最后一次请求至少达到此大小的对话，会在最后一次回答约十分钟后、提供商仍缓存它时被总结，使下一条消息从较小的上下文开始。仅适用于缓存保留时间足够长的模型。对于窗口较小的模型，该大小最多为窗口的 70%。0 表示关闭；其他不受影响。更改从对话的下一次回答开始生效。"
+ },
+ {
+  "en": "Claude through Account Pooler",
+  "zh-CN": "Claude（通过 Account Pooler）"
+ },
+ {
+  "en": "ChatGPT through Account Pooler",
+  "zh-CN": "ChatGPT（通过 Account Pooler）"
+ },
+ {
+  "en": "Google AI Ultra plan",
+  "zh-CN": "Google AI Ultra 套餐"
+ }
+]

@@ -291,7 +291,7 @@ in every language:
 | | the dialog that adds a folder to a project: the machine menu's button and its items | the span after the status dot (an empty `span[aria-hidden="true"]`, not a plugin's icon) in the button first in the dialog's form and in a `[role="menuitem"]`; bb's "Select a machine" has no dot |
 | | Settings → Plugins → Worktree: a project's machines, when it has checkouts on several | the title of a row with a control in the list nested in a project's row of `[data-bb-plugin="environment-git-worktree"]` |
 | | the dialog that installs bb's CLI skills (Settings, with several machines): each machine's name and its checkbox's hint | the span after the status dot (an empty `span[aria-hidden="true"]`) after a `button[role="checkbox"]` in a `label` of a `[role="dialog"]`; the checkbox's `aria-label` while it is the name beside it |
-| | the Account Pooler's "Machine tokens" list (bb 0.52, the pool's hub settings → Advanced, #309): each machine's name (else its id) before its token's meta, which is translated ("issued 3h ago", "used 5 min ago", "never used") | the title of a row (`Xr`, `[role="listitem"] > div:first-child > div:first-child > span:first-child`) in the list nested in a setting's row of `[data-bb-plugin="account-pool"]`, the plugin's only nested list |
+| | the Account Pooler's "Machine tokens" list (bb 0.52, the pool's hub settings → Advanced, #309): each machine's name (else its id) before its token's meta, which is translated ("issued 3h ago", "used 5 min ago", "never used"); the row's Rotate button holds the name in its hint, a name hint of the place `machine` (#320) | the title of a row (`Xr`, `[role="listitem"] > div:first-child > div:first-child > span:first-child`) in the list nested in a setting's row of `[data-bb-plugin="account-pool"]`, the plugin's only nested list |
 | a name inside one of bb's sentences | the dialogs that remove, rename or add a machine and move the server ("Remove Server?", "Move the server to Desktop", "Server reconnected"), the old server copy's warning, "Update Server", "Set up Docs on Server", the tool of a tool call's ask ("Tool: Read") | none: React renders the name as a text node of its own between bb's words; `NAME_SENTENCES` in `src/name-sentences.ts` lists the sentences, and a piece in a name's place is a name |
 
 Everywhere else bb 0.52 shows a file's path through its path component,
@@ -493,7 +493,7 @@ is one of the entries for that place with exactly that name in place of
 | --- | --- | --- |
 | `thread`: the link over a thread's row in the sidebar | "Open {name}", "Open {name} (unsubmitted draft)" | the `title` of the `.bb-thread-title` in the link's row |
 | `group`: the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button, and a project's or a machine's group's touch sheet (a phone's long press: its title and menu) | "New thread in {name}", "{name} actions" | the name in the group's header; for a project's sheet, the header of the group whose project its "Project settings" item opens; for a machine's sheet (its items name nothing), the header of the machine's group whose menu button is the sidebar's one open menu and has the sheet's title as its hint |
-| `machine`: a machine's row in Settings → Machines, and the menu of its settings page | "Open {name}", "{name} actions" | the machine's name in the row; the last crumb of the page (Settings › Machines › name) |
+| `machine`: a machine's row in Settings → Machines, and the menu of its settings page; the Rotate button of a machine's row in the Account Pooler's "Machine tokens" list (#320) | "Open {name}", "{name} actions", "Rotate the token for {name}" | the machine's name in the row; the last crumb of the page (Settings › Machines › name); the title of the row whose control holds the button |
 | `project`: a project's row in Settings → Projects (not Personal's, whose handle is a `sortable` row's) and the drag handle right before it, and the menu of its settings page | "Open {name} settings", "{name} actions", "Reorder {name}" | the name beside the project's icon in the row, kept as written there too; the last crumb of the page |
 | `folder`: an extra folder's row on a project's settings page (a row without a badge) | "{name} actions" | the folder's path under its name (`span.font-mono`) |
 | `checkout`: the menu of a machine's checkout on a project's settings page (bb's badge "main" after the row's title tells it from an extra folder's row) | "{name} checkout actions" | the machine's name in the row the checkout's row is nested in (its link to the machine's settings) |
@@ -1093,6 +1093,15 @@ plugin, 3 text sent by plugin servers, 4 developer-only plugins. The snapshot
 is a superset: it also holds literals that never reach the screen (log lines,
 library errors). Those are simply left untranslated.
 
+A plugin's server reaches the interface only through a few properties
+(`label`, `description`, `title`, `message`, …), and the labels of a
+settings select's options, keyed by the option's value
+(`experimental_optionLabels: { "code-only": "Code mode only" }`, as
+`optionLabel`, #335). Strings over 400 characters and a provider's display
+name (`name`) are not read: such strings that reach the screen are runtime
+strings of the dictionaries (bb harness's description of idle compaction,
+its pooled model providers "Claude through Account Pooler").
+
 ### Strings seen at runtime
 
 The plugin can collect strings its dictionary does not know, per language.
@@ -1332,7 +1341,8 @@ placeholders:
   matches only where the first piece is one of bb's strings (the
   snapshot), so "Project: QA · paired Yesterday", a project's name, stays
   with "Project: {name}". The machine status line "Online · Linux · paired
-  2m ago" is `{label} · paired {label2}`. A capitalized piece that reads
+  2m ago" is `{label} · paired {label2}`; the hint of a step the first-run
+  guide skipped, "Projects (skipped)", is `{label} (skipped)` (#318). A capitalized piece that reads
   lowercase inside the sentence ("Yesterday") takes an entry of its own
   with the word written out, which wins as the longer literal.
 - `{message}`, `{message2}`, … stand for a server's or a provider's
@@ -1590,7 +1600,9 @@ lists the places):
 - `"machine"`, `"project"`: a machine's or a project's row in the settings
   (`[data-machine-row]`, `[data-project-row]`, with the drag handle right
   before a project's row) and the menu in the header of its settings page;
-  `{name}` is the name in the row, or the page's last crumb.
+  `{name}` is the name in the row, or the page's last crumb. A machine's
+  row in the Account Pooler's "Machine tokens" list is the place
+  `machine` too: its Rotate button "Rotate the token for {name}" (#320).
 - `"folder"`: a folder's row on a project's settings page; `{name}` is its
   path.
 - `"checkout"`: the menu of a machine's checkout on a project's settings

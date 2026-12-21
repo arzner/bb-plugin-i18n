@@ -32,7 +32,9 @@
  *   the group's name. A section's hints say "section" and have ordinary
  *   templates; bb's own groups have exact keys.
  * - `machine`: a machine's row in Settings → Machines and the header of the
- *   machine's settings page.
+ *   machine's settings page; the Rotate button of a machine's row in the
+ *   Account Pooler's "Machine tokens" list ("Rotate the token for
+ *   <machine>", #320).
  * - `project`: a project's row in Settings → Projects, the handle that
  *   reorders it, and the header of the project's settings page.
  * - `folder`: a folder's row on a project's settings page; `{name}` is the

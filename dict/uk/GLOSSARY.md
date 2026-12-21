@@ -922,3 +922,13 @@ stay English on purpose, so the line does not mix languages: the link
 about the machine limit, and the hub line of the Account Pooler ("Hub not
 accepting · 0 in flight · used by …", its "not accepting" and "·
 refreshing…").
+
+## First-run steps, a machine's token, bb harness (#318, #320, #335)
+
+| English | uk |
+|---|---|
+| &lt;step&gt; (skipped): the hint of a skipped step of the first-run guide (#318) | «Проєкти (крок пропущено)»: «крок» keeps the suffix neutral for every step's label |
+| Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | «Замінити токен машини «studio-mac»», the name as written |
+| &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | «Claude через Account Pooler»: both names kept as written |
+| Google AI Ultra plan (a model provider) | «План Google AI Ultra» |
+| tool modes: Code mode only, Code mode and direct tools, Direct tools only | «Лише режим коду», «Режим коду і прямі виклики», «Лише прямі виклики» |

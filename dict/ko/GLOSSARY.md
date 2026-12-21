@@ -938,3 +938,13 @@ of its room in English (30 of 63 px on a 770 px list), with four it vanished
 and the badges ran into the assignee column (#296's review). A native
 reviewer may overrule (#98). Check names and labels beside them stay as
 their authors wrote them (#257).
+
+## First-run steps, a machine's token, bb harness (#318, #320, #335)
+
+| English | ko |
+|---|---|
+| &lt;step&gt; (skipped): the hint of a skipped step of the first-run guide (#318) | 프로젝트(건너뜀), ASCII parentheses without a space |
+| Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | “studio-mac” 머신 토큰 교체, the name as written |
+| &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | Claude(Account Pooler 경유): the product first, both names kept as written |
+| Google AI Ultra plan (a model provider) | Google AI Ultra 요금제 |
+| tool modes: Code mode only, Code mode and direct tools, Direct tools only | 코드 모드만, 코드 모드와 직접 호출, 직접 호출만 |

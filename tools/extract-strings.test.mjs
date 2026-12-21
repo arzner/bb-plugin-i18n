@@ -159,6 +159,10 @@ describe("extract", () => {
       [
         "export const s={label:`Show Commit button`,detail:`Internal detail`};throw new Error(`Spawn failed badly`);",
         "export const s2={label:`Show ${n} commits`,detail:`Internal ${d} detail`};throw new Error(`Spawn ${c} failed badly`);",
+        // A settings select's option labels, keyed by the option's value (bb-harness `toolMode`, #335).
+        'export const s3={toolMode:{type:"select",label:"How tools run",options:["code-only","both"],' +
+          'experimental_optionLabels:{"code-only":"Code mode only",both:"Code and direct tools"}},' +
+          'other:{"code-only":"Not an option label"},optionLabels:{all:"All alerts",muted:At.muted}};',
       ].join("\n"),
     );
     // Since bb 0.51 a built-in plugin's interface may live in shared chunks
@@ -288,6 +292,15 @@ describe("extract", () => {
     for (const absent of ["closed", "draft", "merged", "pending", "queued", "x"]) {
       expect(byText.has(absent), absent).toBe(false);
     }
+  });
+
+  it("reads a settings select's option labels in a plugin's server (#335)", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    expect(byText.get("Code mode only")).toEqual({ en: "Code mode only", where: ["plugin:git/server"], as: ["optionLabel"] });
+    expect(byText.get("Code and direct tools")?.as).toEqual(["optionLabel"]);
+    expect(byText.get("All alerts")?.as).toEqual(["optionLabel"]);
+    // The options' values and an object of another name are no labels.
+    for (const absent of ["code-only", "both", "Not an option label"]) expect(byText.has(absent), absent).toBe(false);
   });
 
   it("skips class names, comparisons, templates, vendors and backend noise", () => {

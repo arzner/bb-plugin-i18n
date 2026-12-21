@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Invalid source. Check the marketplace listing. | Origen no válido. Revisa la ficha del marketplace. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Invalid task link. Expected a task key like TSK-4. | Enlace de tarea no válido. Se esperaba una clave de tarea como TSK-4. | plugin tasks (text) | `src/bb-0.51-09.json` |
+| Invalid voice recording | Grabación de voz no válida | thread-and-compose (text) | `src/bb-0.52-01.json` |
+| Issue created | Incidencia creada | plugin github (text) | `src/bb-0.51-09.json` |
+| issued just now | emitido hace un momento |  | `core.json` |
+| Issues | Incidencias | plugin github (text) | `src/bb-0.51-09.json` |
+| It did not come back to bb | No volvió a bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It is locked, which usually means a tool or agent still relies on it. | Está bloqueado, lo que suele significar que una herramienta o un agente aún depende de él. | plugin storage-retention (locked) | `src/bb-0.51-09.json` |
 | It is no longer a worktree of this repository | Ya no es un worktree de este repositorio | plugin storage-retention (notWorktree) | `src/bb-0.51-09.json` |
 | It may have been removed by an edit or hidden by a context clear. | Puede que se eliminara con una edición o se ocultara al limpiar el contexto. | thread-detail (description) | `src/bb-0.51-03.json` |
@@ -1008,12 +1015,5 @@
 | Plugin uninstall failed | No se pudo desinstalar el plugin | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin uninstalled | Plugin desinstalado | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin update failed | No se pudo actualizar el plugin | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
-| Plugin update queued | Actualización del plugin en cola | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin updated | Plugin actualizado | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin updates | Actualizaciones de plugins | SettingsView (label) | `src/bb-0.51-05.json` |
-| Plugins | *same as English* | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
-| Plugins run as full-trust code with access to your computer. Only install from sources you trust. | Los plugins se ejecutan como código de plena confianza con acceso a tu equipo. Instala solo desde orígenes de confianza. | plugin-ui (text) | `src/bb-0.51-05.json` |
-| Plugins that ship with bb. | Plugins que vienen con bb. | marketplace (description) | `src/bb-0.51-09.json` |
-| Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

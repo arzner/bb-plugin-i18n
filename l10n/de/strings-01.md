@@ -98,6 +98,7 @@
 | A star on GitHub helps bb grow. | Ein Stern auf GitHub hilft bb zu wachsen. | plugin github-star (text) | `src/bb-0.50-31.json` |
 | A thread cannot be its own parent. | Ein Thread kann nicht sein eigener übergeordneter Thread sein. | index (body) | `src/bb-0.50-01.json` |
 | A thread to send to; repeat for each thread | Ein Thread als Empfänger; für jeden Thread wiederholen | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
+| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | Ein Thread, dessen letzte Anfrage mindestens so groß war, wird etwa zehn Minuten nach seiner letzten Antwort zusammengefasst, solange der Anbieter ihn noch im Cache hat, damit seine nächste Nachricht mit einem kleinen Kontext beginnt. Nur mit einem Modell, dessen Cache lange genug gehalten wird. Bei einem Modell mit kleinerem Fenster beträgt die Größe höchstens 70 % des Fensters. 0 schaltet das aus; sonst ändert sich dadurch nichts. Eine Änderung gilt ab der nächsten Antwort eines Threads. |  | `src/bb-0.52-harness.json` |
 | A tool that is off is hidden from every agent. | Ein ausgeschaltetes Tool ist für alle Agents verborgen. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Abandon move | Umzug aufgeben | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
 | Abandon move… | Umzug aufgeben… | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
@@ -706,6 +707,7 @@
 | Changing the AI service failed | Wechsel des KI-Dienstes fehlgeschlagen | SettingsView (text) | `src/bb-0.50-19.json` |
 | Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread. | Kanaleinstellungen gelten für diesen bb-Server. Jeder Browser braucht eine Berechtigung. Klicke auf eine Benachrichtigung, um ihren Thread zu öffnen. | plugin push-notifications (text) | `src/bb-0.50-32.json` |
 | Chat with other bb users and follow development on GitHub. | Chatte mit anderen bb-Nutzern und verfolge die Entwicklung auf GitHub. |  | `src/bb-0.50-19.json` |
+| ChatGPT through Account Pooler | ChatGPT über Account Pooler |  | `src/bb-0.52-harness.json` |
 | Chats shown per project | Chats pro Projekt |  | `src/bb-0.50-06.json` |
 | Check | Prüfen | AddMachineDialog, NotificationCenterPanel, OnboardingFirstRun +4 (buttonLabel, completed, text) | `src/bb-0.50-01.json` |
 | Check address | Adresse prüfen | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
@@ -861,6 +863,7 @@
 | Claude Code: Loading models... | Claude Code: Modelle werden geladen… |  | `src/bb-0.50-06.json` |
 | Claude in Chrome | *same as English* | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 | Claude session failed to initialize | Claude-Sitzung konnte nicht initialisiert werden | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
+| Claude through Account Pooler | Claude über Account Pooler |  | `src/bb-0.52-harness.json` |
 | Claude usage is rate limited right now. Try again shortly. | Die Nutzung von Claude ist gerade begrenzt. Versuche es gleich noch einmal. |  | `src/bb-0.50-06.json` |
 | Clean up | Bereinigen | plugin storage-retention (action, title) | `src/bb-0.50-33.json` |
 | Clean up plugin cache | Plugin-Cache bereinigen | app-command-metadata (text) | `src/bb-0.50-02.json` |
@@ -970,6 +973,8 @@
 | Code expired | Code abgelaufen | SettingsView, plugin connect (text) | `src/bb-0.50-29.json` |
 | Code expired, start again. | Code abgelaufen, beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Code expires in | Code läuft ab in | SettingsView, plugin connect (text) | `src/bb-0.50-29.json` |
+| Code mode and direct tools | Code-Modus und direkte Tools | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Code mode only | Nur Code-Modus | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | Nur Code-Modus: Der Agent schreibt Skripte, die die Tools aufrufen. Beides: Er kann jedes Tool auch direkt aufrufen. Nur direkt: keine Skripte. Eine Änderung gilt ab der nächsten Nachricht eines Threads. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | Das JSON eines Code-Themes muss einen nicht leeren Namen enthalten | index (message) | `src/bb-0.50-02.json` |
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | Namen von Code-Themes dürfen Buchstaben, Ziffern, '.', '\_', ':' und '-' enthalten und nicht mit '.' beginnen | index (text) | `src/bb-0.50-02.json` |
@@ -1007,10 +1012,5 @@
 | Collapse Pinned section | Abschnitt „Angeheftet“ einklappen |  | `core.json` |
 | Collapse prompt box | Prompt-Feld einklappen | plugin composer (aria-label) | `src/bb-0.50-28.json` |
 | Collapse provider usage | Nutzung des Anbieters einklappen | plugin provider-usage (aria-label) | `src/bb-0.50-32.json` |
-| Collapse queued messages | Nachrichten in der Warteschlange einklappen | QueuedMessagesList (label) | `src/bb-0.50-19.json` |
-| Collapse Threads section | Abschnitt „Threads“ einklappen |  | `core.json` |
-| Collapse to-do list | To-do-Liste einklappen | thread-detail (collapseLabel) | `src/bb-0.50-22.json` |
-| Collapsed thread list | Eingeklappte Thread-Liste |  | `src/bb-0.50-07.json` |
-| collapsing a tool call, resizing, restoring a thread, or an idle scroll no longer leaves you just above the latest message with the jump-to-bottom button showing. | Einklappen eines Tool-Aufrufs, Größenänderung, Wiederherstellen eines Threads oder Scrollen im Leerlauf lassen dich nicht mehr knapp über der neuesten Nachricht mit sichtbarer Schaltfläche „Nach unten“ stehen. |  | `src/bb-0.50-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -787,3 +787,13 @@ them (#257).
 The headings keep the words of the general entries (动态, 已更改的文件) with bb's
 count after «·»; the change summary follows «{n} 个文件». Check names and
 labels beside them stay as their authors wrote them (#257).
+
+## First-run steps, a machine's token, bb harness (#318, #320, #335)
+
+| English | zh-CN |
+|---|---|
+| &lt;step&gt; (skipped): the hint of a skipped step of the first-run guide (#318) | 项目（已跳过） |
+| Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | 轮换机器“studio-mac”的令牌, the name as written |
+| &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | Claude（通过 Account Pooler）: the product first, both names kept as written |
+| Google AI Ultra plan (a model provider) | Google AI Ultra 套餐 |
+| tool modes: Code mode only, Code mode and direct tools, Direct tools only | 仅代码模式、代码模式和直接调用工具、仅直接调用工具 |

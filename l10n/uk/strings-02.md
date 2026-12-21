@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load this task | Не вдалося завантажити це завдання | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Couldn't load thread defaults. | Не вдалося завантажити типові параметри тредів. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't open application link | Не вдалося відкрити посилання застосунку | index (text) | `src/bb-0.51-02.json` |
+| Couldn't prepare a reconnect command. | Не вдалося підготувати команду повторного під’єднання. | MachineRenameDialog (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't prepare an enrollment command. | Не вдалося підготувати команду реєстрації. | AddMachineDialog (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't reach getbb.app for a pairing code. bb keeps trying. | Не вдалося зв’язатися з getbb.app, щоб отримати код сполучення. bb і далі пробує. | plugin connect (text) | `src/bb-0.52-04.json` |
 | Couldn't reach getbb.app to start sign-in. Check your connection, then try again. | Не вдалося зв’язатися з getbb.app, щоб почати вхід. Перевір з’єднання й спробуй ще раз. | plugin connect (text) | `src/bb-0.52-04.json` |
 | Couldn't reach getbb.app. | Не вдалося зв’язатися з getbb.app. | plugin connect (lead) | `src/bb-0.52-04.json` |
@@ -230,6 +235,7 @@
 | Direct download for Android phones | Пряме завантаження для телефонів Android |  | `src/bb-0.51-02.json` |
 | Direct download for Android phones. | Пряме завантаження для телефонів на Android. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Direct install | Пряме встановлення | ToolsView (label) | `src/bb-0.51-02.json` |
+| Direct tools only | Лише прямі виклики | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
 | Directory | Каталог | ThreadInfoEntries, plugin theme-preview (label, text) | `src/bb-0.51-02.json` |
 | Directory copied | Каталог скопійовано | ThreadInfoEntries (text) | `src/bb-0.51-02.json` |
 | Directory default | Типовий каталог | SettingsView (label) | `src/bb-0.51-02.json` |
@@ -828,6 +834,7 @@
 | Goal paused | Ціль призупинено | plugin provider-codex (paused) | `src/bb-0.51-09.json` |
 | Goal usage limited | Ціль обмежено лімітом використання | plugin provider-codex (usageLimited) | `src/bb-0.51-09.json` |
 | Good to know | Варто знати | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
+| Google AI Ultra plan | План Google AI Ultra |  | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | Доступ через Google Play на розгляді. Поки що повертайся сюди за оновленнями. | SettingsView (text) | `src/bb-0.51-03.json` |
 | Grant access… | Надати доступ… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
 | Gray | Сірий | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -1006,12 +1013,5 @@
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | Неприпустиме посилання на документ. Очікувалися сховище й шлях Markdown або HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | Неприпустима назва гілки git | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | Неприпустима батьківська тека. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
-| Invalid root directory. | Неприпустима коренева тека. | plugin-frontend (text) | `src/bb-0.51-03.json` |
-| Invalid source. Check the marketplace listing. | Неприпустиме джерело. Перевір запис у маркетплейсі. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Invalid task link. Expected a task key like TSK-4. | Неприпустиме посилання на завдання. Очікувався ключ завдання на кшталт TSK-4. | plugin tasks (text) | `src/bb-0.51-09.json` |
-| Invalid voice recording | Недійсний голосовий запис | thread-and-compose (text) | `src/bb-0.52-01.json` |
-| Issue created | Задачу створено | plugin github (text) | `src/bb-0.51-09.json` |
-| issued just now | видано щойно |  | `core.json` |
-| Issues | Задачі | plugin github (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

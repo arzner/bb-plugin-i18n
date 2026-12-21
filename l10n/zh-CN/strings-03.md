@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to update Viewed. | 无法更新“已查看”。 | plugin git (text) | `src/bb-0.51-02.json` |
+| Failed to upload attachment. | 无法上传附件。 | index (errorMessage) | `src/bb-0.51-06.json` |
+| Failed tool: | 工具失败： | thread-detail (text) | `src/bb-0.52-01.json` |
+| Failed turn | 失败的轮次 | thread-detail (ariaLabel) | `src/bb-0.52-01.json` |
+| Failed workflow: | 工作流失败： | thread-detail (text) | `src/bb-0.51-13.json` |
+| Failed · try again | 失败 · 重试 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
 | Fast | 快速 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (label) | `src/bb-0.51-09.json` |
 | Fast mode | 快速模式 |  | `src/bb-0.51-02.json` |
 | Faster large threads and a long list of fixes | 更快的大型对话和一长串修复 | SettingsView (headline) | `src/bb-0.51-12.json` |
@@ -272,6 +278,7 @@
 | Goal paused | 目标已暂停 | plugin provider-codex (paused) | `src/bb-0.51-10.json` |
 | Goal usage limited | 目标受用量限制 | plugin provider-codex (usageLimited) | `src/bb-0.51-10.json` |
 | Good to know | 须知 | MachineRenameDialog (heading) | `src/bb-0.51-07.json` |
+| Google AI Ultra plan | Google AI Ultra 套餐 |  | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | Google Play 渠道仍在审核中。在此之前，请回到这里获取更新。 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Grant access… | 授予访问权限… | SettingsView (actionLabel) | `src/bb-0.51-12.json` |
 | Grant Claude agent access to your Design projects | 授予 Claude 智能体访问你的 Design 项目的权限 |  | `src/bb-0.51-02.json` |
@@ -1004,12 +1011,5 @@
 | Move to project | 移到项目 | plugin tasks (aria-label, text) | `src/bb-0.51-11.json` |
 | Move to project… | 移到项目… | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
 | Move to section | 移到分区 | plugin thread-list (label, title) | `src/bb-0.51-11.json` |
-| Move to top level | 移到顶层 | plugin docs (text) | `src/bb-0.51-08.json` |
-| Move top | 移到顶部 | workspace-route (label) | `src/bb-0.51-15.json` |
-| Move your server — experimental. | 迁移你的服务器 — 实验性。 |  | `src/bb-0.51-03.json` |
-| Moved file | 已移动文件 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
-| Moving attachments to the selected project... | 正在将附件移至所选项目… | root-compose (text) | `src/bb-0.51-08.json` |
-| Moving file | 正在移动文件 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
-| Moving stops every running turn and pauses scheduled automations. | 迁移会停止所有正在运行的轮次，并暂停计划的自动化。 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

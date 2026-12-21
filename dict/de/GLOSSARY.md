@@ -791,3 +791,13 @@ The headings keep the words of the general entries („Aktivität“, „Geände
 Dateien“) with bb's count after „·“. Nouns stay capitalized: „Details ↗“, „⚡
 Agent“. Check names and labels beside them stay as their authors wrote them
 (#257).
+
+## First-run steps, a machine's token, bb harness (#318, #320, #335)
+
+| English | de |
+|---|---|
+| &lt;step&gt; (skipped): the hint of a skipped step of the first-run guide (#318) | „Projekte (übersprungen)“ |
+| Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | „Token für Rechner „studio-mac“ rotieren“, the name as written |
+| &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | „Claude über Account Pooler“: both names kept as written |
+| Google AI Ultra plan (a model provider) | „Tarif Google AI Ultra“: the product's name kept as written, not coupled |
+| tool modes: Code mode only, Code mode and direct tools, Direct tools only | „Nur Code-Modus“, „Code-Modus und direkte Tools“, „Nur direkte Tools“ |

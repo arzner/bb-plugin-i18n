@@ -68,6 +68,7 @@
 | A star on GitHub helps bb grow. | Uma estrela no GitHub ajuda o bb a crescer. | plugin github-star (text) | `src/bb-0.51-08.json` |
 | A thread cannot be its own parent. | Uma conversa não pode ser mãe de si mesma. | index (body) | `src/bb-0.51-01.json` |
 | A thread to send to; repeat for each thread | Uma conversa para onde enviar; repita para cada conversa | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
+| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | Uma conversa cuja última solicitação teve pelo menos esse tamanho é resumida cerca de dez minutos após a última resposta, enquanto o provedor ainda a mantém em cache, para que a próxima mensagem comece com um contexto pequeno. Só com um modelo cujo cache é mantido por tempo suficiente. Em um modelo com janela menor, o tamanho é no máximo 70% da janela. 0 desativa isso; nada mais muda com isso. Uma alteração vale a partir da próxima resposta de uma conversa. |  | `src/bb-0.52-harness.json` |
 | A tool that is off is hidden from every agent. | Uma ferramenta desativada fica oculta para todos os agentes. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Abandon move | Abandonar mudança | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
 | Abandon move… | Abandonar mudança… | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -568,6 +569,7 @@
 | Changing the AI service failed | Falha ao trocar o serviço de IA | SettingsView (text) | `src/bb-0.51-01.json` |
 | Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread. | Os ajustes de canal valem para este servidor bb. Cada navegador precisa de permissão. Clique numa notificação para abrir a conversa dela. | plugin push-notifications (text) | `src/bb-0.51-08.json` |
 | Chat with other bb users and follow development on GitHub. | Converse com outros usuários do bb e acompanhe o desenvolvimento no GitHub. |  | `src/bb-0.51-01.json` |
+| ChatGPT through Account Pooler | ChatGPT via Account Pooler |  | `src/bb-0.52-harness.json` |
 | Check | Verificar | AddMachineDialog, NotificationCenterPanel, OnboardingFirstRun +4 (buttonLabel, completed, text) | `src/bb-0.51-01.json` |
 | Check address | Verificar endereço | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | Check again | Verificar de novo | MachineRenameDialog, plugin tailscale (aria-label, text) | `src/bb-0.51-01.json` |
@@ -692,6 +694,7 @@
 | Claude Code writable folders changed | Pastas graváveis do Claude Code alteradas | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude in Chrome | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude session failed to initialize | Falha ao inicializar a sessão do Claude | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
+| Claude through Account Pooler | Claude via Account Pooler |  | `src/bb-0.52-harness.json` |
 | Clean up | Limpar | plugin storage-retention (action, title) | `src/bb-0.51-08.json` |
 | Clean up plugin cache | Limpar o cache de plugins | app-command-metadata (text) | `src/bb-0.51-01.json` |
 | Cleanup failed | Falha na limpeza | SettingsView, plugin-frontend, plugin git (text) | `src/bb-0.51-01.json` |
@@ -765,6 +768,8 @@
 | Code expired | O código expirou | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
 | Code expired, start again. | O código expirou, comece de novo. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Code expires in | O código expira em | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
+| Code mode and direct tools | Modo código e ferramentas diretas | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Code mode only | Só modo código | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | Só modo código: o agente escreve scripts que chamam as ferramentas. Ambos: ele também pode chamar cada ferramenta diretamente. Só direto: sem scripts. Uma alteração vale a partir da próxima mensagem de uma conversa. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | O JSON do tema de código deve incluir um nome não vazio | index (message) | `src/bb-0.51-01.json` |
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | Nomes de temas de código podem usar letras, dígitos, '.', '\_', ':' e '-' e não podem começar com '.' | index (text) | `src/bb-0.51-01.json` |
@@ -1010,10 +1015,5 @@
 | Couldn't load surrounding context. | Não foi possível carregar o contexto ao redor. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 | Couldn't load tasks | Não foi possível carregar as tarefas | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't load the changelog. | Não foi possível carregar as novidades. | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't load the installed plugin. | Não foi possível carregar o plugin instalado. | ToolsView (message) | `src/bb-0.51-02.json` |
-| Couldn't load this project. | Não foi possível carregar este projeto. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't load this task | Não foi possível carregar esta tarefa | plugin tasks (text) | `src/bb-0.51-08.json` |
-| Couldn't load thread defaults. | Não foi possível carregar os padrões de conversa. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't open application link | Não foi possível abrir o link do app | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load the installed plugin. | 설치된 플러그인을 불러올 수 없습니다. | ToolsView (message) | `src/bb-0.51-02.json` |
+| Couldn't load this project. | 이 프로젝트를 불러올 수 없습니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't load this task | 이 작업을 불러올 수 없음 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Couldn't load thread defaults. | 스레드 기본값을 불러올 수 없습니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't open application link | 애플리케이션 링크를 열 수 없음 | index (text) | `src/bb-0.51-02.json` |
 | Couldn't prepare a reconnect command. | 재연결 명령을 준비할 수 없습니다. | MachineRenameDialog (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't prepare an enrollment command. | 등록 명령을 준비할 수 없습니다. | AddMachineDialog (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't reach getbb.app for a pairing code. bb keeps trying. | 페어링 코드를 받기 위해 getbb.app에 접속할 수 없습니다. bb가 계속 시도합니다. | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -232,6 +237,7 @@
 | Direct download for Android phones | Android 휴대폰용 직접 다운로드 |  | `src/bb-0.51-02.json` |
 | Direct download for Android phones. | Android 휴대폰용 직접 다운로드입니다. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Direct install | 직접 설치 | ToolsView (label) | `src/bb-0.51-02.json` |
+| Direct tools only | 직접 호출만 | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
 | Directory | 디렉터리 | ThreadInfoEntries, plugin theme-preview (label, text) | `src/bb-0.51-02.json` |
 | Directory copied | 디렉터리 복사됨 | ThreadInfoEntries (text) | `src/bb-0.51-02.json` |
 | Directory default | 디렉터리 기본값 | SettingsView (label) | `src/bb-0.51-02.json` |
@@ -829,6 +835,7 @@
 | Goal paused | 목표 일시 중지됨 | plugin provider-codex (paused) | `src/bb-0.51-09.json` |
 | Goal usage limited | 목표 사용량 한도 도달 | plugin provider-codex (usageLimited) | `src/bb-0.51-09.json` |
 | Good to know | 알아 두기 | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
+| Google AI Ultra plan | Google AI Ultra 요금제 |  | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | Google Play 출시는 검토 중입니다. 당분간 업데이트는 여기서 받으세요. | SettingsView (text) | `src/bb-0.51-03.json` |
 | Grant access… | 액세스 허용… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
 | Gray | 회색 | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -1005,12 +1012,5 @@
 | Invalid custom theme name | 잘못된 사용자 지정 테마 이름 | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 잘못된 diff 비교 대상 | index (text) | `src/bb-0.51-03.json` |
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | 잘못된 문서 링크입니다. 보관소와 Markdown 또는 HTML 경로가 필요합니다. | plugin docs (text) | `src/bb-0.51-09.json` |
-| Invalid git branch name | 잘못된 Git 브랜치 이름 | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
-| Invalid parent directory. | 잘못된 상위 디렉터리입니다. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
-| Invalid root directory. | 잘못된 루트 디렉터리입니다. | plugin-frontend (text) | `src/bb-0.51-03.json` |
-| Invalid source. Check the marketplace listing. | 잘못된 소스입니다. 마켓플레이스 등록 정보를 확인하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Invalid task link. Expected a task key like TSK-4. | 잘못된 작업 링크입니다. TSK-4 같은 작업 키가 필요합니다. | plugin tasks (text) | `src/bb-0.51-09.json` |
-| Invalid voice recording | 잘못된 음성 녹음입니다 | thread-and-compose (text) | `src/bb-0.52-01.json` |
-| Issue created | 이슈 생성됨 | plugin github (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

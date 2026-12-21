@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4798 |
+| translated | 4805 |
 | kept in English on purpose | 50 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 251 |
-| hints with the name their place shows | 84 |
+| templates | 252 |
+| hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
 | sentences translated as one unit | 90 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't open application link |
-| [2](strings-02.md) | Couldn't prepare a reconnect command. | Issue created |
-| [3](strings-03.md) | issued just now | Plugins |
-| [4](strings-04.md) | Plugins run as full-trust code with acce… | Stop editing queued message |
-| [5](strings-05.md) | Stop editing sent message | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't load the changelog. |
+| [2](strings-02.md) | Couldn't load the installed plugin. | Invalid Docs link. Expected a vault and… |
+| [3](strings-03.md) | Invalid git branch name | Plugin that renders the sidebar thread l… |
+| [4](strings-04.md) | Plugin uninstall failed | Stop |
+| [5](strings-05.md) | Stop agents that have been idle this lon… | ⚡ agent |
 
 ## Templates
 
@@ -207,6 +207,7 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Signed in, `{n}` model<br>Signed in, `{n}` models | 已登入，`{n}` 個模型 |
 | Uploading `{name}` | 正在上傳 `{name}` |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb 會把它加在為工作樹建立的每個分支名稱前面，例如 `{name}`。留空則不加前綴。 |
+| {label} (skipped) | {label}（已略過） |
 | {label} · paired {label2} | {label} · {label2}配對 |
 | last seen {label} | 上次上線：{label} |
 | `{n}` question<br>`{n}` questions | `{n}` 個問題 |
@@ -361,6 +362,7 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | 「`{name}`」區段操作 |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | 開啟機器「`{name}`」 |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | 機器「`{name}`」的操作 |
+| Rotate the token for `{name}` | a machine's row in Settings → Machines, and its settings page | 輪替機器「`{name}`」的權杖 |
 | Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | 開啟專案「`{name}`」的設定 |
 | `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | 專案「`{name}`」的操作 |
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | 調整專案「`{name}`」的順序 |

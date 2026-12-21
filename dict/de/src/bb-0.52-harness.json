@@ -1,0 +1,30 @@
+[
+ {
+  "en": "Code mode only",
+  "de": "Nur Code-Modus"
+ },
+ {
+  "en": "Code mode and direct tools",
+  "de": "Code-Modus und direkte Tools"
+ },
+ {
+  "en": "Direct tools only",
+  "de": "Nur direkte Tools"
+ },
+ {
+  "en": "A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread.",
+  "de": "Ein Thread, dessen letzte Anfrage mindestens so groß war, wird etwa zehn Minuten nach seiner letzten Antwort zusammengefasst, solange der Anbieter ihn noch im Cache hat, damit seine nächste Nachricht mit einem kleinen Kontext beginnt. Nur mit einem Modell, dessen Cache lange genug gehalten wird. Bei einem Modell mit kleinerem Fenster beträgt die Größe höchstens 70 % des Fensters. 0 schaltet das aus; sonst ändert sich dadurch nichts. Eine Änderung gilt ab der nächsten Antwort eines Threads."
+ },
+ {
+  "en": "Claude through Account Pooler",
+  "de": "Claude über Account Pooler"
+ },
+ {
+  "en": "ChatGPT through Account Pooler",
+  "de": "ChatGPT über Account Pooler"
+ },
+ {
+  "en": "Google AI Ultra plan",
+  "de": "Tarif Google AI Ultra"
+ }
+]

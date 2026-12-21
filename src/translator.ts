@@ -75,6 +75,7 @@ import {
   MACHINE_NAME_SELECTOR,
   MACHINE_NAME_TEXT_SELECTOR,
   MACHINE_PICKER_LABEL,
+  MACHINE_TOKEN_NAME_SELECTOR,
   MENTION_COMMAND_DETAIL_SELECTOR,
   MENTION_GROUP_HEADING_SELECTOR,
   MENTION_LABEL_SELECTOR,
@@ -2828,6 +2829,8 @@ export class Translator {
    *   opens on a touch screen (`groupSheetName`).
    * - `machine`: a machine's row in Settings → Machines (`[data-machine-row]`):
    *   its link "Open <name>" and its menu "<name> actions".
+   *   Also the Rotate button of a machine's row in the Account Pooler's
+   *   "Machine tokens" list (`machineTokenName`, #320).
    * - `project`: a project's row in Settings → Projects (`[data-project-row]`):
    *   its link "Open <name> settings", its menu "<name> actions" and the
    *   handle before it, "Reorder <name>".
@@ -2894,6 +2897,8 @@ export class Translator {
       const machine = machineRowName(element, attribute);
       return machine === null || this.namedByBb(machine.label) ? null : { place: "machine", names: [machine.name] };
     }
+    const token = attribute === "aria-label" ? this.machineTokenName(element) : null;
+    if (token !== null) return { place: "machine", names: [token] };
     const project = this.projectRowName(element);
     if (project !== null) return { place: "project", names: [project] };
     const page = this.settingsPageName(element);
@@ -2943,6 +2948,22 @@ export class Translator {
       return { place: "sortable", names: [sortable.name], shown: (name) => this.shownLabel(name, sortable.label) };
     }
     return null;
+  }
+
+  /**
+   * The machine whose token the Rotate button `element` renews, in the
+   * Account Pooler's "Machine tokens" list (#320): the button in the
+   * control of a machine's row there, whose title holds the name
+   * (`MACHINE_TOKEN_NAME_SELECTOR`), exactly as bb wrote it. `null` for any
+   * other element.
+   */
+  private machineTokenName(element: Element): string | null {
+    const holder = element.parentElement;
+    if (element.localName !== "button" || holder === null || !holder.matches(SETTINGS_CONTROL)) return null;
+    const label = holder.parentElement?.querySelector(":scope > div:first-child > span:first-child");
+    if (label == null || !label.matches(MACHINE_TOKEN_NAME_SELECTOR)) return null;
+    const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
+    return name.trim().length === 0 ? null : name;
   }
 
   /**

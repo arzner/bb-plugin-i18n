@@ -98,6 +98,7 @@
 | A star on GitHub helps bb grow. | 在 GitHub 上点个星标，帮助 bb 成长。 | plugin github-star (text) | `src/bb-0.51-09.json` |
 | A thread cannot be its own parent. | 对话不能成为自己的父对话。 | index (body) | `src/bb-0.51-05.json` |
 | A thread to send to; repeat for each thread | 要发送到的对话；每个对话重复一次 | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
+| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | 最后一次请求至少达到此大小的对话，会在最后一次回答约十分钟后、提供商仍缓存它时被总结，使下一条消息从较小的上下文开始。仅适用于缓存保留时间足够长的模型。对于窗口较小的模型，该大小最多为窗口的 70%。0 表示关闭；其他不受影响。更改从对话的下一次回答开始生效。 |  | `src/bb-0.52-harness.json` |
 | A tool that is off is hidden from every agent. | 已关闭的工具对所有智能体隐藏。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Abandon move | 放弃迁移 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
 | Abandon move… | 放弃迁移… | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
@@ -693,6 +694,7 @@
 | Changing the AI service failed | 更改 AI 服务失败 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread. | 频道设置适用于此 bb 服务器。每个浏览器都需要授权。点击通知即可打开对应对话。 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Chat with other bb users and follow development on GitHub. | 与其他 bb 用户交流，并在 GitHub 上关注开发进展。 |  | `src/bb-0.51-12.json` |
+| ChatGPT through Account Pooler | ChatGPT（通过 Account Pooler） |  | `src/bb-0.52-harness.json` |
 | Chats shown per project | 每个项目显示的对话数 |  | `src/bb-0.51-01.json` |
 | Check | 检查 | AddMachineDialog, NotificationCenterPanel, OnboardingFirstRun +4 (buttonLabel, completed, text) | `src/bb-0.51-05.json` |
 | Check address | 检查地址 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
@@ -846,6 +848,7 @@
 | Claude Code: Loading models... | Claude Code：正在加载模型… |  | `src/bb-0.51-01.json` |
 | Claude in Chrome | *same as English* | plugin provider-claude-code (label) | `src/bb-0.51-10.json` |
 | Claude session failed to initialize | Claude 会话初始化失败 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
+| Claude through Account Pooler | Claude（通过 Account Pooler） |  | `src/bb-0.52-harness.json` |
 | Claude usage is rate limited right now. Try again shortly. | Claude 用量当前受到速率限制，请稍后重试。 |  | `src/bb-0.51-01.json` |
 | Clean up | 清理 | plugin storage-retention (action, title) | `src/bb-0.51-10.json` |
 | Clean up plugin cache | 清理插件缓存 | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -954,6 +957,8 @@
 | Code expired | 代码已过期 | SettingsView, plugin connect (text) | `src/bb-0.51-01.json` |
 | Code expired, start again. | 代码已过期，请重新开始。 | plugin account-pool (message) | `src/bb-0.51-08.json` |
 | Code expires in | 代码过期时间 | SettingsView, plugin connect (text) | `src/bb-0.51-01.json` |
+| Code mode and direct tools | 代码模式和直接调用工具 | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Code mode only | 仅代码模式 | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | 仅代码模式：智能体编写调用工具的脚本。两者：它也可以直接调用每个工具。仅直接：不使用脚本。更改从对话的下一条消息开始生效。 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | 代码主题 JSON 必须包含非空名称 | index (message) | `src/bb-0.51-06.json` |
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | 代码主题名称可使用字母、数字、“.”、“\_”、“:”和“-”，且不能以“.”开头 | index (text) | `src/bb-0.51-06.json` |
@@ -1007,10 +1012,5 @@
 | Command finished without reporting success. | 命令已结束，但未报告成功。 | root-compose (text) | `src/bb-0.51-06.json` |
 | Command Line | 命令行 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Command line | 命令行 | SettingsView (title) | `src/bb-0.51-12.json` |
-| Command used | 已使用的命令 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Command: | 命令： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Commands | 命令 | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.51-05.json` |
-| Commands and shortcuts. | 命令与快捷键。 |  | `src/bb-0.51-01.json` |
-| Commands without the wait: | 无需等待的命令： |  | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

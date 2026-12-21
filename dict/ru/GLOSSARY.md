@@ -812,3 +812,13 @@ The headings keep the words of the general entries «Активность», «�
 «{n} файл» (21 файл). «подробнее ↗» is «Подробнее» ("View details") in bb's
 lowercase; the badge says «агент» lowercase like bb's "agent". Check names
 and labels beside them stay as their authors wrote them (#257).
+
+## First-run steps, a machine's token, bb harness (#318, #320, #335)
+
+| English | ru |
+|---|---|
+| &lt;step&gt; (skipped): the hint of a skipped step of the first-run guide (#318) | «Проекты (шаг пропущен)»: «шаг» keeps the suffix neutral for every step's label |
+| Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | «Сменить токен машины «studio-mac»», the name as written |
+| &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | «Claude через Account Pooler»: both names kept as written |
+| Google AI Ultra plan (a model provider) | «Тариф Google AI Ultra», as in the sentence about its terms |
+| tool modes: Code mode only, Code mode and direct tools, Direct tools only | «Только режим кода», «Режим кода и прямые вызовы», «Только прямые вызовы» |

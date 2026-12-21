@@ -872,3 +872,13 @@ badge in one row that does not wrap or shrink, beside the list's title; ⚡
 title vanishes and the badges run into the assignee column (#296's review).
 A native reviewer may overrule (#77). Check names and labels beside them
 stay as their authors wrote them (#257).
+
+## First-run steps, a machine's token, bb harness (#318, #320, #335)
+
+| English | ja |
+|---|---|
+| &lt;step&gt; (skipped): the hint of a skipped step of the first-run guide (#318) | プロジェクト（スキップ済み） |
+| Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | マシン「studio-mac」のトークンをローテーション, the name as written |
+| &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | Claude（Account Pooler 経由）: the product first, both names kept as written |
+| Google AI Ultra plan (a model provider) | Google AI Ultra プラン |
+| tool modes: Code mode only, Code mode and direct tools, Direct tools only | コードモードのみ、コードモードと直接呼び出し、直接呼び出しのみ |

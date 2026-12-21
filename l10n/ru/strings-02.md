@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Code mode and direct tools | Режим кода и прямые вызовы | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Code mode only | Только режим кода | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | Только режим кода: агент пишет скрипты, которые вызывают инструменты. Оба: он также может вызывать каждый инструмент напрямую. Только напрямую: без скриптов. Изменение применяется со следующего сообщения треда. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
+| Code theme JSON must include a non-empty name | JSON темы кода должен содержать непустое имя | index (message) | `src/bb-0.50.json` |
+| Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | Имя темы кода может содержать буквы, цифры, «.», «\_», «:» и «-» и не может начинаться с «.» | index (text) | `src/bb-0.50.json` |
 | Codex | *same as English* | plugin account-pool (text, label, title) | `src/wave2-01.json` |
 | Codex 0.145.0 → 0.146.0 | *same as English* |  | `src/wave2-08.json` |
 | Codex account | Аккаунт Codex | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
@@ -610,6 +615,7 @@
 | Direct download for Android phones | Прямая загрузка для Android-телефонов |  | `src/bb-0.50.json` |
 | Direct download for Android phones. | Прямая загрузка для телефонов на Android. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Direct install | Прямая установка | ToolsView (label) | `src/bb-0.50.json` |
+| Direct tools only | Только прямые вызовы | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
 | Directory | Каталог | ThreadInfoEntries, plugin theme-preview (label, text) | `src/batch3.json` |
 | Directory copied | Каталог скопирован | ThreadInfoEntries (text) | `src/wave2-08.json` |
 | Directory default | Каталог по умолчанию | SettingsView (label) | `src/batch3.json` |
@@ -1005,11 +1011,5 @@
 | Failed to load PDF: | Не удалось загрузить PDF: | plugin pdf-preview (text) | `src/bb-0.50-plugins.json` |
 | Failed to load projects. | Не удалось загрузить проекты. | root-compose (text) | `src/batch3.json` |
 | Failed to load remote-access status: | Не удалось загрузить статус удалённого доступа: | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Failed to load subagent activity. | Не удалось загрузить активность субагента. | thread-detail (label) | `src/bb-0.50.json` |
-| Failed to load suggestions | Не удалось загрузить подсказки | plugin composer (text) | `src/wave2-08.json` |
-| Failed to load Tailscale status: | Не удалось загрузить статус Tailscale: | plugin tailscale (text) | `src/bb-0.51.json` |
-| Failed to load terminals. | Не удалось загрузить терминалы. | ThreadTerminalPanel (text) | `src/batch3.json` |
-| Failed to load the board: | Не удалось загрузить доску: | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Failed to load this file's diff. | Не удалось загрузить дифф этого файла. | plugin git (text) | `src/wave2-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

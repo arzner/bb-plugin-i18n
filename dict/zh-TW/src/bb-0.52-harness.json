@@ -1,0 +1,30 @@
+[
+ {
+  "en": "Code mode only",
+  "zh-TW": "僅程式碼模式"
+ },
+ {
+  "en": "Code mode and direct tools",
+  "zh-TW": "程式碼模式和直接呼叫工具"
+ },
+ {
+  "en": "Direct tools only",
+  "zh-TW": "僅直接呼叫工具"
+ },
+ {
+  "en": "A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread.",
+  "zh-TW": "最後一次要求至少達到此大小的對話，會在最後一次回覆約十分鐘後、提供者仍快取它時被摘要，讓下一則訊息從較小的上下文開始。僅適用於快取保留時間夠長的模型。對於視窗較小的模型，此大小最多為視窗的 70%。0 表示關閉；其他不受影響。變更從對話的下一則回覆開始生效。"
+ },
+ {
+  "en": "Claude through Account Pooler",
+  "zh-TW": "Claude（透過 Account Pooler）"
+ },
+ {
+  "en": "ChatGPT through Account Pooler",
+  "zh-TW": "ChatGPT（透過 Account Pooler）"
+ },
+ {
+  "en": "Google AI Ultra plan",
+  "zh-TW": "Google AI Ultra 方案"
+ }
+]

@@ -68,6 +68,7 @@
 | A star on GitHub helps bb grow. | 在 GitHub 上點個星號，幫助 bb 成長。 | plugin github-star (text) | `src/bb-0.51-08.json` |
 | A thread cannot be its own parent. | 對話不能成為自己的父對話。 | index (body) | `src/bb-0.51-01.json` |
 | A thread to send to; repeat for each thread | 要傳送到的對話；每個對話重複一次 | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
+| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | 最後一次要求至少達到此大小的對話，會在最後一次回覆約十分鐘後、提供者仍快取它時被摘要，讓下一則訊息從較小的上下文開始。僅適用於快取保留時間夠長的模型。對於視窗較小的模型，此大小最多為視窗的 70%。0 表示關閉；其他不受影響。變更從對話的下一則回覆開始生效。 |  | `src/bb-0.52-harness.json` |
 | A tool that is off is hidden from every agent. | 已關閉的工具對所有代理程式隱藏。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Abandon move | 放棄遷移 | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
 | Abandon move… | 放棄遷移… | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -566,6 +567,7 @@
 | Changing the AI service failed | 變更 AI 服務失敗 | SettingsView (text) | `src/bb-0.51-01.json` |
 | Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread. | 頻道設定適用於此 bb 伺服器。每個瀏覽器都需要授權。點選通知即可開啟對應對話。 | plugin push-notifications (text) | `src/bb-0.51-08.json` |
 | Chat with other bb users and follow development on GitHub. | 與其他 bb 使用者交流，並在 GitHub 上關注開發進展。 |  | `src/bb-0.51-01.json` |
+| ChatGPT through Account Pooler | ChatGPT（透過 Account Pooler） |  | `src/bb-0.52-harness.json` |
 | Check | 檢查 | AddMachineDialog, NotificationCenterPanel, OnboardingFirstRun +4 (buttonLabel, completed, text) | `src/bb-0.51-01.json` |
 | Check address | 檢查位址 | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | Check again | 重新檢查 | MachineRenameDialog, plugin tailscale (aria-label, text) | `src/bb-0.51-01.json` |
@@ -690,6 +692,7 @@
 | Claude Code writable folders changed | Claude Code 可寫資料夾已變更 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude in Chrome | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude session failed to initialize | Claude 工作階段初始化失敗 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
+| Claude through Account Pooler | Claude（透過 Account Pooler） |  | `src/bb-0.52-harness.json` |
 | Clean up | 清理 | plugin storage-retention (action, title) | `src/bb-0.51-08.json` |
 | Clean up plugin cache | 清理外掛快取 | app-command-metadata (text) | `src/bb-0.51-01.json` |
 | Cleanup failed | 清理失敗 | SettingsView, plugin-frontend, plugin git (text) | `src/bb-0.51-01.json` |
@@ -763,6 +766,8 @@
 | Code expired | 代碼已過期 | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
 | Code expired, start again. | 代碼已過期，請重新開始。 | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Code expires in | 代碼到期時間 | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
+| Code mode and direct tools | 程式碼模式和直接呼叫工具 | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Code mode only | 僅程式碼模式 | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | 僅程式碼模式：代理程式撰寫呼叫工具的指令碼。兩者：它也可以直接呼叫每個工具。僅直接：不使用指令碼。變更從對話的下一則訊息開始生效。 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | 程式碼主題 JSON 必須包含非空名稱 | index (message) | `src/bb-0.51-01.json` |
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | 程式碼主題名稱可使用字母、數字、「.」、「\_」、「:」和「-」，且不能以「.」開頭 | index (text) | `src/bb-0.51-01.json` |
@@ -1008,10 +1013,5 @@
 | Couldn't load surrounding context. | 無法載入周圍的上下文。 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 | Couldn't load tasks | 無法載入任務 | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't load the changelog. | 無法載入更新記錄。 | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't load the installed plugin. | 無法載入已安裝的外掛。 | ToolsView (message) | `src/bb-0.51-02.json` |
-| Couldn't load this project. | 無法載入此專案。 | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't load this task | 無法載入此任務 | plugin tasks (text) | `src/bb-0.51-08.json` |
-| Couldn't load thread defaults. | 無法載入對話預設設定。 | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't open application link | 無法開啟應用程式連結 | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

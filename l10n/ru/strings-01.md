@@ -103,6 +103,7 @@
 | A star on GitHub helps bb grow. | Звезда на GitHub помогает bb развиваться. | plugin github-star (text) | `src/wave6.json` |
 | A thread cannot be its own parent. | Тред не может быть родителем самого себя. | index (body) | `src/wave2-04.json` |
 | A thread to send to; repeat for each thread | Тред, куда отправить; повтори для каждого треда | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
+| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | Тред, чей последний запрос был не меньше этого размера, сжимается в сводку примерно через десять минут после последнего ответа, пока провайдер ещё держит его в кэше, чтобы следующее сообщение начиналось с небольшого контекста. Только с моделью, чей кэш хранится достаточно долго. У модели с меньшим окном размер не больше 70% окна. 0 выключает это; больше ничего от этого не меняется. Изменение применяется со следующего ответа треда. |  | `src/bb-0.52-harness.json` |
 | A tool that is off is hidden from every agent. | Выключенный инструмент скрыт от всех агентов. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Abandon move | Прервать перенос | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
 | Abandon move… | Прервать перенос… | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
@@ -744,6 +745,7 @@
 | Changing the AI service failed | Не удалось сменить ИИ-сервис | SettingsView (text) | `src/bb-0.50.json` |
 | Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread. | Настройки каналов применяются к этому серверу bb. Каждому браузеру нужно разрешение. Нажми на уведомление, чтобы открыть его тред. | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
 | Chat with other bb users and follow development on GitHub. | Общайся с другими пользователями bb и следи за разработкой на GitHub. |  | `core.json` |
+| ChatGPT through Account Pooler | ChatGPT через Account Pooler |  | `src/bb-0.52-harness.json` |
 | Chats shown per project | Чатов на проект |  | `src/wave5.json` |
 | Check | Проверить | AddMachineDialog, NotificationCenterPanel, OnboardingFirstRun +4 (buttonLabel, completed, text) | `src/bb-0.50.json` |
 | Check address | Проверить адрес | MachineRenameDialog (text) | `src/bb-0.50.json` |
@@ -901,6 +903,7 @@
 | Claude Code: Loading models... | Claude Code: Загрузка моделей... |  | `src/wave6.json` |
 | Claude in Chrome | Claude в Chrome | plugin provider-claude-code (label) | `src/bb-0.50-plugins.json` |
 | Claude session failed to initialize | Не удалось инициализировать сессию Claude | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
+| Claude through Account Pooler | Claude через Account Pooler |  | `src/bb-0.52-harness.json` |
 | Claude usage is rate limited right now. Try again shortly. | Расход Claude сейчас ограничен. Попробуй чуть позже. |  | `core.json` |
 | Clean up | Очистить | plugin storage-retention (action, title) | `src/bb-0.50-plugins.json` |
 | Clean up plugin cache | Очистить кэш плагинов | app-command-metadata (text) | `src/wave5.json` |
@@ -1011,8 +1014,5 @@
 | Code expired | Срок действия кода истёк | SettingsView, plugin connect (text) | `src/batch2.json` |
 | Code expired, start again. | Код истёк, начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Code expires in | Код истекает через | SettingsView, plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | Только режим кода: агент пишет скрипты, которые вызывают инструменты. Оба: он также может вызывать каждый инструмент напрямую. Только напрямую: без скриптов. Изменение применяется со следующего сообщения треда. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
-| Code theme JSON must include a non-empty name | JSON темы кода должен содержать непустое имя | index (message) | `src/bb-0.50.json` |
-| Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | Имя темы кода может содержать буквы, цифры, «.», «\_», «:» и «-» и не может начинаться с «.» | index (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)
