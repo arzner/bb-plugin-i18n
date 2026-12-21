@@ -123,9 +123,12 @@
 | Signed in | Вход выполнен | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
 | Signed in again to | Снова выполнен вход в | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Signed in with a subscription | Вход по подписке | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription, but this provider offers no models for that kind of sign-in | Вход по подписке, но у этого провайдера нет моделей для такого способа входа |  | `src/bb-0.52-04.json` |
 | Signed in with an API key | Вход по ключу API | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with an API key, but this provider offers no models for that kind of sign-in | Вход по ключу API, но у этого провайдера нет моделей для такого способа входа |  | `src/bb-0.52-04.json` |
 | Signed in · a tool needs more access | Вход выполнен · инструменту нужно больше доступа | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in · renews by itself | Вход выполнен · продлевается сам | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in, but this provider offers no models for that kind of sign-in | Вход выполнен, но у этого провайдера нет моделей для такого способа входа |  | `src/bb-0.52-04.json` |
 | Signed in. Remote access is starting… | Вход выполнен. Удалённый доступ запускается… | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Signed in. Turning on bb connect… | Вход выполнен. Включаю bb connect… | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Signed-in devices | Устройства с выполненным входом | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
@@ -200,7 +203,7 @@
 | Split sizes must match its child count | Размеры разделения должны соответствовать количеству дочерних элементов | index (message) | `src/wave2-07.json` |
 | Split sizes must sum to 1 | Сумма размеров разделения должна быть равна 1 | index (message) | `src/wave2-07.json` |
 | Splits for everyone | Разделение областей для каждого | SettingsView (headline) | `src/wave2-07.json` |
-| Spread load | Распределять нагрузку | plugin account-pool (spread) | `src/bb-0.52-04.json` |
+| Spread load | Делить нагрузку | plugin account-pool (spread) | `src/bb-0.52-04.json` |
 | Squash merge | Слияние squash | plugin github-pr-status (label) | `src/batch1.json` |
 | Squash merge completed | Сквош-слияние завершено |  | `src/wave2-04.json` |
 | Squash merge failed | Слияние squash не удалось |  | `src/wave2-01.json` |
@@ -263,7 +266,7 @@
 | Status unavailable | Статус недоступен | MachineSettingsView (text) | `src/batch4.json` |
 | STATUS\_SORT\_RANK\[a.status\] - STATUS\_SORT\_RANK\[b.status\], ); return ( | *kept in English on purpose* |  | `src/wave2-10.json` |
 | Stay in the loop. | Будь в курсе. |  | `src/wave2-02.json` |
-| Stay until limit | Оставаться до лимита | plugin account-pool (stay) | `src/bb-0.52-04.json` |
+| Stay until limit | До лимита | plugin account-pool (stay) | `src/bb-0.52-04.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | Продолжает работать, если bb остановлен или плагин выключен. «Убрать» выключает это. | plugin tailscale (text) | `src/bb-0.51.json` |
 | Steer | Направить | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.50.json` |
 | Steer current run (Enter) | Направить текущий запуск (Enter) |  | `src/wave2-11.json` |
@@ -1004,8 +1007,5 @@
 | Updating document… | Обновление документа… | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | Updating plan | Обновление плана | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/wave2-07.json` |
 | Updating plugin… | Обновление плагина… | PluginUpdateJobsHost (text) | `src/bb-0.50.json` |
-| Updating results | Обновление результатов | plugin composer (aria-label) | `src/wave5.json` |
-| Updating task | Обновляет задачу | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
-| Updating todos | Обновляет список дел | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

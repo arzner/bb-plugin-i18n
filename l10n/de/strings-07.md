@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Weekly limit | Wochenlimit | plugin provider-codex (label) | `src/bb-0.50-36.json` |
+| Weekly usage | Wochennutzung |  | `core.json` |
+| What bb collects, what stays on your own machines, and what bb connect can see. | Was bb erfasst, was auf deinen eigenen Rechnern bleibt und was bb connect sehen kann. |  | `src/bb-0.50-15.json` |
 | What can bb do, and how can you (my agent) interact with it? Summarize bb's capabilities and how you'd use the bb CLI to work with threads and projects. | Was kann bb, und wie kannst du (mein Agent) damit interagieren? Fasse die Fähigkeiten von bb zusammen und wie du die bb CLI für die Arbeit mit Threads und Projekten nutzen würdest. |  | `src/bb-0.50-15.json` |
 | What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | Was „Neuer Thread“, Plugins, Skills und Plugin-Seiten in der Seitenleiste darstellt. | PluginChoiceSettings (description) | `src/bb-0.50-21.json` |
 | What Enter does in the prompt box while the thread runs. | Was Enter im Eingabefeld macht, während der Thread läuft. | SettingsView (description) | `src/bb-0.50-21.json` |

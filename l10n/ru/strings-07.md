@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Updating results | Обновление результатов | plugin composer (aria-label) | `src/wave5.json` |
+| Updating task | Обновляет задачу | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
+| Updating todos | Обновляет список дел | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
 | Updating… | Обновление… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/batch4.json` |
 | Upgrade command copied | Команда обновления скопирована | SettingsView (successMessage) | `src/wave2-11.json` |
 | Uploading | Загрузка | plugin composer (text) | `src/wave5.json` |

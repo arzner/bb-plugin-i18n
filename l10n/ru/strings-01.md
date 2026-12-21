@@ -498,7 +498,7 @@
 | Back (Esc) | Назад (Esc) | plugin tasks (aria-label) | `src/wave5.json` |
 | Back to active child threads | Назад к активным дочерним тредам | thread-detail (aria-label) | `src/bb-0.50.json` |
 | Back to app | Назад в приложение | app-command-metadata, index (label, text) | `core.json` |
-| Back to first | Возврат к первому | plugin account-pool (first) | `src/bb-0.52-04.json` |
+| Back to first | К первому | plugin account-pool (first) | `src/bb-0.52-04.json` |
 | Background activity | Фоновая активность | thread-detail (text) | `src/wave2-07.json` |
 | Background agent | Фоновый агент | thread-detail (label) | `src/batch2.json` |
 | Background agent failed: | Фоновый агент завершился с ошибкой: | thread-detail (text) | `src/wave2-04.json` |

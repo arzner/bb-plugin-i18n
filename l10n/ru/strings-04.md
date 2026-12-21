@@ -455,7 +455,7 @@
 | Not set up on this machine | Не настроен на этой машине | ProjectDetailSettingsView (text) | `src/bb-0.50.json` |
 | not shown | не показано | plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
 | Not signed in | Вход не выполнен | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.50.json` |
-| Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | Пока нет входа ни к одному провайдеру моделей, поэтому у bb harness нет моделей. Войди к одному из них ниже. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | Ни у одного провайдера моделей ещё не выполнен вход, поэтому у bb harness нет моделей. Выбери провайдера ниже и войди. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | Не начато | plugin workflows (text) | `src/bb-0.50-plugins.json` |
 | Not tested | Не проверено | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | Не используется в | plugin storage-retention (aria-label, text) | `src/bb-0.50-plugins.json` |

@@ -21,7 +21,7 @@
  },
  {
   "en": "Back to first",
-  "ru": "Возврат к первому"
+  "ru": "К первому"
  },
  {
   "en": "Couldn't read changes in",
@@ -41,7 +41,7 @@
  },
  {
   "en": "Expiring quota first",
-  "ru": "Сначала сгорающая квота"
+  "ru": "По сроку сброса"
  },
  {
   "en": "Folder not found.",
@@ -77,7 +77,7 @@
  },
  {
   "en": "Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below.",
-  "ru": "Пока нет входа ни к одному провайдеру моделей, поэтому у bb harness нет моделей. Войди к одному из них ниже."
+  "ru": "Ни у одного провайдера моделей ещё не выполнен вход, поэтому у bb harness нет моделей. Выбери провайдера ниже и войди."
  },
  {
   "en": "Retry resume",
@@ -97,7 +97,7 @@
  },
  {
   "en": "Spread load",
-  "ru": "Распределять нагрузку"
+  "ru": "Делить нагрузку"
  },
  {
   "en": "Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last.",
@@ -113,7 +113,7 @@
  },
  {
   "en": "Stay until limit",
-  "ru": "Оставаться до лимита"
+  "ru": "До лимита"
  },
  {
   "en": "The key is kept sealed on this bb server and is not shown again.",
@@ -158,5 +158,17 @@
  {
   "en": "never used",
   "ru": "не использовался"
+ },
+ {
+  "en": "Signed in with an API key, but this provider offers no models for that kind of sign-in",
+  "ru": "Вход по ключу API, но у этого провайдера нет моделей для такого способа входа"
+ },
+ {
+  "en": "Signed in with a subscription, but this provider offers no models for that kind of sign-in",
+  "ru": "Вход по подписке, но у этого провайдера нет моделей для такого способа входа"
+ },
+ {
+  "en": "Signed in, but this provider offers no models for that kind of sign-in",
+  "ru": "Вход выполнен, но у этого провайдера нет моделей для такого способа входа"
  }
 ]

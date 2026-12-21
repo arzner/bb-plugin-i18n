@@ -141,6 +141,12 @@
     ]
   },
   {
+    "why": "Translated by an exact entry per value bb's helper puts in the slot (bb-harness `yr`: \"Signed in with an API key\", \"Signed in with a subscription\" or \"Signed in\", #161): \"Signed in with an API key, but this provider offers no models for that kind of sign-in\" and the two others; the same sign-in with a count of models is a template per value (\"Signed in with an API key, {n} model|… {n} models\"), whose shape \"{}, {} {}\" the extractor does not keep.",
+    "shapes": [
+      "{}, but this provider offers no models for that kind of sign-in"
+    ]
+  },
+  {
     "why": "Not looked at yet: bb 0.52.0's templates that had no template in any language when this list began (#273). Take a shape out when it gets a template, or move it to a group with its reason.",
     "shapes": [
       "\"availableModels\" contained a non-string entry ({}); the entry was ignored.",
@@ -1285,7 +1291,6 @@
       "{}'s avatar",
       "{}+ results",
       "{}, automatically",
-      "{}, but this provider offers no models for that kind of sign-in",
       "{}, open in split",
       "{}, so Claude Code ignores {}{}. Reduce the nesting under \"{}\".",
       "{}, {} shared ports",

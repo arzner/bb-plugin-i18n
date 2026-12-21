@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6144 |
+| translated | 6147 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 237 |
+| templates | 240 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -74,8 +74,8 @@ In alphabetical order of the English text.
 | [3](strings-03.md) | Failed to load thread storage | Maximum automatic wait |
 | [4](strings-04.md) | Maximum notification bytes | Privacy |
 | [5](strings-05.md) | Privacy \& diagnostics | Show footer |
-| [6](strings-06.md) | Show full description | Updating todos |
-| [7](strings-07.md) | Updating… | 🧠 Extended |
+| [6](strings-06.md) | Show full description | Updating plugin… |
+| [7](strings-07.md) | Updating results | 🧠 Extended |
 
 ## Templates
 
@@ -201,6 +201,9 @@ examples of the numbers it is used for.
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Если включено, URL-адреса localhost переписываются на тот же хост или IP-адрес, по которому ты открываешь BB. Например: `{name}` → `{name2}` |
 | Archived `{n}` thread<br>Archived `{n}` threads | **1, 21, 31:** `{n}` тред перемещён в архив<br>**2, 3, 4:** `{n}` треда перемещены в архив<br>**0, 5, 6, 0.5:** `{n}` тредов перемещено в архив |
 | Plugin: `{name}` | Плагин: `{name}` |
+| Signed in with an API key, `{n}` model<br>Signed in with an API key, `{n}` models | **1, 21, 31:** Вход по ключу API, `{n}` модель<br>**2, 3, 4:** Вход по ключу API, `{n}` модели<br>**0, 5, 6, 0.5:** Вход по ключу API, `{n}` моделей |
+| Signed in with a subscription, `{n}` model<br>Signed in with a subscription, `{n}` models | **1, 21, 31:** Вход по подписке, `{n}` модель<br>**2, 3, 4:** Вход по подписке, `{n}` модели<br>**0, 5, 6, 0.5:** Вход по подписке, `{n}` моделей |
+| Signed in, `{n}` model<br>Signed in, `{n}` models | **1, 21, 31:** Вход выполнен, `{n}` модель<br>**2, 3, 4:** Вход выполнен, `{n}` модели<br>**0, 5, 6, 0.5:** Вход выполнен, `{n}` моделей |
 | Uploading `{name}` | Загрузка `{name}` |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb добавляет его в начало каждой ветки, которую создаёт для рабочего дерева, например `{name}`. Оставь поле пустым, чтобы обойтись без префикса. |
 | {label} · paired {label2} | {label} · сопряжена {label2} |

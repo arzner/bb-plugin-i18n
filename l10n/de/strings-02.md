@@ -850,7 +850,7 @@
 | Expired automation; edit to reschedule | Abgelaufene Automatisierung; zum Neuplanen bearbeiten | plugin automations (label) | `src/bb-0.50-28.json` |
 | Expired — edit to reschedule | Abgelaufen – zum Neuplanen bearbeiten | plugin automations (text) | `src/bb-0.50-28.json` |
 | Expires in | Läuft ab in | AddMachineDialog (text) | `src/bb-0.50-01.json` |
-| Expiring quota first | Ablaufendes Kontingent zuerst | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
+| Expiring quota first | Frühester Ablauf | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
 | Explore plugin capabilities | Fähigkeiten des Plugins erkunden | ToolsView (text) | `src/bb-0.50-25.json` |
 | Explore plugin workshop | Plugin-Werkstatt erkunden |  | `src/bb-0.50-08.json` |
 | Explore project threads | Projekt-Threads erkunden |  | `src/bb-0.50-08.json` |

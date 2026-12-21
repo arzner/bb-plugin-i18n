@@ -354,7 +354,7 @@
 | How long the token lasts, from 1s to 24h. Defaults to 1h | 令牌有效期，从 1s 到 24h。默认为 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | How machines connect | 机器如何连接 | SettingsView (title) | `src/bb-0.51-12.json` |
 | How marketplaces work | 市场的工作方式 | SettingsView (title) | `src/bb-0.52-01.json` |
-| How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | 账号可以用掉任一用量限额的多少，超过后新对话会优先使用其他账号。超过之后，该账号仍会继续服务其已有对话，直到提供商拒绝它。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | 当账号的任一用量限额使用比例达到此阈值时，新对话会优先使用其他账号。已有对话仍会继续使用该账号，直到提供商拒绝它。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | How should I dedupe the timeline fetch? | 时间线请求的去重应该怎么做？ |  | `src/bb-0.51-02.json` |
 | How the agent calls tools | 智能体调用工具的方式 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | How the list groups threads: by project, chronologically with custom sections, or by machine. | 列表如何对对话分组：按项目、按时间顺序配合自定义分区，或按机器。 | plugin thread-list (text) | `src/bb-0.51-11.json` |

@@ -971,9 +971,12 @@
 | Signed in | Angemeldet | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
 | Signed in again to | Erneut angemeldet bei | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Signed in with a subscription | Mit einem Abo angemeldet | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription, but this provider offers no models for that kind of sign-in | Mit einem Abo angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
 | Signed in with an API key | Mit einem API-Schlüssel angemeldet | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with an API key, but this provider offers no models for that kind of sign-in | Mit einem API-Schlüssel angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
 | Signed in · a tool needs more access | Angemeldet · ein Tool braucht mehr Zugriff | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in · renews by itself | Angemeldet · erneuert sich selbst | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in, but this provider offers no models for that kind of sign-in | Angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
 | Signed in. Remote access is starting… | Angemeldet. Fernzugriff wird gestartet… | plugin connect (text) | `src/bb-0.50-29.json` |
 | Signed in. Turning on bb connect… | Angemeldet. bb connect wird eingeschaltet… | plugin connect (text) | `src/bb-0.50-29.json` |
 | Signed-in devices | Angemeldete Geräte | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
@@ -1004,8 +1007,5 @@
 | Some changes could not be saved. Your edits are retained; try saving again. | Einige Änderungen konnten nicht gespeichert werden. Deine Eingaben bleiben erhalten; versuche erneut zu speichern. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 | Some plugins did not start | Einige Plugins wurden nicht gestartet | index (text) | `src/bb-0.50-04.json` |
 | Some terminal output was unavailable after reconnect | Ein Teil der Terminalausgabe war nach dem erneuten Verbinden nicht verfügbar | ThreadTerminalView (text) | `src/bb-0.50-24.json` |
-| Some threads are limited by a parent thread | Einige Threads sind durch einen übergeordneten Thread eingeschränkt | plugin push-notifications (text) | `src/bb-0.50-32.json` |
-| Some ticked models are in no catalogue seen here. They will be saved by name only. | Einige angehakte Modelle stehen in keinem hier bekannten Katalog. Diese werden nur mit ihrem Namen gespeichert. |  | `src/bb-0.50-13.json` |
-| Something went wrong. Please close this window and try again. | Etwas ist schiefgelaufen. Schließe dieses Fenster und versuche es erneut. | index (message) | `src/bb-0.50-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

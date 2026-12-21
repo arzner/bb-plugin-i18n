@@ -898,9 +898,12 @@
 | Signed in | 已登录 | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
 | Signed in again to | 已重新登录到 | plugin account-pool (text) | `src/bb-0.51-04.json` |
 | Signed in with a subscription | 已通过订阅登录 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription, but this provider offers no models for that kind of sign-in | 已通过订阅登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
 | Signed in with an API key | 已通过 API 密钥登录 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with an API key, but this provider offers no models for that kind of sign-in | 已通过 API 密钥登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
 | Signed in · a tool needs more access | 已登录 · 某个工具需要更多权限 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in · renews by itself | 已登录 · 自动续期 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in, but this provider offers no models for that kind of sign-in | 已登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
 | Signed in. Remote access is starting… | 已登录，正在启动远程访问… | plugin connect (text) | `src/bb-0.51-04.json` |
 | Signed in. Turning on bb connect… | 已登录，正在开启 bb connect… | plugin connect (text) | `src/bb-0.51-04.json` |
 | Signed-in devices | 已登录的设备 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
@@ -1003,8 +1006,5 @@
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | 启动 Claude Code 时附带 Claude in Chrome 浏览器工具。需要在主机上安装 Chrome 扩展并登录 claude.ai。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
 | Start fresh context in this thread | 在此对话中开始全新的上下文 |  | `src/bb-0.51-04.json` |
 | Start from an example | 从示例开始 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Start from: | 起点： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-09.json` |
-| Start on LIN-482 | 开始处理 LIN-482 |  | `src/bb-0.51-04.json` |
-| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 从每周配额最早重置的账号开始，让配额在失效前被用掉。重置时间未知的账号排在最后。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

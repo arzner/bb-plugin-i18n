@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Some threads are limited by a parent thread | Einige Threads sind durch einen übergeordneten Thread eingeschränkt | plugin push-notifications (text) | `src/bb-0.50-32.json` |
+| Some ticked models are in no catalogue seen here. They will be saved by name only. | Einige angehakte Modelle stehen in keinem hier bekannten Katalog. Diese werden nur mit ihrem Namen gespeichert. |  | `src/bb-0.50-13.json` |
+| Something went wrong. Please close this window and try again. | Etwas ist schiefgelaufen. Schließe dieses Fenster und versuche es erneut. | index (message) | `src/bb-0.50-04.json` |
 | Something went wrong. Try again. | Etwas ist schiefgelaufen. Versuche es erneut. |  | `src/bb-0.50-13.json` |
 | Sonnet 7 day | Sonnet 7 Tage | plugin account-pool (sonnet) | `src/bb-0.50-27.json` |
 | Soothing pastel — Latte light, Mocha dark | Sanfte Pastelltöne – Latte hell, Mocha dunkel | index (description) | `src/bb-0.50-04.json` |
@@ -108,7 +111,7 @@
 | Status | *same as English* | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.50-26.json` |
 | Status unavailable | Status nicht verfügbar | MachineSettingsView (text) | `src/bb-0.50-15.json` |
 | Stay in the loop. | Bleib auf dem Laufenden. |  | `src/bb-0.50-13.json` |
-| Stay until limit | Bis zum Limit bleiben | plugin account-pool (stay) | `src/bb-0.52-04.json` |
+| Stay until limit | Bis zum Limit | plugin account-pool (stay) | `src/bb-0.52-04.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | Bleibt an, wenn bb stoppt oder dieses Plugin ausgeschaltet wird. „Entfernen“ schaltet es aus. | plugin tailscale (text) | `src/bb-0.51.json` |
 | Steer | Lenken | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.50-21.json` |
 | Steer current run (Enter) | Aktuellen Lauf lenken (Enter) |  | `src/bb-0.50-13.json` |
@@ -1004,8 +1007,5 @@
 | Web Push Notify settings | Einstellungen von Web Push Notify |  | `src/bb-0.50-15.json` |
 | web search | Websuche |  | `core.json` |
 | Weekly | Wöchentlich | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.50-27.json` |
-| Weekly limit | Wochenlimit | plugin provider-codex (label) | `src/bb-0.50-36.json` |
-| Weekly usage | Wochennutzung |  | `core.json` |
-| What bb collects, what stays on your own machines, and what bb connect can see. | Was bb erfasst, was auf deinen eigenen Rechnern bleibt und was bb connect sehen kann. |  | `src/bb-0.50-15.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

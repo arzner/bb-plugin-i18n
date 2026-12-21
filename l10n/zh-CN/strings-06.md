@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Start from: | 起点： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-09.json` |
+| Start on LIN-482 | 开始处理 LIN-482 |  | `src/bb-0.51-04.json` |
+| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 从每周配额最早重置的账号开始，让配额在失效前被用掉。重置时间未知的账号排在最后。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | 从活跃对话最少的账号开始，其次是每周配额剩余最多的账号。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Start side chat | 开始侧边对话 | plugin side-chat (title) | `src/bb-0.51-10.json` |
 | Start terminal | 启动终端 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
@@ -1004,8 +1007,5 @@
 | Works with | 兼容 |  | `src/bb-0.51-05.json` |
 | Workspace | 工作区 |  | `src/bb-0.51-07.json` |
 | Workspace and navigation | 工作区与导航 |  | `src/bb-0.51-05.json` |
-| Workspace cleaning up | 工作区正在清理 |  | `src/bb-0.51-05.json` |
-| Workspace is being cleaned up. | 工作区正在清理。 |  | `src/bb-0.51-05.json` |
-| Workspace is not available yet. | 工作区暂不可用。 |  | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -903,7 +903,7 @@
 | Expired automation; edit to reschedule | Просроченная автоматизация; измени, чтобы перепланировать | plugin automations (label) | `src/bb-0.50-plugins.json` |
 | Expired — edit to reschedule | Просрочено — измени, чтобы перепланировать | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Expires in | Истекает через | AddMachineDialog (text) | `src/bb-0.50.json` |
-| Expiring quota first | Сначала сгорающая квота | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
+| Expiring quota first | По сроку сброса | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
 | Explore plugin capabilities | Возможности плагина | ToolsView (text) | `src/batch3.json` |
 | Explore plugin workshop | Исследовать мастерскую плагинов |  | `src/wave6.json` |
 | Explore project threads | Исследовать треды проекта |  | `src/wave6.json` |

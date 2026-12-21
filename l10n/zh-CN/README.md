@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6076 |
+| translated | 6079 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 238 |
+| templates | 241 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
@@ -72,9 +72,9 @@ In alphabetical order of the English text.
 | [2](strings-02.md) | Comment | Failed · try again |
 | [3](strings-03.md) | Fast | Moving… |
 | [4](strings-04.md) | Much smaller live updates: | Reach this bb at its next address (beta) |
-| [5](strings-05.md) | Reach this bb privately at https://\<mach… | Start on the account whose weekly quota… |
-| [6](strings-06.md) | Start on the account with the fewest act… | Workspace is not available yet. |
-| [7](strings-07.md) | Workspace is still starting. | 🧠 Extended |
+| [5](strings-05.md) | Reach this bb privately at https://\<mach… | Start from an example |
+| [6](strings-06.md) | Start from: | Workspace and navigation |
+| [7](strings-07.md) | Workspace cleaning up | 🧠 Extended |
 
 ## Templates
 
@@ -200,6 +200,9 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | 启用后，localhost URL 会改写为你打开 BB 时所用的主机或 IP 地址。例如：`{name}` → `{name2}` |
 | Archived `{n}` thread<br>Archived `{n}` threads | 已归档 `{n}` 个对话 |
 | Plugin: `{name}` | 插件：`{name}` |
+| Signed in with an API key, `{n}` model<br>Signed in with an API key, `{n}` models | 已通过 API 密钥登录，`{n}` 个模型 |
+| Signed in with a subscription, `{n}` model<br>Signed in with a subscription, `{n}` models | 已通过订阅登录，`{n}` 个模型 |
+| Signed in, `{n}` model<br>Signed in, `{n}` models | 已登录，`{n}` 个模型 |
 | Uploading `{name}` | 正在上传 `{name}` |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb 会把它加在为工作树创建的每个分支名称前面，例如 `{name}`。留空则不加前缀。 |
 | {label} · paired {label2} | {label} · {label2}配对 |
