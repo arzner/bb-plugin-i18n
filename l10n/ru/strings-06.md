@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Show diff | Показать дифф | plugin git (text) | `src/bb-0.52-02.json` |
 | Show diff panel | Показать панель диффа |  | `src/wave2-01.json` |
 | Show diff panel (Ctrl + D) | Показать панель диффа (Ctrl + D) |  | `core.json` |
 | Show diff panel (⌘ D) | Показать панель диффа (⌘ D) |  | `src/wave5.json` |
@@ -722,7 +721,6 @@
 | Thread Content | Содержимое треда | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Thread context | Контекст треда | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.50.json` |
 | Thread context before sending | Контекст треда перед отправкой | thread-detail (ariaLabel) | `core.json` |
-| Thread context card | Карточка контекста треда | plugin plugin-api-docs (title) | `src/wave5.json` |
 | Thread defaults | Параметры тредов по умолчанию | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
 | Thread deleted | Тред удалён | index (title) | `src/wave2-02.json` |
 | Thread deleted from cold storage | Тред удалён из холодного хранилища | plugin storage-retention (text) | `src/bb-0.51.json` |
@@ -755,7 +753,6 @@
 | Thread outline | Оглавление треда | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51.json` |
 | Thread restored | Тред восстановлен | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Thread rollback failed | Не удалось откатить тред |  | `src/wave2-11.json` |
-| Thread row metadata | Метаданные строки треда | plugin plugin-api-docs (title) | `src/wave5.json` |
 | Thread search results | Результаты поиска тредов |  | `src/batch2.json` |
 | Thread starting | Запуск треда | index (title) | `src/wave2-01.json` |
 | Thread stopping | Тред останавливается | index (title) | `src/wave2-02.json` |
@@ -1007,5 +1004,8 @@
 | Updated todos | Список дел обновлён | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
 | Updates | Обновления | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/batch2.json` |
 | Updates settings | Настройки обновлений |  | `src/wave6.json` |
+| Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | Обновления, пропущенные в карточке кнопки обновлений в боковой панели. Кнопка скрыта, пока все обновления, которые она показала бы, есть в этом списке, и появляется снова с новым обновлением; \[\] возвращает её. «Настройки» → «Обновления» и bb updates по-прежнему показывают пропущенные обновления. | index (text) | `src/bb-0.51.json` |
+| Updates with bb | Обновляется вместе с bb | ToolsView, plugin plugin-api-docs (text) | `src/wave2-04.json` |
+| Updating | Обновление | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

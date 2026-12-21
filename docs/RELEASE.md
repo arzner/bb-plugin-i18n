@@ -57,7 +57,7 @@ warning: 2 of bb's templates have no template in any language and no exclusion. 
   tier 2  "{} processors"  (plugin:concurrency-limit/app; meta)
 ```
 
-Look each one up in the bundle. One that bb shows gets a template
+Look each one up in the bundle. One of tiers 1–3 that bb shows gets a template
 (`patterns.json`) or, where bb builds a sentence of several text nodes, a
 row (`rows.json`) in every language (step 2; the minified code does not say
 whether a value is a number, a name or one of bb's labels, so choose the
@@ -66,6 +66,8 @@ run dict`, on the committed snapshot. Only what still warns goes into a
 group of `templates-excluded.json`, with the reason: a template that never
 reaches the screen, or that is translated in a way the check does not see
 (an exact entry for each value bb puts in, code that reads bb's markup).
+A tier 4 template, of a developer plugin, gets no template in any language
+(step 2, #160): exclude it right away, with that reason.
 The warning is gone when each template has one or the other. It also
 warns about an exclusion that a template covers now or that this bb no
 longer has; remove those from the list. The group "Not looked at yet"
@@ -424,7 +426,15 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
 ## 2. Translate
 
 - Translate tiers 1–3 (bb, the interface of built-in plugins, text from plugin
-  servers). Tier 4 (developer-only plugins) only when it is cheap.
+  servers). Tier 4, the developer plugins (Plugin API docs, Theme Preview,
+  Plugin API Tester), stays English in every language on purpose (#160): it
+  is not open work, so leave its strings out of the dictionaries, and its
+  count in the `--todo` summary does not need to go down. A string they share
+  with bb or another plugin ranks in the lower tier and is translated as
+  usual. One exception: "On this page" (Theme Preview's heading) has an
+  exact entry in every language, because the template "On {name}" would
+  read it half-English («На this page», #55); keep it, and give a new
+  language one too.
 - Put the new pairs into `dict/<lang>/src/bb-X.Y.json` (one file per release;
   split into numbered files above ~400 strings). Format:
   `[{"en": "…", "ru": "…"}]`.

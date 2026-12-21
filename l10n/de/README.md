@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6046 |
+| translated | 6043 |
 | kept in English on purpose | 27 |
 | same as English | 131 |
 | not used: sentence fragment | 1 |
@@ -72,10 +72,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Collapse provider usage |
 | [2](strings-02.md) | Collapse queued messages | Failed to send queued message |
 | [3](strings-03.md) | Failed to send queued message. | Modal token id |
-| [4](strings-04.md) | Modal token secret | Pull request was not merged |
-| [5](strings-05.md) | Pull request was not updated | Skipped until a newer version |
-| [6](strings-06.md) | slash command and skill lists come from… | We do not sell your data. |
-| [7](strings-07.md) | We do not share it with advertisers. | 🧠 Extended |
+| [4](strings-04.md) | Modal token secret | Pull request was not updated |
+| [5](strings-05.md) | Pull requests | slash command and skill lists come from… |
+| [6](strings-06.md) | Smart skill index compaction — usage-ran… | We'll show the next bb release here. |
+| [7](strings-07.md) | Web | 🧠 Extended |
 
 ## Templates
 

@@ -788,7 +788,6 @@
 | Plugin | *same as English* | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.50-26.json` |
 | Plugin action failed | Plugin-Aktion fehlgeschlagen | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | Plugin API Tester | Plugin-API-Tester | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/plugin-names.json` |
-| Plugin API Tester is active | Plugin-API-Tester ist aktiv | plugin plugin-api-tester (text) | `src/plugin-names.json` |
 | Plugin authoring skill | Skill zum Erstellen von Plugins | plugin bb-guide (label) | `src/bb-0.50-35.json` |
 | Plugin cache is already clean | Der Plugin-Cache ist bereits sauber | index (text) | `src/bb-0.50-03.json` |
 | Plugin categories | Plugin-Kategorien | ToolsView (aria-label) | `src/bb-0.50-25.json` |
@@ -1012,5 +1011,6 @@
 | Pull request | Pull Request | plugin github-pr-status, plugin theme-preview (label, text, title) | `src/bb-0.50-31.json` |
 | Pull request actions | Aktionen für den Pull Request | plugin github-pr-status (aria-label) | `src/bb-0.50-30.json` |
 | Pull request was not merged | Pull Request wurde nicht gemergt | plugin github-pr-status (fallback) | `src/bb-0.50-31.json` |
+| Pull request was not updated | Pull Request wurde nicht aktualisiert | plugin github-pr-status (fallback) | `src/bb-0.50-31.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

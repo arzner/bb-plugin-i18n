@@ -911,7 +911,6 @@
 | Plugin | Плагин | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `core.json` |
 | Plugin action failed | Не удалось выполнить действие плагина | plugin-frontend (text) | `src/bb-0.50.json` |
 | Plugin API Tester | Тестер API плагинов | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `core.json` |
-| Plugin API Tester is active | Тестер API плагинов активен | plugin plugin-api-tester (text) | `core.json` |
 | Plugin authoring skill | Навык создания плагинов | plugin bb-guide (label) | `src/bb-0.50-plugins.json` |
 | Plugin cache is already clean | Кеш плагинов уже чист | index (text) | `src/bb-0.50.json` |
 | Plugin categories | Категории плагинов | ToolsView (aria-label) | `src/bb-0.50.json` |
@@ -1015,5 +1014,6 @@
 | Previous tab | Предыдущая вкладка | ThreadSecondaryPanel (aria-label) | `src/wave5.json` |
 | Previous task | Предыдущая задача | plugin tasks (aria-label) | `src/wave5.json` |
 | Previous thread | Предыдущий тред | app-command-metadata (text) | `src/wave2-03.json` |
+| price not listed\* | цена не указана\* |  | `src/pi-gateways.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
