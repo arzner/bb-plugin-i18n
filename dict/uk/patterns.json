@@ -178,7 +178,7 @@
   { "en": "{name} actions", "uk": "Дії з розділом «{name}»", "place": "group" },
   { "en": "Open {name}", "uk": "Відкрити машину «{name}»", "place": "machine" },
   { "en": "{name} actions", "uk": "Дії з машиною «{name}»", "place": "machine" },
-  { "en": "Rotate the token for {name}", "uk": "Замінити токен машини «{name}»", "place": "machine" },
+  { "en": "Rotate the token for {name}", "uk": "Замінити токен машини «{name}»", "place": "machine-token" },
   { "en": "Open {name} settings", "uk": "Відкрити налаштування проєкту «{name}»", "place": "project" },
   { "en": "{name} actions", "uk": "Дії з проєктом «{name}»", "place": "project" },
   { "en": "Reorder {name}", "uk": "Перемістити проєкт «{name}»", "place": "project" },

@@ -357,7 +357,7 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | 「`{name}`」セクションの操作 |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | マシン「`{name}`」を開く |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | マシン「`{name}`」の操作 |
-| Rotate the token for `{name}` | a machine's row in Settings → Machines, and its settings page | マシン「`{name}`」のトークンをローテーション |
+| Rotate the token for `{name}` | the Rotate button of a machine's row in the Account Pooler's "Machine tokens" list (the machine's name) | マシン「`{name}`」のトークンをローテーション |
 | Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | プロジェクト「`{name}`」の設定を開く |
 | `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | プロジェクト「`{name}`」の操作 |
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | プロジェクト「`{name}`」を並べ替え |

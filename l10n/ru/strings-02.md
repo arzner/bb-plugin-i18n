@@ -6,8 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Code mode and direct tools | Режим кода и прямые вызовы | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
-| Code mode only | Только режим кода | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Code mode and direct tools | Код и напрямую | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
+| Code mode only | Только режим кода | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | Только режим кода: агент пишет скрипты, которые вызывают инструменты. Оба: он также может вызывать каждый инструмент напрямую. Только напрямую: без скриптов. Изменение применяется со следующего сообщения треда. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | JSON темы кода должен содержать непустое имя | index (message) | `src/bb-0.50.json` |
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | Имя темы кода может содержать буквы, цифры, «.», «\_», «:» и «-» и не может начинаться с «.» | index (text) | `src/bb-0.50.json` |
@@ -615,7 +615,7 @@
 | Direct download for Android phones | Прямая загрузка для Android-телефонов |  | `src/bb-0.50.json` |
 | Direct download for Android phones. | Прямая загрузка для телефонов на Android. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Direct install | Прямая установка | ToolsView (label) | `src/bb-0.50.json` |
-| Direct tools only | Только прямые вызовы | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Direct tools only | Только напрямую | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Directory | Каталог | ThreadInfoEntries, plugin theme-preview (label, text) | `src/batch3.json` |
 | Directory copied | Каталог скопирован | ThreadInfoEntries (text) | `src/wave2-08.json` |
 | Directory default | Каталог по умолчанию | SettingsView (label) | `src/batch3.json` |

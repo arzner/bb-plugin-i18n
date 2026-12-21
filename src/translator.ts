@@ -611,6 +611,7 @@ const ONLY_NAME_HINTS: ReadonlySet<NamePlace> = new Set<NamePlace>([
   "csv",
   "marketplace",
   "provider-notice",
+  "machine-token",
 ]);
 /**
  * bb 0.52's notice in the compose area about a provider whose CLI it cannot
@@ -2829,8 +2830,8 @@ export class Translator {
    *   opens on a touch screen (`groupSheetName`).
    * - `machine`: a machine's row in Settings → Machines (`[data-machine-row]`):
    *   its link "Open <name>" and its menu "<name> actions".
-   *   Also the Rotate button of a machine's row in the Account Pooler's
-   *   "Machine tokens" list (`machineTokenName`, #320).
+   * - `machine-token`: the Rotate button of a machine's row in the Account
+   *   Pooler's "Machine tokens" list (`machineTokenName`, #320).
    * - `project`: a project's row in Settings → Projects (`[data-project-row]`):
    *   its link "Open <name> settings", its menu "<name> actions" and the
    *   handle before it, "Reorder <name>".
@@ -2898,7 +2899,7 @@ export class Translator {
       return machine === null || this.namedByBb(machine.label) ? null : { place: "machine", names: [machine.name] };
     }
     const token = attribute === "aria-label" ? this.machineTokenName(element) : null;
-    if (token !== null) return { place: "machine", names: [token] };
+    if (token !== null) return { place: "machine-token", names: [token] };
     const project = this.projectRowName(element);
     if (project !== null) return { place: "project", names: [project] };
     const page = this.settingsPageName(element);
@@ -2960,11 +2961,12 @@ export class Translator {
   private machineTokenName(element: Element): string | null {
     const holder = element.parentElement;
     if (element.localName !== "button" || holder === null || !holder.matches(SETTINGS_CONTROL)) return null;
-    const label = holder.parentElement?.querySelector(":scope > div:first-child > span:first-child");
-    if (label == null || !label.matches(MACHINE_TOKEN_NAME_SELECTOR)) return null;
-    const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
+    const row = machineTokenRowOf(element);
+    if (row === null || holder.parentElement !== row.firstElementChild) return null;
+    const name = this.englishTextOf(row.querySelector(MACHINE_TOKEN_TITLE)!, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
   }
+
 
   /**
    * The machine whose name `element` shows with its `title` ("Machine:
@@ -6895,10 +6897,29 @@ const SHEET_NAMERS = `${PROJECT_GROUP_NAME},${MACHINE_SHEET_NAMERS}`;
  * elsewhere.
  */
 function namedItemOf(element: Element): { readonly container: Element; readonly read: string } | null {
-  const row = element.closest(RESOURCE_ROW) ?? element.closest(`${MCP_GATEWAY} li`) ?? accountRowOf(element) ?? skillCardOf(element);
+  const row =
+    element.closest(RESOURCE_ROW) ??
+    element.closest(`${MCP_GATEWAY} li`) ??
+    accountRowOf(element) ??
+    skillCardOf(element) ??
+    machineTokenRowOf(element);
   if (row !== null) return { container: row, read: "[aria-label]" };
   const card = element.closest(CATALOG_RESULTS) === null && element.closest(ONBOARDING) === null ? null : catalogCardOf(element);
   return card === null ? null : { container: card, read: `[aria-label],${CATALOG_CARD_NAME}` };
+}
+
+/** The title of a row (`Xr`) in a settings list: the machine's name in a row of the "Machine tokens" list. */
+const MACHINE_TOKEN_TITLE = ":scope > div:first-child > div:first-child > span:first-child";
+
+/**
+ * The machine's row of the Account Pooler's "Machine tokens" list that
+ * holds `element` (`MACHINE_TOKEN_NAME_SELECTOR` is its title), whose
+ * Rotate button names the machine (#320); `null` elsewhere.
+ */
+function machineTokenRowOf(element: Element): Element | null {
+  const row = element.closest(LIST_ITEM);
+  const title = row?.querySelector(MACHINE_TOKEN_TITLE);
+  return row == null || title == null || !title.matches(MACHINE_TOKEN_NAME_SELECTOR) ? null : row;
 }
 
 /** A sidebar group's header and the parts of it that hold its name (`PROJECT_GROUP_NAME`). */

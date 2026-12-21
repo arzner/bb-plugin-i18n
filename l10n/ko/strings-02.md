@@ -237,7 +237,7 @@
 | Direct download for Android phones | Android 휴대폰용 직접 다운로드 |  | `src/bb-0.51-02.json` |
 | Direct download for Android phones. | Android 휴대폰용 직접 다운로드입니다. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Direct install | 직접 설치 | ToolsView (label) | `src/bb-0.51-02.json` |
-| Direct tools only | 직접 호출만 | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Direct tools only | 직접 호출만 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Directory | 디렉터리 | ThreadInfoEntries, plugin theme-preview (label, text) | `src/bb-0.51-02.json` |
 | Directory copied | 디렉터리 복사됨 | ThreadInfoEntries (text) | `src/bb-0.51-02.json` |
 | Directory default | 디렉터리 기본값 | SettingsView (label) | `src/bb-0.51-02.json` |

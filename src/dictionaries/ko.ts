@@ -5088,7 +5088,7 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "{name} actions", text: "“{name}” 섹션 작업", place: "group" },
   { en: "Open {name}", text: "“{name}” 머신 열기", place: "machine" },
   { en: "{name} actions", text: "“{name}” 머신 작업", place: "machine" },
-  { en: "Rotate the token for {name}", text: "“{name}” 머신 토큰 교체", place: "machine" },
+  { en: "Rotate the token for {name}", text: "“{name}” 머신 토큰 교체", place: "machine-token" },
   { en: "Open {name} settings", text: "“{name}” 프로젝트 설정 열기", place: "project" },
   { en: "{name} actions", text: "“{name}” 프로젝트 작업", place: "project" },
   { en: "Reorder {name}", text: "“{name}” 프로젝트 순서 변경", place: "project" },

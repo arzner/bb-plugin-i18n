@@ -179,7 +179,7 @@
   { "en": "{name} actions", "zh-TW": "「{name}」區段操作", "place": "group" },
   { "en": "Open {name}", "zh-TW": "開啟機器「{name}」", "place": "machine" },
   { "en": "{name} actions", "zh-TW": "機器「{name}」的操作", "place": "machine" },
-  { "en": "Rotate the token for {name}", "zh-TW": "輪替機器「{name}」的權杖", "place": "machine" },
+  { "en": "Rotate the token for {name}", "zh-TW": "輪替機器「{name}」的權杖", "place": "machine-token" },
   { "en": "Open {name} settings", "zh-TW": "開啟專案「{name}」的設定", "place": "project" },
   { "en": "{name} actions", "zh-TW": "專案「{name}」的操作", "place": "project" },
   { "en": "Reorder {name}", "zh-TW": "調整專案「{name}」的順序", "place": "project" },

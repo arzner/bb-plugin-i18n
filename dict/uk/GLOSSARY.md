@@ -931,4 +931,4 @@ refreshing…").
 | Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | «Замінити токен машини «studio-mac»», the name as written |
 | &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | «Claude через Account Pooler»: both names kept as written |
 | Google AI Ultra plan (a model provider) | «План Google AI Ultra» |
-| tool modes: Code mode only, Code mode and direct tools, Direct tools only | «Лише режим коду», «Режим коду і прямі виклики», «Лише прямі виклики» |
+| tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | «Лише режим коду», «Код і напряму», «Лише напряму» |

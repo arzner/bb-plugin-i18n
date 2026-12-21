@@ -122,8 +122,8 @@ const EXPECTED: Record<string, Readonly<Record<string, string>>> = {
     rotate: "Сменить токен машины «studio-mac»",
     "Projects (skipped)": "Проекты (шаг пропущен)",
     "Code mode only": "Только режим кода",
-    "Code mode and direct tools": "Режим кода и прямые вызовы",
-    "Direct tools only": "Только прямые вызовы",
+    "Code mode and direct tools": "Код и напрямую",
+    "Direct tools only": "Только напрямую",
     "Claude through Account Pooler": "Claude через Account Pooler",
     "ChatGPT through Account Pooler": "ChatGPT через Account Pooler",
     "Google AI Ultra plan": "Тариф Google AI Ultra",
@@ -132,7 +132,7 @@ const EXPECTED: Record<string, Readonly<Record<string, string>>> = {
     rotate: "Token für Rechner „studio-mac“ rotieren",
     "Projects (skipped)": "Projekte (übersprungen)",
     "Code mode only": "Nur Code-Modus",
-    "Code mode and direct tools": "Code-Modus und direkte Tools",
+    "Code mode and direct tools": "Code und direkt",
     "Direct tools only": "Nur direkte Tools",
     "Claude through Account Pooler": "Claude über Account Pooler",
     "ChatGPT through Account Pooler": "ChatGPT über Account Pooler",
@@ -142,8 +142,8 @@ const EXPECTED: Record<string, Readonly<Record<string, string>>> = {
     rotate: "Замінити токен машини «studio-mac»",
     "Projects (skipped)": "Проєкти (крок пропущено)",
     "Code mode only": "Лише режим коду",
-    "Code mode and direct tools": "Режим коду і прямі виклики",
-    "Direct tools only": "Лише прямі виклики",
+    "Code mode and direct tools": "Код і напряму",
+    "Direct tools only": "Лише напряму",
     "Claude through Account Pooler": "Claude через Account Pooler",
     "ChatGPT through Account Pooler": "ChatGPT через Account Pooler",
     "Google AI Ultra plan": "План Google AI Ultra",
@@ -152,8 +152,8 @@ const EXPECTED: Record<string, Readonly<Record<string, string>>> = {
     rotate: "Rotar el token de la máquina «studio-mac»",
     "Projects (skipped)": "Proyectos (paso omitido)",
     "Code mode only": "Solo modo código",
-    "Code mode and direct tools": "Modo código y herramientas directas",
-    "Direct tools only": "Solo herramientas directas",
+    "Code mode and direct tools": "Código y directo",
+    "Direct tools only": "Solo directo",
     "Claude through Account Pooler": "Claude a través de Account Pooler",
     "ChatGPT through Account Pooler": "ChatGPT a través de Account Pooler",
     "Google AI Ultra plan": "Plan Google AI Ultra",
@@ -162,8 +162,8 @@ const EXPECTED: Record<string, Readonly<Record<string, string>>> = {
     rotate: "Renovar o token da máquina “studio-mac”",
     "Projects (skipped)": "Projetos (etapa pulada)",
     "Code mode only": "Só modo código",
-    "Code mode and direct tools": "Modo código e ferramentas diretas",
-    "Direct tools only": "Só ferramentas diretas",
+    "Code mode and direct tools": "Código e direto",
+    "Direct tools only": "Só direto",
     "Claude through Account Pooler": "Claude via Account Pooler",
     "ChatGPT through Account Pooler": "ChatGPT via Account Pooler",
     "Google AI Ultra plan": "Plano Google AI Ultra",
@@ -172,7 +172,7 @@ const EXPECTED: Record<string, Readonly<Record<string, string>>> = {
     rotate: "マシン「studio-mac」のトークンをローテーション",
     "Projects (skipped)": "プロジェクト（スキップ済み）",
     "Code mode only": "コードモードのみ",
-    "Code mode and direct tools": "コードモードと直接呼び出し",
+    "Code mode and direct tools": "コードと直接呼び出し",
     "Direct tools only": "直接呼び出しのみ",
     "Claude through Account Pooler": "Claude（Account Pooler 経由）",
     "ChatGPT through Account Pooler": "ChatGPT（Account Pooler 経由）",
@@ -192,8 +192,8 @@ const EXPECTED: Record<string, Readonly<Record<string, string>>> = {
     rotate: "轮换机器“studio-mac”的令牌",
     "Projects (skipped)": "项目（已跳过）",
     "Code mode only": "仅代码模式",
-    "Code mode and direct tools": "代码模式和直接调用工具",
-    "Direct tools only": "仅直接调用工具",
+    "Code mode and direct tools": "代码模式和直接调用",
+    "Direct tools only": "仅直接调用",
     "Claude through Account Pooler": "Claude（通过 Account Pooler）",
     "ChatGPT through Account Pooler": "ChatGPT（通过 Account Pooler）",
     "Google AI Ultra plan": "Google AI Ultra 套餐",
@@ -202,8 +202,8 @@ const EXPECTED: Record<string, Readonly<Record<string, string>>> = {
     rotate: "輪替機器「studio-mac」的權杖",
     "Projects (skipped)": "專案（已略過）",
     "Code mode only": "僅程式碼模式",
-    "Code mode and direct tools": "程式碼模式和直接呼叫工具",
-    "Direct tools only": "僅直接呼叫工具",
+    "Code mode and direct tools": "程式碼模式和直接呼叫",
+    "Direct tools only": "僅直接呼叫",
     "Claude through Account Pooler": "Claude（透過 Account Pooler）",
     "ChatGPT through Account Pooler": "ChatGPT（透過 Account Pooler）",
     "Google AI Ultra plan": "Google AI Ultra 方案",
@@ -263,16 +263,49 @@ describe.each(REGISTRY)("bb 0.52's leftovers in %s (#320, #318, #335)", (locale)
       expect(hint("rotate-0")).toBe("Rotate the token for build-box");
     });
 
-    it("leaves the same hint outside the list English", () => {
-      show(
-        `<div data-settings-control=""><button type="button" id="elsewhere" aria-label="Rotate the token for studio-mac">Rotate</button></div>` +
-          `<button type="button" id="bare" aria-label="Rotate the token for studio-mac">Rotate</button>`,
-      );
-      expect(hint("elsewhere")).toBe("Rotate the token for studio-mac");
-      expect(hint("bare")).toBe("Rotate the token for studio-mac");
+    it("leaves a hint the list's name does not make whole English, also one another template would read", () => {
+      // "… section actions" is an ordinary template of a section's menu; the
+      // row's hints hold its name or stay English (#320).
+      for (const tail of ["section actions", "update available", "is offline"]) {
+        show(ROOT(`<div role="list"><div role="listitem"><div role="list">${tokenRow(0, "alpha", `Rotate the token for beta ${tail}`)}</div></div></div>`));
+        expect(hint("rotate-0"), tail).toBe(`Rotate the token for beta ${tail}`);
+      }
     });
 
-    it("follows a machine renamed while the list is shown", async () => {
+    it("leaves the same hint outside the list English, also in a machine's row of Settings → Machines", () => {
+      const icon = `<svg data-icon="machine:desktop:linux" data-icon-root="" aria-hidden="true"></svg>`;
+      show(
+        `<div data-settings-control=""><button type="button" id="elsewhere" aria-label="Rotate the token for studio-mac">Rotate</button></div>` +
+          `<button type="button" id="bare" aria-label="Rotate the token for studio-mac">Rotate</button>` +
+          `<div data-machine-row=""><a id="machine-link" aria-label="Open studio-mac" href="/settings/machines/host_1"><div><div class="flex">` +
+          `<span class="inline-flex min-w-0 items-center gap-1.5">${icon}<span class="min-w-0 truncate">studio-mac</span></span></div></div></a>` +
+          `<div><button type="button" id="machine-row" aria-label="Rotate the token for studio-mac"></button></div></div>` +
+          // A settings row of another plugin, not nested in a list of the Account Pooler.
+          `<div data-bb-plugin-root="" data-bb-plugin="bb-harness"><div role="list"><div role="listitem"><div role="list">` +
+          tokenRow(1, "studio-mac") +
+          `</div></div></div></div>`,
+      );
+      for (const id of ["elsewhere", "bare", "machine-row", "rotate-1"]) expect(hint(id), id).toBe("Rotate the token for studio-mac");
+      // The machine's row keeps its own hints.
+      expect(hint("machine-link")).not.toBe("Open studio-mac");
+    });
+
+    it("follows a machine renamed while the list is shown, the name or the hint first", async () => {
+      for (const nameFirst of [true, false]) {
+        show(tokensList(["studio-mac"]));
+        const rename = () => ((byId("machine-0").firstChild as Text).data = "build-box");
+        const rehint = () => byId("rotate-0").setAttribute("aria-label", "Rotate the token for build-box");
+        (nameFirst ? rename : rehint)();
+        await settle();
+        // The hint and the name differ: the hint is English.
+        expect(hint("rotate-0"), `nameFirst ${nameFirst}`).toBe(nameFirst ? "Rotate the token for studio-mac" : "Rotate the token for build-box");
+        (nameFirst ? rehint : rename)();
+        await settle();
+        expect(hint("rotate-0"), `nameFirst ${nameFirst}`).toBe(expected.rotate.replace("studio-mac", "build-box"));
+      }
+    });
+
+    it("follows a row bb renders anew with another machine", async () => {
       show(tokensList(["studio-mac"]));
       byId("machine-0").textContent = "build-box";
       byId("rotate-0").setAttribute("aria-label", "Rotate the token for build-box");

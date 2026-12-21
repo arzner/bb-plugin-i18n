@@ -270,7 +270,7 @@
 | Direct download for Android phones | Android スマートフォン向け直接ダウンロード |  | `src/bb-0.51-02.json` |
 | Direct download for Android phones. | Android スマートフォン向けの直接ダウンロードです。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | Direct install | 直接インストール | ToolsView (label) | `src/bb-0.51-02.json` |
-| Direct tools only | 直接呼び出しのみ | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Direct tools only | 直接呼び出しのみ | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Directory | ディレクトリ | ThreadInfoEntries, plugin theme-preview (label, text) | `src/bb-0.51-02.json` |
 | Directory copied | ディレクトリをコピーしました | ThreadInfoEntries (text) | `src/bb-0.51-02.json` |
 | Directory default | ディレクトリのデフォルト | SettingsView (label) | `src/bb-0.51-02.json` |

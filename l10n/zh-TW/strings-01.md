@@ -766,8 +766,8 @@
 | Code expired | 代碼已過期 | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
 | Code expired, start again. | 代碼已過期，請重新開始。 | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Code expires in | 代碼到期時間 | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
-| Code mode and direct tools | 程式碼模式和直接呼叫工具 | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
-| Code mode only | 僅程式碼模式 | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Code mode and direct tools | 程式碼模式和直接呼叫 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
+| Code mode only | 僅程式碼模式 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | 僅程式碼模式：代理程式撰寫呼叫工具的指令碼。兩者：它也可以直接呼叫每個工具。僅直接：不使用指令碼。變更從對話的下一則訊息開始生效。 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | 程式碼主題 JSON 必須包含非空名稱 | index (message) | `src/bb-0.51-01.json` |
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | 程式碼主題名稱可使用字母、數字、「.」、「\_」、「:」和「-」，且不能以「.」開頭 | index (text) | `src/bb-0.51-01.json` |

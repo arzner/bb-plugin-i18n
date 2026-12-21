@@ -338,8 +338,23 @@ function literalText(node) {
   return null;
 }
 
-/** Objects of a settings schema that map an option's value to its label. */
-const OPTION_LABELS = new Set(["optionLabels", "experimental_optionLabels"]);
+/**
+ * The property of a settings schema's select that maps an option's value to
+ * its label (bb's plugin SDK). Its values are recorded under this name: no
+ * string is ever its own value, so a plain property cannot pass for one.
+ */
+const OPTION_LABELS = "experimental_optionLabels";
+
+/**
+ * Whether `object` is the value of `experimental_optionLabels`, also behind
+ * parentheses, a branch of `a ? {…} : {…}` or a fallback (`valueOf`).
+ */
+function isOptionLabels(object) {
+  if (!object || !ts.isObjectLiteralExpression(object)) return false;
+  const value = valueOf(object);
+  const holder = value.parent;
+  return holder !== undefined && ts.isPropertyAssignment(holder) && holder.initializer === value && propertyName(holder) === OPTION_LABELS;
+}
 
 /** Where a literal sits: the property it is assigned to, or `text`. */
 function positionOf(node) {
@@ -365,8 +380,7 @@ function positionOf(node) {
     if (ts.isPropertyAssignment(parent) && parent.initializer === current) {
       // A settings select's labels of its options, keyed by the option's
       // value: `experimental_optionLabels: { "code-only": "Code mode only" }`.
-      const holder = parent.parent?.parent;
-      if (holder && ts.isPropertyAssignment(holder) && OPTION_LABELS.has(propertyName(holder) ?? "")) return "optionLabel";
+      if (isOptionLabels(parent.parent)) return OPTION_LABELS;
       return propertyName(parent) ?? "text";
     }
     if (
@@ -409,7 +423,7 @@ const VENDOR_CHUNK =
  */
 const BACKEND_TEXT_PROPS = new Set([
   "label",
-  "optionLabel",
+  OPTION_LABELS,
   "description",
   "title",
   "placeholder",

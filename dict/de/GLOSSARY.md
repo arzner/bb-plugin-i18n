@@ -800,4 +800,4 @@ Agent“. Check names and labels beside them stay as their authors wrote them
 | Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | „Token für Rechner „studio-mac“ rotieren“, the name as written |
 | &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | „Claude über Account Pooler“: both names kept as written |
 | Google AI Ultra plan (a model provider) | „Tarif Google AI Ultra“: the product's name kept as written, not coupled |
-| tool modes: Code mode only, Code mode and direct tools, Direct tools only | „Nur Code-Modus“, „Code-Modus und direkte Tools“, „Nur direkte Tools“ |
+| tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | „Nur Code-Modus“, „Code und direkt“, „Nur direkte Tools“ |

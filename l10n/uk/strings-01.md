@@ -766,8 +766,8 @@
 | Code expired | Термін дії коду минув | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
 | Code expired, start again. | Термін дії коду минув, почни знову. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Code expires in | Код спливає через | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
-| Code mode and direct tools | Режим коду і прямі виклики | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
-| Code mode only | Лише режим коду | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Code mode and direct tools | Код і напряму | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
+| Code mode only | Лише режим коду | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | Лише режим коду: агент пише скрипти, які викликають інструменти. Обидва: він також може викликати кожен інструмент напряму. Лише напряму: без скриптів. Зміна застосовується з наступного повідомлення треду. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | JSON теми коду має містити непорожню назву | index (message) | `src/bb-0.51-01.json` |
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | Назви тем коду можуть містити літери, цифри, «.», «\_», «:» і «-» та не можуть починатися з «.» | index (text) | `src/bb-0.51-01.json` |

@@ -182,7 +182,7 @@
   { "en": "{name} actions", "es": "Acciones de la sección «{name}»", "place": "group" },
   { "en": "Open {name}", "es": "Abrir la máquina «{name}»", "place": "machine" },
   { "en": "{name} actions", "es": "Acciones de la máquina «{name}»", "place": "machine" },
-  { "en": "Rotate the token for {name}", "es": "Rotar el token de la máquina «{name}»", "place": "machine" },
+  { "en": "Rotate the token for {name}", "es": "Rotar el token de la máquina «{name}»", "place": "machine-token" },
   { "en": "Open {name} settings", "es": "Abrir los ajustes del proyecto «{name}»", "place": "project" },
   { "en": "{name} actions", "es": "Acciones del proyecto «{name}»", "place": "project" },
   { "en": "Reorder {name}", "es": "Reordenar el proyecto «{name}»", "place": "project" },

@@ -768,8 +768,8 @@
 | Code expired | O código expirou | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
 | Code expired, start again. | O código expirou, comece de novo. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Code expires in | O código expira em | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
-| Code mode and direct tools | Modo código e ferramentas diretas | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
-| Code mode only | Só modo código | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Code mode and direct tools | Código e direto | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
+| Code mode only | Só modo código | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | Só modo código: o agente escreve scripts que chamam as ferramentas. Ambos: ele também pode chamar cada ferramenta diretamente. Só direto: sem scripts. Uma alteração vale a partir da próxima mensagem de uma conversa. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | O JSON do tema de código deve incluir um nome não vazio | index (message) | `src/bb-0.51-01.json` |
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | Nomes de temas de código podem usar letras, dígitos, '.', '\_', ':' e '-' e não podem começar com '.' | index (text) | `src/bb-0.51-01.json` |

@@ -291,7 +291,7 @@ in every language:
 | | the dialog that adds a folder to a project: the machine menu's button and its items | the span after the status dot (an empty `span[aria-hidden="true"]`, not a plugin's icon) in the button first in the dialog's form and in a `[role="menuitem"]`; bb's "Select a machine" has no dot |
 | | Settings → Plugins → Worktree: a project's machines, when it has checkouts on several | the title of a row with a control in the list nested in a project's row of `[data-bb-plugin="environment-git-worktree"]` |
 | | the dialog that installs bb's CLI skills (Settings, with several machines): each machine's name and its checkbox's hint | the span after the status dot (an empty `span[aria-hidden="true"]`) after a `button[role="checkbox"]` in a `label` of a `[role="dialog"]`; the checkbox's `aria-label` while it is the name beside it |
-| | the Account Pooler's "Machine tokens" list (bb 0.52, the pool's hub settings → Advanced, #309): each machine's name (else its id) before its token's meta, which is translated ("issued 3h ago", "used 5 min ago", "never used"); the row's Rotate button holds the name in its hint, a name hint of the place `machine` (#320) | the title of a row (`Xr`, `[role="listitem"] > div:first-child > div:first-child > span:first-child`) in the list nested in a setting's row of `[data-bb-plugin="account-pool"]`, the plugin's only nested list |
+| | the Account Pooler's "Machine tokens" list (bb 0.52, the pool's hub settings → Advanced, #309): each machine's name (else its id) before its token's meta, which is translated ("issued 3h ago", "used 5 min ago", "never used"); the row's Rotate button holds the name in its hint, a name hint of the place `machine-token` (#320) | the title of a row (`Xr`, `[role="listitem"] > div:first-child > div:first-child > span:first-child`) in the list nested in a setting's row of `[data-bb-plugin="account-pool"]`, the plugin's only nested list |
 | a name inside one of bb's sentences | the dialogs that remove, rename or add a machine and move the server ("Remove Server?", "Move the server to Desktop", "Server reconnected"), the old server copy's warning, "Update Server", "Set up Docs on Server", the tool of a tool call's ask ("Tool: Read") | none: React renders the name as a text node of its own between bb's words; `NAME_SENTENCES` in `src/name-sentences.ts` lists the sentences, and a piece in a name's place is a name |
 
 Everywhere else bb 0.52 shows a file's path through its path component,
@@ -493,7 +493,7 @@ is one of the entries for that place with exactly that name in place of
 | --- | --- | --- |
 | `thread`: the link over a thread's row in the sidebar | "Open {name}", "Open {name} (unsubmitted draft)" | the `title` of the `.bb-thread-title` in the link's row |
 | `group`: the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button, and a project's or a machine's group's touch sheet (a phone's long press: its title and menu) | "New thread in {name}", "{name} actions" | the name in the group's header; for a project's sheet, the header of the group whose project its "Project settings" item opens; for a machine's sheet (its items name nothing), the header of the machine's group whose menu button is the sidebar's one open menu and has the sheet's title as its hint |
-| `machine`: a machine's row in Settings → Machines, and the menu of its settings page; the Rotate button of a machine's row in the Account Pooler's "Machine tokens" list (#320) | "Open {name}", "{name} actions", "Rotate the token for {name}" | the machine's name in the row; the last crumb of the page (Settings › Machines › name); the title of the row whose control holds the button |
+| `machine`: a machine's row in Settings → Machines, and the menu of its settings page | "Open {name}", "{name} actions" | the machine's name in the row; the last crumb of the page (Settings › Machines › name) |
 | `project`: a project's row in Settings → Projects (not Personal's, whose handle is a `sortable` row's) and the drag handle right before it, and the menu of its settings page | "Open {name} settings", "{name} actions", "Reorder {name}" | the name beside the project's icon in the row, kept as written there too; the last crumb of the page |
 | `folder`: an extra folder's row on a project's settings page (a row without a badge) | "{name} actions" | the folder's path under its name (`span.font-mono`) |
 | `checkout`: the menu of a machine's checkout on a project's settings page (bb's badge "main" after the row's title tells it from an extra folder's row) | "{name} checkout actions" | the machine's name in the row the checkout's row is nested in (its link to the machine's settings) |
@@ -509,6 +509,7 @@ is one of the entries for that place with exactly that name in place of
 | `sortable`: the handle of a row in a list sorted by dragging (`button[aria-roledescription="sortable"]`, #208): the sidebar's customize lists (its navigation, the thread list's groups), the footer's customize list (its icons and its "more" list), the new tab page's actions, Settings → Sidebar footer, the providers in Settings and in the dialog that adds a machine, and the project Personal; and the row's controls beside the handle or in a wrapper of their own, a child or a grandchild of the handle's row (#243): the checkbox of the sidebar's customize lists, the switch of Settings → Sidebar footer, the button of the footer's "more" list and the one beside a footer icon | "Reorder {name}"; the controls' "Show {name} in sidebar", "Show {name} in footer", "Add {name} to footer", "Remove {name} from footer" | the row's label (a control reads it through the row's handle, which says it as bb wrote it): an element of the row beside the handle with nothing but that text, as the row shows it (bb's own label in the language's words; a custom section's, a project's or a machine's name in the thread list's customize list as written, its row keyed `section:`, `project:` or `machine:` like the sidebar's group, not Personal or "No machine"); a footer icon shows its label only in a tooltip, so its hint gives it, bb's label in the language's words. A project's and an account's handle are their places' |
 | `provider-notice`: the compose area's notice for the chosen provider when its CLI is missing or too old (root-compose `dl`, #294; its button only when bb has an install action for the provider: a `section` named by the notice's title, around a `[role="alert"]` with the title and the description in two `p`s and the action's button in a wrapper after them) | the title and the section's `aria-label` "{name} not installed", "{name} update required"; the button "Install {name}", "Update {name}" | the provider's display name as written: the title without bb's " not installed" or " update required", read only where the description's first text says the same name ("Install {name} before starting a thread.", "Update {name} before starting a thread.", ordinary templates), so the title of the notice that `to()` builds ("Pi CLI not installed", #244) and the same words anywhere else ("Task deploy is not installed") are not the place's. The button's "Installing…" is bb's exact entry |
 | `csv`: the table of a CSV file's preview (bb's FilePreview: the `table.table-fixed.border-separate.border-spacing-0.font-mono` in its `div.persistent-scrollbar`, an `aria-label` that ends in " CSV preview"; any other table, a plugin's too, is not the place) | "{name} CSV preview" | the file's name, the hint without bb's " CSV preview": bb writes nothing else there, so the name may read like a key ("Settings") or start with another template's words ("Open workspace in Rome.csv"); a hint that ends the same way anywhere else ("Project: Sales CSV preview") is not the place's |
+| `machine-token`: the Rotate button of a machine's row in the Account Pooler's "Machine tokens" list (#320): the button in the row's control (`[data-settings-control]`) | "Rotate the token for {name}" | the title of the row (`MACHINE_TOKEN_NAME_SELECTOR`), the machine's name or else its id, kept as written there too |
 
 The name goes into the translation byte for byte: a thread titled "Notes
 section actions" or "Fix (unsubmitted draft)" keeps its whole title, also
@@ -521,7 +522,8 @@ places where every hint holds the name and on a group's tooltip and touch
 sheet (#191). When bb puts the title back after
 a rename is given up, the link is looked at again; when anything changes
 in a row, a card or a page header of these places (an account, a
-connection, an automation, a skill, a project, a plugin), or in the heading
+connection, an automation, a skill, a project, a plugin, a machine's
+token), or in the heading
 of "More from this author", its hints are read again, whichever bb changed
 first, and a machine's touch sheet is titled again when its group's name
 or open menu button changes or comes. A tooltip (Radix's, in
@@ -529,7 +531,7 @@ its portal) that repeats the `aria-label` of the button it belongs to
 (the button names the tooltip in `aria-describedby` while it is open)
 reads as that button's translation. Outside these places the entries never
 match, so a menu button "Acme actions" anywhere else stays as it was, also
-one bb moves there from a group's header. In the places of a checkout, an
+one bb moves there from a group's header. In the places of a machine's token, a checkout, an
 account, a connection, a skill, an automation, a CSV table, a marketplace, a provider's notice, a terminal and
 the warm worktrees every hint the plugin reads there holds the name, so one that no
 entry gives with the name the place shows (bb wrote another name into it)
@@ -1600,9 +1602,7 @@ lists the places):
 - `"machine"`, `"project"`: a machine's or a project's row in the settings
   (`[data-machine-row]`, `[data-project-row]`, with the drag handle right
   before a project's row) and the menu in the header of its settings page;
-  `{name}` is the name in the row, or the page's last crumb. A machine's
-  row in the Account Pooler's "Machine tokens" list is the place
-  `machine` too: its Rotate button "Rotate the token for {name}" (#320).
+  `{name}` is the name in the row, or the page's last crumb.
 - `"folder"`: a folder's row on a project's settings page; `{name}` is its
   path.
 - `"checkout"`: the menu of a machine's checkout on a project's settings
@@ -1657,6 +1657,9 @@ lists the places):
   around it ("{name} not installed", "{name} update required") and its
   button ("Install {name}", "Update {name}"); `{name}` is the provider's
   display name, which the notice's description repeats.
+- `"machine-token"`: the Rotate button of a machine's row in the Account
+  Pooler's "Machine tokens" list, "Rotate the token for {name}" (#320);
+  `{name}` is the machine's name (else its id) in the row's title.
 
 An entry holds when its English with the place's names in place of
 `{name}` (`{name2}`, …) is the whole hint, character for character, as bb

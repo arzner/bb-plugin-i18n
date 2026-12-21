@@ -798,8 +798,8 @@
 | Code expired | コードの有効期限が切れました | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
 | Code expired, start again. | コードの期限が切れました。最初からやり直してください。 | plugin account-pool (message) | `src/bb-0.51-09.json` |
 | Code expires in | コードの残り時間： | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
-| Code mode and direct tools | コードモードと直接呼び出し | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
-| Code mode only | コードモードのみ | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Code mode and direct tools | コードと直接呼び出し | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
+| Code mode only | コードモードのみ | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | コードモードのみ：エージェントはツールを呼び出すスクリプトを書きます。両方：各ツールを直接呼び出すこともできます。直接のみ：スクリプトを使いません。変更はスレッドの次のメッセージから適用されます。 | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | コードテーマの JSON には空でない name が必要です | index (message) | `src/bb-0.51-01.json` |
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | コードテーマ名に使えるのは英字、数字、「.」「\_」「:」「-」で、「.」で始めることはできません | index (text) | `src/bb-0.51-01.json` |

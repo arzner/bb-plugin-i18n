@@ -362,7 +362,7 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | “`{name}`” 섹션 작업 |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | “`{name}`” 머신 열기 |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | “`{name}`” 머신 작업 |
-| Rotate the token for `{name}` | a machine's row in Settings → Machines, and its settings page | “`{name}`” 머신 토큰 교체 |
+| Rotate the token for `{name}` | the Rotate button of a machine's row in the Account Pooler's "Machine tokens" list (the machine's name) | “`{name}`” 머신 토큰 교체 |
 | Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | “`{name}`” 프로젝트 설정 열기 |
 | `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | “`{name}`” 프로젝트 작업 |
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | “`{name}`” 프로젝트 순서 변경 |

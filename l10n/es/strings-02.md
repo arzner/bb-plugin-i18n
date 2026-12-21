@@ -235,7 +235,7 @@
 | Direct download for Android phones | Descarga directa para teléfonos Android |  | `src/bb-0.51-02.json` |
 | Direct download for Android phones. | Descarga directa para teléfonos Android. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Direct install | Instalación directa | ToolsView (label) | `src/bb-0.51-02.json` |
-| Direct tools only | Solo herramientas directas | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Direct tools only | Solo directo | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Directory | Directorio | ThreadInfoEntries, plugin theme-preview (label, text) | `src/bb-0.51-02.json` |
 | Directory copied | Directorio copiado | ThreadInfoEntries (text) | `src/bb-0.51-02.json` |
 | Directory default | Por defecto del directorio | SettingsView (label) | `src/bb-0.51-02.json` |

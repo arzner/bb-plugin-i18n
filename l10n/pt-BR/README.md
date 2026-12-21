@@ -363,7 +363,7 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Ações da seção “`{name}`” |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | Abrir a máquina “`{name}`” |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | Ações da máquina “`{name}`” |
-| Rotate the token for `{name}` | a machine's row in Settings → Machines, and its settings page | Renovar o token da máquina “`{name}`” |
+| Rotate the token for `{name}` | the Rotate button of a machine's row in the Account Pooler's "Machine tokens" list (the machine's name) | Renovar o token da máquina “`{name}`” |
 | Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Abrir os ajustes do projeto “`{name}`” |
 | `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Ações do projeto “`{name}`” |
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Reordenar o projeto “`{name}`” |

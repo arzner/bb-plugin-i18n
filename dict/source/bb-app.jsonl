@@ -1061,8 +1061,8 @@
 {"en":"Code expired","where":["SettingsView","plugin:connect/app"],"as":["children"]}
 {"en":"Code expired, start again.","where":["plugin:account-pool/server"],"as":["message"]}
 {"en":"Code expires in","where":["SettingsView","plugin:connect/app"],"as":["children"]}
-{"en":"Code mode and direct tools","where":["plugin:bb-harness/server"],"as":["optionLabel"]}
-{"en":"Code mode only","where":["plugin:bb-harness/server"],"as":["optionLabel"]}
+{"en":"Code mode and direct tools","where":["plugin:bb-harness/server"],"as":["experimental_optionLabels"]}
+{"en":"Code mode only","where":["plugin:bb-harness/server"],"as":["experimental_optionLabels"]}
 {"en":"Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"en":"Code theme JSON must include a non-empty name","where":["index"],"as":["message"]}
 {"en":"Code theme names may use letters, digits, '.', '_', ':', and '-' and cannot start with '.'","where":["index"],"as":["text"]}
@@ -1677,7 +1677,7 @@
 {"en":"Diffs","where":["PluginChoiceSettings","SettingsSidebar","thread-detail"],"as":["label","text","title"]}
 {"en":"Direct download for Android phones.","where":["SettingsView"],"as":["description"]}
 {"en":"Direct install","where":["ToolsView"],"as":["label"]}
-{"en":"Direct tools only","where":["plugin:bb-harness/server"],"as":["optionLabel"]}
+{"en":"Direct tools only","where":["plugin:bb-harness/server"],"as":["experimental_optionLabels"]}
 {"en":"Directive text tokenizer is unavailable","where":["thread-detail"],"as":["text"]}
 {"en":"Directory","where":["ThreadInfoEntries","plugin:theme-preview/app"],"as":["label","text"]}
 {"en":"Directory copied","where":["ThreadInfoEntries"],"as":["text"]}

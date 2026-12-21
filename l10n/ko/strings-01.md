@@ -766,8 +766,8 @@
 | Code expired | 코드 만료됨 | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
 | Code expired, start again. | 코드가 만료되었습니다. 다시 시작하세요. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | Code expires in | 코드 만료까지 | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
-| Code mode and direct tools | 코드 모드와 직접 호출 | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
-| Code mode only | 코드 모드만 | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Code mode and direct tools | 코드 모드와 직접 호출 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
+| Code mode only | 코드 모드만 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | 코드 모드만: 에이전트가 도구를 호출하는 스크립트를 작성합니다. 둘 다: 각 도구를 직접 호출할 수도 있습니다. 직접만: 스크립트를 사용하지 않습니다. 변경 사항은 스레드의 다음 메시지부터 적용됩니다. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | 코드 테마 JSON에는 비어 있지 않은 name이 있어야 합니다 | index (message) | `src/bb-0.51-01.json` |
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | 코드 테마 이름에는 문자, 숫자, '.', '\_', ':', '-'를 쓸 수 있으며 '.'으로 시작할 수 없습니다 | index (text) | `src/bb-0.51-01.json` |

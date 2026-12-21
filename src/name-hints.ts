@@ -32,9 +32,10 @@
  *   the group's name. A section's hints say "section" and have ordinary
  *   templates; bb's own groups have exact keys.
  * - `machine`: a machine's row in Settings → Machines and the header of the
- *   machine's settings page; the Rotate button of a machine's row in the
- *   Account Pooler's "Machine tokens" list ("Rotate the token for
- *   <machine>", #320).
+ *   machine's settings page.
+ * - `machine-token`: the Rotate button of a machine's row in the Account
+ *   Pooler's "Machine tokens" list ("Rotate the token for <machine>",
+ *   #320); `{name}` is the machine's name (else its id) in the row's title.
  * - `project`: a project's row in Settings → Projects, the handle that
  *   reorders it, and the header of the project's settings page.
  * - `folder`: a folder's row on a project's settings page; `{name}` is the
@@ -120,7 +121,7 @@
  *   the notice's description repeats ("Install <provider> before starting
  *   a thread.").
  *
- * In the places of a checkout, an account, a connection, a skill, an
+ * In the places of a machine's token, a checkout, an account, a connection, a skill, an
  * automation, a CSV table, a marketplace, a provider's notice, a terminal,
  * the warm worktrees and the usage panel's machine, every hint the translator reads holds the
  * name: one that no entry of the place gives stays English.
@@ -159,6 +160,7 @@ export const NAME_PLACES = [
   "marketplace",
   "sortable",
   "provider-notice",
+  "machine-token",
 ] as const;
 
 export type NamePlace = (typeof NAME_PLACES)[number];
@@ -183,6 +185,7 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
   marketplace: 1,
   sortable: 1,
   "provider-notice": 1,
+  "machine-token": 1,
 };
 
 /**
@@ -335,6 +338,8 @@ export function describePlace(place: NamePlace): string {
       );
     case "provider-notice":
       return "the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name)";
+    case "machine-token":
+      return "the Rotate button of a machine's row in the Account Pooler's \"Machine tokens\" list (the machine's name)";
   }
 }
 

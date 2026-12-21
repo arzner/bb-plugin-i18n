@@ -1009,4 +1009,4 @@ Check names and labels beside them stay as their authors wrote them (#257).
 | Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | 輪替機器「studio-mac」的權杖, the name as written |
 | &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | Claude（透過 Account Pooler）: the product first, both names kept as written |
 | Google AI Ultra plan (a model provider) | Google AI Ultra 方案 |
-| tool modes: Code mode only, Code mode and direct tools, Direct tools only | 僅程式碼模式、程式碼模式和直接呼叫工具、僅直接呼叫工具 |
+| tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | 僅程式碼模式、程式碼模式和直接呼叫、僅直接呼叫 |

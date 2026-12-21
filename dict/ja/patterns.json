@@ -174,7 +174,7 @@
   { "en": "{name} actions", "ja": "「{name}」セクションの操作", "place": "group" },
   { "en": "Open {name}", "ja": "マシン「{name}」を開く", "place": "machine" },
   { "en": "{name} actions", "ja": "マシン「{name}」の操作", "place": "machine" },
-  { "en": "Rotate the token for {name}", "ja": "マシン「{name}」のトークンをローテーション", "place": "machine" },
+  { "en": "Rotate the token for {name}", "ja": "マシン「{name}」のトークンをローテーション", "place": "machine-token" },
   { "en": "Open {name} settings", "ja": "プロジェクト「{name}」の設定を開く", "place": "project" },
   { "en": "{name} actions", "ja": "プロジェクト「{name}」の操作", "place": "project" },
   { "en": "Reorder {name}", "ja": "プロジェクト「{name}」を並べ替え", "place": "project" },

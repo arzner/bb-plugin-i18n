@@ -947,4 +947,4 @@ their authors wrote them (#257).
 | Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | “studio-mac” 머신 토큰 교체, the name as written |
 | &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | Claude(Account Pooler 경유): the product first, both names kept as written |
 | Google AI Ultra plan (a model provider) | Google AI Ultra 요금제 |
-| tool modes: Code mode only, Code mode and direct tools, Direct tools only | 코드 모드만, 코드 모드와 직접 호출, 직접 호출만 |
+| tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | 코드 모드만, 코드 모드와 직접 호출, 직접 호출만 |

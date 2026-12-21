@@ -544,7 +544,7 @@
 | Direct download for Android phones | Android 手机直接下载 |  | `src/bb-0.51-12.json` |
 | Direct download for Android phones. | 适用于 Android 手机的直接下载。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | Direct install | 直接安装 | ToolsView (label) | `src/bb-0.51-14.json` |
-| Direct tools only | 仅直接调用工具 | plugin bb-harness (optionLabel) | `src/bb-0.52-harness.json` |
+| Direct tools only | 仅直接调用 | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Directory | 目录 | ThreadInfoEntries, plugin theme-preview (label, text) | `src/bb-0.51-13.json` |
 | Directory copied | 已复制目录 | ThreadInfoEntries (text) | `src/bb-0.51-13.json` |
 | Directory default | 目录默认 | SettingsView (label) | `src/bb-0.51-12.json` |

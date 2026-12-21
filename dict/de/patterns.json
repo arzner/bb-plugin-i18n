@@ -177,7 +177,7 @@
   { "en": "{name} actions", "de": "Aktionen für Abschnitt „{name}“", "place": "group" },
   { "en": "Open {name}", "de": "Rechner „{name}“ öffnen", "place": "machine" },
   { "en": "{name} actions", "de": "Aktionen für Rechner „{name}“", "place": "machine" },
-  { "en": "Rotate the token for {name}", "de": "Token für Rechner „{name}“ rotieren", "place": "machine" },
+  { "en": "Rotate the token for {name}", "de": "Token für Rechner „{name}“ rotieren", "place": "machine-token" },
   { "en": "Open {name} settings", "de": "Einstellungen des Projekts „{name}“ öffnen", "place": "project" },
   { "en": "{name} actions", "de": "Aktionen für Projekt „{name}“", "place": "project" },
   { "en": "Reorder {name}", "de": "Projekt „{name}“ verschieben", "place": "project" },

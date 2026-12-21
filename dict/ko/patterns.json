@@ -179,7 +179,7 @@
   { "en": "{name} actions", "ko": "“{name}” 섹션 작업", "place": "group" },
   { "en": "Open {name}", "ko": "“{name}” 머신 열기", "place": "machine" },
   { "en": "{name} actions", "ko": "“{name}” 머신 작업", "place": "machine" },
-  { "en": "Rotate the token for {name}", "ko": "“{name}” 머신 토큰 교체", "place": "machine" },
+  { "en": "Rotate the token for {name}", "ko": "“{name}” 머신 토큰 교체", "place": "machine-token" },
   { "en": "Open {name} settings", "ko": "“{name}” 프로젝트 설정 열기", "place": "project" },
   { "en": "{name} actions", "ko": "“{name}” 프로젝트 작업", "place": "project" },
   { "en": "Reorder {name}", "ko": "“{name}” 프로젝트 순서 변경", "place": "project" },

@@ -366,7 +366,7 @@ in its place, never for another label of the same shape.
 | `{name}` actions | the header of a project's or a machine's group in the sidebar, the tooltip of its new-thread button and a project group's touch sheet | Действия с разделом «`{name}`» |
 | Open `{name}` | a machine's row in Settings → Machines, and its settings page | Открыть машину «`{name}`» |
 | `{name}` actions | a machine's row in Settings → Machines, and its settings page | Действия с машиной «`{name}`» |
-| Rotate the token for `{name}` | a machine's row in Settings → Machines, and its settings page | Сменить токен машины «`{name}`» |
+| Rotate the token for `{name}` | the Rotate button of a machine's row in the Account Pooler's "Machine tokens" list (the machine's name) | Сменить токен машины «`{name}`» |
 | Open `{name}` settings | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Открыть настройки проекта «`{name}`» |
 | `{name}` actions | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Действия с проектом «`{name}`» |
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Переместить проект «`{name}`» |

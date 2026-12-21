@@ -179,7 +179,7 @@
   { "en": "{name} actions", "zh-CN": "“{name}”分区操作", "place": "group" },
   { "en": "Open {name}", "zh-CN": "打开机器“{name}”", "place": "machine" },
   { "en": "{name} actions", "zh-CN": "机器“{name}”的操作", "place": "machine" },
-  { "en": "Rotate the token for {name}", "zh-CN": "轮换机器“{name}”的令牌", "place": "machine" },
+  { "en": "Rotate the token for {name}", "zh-CN": "轮换机器“{name}”的令牌", "place": "machine-token" },
   { "en": "Open {name} settings", "zh-CN": "打开项目“{name}”的设置", "place": "project" },
   { "en": "{name} actions", "zh-CN": "项目“{name}”的操作", "place": "project" },
   { "en": "Reorder {name}", "zh-CN": "调整项目“{name}”的顺序", "place": "project" },
