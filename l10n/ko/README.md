@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4442 |
-| kept in English on purpose | 47 |
+| translated | 4798 |
+| kept in English on purpose | 50 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 246 |
+| templates | 251 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 83 |
+| sentences translated as one unit | 89 |
 | window titles | 40 |
 
 ## Strings
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Current session |
-| [2](strings-02.md) | Current: | Loading embedded HTML |
-| [3](strings-03.md) | Loading environments | Relaunch bb to finish updating |
-| [4](strings-04.md) | Relaunch failed | This thread is a child of |
-| [5](strings-05.md) | This thread is no longer available. | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't open application link |
+| [2](strings-02.md) | Couldn't prepare a reconnect command. | Issue created |
+| [3](strings-03.md) | issued just now | Plugins |
+| [4](strings-04.md) | Plugins run as full-trust code with acce… | Stop editing queued message |
+| [5](strings-05.md) | Stop editing sent message | ⚡ agent |
 
 ## Templates
 
@@ -200,6 +200,11 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Steer when ready (Enter), `{name}` to queue | 준비되면 끼어들기(Enter), 대기열에 추가는 `{name}` |
 | Queue follow-up (Enter), `{name}` to steer | 후속 메시지 대기열에 추가(Enter), 끼어들기는 `{name}` |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | 켜면 localhost URL이 BB를 열 때 사용하는 호스트나 IP 주소로 다시 작성됩니다. 예: `{name}` → `{name2}` |
+| Archived `{n}` thread<br>Archived `{n}` threads | 스레드 `{n}`개 보관됨 |
+| Plugin: `{name}` | 플러그인: `{name}` |
+| Signed in with an API key, `{n}` model<br>Signed in with an API key, `{n}` models | API 키로 로그인됨, 모델 `{n}`개 |
+| Signed in with a subscription, `{n}` model<br>Signed in with a subscription, `{n}` models | 구독으로 로그인됨, 모델 `{n}`개 |
+| Signed in, `{n}` model<br>Signed in, `{n}` models | 로그인됨, 모델 `{n}`개 |
 | Uploading `{name}` | `{name}` 업로드하는 중 |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb가 워크트리용으로 만드는 모든 브랜치 이름 앞에 붙입니다(예: `{name}`). 비워 두면 접두사를 붙이지 않습니다. |
 | {label} · paired {label2} | {label} · {label2} 페어링 |
@@ -587,6 +592,12 @@ Lines of the English column are spellings of the same sentence.
 | used │ `{n}`d ago | 마지막 사용: │ `{n}`일 전 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
 | Included with │ `{name}` plugin. | 포함 위치: │ “`{name}`” 플러그인. | skills plugin: the tooltip of a skill's "Included" badge, "Included with", the plugin's icon, then bb's words for the plugin's id and " plugin." (#245) |
 | Included with │ `{name}` plugin, read by `{name2}`. | 포함 위치: │ “`{name}`” 플러그인, `{name2}`에서 읽음. | skills plugin: the tooltip of a shared skill's "Included" badge, "Included with", an icon, then the plugin and the providers that read the skill (#245) |
+| This bb stays signed in to your bb account. Turn remote access on to reach it again │ at `{name}` │ . | 이 bb는 bb 계정에 로그인된 상태로 유지됩니다. 원격 액세스를 켜면 │ `{name}`에서 다시 접속할 수 있습니다 │ . | Settings → bb connect, remote access off: bb's sentence, the address of this bb, and the period are three text nodes |
+| This bb stays signed in to your bb account. Turn remote access on to reach it again │ . | 이 bb는 bb 계정에 로그인된 상태로 유지됩니다. 원격 액세스를 켜면 다시 접속할 수 있습니다 │ . | Settings → bb connect, remote access off, before this bb has an address: the sentence and the period |
+| Remote access uses your bb account. Once you sign in, this bb gets a private URL like │ \[…\] │ \[…\] │ . Your code and data stay on this machine. | 원격 액세스는 bb 계정을 사용합니다. 로그인하면 이 bb에 다음과 같은 비공개 URL이 부여됩니다: │ \[…\] │ \[…\] │ . 코드와 데이터는 이 머신에 그대로 남습니다. | Settings → bb connect, signed out: the sentence, then "you." and this server's domain in a code span, then the rest of the sentence; both stay as bb writes them |
+| Sign out of │ \[…\] | 로그아웃: │ \[…\] | Settings → Plugins → bb harness: the button that confirms signing out; bb writes "Sign out of " and the provider's or the account's name as two text nodes, and the name stays as written |
+| Signed in again to │ \[…\] | 다시 로그인함: │ \[…\] | Account Pooler: the heading after signing in to an account again; the account's label stays as written |
+| Couldn't read changes in │ \[…\] │ : │ \[…\] | 변경 사항을 읽을 수 없음: │ \[…\] │ : │ \[…\] | Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written |
 
 ## Window titles
 
