@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Release idle agent sessions | Liberar sesiones de agente inactivas | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 | Release notes | Notas de la versión | plugin skills (label) | `src/bb-0.51-05.json` |
 | released from | liberado de | thread-detail (release) | `src/bb-0.51-07.json` |
 | Relevance | Relevancia | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
@@ -661,6 +662,7 @@
 | Start a thread in the active project. | Inicia un hilo en el proyecto activo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Start again | Empezar de nuevo | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Inicia Claude Code con las herramientas de navegador de Claude in Chrome. Requiere la extensión de Chrome e iniciar sesión en claude.ai en el host. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Start fresh context in this thread | Empezar con un contexto nuevo en este hilo |  | `src/bb-0.52-03.json` |
 | Start from an example | Empezar desde un ejemplo | ToolsView (text) | `src/bb-0.51-06.json` |
 | Start from: | Empezar desde: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
 | Start side chat | Iniciar chat lateral | plugin side-chat (title) | `src/bb-0.51-10.json` |
@@ -1005,7 +1007,5 @@
 | This thread is a child of | Este hilo es hijo de | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread is no longer available. | Este hilo ya no está disponible. | PluginThreadChat (text) | `src/bb-0.51-07.json` |
 | This thread is unavailable while its machine is being removed. Its history will be preserved. | Este hilo no está disponible mientras se quita su máquina. Su historial se conservará. | plugin-frontend (removing) | `src/bb-0.51-07.json` |
-| This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | Este hilo no está disponible mientras la limpieza de la máquina esté pendiente. Reintenta la limpieza en los ajustes de la máquina o quita la máquina sin limpieza si ya no existe. | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
-| This thread only | Solo este hilo | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

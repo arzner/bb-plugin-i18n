@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | 在機器清理完成之前，此對話無法使用。請在機器設定中重試清理；如果機器已不存在，可以不清理直接移除。 | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
+| This thread only | 僅此對話 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
 | This thread was deleted. | 此對話已被刪除。 | index (body) | `src/bb-0.51-07.json` |
 | This thread was forked from | 此對話分叉自 | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread's model options are still loading. | 此對話的模型選項仍在載入。 | thread-detail (text) | `src/bb-0.51-07.json` |

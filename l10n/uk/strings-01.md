@@ -757,6 +757,7 @@
 | Community | Спільнота | SettingsView (title) | `src/bb-0.51-02.json` |
 | Compact a resting thread above this many tokens | Стискати тред у спокої понад стільки токенів | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Compact before resuming expired sessions | Стискати перед відновленням прострочених сеансів | SettingsView (label) | `src/bb-0.51-02.json` |
+| Compact context | Стиснути контекст |  | `src/bb-0.52-03.json` |
 | Compact first | Спершу стиснути | thread-detail (label) | `src/bb-0.51-02.json` |
 | Compacted context | Контекст стиснуто | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.51-11.json` |
 | Compacting context | Стискає контекст | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (pending) | `src/bb-0.51-11.json` |
@@ -1013,6 +1014,5 @@
 | Current (empty repo) | Поточна (порожній репозиторій) | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Current server | Поточний сервер | plugin server-switcher (aria-label) | `src/bb-0.51-08.json` |
 | Current session | Поточний сеанс |  | `core.json` |
-| Current: | Поточна: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

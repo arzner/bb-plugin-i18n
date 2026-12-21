@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading file preview | 파일 미리 보기 불러오는 중 | workspace-route (aria-label) | `src/bb-0.51-03.json` |
 | Loading files… | 파일 불러오는 중… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Loading folders… | 폴더 불러오는 중… | root-compose (message) | `src/bb-0.51-03.json` |
 | Loading footer customization | 바닥글 사용자 지정 불러오는 중 | index (aria-label) | `src/bb-0.51-03.json` |
@@ -1014,6 +1015,5 @@
 | Relaunch bb to finish updating | 업데이트를 마치려면 bb 다시 실행 | SettingsView (actionLabel) | `src/bb-0.51-05.json` |
 | Relaunch failed | 다시 실행 실패 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release details are unavailable. You can still download the APK. | 릴리스 세부 정보를 사용할 수 없습니다. APK는 계속 다운로드할 수 있습니다. | SettingsView (text) | `src/bb-0.51-05.json` |
-| Release idle agent sessions | 유휴 에이전트 세션 해제 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | Este hilo no está disponible mientras la limpieza de la máquina esté pendiente. Reintenta la limpieza en los ajustes de la máquina o quita la máquina sin limpieza si ya no existe. | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
+| This thread only | Solo este hilo | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
 | This thread was deleted. | Este hilo se eliminó. | index (body) | `src/bb-0.51-07.json` |
 | This thread was forked from | Este hilo es un fork de | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread's model options are still loading. | Las opciones de modelo de este hilo aún se están cargando. | thread-detail (text) | `src/bb-0.51-07.json` |

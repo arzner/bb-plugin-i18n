@@ -17,6 +17,7 @@ English rather than get the wrong script.
 | new thread | 新对话 | |
 | child thread / parent thread | 子对话 / 父对话 | the bare key "Parent" is 父级 |
 | parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | 父对话; 同一环境 | like 子对话; 同一环境 is short already |
+| Tasks: <item>, Docs: <item>, GitHub issues: <item>, GitHub pull requests: <item> (the hint of a built-in plugin's item in the composer's mention menu, its provider's label as the group's heading reads it; a third-party provider's label and hint stay as written; bb's Tasks item's subtitle "<tracker project> · <status>" reads the status, #312) | 任务：…、文档：…、GitHub Issue：…、GitHub Pull Request：… | the heading's words and the full-width colon of 项目：…; the item and the tracker project as written, the status by its entry |
 | conversation | 对话 | same thing as a thread in bb |
 | side chat | 侧边对话 | also the plugin name |
 | turn | 轮次 | "this turn" → 本轮 |

@@ -61,6 +61,7 @@ across the whole interface.
 | safe mode (plugins) | безопасный режим |
 | parent thread | родительский тред |
 | parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | родительский тред, like «дочерний тред»; «то же окружение» (no common short form) |
+| Tasks: <item>, Docs: <item>, GitHub issues: <item>, GitHub pull requests: <item> (the hint of a built-in plugin's item in the composer's mention menu, its provider's label as the group's heading reads it; a third-party provider's label and hint stay as written; bb's Tasks item's subtitle "<tracker project> · <status>" reads the status, #312) | Задачи: …, Документация: …, Задачи GitHub: …, Пул-реквесты GitHub: …; the heading's words and the colon of «Проект: …»; the item and the tracker project as written, the status by its entry («Today · Бэклог») |
 | Parent (bare key in the thread info panel) | Родитель |
 | Default (an option) | Стандарт |
 | Default (badge of the default provider, Settings → Providers; `context.json`) | По умолчанию |

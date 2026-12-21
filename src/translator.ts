@@ -75,10 +75,13 @@ import {
   MACHINE_NAME_SELECTOR,
   MACHINE_NAME_TEXT_SELECTOR,
   MACHINE_PICKER_LABEL,
+  MENTION_COMMAND_DETAIL_SELECTOR,
+  MENTION_GROUP_HEADING_SELECTOR,
+  MENTION_LABEL_SELECTOR,
+  MENTION_MENU_SELECTOR,
   MENTION_NAME_LABEL_SELECTOR,
-  MENTION_NAME_SELECTOR,
-  MENTION_PLUGIN_ITEM_SELECTOR,
   MENTION_PLUGIN_LABEL_SELECTOR,
+  MENTION_PLUGIN_SUBTITLE_SELECTOR,
   PATH_LABEL_SELECTOR,
   PATH_MARK,
   PATH_TITLE_SELECTOR,
@@ -375,8 +378,35 @@ const MENTION_HINT_PREFIXES: Readonly<Record<string, readonly (readonly [prefix:
   SectionAdd: [["Section: ", "Sections"]],
   Paperclip: [["Attachment: ", "Attachments"]],
 };
-/** The label in a group's heading of the mention menu (composer `qv`), from the group's list of rows. */
-const MENTION_GROUP_HEADING = ":scope > span:first-child > span:first-child";
+/**
+ * A group of the composer's typeahead menus (composer `pO`, `gO`): its
+ * heading (`qv`, the label in `MENTION_GROUP_HEADING`), then its rows, in
+ * a list or, for more than 24 commands, a virtualized list (`mO`) whose
+ * rows sit one level deeper.
+ */
+const MENTION_GROUP = "[data-promptbox-typeahead-menu] .pb-1 > div";
+const MENTION_GROUP_HEADING = ":scope > div:first-child > span:first-child > span:first-child";
+/**
+ * bb's built-in plugins' mention providers (#312): the label bb heads
+ * their group with and writes before an item's label in its hint
+ * ("Tasks: <label>"), and the icon of their items (plugin-frontend `GA`:
+ * the item's own, else the plugin's branding icon): the tasks plugin's
+ * items have none and show its ListTodo, the docs plugin's FileText, the
+ * GitHub plugin's none and show its Github. A third-party provider's label
+ * is its plugin's content, kept as written.
+ */
+const BUILT_IN_MENTION_PROVIDERS: ReadonlyMap<string, string> = new Map([
+  ["Tasks", "ListTodo"],
+  ["Docs", "FileText"],
+  ["GitHub issues", "Github"],
+  ["GitHub pull requests", "Github"],
+]);
+/** The tasks plugin's provider, whose item's subtitle ends in the task's status (`mentionTaskSubtitle`). */
+const TASKS_MENTION_PROVIDER = "Tasks";
+/** bb's heading of the commands of origin `builtin` in the commands menu (composer `qc`, "agent-command"). */
+const BUILT_IN_COMMANDS_HEADING = "Commands";
+/** The command's row's details (`MENTION_COMMAND_DETAIL_SELECTOR`), from the row. */
+const MENTION_COMMAND_DETAILS = ":scope > div > :first-child + span.truncate + span.flex";
 const MENTION_PATH_PREFIXES: readonly string[] = ["Folder: ", "Thread storage: "];
 /**
  * A thread's row in the mention menu: its title after UserRound, the
@@ -2129,6 +2159,9 @@ export class Translator {
     if (placed === undefined) placed = this.accountLastUsed(node, english);
     if (placed === undefined) placed = this.usageNotice(node, english);
     if (placed === undefined) placed = this.providerNotice(node, english);
+    // bb's Tasks provider's item's subtitle in the mention menu: the
+    // tracker project as written, the status by its entry (#312).
+    if (placed === undefined) placed = this.mentionTaskSubtitle(node, english);
     if (placed !== undefined) {
       const next = placed ?? (ours ? english : null);
       if (next !== null) this.writeTranslation(node, english, next);
@@ -4294,16 +4327,15 @@ export class Translator {
    * in that shape is bb's. The project button's labels after its Folder
    * icon (`PROJECT_CONTROL_LABEL_SELECTOR`) are bb's Personal or "All
    * projects" outside the new thread screen when `projectFilterByBb` says so.
-   * A label of the composer's mention menu shaped as a plugin's mention
-   * item and its trailing span (`MENTION_PLUGIN_ITEM_SELECTOR`) are bb's,
-   * read the usual way, unless the row is a plugin's item
-   * (`mentionPluginRow`, #303): a command's name in the `/` menu.
+   * In the composer's typeahead menus (`MENTION_MENU_SELECTOR`) a row's
+   * label is never bb's (a name, a command's name); bb's are a group's
+   * heading but a third-party provider's label (`mentionHeadingByBb`,
+   * #312), a command's description and argument hint in bb's group of
+   * built-in commands (#313), and the subtitle of bb's Tasks provider's
+   * item, whose status the translator reads (`mentionTaskSubtitle`).
    */
   private namedByBb(element: Element): boolean {
-    if (element.matches(MENTION_PLUGIN_ITEM_SELECTOR) && !element.matches(MENTION_NAME_SELECTOR)) {
-      const row = element.closest(MENTION_ROW);
-      return row === null || !this.mentionPluginRow(row);
-    }
+    if (element.matches(MENTION_MENU_SELECTOR)) return this.mentionSlotByBb(element);
     if (element.matches(PROJECT_CONTROL_LABEL_SELECTOR)) {
       const control = element.closest(PROJECT_CONTROL);
       return control !== null && control.closest(NEW_THREAD_FOOTER) === null && this.projectFilterByBb(control);
@@ -4615,31 +4647,60 @@ export class Translator {
   /**
    * The translation of `english`, the `title` of a row of the composer's
    * mention menu, where the row's names decide it, or `null` to keep it as
-   * bb wrote it: a thread's (`mentionThreadHint`, #295) and a plugin's
-   * mention item's (`mentionPluginHint`, #303). `undefined` for any other
-   * element and hint, which go the usual way (a row of one of bb's kinds
-   * of a name, `mentionHintName`).
+   * bb wrote it: a thread's (`mentionThreadHint`, #295), a command's
+   * (`mentionCommandHint`, #313) and a plugin's mention item's
+   * (`mentionPluginHint`, #303, #312). `undefined` for any other element
+   * and hint, which go the usual way (a row of one of bb's kinds of a name,
+   * `mentionHintName`).
    */
   private mentionRowHint(element: Element, attribute: string, english: string): string | null | undefined {
     if (attribute !== "title" || !element.matches(MENTION_ROW)) return undefined;
     const thread = this.mentionThreadHint(element, english);
-    return thread !== undefined ? thread : this.mentionPluginHint(element, english);
+    if (thread !== undefined) return thread;
+    const command = this.mentionCommandHint(element, english);
+    return command !== undefined ? command : this.mentionPluginHint(element, english);
   }
 
   /**
-   * `null` to keep `english`, the `title` of a plugin's mention item's row
-   * (`mentionPluginRow`), as bb wrote it (#303): bb's
-   * "<provider>: <item>", the provider's label and its item's, neither of
-   * them bb's words to read around a name. `undefined` for any other row,
-   * for a row of one of bb's kinds shaped like it whose hint reads its
-   * kind's words around the label under bb's heading of the kind
-   * (`mentionHintName`: a project's "Project: <name>" under "Projects"),
-   * and for a hint the user's own entry reads as a whole (#191).
+   * The translation of `english`, the `title` of a row of the composer's
+   * commands menu (#313), or `null` to keep it as bb wrote it: bb's hint is
+   * the command's description, or its name where it has none (composer
+   * `gO`). A hint that is the row's label is a name (a command's, also a
+   * bare row's of the mention menu's shape), kept. A description is read
+   * the usual way only in bb's group of built-in commands
+   * (`BUILT_IN_COMMANDS_HEADING`), as the row's description is there; a
+   * skill's, a project's or a person's command's stays as written, but for
+   * the user's own entry for it as a whole (#191). `undefined` for any
+   * other row.
    */
-  private mentionPluginHint(element: Element, english: string): null | undefined {
-    if (!this.mentionPluginRow(element, english)) return undefined;
-    if (this.mentionHintName(element, "title", english) !== null || this.userLabel(element, element, english)) return undefined;
-    return null;
+  private mentionCommandHint(element: Element, english: string): string | null | undefined {
+    const label = element.querySelector(MENTION_ROW_LABEL);
+    if (label === null || !label.matches(MENTION_LABEL_SELECTOR)) return undefined;
+    if (english === this.englishTextOf(label, true, NAME_TEXT_LENGTH)) return null;
+    if (element.querySelector(MENTION_COMMAND_DETAILS) === null) return undefined;
+    if (this.mentionGroupHeading(element) === BUILT_IN_COMMANDS_HEADING) return undefined;
+    return this.userLabel(element, element, english) ? undefined : null;
+  }
+
+  /**
+   * The translation of `english`, the `title` of a plugin's mention item's
+   * row (`mentionProviderItem`), or `null` to keep it as bb wrote it:
+   * bb's "<provider>: <item>", the provider's label and its item's. The
+   * item's label is kept as written; the provider's is read only where it
+   * is bb's built-in plugin's (`mentionProvider`, #312), by its template
+   * around the label ("Tasks: {name}"), as the group's heading reads it;
+   * a third-party provider's hint stays whole (#303). `undefined` for any
+   * other row, for a row of one of bb's kinds shaped like it whose hint
+   * reads its kind's words around the label under bb's heading of the
+   * kind (`mentionHintName`: a project's "Project: <name>" under
+   * "Projects"), and for a hint the user's own entry reads as a whole
+   * (#191).
+   */
+  private mentionPluginHint(element: Element, english: string): string | null | undefined {
+    if (!this.mentionProviderItem(element, english) || this.userLabel(element, element, english)) return undefined;
+    if (this.mentionProvider(element, english) === null) return null;
+    const label = this.englishTextOf(element.querySelector(MENTION_ROW_LABEL)!, true, NAME_TEXT_LENGTH);
+    return this.wholeNameTemplate(english, label).output;
   }
 
   /**
@@ -4659,13 +4720,96 @@ export class Translator {
   }
 
   /**
-   * The heading of the group of the composer's mention menu that holds
-   * `row`, as bb wrote it (composer `pO`: the heading `qv`, then the rows'
-   * list), or `null` where the row has no such heading.
+   * Whether `row` is a plugin's mention provider's item (`mentionPluginRow`)
+   * and not a row of one of bb's kinds shaped like it, whose hint reads its
+   * kind's words around its label under bb's heading of the kind
+   * (`mentionHintName`).
+   */
+  private mentionProviderItem(row: Element, english = this.originalAttribute(row, "title")): boolean {
+    return english !== null && this.mentionPluginRow(row, english) && this.mentionHintName(row, "title", english) === null;
+  }
+
+  /**
+   * The label of bb's built-in plugin's mention provider whose item `row`
+   * is (#312), or `null`: a plugin's item (`mentionProviderItem`) under its
+   * group's heading that reads one of `BUILT_IN_MENTION_PROVIDERS`, led by
+   * that provider's icon, its hint "<heading>: <label>". A third-party
+   * provider of the same label whose items show the same icon reads as
+   * bb's: the markup has nothing else of the plugin.
+   */
+  private mentionProvider(row: Element, english = this.originalAttribute(row, "title")): string | null {
+    if (english === null || !this.mentionProviderItem(row, english)) return null;
+    const heading = this.mentionGroupHeading(row);
+    const icon = heading === null ? undefined : BUILT_IN_MENTION_PROVIDERS.get(heading);
+    if (icon === undefined || !english.startsWith(`${heading}: `)) return null;
+    const label = row.querySelector(MENTION_ROW_LABEL)!;
+    const lead = label.previousElementSibling;
+    return lead?.getAttribute("data-icon") === icon && !lead.hasAttribute("data-plugin-icon-asset") ? heading : null;
+  }
+
+  /**
+   * Whether `element`, a slot of the composer's typeahead menus
+   * (`MENTION_MENU_SELECTOR`), holds bb's words (`namedByBb`): a group's
+   * heading but a third-party provider's label (`mentionHeadingByBb`); a
+   * command's description and argument hint in bb's group of built-in
+   * commands (#313); bb's Tasks provider's item's subtitle, whose last
+   * piece, the status, is read (`mentionTaskSubtitle`, #312). Never a
+   * row's label.
+   */
+  private mentionSlotByBb(element: Element): boolean {
+    if (element.matches(MENTION_GROUP_HEADING_SELECTOR)) return this.mentionHeadingByBb(element);
+    const row = element.closest(MENTION_ROW);
+    if (row === null) return false;
+    if (element.matches(MENTION_COMMAND_DETAIL_SELECTOR)) return this.mentionGroupHeading(row) === BUILT_IN_COMMANDS_HEADING;
+    if (element.matches(MENTION_PLUGIN_SUBTITLE_SELECTOR)) return this.mentionProvider(row) === TASKS_MENTION_PROVIDER;
+    return false;
+  }
+
+  /**
+   * Whether `heading`, a group's heading in the composer's typeahead menus
+   * (`MENTION_GROUP_HEADING_SELECTOR`), is bb's (#312): the heading of one
+   * of bb's kinds or of commands (its first row no plugin's item), or a
+   * label of bb's built-in plugins' providers whose rows all are that
+   * provider's items (`mentionProvider`). A third-party provider's label
+   * is its plugin's content.
+   */
+  private mentionHeadingByBb(heading: Element): boolean {
+    const rows = heading.closest(MENTION_GROUP)?.querySelectorAll(MENTION_ROW) ?? [];
+    if (rows.length === 0 || !this.mentionProviderItem(rows[0]!)) return true;
+    const label = this.englishTextOf(heading, true);
+    if (!BUILT_IN_MENTION_PROVIDERS.has(label)) return false;
+    for (const row of rows) if (this.mentionProvider(row) !== label) return false;
+    return true;
+  }
+
+  /**
+   * The translation of `english`, the subtitle of bb's Tasks provider's
+   * item in the composer's mention menu (`MENTION_PLUGIN_SUBTITLE_SELECTOR`,
+   * #312): the tasks plugin writes "<tracker project> · <status>", the
+   * project a name kept as written, the status ("Backlog", "Todo", "In
+   * Progress", "Done", "Canceled") its word, read by an entry; `null` (as
+   * bb wrote it) where none reads it. `undefined` for any other text, and
+   * for a subtitle the user's own entries read as a whole (#191).
+   */
+  private mentionTaskSubtitle(node: Text, english: string): string | null | undefined {
+    const subtitle = node.parentElement;
+    if (subtitle?.localName !== "span" || !subtitle.matches(MENTION_PLUGIN_SUBTITLE_SELECTOR)) return undefined;
+    const row = subtitle.closest(MENTION_ROW);
+    if (row === null || this.mentionProvider(row) !== TASKS_MENTION_PROVIDER) return undefined;
+    if (this.userLabel(node, subtitle, english)) return undefined;
+    const at = english.lastIndexOf(MENTION_HINT_SEPARATOR) + MENTION_HINT_SEPARATOR.length;
+    if (at < MENTION_HINT_SEPARATOR.length || at === english.length) return null;
+    const output = resolveValue(this.dictionary, english.slice(at), null, this.contextAt(node, subtitle)).output;
+    return output === null ? null : `${english.slice(0, at)}${output}`;
+  }
+
+  /**
+   * The heading of the group of the composer's typeahead menus that holds
+   * `row`, as bb wrote it (composer `pO`, `gO`: the heading `qv`, then the
+   * rows' list), or `null` where the row has no such heading.
    */
   private mentionGroupHeading(row: Element): string | null {
-    const header = row.parentElement?.previousElementSibling ?? null;
-    const label = header?.querySelector(MENTION_GROUP_HEADING) ?? null;
+    const label = row.closest(MENTION_GROUP)?.querySelector(MENTION_GROUP_HEADING) ?? null;
     return label === null ? null : this.englishTextOf(label, true);
   }
 

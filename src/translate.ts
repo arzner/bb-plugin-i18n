@@ -215,9 +215,9 @@ export const MENTION_NAME_LABEL_SELECTOR = MENTION_NAME_ICONS.map(
  * bb's Personal from a person's project named "Personal": the label is
  * kept as written there too. A plugin's mention provider's item (#303) is
  * the provider's content, its label and its subtitle kept as written
- * (`MENTION_PLUGIN_ITEM_SELECTOR`), whatever its icon. bb's own words there
- * (the group headings, "No matching mentions", the relation badge) are no
- * such slot.
+ * (`MENTION_MENU_SELECTOR`), whatever its icon. bb's own words there
+ * ("No matching mentions", the relation badge) are no such slot; its group
+ * headings are read by the translator (`MENTION_GROUP_HEADING_SELECTOR`).
  */
 export const MENTION_NAME_SELECTOR = [
   MENTION_NAME_LABEL_SELECTOR,
@@ -226,43 +226,79 @@ export const MENTION_NAME_SELECTOR = [
 ].join(", ");
 
 /**
+ * The label of any row of the composer's typeahead menus (bb 0.52 composer
+ * `of`, #303, #313): the span right after the row's icon. In the mention
+ * menu (`@`, `pO`) every label is a name (a project's, a section's, a
+ * file's, an attachment's, a plugin's item's; a thread's title is
+ * `.bb-thread-title` and kept as any title); in the commands menu (`/` and
+ * `$`, `gO`) the command's name, an identifier a person types (bb's
+ * "handoff", a provider's "compact", a skill's, a project's, a person's
+ * or a plugin's), which no entry may reach. Kept whatever the icon.
+ */
+export const MENTION_LABEL_SELECTOR = `${MENTION_ROW_CONTENT} > :first-child + span.truncate:not(.bb-thread-title)`;
+
+/**
  * The label of a row of the composer's mention menu shaped as a plugin's
  * mention provider's item (bb 0.52 composer `pO` and `of`, `kind:
- * "plugin"`, #303; `MENTION_PLUGIN_ITEM_SELECTOR`): the span right after
- * the row's icon, which bb renders for any item's icon
- * (`PluginMentionItem.icon`: Zap by default, one of bb's icons, the
- * plugin's own, or an image's mask, `data-plugin-icon-asset`), the row's
- * last span or before a trailing span, the last. A thread's title is no
- * such span
- * (`.bb-thread-title`); a command's name with a description or an
- * argument hint has them after it in a `span.flex` of their own. A
- * command's name alone (the `/` menu, the same `of`) and a file's label
- * before its parent path (`span.truncate[dir="rtl"]`) have this shape too:
- * the translator tells a plugin's item by its hint (`namedByBb`,
- * `mentionPluginHint`).
+ * "plugin"`, #303): the label (`MENTION_LABEL_SELECTOR`) after the row's
+ * icon, which bb renders for any item's icon (`PluginMentionItem.icon`:
+ * Zap by default, one of bb's icons, the plugin's own, or an image's mask,
+ * `data-plugin-icon-asset`), the row's last span or before a trailing
+ * span, the last. A command's name with a description or an argument
+ * hint has them after it in a `span.flex` of their own
+ * (`MENTION_COMMAND_DETAIL_SELECTOR`). A command's name alone and a
+ * file's label before its parent path (`span.truncate[dir="rtl"]`) have
+ * this shape too: the translator tells a plugin's item by its hint
+ * (`mentionPluginRow`).
  */
 export const MENTION_PLUGIN_LABEL_SELECTOR = `${MENTION_ROW_CONTENT}:has(> span.truncate:last-child) > :first-child + span.truncate:not(.bb-thread-title)`;
 
 /**
- * A plugin's mention provider's item in the composer's mention menu (#303):
- * its label (`MENTION_PLUGIN_LABEL_SELECTOR`) and the subtitle it may trail
- * with (`PluginMentionItem.subtitle`, rendered like a thread's project, bb's
- * `uO`, the row's last span): an issue's or a document's title, a resource's
- * name, a note's folder, the provider's content, kept as written whatever
- * the item's icon. A row of this shape is a plugin's item only where its
- * hint is bb's "<provider>: <label>" (composer `Wv`), which the translator
- * reads as bb wrote it (`namedByBb`): a command's row in the `/` menu has
- * the command's name or description there, and its name is read as
- * before: the usual way, or kept where one of bb's icons of a name leads it
- * (a plugin's command may pick Folder, `MENTION_NAME_LABEL_SELECTOR`;
- * #313). A row of one of bb's kinds shaped the same way (a project's, a
- * section's, an attachment's, a file's at the top of its folder) keeps its
- * label anyway (`MENTION_NAME_LABEL_SELECTOR`). The provider's label, the
- * group's heading, is read the usual way.
+ * The subtitle a plugin's mention item may trail with
+ * (`PluginMentionItem.subtitle`, rendered like a thread's project, bb's
+ * `uO`, the row's last span, #303): an issue's repository, a document's
+ * vault and preview, a resource's place, the provider's content, kept as
+ * written whatever the item's icon. bb's own Tasks provider writes it as
+ * "<tracker project> · <status>" (the tasks plugin's `searchTasks`), the
+ * status one of its words: the translator reads that last piece there
+ * (`namedByBb`, `mentionTaskSubtitle`, #312).
  */
-export const MENTION_PLUGIN_ITEM_SELECTOR = [
-  MENTION_PLUGIN_LABEL_SELECTOR,
-  `${MENTION_ROW_CONTENT} > :first-child + span.truncate:not(.bb-thread-title) + span.truncate:not([dir]):last-child`,
+export const MENTION_PLUGIN_SUBTITLE_SELECTOR = `${MENTION_ROW_CONTENT} > :first-child + span.truncate:not(.bb-thread-title) + span.truncate:not([dir]):last-child`;
+
+/**
+ * A command's description and argument hint in the composer's commands
+ * menu (bb 0.52 composer `gO`, #313), each a span in the `span.flex` after
+ * the command's name. A skill's, a project's or a person's command's are
+ * their author's words, kept as written; bb's own built-in commands'
+ * ("Hand off to a new thread", "Compact context"), in the group bb heads
+ * "Commands" (origin `builtin`), are read the usual way (`namedByBb`).
+ */
+export const MENTION_COMMAND_DETAIL_SELECTOR = `${MENTION_ROW_CONTENT} > :first-child + span.truncate + span.flex > span`;
+
+/**
+ * The heading of a group of the composer's typeahead menus (composer `qv`,
+ * the group's first child; then its rows, in a list of their own or, past
+ * 24 commands, in a virtualized one), #312: bb's words ("Threads",
+ * "Projects", "Commands", "Skills", …) or a plugin's mention provider's
+ * label, the plugin's content, kept as written. bb's built-in plugins'
+ * providers ("Tasks", "Docs", "GitHub issues", "GitHub pull requests"),
+ * told by their label and the icon of their items, are bb's words
+ * (`namedByBb`).
+ */
+export const MENTION_GROUP_HEADING_SELECTOR =
+  "[data-promptbox-typeahead-menu] .pb-1 > div > div:first-child > span:first-child > span:first-child";
+
+/**
+ * The slots of the composer's typeahead menus that hold a name or someone
+ * else's words (#303, #312, #313): every row's label, a plugin's item's
+ * subtitle, a command's description and argument hint, a group's heading.
+ * The translator reads bb's own among them (`namedByBb`).
+ */
+export const MENTION_MENU_SELECTOR = [
+  MENTION_LABEL_SELECTOR,
+  MENTION_PLUGIN_SUBTITLE_SELECTOR,
+  MENTION_COMMAND_DETAIL_SELECTOR,
+  MENTION_GROUP_HEADING_SELECTOR,
 ].join(", ");
 
 /**
@@ -1386,9 +1422,11 @@ export const USER_CONTENT_SELECTOR = [
   ARCHIVED_GROUP_NAME_SELECTOR,
   // A project's, a section's, a folder's, a file's or an attachment's
   // name, a file's parent path and a thread's project in the composer's
-  // mention menu; a plugin's mention item's label and subtitle there.
+  // mention menu; a plugin's mention item's label and subtitle there, a
+  // command's name and a skill's or a person's description in the
+  // commands menu, a plugin's mention provider's label (#303, #312, #313).
   MENTION_NAME_SELECTOR,
-  MENTION_PLUGIN_ITEM_SELECTOR,
+  MENTION_MENU_SELECTOR,
   // The last crumb of a project's settings page: Settings › Projects ›
   // name (before the name is known, the crumbs end at "Projects").
   'li:has(> a[href$="/settings/projects"]) + li > [aria-current="page"]',

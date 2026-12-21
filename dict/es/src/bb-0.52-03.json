@@ -58,5 +58,15 @@
  {
   "en": "Waiting for machine connection",
   "es": "Esperando la conexión de la máquina"
+ },
+ {
+  "en": "Start fresh context in this thread",
+  "es": "Empezar con un contexto nuevo en este hilo",
+  "context": "server · provider-command-typeahead (a built-in command's description in the composer's / menu, #313)"
+ },
+ {
+  "en": "Compact context",
+  "es": "Compactar contexto",
+  "context": "server · provider-command-typeahead (a built-in command's description in the composer's / menu, #313)"
  }
 ]

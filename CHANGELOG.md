@@ -3,6 +3,31 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.67 (bb 0.52.0)
+
+- The composer's mention menu reads a plugin's mention provider's label
+  by who wrote it (#312). bb's built-in plugins' providers ("Tasks",
+  "Docs", "GitHub issues", "GitHub pull requests"), told by their group's
+  heading and the icon of their items (ListTodo, FileText, Github), read
+  in the language's words in the heading and now in each item's hint as
+  well, the item's label kept as written: «Задачи: TD-2 · Plan» (was
+  "Tasks: TD-2 · Plan"), by new templates "Tasks: {name}", "Docs:
+  {name}", "GitHub issues: {name}", "GitHub pull requests: {name}" in all
+  nine languages. bb's Tasks item's subtitle "<tracker project> ·
+  <status>" reads its status again, the project as written («Today ·
+  Бэклог»). A third-party provider's label is its plugin's content: its
+  group's heading stays as written ("Notes", no longer «Заметки»), like
+  its hint.
+- The composer's commands menu (`/`, `$`) never translates a command's
+  name (#313): bb's "handoff", a skill's "plan", a person's command are
+  identifiers. A skill's, a project's or a person's command's
+  description and argument hint (and the row's hint that repeats it) are
+  their author's words and stay as written; bb's built-in commands'
+  descriptions (the group bb heads "Commands") stay translated, also in
+  the virtualized list of more than 24 commands. "Start fresh context in
+  this thread" (/clear) and "Compact context" (/compact) are translated
+  in es, ko, pt-BR, uk and zh-TW too.
+
 ## 0.12.66 (bb 0.52.0)
 
 - Tests only, nothing changes for the user (#301). The check that every

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread is unavailable while its machine is being removed. Its history will be preserved. | Цей тред недоступний, поки його машина видаляється. Його історію буде збережено. | plugin-frontend (removing) | `src/bb-0.51-07.json` |
+| This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | Цей тред недоступний, поки очікується очищення машини. Повтори очищення в налаштуваннях машини або прибери машину без очищення, якщо її вже немає. | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
 | This thread only | Лише цей тред | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
 | This thread was deleted. | Цей тред видалено. | index (body) | `src/bb-0.51-07.json` |
 | This thread was forked from | Цей тред форкнуто з | thread-detail (bodyLead) | `src/bb-0.51-07.json` |

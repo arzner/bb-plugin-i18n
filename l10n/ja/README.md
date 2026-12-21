@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 224 |
+| templates | 228 |
 | hints with the name their place shows | 65 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
@@ -176,6 +176,10 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Attachment: `{name}` | 添付ファイル：`{name}` |
 | Folder: `{name}` | フォルダー：`{name}` |
 | Thread storage: `{name}` | スレッドのストレージ：`{name}` |
+| Tasks: `{name}` | タスク：`{name}` |
+| Docs: `{name}` | ドキュメント：`{name}` |
+| GitHub issues: `{name}` | GitHub の Issue：`{name}` |
+| GitHub pull requests: `{name}` | GitHub のプルリクエスト：`{name}` |
 | Environment: `{name}` | 環境：`{name}` |
 | Nothing to update on `{name}`. | `{name}` には更新がありません。 |
 | Nothing to update on all `{n}` machines. | `{n}` 台すべてのマシンに更新がありません。 |

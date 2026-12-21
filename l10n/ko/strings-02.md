@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Current: | 현재: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | 사용자 지정 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | 사용자 지정 에이전트 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
@@ -1011,6 +1012,5 @@
 | Loading earlier activity... | 이전 활동 불러오는 중… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading embedded HTML | 포함된 HTML 불러오는 중 | thread-detail (aria-label) | `src/bb-0.51-03.json` |
 | Loading environments | 환경 불러오는 중 | root-compose (text, label) | `src/bb-0.51-03.json` |
-| Loading file preview | 파일 미리 보기 불러오는 중 | workspace-route (aria-label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

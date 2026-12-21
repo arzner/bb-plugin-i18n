@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | 머신 정리가 대기 중이므로 이 스레드를 사용할 수 없습니다. 머신 설정에서 정리를 다시 시도하거나, 머신이 없어졌다면 정리 없이 제거하세요. | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
+| This thread only | 이 스레드만 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
 | This thread was deleted. | 이 스레드는 삭제되었습니다. | index (body) | `src/bb-0.51-07.json` |
 | This thread was forked from | 이 스레드의 포크 원본: | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread's model options are still loading. | 이 스레드의 모델 옵션을 아직 불러오는 중입니다. | thread-detail (text) | `src/bb-0.51-07.json` |

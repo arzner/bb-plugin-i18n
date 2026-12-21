@@ -756,6 +756,7 @@
 | Community | 社群 | SettingsView (title) | `src/bb-0.51-02.json` |
 | Compact a resting thread above this many tokens | 閒置對話超過此 token 數時壓縮 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Compact before resuming expired sessions | 繼續已過期的工作階段前先壓縮 | SettingsView (label) | `src/bb-0.51-02.json` |
+| Compact context | 壓縮上下文 |  | `src/bb-0.52-03.json` |
 | Compact first | 先壓縮 | thread-detail (label) | `src/bb-0.51-02.json` |
 | Compacted context | 已壓縮上下文 | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.51-11.json` |
 | Compacting context | 正在壓縮上下文 | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (pending) | `src/bb-0.51-11.json` |
@@ -1012,6 +1013,5 @@
 | Current (empty repo) | 目前（空存放庫） | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Current server | 目前伺服器 | plugin server-switcher (aria-label) | `src/bb-0.51-08.json` |
 | Current session | 目前工作階段 |  | `core.json` |
-| Current: | 目前： | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

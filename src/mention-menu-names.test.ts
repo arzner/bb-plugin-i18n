@@ -379,7 +379,7 @@ describe("which slots of the mention menu are a name (#291, #295, #303)", () => 
     expect(slots().label).toBe(kept);
   });
 
-  it("a path's parent, a thread's project; not its badge or the headings", () => {
+  it("a path's parent, a thread's project; not its badge", () => {
     document.body.innerHTML = list(
       group("Folder", [pathRow("row", "Plan/Plan", false)], "folder"),
       group("Threads", [threadRow("thread", "Plan", "Plan", "child thread")], "threads"),
@@ -387,8 +387,10 @@ describe("which slots of the mention menu are a name (#291, #295, #303)", () => 
     expect(slots()).toEqual({ label: true, path: true });
     expect(byId("thread-project").matches(USER_CONTENT_SELECTOR)).toBe(true);
     expect(byId("thread-badge").matches(USER_CONTENT_SELECTOR)).toBe(false);
-    expect(byId("folder").matches(USER_CONTENT_SELECTOR)).toBe(false);
-    expect(byId("threads").matches(USER_CONTENT_SELECTOR)).toBe(false);
+    // A group's heading is a candidate (a plugin's provider's label, #312);
+    // the translator reads bb's own (composer-menus.test.ts).
+    expect(byId("folder").matches(USER_CONTENT_SELECTOR)).toBe(true);
+    expect(byId("threads").matches(USER_CONTENT_SELECTOR)).toBe(true);
   });
 
   it("a plugin item's trailing subtitle, as its label (#303)", () => {
