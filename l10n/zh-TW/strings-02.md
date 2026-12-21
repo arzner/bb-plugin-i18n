@@ -667,7 +667,7 @@
 | Filter changed files by path | 依路徑篩選已變更的檔案 | plugin git (aria-label) | `src/bb-0.52-04.json` |
 | Filter development storage | 篩選開發儲存空間 | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
 | Filter files | 篩選檔案 | plugin git, plugin monaco-editor (aria-label) | `src/bb-0.51-09.json` |
-| Filter files, e.g. \*.md, docs/\*\*, !\*.test.ts | 篩選檔案，例如 \*.md、docs/\*\*、!\*.test.ts | plugin git (placeholder) | `src/bb-0.52-04.json` |
+| Filter files, e.g. \*.md, docs/\*\*, !\*.test.ts | 篩選檔案，例如 \*.md, docs/\*\*, !\*.test.ts | plugin git (placeholder) | `src/bb-0.52-04.json` |
 | Filter files… | 篩選檔案… | plugin monaco-editor (placeholder) | `src/bb-0.51-09.json` |
 | Filter plugins by category | 依類別篩選外掛 | ToolsView (mobileTitle) | `src/bb-0.51-03.json` |
 | Filter plugins by category: All categories | 依類別篩選外掛：所有類別 |  | `src/bb-0.52-05.json` |

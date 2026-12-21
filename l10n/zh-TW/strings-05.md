@@ -162,7 +162,7 @@
 | The GitHub pull request for each environment's current branch, keyed by environment id. | 每個環境目前分支的 GitHub Pull Request，以環境 ID 為鍵。 | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-06.json` |
 | The in-app web browser runs in the bb desktop app. Open this thread there to browse the web. | 應用程式內網頁瀏覽器在 bb 桌面應用程式中執行。請在桌面應用程式中開啟此對話以瀏覽網頁。 | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
 | the interaction failed | *kept in English on purpose* | plugin provider-claude-code, plugin provider-pi (message) | `src/bb-0.51-11.json` |
-| The key is kept sealed on this bb server and is not shown again. | 金鑰會加密保存在此 bb 伺服器上，且不會再次顯示。 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| The key is kept sealed on this bb server and is not shown again. | 金鑰會加密儲存在此 bb 伺服器上，且不會再次顯示。 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | The latest search failed. The page shows saved catalog results. | 最近一次搜尋失敗。頁面顯示的是已儲存的目錄結果。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | The message being edited is no longer available. | 正在編輯的訊息已無法使用。 | thread-detail (description, text) | `src/bb-0.51-06.json` |
 | The message left the queue before the edit was saved. | 在編輯儲存之前，訊息已離開佇列。 | thread-detail (description) | `src/bb-0.51-06.json` |

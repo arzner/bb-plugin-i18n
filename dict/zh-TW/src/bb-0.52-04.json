@@ -401,7 +401,7 @@
  },
  {
   "en": "Filter files, e.g. *.md, docs/**, !*.test.ts",
-  "zh-TW": "篩選檔案，例如 *.md、docs/**、!*.test.ts"
+  "zh-TW": "篩選檔案，例如 *.md, docs/**, !*.test.ts"
  },
  {
   "en": "Finish signing in on",
@@ -949,7 +949,7 @@
  },
  {
   "en": "The key is kept sealed on this bb server and is not shown again.",
-  "zh-TW": "金鑰會加密保存在此 bb 伺服器上，且不會再次顯示。"
+  "zh-TW": "金鑰會加密儲存在此 bb 伺服器上，且不會再次顯示。"
  },
  {
   "en": "The sign-in did not finish.",
