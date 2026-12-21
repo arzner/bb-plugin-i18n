@@ -131,6 +131,17 @@ conectar», «Ela se fecha sozinha».
 | instructions | instruções | "Custom instructions" → «Instruções próprias» |
 | tailnet | tailnet | |
 | account | conta | |
+| pool (the Account Pooler's pool of accounts) | pool | o pool: «Nenhuma conta no pool», «Cada máquina acessa o pool…» |
+| quota (a provider's usage quota) | cota | «cota semanal»; the Account Pooler's option "Expiring quota first" is «Cota a expirar» (a select of 110 px) |
+| account selection (the Account Pooler's strategies, a select of 110 px) | Até o limite, Voltar à primeira, Dividir carga, Cota a expirar | "Stay until limit", "Back to first", "Spread load", "Expiring quota first"; the longest, «Voltar à primeira», is about 100 px at bb's 12 px |
+| token (a machine's token to the pool); Rotate | token; «Renovar» | the old token keeps working ten minutes |
+| failover; metered fallback (an API key the pool uses last) | failover («ordem de failover»); «reserva paga por uso» | |
+| threshold | limiar | «Limiar de troca de cota» |
+| subscription (a provider's plan) | assinatura | «Conectado com assinatura» |
+| model provider (bb harness) | provedor de modelos | |
+| run (of an automation) | execução | "Runs" → «Execuções», "Run now" → «Executar agora», "Next run" → «Próxima execução» |
+| template (an automation template) | template | «modelo» is the AI model |
+| expose (a port, bb connect) | expor | «Expor uma porta» |
 | sign in / sign out | entrar / sair | «fazer login» in running text where it reads better |
 | repository | repositório | |
 | phone | celular | |
@@ -191,6 +202,11 @@ Brazilian documentation writes them; merge is Portuguese («mesclar»).
 | upstream | upstream |
 | push / pull | push / pull (fazer push, fazer pull) |
 | uncommitted | sem commit |
+| committed (changes) | com commit |
+| untracked | não rastreado |
+| ahead / behind (a branch against its merge base) | À frente / Atrás |
+| unified / split (the diff view) | Unificado / Dividido |
+| whitespace | espaços em branco |
 
 ## Actions (buttons: infinitive, no period)
 
@@ -510,6 +526,17 @@ the format is described in the README ("Templates with numbers and names").
     “Marketplace “{name}” adicionado” with “{n} plugin listado. Adicionar um marketplace não instala nada.|{n} plugins listados. Adicionar um marketplace não instala nada.”, and its remove dialog “Remover o marketplace “{name}”?” (the
     marketplace's name as written).
 
+15. **bb harness's sign-in status, the bulk-archive notice and a plugin
+    command's description** (#161): «Conectado com chave de API, {n}
+    modelo|…{n} modelos», also «Conectado com assinatura, …» and
+    «Conectado, …»; without models an exact entry per status, «…, mas este
+    provedor não oferece modelos para esse tipo de login». «{n} conversa
+    arquivada|{n} conversas arquivadas». "Plugin: <id>" (Settings →
+    Keyboard) reads «Plugin: {name}», the same as English; the template
+    keeps the line out of the missing-strings report. A hint bb builds
+    around a task's status names it as the status shows: «Mudar status,
+    atual: Concluído».
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/pt-BR/rows.json`;
@@ -571,6 +598,11 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     «2 comandos» (not «Em execução»). Approval groups of
     several kinds: «Aguardando aprovação para 1 comando, 2 alterações de
     arquivos», «Negado: 1 comando, 1 ferramenta».
+
+11. **bb connect with remote access off** (#161): «Este bb continua
+    conectado à sua conta bb. Ative o acesso remoto para acessá-lo de novo»
+    + «em me.getbb.app» + «.»: bb's order, with " at" translated in the
+    address's piece.
 
 ## Decisions
 

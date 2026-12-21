@@ -6,12 +6,107 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't prepare a reconnect command. | 재연결 명령을 준비할 수 없습니다. | MachineRenameDialog (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't prepare an enrollment command. | 등록 명령을 준비할 수 없습니다. | AddMachineDialog (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't reach getbb.app for a pairing code. bb keeps trying. | 페어링 코드를 받기 위해 getbb.app에 접속할 수 없습니다. bb가 계속 시도합니다. | plugin connect (text) | `src/bb-0.52-04.json` |
+| Couldn't reach getbb.app to start sign-in. Check your connection, then try again. | 로그인을 시작하기 위해 getbb.app에 접속할 수 없습니다. 연결을 확인한 다음 다시 시도하세요. | plugin connect (text) | `src/bb-0.52-04.json` |
+| Couldn't reach getbb.app. | getbb.app에 접속할 수 없습니다. | plugin connect (lead) | `src/bb-0.52-04.json` |
+| Couldn't reach getbb.app. Check your connection, then try again. | getbb.app에 접속할 수 없습니다. 연결을 확인한 다음 다시 시도하세요. | plugin bb-account (network) | `src/bb-0.51-08.json` |
+| Couldn't reach the Connect service to create a code — check your connection, then try again. | 코드를 만들기 위해 Connect 서비스에 접속할 수 없습니다. 연결을 확인한 다음 다시 시도하세요. | plugin connect (text) | `src/bb-0.52-04.json` |
+| Couldn't read changes in | 변경 사항을 읽을 수 없음: | plugin git (text) | `src/bb-0.52-04.json` |
+| Couldn't read Tailscale | Tailscale을 읽을 수 없음 | plugin tailscale (title) | `src/bb-0.51-08.json` |
+| Couldn't read this folder. | 이 폴더를 읽을 수 없습니다. | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't remove app link approval | 앱 링크 승인을 제거할 수 없음 | SettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't remove the Tailscale Serve mapping | Tailscale Serve 매핑을 제거할 수 없음 | plugin tailscale (text) | `src/bb-0.51-08.json` |
+| Couldn't rename the machine. | 머신 이름을 변경할 수 없습니다. | MachineSettingsView, SettingsView (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't save the address. | 주소를 저장할 수 없습니다. | AddMachineDialog (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't send the code. Try again. | 코드를 보낼 수 없습니다. 다시 시도하세요. | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
+| Couldn't set up Tailscale Serve | Tailscale Serve를 설정할 수 없음 | plugin tailscale (text) | `src/bb-0.51-08.json` |
+| Couldn't start terminal | 터미널을 시작할 수 없음 | ThreadTerminalPanel (text) | `src/bb-0.51-02.json` |
+| Couldn't start the bb update. | bb 업데이트를 시작할 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
+| Couldn't start the move. | 이전을 시작할 수 없습니다. | MachineRenameDialog (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't transcribe your recording | 녹음을 받아쓸 수 없음 | thread-and-compose (text) | `src/bb-0.51-02.json` |
+| Couldn’t check usage for this account. | 이 계정의 사용량을 확인할 수 없습니다. |  | `core.json` |
+| Couldn’t check usage for this account. Showing last update. | 이 계정의 사용량을 확인할 수 없습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
+| Couldn’t check whether machines can reach this server. | 머신이 이 서버에 접속할 수 있는지 확인할 수 없습니다. | AddMachineDialog (text) | `src/bb-0.51-02.json` |
+| Couldn’t clean up leftover worktrees | 남은 워크트리를 정리할 수 없음 | plugin storage-retention (worktrees) | `src/bb-0.51-08.json` |
+| Couldn’t delete archived thread files | 보관된 스레드 파일을 삭제할 수 없음 | plugin storage-retention (archivedFileCleanup) | `src/bb-0.51-08.json` |
+| Couldn’t delete development data | 개발 데이터를 삭제할 수 없음 | plugin storage-retention (development, failed) | `src/bb-0.51-08.json` |
+| Couldn’t delete large archived files | 보관된 대용량 파일을 삭제할 수 없음 | plugin storage-retention (largeFileCleanup) | `src/bb-0.51-08.json` |
+| Couldn’t delete orphaned files | 분리된 파일을 삭제할 수 없음 | plugin storage-retention (orphans) | `src/bb-0.51-08.json` |
+| Couldn’t delete thread files | 스레드 파일을 삭제할 수 없음 | plugin storage-retention (failed) | `src/bb-0.51-08.json` |
+| Couldn’t delete thread from cold storage | 콜드 스토리지에서 스레드를 삭제할 수 없음 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Couldn’t load cold storage | 콜드 스토리지를 불러올 수 없음 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Couldn’t load threads | 스레드를 불러올 수 없음 | ThreadSearchPaletteMode (text) | `src/bb-0.51-02.json` |
+| Couldn’t load usage. | 사용량을 불러올 수 없습니다. | plugin provider-usage (loadFailed) | `src/bb-0.51-08.json` |
+| Couldn’t refresh plugins. | 플러그인을 새로 고칠 수 없습니다. | ToolsView (text) | `src/bb-0.51-02.json` |
+| Couldn’t refresh retention settings | 보존 설정을 새로 고칠 수 없음 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Couldn’t refresh usage. | 사용량을 새로 고칠 수 없습니다. | plugin provider-usage (error) | `src/bb-0.51-08.json` |
+| Couldn’t refresh. Showing last update. | 새로 고칠 수 없습니다. 마지막 업데이트를 표시합니다. | plugin provider-usage (refreshFailed) | `src/bb-0.51-08.json` |
+| Couldn’t remove worktree | 워크트리를 제거할 수 없음 | plugin storage-retention (failed, text) | `src/bb-0.51-08.json` |
+| Couldn’t remove worktrees | 워크트리를 제거할 수 없음 | plugin storage-retention (externalWorktrees) | `src/bb-0.51-08.json` |
+| Couldn’t restore thread | 스레드를 복원할 수 없음 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Couldn’t save setting | 설정을 저장할 수 없음 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Couldn’t start storage scan | 저장 공간 검사를 시작할 수 없음 | plugin storage-retention (failed) | `src/bb-0.51-08.json` |
+| Couldn’t sync tabs | 탭을 동기화할 수 없음 | thread-and-compose (text) | `src/bb-0.51-02.json` |
+| Couldn’t sync UI preferences | UI 환경설정을 동기화할 수 없음 | index (text) | `src/bb-0.51-02.json` |
+| Count | 개수 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Create | 만들기 | SettingsView, plugin tasks (text) | `src/bb-0.51-02.json` |
+| Create a commit from the current uncommitted changes. | 현재 커밋하지 않은 변경 사항으로 커밋을 만듭니다. | plugin git (text) | `src/bb-0.52-04.json` |
+| Create a new, distinct bb skill using the skills.sh entry below as a reference. | 아래 skills.sh 항목을 참고하여 별개의 새 bb 스킬을 만드세요. | plugin skills (text) | `src/bb-0.51-02.json` |
+| Create a personal directory without a project. | 프로젝트 없이 개인 디렉터리를 만듭니다. | plugin environment-personal-workspace (description) | `src/bb-0.51-11.json` |
+| Create a plugin | 플러그인 만들기 | index (label) | `src/bb-0.51-02.json` |
+| Create a plugin options | ‘플러그인 만들기’ 옵션 |  | `src/bb-0.52-04.json` |
+| Create a project first — labels are project-scoped. | 먼저 프로젝트를 만드세요. 레이블은 프로젝트 단위입니다. | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Create a project to start tracking tasks and dispatching work to agents. | 작업을 추적하고 에이전트에게 작업을 배정하려면 프로젝트를 만드세요. | plugin tasks (description) | `src/bb-0.51-08.json` |
+| Create a sandbox in your Modal account. | Modal 계정에 샌드박스를 만듭니다. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| Create a section for threads. | 스레드용 섹션을 만듭니다. | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Create a task with a title, description, attributes, and attachments. | 제목, 설명, 속성, 첨부 파일이 있는 작업을 만듭니다. | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Create a worktree for this thread | 이 스레드용 워크트리 만들기 | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
+| Create a worktree from default | 기본 브랜치에서 워크트리 만들기 |  | `core.json` |
+| Create an isolated Git worktree for your changes. | 변경 사항을 위한 격리된 Git 워크트리를 만듭니다. | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
+| Create and change BB plugins and SDK extensions. | BB 플러그인과 SDK 확장을 만들고 변경합니다. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
+| Create and improve BB skills. | BB 스킬을 만들고 개선합니다. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
+| Create and manage the places where threads run. | 스레드가 실행되는 위치를 만들고 관리합니다. | index, marketplace (description) | `src/bb-0.51-02.json` |
+| Create and manage where threads run, locally or in the cloud. | 로컬이나 클라우드에서 스레드가 실행되는 위치를 만들고 관리합니다. | index, marketplace (description) | `src/bb-0.51-02.json` |
+| Create folder | 폴더 만들기 | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-02.json` |
+| Create issue | 이슈 만들기 | plugin github (text) | `src/bb-0.51-08.json` |
+| Create it | 만들기 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Create more | 계속 만들기 | plugin tasks (label) | `src/bb-0.51-08.json` |
+| Create new folder | 새 폴더 만들기 | RemotePathBrowser (aria-label) | `src/bb-0.51-02.json` |
+| Create new thread (Enter) | 새 스레드 만들기(Enter) | thread-detail (submitTitle) | `src/bb-0.51-02.json` |
+| Create preset | 프리셋 만들기 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Create project | 프로젝트 만들기 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Create section | 섹션 만들기 | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| Create task | 작업 만들기 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Create the first commit in this checkout to create or switch branches. | 브랜치를 만들거나 전환하려면 이 작업 사본에 첫 커밋을 만드세요. | plugin environment-project-checkout (guidance) | `src/bb-0.51-08.json` |
+| Create the first task to start tracking work. | 작업 추적을 시작하려면 첫 작업을 만드세요. | plugin tasks (description) | `src/bb-0.51-08.json` |
+| Create “ | 만들기: “ | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Created | 생성 | ProjectDetailSettingsView, thread-detail (created, label, text) | `src/bb-0.51-02.json` |
+| Created at | 생성 시각 | ThreadSearchPaletteMode, plugin thread-list (label) | `src/bb-0.51-02.json` |
+| Created task | 작업 만듦 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Creating | 만드는 중 | thread-detail (created, text) | `src/bb-0.51-02.json` |
+| Creating commit | 커밋 만드는 중 | plugin git (text) | `src/bb-0.52-04.json` |
+| Creating task | 작업 만드는 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Creating the sandbox… | 샌드박스를 만드는 중… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Creating thread | 스레드 만드는 중 | root-compose (text) | `src/bb-0.51-02.json` |
+| Creating... | 만드는 중… | root-compose (text) | `src/bb-0.51-02.json` |
+| Creating… | 만드는 중… | plugin github (text) | `src/bb-0.51-08.json` |
+| CSV view mode | CSV 보기 모드 | FilePreview (text) | `src/bb-0.51-01.json` |
+| Current | 현재 | plugin environment-project-checkout (prefix) | `src/bb-0.51-08.json` |
+| Current ( | 현재( | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
+| Current (detached) | 현재(분리됨) | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
+| Current (empty repo) | 현재(빈 리포지토리) | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
+| Current server | 현재 서버 | plugin server-switcher (aria-label) | `src/bb-0.51-08.json` |
+| Current session | 현재 세션 |  | `core.json` |
+| Current: | 현재: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | 사용자 지정 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | 사용자 지정 에이전트 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | Custom date and time | 사용자 지정 날짜 및 시간 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Custom environments, machine plugins, and browser control | 사용자 지정 환경, 머신 플러그인, 브라우저 제어 | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Custom instructions | 사용자 지정 지침 | marketplace, plugin custom-instructions, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.51-08.json` |
+| Custom schedule | 사용자 지정 일정 | plugin automations (text) | `src/bb-0.52-04.json` |
 | Custom section ids that are collapsed. | 접혀 있는 사용자 지정 섹션 ID입니다. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Custom theme name collides with a built-in palette id | 사용자 지정 테마 이름이 기본 제공 팔레트 ID와 겹칩니다 | index (text) | `src/bb-0.51-02.json` |
 | Custom theme names may use letters, digits, '.', '\_', and '-' and cannot start with '.' | 사용자 지정 테마 이름에는 문자, 숫자, '.', '\_', '-'를 쓸 수 있으며 '.'으로 시작할 수 없습니다 | index (text) | `src/bb-0.51-02.json` |
@@ -36,6 +131,7 @@
 | Date | 날짜 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-02.json` |
 | Days to retain completed workflow data (1-3650). | 완료된 워크플로 데이터를 보존할 일수(1-3650)입니다. | plugin workflows (description) | `src/bb-0.51-11.json` |
 | Debug sandboxes are ephemeral: they run the saved image for 30 minutes and carry no machine secrets. | 디버그 샌드박스는 일시적입니다. 저장된 이미지를 30분 동안 실행하며 머신 시크릿을 가지지 않습니다. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| December | 12월 | plugin automations (text) | `src/bb-0.52-04.json` |
 | December 2, 2026 | 2026년 12월 2일 | SettingsView (date) | `src/bb-0.51-02.json` |
 | Decline | 거절 | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +1 (text, label) | `src/bb-0.51-08.json` |
 | Default | 기본값 | ModelReasoningMenu, SettingsView, ToolsView +6 (text, default, label +2) | `src/bb-0.51-02.json` |
@@ -58,6 +154,8 @@
 | Delegate your backlog and get briefed on only what needs you. | 밀린 작업을 맡기고 직접 처리해야 할 일만 보고받으세요. | thread-detail (hook) | `src/bb-0.51-02.json` |
 | Delete | 삭제 | QueuedMessagesList, index, plugin agent-annotations +7 (text, label, title) | `src/bb-0.51-02.json` |
 | Delete archived threads | 보관된 스레드 삭제 | plugin storage-retention (deleteAfterDays, label) | `src/bb-0.51-08.json` |
+| Delete automation | 자동화 삭제 | plugin automations (text) | `src/bb-0.52-04.json` |
+| Delete automation? | 자동화를 삭제하시겠습니까? | plugin automations (text) | `src/bb-0.52-04.json` |
 | Delete cached plugin versions that no installed plugin uses, such as versions left by earlier bb releases. | 이전 bb 릴리스가 남긴 버전처럼 설치된 플러그인이 사용하지 않는 캐시된 플러그인 버전을 삭제합니다. | app-command-metadata (text) | `src/bb-0.51-02.json` |
 | Delete development data when its checkout is removed | 작업 사본이 제거되면 개발 데이터 삭제 | plugin storage-retention (aria-label, text, deleteDevDataOnCheckoutRemoval) | `src/bb-0.51-08.json` |
 | Delete folder | 폴더 삭제 | plugin tasks (confirmLabel) | `src/bb-0.51-08.json` |
@@ -89,7 +187,9 @@
 | Delivering permissions | 권한 전달 중 | thread-detail (text) | `src/bb-0.51-02.json` |
 | Delivery | 전달 | ToolsView, plugin plugin-api-docs (text) | `src/bb-0.51-02.json` |
 | Deny | 거부 | thread-detail (text) | `src/bb-0.51-02.json` |
+| Dependency drift | 오래된 의존성 | plugin automations (label) | `src/bb-0.52-04.json` |
 | Deploys | 배포 | ToolsView (label) | `src/bb-0.51-02.json` |
+| Deprecation notice | 지원 중단 알림 |  | `src/bb-0.52-04.json` |
 | Describe a product flow and compare working prototypes side by side. | 제품 흐름을 설명하고 작동하는 프로토타입을 나란히 비교하세요. | thread-detail (hook) | `src/bb-0.51-02.json` |
 | Describe the plugin you want to build… | 만들고 싶은 플러그인을 설명하세요… | ToolsView (placeholder) | `src/bb-0.51-02.json` |
 | Description (markdown) | 설명(Markdown) | plugin github (placeholder) | `src/bb-0.51-08.json` |
@@ -126,6 +226,7 @@
 | Didn't respond in time. | 제시간에 응답하지 않았습니다. | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Diff | diff | plugin git, plugin plugin-api-docs, plugin theme-preview (text, title) | `src/bb-0.51-08.json` |
 | Diff filtering, safer archiving, and plugin safe mode | diff 필터링, 더 안전한 보관, 플러그인 안전 모드 | SettingsView (headline) | `src/bb-0.51-02.json` |
+| Diff settings | diff 설정 | plugin git (aria-label) | `src/bb-0.52-04.json` |
 | Diff too large to inline — | diff가 너무 커서 인라인으로 표시할 수 없음 — | plugin github (text) | `src/bb-0.51-08.json` |
 | Diffs | diff | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-02.json` |
 | Direct download for Android phones | Android 휴대폰용 직접 다운로드 |  | `src/bb-0.51-02.json` |
@@ -178,6 +279,7 @@
 | Document content | 문서 내용 | plugin docs (aria-label) | `src/bb-0.51-08.json` |
 | Document copied | 문서 복사됨 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Document metadata | 문서 메타데이터 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Don't have the app yet? | 아직 앱이 없나요? | plugin connect (text) | `src/bb-0.52-04.json` |
 | Don't see your agent? bb picks up other ACP agents once you have them installed. | 에이전트가 보이지 않나요? 다른 ACP 에이전트를 설치하면 bb가 자동으로 인식합니다. | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Don't work in a project | 프로젝트 없이 작업 | root-compose (text) | `src/bb-0.51-02.json` |
 | Done | 완료 | MachineRenameDialog, ServerMoveOverlayController, SettingsView +6 (aria-label, text, done +1) | `src/bb-0.51-02.json` |
@@ -202,6 +304,8 @@
 | Due date | 마감일 | plugin tasks (aria-label, text, due) | `src/bb-0.51-08.json` |
 | e.g. Sonnet · high | 예: Sonnet · high | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
 | e.g. Tasks Plugin | 예: Tasks Plugin | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
+| Each machine reaches the pool with its own token. Rotate one if it may have leaked; the old token keeps working for ten minutes. | 각 머신은 자체 토큰으로 풀에 접속합니다. 토큰이 유출되었을 수 있으면 교체하세요. 이전 토큰은 10분 동안 계속 작동합니다. | plugin account-pool (description) | `src/bb-0.52-04.json` |
+| Each new code works once. | 새 코드는 각각 한 번만 사용할 수 있습니다. | plugin connect (text) | `src/bb-0.52-04.json` |
 | Each project's labels, keyed by project id. Unknown projects have no labels. | 프로젝트 ID별 각 프로젝트의 레이블입니다. 알 수 없는 프로젝트에는 레이블이 없습니다. | plugin tasks (experimental\_description) | `src/bb-0.51-08.json` |
 | Each sidebar pane must reference one unique tab group | 각 사이드바 창은 고유한 탭 그룹 하나를 참조해야 합니다 | ThreadSecondaryPanel (message) | `src/bb-0.51-02.json` |
 | Earlier messages stay in the thread for you to read. The agent doesn't see them. | 이전 메시지는 읽을 수 있도록 스레드에 남습니다. 에이전트는 이 메시지를 보지 못합니다. | SettingsView (description) | `src/bb-0.51-02.json` |
@@ -216,7 +320,9 @@
 | Edit message | 메시지 편집 | thread-detail (compactPromptPlaceholder, label, promptPlaceholder +1) | `src/bb-0.51-02.json` |
 | Edit path | 경로 편집 | RemotePathBrowser (aria-label) | `src/bb-0.51-02.json` |
 | Edit preset | 프리셋 편집 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Edit prompt | 프롬프트 편집 | plugin automations (label, tooltipLabel) | `src/bb-0.52-04.json` |
 | Edit title | 제목 편집 | plugin prompt-library (aria-label) | `src/bb-0.51-08.json` |
+| Edit with chat | 채팅으로 편집 | plugin automations (label, tooltipLabel) | `src/bb-0.52-04.json` |
 | Edited | 편집됨 | thread-detail (edited, text) | `src/bb-0.51-02.json` |
 | Edited file | 파일 편집함 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Edited files | 파일 편집함 | plugin provider-acp, plugin provider-codex (completed) | `src/bb-0.51-11.json` |
@@ -228,6 +334,7 @@
 | Editing notebook | 노트북 편집 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Editing… | 편집하는 중… | QueuedMessagesList (text) | `src/bb-0.51-02.json` |
 | Edits | 편집 | thread-and-compose (text) | `core.json` |
+| Email | 이메일 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Empty | 비어 있음 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Empty file. | 빈 파일입니다. | FilePreview (message) | `src/bb-0.51-02.json` |
 | Empty projects | 빈 프로젝트 | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -262,6 +369,7 @@
 | Enter Stand-in API key | Stand-in API 키 입력 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later. | Enter는 실행 중인 턴에 바로 끼어듭니다. Command+Enter(Windows와 Linux에서는 Ctrl+Enter)는 나중에 실행할 후속 메시지를 추가합니다. | SettingsView (description) | `src/bb-0.51-02.json` |
 | Enter this code | 이 코드 입력 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
+| Enter this code at | 다음에서 이 코드를 입력하세요: | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Enter this code on the other device's sign-in screen. | 다른 기기의 로그인 화면에 이 코드를 입력하세요. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Enter values | 값 입력 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Entered plan mode | 계획 모드 진입함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
@@ -294,6 +402,7 @@
 | Error | 오류 | plugin account-pool, thread-detail (label, text) | `src/bb-0.51-02.json` |
 | error | 오류<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written | `context.json` |
 | Error details | 오류 세부 정보 | index (text) | `src/bb-0.51-02.json` |
+| Error event | 오류 이벤트 |  | `src/bb-0.52-04.json` |
 | Estimated context | 예상 컨텍스트 | thread-detail (text) | `src/bb-0.51-02.json` |
 | Even with main | main과 같음 |  | `src/bb-0.51-11.json` |
 | Every agent, in every project. | 모든 프로젝트의 모든 에이전트. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
@@ -311,6 +420,7 @@
 | Exercise and inspect bb plugin API surfaces during development. | 개발 중에 bb 플러그인 API 화면 요소를 실행하고 살펴봅니다. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-08.json` |
 | Exhausted | 한도 소진 |  | `core.json` |
 | Existing environment id, or a folder path on the calling thread's machine (hostless threads must pass --host) | 기존 환경 ID 또는 호출한 스레드의 머신에 있는 폴더 경로(호스트가 없는 스레드는 --host 필요) | plugin automations (description) | `src/bb-0.52-02.json` |
+| Existing thread | 기존 스레드 | plugin automations (value) | `src/bb-0.52-04.json` |
 | Existing worktree | 기존 워크트리 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Existing worktree: | 기존 워크트리: | plugin environment-git-worktree (label) | `src/bb-0.51-08.json` |
 | exit code | 종료 코드 | TerminalOutputBlock (text) | `src/bb-0.51-07.json` |
@@ -318,6 +428,7 @@
 | Exit handoff | 인계 종료 | thread-and-compose, thread-detail (aria-label) | `src/bb-0.51-02.json` |
 | Exit plan mode | 계획 모드 종료 | thread-detail (label) | `src/bb-0.51-02.json` |
 | Expand | 펼치기 | TimelineFileDiffBlock, plugin browser-automation, plugin git +2 (text, title) | `src/bb-0.51-02.json` |
+| Expand all files | 모든 파일 펼치기 | plugin git (text) | `src/bb-0.52-04.json` |
 | Expand browser preview | 브라우저 미리 보기 확대 | plugin browser-automation (aria-label) | `src/bb-0.51-08.json` |
 | Expand context | 컨텍스트 펼치기 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 | Expand Personal section | ‘개인’ 섹션 펼치기 |  | `core.json` |
@@ -330,18 +441,25 @@
 | Experimental | 실험적 | plugin-display-name (label) | `src/bb-0.51-02.json` |
 | experimental\_popups\[\].component | *kept in English on purpose* | index (composerCustomizations) | `src/bb-0.51-07.json` |
 | Experiments | 실험 기능 | index (label) | `src/bb-0.51-02.json` |
+| Expired automation; edit to reschedule | 만료된 자동화. 다시 예약하려면 편집하세요 | plugin automations (label) | `src/bb-0.52-04.json` |
+| Expired — edit to reschedule | 만료됨 — 다시 예약하려면 편집하세요 | plugin automations (text) | `src/bb-0.52-04.json` |
 | Expires in | 만료까지 | AddMachineDialog (text) | `src/bb-0.51-02.json` |
+| Expiring quota first | 만료 임박 우선 | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
 | Explore plugin capabilities | 플러그인 기능 살펴보기 | ToolsView (text) | `src/bb-0.51-02.json` |
 | Explored | 탐색함 |  | `core.json` |
 | Exploring | 탐색 중 |  | `core.json` |
 | Expo push relay URL | Expo 푸시 릴레이 URL | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Exporting server data | 서버 데이터 내보내는 중 | server-move (text) | `src/bb-0.51-02.json` |
+| Expose | 공개 | plugin connect (text) | `src/bb-0.52-04.json` |
+| Expose a port | 포트 공개 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Extensions Page and Plugin Marketplaces | 확장 페이지와 플러그인 마켓플레이스 | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Extra High | 매우 높음 | plugin provider-claude-code, plugin provider-codex, plugin provider-pi +1 (label, xhigh) | `src/bb-0.51-02.json` |
 | Extra high | 매우 높음 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Extra instructions prepended to dispatched threads | 배정된 스레드 앞에 추가되는 추가 지침 | plugin tasks (placeholder) | `src/bb-0.51-08.json` |
 | Extra repositories | 추가 리포지토리 | plugin github (label) | `src/bb-0.51-11.json` |
+| Extra usage available | 추가 사용량 있음 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Extra-high effort plus standing workflow orchestration. | 매우 높은 추론 수준과 상시 워크플로 오케스트레이션. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Fable 7 day | Fable 7일 | plugin account-pool (fable) | `src/bb-0.52-04.json` |
 | Fade inactive splits | 비활성 분할 창 흐리게 | SettingsView, plugin theme-preview, thread-detail (aria-label, text, title) | `src/bb-0.51-02.json` |
 | Fade out splits that do not have focus. | 포커스가 없는 분할 창을 흐리게 표시합니다. | SettingsView, plugin theme-preview (description, text) | `src/bb-0.51-02.json` |
 | Fail a workflow after this total duration in milliseconds (60000-604800000). | 총 실행 시간이 이 밀리초를 넘으면 워크플로를 실패 처리합니다(60000-604800000). | plugin workflows (description) | `src/bb-0.51-11.json` |
@@ -399,6 +517,7 @@
 | Failed to edit the message | 메시지를 편집하지 못했습니다 | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to edit the message. | 메시지를 편집하지 못했습니다. | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
 | Failed to exit Plan mode. | 계획 모드를 종료하지 못했습니다. | thread-detail (failureMessage) | `src/bb-0.51-03.json` |
+| Failed to fetch | 가져오지 못함 |  | `src/bb-0.52-04.json` |
 | Failed to fork thread. | 스레드를 포크하지 못했습니다. | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to group queued messages | 대기 중인 메시지를 묶지 못했습니다 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-03.json` |
 | Failed to group queued messages. | 대기 중인 메시지를 묶지 못했습니다. | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
@@ -408,16 +527,20 @@
 | Failed to load details. | 세부 정보를 불러오지 못했습니다. | thread-detail (label) | `src/bb-0.51-03.json` |
 | Failed to load diff | diff를 불러오지 못했습니다 | index (text) | `src/bb-0.51-03.json` |
 | Failed to load file | 파일을 불러오지 못했습니다 | FilePreview (text) | `src/bb-0.51-03.json` |
+| Failed to load file diff | 파일 diff를 불러오지 못했습니다 | plugin git (text) | `src/bb-0.52-04.json` |
+| Failed to load git diff | Git diff를 불러오지 못했습니다 | plugin git (text) | `src/bb-0.52-04.json` |
 | Failed to load HTML preview. | HTML 미리 보기를 불러오지 못했습니다. | FilePreview (message) | `src/bb-0.51-03.json` |
 | Failed to load message | 메시지를 불러오지 못했습니다 | thread-detail (text) | `src/bb-0.51-03.json` |
 | Failed to load models | 모델을 불러오지 못했습니다 | thread-and-compose (text) | `src/bb-0.51-03.json` |
 | Failed to load PDF: | PDF를 불러오지 못함: | plugin pdf-preview (text) | `src/bb-0.51-08.json` |
 | Failed to load projects. | 프로젝트를 불러오지 못했습니다. | root-compose (text) | `src/bb-0.51-03.json` |
+| Failed to load remote-access status: | 원격 액세스 상태를 불러오지 못함: | plugin connect (text) | `src/bb-0.52-04.json` |
 | Failed to load subagent activity. | 하위 에이전트 활동을 불러오지 못했습니다. | thread-detail (label) | `src/bb-0.51-03.json` |
 | Failed to load suggestions | 제안을 불러오지 못함 | plugin composer (text) | `src/bb-0.51-08.json` |
 | Failed to load Tailscale status: | Tailscale 상태를 불러오지 못함: | plugin tailscale (text) | `src/bb-0.51-08.json` |
 | Failed to load terminals. | 터미널을 불러오지 못했습니다. | ThreadTerminalPanel (text) | `src/bb-0.51-03.json` |
 | Failed to load the board: | 보드를 불러오지 못함: | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Failed to load this file's diff. | 이 파일의 diff를 불러오지 못했습니다. | plugin git (text) | `src/bb-0.52-04.json` |
 | Failed to load thread storage | 스레드 저장소를 불러오지 못했습니다 | index, plugin-frontend (fallbackMessage, text) | `src/bb-0.51-03.json` |
 | Failed to load thread. | 스레드를 불러오지 못했습니다. | thread-detail (text) | `src/bb-0.51-03.json` |
 | Failed to load timeline | 타임라인을 불러오지 못했습니다 | thread-detail (label) | `src/bb-0.51-03.json` |
@@ -463,6 +586,7 @@
 | Failed to send message. | 메시지를 보내지 못했습니다. | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
 | Failed to send queued message | 대기 중인 메시지를 보내지 못했습니다 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-03.json` |
 | Failed to send queued message. | 대기 중인 메시지를 보내지 못했습니다. | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
+| Failed to start git action | Git 작업을 시작하지 못했습니다 | plugin git (text) | `src/bb-0.52-04.json` |
 | Failed to start terminal. | 터미널을 시작하지 못했습니다. | thread-and-compose (errorMessage, fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to start voice recording | 음성 녹음을 시작하지 못했습니다 | thread-and-compose (text) | `src/bb-0.51-03.json` |
 | Failed to stop background task. | 백그라운드 작업을 중지하지 못했습니다. | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
@@ -483,22 +607,26 @@
 | Failed to update keyboard shortcuts. | 바로 가기 키를 업데이트하지 못했습니다. | SettingsView (errorMessage) | `src/bb-0.51-03.json` |
 | Failed to update local source. | 로컬 소스를 업데이트하지 못했습니다. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-03.json` |
 | Failed to update merge base | 병합 베이스를 업데이트하지 못했습니다 | index, plugin git (text) | `src/bb-0.51-03.json` |
+| Failed to update merge base branch | 병합 베이스 브랜치를 업데이트하지 못했습니다 | plugin git (text) | `src/bb-0.52-04.json` |
 | Failed to update notifications | 알림을 업데이트하지 못했습니다 | plugin push-notifications (text) | `src/bb-0.51-09.json` |
 | Failed to update project. | 프로젝트를 업데이트하지 못했습니다. | index (errorMessage) | `src/bb-0.51-03.json` |
 | Failed to update pull request | 풀 리퀘스트를 업데이트하지 못했습니다 | plugin github-pr-status (failure) | `src/bb-0.51-09.json` |
 | Failed to update queued message | 대기 중인 메시지를 업데이트하지 못했습니다 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-03.json` |
 | Failed to update queued message. | 대기 중인 메시지를 업데이트하지 못했습니다. | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
 | Failed to update thread. | 스레드를 업데이트하지 못했습니다. | index (errorMessage) | `src/bb-0.51-03.json` |
+| Failed to update Viewed. | 확인함 표시를 업데이트하지 못했습니다. | plugin git (text) | `src/bb-0.52-04.json` |
 | Failed to upload attachment. | 첨부 파일을 업로드하지 못했습니다. | index (errorMessage) | `src/bb-0.51-03.json` |
 | Failed tool: | 도구 실패: | thread-detail (text) | `src/bb-0.52-01.json` |
 | Failed turn | 실패한 턴 | thread-detail (ariaLabel) | `src/bb-0.52-01.json` |
 | Failed workflow: | 워크플로 실패: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Failed · try again | 실패 · 다시 시도 | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
 | Fast | 빠름 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Fast mode | 빠른 모드 |  | `src/bb-0.52-04.json` |
 | Faster large threads and a long list of fixes | 더 빨라진 대형 스레드와 많은 수정 사항 | SettingsView (headline) | `src/bb-0.51-03.json` |
 | Faster loading, lighter live updates, and a long list of fixes | 더 빠른 로딩, 더 가벼운 실시간 업데이트, 많은 수정 사항 | SettingsView (headline) | `src/bb-0.51-03.json` |
 | Faster responses on supported Opus models at a higher cost per token. | 지원되는 Opus 모델에서 토큰당 비용이 더 높은 대신 더 빠르게 응답합니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Favicon color | 파비콘 색상 | SettingsView, plugin theme-preview, thread-detail (aria-label, label, text +1) | `src/bb-0.51-03.json` |
+| February | 2월 | plugin automations (text) | `src/bb-0.52-04.json` |
 | Fetched | 가져옴 | plugin provider-acp (completed) | `src/bb-0.51-11.json` |
 | Fetched page | 페이지 가져옴 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Fetched: | 가져옴: | thread-detail (text) | `src/bb-0.51-03.json` |
@@ -517,6 +645,7 @@
 | File diffs in threads, the diff panel, and plugin views. | 스레드, diff 패널, 플러그인 보기에 표시되는 파일 diff입니다. | PluginChoiceSettings (description) | `src/bb-0.51-03.json` |
 | File Editor | 파일 편집기 | marketplace, plugin monaco-editor, plugin plugin-api-docs (displayName, firstParty, manifest.name +1) | `src/bb-0.51-09.json` |
 | File Editor, quick palette, and agent providers | 파일 편집기, 빠른 팔레트, 에이전트 공급자 | SettingsView (headline) | `src/bb-0.51-03.json` |
+| File extensions | 파일 확장자 | plugin git (text) | `src/bb-0.52-04.json` |
 | File Manager | 파일 관리자 | thread-detail (file-manager) | `src/bb-0.51-03.json` |
 | File name copied | 파일 이름 복사됨 | ExperimentalFileLinkMenu, thread-detail (successMessage) | `src/bb-0.51-03.json` |
 | File not found. | 파일을 찾을 수 없습니다. | FilePreview (text) | `src/bb-0.51-03.json` |
@@ -535,10 +664,13 @@
 | Filter | 필터 | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-03.json` |
 | Filter \& sort | 필터 및 정렬 | ToolsView (text, label) | `src/bb-0.51-03.json` |
 | Filter and sort | 필터 및 정렬 | ThreadSearchPaletteMode (mobileTitle) | `src/bb-0.51-03.json` |
+| Filter changed files by path | 경로로 변경된 파일 필터 | plugin git (aria-label) | `src/bb-0.52-04.json` |
 | Filter development storage | 개발 저장 공간 필터 | plugin storage-retention (aria-label) | `src/bb-0.51-09.json` |
 | Filter files | 파일 필터 | plugin git, plugin monaco-editor (aria-label) | `src/bb-0.51-09.json` |
+| Filter files, e.g. \*.md, docs/\*\*, !\*.test.ts | 파일 필터(예: \*.md, docs/\*\*, !\*.test.ts) | plugin git (placeholder) | `src/bb-0.52-04.json` |
 | Filter files… | 파일 필터… | plugin monaco-editor (placeholder) | `src/bb-0.51-09.json` |
 | Filter plugins by category | 카테고리별 플러그인 필터 | ToolsView (mobileTitle) | `src/bb-0.51-03.json` |
+| Filter plugins by category: All categories | 카테고리별 플러그인 필터: 모든 카테고리 |  | `src/bb-0.52-04.json` |
 | Filter — is:open assignee:@me label:bug, or plain text | 필터 — is:open assignee:@me label:bug 또는 일반 텍스트 | plugin github (placeholder) | `src/bb-0.51-09.json` |
 | Filters | 필터 | plugin automations, plugin skills (mobileTitle, text) | `src/bb-0.51-03.json` |
 | Filters: All | 필터: 전체 | plugin automations, plugin skills (tooltip) | `src/bb-0.51-03.json` |
@@ -551,6 +683,7 @@
 | Finish | 완료 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Finish a sign-in from the address the browser ended on, when the browser could not reach bb | 브라우저가 bb에 연결하지 못했을 때, 브라우저가 마지막으로 도착한 주소로 로그인 완료 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Finish signing in in the tab that opened. | 열린 탭에서 로그인을 완료하세요. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Finish signing in on | 다음에서 로그인을 완료하세요: | plugin connect (text) | `src/bb-0.52-04.json` |
 | Finish voice input first. | 먼저 음성 입력을 끝내세요. | plugin-frontend (text) | `src/bb-0.51-03.json` |
 | finished | 완료됨 |  | `core.json` |
 | Finishing sign-in... | 로그인을 마무리하는 중… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -602,6 +735,7 @@
 | Folder | 폴더 | NewTabPage, ToolsView, index +6 (aria-label, fallback, groupLabel +3) | `src/bb-0.51-03.json` |
 | Folder name | 폴더 이름 | RemotePathBrowser, plugin docs, plugin tasks (text, description, placeholder) | `src/bb-0.51-03.json` |
 | Folder names can't contain slashes. | 폴더 이름에는 슬래시를 쓸 수 없습니다. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
+| Folder not found. | 폴더를 찾을 수 없습니다. | plugin git (text) | `src/bb-0.52-04.json` |
 | Folder path | 폴더 경로 | plugin docs (text) | `src/bb-0.51-09.json` |
 | Folder worktrees | 폴더 워크트리 | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
 | Folder worktrees: | 폴더 워크트리: | plugin environment-git-worktree (label) | `src/bb-0.51-09.json` |
@@ -635,6 +769,8 @@
 | Full Screen | 전체 화면 | workspace-route (label, text) | `src/bb-0.51-03.json` |
 | General | 일반 | index, plugin theme-preview (label) | `src/bb-0.51-03.json` |
 | General settings have not loaded yet. | 일반 설정을 아직 불러오지 않았습니다. | sortable-settings-rows (text) | `src/bb-0.51-03.json` |
+| Generate a new code | 새 코드 생성 | plugin connect (text) | `src/bb-0.52-04.json` |
+| Generate a new code, then scan it or enter it in the bb mobile app. | 새 코드를 생성한 다음 bb 모바일 앱에서 스캔하거나 입력하세요. | plugin connect (text) | `src/bb-0.52-04.json` |
 | Generate a new command | 새 명령 생성 | AddMachineDialog (text) | `src/bb-0.51-03.json` |
 | Generated | 생성됨 | thread-detail (text) | `src/bb-0.51-03.json` |
 | Generated image | 생성된 이미지 | plugin provider-codex, thread-detail (completed, text) | `src/bb-0.51-03.json` |
@@ -648,7 +784,9 @@
 | Get the latest app | 최신 앱 받기 | PairingScreen, SettingsView, SidebarUpdatesBadge +1 (buttonLabel, text) | `src/bb-0.52-01.json` |
 | getbb.app couldn't handle that request right now. Try again in a minute. | getbb.app이 지금 그 요청을 처리할 수 없습니다. 1분 후 다시 시도하세요. | plugin bb-account (unavailable) | `src/bb-0.51-11.json` |
 | getbb.app forgets this bb. Remote access and hosted services stop until you sign in again. | getbb.app에서 이 bb를 등록 해제합니다. 다시 로그인할 때까지 원격 액세스와 호스팅 서비스가 중지됩니다. | plugin bb-account (text) | `src/bb-0.51-11.json` |
+| getbb.app rejected the new pairing. | getbb.app이 새 페어링을 거부했습니다. | plugin connect (lead) | `src/bb-0.52-04.json` |
 | getbb.app rejected the new pairing. Try again. | getbb.app이 새 페어링을 거부했습니다. 다시 시도하세요. | plugin bb-account (unauthorized) | `src/bb-0.51-11.json` |
+| Getting a pairing code… | 페어링 코드를 받는 중… | plugin connect (text) | `src/bb-0.52-04.json` |
 | Getting a sign-in code… | 로그인 코드를 받는 중… | plugin bb-account (text) | `src/bb-0.51-09.json` |
 | Git remote | Git 원격 | ProjectDetailSettingsView (label) | `src/bb-0.51-03.json` |
 | Git repositories of an environment: its main folder, extra folders, and repos found inside them. Empty when there are none. | 환경의 Git 리포지토리: 기본 폴더, 추가 폴더, 그 안에서 찾은 리포지토리입니다. 없으면 비어 있습니다. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-03.json` |
@@ -687,6 +825,7 @@
 | Go to path | 경로로 이동 | RemotePathBrowser (aria-label) | `src/bb-0.51-03.json` |
 | Goal | 목표 | plugin composer, plugin provider-codex (active, label) | `src/bb-0.51-09.json` |
 | Goal blocked | 목표 차단됨 | plugin provider-codex (blocked) | `src/bb-0.51-09.json` |
+| Goal controls | 목표 컨트롤 |  | `src/bb-0.52-04.json` |
 | Goal paused | 목표 일시 중지됨 | plugin provider-codex (paused) | `src/bb-0.51-09.json` |
 | Goal usage limited | 목표 사용량 한도 도달 | plugin provider-codex (usageLimited) | `src/bb-0.51-09.json` |
 | Good to know | 알아 두기 | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
@@ -698,12 +837,14 @@
 | Group tab here | 여기에 탭 그룹화 | ThreadSecondaryPanel (label) | `src/bb-0.51-03.json` |
 | Groups | 그룹 | plugin thread-list (aria-label, text) | `src/bb-0.51-09.json` |
 | Guided | 안내형 |  | `src/bb-0.51-12.json` |
+| Haiku 7 day | Haiku 7일 | plugin account-pool (haiku) | `src/bb-0.52-04.json` |
 | Hand off to a new thread | 새 스레드로 인계 | thread-detail (description) | `src/bb-0.51-03.json` |
 | Hand off to new thread | 새 스레드로 인계 | ModelReasoningMenu (label) | `src/bb-0.51-03.json` |
 | Handoff to new thread | 새 스레드로 인계 | thread-and-compose, thread-detail (text) | `src/bb-0.51-03.json` |
 | has label | 레이블 있음<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier label: under the filter (#235) | `context.json` |
 | Have a pairing code? | 페어링 코드가 있나요? | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Header | 헤더 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Headers | 헤더 |  | `src/bb-0.52-04.json` |
 | Headers supplied by a command cannot be imported. | 명령이 제공하는 헤더는 가져올 수 없습니다. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Heading | 제목 | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Headless browser | 헤드리스 브라우저 | plugin browser-automation (text) | `src/bb-0.51-09.json` |
@@ -728,6 +869,7 @@
 | Hide terminal | 터미널 숨기기 | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
 | Hide the custom models from config.json in every model picker, so a screen share does not show them. | 화면 공유에 보이지 않도록 모든 모델 선택기에서 config.json의 사용자 지정 모델을 숨깁니다. | SettingsView (description) | `src/bb-0.51-03.json` |
 | Hide value | 값 숨기기 | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
+| Hide whitespace | 공백 숨기기 | plugin git (text) | `src/bb-0.52-04.json` |
 | Hides the microphone. | 마이크를 숨깁니다. | SettingsView (offDescription) | `src/bb-0.51-03.json` |
 | High | 높음 | plugin bb-harness, plugin plugin-api-docs, plugin provider-claude-code +4 (text, high, label) | `src/bb-0.51-03.json` |
 | High risk | 높은 위험 | plugin provider-codex (text) | `src/bb-0.51-09.json` |
@@ -735,6 +877,7 @@
 | Home | 홈 | ThreadTerminalView, index, plugin-frontend +17 (text, label) | `core.json` |
 | Homepage section | 홈페이지 섹션 | thread-detail (label) | `src/bb-0.51-03.json` |
 | Host | 호스트 | plugin docs, thread-detail (text) | `src/bb-0.51-03.json` |
+| Host disconnected | 호스트 연결 끊김 |  | `src/bb-0.52-04.json` |
 | Host file preview target is incomplete | 호스트 파일 미리 보기 대상이 불완전합니다 | ThreadSecondaryPanelTabContent (text) | `src/bb-0.51-03.json` |
 | Host holding --script-file or a new/path environment; required when the calling thread has no environment | --script-file 또는 새 환경/경로 환경이 있는 호스트. 호출한 스레드에 환경이 없으면 필수입니다 | plugin automations (description) | `src/bb-0.52-02.json` |
 | Host holding the local directory; required for file operations from a thread without an environment | 로컬 디렉터리가 있는 호스트. 환경이 없는 스레드에서 파일 작업을 할 때 필수입니다 | plugin docs (description) | `src/bb-0.52-02.json` |
@@ -753,11 +896,13 @@
 | How long the token lasts, from 1s to 24h. Defaults to 1h | 토큰 유효 기간(1s\~24h). 기본값은 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | How machines connect | 머신 연결 방법 | SettingsView (title) | `src/bb-0.51-03.json` |
 | How marketplaces work | 마켓플레이스 작동 방식 | SettingsView (title) | `src/bb-0.52-01.json` |
+| How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | 새 대화가 다른 계정을 우선하기 전까지 계정이 각 사용 한도를 얼마나 쓸 수 있는지입니다. 이를 넘어도 공급자가 거부할 때까지 그 계정은 맡은 대화를 계속 처리합니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | How the agent calls tools | 에이전트의 도구 호출 방식 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | How the list groups threads: by project, chronologically with custom sections, or by machine. | 목록에서 스레드를 묶는 방식: 프로젝트별, 사용자 지정 섹션이 있는 시간순, 머신별. | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | How variables apply | 변수 적용 방식 | ProjectsSettingsSection (title) | `src/bb-0.52-01.json` |
 | HTML view mode | HTML 보기 모드 | FilePreview (text) | `src/bb-0.51-03.json` |
 | HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode | 업스트림 키용 HTTP(S) URL, switchThreshold에는 0보다 크고 1 이하인 숫자(다른 계정을 우선하기 시작하는 할당량 비율), accountSelection에는 stay, first, spread, expiring-first 중 하나, parentMode에는 proxy 또는 isolate | plugin account-pool (description) | `src/bb-0.52-02.json` |
+| I have the app | 앱이 있습니다 | plugin connect (text) | `src/bb-0.52-04.json` |
 | I've quit it | 종료했습니다 | SettingsView (text) | `src/bb-0.51-03.json` |
 | I've turned it on | 켰습니다 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Icons on the left edge | 왼쪽 가장자리의 아이콘 | plugin navigation (description) | `src/bb-0.51-09.json` |
@@ -820,9 +965,11 @@
 | Install from | 설치 위치: | ToolsView (label) | `src/bb-0.51-03.json` |
 | Install from npm, a Git repository, or a local path. | npm, Git 리포지토리 또는 로컬 경로에서 설치합니다. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install from source | 소스에서 설치 | ToolsView (label) | `src/bb-0.51-03.json` |
+| Install link copied | 설치 링크 복사됨 | plugin connect (successMessage) | `src/bb-0.52-04.json` |
 | Install Tailscale | Tailscale 설치 | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Install Tailscale on the machine running this bb server, then sign in. | 이 bb 서버를 실행하는 머신에 Tailscale을 설치한 다음 로그인하세요. | plugin tailscale (body) | `src/bb-0.51-09.json` |
 | Install Tailscale on this server's machine to reach bb over your tailnet | tailnet으로 bb에 접속하려면 이 서버 머신에 Tailscale을 설치하세요 | plugin tailscale (message) | `src/bb-0.51-11.json` |
+| Install the bb app on your phone: | 휴대폰에 bb 앱을 설치하세요: | plugin connect (text) | `src/bb-0.52-04.json` |
 | Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | bb 밖에서 사용할 bb CLI를 설치합니다. 어떤 터미널에서든 bb를 제어할 수 있으며, Claude Code나 Codex처럼 bb 밖의 에이전트도 마찬가지입니다. bb의 스레드에는 이미 설치되어 있습니다. | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | bb 밖의 에이전트도 bb CLI를 쓸 수 있도록 \~/.agents/skills와 \~/.claude/skills에 설치합니다. | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install this plugin, bundled with BB. | BB에 포함된 이 플러그인을 설치합니다. | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -865,152 +1012,5 @@
 | Invalid task link. Expected a task key like TSK-4. | 잘못된 작업 링크입니다. TSK-4 같은 작업 키가 필요합니다. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Invalid voice recording | 잘못된 음성 녹음입니다 | thread-and-compose (text) | `src/bb-0.52-01.json` |
 | Issue created | 이슈 생성됨 | plugin github (text) | `src/bb-0.51-09.json` |
-| issued just now | 방금 발급 |  | `core.json` |
-| Issues | 이슈 | plugin github (text) | `src/bb-0.51-09.json` |
-| It did not come back to bb | bb로 돌아오지 않은 경우 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| It is locked, which usually means a tool or agent still relies on it. | 잠겨 있습니다. 보통 도구나 에이전트가 아직 사용 중이라는 뜻입니다. | plugin storage-retention (locked) | `src/bb-0.51-09.json` |
-| It is no longer a worktree of this repository | 더 이상 이 리포지토리의 워크트리가 아닙니다 | plugin storage-retention (notWorktree) | `src/bb-0.51-09.json` |
-| It may have been removed by an edit or hidden by a context clear. | 편집으로 제거되었거나 컨텍스트 지우기로 숨겨졌을 수 있습니다. | thread-detail (description) | `src/bb-0.51-03.json` |
-| It may include breaking changes, so bb won’t install it until you review it. | 호환성을 깨는 변경이 있을 수 있으므로 검토하기 전까지 bb가 설치하지 않습니다. | ToolsView (text) | `src/bb-0.51-03.json` |
-| It says: | 서버 메시지: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| It was opened in bb on a different computer. | 다른 컴퓨터의 bb에서 연 탭입니다. | BrowserTabDeck (body) | `src/bb-0.51-03.json` |
-| It's saved in its composer so you can retry. | 입력창에 저장되어 있으므로 다시 시도할 수 있습니다. | thread-and-compose (description) | `src/bb-0.51-03.json` |
-| Italic | 기울임꼴 | core, plugin tasks (label, text) | `src/bb-0.51-09.json` |
-| Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source. | 카탈로그와 캐시된 아이콘이 삭제됩니다. 이 마켓플레이스에서 설치한 플러그인은 직접 설치로 계속 실행되며, 기록된 소스에서 계속 업데이트를 확인합니다. | SettingsView (description) | `src/bb-0.51-03.json` |
-| Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | 어떤 브랜치나 태그에도 없는 커밋은 도달할 수 없게 되며, 이후 정리 때 Git이 삭제합니다. | plugin storage-retention (unsavedCommits) | `src/bb-0.51-09.json` |
-| Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | 개발 서버가 실행 중입니다. BB가 서버를 중지한 다음 데이터베이스, 로그, 스레드 파일을 삭제합니다. 소스 작업 사본은 유지됩니다. 이 작업은 되돌릴 수 없습니다. | plugin storage-retention (detail) | `src/bb-0.51-09.json` |
-| Its uncommitted and untracked changes are deleted. | 커밋하지 않은 변경 사항과 추적되지 않은 변경 사항이 삭제됩니다. | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-09.json` |
-| Join Discord | Discord 참여 | SettingsView (openLabel) | `src/bb-0.51-03.json` |
-| Join iOS TestFlight | iOS TestFlight 참여 | SettingsView (text) | `src/bb-0.51-03.json` |
-| Join the server for support, feedback, and announcements. | 서버에 참여해 지원, 피드백, 공지를 받으세요. | SettingsView (description) | `src/bb-0.51-03.json` |
-| July 14, 2026 | 2026년 7월 14일 | SettingsView (date) | `src/bb-0.51-03.json` |
-| July 17, 2026 | 2026년 7월 17일 | SettingsView (date) | `src/bb-0.51-03.json` |
-| July 21, 2026 | 2026년 7월 21일 | SettingsView (date) | `src/bb-0.51-03.json` |
-| July 28, 2026 | 2026년 7월 28일 | SettingsView (date) | `src/bb-0.51-03.json` |
-| July 9, 2026 | 2026년 7월 9일 | SettingsView (date) | `src/bb-0.51-03.json` |
-| just now | 방금 |  | `core.json` |
-| Kanban board | 칸반 보드 | thread-detail (title) | `src/bb-0.51-03.json` |
-| Keep at least one filter selected | 필터를 하나 이상 선택해 두세요 | ThreadSearchPaletteMode, plugin thread-list (title) | `src/bb-0.51-03.json` |
-| Keep Awake | 절전 방지 | marketplace, plugin keep-awake, plugin plugin-api-docs (aria-label, displayName, firstParty +1) | `src/bb-0.51-09.json` |
-| Keep Awake keeps every selected macOS or Windows host from idle-sleeping while bb runs. | 절전 방지는 bb가 실행되는 동안 선택한 모든 macOS 또는 Windows 호스트가 유휴 절전에 들어가지 않게 합니다. | plugin keep-awake (description) | `src/bb-0.51-11.json` |
-| Keep disk version | 디스크 버전 유지 | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
-| Keep full history | 전체 기록 유지 | thread-detail (label) | `src/bb-0.51-03.json` |
-| Keep history | 기록 유지 | thread-detail (text) | `src/bb-0.51-03.json` |
-| Keep mine | 내 버전 유지 | plugin docs (text) | `src/bb-0.51-09.json` |
-| Keep planning | 계속 계획하기 | thread-detail (text) | `src/bb-0.51-03.json` |
-| Keep selected Macs awake while bb is running. Closing the lid or choosing Sleep still sleeps the Mac. | bb가 실행되는 동안 선택한 Mac이 절전 모드에 들어가지 않게 합니다. 덮개를 닫거나 잠자기를 선택하면 Mac은 여전히 잠자기 상태가 됩니다. | plugin keep-awake (description) | `src/bb-0.51-09.json` |
-| Keep this bb reachable at its getbb.app address while it is signed in to your bb account. Turning it off keeps the account signed in. | bb 계정에 로그인되어 있는 동안 이 bb를 getbb.app 주소로 접속할 수 있게 유지합니다. 꺼도 계정은 로그인 상태로 유지됩니다. | plugin connect (description) | `src/bb-0.51-11.json` |
-| Keep this message in the queue until you send it manually. | 직접 보낼 때까지 이 메시지를 대기열에 둡니다. | plugin drafts (description) | `src/bb-0.51-09.json` |
-| Keep using | 계속 사용 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Keep waiting | 계속 기다리기 | ServerMoveOverlayController (text) | `src/bb-0.51-03.json` |
-| Keep warm worktrees ready for new threads | 새 스레드를 위해 준비된 워크트리 유지 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
-| Keeps selected macOS and Windows hosts awake while bb is running. | bb가 실행되는 동안 선택한 macOS 및 Windows 호스트가 절전 모드에 들어가지 않게 합니다. | marketplace, plugin keep-awake (description, manifest.description) | `src/bb-0.51-09.json` |
-| Kept because a program is still running in this folder | 이 폴더에서 아직 프로그램이 실행 중이어서 유지됨 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Kept because this machine’s BB can’t check for running programs yet; update BB on this machine | 이 머신의 BB가 아직 실행 중인 프로그램을 확인할 수 없어 유지됨. 이 머신의 BB를 업데이트하세요 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Key to re-enter | 다시 입력할 키 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Keyboard | 키보드 | index, plugin theme-preview (label) | `src/bb-0.51-03.json` |
-| Keyboard shortcuts | 바로 가기 키 |  | `src/bb-0.51-03.json` |
-| Kimi Code device authorization expired. Please restart login. | Kimi Code 기기 인증이 만료되었습니다. 로그인을 다시 시작하세요. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Kimi Code login was denied. | Kimi Code 로그인이 거부되었습니다. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Kind | 종류 | plugin account-pool, plugin memory (text) | `src/bb-0.51-09.json` |
-| Know when work finished, failed, or needs attention. | 작업이 끝났거나, 실패했거나, 확인이 필요할 때 알려 줍니다. | index, marketplace (description) | `src/bb-0.51-03.json` |
-| Label | 레이블 | QueuedMessagesList, plugin mcp-gateway, plugin provider-claude-code +4 (label, text) | `src/bb-0.51-03.json` |
-| Label name | 레이블 이름 | plugin tasks (description, placeholder) | `src/bb-0.51-09.json` |
-| Labeled rows above the thread list | 스레드 목록 위의 레이블이 있는 행 | plugin navigation (description) | `src/bb-0.51-09.json` |
-| Labels | 레이블 | plugin github, plugin tasks (text) | `src/bb-0.51-09.json` |
-| Labels, agent presets, and folders. | 레이블, 에이전트 프리셋, 폴더입니다. | plugin tasks (text) | `src/bb-0.51-09.json` |
-| Laptop | 노트북 | index, plugin-ui, plugin automations +1 (environments, fallback, laptop +1) | `src/bb-0.52-02.json` |
-| Laptop (detected) | 노트북 (감지됨) |  | `src/bb-0.52-02.json` |
-| Large | 크게 | plugin environment-modal-sandbox, plugin theme-preview (placeholder, title) | `src/bb-0.51-09.json` |
-| Large archived files deleted | 보관된 대용량 파일 삭제됨 | plugin storage-retention (largeFileCleanup) | `src/bb-0.51-09.json` |
-| Large files in archived threads | 보관된 스레드의 대용량 파일 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Large-file cleanup started in the background. | 대용량 파일 정리를 백그라운드에서 시작했습니다. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Last active | 마지막 활동 | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
-| Last update failed | 마지막 업데이트 실패 | SettingsView (reason) | `src/bb-0.51-03.json` |
-| Later version | 이후 버전 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Latest responding agent can’t be notified | 마지막으로 응답한 에이전트에게 알릴 수 없음 | plugin tasks (text) | `src/bb-0.51-09.json` |
-| Latest unknown | 최신 버전 알 수 없음 | update-state (label) | `src/bb-0.51-03.json` |
-| Launch video | 소개 동영상 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Launched subagent | 하위 에이전트 시작함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Launching subagent | 하위 에이전트 시작 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Leave --home out for every project, or pass --home project. | 모든 프로젝트를 대상으로 하려면 --home을 생략하거나 --home project를 지정하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Leave a comment… | 댓글 남기기… | plugin github (placeholder) | `src/bb-0.51-09.json` |
-| Leave a comment… @-mention tasks and threads to link them | 댓글 남기기… 작업과 스레드를 @멘션하면 연결됩니다 | plugin tasks (placeholder) | `src/bb-0.51-09.json` |
-| Leave blank for no overall limit. Use 0 to pause new work. | 전체 한도를 두지 않으려면 비워 두세요. 새 작업을 일시 중지하려면 0을 입력하세요. | plugin concurrency-limit (description) | `src/bb-0.51-09.json` |
-| Leaving worktree | 워크트리에서 나가는 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Left over from a BB environment that was removed | 제거된 BB 환경에서 남은 항목 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Left worktree | 워크트리에서 나감 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Leftover worktree cleanup finished | 남은 워크트리 정리 완료 | plugin storage-retention (worktrees) | `src/bb-0.51-09.json` |
-| Leftover worktrees | 남은 워크트리 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Legacy HTTP+SSE is not supported. | 레거시 HTTP+SSE는 지원되지 않습니다. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
-| Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Claude Code의 AskUserQuestion처럼 어떤 공급자든 사용자에게 객관식 질문을 할 수 있게 합니다. | marketplace, plugin ask-user-question (description, manifest.description) | `src/bb-0.51-09.json` |
-| Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions. | BB가 앱 내 브라우저와 연결된 머신의 브라우저를 제어하게 하고, 헤드리스 세션은 인라인으로 미리 봅니다. | marketplace, plugin browser-automation (description, manifest.description) | `src/bb-0.51-09.json` |
-| Light | 라이트 | SettingsView, plugin theme-preview (label, light, text) | `src/bb-0.51-03.json` |
-| Limited by a parent thread | 상위 스레드에 의해 제한됨 | plugin push-notifications (text) | `src/bb-0.51-09.json` |
-| Limited by an ancestor thread | 조상 스레드에 의해 제한됨 | plugin push-notifications (text) | `src/bb-0.51-09.json` |
-| Limits have reset since the last update. | 마지막 업데이트 이후 한도가 초기화되었습니다. | plugin provider-usage (resetSinceUpdate) | `src/bb-0.51-09.json` |
-| Link a bb project… | bb 프로젝트 연결… | plugin tasks (text) | `src/bb-0.51-09.json` |
-| Link copied | 링크 복사됨 | BrowserTabDeck, ThreadTerminalView, plugin github (successMessage, text) | `src/bb-0.51-03.json` |
-| Link target | 링크 대상 | ThreadTerminalView (aria-label) | `src/bb-0.51-03.json` |
-| Linked bb project | 연결된 bb 프로젝트 | plugin tasks (aria-label, label) | `src/bb-0.51-09.json` |
-| Linked threads | 연결된 스레드 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Links | 링크 | SettingsView (title) | `src/bb-0.51-03.json` |
-| List | 목록 | plugin tasks (text) | `src/bb-0.51-09.json` |
-| List a BB plugin on the public marketplace. | 공개 마켓플레이스에 BB 플러그인을 등록합니다. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
-| List files | 파일 나열 | thread-detail (text) | `src/bb-0.51-03.json` |
-| List plugins with updates on the Updates page, update them one by one or all at once, and count them in the sidebar updates badge. | 업데이트가 있는 플러그인을 업데이트 페이지에 나열하고, 하나씩 또는 한꺼번에 업데이트하며, 사이드바 업데이트 배지 개수에 포함합니다. | SettingsView (description) | `src/bb-0.51-03.json` |
-| List servers in your agents’ settings or copy selected definitions to bb | 에이전트 설정에 있는 서버를 나열하거나 선택한 정의를 bb로 복사 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| List the connections of this project, each on or off there | 이 프로젝트의 연결과 각 연결의 켜짐/꺼짐 나열 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| List the connections of this thread, each on or off there | 이 스레드의 연결과 각 연결의 켜짐/꺼짐 나열 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| List the header names still missing from an imported connection (no scan) | 가져온 연결에 아직 없는 헤더 이름 나열(스캔 없음) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| List the MCP servers connected to bb, or which are on in one project or thread | bb에 연결된 MCP 서버 또는 한 프로젝트나 스레드에서 켜진 서버 나열 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| List the threads after this thread ID, the last one of the previous page | 이전 페이지의 마지막 스레드인 이 스레드 ID 이후의 스레드 나열 | plugin storage-retention (description) | `src/bb-0.51-11.json` |
-| List the tools agents can call | 에이전트가 호출할 수 있는 도구 나열 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| List threads in cold storage, newest first | 콜드 스토리지의 스레드를 최신순으로 나열 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
-| List threads that show an unread dot above the rest, keeping the selected sort within each group. The open thread keeps its place until another thread is opened. | 읽지 않음 점이 표시된 스레드를 나머지보다 위에 나열하고, 각 그룹 안에서는 선택한 정렬을 유지합니다. 열려 있는 스레드는 다른 스레드를 열 때까지 자리를 유지합니다. | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Listed | *kept in English on purpose* | ToolsView, thread-detail (label, prefix) | `src/bb-0.51-03.json` |
-| Listed agents | 에이전트 목록 조회함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Listed by | 등록자: | ToolsView (text) | `src/bb-0.51-03.json` |
-| Listed directory | 디렉터리 목록 조회함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Listed MCP connections | MCP 연결 나열함 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
-| Listed tasks | 작업 목록 조회함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Listening | 듣는 중 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
-| Listing | 목록 조회 중 | thread-detail (prefix) | `src/bb-0.51-03.json` |
-| Listing agents | 에이전트 목록 조회 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Listing directory | 디렉터리 목록 조회 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Listing MCP connections | MCP 연결 나열 중 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
-| Listing tasks | 작업 목록 조회 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Lists the agents in the Agent Client Protocol registry and adds them to bb as providers. Added agents run through npx or uvx on the machine that hosts the thread. | Agent Client Protocol 레지스트리의 에이전트를 나열하고 bb에 공급자로 추가합니다. 추가된 에이전트는 스레드를 호스팅하는 머신에서 npx 또는 uvx로 실행됩니다. | plugin provider-acp (description) | `src/bb-0.51-11.json` |
-| Live | 실시간 | plugin browser-automation (live) | `src/bb-0.51-09.json` |
-| Live authentication setup failed. | 라이브 인증을 설정하지 못했습니다. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Live dashboard | 실시간 대시보드 | thread-detail (title) | `src/bb-0.51-03.json` |
-| Live microphone preview | 실시간 마이크 미리 보기 | MicrophonePreferences (aria-label) | `src/bb-0.51-03.json` |
-| Live preview | 실시간 미리 보기 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
-| Load diff | diff 불러오기 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
-| Load earlier activity | 이전 활동 불러오기 | thread-detail (text) | `src/bb-0.51-03.json` |
-| Load full file | 전체 파일 불러오기 | BbSourceCode (text) | `src/bb-0.51-03.json` |
-| Load microphones | 마이크 불러오기 | SettingsView (text) | `src/bb-0.51-03.json` |
-| Load more | 더 불러오기 | SettingsView, plugin automations (text) | `src/bb-0.51-03.json` |
-| Load more archived threads | 보관된 스레드 더 불러오기 | plugin thread-list (aria-label) | `src/bb-0.51-09.json` |
-| Load more threads | 스레드 더 불러오기 | plugin thread-list, root-compose (aria-label, text) | `src/bb-0.52-01.json` |
-| Load older messages | 이전 메시지 불러오기 | thread-detail (text) | `src/bb-0.51-03.json` |
-| Load the Custom thread list in pages on desktop and mobile when using default sorting and grouping. Pinned threads are always shown. | 기본 정렬과 그룹화를 사용할 때 데스크톱과 모바일에서 사용자 지정 스레드 목록을 페이지 단위로 불러옵니다. 고정된 스레드는 항상 표시됩니다. | SettingsView (description) | `src/bb-0.52-01.json` |
-| Loaded skill | 스킬 불러옴 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Loaded when needed. Excluded from current usage. | 필요할 때 불러옵니다. 현재 사용량에서 제외됩니다. | thread-detail (text) | `src/bb-0.51-03.json` |
-| Loading | 불러오는 중 | SettingsView, SidebarUpdatesBadge, index +3 (aria-label, text, title) | `src/bb-0.51-03.json` |
-| Loading archived threads… | 보관된 스레드를 불러오는 중… | SettingsView, plugin thread-list (text) | `src/bb-0.51-03.json` |
-| Loading author | 작성자 불러오는 중 | ToolsView (message) | `src/bb-0.51-03.json` |
-| Loading branches... | 브랜치 불러오는 중… | PluginBranchPicker, plugin environment-git-worktree, plugin environment-project-checkout +1 (text) | `src/bb-0.51-03.json` |
-| Loading branches… | 브랜치 불러오는 중… | PluginBranchPicker, plugin git (label) | `src/bb-0.51-03.json` |
-| Loading browser preview | 브라우저 미리 보기 불러오는 중 | plugin browser-automation (aria-label) | `src/bb-0.51-09.json` |
-| Loading commands | 명령 불러오는 중 | CommandPaletteDialog (aria-label) | `src/bb-0.51-03.json` |
-| Loading composer | 입력창 불러오는 중 | index (aria-label) | `src/bb-0.51-03.json` |
-| Loading connection settings… | 연결 설정 불러오는 중… | AddMachineDialog (text) | `src/bb-0.51-03.json` |
-| Loading context… | 컨텍스트 불러오는 중… | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
-| Loading conversation | 대화 불러오는 중 | plugin-frontend (aria-label) | `src/bb-0.51-03.json` |
-| Loading document | 문서 불러오는 중 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
-| Loading earlier activity... | 이전 활동 불러오는 중… | thread-detail (text) | `src/bb-0.51-03.json` |
-| Loading embedded HTML | 포함된 HTML 불러오는 중 | thread-detail (aria-label) | `src/bb-0.51-03.json` |
-| Loading environments | 환경 불러오는 중 | root-compose (text, label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

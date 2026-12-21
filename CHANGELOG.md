@@ -3,6 +3,27 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.70 (bb 0.52.0)
+
+- Brazilian Portuguese and Korean translate the 284 strings of the bb 0.52.0
+  snapshot from the built-in plugins' chunks (#159, #161): the settings of
+  Account Pooler and bb connect, the Git panel, Automations, bb harness's
+  sign-in to a model provider. Open in tiers 1–3 are the same 17 strings as
+  in Japanese.
+- Both translate the 74 runtime strings of Japanese's list that they lacked:
+  status rows the bb server sends ("Context compacted", "Provider rate
+  limit reached"), "Change status, currently <status>", "Fast mode", the
+  options menus of the new-item buttons.
+- Templates in both: the bulk-archive notice "Archived <n> threads", a
+  plugin command's description in Settings → Keyboard, "Plugin: <plugin
+  id>", and bb harness's sign-in status with its count of models ("Signed
+  in with an API key, 3 models"), with an exact entry for each status
+  without models.
+- bb connect's sentence with remote access off reads as one sentence with
+  this bb's address in it (rows), in both.
+- Glossaries: pool, quota, the Account Pooler's strategies, token, failover,
+  subscription, model provider, automation runs and the Git panel's terms.
+
 ## 0.12.69 (bb 0.52.0)
 
 - Russian, German and Simplified Chinese gain 39 exact entries each for

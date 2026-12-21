@@ -574,18 +574,33 @@ describe.each(REGISTRY)("branches named like a row's pieces, side by side (#164)
 /**
  * Settings → bb connect with remote access off (bb 0.52.0): bb writes its
  * sentence, then the address of this bb if it has one (" at me.getbb.app"),
- * then the period, as three text nodes of one paragraph. Japanese puts the
- * address inside the sentence (#78).
+ * then the period, as three text nodes of one paragraph. Japanese and Korean
+ * put the address inside the sentence (#78); Brazilian Portuguese keeps
+ * bb's order and translates " at" with the sentence (#161).
  */
-describe("the remote-access-off sentence of bb connect in ja", () => {
+const CONNECT_OFF_SHOWN: Partial<Record<DictionaryLocale, readonly [string, string]>> = {
+  ja: [
+    "この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再び me.getbb.app でアクセスできます。",
+    "この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再びアクセスできます。",
+  ],
+  "pt-BR": [
+    "Este bb continua conectado à sua conta bb. Ative o acesso remoto para acessá-lo de novo em me.getbb.app.",
+    "Este bb continua conectado à sua conta bb. Ative o acesso remoto para acessá-lo de novo.",
+  ],
+  ko: [
+    "이 bb는 bb 계정에 로그인된 상태로 유지됩니다. 원격 액세스를 켜면 me.getbb.app에서 다시 접속할 수 있습니다.",
+    "이 bb는 bb 계정에 로그인된 상태로 유지됩니다. 원격 액세스를 켜면 다시 접속할 수 있습니다.",
+  ],
+};
+
+describe.each(Object.keys(CONNECT_OFF_SHOWN) as DictionaryLocale[])("the remote-access-off sentence of bb connect in %s", (locale) => {
   const SENTENCE = "This bb stays signed in to your bb account. Turn remote access on to reach it again";
+  const [withAddress, withoutAddress] = CONNECT_OFF_SHOWN[locale]!;
 
   it("reads as one sentence with the address inside it", () => {
     const paragraph = render(SENTENCE, " at me.getbb.app", ".");
-    start("ja");
-    expect(paragraph.textContent).toBe(
-      "この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再び me.getbb.app でアクセスできます。",
-    );
+    start(locale);
+    expect(paragraph.textContent).toBe(withAddress);
     translator!.stop();
     translator = null;
     expect(paragraph.textContent).toBe(`${SENTENCE} at me.getbb.app.`);
@@ -593,10 +608,8 @@ describe("the remote-access-off sentence of bb connect in ja", () => {
 
   it("reads as one sentence without an address", () => {
     const paragraph = render(SENTENCE, ".");
-    start("ja");
-    expect(paragraph.textContent).toBe(
-      "この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再びアクセスできます。",
-    );
+    start(locale);
+    expect(paragraph.textContent).toBe(withoutAddress);
   });
 });
 

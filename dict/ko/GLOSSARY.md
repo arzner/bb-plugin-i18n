@@ -132,6 +132,17 @@ Decided before translating, and binding for every string:
 | instructions | 지침 | "Custom instructions" → 사용자 지정 지침 |
 | tailnet | tailnet | |
 | account | 계정 | |
+| pool (the Account Pooler's pool of accounts) | 풀 | “풀에 계정이 없음”, “각 머신은 자체 토큰으로 풀에 접속합니다” |
+| quota (a provider's usage quota) | 할당량 | “주간 할당량”; the Account Pooler's option "Expiring quota first" is “만료 임박 우선” (a select of 110 px) |
+| account selection (the Account Pooler's strategies, a select of 110 px) | 한도까지 유지, 첫 계정으로 복귀, 부하 분산, 만료 임박 우선 | "Stay until limit", "Back to first", "Spread load", "Expiring quota first" |
+| token (a machine's token to the pool); Rotate | 토큰; 교체 | the old token keeps working ten minutes |
+| failover; metered fallback (an API key the pool uses last) | 장애 조치 (“장애 조치 순서”); 종량제 예비 수단 | 장애 조치 is Microsoft's term |
+| threshold | 임계값 | “할당량 전환 임계값” |
+| subscription (a provider's plan) | 구독 | “구독으로 로그인됨” |
+| model provider (bb harness) | 모델 공급자 | |
+| run (of an automation) | 실행 | "Runs" → 실행 기록, "Run now" → 지금 실행, "Next run" → 다음 실행 |
+| template (an automation template) | 템플릿 | |
+| expose (a port, bb connect) | 공개 | “포트 공개” |
 | sign in / sign out | 로그인 / 로그아웃 | |
 | repository | 리포지토리 | |
 | phone | 휴대폰 | |
@@ -188,6 +199,11 @@ Korean use.
 | remote | 원격 |
 | upstream | 업스트림 |
 | push / pull | 푸시 / 풀 |
+| committed (changes) | 커밋됨 |
+| untracked | 추적 안 됨 |
+| ahead / behind (a branch against its merge base) | 앞섬 / 뒤처짐 |
+| unified / split (the diff view) | 통합 / 분할 |
+| whitespace | 공백 |
 
 **Kept English**: diff (VS Code in Korean writes "diff 편집기"; 차이 alone
 reads as "difference"), PR, and the names in Rules, item 1 (API, CLI, MCP,
@@ -495,6 +511,14 @@ format is described in the README ("Templates with numbers and names").
     ““{name}” 마켓플레이스를 추가했습니다” with “플러그인 {n}개가 등록되어 있습니다. 마켓플레이스를 추가해도 아무것도 설치되지 않습니다.”, and its remove dialog ““{name}” 마켓플레이스를 제거하시겠습니까?” (the
     marketplace's name as written).
 
+14. **bb harness's sign-in status, the bulk-archive notice and a plugin
+    command's description** (#161): “API 키로 로그인됨, 모델 {n}개”, also
+    “구독으로 로그인됨, …” and “로그인됨, …”; without models an exact entry per
+    status, “…, 하지만 이 공급자에는 이 로그인 방식으로 쓸 수 있는 모델이 없음”.
+    “스레드 {n}개 보관됨”. "Plugin: <id>" (Settings → Keyboard) reads
+    “플러그인: {name}”. A hint bb builds around a task's status names it as
+    the status shows: “상태 변경, 현재 완료”.
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/ko/rows.json`;
@@ -544,6 +568,11 @@ tool, folder) stays where bb puts it, so the sentence is built around it.
     파일 2개 편집함, 명령 1개 실행함. A group's header keeps the pieces of its first
     concept and adds the rest after the second piece. Approval groups of
     several kinds: 승인 기다리는 중: 명령 1개, 파일 변경 2개, 거부됨: 명령 1개, 도구 1개.
+
+11. **bb connect with remote access off** (#161): the address moves into
+    the sentence: “이 bb는 bb 계정에 로그인된 상태로 유지됩니다. 원격 액세스를 켜면” +
+    “me.getbb.app에서 다시 접속할 수 있습니다” + “.” (에서 never changes with the
+    sound before it).
 
 ## Decisions
 

@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4391 |
+| translated | 4749 |
 | kept in English on purpose | 51 |
-| same as English | 45 |
+| same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 240 |
+| templates | 245 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 25 |
-| sentences translated as one unit | 93 |
+| sentences translated as one unit | 95 |
 | window titles | 39 |
 
 ## Strings
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Current: |
-| [2](strings-02.md) | Cursor | Loading environments |
-| [3](strings-03.md) | Loading file preview | Relaunch failed |
-| [4](strings-04.md) | Release details are unavailable. You can… | This thread is unavailable while its mac… |
-| [5](strings-05.md) | This thread is unavailable while machine… | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't open application link |
+| [2](strings-02.md) | Couldn't prepare a reconnect command. | issued just now |
+| [3](strings-03.md) | Issues | Plugins |
+| [4](strings-04.md) | Plugins run as full-trust code with acce… | Stop editing queued message |
+| [5](strings-05.md) | Stop editing sent message | ⚡ agent |
 
 ## Templates
 
@@ -196,6 +196,11 @@ examples of the numbers it is used for.
 | Steer when ready (Enter), `{name}` to queue | Guiar quando pronto (Enter), `{name}` para pôr na fila |
 | Queue follow-up (Enter), `{name}` to steer | Pôr a continuação na fila (Enter), `{name}` para guiar |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Quando ativado, URLs de localhost são reescritas para usar o mesmo host ou endereço IP que você usa para abrir o BB. Por exemplo: `{name}` → `{name2}` |
+| Archived `{n}` thread<br>Archived `{n}` threads | **0, 1:** `{n}` conversa arquivada<br>**1000000, 2, 3, 4:** `{n}` conversas arquivadas |
+| Plugin: `{name}` | Plugin: `{name}` |
+| Signed in with an API key, `{n}` model<br>Signed in with an API key, `{n}` models | **0, 1:** Conectado com chave de API, `{n}` modelo<br>**1000000, 2, 3, 4:** Conectado com chave de API, `{n}` modelos |
+| Signed in with a subscription, `{n}` model<br>Signed in with a subscription, `{n}` models | **0, 1:** Conectado com assinatura, `{n}` modelo<br>**1000000, 2, 3, 4:** Conectado com assinatura, `{n}` modelos |
+| Signed in, `{n}` model<br>Signed in, `{n}` models | **0, 1:** Conectado, `{n}` modelo<br>**1000000, 2, 3, 4:** Conectado, `{n}` modelos |
 | Uploading `{name}` | Enviando `{name}` |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | O bb coloca isto no início de cada branch que cria para um worktree, por exemplo `{name}`. Deixe vazio para não usar prefixo. |
 | {label} · paired {label2} | {label} · pareada {label2} |
@@ -611,6 +616,8 @@ Lines of the English column are spellings of the same sentence.
 | used │ `{n}`d ago | usada │ há `{n}` d | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
 | Included with │ `{name}` plugin. | Incluída com │ o plugin “`{name}`”. | skills plugin: the tooltip of a skill's "Included" badge, "Included with", the plugin's icon, then bb's words for the plugin's id and " plugin." (#245) |
 | Included with │ `{name}` plugin, read by `{name2}`. | Incluída com │ o plugin “`{name}`”, lida por `{name2}`. | skills plugin: the tooltip of a shared skill's "Included" badge, "Included with", an icon, then the plugin and the providers that read the skill (#245) |
+| This bb stays signed in to your bb account. Turn remote access on to reach it again │ at `{name}` │ . | Este bb continua conectado à sua conta bb. Ative o acesso remoto para acessá-lo de novo │ em `{name}` │ . | Settings → bb connect, remote access off: bb's sentence, the address of this bb, and the period are three text nodes |
+| This bb stays signed in to your bb account. Turn remote access on to reach it again │ . | Este bb continua conectado à sua conta bb. Ative o acesso remoto para acessá-lo de novo │ . | Settings → bb connect, remote access off, before this bb has an address: the sentence and the period |
 
 ## Window titles
 
