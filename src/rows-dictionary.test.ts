@@ -8,7 +8,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ROWS, type DictionaryLocale } from "./dictionaries/index.js";
 import { dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
@@ -73,6 +73,17 @@ const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
   es: ["plan", "plugin", "pull", "request", "min"],
 };
 
+/**
+ * An entry's English as a test's title, its markers short: `[A]` for a
+ * piece, `[C: fixed]` for a fixed one ("[A]Waiting for approval [B]to run
+ * [C: fixed]").
+ */
+function titleOf(english: string): string {
+  return english.replace(/__BB_(NODE|FIXED)_([A-Z])__/g, (_, kind: string, letter: string) =>
+    kind === "FIXED" ? `[${letter}: fixed]` : `[${letter}]`,
+  );
+}
+
 describe.each(REGISTRY)("row entries of %s", (locale) => {
   const entries = ROWS[locale];
 
@@ -95,8 +106,14 @@ describe.each(REGISTRY)("row entries of %s", (locale) => {
     expect(rules === null).toBe(entries.length === 0);
   });
 
-  it("each fill their slots on bb's DOM and nothing else, and are restored", () => {
-    for (const entry of entries) {
+  // One case per entry: a case stays small under host load, and a failure names the entry (#301).
+  // The cases await nothing, so the worker's event loop turns before each one:
+  // vitest's worker reads the answers to its RPC calls (60 s timeout) only
+  // then, and these cases alone run for half a minute or more under load.
+  beforeEach(() => new Promise<void>((resolve) => setImmediate(resolve)));
+  // A plain `it` per entry: `it.each` would read `%` and `$5` in an entry's English as its own placeholders.
+  for (const entry of entries) {
+    it(`${titleOf(entry.en)} fills its slots on bb's DOM and nothing else, and is restored`, () => {
       for (const english of entry.en.split("|")) {
         for (const count of COUNTS) {
           const row = rowOf(english, count, entry.trailingSibling === true);
@@ -131,10 +148,8 @@ describe.each(REGISTRY)("row entries of %s", (locale) => {
           expect([...row.childNodes].map((node) => node.textContent), label).toEqual(before);
         }
       }
-    }
-    // Every entry of the language on a fresh DOM: the time grows with the
-    // rows (about 5 s for 80 of them on a loaded host), over the default.
-  }, 30_000);
+    });
+  }
 });
 
 /**
