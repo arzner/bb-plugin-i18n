@@ -1,0 +1,170 @@
+[
+ {
+  "en": "1 file",
+  "ru": "1 файл"
+ },
+ {
+  "en": "Account selection",
+  "ru": "Выбор аккаунта"
+ },
+ {
+  "en": "Add an account to",
+  "ru": "Добавить аккаунт для"
+ },
+ {
+  "en": "Add another account",
+  "ru": "Добавить ещё аккаунт"
+ },
+ {
+  "en": "Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers.",
+  "ru": "Всегда начинать с самого верхнего аккаунта в списке, у которого есть запас, чтобы пул возвращался к нему, как только он восстановится."
+ },
+ {
+  "en": "Back to first",
+  "ru": "К первому"
+ },
+ {
+  "en": "Couldn't read changes in",
+  "ru": "Не удалось прочитать изменения в"
+ },
+ {
+  "en": "Create a commit from the current uncommitted changes.",
+  "ru": "Создать коммит из текущих незакоммиченных изменений."
+ },
+ {
+  "en": "Each machine reaches the pool with its own token. Rotate one if it may have leaked; the old token keeps working for ten minutes.",
+  "ru": "Каждая машина обращается к пулу со своим токеном. Смени токен, если он мог утечь; старый токен работает ещё десять минут."
+ },
+ {
+  "en": "Enter this code at",
+  "ru": "Введи этот код по адресу"
+ },
+ {
+  "en": "Expiring quota first",
+  "ru": "По сроку сброса"
+ },
+ {
+  "en": "Folder not found.",
+  "ru": "Папка не найдена."
+ },
+ {
+  "en": "How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it.",
+  "ru": "Какую часть любого лимита расхода аккаунт может израсходовать, прежде чем новые разговоры начнут предпочитать другие аккаунты. Сверх неё аккаунт продолжает обслуживать свои разговоры, пока провайдер его не отклонит."
+ },
+ {
+  "en": "Keep",
+  "ru": "Оставить"
+ },
+ {
+  "en": "Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover.",
+  "ru": "Использовать текущий аккаунт, пока он не приблизится к лимиту или не откажет, затем перейти ниже по списку. Предыдущие аккаунты после восстановления больше не используются."
+ },
+ {
+  "en": "Model providers",
+  "ru": "Провайдеры моделей"
+ },
+ {
+  "en": "Must be above 0% and at most 100%.",
+  "ru": "Должно быть больше 0% и не больше 100%."
+ },
+ {
+  "en": "No git repository in this worktree.",
+  "ru": "В этом рабочем дереве нет Git-репозитория."
+ },
+ {
+  "en": "No machine has a token yet.",
+  "ru": "Пока ни у одной машины нет токена."
+ },
+ {
+  "en": "Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below.",
+  "ru": "Ни у одного провайдера моделей ещё не выполнен вход, поэтому у bb harness нет моделей. Выбери провайдера ниже и войди."
+ },
+ {
+  "en": "Retry resume",
+  "ru": "Возобновить снова"
+ },
+ {
+  "en": "Sign out of",
+  "ru": "Выйти из"
+ },
+ {
+  "en": "Signed in with a subscription",
+  "ru": "Вход по подписке"
+ },
+ {
+  "en": "Signed in with an API key",
+  "ru": "Вход по ключу API"
+ },
+ {
+  "en": "Spread load",
+  "ru": "Делить нагрузку"
+ },
+ {
+  "en": "Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last.",
+  "ru": "Начинать с аккаунта, чья недельная квота сбрасывается раньше всех, чтобы она была израсходована, а не сгорела. Аккаунты с неизвестным временем сброса идут последними."
+ },
+ {
+  "en": "Start on the account with the fewest active conversations, then the one with the most weekly quota to spare.",
+  "ru": "Начинать с аккаунта с наименьшим числом активных разговоров, затем — с того, у которого больше всего свободной недельной квоты."
+ },
+ {
+  "en": "Starting the sign-in…",
+  "ru": "Запуск входа…"
+ },
+ {
+  "en": "Stay until limit",
+  "ru": "До лимита"
+ },
+ {
+  "en": "The key is kept sealed on this bb server and is not shown again.",
+  "ru": "Ключ хранится на этом сервере bb в зашифрованном виде и больше не показывается."
+ },
+ {
+  "en": "The sign-in did not finish.",
+  "ru": "Вход не завершился."
+ },
+ {
+  "en": "Threads that use its models will say so and wait until someone signs in again.",
+  "ru": "Треды, которые используют его модели, сообщат об этом и будут ждать, пока кто-нибудь снова не войдёт."
+ },
+ {
+  "en": "Use an API key",
+  "ru": "Использовать ключ API"
+ },
+ {
+  "en": "Waiting for the sign-in to finish…",
+  "ru": "Ожидание завершения входа…"
+ },
+ {
+  "en": "Which account new conversations start on. Ongoing conversations keep their account until the provider refuses it.",
+  "ru": "С какого аккаунта начинаются новые разговоры. Текущие разговоры остаются на своём аккаунте, пока провайдер его не отклонит."
+ },
+ {
+  "en": "Work, Personal…",
+  "ru": "Работа, Личное…"
+ },
+ {
+  "en": "bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it.",
+  "ru": "bb harness — функция для ранних последователей, и сейчас она выключена. Чтобы войти и пользоваться им, включи bb harness в «Настройки» → «Эксперименты»."
+ },
+ {
+  "en": "bb reads this worktree's changes once it is available.",
+  "ru": "bb прочитает изменения этого рабочего дерева, как только оно станет доступно."
+ },
+ {
+  "en": "bb reads this worktree's changes once the machine is resumed.",
+  "ru": "bb прочитает изменения этого рабочего дерева, как только машина будет возобновлена."
+ },
+ {
+  "en": "Signed in with an API key, but this provider offers no models for that kind of sign-in",
+  "ru": "Вход по ключу API, но у этого провайдера нет моделей для такого способа входа"
+ },
+ {
+  "en": "Signed in with a subscription, but this provider offers no models for that kind of sign-in",
+  "ru": "Вход по подписке, но у этого провайдера нет моделей для такого способа входа"
+ },
+ {
+  "en": "Signed in, but this provider offers no models for that kind of sign-in",
+  "ru": "Вход выполнен, но у этого провайдера нет моделей для такого способа входа"
+ }
+]

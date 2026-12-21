@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reach this bb at its next address (beta) | 通过 next 地址访问此 bb（Beta） |  | `src/bb-0.51-04.json` |
+| Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | 通过 Tailscale Serve 在 https://\<machine\>.\<tailnet\>.ts.net 私密访问此 bb，一键完成设置。 | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51-07.json` |
+| Reachable on your tailnet | 可在你的 tailnet 中访问 | plugin tailscale (title) | `src/bb-0.51-11.json` |
+| Reaches a different bb server | 指向另一个 bb 服务器 | plugin tailscale (title) | `src/bb-0.51-11.json` |
+| Reactions coming soon | 回应功能即将推出 | plugin tasks (title) | `src/bb-0.51-11.json` |
+| Read | 已读取 | thread-detail, workspace-route (prefix, text) | `src/bb-0.51-13.json` |
+| Read 1 path | 已读取 1 个路径 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Read aloud | 朗读 |  | `src/bb-0.51-04.json` |
+| Read applyPromo.ts | 已读取 applyPromo.ts |  | `src/bb-0.51-04.json` |
+| Read file | 已读取文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
+| Read from | 读取自 |  | `src/bb-0.51-04.json` |
+| Read from a command — never stored by bb | 从命令读取 — bb 从不存储 |  | `src/bb-0.51-04.json` |
+| Read from a file — never stored by bb | 从文件读取 — bb 从不存储 |  | `src/bb-0.51-04.json` |
+| Read LIN-482 | 已读取 LIN-482 |  | `src/bb-0.51-04.json` |
+| Read shell | 读取 shell |  | `src/bb-0.51-04.json` |
+| Read shell output | 已读取 shell 输出 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Read task | 已读取任务 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Read task output | 已读取任务输出 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Read todos | 已读取待办事项 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Read x | 已读取 x |  | `src/bb-0.51-04.json` |
 | Read-only shared skill | 只读的共享技能 | plugin skills (text) | `src/bb-0.51-14.json` |
 | Reading | 正在读取 | thread-detail (prefix, text) | `src/bb-0.51-13.json` |
 | Reading and decrypting cookies. macOS may ask for Keychain access. | 正在读取并解密 Cookie。macOS 可能会请求钥匙串访问权限。 | SettingsView (text) | `src/bb-0.51-12.json` |
@@ -319,6 +339,7 @@
 | Retry loading | 重新加载 | plugin thread-list, root-compose (text) | `src/bb-0.51-11.json` |
 | Retry loading threads | 重新加载对话 |  | `src/bb-0.51-04.json` |
 | Retry response | 重试回复 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-09.json` |
+| Retry resume | 重试恢复 | plugin git (text) | `src/bb-0.52-04.json` |
 | Retry the desktop release check | 重试桌面版发布检查 | SettingsView (actionLabel) | `src/bb-0.51-12.json` |
 | Retry the download | 重试下载 | SettingsView (actionLabel) | `src/bb-0.51-12.json` |
 | Retry the release check | 重试发布检查 | SettingsView (actionLabel) | `src/bb-0.51-12.json` |
@@ -865,6 +886,7 @@
 | Sign in with device code (when signing in from another device) | 使用设备码登录（从另一台设备登录时） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Sign in with email | 使用电子邮件登录 |  | `src/bb-0.51-04.json` |
 | Sign out | 退出登录 | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-08.json` |
+| Sign out of | 退出登录 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Sign out of a connection's server and delete the stored token | 退出连接服务器的登录并删除已保存的令牌 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Sign out of your bb account? | 退出你的 bb 账号？ | plugin bb-account (text) | `src/bb-0.51-08.json` |
 | Sign this bb in to or out of its getbb.app account with bb account, and check which account remote access and hosted services use. | 使用 bb account 将此 bb 登录或退出其 getbb.app 账号，并查看远程访问和托管服务使用的是哪个账号。 |  | `src/bb-0.51-04.json` |
@@ -876,8 +898,13 @@
 | Sign-in failed. Try again. | 登录失败。请重试。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Signed in | 已登录 | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
 | Signed in again to | 已重新登录到 | plugin account-pool (text) | `src/bb-0.51-04.json` |
+| Signed in with a subscription | 已通过订阅登录 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription, but this provider offers no models for that kind of sign-in | 已通过订阅登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
+| Signed in with an API key | 已通过 API 密钥登录 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with an API key, but this provider offers no models for that kind of sign-in | 已通过 API 密钥登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
 | Signed in · a tool needs more access | 已登录 · 某个工具需要更多权限 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in · renews by itself | 已登录 · 自动续期 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in, but this provider offers no models for that kind of sign-in | 已登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
 | Signed in. Remote access is starting… | 已登录，正在启动远程访问… | plugin connect (text) | `src/bb-0.51-04.json` |
 | Signed in. Turning on bb connect… | 已登录，正在开启 bb connect… | plugin connect (text) | `src/bb-0.51-04.json` |
 | Signed-in devices | 已登录的设备 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
@@ -950,6 +977,7 @@
 | Split sizes must match its child count | 分屏尺寸数量必须与其子项数量一致 | index (message) | `src/bb-0.51-06.json` |
 | Split sizes must sum to 1 | 分屏尺寸之和必须为 1 | index (message) | `src/bb-0.51-06.json` |
 | Splits for everyone | 人人可用的分屏 | SettingsView (headline) | `src/bb-0.51-13.json` |
+| Spread load | 分散负载 | plugin account-pool (spread) | `src/bb-0.52-04.json` |
 | Squash merge | Squash 合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | Squash merge completed | Squash 合并已完成 |  | `src/bb-0.51-04.json` |
 | Squash merge failed | Squash 合并失败 |  | `src/bb-0.51-04.json` |
@@ -978,34 +1006,5 @@
 | Start again | 重新开始 | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | 启动 Claude Code 时附带 Claude in Chrome 浏览器工具。需要在主机上安装 Chrome 扩展并登录 claude.ai。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
 | Start fresh context in this thread | 在此对话中开始全新的上下文 |  | `src/bb-0.51-04.json` |
-| Start from an example | 从示例开始 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Start from: | 起点： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-09.json` |
-| Start on LIN-482 | 开始处理 LIN-482 |  | `src/bb-0.51-04.json` |
-| Start side chat | 开始侧边对话 | plugin side-chat (title) | `src/bb-0.51-10.json` |
-| Start terminal | 启动终端 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-07.json` |
-| Start thread | 开始对话 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
-| Start using bb | 开始使用 bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
-| Start voice input | 开始语音输入 | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-08.json` |
-| Start voice input · Right-click for voice preferences | 开始语音输入 · 右键单击打开语音偏好设置 | plugin-frontend (text) | `src/bb-0.51-08.json` |
-| Start writing… | 开始写作… | plugin docs (placeholder) | `src/bb-0.51-08.json` |
-| Started | 已开始 | plugin workflows (text) | `src/bb-0.51-11.json` |
-| Started background command | 已启动后台命令 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Started workflow | 已启动工作流 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-10.json` |
-| Starting | 正在启动 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
-| Starting background command | 正在启动后台命令 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Starting enrolled machine | 正在启动已注册的机器 | server (report.step) | `src/bb-0.52-03.json` |
-| Starting sign in… | 正在开始登录… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-07.json` |
-| Starting sign-in… | 正在开始登录… | plugin account-pool (text) | `src/bb-0.51-04.json` |
-| Starting terminal | 正在启动终端 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-14.json` |
-| Starting terminal... | 正在启动终端… |  | `src/bb-0.51-04.json` |
-| Starting terminal… | 正在启动终端… | ThreadTerminalPanel (text) | `src/bb-0.51-14.json` |
-| Starting the new server | 正在启动新服务器 | server-move (text) | `src/bb-0.51-06.json` |
-| Starting thread... | 正在启动对话… | root-compose, thread-detail (text) | `src/bb-0.51-08.json` |
-| Starting workflow | 正在启动工作流 | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-10.json` |
-| Starting... | 正在启动… | thread-detail (text) | `src/bb-0.51-13.json` |
-| Starting… | 正在启动… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-07.json` |
-| state — open, closed, merged | 状态 — open、closed、merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
-| Status | 状态 | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-14.json` |
-| Status unavailable | 状态不可用 | MachineSettingsView (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

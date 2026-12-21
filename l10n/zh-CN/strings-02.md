@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Comment | 评论 | plugin github, plugin tasks (aria-label, text) | `src/bb-0.51-09.json` |
+| Comment body cannot be empty | 评论内容不能为空 | plugin tasks (message) | `src/bb-0.51-11.json` |
+| commented | 发表了评论<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) | `context.json` |
+| Comments and blank lines are ignored. | 注释和空行会被忽略。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
+| Commit | 提交 | plugin git (label, title) | `src/bb-0.51-09.json` |
+| Commit + squash merge | 提交 + Squash 合并 |  | `src/bb-0.51-01.json` |
+| Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
+| Commit changes | 提交更改 | plugin git (text) | `src/bb-0.51-01.json` |
+| Commit created | 提交已创建 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit failed | 提交失败 | plugin git (text) | `src/bb-0.51-01.json` |
 | Commit messages | 提交信息 | SettingsView, thread-detail (label, title) | `src/bb-0.51-12.json` |
 | Commit or stash the uncommitted changes in this checkout to create or switch branches. | 请提交或贮藏此工作副本中未提交的更改，以创建或切换分支。 | plugin environment-project-checkout (guidance) | `src/bb-0.51-09.json` |
@@ -252,6 +261,7 @@
 | Couldn't reach getbb.app. | 无法连接 getbb.app。 | plugin connect (lead) | `src/bb-0.51-01.json` |
 | Couldn't reach getbb.app. Check your connection, then try again. | 无法连接 getbb.app。请检查网络连接，然后重试。 | plugin bb-account (network) | `src/bb-0.51-08.json` |
 | Couldn't reach the Connect service to create a code — check your connection, then try again. | 无法连接 Connect 服务创建代码 — 请检查网络连接，然后重试。 | plugin connect (text) | `src/bb-0.51-02.json` |
+| Couldn't read changes in | 无法读取更改： | plugin git (text) | `src/bb-0.52-04.json` |
 | Couldn't read Tailscale | 无法读取 Tailscale | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Couldn't read this folder. | 无法读取此文件夹。 | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-12.json` |
 | Couldn't refresh usage. Showing the last available update. | 无法刷新用量，显示的是最近一次可用的数据。 |  | `src/bb-0.51-02.json` |
@@ -293,6 +303,7 @@
 | Couldn’t sync UI preferences | 无法同步界面偏好设置 | index (text) | `src/bb-0.51-06.json` |
 | Count | 数量 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Create | 创建 | SettingsView, plugin tasks (text) | `src/bb-0.51-12.json` |
+| Create a commit from the current uncommitted changes. | 用当前未提交的更改创建一个提交。 | plugin git (text) | `src/bb-0.52-04.json` |
 | Create a commit from the current workspace changes. | 用当前工作区的更改创建一个提交。 |  | `src/bb-0.51-02.json` |
 | Create a new, distinct bb skill using the skills.sh entry below as a reference. | 以下方的 skills.sh 条目为参考，创建一个全新的、独立的 bb 技能。 | plugin skills (text) | `src/bb-0.51-06.json` |
 | Create a personal directory without a project. | 创建一个不属于任何项目的个人目录。 | plugin environment-personal-workspace (description) | `src/bb-0.51-09.json` |
@@ -633,6 +644,7 @@
 | Due date | 截止日期 | plugin tasks (aria-label, text, due) | `src/bb-0.51-11.json` |
 | e.g. Sonnet · high | 例如 Sonnet · high | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
 | e.g. Tasks Plugin | 例如 Tasks Plugin | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
+| Each machine reaches the pool with its own token. Rotate one if it may have leaked; the old token keeps working for ten minutes. | 每台机器使用各自的令牌访问池。如果某个令牌可能已泄露，请轮换它；旧令牌在十分钟内仍然有效。 | plugin account-pool (description) | `src/bb-0.52-04.json` |
 | Each new code works once. | 每个新代码只能使用一次。 | plugin connect (text) | `src/bb-0.51-02.json` |
 | Each project's labels, keyed by project id. Unknown projects have no labels. | 各项目的标签，按项目 ID 索引。未知项目没有标签。 | plugin tasks (experimental\_description) | `src/bb-0.51-11.json` |
 | Each runs on your own subscription: the provider plan you already pay for, billed by them, not bb. | 每个都使用你自己的订阅：即你已在付费的提供商套餐，由提供商计费，而不是 bb。 |  | `src/bb-0.51-02.json` |
@@ -713,6 +725,7 @@
 | Enter Stand-in API key | 输入 Stand-in API 密钥 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later. | Enter 立即引导当前运行。Command+Enter（Windows 和 Linux 上为 Ctrl+Enter）添加稍后的追问。 | SettingsView (description) | `src/bb-0.51-12.json` |
 | Enter this code | 输入此代码 | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| Enter this code at | 在以下网址输入此代码： | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Enter this code on the other device's sign-in screen. | 在另一台设备的登录界面输入此代码。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Enter values | 输入值 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Enter your name | 输入你的名字 |  | `src/bb-0.51-02.json` |
@@ -807,6 +820,7 @@
 | Expired automation; edit to reschedule | 自动化已过期；编辑以重新安排 | plugin automations (label) | `src/bb-0.51-02.json` |
 | Expired — edit to reschedule | 已过期 — 编辑以重新安排 | plugin automations (text) | `src/bb-0.51-02.json` |
 | Expires in | 过期时间 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Expiring quota first | 即将过期的配额优先 | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
 | Explore plugin capabilities | 探索插件功能 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Explore plugin workshop | 探索插件工坊 |  | `src/bb-0.51-02.json` |
 | Explore project threads | 浏览项目对话 |  | `src/bb-0.51-02.json` |
@@ -996,18 +1010,5 @@
 | Failed turn | 失败的轮次 | thread-detail (ariaLabel) | `src/bb-0.52-01.json` |
 | Failed workflow: | 工作流失败： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Failed · try again | 失败 · 重试 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
-| Fast | 快速 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (label) | `src/bb-0.51-09.json` |
-| Fast mode | 快速模式 |  | `src/bb-0.51-02.json` |
-| Faster large threads and a long list of fixes | 更快的大型对话和一长串修复 | SettingsView (headline) | `src/bb-0.51-12.json` |
-| Faster loading, lighter live updates, and a long list of fixes | 更快的加载、更轻量的实时更新和一长串修复 | SettingsView (headline) | `src/bb-0.51-12.json` |
-| Faster responses on supported Opus models at a higher cost per token. | 在受支持的 Opus 模型上更快响应，每 token 成本更高。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
-| Faster styles inside plugins | 插件内更快的样式 |  | `src/bb-0.51-02.json` |
-| Favicon color | 网站图标颜色 | SettingsView, plugin theme-preview, thread-detail (aria-label, label, text +1) | `src/bb-0.51-12.json` |
-| Favorite Models | 收藏的模型 |  | `src/bb-0.51-02.json` |
-| Favorite Models settings | 收藏模型设置 |  | `src/bb-0.51-02.json` |
-| February | 二月 | plugin automations (text) | `src/bb-0.51-02.json` |
-| Fetched | 已获取 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
-| Fetched page | 已获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-09.json` |
-| Fetched: | 已获取： | thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

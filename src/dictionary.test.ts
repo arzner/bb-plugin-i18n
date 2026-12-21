@@ -1228,6 +1228,62 @@ describe("Japanese runtime strings of bb 0.52.0 (#78)", () => {
   });
 });
 
+describe("the bulk-archive notice and a plugin command's description (Settings → Keyboard) in ru, de and zh-CN (#161)", () => {
+  // Templates in place of the exact keys "Archived 1 thread", "Plugin: bb--git"
+  // and "Plugin: live-call", which covered single cases only; and bb harness's
+  // sign-in status of a provider, which bb writes as one text with its count
+  // of models (`yr` in the bb-harness chunk).
+  const CASES: Record<"ru" | "de" | "zh-CN", Record<string, string>> = {
+    ru: {
+      "Archived 1 thread": "1 тред перемещён в архив",
+      "Archived 3 threads": "3 треда перемещены в архив",
+      "Archived 12 threads": "12 тредов перемещено в архив",
+      "Archived 21 threads": "21 тред перемещён в архив",
+      "Plugin: bb--git": "Плагин: bb--git",
+      "Plugin: account-pool": "Плагин: account-pool",
+      "Signed in with an API key, 1 model": "Вход по ключу API, 1 модель",
+      "Signed in with a subscription, 3 models": "Вход по подписке, 3 модели",
+      "Signed in, 12 models": "Вход выполнен, 12 моделей",
+    },
+    de: {
+      "Archived 1 thread": "1 Thread archiviert",
+      "Archived 12 threads": "12 Threads archiviert",
+      "Plugin: bb--git": "Plugin: bb--git",
+      "Signed in with an API key, 1 model": "Mit einem API-Schlüssel angemeldet, 1 Modell",
+      "Signed in with a subscription, 2 models": "Mit einem Abo angemeldet, 2 Modelle",
+      "Signed in, 4 models": "Angemeldet, 4 Modelle",
+    },
+    "zh-CN": {
+      "Archived 1 thread": "已归档 1 个对话",
+      "Archived 12 threads": "已归档 12 个对话",
+      "Plugin: bb--git": "插件：bb--git",
+      "Plugin: live-call": "插件：live-call",
+      "Signed in with an API key, 1 model": "已通过 API 密钥登录，1 个模型",
+      "Signed in with a subscription, 5 models": "已通过订阅登录，5 个模型",
+    },
+  };
+  for (const [lang, cases] of Object.entries(CASES) as ["ru" | "de" | "zh-CN", Record<string, string>][]) {
+    it(`translates them by template in ${lang}`, () => {
+      const matcher = compilePatterns(lang, PATTERNS[lang]);
+      for (const [english, expected] of Object.entries(cases)) {
+        expect(DICTIONARIES[lang][english]).toBeUndefined();
+        // German keeps "Plugin:": the template matches and leaves the text as it is (null).
+        expect(translateValue(DICTIONARIES[lang], english, matcher) ?? english).toBe(expected);
+        expect(matcher.translate(english)).toBe(expected);
+      }
+    });
+  }
+
+  it("translates the sign-in status without models by exact entries", () => {
+    const tail = ", but this provider offers no models for that kind of sign-in";
+    expect(DICTIONARIES.ru[`Signed in${tail}`]).toBe("Вход выполнен, но у этого провайдера нет моделей для такого способа входа");
+    expect(DICTIONARIES.de[`Signed in with an API key${tail}`]).toBe(
+      "Mit einem API-Schlüssel angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an",
+    );
+    expect(DICTIONARIES["zh-CN"][`Signed in with a subscription${tail}`]).toBe("已通过订阅登录，但此提供商没有适用于这种登录方式的模型");
+  });
+});
+
 describe("machine types Laptop and Cloud, and Desktop for both meanings (#148)", () => {
   // bb 0.52.0 labels a machine's kind with {laptop: "Laptop", desktop:
   // "Desktop", server: "Server", cloud: "Cloud"}: the Machine type select in

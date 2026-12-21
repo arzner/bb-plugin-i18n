@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | CPU-Profile und detaillierte Leistungsprotokolle erfassen, solange der Server mit --perf-diagnostics gestartet wurde. Ausschalten beendet die Erfassung; gespeicherte Profile bleiben erhalten. | SettingsView (description) | `src/bb-0.50-20.json` |
+| Collect untranslated strings | Nicht übersetzte Texte sammeln |  | `src/bb-0.50-07.json` |
+| collects logs, recent deploys, and failing checks before proposing the smallest fix | sammelt Protokolle, aktuelle Deployments und fehlschlagende Checks, bevor es die kleinste Korrektur vorschlägt | plugin skills (description) | `src/bb-0.50-25.json` |
+| Color | Farbe | plugin tasks, plugin theme-preview (aria-label, label, title) | `src/bb-0.50-34.json` |
+| comma, separated | durch Kommas getrennt | plugin memory (placeholder) | `src/bb-0.50-31.json` |
+| Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Kommagetrennte Liste „owner/repo“, die zusätzlich zu den aus BB-Projekten erkannten Repositorys verfolgt wird. | plugin github (description) | `src/bb-0.50-35.json` |
+| Command | Befehl | index (text) | `src/bb-0.50-02.json` |
+| Command descriptions | Befehlsbeschreibungen | plugin provider-claude-code (label) | `src/bb-0.50-36.json` |
 | Command expired | Befehl abgelaufen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Command expires in | Befehl läuft ab in | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Command finished without reporting success. | Der Befehl wurde beendet, ohne Erfolg zu melden. | root-compose (text) | `src/bb-0.50-02.json` |
@@ -272,6 +280,7 @@
 | Couldn't reach getbb.app. | getbb.app war nicht erreichbar. | plugin connect (lead) | `src/bb-0.50-29.json` |
 | Couldn't reach getbb.app. Check your connection, then try again. | getbb.app war nicht erreichbar. Prüfe deine Verbindung und versuche es dann erneut. | plugin bb-account (network) | `src/bb-0.50-28.json` |
 | Couldn't reach the Connect service to create a code — check your connection, then try again. | Der Connect-Dienst war zum Erstellen eines Codes nicht erreichbar – prüfe deine Verbindung und versuche es dann erneut. | plugin connect (text) | `src/bb-0.50-29.json` |
+| Couldn't read changes in | Fehler beim Lesen der Änderungen in | plugin git (text) | `src/bb-0.52-04.json` |
 | Couldn't read Tailscale | Tailscale konnte nicht gelesen werden | plugin tailscale (title) | `src/bb-0.51.json` |
 | Couldn't read this folder. | Dieser Ordner konnte nicht gelesen werden. | RemotePathBrowser (fallbackMessage) | `src/bb-0.50-19.json` |
 | Couldn't refresh usage. Showing the last available update. | Nutzung konnte nicht aktualisiert werden. Angezeigt wird der letzte verfügbare Stand. |  | `src/bb-0.50-07.json` |
@@ -313,6 +322,7 @@
 | Couldn’t sync UI preferences | Oberflächeneinstellungen konnten nicht synchronisiert werden | index (text) | `src/bb-0.50-02.json` |
 | Count | Anzahl | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Create | Erstellen | SettingsView, plugin tasks (text) | `src/bb-0.50-21.json` |
+| Create a commit from the current uncommitted changes. | Einen Commit aus den aktuellen nicht committeten Änderungen erstellen. | plugin git (text) | `src/bb-0.52-04.json` |
 | Create a commit from the current workspace changes. | Einen Commit aus den aktuellen Änderungen im Arbeitsbereich erstellen. |  | `src/bb-0.50-30.json` |
 | Create a new, distinct bb skill using the skills.sh entry below as a reference. | Erstelle einen neuen, eigenständigen bb-Skill und nutze den skills.sh-Eintrag unten als Vorlage. | plugin skills (text) | `src/bb-0.50-02.json` |
 | Create a personal directory without a project. | Ein persönliches Verzeichnis ohne Projekt erstellen. | plugin environment-personal-workspace (description) | `src/bb-0.50-35.json` |
@@ -664,6 +674,7 @@
 | Due date | Fälligkeitsdatum | plugin tasks (aria-label, text, due) | `src/bb-0.50-34.json` |
 | e.g. Sonnet · high | z. B. Sonnet · high | plugin tasks (placeholder) | `src/bb-0.50-34.json` |
 | e.g. Tasks Plugin | z. B. Tasks Plugin | plugin tasks (placeholder) | `src/bb-0.50-34.json` |
+| Each machine reaches the pool with its own token. Rotate one if it may have leaked; the old token keeps working for ten minutes. | Jeder Rechner erreicht den Pool mit seinem eigenen Token. Rotiere eines, wenn es durchgesickert sein könnte; das alte Token funktioniert noch zehn Minuten. | plugin account-pool (description) | `src/bb-0.52-04.json` |
 | Each new code works once. | Jeder neue Code funktioniert nur einmal. | plugin connect (text) | `src/bb-0.50-29.json` |
 | Each project's labels, keyed by project id. Unknown projects have no labels. | Die Labels jedes Projekts, nach Projekt-ID. Unbekannte Projekte haben keine Labels. | plugin tasks (experimental\_description) | `src/bb-0.50-34.json` |
 | Each runs on your own subscription: the provider plan you already pay for, billed by them, not bb. | Jeder läuft über dein eigenes Abo: den Tarif des Anbieters, den du schon bezahlst – abgerechnet vom Anbieter, nicht von bb. |  | `src/bb-0.50-08.json` |
@@ -745,6 +756,7 @@
 | Enter Stand-in API key | Stand-in-API-Schlüssel eingeben | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later. | Enter lenkt den Lauf sofort. Command+Enter (Ctrl+Enter unter Windows und Linux) fügt eine Nachfrage für später hinzu. | SettingsView (description) | `src/bb-0.50-20.json` |
 | Enter this code | Gib diesen Code ein | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| Enter this code at | Gib diesen Code ein unter | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Enter this code on the other device's sign-in screen. | Gib diesen Code auf dem Anmeldebildschirm des anderen Geräts ein. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Enter values | Werte eingeben | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Enter your name | Gib deinen Namen ein |  | `src/bb-0.50-08.json` |
@@ -838,6 +850,7 @@
 | Expired automation; edit to reschedule | Abgelaufene Automatisierung; zum Neuplanen bearbeiten | plugin automations (label) | `src/bb-0.50-28.json` |
 | Expired — edit to reschedule | Abgelaufen – zum Neuplanen bearbeiten | plugin automations (text) | `src/bb-0.50-28.json` |
 | Expires in | Läuft ab in | AddMachineDialog (text) | `src/bb-0.50-01.json` |
+| Expiring quota first | Frühester Ablauf | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
 | Explore plugin capabilities | Fähigkeiten des Plugins erkunden | ToolsView (text) | `src/bb-0.50-25.json` |
 | Explore plugin workshop | Plugin-Werkstatt erkunden |  | `src/bb-0.50-08.json` |
 | Explore project threads | Projekt-Threads erkunden |  | `src/bb-0.50-08.json` |
@@ -997,18 +1010,5 @@
 | Failed to start voice recording | Sprachaufnahme konnte nicht gestartet werden | thread-and-compose (text) | `src/bb-0.50-16.json` |
 | Failed to stop background task. | Hintergrundaufgabe konnte nicht gestoppt werden. | thread-and-compose (errorMessage) | `src/bb-0.51.json` |
 | Failed to stop thread | Thread konnte nicht gestoppt werden | index (text) | `src/bb-0.50-02.json` |
-| Failed to stop thread. | Thread konnte nicht gestoppt werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to submit answer | Antwort konnte nicht gesendet werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
-| Failed to submit response | Antwort konnte nicht gesendet werden | index (text) | `src/bb-0.50-02.json` |
-| Failed to turn off plugin safe mode | Plugin-Sicherheitsmodus konnte nicht ausgeschaltet werden | index (text) | `src/bb-0.50-02.json` |
-| Failed to turn on plugin safe mode | Plugin-Sicherheitsmodus konnte nicht eingeschaltet werden | index (text) | `src/bb-0.50-02.json` |
-| Failed to unarchive thread. | Thread konnte nicht aus dem Archiv geholt werden. | ThreadInfoEntries, index (errorMessage, fallbackMessage) | `src/bb-0.50-02.json` |
-| Failed to unarchive threads. | Threads konnten nicht aus dem Archiv geholt werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
-| Failed to unpin and move thread. | Thread konnte nicht gelöst und verschoben werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Failed to unpin thread. | Thread konnte nicht gelöst werden. | index, plugin thread-list (fallbackMessage, text) | `src/bb-0.50-05.json` |
-| Failed to unpin threads. | Threads konnten nicht gelöst werden. | index (text) | `src/bb-0.50-02.json` |
-| Failed to update appearance. | Darstellung konnte nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to update environment. | Umgebung konnte nicht aktualisiert werden. |  | `src/bb-0.50-08.json` |
-| Failed to update experiments. | Experimente konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
