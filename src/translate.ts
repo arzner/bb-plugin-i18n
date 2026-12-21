@@ -1379,6 +1379,21 @@ export const PLUGIN_RESOURCE_NAME_SELECTOR = [
 ].join(",");
 
 /**
+ * An account's title in bb harness's list of signed-in accounts (Settings →
+ * Plugins → bb harness, bb 0.52 `bb--harness`, #330): with several
+ * accounts of one provider, each account's row (bb's settings row `Ae`,
+ * from `Pr`) is titled with the account's label as the person wrote it
+ * (or the email), followed by its meta, the provider's name and "Default".
+ * Only a title with meta is the account's: the rows without meta are titled
+ * with the provider's name (one account, or a provider not signed in to)
+ * or bb's "New <provider> account". bb's fallback label of an account
+ * without one ("Account 2", bb-harness server `fl`) is kept as written
+ * too, like a label a person gives. Part of `USER_CONTENT_SELECTOR`.
+ */
+export const HARNESS_ACCOUNT_TITLE_SELECTOR =
+  '[data-bb-plugin="bb--harness"] [role="listitem"] > div:first-child > div.break-words > span:first-child:has(+ span.text-xs)';
+
+/**
  * Elements that hold a name a person gave (or bb cloud wrote for them): a
  * thread's title, a section's, a project's, a branch's or a machine's name
  * (`MACHINE_NAME_SELECTOR`), a file's (`FILE_NAME_SELECTOR`); a commit's
@@ -1480,6 +1495,8 @@ export const USER_CONTENT_SELECTOR = [
   // their rows, an automation's and a skill's name heading its page: the
   // names the hints there hold as written.
   PLUGIN_RESOURCE_NAME_SELECTOR,
+  // An account's title in bb harness's list of signed-in accounts (#330).
+  HARNESS_ACCOUNT_TITLE_SELECTOR,
   // A child thread's title above its card in the parent.
   CHILD_TITLE_SELECTOR,
   // A thread's title in a timeline row: a parent change, a child's notice.

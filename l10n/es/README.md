@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4746 |
-| kept in English on purpose | 56 |
+| translated | 4747 |
+| kept in English on purpose | 55 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 254 |
+| templates | 255 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 29 |
-| sentences translated as one unit | 104 |
+| context-dependent translations | 28 |
+| sentences translated as one unit | 110 |
 | window titles | 39 |
 
 ## Strings
@@ -173,6 +173,7 @@ examples of the numbers it is used for.
 | Running `{n}` background activities | `{n}` actividades en segundo plano en curso |
 | Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | **1:** Enviar a `{n}` hilo (Intro)<br>**1000000, 0, 2, 3:** Enviar a `{n}` hilos (Intro) |
 | Sign in to `{name}` | Iniciar sesión en `{name}` |
+| Sign in as `{name}`. | Inicia sesión como `{name}`. |
 | Connections in `{name}` | Conexiones en `{name}` |
 | Who can use `{name}` | Quién puede usar `{name}` |
 | Signed in · until `{name}` | Sesión iniciada · hasta `{name}` |
@@ -520,7 +521,6 @@ else the string's own row applies.
 | interrupted | as the word of bb's markup "timeline-row-status" | interrumpido | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 | parent | as the word of bb's markup "mention-relation" | hilo padre | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
 | Active | as the word of bb's markup "account-active" | Activa | the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account, agreeing with the account («cuenta», as «usada» in its row); bb's general "Active" («Activos») names several things in bb's lists and filters (threads, automations, tasks) |
-| Email | inside an element with aria-label "Signed in" | *kept in English on purpose* | bb harness's list of signed-in accounts (aria-label "Signed in"): an account's title is its label as the person wrote it; an account named like this label keeps its name, as in the button "Sign out of \<name\>" beside it (#161) |
 | Refresh usage | next to "Disable" | Actualizar | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161) |
 | Refresh usage | next to "Enable" | Actualizar | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161) |
 | Sign in again | next to "Refresh usage" | Entrar | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161); «Entrar», the glossary's short sign-in |
@@ -640,6 +640,12 @@ Lines of the English column are spellings of the same sentence.
 | used │ `{n}`d ago | usada │ hace `{n}` d | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
 | Included with │ `{name}` plugin. | Incluida con │ el plugin «`{name}`». | skills plugin: the tooltip of a skill's "Included" badge, "Included with", the plugin's icon, then bb's words for the plugin's id and " plugin." (#245) |
 | Included with │ `{name}` plugin, read by `{name2}`. | Incluida con │ el plugin «`{name}`», la leen `{name2}`. | skills plugin: the tooltip of a shared skill's "Included" badge, "Included with", an icon, then the plugin and the providers that read the skill (#245) |
+| You can revoke your phone’s access from the │ \[…\] │ dashboard. | Puedes revocar el acceso de tu teléfono desde el panel de │ \[…\] │ . | Settings → bb connect, a phone's pairing code: after "Each new code works once." (or "This code works once."), bb's sentence, the dashboard's host and "dashboard." are text nodes of one line; the host stays as written (#330) |
+| Hub │ accepting │ · │ \[…\] │ in flight · used by │ \[…\] | Hub │ acepta solicitudes │ · │ \[…\] │ en curso · lo usan: │ \[…\] | Account Pooler, the pool's hub settings: the hub line "Hub accepting · \<n\> in flight · used by \<machines\>", six text nodes; the count and the machines' names stay as written, bb's " · refreshing…" after them is an exact key (#330) |
+| Hub │ not accepting │ · │ \[…\] │ in flight · used by │ \[…\] | Hub │ no acepta solicitudes │ · │ \[…\] │ en curso · lo usan: │ \[…\] | Account Pooler: the hub line when the hub does not accept requests; the count and the machines' names stay as written (#330) |
+| Hub │ accepting │ · │ \[…\] │ in flight · used by │ no machines | Hub │ acepta solicitudes │ · │ \[…\] │ en curso · │ ninguna máquina lo usa | Account Pooler: the hub line before any machine uses the hub (bb writes "no machines" in the machines' place) (#330) |
+| Hub │ not accepting │ · │ \[…\] │ in flight · used by │ no machines | Hub │ no acepta solicitudes │ · │ \[…\] │ en curso · │ ninguna máquina lo usa | Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330) |
+| Open the │ \[…\] │ sign-in page | Iniciar sesión en │ \[…\] │ ∅ | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
 
 ## Window titles
 

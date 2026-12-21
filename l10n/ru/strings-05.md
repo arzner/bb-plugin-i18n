@@ -586,7 +586,7 @@
 | Reviewing… | Проверяет… |  | `src/wave5.json` |
 | reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first | рецензирует пул-реквест на GitHub, проверяет изменённые файлы, запускает прицельные тесты и сначала выдаёт блокирующие замечания | plugin skills (description) | `src/wave2-12.json` |
 | Revoke | Отозвать | SettingsView, plugin connect (text) | `src/wave2-10.json` |
-| Revoke a device you no longer use | Отзови устройство, которым больше не пользуешься | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| Revoke a device you no longer use | *kept in English on purpose* | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Revoking takes effect once sign-in is required. | Отзыв вступает в силу, когда вход обязателен. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Rewrite localhost links | Преобразовывать ссылки localhost | SettingsView, thread-detail (text, title) | `src/wave2-04.json` |
 | Right panel | Правая панель | PluginPanelRightPanelHost, root-compose (drawerLabel) | `src/wave2-07.json` |

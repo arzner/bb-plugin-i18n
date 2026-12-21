@@ -381,7 +381,7 @@
 | Reviewing… | 正在审阅… |  | `src/bb-0.51-04.json` |
 | reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first | 审阅 GitHub PR，检查更改的文件，运行针对性测试，并优先返回阻塞性问题 | plugin skills (description) | `src/bb-0.51-14.json` |
 | Revoke | 撤销 | SettingsView, plugin connect (text) | `src/bb-0.51-04.json` |
-| Revoke a device you no longer use | 撤销不再使用的设备 | plugin connect (text) | `src/bb-0.51-04.json` |
+| Revoke a device you no longer use | *kept in English on purpose* | plugin connect (text) | `src/bb-0.51-04.json` |
 | Revoking takes effect once sign-in is required. | 撤销在要求登录后生效。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Rewrite localhost links | 改写 localhost 链接 | SettingsView, thread-detail (text, title) | `src/bb-0.51-12.json` |
 | Right panel | 右侧面板 | PluginPanelRightPanelHost, root-compose (drawerLabel) | `src/bb-0.51-11.json` |

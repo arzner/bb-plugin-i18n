@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4798 |
-| kept in English on purpose | 50 |
+| translated | 4799 |
+| kept in English on purpose | 49 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 251 |
+| templates | 252 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 89 |
+| sentences translated as one unit | 96 |
 | window titles | 40 |
 
 ## Strings
@@ -170,6 +170,7 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Running `{n}` background activities | 백그라운드 작업 `{n}`개 실행 중 |
 | Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | 스레드 `{n}`개에 보내기(Enter) |
 | Sign in to `{name}` | `{name}`에 로그인 |
+| Sign in as `{name}`. | `{name}` 계정으로 로그인하세요. |
 | Connections in `{name}` | `{name}`의 연결 |
 | Who can use `{name}` | `{name}` 사용 가능한 대상 |
 | Signed in · until `{name}` | 로그인됨 · `{name}`까지 |
@@ -598,6 +599,13 @@ Lines of the English column are spellings of the same sentence.
 | Sign out of │ \[…\] | 로그아웃: │ \[…\] | Settings → Plugins → bb harness: the button that confirms signing out; bb writes "Sign out of " and the provider's or the account's name as two text nodes, and the name stays as written |
 | Signed in again to │ \[…\] | 다시 로그인함: │ \[…\] | Account Pooler: the heading after signing in to an account again; the account's label stays as written |
 | Couldn't read changes in │ \[…\] │ : │ \[…\] | 변경 사항을 읽을 수 없음: │ \[…\] │ : │ \[…\] | Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written |
+| Connected │ \[…\] | 연결됨: │ \[…\] | Account Pooler: the heading after signing in to a new account; the account's label stays as written |
+| You can revoke your phone’s access from the │ \[…\] │ dashboard. | 휴대폰의 액세스 권한은 │ \[…\] │ 대시보드에서 해지할 수 있습니다. | Settings → bb connect, a phone's pairing code: after "Each new code works once." (or "This code works once."), bb's sentence, the dashboard's host and "dashboard." are text nodes of one line; the host stays as written (#330) |
+| Hub │ accepting │ · │ `{n}` │ in flight · used by │ \[…\] | 허브 │ 요청 수락 중 │ · │ `{n}`건 처리 중 │ · 사용 머신: │ \[…\] | Account Pooler, the pool's hub settings: the hub line "Hub accepting · \<n\> in flight · used by \<machines\>", six text nodes; the count and the machines' names stay as written, bb's " · refreshing…" after them is an exact key (#330) |
+| Hub │ not accepting │ · │ `{n}` │ in flight · used by │ \[…\] | 허브 │ 요청 수락 안 함 │ · │ `{n}`건 처리 중 │ · 사용 머신: │ \[…\] | Account Pooler: the hub line when the hub does not accept requests; the count and the machines' names stay as written (#330) |
+| Hub │ accepting │ · │ `{n}` │ in flight · used by │ no machines | 허브 │ 요청 수락 중 │ · │ `{n}`건 처리 중 │ · 사용 머신: │ 없음 | Account Pooler: the hub line before any machine uses the hub (bb writes "no machines" in the machines' place) (#330) |
+| Hub │ not accepting │ · │ `{n}` │ in flight · used by │ no machines | 허브 │ 요청 수락 안 함 │ · │ `{n}`건 처리 중 │ · 사용 머신: │ 없음 | Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330) |
+| Open the │ \[…\] │ sign-in page | ∅ │ \[…\] │ 로그인 페이지 열기 | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
 
 ## Window titles
 

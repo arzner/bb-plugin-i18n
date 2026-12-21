@@ -409,7 +409,7 @@
  },
  {
   "en": "Filter files, e.g. *.md, docs/**, !*.test.ts",
-  "ja": "ファイルをフィルター（例：*.md、docs/**、!*.test.ts）"
+  "ja": "ファイルをフィルター（例：*.md, docs/**, !*.test.ts）"
  },
  {
   "en": "Finish signing in on",
@@ -757,7 +757,7 @@
  },
  {
   "en": "Revoke a device you no longer use",
-  "ja": "使わなくなったデバイスを取り消す"
+  "ja": ""
  },
  {
   "en": "Rotate",
@@ -1113,7 +1113,7 @@
  },
  {
   "en": "not accepting",
-  "ja": "受付停止中"
+  "ja": ""
  },
  {
   "en": "refreshing usage…",

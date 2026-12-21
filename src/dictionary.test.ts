@@ -1443,17 +1443,31 @@ describe.each(["uk", "es"] as const)("bb 0.52.0 chunk and runtime strings in %s 
   });
 });
 
-describe("strings zh-TW keeps English so their lines do not mix languages (#161)", () => {
+describe.each(REGISTRY)("pieces %s keeps English so their lines do not mix languages (#161, #330)", (locale) => {
   // bb connect's link inside an English message ("Your <x> account has
-  // reached its machine limit. <link> in the dashboard, then try again."),
-  // and the Account Pooler hub's line "Hub accepting · 0 in flight · used by
-  // … · refreshing…", whose other pieces bb writes in English.
-  const matcher = compilePatterns("zh-TW", PATTERNS["zh-TW"]);
-  for (const english of ["Revoke a device you no longer use", "not accepting", "· refreshing…"]) {
+  // reached its machine limit. <link> in the dashboard, then try again."):
+  // a row cannot cross the link (#164). The Account Pooler hub's "not
+  // accepting" reads only in the hub line's rows (rows-dictionary.test.ts),
+  // its " · refreshing…" after them as an exact entry.
+  const matcher = compilePatterns(locale, PATTERNS[locale]);
+  for (const english of ["Revoke a device you no longer use", "not accepting"]) {
     it(`leaves "${english}" as it is`, () => {
-      expect(translateValue(DICTIONARIES["zh-TW"], english, matcher) ?? english).toBe(english);
+      expect(translateValue(DICTIONARIES[locale], english, matcher) ?? english).toBe(english);
     });
   }
+  it('translates "· refreshing…"', () => {
+    expect(translateValue(DICTIONARIES[locale], "· refreshing…", matcher) ?? "· refreshing…").not.toBe("· refreshing…");
+  });
+});
+
+describe.each(REGISTRY)("the Git panel's file filter example in %s (#332)", (locale) => {
+  // bb's Git plugin splits the filter on "," (bb 0.52.0): the example keeps
+  // the separators the user types half-width, never "、" or "，".
+  it("shows the patterns as bb reads them", () => {
+    const english = "Filter files, e.g. *.md, docs/**, !*.test.ts";
+    const shown = translateValue(DICTIONARIES[locale], english, compilePatterns(locale, PATTERNS[locale])) ?? english;
+    expect(shown).toContain("*.md, docs/**, !*.test.ts");
+  });
 });
 
 describe("machine types Laptop and Cloud, and Desktop for both meanings (#148)", () => {

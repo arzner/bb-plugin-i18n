@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4798 |
-| kept in English on purpose | 50 |
+| translated | 4799 |
+| kept in English on purpose | 49 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 251 |
+| templates | 252 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 24 |
-| sentences translated as one unit | 90 |
+| context-dependent translations | 23 |
+| sentences translated as one unit | 96 |
 | window titles | 40 |
 
 ## Strings
@@ -170,6 +170,7 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Running `{n}` background activities | 正在執行 `{n}` 項背景活動 |
 | Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | 傳送到 `{n}` 個對話（Enter） |
 | Sign in to `{name}` | 登入 `{name}` |
+| Sign in as `{name}`. | 以 `{name}` 身分登入。 |
 | Connections in `{name}` | `{name}` 中的連線 |
 | Who can use `{name}` | 誰可以使用 `{name}` |
 | Signed in · until `{name}` | 已登入 · 有效期至 `{name}` |
@@ -497,7 +498,6 @@ else the string's own row applies.
 | error | as the word of bb's markup "timeline-row-status" | 錯誤 | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
 | interrupted | as the word of bb's markup "timeline-row-status" | 已中斷 | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 | parent | as the word of bb's markup "mention-relation" | 父對話 | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
-| Email | inside an element with aria-label "Signed in" | *kept in English on purpose* | bb harness's list of signed-in accounts (aria-label "Signed in"): an account's title is its label as the person wrote it; an account named like this label keeps its name, as in the button "Sign out of \<name\>" beside it (#161) |
 
 ## Sentences translated as one unit
 
@@ -600,6 +600,12 @@ Lines of the English column are spellings of the same sentence.
 | Signed in again to │ \[…\] | 已重新登入 │ \[…\] | Account Pooler: the heading after signing in to an account again; the account's label stays as written |
 | Connected │ \[…\] | 已連線 │ \[…\] | Account Pooler: the heading after signing in to a new account; the account's label stays as written |
 | Couldn't read changes in │ \[…\] │ : │ \[…\] | 無法讀取變更，位置為 │ \[…\] │ ，原因為 │ \[…\] | Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written |
+| You can revoke your phone’s access from the │ \[…\] │ dashboard. | 你可以在 │ \[…\] │ 儀表板中撤銷手機的存取權。 | Settings → bb connect, a phone's pairing code: after "Each new code works once." (or "This code works once."), bb's sentence, the dashboard's host and "dashboard." are text nodes of one line; the host stays as written (#330) |
+| Hub │ accepting │ · │ \[…\] │ in flight · used by │ \[…\] | 中樞 │ 正在接受要求 │ · │ \[…\] │ 個要求處理中 · 使用的機器 │ \[…\] | Account Pooler, the pool's hub settings: the hub line "Hub accepting · \<n\> in flight · used by \<machines\>", six text nodes; the count and the machines' names stay as written, bb's " · refreshing…" after them is an exact key (#330) |
+| Hub │ not accepting │ · │ \[…\] │ in flight · used by │ \[…\] | 中樞 │ 未接受要求 │ · │ \[…\] │ 個要求處理中 · 使用的機器 │ \[…\] | Account Pooler: the hub line when the hub does not accept requests; the count and the machines' names stay as written (#330) |
+| Hub │ accepting │ · │ \[…\] │ in flight · used by │ no machines | 中樞 │ 正在接受要求 │ · │ \[…\] │ 個要求處理中 · │ 沒有機器使用 | Account Pooler: the hub line before any machine uses the hub (bb writes "no machines" in the machines' place) (#330) |
+| Hub │ not accepting │ · │ \[…\] │ in flight · used by │ no machines | 中樞 │ 未接受要求 │ · │ \[…\] │ 個要求處理中 · │ 沒有機器使用 | Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330) |
+| Open the │ \[…\] │ sign-in page | 開啟 │ \[…\] │ 登入頁面 | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
 
 ## Window titles
 
