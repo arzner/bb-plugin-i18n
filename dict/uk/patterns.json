@@ -73,6 +73,7 @@
   { "en": "Running {n} background activities", "uk": "Виконуються фонові дії: {n}" },
   { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "uk": "Надіслати в треди: {n} (Enter)" },
   { "en": "Sign in to {name}", "uk": "Увійти в {name}" },
+  { "en": "Sign in as {name}.", "uk": "Увійди як {name}." },
   { "en": "Connections in {name}", "uk": "Підключення в {name}" },
   { "en": "Who can use {name}", "uk": "Хто може користуватися {name}" },
   { "en": "Signed in · until {name}", "uk": "Вхід виконано · до {name}" },

@@ -781,7 +781,7 @@
  },
  {
   "en": "Filter files, e.g. *.md, docs/**, !*.test.ts",
-  "zh-CN": "筛选文件，例如 *.md、docs/**、!*.test.ts"
+  "zh-CN": "筛选文件，例如 *.md, docs/**, !*.test.ts"
  },
  {
   "en": "Filter plugins by category: All categories",

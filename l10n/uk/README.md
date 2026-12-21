@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4797 |
-| kept in English on purpose | 51 |
+| translated | 4798 |
+| kept in English on purpose | 50 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 251 |
+| templates | 252 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 27 |
-| sentences translated as one unit | 91 |
+| context-dependent translations | 26 |
+| sentences translated as one unit | 97 |
 | window titles | 40 |
 
 ## Strings
@@ -165,6 +165,7 @@ examples of the numbers it is used for.
 | Running `{n}` background activities | Виконуються фонові дії: `{n}` |
 | Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | Надіслати в треди: `{n}` (Enter) |
 | Sign in to `{name}` | Увійти в `{name}` |
+| Sign in as `{name}`. | Увійди як `{name}`. |
 | Connections in `{name}` | Підключення в `{name}` |
 | Who can use `{name}` | Хто може користуватися `{name}` |
 | Signed in · until `{name}` | Вхід виконано · до `{name}` |
@@ -518,7 +519,6 @@ else the string's own row applies.
 | interrupted | as the word of bb's markup "timeline-row-status" | перервано | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 | parent | as the word of bb's markup "mention-relation" | батьківський тред | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
 | Active | as the word of bb's markup "account-active" | Активний | the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account; bb's general "Active" («Активні») names several things in bb's lists and filters (threads, automations, tasks) |
-| Email | inside an element with aria-label "Signed in" | *kept in English on purpose* | bb harness's list of signed-in accounts (aria-label "Signed in"): an account's title is its label as the person wrote it; an account named like this label keeps its name, as in the button "Sign out of \<name\>" beside it (#161) |
 | Sign in again | next to "Refresh usage" | Увійти | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161) |
 
 ## Sentences translated as one unit
@@ -623,6 +623,12 @@ Lines of the English column are spellings of the same sentence.
 | used │ `{n}`d ago | використано │ `{n}` дн. тому | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
 | Included with │ `{name}` plugin. | Входить до │ плагіна «`{name}`». | skills plugin: the tooltip of a skill's "Included" badge, "Included with", the plugin's icon, then bb's words for the plugin's id and " plugin." (#245) |
 | Included with │ `{name}` plugin, read by `{name2}`. | Входить до │ плагіна «`{name}`», читають: `{name2}`. | skills plugin: the tooltip of a shared skill's "Included" badge, "Included with", an icon, then the plugin and the providers that read the skill (#245) |
+| You can revoke your phone’s access from the │ \[…\] │ dashboard. | Доступ телефона можна відкликати на панелі керування │ \[…\] │ . | Settings → bb connect, a phone's pairing code: after "Each new code works once." (or "This code works once."), bb's sentence, the dashboard's host and "dashboard." are text nodes of one line; the host stays as written (#330) |
+| Hub │ accepting │ · │ \[…\] │ in flight · used by │ \[…\] | Хаб │ приймає запити │ · │ \[…\] │ в роботі · використовують: │ \[…\] | Account Pooler, the pool's hub settings: the hub line "Hub accepting · \<n\> in flight · used by \<machines\>", six text nodes; the count and the machines' names stay as written, bb's " · refreshing…" after them is an exact key (#330) |
+| Hub │ not accepting │ · │ \[…\] │ in flight · used by │ \[…\] | Хаб │ не приймає запити │ · │ \[…\] │ в роботі · використовують: │ \[…\] | Account Pooler: the hub line when the hub does not accept requests; the count and the machines' names stay as written (#330) |
+| Hub │ accepting │ · │ \[…\] │ in flight · used by │ no machines | Хаб │ приймає запити │ · │ \[…\] │ в роботі · │ жодна машина не використовує | Account Pooler: the hub line before any machine uses the hub (bb writes "no machines" in the machines' place) (#330) |
+| Hub │ not accepting │ · │ \[…\] │ in flight · used by │ no machines | Хаб │ не приймає запити │ · │ \[…\] │ в роботі · │ жодна машина не використовує | Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330) |
+| Open the │ \[…\] │ sign-in page | Увійти в │ \[…\] │ ∅ | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
 
 ## Window titles
 

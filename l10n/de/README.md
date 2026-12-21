@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6048 |
-| kept in English on purpose | 25 |
+| translated | 6046 |
+| kept in English on purpose | 27 |
 | same as English | 131 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 250 |
+| templates | 251 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 90 |
+| sentences translated as one unit | 101 |
 | window titles | 37 |
 
 ## Strings
@@ -166,6 +166,7 @@ examples of the numbers it is used for.
 | Running `{n}` background activities | `{n}` Hintergrundaktivitäten laufen |
 | Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | **1:** An `{n}` Thread senden (Enter)<br>**0, 2, 3:** An `{n}` Threads senden (Enter) |
 | Sign in to `{name}` | Bei `{name}` anmelden |
+| Sign in as `{name}`. | Melde dich als `{name}` an. |
 | Connections in `{name}` | Verbindungen in `{name}` |
 | Who can use `{name}` | Wer `{name}` nutzen kann |
 | Signed in · until `{name}` | Angemeldet · bis `{name}` |
@@ -619,6 +620,17 @@ Lines of the English column are spellings of the same sentence.
 | used │ `{n}`d ago | **1:** verwendet │ vor `{n}` Tag<br>**0, 2, 3:** verwendet │ vor `{n}` Tagen | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
 | Included with │ `{name}` plugin. | Enthalten in │ Plugin „`{name}`“. | skills plugin: the tooltip of a skill's "Included" badge, "Included with", the plugin's icon, then bb's words for the plugin's id and " plugin." (#245) |
 | Included with │ `{name}` plugin, read by `{name2}`. | Enthalten in │ Plugin „`{name}`“, gelesen von `{name2}`. | skills plugin: the tooltip of a shared skill's "Included" badge, "Included with", an icon, then the plugin and the providers that read the skill (#245) |
+| Sign out of │ \[…\] | Abmelden von │ \[…\] | Settings → Plugins → bb harness: the button that confirms signing out; bb writes "Sign out of " and the provider's or the account's name as two text nodes, and the name stays as written |
+| Signed in again to │ \[…\] | Erneut angemeldet bei │ \[…\] | Account Pooler: the heading after signing in to an account again; the account's label stays as written |
+| Connected │ \[…\] | Verbunden: │ \[…\] | Account Pooler: the heading after signing in to a new account; the account's label stays as written |
+| Couldn't read changes in │ \[…\] │ : │ \[…\] | Fehler beim Lesen der Änderungen in │ \[…\] │ : │ \[…\] | Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written |
+| Remote access uses your bb account. Once you sign in, this bb gets a private URL like │ \[…\] │ \[…\] │ . Your code and data stay on this machine. | Der Fernzugriff verwendet dein bb-Konto. Sobald du dich anmeldest, erhält dieses bb eine private URL wie │ \[…\] │ \[…\] │ . Dein Code und deine Daten bleiben auf diesem Rechner. | Settings → bb connect, signed out: the sentence, then "you." and this server's domain in a code span, then the rest of the sentence; both stay as bb writes them |
+| You can revoke your phone’s access from the │ \[…\] │ dashboard. | Den Zugriff deines Handys kannst du im Dashboard von │ \[…\] │ widerrufen. | Settings → bb connect, a phone's pairing code: after "Each new code works once." (or "This code works once."), bb's sentence, the dashboard's host and "dashboard." are text nodes of one line; the host stays as written (#330) |
+| Hub │ accepting │ · │ \[…\] │ in flight · used by │ \[…\] | Hub │ nimmt Anfragen an │ · │ \[…\] │ in Bearbeitung · genutzt von │ \[…\] | Account Pooler, the pool's hub settings: the hub line "Hub accepting · \<n\> in flight · used by \<machines\>", six text nodes; the count and the machines' names stay as written, bb's " · refreshing…" after them is an exact key (#330) |
+| Hub │ not accepting │ · │ \[…\] │ in flight · used by │ \[…\] | Hub │ nimmt keine Anfragen an │ · │ \[…\] │ in Bearbeitung · genutzt von │ \[…\] | Account Pooler: the hub line when the hub does not accept requests; the count and the machines' names stay as written (#330) |
+| Hub │ accepting │ · │ \[…\] │ in flight · used by │ no machines | Hub │ nimmt Anfragen an │ · │ \[…\] │ in Bearbeitung · │ von keinem Rechner genutzt | Account Pooler: the hub line before any machine uses the hub (bb writes "no machines" in the machines' place) (#330) |
+| Hub │ not accepting │ · │ \[…\] │ in flight · used by │ no machines | Hub │ nimmt keine Anfragen an │ · │ \[…\] │ in Bearbeitung · │ von keinem Rechner genutzt | Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330) |
+| Open the │ \[…\] │ sign-in page | Bei │ \[…\] │ anmelden | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
 
 ## Window titles
 

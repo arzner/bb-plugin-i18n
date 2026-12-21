@@ -788,6 +788,49 @@ The headings keep the words of the general entries (动态, 已更改的文件) 
 count after «·»; the change summary follows «{n} 个文件». Check names and
 labels beside them stay as their authors wrote them (#257).
 
+## Names after bb's words and lines bb builds around a value (#330, #324)
+
+Texts that bb renders as several text nodes around a name or a value. Each is
+a `rows.json` entry (or the template `Sign in as {name}.`) that keeps the name,
+the host, the count and the machines as bb wrote them: an account named
+"Email" or a repository named "Schedule" keeps its name.
+
+| English | Chinese |
+|---|---|
+| Sign out of &lt;name&gt; (bb harness: the provider's or the account's name) | 退出登录 &lt;name&gt; |
+| Signed in again to &lt;account&gt;; Connected &lt;account&gt; (Account Pooler, the heading after a sign-in) | 已重新登录到 &lt;account&gt;；已连接 &lt;account&gt; |
+| Couldn't read changes in &lt;repository&gt;: &lt;error&gt; (Git panel) | 无法读取更改： &lt;repository&gt;: &lt;error&gt; |
+| … a private URL like you.&lt;domain&gt;. Your code and data stay on this machine. (bb connect, signed out) | ……私有 URL，例如 you.getbb.app。你的代码和数据会保留在这台机器上。 |
+| You can revoke your phone’s access from the &lt;host&gt; dashboard. (bb connect, a phone's pairing code) | 你可以在 getbb.app 仪表板中撤销手机的访问权限。 |
+| Hub accepting · &lt;n&gt; in flight · used by &lt;machines&gt;; Hub not accepting · … · no machines · refreshing… (the Account Pooler's hub line) | 中心节点 正在接受请求 · 3 个请求进行中 · 使用的机器： Server；中心节点 未接受请求 · 0 个请求进行中 · 没有机器使用 · 正在刷新… |
+| Open the &lt;provider&gt; sign-in page (bb harness, signing in to a model provider, #324) | 打开 Anthropic 登录页面 |
+| Sign in as &lt;account&gt;. (Account Pooler, signing in to an account again) | 以 &lt;account&gt; 身份登录。 |
+
+An account's title in bb harness's list of signed-in accounts is a name place
+(#330) and stays as written, like the name in "Sign out of <name>" beside it.
+"not accepting" has an empty plain entry: only the hub line's rows translate
+it. "· refreshing…" after them is an exact entry.
+
+Kept English on purpose, so that a line does not mix languages: bb connect's
+line about the machine limit, whose link "Revoke a device you no longer use"
+has an empty value (a row cannot cross a link, #164), and the tail " and try
+again." after the link "Get a new code" of a rejected pairing.
+
+bb's own space after its words stays where a row puts a full-width colon
+before a name or a value that bb writes as a text of its own ("无法读取更改：
+Schedule", "使用的机器： Server"): bb's text ends with the space, and a row
+cannot remove it (README, "Sentences split into pieces"). An exception to
+Typography rule 2, until a native reviewer chooses wording without the
+colon (#34).
+
+Separators the user types stay half-width (#332): the Git panel's file filter
+splits on ",", so its example reads “筛选文件，例如 *.md, docs/**, !*.test.ts” with ", " between the patterns,
+not “、”.
+
+bb's other spaces at the edges of its text nodes stay too, like the one after a
+full-width colon above
+("中心节点 正在接受请求", "每个新代码只能使用一次。 你可以…").
+
 ## First-run steps, a machine's token, bb harness (#318, #320, #335)
 
 | English | zh-CN |

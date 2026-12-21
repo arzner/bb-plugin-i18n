@@ -694,7 +694,7 @@
 | None detected | 検出されませんでした | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | None installed | インストールなし | MachineSettingsView (text) | `src/bb-0.51-04.json` |
 | None yet | まだありません | plugin github (text) | `src/bb-0.51-08.json` |
-| not accepting | 受付停止中 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| not accepting | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Not available | 利用不可 | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Not available on this server. | このサーバーでは利用できません。 | OnboardingFirstRun (text) | `src/bb-0.51-04.json` |
 | Not chosen | 未選択 | PluginChoiceSettings (title) | `src/bb-0.51-04.json` |

@@ -4808,6 +4808,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "· locked": "· 已鎖定",
   "· provisioning failed": "· 佈建失敗",
   "· prunable": "· 可清理",
+  "· refreshing…": "· 正在重新整理…",
   "— bb keeps retrying, and remote access starts once it does.": "— bb 會持續重試，成功後就會啟動遠端存取。",
   "— check which account this bb uses under bb account.": "— 請在 bb account 中查看此 bb 使用的是哪個帳號。",
   "— check your connection, then try again.": "— 請檢查網路連線，然後重試。",
@@ -4906,6 +4907,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Running {n} background activities", text: "正在執行 {n} 項背景活動" },
   { en: "Send to {n} thread (Enter)|Send to {n} threads (Enter)", text: "傳送到 {n} 個對話（Enter）" },
   { en: "Sign in to {name}", text: "登入 {name}" },
+  { en: "Sign in as {name}.", text: "以 {name} 身分登入。" },
   { en: "Connections in {name}", text: "{name} 中的連線" },
   { en: "Who can use {name}", text: "誰可以使用 {name}" },
   { en: "Signed in · until {name}", text: "已登入 · 有效期至 {name}" },
@@ -5206,7 +5208,6 @@ export const context: readonly ContextEntry[] = [
   { en: "error", text: "錯誤", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that failed, in a thread's timeline (\"Ran command npm test 3s error\", #271); the same word elsewhere (a plugin's state or value) stays as written" },
   { en: "interrupted", text: "已中斷", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written" },
   { en: "parent", text: "父對話", condition: "markup", value: "mention-relation", note: "a thread's relation badge in the composer's mention menu (`@`), the thread being the parent of the one being written, like \"child thread\", \"same parent\" (#302); the row's hint \"<title> · parent\" reads it so too. A timeline row's lone \"parent\" is no badge (rows.json)" },
-  { en: "Email", text: "Email", condition: "ancestorAriaLabel", value: "Signed in", note: "bb harness's list of signed-in accounts (aria-label \"Signed in\"): an account's title is its label as the person wrote it; an account named like this label keeps its name, as in the button \"Sign out of <name>\" beside it (#161)" },
 ];
 
 export const titles: readonly TitleEntry[] = [
@@ -5343,4 +5344,10 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Signed in again to__BB_FIXED_B__", text: "__BB_NODE_A__已重新登入 __BB_FIXED_B__", note: "Account Pooler: the heading after signing in to an account again; the account's label stays as written" },
   { en: "__BB_NODE_A__Connected__BB_FIXED_B__", text: "__BB_NODE_A__已連線 __BB_FIXED_B__", note: "Account Pooler: the heading after signing in to a new account; the account's label stays as written" },
   { en: "__BB_NODE_A__Couldn't read changes in__BB_FIXED_B____BB_NODE_C__:__BB_FIXED_D__", text: "__BB_NODE_A__無法讀取變更，位置為 __BB_FIXED_B____BB_NODE_C__，原因為 __BB_FIXED_D__", note: "Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written" },
+  { en: "__BB_NODE_A__You can revoke your phone’s access from the__BB_FIXED_B____BB_NODE_C__dashboard.", text: "__BB_NODE_A__你可以在 __BB_FIXED_B__ __BB_NODE_C__儀表板中撤銷手機的存取權。", note: "Settings → bb connect, a phone's pairing code: after \"Each new code works once.\" (or \"This code works once.\"), bb's sentence, the dashboard's host and \"dashboard.\" are text nodes of one line; the host stays as written (#330)" },
+  { en: "__BB_NODE_A__Hub__BB_NODE_B__accepting__BB_NODE_C__·__BB_FIXED_D____BB_NODE_E__in flight · used by__BB_FIXED_F__", text: "__BB_NODE_A__中樞 __BB_NODE_B__正在接受要求 __BB_NODE_C__· __BB_FIXED_D__ __BB_NODE_E__個要求處理中 · 使用的機器 __BB_FIXED_F__", note: "Account Pooler, the pool's hub settings: the hub line \"Hub accepting · <n> in flight · used by <machines>\", six text nodes; the count and the machines' names stay as written, bb's \" · refreshing…\" after them is an exact key (#330)" },
+  { en: "__BB_NODE_A__Hub__BB_NODE_B__not accepting__BB_NODE_C__·__BB_FIXED_D____BB_NODE_E__in flight · used by__BB_FIXED_F__", text: "__BB_NODE_A__中樞 __BB_NODE_B__未接受要求 __BB_NODE_C__· __BB_FIXED_D__ __BB_NODE_E__個要求處理中 · 使用的機器 __BB_FIXED_F__", note: "Account Pooler: the hub line when the hub does not accept requests; the count and the machines' names stay as written (#330)" },
+  { en: "__BB_NODE_A__Hub__BB_NODE_B__accepting__BB_NODE_C__·__BB_FIXED_D____BB_NODE_E__in flight · used by__BB_NODE_F__no machines", text: "__BB_NODE_A__中樞 __BB_NODE_B__正在接受要求 __BB_NODE_C__· __BB_FIXED_D__ __BB_NODE_E__個要求處理中 · __BB_NODE_F__沒有機器使用", note: "Account Pooler: the hub line before any machine uses the hub (bb writes \"no machines\" in the machines' place) (#330)" },
+  { en: "__BB_NODE_A__Hub__BB_NODE_B__not accepting__BB_NODE_C__·__BB_FIXED_D____BB_NODE_E__in flight · used by__BB_NODE_F__no machines", text: "__BB_NODE_A__中樞 __BB_NODE_B__未接受要求 __BB_NODE_C__· __BB_FIXED_D__ __BB_NODE_E__個要求處理中 · __BB_NODE_F__沒有機器使用", note: "Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330)" },
+  { en: "__BB_NODE_A__Open the__BB_FIXED_B____BB_NODE_C__sign-in page", text: "__BB_NODE_A__開啟 __BB_FIXED_B__ __BB_NODE_C__登入頁面", note: "Settings → Plugins → bb harness, signing in to a model provider: the link button \"Open the <provider> sign-in page\", three text nodes and an icon; the provider's name stays as written (#324)" },
 ];

@@ -81,6 +81,7 @@
   { "en": "Running {n} background activities", "es": "{n} actividades en segundo plano en curso" },
   { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "es": "Enviar a {n} hilo (Intro)|Enviar a {n} hilos (Intro)" },
   { "en": "Sign in to {name}", "es": "Iniciar sesión en {name}" },
+  { "en": "Sign in as {name}.", "es": "Inicia sesión como {name}." },
   { "en": "Connections in {name}", "es": "Conexiones en {name}" },
   { "en": "Who can use {name}", "es": "Quién puede usar {name}" },
   { "en": "Signed in · until {name}", "es": "Sesión iniciada · hasta {name}" },

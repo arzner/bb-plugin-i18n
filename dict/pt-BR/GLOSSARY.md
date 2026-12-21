@@ -987,6 +987,34 @@ alterados») with bb's count after «·». «detalhes ↗» and «⚡ agente» k
 lowercase. Check names and labels beside them stay as their authors wrote
 them (#257).
 
+## Names after bb's words and lines bb builds around a value (#330, #324)
+
+Texts that bb renders as several text nodes around a name or a value. Each is
+a `rows.json` entry (or the template `Sign in as {name}.`) that keeps the name,
+the host, the count and the machines as bb wrote them: an account named
+"Email" or a repository named "Schedule" keeps its name.
+
+| English | Portuguese |
+|---|---|
+| Sign out of &lt;name&gt; (bb harness: the provider's or the account's name) | Sair de &lt;name&gt; |
+| Signed in again to &lt;account&gt;; Connected &lt;account&gt; (Account Pooler, the heading after a sign-in) | Login refeito em &lt;account&gt;; Conta conectada: &lt;account&gt; |
+| Couldn't read changes in &lt;repository&gt;: &lt;error&gt; (Git panel) | Não foi possível ler as alterações em &lt;repository&gt;: &lt;error&gt; |
+| … a private URL like you.&lt;domain&gt;. Your code and data stay on this machine. (bb connect, signed out) | … uma URL privada como you.getbb.app. Seu código e seus dados ficam nesta máquina. |
+| You can revoke your phone’s access from the &lt;host&gt; dashboard. (bb connect, a phone's pairing code) | Você pode revogar o acesso do seu celular no painel do getbb.app. |
+| Hub accepting · &lt;n&gt; in flight · used by &lt;machines&gt;; Hub not accepting · … · no machines · refreshing… (the Account Pooler's hub line) | Hub aceita solicitações · 3 em andamento · usado por: Server; Hub não aceita solicitações · 0 em andamento · nenhuma máquina o usa · atualizando… |
+| Open the &lt;provider&gt; sign-in page (bb harness, signing in to a model provider, #324) | Entrar em Anthropic (the words of "Sign in to {name}": shorter than the English, so the button, which does not wrap, fits a 390 px phone) |
+| Sign in as &lt;account&gt;. (Account Pooler, signing in to an account again) | Entre como &lt;account&gt;. |
+
+An account's title in bb harness's list of signed-in accounts is a name place
+(#330) and stays as written, like the name in "Sign out of <name>" beside it.
+"not accepting" has an empty plain entry: only the hub line's rows translate
+it. "· refreshing…" after them is an exact entry.
+
+Kept English on purpose, so that a line does not mix languages: bb connect's
+line about the machine limit, whose link "Revoke a device you no longer use"
+has an empty value (a row cannot cross a link, #164), and the tail " and try
+again." after the link "Get a new code" of a rejected pairing.
+
 ## First-run steps, a machine's token, bb harness (#318, #320, #335)
 
 | English | pt-BR |

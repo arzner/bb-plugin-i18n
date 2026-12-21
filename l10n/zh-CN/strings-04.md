@@ -283,7 +283,7 @@
 | None detected | 未检测到 | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |
 | None installed | 未安装 | MachineSettingsView (text) | `src/bb-0.51-07.json` |
 | None yet | 暂无 | plugin github (text) | `src/bb-0.51-09.json` |
-| not accepting | 不接受 | plugin account-pool (text) | `src/bb-0.51-03.json` |
+| not accepting | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.51-03.json` |
 | Not an issue | 不是问题 |  | `src/bb-0.51-03.json` |
 | Not available | 不可用 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Not available on this server. | 此服务器上不可用。 | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |

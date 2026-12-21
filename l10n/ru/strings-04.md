@@ -437,7 +437,7 @@
 | None installed | Ничего не установлено | MachineSettingsView (text) | `src/batch3.json` |
 | None yet | Пока нет | plugin github (text) | `src/bb-0.50-plugins.json` |
 | normalizePromptBlockquoteBoundaries(promptMentionSubstitution.content), \[promptMentionSubstitution.content\], ); const components = useMemo | *same as English* |  | `src/wave2-12.json` |
-| not accepting | не принимает | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
+| not accepting | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Not an issue | Не проблема |  | `core.json` |
 | Not available | Недоступно | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | Not available on this server. | Недоступно на этом сервере. | OnboardingFirstRun (text) | `src/bb-0.50.json` |

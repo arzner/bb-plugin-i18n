@@ -339,7 +339,6 @@
 | Editing… | Editando… | QueuedMessagesList (text) | `src/bb-0.51-02.json` |
 | Edits | Ediciones | thread-and-compose (text) | `core.json` |
 | Email | Correo | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Email | *kept in English inside an element with aria-label "Signed in"* | bb harness's list of signed-in accounts (aria-label "Signed in"): an account's title is its label as the person wrote it; an account named like this label keeps its name, as in the button "Sign out of \<name\>" beside it (#161) | `context.json` |
 | Empty | Vacío | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Empty file. | Archivo vacío. | FilePreview (message) | `src/bb-0.51-02.json` |
 | Empty projects | Proyectos vacíos | plugin thread-list (text) | `src/bb-0.51-08.json` |

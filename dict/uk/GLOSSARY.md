@@ -916,6 +916,25 @@ remote-access-off sentence is two rows (`rows.json`): «… щоб знову
 
 A name bb puts after its own words (the account after "Sign out of",
 "Signed in again to" and "Connected", the repository after "Couldn't read changes in") is a
+fixed slot of a row, so an account named "Email" stays "Email"; bb harness's
+title of an account in its list of signed-in accounts is a name place
+(#330). More texts bb builds around a name or a value (#330, #324):
+
+| English | Ukrainian |
+|---|---|
+| You can revoke your phone’s access from the &lt;host&gt; dashboard. (bb connect, a phone's pairing code) | Доступ телефона можна відкликати на панелі керування getbb.app. |
+| Hub accepting · &lt;n&gt; in flight · used by &lt;machines&gt;; Hub not accepting · … · no machines · refreshing… (the Account Pooler's hub line) | Хаб приймає запити · 3 в роботі · використовують: Server; Хаб не приймає запити · 0 в роботі · жодна машина не використовує · оновлення… |
+| Open the &lt;provider&gt; sign-in page (bb harness, signing in to a model provider, #324) | Увійти в Anthropic (the words of "Sign in to {name}": shorter than the English, so the button, which does not wrap, fits a 390 px phone) |
+| Sign in as &lt;account&gt;. (Account Pooler, signing in to an account again) | Увійди як &lt;account&gt;. |
+
+"not accepting" has an empty plain entry: only the hub line's rows translate
+it. "· refreshing…" after them is an exact entry.
+
+Kept English on purpose, so that a line does not mix languages: bb connect's
+line about the machine limit, whose link "Revoke a device you no longer use"
+has an empty value (a row cannot cross a link, #164), and the tail " and try
+again." after the link "Get a new code" of a rejected pairing.
+
 fixed slot of a row, so an account named "Email" stays "Email". Two texts
 stay English on purpose, so the line does not mix languages: the link
 "Revoke a device you no longer use" inside bb connect's English message

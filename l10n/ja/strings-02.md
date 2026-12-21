@@ -706,7 +706,7 @@
 | Filter changed files by path | 変更されたファイルをパスでフィルター | plugin git (aria-label) | `src/bb-0.52-03.json` |
 | Filter development storage | 開発用ストレージを絞り込む | plugin storage-retention (aria-label) | `src/bb-0.51-08.json` |
 | Filter files | ファイルを絞り込む | plugin git, plugin monaco-editor (aria-label) | `src/bb-0.51-08.json` |
-| Filter files, e.g. \*.md, docs/\*\*, !\*.test.ts | ファイルをフィルター（例：\*.md、docs/\*\*、!\*.test.ts） | plugin git (placeholder) | `src/bb-0.52-03.json` |
+| Filter files, e.g. \*.md, docs/\*\*, !\*.test.ts | ファイルをフィルター（例：\*.md, docs/\*\*, !\*.test.ts） | plugin git (placeholder) | `src/bb-0.52-03.json` |
 | Filter files… | ファイルを絞り込む… | plugin monaco-editor (placeholder) | `src/bb-0.51-08.json` |
 | Filter plugins by category | カテゴリでプラグインを絞り込む | ToolsView (mobileTitle) | `src/bb-0.51-03.json` |
 | Filter plugins by category: All categories | カテゴリでプラグインを絞り込む：すべてのカテゴリ |  | `src/bb-0.52-04.json` |

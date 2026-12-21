@@ -4799,6 +4799,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "· locked": "· заблоковано",
   "· provisioning failed": "· підготовка не вдалася",
   "· prunable": "· можна прибрати",
+  "· refreshing…": "· оновлення…",
   "— bb keeps retrying, and remote access starts once it does.": "— bb і далі пробує, і віддалений доступ запуститься, щойно це вдасться.",
   "— check which account this bb uses under bb account.": "— перевір у bb account, який обліковий запис використовує цей bb.",
   "— check your connection, then try again.": "— перевір з’єднання й спробуй ще раз.",
@@ -4890,6 +4891,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Running {n} background activities", text: "Виконуються фонові дії: {n}" },
   { en: "Send to {n} thread (Enter)|Send to {n} threads (Enter)", text: "Надіслати в треди: {n} (Enter)" },
   { en: "Sign in to {name}", text: "Увійти в {name}" },
+  { en: "Sign in as {name}.", text: "Увійди як {name}." },
   { en: "Connections in {name}", text: "Підключення в {name}" },
   { en: "Who can use {name}", text: "Хто може користуватися {name}" },
   { en: "Signed in · until {name}", text: "Вхід виконано · до {name}" },
@@ -5203,7 +5205,6 @@ export const context: readonly ContextEntry[] = [
   { en: "interrupted", text: "перервано", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written" },
   { en: "parent", text: "батьківський тред", condition: "markup", value: "mention-relation", note: "a thread's relation badge in the composer's mention menu (`@`), the thread being the parent of the one being written, like \"child thread\", \"same parent\" (#302); the row's hint \"<title> · parent\" reads it so too. A timeline row's lone \"parent\" is no badge (rows.json)" },
   { en: "Active", text: "Активний", condition: "markup", value: "account-active", note: "the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account; bb's general \"Active\" («Активні») names several things in bb's lists and filters (threads, automations, tasks)" },
-  { en: "Email", text: "Email", condition: "ancestorAriaLabel", value: "Signed in", note: "bb harness's list of signed-in accounts (aria-label \"Signed in\"): an account's title is its label as the person wrote it; an account named like this label keeps its name, as in the button \"Sign out of <name>\" beside it (#161)" },
   { en: "Sign in again", text: "Увійти", condition: "siblingText", value: "Refresh usage", note: "Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161)" },
 ];
 
@@ -5342,4 +5343,10 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__used__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__використано __BB_NODE_B__{n} дн. тому", note: "Account Pooler: an account's row in the list, after its state: bb writes \"used \" and the time since the account was last used (`zn`: \"just now\", \"<n> min ago\", \"<n>h ago\", \"<n>d ago\") as two text nodes (#306); a day or more" },
   { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin.", text: "__BB_NODE_A__Входить до __BB_NODE_B__плагіна «{name}».", note: "skills plugin: the tooltip of a skill's \"Included\" badge, \"Included with\", the plugin's icon, then bb's words for the plugin's id and \" plugin.\" (#245)" },
   { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin, read by {name2}.", text: "__BB_NODE_A__Входить до __BB_NODE_B__плагіна «{name}», читають: {name2}.", note: "skills plugin: the tooltip of a shared skill's \"Included\" badge, \"Included with\", an icon, then the plugin and the providers that read the skill (#245)" },
+  { en: "__BB_NODE_A__You can revoke your phone’s access from the__BB_FIXED_B____BB_NODE_C__dashboard.", text: "__BB_NODE_A__Доступ телефона можна відкликати на панелі керування __BB_FIXED_B____BB_NODE_C__.", note: "Settings → bb connect, a phone's pairing code: after \"Each new code works once.\" (or \"This code works once.\"), bb's sentence, the dashboard's host and \"dashboard.\" are text nodes of one line; the host stays as written (#330)" },
+  { en: "__BB_NODE_A__Hub__BB_NODE_B__accepting__BB_NODE_C__·__BB_FIXED_D____BB_NODE_E__in flight · used by__BB_FIXED_F__", text: "__BB_NODE_A__Хаб __BB_NODE_B__приймає запити __BB_NODE_C__· __BB_FIXED_D__ __BB_NODE_E__в роботі · використовують: __BB_FIXED_F__", note: "Account Pooler, the pool's hub settings: the hub line \"Hub accepting · <n> in flight · used by <machines>\", six text nodes; the count and the machines' names stay as written, bb's \" · refreshing…\" after them is an exact key (#330)" },
+  { en: "__BB_NODE_A__Hub__BB_NODE_B__not accepting__BB_NODE_C__·__BB_FIXED_D____BB_NODE_E__in flight · used by__BB_FIXED_F__", text: "__BB_NODE_A__Хаб __BB_NODE_B__не приймає запити __BB_NODE_C__· __BB_FIXED_D__ __BB_NODE_E__в роботі · використовують: __BB_FIXED_F__", note: "Account Pooler: the hub line when the hub does not accept requests; the count and the machines' names stay as written (#330)" },
+  { en: "__BB_NODE_A__Hub__BB_NODE_B__accepting__BB_NODE_C__·__BB_FIXED_D____BB_NODE_E__in flight · used by__BB_NODE_F__no machines", text: "__BB_NODE_A__Хаб __BB_NODE_B__приймає запити __BB_NODE_C__· __BB_FIXED_D__ __BB_NODE_E__в роботі · __BB_NODE_F__жодна машина не використовує", note: "Account Pooler: the hub line before any machine uses the hub (bb writes \"no machines\" in the machines' place) (#330)" },
+  { en: "__BB_NODE_A__Hub__BB_NODE_B__not accepting__BB_NODE_C__·__BB_FIXED_D____BB_NODE_E__in flight · used by__BB_NODE_F__no machines", text: "__BB_NODE_A__Хаб __BB_NODE_B__не приймає запити __BB_NODE_C__· __BB_FIXED_D__ __BB_NODE_E__в роботі · __BB_NODE_F__жодна машина не використовує", note: "Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330)" },
+  { en: "__BB_NODE_A__Open the__BB_FIXED_B____BB_NODE_C__sign-in page", text: "__BB_NODE_A__Увійти в __BB_FIXED_B__ __BB_NODE_C__", note: "Settings → Plugins → bb harness, signing in to a model provider: the link button \"Open the <provider> sign-in page\", three text nodes and an icon; the provider's name stays as written (#324)" },
 ];

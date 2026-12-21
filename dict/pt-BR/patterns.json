@@ -78,6 +78,7 @@
   { "en": "Running {n} background activities", "pt-BR": "Executando {n} atividades em segundo plano" },
   { "en": "Send to {n} thread (Enter)|Send to {n} threads (Enter)", "pt-BR": "Enviar para {n} conversa (Enter)|Enviar para {n} conversas (Enter)" },
   { "en": "Sign in to {name}", "pt-BR": "Entrar em {name}" },
+  { "en": "Sign in as {name}.", "pt-BR": "Entre como {name}." },
   { "en": "Connections in {name}", "pt-BR": "Conexões em {name}" },
   { "en": "Who can use {name}", "pt-BR": "Quem pode usar {name}" },
   { "en": "Signed in · until {name}", "pt-BR": "Conectado · até {name}" },
