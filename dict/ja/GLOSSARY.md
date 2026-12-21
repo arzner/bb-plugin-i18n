@@ -907,3 +907,7 @@ Email", "使用マシン： Server"): bb's text ends with the space, and a row
 cannot remove it (README, "Sentences split into pieces"). An exception to
 Typography rule 2, until a native reviewer chooses wording without the
 colon (#77).
+
+Separators the user types stay half-width (#332): the Git panel's file filter
+splits on ",", so its example reads 「ファイルをフィルター（例：*.md, docs/**, !*.test.ts）」 with ", " between the patterns,
+not 「、」.

@@ -59,7 +59,7 @@
 | Filter changed files by path | 按路径筛选已更改的文件 | plugin git (aria-label) | `src/bb-0.51-02.json` |
 | Filter development storage | 筛选开发存储 | plugin storage-retention (aria-label) | `src/bb-0.51-10.json` |
 | Filter files | 筛选文件 | plugin git, plugin monaco-editor (aria-label) | `src/bb-0.51-09.json` |
-| Filter files, e.g. \*.md, docs/\*\*, !\*.test.ts | 筛选文件，例如 \*.md、docs/\*\*、!\*.test.ts | plugin git (placeholder) | `src/bb-0.51-02.json` |
+| Filter files, e.g. \*.md, docs/\*\*, !\*.test.ts | 筛选文件，例如 \*.md, docs/\*\*, !\*.test.ts | plugin git (placeholder) | `src/bb-0.51-02.json` |
 | Filter files… | 筛选文件… | plugin monaco-editor (placeholder) | `src/bb-0.51-09.json` |
 | Filter plugins by category | 按类别筛选插件 | ToolsView (mobileTitle) | `src/bb-0.51-14.json` |
 | Filter plugins by category: All categories | 按类别筛选插件：所有类别 |  | `src/bb-0.51-02.json` |

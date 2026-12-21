@@ -1,0 +1,1150 @@
+[
+ {
+  "en": "1 file",
+  "zh-TW": "1 個檔案"
+ },
+ {
+  "en": "7 day",
+  "zh-TW": "7 天"
+ },
+ {
+  "en": "A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines.",
+  "zh-TW": "為你的 bb 伺服器提供一個私人網址（例如 me.getbb.app），讓你在任何瀏覽器或手機上使用 bb。專案和檔案仍保留在你的機器上。"
+ },
+ {
+  "en": "API key",
+  "zh-TW": "API 金鑰"
+ },
+ {
+  "en": "Account id",
+  "zh-TW": "帳號 ID"
+ },
+ {
+  "en": "Account priority",
+  "zh-TW": "帳號優先順序"
+ },
+ {
+  "en": "Account selection",
+  "zh-TW": "帳號選擇"
+ },
+ {
+  "en": "Add API key",
+  "zh-TW": "新增 API 金鑰"
+ },
+ {
+  "en": "Add API key…",
+  "zh-TW": "新增 API 金鑰…"
+ },
+ {
+  "en": "Add a Claude or Codex account and threads on every machine will route through it. Your machine's own login keeps working until then.",
+  "zh-TW": "新增 Claude 或 Codex 帳號後，每台機器上的對話都會透過它執行。在此之前，機器本身的登入仍然有效。"
+ },
+ {
+  "en": "Add a prompt before changing this automation",
+  "zh-TW": "變更此自動化前請先新增提示詞"
+ },
+ {
+  "en": "Add a prompt before running this automation.",
+  "zh-TW": "執行此自動化前請先新增提示詞。"
+ },
+ {
+  "en": "Add account",
+  "zh-TW": "新增帳號"
+ },
+ {
+  "en": "Add an Anthropic API key",
+  "zh-TW": "新增 Anthropic API 金鑰"
+ },
+ {
+  "en": "Add an account to",
+  "zh-TW": "新增帳號至"
+ },
+ {
+  "en": "Add another",
+  "zh-TW": "再新增一個"
+ },
+ {
+  "en": "Add another account",
+  "zh-TW": "新增其他帳號"
+ },
+ {
+  "en": "Add mobile device",
+  "zh-TW": "新增行動裝置"
+ },
+ {
+  "en": "Agents can expose their dev servers too — same owner sign-in required to view.",
+  "zh-TW": "代理程式也可以公開其開發伺服器 — 檢視時需要同一擁有者登入。"
+ },
+ {
+  "en": "Ahead",
+  "zh-TW": "領先"
+ },
+ {
+  "en": "All changes",
+  "zh-TW": "所有變更"
+ },
+ {
+  "en": "All types",
+  "zh-TW": "所有類型"
+ },
+ {
+  "en": "Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers.",
+  "zh-TW": "一律從清單中仍有餘量的最前面帳號開始，這樣它一恢復，池就會回到它。"
+ },
+ {
+  "en": "An error occurred when generating the expression description. Check the cron expression syntax.",
+  "zh-TW": "產生運算式描述時發生錯誤。請檢查 cron 運算式語法。"
+ },
+ {
+  "en": "Another sign-in or a sign-out replaced this one.",
+  "zh-TW": "另一次登入或登出已取代了這次登入。"
+ },
+ {
+  "en": "Anthropic API key",
+  "zh-TW": "Anthropic API 金鑰"
+ },
+ {
+  "en": "April",
+  "zh-TW": "四月"
+ },
+ {
+  "en": "At",
+  "zh-TW": "於"
+ },
+ {
+  "en": "August",
+  "zh-TW": "八月"
+ },
+ {
+  "en": "Authorization URL copied",
+  "zh-TW": "已複製授權 URL"
+ },
+ {
+  "en": "Automation deleted",
+  "zh-TW": "已刪除自動化"
+ },
+ {
+  "en": "Automation name",
+  "zh-TW": "自動化名稱"
+ },
+ {
+  "en": "Automation prompt",
+  "zh-TW": "自動化提示詞"
+ },
+ {
+  "en": "Automation route required",
+  "zh-TW": "需要自動化路由"
+ },
+ {
+  "en": "Automation updated",
+  "zh-TW": "已更新自動化"
+ },
+ {
+  "en": "Back to first",
+  "zh-TW": "回到第一個"
+ },
+ {
+  "en": "Behind",
+  "zh-TW": "落後"
+ },
+ {
+  "en": "Binary file.",
+  "zh-TW": "二進位檔案。"
+ },
+ {
+  "en": "Branch has diverged.",
+  "zh-TW": "分支已分歧。"
+ },
+ {
+  "en": "Branch is behind its merge base.",
+  "zh-TW": "分支落後於其合併基底。"
+ },
+ {
+  "en": "CI failure triage",
+  "zh-TW": "CI 失敗分類處理"
+ },
+ {
+  "en": "Calendar",
+  "zh-TW": "行事曆"
+ },
+ {
+  "en": "Claude Code threads on every machine route through these accounts.",
+  "zh-TW": "每台機器上的 Claude Code 對話都透過這些帳號執行。"
+ },
+ {
+  "en": "Claude authorization code",
+  "zh-TW": "Claude 授權碼"
+ },
+ {
+  "en": "Clear file filter",
+  "zh-TW": "清除檔案篩選"
+ },
+ {
+  "en": "Close filename search",
+  "zh-TW": "關閉檔名搜尋"
+ },
+ {
+  "en": "Codex threads route through these ChatGPT accounts.",
+  "zh-TW": "Codex 對話透過這些 ChatGPT 帳號執行。"
+ },
+ {
+  "en": "Codex user code",
+  "zh-TW": "Codex 使用者代碼"
+ },
+ {
+  "en": "Collapse all files",
+  "zh-TW": "收合所有檔案"
+ },
+ {
+  "en": "Commit changes",
+  "zh-TW": "提交變更"
+ },
+ {
+  "en": "Commit created",
+  "zh-TW": "已建立提交"
+ },
+ {
+  "en": "Commit failed",
+  "zh-TW": "提交失敗"
+ },
+ {
+  "en": "Commit queued",
+  "zh-TW": "提交已排入佇列"
+ },
+ {
+  "en": "Committed",
+  "zh-TW": "已提交"
+ },
+ {
+  "en": "Committed changes",
+  "zh-TW": "已提交的變更"
+ },
+ {
+  "en": "Copy Codex sign-in code",
+  "zh-TW": "複製 Codex 登入代碼"
+ },
+ {
+  "en": "Copy URL",
+  "zh-TW": "複製 URL"
+ },
+ {
+  "en": "Copy install link",
+  "zh-TW": "複製安裝連結"
+ },
+ {
+  "en": "Could not load phone pairing:",
+  "zh-TW": "無法載入手機配對："
+ },
+ {
+  "en": "Couldn't load automations.",
+  "zh-TW": "無法載入自動化。"
+ },
+ {
+  "en": "Couldn't load bb connect:",
+  "zh-TW": "無法載入 bb connect："
+ },
+ {
+  "en": "Couldn't reach getbb.app for a pairing code. bb keeps trying.",
+  "zh-TW": "無法連線到 getbb.app 取得配對碼，bb 會持續嘗試。"
+ },
+ {
+  "en": "Couldn't reach getbb.app to start sign-in. Check your connection, then try again.",
+  "zh-TW": "無法連線到 getbb.app 開始登入。請檢查網路連線，然後重試。"
+ },
+ {
+  "en": "Couldn't reach getbb.app.",
+  "zh-TW": "無法連線到 getbb.app。"
+ },
+ {
+  "en": "Couldn't reach the Connect service to create a code — check your connection, then try again.",
+  "zh-TW": "無法連線到 Connect 服務以建立代碼 — 請檢查網路連線，然後重試。"
+ },
+ {
+  "en": "Couldn't read changes in",
+  "zh-TW": "無法讀取以下位置的變更："
+ },
+ {
+  "en": "Create a commit from the current uncommitted changes.",
+  "zh-TW": "以目前未提交的變更建立一個提交。"
+ },
+ {
+  "en": "Creating commit",
+  "zh-TW": "正在建立提交"
+ },
+ {
+  "en": "Custom schedule",
+  "zh-TW": "自訂排程"
+ },
+ {
+  "en": "December",
+  "zh-TW": "十二月"
+ },
+ {
+  "en": "Delete automation",
+  "zh-TW": "刪除自動化"
+ },
+ {
+  "en": "Delete automation?",
+  "zh-TW": "要刪除自動化嗎？"
+ },
+ {
+  "en": "Dependency drift",
+  "zh-TW": "相依性偏移"
+ },
+ {
+  "en": "Diff settings",
+  "zh-TW": "差異設定"
+ },
+ {
+  "en": "Don't have the app yet?",
+  "zh-TW": "還沒有應用程式嗎？"
+ },
+ {
+  "en": "Each machine reaches the pool with its own token. Rotate one if it may have leaked; the old token keeps working for ten minutes.",
+  "zh-TW": "每台機器都以各自的權杖存取池。如果某個權杖可能已外洩，請輪替它；舊權杖在十分鐘內仍然有效。"
+ },
+ {
+  "en": "Each new code works once.",
+  "zh-TW": "每個新代碼只能使用一次。"
+ },
+ {
+  "en": "Edit prompt",
+  "zh-TW": "編輯提示詞"
+ },
+ {
+  "en": "Edit with chat",
+  "zh-TW": "透過對話編輯"
+ },
+ {
+  "en": "Email",
+  "zh-TW": "電子郵件"
+ },
+ {
+  "en": "Enter this code at",
+  "zh-TW": "在以下網址輸入此代碼："
+ },
+ {
+  "en": "Existing thread",
+  "zh-TW": "現有對話"
+ },
+ {
+  "en": "Expand all files",
+  "zh-TW": "展開所有檔案"
+ },
+ {
+  "en": "Expired automation; edit to reschedule",
+  "zh-TW": "自動化已過期；編輯以重新排程"
+ },
+ {
+  "en": "Expired — edit to reschedule",
+  "zh-TW": "已過期 — 編輯以重新排程"
+ },
+ {
+  "en": "Expiring quota first",
+  "zh-TW": "快到期配額優先"
+ },
+ {
+  "en": "Expose",
+  "zh-TW": "公開"
+ },
+ {
+  "en": "Expose a port",
+  "zh-TW": "公開連接埠"
+ },
+ {
+  "en": "Extra usage available",
+  "zh-TW": "有額外用量可用"
+ },
+ {
+  "en": "Fable 7 day",
+  "zh-TW": "Fable 7 天"
+ },
+ {
+  "en": "Failed to load file diff",
+  "zh-TW": "無法載入檔案差異"
+ },
+ {
+  "en": "Failed to load git diff",
+  "zh-TW": "無法載入 Git 差異"
+ },
+ {
+  "en": "Failed to load remote-access status:",
+  "zh-TW": "無法載入遠端存取狀態："
+ },
+ {
+  "en": "Failed to load this file's diff.",
+  "zh-TW": "無法載入此檔案的差異。"
+ },
+ {
+  "en": "Failed to start git action",
+  "zh-TW": "無法啟動 Git 操作"
+ },
+ {
+  "en": "Failed to update Viewed.",
+  "zh-TW": "無法更新「已檢視」。"
+ },
+ {
+  "en": "Failed to update merge base branch",
+  "zh-TW": "無法更新合併基底分支"
+ },
+ {
+  "en": "February",
+  "zh-TW": "二月"
+ },
+ {
+  "en": "File extensions",
+  "zh-TW": "副檔名"
+ },
+ {
+  "en": "Filter changed files by path",
+  "zh-TW": "依路徑篩選已變更的檔案"
+ },
+ {
+  "en": "Filter files, e.g. *.md, docs/**, !*.test.ts",
+  "zh-TW": "篩選檔案，例如 *.md, docs/**, !*.test.ts"
+ },
+ {
+  "en": "Finish signing in on",
+  "zh-TW": "請在以下網址完成登入："
+ },
+ {
+  "en": "Folder not found.",
+  "zh-TW": "找不到資料夾。"
+ },
+ {
+  "en": "Generate a new code",
+  "zh-TW": "產生新代碼"
+ },
+ {
+  "en": "Generate a new code, then scan it or enter it in the bb mobile app.",
+  "zh-TW": "產生新代碼，然後在 bb 行動應用程式中掃描或輸入。"
+ },
+ {
+  "en": "Getting a pairing code…",
+  "zh-TW": "正在取得配對碼…"
+ },
+ {
+  "en": "Haiku 7 day",
+  "zh-TW": "Haiku 7 天"
+ },
+ {
+  "en": "Hide whitespace",
+  "zh-TW": "隱藏空白字元"
+ },
+ {
+  "en": "How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it.",
+  "zh-TW": "帳號的任一用量限額達到此比例時，新對話會優先使用其他帳號。超過後，該帳號仍會繼續服務其現有對話，直到提供者拒絕它。"
+ },
+ {
+  "en": "I have the app",
+  "zh-TW": "我已經有應用程式"
+ },
+ {
+  "en": "Install link copied",
+  "zh-TW": "已複製安裝連結"
+ },
+ {
+  "en": "Install the bb app on your phone:",
+  "zh-TW": "在手機上安裝 bb 應用程式："
+ },
+ {
+  "en": "Its priority, enabled state, and pinned conversations are unchanged.",
+  "zh-TW": "其優先順序、啟用狀態和固定的對話保持不變。"
+ },
+ {
+  "en": "Keep",
+  "zh-TW": "保留"
+ },
+ {
+  "en": "Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover.",
+  "zh-TW": "持續使用目前的帳號，直到它接近限額或失敗，再往清單下方切換。前面的帳號恢復後不會再被使用。"
+ },
+ {
+  "en": "Last used",
+  "zh-TW": "上次使用"
+ },
+ {
+  "en": "Loading automation",
+  "zh-TW": "正在載入自動化"
+ },
+ {
+  "en": "Loading automations",
+  "zh-TW": "正在載入自動化"
+ },
+ {
+  "en": "Loading changes",
+  "zh-TW": "正在載入變更"
+ },
+ {
+  "en": "Loading diff",
+  "zh-TW": "正在載入差異"
+ },
+ {
+  "en": "Loading runs",
+  "zh-TW": "正在載入執行記錄"
+ },
+ {
+  "en": "Local commits pending merge.",
+  "zh-TW": "本機提交待合併。"
+ },
+ {
+  "en": "Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned.",
+  "zh-TW": "數字越小，在容錯移轉順序中越前面。數字相同時依帳號新增的順序排列。現有對話維持固定。"
+ },
+ {
+  "en": "Machine tokens",
+  "zh-TW": "機器權杖"
+ },
+ {
+  "en": "Make default",
+  "zh-TW": "設為預設"
+ },
+ {
+  "en": "Metered fallback stored in the Account Pooler's protected secret directory.",
+  "zh-TW": "儲存在 Account Pooler 受保護機密目錄中的計量計費備援。"
+ },
+ {
+  "en": "Metered fallback, never routes first",
+  "zh-TW": "計量計費備援，絕不優先路由"
+ },
+ {
+  "en": "Mobile pairing code",
+  "zh-TW": "行動裝置配對碼"
+ },
+ {
+  "en": "Model providers",
+  "zh-TW": "模型提供者"
+ },
+ {
+  "en": "Must be above 0% and at most 100%.",
+  "zh-TW": "必須大於 0% 且不超過 100%。"
+ },
+ {
+  "en": "Must be an HTTP or HTTPS URL.",
+  "zh-TW": "必須是 HTTP 或 HTTPS URL。"
+ },
+ {
+  "en": "Must be at most 1.",
+  "zh-TW": "不得大於 1。"
+ },
+ {
+  "en": "Must be greater than 0.",
+  "zh-TW": "必須大於 0。"
+ },
+ {
+  "en": "Next run",
+  "zh-TW": "下次執行"
+ },
+ {
+  "en": "No accounts in the pool",
+  "zh-TW": "池中沒有帳號"
+ },
+ {
+  "en": "No accounts yet.",
+  "zh-TW": "還沒有帳號。"
+ },
+ {
+  "en": "No automations match these filters.",
+  "zh-TW": "沒有符合這些篩選條件的自動化。"
+ },
+ {
+  "en": "No changed files detected.",
+  "zh-TW": "未偵測到已變更的檔案。"
+ },
+ {
+  "en": "No changed files match the current filters.",
+  "zh-TW": "沒有符合目前篩選條件的已變更檔案。"
+ },
+ {
+  "en": "No changes",
+  "zh-TW": "沒有變更"
+ },
+ {
+  "en": "No diff to display.",
+  "zh-TW": "沒有可顯示的差異。"
+ },
+ {
+  "en": "No extension",
+  "zh-TW": "無副檔名"
+ },
+ {
+  "en": "No files match filter",
+  "zh-TW": "沒有符合篩選條件的檔案"
+ },
+ {
+  "en": "No git repository in this worktree.",
+  "zh-TW": "此工作樹中沒有 Git 存放庫。"
+ },
+ {
+  "en": "No local changes.",
+  "zh-TW": "沒有本機變更。"
+ },
+ {
+  "en": "No machine has a token yet.",
+  "zh-TW": "還沒有機器擁有權杖。"
+ },
+ {
+  "en": "No renderable diff for this file.",
+  "zh-TW": "此檔案沒有可呈現的差異。"
+ },
+ {
+  "en": "No runs yet.",
+  "zh-TW": "還沒有執行記錄。"
+ },
+ {
+  "en": "No usage limits observed yet.",
+  "zh-TW": "尚未觀察到用量限額。"
+ },
+ {
+  "en": "Not scheduled",
+  "zh-TW": "未排程"
+ },
+ {
+  "en": "Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below.",
+  "zh-TW": "尚未登入任何模型提供者，因此 bb harness 沒有可用的模型。請在下方登入一個。"
+ },
+ {
+  "en": "One time",
+  "zh-TW": "一次性"
+ },
+ {
+  "en": "Only whitespace changes.",
+  "zh-TW": "只有空白字元變更。"
+ },
+ {
+  "en": "Open the bb app and scan this code:",
+  "zh-TW": "開啟 bb 應用程式並掃描此代碼："
+ },
+ {
+  "en": "Open the dashboard",
+  "zh-TW": "開啟儀表板"
+ },
+ {
+  "en": "Open the verification page, sign in to ChatGPT, and enter this code.",
+  "zh-TW": "開啟驗證頁面，登入 ChatGPT 並輸入此代碼。"
+ },
+ {
+  "en": "Opens ChatGPT with a device code",
+  "zh-TW": "以裝置代碼開啟 ChatGPT"
+ },
+ {
+  "en": "Opens claude.ai, paste the code back",
+  "zh-TW": "開啟 claude.ai，再把代碼貼回來"
+ },
+ {
+  "en": "Opus 7 day",
+  "zh-TW": "Opus 7 天"
+ },
+ {
+  "en": "Other 7 day",
+  "zh-TW": "其他 7 天"
+ },
+ {
+  "en": "Page",
+  "zh-TW": "頁"
+ },
+ {
+  "en": "Pair your phone",
+  "zh-TW": "配對你的手機"
+ },
+ {
+  "en": "Parent Account Pooler available",
+  "zh-TW": "有可用的上層 Account Pooler"
+ },
+ {
+  "en": "Paste code#state here",
+  "zh-TW": "在此貼上 code#state"
+ },
+ {
+  "en": "Pause automation",
+  "zh-TW": "暫停自動化"
+ },
+ {
+  "en": "Phone paired",
+  "zh-TW": "手機已配對"
+ },
+ {
+  "en": "Port",
+  "zh-TW": "連接埠"
+ },
+ {
+  "en": "Port must be an integer between 1 and 65535",
+  "zh-TW": "連接埠必須是 1 到 65535 之間的整數"
+ },
+ {
+  "en": "Port to share",
+  "zh-TW": "要共用的連接埠"
+ },
+ {
+  "en": "Press ⌘C",
+  "zh-TW": "按 ⌘C"
+ },
+ {
+  "en": "Previous",
+  "zh-TW": "上一頁"
+ },
+ {
+  "en": "Prompt",
+  "zh-TW": "提示詞"
+ },
+ {
+  "en": "Prompt required",
+  "zh-TW": "需要提示詞"
+ },
+ {
+  "en": "QR code to pair the bb mobile app",
+  "zh-TW": "用於配對 bb 行動應用程式的 QR 碼"
+ },
+ {
+  "en": "Quota switch threshold",
+  "zh-TW": "配額切換門檻"
+ },
+ {
+  "en": "Refresh usage",
+  "zh-TW": "重新整理用量"
+ },
+ {
+  "en": "Release readiness",
+  "zh-TW": "發行準備狀況"
+ },
+ {
+  "en": "Remote access is off",
+  "zh-TW": "遠端存取已關閉"
+ },
+ {
+  "en": "Remote access turned off",
+  "zh-TW": "已關閉遠端存取"
+ },
+ {
+  "en": "Remote access uses your bb account. Once you sign in, this bb gets a private URL like",
+  "zh-TW": "遠端存取使用你的 bb 帳號。登入後，此 bb 會取得一個私人 URL，例如"
+ },
+ {
+  "en": "Remote devices can't reach this bb right now. Local access is unaffected.",
+  "zh-TW": "遠端裝置目前無法存取此 bb，本機存取不受影響。"
+ },
+ {
+  "en": "Reset filters",
+  "zh-TW": "重設篩選條件"
+ },
+ {
+  "en": "Results pagination",
+  "zh-TW": "結果分頁"
+ },
+ {
+  "en": "Resume automation",
+  "zh-TW": "繼續自動化"
+ },
+ {
+  "en": "Retry resume",
+  "zh-TW": "重試繼續執行"
+ },
+ {
+  "en": "Reuse environment",
+  "zh-TW": "重複使用環境"
+ },
+ {
+  "en": "Revoke a device you no longer use",
+  "zh-TW": ""
+ },
+ {
+  "en": "Rotate",
+  "zh-TW": "輪替"
+ },
+ {
+  "en": "Run now",
+  "zh-TW": "立即執行"
+ },
+ {
+  "en": "Run once, at startup",
+  "zh-TW": "啟動時執行一次"
+ },
+ {
+  "en": "Run started",
+  "zh-TW": "已開始執行"
+ },
+ {
+  "en": "Runs",
+  "zh-TW": "執行記錄"
+ },
+ {
+  "en": "Runs unavailable.",
+  "zh-TW": "無法取得執行記錄。"
+ },
+ {
+  "en": "Save Prompt",
+  "zh-TW": "儲存提示詞"
+ },
+ {
+  "en": "Saved prompt",
+  "zh-TW": "已儲存的提示詞"
+ },
+ {
+  "en": "Scan or enter a code.",
+  "zh-TW": "掃描或輸入代碼。"
+ },
+ {
+  "en": "Scan this with the bb mobile app, or enter the code by hand.",
+  "zh-TW": "使用 bb 行動應用程式掃描，或手動輸入代碼。"
+ },
+ {
+  "en": "Scan with your phone's camera.",
+  "zh-TW": "使用手機相機掃描。"
+ },
+ {
+  "en": "Schedule",
+  "zh-TW": "排程"
+ },
+ {
+  "en": "Script",
+  "zh-TW": "指令碼"
+ },
+ {
+  "en": "Script content unavailable.",
+  "zh-TW": "無法取得指令碼內容。"
+ },
+ {
+  "en": "Script contents",
+  "zh-TW": "指令碼內容"
+ },
+ {
+  "en": "Search automations",
+  "zh-TW": "搜尋自動化"
+ },
+ {
+  "en": "Search filenames",
+  "zh-TW": "搜尋檔名"
+ },
+ {
+  "en": "Secondary limit",
+  "zh-TW": "次要限額"
+ },
+ {
+  "en": "Set priority…",
+  "zh-TW": "設定優先順序…"
+ },
+ {
+  "en": "Shared ports",
+  "zh-TW": "共用的連接埠"
+ },
+ {
+  "en": "Show pairing code",
+  "zh-TW": "顯示配對碼"
+ },
+ {
+  "en": "Sign in again…",
+  "zh-TW": "重新登入…"
+ },
+ {
+  "en": "Sign in at claude.ai, then paste the code from the final page.",
+  "zh-TW": "在 claude.ai 登入，然後貼上最後一頁上的代碼。"
+ },
+ {
+  "en": "Sign in to Claude",
+  "zh-TW": "登入 Claude"
+ },
+ {
+  "en": "Sign in to Codex",
+  "zh-TW": "登入 Codex"
+ },
+ {
+  "en": "Sign out of",
+  "zh-TW": "登出"
+ },
+ {
+  "en": "Sign-in code copied",
+  "zh-TW": "已複製登入代碼"
+ },
+ {
+  "en": "Signed in again to",
+  "zh-TW": "已重新登入"
+ },
+ {
+  "en": "Signed in with a subscription",
+  "zh-TW": "已透過訂閱登入"
+ },
+ {
+  "en": "Signed in with a subscription, but this provider offers no models for that kind of sign-in",
+  "zh-TW": "已透過訂閱登入，但此提供者沒有適用於這種登入方式的模型"
+ },
+ {
+  "en": "Signed in with an API key",
+  "zh-TW": "已透過 API 金鑰登入"
+ },
+ {
+  "en": "Signed in with an API key, but this provider offers no models for that kind of sign-in",
+  "zh-TW": "已透過 API 金鑰登入，但此提供者沒有適用於這種登入方式的模型"
+ },
+ {
+  "en": "Signed in, but this provider offers no models for that kind of sign-in",
+  "zh-TW": "已登入，但此提供者沒有適用於這種登入方式的模型"
+ },
+ {
+  "en": "Signed in. Remote access is starting…",
+  "zh-TW": "已登入，正在啟動遠端存取…"
+ },
+ {
+  "en": "Signed in. Turning on bb connect…",
+  "zh-TW": "已登入，正在開啟 bb connect…"
+ },
+ {
+  "en": "Sonnet 7 day",
+  "zh-TW": "Sonnet 7 天"
+ },
+ {
+  "en": "Split",
+  "zh-TW": "分欄檢視"
+ },
+ {
+  "en": "Spread load",
+  "zh-TW": "分散負載"
+ },
+ {
+  "en": "Squash-merge check incomplete; counts may include already-merged commits.",
+  "zh-TW": "Squash 合併檢查未完成；計數可能包含已合併的提交。"
+ },
+ {
+  "en": "Stale worktrees",
+  "zh-TW": "過時的工作樹"
+ },
+ {
+  "en": "Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last.",
+  "zh-TW": "從每週配額最快重設的帳號開始，讓配額在失效前用掉。重設時間不明的帳號排在最後。"
+ },
+ {
+  "en": "Start on the account with the fewest active conversations, then the one with the most weekly quota to spare.",
+  "zh-TW": "從進行中對話最少的帳號開始，其次是每週配額剩餘最多的帳號。"
+ },
+ {
+  "en": "Starting sign-in…",
+  "zh-TW": "正在開始登入…"
+ },
+ {
+  "en": "Starting the sign-in…",
+  "zh-TW": "正在開始登入…"
+ },
+ {
+  "en": "Stay until limit",
+  "zh-TW": "用到限額為止"
+ },
+ {
+  "en": "That code has expired.",
+  "zh-TW": "該代碼已過期。"
+ },
+ {
+  "en": "That code is invalid or has expired.",
+  "zh-TW": "該代碼無效或已過期。"
+ },
+ {
+  "en": "That code was already used.",
+  "zh-TW": "該代碼已使用過。"
+ },
+ {
+  "en": "The bb account plugin is off.",
+  "zh-TW": "bb account 外掛已關閉。"
+ },
+ {
+  "en": "The bb account plugin is off. Turn it on under Plugins, then try again.",
+  "zh-TW": "bb account 外掛已關閉。請在「外掛」中開啟它，然後重試。"
+ },
+ {
+  "en": "The key is kept sealed on this bb server and is not shown again.",
+  "zh-TW": "金鑰會加密儲存在此 bb 伺服器上，且不會再次顯示。"
+ },
+ {
+  "en": "The sign-in did not finish.",
+  "zh-TW": "登入未完成。"
+ },
+ {
+  "en": "The stored automation configuration cannot be read.",
+  "zh-TW": "無法讀取已儲存的自動化設定。"
+ },
+ {
+  "en": "The stored configuration cannot be read.",
+  "zh-TW": "無法讀取已儲存的設定。"
+ },
+ {
+  "en": "This bb is signed out of your bb account, so it can't pair a phone.",
+  "zh-TW": "此 bb 已登出你的 bb 帳號，因此無法配對手機。"
+ },
+ {
+  "en": "This bb is signed out. Open Manage to sign in, then try again.",
+  "zh-TW": "此 bb 已登出。請開啟「管理」登入，然後重試。"
+ },
+ {
+  "en": "This bb saved the pairing, but getbb.app hasn't returned your account yet.",
+  "zh-TW": "此 bb 已儲存配對，但 getbb.app 尚未傳回你的帳號。"
+ },
+ {
+  "en": "This code works once.",
+  "zh-TW": "此代碼只能使用一次。"
+ },
+ {
+  "en": "This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available.",
+  "zh-TW": "這會刪除該帳號的機密檔案。池中沒有其他可用帳號時，對話會改用其機器的登入。"
+ },
+ {
+  "en": "This diff was truncated for display.",
+  "zh-TW": "此差異已為顯示而截斷。"
+ },
+ {
+  "en": "Threads that use its models will say so and wait until someone signs in again.",
+  "zh-TW": "使用其模型的對話會顯示提示，並等待有人重新登入。"
+ },
+ {
+  "en": "Turn off remote access?",
+  "zh-TW": "要關閉遠端存取嗎？"
+ },
+ {
+  "en": "Turning off keeps this bb signed in to your bb account.",
+  "zh-TW": "關閉後，此 bb 仍會保持登入你的 bb 帳號。"
+ },
+ {
+  "en": "Turning off…",
+  "zh-TW": "正在關閉…"
+ },
+ {
+  "en": "Uncommitted changes",
+  "zh-TW": "未提交的變更"
+ },
+ {
+  "en": "Unified",
+  "zh-TW": "統一檢視"
+ },
+ {
+  "en": "Untracked",
+  "zh-TW": "未追蹤"
+ },
+ {
+  "en": "Usage limit",
+  "zh-TW": "用量限額"
+ },
+ {
+  "en": "Usage refreshed",
+  "zh-TW": "已重新整理用量"
+ },
+ {
+  "en": "Use an API key",
+  "zh-TW": "使用 API 金鑰"
+ },
+ {
+  "en": "Use template",
+  "zh-TW": "使用範本"
+ },
+ {
+  "en": "Use the parent Account Pooler",
+  "zh-TW": "使用上層 Account Pooler"
+ },
+ {
+  "en": "Using the parent Account Pooler",
+  "zh-TW": "正在使用上層 Account Pooler"
+ },
+ {
+  "en": "Viewed files",
+  "zh-TW": "已檢視的檔案"
+ },
+ {
+  "en": "Waiting for the sign-in to finish…",
+  "zh-TW": "正在等待登入完成…"
+ },
+ {
+  "en": "Waiting for you to authorize… expires in",
+  "zh-TW": "正在等待你授權… 剩餘時間"
+ },
+ {
+  "en": "Which account new conversations start on. Ongoing conversations keep their account until the provider refuses it.",
+  "zh-TW": "新對話從哪個帳號開始。進行中的對話會繼續使用原帳號，直到提供者拒絕它。"
+ },
+ {
+  "en": "Work, Personal…",
+  "zh-TW": "工作、個人…"
+ },
+ {
+  "en": "Working directory unavailable",
+  "zh-TW": "無法使用工作目錄"
+ },
+ {
+  "en": "Your bb will be reachable again at:",
+  "zh-TW": "你的 bb 將可再次透過以下網址存取："
+ },
+ {
+  "en": "Your browser blocked copying. The URL is selected; copy it manually.",
+  "zh-TW": "你的瀏覽器封鎖了複製。URL 已選取，請手動複製。"
+ },
+ {
+  "en": "Your browser blocked copying. The code is selected; copy it manually.",
+  "zh-TW": "你的瀏覽器封鎖了複製。代碼已選取，請手動複製。"
+ },
+ {
+  "en": "bb connect is on",
+  "zh-TW": "bb connect 已開啟"
+ },
+ {
+  "en": "bb connect is reconnecting…",
+  "zh-TW": "bb connect 正在重新連線…"
+ },
+ {
+  "en": "bb connect is starting…",
+  "zh-TW": "bb connect 正在啟動…"
+ },
+ {
+  "en": "bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it.",
+  "zh-TW": "bb harness 是搶先體驗功能，目前已關閉。若要登入並使用，請在「設定 → 實驗功能」中開啟 bb harness。"
+ },
+ {
+  "en": "bb reads this worktree's changes once it is available.",
+  "zh-TW": "此工作樹可用後，bb 會讀取其變更。"
+ },
+ {
+  "en": "bb reads this worktree's changes once the machine is resumed.",
+  "zh-TW": "機器繼續執行後，bb 會讀取此工作樹的變更。"
+ },
+ {
+  "en": "getbb.app rejected the new pairing.",
+  "zh-TW": "getbb.app 拒絕了新的配對。"
+ },
+ {
+  "en": "no output — silent gate, nothing surfaced",
+  "zh-TW": "無輸出 — 靜默檢查，沒有回報任何內容"
+ },
+ {
+  "en": "not accepting",
+  "zh-TW": ""
+ },
+ {
+  "en": "refreshing usage…",
+  "zh-TW": "正在重新整理用量…"
+ },
+ {
+  "en": "unknown reason",
+  "zh-TW": "未知原因"
+ },
+ {
+  "en": "· refreshing…",
+  "zh-TW": "· 正在重新整理…"
+ },
+ {
+  "en": "— bb keeps retrying, and remote access starts once it does.",
+  "zh-TW": "— bb 會持續重試，成功後就會啟動遠端存取。"
+ },
+ {
+  "en": "— check which account this bb uses under bb account.",
+  "zh-TW": "— 請在 bb account 中查看此 bb 使用的是哪個帳號。"
+ },
+ {
+  "en": "— check your connection, then try again.",
+  "zh-TW": "— 請檢查網路連線，然後重試。"
+ },
+ {
+  "en": "— each code works once.",
+  "zh-TW": "— 每個代碼只能使用一次。"
+ },
+ {
+  "en": "— they only last 10 minutes.",
+  "zh-TW": "— 有效期只有 10 分鐘。"
+ },
+ {
+  "en": "— turn bb account on under Plugins, then try again.",
+  "zh-TW": "— 請在「外掛」中開啟 bb account，然後重試。"
+ }
+]

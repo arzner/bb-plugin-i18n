@@ -202,6 +202,19 @@ a few Taiwanese words read better there than Simplified characters or English.
 | script (bb harness, background script) | 指令碼；「背景指令碼」 | |
 | gateway (MCP gateway) | 閘道 | |
 | Early access (tag after a plugin name) | 搶先體驗 | |
+| pool (Account Pooler) | 池 | "Routes … across provider account pools" → 帳號池 |
+| quota (a provider's usage quota) | 配額 | "weekly quota" → 每週配額 |
+| token (a machine's token for the pool) | 權杖 | Rotate → 輪替 |
+| subscription (a provider plan) | 訂閱 | "Signed in with a subscription" → 已透過訂閱登入 |
+| model provider (bb harness) | 模型提供者 | like provider; 提供商 is mainland |
+| threshold (Account Pooler's quota switch) | 門檻 | "Quota switch threshold" → 配額切換門檻 |
+| failover (Account Pooler) / metered fallback | 容錯移轉 / 計量計費備援 | Microsoft's Taiwanese words |
+| port (network) | 連接埠 | 端口 is mainland |
+| whitespace (in a diff) | 空白字元 | "Hide whitespace" → 隱藏空白字元 |
+| file extension | 副檔名 | 擴展名 is mainland |
+| untracked (Git) | 未追蹤 | |
+| Unified / Split (the Git panel's diff layouts) | 統一檢視 / 分欄檢視 | |
+| render (a diff, a preview) | 呈現 | 渲染 is mainland |
 
 ## Permission and session modes
 
@@ -987,3 +1000,32 @@ or shrink, beside the list's title; ⚡ 代理程式 is about 15 px wider per ba
 and leaves the title almost no room with three linked threads, and a bare 代理
 reads as a proxy (#296's review). A native reviewer may overrule (#102).
 Check names and labels beside them stay as their authors wrote them (#257).
+
+## Names after bb's words and lines bb builds around a value (#330, #324)
+
+Texts that bb renders as several text nodes around a name or a value. Each is
+a `rows.json` entry (or the template `Sign in as {name}.`) that keeps the name,
+the host, the count and the machines as bb wrote them: an account named
+"Email" or a repository named "Schedule" keeps its name.
+
+| English | Chinese (Traditional) |
+|---|---|
+| Sign out of &lt;name&gt; (bb harness: the provider's or the account's name) | 登出 &lt;name&gt; |
+| Signed in again to &lt;account&gt;; Connected &lt;account&gt; (Account Pooler, the heading after a sign-in) | 已重新登入 &lt;account&gt;；已連線 &lt;account&gt; |
+| Couldn't read changes in &lt;repository&gt;: &lt;error&gt; (Git panel) | 無法讀取變更，位置為 &lt;repository&gt;，原因為 &lt;error&gt; |
+| … a private URL like you.&lt;domain&gt;. Your code and data stay on this machine. (bb connect, signed out) | ……私人 URL，例如 you.getbb.app。程式碼和資料會保留在這台機器上。 |
+| You can revoke your phone’s access from the &lt;host&gt; dashboard. (bb connect, a phone's pairing code) | 你可以在 getbb.app 儀表板中撤銷手機的存取權。 |
+| Hub accepting · &lt;n&gt; in flight · used by &lt;machines&gt;; Hub not accepting · … · no machines · refreshing… (the Account Pooler's hub line) | 中樞 正在接受要求 · 3 個要求處理中 · 使用的機器 Server；中樞 未接受要求 · 0 個要求處理中 · 沒有機器使用 · 正在重新整理… |
+| Open the &lt;provider&gt; sign-in page (bb harness, signing in to a model provider, #324) | 開啟 Anthropic 登入頁面 |
+| Sign in as &lt;account&gt;. (Account Pooler, signing in to an account again) | 以 &lt;account&gt; 身分登入。 |
+
+An account's title in bb harness's list of signed-in accounts is a name place
+(#330) and stays as written, like the name in "Sign out of <name>" beside it.
+"not accepting" has an empty plain entry: only the hub line's rows translate
+it. "· refreshing…" after them is an exact entry. The hub line's machines follow
+使用的機器 after bb's space, without a colon (Typography rule 3).
+
+Kept English on purpose, so that a line does not mix languages: bb connect's
+line about the machine limit, whose link "Revoke a device you no longer use"
+has an empty value (a row cannot cross a link, #164), and the tail " and try
+again." after the link "Get a new code" of a rejected pairing.

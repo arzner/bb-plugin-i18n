@@ -1992,7 +1992,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Filter changed files by path": "按路径筛选已更改的文件",
   "Filter development storage": "筛选开发存储",
   "Filter files": "筛选文件",
-  "Filter files, e.g. *.md, docs/**, !*.test.ts": "筛选文件，例如 *.md、docs/**、!*.test.ts",
+  "Filter files, e.g. *.md, docs/**, !*.test.ts": "筛选文件，例如 *.md, docs/**, !*.test.ts",
   "Filter files…": "筛选文件…",
   "Filter plugins by category": "按类别筛选插件",
   "Filter plugins by category: All categories": "按类别筛选插件：所有类别",

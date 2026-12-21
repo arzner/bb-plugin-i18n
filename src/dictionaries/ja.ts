@@ -1632,7 +1632,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Filter changed files by path": "変更されたファイルをパスでフィルター",
   "Filter development storage": "開発用ストレージを絞り込む",
   "Filter files": "ファイルを絞り込む",
-  "Filter files, e.g. *.md, docs/**, !*.test.ts": "ファイルをフィルター（例：*.md、docs/**、!*.test.ts）",
+  "Filter files, e.g. *.md, docs/**, !*.test.ts": "ファイルをフィルター（例：*.md, docs/**, !*.test.ts）",
   "Filter files…": "ファイルを絞り込む…",
   "Filter plugins by category": "カテゴリでプラグインを絞り込む",
   "Filter plugins by category: All categories": "カテゴリでプラグインを絞り込む：すべてのカテゴリ",

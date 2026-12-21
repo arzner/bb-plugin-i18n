@@ -409,7 +409,7 @@
  },
  {
   "en": "Filter files, e.g. *.md, docs/**, !*.test.ts",
-  "ja": "ファイルをフィルター（例：*.md、docs/**、!*.test.ts）"
+  "ja": "ファイルをフィルター（例：*.md, docs/**, !*.test.ts）"
  },
  {
   "en": "Finish signing in on",

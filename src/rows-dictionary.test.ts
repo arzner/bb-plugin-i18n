@@ -85,6 +85,8 @@ const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
   de: ["URL", "private", "Hub"],
   "zh-CN": ["URL"],
   ja: ["URL"],
+  // Latin abbreviations stay in zh-TW (glossary: API, CLI, SSH, URL).
+  "zh-TW": ["URL"],
 };
 
 /**
@@ -588,14 +590,19 @@ describe.each(REGISTRY)("branches named like a row's pieces, side by side (#164)
 /**
  * Settings → bb connect with remote access off (bb 0.52.0): bb writes its
  * sentence, then the address of this bb if it has one (" at me.getbb.app"),
- * then the period, as three text nodes of one paragraph. Japanese and Korean
- * put the address inside the sentence (#78); Brazilian Portuguese keeps
- * bb's order and translates " at" with the sentence (#161).
+ * then the period, as three text nodes of one paragraph. Japanese, Korean
+ * and Traditional Chinese put the address inside the sentence (#78, #161);
+ * Brazilian Portuguese keeps bb's order and translates " at" with the
+ * sentence (#161).
  */
 const CONNECT_OFF_SHOWN: Partial<Record<DictionaryLocale, readonly [string, string]>> = {
   ja: [
     "この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再び me.getbb.app でアクセスできます。",
     "この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再びアクセスできます。",
+  ],
+  "zh-TW": [
+    "此 bb 仍保持登入你的 bb 帳號。開啟遠端存取後，即可再次透過 me.getbb.app 存取。",
+    "此 bb 仍保持登入你的 bb 帳號。開啟遠端存取後，即可再次存取。",
   ],
   "pt-BR": [
     "Este bb continua conectado à sua conta bb. Ative o acesso remoto para acessá-lo de novo em me.getbb.app.",
@@ -659,12 +666,14 @@ describe.each(["uk", "es"] as const)("the remote-access-off sentence of bb conne
 });
 
 /** The footer of the Account Pooler's account dialog on a 390 px phone (#161): Disable, Refresh usage, Sign in again, Remove. */
-const ACCOUNT_FOOTER: Record<"uk" | "es", readonly string[]> = {
+const ACCOUNT_FOOTER: Record<"uk" | "es" | "zh-TW", readonly string[]> = {
   uk: ["Вимкнути", "Оновити", "Увійти", "Прибрати"],
   es: ["Desactivar", "Actualizar", "Entrar", "Quitar"],
+  // Han labels are narrower than the English ones; no short words needed.
+  "zh-TW": ["停用", "重新整理用量", "重新登入", "移除"],
 };
 
-describe.each(["uk", "es"] as const)("the Account Pooler's account dialog footer in %s (#161)", (locale) => {
+describe.each(["uk", "es", "zh-TW"] as const)("the Account Pooler's account dialog footer in %s (#161)", (locale) => {
   it("gives the Account Pooler's account dialog footer its short words", () => {
     const footer = document.createElement("div");
     for (const label of ["Disable", "Refresh usage", "Sign in again"]) {
@@ -698,10 +707,10 @@ describe.each(["uk", "es"] as const)("the Account Pooler's account dialog footer
  * hint reads as one sentence around the private URL, its phone pairing note
  * around the dashboard's host, the Account Pooler's hub line around its
  * count and its machines, and bb harness's sign-in link around the
- * provider. zh-TW gets them with its own pull request (#161 part 4).
+ * provider.
  */
 const NAMED_TEXTS: Record<
-  Exclude<DictionaryLocale, "zh-TW">,
+  DictionaryLocale,
   Record<
     | "signOut"
     | "signedInAgain"
@@ -811,6 +820,18 @@ const NAMED_TEXTS: Record<
     hubOffNone: "허브 요청 수락 안 함 · 0건 처리 중 · 사용 머신: 없음 · 새로 고치는 중…",
     signInPage: " Anthropic 로그인 페이지 열기",
     signInAs: "Settings 계정으로 로그인하세요. claude.ai에서 로그인한 다음 마지막 페이지의 코드를 붙여넣으세요.",
+  },
+  "zh-TW": {
+    signOut: "登出 Email",
+    signedInAgain: "已重新登入 Email",
+    connected: "已連線 Email",
+    changes: "無法讀取變更，位置為 Schedule，原因為 permission denied",
+    privateUrl: "遠端存取使用你的 bb 帳號。登入後，此 bb 會取得一個私人 URL，例如 you.getbb.app。程式碼和資料會保留在這台機器上。",
+    phone: "每個新代碼只能使用一次。 你可以在 getbb.app 儀表板中撤銷手機的存取權。",
+    hubOn: "中樞 正在接受要求 · 3 個要求處理中 · 使用的機器 Server, Settings",
+    hubOffNone: "中樞 未接受要求 · 0 個要求處理中 · 沒有機器使用 · 正在重新整理…",
+    signInPage: "開啟 Anthropic 登入頁面",
+    signInAs: "以 Settings 身分登入。 在 claude.ai 登入，然後貼上最後一頁上的代碼。",
   },
 };
 

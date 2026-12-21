@@ -822,3 +822,7 @@ Schedule", "使用的机器： Server"): bb's text ends with the space, and a ro
 cannot remove it (README, "Sentences split into pieces"). An exception to
 Typography rule 2, until a native reviewer chooses wording without the
 colon (#34).
+
+Separators the user types stay half-width (#332): the Git panel's file filter
+splits on ",", so its example reads “筛选文件，例如 *.md, docs/**, !*.test.ts” with ", " between the patterns,
+not “、”.

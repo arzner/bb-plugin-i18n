@@ -1,0 +1,290 @@
+[
+ {
+  "en": "(empty message)",
+  "zh-TW": "（空白訊息）"
+ },
+ {
+  "en": "Address",
+  "zh-TW": "位址"
+ },
+ {
+  "en": "Agent tool",
+  "zh-TW": "代理程式工具"
+ },
+ {
+  "en": "App surface",
+  "zh-TW": "應用程式介面區域"
+ },
+ {
+  "en": "Automations panel options",
+  "zh-TW": "「自動化」面板選項"
+ },
+ {
+  "en": "Change status, currently Backlog",
+  "zh-TW": "變更狀態，目前為「待規劃」"
+ },
+ {
+  "en": "Change status, currently Canceled",
+  "zh-TW": "變更狀態，目前為「已取消」"
+ },
+ {
+  "en": "Change status, currently Done",
+  "zh-TW": "變更狀態，目前為「完成」"
+ },
+ {
+  "en": "Change status, currently In Progress",
+  "zh-TW": "變更狀態，目前為「進行中」"
+ },
+ {
+  "en": "Change status, currently In Review",
+  "zh-TW": "變更狀態，目前為「審閱中」"
+ },
+ {
+  "en": "Change status, currently Todo",
+  "zh-TW": "變更狀態，目前為「待辦」"
+ },
+ {
+  "en": "Configuration warning",
+  "zh-TW": "設定警告"
+ },
+ {
+  "en": "Context clear interrupted",
+  "zh-TW": "清除上下文被中斷"
+ },
+ {
+  "en": "Context cleared",
+  "zh-TW": "已清除上下文"
+ },
+ {
+  "en": "Context compacted",
+  "zh-TW": "已壓縮上下文"
+ },
+ {
+  "en": "Context window exceeded",
+  "zh-TW": "超出上下文視窗"
+ },
+ {
+  "en": "Create a plugin options",
+  "zh-TW": "「建立外掛」選項"
+ },
+ {
+  "en": "Deprecation notice",
+  "zh-TW": "淘汰通知"
+ },
+ {
+  "en": "Error event",
+  "zh-TW": "錯誤事件"
+ },
+ {
+  "en": "Failed to fetch",
+  "zh-TW": "無法取得"
+ },
+ {
+  "en": "Fast mode",
+  "zh-TW": "快速模式"
+ },
+ {
+  "en": "Filter plugins by category: All categories",
+  "zh-TW": "依類別篩選外掛：所有類別"
+ },
+ {
+  "en": "Goal controls",
+  "zh-TW": "目標控制項"
+ },
+ {
+  "en": "Headers",
+  "zh-TW": "標頭"
+ },
+ {
+  "en": "Host disconnected",
+  "zh-TW": "主機已中斷連線"
+ },
+ {
+  "en": "Load failed",
+  "zh-TW": "載入失敗"
+ },
+ {
+  "en": "Maximum turns reached",
+  "zh-TW": "已達回合數上限"
+ },
+ {
+  "en": "New automation options",
+  "zh-TW": "「新增自動化」選項"
+ },
+ {
+  "en": "New bb skill options",
+  "zh-TW": "「新增 bb 技能」選項"
+ },
+ {
+  "en": "New plugin options",
+  "zh-TW": "「新增外掛」選項"
+ },
+ {
+  "en": "New thread options",
+  "zh-TW": "「新對話」選項"
+ },
+ {
+  "en": "Newest compatible",
+  "zh-TW": "最新相容版本"
+ },
+ {
+  "en": "Open GitHub details",
+  "zh-TW": "開啟 GitHub 詳細資訊"
+ },
+ {
+  "en": "Operation interrupted",
+  "zh-TW": "操作被中斷"
+ },
+ {
+  "en": "Operation update",
+  "zh-TW": "操作更新"
+ },
+ {
+  "en": "Ownership change completed",
+  "zh-TW": "擁有權變更已完成"
+ },
+ {
+  "en": "Ownership change failed",
+  "zh-TW": "擁有權變更失敗"
+ },
+ {
+  "en": "Progress update",
+  "zh-TW": "進度更新"
+ },
+ {
+  "en": "Provider authorization failed",
+  "zh-TW": "提供者授權失敗"
+ },
+ {
+  "en": "Provider billing issue",
+  "zh-TW": "提供者計費問題"
+ },
+ {
+  "en": "Provider budget exceeded",
+  "zh-TW": "超出提供者預算"
+ },
+ {
+  "en": "Provider connection failed",
+  "zh-TW": "提供者連線失敗"
+ },
+ {
+  "en": "Provider failed after too many attempts",
+  "zh-TW": "提供者嘗試次數過多後失敗"
+ },
+ {
+  "en": "Provider internal error",
+  "zh-TW": "提供者內部錯誤"
+ },
+ {
+  "en": "Provider output token limit reached",
+  "zh-TW": "已達提供者輸出 token 上限"
+ },
+ {
+  "en": "Provider policy blocked request",
+  "zh-TW": "提供者政策封鎖了請求"
+ },
+ {
+  "en": "Provider rate limit reached",
+  "zh-TW": "已達提供者速率限制"
+ },
+ {
+  "en": "Provider rejected request",
+  "zh-TW": "提供者拒絕了請求"
+ },
+ {
+  "en": "Provider sandbox error",
+  "zh-TW": "提供者沙箱錯誤"
+ },
+ {
+  "en": "Provider session was replaced; provider-side context was lost.",
+  "zh-TW": "提供者工作階段已被取代；提供者端的上下文已遺失。"
+ },
+ {
+  "en": "Provider stream disconnected",
+  "zh-TW": "提供者串流已中斷連線"
+ },
+ {
+  "en": "Provider turn stopped responding",
+  "zh-TW": "提供者回合停止回應"
+ },
+ {
+  "en": "Provisioning thread",
+  "zh-TW": "正在佈建對話"
+ },
+ {
+  "en": "Provisioning thread failed",
+  "zh-TW": "對話佈建失敗"
+ },
+ {
+  "en": "Provisioning thread interrupted",
+  "zh-TW": "對話佈建被中斷"
+ },
+ {
+  "en": "Queued message not found",
+  "zh-TW": "找不到已排入佇列的訊息"
+ },
+ {
+  "en": "Stopped manually",
+  "zh-TW": "已手動停止"
+ },
+ {
+  "en": "Stopped — host daemon restarted",
+  "zh-TW": "已停止 — 主機常駐程式已重新啟動"
+ },
+ {
+  "en": "Stopped — provider turn stopped responding",
+  "zh-TW": "已停止 — 提供者回合停止回應"
+ },
+ {
+  "en": "Structured output retries exhausted",
+  "zh-TW": "結構化輸出重試次數已用盡"
+ },
+ {
+  "en": "System error",
+  "zh-TW": "系統錯誤"
+ },
+ {
+  "en": "Tasks panel options",
+  "zh-TW": "「任務」面板選項"
+ },
+ {
+  "en": "Thread details: Project checkout",
+  "zh-TW": "對話詳細資訊：專案工作副本"
+ },
+ {
+  "en": "Thread integration",
+  "zh-TW": "對話整合"
+ },
+ {
+  "en": "Thread interrupted because the host daemon disconnected",
+  "zh-TW": "主機常駐程式中斷連線，對話已中斷"
+ },
+ {
+  "en": "Thread rollback failed",
+  "zh-TW": "對話回溯失敗"
+ },
+ {
+  "en": "Tool execution interrupted",
+  "zh-TW": "工具執行被中斷"
+ },
+ {
+  "en": "Turn is not steerable",
+  "zh-TW": "此回合無法引導"
+ },
+ {
+  "en": "Voice transcription was cancelled",
+  "zh-TW": "已取消語音轉錄"
+ },
+ {
+  "en": "bb (built-in)",
+  "zh-TW": "bb（內建）"
+ },
+ {
+  "en": "built-in",
+  "zh-TW": "內建"
+ },
+ {
+  "en": "offline",
+  "zh-TW": "離線"
+ }
+]

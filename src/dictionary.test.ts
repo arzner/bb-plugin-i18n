@@ -1228,12 +1228,12 @@ describe("Japanese runtime strings of bb 0.52.0 (#78)", () => {
   });
 });
 
-describe("the bulk-archive notice and a plugin command's description (Settings → Keyboard) in ru, de and zh-CN (#161)", () => {
+describe("the bulk-archive notice and a plugin command's description (Settings → Keyboard) in ru, de, zh-CN and zh-TW (#161)", () => {
   // Templates in place of the exact keys "Archived 1 thread", "Plugin: bb--git"
   // and "Plugin: live-call", which covered single cases only; and bb harness's
   // sign-in status of a provider, which bb writes as one text with its count
   // of models (`yr` in the bb-harness chunk).
-  const CASES: Record<"ru" | "de" | "zh-CN", Record<string, string>> = {
+  const CASES: Record<"ru" | "de" | "zh-CN" | "zh-TW", Record<string, string>> = {
     ru: {
       "Archived 1 thread": "1 тред перемещён в архив",
       "Archived 3 threads": "3 треда перемещены в архив",
@@ -1261,8 +1261,17 @@ describe("the bulk-archive notice and a plugin command's description (Settings �
       "Signed in with an API key, 1 model": "已通过 API 密钥登录，1 个模型",
       "Signed in with a subscription, 5 models": "已通过订阅登录，5 个模型",
     },
+    "zh-TW": {
+      "Archived 1 thread": "已封存 1 個對話",
+      "Archived 12 threads": "已封存 12 個對話",
+      "Plugin: bb--git": "外掛：bb--git",
+      "Plugin: live-call": "外掛：live-call",
+      "Signed in with an API key, 1 model": "已透過 API 金鑰登入，1 個模型",
+      "Signed in with a subscription, 5 models": "已透過訂閱登入，5 個模型",
+      "Signed in, 3 models": "已登入，3 個模型",
+    },
   };
-  for (const [lang, cases] of Object.entries(CASES) as ["ru" | "de" | "zh-CN", Record<string, string>][]) {
+  for (const [lang, cases] of Object.entries(CASES) as ["ru" | "de" | "zh-CN" | "zh-TW", Record<string, string>][]) {
     it(`translates them by template in ${lang}`, () => {
       const matcher = compilePatterns(lang, PATTERNS[lang]);
       for (const [english, expected] of Object.entries(cases)) {
@@ -1281,6 +1290,8 @@ describe("the bulk-archive notice and a plugin command's description (Settings �
       "Mit einem API-Schlüssel angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an",
     );
     expect(DICTIONARIES["zh-CN"][`Signed in with a subscription${tail}`]).toBe("已通过订阅登录，但此提供商没有适用于这种登录方式的模型");
+    expect(DICTIONARIES["zh-TW"][`Signed in with an API key${tail}`]).toBe("已透過 API 金鑰登入，但此提供者沒有適用於這種登入方式的模型");
+    expect(DICTIONARIES["zh-TW"][`Signed in${tail}`]).toBe("已登入，但此提供者沒有適用於這種登入方式的模型");
   });
 });
 
@@ -1429,6 +1440,33 @@ describe.each(["uk", "es"] as const)("bb 0.52.0 chunk and runtime strings in %s 
     // Spanish says "Plugin: bb--git" as English does: the template keeps it
     // as written on purpose (README, "same as English").
     expect(PATTERNS[locale].some((entry) => entry.en === "Plugin: {name}")).toBe(true);
+  });
+});
+
+describe.each(REGISTRY)("pieces %s keeps English so their lines do not mix languages (#161, #330)", (locale) => {
+  // bb connect's link inside an English message ("Your <x> account has
+  // reached its machine limit. <link> in the dashboard, then try again."):
+  // a row cannot cross the link (#164). The Account Pooler hub's "not
+  // accepting" reads only in the hub line's rows (rows-dictionary.test.ts),
+  // its " · refreshing…" after them as an exact entry.
+  const matcher = compilePatterns(locale, PATTERNS[locale]);
+  for (const english of ["Revoke a device you no longer use", "not accepting"]) {
+    it(`leaves "${english}" as it is`, () => {
+      expect(translateValue(DICTIONARIES[locale], english, matcher) ?? english).toBe(english);
+    });
+  }
+  it('translates "· refreshing…"', () => {
+    expect(translateValue(DICTIONARIES[locale], "· refreshing…", matcher) ?? "· refreshing…").not.toBe("· refreshing…");
+  });
+});
+
+describe.each(REGISTRY)("the Git panel's file filter example in %s (#332)", (locale) => {
+  // bb's Git plugin splits the filter on "," (bb 0.52.0): the example keeps
+  // the separators the user types half-width, never "、" or "，".
+  it("shows the patterns as bb reads them", () => {
+    const english = "Filter files, e.g. *.md, docs/**, !*.test.ts";
+    const shown = translateValue(DICTIONARIES[locale], english, compilePatterns(locale, PATTERNS[locale])) ?? english;
+    expect(shown).toContain("*.md, docs/**, !*.test.ts");
   });
 });
 
