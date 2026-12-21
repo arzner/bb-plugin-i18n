@@ -406,5 +406,13 @@
   {
     "en": "Held",
     "ja": "保留中"
+  },
+  {
+    "en": "issued just now",
+    "ja": "たった今発行"
+  },
+  {
+    "en": "used just now",
+    "ja": "最終使用 たった今"
   }
 ]

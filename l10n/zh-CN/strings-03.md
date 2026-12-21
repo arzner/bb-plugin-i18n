@@ -522,6 +522,7 @@
 | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent. | 基于高可信度的一手资料调查问题，并将结论记录为仓库中的 Markdown 文件。在用户希望研究某个主题、收集文档或 API 事实，或将阅读工作委托给后台智能体时使用。 |  | `src/bb-0.51-02.json` |
 | Is the sidebar visible | 侧边栏是否可见 |  | `src/bb-0.51-02.json` |
 | Issue created | Issue 已创建 | plugin github (text) | `src/bb-0.51-09.json` |
+| issued just now | 刚刚签发 |  | `core.json` |
 | Issues | Issue | plugin github (text) | `src/bb-0.51-09.json` |
 | It did not come back to bb | 未返回 bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It is locked, which usually means a tool or agent still relies on it. | 它已被锁定，通常表示仍有工具或智能体依赖它。 | plugin storage-retention (locked) | `src/bb-0.51-10.json` |
@@ -1010,6 +1011,5 @@
 | Moving attachments to the selected project... | 正在将附件移至所选项目… | root-compose (text) | `src/bb-0.51-08.json` |
 | Moving file | 正在移动文件 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
 | Moving stops every running turn and pauses scheduled automations. | 迁移会停止所有正在运行的轮次，并暂停计划的自动化。 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| Moving… | 正在移动… | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

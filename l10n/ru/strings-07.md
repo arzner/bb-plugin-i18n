@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Updating plugin… | Обновление плагина… | PluginUpdateJobsHost (text) | `src/bb-0.50.json` |
 | Updating results | Обновление результатов | plugin composer (aria-label) | `src/wave5.json` |
 | Updating task | Обновляет задачу | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
 | Updating todos | Обновляет список дел | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
@@ -74,6 +75,7 @@
 | Use your own OAuth app in Settings | Используй своё OAuth-приложение в настройках | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used by builders at | Используют разработчики из |  | `src/wave2-11.json` |
 | Used for prompt voice input. | Используется для голосового ввода промптов. | SettingsView (text) | `src/wave2-11.json` |
+| used just now | использован только что |  | `core.json` |
 | User | Пользовательские | plugin skills, thread-detail (text) | `src/wave2-01.json` |
 | User answer requested | Запрошен ответ пользователя | thread-detail (text) | `src/wave2-11.json` |
 | User commands | Пользовательские команды | plugin-frontend (user-command) | `src/wave2-04.json` |

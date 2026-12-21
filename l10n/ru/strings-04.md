@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Maximum automatic wait | Максимальное автоматическое ожидание | plugin provider-retry (label) | `src/bb-0.50-plugins.json` |
 | Maximum notification bytes | Максимум байт в уведомлении | plugin workflows (label) | `src/bb-0.50-plugins.json` |
 | Maximum turns reached | Достигнут лимит ходов |  | `src/wave2-09.json` |
 | Maximum UTF-8 size of a completion notification (1024-262144). | Максимальный размер уведомления о завершении в байтах UTF-8 (1024–262144). | plugin workflows (description) | `src/bb-0.50-plugins.json` |
@@ -186,7 +187,7 @@
 | Never | Никогда | ThreadInfoEntries, plugin account-pool, plugin storage-retention +1 (text, description) | `src/bb-0.50.json` |
 | Never connected | Никогда не подключалось |  | `src/wave2-09.json` |
 | Never refreshed | Никогда не обновлялось | SettingsView (text) | `src/wave2-09.json` |
-| never used | не использовался | plugin account-pool (meta) | `src/bb-0.52-04.json` |
+| never used | не использовался | plugin account-pool (meta) | `core.json` |
 | New | Новое | TimelineFileDiffBlock, plugin-ui, plugin automations +3 (accessibleLabel, caption, text +2) | `src/batch2.json` |
 | New | Новые<br>*only inside an element with aria-label "New messages"* | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin | `context.json` |
 | new | новая |  | `src/pi-gateways.json` |
@@ -1014,6 +1015,5 @@
 | Print the address and a short-lived token for pointing an MCP client at the gateway by hand | Вывести адрес и короткоживущий токен, чтобы вручную направить MCP-клиент на шлюз | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Print the address to open in a browser to sign in to a connection's server | Вывести адрес, который нужно открыть в браузере для входа на сервер подключения | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Priority | Приоритет | plugin account-pool, plugin tasks (text, label, priority) | `src/wave6.json` |
-| Privacy | Конфиденциальность |  | `src/wave2-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

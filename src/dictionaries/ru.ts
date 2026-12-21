@@ -6064,6 +6064,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "inline-vis code blocks": "Блоки кода inline-vis",
   "inside threads, and retryable host RPCs.": "внутри тредов и повторяемые RPC хоста.",
   "is set as a project variable, ACP agents keep file-write approvals on the tool call's row and accept messages": "установлена как переменная проекта, ACP-агенты держат подтверждения записи файлов в строке вызова инструмента и принимают сообщения",
+  "issued just now": "выдан только что",
   "just now": "только что",
   "key found automatically": "ключ находится сам",
   "key from a command": "ключ из команды",
@@ -6134,6 +6135,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "unassigned": "назначение снято",
   "unknown checkout": "неизвестное состояние",
   "unknown reason": "неизвестная причина",
+  "used just now": "использован только что",
   "using a terminal?": "предпочитаешь терминал?",
   "view on GitHub ↗": "открыть на GitHub ↗",
   "warm": "готово",
@@ -6303,6 +6305,12 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} hour", text: "{n} час|{n} часа|{n} часов|{n} часа" },
   { en: "{n} minute", text: "{n} минута|{n} минуты|{n} минут|{n} минуты" },
   { en: "{n} day", text: "{n} день|{n} дня|{n} дней|{n} дня" },
+  { en: "issued {n} min ago", text: "выдан {n} мин назад" },
+  { en: "issued {n}h ago", text: "выдан {n} ч назад" },
+  { en: "issued {n}d ago", text: "выдан {n} дн. назад" },
+  { en: "used {n} min ago", text: "использован {n} мин назад" },
+  { en: "used {n}h ago", text: "использован {n} ч назад" },
+  { en: "used {n}d ago", text: "использован {n} дн. назад" },
   { en: "Column {n}", text: "Столбец {n}" },
   { en: "Showing the first {n} rows.", text: "Показаны первые строки ({n})." },
   { en: "Showing the first {n} columns.", text: "Показаны первые столбцы ({n})." },
@@ -6542,6 +6550,7 @@ export const context: readonly ContextEntry[] = [
   { en: "error", text: "ошибка", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that failed, in a thread's timeline (\"Ran command npm test 3s error\", #271); the same word elsewhere (a plugin's state or value) stays as written" },
   { en: "interrupted", text: "прервано", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written" },
   { en: "parent", text: "родительский тред", condition: "markup", value: "mention-relation", note: "a thread's relation badge in the composer's mention menu (`@`), the thread being the parent of the one being written, like \"child thread\", \"same parent\" (#302); the row's hint \"<title> · parent\" reads it so too. A timeline row's lone \"parent\" is no badge (rows.json)" },
+  { en: "Active", text: "Активен", condition: "markup", value: "account-active", note: "the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account; bb's general \"Active\" («Активные») names several things in bb's lists and filters (threads, automations, tasks)" },
 ];
 
 export const titles: readonly TitleEntry[] = [

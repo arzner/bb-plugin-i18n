@@ -130,6 +130,7 @@
 | action.method === selectedMethod, ) ?? PULL\_REQUEST\_MERGE\_ACTIONS\[0\]; return ( | *same as English* |  | `src/wave2-11.json` |
 | Actions | Действия | CommandPaletteBody, CommandPaletteDialog, NewTabPage +4 (actions, bucket, text +1) | `src/wave5.json` |
 | Active | Активные | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.50.json` |
+| Active | Активен<br>*only as the word of bb's markup "account-active"* | the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account; bb's general "Active" («Активные») names several things in bb's lists and filters (threads, automations, tasks) | `context.json` |
 | Active child thread: | Активный дочерний тред: |  | `src/wave2-01.json` |
 | Active child threads | Активные дочерние треды | thread-detail (text) | `src/bb-0.50.json` |
 | Active workflows | Активные воркфлоу | plugin workflows (aria-label) | `src/bb-0.50-plugins.json` |

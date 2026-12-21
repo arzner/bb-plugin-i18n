@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Reach this bb at its next address (beta) | 通过 next 地址访问此 bb（Beta） |  | `src/bb-0.51-04.json` |
 | Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | 通过 Tailscale Serve 在 https://\<machine\>.\<tailnet\>.ts.net 私密访问此 bb，一键完成设置。 | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51-07.json` |
 | Reachable on your tailnet | 可在你的 tailnet 中访问 | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Reaches a different bb server | 指向另一个 bb 服务器 | plugin tailscale (title) | `src/bb-0.51-11.json` |
@@ -1005,6 +1006,5 @@
 | Start again | 重新开始 | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | 启动 Claude Code 时附带 Claude in Chrome 浏览器工具。需要在主机上安装 Chrome 扩展并登录 claude.ai。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
 | Start fresh context in this thread | 在此对话中开始全新的上下文 |  | `src/bb-0.51-04.json` |
-| Start from an example | 从示例开始 | ToolsView (text) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

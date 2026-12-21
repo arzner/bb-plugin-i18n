@@ -156,10 +156,6 @@
   "ru": "bb прочитает изменения этого рабочего дерева, как только машина будет возобновлена."
  },
  {
-  "en": "never used",
-  "ru": "не использовался"
- },
- {
   "en": "Signed in with an API key, but this provider offers no models for that kind of sign-in",
   "ru": "Вход по ключу API, но у этого провайдера нет моделей для такого способа входа"
  },

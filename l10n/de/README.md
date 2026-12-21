@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6039 |
+| translated | 6041 |
 | kept in English on purpose | 25 |
 | same as English | 131 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 239 |
+| templates | 245 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -71,11 +71,11 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | collapsing a tool call, resizing, restor… |
 | [2](strings-02.md) | Collect CPU profiles and detailed perfor… | Failed to stop thread |
-| [3](strings-03.md) | Failed to stop thread. | Models |
-| [4](strings-04.md) | Modified | Put the numbers your team actually check… |
-| [5](strings-05.md) | Put your agents to work. | Some terminal output was unavailable aft… |
-| [6](strings-06.md) | Some threads are limited by a parent thr… | Weekly |
-| [7](strings-07.md) | Weekly limit | 🧠 Extended |
+| [3](strings-03.md) | Failed to stop thread. | Model sign-ins |
+| [4](strings-04.md) | Models | Pushed timeline updates |
+| [5](strings-05.md) | Put the numbers your team actually check… | Some plugins did not start |
+| [6](strings-06.md) | Some terminal output was unavailable aft… | Web Push Notify settings |
+| [7](strings-07.md) | web search | 🧠 Extended |
 
 ## Templates
 
@@ -229,6 +229,12 @@ examples of the numbers it is used for.
 | `{n}` hour | **1:** `{n}` Stunde<br>**0, 2, 3:** `{n}` Stunden |
 | `{n}` minute | **1:** `{n}` Minute<br>**0, 2, 3:** `{n}` Minuten |
 | `{n}` day | **1:** `{n}` Tag<br>**0, 2, 3:** `{n}` Tage |
+| issued `{n}` min ago | ausgestellt vor `{n}` Min. |
+| issued `{n}`h ago | ausgestellt vor `{n}` Std. |
+| issued `{n}`d ago | **1:** ausgestellt vor `{n}` Tag<br>**0, 2, 3:** ausgestellt vor `{n}` Tagen |
+| used `{n}` min ago | verwendet vor `{n}` Min. |
+| used `{n}`h ago | verwendet vor `{n}` Std. |
+| used `{n}`d ago | **1:** verwendet vor `{n}` Tag<br>**0, 2, 3:** verwendet vor `{n}` Tagen |
 | Column `{n}` | Spalte `{n}` |
 | Showing the first `{n}` rows. | Die ersten `{n}` Zeilen werden angezeigt. |
 | Showing the first `{n}` columns. | Die ersten `{n}` Spalten werden angezeigt. |

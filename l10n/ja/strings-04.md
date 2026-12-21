@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin commands | プラグインコマンド | SettingsView (label) | `src/bb-0.51-04.json` |
 | Plugin details | プラグインの詳細 | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-04.json` |
 | Plugin Development | プラグイン開発 | marketplace (displayName) | `src/bb-0.51-08.json` |
 | Plugin dispatch hook failed | プラグインディスパッチフックに失敗しました | index (title) | `src/bb-0.51-04.json` |
@@ -1005,6 +1006,5 @@
 | Splits for everyone | すべての人に分割表示を | SettingsView (headline) | `src/bb-0.51-05.json` |
 | Spread load | 負荷を分散 | plugin account-pool (spread) | `src/bb-0.52-03.json` |
 | Squash merge | スカッシュマージ | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
-| Squash merging pull request | プルリクエストをスカッシュマージしています | plugin github-pr-status (squash) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

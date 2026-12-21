@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4860 |
+| translated | 4862 |
 | kept in English on purpose | 47 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 236 |
+| templates | 242 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
@@ -70,9 +70,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Could not start the download. |
 | [2](strings-02.md) | Could not stop this turn. Try again. | Installed version unknown; newer release… |
-| [3](strings-03.md) | Installed version unknown; requires a ne… | Plugin commands |
-| [4](strings-04.md) | Plugin details | Squash merging pull request |
-| [5](strings-05.md) | Squash-merge check incomplete; counts ma… | ⚡ agent |
+| [3](strings-03.md) | Installed version unknown; requires a ne… | Plugin categories |
+| [4](strings-04.md) | Plugin commands | Squash merge |
+| [5](strings-05.md) | Squash merging pull request | ⚡ agent |
 
 ## Templates
 
@@ -221,6 +221,12 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` hour | `{n}`時間 |
 | `{n}` minute | `{n}`分 |
 | `{n}` day | `{n}`日間 |
+| issued `{n}` min ago | `{n}`分前に発行 |
+| issued `{n}`h ago | `{n}`時間前に発行 |
+| issued `{n}`d ago | `{n}`日前に発行 |
+| used `{n}` min ago | 最終使用 `{n}`分前 |
+| used `{n}`h ago | 最終使用 `{n}`時間前 |
+| used `{n}`d ago | 最終使用 `{n}`日前 |
 | Column `{n}` | 列`{n}` |
 | Showing the first `{n}` rows. | 最初の`{n}`行を表示しています。 |
 | Showing the first `{n}` columns. | 最初の`{n}`列を表示しています。 |

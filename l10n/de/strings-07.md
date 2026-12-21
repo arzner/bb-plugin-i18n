@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| web search | Websuche |  | `core.json` |
+| Weekly | Wöchentlich | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.50-27.json` |
 | Weekly limit | Wochenlimit | plugin provider-codex (label) | `src/bb-0.50-36.json` |
 | Weekly usage | Wochennutzung |  | `core.json` |
 | What bb collects, what stays on your own machines, and what bb connect can see. | Was bb erfasst, was auf deinen eigenen Rechnern bleibt und was bb connect sehen kann. |  | `src/bb-0.50-15.json` |

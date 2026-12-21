@@ -156,10 +156,6 @@
   "zh-CN": "机器恢复后，bb 会读取此工作树的更改。"
  },
  {
-  "en": "never used",
-  "zh-CN": "从未使用"
- },
- {
   "en": "Signed in with an API key, but this provider offers no models for that kind of sign-in",
   "zh-CN": "已通过 API 密钥登录，但此提供商没有适用于这种登录方式的模型"
  },

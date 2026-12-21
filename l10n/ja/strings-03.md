@@ -40,6 +40,7 @@
 | Invalid task link. Expected a task key like TSK-4. | 無効なタスクのリンクです。TSK-4 のようなタスクキーが必要です。 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Invalid voice recording | 無効な音声録音です | thread-and-compose (text) | `src/bb-0.52-01.json` |
 | Issue created | Issue を作成しました | plugin github (text) | `src/bb-0.51-08.json` |
+| issued just now | たった今発行 |  | `core.json` |
 | Issues | Issue | plugin github (text) | `src/bb-0.51-08.json` |
 | It did not come back to bb | bb に戻ってこなかった場合 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It is locked, which usually means a tool or agent still relies on it. | ロックされています。通常は、ツールやエージェントがまだ使用していることを意味します。 | plugin storage-retention (locked) | `src/bb-0.51-08.json` |
@@ -1014,6 +1015,5 @@
 | Plugin authoring skill | プラグイン作成のスキル | plugin bb-guide (label) | `src/bb-0.51-10.json` |
 | Plugin cache is already clean | プラグインのキャッシュはすでにクリーンです | index (text) | `src/bb-0.51-04.json` |
 | Plugin categories | プラグインのカテゴリ | ToolsView (aria-label) | `src/bb-0.51-04.json` |
-| Plugin commands | プラグインコマンド | SettingsView (label) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

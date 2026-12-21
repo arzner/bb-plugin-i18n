@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading environments | Завантаження середовищ | root-compose (text, label) | `src/bb-0.51-03.json` |
 | Loading file preview | Завантаження перегляду файлу | workspace-route (aria-label) | `src/bb-0.51-03.json` |
 | Loading files… | Завантаження файлів… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Loading folders… | Завантаження тек… | root-compose (message) | `src/bb-0.51-03.json` |
@@ -288,6 +289,7 @@
 | Network access | Доступ до мережі | thread-detail (text) | `src/bb-0.51-04.json` |
 | Never | Ніколи | ThreadInfoEntries, plugin account-pool, plugin storage-retention +1 (text, description) | `src/bb-0.51-04.json` |
 | Never refreshed | Ще не оновлювався | SettingsView (text) | `src/bb-0.51-04.json` |
+| never used | не використано | plugin account-pool (meta) | `core.json` |
 | New | Нове | TimelineFileDiffBlock, plugin-ui, plugin automations +3 (accessibleLabel, caption, text +2) | `src/bb-0.51-04.json` |
 | New | Нові<br>*only inside an element with aria-label "New messages"* | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin | `context.json` |
 | New annotation | Нова анотація | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
@@ -1013,7 +1015,5 @@
 | Relative path copied | Відносний шлях скопійовано | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
 | Relaunch | Перезапустити | SettingsView (buttonLabel) | `src/bb-0.51-05.json` |
 | Relaunch bb to finish updating | Перезапусти bb, щоб завершити оновлення | SettingsView (actionLabel) | `src/bb-0.51-05.json` |
-| Relaunch failed | Не вдалося перезапустити | SettingsView (text) | `src/bb-0.51-05.json` |
-| Release details are unavailable. You can still download the APK. | Подробиці випуску недоступні. APK все одно можна завантажити. | SettingsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

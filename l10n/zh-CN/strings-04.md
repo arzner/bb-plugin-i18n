@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Moving… | 正在移动… | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Much smaller live updates: | 大幅缩小的实时更新： |  | `src/bb-0.51-03.json` |
 | Multi-machine picker — experimental. | 多机器选择器 — 实验性。 |  | `src/bb-0.51-03.json` |
 | Multi-machine workflows and bb Connect | 多机器工作流和 bb Connect | SettingsView (headline) | `src/bb-0.51-12.json` |
@@ -42,7 +43,7 @@
 | Never | 从不 | ThreadInfoEntries, plugin account-pool, plugin storage-retention +1 (text, description) | `src/bb-0.51-14.json` |
 | Never connected | 从未连接 |  | `src/bb-0.51-03.json` |
 | Never refreshed | 从未刷新 | SettingsView (text) | `src/bb-0.51-12.json` |
-| never used | 从未使用 | plugin account-pool (meta) | `src/bb-0.52-04.json` |
+| never used | 从未使用 | plugin account-pool (meta) | `core.json` |
 | New | 新 | TimelineFileDiffBlock, plugin-ui, plugin automations +3 (accessibleLabel, caption, text +2) | `src/bb-0.51-14.json` |
 | new | 新 |  | `src/bb-0.51-03.json` |
 | New annotation | 新建批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -1011,6 +1012,5 @@
 | Re-checked the stack trace | 已重新检查堆栈跟踪 |  | `src/bb-0.51-04.json` |
 | Re-pair | 重新配对 |  | `src/bb-0.51-04.json` |
 | Reach machines over several routes | 通过多条路由连接机器 |  | `src/bb-0.51-12.json` |
-| Reach this bb at its next address (beta) | 通过 next 地址访问此 bb（Beta） |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

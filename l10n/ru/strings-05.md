@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Privacy | Конфиденциальность |  | `src/wave2-06.json` |
 | Privacy \& diagnostics | Приватность и диагностика | SettingsView (title) | `src/wave5.json` |
 | Privacy Blur | Размытие приватности |  | `src/wave6.json` |
 | Privacy — bb | Приватность — bb |  | `src/wave2-10.json` |
@@ -1006,6 +1007,5 @@
 | Show each thread's agent provider icon before its title. | Показывать иконку провайдера агента перед названием каждого треда. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Show fewer | Показать меньше | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Show fewer machines | Показать меньше машин | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.50.json` |
-| Show footer | Показать нижнюю панель | index (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

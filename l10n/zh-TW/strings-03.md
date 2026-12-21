@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading file preview | 正在載入檔案預覽 | workspace-route (aria-label) | `src/bb-0.51-03.json` |
 | Loading files… | 正在載入檔案… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Loading folders… | 正在載入資料夾… | root-compose (message) | `src/bb-0.51-03.json` |
 | Loading footer customization | 正在載入頁尾自訂 | index (aria-label) | `src/bb-0.51-03.json` |
@@ -287,6 +288,7 @@
 | Network access | 網路存取 | thread-detail (text) | `src/bb-0.51-04.json` |
 | Never | 從不 | ThreadInfoEntries, plugin account-pool, plugin storage-retention +1 (text, description) | `src/bb-0.51-04.json` |
 | Never refreshed | 從未重新整理 | SettingsView (text) | `src/bb-0.51-04.json` |
+| never used | 從未使用 | plugin account-pool (meta) | `core.json` |
 | New | 新 | TimelineFileDiffBlock, plugin-ui, plugin automations +3 (accessibleLabel, caption, text +2) | `src/bb-0.51-04.json` |
 | New | 新訊息<br>*only inside an element with aria-label "New messages"* | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin (新) | `context.json` |
 | New annotation | 新增註解 | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
@@ -1013,7 +1015,5 @@
 | Relaunch | 重新啟動 | SettingsView (buttonLabel) | `src/bb-0.51-05.json` |
 | Relaunch bb to finish updating | 重新啟動 bb 以完成更新 | SettingsView (actionLabel) | `src/bb-0.51-05.json` |
 | Relaunch failed | 重新啟動失敗 | SettingsView (text) | `src/bb-0.51-05.json` |
-| Release details are unavailable. You can still download the APK. | 版本詳細資訊無法使用。你仍然可以下載 APK。 | SettingsView (text) | `src/bb-0.51-05.json` |
-| Release idle agent sessions | 釋放閒置的代理程式工作階段 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

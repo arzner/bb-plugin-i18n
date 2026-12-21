@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | 在機器清理完成之前，此對話無法使用。請在機器設定中重試清理；如果機器已不存在，可以不清理直接移除。 | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
+| This thread only | 僅此對話 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
 | This thread was deleted. | 此對話已被刪除。 | index (body) | `src/bb-0.51-07.json` |
 | This thread was forked from | 此對話分叉自 | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread's model options are still loading. | 此對話的模型選項仍在載入。 | thread-detail (text) | `src/bb-0.51-07.json` |
@@ -299,6 +301,7 @@
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 使用大寫字母、數字和底線，並以字母或底線開頭。 | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
 | Use your own OAuth app in Settings | 在設定中使用你自己的 OAuth 應用程式 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used for prompt voice input. | 用於提示詞的語音輸入。 | SettingsView (text) | `src/bb-0.51-07.json` |
+| used just now | 上次使用 剛剛 |  | `core.json` |
 | User | 使用者 | plugin skills, thread-detail (text) | `src/bb-0.51-07.json` |
 | User answer requested | 已請求使用者回答 | thread-detail (text) | `src/bb-0.51-07.json` |
 | User commands | 使用者命令 | plugin-frontend (user-command) | `src/bb-0.51-07.json` |

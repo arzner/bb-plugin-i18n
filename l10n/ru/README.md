@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6147 |
+| translated | 6149 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 240 |
+| templates | 246 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 26 |
+| context-dependent translations | 27 |
 | sentences translated as one unit | 88 |
 | window titles | 40 |
 
@@ -71,11 +71,11 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Code theme names may use letters, digits… |
 | [2](strings-02.md) | Codex | Failed to load this file's diff. |
-| [3](strings-03.md) | Failed to load thread storage | Maximum automatic wait |
-| [4](strings-04.md) | Maximum notification bytes | Privacy |
-| [5](strings-05.md) | Privacy \& diagnostics | Show footer |
-| [6](strings-06.md) | Show full description | Updating plugin… |
-| [7](strings-07.md) | Updating results | 🧠 Extended |
+| [3](strings-03.md) | Failed to load thread storage | Maximum agent calls |
+| [4](strings-04.md) | Maximum automatic wait | Priority |
+| [5](strings-05.md) | Privacy | Show fewer machines |
+| [6](strings-06.md) | Show footer | Updating plan |
+| [7](strings-07.md) | Updating plugin… | 🧠 Extended |
 
 ## Templates
 
@@ -230,6 +230,12 @@ examples of the numbers it is used for.
 | `{n}` hour | **1, 21, 31:** `{n}` час<br>**2, 3, 4:** `{n}` часа<br>**0, 5, 6:** `{n}` часов<br>**0.5:** `{n}` часа |
 | `{n}` minute | **1, 21, 31:** `{n}` минута<br>**2, 3, 4:** `{n}` минуты<br>**0, 5, 6:** `{n}` минут<br>**0.5:** `{n}` минуты |
 | `{n}` day | **1, 21, 31:** `{n}` день<br>**2, 3, 4:** `{n}` дня<br>**0, 5, 6:** `{n}` дней<br>**0.5:** `{n}` дня |
+| issued `{n}` min ago | выдан `{n}` мин назад |
+| issued `{n}`h ago | выдан `{n}` ч назад |
+| issued `{n}`d ago | выдан `{n}` дн. назад |
+| used `{n}` min ago | использован `{n}` мин назад |
+| used `{n}`h ago | использован `{n}` ч назад |
+| used `{n}`d ago | использован `{n}` дн. назад |
 | Column `{n}` | Столбец `{n}` |
 | Showing the first `{n}` rows. | Показаны первые строки (`{n}`). |
 | Showing the first `{n}` columns. | Показаны первые столбцы (`{n}`). |
@@ -509,6 +515,7 @@ else the string's own row applies.
 | error | as the word of bb's markup "timeline-row-status" | ошибка | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
 | interrupted | as the word of bb's markup "timeline-row-status" | прервано | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 | parent | as the word of bb's markup "mention-relation" | родительский тред | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
+| Active | as the word of bb's markup "account-active" | Активен | the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account; bb's general "Active" («Активные») names several things in bb's lists and filters (threads, automations, tasks) |
 
 ## Sentences translated as one unit
 

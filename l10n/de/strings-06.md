@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Some terminal output was unavailable after reconnect | Ein Teil der Terminalausgabe war nach dem erneuten Verbinden nicht verfügbar | ThreadTerminalView (text) | `src/bb-0.50-24.json` |
 | Some threads are limited by a parent thread | Einige Threads sind durch einen übergeordneten Thread eingeschränkt | plugin push-notifications (text) | `src/bb-0.50-32.json` |
 | Some ticked models are in no catalogue seen here. They will be saved by name only. | Einige angehakte Modelle stehen in keinem hier bekannten Katalog. Diese werden nur mit ihrem Namen gespeichert. |  | `src/bb-0.50-13.json` |
 | Something went wrong. Please close this window and try again. | Etwas ist schiefgelaufen. Schließe dieses Fenster und versuche es erneut. | index (message) | `src/bb-0.50-04.json` |
@@ -897,6 +898,7 @@
 | Use your own OAuth app in Settings | Eigene OAuth-App in den Einstellungen verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used by builders at | Genutzt von Entwicklern bei |  | `src/bb-0.50-14.json` |
 | Used for prompt voice input. | Wird für die Spracheingabe von Prompts verwendet. | SettingsView (text) | `src/bb-0.50-21.json` |
+| used just now | gerade eben verwendet |  | `core.json` |
 | User | Nutzer | plugin skills, thread-detail (text) | `src/bb-0.50-26.json` |
 | User answer requested | Antwort des Nutzers angefordert | thread-detail (text) | `src/bb-0.50-23.json` |
 | User commands | Benutzerbefehle | plugin-frontend (user-command) | `src/bb-0.50-17.json` |
@@ -1005,7 +1007,5 @@
 | Web notifications | Web-Benachrichtigungen | plugin push-notifications (label) | `src/bb-0.50-37.json` |
 | Web Push Notify | *same as English* |  | `src/bb-0.50-15.json` |
 | Web Push Notify settings | Einstellungen von Web Push Notify |  | `src/bb-0.50-15.json` |
-| web search | Websuche |  | `core.json` |
-| Weekly | Wöchentlich | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.50-27.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -105,6 +105,12 @@ export type TimelineRowPart = (typeof TIMELINE_ROW_PARTS)[number];
  *   reads the relation as its badge does. A timeline row's lone "parent"
  *   (bb's fallback for a change that names no parent) is none: rows.json
  *   reads it with its verb.
+ * - `account-active`: the Account Pooler's badge "Active" on an account
+ *   selected for new conversations (#315, bb 0.52 `account-pool` `vl`),
+ *   one badge per account, right after the plan's badge in the account's
+ *   row and in its details dialog. bb's general "Active" names several
+ *   things (threads, automations, tasks) and reads plural in some
+ *   languages.
  *
  * The same words elsewhere (the GitHub plugin's search suggestions `is:open`
  * and `state:closed`, which are inserted into the query) hold no condition.
@@ -119,6 +125,7 @@ export const CONTEXT_MARKUPS = [
   "github-list-header",
   "timeline-row-status",
   "mention-relation",
+  "account-active",
 ] as const;
 
 export type ContextMarkup = (typeof CONTEXT_MARKUPS)[number];

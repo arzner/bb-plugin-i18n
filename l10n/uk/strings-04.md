@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Relaunch failed | Не вдалося перезапустити | SettingsView (text) | `src/bb-0.51-05.json` |
+| Release details are unavailable. You can still download the APK. | Подробиці випуску недоступні. APK все одно можна завантажити. | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release idle agent sessions | Звільняти сеанси агентів, що простоюють | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 | Release notes | Нотатки до випуску | plugin skills (label) | `src/bb-0.51-05.json` |
 | released from | звільнено від | thread-detail (release) | `src/bb-0.51-07.json` |
@@ -1005,7 +1007,5 @@
 | This thread failed and cannot continue. | Тред завершився з помилкою й не може продовжити. | index (body) | `src/bb-0.51-06.json` |
 | This thread is a child of | Цей тред — дочірній для | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread is no longer available. | Цей тред більше недоступний. | PluginThreadChat (text) | `src/bb-0.51-07.json` |
-| This thread is unavailable while its machine is being removed. Its history will be preserved. | Цей тред недоступний, поки його машина видаляється. Його історію буде збережено. | plugin-frontend (removing) | `src/bb-0.51-07.json` |
-| This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | Цей тред недоступний, поки очікується очищення машини. Повтори очищення в налаштуваннях машини або прибери машину без очищення, якщо її вже немає. | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

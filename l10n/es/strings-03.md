@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading file preview | Cargando vista previa del archivo | workspace-route (aria-label) | `src/bb-0.51-03.json` |
 | Loading files… | Cargando archivos… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Loading folders… | Cargando carpetas… | root-compose (message) | `src/bb-0.51-03.json` |
 | Loading footer customization | Cargando personalización del pie | index (aria-label) | `src/bb-0.51-03.json` |
@@ -287,6 +288,7 @@
 | Network access | Acceso a la red | thread-detail (text) | `src/bb-0.51-04.json` |
 | Never | Nunca | ThreadInfoEntries, plugin account-pool, plugin storage-retention +1 (text, description) | `src/bb-0.51-04.json` |
 | Never refreshed | Nunca actualizado | SettingsView (text) | `src/bb-0.51-04.json` |
+| never used | nunca usado | plugin account-pool (meta) | `core.json` |
 | New | Nuevo | TimelineFileDiffBlock, plugin-ui, plugin automations +3 (accessibleLabel, caption, text +2) | `src/bb-0.51-04.json` |
 | New | Nuevos<br>*only inside an element with aria-label "New messages"* | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin | `context.json` |
 | New annotation | Nueva anotación | plugin agent-annotations (text) | `src/bb-0.51-09.json` |
@@ -1013,7 +1015,5 @@
 | Relaunch | Reiniciar | SettingsView (buttonLabel) | `src/bb-0.51-05.json` |
 | Relaunch bb to finish updating | Reinicia bb para terminar la actualización | SettingsView (actionLabel) | `src/bb-0.51-05.json` |
 | Relaunch failed | Error al reiniciar | SettingsView (text) | `src/bb-0.51-05.json` |
-| Release details are unavailable. You can still download the APK. | Los detalles de la versión no están disponibles. Aún puedes descargar el APK. | SettingsView (text) | `src/bb-0.51-05.json` |
-| Release idle agent sessions | Liberar sesiones de agente inactivas | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

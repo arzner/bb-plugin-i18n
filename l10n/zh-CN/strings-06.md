@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Start from an example | 从示例开始 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Start from: | 起点： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-09.json` |
 | Start on LIN-482 | 开始处理 LIN-482 |  | `src/bb-0.51-04.json` |
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 从每周配额最早重置的账号开始，让配额在失效前被用掉。重置时间未知的账号排在最后。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -813,6 +814,7 @@
 | Use your own OAuth app in Settings | 在设置中使用你自己的 OAuth 应用 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used by builders at | 使用者来自 |  | `src/bb-0.51-05.json` |
 | Used for prompt voice input. | 用于提示词的语音输入。 | SettingsView (text) | `src/bb-0.51-13.json` |
+| used just now | 上次使用 刚刚 |  | `core.json` |
 | User | 用户 | plugin skills, thread-detail (text) | `src/bb-0.51-14.json` |
 | User answer requested | 已请求用户回答 | thread-detail (text) | `src/bb-0.51-13.json` |
 | User commands | 用户命令 | plugin-frontend (user-command) | `src/bb-0.51-08.json` |
@@ -1005,7 +1007,5 @@
 | Working with agents | 与智能体协作 |  | `src/bb-0.51-05.json` |
 | Working... | 正在工作… | thread-detail (text) | `src/bb-0.51-13.json` |
 | Works with | 兼容 |  | `src/bb-0.51-05.json` |
-| Workspace | 工作区 |  | `src/bb-0.51-07.json` |
-| Workspace and navigation | 工作区与导航 |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

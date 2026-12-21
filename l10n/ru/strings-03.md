@@ -639,6 +639,7 @@
 | Is the sidebar visible | Видна ли боковая панель |  | `src/wave2-09.json` |
 | isRecentExpanded ? recentItems : recentItems.slice(0, THREAD\_RECENT\_ITEMS\_VISIBLE\_LIMIT), \[isRecentExpanded, recentItems\], ); const recentEntries = useMemo | *same as English* |  | `src/wave2-12.json` |
 | Issue created | Задача создана | plugin github (text) | `src/bb-0.50-plugins.json` |
+| issued just now | выдан только что |  | `core.json` |
 | Issues | Задачи | plugin github (text) | `src/bb-0.50-plugins.json` |
 | It did not come back to bb | Не вернулось в bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It is locked, which usually means a tool or agent still relies on it. | Оно заблокировано — обычно это значит, что инструмент или агент всё ещё на него полагается. | plugin storage-retention (locked) | `src/bb-0.50-plugins.json` |
@@ -1008,6 +1009,5 @@
 | Maximize the focused chat pane or restore its split layout. | Развернуть активную область чата или восстановить её разделение. | app-command-metadata (text) | `src/wave2-03.json` |
 | Maximum active runs | Максимум активных запусков | plugin workflows (label) | `src/bb-0.50-plugins.json` |
 | Maximum agent calls | Максимум вызовов агентов | plugin workflows (label) | `src/bb-0.50-plugins.json` |
-| Maximum automatic wait | Максимальное автоматическое ожидание | plugin provider-retry (label) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -560,6 +560,7 @@
 | is set as a project variable, ACP agents keep file-write approvals on the tool call's row and accept messages | als Projektvariable gesetzt ist, behalten ACP-Agents Freigaben für Dateischreibvorgänge in der Zeile des Tool-Aufrufs und nehmen Nachrichten an |  | `src/bb-0.50-09.json` |
 | Is the sidebar visible | Ist die Seitenleiste sichtbar |  | `src/bb-0.50-09.json` |
 | Issue created | Issue erstellt | plugin github (text) | `src/bb-0.50-31.json` |
+| issued just now | gerade eben ausgestellt |  | `core.json` |
 | Issues | *same as English* | plugin github (text) | `src/bb-0.50-31.json` |
 | It did not come back to bb | Es kam nicht zu bb zurück | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It is locked, which usually means a tool or agent still relies on it. | Er ist gesperrt, was meist bedeutet, dass ein Tool oder Agent noch darauf angewiesen ist. | plugin storage-retention (locked) | `src/bb-0.50-33.json` |
@@ -1010,6 +1011,5 @@
 | Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | Spielraum der Modell-Lanes: Claude, Codex, OpenCode Go und OpenRouter an einem Ort. |  | `src/bb-0.50-10.json` |
 | Model providers | Modellanbieter | plugin bb-harness (title) | `src/bb-0.52-04.json` |
 | Model sign-ins | Modell-Anmeldungen | plugin bb-harness (title) | `src/bb-0.52-01.json` |
-| Models | Modelle | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

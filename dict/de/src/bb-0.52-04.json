@@ -156,10 +156,6 @@
   "de": "bb liest die Änderungen dieses Worktrees, sobald der Rechner fortgesetzt wird."
  },
  {
-  "en": "never used",
-  "de": "nie verwendet"
- },
- {
   "en": "Signed in with an API key, but this provider offers no models for that kind of sign-in",
   "de": "Mit einem API-Schlüssel angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an"
  },

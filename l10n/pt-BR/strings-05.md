@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | Esta conversa fica indisponível enquanto a limpeza da máquina está pendente. Tente a limpeza de novo nos ajustes da máquina, ou remova a máquina sem limpeza se ela não existir mais. | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
+| This thread only | Só esta conversa | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
 | This thread was deleted. | Esta conversa foi excluída. | index (body) | `src/bb-0.51-07.json` |
 | This thread was forked from | Esta conversa é um fork de | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread's model options are still loading. | As opções de modelo desta conversa ainda estão carregando. | thread-detail (text) | `src/bb-0.51-07.json` |
@@ -299,6 +301,7 @@
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Use letras maiúsculas, números e sublinhados; comece com uma letra ou sublinhado. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
 | Use your own OAuth app in Settings | Use seu próprio app OAuth em Ajustes | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used for prompt voice input. | Usado para a entrada de voz no prompt. | SettingsView (text) | `src/bb-0.51-07.json` |
+| used just now | usado agora mesmo |  | `core.json` |
 | User | Usuário | plugin skills, thread-detail (text) | `src/bb-0.51-07.json` |
 | User answer requested | Resposta do usuário solicitada | thread-detail (text) | `src/bb-0.51-07.json` |
 | User commands | Comandos do usuário | plugin-frontend (user-command) | `src/bb-0.51-07.json` |

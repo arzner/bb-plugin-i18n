@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Workspace | 工作区 |  | `src/bb-0.51-07.json` |
+| Workspace and navigation | 工作区与导航 |  | `src/bb-0.51-05.json` |
 | Workspace cleaning up | 工作区正在清理 |  | `src/bb-0.51-05.json` |
 | Workspace is being cleaned up. | 工作区正在清理。 |  | `src/bb-0.51-05.json` |
 | Workspace is not available yet. | 工作区暂不可用。 |  | `src/bb-0.51-07.json` |

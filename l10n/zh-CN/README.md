@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6079 |
+| translated | 6081 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 241 |
+| templates | 247 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
@@ -70,11 +70,11 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Commands without the wait: |
 | [2](strings-02.md) | Comment | Failed · try again |
-| [3](strings-03.md) | Fast | Moving… |
-| [4](strings-04.md) | Much smaller live updates: | Reach this bb at its next address (beta) |
-| [5](strings-05.md) | Reach this bb privately at https://\<mach… | Start from an example |
-| [6](strings-06.md) | Start from: | Workspace and navigation |
-| [7](strings-07.md) | Workspace cleaning up | 🧠 Extended |
+| [3](strings-03.md) | Fast | Moving stops every running turn and paus… |
+| [4](strings-04.md) | Moving… | Reach machines over several routes |
+| [5](strings-05.md) | Reach this bb at its next address (beta) | Start fresh context in this thread |
+| [6](strings-06.md) | Start from an example | Works with |
+| [7](strings-07.md) | Workspace | 🧠 Extended |
 
 ## Templates
 
@@ -228,6 +228,12 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{n}` hour | `{n}` 小时 |
 | `{n}` minute | `{n}` 分钟 |
 | `{n}` day | `{n}` 天 |
+| issued `{n}` min ago | `{n}` 分钟前签发 |
+| issued `{n}`h ago | `{n}` 小时前签发 |
+| issued `{n}`d ago | `{n}` 天前签发 |
+| used `{n}` min ago | 上次使用 `{n}` 分钟前 |
+| used `{n}`h ago | 上次使用 `{n}` 小时前 |
+| used `{n}`d ago | 上次使用 `{n}` 天前 |
 | Column `{n}` | 列 `{n}` |
 | Showing the first `{n}` rows. | 仅显示前 `{n}` 行。 |
 | Showing the first `{n}` columns. | 仅显示前 `{n}` 列。 |

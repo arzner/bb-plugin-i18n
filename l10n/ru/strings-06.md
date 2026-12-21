@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show footer | Показать нижнюю панель | index (text) | `src/bb-0.50.json` |
 | Show full description | Показать полное описание | ToolsView (text) | `src/wave2-04.json` |
 | Show full diff | Показать полный дифф |  | `src/wave2-04.json` |
 | Show full message | Показать сообщение полностью | plugin side-chat (title) | `src/bb-0.50-plugins.json` |
@@ -1006,6 +1007,5 @@
 | Updating bb to | Обновление bb до | AppUpdateHostViews (text) | `src/bb-0.50.json` |
 | Updating document… | Обновление документа… | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | Updating plan | Обновление плана | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (pending, text) | `src/wave2-07.json` |
-| Updating plugin… | Обновление плагина… | PluginUpdateJobsHost (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

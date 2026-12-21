@@ -3,9 +3,9 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.68 (bb 0.52.0)
+## 0.12.69 (bb 0.52.0)
 
-- Russian, German and Simplified Chinese gain 40 exact entries each for
+- Russian, German and Simplified Chinese gain 39 exact entries each for
   strings of the bb 0.52.0 snapshot from the built-in plugins' chunks (#159,
   #161): Account Pooler's account selection and machine tokens, bb
   harness's sign-in to a model provider, and the Git panel's notes
@@ -21,6 +21,22 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 - Glossaries: account, pool, quota, token, subscription, conversation and
   model provider.
 
+## 0.12.68 (bb 0.52.0)
+
+- The Account Pooler's "Machine tokens" list (the pool's hub settings)
+  reads a machine's token in all nine languages (#309): "issued 3h ago",
+  "used 5 min ago", "never used" («выдан 3 ч назад», «использован 5 мин
+  назад», «не использовался»; „ausgestellt vor 3 Std.“, „verwendet vor
+  5 Min.“, „nie verwendet“), every form of bb's relative time ("just
+  now", "<n> min ago", "<n>h ago", "<n>d ago") worded as bb's relative
+  times read on their own, "used" as in an account's row (0.12.64).
+- The Account Pooler's badge "Active" on an account selected for new
+  conversations reads as one account (#315): «Активен», «Активний»,
+  «Activa», where bb's general "Active" of its lists and filters reads in
+  the plural («Активные», «Активні», «Activos»); Portuguese «Ativa»
+  agrees with «conta» (the general «Ativo» is singular already). A
+  context entry of the badge's markup (`account-active`); German,
+  Chinese, Japanese and Korean keep the general word.
 ## 0.12.67 (bb 0.52.0)
 
 - The skills plugin's texts around a name read in all nine languages

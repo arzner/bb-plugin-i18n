@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Models | Modelle | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
 | Modified | Geändert | plugin git (label) | `src/bb-0.50-30.json` |
 | Monitored | Überwacht | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
 | Monitoring | Überwacht gerade | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
@@ -87,7 +88,7 @@
 | Never | Nie | ThreadInfoEntries, plugin account-pool, plugin storage-retention +1 (text, description) | `src/bb-0.50-04.json` |
 | Never connected | Nie verbunden |  | `src/bb-0.50-10.json` |
 | Never refreshed | Nie aktualisiert | SettingsView (text) | `src/bb-0.50-20.json` |
-| never used | nie verwendet | plugin account-pool (meta) | `src/bb-0.52-04.json` |
+| never used | nie verwendet | plugin account-pool (meta) | `core.json` |
 | New | Neu | TimelineFileDiffBlock, plugin-ui, plugin automations +3 (accessibleLabel, caption, text +2) | `src/bb-0.50-24.json` |
 | new | neu |  | `src/bb-0.50-10.json` |
 | New annotation | Neue Annotation | plugin agent-annotations (text) | `src/bb-0.50-27.json` |
@@ -1011,6 +1012,5 @@
 | Push to your phone via ntfy.sh when a thread needs your attention. | Per ntfy.sh eine Push-Nachricht ans Handy senden, wenn ein Thread deine Aufmerksamkeit braucht. |  | `src/bb-0.50-11.json` |
 | Pushed the guard and a follow-up. Re-running the suite. | Den Guard und eine Nachfrage gepusht. Testsuite läuft erneut. |  | `src/bb-0.50-11.json` |
 | Pushed timeline updates | Gepushte Verlaufs-Updates |  | `src/bb-0.50-11.json` |
-| Put the numbers your team actually checks on the bb homepage. | Bring die Zahlen, die dein Team wirklich prüft, auf die bb-Startseite. | thread-detail (hook) | `src/bb-0.50-25.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
