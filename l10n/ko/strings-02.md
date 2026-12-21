@@ -865,6 +865,7 @@
 | Invalid task link. Expected a task key like TSK-4. | 잘못된 작업 링크입니다. TSK-4 같은 작업 키가 필요합니다. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Invalid voice recording | 잘못된 음성 녹음입니다 | thread-and-compose (text) | `src/bb-0.52-01.json` |
 | Issue created | 이슈 생성됨 | plugin github (text) | `src/bb-0.51-09.json` |
+| issued just now | 방금 발급 |  | `core.json` |
 | Issues | 이슈 | plugin github (text) | `src/bb-0.51-09.json` |
 | It did not come back to bb | bb로 돌아오지 않은 경우 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It is locked, which usually means a tool or agent still relies on it. | 잠겨 있습니다. 보통 도구나 에이전트가 아직 사용 중이라는 뜻입니다. | plugin storage-retention (locked) | `src/bb-0.51-09.json` |
@@ -1011,6 +1012,5 @@
 | Loading earlier activity... | 이전 활동 불러오는 중… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading embedded HTML | 포함된 HTML 불러오는 중 | thread-detail (aria-label) | `src/bb-0.51-03.json` |
 | Loading environments | 환경 불러오는 중 | root-compose (text, label) | `src/bb-0.51-03.json` |
-| Loading file preview | 파일 미리 보기 불러오는 중 | workspace-route (aria-label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -142,5 +142,11 @@
     "uk": "батьківський тред",
     "markup": "mention-relation",
     "note": "a thread's relation badge in the composer's mention menu (`@`), the thread being the parent of the one being written, like \"child thread\", \"same parent\" (#302); the row's hint \"<title> · parent\" reads it so too. A timeline row's lone \"parent\" is no badge (rows.json)"
+  },
+  {
+    "en": "Active",
+    "uk": "Активний",
+    "markup": "account-active",
+    "note": "the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account; bb's general \"Active\" («Активні») names several things in bb's lists and filters (threads, automations, tasks)"
   }
 ]

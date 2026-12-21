@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Project ID | ID проекта | ProjectDetailSettingsView (label) | `src/bb-0.50.json` |
+| Project id, as \`bb project list\` prints it | ID проекта, как его выводит \`bb project list\` | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
 | Project ids whose rows are collapsed. | Свёрнутые строки проектов (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Project information | Информация о проекте | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
 | Project name | Название проекта | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
@@ -1005,7 +1007,5 @@
 | Show or hide keyboard | Показать или скрыть клавиатуру | ThreadTerminalView (label) | `src/bb-0.50.json` |
 | Show or hide the app sidebar. | Показать или скрыть боковую панель приложения. | app-command-metadata (text) | `src/wave2-04.json` |
 | Show or hide the secondary panel. | Показать или скрыть дополнительную панель. | app-command-metadata (text) | `src/wave2-04.json` |
-| Show or replace the Keep Awake host selection | Показать или заменить выбор хостов для «Не давать уснуть» | plugin keep-awake (summary) | `core.json` |
-| Show pairing code | Показать код сопряжения | plugin connect (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Memory (MiB) | Память (МиБ) | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
 | Memory details | Подробности памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Memory files | Файлы памяти |  | `src/wave6.json` |
 | Memory importance | Важность памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
@@ -167,6 +168,7 @@
 | Never | Никогда | ThreadInfoEntries, plugin account-pool, plugin storage-retention +1 (text, description) | `src/bb-0.50.json` |
 | Never connected | Никогда не подключалось |  | `src/wave2-09.json` |
 | Never refreshed | Никогда не обновлялось | SettingsView (text) | `src/wave2-09.json` |
+| never used | не использовался | plugin account-pool (meta) | `core.json` |
 | New | Новое | TimelineFileDiffBlock, plugin-ui, plugin automations +3 (accessibleLabel, caption, text +2) | `src/batch2.json` |
 | New | Новые<br>*only inside an element with aria-label "New messages"* | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin | `context.json` |
 | new | новая |  | `src/pi-gateways.json` |
@@ -1013,7 +1015,5 @@
 | Project deletion in progress | Идёт удаление проекта | index (title) | `src/wave2-02.json` |
 | Project directory | Папка проекта | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
 | Project folder not found | Папка проекта не найдена |  | `src/batch2.json` |
-| Project ID | ID проекта | ProjectDetailSettingsView (label) | `src/bb-0.50.json` |
-| Project id, as \`bb project list\` prints it | ID проекта, как его выводит \`bb project list\` | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

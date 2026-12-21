@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Release details are unavailable. You can still download the APK. | 릴리스 세부 정보를 사용할 수 없습니다. APK는 계속 다운로드할 수 있습니다. | SettingsView (text) | `src/bb-0.51-05.json` |
+| Release idle agent sessions | 유휴 에이전트 세션 해제 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 | Release notes | 릴리스 노트 | plugin skills (label) | `src/bb-0.51-05.json` |
 | released from | 상위 스레드에서 해제됨: | thread-detail (release) | `src/bb-0.51-07.json` |
 | Relevance | 관련성 | ThreadSearchPaletteMode (label) | `src/bb-0.51-05.json` |
@@ -1005,7 +1007,5 @@
 | This thread is a child of | 이 스레드의 상위 스레드: | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
 | This thread is no longer available. | 이 스레드를 더 이상 사용할 수 없습니다. | PluginThreadChat (text) | `src/bb-0.51-07.json` |
 | This thread is unavailable while its machine is being removed. Its history will be preserved. | 머신을 제거하는 동안에는 이 스레드를 사용할 수 없습니다. 기록은 보존됩니다. | plugin-frontend (removing) | `src/bb-0.51-07.json` |
-| This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | 머신 정리가 대기 중이므로 이 스레드를 사용할 수 없습니다. 머신 설정에서 정리를 다시 시도하거나, 머신이 없어졌다면 정리 없이 제거하세요. | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
-| This thread only | 이 스레드만 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

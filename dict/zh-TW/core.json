@@ -418,5 +418,17 @@
   {
     "en": "Held",
     "zh-TW": "已暫停"
+  },
+  {
+    "en": "issued just now",
+    "zh-TW": "剛剛簽發"
+  },
+  {
+    "en": "used just now",
+    "zh-TW": "上次使用 剛剛"
+  },
+  {
+    "en": "never used",
+    "zh-TW": "從未使用"
   }
 ]

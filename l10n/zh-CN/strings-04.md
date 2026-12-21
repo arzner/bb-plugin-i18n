@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Navigation couldn't load. | 无法加载导航。 | index (text) | `src/bb-0.51-06.json` |
 | Navigation rail, reusable prompts, and notification controls | 导航侧轨、可复用的提示词和通知控制 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | Needs a key | 需要密钥 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Needs attention | 需要关注 | ToolsView (label) | `src/bb-0.51-06.json` |
@@ -23,6 +24,7 @@
 | Never | 从不 | ThreadInfoEntries, plugin account-pool, plugin storage-retention +1 (text, description) | `src/bb-0.51-14.json` |
 | Never connected | 从未连接 |  | `src/bb-0.51-03.json` |
 | Never refreshed | 从未刷新 | SettingsView (text) | `src/bb-0.51-12.json` |
+| never used | 从未使用 | plugin account-pool (meta) | `core.json` |
 | New | 新 | TimelineFileDiffBlock, plugin-ui, plugin automations +3 (accessibleLabel, caption, text +2) | `src/bb-0.51-14.json` |
 | new | 新 |  | `src/bb-0.51-03.json` |
 | New annotation | 新建批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -1010,7 +1012,5 @@
 | Read task output | 已读取任务输出 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Read todos | 已读取待办事项 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Read x | 已读取 x |  | `src/bb-0.51-04.json` |
-| Read-only shared skill | 只读的共享技能 | plugin skills (text) | `src/bb-0.51-14.json` |
-| Reading | 正在读取 | thread-detail (prefix, text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

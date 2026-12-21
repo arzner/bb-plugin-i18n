@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show or replace the Keep Awake host selection | Показать или заменить выбор хостов для «Не давать уснуть» | plugin keep-awake (summary) | `core.json` |
+| Show pairing code | Показать код сопряжения | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Show plugin metadata, such as pull request status, on each thread row. | Показывать метаданные плагинов, например статус пул-реквеста, в каждой строке треда. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Show project groups that have no visible threads when organized by project. | Показывать группы проектов без видимых тредов при организации по проектам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Show projects that keep warm worktrees | Показать проекты с готовыми рабочими деревьями | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
@@ -1005,7 +1007,5 @@
 | Usage Tracker plugin details | Сведения о плагине Usage Tracker |  | `src/wave2-02.json` |
 | Usage unavailable. | Расход недоступен. | plugin provider-usage (unavailable) | `src/wave5.json` |
 | Use 1–10 uppercase letters and digits, starting with a letter. | Используй 1–10 заглавных латинских букв и цифр, начиная с буквы. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Use a private getbb.app address. | Использовать личный адрес getbb.app. | plugin connect (description) | `src/bb-0.50-plugins.json` |
-| Use a worktree you already have | Использовать уже существующее рабочее дерево | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

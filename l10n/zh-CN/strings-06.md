@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stay in the loop. | 随时了解最新动态。 |  | `src/bb-0.51-04.json` |
+| Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb 停止或此插件关闭后仍会保持开启。点击“删除”可将其关闭。 | plugin tailscale (text) | `src/bb-0.51-11.json` |
 | Steer | 引导 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-13.json` |
 | Steer current run (Enter) | 引导当前运行（Enter） |  | `src/bb-0.51-04.json` |
 | Steer failed | 引导失败 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -775,6 +777,7 @@
 | Use your own OAuth app in Settings | 在设置中使用你自己的 OAuth 应用 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used by builders at | 使用者来自 |  | `src/bb-0.51-05.json` |
 | Used for prompt voice input. | 用于提示词的语音输入。 | SettingsView (text) | `src/bb-0.51-13.json` |
+| used just now | 上次使用 刚刚 |  | `core.json` |
 | User | 用户 | plugin skills, thread-detail (text) | `src/bb-0.51-14.json` |
 | User answer requested | 已请求用户回答 | thread-detail (text) | `src/bb-0.51-13.json` |
 | User commands | 用户命令 | plugin-frontend (user-command) | `src/bb-0.51-08.json` |
@@ -1003,8 +1006,5 @@
 | Write something … | 写点什么… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-08.json` |
 | Write to | 写入到 |  | `src/bb-0.51-05.json` |
 | Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | 将范围写入带有 .bb-docs-state.json 清单的本地目录。用普通工具编辑文件，然后运行 bb docs status 和 bb docs push。 | plugin docs (description) | `src/bb-0.52-02.json` |
-| Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | 为智能体撰写文档。在创建或编辑技能，或修改 AGENTS.md 或 CLAUDE.md 时使用。 |  | `src/bb-0.51-05.json` |
-| Writing file | 正在写入文件 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
-| Writing files | 正在写入文件 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

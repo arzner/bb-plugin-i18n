@@ -865,6 +865,7 @@
 | Invalid task link. Expected a task key like TSK-4. | Неприпустиме посилання на завдання. Очікувався ключ завдання на кшталт TSK-4. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Invalid voice recording | Недійсний голосовий запис | thread-and-compose (text) | `src/bb-0.52-01.json` |
 | Issue created | Задачу створено | plugin github (text) | `src/bb-0.51-09.json` |
+| issued just now | видано щойно |  | `core.json` |
 | Issues | Задачі | plugin github (text) | `src/bb-0.51-09.json` |
 | It did not come back to bb | Не повернулося в bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It is locked, which usually means a tool or agent still relies on it. | Воно заблоковане, що зазвичай означає, що інструмент чи агент досі на нього покладається. | plugin storage-retention (locked) | `src/bb-0.51-09.json` |
@@ -1011,6 +1012,5 @@
 | Loading document | Завантаження документа | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Loading earlier activity... | Завантаження попередньої активності... | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading embedded HTML | Завантаження вбудованого HTML | thread-detail (aria-label) | `src/bb-0.51-03.json` |
-| Loading environments | Завантаження середовищ | root-compose (text, label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

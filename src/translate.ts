@@ -421,6 +421,11 @@ export const MACHINE_NAME_SELECTOR = [
   // control's marker is matched with its empty value: jsdom's selector
   // engine reads no bare attribute inside `:has()`.)
   '[data-bb-plugin="environment-git-worktree"] [role="list"][aria-label] > [role="listitem"] > [role="list"]:not([aria-label]) > [role="listitem"] > div:first-child:has(> div[data-settings-control=""]) > div:first-child > span:first-child',
+  // A machine's row in the Account Pooler's "Machine tokens" list (#309):
+  // the title of a row (`Xr`) in the list nested in the setting's row, the
+  // plugin's only nested list; its meta ("issued 3h ago", "never used")
+  // beside it are bb's words. The name is the machine's, else its id.
+  '[data-bb-plugin="account-pool"] [role="list"] > [role="listitem"] > [role="list"] > [role="listitem"] > div:first-child > div:first-child > span:first-child',
   // A machine in the dialog that installs bb's CLI skills on machines: the
   // name after the machine's checkbox and status dot.
   `${MACHINE_CHECKBOX_SELECTOR} ~ ${STATUS_DOT} + span`,
@@ -1184,6 +1189,66 @@ export const GITHUB_LIST_TIME_SELECTOR = `${GITHUB_PLUGIN} span > span[class~="w
 export const GITHUB_LOGIN_TEXT_SELECTOR = `${GITHUB_PLUGIN} [role="menuitemcheckbox"] ${GITHUB_AVATAR} + span[class~="truncate"]`;
 
 /**
+ * An account's label in its row of the Account Pooler (Settings → Plugins
+ * → Account Pooler, bb 0.52's `account-pool`): the handle that reorders the
+ * account, then its button, the label first in it.
+ */
+export const ACCOUNT_LABEL_SELECTOR =
+  '[data-bb-plugin="account-pool"] div:has(> button[aria-roledescription="sortable"]:first-child) > div:last-child > button:first-child > div:first-child > div:first-child > span:first-child';
+
+/**
+ * A dialog of the Account Pooler (#209, bb 0.52's `account-pool`, the
+ * plugin's dialog shell `kn`): Radix's dialog on a desktop, bb's drawer on a
+ * phone, each with the plugin's root marker; its title is the `h2` that
+ * labels it (`aria-labelledby`). Every dialog of the plugin has that shell:
+ * an account's details, titled with the account's label alone; "Remove
+ * <label>?"; "Sign in again to <label>"; and bb's own titles ("Sign in to
+ * Claude", "Set priority"). The translator tells them apart
+ * (`accountDialogTitle`).
+ */
+export const ACCOUNT_DIALOG_SELECTOR = '[role="dialog"][data-bb-plugin="account-pool"]';
+
+/**
+ * The first line of an account's row in the Account Pooler: the label
+ * (`ACCOUNT_LABEL_SELECTOR`), the account's email where it differs from
+ * the label, then bb's badges (`Mo`, `vl`: `span.rounded-sm`): the plan,
+ * "Active", "Extra usage available".
+ */
+const ACCOUNT_ROW_HEAD =
+  '[data-bb-plugin="account-pool"] div:has(> button[aria-roledescription="sortable"]:first-child) > div:last-child > button:first-child > div:first-child > div:first-child';
+
+/**
+ * An account's plan in the Account Pooler (bb 0.52 `account-pool`, `bl`):
+ * the first badge after the label (and the email) in the account's row,
+ * and the first badge of an account's details dialog (the plan, "Active",
+ * the state). It is "Ultra", "Max" or the provider's subscription type
+ * with a capital ("Pro", "Team"), a name like `PROVIDER_PLAN_SELECTOR`
+ * (#307); without one it is bb's "API key" or "OAuth"
+ * (`ACCOUNT_PLAN_FALLBACKS`), which stays a label. Part of
+ * `USER_CONTENT_SELECTOR`.
+ */
+const ACCOUNT_PLAN_PLACES: readonly string[] = [
+  `${ACCOUNT_ROW_HEAD} > span:first-child + span.rounded-sm`,
+  `${ACCOUNT_ROW_HEAD} > span:first-child + span:not(.rounded-sm) + span.rounded-sm`,
+  `${ACCOUNT_DIALOG_SELECTOR} div.flex.items-center.gap-2 > span.rounded-sm:first-child`,
+];
+export const ACCOUNT_PLAN_SELECTOR = ACCOUNT_PLAN_PLACES.join(",");
+
+/** What bb writes as an account's plan where the provider names none (`bl`): its own labels. */
+export const ACCOUNT_PLAN_FALLBACKS: readonly string[] = ["API key", "OAuth"];
+
+/**
+ * The Account Pooler's badge "Active" (bb 0.52 `account-pool`, `vl`) on an
+ * account selected for new conversations (one per provider, or several
+ * where the pool spreads them), one badge per account, right after the
+ * plan's badge (`ACCOUNT_PLAN_SELECTOR`) in the account's row
+ * and in its details dialog, filled where the plan's badge is outlined
+ * (`bg-foreground`). A context entry's `markup` "account-active" (#315):
+ * bb's general "Active" names several things in its lists and filters.
+ */
+export const ACCOUNT_ACTIVE_SELECTOR = ACCOUNT_PLAN_PLACES.map((plan) => `${plan} + span.rounded-sm[class~="bg-foreground"]`).join(",");
+
+/**
  * The shapes a context entry's `markup` condition names (context.ts,
  * `CONTEXT_MARKUPS`), as the element that holds the label's text (bb 0.52's
  * GitHub plugin, #221). The search suggestions of the same plugin ("open",
@@ -1238,55 +1303,11 @@ export const CONTEXT_MARKUP_SELECTORS: Readonly<Record<string, string>> = {
   // `lO`): "parent", which a timeline row writes too (its fallback for a
   // change that names no parent, read by rows.json there).
   "mention-relation": MENTION_RELATION_SELECTOR,
+  // The Account Pooler's badge "Active" of an account in use (#315,
+  // account-pool `vl`), right after the plan's badge in the account's row
+  // and in its details dialog.
+  "account-active": ACCOUNT_ACTIVE_SELECTOR,
 };
-
-/**
- * An account's label in its row of the Account Pooler (Settings → Plugins
- * → Account Pooler, bb 0.52's `account-pool`): the handle that reorders the
- * account, then its button, the label first in it.
- */
-export const ACCOUNT_LABEL_SELECTOR =
-  '[data-bb-plugin="account-pool"] div:has(> button[aria-roledescription="sortable"]:first-child) > div:last-child > button:first-child > div:first-child > div:first-child > span:first-child';
-
-/**
- * A dialog of the Account Pooler (#209, bb 0.52's `account-pool`, the
- * plugin's dialog shell `kn`): Radix's dialog on a desktop, bb's drawer on a
- * phone, each with the plugin's root marker; its title is the `h2` that
- * labels it (`aria-labelledby`). Every dialog of the plugin has that shell:
- * an account's details, titled with the account's label alone; "Remove
- * <label>?"; "Sign in again to <label>"; and bb's own titles ("Sign in to
- * Claude", "Set priority"). The translator tells them apart
- * (`accountDialogTitle`).
- */
-export const ACCOUNT_DIALOG_SELECTOR = '[role="dialog"][data-bb-plugin="account-pool"]';
-
-/**
- * The first line of an account's row in the Account Pooler: the label
- * (`ACCOUNT_LABEL_SELECTOR`), the account's email where it differs from
- * the label, then bb's badges (`Mo`, `vl`: `span.rounded-sm`): the plan,
- * "Active", "Extra usage available".
- */
-const ACCOUNT_ROW_HEAD =
-  '[data-bb-plugin="account-pool"] div:has(> button[aria-roledescription="sortable"]:first-child) > div:last-child > button:first-child > div:first-child > div:first-child';
-
-/**
- * An account's plan in the Account Pooler (bb 0.52 `account-pool`, `bl`):
- * the first badge after the label (and the email) in the account's row,
- * and the first badge of an account's details dialog (the plan, "Active",
- * the state). It is "Ultra", "Max" or the provider's subscription type
- * with a capital ("Pro", "Team"), a name like `PROVIDER_PLAN_SELECTOR`
- * (#307); without one it is bb's "API key" or "OAuth"
- * (`ACCOUNT_PLAN_FALLBACKS`), which stays a label. Part of
- * `USER_CONTENT_SELECTOR`.
- */
-export const ACCOUNT_PLAN_SELECTOR = [
-  `${ACCOUNT_ROW_HEAD} > span:first-child + span.rounded-sm`,
-  `${ACCOUNT_ROW_HEAD} > span:first-child + span:not(.rounded-sm) + span.rounded-sm`,
-  `${ACCOUNT_DIALOG_SELECTOR} div.flex.items-center.gap-2 > span.rounded-sm:first-child`,
-].join(",");
-
-/** What bb writes as an account's plan where the provider names none (`bl`): its own labels. */
-export const ACCOUNT_PLAN_FALLBACKS: readonly string[] = ["API key", "OAuth"];
 
 /**
  * Names a person gives in bb's built-in plugins, where the name hints of

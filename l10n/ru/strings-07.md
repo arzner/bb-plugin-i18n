@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Use a private getbb.app address. | Использовать личный адрес getbb.app. | plugin connect (description) | `src/bb-0.50-plugins.json` |
+| Use a worktree you already have | Использовать уже существующее рабочее дерево | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
 | Use an API key or header | Использовать API-ключ или заголовок | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Use bb away from this computer | Пользуйся bb вдали от этого компьютера | OnboardingFirstRun (title) | `src/bb-0.50.json` |
 | Use bb from your phone | Пользуйся bb с телефона |  | `src/bb-0.50.json` |
@@ -37,6 +39,7 @@
 | Use your own OAuth app in Settings | Используй своё OAuth-приложение в настройках | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used by builders at | Используют разработчики из |  | `src/wave2-11.json` |
 | Used for prompt voice input. | Используется для голосового ввода промптов. | SettingsView (text) | `src/wave2-11.json` |
+| used just now | использован только что |  | `core.json` |
 | User | Пользовательские | plugin skills, thread-detail (text) | `src/wave2-01.json` |
 | User answer requested | Запрошен ответ пользователя | thread-detail (text) | `src/wave2-11.json` |
 | User commands | Пользовательские команды | plugin-frontend (user-command) | `src/wave2-04.json` |

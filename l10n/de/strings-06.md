@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Spawned 1 worker | 1 Worker gestartet |  | `src/bb-0.50-13.json` |
+| Spawned 2 workers | 2 Worker gestartet |  | `src/bb-0.50-13.json` |
 | Spawned a subagent: | Subagent gestartet: |  | `src/bb-0.50-13.json` |
 | Spawned agent | Agent erzeugt | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | Spawning agent | Erzeugt Agent | plugin provider-codex (pending) | `src/bb-0.50-36.json` |
@@ -860,6 +862,7 @@
 | Use your own OAuth app in Settings | Eigene OAuth-App in den Einstellungen verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used by builders at | Genutzt von Entwicklern bei |  | `src/bb-0.50-14.json` |
 | Used for prompt voice input. | Wird für die Spracheingabe von Prompts verwendet. | SettingsView (text) | `src/bb-0.50-21.json` |
+| used just now | gerade eben verwendet |  | `core.json` |
 | User | Nutzer | plugin skills, thread-detail (text) | `src/bb-0.50-26.json` |
 | User answer requested | Antwort des Nutzers angefordert | thread-detail (text) | `src/bb-0.50-23.json` |
 | User commands | Benutzerbefehle | plugin-frontend (user-command) | `src/bb-0.50-17.json` |
@@ -1004,8 +1007,5 @@
 | Where this project lives on each machine. A machine needs a checkout before it can run threads for this project. | Wo dieses Projekt auf jedem Rechner liegt. Ein Rechner braucht einen Checkout, bevor er Threads für dieses Projekt ausführen kann. |  | `src/bb-0.50-18.json` |
 | Where you use bb | Wo du bb verwendest | OnboardingFirstRun (label) | `src/bb-0.50-16.json` |
 | Whether agent CLI updates appear in the sidebar update button. false leaves them out of its count, card, and the card's update button; Settings → Updates and bb updates still list them. | Ob Agent-CLI-Updates im Update-Button der Seitenleiste erscheinen. false lässt sie aus seinem Zähler, der Karte und deren Update-Button heraus; Einstellungen → Updates und bb updates listen sie weiterhin. | index (text) | `src/bb-0.51.json` |
-| Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological. | Ob benachbarte Threads mit gemeinsamem Worktree zu einer Zeile zusammengefasst werden. auto gruppiert sie in jeder Ordnung außer der chronologischen. | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Whether sibling threads sharing a worktree environment collapse into one row. auto groups them in every organization mode except Custom. | Ob benachbarte Threads mit gemeinsamer Worktree-Umgebung in einer Zeile zusammengefasst werden. auto gruppiert sie in allen Anordnungen außer Custom. | index (text) | `src/bb-0.50-04.json` |
-| Which connections agents can use in this project. A thread can still switch one off for itself. | Welche Verbindungen Agents in diesem Projekt nutzen können. Ein Thread kann eine trotzdem für sich ausschalten. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)
