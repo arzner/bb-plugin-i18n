@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6154 |
+| translated | 6151 |
 | kept in English on purpose | 87 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -72,10 +72,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Code expires in |
 | [2](strings-02.md) | Code mode and direct tools | Failed to load remote-access status: |
 | [3](strings-03.md) | Failed to load subagent activity. | Math.abs(previous - nextMargin) |
-| [4](strings-04.md) | Max | Previous thread |
-| [5](strings-05.md) | price not listed\* | Show diagnostic events |
-| [6](strings-06.md) | Show diff | Updates settings |
-| [7](strings-07.md) | Updates skipped from the sidebar update… | 🧠 Extended |
+| [4](strings-04.md) | Max | price not listed\* |
+| [5](strings-05.md) | price unknown | Show diff |
+| [6](strings-06.md) | Show diff panel | Updating |
+| [7](strings-07.md) | Updating bb | 🧠 Extended |
 
 ## Templates
 

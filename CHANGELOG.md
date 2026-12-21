@@ -3,6 +3,21 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.76 (bb 0.52.0)
+
+- The developer plugins (Plugin API docs, Theme Preview, Plugin API
+  Tester, tier 4 of `npm run strings -- --todo`) stay English in every
+  language, on purpose (#160). The README and `docs/RELEASE.md` say so,
+  and the `--todo` summary and the template warning mark tier 4 as English
+  on purpose, so a release does not treat it as open work. ru, de and
+  zh-CN drop the three entries they had only for those plugins ("Thread
+  context card" and "Thread row metadata", headings of the Plugin API
+  docs, and "Plugin API Tester is active"); the other languages never had
+  them. A label the developer plugins share with bb or another plugin is
+  translated there as before, and "On this page" stays in all nine
+  languages: without it the template "On {name}" would give Theme Preview
+  a half-English heading.
+
 ## 0.12.75 (bb 0.52.0)
 
 - The Account Pooler's Rotate button of a machine's token, "Rotate the

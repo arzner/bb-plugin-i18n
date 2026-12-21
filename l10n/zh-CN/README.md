@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6086 |
+| translated | 6083 |
 | kept in English on purpose | 2 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
@@ -71,10 +71,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Command line |
 | [2](strings-02.md) | Command used | Failed to update thread. |
 | [3](strings-03.md) | Failed to update Viewed. | Move to section |
-| [4](strings-04.md) | Move to top level | Ran web search: |
-| [5](strings-05.md) | Ran workflow: | Start a corrective turn now, or it will… |
-| [6](strings-06.md) | Start a new conversation | Working directory unavailable |
-| [7](strings-07.md) | Working for you | 🧠 Extended |
+| [4](strings-04.md) | Move to top level | Ran workflow: |
+| [5](strings-05.md) | Rate limited | Start a new conversation |
+| [6](strings-06.md) | Start a new thread | Working remotely |
+| [7](strings-07.md) | Working tree | 🧠 Extended |
 
 ## Templates
 

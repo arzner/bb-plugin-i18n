@@ -1172,20 +1172,8 @@
   "zh-CN": "上一页"
  },
  {
-  "en": "Thread context card",
-  "zh-CN": "对话上下文卡片"
- },
- {
-  "en": "Thread row metadata",
-  "zh-CN": "对话行元数据"
- },
- {
   "en": "Uncommitted",
   "zh-CN": "未提交"
- },
- {
-  "en": "Plugin API Tester is active",
-  "zh-CN": "插件 API 测试器已启用"
  },
  {
   "en": "Add title",

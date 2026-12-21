@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| slash command and skill lists come from a cache instead of waiting on the machine for each new thread. | Listen von Slash-Befehlen und Skills kommen aus einem Cache, statt bei jedem neuen Thread auf den Rechner zu warten. |  | `src/bb-0.50-13.json` |
 | Smart skill index compaction — usage-ranked, budget-capped skill lists. | Intelligente Komprimierung des Skill-Index – nach Nutzung sortierte Skill-Listen mit Budgetgrenze. |  | `src/bb-0.50-13.json` |
 | Snappier UI: | Flottere Oberfläche: |  | `src/bb-0.50-13.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Eine untätige Sandbox nach dieser Zeit per Snapshot sichern und stoppen. Mit 0 läuft sie bis zum 24-Stunden-Limit für Sandboxes von Modal weiter. | plugin environment-modal-sandbox (description) | `src/bb-0.50-35.json` |
@@ -549,7 +548,6 @@
 | Thread Content | Thread-Inhalte | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Thread context | Thread-Kontext | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.50-17.json` |
 | Thread context before sending | Thread-Kontext vor dem Senden | thread-detail (ariaLabel) | `src/bb-0.50-23.json` |
-| Thread context card | Thread-Kontextkarte | plugin plugin-api-docs (title) | `src/bb-0.50-21.json` |
 | Thread defaults | Thread-Standards | ProjectDetailSettingsView (title) | `src/bb-0.50-18.json` |
 | Thread deleted | Thread gelöscht | index (title) | `src/bb-0.50-04.json` |
 | Thread deleted from cold storage | Thread aus dem Kaltspeicher gelöscht | plugin storage-retention (text) | `src/bb-0.51.json` |
@@ -582,7 +580,6 @@
 | Thread outline | Thread-Gliederung | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51.json` |
 | Thread restored | Thread wiederhergestellt | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Thread rollback failed | Zurücksetzen des Threads fehlgeschlagen |  | `src/bb-0.50-14.json` |
-| Thread row metadata | Metadaten der Thread-Zeile | plugin plugin-api-docs (title) | `src/bb-0.50-37.json` |
 | Thread search results | Ergebnisse der Thread-Suche |  | `src/bb-0.50-14.json` |
 | Thread starting | Thread wird gestartet | index (title) | `src/bb-0.50-04.json` |
 | Thread stopping | Thread wird gestoppt | index (title) | `src/bb-0.50-04.json` |
@@ -1007,5 +1004,8 @@
 | was interrupted | unterbrochen |  | `core.json` |
 | We do not read, store, or train on your prompts, your code, or your agent conversations. | Wir lesen und speichern deine Prompts, deinen Code und deine Agent-Unterhaltungen nicht und trainieren nicht damit. |  | `src/bb-0.50-14.json` |
 | We do not sell your data. | Wir verkaufen deine Daten nicht. |  | `src/bb-0.50-15.json` |
+| We do not share it with advertisers. | Wir geben sie nicht an Werbetreibende weiter. |  | `src/bb-0.50-15.json` |
+| We will update this page when the product changes, and we will move the date at the top. bb is open source, so you can also read the history of this page in the repository. | Wir aktualisieren diese Seite, wenn sich das Produkt ändert, und passen das Datum oben an. bb ist Open Source, du kannst den Verlauf dieser Seite also auch im Repository nachlesen. |  | `src/bb-0.50-15.json` |
+| We'll show the next bb release here. | Hier zeigen wir das nächste bb-Release an. |  | `src/bb-0.50-15.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)
