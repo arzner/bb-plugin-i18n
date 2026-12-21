@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop turn | Зупинити хід | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-06.json` |
+| Stop workflow | Зупинити робочий процес | plugin workflows (text) | `src/bb-0.51-10.json` |
+| Stopped | Зупинено | ToolsView (label) | `src/bb-0.51-06.json` |
 | Stopped manually | Зупинено вручну |  | `src/bb-0.52-05.json` |
 | Stopped shell | Оболонку зупинено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Stopped task | Задачу зупинено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
@@ -831,12 +834,12 @@
 | · locked | · заблоковано | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
 | · provisioning failed | · підготовка не вдалася | ThreadInfoEntries (text) | `src/bb-0.51-07.json` |
 | · prunable | · можна прибрати | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| · refreshing… | · оновлення… | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| · refreshing… | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | — bb keeps retrying, and remote access starts once it does. | — bb і далі пробує, і віддалений доступ запуститься, щойно це вдасться. | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — check which account this bb uses under bb account. | — перевір у bb account, який обліковий запис використовує цей bb. | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — check your connection, then try again. | — перевір з’єднання й спробуй ще раз. | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — each code works once. | — кожен код діє один раз. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — they only last 10 minutes. | — вони діють лише 10 хвилин. | plugin connect (tail) | `src/bb-0.52-04.json` |
+| — they only last 10 minutes. | — коди діють лише 10 хвилин. | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — turn bb account on under Plugins, then try again. | — увімкни bb account у розділі «Плагіни» й спробуй ще раз. | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — use the tab's Open with menu to choose another viewer. | — скористайся меню вкладки «Відкрити за допомогою», щоб вибрати інший переглядач. | plugin docs (errorHint) | `src/bb-0.51-11.json` |
 | ← Issues | ← Задачі | plugin github (text) | `src/bb-0.51-11.json` |

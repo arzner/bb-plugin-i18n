@@ -133,7 +133,7 @@
  },
  {
   "en": "Back to first",
-  "uk": "Повертатися до першого"
+  "uk": "До першого"
  },
  {
   "en": "Behind",
@@ -333,7 +333,7 @@
  },
  {
   "en": "Expiring quota first",
-  "uk": "Спершу квота, що спливає"
+  "uk": "За скиданням"
  },
  {
   "en": "Expose",
@@ -693,7 +693,7 @@
  },
  {
   "en": "Refresh usage",
-  "uk": "Оновити використання"
+  "uk": "Оновити"
  },
  {
   "en": "Release readiness",
@@ -737,7 +737,7 @@
  },
  {
   "en": "Revoke a device you no longer use",
-  "uk": "Відклич пристрій, яким більше не користуєшся"
+  "uk": ""
  },
  {
   "en": "Rotate",
@@ -861,7 +861,7 @@
  },
  {
   "en": "Spread load",
-  "uk": "Розподіляти навантаження"
+  "uk": "Розподіляти"
  },
  {
   "en": "Squash-merge check incomplete; counts may include already-merged commits.",
@@ -889,7 +889,7 @@
  },
  {
   "en": "Stay until limit",
-  "uk": "Залишатися до ліміту"
+  "uk": "До ліміту"
  },
  {
   "en": "That code has expired.",
@@ -1069,7 +1069,7 @@
  },
  {
   "en": "not accepting",
-  "uk": "не приймає"
+  "uk": ""
  },
  {
   "en": "refreshing usage…",
@@ -1081,7 +1081,7 @@
  },
  {
   "en": "· refreshing…",
-  "uk": "· оновлення…"
+  "uk": ""
  },
  {
   "en": "— bb keeps retrying, and remote access starts once it does.",
@@ -1101,7 +1101,7 @@
  },
  {
   "en": "— they only last 10 minutes.",
-  "uk": "— вони діють лише 10 хвилин."
+  "uk": "— коди діють лише 10 хвилин."
  },
  {
   "en": "— turn bb account on under Plugins, then try again.",

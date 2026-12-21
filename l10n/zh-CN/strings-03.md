@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Fast | 快速 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (label) | `src/bb-0.51-09.json` |
+| Fast mode | 快速模式 |  | `src/bb-0.51-02.json` |
+| Faster large threads and a long list of fixes | 更快的大型对话和一长串修复 | SettingsView (headline) | `src/bb-0.51-12.json` |
+| Faster loading, lighter live updates, and a long list of fixes | 更快的加载、更轻量的实时更新和一长串修复 | SettingsView (headline) | `src/bb-0.51-12.json` |
+| Faster responses on supported Opus models at a higher cost per token. | 在受支持的 Opus 模型上更快响应，每 token 成本更高。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
+| Faster styles inside plugins | 插件内更快的样式 |  | `src/bb-0.51-02.json` |
+| Favicon color | 网站图标颜色 | SettingsView, plugin theme-preview, thread-detail (aria-label, label, text +1) | `src/bb-0.51-12.json` |
+| Favorite Models | 收藏的模型 |  | `src/bb-0.51-02.json` |
+| Favorite Models settings | 收藏模型设置 |  | `src/bb-0.51-02.json` |
+| February | 二月 | plugin automations (text) | `src/bb-0.51-02.json` |
+| Fetched | 已获取 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
+| Fetched page | 已获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-09.json` |
+| Fetched: | 已获取： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Fetching | 正在获取 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
 | Fetching page | 正在获取页面 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-09.json` |
 | Fetching URL | 正在获取 URL |  | `src/bb-0.51-02.json` |
@@ -131,6 +144,7 @@
 | Folder | 文件夹 | NewTabPage, ToolsView, index +6 (aria-label, fallback, groupLabel +3) | `src/bb-0.51-14.json` |
 | Folder name | 文件夹名称 | RemotePathBrowser, plugin docs, plugin tasks (text, description, placeholder) | `src/bb-0.51-12.json` |
 | Folder names can't contain slashes. | 文件夹名称不能包含斜杠。 | RemotePathBrowser (text) | `src/bb-0.51-12.json` |
+| Folder not found. | 找不到文件夹。 | plugin git (text) | `src/bb-0.52-04.json` |
 | Folder path | 文件夹路径 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Folder worktrees | 文件夹工作树 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Folder worktrees: | 文件夹工作树： | plugin environment-git-worktree (label) | `src/bb-0.51-08.json` |
@@ -340,6 +354,7 @@
 | How long the token lasts, from 1s to 24h. Defaults to 1h | 令牌有效期，从 1s 到 24h。默认为 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | How machines connect | 机器如何连接 | SettingsView (title) | `src/bb-0.51-12.json` |
 | How marketplaces work | 市场的工作方式 | SettingsView (title) | `src/bb-0.52-01.json` |
+| How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | 当账号的任一用量限额使用比例达到此阈值时，新对话会优先使用其他账号。已有对话仍会继续使用该账号，直到提供商拒绝它。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | How should I dedupe the timeline fetch? | 时间线请求的去重应该怎么做？ |  | `src/bb-0.51-02.json` |
 | How the agent calls tools | 智能体调用工具的方式 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | How the list groups threads: by project, chronologically with custom sections, or by machine. | 列表如何对对话分组：按项目、按时间顺序配合自定义分区，或按机器。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
@@ -535,6 +550,7 @@
 | July 9, 2026 | 2026 年 7 月 9 日 | SettingsView (date) | `src/bb-0.51-12.json` |
 | just now | 刚刚 |  | `src/bb-0.51-02.json` |
 | Kanban board | 看板 | thread-detail (title) | `src/bb-0.51-14.json` |
+| Keep | 保留 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Keep at least one filter selected | 请至少保留一个筛选条件 | ThreadSearchPaletteMode, plugin thread-list (title) | `src/bb-0.51-14.json` |
 | Keep Awake | 保持唤醒 | marketplace, plugin keep-awake, plugin plugin-api-docs (aria-label, displayName, firstParty +1) | `src/bb-0.51-07.json` |
 | Keep Awake keeps every selected macOS or Windows host from idle-sleeping while bb runs. | 在 bb 运行期间，“保持唤醒”会阻止每台所选的 macOS 或 Windows 主机进入空闲睡眠。 | plugin keep-awake (description) | `src/bb-0.51-09.json` |
@@ -549,6 +565,7 @@
 | Keep this bb reachable at its getbb.app address while it is signed in to your bb account. Turning it off keeps the account signed in. | 在此 bb 登录你的 bb 账号期间，保持可通过其 getbb.app 地址访问。关闭后账号仍保持登录。 | plugin connect (description) | `src/bb-0.51-08.json` |
 | Keep this message in the queue until you send it manually. | 将此消息保留在队列中，直到你手动发送。 | plugin drafts (description) | `src/bb-0.51-08.json` |
 | Keep using | 继续使用 | ToolsView (text) | `src/bb-0.51-14.json` |
+| Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover. | 持续使用当前账号，直到它接近限额或失败，然后沿列表向下切换。之前的账号恢复后不会再被使用。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Keep waiting | 继续等待 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
 | Keep warm worktrees ready for new threads | 为新对话保持预热工作树就绪 | plugin environment-git-worktree (summary) | `src/bb-0.51-08.json` |
 | Keeping and deleting data | 保留和删除数据 |  | `src/bb-0.51-02.json` |
@@ -947,6 +964,7 @@
 | Model fallback | 备用模型 | thread-detail (ariaLabel, text) | `src/bb-0.51-13.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | 提供商接受的模型 ID；默认取自调用对话、项目或提供商默认值 | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | 模型通道余量：Claude、Codex、OpenCode Go 和 OpenRouter 集中显示。 |  | `src/bb-0.51-03.json` |
+| Model providers | 模型提供商 | plugin bb-harness (title) | `src/bb-0.52-04.json` |
 | Model sign-ins | 模型登录 | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | 模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Modified | 已修改 | plugin git (label) | `src/bb-0.51-09.json` |
@@ -993,23 +1011,5 @@
 | Moving attachments to the selected project... | 正在将附件移至所选项目… | root-compose (text) | `src/bb-0.51-08.json` |
 | Moving file | 正在移动文件 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
 | Moving stops every running turn and pauses scheduled automations. | 迁移会停止所有正在运行的轮次，并暂停计划的自动化。 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| Moving… | 正在移动… | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Much smaller live updates: | 大幅缩小的实时更新： |  | `src/bb-0.51-03.json` |
-| Multi-machine picker — experimental. | 多机器选择器 — 实验性。 |  | `src/bb-0.51-03.json` |
-| Multi-machine workflows and bb Connect | 多机器工作流和 bb Connect | SettingsView (headline) | `src/bb-0.51-12.json` |
-| Multiple server routes and device sign-in | 多条服务器路由和设备登录 | SettingsView (label) | `src/bb-0.52-01.json` |
-| Must be a valid URL. | 必须是有效的 URL。 |  | `src/bb-0.51-03.json` |
-| Must be an HTTP or HTTPS URL. | 必须是 HTTP 或 HTTPS URL。 | plugin account-pool (text) | `src/bb-0.51-03.json` |
-| Must be at most 1. | 不能大于 1。 | plugin account-pool (text) | `src/bb-0.51-03.json` |
-| Must be greater than 0 and at most 1. | 必须大于 0 且不大于 1。 |  | `src/bb-0.51-03.json` |
-| Must be greater than 0. | 必须大于 0。 | plugin account-pool (text) | `src/bb-0.51-03.json` |
-| Must fix | 必须修复 |  | `src/bb-0.51-03.json` |
-| Muted | 静音 | plugin push-notifications (muted) | `src/bb-0.51-10.json` |
-| My skills | 我的技能 | plugin skills (label, text) | `src/bb-0.51-06.json` |
-| Name | 名称 | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (text, label, placeholder) | `src/bb-0.51-08.json` |
-| Name cannot be empty. | 名称不能为空。 | index, plugin thread-list (text) | `src/bb-0.51-06.json` |
-| Native Windows support, service tiers, and faster conversations | 原生 Windows 支持、服务等级和更快的对话 | SettingsView (headline) | `src/bb-0.51-12.json` |
-| Navigate to threads on creation | 创建后跳转到对话 | SettingsView, thread-detail (text, title) | `src/bb-0.51-12.json` |
-| Navigation | 导航 | PluginChoiceSettings, SettingsSidebar, marketplace +5 (text, displayName, label +2) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

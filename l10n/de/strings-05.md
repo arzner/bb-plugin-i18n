@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Put the numbers your team actually checks on the bb homepage. | Bring die Zahlen, die dein Team wirklich prüft, auf die bb-Startseite. | thread-detail (hook) | `src/bb-0.50-25.json` |
+| Put your agents to work. | Lass deine Agents arbeiten. |  | `src/bb-0.50-12.json` |
+| QA override for Anthropic traffic. | QA-Überschreibung für Anthropic-Verkehr. |  | `src/bb-0.50-27.json` |
+| QA override for ChatGPT Codex traffic. | QA-Überschreibung für ChatGPT-Codex-Verkehr. |  | `src/bb-0.50-27.json` |
+| QR code to pair the bb mobile app | QR-Code zum Koppeln der mobilen bb-App | plugin connect (alt) | `src/bb-0.50-29.json` |
+| QR code to sign another device in | QR-Code zum Anmelden eines anderen Geräts | SettingsView (alt) | `src/bb-0.52-01.json` |
+| Question | Frage | thread-detail (text) | `src/bb-0.50-23.json` |
+| Question for you | Eine Frage an dich |  | `src/bb-0.50-12.json` |
+| Question timeout | Zeitlimit für Fragen | plugin ask-user-question (label) | `src/bb-0.50-35.json` |
+| Questions | Fragen | app-command-metadata (label) | `src/bb-0.50-03.json` |
+| Queue | Warteschlange | QueuedMessagesList, SettingsView, plugin composer +1 (text, label, queue) | `src/bb-0.50-19.json` |
+| Queue a message for when the host reconnects | Nachricht einreihen, bis sich der Host wieder verbindet | thread-detail (text) | `src/bb-0.50-23.json` |
+| Queue a message to run after the stop | Nachricht einreihen, die nach dem Stopp läuft | thread-detail (text) | `src/bb-0.50-23.json` |
+| Queue behind a running turn, or steer it into the running turn | Hinter einer laufenden Runde einreihen oder in die laufende Runde lenken | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
+| Queue follow-up (Enter) | Nachfrage einreihen (Enter) |  | `src/bb-0.50-12.json` |
+| Queue follow-up (Enter), Ctrl + Enter to steer | Nachfrage einreihen (Enter), Ctrl + Enter zum Lenken |  | `src/bb-0.50-12.json` |
+| Queue follow-up (Enter), Ctrl+Enter to steer | Nachfrage einreihen (Enter), Ctrl+Enter zum Lenken |  | `src/bb-0.50-12.json` |
+| Queue follow-up (Enter), ⌘ Enter to steer | Nachfrage einreihen (Enter), ⌘ Enter zum Lenken |  | `src/bb-0.50-12.json` |
+| Queue for after the stop | Für nach dem Stopp einreihen | thread-detail (text) | `src/bb-0.50-23.json` |
+| Queue for after the stop (Enter) | Für nach dem Stopp einreihen (Enter) | thread-detail (text) | `src/bb-0.50-23.json` |
 | Queue for when the host is back | Einreihen, bis der Host zurück ist | thread-detail (text) | `src/bb-0.50-23.json` |
 | Queued | In der Warteschlange | ToolsView, plugin github-pr-status, plugin workflows (label, queued, text) | `src/bb-0.50-26.json` |
 | Queued message | Nachricht in der Warteschlange | thread-detail (text) | `src/bb-0.50-23.json` |
@@ -388,6 +408,7 @@
 | Retry loading | Erneut laden | plugin thread-list, root-compose (text) | `src/bb-0.50-35.json` |
 | Retry loading threads | Threads erneut laden |  | `src/bb-0.50-23.json` |
 | Retry response | Antwort erneut versuchen | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.50-32.json` |
+| Retry resume | Erneut fortsetzen | plugin git (text) | `src/bb-0.52-04.json` |
 | Retry the desktop release check | Prüfung des Desktop-Releases wiederholen | SettingsView (actionLabel) | `src/bb-0.50-21.json` |
 | Retry the download | Download wiederholen | SettingsView (actionLabel) | `src/bb-0.50-21.json` |
 | Retry the release check | Release-Prüfung wiederholen | SettingsView (actionLabel) | `src/bb-0.50-21.json` |
@@ -938,6 +959,7 @@
 | Sign in with device code (when signing in from another device) | Mit Gerätecode anmelden (bei Anmeldung von einem anderen Gerät) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Sign in with email | Mit E-Mail anmelden |  | `src/bb-0.50-13.json` |
 | Sign out | Abmelden | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.50-28.json` |
+| Sign out of | Abmelden von | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Sign out of a connection's server and delete the stored token | Beim Server einer Verbindung abmelden und das gespeicherte Token löschen | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Sign out of your bb account? | Von deinem bb-Konto abmelden? | plugin bb-account (text) | `src/bb-0.50-28.json` |
 | Sign this bb in to or out of its getbb.app account with bb account, and check which account remote access and hosted services use. | Dieses bb mit bb account bei seinem getbb.app-Konto an- oder abmelden und prüfen, welches Konto Fernzugriff und gehostete Dienste verwenden. |  | `src/bb-0.50-13.json` |
@@ -949,8 +971,13 @@
 | Sign-in failed. Try again. | Anmeldung fehlgeschlagen. Versuche es erneut. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Signed in | Angemeldet | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
 | Signed in again to | Erneut angemeldet bei | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Signed in with a subscription | Mit einem Abo angemeldet | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription, but this provider offers no models for that kind of sign-in | Mit einem Abo angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
+| Signed in with an API key | Mit einem API-Schlüssel angemeldet | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with an API key, but this provider offers no models for that kind of sign-in | Mit einem API-Schlüssel angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
 | Signed in · a tool needs more access | Angemeldet · ein Tool braucht mehr Zugriff | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in · renews by itself | Angemeldet · erneuert sich selbst | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in, but this provider offers no models for that kind of sign-in | Angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
 | Signed in. Remote access is starting… | Angemeldet. Fernzugriff wird gestartet… | plugin connect (text) | `src/bb-0.50-29.json` |
 | Signed in. Turning on bb connect… | Angemeldet. bb connect wird eingeschaltet… | plugin connect (text) | `src/bb-0.50-29.json` |
 | Signed-in devices | Angemeldete Geräte | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
@@ -980,32 +1007,5 @@
 | Snapshotting the filesystem… | Snapshot des Dateisystems wird erstellt… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Some changes could not be saved. Your edits are retained; try saving again. | Einige Änderungen konnten nicht gespeichert werden. Deine Eingaben bleiben erhalten; versuche erneut zu speichern. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 | Some plugins did not start | Einige Plugins wurden nicht gestartet | index (text) | `src/bb-0.50-04.json` |
-| Some terminal output was unavailable after reconnect | Ein Teil der Terminalausgabe war nach dem erneuten Verbinden nicht verfügbar | ThreadTerminalView (text) | `src/bb-0.50-24.json` |
-| Some threads are limited by a parent thread | Einige Threads sind durch einen übergeordneten Thread eingeschränkt | plugin push-notifications (text) | `src/bb-0.50-32.json` |
-| Some ticked models are in no catalogue seen here. They will be saved by name only. | Einige angehakte Modelle stehen in keinem hier bekannten Katalog. Diese werden nur mit ihrem Namen gespeichert. |  | `src/bb-0.50-13.json` |
-| Something went wrong. Please close this window and try again. | Etwas ist schiefgelaufen. Schließe dieses Fenster und versuche es erneut. | index (message) | `src/bb-0.50-04.json` |
-| Something went wrong. Try again. | Etwas ist schiefgelaufen. Versuche es erneut. |  | `src/bb-0.50-13.json` |
-| Sonnet 7 day | Sonnet 7 Tage | plugin account-pool (sonnet) | `src/bb-0.50-27.json` |
-| Soothing pastel — Latte light, Mocha dark | Sanfte Pastelltöne – Latte hell, Mocha dunkel | index (description) | `src/bb-0.50-04.json` |
-| Sort | Sortieren | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.50-26.json` |
-| Sort by | Sortieren nach | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.50-24.json` |
-| Sort field for the chronological organization. | Sortierfeld für die chronologische Ordnung. | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Sort order for the chronological sidebar organization. | Sortierreihenfolge der chronologischen Anordnung der Seitenleiste. | index (text) | `src/bb-0.50-04.json` |
-| Sort tasks | Aufgaben sortieren | plugin tasks (mobileTitle) | `src/bb-0.50-34.json` |
-| Sort: Automation name, ascending | Sortierung: Name der Automatisierung, aufsteigend |  | `src/bb-0.50-13.json` |
-| Sort: Plugin name, ascending | Sortierung: Plugin-Name, aufsteigend |  | `src/bb-0.50-13.json` |
-| Source | Quelle | ToolsView, plugin provider-usage (text, label) | `src/bb-0.50-26.json` |
-| Source access denied. Check repository permissions. | Zugriff auf die Quelle verweigert. Prüfe die Berechtigungen des Repositorys. | ToolsView (text) | `src/bb-0.50-26.json` |
-| Source actions | Quellaktionen |  | `src/bb-0.50-13.json` |
-| Source checkout | Quell-Checkout | SettingsView (text) | `src/bb-0.50-21.json` |
-| Source checkout could not be determined | Quell-Checkout konnte nicht ermittelt werden | plugin storage-retention (description) | `src/bb-0.50-33.json` |
-| Source checkout path | Pfad des Quell-Checkouts | plugin storage-retention (text) | `src/bb-0.50-33.json` |
-| Source code | Quellcode | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.50-21.json` |
-| Source code, issues, and releases for the bb project. | Quellcode, Issues und Releases des bb-Projekts. | SettingsView (description) | `src/bb-0.50-21.json` |
-| Source files in the file preview and plugin views. | Quelldateien in der Dateivorschau und in Plugin-Ansichten. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
-| Source not found. Check the marketplace listing. | Quelle nicht gefunden. Prüfe den Eintrag im Marktplatz. | ToolsView (text) | `src/bb-0.50-26.json` |
-| Source profile | Quellprofil | SettingsView (aria-label) | `src/bb-0.50-21.json` |
-| Source unavailable. Try again. | Quelle nicht verfügbar. Versuche es erneut. | ToolsView (text) | `src/bb-0.50-26.json` |
-| spawn a thread to fix the failing CI on main | starte einen Thread, um das fehlschlagende CI auf main zu reparieren |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

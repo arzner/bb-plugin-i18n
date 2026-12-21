@@ -51,16 +51,16 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 4790 |
-| kept in English on purpose | 48 |
+| kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 243 |
+| templates | 246 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 25 |
-| sentences translated as one unit | 86 |
+| sentences translated as one unit | 90 |
 | window titles | 40 |
 
 ## Strings
@@ -72,8 +72,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Couldn't prepare an enrollment command. |
 | [2](strings-02.md) | Couldn't reach getbb.app for a pairing c… | Issues |
 | [3](strings-03.md) | It did not come back to bb | Plugins that ship with bb. |
-| [4](strings-04.md) | Plus | Stopped |
-| [5](strings-05.md) | Stopped manually | ⚡ agent |
+| [4](strings-04.md) | Plus | Stop run |
+| [5](strings-05.md) | Stop turn | ⚡ agent |
 
 ## Templates
 
@@ -199,6 +199,9 @@ examples of the numbers it is used for.
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Якщо ввімкнено, URL-адреси localhost переписуються на той самий хост або IP-адресу, через які ти відкриваєш BB. Наприклад: `{name}` → `{name2}` |
 | Archived `{n}` thread<br>Archived `{n}` threads | **1, 21, 31:** Архівовано `{n}` тред<br>**2, 3, 4:** Архівовано `{n}` треди<br>**0, 5, 6:** Архівовано `{n}` тредів<br>**0.5:** Архівовано `{n}` треду |
 | Plugin: `{name}` | Плагін: `{name}` |
+| Signed in with an API key, `{n}` model<br>Signed in with an API key, `{n}` models | **1, 21, 31:** Вхід виконано з API-ключем, `{n}` модель<br>**2, 3, 4:** Вхід виконано з API-ключем, `{n}` моделі<br>**0, 5, 6:** Вхід виконано з API-ключем, `{n}` моделей<br>**0.5:** Вхід виконано з API-ключем, `{n}` моделі |
+| Signed in with a subscription, `{n}` model<br>Signed in with a subscription, `{n}` models | **1, 21, 31:** Вхід виконано з підпискою, `{n}` модель<br>**2, 3, 4:** Вхід виконано з підпискою, `{n}` моделі<br>**0, 5, 6:** Вхід виконано з підпискою, `{n}` моделей<br>**0.5:** Вхід виконано з підпискою, `{n}` моделі |
+| Signed in, `{n}` model<br>Signed in, `{n}` models | **1, 21, 31:** Вхід виконано, `{n}` модель<br>**2, 3, 4:** Вхід виконано, `{n}` моделі<br>**0, 5, 6:** Вхід виконано, `{n}` моделей<br>**0.5:** Вхід виконано, `{n}` моделі |
 | Uploading `{name}` | Вивантаження `{name}` |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb додає його на початок кожної гілки, яку створює для робочого дерева, наприклад `{name}`. Залиш поле порожнім, щоб обійтися без префікса. |
 | {label} · paired {label2} | {label} · сполучена {label2} |
@@ -569,6 +572,10 @@ Lines of the English column are spellings of the same sentence.
 | New │ branch | Нова │ гілка | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 | This bb stays signed in to your bb account. Turn remote access on to reach it again │ at `{name}` │ . | Цей bb залишається в твоєму обліковому записі bb. Увімкни віддалений доступ, щоб знову зв’язатися з ним │ за адресою `{name}` │ . | Settings → bb connect, remote access off: bb's sentence, the address of this bb, and the period are three text nodes |
 | This bb stays signed in to your bb account. Turn remote access on to reach it again │ . | Цей bb залишається в твоєму обліковому записі bb. Увімкни віддалений доступ, щоб знову зв’язатися з ним │ . | Settings → bb connect, remote access off, before this bb has an address: the sentence and the period |
+| Remote access uses your bb account. Once you sign in, this bb gets a private URL like │ \[…\] │ \[…\] │ . Your code and data stay on this machine. | Віддалений доступ використовує твій обліковий запис bb. Після входу цей bb отримає приватну URL-адресу на кшталт │ \[…\] │ \[…\] │ . Твій код і дані залишаються на цій машині. | Settings → bb connect, signed out: the sentence, then "you." and this server's domain in a code span, then the rest of the sentence; both stay as bb writes them |
+| Sign out of │ \[…\] | Вийти з │ \[…\] | Settings → Plugins → bb harness: the button that confirms signing out; bb writes "Sign out of " and the provider's or the account's name as two text nodes, and the name stays as written |
+| Signed in again to │ \[…\] | Знову виконано вхід у │ \[…\] | Account Pooler: the heading after signing in to an account again; the account's label stays as written |
+| Couldn't read changes in │ \[…\] │ : │ \[…\] | Не вдалося прочитати зміни в │ \[…\] │ : │ \[…\] | Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | **1, 21, 31:** Вибрано: `{n}` тред │ ∅<br>**2, 3, 4:** Вибрано: `{n}` треди │ ∅<br>**0, 5, 6:** Вибрано: `{n}` тредів │ ∅<br>**0.5:** Вибрано: `{n}` треду │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | Відкрити │ \[…\] │ і відкинути незбережені зміни? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 | `{n}` │ to fix | **1, 21, 31:** `{n}` │ потребує виправлення<br>**2, 3, 4:** `{n}` │ потребують виправлення<br>**0, 5, 6:** `{n}` │ потребують виправлення<br>**0.5:** `{n}` │ потребують виправлення | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |

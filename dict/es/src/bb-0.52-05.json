@@ -224,6 +224,18 @@
   "es": "No se encontró el mensaje en cola"
  },
  {
+  "en": "Signed in with a subscription, but this provider offers no models for that kind of sign-in",
+  "es": "Sesión iniciada con una suscripción, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión"
+ },
+ {
+  "en": "Signed in with an API key, but this provider offers no models for that kind of sign-in",
+  "es": "Sesión iniciada con una clave de API, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión"
+ },
+ {
+  "en": "Signed in, but this provider offers no models for that kind of sign-in",
+  "es": "Sesión iniciada, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión"
+ },
+ {
   "en": "Start fresh context in this thread",
   "es": "Empezar un contexto nuevo en este hilo"
  },

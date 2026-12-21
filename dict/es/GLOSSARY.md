@@ -919,7 +919,7 @@ shared chunks.
 | failover order | orden de conmutación por error |
 | metered fallback (an API key in the pool) | respaldo de pago |
 | Rotate (a machine's token) | Rotar: «Rota uno si puede haberse filtrado» |
-| Account selection: Stay until limit, Back to first, Spread load, Expiring quota first | Selección de cuenta: Seguir hasta el límite, Volver a la primera, Repartir la carga, Primero la cuota que caduca |
+| Account selection: Stay until limit, Back to first, Spread load, Expiring quota first (the select is 160 px wide, about 110 px for the text) | Selección de cuenta: Hasta el límite, Volver al inicio, Repartir la carga, Por caducidad |
 | &lt;model&gt; 7 day (a usage window of one model family) | Opus 7 días |
 | expose (a port, a dev server) | exponer: «Exponer un puerto»; «Puertos compartidos» |
 | run (an automation's run) / Run now | ejecución / Ejecutar ahora |
@@ -930,10 +930,20 @@ shared chunks.
 | Unified / Split (the diff view) | Unificado / Dividido |
 | whitespace (in a diff) | espacios en blanco: «Ocultar espacios en blanco» |
 | Change status, currently &lt;status&gt; (a task's status button) | Cambiar estado, actualmente: Listo |
+| Signed in with an API key / with a subscription, &lt;n&gt; models (bb harness's sign-in status, one text) | Sesión iniciada con una clave de API, 3 modelos; …, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión |
 
 A sentence bb splits before a link or a value ("Finish signing in on" +
 the link, "Sign out of" + the provider, "Waiting for you to authorize…
 expires in" + the time) is translated so that the value reads right after
-it: «Termina de iniciar sesión en», «Cerrar sesión de», «… caduca en».
+it: «Termina de iniciar sesión en», «Cerrar sesión en», «… caduca en».
 bb connect's remote-access-off sentence is two rows (`rows.json`): «… para
 volver a acceder a él en me.getbb.app.»
+
+A name bb puts after its own words (the account after "Sign out of" and
+"Signed in again to", the repository after "Couldn't read changes in") is a
+fixed slot of a row, so an account named "Email" stays "Email". Two texts
+stay English on purpose, so the line does not mix languages: the link
+"Revoke a device you no longer use" inside bb connect's English message
+about the machine limit, and the hub line of the Account Pooler ("Hub not
+accepting · 0 in flight · used by …", its "not accepting" and "·
+refreshing…").

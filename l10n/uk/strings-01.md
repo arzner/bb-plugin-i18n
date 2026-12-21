@@ -383,7 +383,7 @@
 | Back (Esc) | Назад (Esc) | plugin tasks (aria-label) | `src/bb-0.51-08.json` |
 | Back to active child threads | Назад до активних дочірніх тредів | thread-detail (aria-label) | `src/bb-0.51-01.json` |
 | Back to app | Назад до застосунку | app-command-metadata, index (label, text) | `src/bb-0.51-01.json` |
-| Back to first | Повертатися до першого | plugin account-pool (first) | `src/bb-0.52-04.json` |
+| Back to first | До першого | plugin account-pool (first) | `src/bb-0.52-04.json` |
 | Background activity | Фонова активність | thread-detail (text) | `src/bb-0.51-01.json` |
 | Background agent | Фоновий агент | thread-detail (label) | `src/bb-0.51-01.json` |
 | Background agent failed: | Фоновий агент завершився з помилкою: | thread-detail (text) | `src/bb-0.51-01.json` |

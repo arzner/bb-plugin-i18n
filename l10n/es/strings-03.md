@@ -652,7 +652,7 @@
 | None detected | No se detectó ninguno | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | None installed | Ninguno instalado | MachineSettingsView (text) | `src/bb-0.51-04.json` |
 | None yet | Ninguno todavía | plugin github (text) | `src/bb-0.51-09.json` |
-| not accepting | no acepta | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| not accepting | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Not available | No disponible | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Not available on this server. | No disponible en este servidor. | OnboardingFirstRun (text) | `src/bb-0.51-04.json` |
 | Not chosen | Sin elegir | PluginChoiceSettings (title) | `src/bb-0.51-04.json` |

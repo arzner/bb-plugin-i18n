@@ -169,7 +169,7 @@
  },
  {
   "en": "Provider failed after too many attempts",
-  "uk": "Провайдер не відповів після надто багатьох спроб"
+  "uk": "Помилка провайдера після надто багатьох спроб"
  },
  {
   "en": "Provider internal error",
@@ -222,6 +222,18 @@
  {
   "en": "Queued message not found",
   "uk": "Повідомлення в черзі не знайдено"
+ },
+ {
+  "en": "Signed in with a subscription, but this provider offers no models for that kind of sign-in",
+  "uk": "Вхід виконано з підпискою, але цей провайдер не має моделей для такого способу входу"
+ },
+ {
+  "en": "Signed in with an API key, but this provider offers no models for that kind of sign-in",
+  "uk": "Вхід виконано з API-ключем, але цей провайдер не має моделей для такого способу входу"
+ },
+ {
+  "en": "Signed in, but this provider offers no models for that kind of sign-in",
+  "uk": "Вхід виконано, але цей провайдер не має моделей для такого способу входу"
  },
  {
   "en": "Start fresh context in this thread",

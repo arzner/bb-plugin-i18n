@@ -6,8 +6,44 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Updating plugin… | Обновление плагина… | PluginUpdateJobsHost (text) | `src/bb-0.50.json` |
+| Updating results | Обновление результатов | plugin composer (aria-label) | `src/wave5.json` |
+| Updating task | Обновляет задачу | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
+| Updating todos | Обновляет список дел | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
+| Updating… | Обновление… | OnboardingFirstRun, SidebarUpdatesBadge, root-compose (busyLabel, text) | `src/batch4.json` |
+| Upgrade command copied | Команда обновления скопирована | SettingsView (successMessage) | `src/wave2-11.json` |
+| Uploading | Загрузка | plugin composer (text) | `src/wave5.json` |
+| Uploading attachments... | Загрузка вложений... | plugin-frontend, plugin composer, root-compose (text) | `src/wave2-11.json` |
+| Urgent | Срочно | plugin tasks (urgent) | `src/bb-0.50-plugins.json` |
+| Usability | Удобство |  | `src/wave5.json` |
+| Usage | Расход | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
+| Usage could not be collected for this account. Try refreshing usage. | Не удалось собрать данные о расходе этого аккаунта. Попробуй обновить расход. |  | `core.json` |
+| Usage could not be collected for this account. Try refreshing usage. Showing last update. | Не удалось собрать данные о расходе этого аккаунта. Попробуй обновить расход. Показано последнее обновление. |  | `core.json` |
+| Usage could not be collected. | Не удалось собрать данные о расходе. | plugin provider-usage (message) | `src/bb-0.50-plugins.json` |
+| Usage could not be collected. Showing last update. | Не удалось собрать данные о расходе. Показано последнее обновление. |  | `core.json` |
+| Usage could not be refreshed. | Не удалось обновить данные о расходе. |  | `core.json` |
+| Usage could not be refreshed. Showing last update. | Не удалось обновить данные о расходе. Показано последнее обновление. |  | `core.json` |
+| Usage has not been observed for this account. | Данные о расходе этого аккаунта ещё не получены. |  | `core.json` |
+| Usage has not been observed for this account. Showing last update. | Данные о расходе этого аккаунта ещё не получены. Показано последнее обновление. |  | `core.json` |
+| Usage limit | Лимит расхода | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
+| Usage limits | Лимиты расхода | plugin provider-usage, plugin theme-preview (text, label) | `src/batch2.json` |
+| Usage limits machine | Машина лимитов расхода |  | `src/batch2.json` |
+| Usage machine | Машина для расхода | plugin provider-usage (aria-label) | `src/bb-0.50-plugins.json` |
+| Usage machine: | Машина для расхода: | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
+| Usage not provided. | Данные о расходе не предоставлены. | plugin provider-usage (text) | `src/wave2-04.json` |
+| Usage not reported. | Расход не сообщается. | plugin provider-usage (text) | `src/bb-0.50-plugins.json` |
+| Usage provider | Расход провайдера | plugin provider-usage (aria-label) | `src/wave5.json` |
+| Usage refreshed | Расход обновлён | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
+| Usage resources could not be listed. | Не удалось получить список ресурсов расхода. |  | `core.json` |
+| Usage resources could not be listed. Showing last update. | Не удалось получить список ресурсов расхода. Показано последнее обновление. |  | `core.json` |
+| Usage source | Источник расхода | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.50-plugins.json` |
+| Usage Tracker | *kept in English on purpose* |  | `src/wave4-plugins.json` |
+| Usage Tracker plugin details | Сведения о плагине Usage Tracker |  | `src/wave2-02.json` |
+| Usage unavailable. | Расход недоступен. | plugin provider-usage (unavailable) | `src/wave5.json` |
+| Use 1–10 uppercase letters and digits, starting with a letter. | Используй 1–10 заглавных латинских букв и цифр, начиная с буквы. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Use a private getbb.app address. | Использовать личный адрес getbb.app. | plugin connect (description) | `src/bb-0.50-plugins.json` |
 | Use a worktree you already have | Использовать уже существующее рабочее дерево | plugin environment-git-worktree (title) | `src/bb-0.50-plugins.json` |
+| Use an API key | Использовать ключ API | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Use an API key or header | Использовать API-ключ или заголовок | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Use bb away from this computer | Пользуйся bb вдали от этого компьютера | OnboardingFirstRun (title) | `src/bb-0.50.json` |
 | Use bb from your phone | Пользуйся bb с телефона |  | `src/bb-0.50.json` |
@@ -172,6 +208,7 @@
 | Waiting for reconnection | Ожидание повторного подключения |  | `src/wave2-07.json` |
 | Waiting for the machine to connect… | Ожидание подключения машины… | AddMachineDialog (text) | `src/batch4.json` |
 | Waiting for the machine to reconnect… | Ожидание переподключения машины… | MachineRenameDialog (text) | `src/bb-0.50.json` |
+| Waiting for the sign-in to finish… | Ожидание завершения входа… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Waiting for this computer to connect… | Ожидание подключения этого компьютера… | OnboardingFirstRun (text) | `src/bb-0.50.json` |
 | Waiting for turn to start | Ожидание начала хода | thread-detail (text) | `src/bb-0.50.json` |
 | Waiting for workspace | Ожидание рабочего пространства |  | `src/bb-0.50.json` |
@@ -236,6 +273,7 @@
 | Whether agent CLI updates appear in the sidebar update button. false leaves them out of its count, card, and the card's update button; Settings → Updates and bb updates still list them. | Показываются ли обновления CLI агентов в кнопке обновлений боковой панели. false исключает их из счётчика, карточки и кнопки обновления в карточке; «Настройки» → «Обновления» и bb updates по-прежнему их показывают. | index (text) | `src/bb-0.51.json` |
 | Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological. | Сворачивать ли соседние треды с общим рабочим деревом в одну строку. auto группирует их во всех режимах организации, кроме хронологического. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Whether sibling threads sharing a worktree environment collapse into one row. auto groups them in every organization mode except Custom. | Сворачивать ли соседние треды с общим окружением рабочего дерева в одну строку. auto группирует их во всех режимах организации, кроме Custom. | index (text) | `src/bb-0.50.json` |
+| Which account new conversations start on. Ongoing conversations keep their account until the provider refuses it. | С какого аккаунта начинаются новые разговоры. Текущие разговоры остаются на своём аккаунте, пока провайдер его не отклонит. | plugin account-pool (description) | `src/bb-0.52-04.json` |
 | Which connections agents can use in this project. A thread can still switch one off for itself. | Какими подключениями агенты могут пользоваться в этом проекте. Тред всё равно может выключить любое из них для себя. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Which plugin draws your threads in the sidebar. | Какой плагин отображает твои треды в боковой панели. | PluginChoiceSettings (description) | `src/wave5.json` |
 | Which profile's cookies should be copied into the BB browser? | Cookies какого профиля скопировать в браузер BB? | SettingsView (text) | `src/bb-0.50.json` |
@@ -259,6 +297,7 @@
 | Work with repositories, builds, changes, pull requests, issues, and reviews. | Работай с репозиториями, сборками, изменениями, пул-реквестами, задачами и ревью. | index, marketplace (description) | `src/bb-0.50.json` |
 | Work with shells and command-line programs inside bb. | Работай с оболочками и программами командной строки внутри bb. | index, marketplace (description) | `src/bb-0.50.json` |
 | Work › Q3 | Работа › Q3 |  | `src/wave2-11.json` |
+| Work, Personal… | Работа, Личное… | plugin bb-harness (placeholder) | `src/bb-0.52-04.json` |
 | Worked | Работал | thread-detail (text, verb) | `src/bb-0.50.json` |
 | Worked for | Работал в течение | thread-detail (text) | `src/wave2-02.json` |
 | Worked for (8m 14s) | Работа заняла (8 мин 14 с) |  | `src/wave2-11.json` |

@@ -106,7 +106,7 @@
 | Provider CLIs | CLI провайдерів | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Provider connection failed | Не вдалося під’єднатися до провайдера |  | `src/bb-0.52-05.json` |
 | Provider error | Помилка провайдера | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.51-11.json` |
-| Provider failed after too many attempts | Провайдер не відповів після надто багатьох спроб |  | `src/bb-0.52-05.json` |
+| Provider failed after too many attempts | Помилка провайдера після надто багатьох спроб |  | `src/bb-0.52-05.json` |
 | Provider icons | Значки провайдерів | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Provider id, for example claude-code or codex; defaults to the calling thread, project, or user default | ID провайдера, наприклад claude-code або codex; типово від треду, що викликає, проєкту або користувача | plugin automations (description) | `src/bb-0.52-02.json` |
 | Provider internal error | Внутрішня помилка провайдера |  | `src/bb-0.52-05.json` |
@@ -236,7 +236,7 @@
 | Refresh file | Оновити файл | FilePreview (aria-label, text) | `src/bb-0.51-05.json` |
 | Refresh GitHub data | Оновити дані GitHub | plugin github (aria-label) | `src/bb-0.51-10.json` |
 | Refresh tasks | Оновити завдання | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Refresh usage | Оновити використання | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Refresh usage | Оновити | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Refreshing file | Оновлення файлу | FilePreview (aria-label, text) | `src/bb-0.51-05.json` |
 | Refreshing the marketplace failed | Не вдалося оновити маркетплейс | SettingsView (text) | `src/bb-0.51-05.json` |
 | refreshing usage… | оновлення використання… | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -452,7 +452,7 @@
 | Reviewers | Рецензенти | plugin github (text) | `src/bb-0.51-10.json` |
 | reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first | переглядає PR на GitHub, перевіряє змінені файли, запускає цільові тести й спершу повертає блокувальні зауваження | plugin skills (description) | `src/bb-0.51-07.json` |
 | Revoke | Відкликати | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
-| Revoke a device you no longer use | Відклич пристрій, яким більше не користуєшся | plugin connect (text) | `src/bb-0.52-04.json` |
+| Revoke a device you no longer use | *kept in English on purpose* | plugin connect (text) | `src/bb-0.52-04.json` |
 | Revoking takes effect once sign-in is required. | Відкликання набуває чинності, коли вхід обов’язковий. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Rewrite localhost links | Переписувати посилання localhost | SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Right panel | Права панель | PluginPanelRightPanelHost, root-compose (drawerLabel) | `src/bb-0.51-05.json` |
@@ -876,9 +876,12 @@
 | Signed in | Вхід виконано | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
 | Signed in again to | Знову виконано вхід у | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Signed in with a subscription | Вхід виконано з підпискою | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription, but this provider offers no models for that kind of sign-in | Вхід виконано з підпискою, але цей провайдер не має моделей для такого способу входу |  | `src/bb-0.52-05.json` |
 | Signed in with an API key | Вхід виконано з API-ключем | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with an API key, but this provider offers no models for that kind of sign-in | Вхід виконано з API-ключем, але цей провайдер не має моделей для такого способу входу |  | `src/bb-0.52-05.json` |
 | Signed in · a tool needs more access | Вхід виконано · інструменту потрібно більше доступу | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in · renews by itself | Вхід виконано · подовжується сам | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in, but this provider offers no models for that kind of sign-in | Вхід виконано, але цей провайдер не має моделей для такого способу входу |  | `src/bb-0.52-05.json` |
 | Signed in. Remote access is starting… | Вхід виконано. Віддалений доступ запускається… | plugin connect (text) | `src/bb-0.52-04.json` |
 | Signed in. Turning on bb connect… | Вхід виконано. Вмикаємо bb connect… | plugin connect (text) | `src/bb-0.52-04.json` |
 | Signed-in devices | Пристрої з виконаним входом | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
@@ -934,7 +937,7 @@
 | Split sizes must match its child count | Розміри розділення мають відповідати кількості дочірніх елементів | index (message) | `src/bb-0.51-06.json` |
 | Split sizes must sum to 1 | Сума розмірів розділення має дорівнювати 1 | index (message) | `src/bb-0.51-06.json` |
 | Splits for everyone | Розділення для всіх | SettingsView (headline) | `src/bb-0.51-06.json` |
-| Spread load | Розподіляти навантаження | plugin account-pool (spread) | `src/bb-0.52-04.json` |
+| Spread load | Розподіляти | plugin account-pool (spread) | `src/bb-0.52-04.json` |
 | Squash merge | Злиття squash | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
 | Squash merging pull request | Злиття пул-реквесту через squash | plugin github-pr-status (squash) | `src/bb-0.51-10.json` |
 | Squash-merge check incomplete; counts may include already-merged commits. | Перевірку squash-злиттів не завершено; лічильники можуть містити вже злиті коміти. | plugin git (text) | `src/bb-0.52-04.json` |
@@ -982,7 +985,7 @@
 | state — open, closed, merged | статус — open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Status | Статус | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
 | Status unavailable | Статус недоступний | MachineSettingsView (text) | `src/bb-0.51-06.json` |
-| Stay until limit | Залишатися до ліміту | plugin account-pool (stay) | `src/bb-0.52-04.json` |
+| Stay until limit | До ліміту | plugin account-pool (stay) | `src/bb-0.52-04.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | Лишається ввімкненим, якщо bb зупиниться або цей плагін вимкнуть. «Прибрати» вимикає його. | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Steer | Скерувати | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
 | Steer current run (Enter) | Скерувати поточний хід (Enter) |  | `core.json` |
@@ -1004,8 +1007,5 @@
 | Stop offering a connection's tools without removing it | Припинити пропонувати інструменти підключення, не видаляючи його | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Stop requested | Запитано зупинку | thread-detail (title) | `src/bb-0.51-06.json` |
 | Stop run | Зупинити виконання | plugin composer (aria-label) | `src/bb-0.51-10.json` |
-| Stop turn | Зупинити хід | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-06.json` |
-| Stop workflow | Зупинити робочий процес | plugin workflows (text) | `src/bb-0.51-10.json` |
-| Stopped | Зупинено | ToolsView (label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

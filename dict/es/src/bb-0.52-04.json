@@ -133,7 +133,7 @@
  },
  {
   "en": "Back to first",
-  "es": "Volver a la primera"
+  "es": "Volver al inicio"
  },
  {
   "en": "Behind",
@@ -333,7 +333,7 @@
  },
  {
   "en": "Expiring quota first",
-  "es": "Primero la cuota que caduca"
+  "es": "Por caducidad"
  },
  {
   "en": "Expose",
@@ -737,7 +737,7 @@
  },
  {
   "en": "Revoke a device you no longer use",
-  "es": "Revoca un dispositivo que ya no uses"
+  "es": ""
  },
  {
   "en": "Rotate",
@@ -825,7 +825,7 @@
  },
  {
   "en": "Sign out of",
-  "es": "Cerrar sesión de"
+  "es": "Cerrar sesión en"
  },
  {
   "en": "Sign-in code copied",
@@ -889,7 +889,7 @@
  },
  {
   "en": "Stay until limit",
-  "es": "Seguir hasta el límite"
+  "es": "Hasta el límite"
  },
  {
   "en": "That code has expired.",
@@ -1049,7 +1049,7 @@
  },
  {
   "en": "bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it.",
-  "es": "bb harness es una función para early adopters y está desactivada. Activa bb harness en Ajustes → Experimentos para iniciar sesión y usarlo."
+  "es": "bb harness es una función de pruebas anticipadas y está desactivada. Activa bb harness en Ajustes → Experimentos para iniciar sesión y usarlo."
  },
  {
   "en": "bb reads this worktree's changes once it is available.",
@@ -1069,7 +1069,7 @@
  },
  {
   "en": "not accepting",
-  "es": "no acepta"
+  "es": ""
  },
  {
   "en": "refreshing usage…",
@@ -1081,7 +1081,7 @@
  },
  {
   "en": "· refreshing…",
-  "es": "· actualizando…"
+  "es": ""
  },
  {
   "en": "— bb keeps retrying, and remote access starts once it does.",
@@ -1101,7 +1101,7 @@
  },
  {
   "en": "— they only last 10 minutes.",
-  "es": "— solo duran 10 minutos."
+  "es": "— los códigos solo duran 10 minutos."
  },
  {
   "en": "— turn bb account on under Plugins, then try again.",

@@ -441,7 +441,7 @@
 | Expired automation; edit to reschedule | Automatización caducada; edítala para reprogramarla | plugin automations (label) | `src/bb-0.52-04.json` |
 | Expired — edit to reschedule | Caducada: edítala para reprogramarla | plugin automations (text) | `src/bb-0.52-04.json` |
 | Expires in | Caduca en | AddMachineDialog (text) | `src/bb-0.51-02.json` |
-| Expiring quota first | Primero la cuota que caduca | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
+| Expiring quota first | Por caducidad | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
 | Explore plugin capabilities | Explorar capacidades de plugins | ToolsView (text) | `src/bb-0.51-02.json` |
 | Explored | Explorado |  | `core.json` |
 | Exploring | Explorando |  | `core.json` |

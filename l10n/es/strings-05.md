@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop workflow | Detener flujo de trabajo | plugin workflows (text) | `src/bb-0.51-10.json` |
+| Stopped | Detenido | ToolsView (label) | `src/bb-0.51-06.json` |
+| Stopped manually | Detenido manualmente |  | `src/bb-0.52-05.json` |
 | Stopped shell | Shell detenido | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Stopped task | Tarea detenida | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Stopped — host daemon restarted | Detenido: se reinició el daemon del host |  | `src/bb-0.52-05.json` |
@@ -830,12 +833,12 @@
 | · locked | · bloqueado | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
 | · provisioning failed | · falló el aprovisionamiento | ThreadInfoEntries (text) | `src/bb-0.51-07.json` |
 | · prunable | · eliminable | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| · refreshing… | · actualizando… | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| · refreshing… | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | — bb keeps retrying, and remote access starts once it does. | — bb sigue reintentándolo y el acceso remoto se iniciará en cuanto lo consiga. | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — check which account this bb uses under bb account. | — comprueba en bb account qué cuenta usa este bb. | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — check your connection, then try again. | — revisa tu conexión e inténtalo de nuevo. | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — each code works once. | — cada código funciona una sola vez. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — they only last 10 minutes. | — solo duran 10 minutos. | plugin connect (tail) | `src/bb-0.52-04.json` |
+| — they only last 10 minutes. | — los códigos solo duran 10 minutos. | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — turn bb account on under Plugins, then try again. | — activa bb account en Plugins e inténtalo de nuevo. | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — use the tab's Open with menu to choose another viewer. | : usa el menú Abrir con de la pestaña para elegir otro visor. | plugin docs (errorHint) | `src/bb-0.51-11.json` |
 | ← Issues | ← Incidencias | plugin github (text) | `src/bb-0.51-11.json` |

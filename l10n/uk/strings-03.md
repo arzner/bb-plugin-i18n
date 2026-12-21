@@ -653,7 +653,7 @@
 | None detected | Не виявлено | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | None installed | Нічого не встановлено | MachineSettingsView (text) | `src/bb-0.51-04.json` |
 | None yet | Поки немає | plugin github (text) | `src/bb-0.51-09.json` |
-| not accepting | не приймає | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| not accepting | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Not available | Недоступно | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Not available on this server. | Недоступно на цьому сервері. | OnboardingFirstRun (text) | `src/bb-0.51-04.json` |
 | Not chosen | Не вибрано | PluginChoiceSettings (title) | `src/bb-0.51-04.json` |

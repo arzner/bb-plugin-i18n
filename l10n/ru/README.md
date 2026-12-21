@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6110 |
+| translated | 6149 |
 | kept in English on purpose | 85 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 241 |
+| templates | 246 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex is authenticated with an API key,… |
-| [2](strings-02.md) | Codex is authenticated with an API key,… | Failed to merge pull request |
-| [3](strings-03.md) | Failed to move thread. | Memory \& Context |
-| [4](strings-04.md) | Memory (MiB) | Project folder not found |
-| [5](strings-05.md) | Project ID | Show or hide the secondary panel. |
-| [6](strings-06.md) | Show or replace the Keep Awake host sele… | Use 1–10 uppercase letters and digits, s… |
-| [7](strings-07.md) | Use a private getbb.app address. | 🧠 Extended |
+| [1](strings-01.md) | % left | Code theme names may use letters, digits… |
+| [2](strings-02.md) | Codex | Failed to load this file's diff. |
+| [3](strings-03.md) | Failed to load thread storage | Maximum agent calls |
+| [4](strings-04.md) | Maximum automatic wait | Priority |
+| [5](strings-05.md) | Privacy | Show fewer machines |
+| [6](strings-06.md) | Show footer | Updating plan |
+| [7](strings-07.md) | Updating plugin… | 🧠 Extended |
 
 ## Templates
 
@@ -199,6 +199,11 @@ examples of the numbers it is used for.
 | Steer when ready (Enter), `{name}` to queue | Направить, когда будет готово (Enter), `{name}` — в очередь |
 | Queue follow-up (Enter), `{name}` to steer | В очередь уточнения (Enter), `{name}` — направить |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Если включено, URL-адреса localhost переписываются на тот же хост или IP-адрес, по которому ты открываешь BB. Например: `{name}` → `{name2}` |
+| Archived `{n}` thread<br>Archived `{n}` threads | **1, 21, 31:** `{n}` тред перемещён в архив<br>**2, 3, 4:** `{n}` треда перемещены в архив<br>**0, 5, 6, 0.5:** `{n}` тредов перемещено в архив |
+| Plugin: `{name}` | Плагин: `{name}` |
+| Signed in with an API key, `{n}` model<br>Signed in with an API key, `{n}` models | **1, 21, 31:** Вход по ключу API, `{n}` модель<br>**2, 3, 4:** Вход по ключу API, `{n}` модели<br>**0, 5, 6, 0.5:** Вход по ключу API, `{n}` моделей |
+| Signed in with a subscription, `{n}` model<br>Signed in with a subscription, `{n}` models | **1, 21, 31:** Вход по подписке, `{n}` модель<br>**2, 3, 4:** Вход по подписке, `{n}` модели<br>**0, 5, 6, 0.5:** Вход по подписке, `{n}` моделей |
+| Signed in, `{n}` model<br>Signed in, `{n}` models | **1, 21, 31:** Вход выполнен, `{n}` модель<br>**2, 3, 4:** Вход выполнен, `{n}` модели<br>**0, 5, 6, 0.5:** Вход выполнен, `{n}` моделей |
 | Uploading `{name}` | Загрузка `{name}` |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb добавляет его в начало каждой ветки, которую создаёт для рабочего дерева, например `{name}`. Оставь поле пустым, чтобы обойтись без префикса. |
 | {label} · paired {label2} | {label} · сопряжена {label2} |

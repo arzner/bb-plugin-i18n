@@ -383,7 +383,7 @@
 | Back (Esc) | Atrás (Esc) | plugin tasks (aria-label) | `src/bb-0.51-08.json` |
 | Back to active child threads | Volver a los hilos hijo activos | thread-detail (aria-label) | `src/bb-0.51-01.json` |
 | Back to app | Volver a la app | app-command-metadata, index (label, text) | `src/bb-0.51-01.json` |
-| Back to first | Volver a la primera | plugin account-pool (first) | `src/bb-0.52-04.json` |
+| Back to first | Volver al inicio | plugin account-pool (first) | `src/bb-0.52-04.json` |
 | Background activity | Actividad en segundo plano | thread-detail (text) | `src/bb-0.51-01.json` |
 | Background agent | Agente en segundo plano | thread-detail (label) | `src/bb-0.51-01.json` |
 | Background agent failed: | Falló el agente en segundo plano: | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -425,7 +425,7 @@
 | bb couldn’t activate | *kept in English on purpose* | ToolsView (text) | `src/bb-0.51-07.json` |
 | BB development | Desarrollo de BB | plugin storage-retention (label) | `src/bb-0.51-08.json` |
 | BB development storage | Almacenamiento de desarrollo de BB | plugin storage-retention (title) | `src/bb-0.51-08.json` |
-| bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it. | bb harness es una función para early adopters y está desactivada. Activa bb harness en Ajustes → Experimentos para iniciar sesión y usarlo. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it. | bb harness es una función de pruebas anticipadas y está desactivada. Activa bb harness en Ajustes → Experimentos para iniciar sesión y usarlo. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | bb hit an error and stopped | bb encontró un error y se detuvo | index (text) | `src/bb-0.51-07.json` |
 | BB is retrying the cleanup | BB está reintentando la limpieza | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | bb keeps the token; the agent never sees it. | bb guarda el token; el agente nunca lo ve. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |

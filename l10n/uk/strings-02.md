@@ -442,7 +442,7 @@
 | Expired automation; edit to reschedule | Прострочена автоматизація; відредагуй, щоб запланувати знову | plugin automations (label) | `src/bb-0.52-04.json` |
 | Expired — edit to reschedule | Прострочено — відредагуй, щоб запланувати знову | plugin automations (text) | `src/bb-0.52-04.json` |
 | Expires in | Спливає через | AddMachineDialog (text) | `src/bb-0.51-02.json` |
-| Expiring quota first | Спершу квота, що спливає | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
+| Expiring quota first | За скиданням | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
 | Explore plugin capabilities | Можливості плагіна | ToolsView (text) | `src/bb-0.51-02.json` |
 | Explored | Досліджено |  | `core.json` |
 | Exploring | Досліджує |  | `core.json` |

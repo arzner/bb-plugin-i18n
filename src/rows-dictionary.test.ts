@@ -29,11 +29,16 @@ afterEach(() => {
  * of two kinds, a fixed piece a command. The last piece of an entry with `trailingSibling` is a mention
  * (the recipient's thread link), the one shape that entry takes.
  */
-function rowOf(english: string, count: number, trailingSibling = false): HTMLElement {
+function rowOf(english: string, count: number, trailingSibling = false, bare = false): HTMLElement {
   const row = document.createElement("span");
   const slots = splitMarkers(english)!;
   slots.forEach((slot, index) => {
     if (index > 0) row.append(" ");
+    if (bare) {
+      // bb's text nodes of one element, as "Sign out of " and the account's name.
+      row.append(slot.kind === "FIXED" ? "ls -la" : slot.raw.trim());
+      return;
+    }
     const span = document.createElement("span");
     span.dataset.kind = slot.kind;
     if (trailingSibling && index === slots.length - 1) span.dataset.promptMention = "true";
@@ -70,7 +75,9 @@ const COUNTS = [1, 2, 5, 21];
  */
 const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
   "pt-BR": ["branch", "plugin", "issue", "pull", "request", "min"],
-  es: ["plan", "plugin", "pull", "request", "min"],
+  es: ["plan", "plugin", "pull", "request", "min", "URL"],
+  // Kept as written by the glossary's rule 1 (bb connect's "private URL like …").
+  uk: ["URL"],
 };
 
 /**
@@ -632,6 +639,55 @@ describe.each(["uk", "es"] as const)("the remote-access-off sentence of bb conne
 });
 
 /**
+ * bb's texts that end in a name it puts after them (#161): the name is an
+ * account's or a repository's and stays as written, even where it reads
+ * like one of bb's labels ("Email", "Schedule").
+ */
+const NAMED_TEXTS: Record<"uk" | "es", Record<"signOut" | "signedInAgain" | "changes" | "privateUrl", string>> = {
+  uk: {
+    signOut: "Вийти з Email",
+    signedInAgain: "Знову виконано вхід у Email",
+    changes: "Не вдалося прочитати зміни в Schedule: permission denied",
+    privateUrl:
+      "Віддалений доступ використовує твій обліковий запис bb. Після входу цей bb отримає приватну URL-адресу на кшталт you.getbb.app. Твій код і дані залишаються на цій машині.",
+  },
+  es: {
+    signOut: "Cerrar sesión en Email",
+    signedInAgain: "Sesión iniciada de nuevo en Email",
+    changes: "No se pudieron leer los cambios de Schedule: permission denied",
+    privateUrl:
+      "El acceso remoto usa tu cuenta de bb. Al iniciar sesión, este bb obtiene una URL privada como you.getbb.app. Tu código y tus datos se quedan en esta máquina.",
+  },
+};
+
+describe.each(["uk", "es"] as const)("bb's texts that end in a name, in %s (#161)", (locale) => {
+  it("keeps an account's and a repository's name as written", () => {
+    const button = document.createElement("button");
+    button.append("Sign out of ", "Email");
+    document.body.append(button);
+    const heading = document.createElement("h3");
+    heading.append("Signed in again to ", "Email");
+    document.body.append(heading);
+    const status = render("Couldn't read changes in ", "Schedule", ": ", "permission denied");
+    start(locale);
+    expect(button.textContent).toBe(NAMED_TEXTS[locale].signOut);
+    expect(heading.textContent).toBe(NAMED_TEXTS[locale].signedInAgain);
+    expect(status.textContent).toBe(NAMED_TEXTS[locale].changes);
+  });
+
+  it("reads bb connect's sign-in hint with the private URL as one sentence", () => {
+    const paragraph = document.createElement("p");
+    const url = document.createElement("span");
+    url.append("you.", "getbb.app");
+    paragraph.append("Remote access uses your bb account. Once you sign in, this bb gets a private URL like", " ", url, ". Your code and data stay on this machine.");
+    document.body.append(paragraph);
+    start(locale);
+    expect(paragraph.textContent).toBe(NAMED_TEXTS[locale].privateUrl);
+    expect(url.textContent).toBe("you.getbb.app");
+  });
+});
+
+/**
  * The header of the bulk thread menu (#150), as bb 0.52.0 renders it: one
  * element with two text nodes, the count (`1 thread`, `${n} threads`) and
  * " selected". Per language: what the header reads for 2, 5 and 21 threads.
@@ -770,9 +826,20 @@ describe.each(REGISTRY)("rows of %s with the user's own entry for a piece (#171)
     expect(entries.length).toBeGreaterThan(0);
     for (const entry of entries) {
       for (const english of entry.en.split("|")) {
+        // A row with one translated piece is bb's text nodes of one element
+        // ("Sign out of " and a name): in a span of its own, the piece would
+        // hold the row's every translated piece, and a value from outside
+        // that span never completes a row.
+        const slots = splitMarkers(english)!;
+        const bare = slots.filter((slot) => slot.kind !== "FIXED").length === 1 && entry.trailingSibling !== true;
         const shown = (user?: Readonly<Record<string, string>>) => {
-          const row = rowOf(english, 2, entry.trailingSibling === true);
+          const row = rowOf(english, 2, entry.trailingSibling === true, bare);
           // A fixed slot's value that is a key of the dictionary.
+          if (bare) {
+            slots.forEach((slot, index) => {
+              if (slot.kind === "FIXED") row.childNodes[index * 2]!.textContent = "Settings";
+            });
+          }
           row.querySelectorAll<HTMLElement>('[data-kind="FIXED"]').forEach((span) => (span.textContent = "Settings"));
           document.body.replaceChildren(row);
           const tr = startWith(user);
@@ -784,7 +851,7 @@ describe.each(REGISTRY)("rows of %s with the user's own entry for a piece (#171)
         const plain = shown();
         expect(shown(MINE), english).toEqual(plain);
         // Children: a span per slot, a space between two.
-        splitMarkers(english)!.forEach((slot, index) => {
+        slots.forEach((slot, index) => {
           if (slot.kind === "FIXED") expect(plain[index * 2], english).toBe("Settings");
         });
       }

@@ -51,16 +51,16 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 4746 |
-| kept in English on purpose | 53 |
+| kept in English on purpose | 56 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 247 |
+| templates | 250 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 25 |
-| sentences translated as one unit | 99 |
+| sentences translated as one unit | 103 |
 | window titles | 39 |
 
 ## Strings
@@ -72,8 +72,8 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Couldn't prepare an enrollment command. |
 | [2](strings-02.md) | Couldn't reach getbb.app for a pairing c… | It did not come back to bb |
 | [3](strings-03.md) | It is locked, which usually means a tool… | Plus |
-| [4](strings-04.md) | Port | Stopped manually |
-| [5](strings-05.md) | Stopped shell | ⚡ agent |
+| [4](strings-04.md) | Port | Stop turn |
+| [5](strings-05.md) | Stop workflow | ⚡ agent |
 
 ## Templates
 
@@ -203,6 +203,9 @@ examples of the numbers it is used for.
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Si está activado, las URL de localhost se reescriben para usar el mismo host o dirección IP con que abres BB. Por ejemplo: `{name}` → `{name2}` |
 | Archived `{n}` thread<br>Archived `{n}` threads | **1:** `{n}` hilo archivado<br>**1000000, 0, 2, 3:** `{n}` hilos archivados |
 | Plugin: `{name}` | Plugin: `{name}` |
+| Signed in with an API key, `{n}` model<br>Signed in with an API key, `{n}` models | **1:** Sesión iniciada con una clave de API, `{n}` modelo<br>**1000000, 0, 2, 3:** Sesión iniciada con una clave de API, `{n}` modelos |
+| Signed in with a subscription, `{n}` model<br>Signed in with a subscription, `{n}` models | **1:** Sesión iniciada con una suscripción, `{n}` modelo<br>**1000000, 0, 2, 3:** Sesión iniciada con una suscripción, `{n}` modelos |
+| Signed in, `{n}` model<br>Signed in, `{n}` models | **1:** Sesión iniciada, `{n}` modelo<br>**1000000, 0, 2, 3:** Sesión iniciada, `{n}` modelos |
 | Uploading `{name}` | Subiendo `{name}` |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb lo antepone a cada rama que crea para un worktree, por ejemplo `{name}`. Déjalo vacío para no usar prefijo. |
 | {label} · paired {label2} | {label} · vinculada {label2} |
@@ -586,6 +589,10 @@ Lines of the English column are spellings of the same sentence.
 | New │ branch | Nueva │ rama | branch picker (project checkout), the item under "Start from:": bb renders "New" and a muted "branch" as two spans |
 | This bb stays signed in to your bb account. Turn remote access on to reach it again │ at `{name}` │ . | Este bb mantiene la sesión iniciada en tu cuenta de bb. Activa el acceso remoto para volver a acceder a él │ en `{name}` │ . | Settings → bb connect, remote access off: bb's sentence, the address of this bb, and the period are three text nodes |
 | This bb stays signed in to your bb account. Turn remote access on to reach it again │ . | Este bb mantiene la sesión iniciada en tu cuenta de bb. Activa el acceso remoto para volver a acceder a él │ . | Settings → bb connect, remote access off, before this bb has an address: the sentence and the period |
+| Remote access uses your bb account. Once you sign in, this bb gets a private URL like │ \[…\] │ \[…\] │ . Your code and data stay on this machine. | El acceso remoto usa tu cuenta de bb. Al iniciar sesión, este bb obtiene una URL privada como │ \[…\] │ \[…\] │ . Tu código y tus datos se quedan en esta máquina. | Settings → bb connect, signed out: the sentence, then "you." and this server's domain in a code span, then the rest of the sentence; both stay as bb writes them |
+| Sign out of │ \[…\] | Cerrar sesión en │ \[…\] | Settings → Plugins → bb harness: the button that confirms signing out; bb writes "Sign out of " and the provider's or the account's name as two text nodes, and the name stays as written |
+| Signed in again to │ \[…\] | Sesión iniciada de nuevo en │ \[…\] | Account Pooler: the heading after signing in to an account again; the account's label stays as written |
+| Couldn't read changes in │ \[…\] │ : │ \[…\] | No se pudieron leer los cambios de │ \[…\] │ : │ \[…\] | Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | **1:** `{n}` hilo │ seleccionado<br>**1000000, 0, 2, 3:** `{n}` hilos │ seleccionados | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | ¿Abrir │ \[…\] │ y descartar los cambios sin guardar? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
 | `{n}` │ to fix | `{n}` │ por corregir | Settings → Machines → a machine → Provider CLIs: the badge that links to the updates; bb renders the count and " to fix" as two text nodes |

@@ -34,6 +34,7 @@
 | .pdf files | .pdf 文件 |  | `src/bb-0.51-01.json` |
 | 1 attachment | 1 个附件 | QueuedMessagesList (aria-label) | `src/bb-0.51-12.json` |
 | 1 day | 1 天 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| 1 file | 1 个文件 | plugin git (text) | `src/bb-0.52-04.json` |
 | 1 machine | 1 台机器 | ProjectsSettingsSection (text) | `src/bb-0.51-11.json` |
 | 1 machine, all in sync | 1 台机器，全部已同步 |  | `src/bb-0.51-01.json` |
 | 1 open task | 1 个未完成任务 | plugin tasks (label) | `src/bb-0.51-11.json` |
@@ -116,6 +117,7 @@
 | Account Pooler \[Experimental\] | Account Pooler \[实验性\] | marketplace, plugin account-pool, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Account Pooler, push notifications, and a new plugin catalog | Account Pooler、推送通知和全新插件目录 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | Account priority | 账号优先级 | plugin account-pool (aria-label) | `src/bb-0.51-01.json` |
+| Account selection | 账号选择 | plugin account-pool (label, triggerAriaLabel) | `src/bb-0.52-04.json` |
 | Accounts and usage. | 账号与用量。 |  | `src/bb-0.51-01.json` |
 | ACP provider | ACP 提供商 | thread-and-compose (ariaLabel) | `src/bb-0.51-05.json` |
 | ACP providers | ACP 提供商 | marketplace, plugin plugin-api-docs, plugin provider-acp (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
@@ -143,8 +145,10 @@
 | Add a task management system | 添加任务管理系统 |  | `src/bb-0.51-01.json` |
 | Add account | 添加账号 | plugin account-pool (text) | `src/bb-0.51-01.json` |
 | Add address | 添加地址 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Add an account to | 添加账号到 | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-04.json` |
 | Add an Anthropic API key | 添加 Anthropic API 密钥 | plugin account-pool (title) | `src/bb-0.51-01.json` |
 | Add another | 再添加一个 | plugin account-pool (text) | `src/bb-0.51-01.json` |
+| Add another account | 添加其他账号 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Add another machine | 添加另一台机器 | OnboardingFirstRun (title) | `src/bb-0.51-07.json` |
 | Add API key | 添加 API 密钥 | plugin account-pool (text) | `src/bb-0.51-01.json` |
 | Add API key… | 添加 API 密钥… | plugin account-pool (text) | `src/bb-0.51-01.json` |
@@ -305,6 +309,7 @@
 | Always allow | 始终允许 | ApplicationUrlDialogView, plugin provider-codex (text) | `src/bb-0.51-05.json` |
 | Always allowed | 始终允许 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Always show chats waiting for you | 始终显示等待你的对话 |  | `src/bb-0.51-01.json` |
+| Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers. | 始终从列表中仍有余量的最靠前账号开始，这样它一恢复，池就会回到它。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | 一个在 bb 服务器内运行、通过自身工具访问你的机器的智能体，因此对话无需项目和机器即可开始。会把 bb harness 加入模型选择器；请在“设置 → 插件 → bb harness”中登录模型提供商。关闭时，bb harness 对话可以查看，但无法继续。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | 生成表达式描述时出错。请检查 cron 表达式语法。 | plugin automations (text) | `src/bb-0.51-01.json` |
 | Annotate elements | 批注元素 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -358,7 +363,6 @@
 | Archive worktree | 归档工作树 |  | `src/bb-0.51-01.json` |
 | Archive, move to cold storage or delete inactive threads across all projects. Changes save automatically. | 在所有项目中归档、移入冷存储或删除不活跃的对话。更改会自动保存。 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | Archived | 已归档 | SettingsSidebar, SettingsView, ThreadInfoEntries +3 (text, label) | `src/bb-0.51-12.json` |
-| Archived 1 thread | 已归档 1 个对话 |  | `src/bb-0.51-01.json` |
 | Archived days before moving to cold storage, or never | 归档多少天后移入冷存储，或 never 表示从不 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | Archived thread | 已归档的对话 | plugin-frontend (aria-label) | `src/bb-0.51-07.json` |
 | Archived thread files deleted | 已删除已归档对话的文件 | plugin storage-retention (archivedFileCleanup) | `src/bb-0.51-10.json` |
@@ -469,6 +473,7 @@
 | Back (Esc) | 返回（Esc） | plugin tasks (aria-label) | `src/bb-0.51-11.json` |
 | Back to active child threads | 返回活跃的子对话 | thread-detail (aria-label) | `src/bb-0.51-13.json` |
 | Back to app | 返回应用 | app-command-metadata, index (label, text) | `src/bb-0.51-05.json` |
+| Back to first | 回到第一个 | plugin account-pool (first) | `src/bb-0.52-04.json` |
 | Background activity | 后台活动 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Background agent | 后台智能体 | thread-detail (label) | `src/bb-0.51-13.json` |
 | Background agent failed: | 后台智能体失败： | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -516,6 +521,7 @@
 | BB development | BB 开发 | plugin storage-retention (label) | `src/bb-0.51-10.json` |
 | BB development storage | BB 开发存储 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
 | bb finds your tools: | bb 找到了你的工具： |  | `src/bb-0.51-01.json` |
+| bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it. | bb harness 是面向早期体验者的功能，目前已关闭。要登录并使用它，请在“设置 → 实验功能”中开启 bb harness。 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | bb hit an error and stopped | bb 遇到错误并已停止 | index (text) | `src/bb-0.51-05.json` |
 | bb is a developer tool. It is not directed at children under 13, and we do not knowingly collect their data. | bb 是一款开发者工具，不面向 13 岁以下儿童，我们不会有意收集他们的数据。 |  | `src/bb-0.51-01.json` |
 | bb is free and open source (MIT) | bb 免费且开源（MIT） |  | `src/bb-0.51-01.json` |
@@ -528,6 +534,8 @@
 | BB preview | BB 预览 | ExperimentalFileLinkMenu (text) | `src/bb-0.51-05.json` |
 | bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs plugin code. | bb 从这些市场读取插件目录。添加市场时会验证并缓存其目录，绝不会安装插件代码。 |  | `src/bb-0.51-01.json` |
 | bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs, updates, or runs plugin code. | bb 从这些插件市场读取插件目录。添加时会验证并缓存其目录，绝不会安装、更新或运行插件代码。 | SettingsView (text) | `src/bb-0.51-12.json` |
+| bb reads this worktree's changes once it is available. | 此工作树可用后，bb 会读取其更改。 | plugin git (text) | `src/bb-0.52-04.json` |
+| bb reads this worktree's changes once the machine is resumed. | 机器恢复后，bb 会读取此工作树的更改。 | plugin git (text) | `src/bb-0.52-04.json` |
 | bb runs on your own machines. Your prompts, your code, and your files go to the bb server that you run, and from there to the AI provider that you choose. They do not come to us. | bb 运行在你自己的机器上。你的提示词、代码和文件会发送到你运行的 bb 服务器，再从那里发送到你选择的 AI 提供商，不会发送给我们。 |  | `src/bb-0.51-01.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb 已保存配对，但 getbb.app 尚未返回你的账号。bb 会继续重试。 | plugin bb-account (profile\_unavailable) | `src/bb-0.51-08.json` |
 | bb sidebar grouped by machine, with threads running on two computers | 按机器分组的 bb 侧边栏，在两台电脑上运行对话 |  | `src/bb-0.51-01.json` |
@@ -1004,14 +1012,5 @@
 | Commands | 命令 | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.51-05.json` |
 | Commands and shortcuts. | 命令与快捷键。 |  | `src/bb-0.51-01.json` |
 | Commands without the wait: | 无需等待的命令： |  | `src/bb-0.51-01.json` |
-| Comment | 评论 | plugin github, plugin tasks (aria-label, text) | `src/bb-0.51-09.json` |
-| Comment body cannot be empty | 评论内容不能为空 | plugin tasks (message) | `src/bb-0.51-11.json` |
-| commented | 发表了评论<br>*only as the word of bb's markup "github-review-state"* | the GitHub plugin: a review's state after the reviewer's login, in a pull request's activity and in its list of reviewers (#221) | `context.json` |
-| Comments and blank lines are ignored. | 注释和空行会被忽略。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
-| Commit | 提交 | plugin git (label, title) | `src/bb-0.51-09.json` |
-| Commit + squash merge | 提交 + Squash 合并 |  | `src/bb-0.51-01.json` |
-| Commit and squash merge | 提交并 Squash 合并 |  | `src/bb-0.51-01.json` |
-| Commit changes | 提交更改 | plugin git (text) | `src/bb-0.51-01.json` |
-| Commit created | 提交已创建 | plugin git (text) | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

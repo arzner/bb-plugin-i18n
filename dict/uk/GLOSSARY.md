@@ -892,7 +892,7 @@ shared chunks.
 | failover order | порядок перемикання при збої |
 | metered fallback (an API key in the pool) | платний резервний варіант |
 | Rotate (a machine's token) | Замінити: «Заміни токен, якщо він міг витекти» |
-| Account selection: Stay until limit, Back to first, Spread load, Expiring quota first | Вибір облікового запису: Залишатися до ліміту, Повертатися до першого, Розподіляти навантаження, Спершу квота, що спливає |
+| Account selection: Stay until limit, Back to first, Spread load, Expiring quota first (the select is 160 px wide, about 110 px for the text) | Вибір облікового запису: До ліміту, До першого, Розподіляти, За скиданням |
 | &lt;model&gt; 7 day (a usage window of one model family) | Opus за 7 днів |
 | expose (a port, a dev server) | відкрити доступ: «Відкрити доступ до порту»; «Спільні порти» |
 | run (an automation's run) / Run now | запуск / Запустити зараз |
@@ -903,6 +903,7 @@ shared chunks.
 | Unified / Split (the diff view) | Об’єднаний / Розділений |
 | whitespace (in a diff) | пробіли: «Приховати пробіли» |
 | Change status, currently &lt;status&gt; (a task's status button) | Змінити статус, зараз: Готово |
+| Signed in with an API key / with a subscription, &lt;n&gt; models (bb harness's sign-in status, one text) | Вхід виконано з API-ключем, 3 моделі; …, але цей провайдер не має моделей для такого способу входу |
 
 A sentence bb splits before a link or a value ("Finish signing in on" +
 the link, "Sign out of" + the provider, "Waiting for you to authorize…
@@ -910,3 +911,12 @@ expires in" + the time) is translated so that the value reads right after
 it: «Заверши вхід на», «Вийти з», «… спливає через». bb connect's
 remote-access-off sentence is two rows (`rows.json`): «… щоб знову
 зв’язатися з ним за адресою me.getbb.app.»
+
+A name bb puts after its own words (the account after "Sign out of" and
+"Signed in again to", the repository after "Couldn't read changes in") is a
+fixed slot of a row, so an account named "Email" stays "Email". Two texts
+stay English on purpose, so the line does not mix languages: the link
+"Revoke a device you no longer use" inside bb connect's English message
+about the machine limit, and the hub line of the Account Pooler ("Hub not
+accepting · 0 in flight · used by …", its "not accepting" and "·
+refreshing…").

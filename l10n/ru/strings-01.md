@@ -37,6 +37,7 @@
 | .toBeCloseTo(8.99); | *kept in English on purpose* |  | `src/wave2-07.json` |
 | 1 attachment | 1 вложение | QueuedMessagesList (aria-label) | `src/bb-0.50.json` |
 | 1 day | 1 день | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| 1 file | 1 файл | plugin git (text) | `src/bb-0.52-04.json` |
 | 1 machine | 1 машина | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | 1 machine, all in sync | 1 машина, всё синхронизировано |  | `src/wave3.json` |
 | 1 open task | 1 открытая задача | plugin tasks (label) | `src/bb-0.50-plugins.json` |
@@ -121,6 +122,7 @@
 | Account Pooler \[Experimental\] | Account Pooler \[Экспериментально\] | marketplace, plugin account-pool, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave6.json` |
 | Account Pooler, push notifications, and a new plugin catalog | Account Pooler, push-уведомления и новый каталог плагинов | SettingsView (headline) | `src/bb-0.50.json` |
 | Account priority | Приоритет аккаунта | plugin account-pool (aria-label) | `src/bb-0.50-plugins.json` |
+| Account selection | Выбор аккаунта | plugin account-pool (label, triggerAriaLabel) | `src/bb-0.52-04.json` |
 | Accounts and usage. | Аккаунты и расход. |  | `src/wave6.json` |
 | ACP provider | ACP-провайдер | thread-and-compose (ariaLabel) | `src/bb-0.50.json` |
 | ACP providers | Провайдеры ACP | marketplace, plugin plugin-api-docs, plugin provider-acp (displayName, firstParty, manifest.name) | `core.json` |
@@ -151,8 +153,10 @@
 | Add a task management system | Добавить систему управления задачами |  | `src/wave2-02.json` |
 | Add account | Добавить аккаунт | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Add address | Добавить адрес | AddMachineDialog (text) | `src/bb-0.51.json` |
+| Add an account to | Добавить аккаунт для | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-04.json` |
 | Add an Anthropic API key | Добавить API-ключ Anthropic | plugin account-pool (title) | `src/bb-0.50-plugins.json` |
 | Add another | Добавить ещё | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
+| Add another account | Добавить ещё аккаунт | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Add another machine | Добавить другую машину | OnboardingFirstRun (title) | `src/wave6.json` |
 | Add API key | Добавить API-ключ | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Add API key… | Добавить API-ключ… | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
@@ -321,6 +325,7 @@
 | Always allow | Всегда разрешать | ApplicationUrlDialogView, plugin provider-codex (text) | `src/bb-0.50.json` |
 | Always allowed | Всегда разрешены | SettingsView (text) | `src/bb-0.50.json` |
 | Always show chats waiting for you | Всегда показывать чаты, ждущие тебя |  | `src/wave5.json` |
+| Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers. | Всегда начинать с самого верхнего аккаунта в списке, у которого есть запас, чтобы пул возвращался к нему, как только он восстановится. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | An active promo on an empty | Активная акция на пустую |  | `src/wave2-07.json` |
 | An agent that runs inside the bb server and reaches your machines through its tools, so a thread needs no project and no machine to start. Adds bb harness to the model picker; sign in to a model provider under Settings → Plugins → bb harness. While this is off, bb harness threads can be read but not continued. | Агент, который работает внутри сервера bb и достаёт до твоих машин через свои инструменты, поэтому для старта треду не нужны ни проект, ни машина. Добавляет bb harness в выбор модели; войти к провайдеру модели можно в «Настройки» → «Плагины» → bb harness. Пока это выключено, треды bb harness можно читать, но не продолжать. | SettingsView (description) | `src/bb-0.52-01.json` |
 | An error occurred when generating the expression description. Check the cron expression syntax. | Не удалось сформировать описание выражения. Проверь синтаксис cron-выражения. | plugin automations (text) | `src/bb-0.50-plugins.json` |
@@ -381,7 +386,6 @@
 | Archive worktree | Рабочее дерево в архив |  | `core.json` |
 | Archive, move to cold storage or delete inactive threads across all projects. Changes save automatically. | Архивировать, переносить в холодное хранилище или удалять неактивные треды во всех проектах. Изменения сохраняются автоматически. | plugin storage-retention (description) | `src/bb-0.51.json` |
 | Archived | В архиве | SettingsSidebar, SettingsView, ThreadInfoEntries +3 (text, label) | `core.json` |
-| Archived 1 thread | 1 тред перемещён в архив |  | `src/wave2-07.json` |
 | Archived days before moving to cold storage, or never | Дней в архиве до переноса в холодное хранилище (never — не переносить) | plugin storage-retention (description) | `src/bb-0.51.json` |
 | Archived thread | Тред в архиве | plugin-frontend (aria-label) | `src/bb-0.50.json` |
 | Archived thread files deleted | Файлы тредов из архива удалены | plugin storage-retention (archivedFileCleanup) | `src/bb-0.50-plugins.json` |
@@ -495,6 +499,7 @@
 | Back (Esc) | Назад (Esc) | plugin tasks (aria-label) | `src/wave5.json` |
 | Back to active child threads | Назад к активным дочерним тредам | thread-detail (aria-label) | `src/bb-0.50.json` |
 | Back to app | Назад в приложение | app-command-metadata, index (label, text) | `core.json` |
+| Back to first | К первому | plugin account-pool (first) | `src/bb-0.52-04.json` |
 | Background activity | Фоновая активность | thread-detail (text) | `src/wave2-07.json` |
 | Background agent | Фоновый агент | thread-detail (label) | `src/batch2.json` |
 | Background agent failed: | Фоновый агент завершился с ошибкой: | thread-detail (text) | `src/wave2-04.json` |
@@ -545,6 +550,7 @@
 | BB development | Разработка BB | plugin storage-retention (label) | `src/bb-0.50-plugins.json` |
 | BB development storage | Хранилище разработки BB | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
 | bb finds your tools: | bb находит твои инструменты: |  | `src/wave5.json` |
+| bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it. | bb harness — функция для ранних последователей, и сейчас она выключена. Чтобы войти и пользоваться им, включи bb harness в «Настройки» → «Эксперименты». | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | bb hit an error and stopped | bb столкнулся с ошибкой и остановился | index (text) | `src/batch4.json` |
 | bb is a developer tool. It is not directed at children under 13, and we do not knowingly collect their data. | bb — инструмент для разработчиков. Он не предназначен для детей младше 13 лет, и мы сознательно не собираем их данные. |  | `src/wave2-11.json` |
 | bb is free and open source (MIT) | bb бесплатен и имеет открытый исходный код (MIT) |  | `src/wave2-11.json` |
@@ -557,6 +563,8 @@
 | BB preview | Предпросмотр BB | ExperimentalFileLinkMenu (text) | `src/batch2.json` |
 | bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs plugin code. | bb читает каталоги плагинов из этих маркетплейсов. Добавление проверяет и кэширует каталог, но не устанавливает код плагина. |  | `core.json` |
 | bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs, updates, or runs plugin code. | bb считывает каталоги плагинов из этих маркетплейсов. При добавлении маркетплейса его каталог проверяется и кэшируется; код плагинов при этом никогда не устанавливается, не обновляется и не запускается. | SettingsView (text) | `src/wave2-11.json` |
+| bb reads this worktree's changes once it is available. | bb прочитает изменения этого рабочего дерева, как только оно станет доступно. | plugin git (text) | `src/bb-0.52-04.json` |
+| bb reads this worktree's changes once the machine is resumed. | bb прочитает изменения этого рабочего дерева, как только машина будет возобновлена. | plugin git (text) | `src/bb-0.52-04.json` |
 | bb ru | *same as English* |  | `src/wave2-11.json` |
 | bb runs on your own machines. Your prompts, your code, and your files go to the bb server that you run, and from there to the AI provider that you choose. They do not come to us. | bb работает на твоих машинах. Твои промпты, код и файлы отправляются на запущенный тобой сервер bb, а оттуда — выбранному тобой провайдеру ИИ. К нам они не поступают. |  | `src/wave2-11.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb сохранил сопряжение, но getbb.app ещё не вернул твой аккаунт. bb продолжает попытки. | plugin bb-account (profile\_unavailable) | `src/bb-0.50-plugins.json` |
@@ -1006,13 +1014,5 @@
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | Только режим кода: агент пишет скрипты, которые вызывают инструменты. Оба: он также может вызывать каждый инструмент напрямую. Только напрямую: без скриптов. Изменение применяется со следующего сообщения треда. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
 | Code theme JSON must include a non-empty name | JSON темы кода должен содержать непустое имя | index (message) | `src/bb-0.50.json` |
 | Code theme names may use letters, digits, '.', '\_', ':', and '-' and cannot start with '.' | Имя темы кода может содержать буквы, цифры, «.», «\_», «:» и «-» и не может начинаться с «.» | index (text) | `src/bb-0.50.json` |
-| Codex | *same as English* | plugin account-pool (text, label, title) | `src/wave2-01.json` |
-| Codex 0.145.0 → 0.146.0 | *same as English* |  | `src/wave2-08.json` |
-| Codex account | Аккаунт Codex | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
-| Codex account could not be saved. Start again. | Не удалось сохранить аккаунт Codex. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
-| Codex and Claude Code updates available | Доступны обновления Codex и Claude Code |  | `src/wave5.json` |
-| Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
-| Codex authorization was declined. Start again. | Авторизация Codex отклонена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
-| Codex is authenticated with an API key, which has no subscription usage limits. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. | plugin provider-codex (message) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)
