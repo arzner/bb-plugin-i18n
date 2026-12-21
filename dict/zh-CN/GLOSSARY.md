@@ -826,3 +826,7 @@ colon (#34).
 Separators the user types stay half-width (#332): the Git panel's file filter
 splits on ",", so its example reads “筛选文件，例如 *.md, docs/**, !*.test.ts” with ", " between the patterns,
 not “、”.
+
+bb's other spaces at the edges of its text nodes stay too, like the one after a
+full-width colon above
+("中心节点 正在接受请求", "每个新代码只能使用一次。 你可以…").

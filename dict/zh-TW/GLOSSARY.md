@@ -1029,3 +1029,10 @@ Kept English on purpose, so that a line does not mix languages: bb connect's
 line about the machine limit, whose link "Revoke a device you no longer use"
 has an empty value (a row cannot cross a link, #164), and the tail " and try
 again." after the link "Get a new code" of a rejected pairing.
+
+bb's own spaces at the edges of its text nodes stay where a row reads them
+("中樞 正在接受要求", "每個新代碼只能使用一次。 你可以…"): bb writes "Hub " and
+the space between the two sentences of the pairing note as text of its own,
+and a row never removes them (README, "Sentences split into pieces"). An
+exception to Typography rules 1 and 3, until a native reviewer chooses
+otherwise (#102).

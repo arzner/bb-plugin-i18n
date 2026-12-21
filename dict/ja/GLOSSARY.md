@@ -911,3 +911,7 @@ colon (#77).
 Separators the user types stay half-width (#332): the Git panel's file filter
 splits on ",", so its example reads 「ファイルをフィルター（例：*.md, docs/**, !*.test.ts）」 with ", " between the patterns,
 not 「、」.
+
+bb's other spaces at the edges of its text nodes stay too, like the one after a
+full-width colon above
+("ハブ 受付中", "…1回だけ使えます。 スマートフォンの…").
