@@ -654,7 +654,7 @@ const NAMED_TEXTS: Record<"uk" | "es" | "zh-TW", Record<"signOut" | "signedInAga
     signOut: "登出 Email",
     signedInAgain: "已重新登入 Email",
     connected: "已連線 Email",
-    changes: "無法讀取 Schedule的變更: permission denied",
+    changes: "無法讀取變更，位置為 Schedule，原因為 permission denied",
     privateUrl: "遠端存取使用你的 bb 帳號。登入後，此 bb 會取得一個私人 URL，例如 you.getbb.app。程式碼和資料會保留在這台機器上。",
   },
 };

@@ -1378,6 +1378,19 @@ describe.each(["uk", "es"] as const)("bb 0.52.0 chunk and runtime strings in %s 
   });
 });
 
+describe("strings zh-TW keeps English so their lines do not mix languages (#161)", () => {
+  // bb connect's link inside an English message ("Your <x> account has
+  // reached its machine limit. <link> in the dashboard, then try again."),
+  // and the Account Pooler hub's line "Hub accepting · 0 in flight · used by
+  // … · refreshing…", whose other pieces bb writes in English.
+  const matcher = compilePatterns("zh-TW", PATTERNS["zh-TW"]);
+  for (const english of ["Revoke a device you no longer use", "not accepting", "· refreshing…"]) {
+    it(`leaves "${english}" as it is`, () => {
+      expect(translateValue(DICTIONARIES["zh-TW"], english, matcher) ?? english).toBe(english);
+    });
+  }
+});
+
 describe("machine types Laptop and Cloud, and Desktop for both meanings (#148)", () => {
   // bb 0.52.0 labels a machine's kind with {laptop: "Laptop", desktop:
   // "Desktop", server: "Server", cloud: "Cloud"}: the Machine type select in

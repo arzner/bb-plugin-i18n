@@ -599,7 +599,7 @@ Lines of the English column are spellings of the same sentence.
 | Sign out of │ \[…\] | 登出 │ \[…\] | Settings → Plugins → bb harness: the button that confirms signing out; bb writes "Sign out of " and the provider's or the account's name as two text nodes, and the name stays as written |
 | Signed in again to │ \[…\] | 已重新登入 │ \[…\] | Account Pooler: the heading after signing in to an account again; the account's label stays as written |
 | Connected │ \[…\] | 已連線 │ \[…\] | Account Pooler: the heading after signing in to a new account; the account's label stays as written |
-| Couldn't read changes in │ \[…\] │ : │ \[…\] | 無法讀取 │ \[…\] │ 的變更: │ \[…\] | Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written |
+| Couldn't read changes in │ \[…\] │ : │ \[…\] | 無法讀取變更，位置為 │ \[…\] │ ，原因為 │ \[…\] | Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written |
 
 ## Window titles
 

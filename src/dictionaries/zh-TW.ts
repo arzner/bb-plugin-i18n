@@ -5333,5 +5333,5 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Sign out of__BB_FIXED_B__", text: "__BB_NODE_A__登出 __BB_FIXED_B__", note: "Settings → Plugins → bb harness: the button that confirms signing out; bb writes \"Sign out of \" and the provider's or the account's name as two text nodes, and the name stays as written" },
   { en: "__BB_NODE_A__Signed in again to__BB_FIXED_B__", text: "__BB_NODE_A__已重新登入 __BB_FIXED_B__", note: "Account Pooler: the heading after signing in to an account again; the account's label stays as written" },
   { en: "__BB_NODE_A__Connected__BB_FIXED_B__", text: "__BB_NODE_A__已連線 __BB_FIXED_B__", note: "Account Pooler: the heading after signing in to a new account; the account's label stays as written" },
-  { en: "__BB_NODE_A__Couldn't read changes in__BB_FIXED_B____BB_NODE_C__:__BB_FIXED_D__", text: "__BB_NODE_A__無法讀取 __BB_FIXED_B____BB_NODE_C__的變更: __BB_FIXED_D__", note: "Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written" },
+  { en: "__BB_NODE_A__Couldn't read changes in__BB_FIXED_B____BB_NODE_C__:__BB_FIXED_D__", text: "__BB_NODE_A__無法讀取變更，位置為 __BB_FIXED_B____BB_NODE_C__，原因為 __BB_FIXED_D__", note: "Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written" },
 ];
