@@ -6238,6 +6238,18 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} of {n2} changed files match the filter", text: "Zum Filter passende geänderte Dateien: {n} von {n2}" },
   { en: "{n} of {n2}+ changed files match the filter", text: "Zum Filter passende geänderte Dateien: {n} von {n2}+" },
   { en: "No files match “{name}”", text: "Keine Dateien passen zu „{name}“" },
+  { en: "{n} star|{n} stars", text: "{n} Stern|{n} Sterne" },
+  { en: "{n}K stars", text: "{n}K Sterne" },
+  { en: "{n}M stars", text: "{n}M Sterne" },
+  { en: "{n}K installs", text: "{n}K Installationen" },
+  { en: "{n}M installs", text: "{n}M Installationen" },
+  { en: "No skills match \"{name}\"", text: "Keine Skills passen zu „{name}“" },
+  { en: "No skills match \"{name}\" with these filters.", text: "Keine Skills passen zu „{name}“ mit diesen Filtern." },
+  { en: "No skills.sh resources match \"{name}\"", text: "Keine Ressourcen von skills.sh passen zu „{name}“" },
+  { en: "No plugins match \"{name}\"", text: "Keine Plugins passen zu „{name}“" },
+  { en: "No plugins match \"{name}\" with these filters.", text: "Keine Plugins passen zu „{name}“ mit diesen Filtern." },
+  { en: "Delete \"{name}\" from its current location? This cannot be undone.", text: "„{name}“ von seinem aktuellen Ort löschen? Diese Aktion lässt sich nicht rückgängig machen." },
+  { en: "{n} plugins listed. Adding a marketplace installs nothing.", text: "{n} Plugin gelistet. Ein Marktplatz installiert beim Hinzufügen nichts.|{n} Plugins gelistet. Ein Marktplatz installiert beim Hinzufügen nichts." },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -6306,6 +6318,25 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Enable {name}", text: "Marktplatz „{name}“ aktivieren", place: "marketplace" },
   { en: "Refresh {name}", text: "Marktplatz „{name}“ aktualisieren", place: "marketplace" },
   { en: "Remove {name}", text: "Marktplatz „{name}“ entfernen", place: "marketplace" },
+  { en: "Copy skill path: {name}", text: "Skill-Pfad kopieren: {name}", place: "skill" },
+  { en: "Open {name} in a new tab", text: "{name} in neuem Tab öffnen", place: "skill" },
+  { en: "Read by {name}", text: "Gelesen von {name}", place: "skill" },
+  { en: "Bundled with {name}", text: "Mit {name} ausgeliefert", place: "skill" },
+  { en: "by {name}", text: "von {name}", place: "skill" },
+  { en: "Failed to load {name}.", text: "{name} konnte nicht geladen werden.", place: "skill" },
+  { en: "Loading {name}", text: "Skill „{name}“ wird geladen", place: "skill" },
+  { en: "{name} is BB Official", text: "Skill „{name}“ ist BB Official", place: "skill" },
+  { en: "{name} is shared by {label}", text: "Skill „{name}“ wird von {label} geteilt", place: "skill" },
+  { en: "{name} is imported from {label}", text: "Skill „{name}“ ist aus {label} importiert", place: "skill" },
+  { en: "{name} is included with {name2} plugin, read by {label}", text: "Skill „{name}“ ist im Plugin „{name2}“ enthalten, gelesen von {label}", place: "skill" },
+  { en: "{name} is included with {name2} ({label} plugin)", text: "Skill „{name}“ ist im Plugin „{name2}“ enthalten ({label}-Plugin)", place: "skill" },
+  { en: "Disable {name} (error, not running)", text: "Plugin „{name}“ deaktivieren (Fehler, läuft nicht)", place: "plugin" },
+  { en: "Disable {name} (incompatible, not running)", text: "Plugin „{name}“ deaktivieren (inkompatibel, läuft nicht)", place: "plugin" },
+  { en: "Disable {name} (missing, not running)", text: "Plugin „{name}“ deaktivieren (fehlt, läuft nicht)", place: "plugin" },
+  { en: "Turn on {name}", text: "Plugin „{name}“ einschalten", place: "plugin" },
+  { en: "Turn off {name}", text: "Plugin „{name}“ ausschalten", place: "plugin" },
+  { en: "Added {name}", text: "Marktplatz „{name}“ hinzugefügt", place: "marketplace" },
+  { en: "Remove {name}?", text: "Marktplatz „{name}“ entfernen?", place: "marketplace" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
@@ -6483,4 +6514,6 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__used__BB_NODE_B__{n} min ago", text: "__BB_NODE_A__verwendet __BB_NODE_B__vor {n} Min.", note: "Account Pooler: an account's row in the list, after its state: bb writes \"used \" and the time since the account was last used (`zn`: \"just now\", \"<n> min ago\", \"<n>h ago\", \"<n>d ago\") as two text nodes (#306); under an hour" },
   { en: "__BB_NODE_A__used__BB_NODE_B__{n}h ago", text: "__BB_NODE_A__verwendet __BB_NODE_B__vor {n} Std.", note: "Account Pooler: an account's row in the list, after its state: bb writes \"used \" and the time since the account was last used (`zn`: \"just now\", \"<n> min ago\", \"<n>h ago\", \"<n>d ago\") as two text nodes (#306); under a day" },
   { en: "__BB_NODE_A__used__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__verwendet __BB_NODE_B__vor {n} Tag|__BB_NODE_A__verwendet __BB_NODE_B__vor {n} Tagen", note: "Account Pooler: an account's row in the list, after its state: bb writes \"used \" and the time since the account was last used (`zn`: \"just now\", \"<n> min ago\", \"<n>h ago\", \"<n>d ago\") as two text nodes (#306); a day or more" },
+  { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin.", text: "__BB_NODE_A__Enthalten in __BB_NODE_B__Plugin „{name}“.", note: "skills plugin: the tooltip of a skill's \"Included\" badge, \"Included with\", the plugin's icon, then bb's words for the plugin's id and \" plugin.\" (#245)" },
+  { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin, read by {name2}.", text: "__BB_NODE_A__Enthalten in __BB_NODE_B__Plugin „{name}“, gelesen von {name2}.", note: "skills plugin: the tooltip of a shared skill's \"Included\" badge, \"Included with\", an icon, then the plugin and the providers that read the skill (#245)" },
 ];

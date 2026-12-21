@@ -1298,7 +1298,8 @@ export const ACCOUNT_PLAN_FALLBACKS: readonly string[] = ["API key", "OAuth"];
  * skill's page: each of the two plugins renders an `h1` in one place only,
  * its resource page's header, whose title is the automation's or the
  * skill's name (the badge after it, "BB Official", is a span), and the
- * title of a skill's card in the skills registry. Each is a
+ * title of a skill's card in the skills registry, and a skill's name in its
+ * row of the library. Each is a
  * key-like word as often as any name ("Settings"). Part of
  * `USER_CONTENT_SELECTOR`.
  */
@@ -1308,6 +1309,13 @@ export const PLUGIN_RESOURCE_NAME_SELECTOR = [
   '[data-bb-plugin="automations"] [data-resource-row] > span:nth-child(2) > button:first-child > span > span:first-child',
   '[data-bb-plugin="automations"] h1.truncate:first-child',
   '[data-bb-plugin="bb--skills"] h1.truncate:first-child',
+  // The path on a skill's page, its button's and its link's text (#245):
+  // a path may read like a label or end in another template's words.
+  '[data-bb-plugin="bb--skills"] button > span.truncate.font-mono:first-child',
+  '[data-bb-plugin="bb--skills"] a[target="_blank"] > span.truncate.font-mono:first-child',
+  // A skill's row in the library (My skills): its name, before the badge
+  // whose hint names it (#245).
+  '[data-bb-plugin="bb--skills"] [data-resource-row] > span:nth-child(2) > button:first-child > span > span:first-child',
   // A skill's card in the registry (the skills plugin's resource card): the
   // empty button over it, then the title, the skill's name (#208).
   '[data-bb-plugin="bb--skills"] div.group > button:first-child:empty + span.pointer-events-none > span.truncate:first-child',

@@ -4680,6 +4680,18 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} of {n2} changed files match the filter", text: "변경된 파일 {n2}개 중 {n}개가 필터와 일치합니다" },
   { en: "{n} of {n2}+ changed files match the filter", text: "변경된 파일 {n2}+개 중 {n}개가 필터와 일치합니다" },
   { en: "No files match “{name}”", text: "“{name}”에 일치하는 파일 없음" },
+  { en: "{n} star|{n} stars", text: "별표 {n}개" },
+  { en: "{n}K stars", text: "별표 {n}K개" },
+  { en: "{n}M stars", text: "별표 {n}M개" },
+  { en: "{n}K installs", text: "설치 {n}K회" },
+  { en: "{n}M installs", text: "설치 {n}M회" },
+  { en: "No skills match \"{name}\"", text: "\"{name}\"에 일치하는 스킬이 없습니다" },
+  { en: "No skills match \"{name}\" with these filters.", text: "이 필터에서 \"{name}\"에 일치하는 스킬이 없습니다." },
+  { en: "No skills.sh resources match \"{name}\"", text: "\"{name}\"에 일치하는 skills.sh 리소스가 없습니다" },
+  { en: "No plugins match \"{name}\"", text: "\"{name}\"에 일치하는 플러그인이 없습니다" },
+  { en: "No plugins match \"{name}\" with these filters.", text: "이 필터에서 \"{name}\"에 일치하는 플러그인이 없습니다." },
+  { en: "Delete \"{name}\" from its current location? This cannot be undone.", text: "\"{name}\" 스킬을 현재 위치에서 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다." },
+  { en: "{n} plugins listed. Adding a marketplace installs nothing.", text: "플러그인 {n}개가 등록되어 있습니다. 마켓플레이스를 추가해도 아무것도 설치되지 않습니다." },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4748,6 +4760,25 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Enable {name}", text: "“{name}” 마켓플레이스 사용", place: "marketplace" },
   { en: "Refresh {name}", text: "“{name}” 마켓플레이스 새로 고침", place: "marketplace" },
   { en: "Remove {name}", text: "“{name}” 마켓플레이스 제거", place: "marketplace" },
+  { en: "Copy skill path: {name}", text: "스킬 경로 복사: {name}", place: "skill" },
+  { en: "Open {name} in a new tab", text: "새 탭에서 {name} 열기", place: "skill" },
+  { en: "Read by {name}", text: "읽는 공급자: {name}", place: "skill" },
+  { en: "Bundled with {name}", text: "{name}에 포함됨", place: "skill" },
+  { en: "by {name}", text: "제공: {name}", place: "skill" },
+  { en: "Failed to load {name}.", text: "파일을 불러오지 못했습니다: {name}.", place: "skill" },
+  { en: "Loading {name}", text: "“{name}” 스킬 불러오는 중", place: "skill" },
+  { en: "{name} is BB Official", text: "“{name}” 스킬은 BB Official입니다", place: "skill" },
+  { en: "{name} is shared by {label}", text: "“{name}” 스킬은 {label}에서 공유됩니다", place: "skill" },
+  { en: "{name} is imported from {label}", text: "“{name}” 스킬은 {label}에서 가져왔습니다", place: "skill" },
+  { en: "{name} is included with {name2} plugin, read by {label}", text: "“{name}” 스킬은 “{name2}” 플러그인에 포함되어 있으며 {label}에서 읽습니다", place: "skill" },
+  { en: "{name} is included with {name2} ({label} plugin)", text: "“{name}” 스킬은 “{name2}” 플러그인({label} 플러그인)에 포함되어 있습니다", place: "skill" },
+  { en: "Disable {name} (error, not running)", text: "“{name}” 플러그인 사용 안 함(오류, 실행 중 아님)", place: "plugin" },
+  { en: "Disable {name} (incompatible, not running)", text: "“{name}” 플러그인 사용 안 함(호환되지 않음, 실행 중 아님)", place: "plugin" },
+  { en: "Disable {name} (missing, not running)", text: "“{name}” 플러그인 사용 안 함(없음, 실행 중 아님)", place: "plugin" },
+  { en: "Turn on {name}", text: "“{name}” 플러그인 켜기", place: "plugin" },
+  { en: "Turn off {name}", text: "“{name}” 플러그인 끄기", place: "plugin" },
+  { en: "Added {name}", text: "“{name}” 마켓플레이스를 추가했습니다", place: "marketplace" },
+  { en: "Remove {name}?", text: "“{name}” 마켓플레이스를 제거하시겠습니까?", place: "marketplace" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
@@ -4917,4 +4948,6 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__used__BB_NODE_B__{n} min ago", text: "__BB_NODE_A__마지막 사용: __BB_NODE_B__{n}분 전", note: "Account Pooler: an account's row in the list, after its state: bb writes \"used \" and the time since the account was last used (`zn`: \"just now\", \"<n> min ago\", \"<n>h ago\", \"<n>d ago\") as two text nodes (#306); under an hour" },
   { en: "__BB_NODE_A__used__BB_NODE_B__{n}h ago", text: "__BB_NODE_A__마지막 사용: __BB_NODE_B__{n}시간 전", note: "Account Pooler: an account's row in the list, after its state: bb writes \"used \" and the time since the account was last used (`zn`: \"just now\", \"<n> min ago\", \"<n>h ago\", \"<n>d ago\") as two text nodes (#306); under a day" },
   { en: "__BB_NODE_A__used__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__마지막 사용: __BB_NODE_B__{n}일 전", note: "Account Pooler: an account's row in the list, after its state: bb writes \"used \" and the time since the account was last used (`zn`: \"just now\", \"<n> min ago\", \"<n>h ago\", \"<n>d ago\") as two text nodes (#306); a day or more" },
+  { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin.", text: "__BB_NODE_A__포함 위치: __BB_NODE_B__“{name}” 플러그인.", note: "skills plugin: the tooltip of a skill's \"Included\" badge, \"Included with\", the plugin's icon, then bb's words for the plugin's id and \" plugin.\" (#245)" },
+  { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin, read by {name2}.", text: "__BB_NODE_A__포함 위치: __BB_NODE_B__“{name}” 플러그인, {name2}에서 읽음.", note: "skills plugin: the tooltip of a shared skill's \"Included\" badge, \"Included with\", an icon, then the plugin and the providers that read the skill (#245)" },
 ];

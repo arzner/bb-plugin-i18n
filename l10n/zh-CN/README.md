@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 224 |
-| hints with the name their place shows | 65 |
+| templates | 236 |
+| hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 81 |
+| sentences translated as one unit | 83 |
 | window titles | 40 |
 
 ## Strings
@@ -314,6 +314,18 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{n}` of `{n2}` changed files match the filter | `{n2}` 个已更改的文件中有 `{n}` 个符合筛选条件 |
 | `{n}` of `{n2}`+ changed files match the filter | `{n2}`+ 个已更改的文件中有 `{n}` 个符合筛选条件 |
 | No files match “`{name}`” | 没有符合“`{name}`”的文件 |
+| `{n}` star<br>`{n}` stars | `{n}` 个星标 |
+| `{n}`K stars | `{n}`K 个星标 |
+| `{n}`M stars | `{n}`M 个星标 |
+| `{n}`K installs | `{n}`K 次安装 |
+| `{n}`M installs | `{n}`M 次安装 |
+| No skills match "`{name}`" | 没有与“`{name}`”匹配的技能 |
+| No skills match "`{name}`" with these filters. | 在这些筛选条件下没有与“`{name}`”匹配的技能。 |
+| No skills.sh resources match "`{name}`" | 没有与“`{name}`”匹配的 skills.sh 资源 |
+| No plugins match "`{name}`" | 没有与“`{name}`”匹配的插件 |
+| No plugins match "`{name}`" with these filters. | 在这些筛选条件下没有与“`{name}`”匹配的插件。 |
+| Delete "`{name}`" from its current location? This cannot be undone. | 要从当前位置删除“`{name}`”吗？此操作无法撤销。 |
+| `{n}` plugins listed. Adding a marketplace installs nothing. | 已列出 `{n}` 个插件。添加插件市场不会安装任何内容。 |
 
 ## Hints with the name their place shows
 
@@ -341,11 +353,11 @@ in its place, never for another label of the same shape.
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | 调整项目“`{name}`”的顺序 |
 | `{name}` actions | a folder's row on a project's settings page | 文件夹“`{name}`”的操作 |
 | `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | 机器“`{name}`”上工作副本的操作 |
-| `{name}` actions | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 插件“`{name}`”的操作 |
-| Enable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 启用插件“`{name}`” |
-| Disable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 停用插件“`{name}`” |
-| `{name}` settings | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 插件“`{name}`”的设置 |
-| Open `{name}` details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 打开插件“`{name}`”的详情 |
+| `{name}` actions | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 插件“`{name}`”的操作 |
+| Enable `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 启用插件“`{name}`” |
+| Disable `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 停用插件“`{name}`” |
+| `{name}` settings | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 插件“`{name}`”的设置 |
+| Open `{name}` details | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 打开插件“`{name}`”的详情 |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | 机器：`{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”的预热工作树 |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | 项目“`{name}`”在机器“`{name2}`”上的预热工作树 |
@@ -361,25 +373,25 @@ in its place, never for another label of the same shape.
 | Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | 移除账号“`{name}`”？ |
 | Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | 重新登录账号“`{name}`” |
 | Open `{name}` | an MCP connection's row | 打开 MCP 连接“`{name}`” |
-| `{name}` actions | the header of a skill's page and its card in the skills registry | 技能“`{name}`”的操作 |
+| `{name}` actions | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 技能“`{name}`”的操作 |
 | Enable `{name}` | an automation's row and the header of its page | 启用自动化“`{name}`” |
 | Disable `{name}` | an automation's row and the header of its page | 停用自动化“`{name}`” |
 | Enable `{name}`. {label} | an automation's row and the header of its page | 启用自动化“`{name}`”。{label} |
 | Disable `{name}`. {label} | an automation's row and the header of its page | 停用自动化“`{name}`”。{label} |
 | `{name}` actions | an automation's row and the header of its page | 自动化“`{name}`”的操作 |
-| `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 打开插件“`{name}`”的详情 |
-| View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 查看插件“`{name}`”的详情 |
-| Install `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 安装插件“`{name}`” |
-| Install `{name}` — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 安装插件“`{name}`”（{label}） |
-| `{name}` installed | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 插件“`{name}`”已安装 |
-| `{name}` installed — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 插件“`{name}`”已安装（{label}） |
-| Cancel installing `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 取消安装插件“`{name}`” |
-| Cancelling `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 正在取消安装插件“`{name}`” |
-| Installing `{name}`. Click to cancel. | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 正在安装插件“`{name}`”。点击即可取消。 |
-| Cancelling the `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | 正在取消安装插件“`{name}`” |
-| View details for `{name}` | the header of a skill's page and its card in the skills registry | 查看技能“`{name}`”的详情 |
-| Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | 将“`{name}`”分叉为新的 bb 技能 |
-| Fork `{name}` | the header of a skill's page and its card in the skills registry | 分叉“`{name}`” |
+| `{name}` plugin details | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 打开插件“`{name}`”的详情 |
+| View details for `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 查看插件“`{name}`”的详情 |
+| Install `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 安装插件“`{name}`” |
+| Install `{name}` — {label} | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 安装插件“`{name}`”（{label}） |
+| `{name}` installed | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 插件“`{name}`”已安装 |
+| `{name}` installed — {label} | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 插件“`{name}`”已安装（{label}） |
+| Cancel installing `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 取消安装插件“`{name}`” |
+| Cancelling `{name}` install | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 正在取消安装插件“`{name}`” |
+| Installing `{name}`. Click to cancel. | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 正在安装插件“`{name}`”。点击即可取消。 |
+| Cancelling the `{name}` install | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 正在取消安装插件“`{name}`” |
+| View details for `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 查看技能“`{name}`”的详情 |
+| Fork `{name}` into a new bb skill | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 将“`{name}`”分叉为新的 bb 技能 |
+| Fork `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 分叉“`{name}`” |
 | Reorder `{name}` | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 调整“`{name}`”的顺序 |
 | Show `{name}` in sidebar | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 在侧边栏中显示“`{name}`” |
 | Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 在页脚显示“`{name}`” |
@@ -389,9 +401,28 @@ in its place, never for another label of the same shape.
 | `{name}` update required | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 需要更新 |
 | Install `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | 安装 `{name}` |
 | Update `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | 更新 `{name}` |
-| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 启用插件市场“`{name}`” |
-| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 刷新插件市场“`{name}`” |
-| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | 移除插件市场“`{name}`” |
+| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | 启用插件市场“`{name}`” |
+| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | 刷新插件市场“`{name}`” |
+| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | 移除插件市场“`{name}`” |
+| Copy skill path: `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 复制技能路径：`{name}` |
+| Open `{name}` in a new tab | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 在新标签页中打开 `{name}` |
+| Read by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 读取的提供商：`{name}` |
+| Bundled with `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 随 `{name}` 附带 |
+| by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 来自 `{name}` |
+| Failed to load `{name}`. | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 无法加载 `{name}`。 |
+| Loading `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 正在加载技能“`{name}`” |
+| `{name}` is BB Official | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 技能“`{name}`”为 BB Official |
+| `{name}` is shared by {label} | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 技能“`{name}`”由 {label} 共享 |
+| `{name}` is imported from {label} | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 技能“`{name}`”导入自 {label} |
+| `{name}` is included with `{name2}` plugin, read by {label} | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 技能“`{name}`”包含于插件“`{name2}`”，由 {label} 读取 |
+| `{name}` is included with `{name2}` ({label} plugin) | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 技能“`{name}`”包含于插件“`{name2}`”（{label} 插件） |
+| Disable `{name}` (error, not running) | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 停用插件“`{name}`”（错误，未运行） |
+| Disable `{name}` (incompatible, not running) | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 停用插件“`{name}`”（不兼容，未运行） |
+| Disable `{name}` (missing, not running) | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 停用插件“`{name}`”（缺失，未运行） |
+| Turn on `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 开启插件“`{name}`” |
+| Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 关闭插件“`{name}`” |
+| Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | 已添加插件市场“`{name}`” |
+| Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | 要移除插件市场“`{name}`”吗？ |
 
 ## The sidebar's usage panel
 
@@ -545,6 +576,8 @@ Lines of the English column are spellings of the same sentence.
 | used │ `{n}` min ago | 上次使用 │ `{n}` 分钟前 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under an hour |
 | used │ `{n}`h ago | 上次使用 │ `{n}` 小时前 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under a day |
 | used │ `{n}`d ago | 上次使用 │ `{n}` 天前 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
+| Included with │ `{name}` plugin. | 包含于 │ 插件“`{name}`”。 | skills plugin: the tooltip of a skill's "Included" badge, "Included with", the plugin's icon, then bb's words for the plugin's id and " plugin." (#245) |
+| Included with │ `{name}` plugin, read by `{name2}`. | 包含于 │ 插件“`{name}`”，由 `{name2}` 读取。 | skills plugin: the tooltip of a shared skill's "Included" badge, "Included with", an icon, then the plugin and the providers that read the skill (#245) |
 
 ## Window titles
 

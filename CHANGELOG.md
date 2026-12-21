@@ -3,6 +3,30 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.67 (bb 0.52.0)
+
+- The skills plugin's texts around a name read in all nine languages
+  (#245), the name as bb wrote it: a skill's badge in its library row and
+  on its page ("<skill> is shared by Claude Code, Codex", "… is included
+  with Bb git (bb plugin)", "… is BB Official", "… is imported from …")
+  and the "Included" badge's tooltip; "Read by <providers>", "Bundled with
+  <provider>"; the registry card's byline "by <source>", its counts
+  ("41 stars", and bb's short "1.2K installs", "3.4M stars"), the
+  placeholder "Loading <skill>" while bb forks it; a file's "Failed to
+  load <path>.", the path's "Copy skill path: …" and "Open … in a new
+  tab"; the delete dialog; and the notes of a search, "No skills match
+  "<search>"" (also the plugin catalog's "No plugins match "<search>"").
+  A skill's name in its library row is kept as written, like its page's
+  heading.
+- Plugin switches that bb words with the plugin's id (#246): an installed
+  plugin's card ("Enable account-pool", "Disable acme (error, not
+  running)") and the header of its settings say the plugin's name as the
+  card or the heading shows it («Включить плагин «Пул аккаунтов»»); the
+  first-run guide's plugin cards ("Turn on <plugin>", "Enable <plugin>");
+  the toast after a marketplace is added ("Added <marketplace>", "<n>
+  plugins listed. Adding a marketplace installs nothing.") and the title
+  of the dialog that removes one, the marketplace's name as written.
+
 ## 0.12.66 (bb 0.52.0)
 
 - Tests only, nothing changes for the user (#301). The check that every

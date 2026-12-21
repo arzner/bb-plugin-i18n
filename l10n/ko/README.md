@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 224 |
-| hints with the name their place shows | 65 |
+| templates | 236 |
+| hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 81 |
+| sentences translated as one unit | 83 |
 | window titles | 40 |
 
 ## Strings
@@ -312,6 +312,18 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{n}` of `{n2}` changed files match the filter | 변경된 파일 `{n2}`개 중 `{n}`개가 필터와 일치합니다 |
 | `{n}` of `{n2}`+ changed files match the filter | 변경된 파일 `{n2}`+개 중 `{n}`개가 필터와 일치합니다 |
 | No files match “`{name}`” | “`{name}`”에 일치하는 파일 없음 |
+| `{n}` star<br>`{n}` stars | 별표 `{n}`개 |
+| `{n}`K stars | 별표 `{n}`K개 |
+| `{n}`M stars | 별표 `{n}`M개 |
+| `{n}`K installs | 설치 `{n}`K회 |
+| `{n}`M installs | 설치 `{n}`M회 |
+| No skills match "`{name}`" | "`{name}`"에 일치하는 스킬이 없습니다 |
+| No skills match "`{name}`" with these filters. | 이 필터에서 "`{name}`"에 일치하는 스킬이 없습니다. |
+| No skills.sh resources match "`{name}`" | "`{name}`"에 일치하는 skills.sh 리소스가 없습니다 |
+| No plugins match "`{name}`" | "`{name}`"에 일치하는 플러그인이 없습니다 |
+| No plugins match "`{name}`" with these filters. | 이 필터에서 "`{name}`"에 일치하는 플러그인이 없습니다. |
+| Delete "`{name}`" from its current location? This cannot be undone. | "`{name}`" 스킬을 현재 위치에서 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다. |
+| `{n}` plugins listed. Adding a marketplace installs nothing. | 플러그인 `{n}`개가 등록되어 있습니다. 마켓플레이스를 추가해도 아무것도 설치되지 않습니다. |
 
 ## Hints with the name their place shows
 
@@ -339,11 +351,11 @@ in its place, never for another label of the same shape.
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | “`{name}`” 프로젝트 순서 변경 |
 | `{name}` actions | a folder's row on a project's settings page | “`{name}`” 폴더 작업 |
 | `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | “`{name}`” 머신의 작업 사본 작업 |
-| `{name}` actions | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 작업 |
-| Enable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 사용 |
-| Disable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 사용 안 함 |
-| `{name}` settings | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설정 |
-| Open `{name}` details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 세부 정보 열기 |
+| `{name}` actions | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 작업 |
+| Enable `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 사용 |
+| Disable `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 사용 안 함 |
+| `{name}` settings | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설정 |
+| Open `{name}` details | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 세부 정보 열기 |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | 머신: `{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | “`{name}`” 프로젝트의 준비된 워크트리 |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | “`{name2}`” 머신의 “`{name}`” 프로젝트 준비된 워크트리 |
@@ -359,25 +371,25 @@ in its place, never for another label of the same shape.
 | Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | “`{name}`” 계정을 제거하시겠습니까? |
 | Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | “`{name}`” 계정에 다시 로그인 |
 | Open `{name}` | an MCP connection's row | “`{name}`” MCP 연결 열기 |
-| `{name}` actions | the header of a skill's page and its card in the skills registry | “`{name}`” 스킬 작업 |
+| `{name}` actions | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | “`{name}`” 스킬 작업 |
 | Enable `{name}` | an automation's row and the header of its page | “`{name}`” 자동화 사용 |
 | Disable `{name}` | an automation's row and the header of its page | “`{name}`” 자동화 사용 안 함 |
 | Enable `{name}`. {label} | an automation's row and the header of its page | “`{name}`” 자동화 사용. {label} |
 | Disable `{name}`. {label} | an automation's row and the header of its page | “`{name}`” 자동화 사용 안 함. {label} |
 | `{name}` actions | an automation's row and the header of its page | “`{name}`” 자동화 작업 |
-| `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 세부 정보 열기 |
-| View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 세부 정보 보기 |
-| Install `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치 |
-| Install `{name}` — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치 ({label}) |
-| `{name}` installed | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치됨 |
-| `{name}` installed — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치됨 ({label}) |
-| Cancel installing `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치 취소 |
-| Cancelling `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치 취소 중 |
-| Installing `{name}`. Click to cancel. | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인을 설치하는 중입니다. 취소하려면 클릭하세요. |
-| Cancelling the `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치 취소 중 |
-| View details for `{name}` | the header of a skill's page and its card in the skills registry | “`{name}`” 스킬 세부 정보 보기 |
-| Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | “`{name}`” 스킬을 새 bb 스킬로 포크 |
-| Fork `{name}` | the header of a skill's page and its card in the skills registry | “`{name}`” 스킬 포크 |
+| `{name}` plugin details | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 세부 정보 열기 |
+| View details for `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 세부 정보 보기 |
+| Install `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치 |
+| Install `{name}` — {label} | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치 ({label}) |
+| `{name}` installed | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치됨 |
+| `{name}` installed — {label} | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치됨 ({label}) |
+| Cancel installing `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치 취소 |
+| Cancelling `{name}` install | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치 취소 중 |
+| Installing `{name}`. Click to cancel. | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인을 설치하는 중입니다. 취소하려면 클릭하세요. |
+| Cancelling the `{name}` install | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 설치 취소 중 |
+| View details for `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | “`{name}`” 스킬 세부 정보 보기 |
+| Fork `{name}` into a new bb skill | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | “`{name}`” 스킬을 새 bb 스킬로 포크 |
+| Fork `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | “`{name}`” 스킬 포크 |
 | Reorder `{name}` | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | “`{name}`” 순서 변경 |
 | Show `{name}` in sidebar | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 사이드바에 “`{name}`” 표시 |
 | Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 바닥글에 “`{name}`” 표시 |
@@ -387,9 +399,28 @@ in its place, never for another label of the same shape.
 | `{name}` update required | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 업데이트 필요 |
 | Install `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 설치 |
 | Update `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` 업데이트 |
-| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | “`{name}`” 마켓플레이스 사용 |
-| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | “`{name}`” 마켓플레이스 새로 고침 |
-| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | “`{name}`” 마켓플레이스 제거 |
+| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | “`{name}`” 마켓플레이스 사용 |
+| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | “`{name}`” 마켓플레이스 새로 고침 |
+| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | “`{name}`” 마켓플레이스 제거 |
+| Copy skill path: `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 스킬 경로 복사: `{name}` |
+| Open `{name}` in a new tab | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 새 탭에서 `{name}` 열기 |
+| Read by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 읽는 공급자: `{name}` |
+| Bundled with `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | `{name}`에 포함됨 |
+| by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 제공: `{name}` |
+| Failed to load `{name}`. | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 파일을 불러오지 못했습니다: `{name}`. |
+| Loading `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | “`{name}`” 스킬 불러오는 중 |
+| `{name}` is BB Official | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | “`{name}`” 스킬은 BB Official입니다 |
+| `{name}` is shared by {label} | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | “`{name}`” 스킬은 {label}에서 공유됩니다 |
+| `{name}` is imported from {label} | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | “`{name}`” 스킬은 {label}에서 가져왔습니다 |
+| `{name}` is included with `{name2}` plugin, read by {label} | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | “`{name}`” 스킬은 “`{name2}`” 플러그인에 포함되어 있으며 {label}에서 읽습니다 |
+| `{name}` is included with `{name2}` ({label} plugin) | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | “`{name}`” 스킬은 “`{name2}`” 플러그인({label} 플러그인)에 포함되어 있습니다 |
+| Disable `{name}` (error, not running) | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 사용 안 함(오류, 실행 중 아님) |
+| Disable `{name}` (incompatible, not running) | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 사용 안 함(호환되지 않음, 실행 중 아님) |
+| Disable `{name}` (missing, not running) | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 사용 안 함(없음, 실행 중 아님) |
+| Turn on `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 켜기 |
+| Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 끄기 |
+| Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | “`{name}`” 마켓플레이스를 추가했습니다 |
+| Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | “`{name}`” 마켓플레이스를 제거하시겠습니까? |
 
 ## The sidebar's usage panel
 
@@ -544,6 +575,8 @@ Lines of the English column are spellings of the same sentence.
 | used │ `{n}` min ago | 마지막 사용: │ `{n}`분 전 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under an hour |
 | used │ `{n}`h ago | 마지막 사용: │ `{n}`시간 전 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under a day |
 | used │ `{n}`d ago | 마지막 사용: │ `{n}`일 전 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
+| Included with │ `{name}` plugin. | 포함 위치: │ “`{name}`” 플러그인. | skills plugin: the tooltip of a skill's "Included" badge, "Included with", the plugin's icon, then bb's words for the plugin's id and " plugin." (#245) |
+| Included with │ `{name}` plugin, read by `{name2}`. | 포함 위치: │ “`{name}`” 플러그인, `{name2}`에서 읽음. | skills plugin: the tooltip of a shared skill's "Included" badge, "Included with", an icon, then the plugin and the providers that read the skill (#245) |
 
 ## Window titles
 

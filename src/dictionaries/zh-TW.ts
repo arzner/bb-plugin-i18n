@@ -4680,6 +4680,18 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} of {n2} changed files match the filter", text: "{n2} 個已變更的檔案中有 {n} 個符合篩選條件" },
   { en: "{n} of {n2}+ changed files match the filter", text: "{n2}+ 個已變更的檔案中有 {n} 個符合篩選條件" },
   { en: "No files match “{name}”", text: "沒有符合「{name}」的檔案" },
+  { en: "{n} star|{n} stars", text: "{n} 個星號" },
+  { en: "{n}K stars", text: "{n}K 個星號" },
+  { en: "{n}M stars", text: "{n}M 個星號" },
+  { en: "{n}K installs", text: "{n}K 次安裝" },
+  { en: "{n}M installs", text: "{n}M 次安裝" },
+  { en: "No skills match \"{name}\"", text: "沒有與「{name}」相符的技能" },
+  { en: "No skills match \"{name}\" with these filters.", text: "在這些篩選條件下沒有與「{name}」相符的技能。" },
+  { en: "No skills.sh resources match \"{name}\"", text: "沒有與「{name}」相符的 skills.sh 資源" },
+  { en: "No plugins match \"{name}\"", text: "沒有與「{name}」相符的外掛" },
+  { en: "No plugins match \"{name}\" with these filters.", text: "在這些篩選條件下沒有與「{name}」相符的外掛。" },
+  { en: "Delete \"{name}\" from its current location? This cannot be undone.", text: "要從目前位置刪除「{name}」嗎？此操作無法復原。" },
+  { en: "{n} plugins listed. Adding a marketplace installs nothing.", text: "已列出 {n} 個外掛。新增外掛市集不會安裝任何內容。" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4748,6 +4760,25 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Enable {name}", text: "啟用外掛市集「{name}」", place: "marketplace" },
   { en: "Refresh {name}", text: "重新整理外掛市集「{name}」", place: "marketplace" },
   { en: "Remove {name}", text: "移除外掛市集「{name}」", place: "marketplace" },
+  { en: "Copy skill path: {name}", text: "複製技能路徑：{name}", place: "skill" },
+  { en: "Open {name} in a new tab", text: "在新分頁中開啟 {name}", place: "skill" },
+  { en: "Read by {name}", text: "讀取的提供者：{name}", place: "skill" },
+  { en: "Bundled with {name}", text: "隨 {name} 附帶", place: "skill" },
+  { en: "by {name}", text: "來自 {name}", place: "skill" },
+  { en: "Failed to load {name}.", text: "無法載入 {name}。", place: "skill" },
+  { en: "Loading {name}", text: "正在載入技能「{name}」", place: "skill" },
+  { en: "{name} is BB Official", text: "技能「{name}」為 BB Official", place: "skill" },
+  { en: "{name} is shared by {label}", text: "技能「{name}」由 {label} 共用", place: "skill" },
+  { en: "{name} is imported from {label}", text: "技能「{name}」匯入自 {label}", place: "skill" },
+  { en: "{name} is included with {name2} plugin, read by {label}", text: "技能「{name}」包含於外掛「{name2}」，由 {label} 讀取", place: "skill" },
+  { en: "{name} is included with {name2} ({label} plugin)", text: "技能「{name}」包含於外掛「{name2}」（{label} 外掛）", place: "skill" },
+  { en: "Disable {name} (error, not running)", text: "停用外掛「{name}」（錯誤，未執行）", place: "plugin" },
+  { en: "Disable {name} (incompatible, not running)", text: "停用外掛「{name}」（不相容，未執行）", place: "plugin" },
+  { en: "Disable {name} (missing, not running)", text: "停用外掛「{name}」（缺少，未執行）", place: "plugin" },
+  { en: "Turn on {name}", text: "開啟外掛「{name}」", place: "plugin" },
+  { en: "Turn off {name}", text: "關閉外掛「{name}」", place: "plugin" },
+  { en: "Added {name}", text: "已新增外掛市集「{name}」", place: "marketplace" },
+  { en: "Remove {name}?", text: "要移除外掛市集「{name}」嗎？", place: "marketplace" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
@@ -4917,4 +4948,6 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__used__BB_NODE_B__{n} min ago", text: "__BB_NODE_A__上次使用 __BB_NODE_B__{n} 分鐘前", note: "Account Pooler: an account's row in the list, after its state: bb writes \"used \" and the time since the account was last used (`zn`: \"just now\", \"<n> min ago\", \"<n>h ago\", \"<n>d ago\") as two text nodes (#306); under an hour" },
   { en: "__BB_NODE_A__used__BB_NODE_B__{n}h ago", text: "__BB_NODE_A__上次使用 __BB_NODE_B__{n} 小時前", note: "Account Pooler: an account's row in the list, after its state: bb writes \"used \" and the time since the account was last used (`zn`: \"just now\", \"<n> min ago\", \"<n>h ago\", \"<n>d ago\") as two text nodes (#306); under a day" },
   { en: "__BB_NODE_A__used__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__上次使用 __BB_NODE_B__{n} 天前", note: "Account Pooler: an account's row in the list, after its state: bb writes \"used \" and the time since the account was last used (`zn`: \"just now\", \"<n> min ago\", \"<n>h ago\", \"<n>d ago\") as two text nodes (#306); a day or more" },
+  { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin.", text: "__BB_NODE_A__包含於__BB_NODE_B__外掛「{name}」。", note: "skills plugin: the tooltip of a skill's \"Included\" badge, \"Included with\", the plugin's icon, then bb's words for the plugin's id and \" plugin.\" (#245)" },
+  { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin, read by {name2}.", text: "__BB_NODE_A__包含於__BB_NODE_B__外掛「{name}」，由 {name2} 讀取。", note: "skills plugin: the tooltip of a shared skill's \"Included\" badge, \"Included with\", an icon, then the plugin and the providers that read the skill (#245)" },
 ];
