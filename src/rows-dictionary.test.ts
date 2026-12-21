@@ -78,6 +78,8 @@ const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
   es: ["plan", "plugin", "pull", "request", "min", "URL"],
   // Kept as written by the glossary's rule 1 (bb connect's "private URL like …").
   uk: ["URL"],
+  // Latin abbreviations stay in zh-TW (glossary: API, CLI, SSH, URL).
+  "zh-TW": ["URL"],
 };
 
 /**
@@ -581,14 +583,19 @@ describe.each(REGISTRY)("branches named like a row's pieces, side by side (#164)
 /**
  * Settings → bb connect with remote access off (bb 0.52.0): bb writes its
  * sentence, then the address of this bb if it has one (" at me.getbb.app"),
- * then the period, as three text nodes of one paragraph. Japanese and Korean
- * put the address inside the sentence (#78); Brazilian Portuguese keeps
- * bb's order and translates " at" with the sentence (#161).
+ * then the period, as three text nodes of one paragraph. Japanese, Korean
+ * and Traditional Chinese put the address inside the sentence (#78, #161);
+ * Brazilian Portuguese keeps bb's order and translates " at" with the
+ * sentence (#161).
  */
 const CONNECT_OFF_SHOWN: Partial<Record<DictionaryLocale, readonly [string, string]>> = {
   ja: [
     "この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再び me.getbb.app でアクセスできます。",
     "この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再びアクセスできます。",
+  ],
+  "zh-TW": [
+    "此 bb 仍保持登入你的 bb 帳號。開啟遠端存取後，即可再次透過 me.getbb.app 存取。",
+    "此 bb 仍保持登入你的 bb 帳號。開啟遠端存取後，即可再次存取。",
   ],
   "pt-BR": [
     "Este bb continua conectado à sua conta bb. Ative o acesso remoto para acessá-lo de novo em me.getbb.app.",
@@ -711,7 +718,7 @@ describe.each(["uk", "es"] as const)("the remote-access-off sentence of bb conne
  * account's or a repository's and stays as written, even where it reads
  * like one of bb's labels ("Email", "Schedule").
  */
-const NAMED_TEXTS: Record<"uk" | "es", Record<"signOut" | "signedInAgain" | "connected" | "changes" | "privateUrl", string>> = {
+const NAMED_TEXTS: Record<"uk" | "es" | "zh-TW", Record<"signOut" | "signedInAgain" | "connected" | "changes" | "privateUrl", string>> = {
   uk: {
     signOut: "Вийти з Email",
     signedInAgain: "Знову виконано вхід у Email",
@@ -728,15 +735,24 @@ const NAMED_TEXTS: Record<"uk" | "es", Record<"signOut" | "signedInAgain" | "con
     privateUrl:
       "El acceso remoto usa tu cuenta de bb. Al iniciar sesión, este bb obtiene una URL privada como you.getbb.app. Tu código y tus datos se quedan en esta máquina.",
   },
+  "zh-TW": {
+    signOut: "登出 Email",
+    signedInAgain: "已重新登入 Email",
+    connected: "已連線 Email",
+    changes: "無法讀取變更，位置為 Schedule，原因為 permission denied",
+    privateUrl: "遠端存取使用你的 bb 帳號。登入後，此 bb 會取得一個私人 URL，例如 you.getbb.app。程式碼和資料會保留在這台機器上。",
+  },
 };
 
 /** The footer of the Account Pooler's account dialog on a 390 px phone (#161): Disable, Refresh usage, Sign in again, Remove. */
-const ACCOUNT_FOOTER: Record<"uk" | "es", readonly string[]> = {
+const ACCOUNT_FOOTER: Record<"uk" | "es" | "zh-TW", readonly string[]> = {
   uk: ["Вимкнути", "Оновити", "Увійти", "Прибрати"],
   es: ["Desactivar", "Actualizar", "Entrar", "Quitar"],
+  // Han labels are narrower than the English ones; no short words needed.
+  "zh-TW": ["停用", "重新整理用量", "重新登入", "移除"],
 };
 
-describe.each(["uk", "es"] as const)("bb's texts that end in a name, in %s (#161)", (locale) => {
+describe.each(["uk", "es", "zh-TW"] as const)("bb's texts that end in a name, in %s (#161)", (locale) => {
   it("keeps an account's and a repository's name as written", () => {
     const button = document.createElement("button");
     button.append("Sign out of ", "Email");

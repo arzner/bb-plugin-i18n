@@ -1228,12 +1228,12 @@ describe("Japanese runtime strings of bb 0.52.0 (#78)", () => {
   });
 });
 
-describe("the bulk-archive notice and a plugin command's description (Settings → Keyboard) in ru, de and zh-CN (#161)", () => {
+describe("the bulk-archive notice and a plugin command's description (Settings → Keyboard) in ru, de, zh-CN and zh-TW (#161)", () => {
   // Templates in place of the exact keys "Archived 1 thread", "Plugin: bb--git"
   // and "Plugin: live-call", which covered single cases only; and bb harness's
   // sign-in status of a provider, which bb writes as one text with its count
   // of models (`yr` in the bb-harness chunk).
-  const CASES: Record<"ru" | "de" | "zh-CN", Record<string, string>> = {
+  const CASES: Record<"ru" | "de" | "zh-CN" | "zh-TW", Record<string, string>> = {
     ru: {
       "Archived 1 thread": "1 тред перемещён в архив",
       "Archived 3 threads": "3 треда перемещены в архив",
@@ -1261,8 +1261,17 @@ describe("the bulk-archive notice and a plugin command's description (Settings �
       "Signed in with an API key, 1 model": "已通过 API 密钥登录，1 个模型",
       "Signed in with a subscription, 5 models": "已通过订阅登录，5 个模型",
     },
+    "zh-TW": {
+      "Archived 1 thread": "已封存 1 個對話",
+      "Archived 12 threads": "已封存 12 個對話",
+      "Plugin: bb--git": "外掛：bb--git",
+      "Plugin: live-call": "外掛：live-call",
+      "Signed in with an API key, 1 model": "已透過 API 金鑰登入，1 個模型",
+      "Signed in with a subscription, 5 models": "已透過訂閱登入，5 個模型",
+      "Signed in, 3 models": "已登入，3 個模型",
+    },
   };
-  for (const [lang, cases] of Object.entries(CASES) as ["ru" | "de" | "zh-CN", Record<string, string>][]) {
+  for (const [lang, cases] of Object.entries(CASES) as ["ru" | "de" | "zh-CN" | "zh-TW", Record<string, string>][]) {
     it(`translates them by template in ${lang}`, () => {
       const matcher = compilePatterns(lang, PATTERNS[lang]);
       for (const [english, expected] of Object.entries(cases)) {
@@ -1281,6 +1290,8 @@ describe("the bulk-archive notice and a plugin command's description (Settings �
       "Mit einem API-Schlüssel angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an",
     );
     expect(DICTIONARIES["zh-CN"][`Signed in with a subscription${tail}`]).toBe("已通过订阅登录，但此提供商没有适用于这种登录方式的模型");
+    expect(DICTIONARIES["zh-TW"][`Signed in with an API key${tail}`]).toBe("已透過 API 金鑰登入，但此提供者沒有適用於這種登入方式的模型");
+    expect(DICTIONARIES["zh-TW"][`Signed in${tail}`]).toBe("已登入，但此提供者沒有適用於這種登入方式的模型");
   });
 });
 
@@ -1430,6 +1441,19 @@ describe.each(["uk", "es"] as const)("bb 0.52.0 chunk and runtime strings in %s 
     // as written on purpose (README, "same as English").
     expect(PATTERNS[locale].some((entry) => entry.en === "Plugin: {name}")).toBe(true);
   });
+});
+
+describe("strings zh-TW keeps English so their lines do not mix languages (#161)", () => {
+  // bb connect's link inside an English message ("Your <x> account has
+  // reached its machine limit. <link> in the dashboard, then try again."),
+  // and the Account Pooler hub's line "Hub accepting · 0 in flight · used by
+  // … · refreshing…", whose other pieces bb writes in English.
+  const matcher = compilePatterns("zh-TW", PATTERNS["zh-TW"]);
+  for (const english of ["Revoke a device you no longer use", "not accepting", "· refreshing…"]) {
+    it(`leaves "${english}" as it is`, () => {
+      expect(translateValue(DICTIONARIES["zh-TW"], english, matcher) ?? english).toBe(english);
+    });
+  }
 });
 
 describe("machine types Laptop and Cloud, and Desktop for both meanings (#148)", () => {

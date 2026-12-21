@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4442 |
-| kept in English on purpose | 47 |
+| translated | 4798 |
+| kept in English on purpose | 50 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 246 |
+| templates | 251 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 23 |
-| sentences translated as one unit | 83 |
+| context-dependent translations | 24 |
+| sentences translated as one unit | 90 |
 | window titles | 40 |
 
 ## Strings
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Current session |
-| [2](strings-02.md) | Current: | Loading embedded HTML |
-| [3](strings-03.md) | Loading environments | Relaunch bb to finish updating |
-| [4](strings-04.md) | Relaunch failed | This thread is a child of |
-| [5](strings-05.md) | This thread is no longer available. | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't open application link |
+| [2](strings-02.md) | Couldn't prepare a reconnect command. | Issue created |
+| [3](strings-03.md) | issued just now | Plugins |
+| [4](strings-04.md) | Plugins run as full-trust code with acce… | Stop editing queued message |
+| [5](strings-05.md) | Stop editing sent message | ⚡ agent |
 
 ## Templates
 
@@ -200,6 +200,11 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Steer when ready (Enter), `{name}` to queue | 就緒時引導（Enter），`{name}` 排入佇列 |
 | Queue follow-up (Enter), `{name}` to steer | 追問排入佇列（Enter），`{name}` 引導 |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | 啟用後，localhost URL 會改寫為你開啟 BB 時使用的主機或 IP 位址。例如：`{name}` → `{name2}` |
+| Archived `{n}` thread<br>Archived `{n}` threads | 已封存 `{n}` 個對話 |
+| Plugin: `{name}` | 外掛：`{name}` |
+| Signed in with an API key, `{n}` model<br>Signed in with an API key, `{n}` models | 已透過 API 金鑰登入，`{n}` 個模型 |
+| Signed in with a subscription, `{n}` model<br>Signed in with a subscription, `{n}` models | 已透過訂閱登入，`{n}` 個模型 |
+| Signed in, `{n}` model<br>Signed in, `{n}` models | 已登入，`{n}` 個模型 |
 | Uploading `{name}` | 正在上傳 `{name}` |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb 會把它加在為工作樹建立的每個分支名稱前面，例如 `{name}`。留空則不加前綴。 |
 | {label} · paired {label2} | {label} · {label2}配對 |
@@ -492,6 +497,7 @@ else the string's own row applies.
 | error | as the word of bb's markup "timeline-row-status" | 錯誤 | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
 | interrupted | as the word of bb's markup "timeline-row-status" | 已中斷 | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 | parent | as the word of bb's markup "mention-relation" | 父對話 | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
+| Email | inside an element with aria-label "Signed in" | *kept in English on purpose* | bb harness's list of signed-in accounts (aria-label "Signed in"): an account's title is its label as the person wrote it; an account named like this label keeps its name, as in the button "Sign out of \<name\>" beside it (#161) |
 
 ## Sentences translated as one unit
 
@@ -587,6 +593,13 @@ Lines of the English column are spellings of the same sentence.
 | used │ `{n}`d ago | 上次使用 │ `{n}` 天前 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
 | Included with │ `{name}` plugin. | 包含於 │ 外掛「`{name}`」。 | skills plugin: the tooltip of a skill's "Included" badge, "Included with", the plugin's icon, then bb's words for the plugin's id and " plugin." (#245) |
 | Included with │ `{name}` plugin, read by `{name2}`. | 包含於 │ 外掛「`{name}`」，由 `{name2}` 讀取。 | skills plugin: the tooltip of a shared skill's "Included" badge, "Included with", an icon, then the plugin and the providers that read the skill (#245) |
+| This bb stays signed in to your bb account. Turn remote access on to reach it again │ at `{name}` │ . | 此 bb 仍保持登入你的 bb 帳號。開啟遠端存取後，即可再次透過 │ `{name}` 存取 │ 。 | Settings → bb connect, remote access off: bb's sentence, the address of this bb, and the period are three text nodes |
+| This bb stays signed in to your bb account. Turn remote access on to reach it again │ . | 此 bb 仍保持登入你的 bb 帳號。開啟遠端存取後，即可再次存取 │ 。 | Settings → bb connect, remote access off, before this bb has an address: the sentence and the period |
+| Remote access uses your bb account. Once you sign in, this bb gets a private URL like │ \[…\] │ \[…\] │ . Your code and data stay on this machine. | 遠端存取使用你的 bb 帳號。登入後，此 bb 會取得一個私人 URL，例如 │ \[…\] │ \[…\] │ 。程式碼和資料會保留在這台機器上。 | Settings → bb connect, signed out: the sentence, then "you." and this server's domain in a code span, then the rest of the sentence; both stay as bb writes them |
+| Sign out of │ \[…\] | 登出 │ \[…\] | Settings → Plugins → bb harness: the button that confirms signing out; bb writes "Sign out of " and the provider's or the account's name as two text nodes, and the name stays as written |
+| Signed in again to │ \[…\] | 已重新登入 │ \[…\] | Account Pooler: the heading after signing in to an account again; the account's label stays as written |
+| Connected │ \[…\] | 已連線 │ \[…\] | Account Pooler: the heading after signing in to a new account; the account's label stays as written |
+| Couldn't read changes in │ \[…\] │ : │ \[…\] | 無法讀取變更，位置為 │ \[…\] │ ，原因為 │ \[…\] | Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written |
 
 ## Window titles
 
