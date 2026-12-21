@@ -202,7 +202,7 @@
 | Start a thread in the active project. | Создать тред в активном проекте. | app-command-metadata (text) | `src/wave2-04.json` |
 | Start again | Начать заново | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.50-plugins.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Запускать Claude Code с браузерными инструментами Claude in Chrome. Нужны расширение Chrome и вход в claude.ai на хосте. | plugin provider-claude-code (description) | `src/bb-0.50-plugins.json` |
-| Start fresh context in this thread | Начать свежий контекст в этом треде |  | `src/wave5.json` |
+| Start fresh context in this thread | Начать свежий контекст в треде |  | `src/wave5.json` |
 | Start from an example | Начать с примера | ToolsView (text) | `src/batch4.json` |
 | Start from: | Начать с: | plugin environment-project-checkout (label, mobileTitle) | `src/batch4.json` |
 | Start on LIN-482 | Приступить к LIN-482 |  | `src/wave2-07.json` |

@@ -407,6 +407,8 @@ const TASKS_MENTION_PROVIDER = "Tasks";
 const BUILT_IN_COMMANDS_HEADING = "Commands";
 /** The command's row's details (`MENTION_COMMAND_DETAIL_SELECTOR`), from the row. */
 const MENTION_COMMAND_DETAILS = ":scope > div > :first-child + span.truncate + span.flex";
+/** A command's description in its details (`gO`: `max-w-max flex-1 truncate`; the argument hint is `truncate` alone). */
+const MENTION_COMMAND_DESCRIPTION = ":scope > span.flex-1";
 const MENTION_PATH_PREFIXES: readonly string[] = ["Folder: ", "Thread storage: "];
 /**
  * A thread's row in the mention menu: its title after UserRound, the
@@ -830,7 +832,7 @@ function isRowLead(piece: Element): boolean {
 
 /**
  * Whether the label of a row of the composer's mention menu trails with a
- * plugin's mention item's subtitle (#303, `MENTION_PLUGIN_ITEM_SELECTOR`),
+ * plugin's mention item's subtitle (#303, `MENTION_PLUGIN_SUBTITLE_SELECTOR`),
  * which none of bb's own kinds has: a span after the label, not a path's
  * (`span[dir="rtl"]`).
  */
@@ -1345,6 +1347,8 @@ export class Translator {
   private readonly rowLocks = new Map<Text, boolean>();
   /** Whether each text longer than a piece that a row read in the current pass is whitespace only (`rowBlank`). */
   private readonly longBlank = new Map<Text, boolean>();
+  /** Whose words each group of the mention menu read in the current pass holds (`mentionGroupProvider`). */
+  private readonly mentionGroups = new Map<Element, string | null>();
   /**
    * Row words that looked for their row in the current pass and found none
    * (`translateRow`). A second look (a row word `rereadRows` read that is
@@ -1574,8 +1578,9 @@ export class Translator {
         // there), nowhere else.
         if (record.attributeName === "data-icon") {
           const target = record.target as Element;
-          const control = target.closest(PROJECT_CONTROL) ?? target.closest(MENTION_ROW);
+          const control = target.closest(PROJECT_CONTROL);
           if (control !== null) this.queue.add(control);
+          else this.queueMentionRow(target);
           continue;
         }
         // A link got or lost its address, an element a control's role: the
@@ -1605,7 +1610,11 @@ export class Translator {
           continue;
         }
         this.queue.add(record.target);
-        if (record.attributeName === "title") this.queueThreadLink(record.target);
+        if (record.attributeName === "title") {
+          this.queueThreadLink(record.target);
+          // A mention row's hint tells whose its group's words are (#312).
+          if ((record.target as Element).matches(MENTION_ROW)) this.queueMentionRow(record.target);
+        }
         this.queueUsagePanel(record.target);
         // A sortable row's handle names another label now: the row's
         // controls read their label through it (#243).
@@ -2023,6 +2032,7 @@ export class Translator {
     if (this.rowReadCache.size > 0) this.rowReadCache.clear();
     if (this.rowLocks.size > 0) this.rowLocks.clear();
     if (this.longBlank.size > 0) this.longBlank.clear();
+    if (this.mentionGroups.size > 0) this.mentionGroups.clear();
   }
 
   private scheduleFlush(): void {
@@ -5007,13 +5017,18 @@ export class Translator {
    * the row shows (`mentionHintName`, `mentionRowHint`), and bb may
    * leave a hint whose English stays the same untouched while the row
    * around it changes (a thread's badge gone, its title now the whole
-   * hint).
+   * hint). Inside a group of the menu the whole group, its heading and
+   * every row: what one row shows (its icon, its hint) or a row added or
+   * removed may change whose the group's words are (`mentionGroupProvider`,
+   * #312). A group holds at most a few dozen rows; the queue takes each
+   * once a flush.
    */
   private queueMentionRow(node: Node): void {
     const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
-    const row = element?.closest(MENTION_ROW) ?? null;
+    const row = element?.closest(MENTION_GROUP) ?? element?.closest(MENTION_ROW) ?? null;
     if (row !== null) this.queue.add(row);
   }
+
 
   /**
    * The name that a row of the composer's mention menu shows, which its
@@ -5074,8 +5089,9 @@ export class Translator {
    * The translation of `english`, the `title` of a row of the composer's
    * commands menu (#313), or `null` to keep it as bb wrote it: bb's hint is
    * the command's description, or its name where it has none (composer
-   * `gO`). A hint that is the row's label is a name (a command's, also a
-   * bare row's of the mention menu's shape), kept. A description is read
+   * `gO`). A hint that is the row's name is kept (a command's without a
+   * description, also a bare row's of the mention menu's shape). A
+   * description, also one that reads as the name, is read
    * the usual way only in bb's group of built-in commands
    * (`BUILT_IN_COMMANDS_HEADING`), as the row's description is there; a
    * skill's, a project's or a person's command's stays as written, but for
@@ -5085,11 +5101,17 @@ export class Translator {
   private mentionCommandHint(element: Element, english: string): string | null | undefined {
     const label = element.querySelector(MENTION_ROW_LABEL);
     if (label === null || !label.matches(MENTION_LABEL_SELECTOR)) return undefined;
-    if (english === this.englishTextOf(label, true, NAME_TEXT_LENGTH)) return null;
-    if (element.querySelector(MENTION_COMMAND_DETAILS) === null) return undefined;
-    if (this.mentionGroupHeading(element) === BUILT_IN_COMMANDS_HEADING) return undefined;
-    return this.userLabel(element, element, english) ? undefined : null;
+    const details = element.querySelector(MENTION_COMMAND_DETAILS);
+    // A row with a description has it as its hint, also one that reads
+    // as the command's name; without one the hint is the name.
+    if (details !== null && details.querySelector(MENTION_COMMAND_DESCRIPTION) !== null) {
+      if (this.mentionGroupHeading(element) === BUILT_IN_COMMANDS_HEADING) return undefined;
+      return this.userLabel(element, element, english) ? undefined : null;
+    }
+    if (details !== null || english === this.englishTextOf(label, true, NAME_TEXT_LENGTH)) return null;
+    return undefined;
   }
+
 
   /**
    * The translation of `english`, the `title` of a plugin's mention item's
@@ -5107,7 +5129,7 @@ export class Translator {
    */
   private mentionPluginHint(element: Element, english: string): string | null | undefined {
     if (!this.mentionProviderItem(element, english) || this.userLabel(element, element, english)) return undefined;
-    if (this.mentionProvider(element, english) === null) return null;
+    if (this.mentionProvider(element) === null) return null;
     const label = this.englishTextOf(element.querySelector(MENTION_ROW_LABEL)!, true, NAME_TEXT_LENGTH);
     return this.wholeNameTemplate(english, label).output;
   }
@@ -5140,21 +5162,57 @@ export class Translator {
 
   /**
    * The label of bb's built-in plugin's mention provider whose item `row`
-   * is (#312), or `null`: a plugin's item (`mentionProviderItem`) under its
-   * group's heading that reads one of `BUILT_IN_MENTION_PROVIDERS`, led by
-   * that provider's icon, its hint "<heading>: <label>". A third-party
-   * provider of the same label whose items show the same icon reads as
-   * bb's: the markup has nothing else of the plugin.
+   * is (#312), or `null`: a row of a group that `mentionGroupProvider`
+   * reads as that provider's.
    */
-  private mentionProvider(row: Element, english = this.originalAttribute(row, "title")): string | null {
-    if (english === null || !this.mentionProviderItem(row, english)) return null;
-    const heading = this.mentionGroupHeading(row);
-    const icon = heading === null ? undefined : BUILT_IN_MENTION_PROVIDERS.get(heading);
-    if (icon === undefined || !english.startsWith(`${heading}: `)) return null;
-    const label = row.querySelector(MENTION_ROW_LABEL)!;
-    const lead = label.previousElementSibling;
-    return lead?.getAttribute("data-icon") === icon && !lead.hasAttribute("data-plugin-icon-asset") ? heading : null;
+  private mentionProvider(row: Element): string | null {
+    const group = row.closest(MENTION_GROUP);
+    return group === null ? null : this.mentionGroupProvider(group);
   }
+
+  /**
+   * The label of bb's built-in plugin's mention provider whose items
+   * `group`, a group of the composer's mention menu, holds (#312), or
+   * `null`: its heading reads one of `BUILT_IN_MENTION_PROVIDERS` and every
+   * row is a plugin's item (`mentionProviderItem`) led by that provider's
+   * icon (not a plugin's own image), its hint "<heading>: <label>". bb
+   * groups a provider's items by plugin and provider (plugin-frontend
+   * `D2`), so one row otherwise tells a third-party provider of the same
+   * label: the heading, every hint and every subtitle are its plugin's
+   * then. One of the same label whose items all show the same icon reads
+   * as bb's: the markup has nothing else of the plugin. Decided once a pass
+   * (`mentionGroups`).
+   */
+  private mentionGroupProvider(group: Element): string | null {
+    const known = this.mentionGroups.get(group);
+    if (known !== undefined) return known;
+    const heading = group.querySelector(MENTION_GROUP_HEADING);
+    const label = heading === null ? null : this.englishTextOf(heading, true);
+    const icon = label === null ? undefined : BUILT_IN_MENTION_PROVIDERS.get(label);
+    let provider: string | null = null;
+    if (icon !== undefined) {
+      const rows = group.querySelectorAll(MENTION_ROW);
+      provider = label;
+      for (const row of rows) {
+        const english = this.originalAttribute(row, "title");
+        const lead = row.querySelector(MENTION_ROW_LABEL)?.previousElementSibling ?? null;
+        if (
+          english === null ||
+          !english.startsWith(`${label}: `) ||
+          lead?.getAttribute("data-icon") !== icon ||
+          lead.hasAttribute("data-plugin-icon-asset") ||
+          !this.mentionProviderItem(row, english)
+        ) {
+          provider = null;
+          break;
+        }
+      }
+      if (rows.length === 0) provider = null;
+    }
+    this.mentionGroups.set(group, provider);
+    return provider;
+  }
+
 
   /**
    * Whether `element`, a slot of the composer's typeahead menus
@@ -5179,17 +5237,16 @@ export class Translator {
    * (`MENTION_GROUP_HEADING_SELECTOR`), is bb's (#312): the heading of one
    * of bb's kinds or of commands (its first row no plugin's item), or a
    * label of bb's built-in plugins' providers whose rows all are that
-   * provider's items (`mentionProvider`). A third-party provider's label
-   * is its plugin's content.
+   * provider's items (`mentionGroupProvider`). A third-party provider's
+   * label is its plugin's content.
    */
   private mentionHeadingByBb(heading: Element): boolean {
-    const rows = heading.closest(MENTION_GROUP)?.querySelectorAll(MENTION_ROW) ?? [];
-    if (rows.length === 0 || !this.mentionProviderItem(rows[0]!)) return true;
-    const label = this.englishTextOf(heading, true);
-    if (!BUILT_IN_MENTION_PROVIDERS.has(label)) return false;
-    for (const row of rows) if (this.mentionProvider(row) !== label) return false;
-    return true;
+    const group = heading.closest(MENTION_GROUP);
+    const first = group?.querySelector(MENTION_ROW) ?? null;
+    if (first === null || !this.mentionProviderItem(first)) return true;
+    return this.mentionGroupProvider(group!) !== null;
   }
+
 
   /**
    * The translation of `english`, the subtitle of bb's Tasks provider's

@@ -61,7 +61,7 @@
  },
  {
   "en": "Start fresh context in this thread",
-  "uk": "Почати свіжий контекст у цьому треді",
+  "uk": "Почати свіжий контекст у треді",
   "context": "server · provider-command-typeahead (a built-in command's description in the composer's / menu, #313)"
  },
  {

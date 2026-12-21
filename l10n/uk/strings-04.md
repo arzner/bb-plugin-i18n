@@ -663,7 +663,7 @@
 | Start a thread in the active project. | Почати тред в активному проєкті. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Start again | Почати знову | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Запускати Claude Code з інструментами браузера Claude in Chrome. Потрібні розширення Chrome і вхід у claude.ai на хості. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Start fresh context in this thread | Почати свіжий контекст у цьому треді |  | `src/bb-0.52-03.json` |
+| Start fresh context in this thread | Почати свіжий контекст у треді |  | `src/bb-0.52-03.json` |
 | Start from an example | Почати з прикладу | ToolsView (text) | `src/bb-0.51-06.json` |
 | Start from: | Почати з: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
 | Start side chat | Почати бічний чат | plugin side-chat (title) | `src/bb-0.51-10.json` |

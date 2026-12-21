@@ -3561,7 +3561,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Start a task at your desk, then check on it from anywhere. Change these later in Settings.": "Почни завдання за своїм столом, а потім перевіряй його звідусіль. Ці параметри можна змінити пізніше в налаштуваннях.",
   "Start a thread in the active project.": "Почати тред в активному проєкті.",
   "Start again": "Почати знову",
-  "Start fresh context in this thread": "Почати свіжий контекст у цьому треді",
+  "Start fresh context in this thread": "Почати свіжий контекст у треді",
   "Start from an example": "Почати з прикладу",
   "Start from:": "Почати з:",
   "Start side chat": "Почати бічний чат",

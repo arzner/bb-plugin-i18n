@@ -17,7 +17,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   <status>" reads its status again, the project as written («Today ·
   Бэклог»). A third-party provider's label is its plugin's content: its
   group's heading stays as written ("Notes", no longer «Заметки»), like
-  its hint.
+  its hint; so does a whole group of bb's label where one item shows
+  another icon. The group is read again when a row comes, goes or turns
+  in place.
 - The composer's commands menu (`/`, `$`) never translates a command's
   name (#313): bb's "handoff", a skill's "plan", a person's command are
   identifiers. A skill's, a project's or a person's command's
@@ -26,7 +28,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   descriptions (the group bb heads "Commands") stay translated, also in
   the virtualized list of more than 24 commands. "Start fresh context in
   this thread" (/clear) and "Compact context" (/compact) are translated
-  in es, ko, pt-BR, uk and zh-TW too.
+  in es, ko, pt-BR, uk and zh-TW too; /clear's description is shorter in
+  de, ru and ja, so it fits a 360 px phone's menu («Начать свежий
+  контекст в треде», „Kontext im Thread neu beginnen“).
 
 ## 0.12.67 (bb 0.52.0)
 

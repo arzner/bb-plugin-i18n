@@ -254,15 +254,44 @@ describe.each(REGISTRY)("the composer's menus in %s (#312, #313)", (locale) => {
       expect(byId("row").getAttribute("title")).toBe(`${provider}: Today`);
     });
 
-    it("keeps the heading of a group whose items do not all show bb's provider's icon", () => {
+    it("keeps a group whose items do not all show bb's provider's icon whole: heading, hints, statuses", () => {
+      // bb groups a provider's items by plugin and provider: one item with
+      // another icon tells a third-party provider of bb's label.
       start(
         list(
-          group("Docs", [pluginRow("doc", "Docs", icon("FileText"), "Plan"), pluginRow("other", "Docs", icon("Zap"), "Today")]),
+          group("Tasks", [
+            pluginRow("task", "Tasks", icon("ListTodo"), "Plan", `Today${DOT}Done`),
+            pluginRow("other", "Tasks", icon("Zap"), "Today", `Plan${DOT}Done`),
+          ]),
         ),
       );
-      expect(byId("heading").textContent).toBe("Docs");
-      expect(byId("doc").getAttribute("title")).toBe(around("Docs", "Plan"));
-      expect(byId("other").getAttribute("title")).toBe("Docs: Today");
+      expect(byId("heading").textContent).toBe("Tasks");
+      expect(byId("task").getAttribute("title")).toBe("Tasks: Plan");
+      expect(byId("task-subtitle").textContent).toBe(`Today${DOT}Done`);
+      expect(byId("other").getAttribute("title")).toBe("Tasks: Today");
+    });
+
+    it("reads the group anew when a row comes or goes, or an icon turns in place", async () => {
+      start(list(group("Tasks", [pluginRow("task", "Tasks", icon("ListTodo"), "Plan", `Today${DOT}Done`)])));
+      const bb = () => [byId("heading").textContent, byId("task").getAttribute("title"), byId("task-subtitle").textContent];
+      const translatedGroup = [bbText("Tasks"), around("Tasks", "Plan"), `Today${DOT}${bbText("Done")}`];
+      const kept = ["Tasks", "Tasks: Plan", `Today${DOT}Done`];
+      expect(bb()).toEqual(translatedGroup);
+      // A third-party item joins: the group is the third party's.
+      byId("task").insertAdjacentHTML("afterend", pluginRow("other", "Tasks", icon("Zap"), "Today"));
+      await settle();
+      expect(bb()).toEqual(kept);
+      // It goes again.
+      byId("other").remove();
+      await settle();
+      expect(bb()).toEqual(translatedGroup);
+      // The icon turns in place, and back.
+      byId("task").querySelector("[data-icon]")!.setAttribute("data-icon", "Zap");
+      await settle();
+      expect(bb()).toEqual(kept);
+      byId("task").querySelector("[data-icon]")!.setAttribute("data-icon", "ListTodo");
+      await settle();
+      expect(bb()).toEqual(translatedGroup);
     });
 
     it("keeps a hint whose provider is not the group's heading", () => {
@@ -397,6 +426,26 @@ describe.each(REGISTRY)("the composer's menus in %s (#312, #313)", (locale) => {
       byId("row-label").textContent = "Plan";
       await settle();
       expect(byId("row-label").textContent).toBe("Plan");
+    });
+
+    it("reads a description that reads as the command's name as a description", () => {
+      start(
+        list(
+          group("Skills", [commandRow("skill", icon("Zap"), "review", "review"), commandRow("bare", icon("Zap"), "review")], "skills"),
+          group("Commands", [commandRow("builtin", icon("Terminal"), "Settings", "Settings")], "commands"),
+        ),
+        { review: "Проверить" },
+      );
+      // A skill's: its author's words, but for the user's own entry for the whole hint (#191).
+      expect(byId("skill-label").textContent).toBe("review");
+      expect(byId("skill-description").textContent).toBe("review");
+      expect(byId("skill").getAttribute("title")).toBe("Проверить");
+      // Without a description the hint is the name.
+      expect(byId("bare").getAttribute("title")).toBe("review");
+      // bb's built-in command's: read as its description is.
+      expect(byId("builtin-label").textContent).toBe("Settings");
+      expect(byId("builtin-description").textContent).toBe(bbText("Settings"));
+      expect(byId("builtin").getAttribute("title")).toBe(bbText("Settings"));
     });
 
     it("lets the user's own entry for a skill's whole description win in its hint", () => {

@@ -3525,7 +3525,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Start a task at your desk, then check on it from anywhere. Change these later in Settings.": "Empieza una tarea en tu escritorio y consúltala desde cualquier lugar. Puedes cambiar esto luego en Ajustes.",
   "Start a thread in the active project.": "Inicia un hilo en el proyecto activo.",
   "Start again": "Empezar de nuevo",
-  "Start fresh context in this thread": "Empezar con un contexto nuevo en este hilo",
+  "Start fresh context in this thread": "Iniciar contexto nuevo en este hilo",
   "Start from an example": "Empezar desde un ejemplo",
   "Start from:": "Empezar desde:",
   "Start side chat": "Iniciar chat lateral",

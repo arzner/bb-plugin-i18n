@@ -3907,7 +3907,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Start a task at your desk, then check on it from anywhere. Change these later in Settings.": "デスクでタスクを始めて、どこからでも進み具合を確認できます。これらは後で設定から変更できます。",
   "Start a thread in the active project.": "現在のプロジェクトでスレッドを開始します。",
   "Start again": "最初からやり直す",
-  "Start fresh context in this thread": "このスレッドで新しいコンテキストを開始",
+  "Start fresh context in this thread": "新しいコンテキストを開始",
   "Start from an example": "例から始める",
   "Start from:": "起点：",
   "Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last.": "週間クォータのリセットが最も早いアカウントから始め、失効する前に使い切ります。リセット時刻が不明なアカウントは最後になります。",
