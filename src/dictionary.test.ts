@@ -1250,7 +1250,7 @@ describe("the bulk-archive notice and a plugin command's description (Settings ‚
       "Archived 12 threads": "12 Threads archiviert",
       "Plugin: bb--git": "Plugin: bb--git",
       "Signed in with an API key, 1 model": "Mit einem API-Schl√ºssel angemeldet, 1 Modell",
-      "Signed in with a subscription, 0 models": "Mit einem Abo angemeldet, 0 Modelle",
+      "Signed in with a subscription, 2 models": "Mit einem Abo angemeldet, 2 Modelle",
       "Signed in, 4 models": "Angemeldet, 4 Modelle",
     },
     "zh-CN": {
