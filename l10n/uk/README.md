@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 246 |
+| templates | 250 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -179,6 +179,10 @@ examples of the numbers it is used for.
 | Attachment: `{name}` | Вкладення: `{name}` |
 | Folder: `{name}` | Тека: `{name}` |
 | Thread storage: `{name}` | Сховище треду: `{name}` |
+| Tasks: `{name}` | Завдання: `{name}` |
+| Docs: `{name}` | Документи: `{name}` |
+| GitHub issues: `{name}` | Задачі GitHub: `{name}` |
+| GitHub pull requests: `{name}` | Пул-реквести GitHub: `{name}` |
 | Environment: `{name}` | Середовище: `{name}` |
 | Nothing to update on `{name}`. | На `{name}` нічого оновлювати. |
 | Nothing to update on all `{n}` machines. | На всіх машинах (`{n}`) нічого оновлювати. |

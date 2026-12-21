@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4440 |
+| translated | 4442 |
 | kept in English on purpose | 47 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 242 |
+| templates | 246 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Current: |
-| [2](strings-02.md) | Cursor | Loading environments |
-| [3](strings-03.md) | Loading file preview | Relaunch failed |
-| [4](strings-04.md) | Release details are unavailable. You can… | This thread is unavailable while its mac… |
-| [5](strings-05.md) | This thread is unavailable while machine… | ⚡ agent |
+| [1](strings-01.md) | % left | Current session |
+| [2](strings-02.md) | Current: | Loading embedded HTML |
+| [3](strings-03.md) | Loading environments | Relaunch bb to finish updating |
+| [4](strings-04.md) | Relaunch failed | This thread is a child of |
+| [5](strings-05.md) | This thread is no longer available. | ⚡ agent |
 
 ## Templates
 
@@ -182,6 +182,10 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Attachment: `{name}` | 附件：`{name}` |
 | Folder: `{name}` | 資料夾：`{name}` |
 | Thread storage: `{name}` | 對話儲存：`{name}` |
+| Tasks: `{name}` | 任務：`{name}` |
+| Docs: `{name}` | 文件：`{name}` |
+| GitHub issues: `{name}` | GitHub Issue：`{name}` |
+| GitHub pull requests: `{name}` | GitHub Pull Request：`{name}` |
 | Environment: `{name}` | 環境：`{name}` |
 | Nothing to update on `{name}`. | `{name}` 上沒有需要更新的項目。 |
 | Nothing to update on all `{n}` machines. | 所有 `{n}` 台機器上都沒有需要更新的項目。 |

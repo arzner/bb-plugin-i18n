@@ -25,6 +25,7 @@ whole interface. Language code `ja` (directory `dict/ja/`, dictionary field
 | new thread | 新しいスレッド | button: 新規スレッド where space is short |
 | child thread / parent thread | 子スレッド / 親スレッド | the bare key "Parent" is 親 |
 | parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | 親スレッド; 同じ環境 | like 子スレッド; 同じ環境 is short already |
+| Tasks: <item>, Docs: <item>, GitHub issues: <item>, GitHub pull requests: <item> (the hint of a built-in plugin's item in the composer's mention menu, its provider's label as the group's heading reads it; a third-party provider's label and hint stay as written; bb's Tasks item's subtitle "<tracker project> · <status>" reads the status, #312) | タスク：…、ドキュメント：…、GitHub の Issue：…、GitHub のプルリクエスト：… | the heading's words and the full-width colon of プロジェクト：…; the item and the tracker project as written, the status by its entry |
 | conversation | 会話 | where English says conversation |
 | side chat | サイドチャット | also the plugin name |
 | turn | ターン | "this turn" → このターン |

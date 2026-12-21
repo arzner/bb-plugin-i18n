@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread is no longer available. | Esta conversa não está mais disponível. | PluginThreadChat (text) | `src/bb-0.51-07.json` |
+| This thread is unavailable while its machine is being removed. Its history will be preserved. | Esta conversa fica indisponível enquanto a máquina dela é removida. O histórico será preservado. | plugin-frontend (removing) | `src/bb-0.51-07.json` |
 | This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | Esta conversa fica indisponível enquanto a limpeza da máquina está pendente. Tente a limpeza de novo nos ajustes da máquina, ou remova a máquina sem limpeza se ela não existir mais. | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
 | This thread only | Só esta conversa | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
 | This thread was deleted. | Esta conversa foi excluída. | index (body) | `src/bb-0.51-07.json` |

@@ -29,6 +29,7 @@ end. The dictionary awaits a review by a native speaker.
 | new thread | nuevo hilo | the button "New thread" → «Nuevo hilo» |
 | child thread / parent thread | hilo hijo / hilo padre | the bare key "Parent" is «Padre» |
 | parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | hilo padre; mismo entorno | lowercase like «hilo hijo»; «mismo entorno» is short already |
+| Tasks: <item>, Docs: <item>, GitHub issues: <item>, GitHub pull requests: <item> (the hint of a built-in plugin's item in the composer's mention menu, its provider's label as the group's heading reads it; a third-party provider's label and hint stay as written; bb's Tasks item's subtitle "<tracker project> · <status>" reads the status, #312) | Tareas: …, Documentos: …, Incidencias de GitHub: …, Pull requests de GitHub: … | the heading's words and the colon of «Proyecto: …»; the item and the tracker project as written, the status by its entry |
 | conversation | conversación | |
 | side chat | chat lateral | also the plugin name |
 | turn | turno | «este turno», «turno del agente» |

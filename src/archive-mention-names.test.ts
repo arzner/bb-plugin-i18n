@@ -237,25 +237,21 @@ describe.each(REGISTRY)("project names in Settings → Archived threads and the 
 
     it("reads a row anew when its icon turns in place, the icon alone", async () => {
       // bb 0.52 keys its rows by the suggestion's kind and id, so this does
-      // not happen there; should a later bb reuse a row, a command's row
-      // (its hint the command's name) that turns into a project's of the
-      // same label is read again by the icon's `data-icon` alone, before
-      // any change of its hint, and back.
-      start(mentionMenu(mentionGroup("Projects", [mentionRow("row", "Terminal", "Plan", "Plan")])));
-      expect(byId("row-label").textContent).toBe(bbText("Plan"));
+      // not happen there; should a later bb reuse a row, a plugin's item
+      // (Zap, its hint kept as written, #303) that turns into a project's
+      // of the same label and hint is read again by the icon's `data-icon`
+      // alone, and back. The label is a name either way (#313).
+      start(mentionMenu(mentionGroup("Projects", [mentionRow("row", "Zap", "Personal", "Project: Personal")])));
+      expect(byId("row-label").textContent).toBe("Personal");
+      expect(byId("row").getAttribute("title")).toBe("Project: Personal");
       byId("row").querySelector("[data-icon]")!.setAttribute("data-icon", "Folder");
       await settle();
-      expect(byId("row-label").textContent).toBe("Plan");
-      byId("row").setAttribute("title", "Project: Plan");
+      expect(byId("row-label").textContent).toBe("Personal");
+      expect(byId("row").getAttribute("title")).toBe(nameHint("Personal"));
+      byId("row").querySelector("[data-icon]")!.setAttribute("data-icon", "Zap");
       await settle();
-      expect(byId("row-label").textContent).toBe("Plan");
-      expect(byId("row").getAttribute("title")).toBe(nameHint("Plan"));
-      byId("row").setAttribute("title", "Plan");
-      await settle();
-      expect(byId("row-label").textContent).toBe("Plan");
-      byId("row").querySelector("[data-icon]")!.setAttribute("data-icon", "Terminal");
-      await settle();
-      expect(byId("row-label").textContent).toBe(bbText("Plan"));
+      expect(byId("row-label").textContent).toBe("Personal");
+      expect(byId("row").getAttribute("title")).toBe("Project: Personal");
     });
 
     it("leaves the same shape outside the mention menu to the usual reading", () => {
@@ -265,16 +261,16 @@ describe.each(REGISTRY)("project names in Settings → Archived threads and the 
   });
 });
 
-describe("which labels of the mention menu are a name (#291, #295, #303)", () => {
+describe("which labels of the mention menu are a name (#291, #295, #303, #313)", () => {
   it.each([
     ["a project", "Folder", "Project: Plan", true],
     ["a workspace folder", "Folder", "Folder: Plan", true],
     ["a section", "SectionAdd", "Section: Plan", true],
     ["a file", "File", "Folder: Plan", true],
     ["an attachment", "Paperclip", "Attachment: Plan", true],
-    // A candidate: the translator keeps it where the hint is bb's
-    // "<provider>: <label>" (mention-menu-plugins.test.ts).
+    // Any row's label: a plugin's item's (#303), a command's name (#313).
     ["a plugin's item", "Zap", "Tasks: Plan", true],
+    ["a command", "Terminal", "Plan", true],
   ])("%s (%s, %j) is %s", (_, iconName, title, kept) => {
     document.body.innerHTML = mentionMenu(mentionGroup("Group", [mentionRow("row", iconName, "Plan", title)]));
     expect(byId("row-label").matches(USER_CONTENT_SELECTOR)).toBe(kept);

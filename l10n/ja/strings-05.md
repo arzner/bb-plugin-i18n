@@ -21,7 +21,7 @@
 | Start a thread in the active project. | 現在のプロジェクトでスレッドを開始します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Start again | 最初からやり直す | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude in Chrome のブラウザーツール付きで Claude Code を起動します。ホストに Chrome 拡張機能と claude.ai へのログインが必要です。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
-| Start fresh context in this thread | このスレッドで新しいコンテキストを開始 |  | `src/bb-0.52-04.json` |
+| Start fresh context in this thread | 新しいコンテキストを開始 |  | `src/bb-0.52-04.json` |
 | Start from an example | 例から始める | ToolsView (text) | `src/bb-0.51-05.json` |
 | Start from: | 起点： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-09.json` |
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 週間クォータのリセットが最も早いアカウントから始め、失効する前に使い切ります。リセット時刻が不明なアカウントは最後になります。 | plugin account-pool (text) | `src/bb-0.52-03.json` |

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading environments | 正在載入環境 | root-compose (text, label) | `src/bb-0.51-03.json` |
 | Loading file preview | 正在載入檔案預覽 | workspace-route (aria-label) | `src/bb-0.51-03.json` |
 | Loading files… | 正在載入檔案… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Loading folders… | 正在載入資料夾… | root-compose (message) | `src/bb-0.51-03.json` |
@@ -1014,6 +1015,5 @@
 | Relative path copied | 相對路徑已複製 | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
 | Relaunch | 重新啟動 | SettingsView (buttonLabel) | `src/bb-0.51-05.json` |
 | Relaunch bb to finish updating | 重新啟動 bb 以完成更新 | SettingsView (actionLabel) | `src/bb-0.51-05.json` |
-| Relaunch failed | 重新啟動失敗 | SettingsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

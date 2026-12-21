@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Relaunch failed | Falha ao reiniciar | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release details are unavailable. You can still download the APK. | Os detalhes da versão não estão disponíveis. Você ainda pode baixar o APK. | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release idle agent sessions | Liberar sessões ociosas de agentes | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 | Release notes | Notas da versão | plugin skills (label) | `src/bb-0.51-05.json` |
@@ -663,6 +664,7 @@
 | Start a thread in the active project. | Iniciar uma conversa no projeto ativo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Start again | Começar de novo | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Iniciar o Claude Code com as ferramentas de navegador do Claude in Chrome. Precisa da extensão do Chrome e de login no claude.ai no host. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Start fresh context in this thread | Iniciar novo contexto nesta conversa |  | `src/bb-0.52-03.json` |
 | Start from an example | Começar por um exemplo | ToolsView (text) | `src/bb-0.51-06.json` |
 | Start from: | Começar de: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
 | Start side chat | Iniciar chat lateral | plugin side-chat (title) | `src/bb-0.51-10.json` |
@@ -1005,7 +1007,5 @@
 | This tab is open on another computer | Esta aba está aberta em outro computador | BrowserTabDeck (title) | `src/bb-0.51-06.json` |
 | This thread failed and cannot continue. | Esta conversa falhou e não pode continuar. | index (body) | `src/bb-0.51-06.json` |
 | This thread is a child of | Esta conversa é filha de | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
-| This thread is no longer available. | Esta conversa não está mais disponível. | PluginThreadChat (text) | `src/bb-0.51-07.json` |
-| This thread is unavailable while its machine is being removed. Its history will be preserved. | Esta conversa fica indisponível enquanto a máquina dela é removida. O histórico será preservado. | plugin-frontend (removing) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -13,8 +13,9 @@
  *   and its subtitle are the provider's content, kept as written whatever
  *   its icon, and its hint "<provider>: <label>" stays as bb wrote it;
  *   decided by bb's markup (the row's slots) and bb's hint, never by the
- *   label's text. A command's row in the `/` menu, the same row with the
- *   command's name or description as its hint, keeps the usual reading.
+ *   label's text. A third-party provider's label, the group's heading,
+ *   stays as written too (#312); bb's built-in providers' labels and a
+ *   command's row in the `/` menu: composer-menus.test.ts (#312, #313).
  */
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -222,25 +223,24 @@ describe.each(REGISTRY)("the composer's mention menu in %s (#302, #303)", (local
   });
 
   describe("a plugin's mention item (#303)", () => {
-    it.each(LABEL_LIKE)("keeps an item %j and its subtitle, its hint as written", (name) => {
+    it.each(LABEL_LIKE)("keeps an item %j and its subtitle, its hint and its provider's label as written", (name) => {
       start(
         list(
-          group("Tasks", [pluginRow("row", "Tasks", name, name), pluginRow("alone", "Tasks", name)]),
-          group("Docs", [pluginRow("doc", "Docs", name, `Personal${DOT}${name}`)], "docs"),
+          group("Notes", [pluginRow("row", "Notes", name, name), pluginRow("alone", "Notes", name)]),
+          group("Settings", [pluginRow("doc", "Settings", name, `Personal${DOT}${name}`)], "docs"),
         ),
       );
       expect(byId("row-label").textContent).toBe(name);
       expect(byId("row-subtitle").textContent).toBe(name);
-      expect(byId("row").getAttribute("title")).toBe(`Tasks: ${name}`);
+      expect(byId("row").getAttribute("title")).toBe(`Notes: ${name}`);
       expect(byId("alone-label").textContent).toBe(name);
-      expect(byId("alone").getAttribute("title")).toBe(`Tasks: ${name}`);
+      expect(byId("alone").getAttribute("title")).toBe(`Notes: ${name}`);
       expect(byId("doc-label").textContent).toBe(name);
       expect(byId("doc-subtitle").textContent).toBe(`Personal${DOT}${name}`);
-      expect(byId("doc").getAttribute("title")).toBe(`Docs: ${name}`);
-      // The provider's label, the group's heading: bb's built-in plugins'
-      // names in the language's words.
-      expect(byId("heading").textContent).toBe(bbText("Tasks"));
-      expect(byId("docs").textContent).toBe(bbText("Docs"));
+      expect(byId("doc").getAttribute("title")).toBe(`Settings: ${name}`);
+      // The provider's label, the group's heading, is the plugin's (#312).
+      expect(byId("heading").textContent).toBe("Notes");
+      expect(byId("docs").textContent).toBe("Settings");
     });
 
     it.each([
@@ -320,38 +320,22 @@ describe.each(REGISTRY)("the composer's mention menu in %s (#302, #303)", (local
       expect(byId("row-subtitle").textContent).toBe("Plan");
     });
 
-    it("tells a plugin's item from a command's row by bb's hint, also when it turns in place", async () => {
+    it("keeps the label and the hint when a command's row turns into a plugin's item in place", async () => {
       // bb 0.52 keys its rows by the suggestion; should a later bb reuse
-      // one, the label is read again when the row's hint changes.
+      // one, the row's hint is read again when it changes. A command's
+      // name is kept as well (#313).
       const name = translated[0]!;
-      start(list(group("Commands", [commandRow("row", name)])));
-      expect(byId("row-label").textContent).toBe(bbText(name));
-      byId("row").setAttribute("title", `Tasks: ${name}`);
+      start(list(group("Notes", [commandRow("row", name)])));
+      expect(byId("row-label").textContent).toBe(name);
+      expect(byId("row").getAttribute("title")).toBe(name);
+      byId("row").setAttribute("title", `Notes: ${name}`);
       await settle();
       expect(byId("row-label").textContent).toBe(name);
-      expect(byId("row").getAttribute("title")).toBe(`Tasks: ${name}`);
+      expect(byId("row").getAttribute("title")).toBe(`Notes: ${name}`);
       byId("row").setAttribute("title", name);
       await settle();
-      expect(byId("row-label").textContent).toBe(bbText(name));
-    });
-  });
-
-  describe("a command's row in the / menu", () => {
-    it.each(LABEL_LIKE)("reads a command %j the usual way, with and without a description", (name) => {
-      start(
-        list(
-          group("Commands", [
-            commandRow("bare", name),
-            commandRow("described", name, "Review: the plan", "<file>"),
-            commandRow("plain", name, "Settings"),
-          ]),
-        ),
-      );
-      expect(byId("bare-label").textContent).toBe(bbText(name));
-      expect(byId("bare").getAttribute("title")).toBe(bbText(name));
-      expect(byId("described-label").textContent).toBe(bbText(name));
-      expect(byId("plain-label").textContent).toBe(bbText(name));
-      expect(byId("plain-description").textContent).toBe(bbText("Settings"));
+      expect(byId("row-label").textContent).toBe(name);
+      expect(byId("row").getAttribute("title")).toBe(name);
     });
   });
 
@@ -363,7 +347,7 @@ describe.each(REGISTRY)("the composer's mention menu in %s (#302, #303)", (local
   });
 });
 
-describe("which slots of a plugin's mention item are candidates for a name (#303)", () => {
+describe("which slots of a plugin's mention item are candidates for a name (#303, #312, #313)", () => {
   it("its label and subtitle, whatever its icon; not a thread's title or badge, a path's label is a name of its own", () => {
     document.body.innerHTML = list(
       group("Tasks", [pluginRow("zap", "Tasks", "Plan", "Docs"), pluginRow("asset", "Notes", "Plan", null, assetIcon())]),
@@ -374,9 +358,10 @@ describe("which slots of a plugin's mention item are candidates for a name (#303
     expect(byId("zap-subtitle").matches(USER_CONTENT_SELECTOR)).toBe(true);
     expect(byId("asset-label").matches(USER_CONTENT_SELECTOR)).toBe(true);
     expect(byId("thread-badge").matches(USER_CONTENT_SELECTOR)).toBe(false);
-    // A command's name before its description: no candidate.
-    expect(byId("command-label").matches(USER_CONTENT_SELECTOR)).toBe(false);
-    expect(byId("command-description").matches(USER_CONTENT_SELECTOR)).toBe(false);
-    expect(byId("heading").matches(USER_CONTENT_SELECTOR)).toBe(false);
+    // A command's name and its description, a group's heading: candidates;
+    // the translator reads bb's own (composer-menus.test.ts).
+    expect(byId("command-label").matches(USER_CONTENT_SELECTOR)).toBe(true);
+    expect(byId("command-description").matches(USER_CONTENT_SELECTOR)).toBe(true);
+    expect(byId("heading").matches(USER_CONTENT_SELECTOR)).toBe(true);
   });
 });
