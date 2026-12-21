@@ -3,6 +3,21 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.68 (bb 0.52.0)
+
+- Russian, German and Simplified Chinese translate the 40 strings that the
+  bb 0.52.0 snapshot gained from the built-in plugins' chunks (#159) and
+  that they did not carry from earlier bb versions (#161): Account Pooler's
+  account selection and machine tokens, bb harness's sign-in to a model
+  provider, and the Git panel's notes ("1 file", "Folder not found.",
+  "Retry resume").
+- The bulk-archive notice "Archived <n> threads" and the command palette's
+  plugin line "Plugin: <plugin id>" are templates in these three languages,
+  in place of the exact keys "Archived 1 thread", "Plugin: bb--git" and
+  "Plugin: live-call".
+- Glossaries: account, pool, quota, token, subscription, conversation and
+  model provider.
+
 ## 0.12.67 (bb 0.52.0)
 
 - The skills plugin's texts around a name read in all nine languages

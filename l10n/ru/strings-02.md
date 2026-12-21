@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex | *same as English* | plugin account-pool (text, label, title) | `src/wave2-01.json` |
+| Codex 0.145.0 → 0.146.0 | *same as English* |  | `src/wave2-08.json` |
+| Codex account | Аккаунт Codex | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
+| Codex account could not be saved. Start again. | Не удалось сохранить аккаунт Codex. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Codex and Claude Code updates available | Доступны обновления Codex и Claude Code |  | `src/wave5.json` |
+| Codex authorization returned an invalid response. Start again. | Авторизация Codex вернула недопустимый ответ. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Codex authorization was declined. Start again. | Авторизация Codex отклонена. Начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Codex is authenticated with an API key, which has no subscription usage limits. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. | plugin provider-codex (message) | `src/bb-0.50-plugins.json` |
 | Codex is authenticated with an API key, which has no subscription usage limits. Showing last update. | Codex авторизован по API-ключу, у которого нет лимитов расхода подписки. Показано последнее обновление. |  | `core.json` |
 | Codex memory | Память Codex | plugin provider-codex (label) | `src/bb-0.50-plugins.json` |
 | Codex Parent | Родительский Codex |  | `src/wave2-01.json` |
@@ -314,6 +322,7 @@
 | Couldn't reach getbb.app. | Не удалось связаться с getbb.app. | plugin connect (lead) | `src/bb-0.50-plugins.json` |
 | Couldn't reach getbb.app. Check your connection, then try again. | Не удалось связаться с getbb.app. Проверь подключение и попробуй снова. | plugin bb-account (network) | `src/bb-0.50-plugins.json` |
 | Couldn't reach the Connect service to create a code — check your connection, then try again. | Не удалось связаться с сервисом Connect, чтобы создать код. Проверь подключение и попробуй снова. | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| Couldn't read changes in | Не удалось прочитать изменения в | plugin git (text) | `src/bb-0.52-04.json` |
 | Couldn't read Tailscale | Не удалось прочитать Tailscale | plugin tailscale (title) | `src/bb-0.51.json` |
 | Couldn't read this folder. | Не удалось прочитать эту папку. | RemotePathBrowser (fallbackMessage) | `src/wave2-08.json` |
 | Couldn't refresh usage. Showing the last available update. | Не удалось обновить расход. Показано последнее доступное обновление. |  | `src/wave5.json` |
@@ -355,6 +364,7 @@
 | Couldn’t sync UI preferences | Не удалось синхронизировать настройки интерфейса | index (text) | `src/bb-0.50.json` |
 | Count | Количество | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Create | Создать | SettingsView, plugin tasks (text) | `core.json` |
+| Create a commit from the current uncommitted changes. | Создать коммит из текущих незакоммиченных изменений. | plugin git (text) | `src/bb-0.52-04.json` |
 | Create a commit from the current workspace changes. | Создать коммит из текущих изменений в рабочем пространстве. |  | `src/batch3.json` |
 | Create a new, distinct bb skill using the skills.sh entry below as a reference. | Создай новый отдельный навык bb, используя запись skills.sh ниже в качестве примера. | plugin skills (text) | `src/wave2-05.json` |
 | Create a personal directory without a project. | Создать личную папку без проекта. | plugin environment-personal-workspace (description) | `src/bb-0.50-plugins.json` |
@@ -710,6 +720,7 @@
 | Dwite | *same as English* |  | `src/wave2-05.json` |
 | e.g. Sonnet · high | например, Sonnet · high | plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
 | e.g. Tasks Plugin | например, Tasks Plugin | plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
+| Each machine reaches the pool with its own token. Rotate one if it may have leaked; the old token keeps working for ten minutes. | Каждая машина обращается к пулу со своим токеном. Смени токен, если он мог утечь; старый токен работает ещё десять минут. | plugin account-pool (description) | `src/bb-0.52-04.json` |
 | Each new code works once. | Каждый новый код срабатывает один раз. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Each project's labels, keyed by project id. Unknown projects have no labels. | Метки каждого проекта по id проекта. У неизвестных проектов меток нет. | plugin tasks (experimental\_description) | `src/bb-0.50-plugins.json` |
 | Each runs on your own subscription: the provider plan you already pay for, billed by them, not bb. | Каждый работает по твоей собственной подписке: тариф провайдера, который ты уже оплачиваешь; счёта выставляет провайдер, а не bb. |  | `src/wave2-08.json` |
@@ -795,6 +806,7 @@
 | Enter Stand-in API key | Введи API-ключ Stand-in | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter steers the run now. Command+Enter (Ctrl+Enter on Windows and Linux) adds a follow-up for later. | Enter сразу направляет текущий запуск. Command+Enter (Ctrl+Enter в Windows и Linux) добавляет уточнение на потом. | SettingsView (description) | `src/bb-0.50.json` |
 | Enter this code | Введи этот код | OnboardingFirstRun (text) | `src/wave6.json` |
+| Enter this code at | Введи этот код по адресу | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Enter this code on the other device's sign-in screen. | Введи этот код на экране входа другого устройства. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Enter values | Ввести значения | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Enter your name | Введи своё имя |  | `src/wave2-08.json` |
@@ -891,6 +903,7 @@
 | Expired automation; edit to reschedule | Просроченная автоматизация; измени, чтобы перепланировать | plugin automations (label) | `src/bb-0.50-plugins.json` |
 | Expired — edit to reschedule | Просрочено — измени, чтобы перепланировать | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Expires in | Истекает через | AddMachineDialog (text) | `src/bb-0.50.json` |
+| Expiring quota first | Сначала сгорающая квота | plugin account-pool (expiring-first) | `src/bb-0.52-04.json` |
 | Explore plugin capabilities | Возможности плагина | ToolsView (text) | `src/batch3.json` |
 | Explore plugin workshop | Исследовать мастерскую плагинов |  | `src/wave6.json` |
 | Explore project threads | Исследовать треды проекта |  | `src/wave6.json` |
@@ -998,18 +1011,5 @@
 | Failed to load terminals. | Не удалось загрузить терминалы. | ThreadTerminalPanel (text) | `src/batch3.json` |
 | Failed to load the board: | Не удалось загрузить доску: | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Failed to load this file's diff. | Не удалось загрузить дифф этого файла. | plugin git (text) | `src/wave2-08.json` |
-| Failed to load thread storage | Не удалось загрузить хранилище треда | index, plugin-frontend (fallbackMessage, text) | `src/wave2-05.json` |
-| Failed to load thread. | Не удалось загрузить тред. | thread-detail (text) | `src/wave2-08.json` |
-| Failed to load timeline | Не удалось загрузить ленту | thread-detail (label) | `src/batch3.json` |
-| Failed to load turn details. | Не удалось загрузить подробности хода. | thread-detail (label) | `src/batch3.json` |
-| Failed to load turn summary details. | Не удалось загрузить детали сводки хода. | thread-detail (errorMessage) | `src/wave2-08.json` |
-| Failed to load your bb account: | Не удалось загрузить аккаунт bb: | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
-| Failed to mark thread read | Не удалось отметить тред прочитанным | index (fallbackMessage) | `src/wave2-08.json` |
-| Failed to mark thread read. | Не удалось отметить тред прочитанным. | index (errorMessage) | `src/wave2-08.json` |
-| Failed to mark thread unread | Не удалось отметить тред непрочитанным | index (fallbackMessage) | `src/wave2-08.json` |
-| Failed to mark thread unread. | Не удалось отметить тред непрочитанным. | index (errorMessage) | `src/wave2-08.json` |
-| Failed to mark threads read | Не удалось отметить треды прочитанными | index (text) | `src/bb-0.50.json` |
-| Failed to mark threads unread | Не удалось отметить треды непрочитанными | index (text) | `src/bb-0.50.json` |
-| Failed to merge pull request | Не удалось влить пул-реквест | plugin github-pr-status (failure) | `src/wave2-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

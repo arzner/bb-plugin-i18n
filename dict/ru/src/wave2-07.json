@@ -635,11 +635,6 @@
     "context": "lib/pull-request-display.ts"
   },
   {
-    "en": "Archived 1 thread",
-    "ru": "1 тред перемещён в архив",
-    "context": "components/sidebar/ProjectRow.tsx"
-  },
-  {
     "en": "Ask anything. @ to mention files or folders",
     "ru": "Спроси о чем угодно. Введи @ для упоминания файлов или папок",
     "context": "routes/index.tsx"

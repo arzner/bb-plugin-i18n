@@ -1,0 +1,162 @@
+[
+ {
+  "en": "1 file",
+  "de": "1 Datei"
+ },
+ {
+  "en": "Account selection",
+  "de": "Kontoauswahl"
+ },
+ {
+  "en": "Add an account to",
+  "de": "Konto hinzufügen für"
+ },
+ {
+  "en": "Add another account",
+  "de": "Weiteres Konto hinzufügen"
+ },
+ {
+  "en": "Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers.",
+  "de": "Immer mit dem obersten Konto der Liste beginnen, das noch Spielraum hat, damit der Pool zu ihm zurückkehrt, sobald es sich erholt."
+ },
+ {
+  "en": "Back to first",
+  "de": "Zurück zum ersten"
+ },
+ {
+  "en": "Couldn't read changes in",
+  "de": "Fehler beim Lesen der Änderungen in"
+ },
+ {
+  "en": "Create a commit from the current uncommitted changes.",
+  "de": "Einen Commit aus den aktuellen nicht committeten Änderungen erstellen."
+ },
+ {
+  "en": "Each machine reaches the pool with its own token. Rotate one if it may have leaked; the old token keeps working for ten minutes.",
+  "de": "Jeder Rechner erreicht den Pool mit seinem eigenen Token. Rotiere eines, wenn es durchgesickert sein könnte; das alte Token funktioniert noch zehn Minuten."
+ },
+ {
+  "en": "Enter this code at",
+  "de": "Gib diesen Code ein unter"
+ },
+ {
+  "en": "Expiring quota first",
+  "de": "Ablaufendes Kontingent zuerst"
+ },
+ {
+  "en": "Folder not found.",
+  "de": "Ordner nicht gefunden."
+ },
+ {
+  "en": "How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it.",
+  "de": "Wie viel eines Nutzungslimits ein Konto verbrauchen darf, bevor neue Unterhaltungen andere Konten bevorzugen. Darüber hinaus bedient das Konto seine Unterhaltungen weiter, bis der Anbieter es ablehnt."
+ },
+ {
+  "en": "Keep",
+  "de": "Behalten"
+ },
+ {
+  "en": "Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover.",
+  "de": "Das aktuelle Konto weiter nutzen, bis es sich einem Limit nähert oder ausfällt, dann in der Liste weitergehen. Frühere Konten werden nicht wieder genutzt, wenn sie sich erholen."
+ },
+ {
+  "en": "Model providers",
+  "de": "Modellanbieter"
+ },
+ {
+  "en": "Must be above 0% and at most 100%.",
+  "de": "Muss über 0 % und höchstens 100 % betragen."
+ },
+ {
+  "en": "No git repository in this worktree.",
+  "de": "Kein Git-Repository in diesem Worktree."
+ },
+ {
+  "en": "No machine has a token yet.",
+  "de": "Noch hat kein Rechner ein Token."
+ },
+ {
+  "en": "Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below.",
+  "de": "Noch bei keinem Modellanbieter angemeldet, daher hat bb harness kein Modell zur Verfügung. Melde dich unten bei einem an."
+ },
+ {
+  "en": "Retry resume",
+  "de": "Erneut fortsetzen"
+ },
+ {
+  "en": "Sign out of",
+  "de": "Abmelden von"
+ },
+ {
+  "en": "Signed in with a subscription",
+  "de": "Mit einem Abo angemeldet"
+ },
+ {
+  "en": "Signed in with an API key",
+  "de": "Mit einem API-Schlüssel angemeldet"
+ },
+ {
+  "en": "Spread load",
+  "de": "Last verteilen"
+ },
+ {
+  "en": "Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last.",
+  "de": "Mit dem Konto beginnen, dessen Wochenkontingent am frühesten zurückgesetzt wird, damit es genutzt wird, bevor es verfällt. Konten ohne bekannte Zurücksetzung kommen zuletzt."
+ },
+ {
+  "en": "Start on the account with the fewest active conversations, then the one with the most weekly quota to spare.",
+  "de": "Mit dem Konto mit den wenigsten aktiven Unterhaltungen beginnen, danach mit dem mit dem meisten freien Wochenkontingent."
+ },
+ {
+  "en": "Starting the sign-in…",
+  "de": "Anmeldung wird gestartet…"
+ },
+ {
+  "en": "Stay until limit",
+  "de": "Bis zum Limit bleiben"
+ },
+ {
+  "en": "The key is kept sealed on this bb server and is not shown again.",
+  "de": "Der Schlüssel wird versiegelt auf diesem bb-Server aufbewahrt und nicht wieder angezeigt."
+ },
+ {
+  "en": "The sign-in did not finish.",
+  "de": "Die Anmeldung wurde nicht abgeschlossen."
+ },
+ {
+  "en": "Threads that use its models will say so and wait until someone signs in again.",
+  "de": "Threads, die seine Modelle nutzen, weisen darauf hin und warten, bis sich jemand wieder anmeldet."
+ },
+ {
+  "en": "Use an API key",
+  "de": "API-Schlüssel verwenden"
+ },
+ {
+  "en": "Waiting for the sign-in to finish…",
+  "de": "Warte auf den Abschluss der Anmeldung…"
+ },
+ {
+  "en": "Which account new conversations start on. Ongoing conversations keep their account until the provider refuses it.",
+  "de": "Mit welchem Konto neue Unterhaltungen beginnen. Laufende Unterhaltungen behalten ihr Konto, bis der Anbieter es ablehnt."
+ },
+ {
+  "en": "Work, Personal…",
+  "de": "Arbeit, Privat…"
+ },
+ {
+  "en": "bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it.",
+  "de": "bb harness ist eine Funktion für Early Adopters und ist ausgeschaltet. Schalte bb harness unter Einstellungen → Experimente ein, um dich anzumelden und es zu nutzen."
+ },
+ {
+  "en": "bb reads this worktree's changes once it is available.",
+  "de": "bb liest die Änderungen dieses Worktrees, sobald er verfügbar ist."
+ },
+ {
+  "en": "bb reads this worktree's changes once the machine is resumed.",
+  "de": "bb liest die Änderungen dieses Worktrees, sobald der Rechner fortgesetzt wird."
+ },
+ {
+  "en": "never used",
+  "de": "nie verwendet"
+ }
+]

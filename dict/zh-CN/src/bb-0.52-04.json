@@ -1,0 +1,162 @@
+[
+ {
+  "en": "1 file",
+  "zh-CN": "1 个文件"
+ },
+ {
+  "en": "Account selection",
+  "zh-CN": "账号选择"
+ },
+ {
+  "en": "Add an account to",
+  "zh-CN": "添加账号到"
+ },
+ {
+  "en": "Add another account",
+  "zh-CN": "添加其他账号"
+ },
+ {
+  "en": "Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers.",
+  "zh-CN": "始终从列表中仍有余量的最靠前账号开始，这样它一恢复，池就会回到它。"
+ },
+ {
+  "en": "Back to first",
+  "zh-CN": "回到第一个"
+ },
+ {
+  "en": "Couldn't read changes in",
+  "zh-CN": "无法读取更改："
+ },
+ {
+  "en": "Create a commit from the current uncommitted changes.",
+  "zh-CN": "用当前未提交的更改创建一个提交。"
+ },
+ {
+  "en": "Each machine reaches the pool with its own token. Rotate one if it may have leaked; the old token keeps working for ten minutes.",
+  "zh-CN": "每台机器使用各自的令牌访问池。如果某个令牌可能已泄露，请轮换它；旧令牌在十分钟内仍然有效。"
+ },
+ {
+  "en": "Enter this code at",
+  "zh-CN": "在以下网址输入此代码："
+ },
+ {
+  "en": "Expiring quota first",
+  "zh-CN": "即将过期的配额优先"
+ },
+ {
+  "en": "Folder not found.",
+  "zh-CN": "找不到文件夹。"
+ },
+ {
+  "en": "How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it.",
+  "zh-CN": "账号可以用掉任一用量限额的多少，超过后新对话会优先使用其他账号。超过之后，该账号仍会继续服务其已有对话，直到提供商拒绝它。"
+ },
+ {
+  "en": "Keep",
+  "zh-CN": "保留"
+ },
+ {
+  "en": "Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover.",
+  "zh-CN": "持续使用当前账号，直到它接近限额或失败，然后沿列表向下切换。之前的账号恢复后不会再被使用。"
+ },
+ {
+  "en": "Model providers",
+  "zh-CN": "模型提供商"
+ },
+ {
+  "en": "Must be above 0% and at most 100%.",
+  "zh-CN": "必须大于 0% 且不超过 100%。"
+ },
+ {
+  "en": "No git repository in this worktree.",
+  "zh-CN": "此工作树中没有 Git 仓库。"
+ },
+ {
+  "en": "No machine has a token yet.",
+  "zh-CN": "还没有机器拥有令牌。"
+ },
+ {
+  "en": "Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below.",
+  "zh-CN": "尚未登录任何模型提供商，因此 bb harness 没有可用的模型。请在下方登录一个。"
+ },
+ {
+  "en": "Retry resume",
+  "zh-CN": "重试恢复"
+ },
+ {
+  "en": "Sign out of",
+  "zh-CN": "退出登录"
+ },
+ {
+  "en": "Signed in with a subscription",
+  "zh-CN": "已通过订阅登录"
+ },
+ {
+  "en": "Signed in with an API key",
+  "zh-CN": "已通过 API 密钥登录"
+ },
+ {
+  "en": "Spread load",
+  "zh-CN": "分散负载"
+ },
+ {
+  "en": "Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last.",
+  "zh-CN": "从每周配额最早重置的账号开始，让配额在失效前被用掉。重置时间未知的账号排在最后。"
+ },
+ {
+  "en": "Start on the account with the fewest active conversations, then the one with the most weekly quota to spare.",
+  "zh-CN": "从活跃对话最少的账号开始，其次是每周配额剩余最多的账号。"
+ },
+ {
+  "en": "Starting the sign-in…",
+  "zh-CN": "正在开始登录…"
+ },
+ {
+  "en": "Stay until limit",
+  "zh-CN": "用到限额为止"
+ },
+ {
+  "en": "The key is kept sealed on this bb server and is not shown again.",
+  "zh-CN": "该密钥会加密保存在此 bb 服务器上，且不再显示。"
+ },
+ {
+  "en": "The sign-in did not finish.",
+  "zh-CN": "登录未完成。"
+ },
+ {
+  "en": "Threads that use its models will say so and wait until someone signs in again.",
+  "zh-CN": "使用其模型的对话会提示这一点，并等待有人重新登录。"
+ },
+ {
+  "en": "Use an API key",
+  "zh-CN": "使用 API 密钥"
+ },
+ {
+  "en": "Waiting for the sign-in to finish…",
+  "zh-CN": "正在等待登录完成…"
+ },
+ {
+  "en": "Which account new conversations start on. Ongoing conversations keep their account until the provider refuses it.",
+  "zh-CN": "新对话从哪个账号开始。进行中的对话会继续使用原账号，直到提供商拒绝它。"
+ },
+ {
+  "en": "Work, Personal…",
+  "zh-CN": "工作、个人…"
+ },
+ {
+  "en": "bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it.",
+  "zh-CN": "bb harness 是面向早期体验者的功能，目前已关闭。要登录并使用它，请在“设置 → 实验功能”中开启 bb harness。"
+ },
+ {
+  "en": "bb reads this worktree's changes once it is available.",
+  "zh-CN": "此工作树可用后，bb 会读取其更改。"
+ },
+ {
+  "en": "bb reads this worktree's changes once the machine is resumed.",
+  "zh-CN": "机器恢复后，bb 会读取此工作树的更改。"
+ },
+ {
+  "en": "never used",
+  "zh-CN": "从未使用"
+ }
+]

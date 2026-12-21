@@ -6,6 +6,27 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Privacy \& diagnostics | Приватность и диагностика | SettingsView (title) | `src/wave5.json` |
+| Privacy Blur | Размытие приватности |  | `src/wave6.json` |
+| Privacy — bb | Приватность — bb |  | `src/wave2-10.json` |
+| Product updates and what we’re building next. No spam. | Новости продукта и планы на будущее. Без спама. |  | `src/wave2-10.json` |
+| Progress update | Обновление прогресса |  | `src/wave2-10.json` |
+| Progressive Skill | Прогрессивный навык |  | `src/wave6.json` |
+| Progressive Skill plugin details | Сведения о плагине Progressive Skill |  | `src/wave2-02.json` |
+| Progressive Skill settings | Настройки прогрессивного навыка |  | `src/wave6.json` |
+| Project | Проект | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `core.json` |
+| Project (Off) | Проект (Выкл) |  | `core.json` |
+| Project checkout | Рабочая копия проекта | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave5.json` |
+| Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | Рабочие копии проектов остаются на её диске, но её окружения становятся историей только для чтения, и она не сможет выполнять новую работу, пока её снова не сопрягут. | MachineRenameDialog (text) | `src/bb-0.50.json` |
+| Project commands | Команды проекта | plugin-frontend (project-command) | `src/wave2-10.json` |
+| Project default | По умолчанию проекта | plugin automations, plugin tasks (project-default, text) | `src/bb-0.50-plugins.json` |
+| project default base — leave empty | база проекта по умолчанию — оставь пустым | plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
+| Project deleted | Проект удалён | index (title) | `src/wave2-02.json` |
+| Project deletion in progress | Идёт удаление проекта | index (title) | `src/wave2-02.json` |
+| Project directory | Папка проекта | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
+| Project folder not found | Папка проекта не найдена |  | `src/batch2.json` |
+| Project ID | ID проекта | ProjectDetailSettingsView (label) | `src/bb-0.50.json` |
+| Project id, as \`bb project list\` prints it | ID проекта, как его выводит \`bb project list\` | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
 | Project ids whose rows are collapsed. | Свёрнутые строки проектов (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Project information | Информация о проекте | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
 | Project name | Название проекта | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
@@ -522,6 +543,7 @@
 | Retry loading | Повторить загрузку | plugin thread-list, root-compose (text) | `src/bb-0.50-plugins.json` |
 | Retry loading threads | Повторить загрузку тредов |  | `src/batch4.json` |
 | Retry response | Повторить ответ | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
+| Retry resume | Возобновить снова | plugin git (text) | `src/bb-0.52-04.json` |
 | Retry the desktop release check | Повторить проверку релиза приложения для ПК | SettingsView (actionLabel) | `src/bb-0.50.json` |
 | Retry the download | Повторить загрузку | SettingsView (actionLabel) | `src/wave2-10.json` |
 | Retry the release check | Повторить проверку релиза | SettingsView (actionLabel) | `src/bb-0.50.json` |
@@ -985,27 +1007,5 @@
 | Show fewer | Показать меньше | plugin bb-harness, plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Show fewer machines | Показать меньше машин | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.50.json` |
 | Show footer | Показать нижнюю панель | index (text) | `src/bb-0.50.json` |
-| Show full description | Показать полное описание | ToolsView (text) | `src/wave2-04.json` |
-| Show full diff | Показать полный дифф |  | `src/wave2-04.json` |
-| Show full message | Показать сообщение полностью | plugin side-chat (title) | `src/bb-0.50-plugins.json` |
-| Show Git changes above the composer | Показывать изменения Git над полем ввода | plugin git (label) | `src/wave5.json` |
-| Show HTML visualizations inline in assistant messages, written in the reply as a fenced block or read from a workspace or thread-storage file, and Markdown documents from a file. | Показывай HTML-визуализации прямо в сообщениях ассистента — из блока в ответе или из файла рабочего пространства или хранилища треда, — а также Markdown-документы из файла. | marketplace, plugin inline-vis (description, manifest.description) | `src/bb-0.50-plugins.json` |
-| Show images in remote inline visualizations | Показывать изображения в удалённых встроенных визуализациях | SettingsView (label) | `src/bb-0.52-01.json` |
-| Show in files | Показать в файлах | plugin monaco-editor (label) | `src/bb-0.50-plugins.json` |
-| Show in sidebar | Показать на боковой панели |  | `src/wave2-04.json` |
-| Show keyboard hints when holding CMD / Control | Показывать подсказки клавиш при удержании CMD / Control | SettingsView, thread-detail (aria-label, label, title) | `src/batch1.json` |
-| Show less | Показать меньше | NewTabPage, ToolsView, plugin-frontend +6 (text, label) | `src/batch4.json` |
-| Show machines | Показать машины | SettingsView (text) | `src/wave5.json` |
-| Show Mermaid source | Показать исходный код Mermaid | thread-detail (aria-label) | `src/batch2.json` |
-| Show messages from before a context clear | Показывать сообщения, бывшие до очистки контекста | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
-| Show more | Показать ещё | ThreadSearchPaletteMode, index, plugin automations +6 (text, label) | `core.json` |
-| Show more archived threads | Показать больше тредов из архива | ThreadSearchPaletteMode (aria-label) | `src/bb-0.50.json` |
-| Show more threads | Показать больше тредов | ThreadSearchPaletteMode (aria-label) | `src/bb-0.50.json` |
-| Show N more | Показать ещё N |  | `src/wave2-02.json` |
-| Show or hide keyboard | Показать или скрыть клавиатуру | ThreadTerminalView (label) | `src/bb-0.50.json` |
-| Show or hide the app sidebar. | Показать или скрыть боковую панель приложения. | app-command-metadata (text) | `src/wave2-04.json` |
-| Show or hide the secondary panel. | Показать или скрыть дополнительную панель. | app-command-metadata (text) | `src/wave2-04.json` |
-| Show or replace the Keep Awake host selection | Показать или заменить выбор хостов для «Не давать уснуть» | plugin keep-awake (summary) | `core.json` |
-| Show pairing code | Показать код сопряжения | plugin connect (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

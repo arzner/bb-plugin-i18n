@@ -6,6 +6,24 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Modified | Geändert | plugin git (label) | `src/bb-0.50-30.json` |
+| Monitored | Überwacht | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
+| Monitoring | Überwacht gerade | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
+| Monthly | Monatlich | plugin provider-acp (label) | `src/bb-0.50-36.json` |
+| Monthly usage | Monatsnutzung |  | `core.json` |
+| More | Mehr | index, plugin navigation, plugin thread-list (text, label, mobileTitle) | `src/bb-0.50-05.json` |
+| More actions | Weitere Aktionen | plugin-frontend, plugin git, thread-detail (aria-label, text) | `src/bb-0.50-17.json` |
+| More agents, more models, redesigned Settings | Mehr Agents, mehr Modelle, neu gestaltete Einstellungen | SettingsView (headline) | `src/bb-0.50-20.json` |
+| More footer actions | Weitere Aktionen der Fußzeile | index (aria-label, mobileTitle) | `src/bb-0.50-03.json` |
+| More from this author | Mehr von diesem Autor | ToolsView (label) | `src/bb-0.50-25.json` |
+| More keys to copy with --apply | Weitere Schlüssel zum Kopieren mit --apply | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More menu | Menü „Mehr“ | SidebarFooterCustomize (label) | `src/bb-0.50-22.json` |
+| More menu items | Einträge im Menü „Mehr“ | SidebarFooterCustomize (aria-label) | `src/bb-0.50-22.json` |
+| More models | Mehr Modelle | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
+| More pages | Weitere Seiten |  | `src/bb-0.50-10.json` |
+| More plugin actions | Weitere Plugin-Aktionen | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.50-16.json` |
+| More plugins | Weitere Plugins | index (label) | `src/bb-0.50-03.json` |
+| More sidebar navigation | Weitere Navigation der Seitenleiste |  | `src/bb-0.50-10.json` |
 | More terminal keys | Weitere Terminaltasten | ThreadTerminalView (label) | `src/bb-0.50-24.json` |
 | More update options | Weitere Update-Optionen | SettingsView (triggerLabel) | `src/bb-0.50-20.json` |
 | Most first | Meiste zuerst | ToolsView (desc) | `src/bb-0.50-25.json` |
@@ -38,6 +56,7 @@
 | Multi-machine workflows and bb Connect | Workflows über mehrere Rechner und bb Connect | SettingsView (headline) | `src/bb-0.50-20.json` |
 | Multiple server routes and device sign-in | Mehrere Server-Routen und Geräteanmeldung | SettingsView (label) | `src/bb-0.52-01.json` |
 | Must be a valid URL. | Muss eine gültige URL sein. |  | `src/bb-0.50-27.json` |
+| Must be above 0% and at most 100%. | Muss über 0 % und höchstens 100 % betragen. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Must be an HTTP or HTTPS URL. | Muss eine HTTP- oder HTTPS-URL sein. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Must be at most 1. | Darf höchstens 1 sein. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Must be greater than 0 and at most 1. | Muss größer als 0 und höchstens 1 sein. |  | `src/bb-0.50-27.json` |
@@ -68,6 +87,7 @@
 | Never | Nie | ThreadInfoEntries, plugin account-pool, plugin storage-retention +1 (text, description) | `src/bb-0.50-04.json` |
 | Never connected | Nie verbunden |  | `src/bb-0.50-10.json` |
 | Never refreshed | Nie aktualisiert | SettingsView (text) | `src/bb-0.50-20.json` |
+| never used | nie verwendet | plugin account-pool (meta) | `src/bb-0.52-04.json` |
 | New | Neu | TimelineFileDiffBlock, plugin-ui, plugin automations +3 (accessibleLabel, caption, text +2) | `src/bb-0.50-24.json` |
 | new | neu |  | `src/bb-0.50-10.json` |
 | New annotation | Neue Annotation | plugin agent-annotations (text) | `src/bb-0.50-27.json` |
@@ -184,6 +204,7 @@
 | No folders yet — create one from the New project dialog. | Noch keine Ordner – erstelle einen im Dialog „Neues Projekt“. | plugin tasks (text) | `src/bb-0.50-34.json` |
 | No further detail was given. | Keine weiteren Details angegeben. |  | `src/bb-0.50-10.json` |
 | No git remote | Kein Git-Remote | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
+| No git repository in this worktree. | Kein Git-Repository in diesem Worktree. | plugin git (text) | `src/bb-0.52-04.json` |
 | No GitHub repos tracked yet. Create a BB project whose checkout has a GitHub origin remote, or add repos via the extraRepos plugin setting. | Noch werden keine GitHub-Repositorys verfolgt. Erstelle ein BB-Projekt, dessen Checkout einen GitHub-Remote „origin“ hat, oder füge Repositorys über die Plugin-Einstellung extraRepos hinzu. | plugin github (message) | `src/bb-0.50-31.json` |
 | No goal objective. | Kein Ziel festgelegt. | plugin provider-codex (text) | `src/bb-0.50-32.json` |
 | No host | Kein Host | root-compose (text) | `src/bb-0.50-17.json` |
@@ -203,6 +224,7 @@
 | No local changes. | Keine lokalen Änderungen. | plugin git (text) | `src/bb-0.50-30.json` |
 | No longer a git project folder on this machine; untick it to stop making a worktree of it | Auf diesem Rechner kein Git-Projektordner mehr; Haken entfernen, damit kein Worktree mehr davon angelegt wird | plugin environment-git-worktree (error) | `src/bb-0.51.json` |
 | No machine | Kein Rechner | plugin thread-list (label) | `src/bb-0.50-35.json` |
+| No machine has a token yet. | Noch hat kein Rechner ein Token. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | No machine is online. Start one to choose a project folder. | Kein Rechner ist online. Starte einen, um einen Projektordner zu wählen. | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
 | No machines | Keine Rechner | TerminalHostSelector (value) | `src/bb-0.50-18.json` |
 | No machines are enrolled. | Es sind keine Rechner registriert. |  | `core.json` |
@@ -325,6 +347,7 @@
 | Not set up on this machine | Auf diesem Rechner nicht eingerichtet | ProjectDetailSettingsView (text) | `src/bb-0.50-18.json` |
 | not shown | nicht angezeigt | plugin provider-codex (text) | `src/bb-0.50-32.json` |
 | Not signed in | Nicht angemeldet | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.50-17.json` |
+| Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | Noch bei keinem Modellanbieter angemeldet, daher hat bb harness kein Modell zur Verfügung. Melde dich unten bei einem an. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | Nicht gestartet | plugin workflows (text) | `src/bb-0.50-35.json` |
 | Not tested | Nicht getestet | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | Nicht verwendet in | plugin storage-retention (aria-label, text) | `src/bb-0.50-33.json` |
@@ -802,8 +825,6 @@
 | Plugin update queued | Plugin-Update in der Warteschlange | PluginUpdateJobsHost (text) | `src/bb-0.50-03.json` |
 | Plugin updated | Plugin aktualisiert | PluginUpdateJobsHost (text) | `src/bb-0.50-03.json` |
 | Plugin updates | Plugin-Updates | SettingsView (label) | `src/bb-0.50-20.json` |
-| Plugin: bb--git | *same as English* |  | `src/bb-0.50-11.json` |
-| Plugin: live-call | *same as English* |  | `src/bb-0.50-11.json` |
 | Plugins | *same as English* | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.50-01.json` |
 | Plugins add app surfaces, commands, services, schedules, and skills to bb. Install an official plugin, or describe your own and build it from a prompt. | Plugins fügen bb Oberflächen, Befehle, Dienste, Zeitpläne und Skills hinzu. Installiere ein offizielles Plugin oder beschreibe dein eigenes und baue es aus einem Prompt. |  | `src/bb-0.50-11.json` |
 | Plugins options | Plugin-Optionen |  | `src/bb-0.50-11.json` |
@@ -991,26 +1012,5 @@
 | Pushed the guard and a follow-up. Re-running the suite. | Den Guard und eine Nachfrage gepusht. Testsuite läuft erneut. |  | `src/bb-0.50-11.json` |
 | Pushed timeline updates | Gepushte Verlaufs-Updates |  | `src/bb-0.50-11.json` |
 | Put the numbers your team actually checks on the bb homepage. | Bring die Zahlen, die dein Team wirklich prüft, auf die bb-Startseite. | thread-detail (hook) | `src/bb-0.50-25.json` |
-| Put your agents to work. | Lass deine Agents arbeiten. |  | `src/bb-0.50-12.json` |
-| QA override for Anthropic traffic. | QA-Überschreibung für Anthropic-Verkehr. |  | `src/bb-0.50-27.json` |
-| QA override for ChatGPT Codex traffic. | QA-Überschreibung für ChatGPT-Codex-Verkehr. |  | `src/bb-0.50-27.json` |
-| QR code to pair the bb mobile app | QR-Code zum Koppeln der mobilen bb-App | plugin connect (alt) | `src/bb-0.50-29.json` |
-| QR code to sign another device in | QR-Code zum Anmelden eines anderen Geräts | SettingsView (alt) | `src/bb-0.52-01.json` |
-| Question | Frage | thread-detail (text) | `src/bb-0.50-23.json` |
-| Question for you | Eine Frage an dich |  | `src/bb-0.50-12.json` |
-| Question timeout | Zeitlimit für Fragen | plugin ask-user-question (label) | `src/bb-0.50-35.json` |
-| Questions | Fragen | app-command-metadata (label) | `src/bb-0.50-03.json` |
-| Queue | Warteschlange | QueuedMessagesList, SettingsView, plugin composer +1 (text, label, queue) | `src/bb-0.50-19.json` |
-| Queue a message for when the host reconnects | Nachricht einreihen, bis sich der Host wieder verbindet | thread-detail (text) | `src/bb-0.50-23.json` |
-| Queue a message to run after the stop | Nachricht einreihen, die nach dem Stopp läuft | thread-detail (text) | `src/bb-0.50-23.json` |
-| Queue behind a running turn, or steer it into the running turn | Hinter einer laufenden Runde einreihen oder in die laufende Runde lenken | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
-| Queue follow-up (Enter) | Nachfrage einreihen (Enter) |  | `src/bb-0.50-12.json` |
-| Queue follow-up (Enter), Ctrl + Enter to steer | Nachfrage einreihen (Enter), Ctrl + Enter zum Lenken |  | `src/bb-0.50-12.json` |
-| Queue follow-up (Enter), Ctrl+Enter to steer | Nachfrage einreihen (Enter), Ctrl+Enter zum Lenken |  | `src/bb-0.50-12.json` |
-| Queue follow-up (Enter), ⌘ Enter to steer | Nachfrage einreihen (Enter), ⌘ Enter zum Lenken |  | `src/bb-0.50-12.json` |
-| Queue for after the stop | Für nach dem Stopp einreihen | thread-detail (text) | `src/bb-0.50-23.json` |
-| Queue for after the stop (Enter) | Für nach dem Stopp einreihen (Enter) | thread-detail (text) | `src/bb-0.50-23.json` |
-| Queue for when the host is back | Einreihen, bis der Host zurück ist | thread-detail (text) | `src/bb-0.50-23.json` |
-| Queued | In der Warteschlange | ToolsView, plugin github-pr-status, plugin workflows (label, queued, text) | `src/bb-0.50-26.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

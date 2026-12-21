@@ -1228,6 +1228,43 @@ describe("Japanese runtime strings of bb 0.52.0 (#78)", () => {
   });
 });
 
+describe("the bulk-archive notice and the command palette's plugin line in ru, de and zh-CN (#161)", () => {
+  // Templates in place of the exact keys "Archived 1 thread", "Plugin: bb--git"
+  // and "Plugin: live-call", which covered single cases only.
+  const CASES: Record<"ru" | "de" | "zh-CN", Record<string, string>> = {
+    ru: {
+      "Archived 1 thread": "1 тред перемещён в архив",
+      "Archived 3 threads": "3 треда перемещены в архив",
+      "Archived 12 threads": "12 тредов перемещено в архив",
+      "Archived 21 threads": "21 тред перемещён в архив",
+      "Plugin: bb--git": "Плагин: bb--git",
+      "Plugin: account-pool": "Плагин: account-pool",
+    },
+    de: {
+      "Archived 1 thread": "1 Thread archiviert",
+      "Archived 12 threads": "12 Threads archiviert",
+      "Plugin: bb--git": "Plugin: bb--git",
+    },
+    "zh-CN": {
+      "Archived 1 thread": "已归档 1 个对话",
+      "Archived 12 threads": "已归档 12 个对话",
+      "Plugin: bb--git": "插件：bb--git",
+      "Plugin: live-call": "插件：live-call",
+    },
+  };
+  for (const [lang, cases] of Object.entries(CASES) as ["ru" | "de" | "zh-CN", Record<string, string>][]) {
+    it(`translates them by template in ${lang}`, () => {
+      const matcher = compilePatterns(lang, PATTERNS[lang]);
+      for (const [english, expected] of Object.entries(cases)) {
+        expect(DICTIONARIES[lang][english]).toBeUndefined();
+        // German keeps "Plugin:": the template matches and leaves the text as it is (null).
+        expect(translateValue(DICTIONARIES[lang], english, matcher) ?? english).toBe(expected);
+        expect(matcher.translate(english)).toBe(expected);
+      }
+    });
+  }
+});
+
 describe("machine types Laptop and Cloud, and Desktop for both meanings (#148)", () => {
   // bb 0.52.0 labels a machine's kind with {laptop: "Laptop", desktop:
   // "Desktop", server: "Server", cloud: "Cloud"}: the Machine type select in

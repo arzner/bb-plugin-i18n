@@ -6,6 +6,25 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Much smaller live updates: | 大幅缩小的实时更新： |  | `src/bb-0.51-03.json` |
+| Multi-machine picker — experimental. | 多机器选择器 — 实验性。 |  | `src/bb-0.51-03.json` |
+| Multi-machine workflows and bb Connect | 多机器工作流和 bb Connect | SettingsView (headline) | `src/bb-0.51-12.json` |
+| Multiple server routes and device sign-in | 多条服务器路由和设备登录 | SettingsView (label) | `src/bb-0.52-01.json` |
+| Must be a valid URL. | 必须是有效的 URL。 |  | `src/bb-0.51-03.json` |
+| Must be above 0% and at most 100%. | 必须大于 0% 且不超过 100%。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Must be an HTTP or HTTPS URL. | 必须是 HTTP 或 HTTPS URL。 | plugin account-pool (text) | `src/bb-0.51-03.json` |
+| Must be at most 1. | 不能大于 1。 | plugin account-pool (text) | `src/bb-0.51-03.json` |
+| Must be greater than 0 and at most 1. | 必须大于 0 且不大于 1。 |  | `src/bb-0.51-03.json` |
+| Must be greater than 0. | 必须大于 0。 | plugin account-pool (text) | `src/bb-0.51-03.json` |
+| Must fix | 必须修复 |  | `src/bb-0.51-03.json` |
+| Muted | 静音 | plugin push-notifications (muted) | `src/bb-0.51-10.json` |
+| My skills | 我的技能 | plugin skills (label, text) | `src/bb-0.51-06.json` |
+| Name | 名称 | plugin docs, plugin environment-modal-sandbox, plugin mcp-gateway +1 (text, label, placeholder) | `src/bb-0.51-08.json` |
+| Name cannot be empty. | 名称不能为空。 | index, plugin thread-list (text) | `src/bb-0.51-06.json` |
+| Native Windows support, service tiers, and faster conversations | 原生 Windows 支持、服务等级和更快的对话 | SettingsView (headline) | `src/bb-0.51-12.json` |
+| Navigate to threads on creation | 创建后跳转到对话 | SettingsView, thread-detail (text, title) | `src/bb-0.51-12.json` |
+| Navigation | 导航 | PluginChoiceSettings, SettingsSidebar, marketplace +5 (text, displayName, label +2) | `src/bb-0.51-11.json` |
+| Navigation couldn't load. | 无法加载导航。 | index (text) | `src/bb-0.51-06.json` |
 | Navigation rail, reusable prompts, and notification controls | 导航侧轨、可复用的提示词和通知控制 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | Needs a key | 需要密钥 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Needs attention | 需要关注 | ToolsView (label) | `src/bb-0.51-06.json` |
@@ -23,6 +42,7 @@
 | Never | 从不 | ThreadInfoEntries, plugin account-pool, plugin storage-retention +1 (text, description) | `src/bb-0.51-14.json` |
 | Never connected | 从未连接 |  | `src/bb-0.51-03.json` |
 | Never refreshed | 从未刷新 | SettingsView (text) | `src/bb-0.51-12.json` |
+| never used | 从未使用 | plugin account-pool (meta) | `src/bb-0.52-04.json` |
 | New | 新 | TimelineFileDiffBlock, plugin-ui, plugin automations +3 (accessibleLabel, caption, text +2) | `src/bb-0.51-14.json` |
 | new | 新 |  | `src/bb-0.51-03.json` |
 | New annotation | 新建批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
@@ -139,6 +159,7 @@
 | No folders yet — create one from the New project dialog. | 还没有文件夹——请在“新建项目”对话框中创建。 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | No further detail was given. | 未提供更多详情。 |  | `src/bb-0.51-03.json` |
 | No git remote | 无 Git 远程仓库 | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-11.json` |
+| No git repository in this worktree. | 此工作树中没有 Git 仓库。 | plugin git (text) | `src/bb-0.52-04.json` |
 | No GitHub repos tracked yet. Create a BB project whose checkout has a GitHub origin remote, or add repos via the extraRepos plugin setting. | 尚未跟踪任何 GitHub 仓库。创建一个工作副本带有 GitHub origin 远程的 BB 项目，或通过 extraRepos 插件设置添加仓库。 | plugin github (message) | `src/bb-0.51-09.json` |
 | No goal objective. | 未设定目标。 | plugin provider-codex (text) | `src/bb-0.51-10.json` |
 | No host | 无主机 | root-compose (text) | `src/bb-0.51-08.json` |
@@ -158,6 +179,7 @@
 | No local changes. | 没有本地更改。 | plugin git (text) | `src/bb-0.51-03.json` |
 | No longer a git project folder on this machine; untick it to stop making a worktree of it | 在此机器上已不再是 Git 项目文件夹；取消勾选即可不再为其创建工作树 | plugin environment-git-worktree (error) | `src/bb-0.51-08.json` |
 | No machine | 无机器 | plugin thread-list (label) | `src/bb-0.51-11.json` |
+| No machine has a token yet. | 还没有机器拥有令牌。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | No machine is online. Start one to choose a project folder. | 没有在线的机器。请启动一台机器以选择项目文件夹。 | ProjectPathDialog (text) | `src/bb-0.51-11.json` |
 | No machines | 没有机器 | TerminalHostSelector (value) | `src/bb-0.51-11.json` |
 | No machines are enrolled. | 没有已注册的机器。 |  | `core.json` |
@@ -279,6 +301,7 @@
 | Not set up on this machine | 未在这台机器上设置 | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |
 | not shown | 未显示 | plugin provider-codex (text) | `src/bb-0.51-10.json` |
 | Not signed in | 未登录 | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.51-08.json` |
+| Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | 尚未登录任何模型提供商，因此 bb harness 没有可用的模型。请在下方登录一个。 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | 未开始 | plugin workflows (text) | `src/bb-0.51-11.json` |
 | Not tested | 未测试 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Note (optional) | 备注（可选） |  | `src/bb-0.51-03.json` |
@@ -736,8 +759,6 @@
 | Plugin update queued | 插件更新已排队 | PluginUpdateJobsHost (text) | `src/bb-0.51-06.json` |
 | Plugin updated | 插件已更新 | PluginUpdateJobsHost (text) | `src/bb-0.51-06.json` |
 | Plugin updates | 插件更新 | SettingsView (label) | `src/bb-0.51-12.json` |
-| Plugin: bb--git | 插件：bb--git |  | `src/bb-0.51-03.json` |
-| Plugin: live-call | 插件：live-call |  | `src/bb-0.51-03.json` |
 | Plugins | 插件 | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
 | Plugins add app surfaces, commands, services, schedules, and skills to bb. Install an official plugin, or describe your own and build it from a prompt. | 插件可为 bb 添加界面、命令、服务、计划和技能。安装官方插件，或描述你自己的插件并通过提示词构建它。 |  | `src/bb-0.51-03.json` |
 | Plugins options | 插件选项 |  | `src/bb-0.51-03.json` |
@@ -991,26 +1012,5 @@
 | Re-pair | 重新配对 |  | `src/bb-0.51-04.json` |
 | Reach machines over several routes | 通过多条路由连接机器 |  | `src/bb-0.51-12.json` |
 | Reach this bb at its next address (beta) | 通过 next 地址访问此 bb（Beta） |  | `src/bb-0.51-04.json` |
-| Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | 通过 Tailscale Serve 在 https://\<machine\>.\<tailnet\>.ts.net 私密访问此 bb，一键完成设置。 | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51-07.json` |
-| Reachable on your tailnet | 可在你的 tailnet 中访问 | plugin tailscale (title) | `src/bb-0.51-11.json` |
-| Reaches a different bb server | 指向另一个 bb 服务器 | plugin tailscale (title) | `src/bb-0.51-11.json` |
-| Reactions coming soon | 回应功能即将推出 | plugin tasks (title) | `src/bb-0.51-11.json` |
-| Read | 已读取 | thread-detail, workspace-route (prefix, text) | `src/bb-0.51-13.json` |
-| Read 1 path | 已读取 1 个路径 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Read aloud | 朗读 |  | `src/bb-0.51-04.json` |
-| Read applyPromo.ts | 已读取 applyPromo.ts |  | `src/bb-0.51-04.json` |
-| Read file | 已读取文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
-| Read from | 读取自 |  | `src/bb-0.51-04.json` |
-| Read from a command — never stored by bb | 从命令读取 — bb 从不存储 |  | `src/bb-0.51-04.json` |
-| Read from a file — never stored by bb | 从文件读取 — bb 从不存储 |  | `src/bb-0.51-04.json` |
-| Read LIN-482 | 已读取 LIN-482 |  | `src/bb-0.51-04.json` |
-| Read shell | 读取 shell |  | `src/bb-0.51-04.json` |
-| Read shell output | 已读取 shell 输出 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Read task | 已读取任务 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Read task output | 已读取任务输出 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Read todos | 已读取待办事项 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Read x | 已读取 x |  | `src/bb-0.51-04.json` |
-| Read-only shared skill | 只读的共享技能 | plugin skills (text) | `src/bb-0.51-14.json` |
-| Reading | 正在读取 | thread-detail (prefix, text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

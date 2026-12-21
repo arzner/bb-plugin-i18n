@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Maximum notification bytes | Максимум байт в уведомлении | plugin workflows (label) | `src/bb-0.50-plugins.json` |
+| Maximum turns reached | Достигнут лимит ходов |  | `src/wave2-09.json` |
+| Maximum UTF-8 size of a completion notification (1024-262144). | Максимальный размер уведомления о завершении в байтах UTF-8 (1024–262144). | plugin workflows (description) | `src/bb-0.50-plugins.json` |
+| MB | МБ | SettingsView (text) | `src/bb-0.50.json` |
+| MCP connections | MCP-подключения | SettingsView, plugin mcp-gateway (label, title) | `src/bb-0.52-01.json` |
+| MCP connections \[Early access\] | MCP-подключения \[Бета-доступ\] | marketplace, plugin mcp-gateway (displayName, manifest.name) | `src/bb-0.52-01.json` |
+| MCP HTTP request failed | Ошибка HTTP-запроса MCP | plugin provider-acp (message) | `src/bb-0.52-02.json` |
+| MCP in | MCP в | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| MCP server | MCP-сервер | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.50-plugins.json` |
+| MCP server · tool call approval | MCP-сервер · подтверждение вызова инструмента | plugin provider-codex (detail) | `src/bb-0.50-plugins.json` |
+| MCP server, bb CLI install, and Settings search | MCP-сервер, установка bb CLI и поиск по настройкам | SettingsView (headline) | `src/bb-0.50.json` |
+| MCP tools | Инструменты MCP |  | `src/claude-code-context.json` |
+| Med | Средний | ModelReasoningMenu (text) | `src/wave6.json` |
+| Medium | Среднее | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `core.json` |
+| Memory | Память | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `core.json` |
+| Memory \& Context | Память и контекст | marketplace (displayName) | `src/bb-0.50-plugins.json` |
+| Memory (MiB) | Память (МиБ) | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
 | Memory details | Подробности памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
 | Memory files | Файлы памяти |  | `src/wave6.json` |
 | Memory importance | Важность памяти | plugin memory (aria-label) | `src/bb-0.50-plugins.json` |
@@ -83,6 +100,7 @@
 | Model fallback | Резервная модель | thread-detail (ariaLabel, text) | `src/batch3.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | ID модели, который принимает провайдер; по умолчанию от вызывающего треда, проекта или провайдера | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | Запас лимитов моделей: Claude, Codex, OpenCode Go и OpenRouter в одном месте. |  | `src/wave4-plugins.json` |
+| Model providers | Провайдеры моделей | plugin bb-harness (title) | `src/bb-0.52-04.json` |
 | Model sign-ins | Вход к провайдерам моделей | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | model.isDefault) ?? availableModels\[0\]; const reasoningOptions: PickerOption | *same as English* |  | `src/wave2-12.json` |
 | MODEL\_SEARCH\_MIN\_OPTIONS; return ( | *kept in English on purpose* |  | `src/wave2-09.json` |
@@ -137,6 +155,7 @@
 | Multi-machine workflows and bb Connect | Воркфлоу на нескольких машинах и bb Connect | SettingsView (headline) | `src/wave2-06.json` |
 | Multiple server routes and device sign-in | Несколько маршрутов к серверу и вход устройств | SettingsView (label) | `src/bb-0.52-01.json` |
 | Must be a valid URL. | Должен быть корректный URL. |  | `src/bb-0.50-plugins.json` |
+| Must be above 0% and at most 100%. | Должно быть больше 0% и не больше 100%. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Must be an HTTP or HTTPS URL. | Должен быть HTTP- или HTTPS-URL. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Must be at most 1. | Не больше 1. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Must be greater than 0 and at most 1. | Больше 0 и не больше 1. |  | `src/bb-0.50-plugins.json` |
@@ -167,6 +186,7 @@
 | Never | Никогда | ThreadInfoEntries, plugin account-pool, plugin storage-retention +1 (text, description) | `src/bb-0.50.json` |
 | Never connected | Никогда не подключалось |  | `src/wave2-09.json` |
 | Never refreshed | Никогда не обновлялось | SettingsView (text) | `src/wave2-09.json` |
+| never used | не использовался | plugin account-pool (meta) | `src/bb-0.52-04.json` |
 | New | Новое | TimelineFileDiffBlock, plugin-ui, plugin automations +3 (accessibleLabel, caption, text +2) | `src/batch2.json` |
 | New | Новые<br>*only inside an element with aria-label "New messages"* | the divider above unread messages in a thread; elsewhere "New" is a file or a plugin | `context.json` |
 | new | новая |  | `src/pi-gateways.json` |
@@ -291,6 +311,7 @@
 | No folders yet — create one from the New project dialog. | Папок пока нет — создай папку в окне «Новый проект». | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | No further detail was given. | Подробности не указаны. |  | `core.json` |
 | No git remote | Нет git-ремоута | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.50.json` |
+| No git repository in this worktree. | В этом рабочем дереве нет Git-репозитория. | plugin git (text) | `src/bb-0.52-04.json` |
 | No GitHub repos tracked yet. Create a BB project whose checkout has a GitHub origin remote, or add repos via the extraRepos plugin setting. | Пока не отслеживается ни один репозиторий GitHub. Создай проект BB, рабочая копия которого имеет ремоут origin на GitHub, или добавь репозитории через настройку плагина extraRepos. | plugin github (message) | `src/bb-0.50-plugins.json` |
 | No goal objective. | Цель не задана. | plugin provider-codex (text) | `src/wave2-09.json` |
 | No host | Нет хоста | root-compose (text) | `src/wave2-09.json` |
@@ -310,6 +331,7 @@
 | No local changes. | Нет локальных изменений. | plugin git (text) | `src/wave2-09.json` |
 | No longer a git project folder on this machine; untick it to stop making a worktree of it | Больше не папка git-проекта на этой машине; сними отметку, чтобы не создавать для неё рабочее дерево | plugin environment-git-worktree (error) | `src/bb-0.51.json` |
 | No machine | Без машины | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
+| No machine has a token yet. | Пока ни у одной машины нет токена. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | No machine is online. Start one to choose a project folder. | Ни одна машина не в сети. Запусти машину, чтобы выбрать папку проекта. | ProjectPathDialog (text) | `src/wave2-09.json` |
 | No machines | Нет машин | TerminalHostSelector (value) | `src/wave2-09.json` |
 | No machines are enrolled. | Ни одна машина не подключена. |  | `core.json` |
@@ -433,6 +455,7 @@
 | Not set up on this machine | Не настроен на этой машине | ProjectDetailSettingsView (text) | `src/bb-0.50.json` |
 | not shown | не показано | plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
 | Not signed in | Вход не выполнен | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.50.json` |
+| Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | Пока нет входа ни к одному провайдеру моделей, поэтому у bb harness нет моделей. Войди к одному из них ниже. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | Не начато | plugin workflows (text) | `src/bb-0.50-plugins.json` |
 | Not tested | Не проверено | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | Не используется в | plugin storage-retention (aria-label, text) | `src/bb-0.50-plugins.json` |
@@ -925,8 +948,6 @@
 | Plugin update queued | Обновление плагина в очереди | PluginUpdateJobsHost (text) | `src/bb-0.50.json` |
 | Plugin updated | Плагин обновлён | PluginUpdateJobsHost (text) | `src/bb-0.50.json` |
 | Plugin updates | Обновления плагинов | SettingsView (label) | `src/wave5.json` |
-| Plugin: bb--git | Плагин: bb--git |  | `src/wave5.json` |
-| Plugin: live-call | Плагин: live-call |  | `src/wave5.json` |
 | Plugins | Плагины | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `core.json` |
 | Plugins add app surfaces, commands, services, schedules, and skills to bb. Install an official plugin, or describe your own and build it from a prompt. | Плагины добавляют в bb элементы интерфейса, команды, службы, расписания и навыки. Установи официальный плагин или опиши свой и собери его из промпта. |  | `src/wave2-06.json` |
 | Plugins options | Опции плагинов |  | `src/wave6.json` |
@@ -994,26 +1015,5 @@
 | Print the address to open in a browser to sign in to a connection's server | Вывести адрес, который нужно открыть в браузере для входа на сервер подключения | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Priority | Приоритет | plugin account-pool, plugin tasks (text, label, priority) | `src/wave6.json` |
 | Privacy | Конфиденциальность |  | `src/wave2-06.json` |
-| Privacy \& diagnostics | Приватность и диагностика | SettingsView (title) | `src/wave5.json` |
-| Privacy Blur | Размытие приватности |  | `src/wave6.json` |
-| Privacy — bb | Приватность — bb |  | `src/wave2-10.json` |
-| Product updates and what we’re building next. No spam. | Новости продукта и планы на будущее. Без спама. |  | `src/wave2-10.json` |
-| Progress update | Обновление прогресса |  | `src/wave2-10.json` |
-| Progressive Skill | Прогрессивный навык |  | `src/wave6.json` |
-| Progressive Skill plugin details | Сведения о плагине Progressive Skill |  | `src/wave2-02.json` |
-| Progressive Skill settings | Настройки прогрессивного навыка |  | `src/wave6.json` |
-| Project | Проект | ThreadInfoEntries, index, plugin automations +7 (anchor, aria-label, text +6) | `core.json` |
-| Project (Off) | Проект (Выкл) |  | `core.json` |
-| Project checkout | Рабочая копия проекта | marketplace, plugin environment-project-checkout, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave5.json` |
-| Project checkouts stay on its disk, but its environments become read-only history and it cannot run new work until paired again. | Рабочие копии проектов остаются на её диске, но её окружения становятся историей только для чтения, и она не сможет выполнять новую работу, пока её снова не сопрягут. | MachineRenameDialog (text) | `src/bb-0.50.json` |
-| Project commands | Команды проекта | plugin-frontend (project-command) | `src/wave2-10.json` |
-| Project default | По умолчанию проекта | plugin automations, plugin tasks (project-default, text) | `src/bb-0.50-plugins.json` |
-| project default base — leave empty | база проекта по умолчанию — оставь пустым | plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
-| Project deleted | Проект удалён | index (title) | `src/wave2-02.json` |
-| Project deletion in progress | Идёт удаление проекта | index (title) | `src/wave2-02.json` |
-| Project directory | Папка проекта | plugin mcp-gateway (aria-label) | `src/bb-0.52-01.json` |
-| Project folder not found | Папка проекта не найдена |  | `src/batch2.json` |
-| Project ID | ID проекта | ProjectDetailSettingsView (label) | `src/bb-0.50.json` |
-| Project id, as \`bb project list\` prints it | ID проекта, как его выводит \`bb project list\` | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

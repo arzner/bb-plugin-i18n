@@ -1160,14 +1160,6 @@
   "zh-CN": "渲染侧边栏对话列表的插件，或 __automatic__（使用内置 thread-list/thread-list 以外第一个已安装的对话列表插件，否则回退到它）。旧值 __builtin__ 会解析为 thread-list/thread-list。"
  },
  {
-  "en": "Plugin: bb--git",
-  "zh-CN": "插件：bb--git"
- },
- {
-  "en": "Plugin: live-call",
-  "zh-CN": "插件：live-call"
- },
- {
   "en": "Plugins → connect",
   "zh-CN": "插件 → connect"
  },

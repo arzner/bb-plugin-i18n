@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to stop thread. | Thread konnte nicht gestoppt werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to submit answer | Antwort konnte nicht gesendet werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
+| Failed to submit response | Antwort konnte nicht gesendet werden | index (text) | `src/bb-0.50-02.json` |
+| Failed to turn off plugin safe mode | Plugin-Sicherheitsmodus konnte nicht ausgeschaltet werden | index (text) | `src/bb-0.50-02.json` |
+| Failed to turn on plugin safe mode | Plugin-Sicherheitsmodus konnte nicht eingeschaltet werden | index (text) | `src/bb-0.50-02.json` |
+| Failed to unarchive thread. | Thread konnte nicht aus dem Archiv geholt werden. | ThreadInfoEntries, index (errorMessage, fallbackMessage) | `src/bb-0.50-02.json` |
+| Failed to unarchive threads. | Threads konnten nicht aus dem Archiv geholt werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
+| Failed to unpin and move thread. | Thread konnte nicht gelöst und verschoben werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Failed to unpin thread. | Thread konnte nicht gelöst werden. | index, plugin thread-list (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to unpin threads. | Threads konnten nicht gelöst werden. | index (text) | `src/bb-0.50-02.json` |
+| Failed to update appearance. | Darstellung konnte nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to update environment. | Umgebung konnte nicht aktualisiert werden. |  | `src/bb-0.50-08.json` |
+| Failed to update experiments. | Experimente konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update general settings. | Allgemeine Einstellungen konnten nicht aktualisiert werden. | sortable-settings-rows (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update keyboard shortcuts. | Tastenkürzel konnten nicht aktualisiert werden. | SettingsView (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to update local source. | Lokale Quelle konnte nicht aktualisiert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
@@ -162,6 +175,7 @@
 | Folder | Ordner | NewTabPage, ToolsView, index +6 (aria-label, fallback, groupLabel +3) | `src/bb-0.50-26.json` |
 | Folder name | Ordnername | RemotePathBrowser, plugin docs, plugin tasks (text, description, placeholder) | `src/bb-0.50-19.json` |
 | Folder names can't contain slashes. | Ordnernamen dürfen keine Schrägstriche enthalten. | RemotePathBrowser (text) | `src/bb-0.50-19.json` |
+| Folder not found. | Ordner nicht gefunden. | plugin git (text) | `src/bb-0.52-04.json` |
 | Folder path | Ordnerpfad | plugin docs (text) | `src/bb-0.50-29.json` |
 | Folder worktrees | Ordner-Worktrees | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
 | Folder worktrees: | Ordner-Worktrees: | plugin environment-git-worktree (label) | `src/bb-0.51.json` |
@@ -374,6 +388,7 @@
 | How long the token lasts, from 1s to 24h. Defaults to 1h | Wie lange das Token gilt, von 1s bis 24h. Standard: 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | How machines connect | Wie sich Rechner verbinden | SettingsView (title) | `src/bb-0.50-20.json` |
 | How marketplaces work | So funktionieren Marktplätze | SettingsView (title) | `src/bb-0.52-01.json` |
+| How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | Wie viel eines Nutzungslimits ein Konto verbrauchen darf, bevor neue Unterhaltungen andere Konten bevorzugen. Darüber hinaus bedient das Konto seine Unterhaltungen weiter, bis der Anbieter es ablehnt. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | How should I dedupe the timeline fetch? | Wie soll ich den doppelten Abruf des Verlaufs beseitigen? |  | `src/bb-0.50-09.json` |
 | How the agent calls tools | Wie der Agent Tools aufruft | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | How the list groups threads: by project, chronologically with custom sections, or by machine. | Wie die Liste Threads gruppiert: nach Projekt, chronologisch mit eigenen Abschnitten oder nach Rechner. | plugin thread-list (text) | `src/bb-0.50-35.json` |
@@ -572,6 +587,7 @@
 | July 9, 2026 | 9. Juli 2026 | SettingsView (date) | `src/bb-0.50-20.json` |
 | just now | gerade eben |  | `src/bb-0.50-09.json` |
 | Kanban board | Kanban-Board | thread-detail (title) | `src/bb-0.50-25.json` |
+| Keep | Behalten | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Keep at least one filter selected | Lass mindestens einen Filter ausgewählt | ThreadSearchPaletteMode, plugin thread-list (title) | `src/bb-0.50-24.json` |
 | Keep Awake | Wach halten | marketplace, plugin keep-awake, plugin plugin-api-docs (aria-label, displayName, firstParty +1) | `src/bb-0.50-27.json` |
 | Keep Awake keeps every selected macOS or Windows host from idle-sleeping while bb runs. | „Wach halten“ verhindert, dass ausgewählte macOS- oder Windows-Hosts bei Inaktivität in den Ruhezustand gehen, solange bb läuft. | plugin keep-awake (description) | `src/bb-0.50-35.json` |
@@ -586,6 +602,7 @@
 | Keep this bb reachable at its getbb.app address while it is signed in to your bb account. Turning it off keeps the account signed in. | Dieses bb unter seiner getbb.app-Adresse erreichbar halten, solange es bei deinem bb-Konto angemeldet ist. Beim Ausschalten bleibt das Konto angemeldet. | plugin connect (description) | `src/bb-0.50-35.json` |
 | Keep this message in the queue until you send it manually. | Diese Nachricht in der Warteschlange behalten, bis du sie manuell sendest. | plugin drafts (description) | `src/bb-0.50-29.json` |
 | Keep using | Weiter verwenden | ToolsView (text) | `src/bb-0.50-25.json` |
+| Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover. | Das aktuelle Konto weiter nutzen, bis es sich einem Limit nähert oder ausfällt, dann in der Liste weitergehen. Frühere Konten werden nicht wieder genutzt, wenn sie sich erholen. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Keep waiting | Weiter warten | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
 | Keep warm worktrees ready for new threads | Vorbereitete Worktrees für neue Threads bereithalten | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
 | Keeping and deleting data | Daten aufbewahren und löschen |  | `src/bb-0.50-09.json` |
@@ -991,25 +1008,8 @@
 | Model fallback | Ersatzmodell | thread-detail (ariaLabel, text) | `src/bb-0.50-23.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | Modell-ID, die der Anbieter akzeptiert; standardmäßig vom aufrufenden Thread, Projekt oder Anbieter | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | Spielraum der Modell-Lanes: Claude, Codex, OpenCode Go und OpenRouter an einem Ort. |  | `src/bb-0.50-10.json` |
+| Model providers | Modellanbieter | plugin bb-harness (title) | `src/bb-0.52-04.json` |
 | Model sign-ins | Modell-Anmeldungen | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Modelle | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
-| Modified | Geändert | plugin git (label) | `src/bb-0.50-30.json` |
-| Monitored | Überwacht | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
-| Monitoring | Überwacht gerade | plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
-| Monthly | Monatlich | plugin provider-acp (label) | `src/bb-0.50-36.json` |
-| Monthly usage | Monatsnutzung |  | `core.json` |
-| More | Mehr | index, plugin navigation, plugin thread-list (text, label, mobileTitle) | `src/bb-0.50-05.json` |
-| More actions | Weitere Aktionen | plugin-frontend, plugin git, thread-detail (aria-label, text) | `src/bb-0.50-17.json` |
-| More agents, more models, redesigned Settings | Mehr Agents, mehr Modelle, neu gestaltete Einstellungen | SettingsView (headline) | `src/bb-0.50-20.json` |
-| More footer actions | Weitere Aktionen der Fußzeile | index (aria-label, mobileTitle) | `src/bb-0.50-03.json` |
-| More from this author | Mehr von diesem Autor | ToolsView (label) | `src/bb-0.50-25.json` |
-| More keys to copy with --apply | Weitere Schlüssel zum Kopieren mit --apply | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| More menu | Menü „Mehr“ | SidebarFooterCustomize (label) | `src/bb-0.50-22.json` |
-| More menu items | Einträge im Menü „Mehr“ | SidebarFooterCustomize (aria-label) | `src/bb-0.50-22.json` |
-| More models | Mehr Modelle | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
-| More pages | Weitere Seiten |  | `src/bb-0.50-10.json` |
-| More plugin actions | Weitere Plugin-Aktionen | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.50-16.json` |
-| More plugins | Weitere Plugins | index (label) | `src/bb-0.50-03.json` |
-| More sidebar navigation | Weitere Navigation der Seitenleiste |  | `src/bb-0.50-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
