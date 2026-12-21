@@ -722,7 +722,6 @@
 | Plugin | 插件 | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-14.json` |
 | Plugin action failed | 插件操作失败 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Plugin API Tester | 插件 API 测试器 | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-07.json` |
-| Plugin API Tester is active | 插件 API 测试器已启用 | plugin plugin-api-tester (text) | `src/bb-0.51-09.json` |
 | Plugin authoring skill | 插件编写技能 | plugin bb-guide (label) | `src/bb-0.51-08.json` |
 | Plugin cache is already clean | 插件缓存已经是干净的 | index (text) | `src/bb-0.51-06.json` |
 | Plugin categories | 插件类别 | ToolsView (aria-label) | `src/bb-0.51-14.json` |
@@ -1012,5 +1011,6 @@
 | Ran tool view\_file | 已运行工具 view\_file |  | `src/bb-0.51-04.json` |
 | Ran tool: | 已运行工具： | thread-detail (text) | `src/bb-0.52-01.json` |
 | Ran web search: | 已运行网页搜索： | thread-detail (text) | `src/bb-0.51-13.json` |
+| Ran workflow: | 已运行工作流： | thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

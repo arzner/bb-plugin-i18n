@@ -15,15 +15,21 @@ you type are never touched.
 
 | Language | State |
 |---|---|
-| Русский | full dictionary, ~6050 strings |
-| Deutsch | full dictionary, ~5900 strings |
-| 简体中文 | full dictionary, ~6000 strings, awaiting a native speaker's review ([review sheet](l10n/zh-CN/README.md)) |
+| Русский | ~6050 strings (bb 0.52.0 without the developer plugins) |
+| Deutsch | ~5900 strings (bb 0.52.0 without the developer plugins) |
+| 简体中文 | ~6000 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/zh-CN/README.md)) |
 | 日本語 | ~4800 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/ja/README.md)) |
 | Українська | ~4800 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/uk/README.md)) |
 | Español | ~4750 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/es/README.md)) |
 | Português (Brasil) | ~4750 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/pt-BR/README.md)) |
 | 한국어 | ~4800 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/ko/README.md)) |
 | 繁體中文 | ~4800 strings (bb 0.52.0 without the developer plugins), Taiwan's vocabulary, awaiting a native speaker's review ([review sheet](l10n/zh-TW/README.md)) |
+
+The developer plugins (Plugin API docs, Theme Preview, Plugin API Tester)
+stay English in every language, on purpose (#160): they are for plugin
+authors, and most of their text is API documentation around code. A label
+they share with bb or another plugin ("Color", "Submit") is translated there
+too.
 
 Translations come from curated dictionaries bundled with the plugin. Nothing is
 sent to a translation service, and the plugin works offline.
@@ -1092,7 +1098,11 @@ release added or removed.
 
 `--todo <lang>` lists candidates the language neither translates nor excludes,
 ranked by visibility: `tier` 1 is bb itself, 2 the interface of a built-in
-plugin, 3 text sent by plugin servers, 4 developer-only plugins. The snapshot
+plugin, 3 text sent by plugin servers, 4 developer-only plugins (Plugin API
+docs, Theme Preview, Plugin API Tester). Tiers 1–3 are the work; tier 4
+stays English in every language on purpose (#160) and is listed only so
+that the list is complete. A string is ranked by its most visible place: one
+a developer plugin shares with bb is tier 1 and gets translated. The snapshot
 is a superset: it also holds literals that never reach the screen (log lines,
 library errors). Those are simply left untranslated.
 
@@ -2092,7 +2102,8 @@ item is done in that pull request unless it says otherwise.
 2. **Dictionary sources and generated output.**
    - `dict/<code>/src/bb-X.Y-NN.json`: the strings of the current snapshot.
      `npm run strings -- --todo <code> --out todo.json` lists them by tier;
-     translate tiers 1–3 (see [docs/RELEASE.md](docs/RELEASE.md), step 2).
+     translate tiers 1–3 (see [docs/RELEASE.md](docs/RELEASE.md), step 2);
+     tier 4, the developer plugins, stays English, as in every language.
    - `dict/<code>/core.json`: strings seen at runtime (`[]` to start).
    - `dict/<code>/patterns.json`: every template of the other languages, with
      the plural forms in the CLDR order of the new language.

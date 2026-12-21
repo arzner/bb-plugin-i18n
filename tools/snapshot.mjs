@@ -33,7 +33,10 @@ export const EXCLUSIONS_FILE = "dict/source/templates-excluded.json";
 // Ranking
 // ---------------------------------------------------------------------------
 
-/** Plugins that only plugin authors open; their text is translated last. */
+/**
+ * Plugins that only plugin authors open. Their text stays English in every
+ * language on purpose (#160): tier 4 is listed, not translated.
+ */
 const DEVELOPER_PLUGINS = new Set([
   "plugin-api-docs",
   "plugin-api-tester",
@@ -44,7 +47,7 @@ const DEVELOPER_PLUGINS = new Set([
  * Translation priority of a string or a template, by its most visible
  * source: 1 bb itself, 2 the interface of a built-in plugin or catalog
  * text, 3 text sent by a plugin server or host daemon, 4 developer-only
- * plugins.
+ * plugins (kept English, #160).
  */
 export function tierOf(entry) {
   let best = 4;
@@ -294,7 +297,8 @@ export function templateReport(check, version) {
       `warning: ${check.uncovered.length} of bb's templates ${pick(check.uncovered.length, "has", "have")} ` +
         `no template in any language and no exclusion. ` +
         `For each that bb shows, add a template (dict/<lang>/patterns.json) or a row (rows.json) ` +
-        `in every language and check again; add what still warns to ${EXCLUSIONS_FILE} with the reason:`,
+        `in every language and check again; add what still warns, and tier 4 (developer plugins, ` +
+        `English on purpose), to ${EXCLUSIONS_FILE} with the reason:`,
       ...check.uncovered.map(listed),
     );
   }

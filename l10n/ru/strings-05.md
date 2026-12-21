@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| price not listed\* | цена не указана\* |  | `src/pi-gateways.json` |
 | price unknown | цена неизвестна |  | `src/pi-gateways.json` |
 | Prices appear once the connection is tested — the list above is what models.json holds today. | Цены появятся после проверки подключения — выше показано то, что сейчас лежит в models.json. |  | `src/pi-gateways.json` |
 | Primary | Основная |  | `src/batch3.json` |
@@ -1007,5 +1006,6 @@
 | Show current context usage | Показывать текущее использование контекста |  | `src/wave5.json` |
 | Show details | Показать подробности | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/pi-gateways.json` |
 | Show diagnostic events | Показывать диагностические события | SettingsView, thread-detail (text, title) | `src/wave5.json` |
+| Show diff | Показать дифф | plugin git (text) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

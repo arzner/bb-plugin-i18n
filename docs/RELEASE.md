@@ -66,6 +66,8 @@ run dict`, on the committed snapshot. Only what still warns goes into a
 group of `templates-excluded.json`, with the reason: a template that never
 reaches the screen, or that is translated in a way the check does not see
 (an exact entry for each value bb puts in, code that reads bb's markup).
+A tier 4 template, of a developer plugin, gets no template in any language
+either (step 2, #160); exclude it with that reason.
 The warning is gone when each template has one or the other. It also
 warns about an exclusion that a template covers now or that this bb no
 longer has; remove those from the list. The group "Not looked at yet"
@@ -423,7 +425,12 @@ npm run strings -- --version X.Y.Z --todo zh-TW --out "$WORK/todo-zh-TW.json"
 ## 2. Translate
 
 - Translate tiers 1–3 (bb, the interface of built-in plugins, text from plugin
-  servers). Tier 4 (developer-only plugins) only when it is cheap.
+  servers). Tier 4, the developer plugins (Plugin API docs, Theme Preview,
+  Plugin API Tester), stays English in every language on purpose (#160): it
+  is not open work, so leave its strings out of the dictionaries, and its
+  count in the `--todo` summary does not need to go down. A string they share
+  with bb or another plugin ranks in the lower tier and is translated as
+  usual.
 - Put the new pairs into `dict/<lang>/src/bb-X.Y.json` (one file per release;
   split into numbered files above ~400 strings). Format:
   `[{"en": "…", "ru": "…"}]`.
