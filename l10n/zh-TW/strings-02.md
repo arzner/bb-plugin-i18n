@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Current: | 目前： | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | 自訂 | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | 自訂代理程式 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
@@ -1011,6 +1012,5 @@
 | Loading document | 正在載入文件 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Loading earlier activity... | 正在載入更早的活動… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading embedded HTML | 正在載入內嵌的 HTML | thread-detail (aria-label) | `src/bb-0.51-03.json` |
-| Loading environments | 正在載入環境 | root-compose (text, label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

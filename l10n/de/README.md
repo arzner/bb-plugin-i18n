@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 131 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 245 |
+| templates | 249 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -180,6 +180,10 @@ examples of the numbers it is used for.
 | Attachment: `{name}` | Anhang: `{name}` |
 | Folder: `{name}` | Ordner: `{name}` |
 | Thread storage: `{name}` | Thread-Speicher: `{name}` |
+| Tasks: `{name}` | Aufgaben: `{name}` |
+| Docs: `{name}` | Dokumentation: `{name}` |
+| GitHub issues: `{name}` | GitHub-Issues: `{name}` |
+| GitHub pull requests: `{name}` | GitHub-Pull-Requests: `{name}` |
 | Environment: `{name}` | Umgebung: `{name}` |
 | Nothing to update on `{name}`. | Nichts zu aktualisieren auf `{name}`. |
 | Nothing to update on all `{n}` machines. | Nichts zu aktualisieren auf allen `{n}` Rechnern. |

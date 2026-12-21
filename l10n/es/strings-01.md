@@ -758,6 +758,7 @@
 | Community | Comunidad | SettingsView (title) | `src/bb-0.51-02.json` |
 | Compact a resting thread above this many tokens | Compactar un hilo en reposo por encima de estos tokens | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Compact before resuming expired sessions | Compactar antes de reanudar sesiones caducadas | SettingsView (label) | `src/bb-0.51-02.json` |
+| Compact context | Compactar contexto |  | `src/bb-0.52-03.json` |
 | Compact first | Compactar primero | thread-detail (label) | `src/bb-0.51-02.json` |
 | Compacted context | Contexto compactado | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.51-11.json` |
 | Compacting context | Compactando contexto | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (pending) | `src/bb-0.51-11.json` |
@@ -1014,6 +1015,5 @@
 | Current (empty repo) | Actual (repo vacío) | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Current server | Servidor actual | plugin server-switcher (aria-label) | `src/bb-0.51-08.json` |
 | Current session | Sesión actual |  | `core.json` |
-| Current: | Actual: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

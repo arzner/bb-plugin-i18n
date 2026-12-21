@@ -58,5 +58,15 @@
  {
   "en": "Waiting for machine connection",
   "uk": "Очікування під’єднання машини"
+ },
+ {
+  "en": "Start fresh context in this thread",
+  "uk": "Почати свіжий контекст у треді",
+  "context": "server · provider-command-typeahead (a built-in command's description in the composer's / menu, #313)"
+ },
+ {
+  "en": "Compact context",
+  "uk": "Стиснути контекст",
+  "context": "server · provider-command-typeahead (a built-in command's description in the composer's / menu, #313)"
  }
 ]

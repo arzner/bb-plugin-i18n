@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading embedded HTML | Завантаження вбудованого HTML | thread-detail (aria-label) | `src/bb-0.51-03.json` |
 | Loading environments | Завантаження середовищ | root-compose (text, label) | `src/bb-0.51-03.json` |
 | Loading file preview | Завантаження перегляду файлу | workspace-route (aria-label) | `src/bb-0.51-03.json` |
 | Loading files… | Завантаження файлів… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
@@ -1014,6 +1015,5 @@
 | Reject | Відхилити | plugin docs (label) | `src/bb-0.51-10.json` |
 | Relative path copied | Відносний шлях скопійовано | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
 | Relaunch | Перезапустити | SettingsView (buttonLabel) | `src/bb-0.51-05.json` |
-| Relaunch bb to finish updating | Перезапусти bb, щоб завершити оновлення | SettingsView (actionLabel) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

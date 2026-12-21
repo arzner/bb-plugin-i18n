@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Relaunch failed | 다시 실행 실패 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release details are unavailable. You can still download the APK. | 릴리스 세부 정보를 사용할 수 없습니다. APK는 계속 다운로드할 수 있습니다. | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release idle agent sessions | 유휴 에이전트 세션 해제 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 | Release notes | 릴리스 노트 | plugin skills (label) | `src/bb-0.51-05.json` |
@@ -663,6 +664,7 @@
 | Start a thread in the active project. | 활성 프로젝트에서 스레드를 시작합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Start again | 처음부터 다시 | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude in Chrome 브라우저 도구와 함께 Claude Code를 시작합니다. 호스트에 Chrome 확장 프로그램과 claude.ai 로그인이 필요합니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Start fresh context in this thread | 이 스레드에서 새 컨텍스트 시작 |  | `src/bb-0.52-03.json` |
 | Start from an example | 예시로 시작 | ToolsView (text) | `src/bb-0.51-06.json` |
 | Start from: | 시작 기준: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
 | Start side chat | 사이드 채팅 시작 | plugin side-chat (title) | `src/bb-0.51-10.json` |
@@ -1005,7 +1007,5 @@
 | This tab is open on another computer | 이 탭은 다른 컴퓨터에서 열려 있습니다 | BrowserTabDeck (title) | `src/bb-0.51-06.json` |
 | This thread failed and cannot continue. | 이 스레드는 실패하여 계속할 수 없습니다. | index (body) | `src/bb-0.51-06.json` |
 | This thread is a child of | 이 스레드의 상위 스레드: | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
-| This thread is no longer available. | 이 스레드를 더 이상 사용할 수 없습니다. | PluginThreadChat (text) | `src/bb-0.51-07.json` |
-| This thread is unavailable while its machine is being removed. Its history will be preserved. | 머신을 제거하는 동안에는 이 스레드를 사용할 수 없습니다. 기록은 보존됩니다. | plugin-frontend (removing) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

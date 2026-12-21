@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Loading environments | 환경 불러오는 중 | root-compose (text, label) | `src/bb-0.51-03.json` |
 | Loading file preview | 파일 미리 보기 불러오는 중 | workspace-route (aria-label) | `src/bb-0.51-03.json` |
 | Loading files… | 파일 불러오는 중… | plugin monaco-editor (text) | `src/bb-0.51-09.json` |
 | Loading folders… | 폴더 불러오는 중… | root-compose (message) | `src/bb-0.51-03.json` |
@@ -1014,6 +1015,5 @@
 | Relative path copied | 상대 경로 복사됨 | plugin monaco-editor (text) | `src/bb-0.51-10.json` |
 | Relaunch | 다시 실행 | SettingsView (buttonLabel) | `src/bb-0.51-05.json` |
 | Relaunch bb to finish updating | 업데이트를 마치려면 bb 다시 실행 | SettingsView (actionLabel) | `src/bb-0.51-05.json` |
-| Relaunch failed | 다시 실행 실패 | SettingsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

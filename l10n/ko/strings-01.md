@@ -756,6 +756,7 @@
 | Community | 커뮤니티 | SettingsView (title) | `src/bb-0.51-02.json` |
 | Compact a resting thread above this many tokens | 쉬고 있는 스레드가 이 토큰 수를 넘으면 압축 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Compact before resuming expired sessions | 만료된 세션을 재개하기 전에 압축 | SettingsView (label) | `src/bb-0.51-02.json` |
+| Compact context | 컨텍스트 압축 |  | `src/bb-0.52-03.json` |
 | Compact first | 먼저 압축 | thread-detail (label) | `src/bb-0.51-02.json` |
 | Compacted context | 컨텍스트 압축함 | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.51-11.json` |
 | Compacting context | 컨텍스트 압축 중 | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (pending) | `src/bb-0.51-11.json` |
@@ -1012,6 +1013,5 @@
 | Current (empty repo) | 현재(빈 리포지토리) | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Current server | 현재 서버 | plugin server-switcher (aria-label) | `src/bb-0.51-08.json` |
 | Current session | 현재 세션 |  | `core.json` |
-| Current: | 현재: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

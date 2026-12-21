@@ -62,6 +62,7 @@ interface.
 | child thread | Unter-Thread | |
 | parent thread | übergeordneter Thread | the bare key „Parent“ in the thread info panel is „Eltern“: „Übergeordnet“ gets cut off there |
 | parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | übergeordneter Thread; gleiche Umg. | lowercase like „gleiche Umgebung“; „Umg.“ is Duden's abbreviation |
+| Tasks: <item>, Docs: <item>, GitHub issues: <item>, GitHub pull requests: <item> (the hint of a built-in plugin's item in the composer's mention menu, its provider's label as the group's heading reads it; a third-party provider's label and hint stay as written; bb's Tasks item's subtitle "<tracker project> · <status>" reads the status, #312) | Aufgaben: …, Dokumentation: …, GitHub-Issues: …, GitHub-Pull-Requests: … | the heading's words and the colon of „Projekt: …“; the item and the tracker project as written, the status by its entry |
 | workspace | Arbeitsbereich | |
 | Automatic (…) (a file viewer option) | Auto (…) | „Automatisch (PDF-Viewer)“ gets cut off in Settings → Files |
 | preset | Voreinstellung | |

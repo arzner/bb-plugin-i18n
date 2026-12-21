@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Current: | Actual: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | Personalizado | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | Agentes personalizados | plugin provider-acp (label) | `src/bb-0.51-11.json` |
@@ -1011,6 +1012,5 @@
 | Loading document | Cargando documento | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Loading earlier activity... | Cargando actividad anterior... | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading embedded HTML | Cargando HTML incrustado | thread-detail (aria-label) | `src/bb-0.51-03.json` |
-| Loading environments | Cargando entornos | root-compose (text, label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

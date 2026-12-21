@@ -58,5 +58,15 @@
  {
   "en": "Waiting for machine connection",
   "zh-TW": "正在等待機器連線"
+ },
+ {
+  "en": "Start fresh context in this thread",
+  "zh-TW": "在此對話中開始全新的上下文",
+  "context": "server · provider-command-typeahead (a built-in command's description in the composer's / menu, #313)"
+ },
+ {
+  "en": "Compact context",
+  "zh-TW": "壓縮上下文",
+  "context": "server · provider-command-typeahead (a built-in command's description in the composer's / menu, #313)"
  }
 ]

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Current: | Поточна: | plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Cursor | *kept in English on purpose* | thread-detail (cursor) | `src/bb-0.51-02.json` |
 | Custom | Власні | SettingsView, plugin thread-list (text, label) | `src/bb-0.51-02.json` |
 | Custom agents | Власні агенти | plugin provider-acp (label) | `src/bb-0.51-11.json` |
@@ -1011,6 +1012,5 @@
 | Loading conversation | Завантаження розмови | plugin-frontend (aria-label) | `src/bb-0.51-03.json` |
 | Loading document | Завантаження документа | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Loading earlier activity... | Завантаження попередньої активності... | thread-detail (text) | `src/bb-0.51-03.json` |
-| Loading embedded HTML | Завантаження вбудованого HTML | thread-detail (aria-label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
