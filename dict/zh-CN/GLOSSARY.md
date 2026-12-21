@@ -114,6 +114,11 @@ English rather than get the wrong script.
 | script (bb harness, background script) | 脚本；“后台脚本” | |
 | gateway (MCP gateway) | 网关 | |
 | Early access (tag after a plugin name) | 抢先体验 | |
+| pool (Account Pooler) | 池 | |
+| quota (a provider's usage quota) | 配额 | "weekly quota" → 每周配额 |
+| token (a machine's token for the pool) | 令牌 | Rotate → 轮换 |
+| subscription (a provider plan) | 订阅 | "Signed in with a subscription" → 已通过订阅登录 |
+| model provider (bb harness) | 模型提供商 | |
 
 ## Permission and session modes
 

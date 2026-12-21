@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.69 (bb 0.52.0)
+## 0.12.70 (bb 0.52.0)
 
 - The composer's mention menu reads a plugin's mention provider's label
   by who wrote it (#312). bb's built-in plugins' providers ("Tasks",
@@ -32,6 +32,24 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   in es, ko, pt-BR, uk and zh-TW too; /clear's description is shorter in
   de, ru and ja, so it fits a 360 px phone's menu («Начать свежий
   контекст в треде», „Kontext im Thread neu beginnen“).
+
+## 0.12.69 (bb 0.52.0)
+
+- Russian, German and Simplified Chinese gain 39 exact entries each for
+  strings of the bb 0.52.0 snapshot from the built-in plugins' chunks (#159,
+  #161): Account Pooler's account selection and machine tokens, bb
+  harness's sign-in to a model provider, and the Git panel's notes
+  ("Folder not found.", "Retry resume").
+- bb harness's sign-in status of a model provider with its count of models
+  ("Signed in with an API key, 3 models", "Signed in with a subscription,
+  but this provider offers no models for that kind of sign-in") in these
+  three languages.
+- The bulk-archive notice "Archived <n> threads" and a plugin command's
+  description in Settings → Keyboard, "Plugin: <plugin id>", are templates
+  in these three languages, in place of the exact keys "Archived 1 thread",
+  "Plugin: bb--git" and "Plugin: live-call".
+- Glossaries: account, pool, quota, token, subscription, conversation and
+  model provider.
 
 ## 0.12.68 (bb 0.52.0)
 

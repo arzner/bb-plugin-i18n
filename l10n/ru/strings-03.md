@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to load thread storage | Не удалось загрузить хранилище треда | index, plugin-frontend (fallbackMessage, text) | `src/wave2-05.json` |
+| Failed to load thread. | Не удалось загрузить тред. | thread-detail (text) | `src/wave2-08.json` |
+| Failed to load timeline | Не удалось загрузить ленту | thread-detail (label) | `src/batch3.json` |
+| Failed to load turn details. | Не удалось загрузить подробности хода. | thread-detail (label) | `src/batch3.json` |
+| Failed to load turn summary details. | Не удалось загрузить детали сводки хода. | thread-detail (errorMessage) | `src/wave2-08.json` |
+| Failed to load your bb account: | Не удалось загрузить аккаунт bb: | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
+| Failed to mark thread read | Не удалось отметить тред прочитанным | index (fallbackMessage) | `src/wave2-08.json` |
+| Failed to mark thread read. | Не удалось отметить тред прочитанным. | index (errorMessage) | `src/wave2-08.json` |
+| Failed to mark thread unread | Не удалось отметить тред непрочитанным | index (fallbackMessage) | `src/wave2-08.json` |
+| Failed to mark thread unread. | Не удалось отметить тред непрочитанным. | index (errorMessage) | `src/wave2-08.json` |
+| Failed to mark threads read | Не удалось отметить треды прочитанными | index (text) | `src/bb-0.50.json` |
+| Failed to mark threads unread | Не удалось отметить треды непрочитанными | index (text) | `src/bb-0.50.json` |
+| Failed to merge pull request | Не удалось влить пул-реквест | plugin github-pr-status (failure) | `src/wave2-09.json` |
 | Failed to move thread. | Не удалось переместить тред. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Failed to move threads. | Не удалось переместить треды. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Failed to open file externally | Не удалось открыть файл во внешней программе | AppFileExternalNavigationDispatcher (text) | `src/wave2-09.json` |
@@ -218,6 +231,7 @@
 | Folder | Папка | NewTabPage, ToolsView, index +6 (aria-label, fallback, groupLabel +3) | `src/bb-0.50.json` |
 | Folder name | Имя папки | RemotePathBrowser, plugin docs, plugin tasks (text, description, placeholder) | `src/batch3.json` |
 | Folder names can't contain slashes. | Имена папок не могут содержать слэши. | RemotePathBrowser (text) | `src/wave2-09.json` |
+| Folder not found. | Папка не найдена. | plugin git (text) | `src/bb-0.52-04.json` |
 | Folder path | Путь к папке | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | Folder worktrees | Рабочие деревья папок | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
 | Folder worktrees: | Рабочие деревья папок: | plugin environment-git-worktree (label) | `src/bb-0.51.json` |
@@ -449,6 +463,7 @@
 | How long the token lasts, from 1s to 24h. Defaults to 1h | Срок действия токена, от 1s до 24h. По умолчанию 1h | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | How machines connect | Как подключаются машины | SettingsView (title) | `src/wave5.json` |
 | How marketplaces work | Как работают маркетплейсы | SettingsView (title) | `src/bb-0.52-01.json` |
+| How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it. | Какую часть любого лимита расхода аккаунт может израсходовать, прежде чем новые разговоры начнут предпочитать другие аккаунты. Сверх неё аккаунт продолжает обслуживать свои разговоры, пока провайдер его не отклонит. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | How should I dedupe the timeline fetch? | Как устранить дублирование запросов ленты? |  | `src/wave2-09.json` |
 | How the agent calls tools | Как агент вызывает инструменты | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | How the list groups threads: by project, chronologically with custom sections, or by machine. | Как список группирует треды: по проектам, хронологически со своими разделами или по машинам. | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
@@ -658,6 +673,7 @@
 | July 9, 2026 | 9 июля 2026 г. | SettingsView (date) | `src/wave2-06.json` |
 | just now | только что |  | `core.json` |
 | Kanban board | Канбан-доска | thread-detail (title) | `src/wave2-03.json` |
+| Keep | Оставить | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Keep at least one filter selected | Оставь выбранным хотя бы один фильтр | ThreadSearchPaletteMode, plugin thread-list (title) | `src/bb-0.50.json` |
 | Keep Awake | Не давать уснуть | marketplace, plugin keep-awake, plugin plugin-api-docs (aria-label, displayName, firstParty +1) | `core.json` |
 | Keep Awake keeps every selected macOS or Windows host from idle-sleeping while bb runs. | Плагин «Не давать уснуть» не даёт выбранным хостам macOS или Windows засыпать при простое, пока работает bb. | plugin keep-awake (description) | `src/bb-0.50-plugins.json` |
@@ -672,6 +688,7 @@
 | Keep this bb reachable at its getbb.app address while it is signed in to your bb account. Turning it off keeps the account signed in. | Держать этот bb доступным по адресу getbb.app, пока он в аккаунте bb. После выключения вход в аккаунт сохраняется. | plugin connect (description) | `src/bb-0.50-plugins.json` |
 | Keep this message in the queue until you send it manually. | Держать это сообщение в очереди, пока ты не отправишь его вручную. | plugin drafts (description) | `src/bb-0.50-plugins.json` |
 | Keep using | Продолжить использовать | ToolsView (text) | `src/bb-0.50.json` |
+| Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover. | Использовать текущий аккаунт, пока он не приблизится к лимиту или не откажет, затем перейти ниже по списку. Предыдущие аккаунты после восстановления больше не используются. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Keep waiting | Подождать ещё | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
 | Keep warm worktrees ready for new threads | Держать готовые рабочие деревья для новых тредов | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
 | Keeping and deleting data | Хранение и удаление данных |  | `src/wave2-09.json` |
@@ -992,22 +1009,5 @@
 | Maximize the focused chat pane or restore its split layout. | Развернуть активную область чата или восстановить её разделение. | app-command-metadata (text) | `src/wave2-03.json` |
 | Maximum active runs | Максимум активных запусков | plugin workflows (label) | `src/bb-0.50-plugins.json` |
 | Maximum agent calls | Максимум вызовов агентов | plugin workflows (label) | `src/bb-0.50-plugins.json` |
-| Maximum automatic wait | Максимальное автоматическое ожидание | plugin provider-retry (label) | `src/bb-0.50-plugins.json` |
-| Maximum notification bytes | Максимум байт в уведомлении | plugin workflows (label) | `src/bb-0.50-plugins.json` |
-| Maximum turns reached | Достигнут лимит ходов |  | `src/wave2-09.json` |
-| Maximum UTF-8 size of a completion notification (1024-262144). | Максимальный размер уведомления о завершении в байтах UTF-8 (1024–262144). | plugin workflows (description) | `src/bb-0.50-plugins.json` |
-| MB | МБ | SettingsView (text) | `src/bb-0.50.json` |
-| MCP connections | MCP-подключения | SettingsView, plugin mcp-gateway (label, title) | `src/bb-0.52-01.json` |
-| MCP connections \[Early access\] | MCP-подключения \[Бета-доступ\] | marketplace, plugin mcp-gateway (displayName, manifest.name) | `src/bb-0.52-01.json` |
-| MCP HTTP request failed | Ошибка HTTP-запроса MCP | plugin provider-acp (message) | `src/bb-0.52-02.json` |
-| MCP in | MCP в | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| MCP server | MCP-сервер | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.50-plugins.json` |
-| MCP server · tool call approval | MCP-сервер · подтверждение вызова инструмента | plugin provider-codex (detail) | `src/bb-0.50-plugins.json` |
-| MCP server, bb CLI install, and Settings search | MCP-сервер, установка bb CLI и поиск по настройкам | SettingsView (headline) | `src/bb-0.50.json` |
-| MCP tools | Инструменты MCP |  | `src/claude-code-context.json` |
-| Med | Средний | ModelReasoningMenu (text) | `src/wave6.json` |
-| Medium | Среднее | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `core.json` |
-| Memory | Память | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `core.json` |
-| Memory \& Context | Память и контекст | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

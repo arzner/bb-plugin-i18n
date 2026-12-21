@@ -94,6 +94,13 @@ interface.
 | script (bb harness, background script) | Skript; „Hintergrundskript“ | |
 | gateway (MCP gateway) | Gateway | |
 | Early access (tag after a plugin name) | Vorabzugang | |
+| account (a provider account: Account Pooler, bb harness) | Konto | |
+| pool (Account Pooler) | Pool | |
+| quota (a provider's usage quota) | Kontingent | „Wochenkontingent“; the Account Pooler's option "Expiring quota first" is „Frühester Ablauf“ (a select of 110 px) |
+| token (a machine's token for the pool) | Token (das) | Rotate → „Rotieren“ |
+| subscription (a provider plan) | Abo | „Mit einem Abo angemeldet“ |
+| conversation (an agent's session on an account; Account Pooler) | Unterhaltung | |
+| model provider (bb harness) | Modellanbieter | |
 
 ## Permission and session modes
 

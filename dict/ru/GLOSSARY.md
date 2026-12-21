@@ -88,6 +88,13 @@ across the whole interface.
 | script (bb harness, background script) | скрипт; «Фоновый скрипт» |
 | gateway (MCP gateway) | шлюз |
 | Early access (tag after a plugin name) | Бета-доступ |
+| account (a provider account: Account Pooler, bb harness) | аккаунт |
+| pool (Account Pooler) | пул |
+| quota (a provider's usage quota) | квота; «недельная квота»; the Account Pooler's option "Expiring quota first" is «По сроку сброса» (a select of 110 px) |
+| token (a machine's token for the pool) | токен; Rotate → «Сменить» |
+| subscription (a provider plan) | подписка; «Вход по подписке» |
+| conversation (an agent's session on an account; Account Pooler) | разговор |
+| model provider (bb harness) | провайдер моделей |
 
 ## Git and VCS
 

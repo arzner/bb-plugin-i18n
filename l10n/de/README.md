@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6000 |
+| translated | 6041 |
 | kept in English on purpose | 25 |
-| same as English | 133 |
+| same as English | 131 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 244 |
+| templates | 249 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command descriptions |
-| [2](strings-02.md) | Command expired | Failed to update experiments. |
-| [3](strings-03.md) | Failed to update general settings. | More plugins |
-| [4](strings-04.md) | More sidebar navigation | Queue for after the stop (Enter) |
-| [5](strings-05.md) | Queue for when the host is back | spawn a thread to fix the failing CI on… |
-| [6](strings-06.md) | Spawned 1 worker | Whether agent CLI updates appear in the… |
-| [7](strings-07.md) | Whether sibling threads sharing a worktr… | 🧠 Extended |
+| [1](strings-01.md) | % left | collapsing a tool call, resizing, restor… |
+| [2](strings-02.md) | Collect CPU profiles and detailed perfor… | Failed to stop thread |
+| [3](strings-03.md) | Failed to stop thread. | Model sign-ins |
+| [4](strings-04.md) | Models | Pushed timeline updates |
+| [5](strings-05.md) | Put the numbers your team actually check… | Some plugins did not start |
+| [6](strings-06.md) | Some terminal output was unavailable aft… | Web Push Notify settings |
+| [7](strings-07.md) | web search | 🧠 Extended |
 
 ## Templates
 
@@ -202,6 +202,11 @@ examples of the numbers it is used for.
 | Steer when ready (Enter), `{name}` to queue | Lenken, sobald bereit (Enter), `{name}` zum Einreihen |
 | Queue follow-up (Enter), `{name}` to steer | Nachfrage einreihen (Enter), `{name}` zum Lenken |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | Wenn aktiviert, werden localhost-URLs auf denselben Host bzw. dieselbe IP-Adresse umgeschrieben, über die du BB öffnest. Beispiel: `{name}` → `{name2}` |
+| Archived `{n}` thread<br>Archived `{n}` threads | **1:** `{n}` Thread archiviert<br>**0, 2, 3:** `{n}` Threads archiviert |
+| Plugin: `{name}` | Plugin: `{name}` |
+| Signed in with an API key, `{n}` model<br>Signed in with an API key, `{n}` models | **1:** Mit einem API-Schlüssel angemeldet, `{n}` Modell<br>**0, 2, 3:** Mit einem API-Schlüssel angemeldet, `{n}` Modelle |
+| Signed in with a subscription, `{n}` model<br>Signed in with a subscription, `{n}` models | **1:** Mit einem Abo angemeldet, `{n}` Modell<br>**0, 2, 3:** Mit einem Abo angemeldet, `{n}` Modelle |
+| Signed in, `{n}` model<br>Signed in, `{n}` models | **1:** Angemeldet, `{n}` Modell<br>**0, 2, 3:** Angemeldet, `{n}` Modelle |
 | Uploading `{name}` | `{name}` wird hochgeladen |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb setzt es vor jeden Branch, den es für einen Worktree erstellt, z. B. `{name}`. Lass das Feld leer, wenn du kein Präfix willst. |
 | {label} · paired {label2} | {label} · gekoppelt {label2} |

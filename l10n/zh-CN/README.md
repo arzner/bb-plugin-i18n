@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6042 |
+| translated | 6081 |
 | kept in English on purpose | 0 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 246 |
+| templates | 251 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Commit created |
-| [2](strings-02.md) | Commit failed | Fetched: |
-| [3](strings-03.md) | Fetching | Navigation |
-| [4](strings-04.md) | Navigation couldn't load. | Read x |
-| [5](strings-05.md) | Read-only shared skill | Status unavailable |
-| [6](strings-06.md) | Stay in the loop. | Writes the scope into a local directory… |
-| [7](strings-07.md) | Writing documents for agents. Use when c… | 🧠 Extended |
+| [1](strings-01.md) | % left | Commands without the wait: |
+| [2](strings-02.md) | Comment | Failed · try again |
+| [3](strings-03.md) | Fast | Moving stops every running turn and paus… |
+| [4](strings-04.md) | Moving… | Reach machines over several routes |
+| [5](strings-05.md) | Reach this bb at its next address (beta) | Start fresh context in this thread |
+| [6](strings-06.md) | Start from an example | Works with |
+| [7](strings-07.md) | Workspace | 🧠 Extended |
 
 ## Templates
 
@@ -202,6 +202,11 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Steer when ready (Enter), `{name}` to queue | 就绪时引导（Enter），`{name}` 排队 |
 | Queue follow-up (Enter), `{name}` to steer | 排队追问（Enter），`{name}` 引导 |
 | When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: `{name}` → `{name2}` | 启用后，localhost URL 会改写为你打开 BB 时所用的主机或 IP 地址。例如：`{name}` → `{name2}` |
+| Archived `{n}` thread<br>Archived `{n}` threads | 已归档 `{n}` 个对话 |
+| Plugin: `{name}` | 插件：`{name}` |
+| Signed in with an API key, `{n}` model<br>Signed in with an API key, `{n}` models | 已通过 API 密钥登录，`{n}` 个模型 |
+| Signed in with a subscription, `{n}` model<br>Signed in with a subscription, `{n}` models | 已通过订阅登录，`{n}` 个模型 |
+| Signed in, `{n}` model<br>Signed in, `{n}` models | 已登录，`{n}` 个模型 |
 | Uploading `{name}` | 正在上传 `{name}` |
 | bb puts this in front of every branch it creates for a worktree, such as `{name}`. Leave it empty for no prefix. | bb 会把它加在为工作树创建的每个分支名称前面，例如 `{name}`。留空则不加前缀。 |
 | {label} · paired {label2} | {label} · {label2}配对 |
