@@ -43,6 +43,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
+import { BUILD_PREFIX, sweep } from "./livecheck-cleanup.mjs";
+
 export const IMAGE = "bb-plugin-i18n-livecheck";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -183,10 +185,15 @@ export function requireDocker() {
   }
 }
 
-/** Builds the image of `planned` and returns its ID; null when the build failed. */
-export function buildImage(planned) {
+/**
+ * Builds the image of `planned` and resolves with its ID; null when the build
+ * failed. Its scratch directory goes afterwards; first, the ones of builds
+ * that were killed (tools/livecheck-cleanup.mjs).
+ */
+export async function buildImage(planned) {
+  await sweep({ prefix: BUILD_PREFIX, log });
   log(`image ${planned.tag}${planned.rebuild ? " (rebuilt from scratch)" : ""}`);
-  const scratch = mkdtempSync(join(tmpdir(), "livecheck-docker-"));
+  const scratch = mkdtempSync(join(tmpdir(), BUILD_PREFIX));
   try {
     const iidfile = join(scratch, "image-id");
     docker([
@@ -253,7 +260,7 @@ async function main() {
     return;
   }
   requireDocker();
-  const image = buildImage(planned);
+  const image = await buildImage(planned);
   if (!image) {
     process.exitCode = 2;
     return;

@@ -36,7 +36,17 @@
  *                        login needed)
  *   --shots <dir>        also write the screenshot of each language to <dir>
  *                        (marketplace gallery and the README's Screenshots)
- *   --keep               leave the throwaway bb running and keep its data
+ *   --keep               leave the throwaway bb running and keep its
+ *                        directory (data, bb.log, demo repository); the run
+ *                        prints how to stop the bb and remove the directory
+ *
+ * Without --keep the throwaway bb's directory (`bb-livecheck-XXXXXX` in the
+ * temp directory) goes at the end of every run: after a success, a failure
+ * or a signal (SIGINT, SIGTERM, SIGHUP). First, every run removes what
+ * earlier runs left there, the ones that were killed or kept: a directory
+ * unchanged for a day that no process uses and whose bb no longer answers
+ * (tools/livecheck-cleanup.mjs). With --base the demo repository of the
+ * agent threads stays: that bb's project "demo" points there.
  *
  * Output in --out: report.md (summary for a pull request), report.json (every
  * English string left and every clipped label, with the screen it was on) and
@@ -60,7 +70,6 @@ import {
   mkdtempSync,
   openSync,
   readFileSync,
-  rmSync,
   writeFileSync,
 } from "node:fs";
 import { homedir, tmpdir } from "node:os";
@@ -70,6 +79,7 @@ import { parseArgs } from "node:util";
 
 import { chromium } from "playwright-core";
 
+import { WORK_PREFIX, alive, removeDir, stopUsers, sweep, writeMarker } from "./livecheck-cleanup.mjs";
 import {
   buildReport,
   coverage,
@@ -242,7 +252,10 @@ function findBbApp(version) {
 }
 
 let bb = null;
+/** This run's temp directory (WORK_PREFIX): the throwaway bb's, or with --base the demo repository's. */
 let work = null;
+/** When this run started, for the MARKER of its directory. */
+const started = new Date().toISOString();
 
 /**
  * Environment for every bb command: none of the BB_* variables of the thread
@@ -292,7 +305,9 @@ async function startBb() {
     );
   }
   const app = findBbApp(bbVersion);
-  work = mkdtempSync(join(tmpdir(), "bb-livecheck-"));
+  work = mkdtempSync(join(tmpdir(), WORK_PREFIX));
+  // Which run made it: a later run's sweep leaves it while this one lives.
+  writeMarker(work, { pid: process.pid, base, started });
   const dataDir = join(work, "data");
   mkdirSync(dataDir);
   const logPath = join(work, "bb.log");
@@ -310,6 +325,7 @@ async function startBb() {
     { stdio: ["ignore", logFile, logFile], detached: true, env: testEnv() },
   );
   bb = { app, dataDir, pid: child.pid, exited: null };
+  writeMarker(work, { pid: process.pid, bbPid: child.pid, base, started });
   child.on("exit", (code) => {
     bb.exited = code ?? "signal";
   });
@@ -326,39 +342,78 @@ async function startBb() {
   throw new Error(`bb did not answer on ${base} within 120s`);
 }
 
-function alive(pid) {
-  try {
-    process.kill(pid, 0);
-    return true;
-  } catch {
-    return false;
-  }
+let stopping = null;
+/**
+ * Stops the throwaway bb, once: a second call (a signal during the end of
+ * the run) waits for the first. Resolves with whether bb is gone.
+ */
+function stopBb() {
+  if (!bb) return Promise.resolve(true);
+  stopping ??= (async () => {
+    try {
+      execFileSync(process.execPath, [join(bb.app, "dist", "bb-app.js"), "stop", "--data-dir", bb.dataDir], {
+        stdio: "ignore",
+        timeout: 60000,
+        env: testEnv(),
+      });
+    } catch {}
+    // The launcher was started in its own process group: stop whatever is left.
+    for (const signal of ["SIGTERM", "SIGKILL"]) {
+      if (!alive(bb.pid)) break;
+      try {
+        process.kill(-bb.pid, signal);
+      } catch {}
+      for (let i = 0; i < 20 && alive(bb.pid); i += 1) await sleep(500);
+    }
+    return !alive(bb.pid);
+  })();
+  return stopping;
 }
 
-let stopped = false;
-async function stopBb() {
-  if (!bb || stopped) return;
-  stopped = true;
-  try {
-    execFileSync(process.execPath, [join(bb.app, "dist", "bb-app.js"), "stop", "--data-dir", bb.dataDir], {
-      stdio: "ignore",
-      timeout: 60000,
-      env: testEnv(),
-    });
-  } catch {}
-  // The launcher was started in its own process group: stop whatever is left.
-  for (const signal of ["SIGTERM", "SIGKILL"]) {
-    if (!alive(bb.pid)) break;
+let finishing = null;
+/**
+ * The end of every run, after the report or on a `signal`: stops the
+ * throwaway bb and removes this run's directory. With --keep it says how to
+ * do both by hand instead; on a signal it stops bb even then and keeps the
+ * directory. With --base the directory is the demo repository of that bb's
+ * project and stays. Once (a second call waits for the first); never throws.
+ */
+function finish({ signal = false } = {}) {
+  finishing ??= (async () => {
     try {
-      process.kill(-bb.pid, signal);
-    } catch {}
-    for (let i = 0; i < 20 && alive(bb.pid); i += 1) await sleep(500);
-  }
-  if (alive(bb.pid)) {
-    log(`bb (pid ${bb.pid}) did not stop; its data stays in ${work}`);
-  } else if (!values.keep) {
-    rmSync(work, { recursive: true, force: true });
-  }
+      if (values.keep && !signal) {
+        if (bb && bb.exited === null && alive(bb.pid)) {
+          log(`bb is still running on ${base}; stop it with: node ${join(bb.app, "dist", "bb-app.js")} stop --data-dir ${bb.dataDir}`);
+        }
+        if (work) log(`kept ${work}; remove it with: rm -rf ${work}`);
+        return;
+      }
+      const gone = await stopBb();
+      if (!work) return;
+      if (!bb) {
+        log(`the demo repository of ${base} stays in ${work}: its project "demo" points there`);
+        return;
+      }
+      if (!gone) {
+        log(`bb (pid ${bb.pid}) did not stop; its data stays in ${work}`);
+        return;
+      }
+      if (values.keep) {
+        log(`kept ${work}; remove it with: rm -rf ${work}`);
+        return;
+      }
+      const left = await stopUsers(work, { log });
+      if (left?.length) {
+        log(`pid ${left.join(", ")} still use ${work}; it stays`);
+        return;
+      }
+      removeDir(work);
+      log(`removed ${work}`);
+    } catch (error) {
+      log(`${work ?? "the throwaway bb"} not cleaned up: ${String(error?.message ?? error).split("\n")[0]}`);
+    }
+  })();
+  return finishing;
 }
 
 // ---------------------------------------------------------------------------
@@ -534,7 +589,12 @@ let demo = null;
 /** A demo git repository registered as project "demo" in the test bb. */
 function demoProject() {
   if (demo) return demo;
-  const root = join(work ?? mkdtempSync(join(tmpdir(), "bb-livecheck-")), "demo");
+  if (!work) {
+    // --base: a directory of this run's own, for the bb at that address.
+    work = mkdtempSync(join(tmpdir(), WORK_PREFIX));
+    writeMarker(work, { pid: process.pid, base, started });
+  }
+  const root = join(work, "demo");
   mkdirSync(root, { recursive: true });
   const git = (...args) => execFileSync("git", args, { cwd: root, stdio: "ignore" });
   git("init", "-q");
@@ -1194,9 +1254,12 @@ function writeReport(results, threads, dialogs) {
 
 for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
   process.on(signal, () => {
-    stopBb().finally(() => process.exit(128 + (signal === "SIGINT" ? 2 : signal === "SIGTERM" ? 15 : 1)));
+    finish({ signal: true }).finally(() => process.exit(128 + (signal === "SIGINT" ? 2 : signal === "SIGTERM" ? 15 : 1)));
   });
 }
+
+// What earlier runs left in the temp directory (killed, or kept with --keep).
+await sweep({ prefix: WORK_PREFIX, log }).catch((error) => log(`no sweep of earlier runs: ${error}`));
 
 let browser;
 let failed = false;
@@ -1251,8 +1314,13 @@ try {
 } finally {
   await browser?.close().catch(() => {});
   if (dialogsMeta && fixtures) dialogsMeta.threads = fixtures.helpers;
-  writeReport(results, threads, dialogsMeta);
-  if (!values.keep) await stopBb();
-  else if (bb) log(`bb is still running on ${base}; stop it with: node ${join(bb.app, "dist", "bb-app.js")} stop --data-dir ${bb.dataDir}`);
+  // A report that cannot be written (a full disk) must not keep the bb running.
+  try {
+    writeReport(results, threads, dialogsMeta);
+  } catch (error) {
+    failed = true;
+    log(`report not written: ${String(error?.message ?? error).split("\n")[0]}`);
+  }
+  await finish();
 }
 process.exit(failed || problems.length || dialogProblems.length ? 1 : 0);

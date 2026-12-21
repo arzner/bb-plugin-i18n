@@ -3,13 +3,19 @@ import { describe, expect, it } from "vitest";
 import { SMOKE_SCRIPT, plan, runArgs } from "./livecheck-docker.mjs";
 import { buildReport, newLocaleResult, noteScan, renderMarkdown } from "./livecheck-report.mjs";
 import { PHONE_WIDTH, slug } from "./livecheck-screens.mjs";
+import { STALE_MS, keepReason } from "./livecheck-cleanup.mjs";
 import {
+  ANSWERING_PORT,
   COVERED,
+  GONE_PID,
+  LEFTOVERS,
   NO_PAGE_ROUTES,
   PHONE_SCREENS,
   PORT,
   SCREEN,
+  SILENT_PORT,
   WIDTHS,
+  cleanupErrors,
   fakePage,
   noPageErrors,
   portTakenErrors,
@@ -284,5 +290,50 @@ describe("the container run", () => {
     expect(args).toContain(`LIVECHECK_SCRIPT=${SMOKE_SCRIPT}`);
     expect(args).toContain("NET_ADMIN");
     expect(runArgs(planned, { uid: 1, gid: 1, block: [], name: "x" }).join(" ")).not.toContain("LIVECHECK_SCRIPT");
+  });
+});
+
+describe("leftovers of the check", () => {
+  const planted = Object.fromEntries(Object.keys(LEFTOVERS).map((name) => [name, `/tmp/bb-livecheck-${name.padEnd(6, "x").slice(0, 6)}`]));
+  const stays = Object.entries(LEFTOVERS)
+    .filter(([, { removed }]) => !removed)
+    .map(([name]) => planted[name]);
+
+  it("plants what the sweep must remove and what it must leave, by its own rule", () => {
+    const now = Date.now();
+    for (const [name, { age, marker, busy, removed }] of Object.entries(LEFTOVERS)) {
+      const facts = {
+        changed: now - age,
+        users: busy ? [4242] : [],
+        runs: [],
+        answers: marker === "answering",
+      };
+      expect(keepReason(facts, { now }) === null, name).toBe(removed);
+    }
+    expect(Object.values(LEFTOVERS).filter(({ removed }) => removed)).toHaveLength(2);
+    expect(LEFTOVERS.fresh.age).toBeLessThan(STALE_MS);
+    expect(GONE_PID).toBeGreaterThan(2 ** 22);
+    expect([ANSWERING_PORT, SILENT_PORT]).not.toContain(PORT);
+  });
+
+  it("passes when the sweep did its part and the check left nothing", () => {
+    expect(cleanupErrors({ left: stays, planted })).toEqual([]);
+    expect(cleanupErrors({ left: [] })).toEqual([]);
+  });
+
+  it("names a planted leftover the sweep got wrong", () => {
+    expect(cleanupErrors({ left: [...stays, planted.stale], planted })).toEqual([
+      `the planted leftover "stale" was not removed: ${planted.stale}`,
+    ]);
+    expect(cleanupErrors({ left: stays.filter((path) => path !== planted.busy), planted })).toEqual([
+      `the planted leftover "busy" was removed: ${planted.busy}`,
+    ]);
+  });
+
+  it("names a directory the check left behind, not one that was there before", () => {
+    const own = "/tmp/bb-livecheck-Own001";
+    const earlier = "/tmp/bb-livecheck-Old001";
+    expect(cleanupErrors({ left: [earlier, own], before: [earlier] })).toEqual([`the check left ${own} behind`]);
+    expect(cleanupErrors({ left: [...stays, own], planted })).toEqual([`the check left ${own} behind`]);
   });
 });

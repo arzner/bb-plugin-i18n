@@ -22,7 +22,7 @@ command: `latest` on npm can move while you work.
 2. Rename the branch before the first commit:
    `git branch -m release/bb-X.Y.Z`.
 3. `npm ci`.
-4. Make a scratch directory for todo lists and reports and use it in every step
+4. Make a scratch directory for the todo lists and use it in every step
    (`$TMPDIR` may be unset):
 
    ```sh
@@ -121,7 +121,8 @@ separator leaves a hint English (the panel keeps what it cannot read);
 follow it in the lists and the entries. The live check does not open the
 panel (a disclosure of the main sidebar's footer, its chart button), and it
 shows windows only with provider logins: open it by hand on the throwaway
-bb of a local run (`--keep`) in a few languages.
+bb of a local run (`--keep`) in a few languages, then stop that bb and
+remove its directory as the run printed.
 
 The settings page of a plugin names it in the window title ("Provider
 usage · Settings", `SettingsPageTitlePublisher` in `index-*.js`); bb 0.52
@@ -644,14 +645,18 @@ All must pass.
 ## 3. Check in a running bb
 
 ```sh
-npm run livecheck -- --bb-version X.Y.Z --out "$WORK/livecheck" --shots screenshots
+npm run livecheck -- --bb-version X.Y.Z --shots screenshots
 ```
 
 It starts a throwaway bb X.Y.Z on port 39886 with its own data directory,
 installs the plugin from the worktree, creates three demo agent threads
 (Claude Code and Codex must be logged in) and checks every language. It needs
 the network and Chrome, so run it outside the command sandbox. Never point it
-at the bb you work in (port 38886); the tool refuses to.
+at the bb you work in (port 38886); the tool refuses to. The report goes to
+`livecheck-report/` in the worktree (ignored by git), and the throwaway bb's
+directory goes at the end of the run; with `--keep` it stays, and the run
+prints how to stop the bb and remove the directory: do both when you are done
+with it.
 
 For zh-CN and ja Chrome needs a CJK font; without one, Han characters and
 kana render as boxes. Coverage is still right, but the screenshots are
@@ -662,10 +667,10 @@ file that adds a directory with Noto Sans SC and Noto Sans JP.
 CI installs `fonts-noto-cjk` in the live check job of every language: the
 language menu names each language in its own script.
 
-Where Docker is available, `npm run livecheck:docker -- --bb-version X.Y.Z
---out "$WORK/livecheck-docker"` runs the same check without agent threads in
-a container with Google Chrome and the CJK font CI uses, cut off from the
-host (see the README, "Development"). It has no port conflict with a
+Where Docker is available, `npm run livecheck:docker -- --bb-version X.Y.Z`
+(report in `livecheck-report-docker/`) runs the same check without agent
+threads in a container with Google Chrome and the CJK font CI uses, cut off
+from the host (see the README, "Development"). It has no port conflict with a
 bare-host `npm run livecheck`, so both can run at the same time. It does not
 replace the run above: only the bare-host run sees the agent-thread screens.
 Where Docker is available, also run `npm run livecheck:smoke -- --bb-version

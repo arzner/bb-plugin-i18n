@@ -3,6 +3,23 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.76 (bb 0.52.0)
+
+- Live check: no throwaway bb directory piles up in the temp directory any
+  more (#200). A run removes its `bb-livecheck-XXXXXX` directory at the end,
+  also after a failure, a report it could not write or a signal during the
+  stop, and with it what bb's workers still keep open there (they run in
+  sessions of their own); only `--keep` keeps it and prints how to stop the
+  bb and remove it. Every run first sweeps what killed or kept runs left: a
+  directory unchanged for a day that no process uses and whose bb no longer
+  answers (`tools/livecheck-cleanup.mjs`). With `--base` the demo
+  repository of the agent threads now gets a directory of the run's own
+  that a later run sweeps, not an anonymous one that stayed forever. The
+  image build of `livecheck:docker` and of the smoke sweeps its scratch
+  directories the same way, and the smoke checks that no run leaves a
+  directory behind and that the sweep removes and keeps the right ones.
+  docs/RELEASE.md writes the reports into the worktree, not into `$WORK`.
+
 ## 0.12.75 (bb 0.52.0)
 
 - The Account Pooler's Rotate button of a machine's token, "Rotate the
