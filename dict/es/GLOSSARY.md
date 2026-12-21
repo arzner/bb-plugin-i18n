@@ -456,6 +456,23 @@ format is described in the README ("Templates with numbers and names").
     «Versión instalada: {name}; se requiere una versión más reciente.», «Se
     requiere la versión {name} o posterior.»; the provider's name as written.
 
+12. **The skills plugin's texts and the plugin switches** (#245, #246):
+    a skill's badge «La habilidad «{name}» es BB Official», «La habilidad «{name}» la comparten {label}», «La habilidad «{name}» se importó de {label}», «La habilidad «{name}» viene incluida con el plugin «{name2}», la leen {label}», «La habilidad «{name}» viene incluida con el plugin «{name2}» (plugin de {label})»
+    (`{name}` is the skill, `{name2}` bb's words for the plugin it comes
+    with, `{label}` the providers, all as written); the badge's tooltip
+    «Incluida con el plugin «{name}».», «Incluida con el plugin «{name}», la leen {name2}.» (rows), «Leída por {name}», and a
+    provider's skill's menu «Incluida con {name}»; the registry card's byline «de {name}»
+    (the source as written), its counts «{n} estrella|{n} estrellas», «{n}K instalaciones» and bb's short
+    forms «{n}K estrellas», «{n}M de instalaciones» (one form: a thousand of anything), the
+    placeholder «Cargando la habilidad «{name}»», a file's note «No se pudo cargar {name}.», the path's hints
+    «Copiar la ruta de la habilidad: {name}», «Abrir {name} en una pestaña nueva», the delete dialog «¿Eliminar «{name}» de su ubicación actual? Esta acción no se puede deshacer.», and a person's
+    search «Ninguna habilidad coincide con «{name}»», «Ninguna habilidad coincide con «{name}» con estos filtros.», «Ningún recurso de skills.sh coincide con «{name}»», «Ningún plugin coincide con «{name}»». A plugin's switch that
+    bb words with its id says the plugin's name as its card or heading shows
+    it: «Desactivar el plugin «{name}» (error, no está en ejecución)» (also with «incompatible» and «missing»); the
+    first-run guide's cards «Activar el plugin «{name}»», «Desactivar el plugin «{name}»». A marketplace's toast
+    «Marketplace «{name}» añadido» with «{n} plugin en el catálogo. Añadir un marketplace no instala nada.|{n} plugins en el catálogo. Añadir un marketplace no instala nada.», and its remove dialog «¿Quitar el marketplace «{name}»?» (the
+    marketplace's name as written).
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/es/rows.json`;

@@ -45,7 +45,11 @@
  *   its author made, and its row in the banner of plugins that are not
  *   running; `{name}` is the plugin's name as the page shows it: a built-in
  *   plugin's in the language's words, a third-party plugin's as its author
- *   wrote it (plugin-names.ts).
+ *   wrote it (plugin-names.ts). A switch bb words with the plugin's id (an
+ *   installed plugin's card, the header of its settings: "Enable
+ *   account-pool", #246) holds the id, and `{name}` becomes the name as the
+ *   card or the heading shows it; the first-run guide's plugin cards
+ *   ("Turn on <plugin>") are the place's too.
  * - `terminal`: the machine a terminal starts on (bb's TerminalHostSelector:
  *   a new tab's "Start terminal", a file preview's header), the `title` of
  *   its value or of its menu's button; `{name}` is the machine's name.
@@ -72,7 +76,15 @@
  * - `connection`: an MCP connection's row (MCP gateway).
  * - `skill`: the menu in the header of a skill's page, and a skill's card in
  *   the skills registry (the button over it, the button that forks the
- *   skill and its tooltip).
+ *   skill and its tooltip). Also (#245) a skill's badge in its library row
+ *   and its page's header ("<skill> is shared by <providers>", "<skill> is
+ *   included with <plugin> plugin, read by <providers>"): `{name}` the
+ *   skill, `{name2}` bb's words for the plugin it comes with, `{label}` the
+ *   providers, the last two read from the hint after the skill's name and
+ *   kept as written; the registry card's byline ("by <source>"), its
+ *   placeholder while bb forks it ("Loading <skill>") and the note of a
+ *   file that did not load ("Failed to load <path>."), each name read from
+ *   the text bb writes there only.
  * - `automation`: an automation's row (its switch and its menu) and the
  *   menu in the header of its page.
  * - `csv`: the table of a CSV file's preview, its `aria-label` ("<file>
@@ -84,8 +96,11 @@
  *   {name}" on a file "Open workspace in Rome.csv").
  * - `marketplace`: a plugin marketplace's row in Settings → Plugin
  *   marketplaces, its switch and its buttons ("Enable <marketplace>",
- *   "Refresh <marketplace>", "Remove <marketplace>"); `{name}` is the
- *   marketplace's display name, as its manifest gives it.
+ *   "Refresh <marketplace>", "Remove <marketplace>"), and the titles of the
+ *   toast after one is added ("Added <marketplace>") and of the dialog that
+ *   removes one ("Remove <marketplace>?", #246), each told by bb's
+ *   description; `{name}` is the marketplace's display name, as its
+ *   manifest gives it.
  * - `sortable`: the handle of a row in a list sorted by dragging ("Reorder
  *   <label>"): the sidebar's and the footer's customize lists, the new tab
  *   page's actions, Settings → Sidebar footer, the providers, and the
@@ -160,7 +175,7 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
   "usage-machine": 2,
   account: 1,
   connection: 1,
-  skill: 1,
+  skill: 2,
   automation: 1,
   csv: 1,
   marketplace: 1,
@@ -285,7 +300,7 @@ export function describePlace(place: NamePlace): string {
     case "checkout":
       return "the menu of a machine's checkout on a project's settings page (the machine's name)";
     case "plugin":
-      return "the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running";
+      return "the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running";
     case "terminal":
       return "the machine a terminal starts on: a new tab's \"Start terminal\" and a file preview's header";
     case "warm-worktrees":
@@ -303,13 +318,13 @@ export function describePlace(place: NamePlace): string {
     case "connection":
       return "an MCP connection's row";
     case "skill":
-      return "the header of a skill's page and its card in the skills registry";
+      return "the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error";
     case "automation":
       return "an automation's row and the header of its page";
     case "csv":
       return "the table of a CSV file's preview (the file's name)";
     case "marketplace":
-      return "a plugin marketplace's row in Settings → Plugin marketplaces (its display name)";
+      return "a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name)";
     case "sortable":
       return (
         "the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: " +

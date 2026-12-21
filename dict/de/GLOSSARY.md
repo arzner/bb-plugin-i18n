@@ -351,6 +351,23 @@ format is described in the README ("Templates with numbers and names").
     erforderlich.“, „Version {name} oder neuer ist erforderlich.“; the
     provider's name as written.
 
+11. **The skills plugin's texts and the plugin switches** (#245, #246):
+    a skill's badge „Skill „{name}“ ist BB Official“, „Skill „{name}“ wird von {label} geteilt“, „Skill „{name}“ ist aus {label} importiert“, „Skill „{name}“ ist im Plugin „{name2}“ enthalten, gelesen von {label}“, „Skill „{name}“ ist im Plugin „{name2}“ enthalten ({label}-Plugin)“
+    (`{name}` is the skill, `{name2}` bb's words for the plugin it comes
+    with, `{label}` the providers, all as written); the badge's tooltip
+    „Enthalten in Plugin „{name}“.“, „Enthalten in Plugin „{name}“, gelesen von {name2}.“ (rows), „Gelesen von {name}“, and a
+    provider's skill's menu „Mit {name} ausgeliefert“; the registry card's byline „von {name}“
+    (the source as written), its counts „{n} Stern|{n} Sterne“, „{n}K Installationen“ and bb's short
+    forms „{n}K Sterne“, „{n}M Installationen“ (one form: a thousand of anything), the
+    placeholder „Skill „{name}“ wird geladen“, a file's note „{name} konnte nicht geladen werden.“, the path's hints
+    „Skill-Pfad kopieren: {name}“, „{name} in neuem Tab öffnen“, the delete dialog „„{name}“ von seinem aktuellen Ort löschen? Diese Aktion lässt sich nicht rückgängig machen.“, and a person's
+    search „Keine Skills passen zu „{name}““, „Keine Skills passen zu „{name}“ mit diesen Filtern.“, „Keine Ressourcen von skills.sh passen zu „{name}““, „Keine Plugins passen zu „{name}““. A plugin's switch that
+    bb words with its id says the plugin's name as its card or heading shows
+    it: „Plugin „{name}“ deaktivieren (Fehler, läuft nicht)“ (also with „incompatible“ and „missing“); the
+    first-run guide's cards „Plugin „{name}“ einschalten“, „Plugin „{name}“ ausschalten“. A marketplace's toast
+    „Marktplatz „{name}“ hinzugefügt“ with „{n} Plugin gelistet. Ein Marktplatz installiert beim Hinzufügen nichts.|{n} Plugins gelistet. Ein Marktplatz installiert beim Hinzufügen nichts.“, and its remove dialog „Marktplatz „{name}“ entfernen?“ (the
+    marketplace's name as written).
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/de/rows.json`;
