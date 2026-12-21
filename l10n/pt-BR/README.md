@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4754 |
-| kept in English on purpose | 53 |
+| translated | 4758 |
+| kept in English on purpose | 57 |
 | same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't load the changelog. |
-| [2](strings-02.md) | Couldn't load the installed plugin. | Invalid git branch name |
-| [3](strings-03.md) | Invalid parent directory. | Plugin that renders the sidebar thread l… |
-| [4](strings-04.md) | Plugin uninstall failed | Stop |
-| [5](strings-05.md) | Stop agents that have been idle this lon… | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't load surrounding context. |
+| [2](strings-02.md) | Couldn't load tasks | Invalid custom theme name |
+| [3](strings-03.md) | Invalid diff target | Plugin returned an unexpected createSide… |
+| [4](strings-04.md) | Plugin RPC request failed | Stays on if bb stops or this plugin is t… |
+| [5](strings-05.md) | Steer | ⚡ agent |
 
 ## Templates
 

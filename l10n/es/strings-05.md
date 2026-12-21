@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | Detiene los agentes que llevan inactivos este tiempo para liberar memoria. Los hilos conservan su historial y siguen con tu próximo mensaje. Se comprueba cada 5 minutos. | SettingsView (description) | `src/bb-0.51-06.json` |
+| Stop all and move | Detener todo y trasladar | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| Stop and add text | Detener y añadir texto | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |
+| Stop and add to draft | Detener y añadir al borrador | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Stop and remove | Detener y quitar | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Stop annotating | Dejar de anotar | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
+| Stop editing queued message | Dejar de editar el mensaje en cola | QueuedMessagesList (cancelLabel) | `src/bb-0.51-06.json` |
 | Stop editing sent message | Dejar de editar el mensaje enviado | thread-detail (cancelLabel) | `src/bb-0.51-06.json` |
 | Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | Detiene todos los plugins que instalaste, conservando el ajuste de activación de cada uno. Los plugins incluidos con bb siguen funcionando. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Stop loading | Detener carga | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
@@ -810,6 +817,7 @@
 | Wrote file | Archivo escrito | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Wrote files | Archivos escritos | plugin provider-acp (completed) | `src/bb-0.51-11.json` |
 | Wrote plan | Plan escrito | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| xAI (Grok/X subscription) | xAI (suscripción a Grok/X) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | XHigh | Extra alto | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Yellow | Amarillo | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-07.json` |
 | Yes | Sí | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-07.json` |

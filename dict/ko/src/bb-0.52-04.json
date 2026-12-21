@@ -1180,10 +1180,6 @@
   "ko": "상태 변경, 현재 할 일"
  },
  {
-  "en": "Compact context",
-  "ko": "컨텍스트 압축"
- },
- {
   "en": "Configuration warning",
   "ko": "구성 경고"
  },
@@ -1362,10 +1358,6 @@
  {
   "en": "Queued message not found",
   "ko": "대기 중인 메시지를 찾을 수 없음"
- },
- {
-  "en": "Start fresh context in this thread",
-  "ko": "이 스레드에서 새 컨텍스트 시작"
  },
  {
   "en": "Stopped manually",

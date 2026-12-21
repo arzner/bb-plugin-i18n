@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Modal app name | Name der Modal-App | plugin environment-modal-sandbox (label) | `src/bb-0.50-35.json` |
+| Modal image ID | Modal-Image-ID | plugin environment-modal-sandbox (text, label) | `src/bb-0.50-30.json` |
+| Modal Sandbox \[Experimental\] | Modal Sandbox \[Experimentell\] | marketplace, plugin environment-modal-sandbox, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/plugin-names.json` |
+| Modal sandbox options | Optionen der Modal-Sandbox | plugin environment-modal-sandbox (aria-label) | `src/bb-0.50-30.json` |
+| Modal token id | Modal-Token-ID | plugin environment-modal-sandbox (label) | `src/bb-0.50-35.json` |
 | Modal token secret | Modal-Token-Secret | plugin environment-modal-sandbox (label) | `src/bb-0.50-35.json` |
 | Model | Modell | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks +1 (text, label) | `src/bb-0.50-16.json` |
 | Model fallback | Ersatzmodell | thread-detail (ariaLabel, text) | `src/bb-0.50-23.json` |
@@ -605,6 +610,8 @@
 | Open Workspace | Arbeitsbereich öffnen |  | `src/bb-0.50-23.json` |
 | Open workspace in Htop (Ctrl + O) | Arbeitsbereich in Htop öffnen (Ctrl + O) |  | `src/bb-0.50-11.json` |
 | Open worktree settings, such as warm worktrees | Worktree-Einstellungen öffnen, etwa vorbereitete Worktrees | plugin environment-git-worktree (title) | `src/bb-0.51.json` |
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI (Abo für ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI drosselt die Nutzungsabfragen für dieses Konto. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI drosselt die Nutzungsabfragen für dieses Konto. Der letzte Stand wird angezeigt. |  | `core.json` |
 | opened by | geöffnet von<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
@@ -1005,12 +1012,5 @@
 | Provisioning thread | Thread wird bereitgestellt |  | `src/bb-0.50-11.json` |
 | Provisioning thread failed | Bereitstellung des Threads fehlgeschlagen |  | `src/bb-0.50-11.json` |
 | Provisioning thread interrupted | Bereitstellung des Threads unterbrochen |  | `src/bb-0.50-11.json` |
-| Provisioning thread... | Thread wird bereitgestellt… |  | `src/bb-0.50-11.json` |
-| Proxied | Über Proxy | plugin account-pool (label) | `src/bb-0.50-35.json` |
-| Public on the internet (Funnel is on) | Öffentlich im Internet (Funnel ist an) | plugin tailscale (title) | `src/bb-0.51.json` |
-| Published | Veröffentlicht | ToolsView (recently-added) | `src/bb-0.50-25.json` |
-| Pull request | Pull Request | plugin github-pr-status, plugin theme-preview (label, text, title) | `src/bb-0.50-31.json` |
-| Pull request actions | Aktionen für den Pull Request | plugin github-pr-status (aria-label) | `src/bb-0.50-30.json` |
-| Pull request was not merged | Pull Request wurde nicht gemergt | plugin github-pr-status (fallback) | `src/bb-0.50-31.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

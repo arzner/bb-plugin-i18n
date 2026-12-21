@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6086 |
-| kept in English on purpose | 2 |
+| translated | 6090 |
+| kept in English on purpose | 6 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command line |
-| [2](strings-02.md) | Command used | Failed to update thread. |
-| [3](strings-03.md) | Failed to update Viewed. | Move to section |
-| [4](strings-04.md) | Move to top level | Ran web search: |
-| [5](strings-05.md) | Ran workflow: | Start a corrective turn now, or it will… |
-| [6](strings-06.md) | Start a new conversation | Working directory unavailable |
-| [7](strings-07.md) | Working for you | 🧠 Extended |
+| [1](strings-01.md) | % left | Command finished without reporting succe… |
+| [2](strings-02.md) | Command Line | Failed to update queued message |
+| [3](strings-03.md) | Failed to update queued message. | Move steps |
+| [4](strings-04.md) | Move the bb server to another machine fr… | Ran tool |
+| [5](strings-05.md) | Ran tool manage\_task | Star current draft |
+| [6](strings-06.md) | Star draft | Workflow file inside the origin folder;… |
+| [7](strings-07.md) | Workflow finished | 🧠 Extended |
 
 ## Templates
 

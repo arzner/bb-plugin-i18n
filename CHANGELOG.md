@@ -3,6 +3,42 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.76 (bb 0.52.0)
+
+- `npm run strings` reads the descriptions of bb's built-in commands from
+  bb's server (#326): the `description` of an object with `source:
+  "command"` and `origin: "builtin"` (`BUILT_IN_PROVIDER_COMMANDS`), so
+  /clear's "Start fresh context in this thread" and /compact's "Compact
+  context" are in the bb 0.52.0 snapshot (`server`, `description`) and a
+  test fails until every language translates them. All nine languages
+  already did (#323); Brazilian Portuguese and Korean kept them twice,
+  now once.
+- `npm run strings` reads literals of up to 600 characters (was 400), and
+  a `%o`, `%s`, `%d`, … followed by a letter no longer counts as a format
+  specifier (#338). It reads a model provider's display name in two shapes
+  only: the `name` of an object with `isSubscription` and of an entry of a
+  list that names its `api` and no `provider` (bb harness's pooled
+  providers). The bb 0.52.0 snapshot gains 23 strings and 4 templates
+  (+23 −0, templates +4 −0); the 2 command descriptions, bb harness's
+  description of idle compaction and its providers "Claude through
+  Account Pooler", "ChatGPT through Account Pooler" and "Google AI Ultra
+  plan" were translated already and are no runtime strings any more.
+- bb harness's sign-ins with a subscription, in all nine languages:
+  "OpenAI (ChatGPT subscription)", "Kimi Code (subscription)", "Meta (Muse
+  subscription)" and "xAI (Grok/X subscription)" («OpenAI (подписка
+  ChatGPT)», „Kimi Code (Abo)“); "Anthropic (Claude Pro/Max)", "OpenAI
+  (ChatGPT Plus/Pro)" and "GitHub Copilot" stay as written, and so does the
+  Plugin API docs' reference text over 400 characters. bb harness's server
+  gives its settings page these names as the labels of a provider's sign-in
+  methods, which bb 0.52.0's page does not show yet.
+- What the longer limit adds that never reaches the screen (agent tool and
+  CLI descriptions, a preference's description, tracing docs, two SVG
+  paths, bb harness's test stand-in sign-ins) is in
+  `dict/source/not-ui.json`; the 4 templates, all longer than the 240
+  characters a template is matched against, are excluded with that
+  reason (`dict/source/templates-excluded.json`).
+- Glossaries: a provider's sign-in with a subscription, in every language.
+
 ## 0.12.75 (bb 0.52.0)
 
 - The Account Pooler's Rotate button of a machine's token, "Rotate the

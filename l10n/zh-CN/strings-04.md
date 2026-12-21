@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Move the bb server to another machine from Settings → Machines, and export or import server data with bb server. | 在“设置 → 机器”中将 bb 服务器迁移到另一台机器，并使用 bb server 导出或导入服务器数据。 | SettingsView (description) | `src/bb-0.51-12.json` |
+| Move the server to | 将服务器迁移到 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Move to project | 移到项目 | plugin tasks (aria-label, text) | `src/bb-0.51-11.json` |
+| Move to project… | 移到项目… | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
+| Move to section | 移到分区 | plugin thread-list (label, title) | `src/bb-0.51-11.json` |
 | Move to top level | 移到顶层 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Move top | 移到顶部 | workspace-route (label) | `src/bb-0.51-15.json` |
 | Move your server — experimental. | 迁移你的服务器 — 实验性。 |  | `src/bb-0.51-03.json` |
@@ -543,6 +548,8 @@
 | Open Workspace | 打开工作区 |  | `src/bb-0.51-13.json` |
 | Open workspace in Htop (Ctrl + O) | 在 Htop 中打开工作区（Ctrl + O） |  | `src/bb-0.51-03.json` |
 | Open worktree settings, such as warm worktrees | 打开工作树设置，例如预热工作树 | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI（ChatGPT 订阅） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI 正在对此账号的用量检查进行速率限制。 |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI 正在对此账号的用量检查进行速率限制，显示上次更新的数据。 |  | `core.json` |
 | opened by | 创建者<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
@@ -1005,12 +1012,5 @@
 | Ran skill | 已运行技能 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Ran subagent: | 已运行子智能体： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Ran tool | 已运行工具 | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.51-09.json` |
-| Ran tool manage\_task | 已运行工具 manage\_task |  | `src/bb-0.51-04.json` |
-| Ran tool read\_file | 已运行工具 read\_file |  | `src/bb-0.51-04.json` |
-| Ran tool run\_command | 已运行工具 run\_command |  | `src/bb-0.51-04.json` |
-| Ran tool search\_web | 已运行工具 search\_web |  | `src/bb-0.51-04.json` |
-| Ran tool view\_file | 已运行工具 view\_file |  | `src/bb-0.51-04.json` |
-| Ran tool: | 已运行工具： | thread-detail (text) | `src/bb-0.52-01.json` |
-| Ran web search: | 已运行网页搜索： | thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

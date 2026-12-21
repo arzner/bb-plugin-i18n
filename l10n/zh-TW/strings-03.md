@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Invalid custom theme name | 自訂主題名稱無效 | index (text) | `src/bb-0.51-03.json` |
+| Invalid diff target | 差異目標無效 | index (text) | `src/bb-0.51-03.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無效的 Docs 連結。應包含保管庫以及 Markdown 或 HTML 路徑。 | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | Git 分支名稱無效 | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | 上層目錄無效。 | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | 根目錄無效。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -61,6 +64,7 @@
 | Key to re-enter | 需重新輸入的金鑰 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Keyboard | 鍵盤 | index, plugin theme-preview (label) | `src/bb-0.51-03.json` |
 | Keyboard shortcuts | 鍵盤快速鍵 |  | `src/bb-0.51-03.json` |
+| Kimi Code (subscription) | Kimi Code（訂閱） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Kimi Code device authorization expired. Please restart login. | Kimi Code 裝置授權已過期。請重新登入。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kimi Code login was denied. | Kimi Code 登入遭拒。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kind | 類型 | plugin account-pool, plugin memory (text) | `src/bb-0.51-09.json` |
@@ -360,6 +364,7 @@
 | Messages | 訊息 |  | `src/claude-code-context.json` |
 | Messages above send together | 以上訊息將一起傳送 | QueuedMessagesList (aria-label, text) | `src/bb-0.51-04.json` |
 | Messaging agent | 正在向代理程式傳送訊息 | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Meta (Muse subscription) | Meta（Muse 訂閱） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Meta device authorization expired. Please restart login. | Meta 裝置授權已過期。請重新登入。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Meta login was denied. | Meta 登入遭拒。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Metadata | 中繼資料 | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -850,6 +855,8 @@
 | Open with built-in preview | 用內建預覽開啟 | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | 開啟工作區 |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | 開啟工作樹設定，例如預熱工作樹 | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI（ChatGPT 訂閱） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI 正在對此帳號的用量檢查進行速率限制。 |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI 正在對此帳號的用量檢查進行速率限制，顯示上次更新的資料。 |  | `core.json` |
 | opened by | 建立者<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
@@ -1008,12 +1015,5 @@
 | Plugin removal failed | 移除外掛失敗 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin removed from bb | 已從 bb 中移除外掛 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin returned an unexpected createSideChat response. | 外掛傳回了非預期的 createSideChat 回應。 | plugin side-chat (text) | `src/bb-0.51-09.json` |
-| Plugin RPC request failed | 外掛 RPC 請求失敗 | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
-| Plugin safe mode is off | 外掛安全模式已關閉 | index (text) | `src/bb-0.51-05.json` |
-| Plugin safe mode is on | 外掛安全模式已開啟 | index (text) | `src/bb-0.51-05.json` |
-| Plugin settings | 外掛設定 | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
-| Plugin source | 外掛來源 | ToolsView (aria-label) | `src/bb-0.51-05.json` |
-| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | 繪製輸入框的外掛：外掛鍵，例如 bb--composer/composer，或 \_\_automatic\_\_（優先使用你安裝的外掛中的第一個輸入框，其次是內建的 Composer 外掛）。如果外掛鍵對應的外掛已停用或已解除安裝，則依 \_\_automatic\_\_ 處理。如果未啟用任何輸入框外掛，則不顯示輸入框。 | index (text) | `src/bb-0.51-05.json` |
-| Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | 渲染側邊欄對話清單的外掛，或 \_\_automatic\_\_（使用內建 thread-list/thread-list 以外第一個已安裝的對話清單外掛，否則退回到它）。舊值 \_\_builtin\_\_ 會解析為 thread-list/thread-list。如果外掛鍵對應的外掛已停用或已解除安裝，則依 \_\_automatic\_\_ 處理。 | index (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -12,6 +12,7 @@ import {
   looksLikePhrase,
   looksLikeText,
   main,
+  MAX_LENGTH,
   templateOf,
 } from "./extract-strings.mjs";
 import { tierOf } from "./snapshot.mjs";
@@ -24,8 +25,21 @@ describe("looksLikeText", () => {
     "Search title, project, or message…",
     "and more",
     "Takes effect from the next message; existing rows keep their titles.",
+    // A percent sign before a word is prose, not a format specifier (#338).
+    "On a model with a smaller window the size is at most 70% of the window.",
+    "Up to 30%off on every plan",
   ])("keeps %j", (value) => {
     expect(looksLikeText(value)).toBe(true);
+  });
+
+  it("reads strings up to MAX_LENGTH characters (#338)", () => {
+    expect(MAX_LENGTH).toBe(600);
+    // A sentence of exactly `length` characters (bb harness's description of
+    // idle compaction is 437).
+    const prose = (length) => "Compact a resting thread above this many tokens. ".repeat(20).slice(0, length - 1) + ".";
+    expect(looksLikeText(prose(437))).toBe(true);
+    expect(looksLikeText(prose(MAX_LENGTH))).toBe(true);
+    expect(looksLikeText(prose(MAX_LENGTH + 1))).toBe(false);
   });
 
   it.each([
@@ -43,6 +57,13 @@ describe("looksLikeText", () => {
     "MAX_ROWS",
     "pending",
     "## Highlights\n\n- One",
+    // Format strings: a specifier at the end, before a space or a mark.
+    "%s",
+    "Saved %s.",
+    "%d files",
+    "Use %i items",
+    "Value: %j",
+    "Object %O, %o",
   ])("drops %j", (value) => {
     expect(looksLikeText(value)).toBe(false);
   });
@@ -91,6 +112,13 @@ describe("importsOf", () => {
     expect(importsOf(source, "/p/dist")).toEqual(["/p/dist/chunks/chunk-AWAIT001.js"]);
   });
 });
+
+/** bb harness's description of "Compact a resting thread above this many tokens" (bb 0.52.0). */
+const IDLE_COMPACTION =
+  "A thread whose last request was at least this large is summarized about ten minutes after its last answer, " +
+  "while the provider still has it in its cache, so that its next message starts from a small context. Only with " +
+  "a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of " +
+  "the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread.";
 
 describe("extract", () => {
   let dir;
@@ -170,6 +198,34 @@ describe("extract", () => {
           'fallback:{experimental_optionLabels:given??{a:"Fallback option label"}},' +
           'keyed:{experimental_optionLabels:{["Computed key label"]:"Computed value label",Spelled:At.muted}}};',
       ].join("\n"),
+    );
+    // A model provider's display name (bb-harness, #338): a sign-in with a
+    // subscription and the pooled providers' list; not a model's name.
+    file(
+      "server/dist/builtin-plugins/bb-harness/dist/server.js",
+      [
+        'var o1={name:"Google AI Ultra plan",isSubscription:!0,loginLabel:"Sign in with Google (AI Ultra)",login:a(e=>g(t,e),"login")};',
+        'function $i(t){return{name:t.name,isSubscription:t.isSubscription,load:t.load}}',
+        'var o2={name:"Shorthand subscription",isSubscription};',
+        'var o3={name:flag?"Branch subscription":"Other branch subscription",isSubscription:!1};',
+        'var o4={name:["Listed name A","Listed name B"],isSubscription:!0};',
+        'var m$=[{id:XS.claude,api:"anthropic-messages",name:"Claude through Account Pooler",accounts:"Claude",upstream:qO},' +
+          '{id:XS.codex,api:"openai-codex-responses",name:"ChatGPT through Account Pooler",accounts:"Codex"}];',
+        // A model names its provider; one keyed by its id is no list entry either.
+        'var Ude={"claude-x":{id:"claude-x",name:"Claude X Model",api:"anthropic-messages",provider:"anthropic"}};',
+        'var listed=[{id:"m1",name:"Listed Model One",api:"openai-completions",provider:"openai"}];',
+        // A provider's definition, an entry whose `api` is no string, a tool's name.
+        'var p1=He({id:"anthropic",name:"Anthropic Provider",baseUrl:"https://api.anthropic.com",models:[],api:Dn()});',
+        'var p2=[{id:"x",name:"Computed api entry",api:streams()}];',
+        'var p3=[{name:"Plain list entry",kind:"tool"}];',
+        'var tool={name:"Not a provider name",description:"Reads a provider description"};',
+        // A description over 400 characters (#338).
+        `var s={compaction:{type:"number",label:"Compact a resting thread above this many tokens",description:${JSON.stringify(IDLE_COMPACTION)}}};`,
+      ].join("\n"),
+    );
+    file(
+      "server/dist/builtin-plugins/bb-harness/dist/app.js",
+      'export const a={name:"App subscription",isSubscription:!0,children:"Harness settings"};',
     );
     // Since bb 0.51 a built-in plugin's interface may live in shared chunks
     // that its entries import statically or lazily (bb 0.52.0: account-pool,
@@ -258,6 +314,19 @@ describe("extract", () => {
         "  updateHost(deps.db, deps.hub, hostId, { statusMessage: appended() });",
         "  updateHost(deps.db, deps.hub, hostId, { statusMessage: `Waiting for ${SERVICE}` });",
         "}",
+        // bb's built-in commands of the composer's commands menu (#326).
+        "var BUILT_IN_PROVIDER_COMMANDS = [",
+        '  { name: "clear", source: "command", origin: "builtin", description: "Start fresh context in this thread", argumentHint: null, submitOnSelect: true },',
+        '  { name: "compact", source: "command", origin: "builtin", description: wide ? "Compact context" : ("Compact the context now"), submitOnSelect: true },',
+        '  { name: "later", source: "command", origin: "builtin", description: `Run ${x} later` }',
+        "];",
+        "function toLiveCommand(command) {",
+        '  return { name: command.name, source: "command", origin: "builtin", description: command.description === "" ? null : command.description };',
+        "}",
+        'const skillCommand = { name: "s", source: "skill", origin: "builtin", description: "Skill description here" };',
+        'const userCommand = { name: "u", source: "command", origin: "user", description: "User command description" };',
+        'const computed = { name: "c", source: kind, origin: "builtin", description: "Computed source description" };',
+        'const mention = { kind: "command", source: "command", origin: "builtin", label: "Compact mention label" };',
         // Environments, errors and logs of the server are not read.
         'function env(tx) { tx.update(environments).set({ statusMessage: "Setting up project on machine" }); }',
         'function retry(deps) { updateEnvironment(deps, { statusMessage: "Retrying environment setup" }); }',
@@ -314,6 +383,63 @@ describe("extract", () => {
     for (const absent of ["Not an option label", "Not in the SDK", "Internal option label", "Singular name label", "Reserved name string", "Computed key label", "Spelled"]) {
       expect(byText.has(absent), absent).toBe(false);
     }
+  });
+
+  it("reads the descriptions of bb's built-in commands from bb's server (#326)", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    for (const text of ["Start fresh context in this thread", "Compact context", "Compact the context now"]) {
+      expect(byText.get(text), text).toEqual({ en: text, where: ["server"], as: ["description"] });
+      expect(tierOf(byText.get(text)), text).toBe(1);
+    }
+    // Another source or origin, a source that is no literal, another property.
+    for (const absent of [
+      "Skill description here",
+      "User command description",
+      "Computed source description",
+      "Compact mention label",
+    ]) {
+      expect(byText.has(absent), absent).toBe(false);
+    }
+    // A description with a value is a template, as everywhere.
+    const shapes = new Map(extractTemplates(dir).map((entry) => [entry.shape, entry]));
+    expect(shapes.get("Run {} later")).toEqual({ shape: "Run {} later", where: ["server"], as: ["description"] });
+  });
+
+  it("reads a model provider's display name in a plugin's server, not a model's (#338)", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    for (const text of [
+      "Google AI Ultra plan",
+      "Shorthand subscription",
+      "Branch subscription",
+      "Other branch subscription",
+      "Claude through Account Pooler",
+      "ChatGPT through Account Pooler",
+    ]) {
+      expect(byText.get(text), text).toEqual({ en: text, where: ["plugin:bb-harness/server"], as: ["name"] });
+    }
+    for (const absent of [
+      "Listed name A",
+      "Claude X Model",
+      "Listed Model One",
+      "Anthropic Provider",
+      "Computed api entry",
+      "Plain list entry",
+      "Not a provider name",
+      // Only a plugin's server or host: in its interface `name` stays an identifier.
+      "App subscription",
+      // A sign-in's other labels are not among the backend's text properties.
+      "Sign in with Google (AI Ultra)",
+    ]) {
+      expect(byText.has(absent), absent).toBe(false);
+    }
+    expect(byText.get("Reads a provider description")?.as).toEqual(["description"]);
+    expect(byText.get("Harness settings")?.where).toEqual(["plugin:bb-harness/app"]);
+  });
+
+  it("reads a description over 400 characters (#338)", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    expect(IDLE_COMPACTION.length).toBe(437);
+    expect(byText.get(IDLE_COMPACTION)).toEqual({ en: IDLE_COMPACTION, where: ["plugin:bb-harness/server"], as: ["description"] });
   });
 
   it("skips class names, comparisons, templates, vendors and backend noise", () => {

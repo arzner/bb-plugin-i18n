@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Collapse prompt box | Prompt-Feld einklappen | plugin composer (aria-label) | `src/bb-0.50-28.json` |
+| Collapse provider usage | Nutzung des Anbieters einklappen | plugin provider-usage (aria-label) | `src/bb-0.50-32.json` |
 | Collapse queued messages | Nachrichten in der Warteschlange einklappen | QueuedMessagesList (label) | `src/bb-0.50-19.json` |
 | Collapse Threads section | Abschnitt „Threads“ einklappen |  | `core.json` |
 | Collapse to-do list | To-do-Liste einklappen | thread-detail (collapseLabel) | `src/bb-0.50-22.json` |
@@ -53,7 +55,7 @@
 | Compact a resting thread above this many tokens | Ruhenden Thread ab so vielen Tokens komprimieren | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Compact before resuming expired sessions | Vor dem Fortsetzen abgelaufener Sitzungen komprimieren | SettingsView (label) | `src/bb-0.50-20.json` |
 | Compact Codex and Claude usage limits in the sidebar footer. | Kompakte Anzeige der Nutzungslimits von Codex und Claude in der Fußzeile der Seitenleiste. |  | `src/bb-0.50-07.json` |
-| Compact context | Kontext komprimieren |  | `src/bb-0.50-07.json` |
+| Compact context | Kontext komprimieren | server (description) | `src/bb-0.50-07.json` |
 | Compact first | Zuerst komprimieren | thread-detail (label) | `src/bb-0.50-22.json` |
 | Compacted context | Kontext komprimiert | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.50-35.json` |
 | Compacting context | Kontext wird komprimiert | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (pending) | `src/bb-0.50-35.json` |
@@ -1008,7 +1010,5 @@
 | Failed to retry the turn. | Runde konnte nicht wiederholt werden. | thread-and-compose (errorMessage) | `src/bb-0.52-01.json` |
 | Failed to run environment action. | Umgebungsaktion konnte nicht ausgeführt werden. |  | `src/bb-0.50-08.json` |
 | Failed to send message | Nachricht konnte nicht gesendet werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
-| Failed to send message. | Nachricht konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to send queued message | Nachricht aus der Warteschlange konnte nicht gesendet werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

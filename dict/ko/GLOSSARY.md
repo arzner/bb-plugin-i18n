@@ -967,7 +967,7 @@ line about the machine limit, whose link "Revoke a device you no longer use"
 has an empty value (a row cannot cross a link, #164), and the tail " and try
 again." after the link "Get a new code" of a rejected pairing.
 
-## First-run steps, a machine's token, bb harness (#318, #320, #335)
+## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | ko |
 |---|---|
@@ -975,4 +975,5 @@ again." after the link "Get a new code" of a rejected pairing.
 | Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | “studio-mac” 머신 토큰 교체, the name as written |
 | &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | Claude(Account Pooler 경유): the product first, both names kept as written |
 | Google AI Ultra plan (a model provider) | Google AI Ultra 요금제 |
+| &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | OpenAI(ChatGPT 구독), Kimi Code(구독): 구독 as in 구독으로 로그인됨, parentheses as in Claude(Account Pooler 경유), the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | 코드 모드만, 코드 모드와 직접 호출, 직접 호출만 |

@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin settings | Ajustes del plugin | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
+| Plugin source | Origen del plugin | ToolsView (aria-label) | `src/bb-0.51-05.json` |
+| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Plugin que dibuja el campo de entrada del cuadro de mensaje: una clave de plugin como bb--composer/composer, o \_\_automatic\_\_ para el primer cuadro de mensaje de un plugin que hayas instalado y luego el plugin Composer incluido. Una clave de plugin cuyo plugin esté desactivado o desinstalado se comporta como \_\_automatic\_\_. Sin ningún plugin de cuadro de mensaje activado, no se muestra ningún cuadro de mensaje. | index (text) | `src/bb-0.51-05.json` |
+| Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | Plugin que muestra la lista de hilos de la barra lateral, o \_\_automatic\_\_ para el primer plugin de lista de hilos instalado distinto del incluido thread-list/thread-list, con este como alternativa. El valor heredado \_\_builtin\_\_ equivale a thread-list/thread-list. Una clave de plugin cuyo plugin esté desactivado o desinstalado se comporta como \_\_automatic\_\_. | index (text) | `src/bb-0.51-05.json` |
+| Plugin uninstall failed | No se pudo desinstalar el plugin | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin uninstalled | Plugin desinstalado | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin update failed | No se pudo actualizar el plugin | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
 | Plugin update queued | Actualización del plugin en cola | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin updated | Plugin actualizado | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin updates | Actualizaciones de plugins | SettingsView (label) | `src/bb-0.51-05.json` |
@@ -963,7 +970,7 @@
 | Start a thread in the active project. | Inicia un hilo en el proyecto activo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Start again | Empezar de nuevo | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Inicia Claude Code con las herramientas de navegador de Claude in Chrome. Requiere la extensión de Chrome e iniciar sesión en claude.ai en el host. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Start fresh context in this thread | Iniciar contexto nuevo en este hilo |  | `src/bb-0.52-03.json` |
+| Start fresh context in this thread | Iniciar contexto nuevo en este hilo | server (description) | `src/bb-0.52-03.json` |
 | Start from an example | Empezar desde un ejemplo | ToolsView (text) | `src/bb-0.51-06.json` |
 | Start from: | Empezar desde: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | Empezar por la cuenta cuya cuota semanal se reinicia antes, para aprovecharla antes de perderla. Las cuentas sin reinicio conocido van al final. | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -1003,12 +1010,5 @@
 | Steer when ready | Guiar cuando esté listo | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Steer when ready (Enter) | Guiar cuando esté listo (Intro) |  | `core.json` |
 | Stop | Detener | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
-| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | Detiene los agentes que llevan inactivos este tiempo para liberar memoria. Los hilos conservan su historial y siguen con tu próximo mensaje. Se comprueba cada 5 minutos. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Stop all and move | Detener todo y trasladar | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
-| Stop and add text | Detener y añadir texto | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |
-| Stop and add to draft | Detener y añadir al borrador | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| Stop and remove | Detener y quitar | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Stop annotating | Dejar de anotar | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
-| Stop editing queued message | Dejar de editar el mensaje en cola | QueuedMessagesList (cancelLabel) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

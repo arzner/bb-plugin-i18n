@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to update queued message. | 无法更新排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to update thread. | 无法更新对话。 | index (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to update Viewed. | 无法更新“已查看”。 | plugin git (text) | `src/bb-0.51-02.json` |
 | Failed to upload attachment. | 无法上传附件。 | index (errorMessage) | `src/bb-0.51-06.json` |
 | Failed tool: | 工具失败： | thread-detail (text) | `src/bb-0.52-01.json` |
@@ -246,6 +248,7 @@
 | GitHub | *same as English* | marketplace, plugin github (displayName, manifest.name) | `src/bb-0.51-07.json` |
 | GitHub CLI not authenticated | GitHub CLI 未认证 | plugin github (text) | `src/bb-0.51-09.json` |
 | GitHub CLI unavailable — retrying | GitHub CLI 不可用 — 正在重试 | plugin github (text) | `src/bb-0.51-09.json` |
+| GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | GitHub Enterprise URL/domain (blank for github.com) | GitHub Enterprise URL/域名（github.com 留空） | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | GitHub issues | GitHub Issue | plugin github (label) | `src/bb-0.51-09.json` |
 | GitHub PR Status | GitHub PR 状态 | marketplace, plugin github-pr-status, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
@@ -278,7 +281,7 @@
 | Goal paused | 目标已暂停 | plugin provider-codex (paused) | `src/bb-0.51-10.json` |
 | Goal usage limited | 目标受用量限制 | plugin provider-codex (usageLimited) | `src/bb-0.51-10.json` |
 | Good to know | 须知 | MachineRenameDialog (heading) | `src/bb-0.51-07.json` |
-| Google AI Ultra plan | Google AI Ultra 套餐 |  | `src/bb-0.52-harness.json` |
+| Google AI Ultra plan | Google AI Ultra 套餐 | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | Google Play 渠道仍在审核中。在此之前，请回到这里获取更新。 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Grant access… | 授予访问权限… | SettingsView (actionLabel) | `src/bb-0.51-12.json` |
 | Grant Claude agent access to your Design projects | 授予 Claude 智能体访问你的 Design 项目的权限 |  | `src/bb-0.51-02.json` |
@@ -588,6 +591,7 @@
 | key written in models.json | 密钥写在 models.json 中 |  | `src/bb-0.51-02.json` |
 | Keyboard | 键盘 | index, plugin theme-preview (label) | `src/bb-0.51-06.json` |
 | Keyboard shortcuts | 键盘快捷键 |  | `src/bb-0.51-12.json` |
+| Kimi Code (subscription) | Kimi Code（订阅） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Kimi Code device authorization expired. Please restart login. | Kimi Code 设备授权已过期。请重新登录。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kimi Code login was denied. | Kimi Code 登录被拒绝。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kind | 类型 | plugin account-pool, plugin memory (text) | `src/bb-0.51-09.json` |
@@ -931,6 +935,7 @@
 | Messages | 消息 |  | `src/claude-code-context.json` |
 | Messages above send together | 以上消息将一起发送 | QueuedMessagesList (aria-label, text) | `src/bb-0.51-12.json` |
 | Messaging agent | 正在向智能体发送消息 | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Meta (Muse subscription) | Meta（Muse 订阅） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Meta device authorization expired. Please restart login. | Meta 设备授权已过期。请重新登录。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Meta login was denied. | Meta 登录被拒绝。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Metadata | 元数据 | plugin thread-list (text) | `src/bb-0.51-11.json` |
@@ -1006,10 +1011,5 @@
 | Move right | 移到右侧 | workspace-route (label) | `src/bb-0.51-15.json` |
 | Move server here | 将服务器迁移到这里 | MachineRenameDialog, SettingsView (text, label) | `src/bb-0.51-07.json` |
 | Move steps | 迁移步骤 | ServerMoveOverlayController (aria-label) | `src/bb-0.51-12.json` |
-| Move the bb server to another machine from Settings → Machines, and export or import server data with bb server. | 在“设置 → 机器”中将 bb 服务器迁移到另一台机器，并使用 bb server 导出或导入服务器数据。 | SettingsView (description) | `src/bb-0.51-12.json` |
-| Move the server to | 将服务器迁移到 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| Move to project | 移到项目 | plugin tasks (aria-label, text) | `src/bb-0.51-11.json` |
-| Move to project… | 移到项目… | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
-| Move to section | 移到分区 | plugin thread-list (label, title) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

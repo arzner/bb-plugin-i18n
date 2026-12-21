@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Skills options | Skill-Optionen |  | `src/bb-0.50-13.json` |
+| Skip | Überspringen | SidebarUpdatesBadge (text) | `src/bb-0.51.json` |
+| Skip attachments and open task | Anhänge überspringen und Aufgabe öffnen | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Skip notifications for the thread you're viewing | Keine Benachrichtigungen für den Thread, den du gerade ansiehst |  | `src/bb-0.50-21.json` |
+| Skip this version | Diese Version überspringen | SettingsView (label) | `src/bb-0.50-21.json` |
+| Skipped | Übersprungen | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.50-19.json` |
+| Skipped until a newer version | Übersprungen bis zu einer neueren Version | SettingsView (text) | `src/bb-0.50-21.json` |
 | slash command and skill lists come from a cache instead of waiting on the machine for each new thread. | Listen von Slash-Befehlen und Skills kommen aus einem Cache, statt bei jedem neuen Thread auf den Rechner zu warten. |  | `src/bb-0.50-13.json` |
 | Smart skill index compaction — usage-ranked, budget-capped skill lists. | Intelligente Komprimierung des Skill-Index – nach Nutzung sortierte Skill-Listen mit Budgetgrenze. |  | `src/bb-0.50-13.json` |
 | Snappier UI: | Flottere Oberfläche: |  | `src/bb-0.50-13.json` |
@@ -85,7 +92,7 @@
 | Start a thread in the active project. | Einen Thread im aktiven Projekt starten. | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Start again | Neu beginnen | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.50-27.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude Code mit den Browser-Tools von Claude in Chrome starten. Erfordert die Chrome-Erweiterung und eine claude.ai-Anmeldung auf dem Host. | plugin provider-claude-code (description) | `src/bb-0.50-36.json` |
-| Start fresh context in this thread | Kontext im Thread neu beginnen |  | `src/bb-0.50-13.json` |
+| Start fresh context in this thread | Kontext im Thread neu beginnen | server (description) | `src/bb-0.50-13.json` |
 | Start from an example | Mit einem Beispiel beginnen | ToolsView (text) | `src/bb-0.50-26.json` |
 | Start from: | Beginnen ab: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.50-30.json` |
 | Start on LIN-482 | Mit LIN-482 anfangen |  | `src/bb-0.50-13.json` |
@@ -1000,12 +1007,5 @@
 | Walk through connecting an agent, adding projects, plugins, and devices again. | Das Verbinden eines Agents und das Hinzufügen von Projekten, Plugins und Geräten noch einmal durchlaufen. | SettingsView (description) | `src/bb-0.50-21.json` |
 | warm | bereit | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
 | Warm retro earth tones | Warme Retro-Erdtöne | index (description) | `src/bb-0.50-04.json` |
-| Warm worktrees | Vorbereitete Worktrees | plugin environment-git-worktree (label, title) | `src/bb-0.51.json` |
-| Warm worktrees, multi-folder projects, and new agents | Vorbereitete Worktrees, Projekte mit mehreren Ordnern und neue Agents | SettingsView (headline) | `src/bb-0.51.json` |
-| Warn when offline | Warnen, wenn offline | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
-| Warnings | Warnungen | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
-| was interrupted | unterbrochen |  | `core.json` |
-| We do not read, store, or train on your prompts, your code, or your agent conversations. | Wir lesen und speichern deine Prompts, deinen Code und deine Agent-Unterhaltungen nicht und trainieren nicht damit. |  | `src/bb-0.50-14.json` |
-| We do not sell your data. | Wir verkaufen deine Daten nicht. |  | `src/bb-0.50-15.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

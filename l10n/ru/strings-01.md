@@ -103,7 +103,7 @@
 | A star on GitHub helps bb grow. | Звезда на GitHub помогает bb развиваться. | plugin github-star (text) | `src/wave6.json` |
 | A thread cannot be its own parent. | Тред не может быть родителем самого себя. | index (body) | `src/wave2-04.json` |
 | A thread to send to; repeat for each thread | Тред, куда отправить; повтори для каждого треда | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
-| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | Тред, чей последний запрос был не меньше этого размера, сжимается в сводку примерно через десять минут после последнего ответа, пока провайдер ещё держит его в кэше, чтобы следующее сообщение начиналось с небольшого контекста. Только с моделью, чей кэш хранится достаточно долго. У модели с меньшим окном размер не больше 70% окна. 0 выключает это; больше ничего от этого не меняется. Изменение применяется со следующего ответа треда. |  | `src/bb-0.52-harness.json` |
+| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | Тред, чей последний запрос был не меньше этого размера, сжимается в сводку примерно через десять минут после последнего ответа, пока провайдер ещё держит его в кэше, чтобы следующее сообщение начиналось с небольшого контекста. Только с моделью, чей кэш хранится достаточно долго. У модели с меньшим окном размер не больше 70% окна. 0 выключает это; больше ничего от этого не меняется. Изменение применяется со следующего ответа треда. | plugin bb-harness (description) | `src/bb-0.52-harness.json` |
 | A tool that is off is hidden from every agent. | Выключенный инструмент скрыт от всех агентов. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Abandon move | Прервать перенос | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
 | Abandon move… | Прервать перенос… | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
@@ -119,7 +119,7 @@
 | Accept Edits | Принятие правок | plugin tasks, thread-and-compose (accept-edits, label) | `src/wave5.json` |
 | Accessing bb from your phone | Доступ к bb с телефона |  | `src/bb-0.50.json` |
 | Account id | ID аккаунта | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
-| Account Pooler | *same as English* | plugin account-pool (label) | `src/bb-0.50-plugins.json` |
+| Account Pooler | *same as English* | plugin account-pool, plugin bb-harness (label, name) | `src/bb-0.50-plugins.json` |
 | Account Pooler \[Experimental\] | Account Pooler \[Экспериментально\] | marketplace, plugin account-pool, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave6.json` |
 | Account Pooler, push notifications, and a new plugin catalog | Account Pooler, push-уведомления и новый каталог плагинов | SettingsView (headline) | `src/bb-0.50.json` |
 | Account priority | Приоритет аккаунта | plugin account-pool (aria-label) | `src/bb-0.50-plugins.json` |
@@ -343,6 +343,7 @@
 | Another sign-in or a sign-out replaced this one. Check the account above. | Этот вход заменён другим входом или выходом. Проверь аккаунт выше. | plugin bb-account (superseded) | `src/bb-0.50-plugins.json` |
 | Another supported API endpoint. | Другой поддерживаемый адрес API. |  | `src/pi-gateways.json` |
 | Answered | Отвечено | plugin provider-codex, thread-detail (text, title) | `src/wave5.json` |
+| Anthropic (Claude Pro/Max) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Anthropic API key | API-ключ Anthropic | plugin account-pool (aria-label) | `src/bb-0.50-plugins.json` |
 | Anthropic is rate-limiting usage checks for this account. | Anthropic ограничивает частоту проверок расхода этого аккаунта. |  | `core.json` |
 | Anthropic is rate-limiting usage checks for this account. Showing last update. | Anthropic ограничивает частоту проверок расхода этого аккаунта. Показано последнее обновление. |  | `core.json` |
@@ -490,6 +491,7 @@
 | Automation updated | Автоматизация обновлена | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Automations | Автоматизации | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `core.json` |
 | Automations panel options | Параметры панели автоматизаций |  | `src/wave2-07.json` |
+| availability: 'fixed' creates one pinned, non-closable destination per owner and tab id. availability: 'action' adds a launcher for closable instances; only actions accept run, default params and persisted instance params. Identical params focus the existing instance; different params open siblings. useVisible controls the fixed tab or launcher, never existing action instances. Hooks and components run in plugin scope with crash isolation. | *kept in English on purpose* | plugin plugin-api-docs (reference) | `src/bb-0.52-extractor.json` |
 | Available | Доступно | ToolsView, plugin workflows (text) | `src/batch2.json` |
 | Available in | Доступно в | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | Доступно по запросу | thread-detail (text) | `src/wave6.json` |
@@ -745,7 +747,7 @@
 | Changing the AI service failed | Не удалось сменить ИИ-сервис | SettingsView (text) | `src/bb-0.50.json` |
 | Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread. | Настройки каналов применяются к этому серверу bb. Каждому браузеру нужно разрешение. Нажми на уведомление, чтобы открыть его тред. | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
 | Chat with other bb users and follow development on GitHub. | Общайся с другими пользователями bb и следи за разработкой на GitHub. |  | `core.json` |
-| ChatGPT through Account Pooler | ChatGPT через Account Pooler |  | `src/bb-0.52-harness.json` |
+| ChatGPT through Account Pooler | ChatGPT через Account Pooler | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Chats shown per project | Чатов на проект |  | `src/wave5.json` |
 | Check | Проверить | AddMachineDialog, NotificationCenterPanel, OnboardingFirstRun +4 (buttonLabel, completed, text) | `src/bb-0.50.json` |
 | Check address | Проверить адрес | MachineRenameDialog (text) | `src/bb-0.50.json` |
@@ -903,7 +905,7 @@
 | Claude Code: Loading models... | Claude Code: Загрузка моделей... |  | `src/wave6.json` |
 | Claude in Chrome | Claude в Chrome | plugin provider-claude-code (label) | `src/bb-0.50-plugins.json` |
 | Claude session failed to initialize | Не удалось инициализировать сессию Claude | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
-| Claude through Account Pooler | Claude через Account Pooler |  | `src/bb-0.52-harness.json` |
+| Claude through Account Pooler | Claude через Account Pooler | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Claude usage is rate limited right now. Try again shortly. | Расход Claude сейчас ограничен. Попробуй чуть позже. |  | `core.json` |
 | Clean up | Очистить | plugin storage-retention (action, title) | `src/bb-0.50-plugins.json` |
 | Clean up plugin cache | Очистить кэш плагинов | app-command-metadata (text) | `src/wave5.json` |
@@ -1012,7 +1014,5 @@
 | Code \& Reviews | Код и ревью | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Code block | Блок кода | plugin tasks (label) | `src/bb-0.50-plugins.json` |
 | Code expired | Срок действия кода истёк | SettingsView, plugin connect (text) | `src/batch2.json` |
-| Code expired, start again. | Код истёк, начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
-| Code expires in | Код истекает через | SettingsView, plugin connect (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

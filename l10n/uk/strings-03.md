@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Неприпустиме посилання на документ. Очікувалися сховище й шлях Markdown або HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
+| Invalid git branch name | Неприпустима назва гілки git | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
+| Invalid parent directory. | Неприпустима батьківська тека. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | Неприпустима коренева тека. | plugin-frontend (text) | `src/bb-0.51-03.json` |
 | Invalid source. Check the marketplace listing. | Неприпустиме джерело. Перевір запис у маркетплейсі. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Invalid task link. Expected a task key like TSK-4. | Неприпустиме посилання на завдання. Очікувався ключ завдання на кшталт TSK-4. | plugin tasks (text) | `src/bb-0.51-09.json` |
@@ -59,6 +62,7 @@
 | Key to re-enter | Ключ для повторного введення | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Keyboard | Клавіатура | index, plugin theme-preview (label) | `src/bb-0.51-03.json` |
 | Keyboard shortcuts | Сполучення клавіш |  | `src/bb-0.51-03.json` |
+| Kimi Code (subscription) | Kimi Code (підписка) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Kimi Code device authorization expired. Please restart login. | Термін авторизації пристрою Kimi Code минув. Почни вхід заново. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kimi Code login was denied. | Вхід у Kimi Code відхилено. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kind | Вид | plugin account-pool, plugin memory (text) | `src/bb-0.51-09.json` |
@@ -359,6 +363,7 @@
 | Messages | Повідомлення |  | `src/claude-code-context.json` |
 | Messages above send together | Повідомлення вище надсилаються разом | QueuedMessagesList (aria-label, text) | `src/bb-0.51-04.json` |
 | Messaging agent | Пише агентові | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Meta (Muse subscription) | Meta (підписка Muse) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Meta device authorization expired. Please restart login. | Термін авторизації пристрою Meta минув. Почни вхід заново. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Meta login was denied. | Вхід у Meta відхилено. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Metadata | Метадані | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -848,6 +853,8 @@
 | Open with built-in preview | Відкрити у вбудованому перегляді | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | Відкрити робочий простір |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | Відкрити налаштування робочих дерев, як-от готові робочі дерева | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI (підписка ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI обмежує частоту перевірок використання цього облікового запису. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI обмежує частоту перевірок використання цього облікового запису. Показано останнє оновлення. |  | `core.json` |
 | opened by | хто відкрив<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
@@ -1008,12 +1015,5 @@
 | Plugin returned an unexpected createSideChat response. | Плагін повернув неочікувану відповідь createSideChat. | plugin side-chat (text) | `src/bb-0.51-09.json` |
 | Plugin RPC request failed | Помилка RPC-запиту плагіна | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
 | Plugin safe mode is off | Безпечний режим плагінів вимкнено | index (text) | `src/bb-0.51-05.json` |
-| Plugin safe mode is on | Безпечний режим плагінів увімкнено | index (text) | `src/bb-0.51-05.json` |
-| Plugin settings | Налаштування плагінів | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
-| Plugin source | Джерело плагіна | ToolsView (aria-label) | `src/bb-0.51-05.json` |
-| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Плагін, що малює поле введення: ключ плагіна на кшталт bb--composer/composer або \_\_automatic\_\_ для першого поля введення зі встановленого тобою плагіна, а потім вбудованого плагіна Composer. Ключ вимкненого або видаленого плагіна поводиться як \_\_automatic\_\_. Якщо не ввімкнено жодного плагіна поля введення, поле введення не показується. | index (text) | `src/bb-0.51-05.json` |
-| Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | Плагін, що відображає список тредів на бічній панелі, або \_\_automatic\_\_ для першого встановленого плагіна списку тредів, окрім вбудованого thread-list/thread-list, з поверненням до нього. Застаріле \_\_builtin\_\_ відповідає thread-list/thread-list. Ключ вимкненого або видаленого плагіна поводиться як \_\_automatic\_\_. | index (text) | `src/bb-0.51-05.json` |
-| Plugin uninstall failed | Не вдалося видалити плагін | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin uninstalled | Плагін видалено | ToolsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

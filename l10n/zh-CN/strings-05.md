@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ran tool manage\_task | 已运行工具 manage\_task |  | `src/bb-0.51-04.json` |
+| Ran tool read\_file | 已运行工具 read\_file |  | `src/bb-0.51-04.json` |
+| Ran tool run\_command | 已运行工具 run\_command |  | `src/bb-0.51-04.json` |
+| Ran tool search\_web | 已运行工具 search\_web |  | `src/bb-0.51-04.json` |
+| Ran tool view\_file | 已运行工具 view\_file |  | `src/bb-0.51-04.json` |
+| Ran tool: | 已运行工具： | thread-detail (text) | `src/bb-0.52-01.json` |
+| Ran web search: | 已运行网页搜索： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Ran workflow: | 已运行工作流： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Rate limited | 已触发速率限制 | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
 | Raw | 原始 | FilePreview (text) | `src/bb-0.51-05.json` |
@@ -999,12 +1006,5 @@
 | Stale worktrees | 过时的工作树 | plugin automations (label) | `src/bb-0.51-04.json` |
 | Star | 收藏 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Star current draft | 收藏当前草稿 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Star draft | 收藏草稿 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Star on GitHub | 在 GitHub 上加星标 | plugin github-star (text) | `src/bb-0.51-09.json` |
-| Star prompt | 收藏提示词 | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
-| Starred | 已收藏 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Start | 开始 | plugin github (text) | `src/bb-0.51-09.json` |
-| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 在后台为环境的仓库获取 origin（没有 origin 时获取唯一的远程仓库），每个仓库每 30 秒最多一次。刷新后的分支通过 branches 提供。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-13.json` |
-| Start a corrective turn now, or it will be shared with the agent on your next message. | 立即开始一个纠正轮次，否则它会随你的下一条消息一起发送给智能体。 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

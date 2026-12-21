@@ -1,0 +1,42 @@
+[
+ {
+  "en": "Anthropic (Claude Pro/Max)",
+  "es": "",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "GitHub Copilot",
+  "es": "",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "OpenAI (ChatGPT Plus/Pro)",
+  "es": "",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "Kimi Code (subscription)",
+  "es": "Kimi Code (suscripción)",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "Meta (Muse subscription)",
+  "es": "Meta (suscripción a Muse)",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "OpenAI (ChatGPT subscription)",
+  "es": "OpenAI (suscripción a ChatGPT)",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "xAI (Grok/X subscription)",
+  "es": "xAI (suscripción a Grok/X)",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "availability: 'fixed' creates one pinned, non-closable destination per owner and tab id. availability: 'action' adds a launcher for closable instances; only actions accept run, default params and persisted instance params. Identical params focus the existing instance; different params open siblings. useVisible controls the fixed tab or launcher, never existing action instances. Hooks and components run in plugin scope with crash isolation.",
+  "es": "",
+  "context": "plugin:plugin-api-docs/app · reference (developer reference with the SDK's words, kept English like the rest of it, #338)"
+ }
+]

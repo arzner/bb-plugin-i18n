@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Code expired, start again. | Код истёк, начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
+| Code expires in | Код истекает через | SettingsView, plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Code mode and direct tools | Код и напрямую | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Code mode only | Только режим кода | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
 | Code mode only: the agent writes scripts that call the tools. Both: it can also call each tool directly. Direct only: no scripts. A change applies from the next message of a thread. | Только режим кода: агент пишет скрипты, которые вызывают инструменты. Оба: он также может вызывать каждый инструмент напрямую. Только напрямую: без скриптов. Изменение применяется со следующего сообщения треда. | plugin bb-harness (description) | `src/bb-0.52-02.json` |
@@ -93,7 +95,7 @@
 | Compact a resting thread above this many tokens | Сжимать простаивающий тред свыше стольких токенов | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Compact before resuming expired sessions | Сжимать перед возобновлением протухших сессий | SettingsView (label) | `src/wave5.json` |
 | Compact Codex and Claude usage limits in the sidebar footer. | Компактное отображение лимитов расхода Codex и Claude в нижней части боковой панели. |  | `src/wave4-plugins.json` |
-| Compact context | Сжать контекст |  | `src/wave5.json` |
+| Compact context | Сжать контекст | server (description) | `src/wave5.json` |
 | Compact first | Сначала сжать | thread-detail (label) | `src/bb-0.50.json` |
 | Compacted context | Контекст сжат | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.50-plugins.json` |
 | Compacting context | Сжатие контекста | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (pending) | `src/wave2-01.json` |
@@ -1009,7 +1011,5 @@
 | Failed to load message | Не удалось загрузить сообщение | thread-detail (text) | `src/bb-0.50.json` |
 | Failed to load models | Не удалось загрузить модели | thread-and-compose (text) | `src/wave2-05.json` |
 | Failed to load PDF: | Не удалось загрузить PDF: | plugin pdf-preview (text) | `src/bb-0.50-plugins.json` |
-| Failed to load projects. | Не удалось загрузить проекты. | root-compose (text) | `src/batch3.json` |
-| Failed to load remote-access status: | Не удалось загрузить статус удалённого доступа: | plugin connect (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

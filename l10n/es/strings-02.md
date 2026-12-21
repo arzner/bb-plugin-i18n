@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load the installed plugin. | No se pudo cargar el plugin instalado. | ToolsView (message) | `src/bb-0.51-02.json` |
+| Couldn't load this project. | No se pudo cargar este proyecto. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load this task | No se pudo cargar esta tarea | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Couldn't load thread defaults. | No se pudieron cargar los valores por defecto de los hilos. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't open application link | No se pudo abrir el enlace de la app | index (text) | `src/bb-0.51-02.json` |
@@ -803,6 +805,7 @@
 | GitHub | *kept in English on purpose* | marketplace, plugin github (displayName, manifest.name) | `src/bb-0.51-09.json` |
 | GitHub CLI not authenticated | La CLI de GitHub no está autenticada | plugin github (text) | `src/bb-0.51-09.json` |
 | GitHub CLI unavailable — retrying | La CLI de GitHub no está disponible; reintentando | plugin github (text) | `src/bb-0.51-09.json` |
+| GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | GitHub Enterprise URL/domain (blank for github.com) | URL o dominio de GitHub Enterprise (vacío para github.com) | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | GitHub issues | Incidencias de GitHub | plugin github (label) | `src/bb-0.51-11.json` |
 | GitHub PR Status | Estado de PR en GitHub | marketplace, plugin github-pr-status, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
@@ -832,7 +835,7 @@
 | Goal paused | Objetivo en pausa | plugin provider-codex (paused) | `src/bb-0.51-09.json` |
 | Goal usage limited | Objetivo limitado por uso | plugin provider-codex (usageLimited) | `src/bb-0.51-09.json` |
 | Good to know | Conviene saber | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
-| Google AI Ultra plan | Plan Google AI Ultra |  | `src/bb-0.52-harness.json` |
+| Google AI Ultra plan | Plan Google AI Ultra | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | El acceso a Google Play está en revisión. Por ahora, vuelve aquí para buscar actualizaciones. | SettingsView (text) | `src/bb-0.51-03.json` |
 | Grant access… | Conceder acceso… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
 | Gray | Gris | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -1009,8 +1012,5 @@
 | Invalid custom theme name | Nombre de tema personalizado no válido | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | Destino de diff no válido | index (text) | `src/bb-0.51-03.json` |
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | Enlace de Documentos no válido. Se esperaba una bóveda y una ruta Markdown o HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
-| Invalid git branch name | Nombre de rama de git no válido | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
-| Invalid parent directory. | Directorio superior no válido. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
-| Invalid root directory. | Directorio raíz no válido. | plugin-frontend (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

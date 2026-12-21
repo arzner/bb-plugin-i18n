@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6154 |
-| kept in English on purpose | 87 |
+| translated | 6158 |
+| kept in English on purpose | 91 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Code expires in |
-| [2](strings-02.md) | Code mode and direct tools | Failed to load remote-access status: |
-| [3](strings-03.md) | Failed to load subagent activity. | Math.abs(previous - nextMargin) |
-| [4](strings-04.md) | Max | Previous thread |
-| [5](strings-05.md) | price not listed\* | Show diagnostic events |
-| [6](strings-06.md) | Show diff | Updates settings |
-| [7](strings-07.md) | Updates skipped from the sidebar update… | 🧠 Extended |
+| [1](strings-01.md) | % left | Code expired |
+| [2](strings-02.md) | Code expired, start again. | Failed to load PDF: |
+| [3](strings-03.md) | Failed to load projects. | Marking pull request ready |
+| [4](strings-04.md) | Marking... | Previous New tab item |
+| [5](strings-05.md) | Previous over the list | Show changed files and the merge base ab… |
+| [6](strings-06.md) | Show changes | Update x.y.z |
+| [7](strings-07.md) | Updated | 🧠 Extended |
 
 ## Templates
 

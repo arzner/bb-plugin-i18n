@@ -68,7 +68,7 @@
 | A star on GitHub helps bb grow. | GitHub でスターを付けると、bb の成長を後押しできます。 | plugin github-star (text) | `src/bb-0.51-07.json` |
 | A thread cannot be its own parent. | スレッドを自分自身の親にすることはできません。 | index (body) | `src/bb-0.51-01.json` |
 | A thread to send to; repeat for each thread | 送信先のスレッド。スレッドごとに繰り返します | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
-| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | 最後のリクエストがこのサイズ以上だったスレッドは、最後の応答から約10分後、プロバイダーのキャッシュにまだ残っているうちに要約され、次のメッセージが小さなコンテキストから始まるようになります。キャッシュが十分に長く保持されるモデルでのみ有効です。ウィンドウが小さいモデルでは、サイズはウィンドウの最大70%です。0 でオフになります。それ以外は何も変わりません。変更はスレッドの次の応答から適用されます。 |  | `src/bb-0.52-harness.json` |
+| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | 最後のリクエストがこのサイズ以上だったスレッドは、最後の応答から約10分後、プロバイダーのキャッシュにまだ残っているうちに要約され、次のメッセージが小さなコンテキストから始まるようになります。キャッシュが十分に長く保持されるモデルでのみ有効です。ウィンドウが小さいモデルでは、サイズはウィンドウの最大70%です。0 でオフになります。それ以外は何も変わりません。変更はスレッドの次の応答から適用されます。 | plugin bb-harness (description) | `src/bb-0.52-harness.json` |
 | A tool that is off is hidden from every agent. | オフのツールはすべてのエージェントから隠されます。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Abandon move | 移行を中止 | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
 | Abandon move… | 移行を中止… | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -82,7 +82,7 @@
 | Accept | 承認 | plugin docs, plugin mcp-gateway, plugin provider-acp +2 (text, label) | `src/bb-0.51-07.json` |
 | Accept Edits | 編集を自動承認 | plugin tasks, thread-and-compose (accept-edits, label) | `src/bb-0.51-01.json` |
 | Account id | アカウント ID | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Account Pooler | *kept in English on purpose* | plugin account-pool (label) | `src/bb-0.51-09.json` |
+| Account Pooler | *kept in English on purpose* | plugin account-pool, plugin bb-harness (label, name) | `src/bb-0.51-09.json` |
 | Account Pooler \[Experimental\] | Account Pooler \[試験運用\] | marketplace, plugin account-pool, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Account Pooler, push notifications, and a new plugin catalog | Account Pooler、プッシュ通知、新しいプラグインカタログ | SettingsView (headline) | `src/bb-0.51-01.json` |
 | Account priority | アカウントの優先度 | plugin account-pool (aria-label) | `src/bb-0.52-03.json` |
@@ -258,6 +258,7 @@
 | Another sign-in or a sign-out replaced this one. | 別のサインインまたはサインアウトによって、このサインインは置き換えられました。 | plugin connect (lead) | `src/bb-0.52-03.json` |
 | Another sign-in or a sign-out replaced this one. Check the account above. | 別のサインインまたはサインアウトによって置き換えられました。上のアカウントを確認してください。 | plugin bb-account (superseded) | `src/bb-0.51-07.json` |
 | Answered | 回答済み | plugin provider-codex, thread-detail (text, title) | `src/bb-0.51-01.json` |
+| Anthropic (Claude Pro/Max) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Anthropic API key | Anthropic API キー | plugin account-pool (aria-label) | `src/bb-0.52-03.json` |
 | Anthropic is rate-limiting usage checks for this account. | Anthropic がこのアカウントの使用量チェックをレート制限しています。 |  | `core.json` |
 | Anthropic is rate-limiting usage checks for this account. Showing last update. | Anthropic がこのアカウントの使用量チェックをレート制限しています。前回の更新内容を表示しています。 |  | `core.json` |
@@ -374,6 +375,7 @@
 | Automation updated | オートメーションを更新しました | plugin automations (text) | `src/bb-0.52-03.json` |
 | Automations | オートメーション | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.51-01.json` |
 | Automations panel options | 「オートメーション」パネルのオプション |  | `src/bb-0.52-04.json` |
+| availability: 'fixed' creates one pinned, non-closable destination per owner and tab id. availability: 'action' adds a launcher for closable instances; only actions accept run, default params and persisted instance params. Identical params focus the existing instance; different params open siblings. useVisible controls the fixed tab or launcher, never existing action instances. Hooks and components run in plugin scope with crash isolation. | *kept in English on purpose* | plugin plugin-api-docs (reference) | `src/bb-0.52-extractor.json` |
 | Available | 利用可能 | ToolsView, plugin workflows (text) | `src/bb-0.51-01.json` |
 | Available in | 利用範囲 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | オンデマンドで利用可能 | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -567,7 +569,7 @@
 | Changing the AI service failed | AI サービスを変更できませんでした | SettingsView (text) | `src/bb-0.51-01.json` |
 | Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread. | チャンネルの設定はこの bb サーバーに適用されます。ブラウザーごとに許可が必要です。通知をクリックすると、そのスレッドが開きます。 | plugin push-notifications (text) | `src/bb-0.51-07.json` |
 | Chat with other bb users and follow development on GitHub. | ほかの bb ユーザーと交流し、GitHub で開発を追いかけましょう。 |  | `src/bb-0.51-01.json` |
-| ChatGPT through Account Pooler | ChatGPT（Account Pooler 経由） |  | `src/bb-0.52-harness.json` |
+| ChatGPT through Account Pooler | ChatGPT（Account Pooler 経由） | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Check | 確認 | AddMachineDialog, NotificationCenterPanel, OnboardingFirstRun +4 (buttonLabel, completed, text) | `src/bb-0.51-01.json` |
 | Check address | アドレスを確認 | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | Check again | 再確認 | MachineRenameDialog, plugin tailscale (aria-label, text) | `src/bb-0.51-01.json` |
@@ -693,7 +695,7 @@
 | Claude Code writable folders changed | Claude Code の書き込み可能なフォルダーが変更されました | plugin provider-claude-code (reason) | `src/bb-0.51-09.json` |
 | Claude in Chrome | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-09.json` |
 | Claude session failed to initialize | Claude のセッションを初期化できませんでした | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
-| Claude through Account Pooler | Claude（Account Pooler 経由） |  | `src/bb-0.52-harness.json` |
+| Claude through Account Pooler | Claude（Account Pooler 経由） | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Clean up | クリーンアップ | plugin storage-retention (action, title) | `src/bb-0.51-07.json` |
 | Clean up plugin cache | プラグインのキャッシュをクリーンアップ | app-command-metadata (text) | `src/bb-0.51-01.json` |
 | Cleanup failed | クリーンアップに失敗しました | SettingsView, plugin-frontend, plugin git (text) | `src/bb-0.51-01.json` |
@@ -868,7 +870,7 @@
 | Community | コミュニティ | SettingsView (title) | `src/bb-0.51-01.json` |
 | Compact a resting thread above this many tokens | 待機中のスレッドをこのトークン数を超えたら圧縮 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Compact before resuming expired sessions | 期限切れのセッションを再開する前に圧縮 | SettingsView (label) | `src/bb-0.51-01.json` |
-| Compact context | コンテキストを圧縮 |  | `src/bb-0.52-04.json` |
+| Compact context | コンテキストを圧縮 | server (description) | `src/bb-0.52-04.json` |
 | Compact first | 先に圧縮 | thread-detail (label) | `src/bb-0.51-01.json` |
 | Compacted context | コンテキストを圧縮しました | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.51-09.json` |
 | Compacting context | コンテキストを圧縮中 | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (pending) | `src/bb-0.51-09.json` |
@@ -1011,7 +1013,5 @@
 | Could not refresh: | 更新できませんでした： | plugin workflows (text) | `src/bb-0.51-07.json` |
 | Could not resume the machine. | マシンを再開できませんでした。 | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not revoke that device. | そのデバイスを取り消せませんでした。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
-| Could not save the keys. | キーを保存できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not save the name. Try again. | 名前を保存できませんでした。もう一度お試しください。 | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

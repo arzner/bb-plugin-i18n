@@ -98,7 +98,7 @@
 | A star on GitHub helps bb grow. | 在 GitHub 上点个星标，帮助 bb 成长。 | plugin github-star (text) | `src/bb-0.51-09.json` |
 | A thread cannot be its own parent. | 对话不能成为自己的父对话。 | index (body) | `src/bb-0.51-05.json` |
 | A thread to send to; repeat for each thread | 要发送到的对话；每个对话重复一次 | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
-| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | 最后一次请求至少达到此大小的对话，会在最后一次回答约十分钟后、提供商仍缓存它时被总结，使下一条消息从较小的上下文开始。仅适用于缓存保留时间足够长的模型。对于窗口较小的模型，该大小最多为窗口的 70%。0 表示关闭；其他不受影响。更改从对话的下一次回答开始生效。 |  | `src/bb-0.52-harness.json` |
+| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | 最后一次请求至少达到此大小的对话，会在最后一次回答约十分钟后、提供商仍缓存它时被总结，使下一条消息从较小的上下文开始。仅适用于缓存保留时间足够长的模型。对于窗口较小的模型，该大小最多为窗口的 70%。0 表示关闭；其他不受影响。更改从对话的下一次回答开始生效。 | plugin bb-harness (description) | `src/bb-0.52-harness.json` |
 | A tool that is off is hidden from every agent. | 已关闭的工具对所有智能体隐藏。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Abandon move | 放弃迁移 | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
 | Abandon move… | 放弃迁移… | ServerMoveOverlayController (text) | `src/bb-0.51-12.json` |
@@ -114,7 +114,7 @@
 | Accept Edits | 接受编辑 | plugin tasks, thread-and-compose (accept-edits, label) | `src/bb-0.51-07.json` |
 | Accessing bb from your phone | 从手机访问 bb |  | `src/bb-0.51-01.json` |
 | Account id | 账号 ID | plugin account-pool (text) | `src/bb-0.51-01.json` |
-| Account Pooler | *same as English* | plugin account-pool (label) | `src/bb-0.51-08.json` |
+| Account Pooler | *same as English* | plugin account-pool, plugin bb-harness (label, name) | `src/bb-0.51-08.json` |
 | Account Pooler \[Experimental\] | Account Pooler \[实验性\] | marketplace, plugin account-pool, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Account Pooler, push notifications, and a new plugin catalog | Account Pooler、推送通知和全新插件目录 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | Account priority | 账号优先级 | plugin account-pool (aria-label) | `src/bb-0.51-01.json` |
@@ -322,6 +322,7 @@
 | Another sign-in or a sign-out replaced this one. Check the account above. | 另一次登录或退出登录已替换了本次登录。请查看上方的账号。 | plugin bb-account (superseded) | `src/bb-0.51-08.json` |
 | Another supported API endpoint. | 其他受支持的 API 端点。 |  | `src/bb-0.51-01.json` |
 | Answered | 已回答 | plugin provider-codex, thread-detail (text, title) | `src/bb-0.51-10.json` |
+| Anthropic (Claude Pro/Max) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Anthropic API key | Anthropic API 密钥 | plugin account-pool (aria-label) | `src/bb-0.51-01.json` |
 | Anthropic is rate-limiting usage checks for this account. | Anthropic 正在对此账号的用量检查进行速率限制。 |  | `core.json` |
 | Anthropic is rate-limiting usage checks for this account. Showing last update. | Anthropic 正在对此账号的用量检查进行速率限制，显示上次更新的数据。 |  | `core.json` |
@@ -464,6 +465,7 @@
 | Automation updated | 自动化已更新 | plugin automations (text) | `src/bb-0.51-01.json` |
 | Automations | 自动化 | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.51-05.json` |
 | Automations panel options | 自动化面板选项 |  | `src/bb-0.51-01.json` |
+| availability: 'fixed' creates one pinned, non-closable destination per owner and tab id. availability: 'action' adds a launcher for closable instances; only actions accept run, default params and persisted instance params. Identical params focus the existing instance; different params open siblings. useVisible controls the fixed tab or launcher, never existing action instances. Hooks and components run in plugin scope with crash isolation. | *kept in English on purpose* | plugin plugin-api-docs (reference) | `src/bb-0.52-extractor.json` |
 | Available | 可用 | ToolsView, plugin workflows (text) | `src/bb-0.51-14.json` |
 | Available in | 可用范围 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | 按需可用 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -694,7 +696,7 @@
 | Changing the AI service failed | 更改 AI 服务失败 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread. | 频道设置适用于此 bb 服务器。每个浏览器都需要授权。点击通知即可打开对应对话。 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Chat with other bb users and follow development on GitHub. | 与其他 bb 用户交流，并在 GitHub 上关注开发进展。 |  | `src/bb-0.51-12.json` |
-| ChatGPT through Account Pooler | ChatGPT（通过 Account Pooler） |  | `src/bb-0.52-harness.json` |
+| ChatGPT through Account Pooler | ChatGPT（通过 Account Pooler） | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Chats shown per project | 每个项目显示的对话数 |  | `src/bb-0.51-01.json` |
 | Check | 检查 | AddMachineDialog, NotificationCenterPanel, OnboardingFirstRun +4 (buttonLabel, completed, text) | `src/bb-0.51-05.json` |
 | Check address | 检查地址 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
@@ -848,7 +850,7 @@
 | Claude Code: Loading models... | Claude Code：正在加载模型… |  | `src/bb-0.51-01.json` |
 | Claude in Chrome | *same as English* | plugin provider-claude-code (label) | `src/bb-0.51-10.json` |
 | Claude session failed to initialize | Claude 会话初始化失败 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
-| Claude through Account Pooler | Claude（通过 Account Pooler） |  | `src/bb-0.52-harness.json` |
+| Claude through Account Pooler | Claude（通过 Account Pooler） | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Claude usage is rate limited right now. Try again shortly. | Claude 用量当前受到速率限制，请稍后重试。 |  | `src/bb-0.51-01.json` |
 | Clean up | 清理 | plugin storage-retention (action, title) | `src/bb-0.51-10.json` |
 | Clean up plugin cache | 清理插件缓存 | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -1010,7 +1012,5 @@
 | Command expired | 命令已过期 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Command expires in | 命令过期时间 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Command finished without reporting success. | 命令已结束，但未报告成功。 | root-compose (text) | `src/bb-0.51-06.json` |
-| Command Line | 命令行 | marketplace (displayName) | `src/bb-0.51-07.json` |
-| Command line | 命令行 | SettingsView (title) | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

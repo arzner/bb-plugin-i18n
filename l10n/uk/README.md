@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4798 |
-| kept in English on purpose | 50 |
+| translated | 4802 |
+| kept in English on purpose | 54 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't load this project. |
-| [2](strings-02.md) | Couldn't load this task | Invalid parent directory. |
-| [3](strings-03.md) | Invalid root directory. | Plugin uninstalled |
-| [4](strings-04.md) | Plugin update failed | Stop annotating |
-| [5](strings-05.md) | Stop editing queued message | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't load the changelog. |
+| [2](strings-02.md) | Couldn't load the installed plugin. | Invalid diff target |
+| [3](strings-03.md) | Invalid Docs link. Expected a vault and… | Plugin safe mode is off |
+| [4](strings-04.md) | Plugin safe mode is on | Steer when ready (Enter) |
+| [5](strings-05.md) | Stop | ⚡ agent |
 
 ## Templates
 

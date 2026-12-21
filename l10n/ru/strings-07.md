@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Updated | Обновлено | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.50.json` |
+| Updated at | Дата изменения | ThreadSearchPaletteMode, plugin thread-list (label) | `src/batch4.json` |
+| Updated plan | План обновлён | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/wave2-11.json` |
+| Updated task | Задача обновлена | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
+| Updated todos | Список дел обновлён | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
+| Updates | Обновления | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/batch2.json` |
+| Updates settings | Настройки обновлений |  | `src/wave6.json` |
 | Updates skipped from the sidebar update button's card. The button stays hidden while every update it would show is in this list and reappears when a new one arrives; \[\] shows it again. Settings → Updates and bb updates still list skipped updates. | Обновления, пропущенные в карточке кнопки обновлений в боковой панели. Кнопка скрыта, пока все обновления, которые она показала бы, есть в этом списке, и появляется снова с новым обновлением; \[\] возвращает её. «Настройки» → «Обновления» и bb updates по-прежнему показывают пропущенные обновления. | index (text) | `src/bb-0.51.json` |
 | Updates with bb | Обновляется вместе с bb | ToolsView, plugin plugin-api-docs (text) | `src/wave2-04.json` |
 | Updating | Обновление | SettingsView, SidebarUpdatesBadge (text) | `src/bb-0.50.json` |
@@ -380,6 +387,7 @@
 | Wrote files | Файлы записаны | plugin provider-acp (completed) | `src/bb-0.50-plugins.json` |
 | Wrote plan | План записан | plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
 | wrote plugin: tasks | написал плагин: tasks |  | `src/wave2-12.json` |
+| xAI (Grok/X subscription) | xAI (подписка Grok/X) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | XHigh | Очень высокий | ModelReasoningMenu (text) | `src/wave6.json` |
 | Yellow | Жёлтый | SettingsView, plugin tasks (label, yellow) | `core.json` |
 | Yes | Да | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.50.json` |

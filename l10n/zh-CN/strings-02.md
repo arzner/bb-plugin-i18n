@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Command Line | 命令行 | marketplace (displayName) | `src/bb-0.51-07.json` |
+| Command line | 命令行 | SettingsView (title) | `src/bb-0.51-12.json` |
 | Command used | 已使用的命令 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Command: | 命令： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Commands | 命令 | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.51-05.json` |
@@ -34,7 +36,7 @@
 | Compact a resting thread above this many tokens | 空闲对话超过此 token 数时压缩 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Compact before resuming expired sessions | 恢复已过期的会话前先压缩 | SettingsView (label) | `src/bb-0.51-12.json` |
 | Compact Codex and Claude usage limits in the sidebar footer. | 在侧边栏页脚紧凑显示 Codex 和 Claude 的用量限额。 |  | `src/bb-0.51-01.json` |
-| Compact context | 压缩上下文 |  | `src/bb-0.51-01.json` |
+| Compact context | 压缩上下文 | server (description) | `src/bb-0.51-01.json` |
 | Compact first | 先压缩 | thread-detail (label) | `src/bb-0.51-13.json` |
 | Compacted context | 已压缩上下文 | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.51-09.json` |
 | Compacting context | 正在压缩上下文 | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (pending) | `src/bb-0.51-09.json` |
@@ -1008,7 +1010,5 @@
 | Failed to update project. | 无法更新项目。 | index (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to update pull request | 无法更新 Pull Request | plugin github-pr-status (failure) | `src/bb-0.51-09.json` |
 | Failed to update queued message | 无法更新排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
-| Failed to update queued message. | 无法更新排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to update thread. | 无法更新对话。 | index (errorMessage) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load tasks | 작업을 불러올 수 없음 | plugin tasks (title) | `src/bb-0.51-08.json` |
+| Couldn't load the changelog. | 변경 로그를 불러올 수 없습니다. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load the installed plugin. | 설치된 플러그인을 불러올 수 없습니다. | ToolsView (message) | `src/bb-0.51-02.json` |
 | Couldn't load this project. | 이 프로젝트를 불러올 수 없습니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load this task | 이 작업을 불러올 수 없음 | plugin tasks (text) | `src/bb-0.51-08.json` |
@@ -806,6 +808,7 @@
 | GitHub | *kept in English on purpose* | marketplace, plugin github (displayName, manifest.name) | `src/bb-0.51-09.json` |
 | GitHub CLI not authenticated | GitHub CLI가 인증되지 않음 | plugin github (text) | `src/bb-0.51-09.json` |
 | GitHub CLI unavailable — retrying | GitHub CLI를 사용할 수 없음 — 다시 시도하는 중 | plugin github (text) | `src/bb-0.51-09.json` |
+| GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | GitHub Enterprise URL/domain (blank for github.com) | GitHub Enterprise URL/도메인(github.com이면 비워 두기) | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | GitHub issues | GitHub 이슈 | plugin github (label) | `src/bb-0.51-11.json` |
 | GitHub PR Status | GitHub PR 상태 | marketplace, plugin github-pr-status, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
@@ -835,7 +838,7 @@
 | Goal paused | 목표 일시 중지됨 | plugin provider-codex (paused) | `src/bb-0.51-09.json` |
 | Goal usage limited | 목표 사용량 한도 도달 | plugin provider-codex (usageLimited) | `src/bb-0.51-09.json` |
 | Good to know | 알아 두기 | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
-| Google AI Ultra plan | Google AI Ultra 요금제 |  | `src/bb-0.52-harness.json` |
+| Google AI Ultra plan | Google AI Ultra 요금제 | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | Google Play 출시는 검토 중입니다. 당분간 업데이트는 여기서 받으세요. | SettingsView (text) | `src/bb-0.51-03.json` |
 | Grant access… | 액세스 허용… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
 | Gray | 회색 | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -1009,8 +1012,5 @@
 | Interrupted while editing | 편집 중 중단됨 |  | `core.json` |
 | Interrupted while renaming | 이름 변경 중 중단됨 |  | `core.json` |
 | Interrupted workflow: | 워크플로 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
-| Invalid custom theme name | 잘못된 사용자 지정 테마 이름 | index (text) | `src/bb-0.51-03.json` |
-| Invalid diff target | 잘못된 diff 비교 대상 | index (text) | `src/bb-0.51-03.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 잘못된 문서 링크입니다. 보관소와 Markdown 또는 HTML 경로가 필요합니다. | plugin docs (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

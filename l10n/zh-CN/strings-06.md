@@ -6,13 +6,20 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Star draft | 收藏草稿 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Star on GitHub | 在 GitHub 上加星标 | plugin github-star (text) | `src/bb-0.51-09.json` |
+| Star prompt | 收藏提示词 | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
+| Starred | 已收藏 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Start | 开始 | plugin github (text) | `src/bb-0.51-09.json` |
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 在后台为环境的仓库获取 origin（没有 origin 时获取唯一的远程仓库），每个仓库每 30 秒最多一次。刷新后的分支通过 branches 提供。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-13.json` |
+| Start a corrective turn now, or it will be shared with the agent on your next message. | 立即开始一个纠正轮次，否则它会随你的下一条消息一起发送给智能体。 |  | `src/bb-0.51-04.json` |
 | Start a new conversation | 开始新对话 |  | `src/bb-0.51-04.json` |
 | Start a new thread | 开始新对话 |  | `src/bb-0.51-04.json` |
 | Start a task at your desk, then check on it from anywhere. Change these later in Settings. | 在办公桌前开始任务，然后随时随地查看进度。稍后可在设置中更改。 | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
 | Start a thread in the active project. | 在活动项目中开始一个对话。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Start again | 重新开始 | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | 启动 Claude Code 时附带 Claude in Chrome 浏览器工具。需要在主机上安装 Chrome 扩展并登录 claude.ai。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
-| Start fresh context in this thread | 在此对话中开始全新的上下文 |  | `src/bb-0.51-04.json` |
+| Start fresh context in this thread | 在此对话中开始全新的上下文 | server (description) | `src/bb-0.51-04.json` |
 | Start from an example | 从示例开始 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Start from: | 起点： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-09.json` |
 | Start on LIN-482 | 开始处理 LIN-482 |  | `src/bb-0.51-04.json` |
@@ -1000,12 +1007,5 @@
 | Worker thread | 工作对话 |  | `src/bb-0.51-05.json` |
 | Workflow | 工作流 | plugin-frontend, plugin-ui, plugin workflows +1 (aria-label, ariaLabel, tasks-and-workflows +1) | `src/bb-0.51-08.json` |
 | Workflow file inside the origin folder; relative paths resolve from the CLI working directory | 源文件夹中的工作流文件；相对路径从 CLI 的工作目录解析 | plugin workflows (description) | `src/bb-0.52-02.json` |
-| Workflow finished | 工作流已完成 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Workflow run | 工作流运行 | plugin workflows (title) | `src/bb-0.51-11.json` |
-| Workflow run not found. | 未找到工作流运行记录。 | plugin workflows (text) | `src/bb-0.51-11.json` |
-| Workflow running | 工作流运行中 | plugin-frontend (workflow) | `src/bb-0.51-08.json` |
-| Workflows | 工作流 | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.51-07.json` |
-| Working | 工作中 | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.51-11.json` |
-| Working directory unavailable | 工作目录不可用 | plugin automations (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

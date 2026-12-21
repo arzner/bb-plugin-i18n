@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Marking... | Отмечаю... | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
+| Match case | Учитывать регистр | ThreadTerminalView (aria-label) | `src/bb-0.50.json` |
+| Math.abs(dx) \|\| chromeRect === null \|\| y | *kept in English on purpose* |  | `src/wave2-09.json` |
+| Math.abs(previous - nextMargin) | *kept in English on purpose* |  | `src/wave2-09.json` |
 | Max | Максимальное | plugin account-pool, plugin bb-harness, plugin provider-claude-code +3 (label, max) | `core.json` |
 | Max effort plus automatic task delegation. | Максимальные усилия плюс автоматическое делегирование задач. | plugin provider-codex (description) | `src/bb-0.50-plugins.json` |
 | max-h-\[240px\] | *kept in English on purpose* | thread-detail (summary) | `src/wave3.json` |
@@ -68,6 +72,7 @@
 | Messages above send together | Сообщения выше отправляются вместе | QueuedMessagesList (aria-label, text) | `src/batch1.json` |
 | messages queued after you press Stop are sent instead of held, a queued message can no longer jump ahead of one that's still sending, and messages and child-thread notices that arrive while a thread compacts wait instead of failing. | сообщения в очереди, поставленные после нажатия «Остановить», отправляются, а не удерживаются; сообщение в очереди больше не может обогнать то, что ещё отправляется; сообщения и уведомления дочерних тредов, приходящие во время сжатия треда, ждут вместо падения. |  | `src/wave5.json` |
 | Messaging agent | Пишет агенту | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |
+| Meta (Muse subscription) | Meta (подписка Muse) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Meta device authorization expired. Please restart login. | Срок авторизации устройства Meta истёк. Начни вход заново. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Meta login was denied. | Вход в Meta отклонён. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Metadata | Метаданные | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
@@ -708,6 +713,8 @@
 | Open workspace in Htop (Ctrl + O) | Открыть рабочую область в Htop (Ctrl + O) |  | `src/wave2-10.json` |
 | Open worktree settings, such as warm worktrees | Открыть настройки рабочих деревьев, например готовые рабочие деревья | plugin environment-git-worktree (title) | `src/bb-0.51.json` |
 | OpenAI | *kept in English on purpose* |  | `src/wave2-06.json` |
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI (подписка ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI ограничивает частоту проверок расхода этого аккаунта. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI ограничивает частоту проверок расхода этого аккаунта. Показано последнее обновление. |  | `core.json` |
 | opened by | кто открыл<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
@@ -1008,12 +1015,5 @@
 | Previous image | Предыдущее изображение | plugin-sdk-thread-members (aria-label) | `src/batch2.json` |
 | Previous match | Предыдущее совпадение | BrowserTabDeck, ThreadTerminalView (aria-label, label) | `src/batch3.json` |
 | Previous New tab item | Предыдущий элемент «Новой вкладки» | app-command-metadata (text) | `src/wave5.json` |
-| Previous over the list | Предыдущий в списке |  | `src/wave2-10.json` |
-| Previous panel tab | Предыдущая вкладка панели | app-command-metadata (text) | `src/wave5.json` |
-| Previous question | Предыдущий вопрос | app-command-metadata, thread-detail (aria-label, text) | `src/wave5.json` |
-| Previous slide | Предыдущий слайд | ToolsView (text) | `src/batch3.json` |
-| Previous tab | Предыдущая вкладка | ThreadSecondaryPanel (aria-label) | `src/wave5.json` |
-| Previous task | Предыдущая задача | plugin tasks (aria-label) | `src/wave5.json` |
-| Previous thread | Предыдущий тред | app-command-metadata (text) | `src/wave2-03.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
