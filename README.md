@@ -2340,9 +2340,10 @@ section.
   again.") stays English whole, its link too, and the line after a
   rejected pairing ("getbb.app rejected the new pairing." + the link "Get
   a new code" + " and try again.") keeps its tail English (#330). The
-  Account Pooler's hub line reads a lone machine named "no machines" as
-  bb's own "no machines" (no machine uses the hub): bb writes the same
-  text for both.
+  Account Pooler's hub line reads a lone machine named "no machines" (in
+  any spacing: "no  machines" too, as keys are read with their whitespace
+  collapsed) as bb's own "no machines" (no machine uses the hub): bb
+  writes the same text for both.
 - A machine's lifecycle message with a value in it (`Machine resume
   failed: <error>`, `Needs recovery: <error>`, the machine provider's
   failure, `Creating <provider>…`, Settings' `Cleanup failed: <message>`,

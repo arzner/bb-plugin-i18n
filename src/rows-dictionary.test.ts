@@ -904,11 +904,11 @@ describe.each(Object.keys(NAMED_TEXTS) as (keyof typeof NAMED_TEXTS)[])("bb's te
   it("reads a lone machine named \"no machines\" as bb's words, a known limitation", () => {
     // bb writes "no machines" where no machine uses the hub; a machine of
     // that name is the same text, so the more specific row takes it.
-    const line = element("p", "Hub ", "accepting", " ·", " ", "1", " in flight · used by ", "no machines");
-    const none = element("p", "Hub ", "accepting", " ·", " ", "1", " in flight · used by ", "no machines");
+    const line = element("p", "Hub ", "not accepting", " ·", " ", "0", " in flight · used by ", "no machines", " · refreshing…");
+    const spaced = element("p", "Hub ", "not accepting", " ·", " ", "0", " in flight · used by ", "no  machines", " · refreshing…");
     startAll(locale);
-    expect(line.textContent).toBe(none.textContent);
-    expect(line.textContent).not.toMatch(/no machines/);
+    expect(line.textContent).toBe(shown.hubOffNone);
+    expect(spaced.textContent).toBe(shown.hubOffNone);
   });
 
   it("reads bb harness's sign-in link around the provider's name (#324)", () => {
