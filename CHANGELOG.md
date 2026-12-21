@@ -3,6 +3,17 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.66 (bb 0.52.0)
+
+- Tests only, nothing changes for the user (#301). The check that every
+  row entry fills its slots on bb's DOM runs one case per entry instead of
+  one per language, and so does the check that `bb i18n translate` names
+  `core.json` for every core entry: under host load the per-language cases
+  passed vitest's 5 s timeout, and a failure now names the entry. The row
+  entries' cases let the test worker's event loop turn between them, so
+  vitest's own RPC calls no longer time out ("Timeout calling
+  onTaskUpdate") in that file under load.
+
 ## 0.12.65 (bb 0.52.0)
 
 - A row never takes its pieces from separate controls (#164): a
