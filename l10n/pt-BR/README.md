@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4746 |
-| kept in English on purpose | 54 |
+| translated | 4747 |
+| kept in English on purpose | 53 |
 | same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 249 |
+| templates | 250 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 25 |
-| sentences translated as one unit | 99 |
+| sentences translated as one unit | 106 |
 | window titles | 39 |
 
 ## Strings
@@ -170,6 +170,7 @@ examples of the numbers it is used for.
 | Running `{n}` background activities | Executando `{n}` atividades em segundo plano |
 | Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | **0, 1:** Enviar para `{n}` conversa (Enter)<br>**1000000, 2, 3, 4:** Enviar para `{n}` conversas (Enter) |
 | Sign in to `{name}` | Entrar em `{name}` |
+| Sign in as `{name}`. | Entre como `{name}`. |
 | Connections in `{name}` | Conexões em `{name}` |
 | Who can use `{name}` | Quem pode usar `{name}` |
 | Signed in · until `{name}` | Conectado · até `{name}` |
@@ -626,6 +627,13 @@ Lines of the English column are spellings of the same sentence.
 | Sign out of │ \[…\] | Sair de │ \[…\] | Settings → Plugins → bb harness: the button that confirms signing out; bb writes "Sign out of " and the provider's or the account's name as two text nodes, and the name stays as written |
 | Signed in again to │ \[…\] | Login refeito em │ \[…\] | Account Pooler: the heading after signing in to an account again; the account's label stays as written |
 | Couldn't read changes in │ \[…\] │ : │ \[…\] | Não foi possível ler as alterações em │ \[…\] │ : │ \[…\] | Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written |
+| Connected │ \[…\] | Conta conectada: │ \[…\] | Account Pooler: the heading after signing in to a new account; the account's label stays as written |
+| You can revoke your phone’s access from the │ \[…\] │ dashboard. | Você pode revogar o acesso do seu celular no painel do │ \[…\] │ . | Settings → bb connect, a phone's pairing code: after "Each new code works once." (or "This code works once."), bb's sentence, the dashboard's host and "dashboard." are text nodes of one line; the host stays as written (#330) |
+| Hub │ accepting │ · │ \[…\] │ in flight · used by │ \[…\] | Hub │ aceita solicitações │ · │ \[…\] │ em andamento · usado por: │ \[…\] | Account Pooler, the pool's hub settings: the hub line "Hub accepting · \<n\> in flight · used by \<machines\>", six text nodes; the count and the machines' names stay as written, bb's " · refreshing…" after them is an exact key (#330) |
+| Hub │ not accepting │ · │ \[…\] │ in flight · used by │ \[…\] | Hub │ não aceita solicitações │ · │ \[…\] │ em andamento · usado por: │ \[…\] | Account Pooler: the hub line when the hub does not accept requests; the count and the machines' names stay as written (#330) |
+| Hub │ accepting │ · │ \[…\] │ in flight · used by │ no machines | Hub │ aceita solicitações │ · │ \[…\] │ em andamento · │ nenhuma máquina o usa | Account Pooler: the hub line before any machine uses the hub (bb writes "no machines" in the machines' place) (#330) |
+| Hub │ not accepting │ · │ \[…\] │ in flight · used by │ no machines | Hub │ não aceita solicitações │ · │ \[…\] │ em andamento · │ nenhuma máquina o usa | Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330) |
+| Open the │ \[…\] │ sign-in page | Entrar em │ \[…\] │ ∅ | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
 
 ## Window titles
 

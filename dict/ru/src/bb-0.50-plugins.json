@@ -3626,7 +3626,7 @@
  },
  {
   "en": "Revoke a device you no longer use",
-  "ru": "Отзови устройство, которым больше не пользуешься",
+  "ru": "",
   "context": "plugin:connect/app · children"
  },
  {
@@ -5046,7 +5046,7 @@
  },
  {
   "en": "not accepting",
-  "ru": "не принимает",
+  "ru": "",
   "context": "plugin:account-pool/app · children"
  },
  {

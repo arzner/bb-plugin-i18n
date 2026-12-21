@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6149 |
-| kept in English on purpose | 85 |
+| translated | 6147 |
+| kept in English on purpose | 87 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 250 |
+| templates | 251 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 27 |
-| sentences translated as one unit | 88 |
+| sentences translated as one unit | 99 |
 | window titles | 40 |
 
 ## Strings
@@ -167,6 +167,7 @@ examples of the numbers it is used for.
 | Running `{n}` background activities | Выполняются фоновые действия: `{n}` |
 | Send to `{n}` thread (Enter)<br>Send to `{n}` threads (Enter) | Отправить в треды: `{n}` (Enter) |
 | Sign in to `{name}` | Войти в `{name}` |
+| Sign in as `{name}`. | Войди как `{name}`. |
 | Connections in `{name}` | Подключения в `{name}` |
 | Who can use `{name}` | Кто может пользоваться `{name}` |
 | Signed in · until `{name}` | Вход выполнен · до `{name}` |
@@ -620,6 +621,17 @@ Lines of the English column are spellings of the same sentence.
 | used │ `{n}`d ago | использован │ `{n}` дн. назад | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
 | Included with │ `{name}` plugin. | Входит в состав │ плагина «`{name}`». | skills plugin: the tooltip of a skill's "Included" badge, "Included with", the plugin's icon, then bb's words for the plugin's id and " plugin." (#245) |
 | Included with │ `{name}` plugin, read by `{name2}`. | Входит в состав │ плагина «`{name}`», его читают `{name2}`. | skills plugin: the tooltip of a shared skill's "Included" badge, "Included with", an icon, then the plugin and the providers that read the skill (#245) |
+| Sign out of │ \[…\] | Выйти из │ \[…\] | Settings → Plugins → bb harness: the button that confirms signing out; bb writes "Sign out of " and the provider's or the account's name as two text nodes, and the name stays as written |
+| Signed in again to │ \[…\] | Снова выполнен вход в │ \[…\] | Account Pooler: the heading after signing in to an account again; the account's label stays as written |
+| Connected │ \[…\] | Подключено: │ \[…\] | Account Pooler: the heading after signing in to a new account; the account's label stays as written |
+| Couldn't read changes in │ \[…\] │ : │ \[…\] | Не удалось прочитать изменения в │ \[…\] │ : │ \[…\] | Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written |
+| Remote access uses your bb account. Once you sign in, this bb gets a private URL like │ \[…\] │ \[…\] │ . Your code and data stay on this machine. | Удалённый доступ использует твой аккаунт bb. После входа этот bb получит личный URL вида │ \[…\] │ \[…\] │ . Твой код и данные остаются на этой машине. | Settings → bb connect, signed out: the sentence, then "you." and this server's domain in a code span, then the rest of the sentence; both stay as bb writes them |
+| You can revoke your phone’s access from the │ \[…\] │ dashboard. | Доступ телефона можно отозвать в панели управления │ \[…\] │ . | Settings → bb connect, a phone's pairing code: after "Each new code works once." (or "This code works once."), bb's sentence, the dashboard's host and "dashboard." are text nodes of one line; the host stays as written (#330) |
+| Hub │ accepting │ · │ \[…\] │ in flight · used by │ \[…\] | Хаб │ принимает запросы │ · │ \[…\] │ в работе · используют: │ \[…\] | Account Pooler, the pool's hub settings: the hub line "Hub accepting · \<n\> in flight · used by \<machines\>", six text nodes; the count and the machines' names stay as written, bb's " · refreshing…" after them is an exact key (#330) |
+| Hub │ not accepting │ · │ \[…\] │ in flight · used by │ \[…\] | Хаб │ не принимает запросы │ · │ \[…\] │ в работе · используют: │ \[…\] | Account Pooler: the hub line when the hub does not accept requests; the count and the machines' names stay as written (#330) |
+| Hub │ accepting │ · │ \[…\] │ in flight · used by │ no machines | Хаб │ принимает запросы │ · │ \[…\] │ в работе · │ ни одна машина не использует | Account Pooler: the hub line before any machine uses the hub (bb writes "no machines" in the machines' place) (#330) |
+| Hub │ not accepting │ · │ \[…\] │ in flight · used by │ no machines | Хаб │ не принимает запросы │ · │ \[…\] │ в работе · │ ни одна машина не использует | Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330) |
+| Open the │ \[…\] │ sign-in page | Войти в │ \[…\] │ ∅ | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
 
 ## Window titles
 

@@ -333,7 +333,6 @@
 | Editing… | Редагування… | QueuedMessagesList (text) | `src/bb-0.51-02.json` |
 | Edits | Правки | thread-and-compose (text) | `core.json` |
 | Email | Ел. пошта | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Email | *kept in English inside an element with aria-label "Signed in"* | bb harness's list of signed-in accounts (aria-label "Signed in"): an account's title is its label as the person wrote it; an account named like this label keeps its name, as in the button "Sign out of \<name\>" beside it (#161) | `context.json` |
 | Empty | Порожньо | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Empty file. | Порожній файл. | FilePreview (message) | `src/bb-0.51-02.json` |
 | Empty projects | Порожні проєкти | plugin thread-list (text) | `src/bb-0.51-08.json` |

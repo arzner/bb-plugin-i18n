@@ -450,7 +450,7 @@
 | Reviewing… | Wird geprüft… |  | `src/bb-0.50-12.json` |
 | reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first | prüft einen GitHub-PR, sieht sich geänderte Dateien an, führt gezielte Tests aus und meldet blockierende Befunde zuerst | plugin skills (description) | `src/bb-0.50-26.json` |
 | Revoke | Widerrufen | SettingsView, plugin connect (text) | `src/bb-0.50-29.json` |
-| Revoke a device you no longer use | Widerrufe ein Gerät, das du nicht mehr verwendest | plugin connect (text) | `src/bb-0.50-29.json` |
+| Revoke a device you no longer use | *kept in English on purpose* | plugin connect (text) | `src/bb-0.50-29.json` |
 | Revoking takes effect once sign-in is required. | Der Widerruf greift, sobald eine Anmeldung verlangt wird. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Rewrite localhost links | localhost-Links umschreiben | SettingsView, thread-detail (text, title) | `src/bb-0.50-21.json` |
 | Right panel | Rechter Bereich | PluginPanelRightPanelHost, root-compose (drawerLabel) | `src/bb-0.50-18.json` |

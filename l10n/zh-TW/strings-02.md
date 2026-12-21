@@ -335,7 +335,6 @@
 | Editing… | 正在編輯… | QueuedMessagesList (text) | `src/bb-0.51-02.json` |
 | Edits | 編輯 | thread-and-compose (text) | `core.json` |
 | Email | 電子郵件 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Email | *kept in English inside an element with aria-label "Signed in"* | bb harness's list of signed-in accounts (aria-label "Signed in"): an account's title is its label as the person wrote it; an account named like this label keeps its name, as in the button "Sign out of \<name\>" beside it (#161) | `context.json` |
 | Empty | 空 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Empty file. | 空檔案。 | FilePreview (message) | `src/bb-0.51-02.json` |
 | Empty projects | 空專案 | plugin thread-list (text) | `src/bb-0.51-08.json` |
