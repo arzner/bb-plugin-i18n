@@ -454,7 +454,7 @@
 | Reviewers | Revisores | plugin github (text) | `src/bb-0.51-10.json` |
 | reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first | revisa um PR do GitHub, verifica os arquivos alterados, roda testes focados e retorna primeiro os problemas bloqueantes | plugin skills (description) | `src/bb-0.51-07.json` |
 | Revoke | Revogar | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
-| Revoke a device you no longer use | Revogue um dispositivo que você não usa mais | plugin connect (text) | `src/bb-0.52-04.json` |
+| Revoke a device you no longer use | *kept in English on purpose* | plugin connect (text) | `src/bb-0.52-04.json` |
 | Revoking takes effect once sign-in is required. | A revogação vale quando o login é exigido. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Rewrite localhost links | Reescrever links de localhost | SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Right panel | Painel direito | PluginPanelRightPanelHost, root-compose (drawerLabel) | `src/bb-0.51-05.json` |

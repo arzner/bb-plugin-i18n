@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4801 |
-| kept in English on purpose | 47 |
+| translated | 4798 |
+| kept in English on purpose | 50 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -59,7 +59,7 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 85 |
+| sentences translated as one unit | 89 |
 | window titles | 40 |
 
 ## Strings
@@ -590,6 +590,10 @@ Lines of the English column are spellings of the same sentence.
 | Included with │ `{name}` plugin, read by `{name2}`. | 포함 위치: │ “`{name}`” 플러그인, `{name2}`에서 읽음. | skills plugin: the tooltip of a shared skill's "Included" badge, "Included with", an icon, then the plugin and the providers that read the skill (#245) |
 | This bb stays signed in to your bb account. Turn remote access on to reach it again │ at `{name}` │ . | 이 bb는 bb 계정에 로그인된 상태로 유지됩니다. 원격 액세스를 켜면 │ `{name}`에서 다시 접속할 수 있습니다 │ . | Settings → bb connect, remote access off: bb's sentence, the address of this bb, and the period are three text nodes |
 | This bb stays signed in to your bb account. Turn remote access on to reach it again │ . | 이 bb는 bb 계정에 로그인된 상태로 유지됩니다. 원격 액세스를 켜면 다시 접속할 수 있습니다 │ . | Settings → bb connect, remote access off, before this bb has an address: the sentence and the period |
+| Remote access uses your bb account. Once you sign in, this bb gets a private URL like │ \[…\] │ \[…\] │ . Your code and data stay on this machine. | 원격 액세스는 bb 계정을 사용합니다. 로그인하면 이 bb에 다음과 같은 비공개 URL이 부여됩니다: │ \[…\] │ \[…\] │ . 코드와 데이터는 이 머신에 그대로 남습니다. | Settings → bb connect, signed out: the sentence, then "you." and this server's domain in a code span, then the rest of the sentence; both stay as bb writes them |
+| Sign out of │ \[…\] | 로그아웃: │ \[…\] | Settings → Plugins → bb harness: the button that confirms signing out; bb writes "Sign out of " and the provider's or the account's name as two text nodes, and the name stays as written |
+| Signed in again to │ \[…\] | 다시 로그인함: │ \[…\] | Account Pooler: the heading after signing in to an account again; the account's label stays as written |
+| Couldn't read changes in │ \[…\] │ : │ \[…\] | 변경 사항을 읽을 수 없음: │ \[…\] │ : │ \[…\] | Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written |
 
 ## Window titles
 

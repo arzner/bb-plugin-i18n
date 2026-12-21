@@ -745,7 +745,7 @@
  },
  {
   "en": "Revoke a device you no longer use",
-  "pt-BR": "Revogue um dispositivo que você não usa mais"
+  "pt-BR": ""
  },
  {
   "en": "Rotate",
@@ -1097,7 +1097,7 @@
  },
  {
   "en": "not accepting",
-  "pt-BR": "não está aceitando"
+  "pt-BR": ""
  },
  {
   "en": "refreshing usage…",
@@ -1109,7 +1109,7 @@
  },
  {
   "en": "· refreshing…",
-  "pt-BR": "· atualizando…"
+  "pt-BR": ""
  },
  {
   "en": "— bb keeps retrying, and remote access starts once it does.",

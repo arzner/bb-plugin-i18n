@@ -841,7 +841,7 @@
 | · locked | · 잠김 | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
 | · provisioning failed | · 프로비저닝 실패 | ThreadInfoEntries (text) | `src/bb-0.51-07.json` |
 | · prunable | · 정리 가능 | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| · refreshing… | · 새로 고치는 중… | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| · refreshing… | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | — bb keeps retrying, and remote access starts once it does. | — bb가 계속 다시 시도하며, 성공하면 원격 액세스가 시작됩니다. | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — check which account this bb uses under bb account. | — bb account에서 이 bb가 사용하는 계정을 확인하세요. | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — check your connection, then try again. | — 연결을 확인한 다음 다시 시도하세요. | plugin connect (tail) | `src/bb-0.52-04.json` |

@@ -454,7 +454,7 @@
 | Reviewers | 검토자 | plugin github (text) | `src/bb-0.51-10.json` |
 | reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first | GitHub PR을 검토하고, 변경된 파일을 확인하고, 집중 테스트를 실행한 뒤 차단 요인이 되는 발견 사항부터 보고합니다 | plugin skills (description) | `src/bb-0.51-07.json` |
 | Revoke | 해지 | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
-| Revoke a device you no longer use | 더 이상 사용하지 않는 기기를 해지하세요 | plugin connect (text) | `src/bb-0.52-04.json` |
+| Revoke a device you no longer use | *kept in English on purpose* | plugin connect (text) | `src/bb-0.52-04.json` |
 | Revoking takes effect once sign-in is required. | 해지는 로그인이 필수가 되면 적용됩니다. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Rewrite localhost links | localhost 링크 다시 쓰기 | SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Right panel | 오른쪽 패널 | PluginPanelRightPanelHost, root-compose (drawerLabel) | `src/bb-0.51-05.json` |

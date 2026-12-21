@@ -279,7 +279,7 @@
 | Document content | 문서 내용 | plugin docs (aria-label) | `src/bb-0.51-08.json` |
 | Document copied | 문서 복사됨 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Document metadata | 문서 메타데이터 | plugin docs (text) | `src/bb-0.51-08.json` |
-| Don't have the app yet? | 아직 앱이 없나요? | plugin connect (text) | `src/bb-0.52-04.json` |
+| Don't have the app yet? | 아직 앱이 없으십니까? | plugin connect (text) | `src/bb-0.52-04.json` |
 | Don't see your agent? bb picks up other ACP agents once you have them installed. | 에이전트가 보이지 않나요? 다른 ACP 에이전트를 설치하면 bb가 자동으로 인식합니다. | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Don't work in a project | 프로젝트 없이 작업 | root-compose (text) | `src/bb-0.51-02.json` |
 | Done | 완료 | MachineRenameDialog, ServerMoveOverlayController, SettingsView +6 (aria-label, text, done +1) | `src/bb-0.51-02.json` |
@@ -902,7 +902,7 @@
 | How variables apply | 변수 적용 방식 | ProjectsSettingsSection (title) | `src/bb-0.52-01.json` |
 | HTML view mode | HTML 보기 모드 | FilePreview (text) | `src/bb-0.51-03.json` |
 | HTTP(S) URL for the upstream keys, a number above 0 and at most 1 for switchThreshold (the quota fraction from which other accounts are preferred), stay, first, spread, or expiring-first for accountSelection, proxy or isolate for parentMode | 업스트림 키용 HTTP(S) URL, switchThreshold에는 0보다 크고 1 이하인 숫자(다른 계정을 우선하기 시작하는 할당량 비율), accountSelection에는 stay, first, spread, expiring-first 중 하나, parentMode에는 proxy 또는 isolate | plugin account-pool (description) | `src/bb-0.52-02.json` |
-| I have the app | 앱이 있습니다 | plugin connect (text) | `src/bb-0.52-04.json` |
+| I have the app | 설치한 앱으로 페어링 | plugin connect (text) | `src/bb-0.52-04.json` |
 | I've quit it | 종료했습니다 | SettingsView (text) | `src/bb-0.51-03.json` |
 | I've turned it on | 켰습니다 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Icons on the left edge | 왼쪽 가장자리의 아이콘 | plugin navigation (description) | `src/bb-0.51-09.json` |

@@ -654,7 +654,7 @@
 | None detected | 감지되지 않음 | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | None installed | 설치된 항목 없음 | MachineSettingsView (text) | `src/bb-0.51-04.json` |
 | None yet | 아직 없음 | plugin github (text) | `src/bb-0.51-09.json` |
-| not accepting | 요청 받지 않음 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| not accepting | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Not available | 사용할 수 없음 | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Not available on this server. | 이 서버에서는 사용할 수 없습니다. | OnboardingFirstRun (text) | `src/bb-0.51-04.json` |
 | Not chosen | 선택 안 함 | PluginChoiceSettings (title) | `src/bb-0.51-04.json` |
@@ -849,7 +849,7 @@
 | Opening… | 여는 중… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Opens a search view | 검색 보기를 엽니다 | CommandPaletteBody (text) | `src/bb-0.51-04.json` |
 | Opens ChatGPT with a device code | 기기 코드로 ChatGPT를 엽니다 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Opens claude.ai, paste the code back | claude.ai를 연 다음 코드를 여기에 붙여넣습니다 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Opens claude.ai, paste the code back | claude.ai가 열리면 코드를 여기에 붙여넣으세요 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Opens files the plugin shows in a plugin-provided viewer. | 플러그인이 표시하는 파일을 플러그인이 제공하는 뷰어에서 엽니다. | ToolsView (text) | `src/bb-0.51-04.json` |
 | Opens in a new tab | 새 탭에서 열림 | ToolsView (text) | `src/bb-0.51-04.json` |
 | Opens plugin content beside the composer, sharing the mention menu's placement. | 멘션 메뉴와 같은 위치인 입력창 옆에 플러그인 콘텐츠를 엽니다. | ToolsView (text) | `src/bb-0.51-04.json` |

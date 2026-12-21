@@ -297,7 +297,7 @@
  },
  {
   "en": "Don't have the app yet?",
-  "ko": "아직 앱이 없나요?"
+  "ko": "아직 앱이 없으십니까?"
  },
  {
   "en": "Each machine reaches the pool with its own token. Rotate one if it may have leaked; the old token keeps working for ten minutes.",
@@ -437,7 +437,7 @@
  },
  {
   "en": "I have the app",
-  "ko": "앱이 있습니다"
+  "ko": "설치한 앱으로 페어링"
  },
  {
   "en": "Install link copied",
@@ -629,7 +629,7 @@
  },
  {
   "en": "Opens claude.ai, paste the code back",
-  "ko": "claude.ai를 연 다음 코드를 여기에 붙여넣습니다"
+  "ko": "claude.ai가 열리면 코드를 여기에 붙여넣으세요"
  },
  {
   "en": "Opus 7 day",
@@ -745,7 +745,7 @@
  },
  {
   "en": "Revoke a device you no longer use",
-  "ko": "더 이상 사용하지 않는 기기를 해지하세요"
+  "ko": ""
  },
  {
   "en": "Rotate",
@@ -1097,7 +1097,7 @@
  },
  {
   "en": "not accepting",
-  "ko": "요청 받지 않음"
+  "ko": ""
  },
  {
   "en": "refreshing usage…",
@@ -1109,7 +1109,7 @@
  },
  {
   "en": "· refreshing…",
-  "ko": "· 새로 고치는 중…"
+  "ko": ""
  },
  {
   "en": "— bb keeps retrying, and remote access starts once it does.",

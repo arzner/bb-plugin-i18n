@@ -841,7 +841,7 @@
 | · locked | · bloqueado | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
 | · provisioning failed | · falha no provisionamento | ThreadInfoEntries (text) | `src/bb-0.51-07.json` |
 | · prunable | · removível | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| · refreshing… | · atualizando… | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| · refreshing… | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | — bb keeps retrying, and remote access starts once it does. | — o bb continua tentando, e o acesso remoto começa quando conseguir. | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — check which account this bb uses under bb account. | — veja em bb account qual conta este bb usa. | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — check your connection, then try again. | — verifique sua conexão e tente de novo. | plugin connect (tail) | `src/bb-0.52-04.json` |
