@@ -454,7 +454,7 @@
 | Reviewers | 審閱者 | plugin github (text) | `src/bb-0.51-10.json` |
 | reviews a GitHub PR, checks changed files, runs focused tests, and returns blocking findings first | 審閱 GitHub PR，檢查變更的檔案，執行針對性測試，並優先傳回阻擋性問題 | plugin skills (description) | `src/bb-0.51-07.json` |
 | Revoke | 撤銷 | SettingsView, plugin connect (text) | `src/bb-0.52-01.json` |
-| Revoke a device you no longer use | 撤銷不再使用的裝置 | plugin connect (text) | `src/bb-0.52-04.json` |
+| Revoke a device you no longer use | *kept in English on purpose* | plugin connect (text) | `src/bb-0.52-04.json` |
 | Revoking takes effect once sign-in is required. | 撤銷會在要求登入後生效。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Rewrite localhost links | 改寫 localhost 連結 | SettingsView, thread-detail (text, title) | `src/bb-0.51-05.json` |
 | Right panel | 右側面板 | PluginPanelRightPanelHost, root-compose (drawerLabel) | `src/bb-0.51-05.json` |

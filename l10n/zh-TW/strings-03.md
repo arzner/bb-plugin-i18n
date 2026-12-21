@@ -654,7 +654,7 @@
 | None detected | 未偵測到 | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | None installed | 未安裝 | MachineSettingsView (text) | `src/bb-0.51-04.json` |
 | None yet | 暫無 | plugin github (text) | `src/bb-0.51-09.json` |
-| not accepting | 不接受 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| not accepting | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Not available | 無法使用 | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Not available on this server. | 此伺服器上無法使用。 | OnboardingFirstRun (text) | `src/bb-0.51-04.json` |
 | Not chosen | 未選擇 | PluginChoiceSettings (title) | `src/bb-0.51-04.json` |

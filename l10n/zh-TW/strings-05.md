@@ -841,7 +841,7 @@
 | · locked | · 已鎖定 | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
 | · provisioning failed | · 佈建失敗 | ThreadInfoEntries (text) | `src/bb-0.51-07.json` |
 | · prunable | · 可清理 | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| · refreshing… | · 正在重新整理… | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| · refreshing… | *kept in English on purpose* | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | — bb keeps retrying, and remote access starts once it does. | — bb 會持續重試，成功後就會啟動遠端存取。 | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — check which account this bb uses under bb account. | — 請在 bb account 中查看此 bb 使用的是哪個帳號。 | plugin connect (tail) | `src/bb-0.52-04.json` |
 | — check your connection, then try again. | — 請檢查網路連線，然後重試。 | plugin connect (tail) | `src/bb-0.52-04.json` |

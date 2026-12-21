@@ -745,7 +745,7 @@
  },
  {
   "en": "Revoke a device you no longer use",
-  "zh-TW": "撤銷不再使用的裝置"
+  "zh-TW": ""
  },
  {
   "en": "Rotate",
@@ -1109,7 +1109,7 @@
  },
  {
   "en": "not accepting",
-  "zh-TW": "不接受"
+  "zh-TW": ""
  },
  {
   "en": "refreshing usage…",
@@ -1121,7 +1121,7 @@
  },
  {
   "en": "· refreshing…",
-  "zh-TW": "· 正在重新整理…"
+  "zh-TW": ""
  },
  {
   "en": "— bb keeps retrying, and remote access starts once it does.",

@@ -3344,7 +3344,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "Review with agent": "使用代理程式審閱",
   "Reviewers": "審閱者",
   "Revoke": "撤銷",
-  "Revoke a device you no longer use": "撤銷不再使用的裝置",
   "Revoking takes effect once sign-in is required.": "撤銷會在要求登入後生效。",
   "Rewrite localhost links": "改寫 localhost 連結",
   "Right panel": "右側面板",
@@ -4766,7 +4765,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "never used": "從未使用",
   "no output — silent gate, nothing surfaced": "無輸出 — 靜默檢查，沒有回報任何內容",
   "none active": "無使用中項目",
-  "not accepting": "不接受",
   "not resolved": "未解析",
   "not running": "未執行",
   "not shown": "未顯示",
@@ -4803,7 +4801,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "· locked": "· 已鎖定",
   "· provisioning failed": "· 佈建失敗",
   "· prunable": "· 可清理",
-  "· refreshing…": "· 正在重新整理…",
   "— bb keeps retrying, and remote access starts once it does.": "— bb 會持續重試，成功後就會啟動遠端存取。",
   "— check which account this bb uses under bb account.": "— 請在 bb account 中查看此 bb 使用的是哪個帳號。",
   "— check your connection, then try again.": "— 請檢查網路連線，然後重試。",
@@ -5200,6 +5197,7 @@ export const context: readonly ContextEntry[] = [
   { en: "error", text: "錯誤", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that failed, in a thread's timeline (\"Ran command npm test 3s error\", #271); the same word elsewhere (a plugin's state or value) stays as written" },
   { en: "interrupted", text: "已中斷", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written" },
   { en: "parent", text: "父對話", condition: "markup", value: "mention-relation", note: "a thread's relation badge in the composer's mention menu (`@`), the thread being the parent of the one being written, like \"child thread\", \"same parent\" (#302); the row's hint \"<title> · parent\" reads it so too. A timeline row's lone \"parent\" is no badge (rows.json)" },
+  { en: "Email", text: "Email", condition: "ancestorAriaLabel", value: "Signed in", note: "bb harness's list of signed-in accounts (aria-label \"Signed in\"): an account's title is its label as the person wrote it; an account named like this label keeps its name, as in the button \"Sign out of <name>\" beside it (#161)" },
 ];
 
 export const titles: readonly TitleEntry[] = [
@@ -5331,4 +5329,9 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin, read by {name2}.", text: "__BB_NODE_A__包含於__BB_NODE_B__外掛「{name}」，由 {name2} 讀取。", note: "skills plugin: the tooltip of a shared skill's \"Included\" badge, \"Included with\", an icon, then the plugin and the providers that read the skill (#245)" },
   { en: "__BB_NODE_A__This bb stays signed in to your bb account. Turn remote access on to reach it again__BB_NODE_B__at {name}__BB_NODE_C__.", text: "__BB_NODE_A__此 bb 仍保持登入你的 bb 帳號。開啟遠端存取後，即可再次透過 __BB_NODE_B__{name} 存取__BB_NODE_C__。", note: "Settings → bb connect, remote access off: bb's sentence, the address of this bb, and the period are three text nodes" },
   { en: "__BB_NODE_A__This bb stays signed in to your bb account. Turn remote access on to reach it again__BB_NODE_B__.", text: "__BB_NODE_A__此 bb 仍保持登入你的 bb 帳號。開啟遠端存取後，即可再次存取__BB_NODE_B__。", note: "Settings → bb connect, remote access off, before this bb has an address: the sentence and the period" },
+  { en: "__BB_NODE_A__Remote access uses your bb account. Once you sign in, this bb gets a private URL like__BB_FIXED_B____BB_FIXED_C____BB_NODE_D__. Your code and data stay on this machine.", text: "__BB_NODE_A__遠端存取使用你的 bb 帳號。登入後，此 bb 會取得一個私人 URL，例如 __BB_FIXED_B____BB_FIXED_C____BB_NODE_D__。程式碼和資料會保留在這台機器上。", note: "Settings → bb connect, signed out: the sentence, then \"you.\" and this server's domain in a code span, then the rest of the sentence; both stay as bb writes them" },
+  { en: "__BB_NODE_A__Sign out of__BB_FIXED_B__", text: "__BB_NODE_A__登出 __BB_FIXED_B__", note: "Settings → Plugins → bb harness: the button that confirms signing out; bb writes \"Sign out of \" and the provider's or the account's name as two text nodes, and the name stays as written" },
+  { en: "__BB_NODE_A__Signed in again to__BB_FIXED_B__", text: "__BB_NODE_A__已重新登入 __BB_FIXED_B__", note: "Account Pooler: the heading after signing in to an account again; the account's label stays as written" },
+  { en: "__BB_NODE_A__Connected__BB_FIXED_B__", text: "__BB_NODE_A__已連線 __BB_FIXED_B__", note: "Account Pooler: the heading after signing in to a new account; the account's label stays as written" },
+  { en: "__BB_NODE_A__Couldn't read changes in__BB_FIXED_B____BB_NODE_C__:__BB_FIXED_D__", text: "__BB_NODE_A__無法讀取 __BB_FIXED_B____BB_NODE_C__的變更: __BB_FIXED_D__", note: "Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written" },
 ];

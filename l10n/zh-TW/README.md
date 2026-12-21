@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4801 |
-| kept in English on purpose | 47 |
+| translated | 4798 |
+| kept in English on purpose | 50 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 251 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 23 |
-| sentences translated as one unit | 85 |
+| context-dependent translations | 24 |
+| sentences translated as one unit | 90 |
 | window titles | 40 |
 
 ## Strings
@@ -497,6 +497,7 @@ else the string's own row applies.
 | error | as the word of bb's markup "timeline-row-status" | 錯誤 | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
 | interrupted | as the word of bb's markup "timeline-row-status" | 已中斷 | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 | parent | as the word of bb's markup "mention-relation" | 父對話 | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
+| Email | inside an element with aria-label "Signed in" | *kept in English on purpose* | bb harness's list of signed-in accounts (aria-label "Signed in"): an account's title is its label as the person wrote it; an account named like this label keeps its name, as in the button "Sign out of \<name\>" beside it (#161) |
 
 ## Sentences translated as one unit
 
@@ -594,6 +595,11 @@ Lines of the English column are spellings of the same sentence.
 | Included with │ `{name}` plugin, read by `{name2}`. | 包含於 │ 外掛「`{name}`」，由 `{name2}` 讀取。 | skills plugin: the tooltip of a shared skill's "Included" badge, "Included with", an icon, then the plugin and the providers that read the skill (#245) |
 | This bb stays signed in to your bb account. Turn remote access on to reach it again │ at `{name}` │ . | 此 bb 仍保持登入你的 bb 帳號。開啟遠端存取後，即可再次透過 │ `{name}` 存取 │ 。 | Settings → bb connect, remote access off: bb's sentence, the address of this bb, and the period are three text nodes |
 | This bb stays signed in to your bb account. Turn remote access on to reach it again │ . | 此 bb 仍保持登入你的 bb 帳號。開啟遠端存取後，即可再次存取 │ 。 | Settings → bb connect, remote access off, before this bb has an address: the sentence and the period |
+| Remote access uses your bb account. Once you sign in, this bb gets a private URL like │ \[…\] │ \[…\] │ . Your code and data stay on this machine. | 遠端存取使用你的 bb 帳號。登入後，此 bb 會取得一個私人 URL，例如 │ \[…\] │ \[…\] │ 。程式碼和資料會保留在這台機器上。 | Settings → bb connect, signed out: the sentence, then "you." and this server's domain in a code span, then the rest of the sentence; both stay as bb writes them |
+| Sign out of │ \[…\] | 登出 │ \[…\] | Settings → Plugins → bb harness: the button that confirms signing out; bb writes "Sign out of " and the provider's or the account's name as two text nodes, and the name stays as written |
+| Signed in again to │ \[…\] | 已重新登入 │ \[…\] | Account Pooler: the heading after signing in to an account again; the account's label stays as written |
+| Connected │ \[…\] | 已連線 │ \[…\] | Account Pooler: the heading after signing in to a new account; the account's label stays as written |
+| Couldn't read changes in │ \[…\] │ : │ \[…\] | 無法讀取 │ \[…\] │ 的變更: │ \[…\] | Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written |
 
 ## Window titles
 

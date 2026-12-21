@@ -19,11 +19,11 @@ you type are never touched.
 | Deutsch | full dictionary, ~5900 strings |
 | 简体中文 | full dictionary, ~6000 strings, awaiting a native speaker's review ([review sheet](l10n/zh-CN/README.md)) |
 | 日本語 | ~4800 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/ja/README.md)) |
-| Українська | ~4300 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/uk/README.md)) |
-| Español | ~4250 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/es/README.md)) |
+| Українська | ~4800 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/uk/README.md)) |
+| Español | ~4750 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/es/README.md)) |
 | Português (Brasil) | ~4250 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/pt-BR/README.md)) |
 | 한국어 | ~4300 strings (bb 0.52.0 without the developer plugins), awaiting a native speaker's review ([review sheet](l10n/ko/README.md)) |
-| 繁體中文 | ~4300 strings (bb 0.52.0 without the developer plugins), Taiwan's vocabulary, awaiting a native speaker's review ([review sheet](l10n/zh-TW/README.md)) |
+| 繁體中文 | ~4800 strings (bb 0.52.0 without the developer plugins), Taiwan's vocabulary, awaiting a native speaker's review ([review sheet](l10n/zh-TW/README.md)) |
 
 Translations come from curated dictionaries bundled with the plugin. Nothing is
 sent to a translation service, and the plugin works offline.

@@ -1,0 +1,298 @@
+[
+ {
+  "en": "(empty message)",
+  "uk": "(порожнє повідомлення)"
+ },
+ {
+  "en": "Address",
+  "uk": "Адреса"
+ },
+ {
+  "en": "Agent tool",
+  "uk": "Інструмент агента"
+ },
+ {
+  "en": "App surface",
+  "uk": "Поверхня застосунку"
+ },
+ {
+  "en": "Automations panel options",
+  "uk": "Параметри панелі автоматизацій"
+ },
+ {
+  "en": "Change status, currently Backlog",
+  "uk": "Змінити статус, зараз: Беклог"
+ },
+ {
+  "en": "Change status, currently Canceled",
+  "uk": "Змінити статус, зараз: Скасовано"
+ },
+ {
+  "en": "Change status, currently Done",
+  "uk": "Змінити статус, зараз: Готово"
+ },
+ {
+  "en": "Change status, currently In Progress",
+  "uk": "Змінити статус, зараз: У роботі"
+ },
+ {
+  "en": "Change status, currently In Review",
+  "uk": "Змінити статус, зараз: На рев’ю"
+ },
+ {
+  "en": "Change status, currently Todo",
+  "uk": "Змінити статус, зараз: Завдання"
+ },
+ {
+  "en": "Configuration warning",
+  "uk": "Попередження конфігурації"
+ },
+ {
+  "en": "Context clear interrupted",
+  "uk": "Очищення контексту перервано"
+ },
+ {
+  "en": "Context cleared",
+  "uk": "Контекст очищено"
+ },
+ {
+  "en": "Context compacted",
+  "uk": "Контекст стиснуто"
+ },
+ {
+  "en": "Context window exceeded",
+  "uk": "Перевищено вікно контексту"
+ },
+ {
+  "en": "Create a plugin options",
+  "uk": "Параметри створення плагіна"
+ },
+ {
+  "en": "Deprecation notice",
+  "uk": "Повідомлення про застарівання"
+ },
+ {
+  "en": "Error event",
+  "uk": "Подія помилки"
+ },
+ {
+  "en": "Failed to fetch",
+  "uk": "Не вдалося завантажити"
+ },
+ {
+  "en": "Fast mode",
+  "uk": "Швидкий режим"
+ },
+ {
+  "en": "Filter plugins by category: All categories",
+  "uk": "Фільтрувати плагіни за категорією: Усі категорії"
+ },
+ {
+  "en": "Goal controls",
+  "uk": "Керування ціллю"
+ },
+ {
+  "en": "Headers",
+  "uk": "Заголовки"
+ },
+ {
+  "en": "Host disconnected",
+  "uk": "Хост від’єднано"
+ },
+ {
+  "en": "Load failed",
+  "uk": "Не вдалося завантажити"
+ },
+ {
+  "en": "Maximum turns reached",
+  "uk": "Досягнуто максимуму ходів"
+ },
+ {
+  "en": "New automation options",
+  "uk": "Параметри нової автоматизації"
+ },
+ {
+  "en": "New bb skill options",
+  "uk": "Параметри нової навички bb"
+ },
+ {
+  "en": "New plugin options",
+  "uk": "Параметри нового плагіна"
+ },
+ {
+  "en": "New thread options",
+  "uk": "Параметри нового треду"
+ },
+ {
+  "en": "Newest compatible",
+  "uk": "Найновіша сумісна"
+ },
+ {
+  "en": "Operation interrupted",
+  "uk": "Операцію перервано"
+ },
+ {
+  "en": "Operation update",
+  "uk": "Оновлення операції"
+ },
+ {
+  "en": "Ownership change completed",
+  "uk": "Зміну власника завершено"
+ },
+ {
+  "en": "Ownership change failed",
+  "uk": "Не вдалося змінити власника"
+ },
+ {
+  "en": "Progress update",
+  "uk": "Оновлення прогресу"
+ },
+ {
+  "en": "Provider authorization failed",
+  "uk": "Помилка авторизації в провайдера"
+ },
+ {
+  "en": "Provider billing issue",
+  "uk": "Проблема з оплатою в провайдера"
+ },
+ {
+  "en": "Provider budget exceeded",
+  "uk": "Перевищено бюджет провайдера"
+ },
+ {
+  "en": "Provider connection failed",
+  "uk": "Не вдалося під’єднатися до провайдера"
+ },
+ {
+  "en": "Provider failed after too many attempts",
+  "uk": "Помилка провайдера після надто багатьох спроб"
+ },
+ {
+  "en": "Provider internal error",
+  "uk": "Внутрішня помилка провайдера"
+ },
+ {
+  "en": "Provider output token limit reached",
+  "uk": "Досягнуто ліміту вихідних токенів провайдера"
+ },
+ {
+  "en": "Provider policy blocked request",
+  "uk": "Політика провайдера заблокувала запит"
+ },
+ {
+  "en": "Provider rate limit reached",
+  "uk": "Досягнуто ліміту запитів до провайдера"
+ },
+ {
+  "en": "Provider rejected request",
+  "uk": "Провайдер відхилив запит"
+ },
+ {
+  "en": "Provider sandbox error",
+  "uk": "Помилка пісочниці провайдера"
+ },
+ {
+  "en": "Provider session was replaced; provider-side context was lost.",
+  "uk": "Сеанс провайдера замінено; контекст на боці провайдера втрачено."
+ },
+ {
+  "en": "Provider stream disconnected",
+  "uk": "Потік провайдера розірвано"
+ },
+ {
+  "en": "Provider turn stopped responding",
+  "uk": "Хід провайдера перестав відповідати"
+ },
+ {
+  "en": "Provisioning thread",
+  "uk": "Підготовка треду"
+ },
+ {
+  "en": "Provisioning thread failed",
+  "uk": "Не вдалося підготувати тред"
+ },
+ {
+  "en": "Provisioning thread interrupted",
+  "uk": "Підготовку треду перервано"
+ },
+ {
+  "en": "Queued message not found",
+  "uk": "Повідомлення в черзі не знайдено"
+ },
+ {
+  "en": "Signed in with a subscription, but this provider offers no models for that kind of sign-in",
+  "uk": "Вхід виконано з підпискою, але цей провайдер не має моделей для такого способу входу"
+ },
+ {
+  "en": "Signed in with an API key, but this provider offers no models for that kind of sign-in",
+  "uk": "Вхід виконано з API-ключем, але цей провайдер не має моделей для такого способу входу"
+ },
+ {
+  "en": "Signed in, but this provider offers no models for that kind of sign-in",
+  "uk": "Вхід виконано, але цей провайдер не має моделей для такого способу входу"
+ },
+ {
+  "en": "Stopped manually",
+  "uk": "Зупинено вручну"
+ },
+ {
+  "en": "Stopped — host daemon restarted",
+  "uk": "Зупинено — демон хоста перезапущено"
+ },
+ {
+  "en": "Stopped — provider turn stopped responding",
+  "uk": "Зупинено — хід провайдера перестав відповідати"
+ },
+ {
+  "en": "Structured output retries exhausted",
+  "uk": "Вичерпано спроби отримати структурований вивід"
+ },
+ {
+  "en": "System error",
+  "uk": "Системна помилка"
+ },
+ {
+  "en": "Tasks panel options",
+  "uk": "Параметри панелі завдань"
+ },
+ {
+  "en": "Thread details: Project checkout",
+  "uk": "Подробиці треду: Робоча копія проєкту"
+ },
+ {
+  "en": "Thread integration",
+  "uk": "Інтеграція з тредами"
+ },
+ {
+  "en": "Thread interrupted because the host daemon disconnected",
+  "uk": "Тред перервано: демон хоста від’єднався"
+ },
+ {
+  "en": "Thread rollback failed",
+  "uk": "Не вдалося відкотити тред"
+ },
+ {
+  "en": "Tool execution interrupted",
+  "uk": "Виконання інструмента перервано"
+ },
+ {
+  "en": "Turn is not steerable",
+  "uk": "Цей хід не можна скерувати"
+ },
+ {
+  "en": "Voice transcription was cancelled",
+  "uk": "Розпізнавання голосу скасовано"
+ },
+ {
+  "en": "bb (built-in)",
+  "uk": "bb (вбудований)"
+ },
+ {
+  "en": "built-in",
+  "uk": "вбудований"
+ },
+ {
+  "en": "offline",
+  "uk": "не в мережі"
+ }
+]
