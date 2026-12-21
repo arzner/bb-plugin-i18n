@@ -58,5 +58,15 @@
  {
   "en": "Waiting for machine connection",
   "ko": "머신 연결을 기다리는 중"
+ },
+ {
+  "en": "Start fresh context in this thread",
+  "ko": "이 스레드에서 새 컨텍스트 시작",
+  "context": "server · provider-command-typeahead (a built-in command's description in the composer's / menu, #313)"
+ },
+ {
+  "en": "Compact context",
+  "ko": "컨텍스트 압축",
+  "context": "server · provider-command-typeahead (a built-in command's description in the composer's / menu, #313)"
  }
 ]

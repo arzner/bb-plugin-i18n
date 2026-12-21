@@ -49,6 +49,7 @@ Decided before translating, and binding for every string:
 | new thread | 새 스레드 | |
 | child thread / parent thread | 하위 스레드 / 상위 스레드 | the bare key "Parent" is 상위 |
 | parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | 상위 스레드; 같은 환경 | like 하위 스레드; 같은 환경 is short already |
+| Tasks: <item>, Docs: <item>, GitHub issues: <item>, GitHub pull requests: <item> (the hint of a built-in plugin's item in the composer's mention menu, its provider's label as the group's heading reads it; a third-party provider's label and hint stay as written; bb's Tasks item's subtitle "<tracker project> · <status>" reads the status, #312) | 작업: …, 문서: …, GitHub 이슈: …, GitHub 풀 리퀘스트: … | the heading's words and the colon of 프로젝트: …; the item and the tracker project as written, the status by its entry |
 | conversation | 대화 | where English says conversation |
 | side chat | 사이드 채팅 | also the plugin name |
 | turn | 턴 | "this turn" → 이번 턴 |

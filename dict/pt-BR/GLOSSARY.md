@@ -49,6 +49,7 @@ conectar», «Ela se fecha sozinha».
 | New (the divider above unread messages in a thread; `context.json`) | Novas | agrees with the aria-label «Novas mensagens»; elsewhere "New" stays «Novo» |
 | child thread / parent thread | conversa filha / conversa mãe | the bare key "Parent" is «Mãe» |
 | parent, same env (a thread's relation badge in the composer's mention menu, beside "child thread", "same parent", "same environment"; "same env" its short word in a narrow menu, #302) | conversa mãe; mesmo ambiente | lowercase like «conversa filha»; no common short form of «ambiente» |
+| Tasks: <item>, Docs: <item>, GitHub issues: <item>, GitHub pull requests: <item> (the hint of a built-in plugin's item in the composer's mention menu, its provider's label as the group's heading reads it; a third-party provider's label and hint stay as written; bb's Tasks item's subtitle "<tracker project> · <status>" reads the status, #312) | Tarefas: …, Documentos: …, Issues do GitHub: …, Pull requests do GitHub: … | the heading's words and the colon of «Projeto: …»; the item and the tracker project as written, the status by its entry |
 | conversation | conversa | the same word: in bb a thread is a conversation |
 | side chat | chat lateral | also the plugin name |
 | turn | turno | «este turno», «turno do agente» |

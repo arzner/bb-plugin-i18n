@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4398 |
+| translated | 4400 |
 | kept in English on purpose | 53 |
 | same as English | 36 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 245 |
+| templates | 249 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Current: |
-| [2](strings-02.md) | Cursor | Loading environments |
-| [3](strings-03.md) | Loading file preview | Relaunch failed |
-| [4](strings-04.md) | Release details are unavailable. You can… | This thread is unavailable while its mac… |
-| [5](strings-05.md) | This thread is unavailable while machine… | ⚡ agent |
+| [1](strings-01.md) | % left | Current session |
+| [2](strings-02.md) | Current: | Loading embedded HTML |
+| [3](strings-03.md) | Loading environments | Relaunch bb to finish updating |
+| [4](strings-04.md) | Relaunch failed | This thread is a child of |
+| [5](strings-05.md) | This thread is no longer available. | ⚡ agent |
 
 ## Templates
 
@@ -187,6 +187,10 @@ examples of the numbers it is used for.
 | Attachment: `{name}` | Adjunto: `{name}` |
 | Folder: `{name}` | Carpeta: `{name}` |
 | Thread storage: `{name}` | Almacenamiento del hilo: `{name}` |
+| Tasks: `{name}` | Tareas: `{name}` |
+| Docs: `{name}` | Documentos: `{name}` |
+| GitHub issues: `{name}` | Incidencias de GitHub: `{name}` |
+| GitHub pull requests: `{name}` | Pull requests de GitHub: `{name}` |
 | Environment: `{name}` | Entorno: `{name}` |
 | Nothing to update on `{name}`. | No hay nada que actualizar en `{name}`. |
 | Nothing to update on all `{n}` machines. | No hay nada que actualizar en las `{n}` máquinas. |
