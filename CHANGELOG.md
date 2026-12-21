@@ -18,7 +18,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   Бэклог»). A third-party provider's label is its plugin's content: its
   group's heading stays as written ("Notes", no longer «Заметки»), like
   its hint; so does a whole group of bb's label where one item shows
-  another icon. The group is read again when a row comes, goes or turns
+  another icon, also a provider named like bb's "Folder" or "Thread
+  storage" group. The group is read again when a row comes, goes or turns
   in place.
 - The composer's commands menu (`/`, `$`) never translates a command's
   name (#313): bb's "handoff", a skill's "plan", a person's command are

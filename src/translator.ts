@@ -356,6 +356,7 @@ const TOOLTIP = '[role="tooltip"][id]';
 const MENTION = "[data-prompt-mention]";
 /** A row of the composer's mention menu and its label (`mentionHintName`, `mentionRowHint`). */
 const MENTION_ROW = "[data-promptbox-typeahead-menu] button[title]";
+const MENTION_ROW_BUTTON = "[data-promptbox-typeahead-menu] button";
 const MENTION_ROW_LABEL = ":scope > div > :first-child + span";
 /**
  * bb's words before the name in the hint of a mention row, by the row's
@@ -1349,6 +1350,8 @@ export class Translator {
   private readonly longBlank = new Map<Text, boolean>();
   /** Whose words each group of the mention menu read in the current pass holds (`mentionGroupProvider`). */
   private readonly mentionGroups = new Map<Element, string | null>();
+  /** Whether each group of the mention menu read in the current pass holds bb's own kind's rows only (`mentionKindGroup`). */
+  private readonly mentionKindGroups = new Map<Element, boolean>();
   /**
    * Row words that looked for their row in the current pass and found none
    * (`translateRow`). A second look (a row word `rereadRows` read that is
@@ -1518,6 +1521,9 @@ export class Translator {
     if (this.longBlank.size > 0) this.longBlank.clear();
     if (this.rowMisses.size > 0) this.rowMisses.clear();
     if (this.rowsStanding.size > 0) this.rowsStanding.clear();
+    // So is whose words a group of the mention menu holds (#312).
+    if (this.mentionGroups.size > 0) this.mentionGroups.clear();
+    if (this.mentionKindGroups.size > 0) this.mentionKindGroups.clear();
     if (this.rows !== null) {
       // Before our pairs are forgotten: a text of ours stood for its English.
       // A text bb changes several times in one batch (a message it
@@ -1613,7 +1619,8 @@ export class Translator {
         if (record.attributeName === "title") {
           this.queueThreadLink(record.target);
           // A mention row's hint tells whose its group's words are (#312).
-          if ((record.target as Element).matches(MENTION_ROW)) this.queueMentionRow(record.target);
+          // Also one that lost its hint, no `button[title]` any more.
+          if ((record.target as Element).matches(MENTION_ROW_BUTTON)) this.queueMentionRow(record.target);
         }
         this.queueUsagePanel(record.target);
         // A sortable row's handle names another label now: the row's
@@ -2033,6 +2040,7 @@ export class Translator {
     if (this.rowLocks.size > 0) this.rowLocks.clear();
     if (this.longBlank.size > 0) this.longBlank.clear();
     if (this.mentionGroups.size > 0) this.mentionGroups.clear();
+    if (this.mentionKindGroups.size > 0) this.mentionKindGroups.clear();
   }
 
   private scheduleFlush(): void {
@@ -5063,9 +5071,50 @@ export class Translator {
       heading ??= this.mentionGroupHeading(element);
       if (heading !== null && heading !== group) continue;
       const value = english.slice(prefix.length);
-      if (value === name || (MENTION_PATH_PREFIXES.includes(prefix) && value.endsWith(`/${name}`))) return value;
+      if (value !== name && !(MENTION_PATH_PREFIXES.includes(prefix) && value.endsWith(`/${name}`))) continue;
+      // Under bb's heading, a group with one row of no such kind is a
+      // plugin's provider named like it ("Folder"): its rows are all the
+      // provider's (plugin-frontend `D2` groups by provider).
+      const rows = heading === null ? null : element.closest(MENTION_GROUP);
+      return rows === null || this.mentionKindGroup(rows, group) ? value : null;
     }
     return null;
+  }
+
+  /**
+   * Whether every row of `group`, a group of the composer's mention menu
+   * under bb's heading `heading` of one of its kinds ("Projects",
+   * "Folder", …), reads as a row of that kind (#312): led by one of the
+   * kind's icons (`MENTION_HINT_PREFIXES`), with no subtitle, its hint
+   * the kind's words and its label (or a path that ends in it). A row of
+   * no such kind tells a plugin's provider named like bb's heading, whose
+   * rows are all its own. Decided once a pass (`mentionKindGroups`).
+   */
+  private mentionKindGroup(group: Element, heading: string): boolean {
+    const known = this.mentionKindGroups.get(group);
+    if (known !== undefined) return known;
+    let kind = true;
+    for (const row of group.querySelectorAll(MENTION_ROW)) {
+      const label = row.querySelector(MENTION_ROW_LABEL);
+      const english = this.originalAttribute(row, "title");
+      if (label === null || english === null || !label.matches(MENTION_NAME_LABEL_SELECTOR) || pluginSubtitle(label)) {
+        kind = false;
+        break;
+      }
+      const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
+      const prefixes = MENTION_HINT_PREFIXES[label.previousElementSibling!.getAttribute("data-icon")!] ?? [];
+      const reads = prefixes.some(([prefix, of]) => {
+        if (of !== heading || !english.startsWith(prefix)) return false;
+        const value = english.slice(prefix.length);
+        return value === name || (MENTION_PATH_PREFIXES.includes(prefix) && value.endsWith(`/${name}`));
+      });
+      if (!reads) {
+        kind = false;
+        break;
+      }
+    }
+    this.mentionKindGroups.set(group, kind);
+    return kind;
   }
 
   /**

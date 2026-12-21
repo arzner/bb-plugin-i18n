@@ -459,9 +459,9 @@ description read only in bb's group "Commands", as the row's description
 is there; your own entry for a skill's whole description wins in its
 hint. A row of bb's kinds is told by its icon, its hint's
 words and its group's heading ("Projects", "Sections", "Attachments",
-"Folder", "Thread storage"); only a provider named "Folder" or "Thread
-storage" whose item has bb's Folder or File icon and no subtitle reads as
-bb's path. A row's hint is read again
+"Folder", "Thread storage"), and every row of its group must read so; only
+a provider named "Folder" or "Thread storage" whose items all have bb's
+Folder or File icon and no subtitle reads as bb's path. A row's hint is read again
 when the row's text or children change (bb may leave a hint whose
 English stays the same, a badge gone) and when its icon turns in place (bb 0.52 keys its rows by kind and id, so only a
 later bb reusing a row would do that).

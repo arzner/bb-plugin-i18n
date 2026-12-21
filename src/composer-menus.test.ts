@@ -294,6 +294,49 @@ describe.each(REGISTRY)("the composer's menus in %s (#312, #313)", (locale) => {
       expect(bb()).toEqual(translatedGroup);
     });
 
+    it.each([
+      ["Folder", "Folder", "Folder"],
+      ["Folder", "File", "Folder"],
+      ["Thread storage", "Folder", "Thread storage"],
+      ["Thread storage", "File", "Thread storage"],
+    ])("keeps a provider named like bb's %j whole where one item has no %s icon, in either order", (provider, iconName) => {
+      for (const order of [0, 1]) {
+        const rows = [pluginRow("path", provider, icon(iconName), "Plan"), pluginRow("other", provider, icon("Zap"), "Today")];
+        start(list(group(provider, order === 0 ? rows : rows.reverse())));
+        expect(byId("heading").textContent, `order ${order}`).toBe(provider);
+        expect(byId("path").getAttribute("title"), `order ${order}`).toBe(`${provider}: Plan`);
+        expect(byId("other").getAttribute("title"), `order ${order}`).toBe(`${provider}: Today`);
+        translator!.stop();
+      }
+      // bb's own group of that kind: its words around the path.
+      start(list(group(provider, [pluginRow("path", provider, icon(iconName), "Plan")])));
+      expect(byId("heading").textContent).toBe(bbText(provider));
+      expect(byId("path").getAttribute("title")).toBe(bbText(`${provider}: Atlas`).replace("Atlas", "Plan"));
+    });
+
+    it("reads the group anew when a row loses its hint", async () => {
+      start(
+        list(
+          group("Tasks", [
+            pluginRow("task", "Tasks", icon("ListTodo"), "Plan", `Today${DOT}Done`),
+            pluginRow("other", "Tasks", icon("Zap"), "Today"),
+          ]),
+        ),
+      );
+      expect(byId("heading").textContent).toBe("Tasks");
+      byId("other").remove();
+      await settle();
+      expect(byId("heading").textContent).toBe(bbText("Tasks"));
+      byId("task").insertAdjacentHTML("afterend", pluginRow("other", "Tasks", icon("Zap"), "Today"));
+      await settle();
+      expect(byId("heading").textContent).toBe("Tasks");
+      // The odd row stays but loses its hint: no longer a row bb gave a hint.
+      byId("other").removeAttribute("title");
+      await settle();
+      expect(byId("task").getAttribute("title")).toBe(around("Tasks", "Plan"));
+      expect(byId("heading").textContent).toBe(bbText("Tasks"));
+    });
+
     it("keeps a hint whose provider is not the group's heading", () => {
       start(list(group("Tasks", [pluginRow("row", "Docs", icon("ListTodo"), "Plan", `Today${DOT}Done`)])));
       expect(byId("row").getAttribute("title")).toBe("Docs: Plan");
