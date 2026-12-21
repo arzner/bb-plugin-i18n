@@ -887,8 +887,8 @@ the host, the count and the machines as bb wrote them: an account named
 | Couldn't read changes in &lt;repository&gt;: &lt;error&gt; (Git panel) | 変更を読み取れませんでした： &lt;repository&gt;: &lt;error&gt; |
 | … a private URL like you.&lt;domain&gt;. Your code and data stay on this machine. (bb connect, signed out) | …プライベート URL が割り当てられます：you.getbb.app。コードとデータはこのマシンに残ります。 |
 | You can revoke your phone’s access from the &lt;host&gt; dashboard. (bb connect, a phone's pairing code) | スマートフォンのアクセスは getbb.app のダッシュボードから取り消せます。 |
-| Hub accepting · &lt;n&gt; in flight · used by &lt;machines&gt;; Hub not accepting · … · no machines · refreshing… (the Account Pooler's hub line) | ハブ 受付中 · 3件処理中 · 使用マシン： Server、ハブ 受付停止中 · 0件処理中 · 使用マシン： なし · 更新中… |
-| Open the &lt;provider&gt; sign-in page (bb harness, signing in to a model provider, #324) | Anthropic のサインインページを開く |
+| Hub accepting · &lt;n&gt; in flight · used by &lt;machines&gt;; Hub not accepting · … · no machines · refreshing… (the Account Pooler's hub line) | ハブ 受付中 · 3件処理中 · 使用マシン： Server、ハブ 受付停止中 · 0件処理中 · 使用マシンなし · 更新中… |
+| Open the &lt;provider&gt; sign-in page (bb harness, signing in to a model provider, #324) | Anthropic にサインイン (the words of "Sign in to {name}": shorter than the English, so the button, which does not wrap, fits a 390 px phone) |
 | Sign in as &lt;account&gt;. (Account Pooler, signing in to an account again) | &lt;account&gt; としてサインインしてください。 |
 
 An account's title in bb harness's list of signed-in accounts is a name place
@@ -900,3 +900,10 @@ Kept English on purpose, so that a line does not mix languages: bb connect's
 line about the machine limit, whose link "Revoke a device you no longer use"
 has an empty value (a row cannot cross a link, #164), and the tail " and try
 again." after the link "Get a new code" of a rejected pairing.
+
+bb's own space after its words stays where a row puts a full-width colon
+before a name or a value that bb writes as a text of its own ("サインアウト：
+Email", "使用マシン： Server"): bb's text ends with the space, and a row
+cannot remove it (README, "Sentences split into pieces"). An exception to
+Typography rule 2, until a native reviewer chooses wording without the
+colon (#77).

@@ -924,7 +924,7 @@ title of an account in its list of signed-in accounts is a name place
 |---|---|
 | You can revoke your phone’s access from the &lt;host&gt; dashboard. (bb connect, a phone's pairing code) | Доступ телефона можна відкликати на панелі керування getbb.app. |
 | Hub accepting · &lt;n&gt; in flight · used by &lt;machines&gt;; Hub not accepting · … · no machines · refreshing… (the Account Pooler's hub line) | Хаб приймає запити · 3 в роботі · використовують: Server; Хаб не приймає запити · 0 в роботі · жодна машина не використовує · оновлення… |
-| Open the &lt;provider&gt; sign-in page (bb harness, signing in to a model provider, #324) | Відкрити сторінку входу Anthropic |
+| Open the &lt;provider&gt; sign-in page (bb harness, signing in to a model provider, #324) | Увійти в Anthropic (the words of "Sign in to {name}": shorter than the English, so the button, which does not wrap, fits a 390 px phone) |
 | Sign in as &lt;account&gt;. (Account Pooler, signing in to an account again) | Увійди як &lt;account&gt;. |
 
 "not accepting" has an empty plain entry: only the hub line's rows translate

@@ -645,7 +645,7 @@ Lines of the English column are spellings of the same sentence.
 | Hub │ not accepting │ · │ \[…\] │ in flight · used by │ \[…\] | Hub │ no acepta solicitudes │ · │ \[…\] │ en curso · lo usan: │ \[…\] | Account Pooler: the hub line when the hub does not accept requests; the count and the machines' names stay as written (#330) |
 | Hub │ accepting │ · │ \[…\] │ in flight · used by │ no machines | Hub │ acepta solicitudes │ · │ \[…\] │ en curso · │ ninguna máquina lo usa | Account Pooler: the hub line before any machine uses the hub (bb writes "no machines" in the machines' place) (#330) |
 | Hub │ not accepting │ · │ \[…\] │ in flight · used by │ no machines | Hub │ no acepta solicitudes │ · │ \[…\] │ en curso · │ ninguna máquina lo usa | Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330) |
-| Open the │ \[…\] │ sign-in page | Abrir la página de inicio de sesión de │ \[…\] │ ∅ | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
+| Open the │ \[…\] │ sign-in page | Iniciar sesión en │ \[…\] │ ∅ | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
 
 ## Window titles
 

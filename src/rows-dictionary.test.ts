@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ROWS, type DictionaryLocale } from "./dictionaries/index.js";
 import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
 import { compileRows, literalsOf, splitMarkers } from "./rows.js";
-import { translateValue } from "./translate.js";
+import { translateValue, USER_CONTENT_SELECTOR } from "./translate.js";
 import { Translator } from "./translator.js";
 
 let translator: Translator | null = null;
@@ -725,7 +725,7 @@ const NAMED_TEXTS: Record<
     phone: "Каждый новый код срабатывает один раз. Доступ телефона можно отозвать в панели управления getbb.app.",
     hubOn: "Хаб принимает запросы · 3 в работе · используют: Server, Settings",
     hubOffNone: "Хаб не принимает запросы · 0 в работе · ни одна машина не использует · обновление…",
-    signInPage: "Открыть страницу входа Anthropic ",
+    signInPage: "Войти в Anthropic ",
     signInAs: "Войди как Settings. Войди на claude.ai, затем вставь код с последней страницы.",
   },
   de: {
@@ -737,7 +737,7 @@ const NAMED_TEXTS: Record<
     phone: "Jeder neue Code funktioniert nur einmal. Den Zugriff deines Handys kannst du im Dashboard von getbb.app widerrufen.",
     hubOn: "Hub nimmt Anfragen an · 3 in Bearbeitung · genutzt von Server, Settings",
     hubOffNone: "Hub nimmt keine Anfragen an · 0 in Bearbeitung · von keinem Rechner genutzt · wird aktualisiert…",
-    signInPage: "Anmeldeseite von Anthropic öffnen",
+    signInPage: "Bei Anthropic anmelden",
     signInAs: "Melde dich als Settings an. Melde dich bei claude.ai an und füge dann den Code von der letzten Seite ein.",
   },
   "zh-CN": {
@@ -760,8 +760,8 @@ const NAMED_TEXTS: Record<
     privateUrl: "リモートアクセスには bb アカウントを使います。サインインすると、この bb に次のようなプライベート URL が割り当てられます：you.getbb.app。コードとデータはこのマシンに残ります。",
     phone: "新しいコードはそれぞれ1回だけ使えます。 スマートフォンのアクセスは getbb.app のダッシュボードから取り消せます。",
     hubOn: "ハブ 受付中 · 3件処理中 · 使用マシン： Server, Settings",
-    hubOffNone: "ハブ 受付停止中 · 0件処理中 · 使用マシン： なし · 更新中…",
-    signInPage: " Anthropic のサインインページを開く",
+    hubOffNone: "ハブ 受付停止中 · 0件処理中 · 使用マシンなし · 更新中…",
+    signInPage: " Anthropic にサインイン",
     signInAs: "Settings としてサインインしてください。 claude.ai でサインインし、最後のページに表示されたコードを貼り付けてください。",
   },
   uk: {
@@ -773,7 +773,7 @@ const NAMED_TEXTS: Record<
     phone: "Кожен новий код діє один раз. Доступ телефона можна відкликати на панелі керування getbb.app.",
     hubOn: "Хаб приймає запити · 3 в роботі · використовують: Server, Settings",
     hubOffNone: "Хаб не приймає запити · 0 в роботі · жодна машина не використовує · оновлення…",
-    signInPage: "Відкрити сторінку входу Anthropic ",
+    signInPage: "Увійти в Anthropic ",
     signInAs: "Увійди як Settings. Увійди на claude.ai, потім встав код з останньої сторінки.",
   },
   es: {
@@ -785,7 +785,7 @@ const NAMED_TEXTS: Record<
     phone: "Cada código nuevo funciona una sola vez. Puedes revocar el acceso de tu teléfono desde el panel de getbb.app.",
     hubOn: "Hub acepta solicitudes · 3 en curso · lo usan: Server, Settings",
     hubOffNone: "Hub no acepta solicitudes · 0 en curso · ninguna máquina lo usa · actualizando…",
-    signInPage: "Abrir la página de inicio de sesión de Anthropic ",
+    signInPage: "Iniciar sesión en Anthropic ",
     signInAs: "Inicia sesión como Settings. Inicia sesión en claude.ai y luego pega el código de la última página.",
   },
   "pt-BR": {
@@ -797,7 +797,7 @@ const NAMED_TEXTS: Record<
     phone: "Cada código novo funciona uma vez. Você pode revogar o acesso do seu celular no painel do getbb.app.",
     hubOn: "Hub aceita solicitações · 3 em andamento · usado por: Server, Settings",
     hubOffNone: "Hub não aceita solicitações · 0 em andamento · nenhuma máquina o usa · atualizando…",
-    signInPage: "Abrir a página de login de Anthropic ",
+    signInPage: "Entrar em Anthropic ",
     signInAs: "Entre como Settings. Entre no claude.ai e depois cole o código da página final.",
   },
   ko: {
@@ -901,6 +901,16 @@ describe.each(Object.keys(NAMED_TEXTS) as (keyof typeof NAMED_TEXTS)[])("bb's te
     expect(off.textContent).toBe("Hub not accepting · 0 in flight · used by no machines · refreshing…");
   });
 
+  it("reads a lone machine named \"no machines\" as bb's words, a known limitation", () => {
+    // bb writes "no machines" where no machine uses the hub; a machine of
+    // that name is the same text, so the more specific row takes it.
+    const line = element("p", "Hub ", "accepting", " ·", " ", "1", " in flight · used by ", "no machines");
+    const none = element("p", "Hub ", "accepting", " ·", " ", "1", " in flight · used by ", "no machines");
+    startAll(locale);
+    expect(line.textContent).toBe(none.textContent);
+    expect(line.textContent).not.toMatch(/no machines/);
+  });
+
   it("reads bb harness's sign-in link around the provider's name (#324)", () => {
     // bb-harness: the link button's children "Open the ", the provider's
     // name, " sign-in page" and the ExternalLink icon.
@@ -982,9 +992,11 @@ describe.each(REGISTRY)("bb harness's signed-in accounts in %s (#330)", (locale)
     expect(button.childNodes[1]!.textContent).toBe("Email");
     const meta = [...document.querySelectorAll("span.whitespace-nowrap")].map((span) => span.textContent);
     expect(meta[0]).toBe("Anthropic");
-    const translated = (english: string) => translateValue(dictionaryFor(locale), english, patternsFor(locale)) ?? english;
-    expect(meta[1]).toBe(translated("Default"));
-    expect(titles[2]).toBe(translated("New Anthropic account"));
+    expect(meta[1]).toBe(translateValue(dictionaryFor(locale), "Default", patternsFor(locale)) ?? "Default");
+    // bb's own "New <provider> account" (no meta) is no name place: no
+    // language has its template yet, so it reads as bb wrote it either way.
+    const added = [...document.querySelectorAll('[role="listitem"] span.text-foreground')][2]!;
+    expect(added.matches(USER_CONTENT_SELECTOR)).toBe(false);
   });
 
   it("translates a title of the same words outside bb harness's account rows", () => {

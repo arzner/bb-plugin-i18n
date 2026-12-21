@@ -597,9 +597,9 @@ Lines of the English column are spellings of the same sentence.
 | You can revoke your phone’s access from the │ \[…\] │ dashboard. | スマートフォンのアクセスは │ \[…\] │ のダッシュボードから取り消せます。 | Settings → bb connect, a phone's pairing code: after "Each new code works once." (or "This code works once."), bb's sentence, the dashboard's host and "dashboard." are text nodes of one line; the host stays as written (#330) |
 | Hub │ accepting │ · │ `{n}` │ in flight · used by │ \[…\] | ハブ │ 受付中 │ · │ `{n}`件処理中 │ · 使用マシン： │ \[…\] | Account Pooler, the pool's hub settings: the hub line "Hub accepting · \<n\> in flight · used by \<machines\>", six text nodes; the count and the machines' names stay as written, bb's " · refreshing…" after them is an exact key (#330) |
 | Hub │ not accepting │ · │ `{n}` │ in flight · used by │ \[…\] | ハブ │ 受付停止中 │ · │ `{n}`件処理中 │ · 使用マシン： │ \[…\] | Account Pooler: the hub line when the hub does not accept requests; the count and the machines' names stay as written (#330) |
-| Hub │ accepting │ · │ `{n}` │ in flight · used by │ no machines | ハブ │ 受付中 │ · │ `{n}`件処理中 │ · 使用マシン： │ なし | Account Pooler: the hub line before any machine uses the hub (bb writes "no machines" in the machines' place) (#330) |
-| Hub │ not accepting │ · │ `{n}` │ in flight · used by │ no machines | ハブ │ 受付停止中 │ · │ `{n}`件処理中 │ · 使用マシン： │ なし | Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330) |
-| Open the │ \[…\] │ sign-in page | ∅ │ \[…\] │ のサインインページを開く | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
+| Hub │ accepting │ · │ `{n}` │ in flight · used by │ no machines | ハブ │ 受付中 │ · │ `{n}`件処理中 │ · │ 使用マシンなし | Account Pooler: the hub line before any machine uses the hub (bb writes "no machines" in the machines' place) (#330) |
+| Hub │ not accepting │ · │ `{n}` │ in flight · used by │ no machines | ハブ │ 受付停止中 │ · │ `{n}`件処理中 │ · │ 使用マシンなし | Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330) |
+| Open the │ \[…\] │ sign-in page | ∅ │ \[…\] │ にサインイン | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
 
 ## Window titles
 

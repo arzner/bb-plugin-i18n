@@ -1386,7 +1386,9 @@ export const PLUGIN_RESOURCE_NAME_SELECTOR = [
  * (or the email), followed by its meta, the provider's name and "Default".
  * Only a title with meta is the account's: the rows without meta are titled
  * with the provider's name (one account, or a provider not signed in to)
- * or bb's "New <provider> account". Part of `USER_CONTENT_SELECTOR`.
+ * or bb's "New <provider> account". bb's fallback label of an account
+ * without one ("Account 2", bb-harness server `fl`) is kept as written
+ * too, like a label a person gives. Part of `USER_CONTENT_SELECTOR`.
  */
 export const HARNESS_ACCOUNT_TITLE_SELECTOR =
   '[data-bb-plugin="bb--harness"] [role="listitem"] > div:first-child > div.break-words > span:first-child:has(+ span.text-xs)';

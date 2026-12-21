@@ -815,3 +815,10 @@ Kept English on purpose, so that a line does not mix languages: bb connect's
 line about the machine limit, whose link "Revoke a device you no longer use"
 has an empty value (a row cannot cross a link, #164), and the tail " and try
 again." after the link "Get a new code" of a rejected pairing.
+
+bb's own space after its words stays where a row puts a full-width colon
+before a name or a value that bb writes as a text of its own ("无法读取更改：
+Schedule", "使用的机器： Server"): bb's text ends with the space, and a row
+cannot remove it (README, "Sentences split into pieces"). An exception to
+Typography rule 2, until a native reviewer chooses wording without the
+colon (#34).

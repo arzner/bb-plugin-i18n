@@ -807,7 +807,7 @@ the host, the count and the machines as bb wrote them: an account named
 | … a private URL like you.&lt;domain&gt;. Your code and data stay on this machine. (bb connect, signed out) | … eine private URL wie you.getbb.app. Dein Code und deine Daten bleiben auf diesem Rechner. |
 | You can revoke your phone’s access from the &lt;host&gt; dashboard. (bb connect, a phone's pairing code) | Den Zugriff deines Handys kannst du im Dashboard von getbb.app widerrufen. |
 | Hub accepting · &lt;n&gt; in flight · used by &lt;machines&gt;; Hub not accepting · … · no machines · refreshing… (the Account Pooler's hub line) | Hub nimmt Anfragen an · 3 in Bearbeitung · genutzt von Server; Hub nimmt keine Anfragen an · 0 in Bearbeitung · von keinem Rechner genutzt · wird aktualisiert… |
-| Open the &lt;provider&gt; sign-in page (bb harness, signing in to a model provider, #324) | Anmeldeseite von Anthropic öffnen |
+| Open the &lt;provider&gt; sign-in page (bb harness, signing in to a model provider, #324) | Bei Anthropic anmelden (the words of "Sign in to {name}": shorter than the English, so the button, which does not wrap, fits a 390 px phone) |
 | Sign in as &lt;account&gt;. (Account Pooler, signing in to an account again) | Melde dich als &lt;account&gt; an. |
 
 An account's title in bb harness's list of signed-in accounts is a name place

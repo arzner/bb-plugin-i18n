@@ -828,7 +828,7 @@ the host, the count and the machines as bb wrote them: an account named
 | … a private URL like you.&lt;domain&gt;. Your code and data stay on this machine. (bb connect, signed out) | … личный URL вида you.getbb.app. Твой код и данные остаются на этой машине. |
 | You can revoke your phone’s access from the &lt;host&gt; dashboard. (bb connect, a phone's pairing code) | Доступ телефона можно отозвать в панели управления getbb.app. |
 | Hub accepting · &lt;n&gt; in flight · used by &lt;machines&gt;; Hub not accepting · … · no machines · refreshing… (the Account Pooler's hub line) | Хаб принимает запросы · 3 в работе · используют: Server; Хаб не принимает запросы · 0 в работе · ни одна машина не использует · обновление… |
-| Open the &lt;provider&gt; sign-in page (bb harness, signing in to a model provider, #324) | Открыть страницу входа Anthropic |
+| Open the &lt;provider&gt; sign-in page (bb harness, signing in to a model provider, #324) | Войти в Anthropic (the words of "Sign in to {name}": shorter than the English, so the button, which does not wrap, fits a 390 px phone) |
 | Sign in as &lt;account&gt;. (Account Pooler, signing in to an account again) | Войди как &lt;account&gt;. |
 
 An account's title in bb harness's list of signed-in accounts is a name place
