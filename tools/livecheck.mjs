@@ -24,8 +24,9 @@
  * fixed width for clipped labels, picks the option selected before again and
  * reloads the page to see it back, and opens the API key form of bb
  * harness's first provider that takes a key (nothing is saved). On a bb given
- * with --base nothing is turned on and no option is picked; its agent
- * threads and dialogs still run there unless --no-threads.
+ * with --base neither experiment is turned on, no pool token is minted and
+ * no option is picked; its agent threads and dialogs (and the plugins they
+ * enable) still run there unless --no-threads.
  *
  * With agent threads, after every screen of every language, it opens bb's
  * dialogs and menus in each language (tools/livecheck-dialogs.mjs): thread
@@ -1086,7 +1087,8 @@ async function expandAll(page, selector, where) {
     opened += 1;
   }
   if (!opened) problem(`${where}: nothing to expand (${selector})`);
-  await settle(page);
+  // As on the route's first load: without it the screen is not scored.
+  if (!(await settle(page))) throw new Error("no translated label appeared after expanding");
 }
 
 /** Marks the panel being checked, and the ones that were there before it opened. */
@@ -1117,8 +1119,9 @@ async function expectLabels(page, code, labels, where) {
  * A single-select menu of a route (ROUTE_STEPS `selects`): the open menu is
  * scored as the screen `<screen>-<name>`; with `change` (the check's own
  * throwaway bb) every option is then picked once and the trigger checked for
- * clipped labels with it. Whatever happens, the option selected before is
- * picked again at the end, and `reopen` (the route loaded anew) shows that
+ * clipped labels with it. Once another option was clicked, whatever happens
+ * next, the option selected before is picked again at the end (unless the
+ * trigger shows it already), and `reopen` (the route loaded anew) shows that
  * bb kept it; that it did not is a problem of its own.
  *
  * The trigger is looked up by its label every time, not held: bb may put a
@@ -1134,12 +1137,21 @@ async function checkSelect(page, { label, name }, screen, { code, width, record,
   const items = page.locator(MENU_ITEMS);
   /** The label the trigger shows now; null without a trigger. */
   const showing = async () => (await page.evaluate(readSelect, [triggers, null])).current;
-  /** Until the trigger shows `want`, in the plugin's words. */
+  /**
+   * Until the trigger can be used and shows `want`, in the plugin's words.
+   * While its settings load bb shows the default on a disabled trigger, and
+   * keeps it there when they fail to load: that is not what bb saved.
+   */
   const showsSoon = (want) =>
-    page.waitForFunction(`(${readSelect})(${JSON.stringify([triggers, null])}).current === ${JSON.stringify(want)}`, undefined, {
-      timeout: 5000,
-      polling: 200,
-    });
+    page.waitForFunction(
+      `(() => {
+        const button = document.querySelector(${JSON.stringify(triggers)});
+        const usable = Boolean(button && !button.disabled && button.getAttribute("aria-disabled") !== "true" && button.getClientRects().length);
+        return usable && (${readSelect})(${JSON.stringify([triggers, null])}).current === ${JSON.stringify(want)};
+      })()`,
+      undefined,
+      { timeout: 5000, polling: 200 },
+    );
   let shown = null;
   const open = async () => {
     await trigger.click({ timeout: 5000 });
@@ -1160,13 +1172,21 @@ async function checkSelect(page, { label, name }, screen, { code, width, record,
   };
   let titles = [];
   let before = null;
+  // `changed`: an option other than the selected one was clicked, so the
+  // one selected before has to come back. `selected`: what the trigger
+  // shows now, null while a pick is under way or failed.
   let changed = false;
+  let selected = null;
   const pick = async (index) => {
     await open();
-    changed = true;
+    if (titles[index] !== selected) {
+      changed = true;
+      selected = null;
+    }
     await items.nth(index).click({ timeout: 5000 });
     await closed();
     await showsSoon(titles[index]);
+    selected = titles[index];
     await page.waitForTimeout(300);
   };
   try {
@@ -1185,13 +1205,17 @@ async function checkSelect(page, { label, name }, screen, { code, width, record,
       problem(`${where}: the selected option ("${before}") is not in the menu; no option picked`);
       return;
     }
+    selected = before;
     let clipped = 0;
     for (let index = 0; index < titles.length; index += 1) {
       await pick(index);
       clipped += await clipsOf(`${screen}-${name}-${index + 1}`, triggers);
       // Still this option: bb did not take the choice back while it was measured.
       const after = await showing();
-      if (after !== titles[index]) throw new Error(`the trigger went back to "${after}" while option ${index + 1} was measured`);
+      if (after !== titles[index]) {
+        selected = null;
+        throw new Error(`the trigger went back to "${after}" while option ${index + 1} was measured`);
+      }
     }
     log(`${code} ${`${screen}-${name}-1…${titles.length}@${width}`.padEnd(52)} each option picked, clipped ${clipped}`);
   } catch (error) {
@@ -1201,7 +1225,7 @@ async function checkSelect(page, { label, name }, screen, { code, width, record,
     if (changed) {
       try {
         await page.waitForTimeout(500);
-        await pick(titles.indexOf(before));
+        if (selected !== before) await pick(titles.indexOf(before));
         // bb saved it: the route loaded anew shows it too.
         await reopen();
         await showsSoon(before);

@@ -39,9 +39,10 @@ export const DEFAULT_ROUTES = Object.freeze([
 /**
  * What tools/livecheck.mjs turns on in its throwaway bb before the screens,
  * so that the settings of bb's experiments are there to check (#328); on a
- * bb given with --base nothing is turned on. `experiments`: keys of `bb settings
- * experiment <key> true` (Settings → Experiments); `plugins`: built-in
- * plugins bb ships switched off (`bb plugin enable <id>`).
+ * bb given with --base none of it is turned on and no pool token is minted.
+ * `experiments`: keys of `bb settings experiment <key> true` (Settings →
+ * Experiments); `plugins`: built-in plugins bb ships switched off
+ * (`bb plugin enable <id>`).
  */
 export const EXPERIMENTS = Object.freeze({
   experiments: Object.freeze(["bbHarness"]),

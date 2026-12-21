@@ -2238,9 +2238,10 @@ every option once so that the select's fixed width is checked with each
 label, then picks the option selected before again and reloads the page to
 see that bb kept it, and opens the API key form of bb harness's first model
 provider that takes a key, without saving anything (`ROUTE_STEPS`). On a bb
-given with `--base` nothing is turned on and no option is picked (the
-experiments must be on there already; its agent threads and dialogs still
-run unless `--no-threads`). Visible: the account selection, the switch
+given with `--base` neither experiment is turned on, no pool token is minted
+and no option is picked (the experiments must be on there already; its agent
+threads and dialogs, and the plugins they enable, still run unless
+`--no-threads`). Visible: the account selection, the switch
 threshold, the machine token ("issued … · never used"), the empty pool with
 its sign-in buttons, and bb harness's configuration and model providers, not
 signed in. Not visible: pool accounts (they need a real login, and every
