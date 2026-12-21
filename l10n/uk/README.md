@@ -55,12 +55,12 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 227 |
-| hints with the name their place shows | 65 |
+| templates | 239 |
+| hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 24 |
-| sentences translated as one unit | 82 |
+| sentences translated as one unit | 84 |
 | window titles | 40 |
 
 ## Strings
@@ -318,6 +318,18 @@ examples of the numbers it is used for.
 | `{n}` of `{n2}` changed files match the filter | Змінених файлів, що відповідають фільтру: `{n}` з `{n2}` |
 | `{n}` of `{n2}`+ changed files match the filter | Змінених файлів, що відповідають фільтру: `{n}` з `{n2}`+ |
 | No files match “`{name}`” | Немає файлів, що відповідають «`{name}`» |
+| `{n}` star<br>`{n}` stars | **1, 21, 31:** `{n}` зірка<br>**2, 3, 4:** `{n}` зірки<br>**0, 5, 6:** `{n}` зірок<br>**0.5:** `{n}` зірки |
+| `{n}`K stars | `{n}`K зірок |
+| `{n}`M stars | `{n}`M зірок |
+| `{n}`K installs | `{n}`K встановлень |
+| `{n}`M installs | `{n}`M встановлень |
+| No skills match "`{name}`" | Немає навичок, що відповідають «`{name}`» |
+| No skills match "`{name}`" with these filters. | Немає навичок, що відповідають «`{name}`» з цими фільтрами. |
+| No skills.sh resources match "`{name}`" | Немає ресурсів skills.sh, що відповідають «`{name}`» |
+| No plugins match "`{name}`" | Немає плагінів, що відповідають «`{name}`» |
+| No plugins match "`{name}`" with these filters. | Немає плагінів, що відповідають «`{name}`» з цими фільтрами. |
+| Delete "`{name}`" from its current location? This cannot be undone. | Видалити «`{name}`» з поточного розташування? Цю дію не можна скасувати. |
+| `{n}` plugins listed. Adding a marketplace installs nothing. | Плагінів у каталозі: `{n}`. Додавання маркетплейсу нічого не встановлює. |
 
 ## Hints with the name their place shows
 
@@ -345,11 +357,11 @@ in its place, never for another label of the same shape.
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Перемістити проєкт «`{name}`» |
 | `{name}` actions | a folder's row on a project's settings page | Дії з текою «`{name}`» |
 | `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | Дії з робочою копією на машині «`{name}`» |
-| `{name}` actions | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Дії з плагіном «`{name}`» |
-| Enable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Увімкнути плагін «`{name}`» |
-| Disable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Вимкнути плагін «`{name}`» |
-| `{name}` settings | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Налаштування плагіна «`{name}`» |
-| Open `{name}` details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Подробиці про плагін «`{name}`» |
+| `{name}` actions | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Дії з плагіном «`{name}`» |
+| Enable `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Увімкнути плагін «`{name}`» |
+| Disable `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Вимкнути плагін «`{name}`» |
+| `{name}` settings | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Налаштування плагіна «`{name}`» |
+| Open `{name}` details | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Подробиці про плагін «`{name}`» |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | Машина: `{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готові робочі дерева проєкту «`{name}`» |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Готові робочі дерева проєкту «`{name}`» на машині «`{name2}`» |
@@ -365,25 +377,25 @@ in its place, never for another label of the same shape.
 | Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | Видалити обліковий запис «`{name}`»? |
 | Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Увійти знову в обліковий запис «`{name}`» |
 | Open `{name}` | an MCP connection's row | Відкрити MCP-підключення «`{name}`» |
-| `{name}` actions | the header of a skill's page and its card in the skills registry | Дії з навичкою «`{name}`» |
+| `{name}` actions | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Дії з навичкою «`{name}`» |
 | Enable `{name}` | an automation's row and the header of its page | Увімкнути автоматизацію «`{name}`» |
 | Disable `{name}` | an automation's row and the header of its page | Вимкнути автоматизацію «`{name}`» |
 | Enable `{name}`. {label} | an automation's row and the header of its page | Увімкнути автоматизацію «`{name}`». {label} |
 | Disable `{name}`. {label} | an automation's row and the header of its page | Вимкнути автоматизацію «`{name}`». {label} |
 | `{name}` actions | an automation's row and the header of its page | Дії з автоматизацією «`{name}`» |
-| `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Подробиці про плагін «`{name}`» |
-| View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Подробиці про плагін «`{name}`» |
-| Install `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Встановити плагін «`{name}`» |
-| Install `{name}` — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Встановити плагін «`{name}`» — {label} |
-| `{name}` installed | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Плагін «`{name}`» встановлено |
-| `{name}` installed — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Плагін «`{name}`» встановлено — {label} |
-| Cancel installing `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Скасувати встановлення плагіна «`{name}`» |
-| Cancelling `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Встановлення плагіна «`{name}`» скасовується |
-| Installing `{name}`. Click to cancel. | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Встановлюється плагін «`{name}`». Натисни, щоб скасувати. |
-| Cancelling the `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Встановлення плагіна «`{name}`» скасовується |
-| View details for `{name}` | the header of a skill's page and its card in the skills registry | Подробиці про навичку «`{name}`» |
-| Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | Форкнути «`{name}`» у нову навичку bb |
-| Fork `{name}` | the header of a skill's page and its card in the skills registry | Форкнути «`{name}`» |
+| `{name}` plugin details | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Подробиці про плагін «`{name}`» |
+| View details for `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Подробиці про плагін «`{name}`» |
+| Install `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Встановити плагін «`{name}`» |
+| Install `{name}` — {label} | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Встановити плагін «`{name}`» — {label} |
+| `{name}` installed | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Плагін «`{name}`» встановлено |
+| `{name}` installed — {label} | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Плагін «`{name}`» встановлено — {label} |
+| Cancel installing `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Скасувати встановлення плагіна «`{name}`» |
+| Cancelling `{name}` install | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Встановлення плагіна «`{name}`» скасовується |
+| Installing `{name}`. Click to cancel. | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Встановлюється плагін «`{name}`». Натисни, щоб скасувати. |
+| Cancelling the `{name}` install | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Встановлення плагіна «`{name}`» скасовується |
+| View details for `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Подробиці про навичку «`{name}`» |
+| Fork `{name}` into a new bb skill | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Форкнути «`{name}`» у нову навичку bb |
+| Fork `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Форкнути «`{name}`» |
 | Reorder `{name}` | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Перемістити «`{name}`» |
 | Show `{name}` in sidebar | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Показати «`{name}`» на бічній панелі |
 | Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Показати «`{name}`» на нижній панелі |
@@ -393,9 +405,28 @@ in its place, never for another label of the same shape.
 | `{name}` update required | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | Потрібне оновлення `{name}` |
 | Install `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | Встановити `{name}` |
 | Update `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | Оновити `{name}` |
-| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Увімкнути маркетплейс «`{name}`» |
-| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Оновити маркетплейс «`{name}`» |
-| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Прибрати маркетплейс «`{name}`» |
+| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Увімкнути маркетплейс «`{name}`» |
+| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Оновити маркетплейс «`{name}`» |
+| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Прибрати маркетплейс «`{name}`» |
+| Copy skill path: `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Копіювати шлях навички: `{name}` |
+| Open `{name}` in a new tab | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Відкрити `{name}` у новій вкладці |
+| Read by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Читають: `{name}` |
+| Bundled with `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Постачається з `{name}` |
+| by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | від `{name}` |
+| Failed to load `{name}`. | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Не вдалося завантажити `{name}`. |
+| Loading `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Завантаження навички «`{name}`» |
+| `{name}` is BB Official | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Навичка «`{name}`»: BB Official |
+| `{name}` is shared by {label} | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Навичка «`{name}`» спільна для {label} |
+| `{name}` is imported from {label} | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Навичку «`{name}`» імпортовано з {label} |
+| `{name}` is included with `{name2}` plugin, read by {label} | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Навичка «`{name}`» входить до плагіна «`{name2}`», її читають {label} |
+| `{name}` is included with `{name2}` ({label} plugin) | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Навичка «`{name}`» входить до плагіна «`{name2}`» (плагін {label}) |
+| Disable `{name}` (error, not running) | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Вимкнути плагін «`{name}`» (помилка, не запущено) |
+| Disable `{name}` (incompatible, not running) | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Вимкнути плагін «`{name}`» (несумісний, не запущено) |
+| Disable `{name}` (missing, not running) | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Вимкнути плагін «`{name}`» (відсутній, не запущено) |
+| Turn on `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Увімкнути плагін «`{name}`» |
+| Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Вимкнути плагін «`{name}`» |
+| Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Маркетплейс «`{name}`» додано |
+| Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Прибрати маркетплейс «`{name}`»? |
 
 ## The sidebar's usage panel
 
@@ -567,6 +598,8 @@ Lines of the English column are spellings of the same sentence.
 | used │ `{n}` min ago | використано │ `{n}` хв тому | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under an hour |
 | used │ `{n}`h ago | використано │ `{n}` год тому | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under a day |
 | used │ `{n}`d ago | використано │ `{n}` дн. тому | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
+| Included with │ `{name}` plugin. | Входить до │ плагіна «`{name}`». | skills plugin: the tooltip of a skill's "Included" badge, "Included with", the plugin's icon, then bb's words for the plugin's id and " plugin." (#245) |
+| Included with │ `{name}` plugin, read by `{name2}`. | Входить до │ плагіна «`{name}`», читають: `{name2}`. | skills plugin: the tooltip of a shared skill's "Included" badge, "Included with", an icon, then the plugin and the providers that read the skill (#245) |
 
 ## Window titles
 

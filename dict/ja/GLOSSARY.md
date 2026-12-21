@@ -440,6 +440,23 @@ format is described in the README ("Templates with numbers and names").
     「インストール済みのバージョンは {name} です。より新しいバージョンが必要です。」, 「バージョン {name} 以上が必要です。」; the
     provider's name as written.
 
+11. **The skills plugin's texts and the plugin switches** (#245, #246):
+    a skill's badge 「スキル「{name}」は BB Official です」, 「スキル「{name}」は {label} で共有されています」, 「スキル「{name}」は {label} からインポートされました」, 「スキル「{name}」はプラグイン「{name2}」に同梱され、{label} が読み取ります」, 「スキル「{name}」はプラグイン「{name2}」（{label} のプラグイン）に同梱されています」
+    (`{name}` is the skill, `{name2}` bb's words for the plugin it comes
+    with, `{label}` the providers, all as written); the badge's tooltip
+    「同梱元：プラグイン「{name}」。」, 「同梱元：プラグイン「{name}」。{name2} が読み取ります。」 (rows), 「読み取るプロバイダー：{name}」, and a
+    provider's skill's menu 「{name} に同梱」; the registry card's byline 「提供元：{name}」
+    (the source as written), its counts 「{n}件のスター」, 「{n}K件のインストール」 and bb's short
+    forms 「{n}K件のスター」, 「{n}M件のインストール」 (one form: a thousand of anything), the
+    placeholder 「スキル「{name}」を読み込み中」, a file's note 「{name} を読み込めませんでした。」, the path's hints
+    「スキルのパスをコピー：{name}」, 「{name} を新しいタブで開く」, the delete dialog 「「{name}」を現在の場所から削除しますか？この操作は取り消せません。」, and a person's
+    search 「「{name}」に一致するスキルはありません」, 「これらのフィルターで「{name}」に一致するスキルはありません。」, 「「{name}」に一致する skills.sh のリソースはありません」, 「「{name}」に一致するプラグインはありません」. A plugin's switch that
+    bb words with its id says the plugin's name as its card or heading shows
+    it: 「プラグイン「{name}」を無効にする（エラー、停止中）」 (also with 「incompatible」 and 「missing」); the
+    first-run guide's cards 「プラグイン「{name}」をオンにする」, 「プラグイン「{name}」をオフにする」. A marketplace's toast
+    「マーケットプレイス「{name}」を追加しました」 with 「{n}件のプラグインが掲載されています。マーケットプレイスを追加しても何もインストールされません。」, and its remove dialog 「マーケットプレイス「{name}」を削除しますか？」 (the
+    marketplace's name as written).
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/ja/rows.json`;

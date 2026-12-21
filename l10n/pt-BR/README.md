@@ -55,12 +55,12 @@ generated from the dictionary files named in the column File by
 | same as English | 45 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 226 |
-| hints with the name their place shows | 65 |
+| templates | 238 |
+| hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 24 |
-| sentences translated as one unit | 91 |
+| sentences translated as one unit | 93 |
 | window titles | 39 |
 
 ## Strings
@@ -317,6 +317,18 @@ examples of the numbers it is used for.
 | `{n}` of `{n2}` changed files match the filter | Arquivos alterados que correspondem ao filtro: `{n}` de `{n2}` |
 | `{n}` of `{n2}`+ changed files match the filter | Arquivos alterados que correspondem ao filtro: `{n}` de `{n2}`+ |
 | No files match “`{name}`” | Nenhum arquivo corresponde a “`{name}`” |
+| `{n}` star<br>`{n}` stars | **0, 1:** `{n}` estrela<br>**1000000, 2, 3, 4:** `{n}` estrelas |
+| `{n}`K stars | `{n}`K estrelas |
+| `{n}`M stars | `{n}`M de estrelas |
+| `{n}`K installs | `{n}`K instalações |
+| `{n}`M installs | `{n}`M de instalações |
+| No skills match "`{name}`" | Nenhuma habilidade corresponde a “`{name}`” |
+| No skills match "`{name}`" with these filters. | Nenhuma habilidade corresponde a “`{name}`” com estes filtros. |
+| No skills.sh resources match "`{name}`" | Nenhum recurso do skills.sh corresponde a “`{name}`” |
+| No plugins match "`{name}`" | Nenhum plugin corresponde a “`{name}`” |
+| No plugins match "`{name}`" with these filters. | Nenhum plugin corresponde a “`{name}`” com estes filtros. |
+| Delete "`{name}`" from its current location? This cannot be undone. | Excluir “`{name}`” do local atual? Esta ação não pode ser desfeita. |
+| `{n}` plugins listed. Adding a marketplace installs nothing. | **0, 1:** `{n}` plugin listado. Adicionar um marketplace não instala nada.<br>**1000000, 2, 3, 4:** `{n}` plugins listados. Adicionar um marketplace não instala nada. |
 
 ## Hints with the name their place shows
 
@@ -344,11 +356,11 @@ in its place, never for another label of the same shape.
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | Reordenar o projeto “`{name}`” |
 | `{name}` actions | a folder's row on a project's settings page | Ações da pasta “`{name}`” |
 | `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | Ações da cópia local na máquina “`{name}`” |
-| `{name}` actions | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Ações do plugin “`{name}`” |
-| Enable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Ativar o plugin “`{name}`” |
-| Disable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Desativar o plugin “`{name}`” |
-| `{name}` settings | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Ajustes do plugin “`{name}`” |
-| Open `{name}` details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Ver detalhes do plugin “`{name}`” |
+| `{name}` actions | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Ações do plugin “`{name}`” |
+| Enable `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Ativar o plugin “`{name}`” |
+| Disable `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Desativar o plugin “`{name}`” |
+| `{name}` settings | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Ajustes do plugin “`{name}`” |
+| Open `{name}` details | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Ver detalhes do plugin “`{name}`” |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | Máquina: `{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees prontos do projeto “`{name}`” |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | Worktrees prontos do projeto “`{name}`” na máquina “`{name2}`” |
@@ -364,25 +376,25 @@ in its place, never for another label of the same shape.
 | Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | Remover a conta “`{name}`”? |
 | Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | Entrar de novo na conta “`{name}`” |
 | Open `{name}` | an MCP connection's row | Abrir a conexão MCP “`{name}`” |
-| `{name}` actions | the header of a skill's page and its card in the skills registry | Ações da habilidade “`{name}`” |
+| `{name}` actions | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Ações da habilidade “`{name}`” |
 | Enable `{name}` | an automation's row and the header of its page | Ativar a automação “`{name}`” |
 | Disable `{name}` | an automation's row and the header of its page | Desativar a automação “`{name}`” |
 | Enable `{name}`. {label} | an automation's row and the header of its page | Ativar a automação “`{name}`”. {label} |
 | Disable `{name}`. {label} | an automation's row and the header of its page | Desativar a automação “`{name}`”. {label} |
 | `{name}` actions | an automation's row and the header of its page | Ações da automação “`{name}`” |
-| `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Ver detalhes do plugin “`{name}`” |
-| View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Ver detalhes do plugin “`{name}`” |
-| Install `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Instalar o plugin “`{name}`” |
-| Install `{name}` — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Instalar o plugin “`{name}`” — {label} |
-| `{name}` installed | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Plugin “`{name}`” instalado |
-| `{name}` installed — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Plugin “`{name}`” instalado — {label} |
-| Cancel installing `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Cancelar a instalação do plugin “`{name}`” |
-| Cancelling `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Cancelando a instalação do plugin “`{name}`” |
-| Installing `{name}`. Click to cancel. | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Instalando o plugin “`{name}`”. Clique para cancelar. |
-| Cancelling the `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | Cancelando a instalação do plugin “`{name}`” |
-| View details for `{name}` | the header of a skill's page and its card in the skills registry | Ver detalhes da habilidade “`{name}`” |
-| Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | Fazer fork de “`{name}`” numa nova habilidade do bb |
-| Fork `{name}` | the header of a skill's page and its card in the skills registry | Fazer fork de “`{name}`” |
+| `{name}` plugin details | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Ver detalhes do plugin “`{name}`” |
+| View details for `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Ver detalhes do plugin “`{name}`” |
+| Install `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Instalar o plugin “`{name}`” |
+| Install `{name}` — {label} | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Instalar o plugin “`{name}`” — {label} |
+| `{name}` installed | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Plugin “`{name}`” instalado |
+| `{name}` installed — {label} | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Plugin “`{name}`” instalado — {label} |
+| Cancel installing `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Cancelar a instalação do plugin “`{name}`” |
+| Cancelling `{name}` install | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Cancelando a instalação do plugin “`{name}`” |
+| Installing `{name}`. Click to cancel. | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Instalando o plugin “`{name}`”. Clique para cancelar. |
+| Cancelling the `{name}` install | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Cancelando a instalação do plugin “`{name}`” |
+| View details for `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Ver detalhes da habilidade “`{name}`” |
+| Fork `{name}` into a new bb skill | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Fazer fork de “`{name}`” numa nova habilidade do bb |
+| Fork `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Fazer fork de “`{name}`” |
 | Reorder `{name}` | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Reordenar “`{name}`” |
 | Show `{name}` in sidebar | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Mostrar “`{name}`” na barra lateral |
 | Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | Mostrar “`{name}`” no rodapé |
@@ -392,9 +404,28 @@ in its place, never for another label of the same shape.
 | `{name}` update required | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | Atualização necessária de `{name}` |
 | Install `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | Instalar `{name}` |
 | Update `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | Atualizar `{name}` |
-| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Ativar o marketplace “`{name}`” |
-| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Atualizar o marketplace “`{name}`” |
-| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | Remover o marketplace “`{name}`” |
+| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Ativar o marketplace “`{name}`” |
+| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Atualizar o marketplace “`{name}`” |
+| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Remover o marketplace “`{name}`” |
+| Copy skill path: `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Copiar caminho da habilidade: `{name}` |
+| Open `{name}` in a new tab | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Abrir `{name}` em uma nova aba |
+| Read by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Lida por `{name}` |
+| Bundled with `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Incluída com `{name}` |
+| by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | de `{name}` |
+| Failed to load `{name}`. | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Falha ao carregar `{name}`. |
+| Loading `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | Carregando a habilidade “`{name}`” |
+| `{name}` is BB Official | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | A habilidade “`{name}`” é BB Official |
+| `{name}` is shared by {label} | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | A habilidade “`{name}`” é compartilhada por {label} |
+| `{name}` is imported from {label} | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | A habilidade “`{name}`” foi importada de {label} |
+| `{name}` is included with `{name2}` plugin, read by {label} | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | A habilidade “`{name}`” vem incluída no plugin “`{name2}`”, lida por {label} |
+| `{name}` is included with `{name2}` ({label} plugin) | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | A habilidade “`{name}`” vem incluída no plugin “`{name2}`” (plugin do {label}) |
+| Disable `{name}` (error, not running) | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Desativar o plugin “`{name}`” (erro, não está rodando) |
+| Disable `{name}` (incompatible, not running) | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Desativar o plugin “`{name}`” (incompatível, não está rodando) |
+| Disable `{name}` (missing, not running) | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Desativar o plugin “`{name}`” (ausente, não está rodando) |
+| Turn on `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Ativar o plugin “`{name}`” |
+| Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Desativar o plugin “`{name}`” |
+| Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Marketplace “`{name}`” adicionado |
+| Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Remover o marketplace “`{name}`”? |
 
 ## The sidebar's usage panel
 
@@ -575,6 +606,8 @@ Lines of the English column are spellings of the same sentence.
 | used │ `{n}` min ago | usada │ há `{n}` min | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under an hour |
 | used │ `{n}`h ago | usada │ há `{n}` h | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under a day |
 | used │ `{n}`d ago | usada │ há `{n}` d | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
+| Included with │ `{name}` plugin. | Incluída com │ o plugin “`{name}`”. | skills plugin: the tooltip of a skill's "Included" badge, "Included with", the plugin's icon, then bb's words for the plugin's id and " plugin." (#245) |
+| Included with │ `{name}` plugin, read by `{name2}`. | Incluída com │ o plugin “`{name}`”, lida por `{name2}`. | skills plugin: the tooltip of a shared skill's "Included" badge, "Included with", an icon, then the plugin and the providers that read the skill (#245) |
 
 ## Window titles
 

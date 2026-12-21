@@ -501,6 +501,23 @@ format is described in the README ("Templates with numbers and names").
 |---|---|---|---|
 | New | the divider above unread messages (`ancestorAriaLabel` "New messages") | 新訊息 | 新 (a new file, a new plugin) |
 
+11. **The skills plugin's texts and the plugin switches** (#245, #246):
+    a skill's badge 「技能「{name}」為 BB Official」, 「技能「{name}」由 {label} 共用」, 「技能「{name}」匯入自 {label}」, 「技能「{name}」包含於外掛「{name2}」，由 {label} 讀取」, 「技能「{name}」包含於外掛「{name2}」（{label} 外掛）」
+    (`{name}` is the skill, `{name2}` bb's words for the plugin it comes
+    with, `{label}` the providers, all as written); the badge's tooltip
+    「包含於外掛「{name}」。」, 「包含於外掛「{name}」，由 {name2} 讀取。」 (rows), 「讀取的提供者：{name}」, and a
+    provider's skill's menu 「隨 {name} 附帶」; the registry card's byline 「來自 {name}」
+    (the source as written), its counts 「{n} 個星號」, 「{n}K 次安裝」 and bb's short
+    forms 「{n}K 個星號」, 「{n}M 次安裝」 (one form: a thousand of anything), the
+    placeholder 「正在載入技能「{name}」」, a file's note 「無法載入 {name}。」, the path's hints
+    「複製技能路徑：{name}」, 「在新分頁中開啟 {name}」, the delete dialog 「要從目前位置刪除「{name}」嗎？此操作無法復原。」, and a person's
+    search 「沒有與「{name}」相符的技能」, 「在這些篩選條件下沒有與「{name}」相符的技能。」, 「沒有與「{name}」相符的 skills.sh 資源」, 「沒有與「{name}」相符的外掛」. A plugin's switch that
+    bb words with its id says the plugin's name as its card or heading shows
+    it: 「停用外掛「{name}」（錯誤，未執行）」 (also with 「incompatible」 and 「missing」); the
+    first-run guide's cards 「開啟外掛「{name}」」, 「關閉外掛「{name}」」. A marketplace's toast
+    「已新增外掛市集「{name}」」 with 「已列出 {n} 個外掛。新增外掛市集不會安裝任何內容。」, and its remove dialog 「要移除外掛市集「{name}」嗎？」 (the
+    marketplace's name as written).
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/zh-TW/rows.json`;

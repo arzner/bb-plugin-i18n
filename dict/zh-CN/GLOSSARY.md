@@ -386,6 +386,23 @@ format is described in the README ("Templates with numbers and names").
     {name}。”, and bb's version sentence after it “已安装 {name}；需要 {name2} 或更高版本。”,
     “已安装 {name}；需要更新的版本。”, “需要 {name} 或更高版本。”; the provider's name as written.
 
+11. **The skills plugin's texts and the plugin switches** (#245, #246):
+    a skill's badge “技能“{name}”为 BB Official”, “技能“{name}”由 {label} 共享”, “技能“{name}”导入自 {label}”, “技能“{name}”包含于插件“{name2}”，由 {label} 读取”, “技能“{name}”包含于插件“{name2}”（{label} 插件）”
+    (`{name}` is the skill, `{name2}` bb's words for the plugin it comes
+    with, `{label}` the providers, all as written); the badge's tooltip
+    “包含于插件“{name}”。”, “包含于插件“{name}”，由 {name2} 读取。” (rows), “读取的提供商：{name}”, and a
+    provider's skill's menu “随 {name} 附带”; the registry card's byline “来自 {name}”
+    (the source as written), its counts “{n} 个星标”, “{n}K 次安装” and bb's short
+    forms “{n}K 个星标”, “{n}M 次安装” (one form: a thousand of anything), the
+    placeholder “正在加载技能“{name}””, a file's note “无法加载 {name}。”, the path's hints
+    “复制技能路径：{name}”, “在新标签页中打开 {name}”, the delete dialog “要从当前位置删除“{name}”吗？此操作无法撤销。”, and a person's
+    search “没有与“{name}”匹配的技能”, “在这些筛选条件下没有与“{name}”匹配的技能。”, “没有与“{name}”匹配的 skills.sh 资源”, “没有与“{name}”匹配的插件”. A plugin's switch that
+    bb words with its id says the plugin's name as its card or heading shows
+    it: “停用插件“{name}”（错误，未运行）” (also with “incompatible” and “missing”); the
+    first-run guide's cards “开启插件“{name}””, “关闭插件“{name}””. A marketplace's toast
+    “已添加插件市场“{name}”” with “已列出 {n} 个插件。添加插件市场不会安装任何内容。”, and its remove dialog “要移除插件市场“{name}”吗？” (the
+    marketplace's name as written).
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/zh-CN/rows.json`;

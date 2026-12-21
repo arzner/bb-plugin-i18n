@@ -55,11 +55,11 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 228 |
-| hints with the name their place shows | 65 |
+| templates | 240 |
+| hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 83 |
+| sentences translated as one unit | 85 |
 | window titles | 40 |
 
 ## Strings
@@ -316,6 +316,18 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` of `{n2}` changed files match the filter | 変更されたファイル `{n2}` 件中 `{n}` 件がフィルターに一致しています |
 | `{n}` of `{n2}`+ changed files match the filter | 変更されたファイル `{n2}`+ 件中 `{n}` 件がフィルターに一致しています |
 | No files match “`{name}`” | 「`{name}`」に一致するファイルはありません |
+| `{n}` star<br>`{n}` stars | `{n}`件のスター |
+| `{n}`K stars | `{n}`K件のスター |
+| `{n}`M stars | `{n}`M件のスター |
+| `{n}`K installs | `{n}`K件のインストール |
+| `{n}`M installs | `{n}`M件のインストール |
+| No skills match "`{name}`" | 「`{name}`」に一致するスキルはありません |
+| No skills match "`{name}`" with these filters. | これらのフィルターで「`{name}`」に一致するスキルはありません。 |
+| No skills.sh resources match "`{name}`" | 「`{name}`」に一致する skills.sh のリソースはありません |
+| No plugins match "`{name}`" | 「`{name}`」に一致するプラグインはありません |
+| No plugins match "`{name}`" with these filters. | これらのフィルターで「`{name}`」に一致するプラグインはありません。 |
+| Delete "`{name}`" from its current location? This cannot be undone. | 「`{name}`」を現在の場所から削除しますか？この操作は取り消せません。 |
+| `{n}` plugins listed. Adding a marketplace installs nothing. | `{n}`件のプラグインが掲載されています。マーケットプレイスを追加しても何もインストールされません。 |
 
 ## Hints with the name their place shows
 
@@ -343,11 +355,11 @@ in its place, never for another label of the same shape.
 | Reorder `{name}` | a project's row in Settings → Projects with the handle that reorders it, and its settings page | プロジェクト「`{name}`」を並べ替え |
 | `{name}` actions | a folder's row on a project's settings page | フォルダー「`{name}`」の操作 |
 | `{name}` checkout actions | the menu of a machine's checkout on a project's settings page (the machine's name) | マシン「`{name}`」の作業コピーの操作 |
-| `{name}` actions | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の操作 |
-| Enable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」を有効にする |
-| Disable `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」を無効にする |
-| `{name}` settings | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の設定 |
-| Open `{name}` details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の詳細を開く |
+| `{name}` actions | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の操作 |
+| Enable `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」を有効にする |
+| Disable `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」を無効にする |
+| `{name}` settings | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の設定 |
+| Open `{name}` details | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の詳細を開く |
 | Machine: `{name}` | the machine a terminal starts on: a new tab's "Start terminal" and a file preview's header | マシン：`{name}` |
 | `{name}` warm worktrees | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | プロジェクト「`{name}`」の準備済みワークツリー |
 | `{name}` warm worktrees on `{name2}` | a project's warm worktrees in Settings → Plugins → Worktree, its count menus and folder checkboxes (the project's name first, then the machine's, the folder's last) | マシン「`{name2}`」上のプロジェクト「`{name}`」の準備済みワークツリー |
@@ -363,25 +375,25 @@ in its place, never for another label of the same shape.
 | Remove `{name}`? | an account's row in the Account Pooler and the titles of its dialogs (its label) | アカウント「`{name}`」を削除しますか？ |
 | Sign in again to `{name}` | an account's row in the Account Pooler and the titles of its dialogs (its label) | アカウント「`{name}`」にもう一度サインイン |
 | Open `{name}` | an MCP connection's row | MCP 接続「`{name}`」を開く |
-| `{name}` actions | the header of a skill's page and its card in the skills registry | スキル「`{name}`」の操作 |
+| `{name}` actions | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | スキル「`{name}`」の操作 |
 | Enable `{name}` | an automation's row and the header of its page | オートメーション「`{name}`」を有効にする |
 | Disable `{name}` | an automation's row and the header of its page | オートメーション「`{name}`」を無効にする |
 | Enable `{name}`. {label} | an automation's row and the header of its page | オートメーション「`{name}`」を有効にする。{label} |
 | Disable `{name}`. {label} | an automation's row and the header of its page | オートメーション「`{name}`」を無効にする。{label} |
 | `{name}` actions | an automation's row and the header of its page | オートメーション「`{name}`」の操作 |
-| `{name}` plugin details | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の詳細を開く |
-| View details for `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の詳細を見る |
-| Install `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」をインストール |
-| Install `{name}` — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」をインストール（{label}） |
-| `{name}` installed | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」はインストール済み |
-| `{name}` installed — {label} | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」はインストール済み（{label}） |
-| Cancel installing `{name}` | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」のインストールをキャンセル |
-| Cancelling `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」のインストールをキャンセルしています |
-| Installing `{name}`. Click to cancel. | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」をインストールしています。クリックするとキャンセルします。 |
-| Cancelling the `{name}` install | the header of a plugin's page, its card in the catalog (its install button too), its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」のインストールをキャンセルしています |
-| View details for `{name}` | the header of a skill's page and its card in the skills registry | スキル「`{name}`」の詳細を見る |
-| Fork `{name}` into a new bb skill | the header of a skill's page and its card in the skills registry | 「`{name}`」を新しい bb スキルとしてフォーク |
-| Fork `{name}` | the header of a skill's page and its card in the skills registry | 「`{name}`」をフォーク |
+| `{name}` plugin details | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の詳細を開く |
+| View details for `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」の詳細を見る |
+| Install `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」をインストール |
+| Install `{name}` — {label} | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」をインストール（{label}） |
+| `{name}` installed | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」はインストール済み |
+| `{name}` installed — {label} | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」はインストール済み（{label}） |
+| Cancel installing `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」のインストールをキャンセル |
+| Cancelling `{name}` install | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」のインストールをキャンセルしています |
+| Installing `{name}`. Click to cancel. | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」をインストールしています。クリックするとキャンセルします。 |
+| Cancelling the `{name}` install | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」のインストールをキャンセルしています |
+| View details for `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | スキル「`{name}`」の詳細を見る |
+| Fork `{name}` into a new bb skill | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 「`{name}`」を新しい bb スキルとしてフォーク |
+| Fork `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 「`{name}`」をフォーク |
 | Reorder `{name}` | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 「`{name}`」を並べ替え |
 | Show `{name}` in sidebar | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 「`{name}`」をサイドバーに表示 |
 | Show `{name}` in footer | the handle of a row in a list sorted by dragging and the row's checkbox, switch or button beside it: the sidebar's and the footer's customize lists, the new tab page's actions, Settings → Sidebar footer, the providers (the row's label as it shows it) | 「`{name}`」をフッターに表示 |
@@ -391,9 +403,28 @@ in its place, never for another label of the same shape.
 | `{name}` update required | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` のアップデートが必要です |
 | Install `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` をインストール |
 | Update `{name}` | the compose area's notice for the chosen provider when its CLI is missing or too old: its title and its button (the provider's name) | `{name}` を更新 |
-| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | マーケットプレイス「`{name}`」を有効にする |
-| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | マーケットプレイス「`{name}`」を更新 |
-| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces (its display name) | マーケットプレイス「`{name}`」を削除 |
+| Enable `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | マーケットプレイス「`{name}`」を有効にする |
+| Refresh `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | マーケットプレイス「`{name}`」を更新 |
+| Remove `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | マーケットプレイス「`{name}`」を削除 |
+| Copy skill path: `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | スキルのパスをコピー：`{name}` |
+| Open `{name}` in a new tab | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | `{name}` を新しいタブで開く |
+| Read by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 読み取るプロバイダー：`{name}` |
+| Bundled with `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | `{name}` に同梱 |
+| by `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | 提供元：`{name}` |
+| Failed to load `{name}`. | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | `{name}` を読み込めませんでした。 |
+| Loading `{name}` | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | スキル「`{name}`」を読み込み中 |
+| `{name}` is BB Official | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | スキル「`{name}`」は BB Official です |
+| `{name}` is shared by {label} | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | スキル「`{name}`」は {label} で共有されています |
+| `{name}` is imported from {label} | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | スキル「`{name}`」は {label} からインポートされました |
+| `{name}` is included with `{name2}` plugin, read by {label} | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | スキル「`{name}`」はプラグイン「`{name2}`」に同梱され、{label} が読み取ります |
+| `{name}` is included with `{name2}` ({label} plugin) | the header of a skill's page, its card in the skills registry and its badge (the skill's name; the plugin it comes with), the registry card's byline, its placeholder and a file's load error | スキル「`{name}`」はプラグイン「`{name2}`」（{label} のプラグイン）に同梱されています |
+| Disable `{name}` (error, not running) | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」を無効にする（エラー、停止中） |
+| Disable `{name}` (incompatible, not running) | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」を無効にする（互換性なし、停止中） |
+| Disable `{name}` (missing, not running) | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」を無効にする（見つからない、停止中） |
+| Turn on `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」をオンにする |
+| Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」をオフにする |
+| Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | マーケットプレイス「`{name}`」を追加しました |
+| Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | マーケットプレイス「`{name}`」を削除しますか？ |
 
 ## The sidebar's usage panel
 
@@ -549,6 +580,8 @@ Lines of the English column are spellings of the same sentence.
 | used │ `{n}` min ago | 最終使用 │ `{n}`分前 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under an hour |
 | used │ `{n}`h ago | 最終使用 │ `{n}`時間前 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); under a day |
 | used │ `{n}`d ago | 最終使用 │ `{n}`日前 | Account Pooler: an account's row in the list, after its state: bb writes "used " and the time since the account was last used (\`zn\`: "just now", "\<n\> min ago", "\<n\>h ago", "\<n\>d ago") as two text nodes (#306); a day or more |
+| Included with │ `{name}` plugin. | 同梱元： │ プラグイン「`{name}`」。 | skills plugin: the tooltip of a skill's "Included" badge, "Included with", the plugin's icon, then bb's words for the plugin's id and " plugin." (#245) |
+| Included with │ `{name}` plugin, read by `{name2}`. | 同梱元： │ プラグイン「`{name}`」。`{name2}` が読み取ります。 | skills plugin: the tooltip of a shared skill's "Included" badge, "Included with", an icon, then the plugin and the providers that read the skill (#245) |
 
 ## Window titles
 

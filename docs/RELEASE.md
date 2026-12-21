@@ -241,7 +241,36 @@ automation's switch turned off with a reason (the automations chunk's
 `LifecycleSwitch`: `span[tabindex]` with `${label}. ${reason}` around the
 switch; its reasons are exact keys) are read by markup too. The catalog's
 count is `toLocaleString()` of the browser's locale; the skills cards'
-compact counts ("1.2K installs") are not. The ordinary templates of
+short counts ("1.2K installs", "3.4M stars") are not: the skills plugin's
+shared chunk formats them itself (`vp`: digits under a thousand, then one
+decimal and "K" or "M"), and the templates `{n}K installs`, `{n}M stars`
+read that form (#245). The skills plugin's other texts around a name
+(#245) are read by markup: a skill's badge beside its name (`gt`, a
+`span[aria-label]` alone in the span after the library row's name or the
+page's `h1`; its hint `${name} is …`, the plugin part from `Cn`), the
+"Included" badge's tooltip (`ra`: "Included with", the icon, then
+`${xn} plugin.` or `Cn`'s text, a row of rows.json), the registry card's
+byline (`rn`'s `byline`, a span in a span after the title), the
+placeholder card while bb forks a skill (`_i`: `role="status"` with
+"Loading " and the name as two texts), and the alert of a file that did
+not load (`Failed to load ${path}.`, a `p` in `[role="alert"]`), the
+path's button and link on a skill's page (`rc`: `Copy skill path: ${path}`,
+`Open ${path} in a new tab`), and the plugin's tooltips around providers
+(`Read by …`, a disabled menu item's `Bundled with …`: Radix's content
+marked with the plugin's root). The
+plugin switches of #246: an installed plugin's card names the id in its
+wrapper (`data-testid="plugin-row-<id>"`) and its switch says
+`${Disable|Enable} ${id}` with ` (${status}, not running)` for the
+statuses `error`, `incompatible`, `missing` (`PY` in `index-*.js`); the
+header of Settings → Plugins → <plugin> (a `header` with the `h1` and the
+switch last, the id in the address); the first-run guide's plugin step
+(`OnboardingFirstRun-*.js`, `_n`: a catalog card in
+`[data-testid="onboarding"]`, "Turn on/off ${name}", "Enable ${name}");
+the toast after a marketplace is added (`Added ${displayName}` with the
+description `${n} plugins listed. Adding a marketplace installs
+nothing.`) and the remove dialog (`Remove ${displayName}?` with its
+fixed description). A new status, a new badge or another description
+there needs an entry or a check. The ordinary templates of
 #162 (the shortcut recorder in `SettingsView-*.js`, the sort menus in
 `resource-list-*.js` and the plugins' chunks, the provider CLI notices in
 `root-compose-*.js`, its builder `to`: "… update available", "… CLI not

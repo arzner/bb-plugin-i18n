@@ -4647,6 +4647,18 @@ export const patterns: readonly PatternEntry[] = [
   { en: "{n} of {n2} changed files match the filter", text: "Archivos cambiados que coinciden con el filtro: {n} de {n2}" },
   { en: "{n} of {n2}+ changed files match the filter", text: "Archivos cambiados que coinciden con el filtro: {n} de {n2}+" },
   { en: "No files match “{name}”", text: "Ningún archivo coincide con «{name}»" },
+  { en: "{n} star|{n} stars", text: "{n} estrella|{n} estrellas" },
+  { en: "{n}K stars", text: "{n}K estrellas" },
+  { en: "{n}M stars", text: "{n}M de estrellas" },
+  { en: "{n}K installs", text: "{n}K instalaciones" },
+  { en: "{n}M installs", text: "{n}M de instalaciones" },
+  { en: "No skills match \"{name}\"", text: "Ninguna habilidad coincide con «{name}»" },
+  { en: "No skills match \"{name}\" with these filters.", text: "Ninguna habilidad coincide con «{name}» con estos filtros." },
+  { en: "No skills.sh resources match \"{name}\"", text: "Ningún recurso de skills.sh coincide con «{name}»" },
+  { en: "No plugins match \"{name}\"", text: "Ningún plugin coincide con «{name}»" },
+  { en: "No plugins match \"{name}\" with these filters.", text: "Ningún plugin coincide con «{name}» con estos filtros." },
+  { en: "Delete \"{name}\" from its current location? This cannot be undone.", text: "¿Eliminar «{name}» de su ubicación actual? Esta acción no se puede deshacer." },
+  { en: "{n} plugins listed. Adding a marketplace installs nothing.", text: "{n} plugin en el catálogo. Añadir un marketplace no instala nada.|{n} plugins en el catálogo. Añadir un marketplace no instala nada." },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [
@@ -4715,6 +4727,25 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Enable {name}", text: "Activar el marketplace «{name}»", place: "marketplace" },
   { en: "Refresh {name}", text: "Actualizar el marketplace «{name}»", place: "marketplace" },
   { en: "Remove {name}", text: "Quitar el marketplace «{name}»", place: "marketplace" },
+  { en: "Copy skill path: {name}", text: "Copiar la ruta de la habilidad: {name}", place: "skill" },
+  { en: "Open {name} in a new tab", text: "Abrir {name} en una pestaña nueva", place: "skill" },
+  { en: "Read by {name}", text: "Leída por {name}", place: "skill" },
+  { en: "Bundled with {name}", text: "Incluida con {name}", place: "skill" },
+  { en: "by {name}", text: "de {name}", place: "skill" },
+  { en: "Failed to load {name}.", text: "No se pudo cargar {name}.", place: "skill" },
+  { en: "Loading {name}", text: "Cargando la habilidad «{name}»", place: "skill" },
+  { en: "{name} is BB Official", text: "La habilidad «{name}» es BB Official", place: "skill" },
+  { en: "{name} is shared by {label}", text: "La habilidad «{name}» la comparten {label}", place: "skill" },
+  { en: "{name} is imported from {label}", text: "La habilidad «{name}» se importó de {label}", place: "skill" },
+  { en: "{name} is included with {name2} plugin, read by {label}", text: "La habilidad «{name}» viene incluida con el plugin «{name2}», la leen {label}", place: "skill" },
+  { en: "{name} is included with {name2} ({label} plugin)", text: "La habilidad «{name}» viene incluida con el plugin «{name2}» (plugin de {label})", place: "skill" },
+  { en: "Disable {name} (error, not running)", text: "Desactivar el plugin «{name}» (error, no está en ejecución)", place: "plugin" },
+  { en: "Disable {name} (incompatible, not running)", text: "Desactivar el plugin «{name}» (incompatible, no está en ejecución)", place: "plugin" },
+  { en: "Disable {name} (missing, not running)", text: "Desactivar el plugin «{name}» (no encontrado, no está en ejecución)", place: "plugin" },
+  { en: "Turn on {name}", text: "Activar el plugin «{name}»", place: "plugin" },
+  { en: "Turn off {name}", text: "Desactivar el plugin «{name}»", place: "plugin" },
+  { en: "Added {name}", text: "Marketplace «{name}» añadido", place: "marketplace" },
+  { en: "Remove {name}?", text: "¿Quitar el marketplace «{name}»?", place: "marketplace" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
@@ -4902,4 +4933,6 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__used__BB_NODE_B__{n} min ago", text: "__BB_NODE_A__usada __BB_NODE_B__hace {n} min", note: "Account Pooler: an account's row in the list, after its state: bb writes \"used \" and the time since the account was last used (`zn`: \"just now\", \"<n> min ago\", \"<n>h ago\", \"<n>d ago\") as two text nodes (#306); under an hour" },
   { en: "__BB_NODE_A__used__BB_NODE_B__{n}h ago", text: "__BB_NODE_A__usada __BB_NODE_B__hace {n} h", note: "Account Pooler: an account's row in the list, after its state: bb writes \"used \" and the time since the account was last used (`zn`: \"just now\", \"<n> min ago\", \"<n>h ago\", \"<n>d ago\") as two text nodes (#306); under a day" },
   { en: "__BB_NODE_A__used__BB_NODE_B__{n}d ago", text: "__BB_NODE_A__usada __BB_NODE_B__hace {n} d", note: "Account Pooler: an account's row in the list, after its state: bb writes \"used \" and the time since the account was last used (`zn`: \"just now\", \"<n> min ago\", \"<n>h ago\", \"<n>d ago\") as two text nodes (#306); a day or more" },
+  { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin.", text: "__BB_NODE_A__Incluida con __BB_NODE_B__el plugin «{name}».", note: "skills plugin: the tooltip of a skill's \"Included\" badge, \"Included with\", the plugin's icon, then bb's words for the plugin's id and \" plugin.\" (#245)" },
+  { en: "__BB_NODE_A__Included with__BB_NODE_B__{name} plugin, read by {name2}.", text: "__BB_NODE_A__Incluida con __BB_NODE_B__el plugin «{name}», la leen {name2}.", note: "skills plugin: the tooltip of a shared skill's \"Included\" badge, \"Included with\", an icon, then the plugin and the providers that read the skill (#245)" },
 ];

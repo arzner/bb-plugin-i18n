@@ -436,6 +436,23 @@ format is described in the README ("Templates with numbers and names").
     новіша.», «Встановлено версію {name}; потрібна новіша версія.», «Потрібна
     версія {name} або новіша.»; the provider's name as written.
 
+12. **The skills plugin's texts and the plugin switches** (#245, #246):
+    a skill's badge «Навичка «{name}»: BB Official», «Навичка «{name}» спільна для {label}», «Навичку «{name}» імпортовано з {label}», «Навичка «{name}» входить до плагіна «{name2}», її читають {label}», «Навичка «{name}» входить до плагіна «{name2}» (плагін {label})»
+    (`{name}` is the skill, `{name2}` bb's words for the plugin it comes
+    with, `{label}` the providers, all as written); the badge's tooltip
+    «Входить до плагіна «{name}».», «Входить до плагіна «{name}», читають: {name2}.» (rows), «Читають: {name}», and a
+    provider's skill's menu «Постачається з {name}»; the registry card's byline «від {name}»
+    (the source as written), its counts «{n} зірка|{n} зірки|{n} зірок|{n} зірки», «{n}K встановлень» and bb's short
+    forms «{n}K зірок», «{n}M встановлень» (one form: a thousand of anything), the
+    placeholder «Завантаження навички «{name}»», a file's note «Не вдалося завантажити {name}.», the path's hints
+    «Копіювати шлях навички: {name}», «Відкрити {name} у новій вкладці», the delete dialog «Видалити «{name}» з поточного розташування? Цю дію не можна скасувати.», and a person's
+    search «Немає навичок, що відповідають «{name}»», «Немає навичок, що відповідають «{name}» з цими фільтрами.», «Немає ресурсів skills.sh, що відповідають «{name}»», «Немає плагінів, що відповідають «{name}»». A plugin's switch that
+    bb words with its id says the plugin's name as its card or heading shows
+    it: «Вимкнути плагін «{name}» (помилка, не запущено)» (also with «incompatible» and «missing»); the
+    first-run guide's cards «Увімкнути плагін «{name}»», «Вимкнути плагін «{name}»». A marketplace's toast
+    «Маркетплейс «{name}» додано» with «Плагінів у каталозі: {n}. Додавання маркетплейсу нічого не встановлює.», and its remove dialog «Прибрати маркетплейс «{name}»?» (the
+    marketplace's name as written).
+
 ## Sentences split into pieces (rows.json)
 
 Sentences that bb renders as several text nodes go to `dict/uk/rows.json`;
