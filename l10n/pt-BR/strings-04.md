@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Relaunch failed | Falha ao reiniciar | SettingsView (text) | `src/bb-0.51-05.json` |
+| Release details are unavailable. You can still download the APK. | Os detalhes da versão não estão disponíveis. Você ainda pode baixar o APK. | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release idle agent sessions | Liberar sessões ociosas de agentes | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 | Release notes | Notas da versão | plugin skills (label) | `src/bb-0.51-05.json` |
 | released from | liberada de | thread-detail (release) | `src/bb-0.51-07.json` |
@@ -1005,7 +1007,5 @@
 | This tab is open on another computer | Esta aba está aberta em outro computador | BrowserTabDeck (title) | `src/bb-0.51-06.json` |
 | This thread failed and cannot continue. | Esta conversa falhou e não pode continuar. | index (body) | `src/bb-0.51-06.json` |
 | This thread is a child of | Esta conversa é filha de | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
-| This thread is no longer available. | Esta conversa não está mais disponível. | PluginThreadChat (text) | `src/bb-0.51-07.json` |
-| This thread is unavailable while its machine is being removed. Its history will be preserved. | Esta conversa fica indisponível enquanto a máquina dela é removida. O histórico será preservado. | plugin-frontend (removing) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

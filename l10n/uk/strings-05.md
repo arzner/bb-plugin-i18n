@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| This thread is a child of | Цей тред — дочірній для | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
+| This thread is no longer available. | Цей тред більше недоступний. | PluginThreadChat (text) | `src/bb-0.51-07.json` |
 | This thread is unavailable while its machine is being removed. Its history will be preserved. | Цей тред недоступний, поки його машина видаляється. Його історію буде збережено. | plugin-frontend (removing) | `src/bb-0.51-07.json` |
 | This thread is unavailable while machine cleanup is pending. Retry cleanup in machine settings, or remove the machine without cleanup if it is gone. | Цей тред недоступний, поки очікується очищення машини. Повтори очищення в налаштуваннях машини або прибери машину без очищення, якщо її вже немає. | plugin-frontend (cleanup-failed) | `src/bb-0.51-07.json` |
 | This thread only | Лише цей тред | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
@@ -302,6 +304,7 @@
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Використовуй великі літери, цифри й підкреслення; починай з літери або підкреслення. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
 | Use your own OAuth app in Settings | Використай власний OAuth-застосунок у налаштуваннях | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used for prompt voice input. | Використовується для голосового введення промптів. | SettingsView (text) | `src/bb-0.51-07.json` |
+| used just now | використано щойно |  | `core.json` |
 | User | Користувач | plugin skills, thread-detail (text) | `src/bb-0.51-07.json` |
 | User answer requested | Запитано відповідь користувача | thread-detail (text) | `src/bb-0.51-07.json` |
 | User commands | Команди користувача | plugin-frontend (user-command) | `src/bb-0.51-07.json` |

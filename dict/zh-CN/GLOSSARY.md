@@ -630,6 +630,13 @@ dialog ("Max", "Ultra", "Pro", "Team"), is the provider's name and stays as
 written, as on Settings → Usage. bb's own "API key" and "OAuth" in its place, for an
 account without a plan, are labels.
 
+The "Machine tokens" list of the pool's hub (#309): a machine's token "issued <time>" and
+"used <time>" or "never used", the time as bb's relative times read on their own, "used" as
+the account's row of #306: 3 小时前签发、刚刚签发、上次使用 5 分钟前、从未使用.
+
+An account's badge "Active", on each account selected for new conversations (#315), reads 活跃, the general
+entry; it needs no entry of its own.
+
 ## Question card with several questions (#180)
 
 | English | Simplified Chinese |

@@ -141,6 +141,13 @@
     ]
   },
   {
+    "why": "Translated by an exact entry and a template per form of the relative time bb's helper puts in the slot (account-pool `zn` in the \"Machine tokens\" list's meta, #309): \"issued just now\" and \"used just now\" exact, \"issued {n} min ago\", \"issued {n}h ago\", \"issued {n}d ago\" and the same with \"used\" as templates (\"never used\" is an exact string). The slot is the whole time, which the shape check cannot see in templates that spell its forms out.",
+    "shapes": [
+      "issued {}",
+      "used {}"
+    ]
+  },
+  {
     "why": "Not looked at yet: bb 0.52.0's templates that had no template in any language when this list began (#273). Take a shape out when it gets a template, or move it to a group with its reason.",
     "shapes": [
       "\"availableModels\" contained a non-string entry ({}); the entry was ignored.",
@@ -1021,7 +1028,6 @@
       "inset 0 0 0 1px {}",
       "inset 0 0 0 1px {}, 0 0 0 3px color-mix(in srgb, {} 25%, transparent)",
       "inside {}",
-      "issued {}",
       "it is not on {}",
       "it was used on {}",
       "must not contain \"{}\" — a static payload is a managed-settings object, not a policyHelpers entry; entry fields ({}) belong on the per-OS entries (policyHelpers.{})",
@@ -1043,7 +1049,6 @@
       "url(\"{}\") center / contain no-repeat",
       "url({}) center / contain no-repeat",
       "useData:{}",
-      "used {}",
       "{} (\"{}\") is not an Object.",
       "{} (+{} commit{})",
       "{} (Esc)",

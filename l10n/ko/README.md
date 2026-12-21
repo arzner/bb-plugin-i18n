@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4439 |
+| translated | 4442 |
 | kept in English on purpose | 47 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 240 |
+| templates | 246 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
@@ -69,10 +69,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Current session |
-| [2](strings-02.md) | Current: | Loading environments |
-| [3](strings-03.md) | Loading file preview | Release details are unavailable. You can… |
-| [4](strings-04.md) | Release idle agent sessions | This thread is unavailable while its mac… |
-| [5](strings-05.md) | This thread is unavailable while machine… | ⚡ agent |
+| [2](strings-02.md) | Current: | Loading embedded HTML |
+| [3](strings-03.md) | Loading environments | Relaunch bb to finish updating |
+| [4](strings-04.md) | Relaunch failed | This thread is a child of |
+| [5](strings-05.md) | This thread is no longer available. | ⚡ agent |
 
 ## Templates
 
@@ -225,6 +225,12 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{n}` hour | `{n}`시간 |
 | `{n}` minute | `{n}`분 |
 | `{n}` day | `{n}`일 |
+| issued `{n}` min ago | `{n}`분 전 발급 |
+| issued `{n}`h ago | `{n}`시간 전 발급 |
+| issued `{n}`d ago | `{n}`일 전 발급 |
+| used `{n}` min ago | 마지막 사용: `{n}`분 전 |
+| used `{n}`h ago | 마지막 사용: `{n}`시간 전 |
+| used `{n}`d ago | 마지막 사용: `{n}`일 전 |
 | Column `{n}` | 열 `{n}` |
 | Showing the first `{n}` rows. | 행 `{n}`개까지만 표시합니다. |
 | Showing the first `{n}` columns. | 열 `{n}`개까지만 표시합니다. |

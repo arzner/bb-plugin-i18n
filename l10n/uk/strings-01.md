@@ -84,6 +84,7 @@
 | Actions | Дії | CommandPaletteBody, CommandPaletteDialog, NewTabPage +4 (actions, bucket, text +1) | `src/bb-0.51-01.json` |
 | actions\[\].component | *kept in English on purpose* | index (composerCustomizations) | `src/bb-0.51-07.json` |
 | Active | Активні | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.51-01.json` |
+| Active | Активний<br>*only as the word of bb's markup "account-active"* | the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account; bb's general "Active" («Активні») names several things in bb's lists and filters (threads, automations, tasks) | `context.json` |
 | Active child threads | Активні дочірні треди | thread-detail (text) | `src/bb-0.51-01.json` |
 | Active workflows | Активні робочі процеси | plugin workflows (aria-label) | `src/bb-0.51-08.json` |
 | Activity | Активність | plugin tasks (aria-label, text) | `src/bb-0.51-08.json` |

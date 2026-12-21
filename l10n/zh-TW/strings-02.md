@@ -866,6 +866,7 @@
 | Invalid task link. Expected a task key like TSK-4. | 任務連結無效。應為 TSK-4 這樣的任務編號。 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Invalid voice recording | 無效的語音錄音 | thread-and-compose (text) | `src/bb-0.52-01.json` |
 | Issue created | Issue 已建立 | plugin github (text) | `src/bb-0.51-09.json` |
+| issued just now | 剛剛簽發 |  | `core.json` |
 | Issues | Issue | plugin github (text) | `src/bb-0.51-09.json` |
 | It did not come back to bb | 未返回 bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It is locked, which usually means a tool or agent still relies on it. | 它已被鎖定，通常表示仍有工具或代理程式依賴它。 | plugin storage-retention (locked) | `src/bb-0.51-09.json` |
@@ -1011,6 +1012,5 @@
 | Loading document | 正在載入文件 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Loading earlier activity... | 正在載入更早的活動… | thread-detail (text) | `src/bb-0.51-03.json` |
 | Loading embedded HTML | 正在載入內嵌的 HTML | thread-detail (aria-label) | `src/bb-0.51-03.json` |
-| Loading environments | 正在載入環境 | root-compose (text, label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -777,6 +777,15 @@ dialog ("Max", "Ultra", "Pro", "Team"), is the provider's name and stays as
 written, as on Settings → Usage. bb's own "API key" and "OAuth" in its place, for an
 account without a plan, are labels.
 
+The "Machine tokens" list of the pool's hub (#309): a machine's token "issued <time>" and
+"used <time>" or "never used", the time as bb's relative times read on their own, the
+participle agreeing with «token» (masculine; the account's row of #306 reads «usada», the
+conta): «emitido há 3 h», «emitido agora mesmo», «usado há 5 min», «nunca usado».
+
+An account's badge "Active", on each account selected for new conversations (#315), after the plan in the
+row and in the dialog, is one account: «Ativa», agreeing with «conta» as «usada» does (a
+context entry of its markup; bb's general "Active" of lists and filters stays «Ativo»).
+
 ## Question card with several questions (#180)
 
 | English | Brazilian Portuguese |

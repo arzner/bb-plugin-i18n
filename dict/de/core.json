@@ -350,5 +350,17 @@
   {
     "en": "Held",
     "de": "Pausiert"
+  },
+  {
+    "en": "issued just now",
+    "de": "gerade eben ausgestellt"
+  },
+  {
+    "en": "used just now",
+    "de": "gerade eben verwendet"
+  },
+  {
+    "en": "never used",
+    "de": "nie verwendet"
   }
 ]

@@ -418,5 +418,17 @@
   {
     "en": "Held",
     "pt-BR": "Em pausa"
+  },
+  {
+    "en": "issued just now",
+    "pt-BR": "emitido agora mesmo"
+  },
+  {
+    "en": "used just now",
+    "pt-BR": "usado agora mesmo"
+  },
+  {
+    "en": "never used",
+    "pt-BR": "nunca usado"
   }
 ]

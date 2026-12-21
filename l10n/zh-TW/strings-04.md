@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Relaunch failed | 重新啟動失敗 | SettingsView (text) | `src/bb-0.51-05.json` |
+| Release details are unavailable. You can still download the APK. | 版本詳細資訊無法使用。你仍然可以下載 APK。 | SettingsView (text) | `src/bb-0.51-05.json` |
 | Release idle agent sessions | 釋放閒置的代理程式工作階段 | SettingsView, thread-detail (aria-label, label, title) | `src/bb-0.51-05.json` |
 | Release notes | 版本資訊 | plugin skills (label) | `src/bb-0.51-05.json` |
 | released from | 已脫離 | thread-detail (release) | `src/bb-0.51-07.json` |
@@ -1005,7 +1007,5 @@
 | This tab is open on another computer | 此分頁已在另一台電腦上開啟 | BrowserTabDeck (title) | `src/bb-0.51-06.json` |
 | This thread failed and cannot continue. | 此對話已失敗，無法繼續。 | index (body) | `src/bb-0.51-06.json` |
 | This thread is a child of | 此對話是以下對話的子對話： | thread-detail (bodyLead) | `src/bb-0.51-07.json` |
-| This thread is no longer available. | 此對話已無法使用。 | PluginThreadChat (text) | `src/bb-0.51-07.json` |
-| This thread is unavailable while its machine is being removed. Its history will be preserved. | 在移除其所在機器期間，此對話無法使用。其歷史記錄將被保留。 | plugin-frontend (removing) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

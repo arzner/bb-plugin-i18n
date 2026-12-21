@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4439 |
+| translated | 4442 |
 | kept in English on purpose | 47 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 240 |
+| templates | 246 |
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
@@ -69,10 +69,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Current session |
-| [2](strings-02.md) | Current: | Loading environments |
-| [3](strings-03.md) | Loading file preview | Release details are unavailable. You can… |
-| [4](strings-04.md) | Release idle agent sessions | This thread is unavailable while its mac… |
-| [5](strings-05.md) | This thread is unavailable while machine… | ⚡ agent |
+| [2](strings-02.md) | Current: | Loading embedded HTML |
+| [3](strings-03.md) | Loading environments | Relaunch bb to finish updating |
+| [4](strings-04.md) | Relaunch failed | This thread is a child of |
+| [5](strings-05.md) | This thread is no longer available. | ⚡ agent |
 
 ## Templates
 
@@ -225,6 +225,12 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | `{n}` hour | `{n}` 小時 |
 | `{n}` minute | `{n}` 分鐘 |
 | `{n}` day | `{n}` 天 |
+| issued `{n}` min ago | `{n}` 分鐘前簽發 |
+| issued `{n}`h ago | `{n}` 小時前簽發 |
+| issued `{n}`d ago | `{n}` 天前簽發 |
+| used `{n}` min ago | 上次使用 `{n}` 分鐘前 |
+| used `{n}`h ago | 上次使用 `{n}` 小時前 |
+| used `{n}`d ago | 上次使用 `{n}` 天前 |
 | Column `{n}` | 欄 `{n}` |
 | Showing the first `{n}` rows. | 僅顯示前 `{n}` 列。 |
 | Showing the first `{n}` columns. | 僅顯示前 `{n}` 欄。 |

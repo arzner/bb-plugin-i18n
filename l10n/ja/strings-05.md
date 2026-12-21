@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Squash merging pull request | プルリクエストをスカッシュマージしています | plugin github-pr-status (squash) | `src/bb-0.51-09.json` |
 | Squash-merge check incomplete; counts may include already-merged commits. | スカッシュマージの確認が完了していません。件数にマージ済みのコミットが含まれている可能性があります。 | plugin git (text) | `src/bb-0.52-03.json` |
 | Stale worktrees | 古いワークツリー | plugin automations (label) | `src/bb-0.52-03.json` |
 | Star | スター | plugin prompt-library (text) | `src/bb-0.51-09.json` |
@@ -705,6 +706,7 @@
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 英大文字、数字、アンダースコアを使い、英字かアンダースコアで始めてください。 | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
 | Use your own OAuth app in Settings | 設定で独自の OAuth アプリを使ってください | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used for prompt voice input. | プロンプトの音声入力に使います。 | SettingsView (text) | `src/bb-0.51-06.json` |
+| used just now | 最終使用 たった今 |  | `core.json` |
 | User | ユーザー | plugin skills, thread-detail (text) | `src/bb-0.51-06.json` |
 | User answer requested | ユーザーの回答を要求しました | thread-detail (text) | `src/bb-0.51-06.json` |
 | User commands | ユーザーのコマンド | plugin-frontend (user-command) | `src/bb-0.51-06.json` |

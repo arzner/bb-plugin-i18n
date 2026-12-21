@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| More sidebar navigation | Weitere Navigation der Seitenleiste |  | `src/bb-0.50-10.json` |
 | More terminal keys | Weitere Terminaltasten | ThreadTerminalView (label) | `src/bb-0.50-24.json` |
 | More update options | Weitere Update-Optionen | SettingsView (triggerLabel) | `src/bb-0.50-20.json` |
 | Most first | Meiste zuerst | ToolsView (desc) | `src/bb-0.50-25.json` |
@@ -68,6 +69,7 @@
 | Never | Nie | ThreadInfoEntries, plugin account-pool, plugin storage-retention +1 (text, description) | `src/bb-0.50-04.json` |
 | Never connected | Nie verbunden |  | `src/bb-0.50-10.json` |
 | Never refreshed | Nie aktualisiert | SettingsView (text) | `src/bb-0.50-20.json` |
+| never used | nie verwendet | plugin account-pool (meta) | `core.json` |
 | New | Neu | TimelineFileDiffBlock, plugin-ui, plugin automations +3 (accessibleLabel, caption, text +2) | `src/bb-0.50-24.json` |
 | new | neu |  | `src/bb-0.50-10.json` |
 | New annotation | Neue Annotation | plugin agent-annotations (text) | `src/bb-0.50-27.json` |
@@ -1010,7 +1012,5 @@
 | Queue follow-up (Enter), ⌘ Enter to steer | Nachfrage einreihen (Enter), ⌘ Enter zum Lenken |  | `src/bb-0.50-12.json` |
 | Queue for after the stop | Für nach dem Stopp einreihen | thread-detail (text) | `src/bb-0.50-23.json` |
 | Queue for after the stop (Enter) | Für nach dem Stopp einreihen (Enter) | thread-detail (text) | `src/bb-0.50-23.json` |
-| Queue for when the host is back | Einreihen, bis der Host zurück ist | thread-detail (text) | `src/bb-0.50-23.json` |
-| Queued | In der Warteschlange | ToolsView, plugin github-pr-status, plugin workflows (label, queued, text) | `src/bb-0.50-26.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
