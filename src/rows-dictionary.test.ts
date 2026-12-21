@@ -574,18 +574,29 @@ describe.each(REGISTRY)("branches named like a row's pieces, side by side (#164)
 /**
  * Settings → bb connect with remote access off (bb 0.52.0): bb writes its
  * sentence, then the address of this bb if it has one (" at me.getbb.app"),
- * then the period, as three text nodes of one paragraph. Japanese puts the
- * address inside the sentence (#78).
+ * then the period, as three text nodes of one paragraph. Japanese (#78) and
+ * Traditional Chinese (#161) put the address inside the sentence. Per
+ * language: the sentence with the address, then without one.
  */
-describe("the remote-access-off sentence of bb connect in ja", () => {
+const REMOTE_ACCESS_OFF_SHOWN: Record<string, readonly [string, string]> = {
+  ja: [
+    "この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再び me.getbb.app でアクセスできます。",
+    "この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再びアクセスできます。",
+  ],
+  "zh-TW": [
+    "此 bb 仍保持登入你的 bb 帳號。開啟遠端存取後，即可再次透過 me.getbb.app 存取。",
+    "此 bb 仍保持登入你的 bb 帳號。開啟遠端存取後，即可再次存取。",
+  ],
+};
+
+describe.each(Object.keys(REMOTE_ACCESS_OFF_SHOWN) as DictionaryLocale[])("the remote-access-off sentence of bb connect in %s", (locale) => {
   const SENTENCE = "This bb stays signed in to your bb account. Turn remote access on to reach it again";
+  const [withAddress, withoutAddress] = REMOTE_ACCESS_OFF_SHOWN[locale]!;
 
   it("reads as one sentence with the address inside it", () => {
     const paragraph = render(SENTENCE, " at me.getbb.app", ".");
-    start("ja");
-    expect(paragraph.textContent).toBe(
-      "この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再び me.getbb.app でアクセスできます。",
-    );
+    start(locale);
+    expect(paragraph.textContent).toBe(withAddress);
     translator!.stop();
     translator = null;
     expect(paragraph.textContent).toBe(`${SENTENCE} at me.getbb.app.`);
@@ -593,10 +604,8 @@ describe("the remote-access-off sentence of bb connect in ja", () => {
 
   it("reads as one sentence without an address", () => {
     const paragraph = render(SENTENCE, ".");
-    start("ja");
-    expect(paragraph.textContent).toBe(
-      "この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再びアクセスできます。",
-    );
+    start(locale);
+    expect(paragraph.textContent).toBe(withoutAddress);
   });
 });
 

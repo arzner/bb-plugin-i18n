@@ -202,6 +202,19 @@ a few Taiwanese words read better there than Simplified characters or English.
 | script (bb harness, background script) | 指令碼；「背景指令碼」 | |
 | gateway (MCP gateway) | 閘道 | |
 | Early access (tag after a plugin name) | 搶先體驗 | |
+| pool (Account Pooler) | 池 | "Routes … across provider account pools" → 帳號池 |
+| quota (a provider's usage quota) | 配額 | "weekly quota" → 每週配額 |
+| token (a machine's token for the pool) | 權杖 | Rotate → 輪替 |
+| subscription (a provider plan) | 訂閱 | "Signed in with a subscription" → 已透過訂閱登入 |
+| model provider (bb harness) | 模型提供者 | like provider; 提供商 is mainland |
+| threshold (Account Pooler's quota switch) | 門檻 | "Quota switch threshold" → 配額切換門檻 |
+| failover (Account Pooler) / metered fallback | 容錯移轉 / 計量計費備援 | Microsoft's Taiwanese words |
+| port (network) | 連接埠 | 端口 is mainland |
+| whitespace (in a diff) | 空白字元 | "Hide whitespace" → 隱藏空白字元 |
+| file extension | 副檔名 | 擴展名 is mainland |
+| untracked (Git) | 未追蹤 | |
+| Unified / Split (the Git panel's diff layouts) | 統一檢視 / 分欄檢視 | |
+| render (a diff, a preview) | 呈現 | 渲染 is mainland |
 
 ## Permission and session modes
 

@@ -3,6 +3,29 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.71 (bb 0.52.0)
+
+- Traditional Chinese translates the 285 strings of the bb 0.52.0 snapshot
+  from the built-in plugins' chunks (#159, #161): the settings of Account
+  Pooler and bb connect, the Git panel, Automations, bb harness's sign-in
+  to a model provider, and "API key", "Previous" and "Split", which these
+  chunks use too.
+- Traditional Chinese gains the 72 runtime strings of
+  `dict/ja/src/bb-0.52-04.json` it lacked: status rows the bb server sends
+  ("Context compacted", "Provider rate limit reached"), "offline", and
+  hints bb builds around its own labels ("Change status, currently Done",
+  "New thread options").
+- bb harness's sign-in status with its count of models, the bulk-archive
+  notice "Archived <n> threads" and a plugin command's description in
+  Settings → Keyboard, "Plugin: <plugin id>", are templates in Traditional
+  Chinese.
+- bb connect's remote-access-off sentence reads as one sentence in
+  Traditional Chinese, the address of this bb inside it (rows, as in
+  Japanese).
+- Traditional Chinese glossary: pool, quota, token, subscription, model
+  provider, threshold, failover, port, whitespace, file extension,
+  untracked, the diff layouts and render.
+
 ## 0.12.70 (bb 0.52.0)
 
 - The composer's mention menu reads a plugin's mention provider's label
