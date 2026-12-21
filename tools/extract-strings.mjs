@@ -381,7 +381,10 @@ function positionOf(node) {
       // A settings select's labels of its options, keyed by the option's
       // value: `experimental_optionLabels: { "code-only": "Code mode only" }`.
       if (isOptionLabels(parent.parent)) return OPTION_LABELS;
-      return propertyName(parent) ?? "text";
+      // That property itself holds an object, never a label.
+      const name = propertyName(parent);
+      if (name === OPTION_LABELS) return null;
+      return name ?? "text";
     }
     if (
       ts.isCaseClause(parent) ||

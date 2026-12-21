@@ -962,13 +962,6 @@ line about the machine limit, whose link "Revoke a device you no longer use"
 has an empty value (a row cannot cross a link, #164), and the tail " and try
 again." after the link "Get a new code" of a rejected pairing.
 
-fixed slot of a row, so an account named "Email" stays "Email". Two texts
-stay English on purpose, so the line does not mix languages: the link
-"Revoke a device you no longer use" inside bb connect's English message
-about the machine limit, and the hub line of the Account Pooler ("Hub not
-accepting · 0 in flight · used by …", its "not accepting" and "·
-refreshing…").
-
 ## First-run steps, a machine's token, bb harness (#318, #320, #335)
 
 | English | es |

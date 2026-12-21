@@ -5,7 +5,7 @@
  * - the Rotate button of a machine's row in the Account Pooler's "Machine
  *   tokens" list (account-pool `Xr`): its hint "Rotate the token for
  *   <machine>" (`I = h.hostName ?? h.hostId`) is a name hint of the place
- *   `machine`, the name read from the row's title (#320);
+ *   `machine-token`, the name read from the row's title (#320);
  * - a skipped step of the first-run guide (OnboardingFirstRun `Zt`): the
  *   step's button in `nav[aria-label="Setup steps"]` has the hint
  *   `${label} (skipped)`, a template `{label} (skipped)` (#318);

@@ -383,7 +383,7 @@ export const MACHINE_CHECKBOX_NAME = `:scope > button[role="checkbox"] ~ ${STATU
  * plugin's only nested list; its meta ("issued 3h ago", "never used")
  * beside it are bb's words. The name is the machine's, else its id. The
  * row's Rotate button holds it in its hint, "Rotate the token for <name>"
- * (#320), a name hint of the place `machine`.
+ * (#320), a name hint of the place `machine-token`.
  */
 export const MACHINE_TOKEN_NAME_SELECTOR =
   '[data-bb-plugin="account-pool"] [role="list"] > [role="listitem"] > [role="list"] > [role="listitem"] > div:first-child > div:first-child > span:first-child';

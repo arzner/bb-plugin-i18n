@@ -11,7 +11,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   the "Machine tokens" list and kept as written, read again when bb
   changes the name or the hint. A hint that does not hold the row's name,
   or the same hint outside the list (also in a machine's row of Settings
-  → Machines), stays English, and no other template reads it.
+  → Machines), gets nothing from this entry; in the list no other
+  template reads it.
 - The first-run guide's hint of a skipped step, "Projects (skipped)", is a
   template `{label} (skipped)` in all nine languages (#318), the step's
   label in the language's words («Проекты (шаг пропущен)», „Projekte

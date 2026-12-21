@@ -1099,8 +1099,8 @@ library errors). Those are simply left untranslated.
 A plugin's server reaches the interface only through a few properties
 (`label`, `description`, `title`, `message`, …), and the labels of a
 settings select's options, keyed by the option's value
-(`experimental_optionLabels: { "code-only": "Code mode only" }`, as
-`optionLabel`, #335). Strings over 400 characters and a provider's display
+(`experimental_optionLabels: { "code-only": "Code mode only" }`, recorded
+as `experimental_optionLabels`, #335). Strings over 400 characters and a provider's display
 name (`name`) are not read: such strings that reach the screen are runtime
 strings of the dictionaries (bb harness's description of idle compaction,
 its pooled model providers "Claude through Account Pooler").

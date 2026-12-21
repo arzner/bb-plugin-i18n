@@ -164,6 +164,7 @@ describe("extract", () => {
           'experimental_optionLabels:{"code-only":"Code mode only",both:"Code and direct tools"}},' +
           'other:{"code-only":"Not an option label"},optionLabels:{all:"Not in the SDK"},' +
           'optionLabel:"Internal option label",experimental_optionLabel:"Singular name label",' +
+          'plain:{experimental_optionLabels:"Reserved name string"},' +
           'wrapped:{experimental_optionLabels:({low:"Wrapped option label"})},' +
           'branches:{experimental_optionLabels:flag?{a:"First branch label"}:{a:"Second branch label"}},' +
           'fallback:{experimental_optionLabels:given??{a:"Fallback option label"}},' +
@@ -310,7 +311,7 @@ describe("extract", () => {
     }
     // An object of another name, a plain property of a similar name, an
     // option's value written as a capitalized key: no labels.
-    for (const absent of ["Not an option label", "Not in the SDK", "Internal option label", "Singular name label", "Computed key label", "Spelled"]) {
+    for (const absent of ["Not an option label", "Not in the SDK", "Internal option label", "Singular name label", "Reserved name string", "Computed key label", "Spelled"]) {
       expect(byText.has(absent), absent).toBe(false);
     }
   });
