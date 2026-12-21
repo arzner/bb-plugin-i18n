@@ -1,0 +1,1110 @@
+[
+ {
+  "en": "A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines.",
+  "uk": "Приватна вебадреса твого сервера bb, як-от me.getbb.app, щоб користуватися bb з будь-якого браузера або телефона. Твої проєкти й файли залишаються на твоїх машинах."
+ },
+ {
+  "en": "API key",
+  "uk": "API-ключ"
+ },
+ {
+  "en": "Account id",
+  "uk": "ID облікового запису"
+ },
+ {
+  "en": "Account priority",
+  "uk": "Пріоритет облікового запису"
+ },
+ {
+  "en": "Account selection",
+  "uk": "Вибір облікового запису"
+ },
+ {
+  "en": "Add API key",
+  "uk": "Додати API-ключ"
+ },
+ {
+  "en": "Add API key…",
+  "uk": "Додати API-ключ…"
+ },
+ {
+  "en": "Add a Claude or Codex account and threads on every machine will route through it. Your machine's own login keeps working until then.",
+  "uk": "Додай обліковий запис Claude або Codex, і треди на всіх машинах ітимуть через нього. До того часу працює власний вхід машини."
+ },
+ {
+  "en": "Add a prompt before changing this automation",
+  "uk": "Додай промпт, перш ніж змінювати цю автоматизацію"
+ },
+ {
+  "en": "Add a prompt before running this automation.",
+  "uk": "Додай промпт, перш ніж запускати цю автоматизацію."
+ },
+ {
+  "en": "Add account",
+  "uk": "Додати обліковий запис"
+ },
+ {
+  "en": "Add an Anthropic API key",
+  "uk": "Додати API-ключ Anthropic"
+ },
+ {
+  "en": "Add an account to",
+  "uk": "Додати обліковий запис до"
+ },
+ {
+  "en": "Add another",
+  "uk": "Додати ще"
+ },
+ {
+  "en": "Add another account",
+  "uk": "Додати ще обліковий запис"
+ },
+ {
+  "en": "Add mobile device",
+  "uk": "Додати мобільний пристрій"
+ },
+ {
+  "en": "Agents can expose their dev servers too — same owner sign-in required to view.",
+  "uk": "Агенти теж можуть відкривати доступ до своїх dev-серверів — для перегляду потрібен той самий вхід власника."
+ },
+ {
+  "en": "Ahead",
+  "uk": "Попереду"
+ },
+ {
+  "en": "All changes",
+  "uk": "Усі зміни"
+ },
+ {
+  "en": "All types",
+  "uk": "Усі типи"
+ },
+ {
+  "en": "Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers.",
+  "uk": "Завжди починати з найвищого в списку облікового запису, у якого є запас, тож пул повертається до нього, щойно він відновиться."
+ },
+ {
+  "en": "An error occurred when generating the expression description. Check the cron expression syntax.",
+  "uk": "Не вдалося сформувати опис виразу. Перевір синтаксис cron-виразу."
+ },
+ {
+  "en": "Another sign-in or a sign-out replaced this one.",
+  "uk": "Цей вхід замінено іншим входом або виходом."
+ },
+ {
+  "en": "Anthropic API key",
+  "uk": "API-ключ Anthropic"
+ },
+ {
+  "en": "April",
+  "uk": "Квітень"
+ },
+ {
+  "en": "At",
+  "uk": "О"
+ },
+ {
+  "en": "August",
+  "uk": "Серпень"
+ },
+ {
+  "en": "Authorization URL copied",
+  "uk": "URL авторизації скопійовано"
+ },
+ {
+  "en": "Automation deleted",
+  "uk": "Автоматизацію видалено"
+ },
+ {
+  "en": "Automation name",
+  "uk": "Назва автоматизації"
+ },
+ {
+  "en": "Automation prompt",
+  "uk": "Промпт автоматизації"
+ },
+ {
+  "en": "Automation route required",
+  "uk": "Потрібен маршрут автоматизації"
+ },
+ {
+  "en": "Automation updated",
+  "uk": "Автоматизацію оновлено"
+ },
+ {
+  "en": "Back to first",
+  "uk": "До першого"
+ },
+ {
+  "en": "Behind",
+  "uk": "Позаду"
+ },
+ {
+  "en": "Binary file.",
+  "uk": "Двійковий файл."
+ },
+ {
+  "en": "Branch has diverged.",
+  "uk": "Гілка розійшлася."
+ },
+ {
+  "en": "Branch is behind its merge base.",
+  "uk": "Гілка відстає від бази злиття."
+ },
+ {
+  "en": "CI failure triage",
+  "uk": "Розбір збоїв CI"
+ },
+ {
+  "en": "Calendar",
+  "uk": "Календар"
+ },
+ {
+  "en": "Claude Code threads on every machine route through these accounts.",
+  "uk": "Треди Claude Code на всіх машинах ідуть через ці облікові записи."
+ },
+ {
+  "en": "Claude authorization code",
+  "uk": "Код авторизації Claude"
+ },
+ {
+  "en": "Clear file filter",
+  "uk": "Скинути фільтр файлів"
+ },
+ {
+  "en": "Close filename search",
+  "uk": "Закрити пошук за назвою файлу"
+ },
+ {
+  "en": "Codex threads route through these ChatGPT accounts.",
+  "uk": "Треди Codex ідуть через ці облікові записи ChatGPT."
+ },
+ {
+  "en": "Codex user code",
+  "uk": "Код користувача Codex"
+ },
+ {
+  "en": "Collapse all files",
+  "uk": "Згорнути всі файли"
+ },
+ {
+  "en": "Commit changes",
+  "uk": "Закомітити зміни"
+ },
+ {
+  "en": "Commit created",
+  "uk": "Коміт створено"
+ },
+ {
+  "en": "Commit failed",
+  "uk": "Не вдалося створити коміт"
+ },
+ {
+  "en": "Commit queued",
+  "uk": "Коміт додано в чергу"
+ },
+ {
+  "en": "Committed",
+  "uk": "Закомічено"
+ },
+ {
+  "en": "Committed changes",
+  "uk": "Закомічені зміни"
+ },
+ {
+  "en": "Copy Codex sign-in code",
+  "uk": "Копіювати код входу Codex"
+ },
+ {
+  "en": "Copy URL",
+  "uk": "Копіювати URL"
+ },
+ {
+  "en": "Copy install link",
+  "uk": "Копіювати посилання на встановлення"
+ },
+ {
+  "en": "Could not load phone pairing:",
+  "uk": "Не вдалося завантажити сполучення з телефоном:"
+ },
+ {
+  "en": "Couldn't load automations.",
+  "uk": "Не вдалося завантажити автоматизації."
+ },
+ {
+  "en": "Couldn't load bb connect:",
+  "uk": "Не вдалося завантажити bb connect:"
+ },
+ {
+  "en": "Couldn't reach getbb.app for a pairing code. bb keeps trying.",
+  "uk": "Не вдалося зв’язатися з getbb.app, щоб отримати код сполучення. bb і далі пробує."
+ },
+ {
+  "en": "Couldn't reach getbb.app to start sign-in. Check your connection, then try again.",
+  "uk": "Не вдалося зв’язатися з getbb.app, щоб почати вхід. Перевір з’єднання й спробуй ще раз."
+ },
+ {
+  "en": "Couldn't reach getbb.app.",
+  "uk": "Не вдалося зв’язатися з getbb.app."
+ },
+ {
+  "en": "Couldn't reach the Connect service to create a code — check your connection, then try again.",
+  "uk": "Не вдалося зв’язатися зі службою Connect, щоб створити код, — перевір з’єднання й спробуй ще раз."
+ },
+ {
+  "en": "Couldn't read changes in",
+  "uk": "Не вдалося прочитати зміни в"
+ },
+ {
+  "en": "Create a commit from the current uncommitted changes.",
+  "uk": "Створити коміт із поточних незакомічених змін."
+ },
+ {
+  "en": "Creating commit",
+  "uk": "Створення коміту"
+ },
+ {
+  "en": "Custom schedule",
+  "uk": "Власний розклад"
+ },
+ {
+  "en": "December",
+  "uk": "Грудень"
+ },
+ {
+  "en": "Delete automation",
+  "uk": "Видалити автоматизацію"
+ },
+ {
+  "en": "Delete automation?",
+  "uk": "Видалити автоматизацію?"
+ },
+ {
+  "en": "Dependency drift",
+  "uk": "Дрейф залежностей"
+ },
+ {
+  "en": "Diff settings",
+  "uk": "Налаштування дифу"
+ },
+ {
+  "en": "Don't have the app yet?",
+  "uk": "Ще немає застосунку?"
+ },
+ {
+  "en": "Each machine reaches the pool with its own token. Rotate one if it may have leaked; the old token keeps working for ten minutes.",
+  "uk": "Кожна машина звертається до пулу зі своїм токеном. Заміни токен, якщо він міг витекти; старий токен працює ще десять хвилин."
+ },
+ {
+  "en": "Each new code works once.",
+  "uk": "Кожен новий код діє один раз."
+ },
+ {
+  "en": "Edit prompt",
+  "uk": "Редагувати промпт"
+ },
+ {
+  "en": "Edit with chat",
+  "uk": "Редагувати в чаті"
+ },
+ {
+  "en": "Email",
+  "uk": "Ел. пошта"
+ },
+ {
+  "en": "Enter this code at",
+  "uk": "Введи цей код на"
+ },
+ {
+  "en": "Existing thread",
+  "uk": "Наявний тред"
+ },
+ {
+  "en": "Expand all files",
+  "uk": "Розгорнути всі файли"
+ },
+ {
+  "en": "Expired automation; edit to reschedule",
+  "uk": "Прострочена автоматизація; відредагуй, щоб запланувати знову"
+ },
+ {
+  "en": "Expired — edit to reschedule",
+  "uk": "Прострочено — відредагуй, щоб запланувати знову"
+ },
+ {
+  "en": "Expiring quota first",
+  "uk": "За скиданням"
+ },
+ {
+  "en": "Expose",
+  "uk": "Відкрити доступ"
+ },
+ {
+  "en": "Expose a port",
+  "uk": "Відкрити доступ до порту"
+ },
+ {
+  "en": "Extra usage available",
+  "uk": "Доступне додаткове використання"
+ },
+ {
+  "en": "Fable 7 day",
+  "uk": "Fable за 7 днів"
+ },
+ {
+  "en": "Failed to load file diff",
+  "uk": "Не вдалося завантажити диф файлу"
+ },
+ {
+  "en": "Failed to load git diff",
+  "uk": "Не вдалося завантажити Git-диф"
+ },
+ {
+  "en": "Failed to load remote-access status:",
+  "uk": "Не вдалося завантажити стан віддаленого доступу:"
+ },
+ {
+  "en": "Failed to load this file's diff.",
+  "uk": "Не вдалося завантажити диф цього файлу."
+ },
+ {
+  "en": "Failed to start git action",
+  "uk": "Не вдалося запустити дію Git"
+ },
+ {
+  "en": "Failed to update Viewed.",
+  "uk": "Не вдалося оновити позначку «Переглянуто»."
+ },
+ {
+  "en": "Failed to update merge base branch",
+  "uk": "Не вдалося оновити гілку бази злиття"
+ },
+ {
+  "en": "February",
+  "uk": "Лютий"
+ },
+ {
+  "en": "File extensions",
+  "uk": "Розширення файлів"
+ },
+ {
+  "en": "Filter changed files by path",
+  "uk": "Фільтрувати змінені файли за шляхом"
+ },
+ {
+  "en": "Filter files, e.g. *.md, docs/**, !*.test.ts",
+  "uk": "Фільтр файлів, напр. *.md, docs/**, !*.test.ts"
+ },
+ {
+  "en": "Finish signing in on",
+  "uk": "Заверши вхід на"
+ },
+ {
+  "en": "Folder not found.",
+  "uk": "Теку не знайдено."
+ },
+ {
+  "en": "Generate a new code",
+  "uk": "Створити новий код"
+ },
+ {
+  "en": "Generate a new code, then scan it or enter it in the bb mobile app.",
+  "uk": "Створи новий код, потім відскануй його або введи в мобільному застосунку bb."
+ },
+ {
+  "en": "Getting a pairing code…",
+  "uk": "Отримання коду сполучення…"
+ },
+ {
+  "en": "Haiku 7 day",
+  "uk": "Haiku за 7 днів"
+ },
+ {
+  "en": "Hide whitespace",
+  "uk": "Приховати пробіли"
+ },
+ {
+  "en": "How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it.",
+  "uk": "Яку частку будь-якого ліміту використання обліковий запис може витратити, перш ніж нові розмови почнуть надавати перевагу іншим обліковим записам. Після цього порогу обліковий запис і далі обслуговує свої розмови, доки провайдер не відмовить йому."
+ },
+ {
+  "en": "I have the app",
+  "uk": "У мене є застосунок"
+ },
+ {
+  "en": "Install link copied",
+  "uk": "Посилання на встановлення скопійовано"
+ },
+ {
+  "en": "Install the bb app on your phone:",
+  "uk": "Встанови застосунок bb на телефон:"
+ },
+ {
+  "en": "Its priority, enabled state, and pinned conversations are unchanged.",
+  "uk": "Його пріоритет, стан увімкнення й закріплені розмови не зміняться."
+ },
+ {
+  "en": "Keep",
+  "uk": "Залишити"
+ },
+ {
+  "en": "Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover.",
+  "uk": "Використовувати поточний обліковий запис, доки він не наблизиться до ліміту або не дасть збій, а потім переходити далі за списком. Попередні облікові записи не використовуються знову, коли відновляться."
+ },
+ {
+  "en": "Last used",
+  "uk": "Востаннє використано"
+ },
+ {
+  "en": "Loading automation",
+  "uk": "Завантаження автоматизації"
+ },
+ {
+  "en": "Loading automations",
+  "uk": "Завантаження автоматизацій"
+ },
+ {
+  "en": "Loading changes",
+  "uk": "Завантаження змін"
+ },
+ {
+  "en": "Loading diff",
+  "uk": "Завантаження дифу"
+ },
+ {
+  "en": "Loading runs",
+  "uk": "Завантаження запусків"
+ },
+ {
+  "en": "Local commits pending merge.",
+  "uk": "Локальні коміти очікують злиття."
+ },
+ {
+  "en": "Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned.",
+  "uk": "Менші числа йдуть першими в порядку перемикання при збої. За однакових чисел діє порядок додавання облікових записів. Наявні розмови залишаються закріпленими."
+ },
+ {
+  "en": "Machine tokens",
+  "uk": "Токени машин"
+ },
+ {
+  "en": "Make default",
+  "uk": "Зробити основним"
+ },
+ {
+  "en": "Metered fallback stored in the Account Pooler's protected secret directory.",
+  "uk": "Платний резервний варіант, зберігається в захищеному каталозі секретів Account Pooler."
+ },
+ {
+  "en": "Metered fallback, never routes first",
+  "uk": "Платний резервний варіант, ніколи не використовується першим"
+ },
+ {
+  "en": "Mobile pairing code",
+  "uk": "Код сполучення мобільного пристрою"
+ },
+ {
+  "en": "Model providers",
+  "uk": "Провайдери моделей"
+ },
+ {
+  "en": "Must be above 0% and at most 100%.",
+  "uk": "Має бути більше 0% і не більше 100%."
+ },
+ {
+  "en": "Must be an HTTP or HTTPS URL.",
+  "uk": "Має бути URL-адреса HTTP або HTTPS."
+ },
+ {
+  "en": "Must be at most 1.",
+  "uk": "Має бути не більше 1."
+ },
+ {
+  "en": "Must be greater than 0.",
+  "uk": "Має бути більше 0."
+ },
+ {
+  "en": "Next run",
+  "uk": "Наступний запуск"
+ },
+ {
+  "en": "No accounts in the pool",
+  "uk": "У пулі немає облікових записів"
+ },
+ {
+  "en": "No accounts yet.",
+  "uk": "Облікових записів ще немає."
+ },
+ {
+  "en": "No automations match these filters.",
+  "uk": "Немає автоматизацій, що відповідають цим фільтрам."
+ },
+ {
+  "en": "No changed files detected.",
+  "uk": "Змінених файлів не виявлено."
+ },
+ {
+  "en": "No changed files match the current filters.",
+  "uk": "Немає змінених файлів, що відповідають поточним фільтрам."
+ },
+ {
+  "en": "No changes",
+  "uk": "Немає змін"
+ },
+ {
+  "en": "No diff to display.",
+  "uk": "Немає дифу для показу."
+ },
+ {
+  "en": "No extension",
+  "uk": "Без розширення"
+ },
+ {
+  "en": "No files match filter",
+  "uk": "Немає файлів, що відповідають фільтру"
+ },
+ {
+  "en": "No git repository in this worktree.",
+  "uk": "У цьому робочому дереві немає Git-репозиторію."
+ },
+ {
+  "en": "No local changes.",
+  "uk": "Немає локальних змін."
+ },
+ {
+  "en": "No machine has a token yet.",
+  "uk": "Ще жодна машина не має токена."
+ },
+ {
+  "en": "No renderable diff for this file.",
+  "uk": "Для цього файлу немає дифу, який можна показати."
+ },
+ {
+  "en": "No runs yet.",
+  "uk": "Запусків ще немає."
+ },
+ {
+  "en": "No usage limits observed yet.",
+  "uk": "Лімітів використання ще не виявлено."
+ },
+ {
+  "en": "Not scheduled",
+  "uk": "Не заплановано"
+ },
+ {
+  "en": "Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below.",
+  "uk": "Вхід ще не виконано в жодного провайдера моделей, тож bb harness не має моделі для роботи. Увійди в одного з них нижче."
+ },
+ {
+  "en": "One time",
+  "uk": "Одноразово"
+ },
+ {
+  "en": "Only whitespace changes.",
+  "uk": "Змінено лише пробіли."
+ },
+ {
+  "en": "Open the bb app and scan this code:",
+  "uk": "Відкрий застосунок bb і відскануй цей код:"
+ },
+ {
+  "en": "Open the dashboard",
+  "uk": "Відкрити панель керування"
+ },
+ {
+  "en": "Open the verification page, sign in to ChatGPT, and enter this code.",
+  "uk": "Відкрий сторінку перевірки, увійди в ChatGPT і введи цей код."
+ },
+ {
+  "en": "Opens ChatGPT with a device code",
+  "uk": "Відкриває ChatGPT з кодом пристрою"
+ },
+ {
+  "en": "Opens claude.ai, paste the code back",
+  "uk": "Відкриває claude.ai, потім встав код сюди"
+ },
+ {
+  "en": "Opus 7 day",
+  "uk": "Opus за 7 днів"
+ },
+ {
+  "en": "Other 7 day",
+  "uk": "Інші за 7 днів"
+ },
+ {
+  "en": "Page",
+  "uk": "Сторінка"
+ },
+ {
+  "en": "Pair your phone",
+  "uk": "Сполучити телефон"
+ },
+ {
+  "en": "Parent Account Pooler available",
+  "uk": "Доступний батьківський Account Pooler"
+ },
+ {
+  "en": "Paste code#state here",
+  "uk": "Встав сюди code#state"
+ },
+ {
+  "en": "Pause automation",
+  "uk": "Призупинити автоматизацію"
+ },
+ {
+  "en": "Phone paired",
+  "uk": "Телефон сполучено"
+ },
+ {
+  "en": "Port",
+  "uk": "Порт"
+ },
+ {
+  "en": "Port must be an integer between 1 and 65535",
+  "uk": "Порт має бути цілим числом від 1 до 65535"
+ },
+ {
+  "en": "Port to share",
+  "uk": "Порт для спільного доступу"
+ },
+ {
+  "en": "Press ⌘C",
+  "uk": "Натисни ⌘C"
+ },
+ {
+  "en": "Previous",
+  "uk": "Назад"
+ },
+ {
+  "en": "Prompt",
+  "uk": "Промпт"
+ },
+ {
+  "en": "Prompt required",
+  "uk": "Потрібен промпт"
+ },
+ {
+  "en": "QR code to pair the bb mobile app",
+  "uk": "QR-код для сполучення мобільного застосунку bb"
+ },
+ {
+  "en": "Quota switch threshold",
+  "uk": "Поріг перемикання за квотою"
+ },
+ {
+  "en": "Refresh usage",
+  "uk": "Оновити"
+ },
+ {
+  "en": "Release readiness",
+  "uk": "Готовність до релізу"
+ },
+ {
+  "en": "Remote access is off",
+  "uk": "Віддалений доступ вимкнено"
+ },
+ {
+  "en": "Remote access turned off",
+  "uk": "Віддалений доступ вимкнено"
+ },
+ {
+  "en": "Remote access uses your bb account. Once you sign in, this bb gets a private URL like",
+  "uk": "Віддалений доступ використовує твій обліковий запис bb. Після входу цей bb отримає приватну URL-адресу на кшталт"
+ },
+ {
+  "en": "Remote devices can't reach this bb right now. Local access is unaffected.",
+  "uk": "Віддалені пристрої зараз не можуть зв’язатися з цим bb. Локальний доступ працює як і раніше."
+ },
+ {
+  "en": "Reset filters",
+  "uk": "Скинути фільтри"
+ },
+ {
+  "en": "Results pagination",
+  "uk": "Посторінкова навігація результатів"
+ },
+ {
+  "en": "Resume automation",
+  "uk": "Відновити автоматизацію"
+ },
+ {
+  "en": "Retry resume",
+  "uk": "Повторити відновлення"
+ },
+ {
+  "en": "Reuse environment",
+  "uk": "Повторно використати середовище"
+ },
+ {
+  "en": "Revoke a device you no longer use",
+  "uk": ""
+ },
+ {
+  "en": "Rotate",
+  "uk": "Замінити"
+ },
+ {
+  "en": "Run now",
+  "uk": "Запустити зараз"
+ },
+ {
+  "en": "Run once, at startup",
+  "uk": "Запустити один раз, під час старту"
+ },
+ {
+  "en": "Run started",
+  "uk": "Запуск почато"
+ },
+ {
+  "en": "Runs",
+  "uk": "Запуски"
+ },
+ {
+  "en": "Runs unavailable.",
+  "uk": "Запуски недоступні."
+ },
+ {
+  "en": "Save Prompt",
+  "uk": "Зберегти промпт"
+ },
+ {
+  "en": "Saved prompt",
+  "uk": "Збережений промпт"
+ },
+ {
+  "en": "Scan or enter a code.",
+  "uk": "Відскануй або введи код."
+ },
+ {
+  "en": "Scan this with the bb mobile app, or enter the code by hand.",
+  "uk": "Відскануй його мобільним застосунком bb або введи код вручну."
+ },
+ {
+  "en": "Scan with your phone's camera.",
+  "uk": "Відскануй камерою телефона."
+ },
+ {
+  "en": "Schedule",
+  "uk": "Розклад"
+ },
+ {
+  "en": "Script",
+  "uk": "Скрипт"
+ },
+ {
+  "en": "Script content unavailable.",
+  "uk": "Вміст скрипту недоступний."
+ },
+ {
+  "en": "Script contents",
+  "uk": "Вміст скрипту"
+ },
+ {
+  "en": "Search automations",
+  "uk": "Пошук автоматизацій"
+ },
+ {
+  "en": "Search filenames",
+  "uk": "Пошук за назвами файлів"
+ },
+ {
+  "en": "Secondary limit",
+  "uk": "Додатковий ліміт"
+ },
+ {
+  "en": "Shared ports",
+  "uk": "Спільні порти"
+ },
+ {
+  "en": "Show pairing code",
+  "uk": "Показати код сполучення"
+ },
+ {
+  "en": "Sign in at claude.ai, then paste the code from the final page.",
+  "uk": "Увійди на claude.ai, потім встав код з останньої сторінки."
+ },
+ {
+  "en": "Sign out of",
+  "uk": "Вийти з"
+ },
+ {
+  "en": "Sign-in code copied",
+  "uk": "Код входу скопійовано"
+ },
+ {
+  "en": "Signed in again to",
+  "uk": "Знову виконано вхід у"
+ },
+ {
+  "en": "Signed in with a subscription",
+  "uk": "Вхід виконано з підпискою"
+ },
+ {
+  "en": "Signed in with an API key",
+  "uk": "Вхід виконано з API-ключем"
+ },
+ {
+  "en": "Signed in. Remote access is starting…",
+  "uk": "Вхід виконано. Віддалений доступ запускається…"
+ },
+ {
+  "en": "Signed in. Turning on bb connect…",
+  "uk": "Вхід виконано. Вмикаємо bb connect…"
+ },
+ {
+  "en": "Sonnet 7 day",
+  "uk": "Sonnet за 7 днів"
+ },
+ {
+  "en": "Split",
+  "uk": "Розділений"
+ },
+ {
+  "en": "Spread load",
+  "uk": "Розподіляти"
+ },
+ {
+  "en": "Squash-merge check incomplete; counts may include already-merged commits.",
+  "uk": "Перевірку squash-злиттів не завершено; лічильники можуть містити вже злиті коміти."
+ },
+ {
+  "en": "Stale worktrees",
+  "uk": "Застарілі робочі дерева"
+ },
+ {
+  "en": "Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last.",
+  "uk": "Починати з облікового запису, чия тижнева квота скидається найраніше, щоб її використали, поки вона не згоріла. Облікові записи з невідомим часом скидання йдуть останніми."
+ },
+ {
+  "en": "Start on the account with the fewest active conversations, then the one with the most weekly quota to spare.",
+  "uk": "Починати з облікового запису з найменшою кількістю активних розмов, а далі — з того, у якого лишилося найбільше тижневої квоти."
+ },
+ {
+  "en": "Starting sign-in…",
+  "uk": "Початок входу…"
+ },
+ {
+  "en": "Starting the sign-in…",
+  "uk": "Початок входу…"
+ },
+ {
+  "en": "Stay until limit",
+  "uk": "До ліміту"
+ },
+ {
+  "en": "That code has expired.",
+  "uk": "Термін дії цього коду минув."
+ },
+ {
+  "en": "That code is invalid or has expired.",
+  "uk": "Цей код недійсний або його термін дії минув."
+ },
+ {
+  "en": "That code was already used.",
+  "uk": "Цей код уже використано."
+ },
+ {
+  "en": "The bb account plugin is off.",
+  "uk": "Плагін bb account вимкнено."
+ },
+ {
+  "en": "The bb account plugin is off. Turn it on under Plugins, then try again.",
+  "uk": "Плагін bb account вимкнено. Увімкни його в розділі «Плагіни» й спробуй ще раз."
+ },
+ {
+  "en": "The key is kept sealed on this bb server and is not shown again.",
+  "uk": "Ключ зберігається зашифрованим на цьому сервері bb і більше не показується."
+ },
+ {
+  "en": "The stored automation configuration cannot be read.",
+  "uk": "Не вдається прочитати збережену конфігурацію автоматизації."
+ },
+ {
+  "en": "The stored configuration cannot be read.",
+  "uk": "Не вдається прочитати збережену конфігурацію."
+ },
+ {
+  "en": "This bb is signed out of your bb account, so it can't pair a phone.",
+  "uk": "Цей bb вийшов з твого облікового запису bb, тож не може сполучити телефон."
+ },
+ {
+  "en": "This bb is signed out. Open Manage to sign in, then try again.",
+  "uk": "Цей bb вийшов з облікового запису. Відкрий «Керувати», щоб увійти, і спробуй ще раз."
+ },
+ {
+  "en": "This bb saved the pairing, but getbb.app hasn't returned your account yet.",
+  "uk": "Цей bb зберіг сполучення, але getbb.app ще не повернув твій обліковий запис."
+ },
+ {
+  "en": "This code works once.",
+  "uk": "Цей код діє один раз."
+ },
+ {
+  "en": "This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available.",
+  "uk": "Це видалить файл секрету облікового запису. Треди повернуться до входу своєї машини, якщо в пулі немає іншого доступного облікового запису."
+ },
+ {
+  "en": "This diff was truncated for display.",
+  "uk": "Цей диф скорочено для показу."
+ },
+ {
+  "en": "Threads that use its models will say so and wait until someone signs in again.",
+  "uk": "Треди, що використовують його моделі, повідомлять про це й чекатимуть, доки хтось знову не увійде."
+ },
+ {
+  "en": "Turn off remote access?",
+  "uk": "Вимкнути віддалений доступ?"
+ },
+ {
+  "en": "Turning off keeps this bb signed in to your bb account.",
+  "uk": "Після вимкнення цей bb залишається в твоєму обліковому записі bb."
+ },
+ {
+  "en": "Turning off…",
+  "uk": "Вимкнення…"
+ },
+ {
+  "en": "Uncommitted changes",
+  "uk": "Незакомічені зміни"
+ },
+ {
+  "en": "Unified",
+  "uk": "Об’єднаний"
+ },
+ {
+  "en": "Untracked",
+  "uk": "Не відстежується"
+ },
+ {
+  "en": "Usage limit",
+  "uk": "Ліміт використання"
+ },
+ {
+  "en": "Usage refreshed",
+  "uk": "Використання оновлено"
+ },
+ {
+  "en": "Use an API key",
+  "uk": "Використати API-ключ"
+ },
+ {
+  "en": "Use template",
+  "uk": "Використати шаблон"
+ },
+ {
+  "en": "Use the parent Account Pooler",
+  "uk": "Використовувати батьківський Account Pooler"
+ },
+ {
+  "en": "Using the parent Account Pooler",
+  "uk": "Використовується батьківський Account Pooler"
+ },
+ {
+  "en": "Viewed files",
+  "uk": "Переглянуті файли"
+ },
+ {
+  "en": "Waiting for the sign-in to finish…",
+  "uk": "Очікування завершення входу…"
+ },
+ {
+  "en": "Waiting for you to authorize… expires in",
+  "uk": "Очікування твоєї авторизації… спливає через"
+ },
+ {
+  "en": "Which account new conversations start on. Ongoing conversations keep their account until the provider refuses it.",
+  "uk": "З якого облікового запису починаються нові розмови. Поточні розмови зберігають свій обліковий запис, доки провайдер не відмовить йому."
+ },
+ {
+  "en": "Work, Personal…",
+  "uk": "Робочий, особистий…"
+ },
+ {
+  "en": "Working directory unavailable",
+  "uk": "Робочий каталог недоступний"
+ },
+ {
+  "en": "Your bb will be reachable again at:",
+  "uk": "Твій bb знову буде доступний за адресою:"
+ },
+ {
+  "en": "Your browser blocked copying. The URL is selected; copy it manually.",
+  "uk": "Браузер заблокував копіювання. URL виділено; скопіюй його вручну."
+ },
+ {
+  "en": "Your browser blocked copying. The code is selected; copy it manually.",
+  "uk": "Браузер заблокував копіювання. Код виділено; скопіюй його вручну."
+ },
+ {
+  "en": "bb connect is on",
+  "uk": "bb connect увімкнено"
+ },
+ {
+  "en": "bb connect is reconnecting…",
+  "uk": "bb connect перепідключається…"
+ },
+ {
+  "en": "bb connect is starting…",
+  "uk": "bb connect запускається…"
+ },
+ {
+  "en": "bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it.",
+  "uk": "bb harness — функція для ранніх користувачів, і її вимкнено. Увімкни bb harness у «Налаштування → Експерименти», щоб увійти й користуватися ним."
+ },
+ {
+  "en": "bb reads this worktree's changes once it is available.",
+  "uk": "bb прочитає зміни цього робочого дерева, щойно воно стане доступним."
+ },
+ {
+  "en": "bb reads this worktree's changes once the machine is resumed.",
+  "uk": "bb прочитає зміни цього робочого дерева, щойно машину буде відновлено."
+ },
+ {
+  "en": "getbb.app rejected the new pairing.",
+  "uk": "getbb.app відхилив нове сполучення."
+ },
+ {
+  "en": "no output — silent gate, nothing surfaced",
+  "uk": "немає виводу — тиха перевірка, нічого не показано"
+ },
+ {
+  "en": "not accepting",
+  "uk": ""
+ },
+ {
+  "en": "refreshing usage…",
+  "uk": "оновлення використання…"
+ },
+ {
+  "en": "unknown reason",
+  "uk": "невідома причина"
+ },
+ {
+  "en": "· refreshing…",
+  "uk": ""
+ },
+ {
+  "en": "— bb keeps retrying, and remote access starts once it does.",
+  "uk": "— bb і далі пробує, і віддалений доступ запуститься, щойно це вдасться."
+ },
+ {
+  "en": "— check which account this bb uses under bb account.",
+  "uk": "— перевір у bb account, який обліковий запис використовує цей bb."
+ },
+ {
+  "en": "— check your connection, then try again.",
+  "uk": "— перевір з’єднання й спробуй ще раз."
+ },
+ {
+  "en": "— each code works once.",
+  "uk": "— кожен код діє один раз."
+ },
+ {
+  "en": "— they only last 10 minutes.",
+  "uk": "— коди діють лише 10 хвилин."
+ },
+ {
+  "en": "— turn bb account on under Plugins, then try again.",
+  "uk": "— увімкни bb account у розділі «Плагіни» й спробуй ще раз."
+ }
+]

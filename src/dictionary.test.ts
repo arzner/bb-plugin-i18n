@@ -1349,6 +1349,89 @@ describe("bb 0.52.0 chunk strings, ja's runtime keys and the templates of #161 i
   });
 });
 
+/**
+ * uk and es take what ja got in #159 (#161): the strings the bb 0.52.0
+ * snapshot gained from the chunks of built-in plugins, the runtime strings
+ * of `dict/ja/src/bb-0.52-04.json`, bb harness's sign-in status, and the
+ * bulk-archive and plugin-command templates.
+ */
+const RUNTIME_052: readonly string[] = (
+  JSON.parse(
+    readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "dict", "ja", "src", "bb-0.52-04.json"), "utf8"),
+  ) as { en: string }[]
+).map((entry) => entry.en);
+
+const STRINGS_052: Record<"uk" | "es", Record<string, string>> = {
+  uk: {
+    "No accounts yet.": "Облікових записів ще немає.",
+    "Pair your phone": "Сполучити телефон",
+    "Uncommitted changes": "Незакомічені зміни",
+    "Delete automation?": "Видалити автоматизацію?",
+    "Model providers": "Провайдери моделей",
+    "Finish signing in on": "Заверши вхід на",
+    "Context compacted": "Контекст стиснуто",
+    "Turn is not steerable": "Цей хід не можна скерувати",
+    "Clear shortcut for Archive thread": "Очистити сполучення для «Архівувати тред»",
+    "Change status, currently In Review": "Змінити статус, зараз: На рев’ю",
+    "Archived 1 thread": "Архівовано 1 тред",
+    "Archived 3 threads": "Архівовано 3 треди",
+    "Archived 5 threads": "Архівовано 5 тредів",
+    "Archived 21 threads": "Архівовано 21 тред",
+    "Plugin: bb--git": "Плагін: bb--git",
+    "Signed in with an API key, 1 model": "Вхід виконано з API-ключем, 1 модель",
+    "Signed in with a subscription, 3 models": "Вхід виконано з підпискою, 3 моделі",
+    "Signed in, 12 models": "Вхід виконано, 12 моделей",
+    "Signed in, but this provider offers no models for that kind of sign-in":
+      "Вхід виконано, але цей провайдер не має моделей для такого способу входу",
+  },
+  es: {
+    "No accounts yet.": "Aún no hay cuentas.",
+    "Pair your phone": "Vincular tu teléfono",
+    "Uncommitted changes": "Cambios sin commit",
+    "Delete automation?": "¿Eliminar la automatización?",
+    "Model providers": "Proveedores de modelos",
+    "Finish signing in on": "Termina de iniciar sesión en",
+    "Context compacted": "Contexto compactado",
+    "Turn is not steerable": "Este turno no se puede guiar",
+    "Clear shortcut for Archive thread": "Quitar el atajo de «Archivar hilo»",
+    "Change status, currently In Review": "Cambiar estado, actualmente: En revisión",
+    "Archived 1 thread": "1 hilo archivado",
+    "Archived 12 threads": "12 hilos archivados",
+    "Signed in with an API key, 1 model": "Sesión iniciada con una clave de API, 1 modelo",
+    "Signed in with a subscription, 3 models": "Sesión iniciada con una suscripción, 3 modelos",
+    "Signed in with an API key, but this provider offers no models for that kind of sign-in":
+      "Sesión iniciada con una clave de API, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión",
+  },
+};
+
+const PLUGIN_DETAILS_052: Record<"uk" | "es", string> = {
+  uk: "Подробиці про плагін «GitHub»",
+  es: "Ver detalles del plugin «GitHub»",
+};
+
+describe.each(["uk", "es"] as const)("bb 0.52.0 chunk and runtime strings in %s (#161)", (locale) => {
+  const matcher = patternsFor(locale);
+  const t = (english: string) => translateValue(DICTIONARIES[locale], english, matcher);
+
+  it.each(Object.entries(STRINGS_052[locale]))("translates %j", (english, expected) => {
+    expect(t(english)).toBe(expected);
+  });
+
+  it("translates every runtime string ja translates, by key or by template", () => {
+    // "Open GitHub details" is the hint of a plugin's card: a name hint of
+    // the place `plugin`, which knows whose name it is (#162, #208).
+    const missing = RUNTIME_052.filter((english) => english !== "Open GitHub details" && t(english) === null);
+    expect(missing).toEqual([]);
+    expect(nameHintsFor(locale)!.translate("plugin", "Open GitHub details", "GitHub")).toBe(PLUGIN_DETAILS_052[locale]);
+  });
+
+  it("has a plugin command's description (Settings → Keyboard) as a template", () => {
+    // Spanish says "Plugin: bb--git" as English does: the template keeps it
+    // as written on purpose (README, "same as English").
+    expect(PATTERNS[locale].some((entry) => entry.en === "Plugin: {name}")).toBe(true);
+  });
+});
+
 describe("machine types Laptop and Cloud, and Desktop for both meanings (#148)", () => {
   // bb 0.52.0 labels a machine's kind with {laptop: "Laptop", desktop:
   // "Desktop", server: "Server", cloud: "Cloud"}: the Machine type select in
