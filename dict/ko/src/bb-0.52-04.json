@@ -1,0 +1,1446 @@
+[
+ {
+  "en": "1 file",
+  "ko": "파일 1개"
+ },
+ {
+  "en": "7 day",
+  "ko": "7일"
+ },
+ {
+  "en": "A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines.",
+  "ko": "어떤 브라우저나 휴대폰에서든 bb를 사용할 수 있는 bb 서버용 비공개 웹 주소(예: me.getbb.app)입니다. 프로젝트와 파일은 머신에 그대로 남습니다."
+ },
+ {
+  "en": "API key",
+  "ko": "API 키"
+ },
+ {
+  "en": "Account id",
+  "ko": "계정 ID"
+ },
+ {
+  "en": "Account priority",
+  "ko": "계정 우선순위"
+ },
+ {
+  "en": "Account selection",
+  "ko": "계정 선택"
+ },
+ {
+  "en": "Add API key",
+  "ko": "API 키 추가"
+ },
+ {
+  "en": "Add API key…",
+  "ko": "API 키 추가…"
+ },
+ {
+  "en": "Add a Claude or Codex account and threads on every machine will route through it. Your machine's own login keeps working until then.",
+  "ko": "Claude 또는 Codex 계정을 추가하면 모든 머신의 스레드가 이 계정을 통해 라우팅됩니다. 그때까지는 머신 자체 로그인이 계속 작동합니다."
+ },
+ {
+  "en": "Add a prompt before changing this automation",
+  "ko": "이 자동화를 변경하기 전에 프롬프트를 추가하세요"
+ },
+ {
+  "en": "Add a prompt before running this automation.",
+  "ko": "이 자동화를 실행하기 전에 프롬프트를 추가하세요."
+ },
+ {
+  "en": "Add account",
+  "ko": "계정 추가"
+ },
+ {
+  "en": "Add an Anthropic API key",
+  "ko": "Anthropic API 키 추가"
+ },
+ {
+  "en": "Add an account to",
+  "ko": "계정 추가 대상"
+ },
+ {
+  "en": "Add another",
+  "ko": "하나 더 추가"
+ },
+ {
+  "en": "Add another account",
+  "ko": "다른 계정 추가"
+ },
+ {
+  "en": "Add mobile device",
+  "ko": "모바일 기기 추가"
+ },
+ {
+  "en": "Agents can expose their dev servers too — same owner sign-in required to view.",
+  "ko": "에이전트도 개발 서버를 공개할 수 있습니다. 보려면 같은 소유자의 로그인이 필요합니다."
+ },
+ {
+  "en": "Ahead",
+  "ko": "앞섬"
+ },
+ {
+  "en": "All changes",
+  "ko": "모든 변경 사항"
+ },
+ {
+  "en": "All types",
+  "ko": "모든 유형"
+ },
+ {
+  "en": "Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers.",
+  "ko": "목록에서 여유가 있는 가장 위의 계정부터 항상 시작하므로, 그 계정이 회복되면 풀이 바로 그 계정으로 돌아갑니다."
+ },
+ {
+  "en": "An error occurred when generating the expression description. Check the cron expression syntax.",
+  "ko": "표현식 설명을 생성하는 중 오류가 발생했습니다. cron 표현식 구문을 확인하세요."
+ },
+ {
+  "en": "Another sign-in or a sign-out replaced this one.",
+  "ko": "다른 로그인 또는 로그아웃이 이를 대체했습니다."
+ },
+ {
+  "en": "Anthropic API key",
+  "ko": "Anthropic API 키"
+ },
+ {
+  "en": "April",
+  "ko": "4월"
+ },
+ {
+  "en": "At",
+  "ko": "시각"
+ },
+ {
+  "en": "August",
+  "ko": "8월"
+ },
+ {
+  "en": "Authorization URL copied",
+  "ko": "인증 URL 복사됨"
+ },
+ {
+  "en": "Automation deleted",
+  "ko": "자동화 삭제됨"
+ },
+ {
+  "en": "Automation name",
+  "ko": "자동화 이름"
+ },
+ {
+  "en": "Automation prompt",
+  "ko": "자동화 프롬프트"
+ },
+ {
+  "en": "Automation route required",
+  "ko": "자동화 경로 필요"
+ },
+ {
+  "en": "Automation updated",
+  "ko": "자동화 업데이트됨"
+ },
+ {
+  "en": "Back to first",
+  "ko": "첫 계정으로 복귀"
+ },
+ {
+  "en": "Behind",
+  "ko": "뒤처짐"
+ },
+ {
+  "en": "Binary file.",
+  "ko": "바이너리 파일입니다."
+ },
+ {
+  "en": "Branch has diverged.",
+  "ko": "브랜치가 갈라졌습니다."
+ },
+ {
+  "en": "Branch is behind its merge base.",
+  "ko": "브랜치가 병합 베이스보다 뒤처져 있습니다."
+ },
+ {
+  "en": "CI failure triage",
+  "ko": "CI 실패 분류"
+ },
+ {
+  "en": "Calendar",
+  "ko": "캘린더"
+ },
+ {
+  "en": "Claude Code threads on every machine route through these accounts.",
+  "ko": "모든 머신의 Claude Code 스레드가 이 계정들을 통해 라우팅됩니다."
+ },
+ {
+  "en": "Claude authorization code",
+  "ko": "Claude 인증 코드"
+ },
+ {
+  "en": "Clear file filter",
+  "ko": "파일 필터 지우기"
+ },
+ {
+  "en": "Close filename search",
+  "ko": "파일 이름 검색 닫기"
+ },
+ {
+  "en": "Codex threads route through these ChatGPT accounts.",
+  "ko": "Codex 스레드가 이 ChatGPT 계정들을 통해 라우팅됩니다."
+ },
+ {
+  "en": "Codex user code",
+  "ko": "Codex 사용자 코드"
+ },
+ {
+  "en": "Collapse all files",
+  "ko": "모든 파일 접기"
+ },
+ {
+  "en": "Commit changes",
+  "ko": "변경 사항 커밋"
+ },
+ {
+  "en": "Commit created",
+  "ko": "커밋 생성됨"
+ },
+ {
+  "en": "Commit failed",
+  "ko": "커밋 실패"
+ },
+ {
+  "en": "Commit queued",
+  "ko": "커밋 대기 중"
+ },
+ {
+  "en": "Committed",
+  "ko": "커밋됨"
+ },
+ {
+  "en": "Committed changes",
+  "ko": "커밋된 변경 사항"
+ },
+ {
+  "en": "Copy Codex sign-in code",
+  "ko": "Codex 로그인 코드 복사"
+ },
+ {
+  "en": "Copy URL",
+  "ko": "URL 복사"
+ },
+ {
+  "en": "Copy install link",
+  "ko": "설치 링크 복사"
+ },
+ {
+  "en": "Could not load phone pairing:",
+  "ko": "휴대폰 페어링을 불러오지 못함:"
+ },
+ {
+  "en": "Couldn't load automations.",
+  "ko": "자동화를 불러올 수 없습니다."
+ },
+ {
+  "en": "Couldn't load bb connect:",
+  "ko": "bb connect를 불러오지 못함:"
+ },
+ {
+  "en": "Couldn't reach getbb.app for a pairing code. bb keeps trying.",
+  "ko": "페어링 코드를 받기 위해 getbb.app에 접속할 수 없습니다. bb가 계속 시도합니다."
+ },
+ {
+  "en": "Couldn't reach getbb.app to start sign-in. Check your connection, then try again.",
+  "ko": "로그인을 시작하기 위해 getbb.app에 접속할 수 없습니다. 연결을 확인한 다음 다시 시도하세요."
+ },
+ {
+  "en": "Couldn't reach getbb.app.",
+  "ko": "getbb.app에 접속할 수 없습니다."
+ },
+ {
+  "en": "Couldn't reach the Connect service to create a code — check your connection, then try again.",
+  "ko": "코드를 만들기 위해 Connect 서비스에 접속할 수 없습니다. 연결을 확인한 다음 다시 시도하세요."
+ },
+ {
+  "en": "Couldn't read changes in",
+  "ko": "변경 사항을 읽을 수 없음:"
+ },
+ {
+  "en": "Create a commit from the current uncommitted changes.",
+  "ko": "현재 커밋하지 않은 변경 사항으로 커밋을 만듭니다."
+ },
+ {
+  "en": "Creating commit",
+  "ko": "커밋 만드는 중"
+ },
+ {
+  "en": "Custom schedule",
+  "ko": "사용자 지정 일정"
+ },
+ {
+  "en": "December",
+  "ko": "12월"
+ },
+ {
+  "en": "Delete automation",
+  "ko": "자동화 삭제"
+ },
+ {
+  "en": "Delete automation?",
+  "ko": "자동화를 삭제하시겠습니까?"
+ },
+ {
+  "en": "Dependency drift",
+  "ko": "오래된 의존성"
+ },
+ {
+  "en": "Diff settings",
+  "ko": "diff 설정"
+ },
+ {
+  "en": "Don't have the app yet?",
+  "ko": "앱 설치 안내"
+ },
+ {
+  "en": "Each machine reaches the pool with its own token. Rotate one if it may have leaked; the old token keeps working for ten minutes.",
+  "ko": "각 머신은 자체 토큰으로 풀에 접속합니다. 토큰이 유출되었을 수 있으면 교체하세요. 이전 토큰은 10분 동안 계속 작동합니다."
+ },
+ {
+  "en": "Each new code works once.",
+  "ko": "새 코드는 각각 한 번만 사용할 수 있습니다."
+ },
+ {
+  "en": "Edit prompt",
+  "ko": "프롬프트 편집"
+ },
+ {
+  "en": "Edit with chat",
+  "ko": "채팅으로 편집"
+ },
+ {
+  "en": "Email",
+  "ko": "이메일"
+ },
+ {
+  "en": "Enter this code at",
+  "ko": "다음에서 이 코드를 입력하세요:"
+ },
+ {
+  "en": "Existing thread",
+  "ko": "기존 스레드"
+ },
+ {
+  "en": "Expand all files",
+  "ko": "모든 파일 펼치기"
+ },
+ {
+  "en": "Expired automation; edit to reschedule",
+  "ko": "만료된 자동화. 다시 예약하려면 편집하세요"
+ },
+ {
+  "en": "Expired — edit to reschedule",
+  "ko": "만료됨 — 다시 예약하려면 편집하세요"
+ },
+ {
+  "en": "Expiring quota first",
+  "ko": "만료 임박 우선"
+ },
+ {
+  "en": "Expose",
+  "ko": "공개"
+ },
+ {
+  "en": "Expose a port",
+  "ko": "포트 공개"
+ },
+ {
+  "en": "Extra usage available",
+  "ko": "추가 사용량 있음"
+ },
+ {
+  "en": "Fable 7 day",
+  "ko": "Fable 7일"
+ },
+ {
+  "en": "Failed to load file diff",
+  "ko": "파일 diff를 불러오지 못했습니다"
+ },
+ {
+  "en": "Failed to load git diff",
+  "ko": "Git diff를 불러오지 못했습니다"
+ },
+ {
+  "en": "Failed to load remote-access status:",
+  "ko": "원격 액세스 상태를 불러오지 못함:"
+ },
+ {
+  "en": "Failed to load this file's diff.",
+  "ko": "이 파일의 diff를 불러오지 못했습니다."
+ },
+ {
+  "en": "Failed to start git action",
+  "ko": "Git 작업을 시작하지 못했습니다"
+ },
+ {
+  "en": "Failed to update Viewed.",
+  "ko": "확인함 표시를 업데이트하지 못했습니다."
+ },
+ {
+  "en": "Failed to update merge base branch",
+  "ko": "병합 베이스 브랜치를 업데이트하지 못했습니다"
+ },
+ {
+  "en": "February",
+  "ko": "2월"
+ },
+ {
+  "en": "File extensions",
+  "ko": "파일 확장자"
+ },
+ {
+  "en": "Filter changed files by path",
+  "ko": "경로로 변경된 파일 필터"
+ },
+ {
+  "en": "Filter files, e.g. *.md, docs/**, !*.test.ts",
+  "ko": "파일 필터(예: *.md, docs/**, !*.test.ts)"
+ },
+ {
+  "en": "Finish signing in on",
+  "ko": "다음에서 로그인을 완료하세요:"
+ },
+ {
+  "en": "Folder not found.",
+  "ko": "폴더를 찾을 수 없습니다."
+ },
+ {
+  "en": "Generate a new code",
+  "ko": "새 코드 생성"
+ },
+ {
+  "en": "Generate a new code, then scan it or enter it in the bb mobile app.",
+  "ko": "새 코드를 생성한 다음 bb 모바일 앱에서 스캔하거나 입력하세요."
+ },
+ {
+  "en": "Getting a pairing code…",
+  "ko": "페어링 코드를 받는 중…"
+ },
+ {
+  "en": "Haiku 7 day",
+  "ko": "Haiku 7일"
+ },
+ {
+  "en": "Hide whitespace",
+  "ko": "공백 숨기기"
+ },
+ {
+  "en": "How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it.",
+  "ko": "새 대화가 다른 계정을 우선하기 전까지 계정이 각 사용 한도를 얼마나 쓸 수 있는지입니다. 이를 넘어도 공급자가 거부할 때까지 그 계정은 맡은 대화를 계속 처리합니다."
+ },
+ {
+  "en": "I have the app",
+  "ko": "설치한 앱으로 페어링"
+ },
+ {
+  "en": "Install link copied",
+  "ko": "설치 링크 복사됨"
+ },
+ {
+  "en": "Install the bb app on your phone:",
+  "ko": "휴대폰에 bb 앱을 설치하세요:"
+ },
+ {
+  "en": "Its priority, enabled state, and pinned conversations are unchanged.",
+  "ko": "우선순위, 사용 상태, 고정된 대화는 바뀌지 않습니다."
+ },
+ {
+  "en": "Keep",
+  "ko": "유지"
+ },
+ {
+  "en": "Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover.",
+  "ko": "현재 계정이 한도에 가까워지거나 실패할 때까지 계속 사용한 다음 목록의 다음 계정으로 넘어갑니다. 앞의 계정은 회복되어도 다시 사용하지 않습니다."
+ },
+ {
+  "en": "Last used",
+  "ko": "마지막 사용"
+ },
+ {
+  "en": "Loading automation",
+  "ko": "자동화 불러오는 중"
+ },
+ {
+  "en": "Loading automations",
+  "ko": "자동화 목록 불러오는 중"
+ },
+ {
+  "en": "Loading changes",
+  "ko": "변경 사항 불러오는 중"
+ },
+ {
+  "en": "Loading diff",
+  "ko": "diff 불러오는 중"
+ },
+ {
+  "en": "Loading runs",
+  "ko": "실행 기록 불러오는 중"
+ },
+ {
+  "en": "Local commits pending merge.",
+  "ko": "병합 대기 중인 로컬 커밋이 있습니다."
+ },
+ {
+  "en": "Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned.",
+  "ko": "장애 조치 순서에서는 숫자가 작을수록 먼저입니다. 같으면 계정을 추가한 순서를 따릅니다. 기존 대화는 고정된 상태로 유지됩니다."
+ },
+ {
+  "en": "Machine tokens",
+  "ko": "머신 토큰"
+ },
+ {
+  "en": "Make default",
+  "ko": "기본값으로 설정"
+ },
+ {
+  "en": "Metered fallback stored in the Account Pooler's protected secret directory.",
+  "ko": "Account Pooler의 보호된 시크릿 디렉터리에 저장된 종량제 예비 수단입니다."
+ },
+ {
+  "en": "Metered fallback, never routes first",
+  "ko": "종량제 예비 수단, 처음에는 사용하지 않음"
+ },
+ {
+  "en": "Mobile pairing code",
+  "ko": "모바일 페어링 코드"
+ },
+ {
+  "en": "Model providers",
+  "ko": "모델 공급자"
+ },
+ {
+  "en": "Must be above 0% and at most 100%.",
+  "ko": "0%보다 크고 100% 이하여야 합니다."
+ },
+ {
+  "en": "Must be an HTTP or HTTPS URL.",
+  "ko": "HTTP 또는 HTTPS URL이어야 합니다."
+ },
+ {
+  "en": "Must be at most 1.",
+  "ko": "1 이하여야 합니다."
+ },
+ {
+  "en": "Must be greater than 0.",
+  "ko": "0보다 커야 합니다."
+ },
+ {
+  "en": "Next run",
+  "ko": "다음 실행"
+ },
+ {
+  "en": "No accounts in the pool",
+  "ko": "풀에 계정이 없음"
+ },
+ {
+  "en": "No accounts yet.",
+  "ko": "아직 계정이 없습니다."
+ },
+ {
+  "en": "No automations match these filters.",
+  "ko": "이 필터와 일치하는 자동화가 없습니다."
+ },
+ {
+  "en": "No changed files detected.",
+  "ko": "변경된 파일이 없습니다."
+ },
+ {
+  "en": "No changed files match the current filters.",
+  "ko": "현재 필터와 일치하는 변경된 파일이 없습니다."
+ },
+ {
+  "en": "No changes",
+  "ko": "변경 사항 없음"
+ },
+ {
+  "en": "No diff to display.",
+  "ko": "표시할 diff가 없습니다."
+ },
+ {
+  "en": "No extension",
+  "ko": "확장자 없음"
+ },
+ {
+  "en": "No files match filter",
+  "ko": "필터와 일치하는 파일 없음"
+ },
+ {
+  "en": "No git repository in this worktree.",
+  "ko": "이 워크트리에 Git 리포지토리가 없습니다."
+ },
+ {
+  "en": "No local changes.",
+  "ko": "로컬 변경 사항이 없습니다."
+ },
+ {
+  "en": "No machine has a token yet.",
+  "ko": "아직 토큰이 있는 머신이 없습니다."
+ },
+ {
+  "en": "No renderable diff for this file.",
+  "ko": "이 파일에는 표시할 수 있는 diff가 없습니다."
+ },
+ {
+  "en": "No runs yet.",
+  "ko": "아직 실행 기록이 없습니다."
+ },
+ {
+  "en": "No usage limits observed yet.",
+  "ko": "아직 확인된 사용 한도가 없습니다."
+ },
+ {
+  "en": "Not scheduled",
+  "ko": "예약 안 됨"
+ },
+ {
+  "en": "Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below.",
+  "ko": "아직 어떤 모델 공급자에도 로그인하지 않아 bb harness가 사용할 모델이 없습니다. 아래에서 하나에 로그인하세요."
+ },
+ {
+  "en": "One time",
+  "ko": "한 번"
+ },
+ {
+  "en": "Only whitespace changes.",
+  "ko": "공백만 변경되었습니다."
+ },
+ {
+  "en": "Open the bb app and scan this code:",
+  "ko": "bb 앱을 열고 이 코드를 스캔하세요:"
+ },
+ {
+  "en": "Open the dashboard",
+  "ko": "대시보드 열기"
+ },
+ {
+  "en": "Open the verification page, sign in to ChatGPT, and enter this code.",
+  "ko": "확인 페이지를 열고 ChatGPT에 로그인한 다음 이 코드를 입력하세요."
+ },
+ {
+  "en": "Opens ChatGPT with a device code",
+  "ko": "기기 코드로 ChatGPT를 엽니다"
+ },
+ {
+  "en": "Opens claude.ai, paste the code back",
+  "ko": "claude.ai가 열리면 코드를 여기에 붙여넣으세요"
+ },
+ {
+  "en": "Opus 7 day",
+  "ko": "Opus 7일"
+ },
+ {
+  "en": "Other 7 day",
+  "ko": "기타 7일"
+ },
+ {
+  "en": "Page",
+  "ko": "페이지"
+ },
+ {
+  "en": "Pair your phone",
+  "ko": "휴대폰 페어링"
+ },
+ {
+  "en": "Parent Account Pooler available",
+  "ko": "상위 Account Pooler 사용 가능"
+ },
+ {
+  "en": "Paste code#state here",
+  "ko": "여기에 code#state 붙여넣기"
+ },
+ {
+  "en": "Pause automation",
+  "ko": "자동화 일시 중지"
+ },
+ {
+  "en": "Phone paired",
+  "ko": "휴대폰 페어링됨"
+ },
+ {
+  "en": "Port",
+  "ko": "포트"
+ },
+ {
+  "en": "Port must be an integer between 1 and 65535",
+  "ko": "포트는 1에서 65535 사이의 정수여야 합니다"
+ },
+ {
+  "en": "Port to share",
+  "ko": "공유할 포트"
+ },
+ {
+  "en": "Press ⌘C",
+  "ko": "⌘C를 누르세요"
+ },
+ {
+  "en": "Previous",
+  "ko": "이전"
+ },
+ {
+  "en": "Prompt",
+  "ko": "프롬프트"
+ },
+ {
+  "en": "Prompt required",
+  "ko": "프롬프트 필요"
+ },
+ {
+  "en": "QR code to pair the bb mobile app",
+  "ko": "bb 모바일 앱 페어링용 QR 코드"
+ },
+ {
+  "en": "Quota switch threshold",
+  "ko": "할당량 전환 임계값"
+ },
+ {
+  "en": "Refresh usage",
+  "ko": "사용량 새로 고침"
+ },
+ {
+  "en": "Release readiness",
+  "ko": "릴리스 준비 상태"
+ },
+ {
+  "en": "Remote access is off",
+  "ko": "원격 액세스 꺼짐"
+ },
+ {
+  "en": "Remote access turned off",
+  "ko": "원격 액세스를 껐습니다"
+ },
+ {
+  "en": "Remote access uses your bb account. Once you sign in, this bb gets a private URL like",
+  "ko": "원격 액세스는 bb 계정을 사용합니다. 로그인하면 이 bb에 다음과 같은 비공개 URL이 부여됩니다:"
+ },
+ {
+  "en": "Remote devices can't reach this bb right now. Local access is unaffected.",
+  "ko": "지금은 원격 기기에서 이 bb에 접속할 수 없습니다. 로컬 액세스에는 영향이 없습니다."
+ },
+ {
+  "en": "Reset filters",
+  "ko": "필터 재설정"
+ },
+ {
+  "en": "Results pagination",
+  "ko": "결과 페이지 탐색"
+ },
+ {
+  "en": "Resume automation",
+  "ko": "자동화 재개"
+ },
+ {
+  "en": "Retry resume",
+  "ko": "재개 다시 시도"
+ },
+ {
+  "en": "Reuse environment",
+  "ko": "환경 재사용"
+ },
+ {
+  "en": "Revoke a device you no longer use",
+  "ko": ""
+ },
+ {
+  "en": "Rotate",
+  "ko": "교체"
+ },
+ {
+  "en": "Run now",
+  "ko": "지금 실행"
+ },
+ {
+  "en": "Run once, at startup",
+  "ko": "시작할 때 한 번 실행"
+ },
+ {
+  "en": "Run started",
+  "ko": "실행 시작됨"
+ },
+ {
+  "en": "Runs",
+  "ko": "실행 기록"
+ },
+ {
+  "en": "Runs unavailable.",
+  "ko": "실행 기록을 사용할 수 없습니다."
+ },
+ {
+  "en": "Save Prompt",
+  "ko": "프롬프트 저장"
+ },
+ {
+  "en": "Saved prompt",
+  "ko": "저장된 프롬프트"
+ },
+ {
+  "en": "Scan or enter a code.",
+  "ko": "코드를 스캔하거나 입력하세요."
+ },
+ {
+  "en": "Scan this with the bb mobile app, or enter the code by hand.",
+  "ko": "bb 모바일 앱으로 스캔하거나 코드를 직접 입력하세요."
+ },
+ {
+  "en": "Scan with your phone's camera.",
+  "ko": "휴대폰 카메라로 스캔하세요."
+ },
+ {
+  "en": "Schedule",
+  "ko": "일정"
+ },
+ {
+  "en": "Script",
+  "ko": "스크립트"
+ },
+ {
+  "en": "Script content unavailable.",
+  "ko": "스크립트 내용을 사용할 수 없습니다."
+ },
+ {
+  "en": "Script contents",
+  "ko": "스크립트 내용"
+ },
+ {
+  "en": "Search automations",
+  "ko": "자동화 검색"
+ },
+ {
+  "en": "Search filenames",
+  "ko": "파일 이름 검색"
+ },
+ {
+  "en": "Secondary limit",
+  "ko": "보조 한도"
+ },
+ {
+  "en": "Set priority…",
+  "ko": "우선순위 설정…"
+ },
+ {
+  "en": "Shared ports",
+  "ko": "공유된 포트"
+ },
+ {
+  "en": "Show pairing code",
+  "ko": "페어링 코드 표시"
+ },
+ {
+  "en": "Sign in again…",
+  "ko": "다시 로그인…"
+ },
+ {
+  "en": "Sign in at claude.ai, then paste the code from the final page.",
+  "ko": "claude.ai에서 로그인한 다음 마지막 페이지의 코드를 붙여넣으세요."
+ },
+ {
+  "en": "Sign in to Claude",
+  "ko": "Claude에 로그인"
+ },
+ {
+  "en": "Sign in to Codex",
+  "ko": "Codex에 로그인"
+ },
+ {
+  "en": "Sign out of",
+  "ko": "로그아웃:"
+ },
+ {
+  "en": "Sign-in code copied",
+  "ko": "로그인 코드 복사됨"
+ },
+ {
+  "en": "Signed in again to",
+  "ko": "다시 로그인함:"
+ },
+ {
+  "en": "Signed in with a subscription",
+  "ko": "구독으로 로그인됨"
+ },
+ {
+  "en": "Signed in with an API key",
+  "ko": "API 키로 로그인됨"
+ },
+ {
+  "en": "Signed in. Remote access is starting…",
+  "ko": "로그인했습니다. 원격 액세스를 시작하는 중…"
+ },
+ {
+  "en": "Signed in. Turning on bb connect…",
+  "ko": "로그인했습니다. bb connect를 켜는 중…"
+ },
+ {
+  "en": "Sonnet 7 day",
+  "ko": "Sonnet 7일"
+ },
+ {
+  "en": "Split",
+  "ko": "분할"
+ },
+ {
+  "en": "Spread load",
+  "ko": "부하 분산"
+ },
+ {
+  "en": "Squash-merge check incomplete; counts may include already-merged commits.",
+  "ko": "스쿼시 병합 확인이 완료되지 않았습니다. 개수에 이미 병합된 커밋이 포함될 수 있습니다."
+ },
+ {
+  "en": "Stale worktrees",
+  "ko": "오래된 워크트리"
+ },
+ {
+  "en": "Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last.",
+  "ko": "주간 할당량이 가장 먼저 초기화되는 계정부터 시작하여 사라지기 전에 사용합니다. 초기화 시점을 알 수 없는 계정은 마지막입니다."
+ },
+ {
+  "en": "Start on the account with the fewest active conversations, then the one with the most weekly quota to spare.",
+  "ko": "활성 대화가 가장 적은 계정부터 시작하고, 그다음은 남은 주간 할당량이 가장 많은 계정입니다."
+ },
+ {
+  "en": "Starting sign-in…",
+  "ko": "로그인을 시작하는 중…"
+ },
+ {
+  "en": "Starting the sign-in…",
+  "ko": "로그인을 시작하는 중…"
+ },
+ {
+  "en": "Stay until limit",
+  "ko": "한도까지 유지"
+ },
+ {
+  "en": "That code has expired.",
+  "ko": "코드가 만료되었습니다."
+ },
+ {
+  "en": "That code is invalid or has expired.",
+  "ko": "코드가 잘못되었거나 만료되었습니다."
+ },
+ {
+  "en": "That code was already used.",
+  "ko": "이미 사용된 코드입니다."
+ },
+ {
+  "en": "The bb account plugin is off.",
+  "ko": "bb account 플러그인이 꺼져 있습니다."
+ },
+ {
+  "en": "The bb account plugin is off. Turn it on under Plugins, then try again.",
+  "ko": "bb account 플러그인이 꺼져 있습니다. ‘플러그인’에서 켠 다음 다시 시도하세요."
+ },
+ {
+  "en": "The key is kept sealed on this bb server and is not shown again.",
+  "ko": "키는 이 bb 서버에 봉인되어 보관되며 다시 표시되지 않습니다."
+ },
+ {
+  "en": "The sign-in did not finish.",
+  "ko": "로그인이 완료되지 않았습니다."
+ },
+ {
+  "en": "The stored automation configuration cannot be read.",
+  "ko": "저장된 자동화 구성을 읽을 수 없습니다."
+ },
+ {
+  "en": "The stored configuration cannot be read.",
+  "ko": "저장된 구성을 읽을 수 없습니다."
+ },
+ {
+  "en": "This bb is signed out of your bb account, so it can't pair a phone.",
+  "ko": "이 bb가 bb 계정에서 로그아웃되어 있어 휴대폰을 페어링할 수 없습니다."
+ },
+ {
+  "en": "This bb is signed out. Open Manage to sign in, then try again.",
+  "ko": "이 bb가 로그아웃되어 있습니다. ‘관리’를 열어 로그인한 다음 다시 시도하세요."
+ },
+ {
+  "en": "This bb saved the pairing, but getbb.app hasn't returned your account yet.",
+  "ko": "이 bb가 페어링을 저장했지만 getbb.app이 아직 계정을 반환하지 않았습니다."
+ },
+ {
+  "en": "This code works once.",
+  "ko": "이 코드는 한 번만 사용할 수 있습니다."
+ },
+ {
+  "en": "This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available.",
+  "ko": "계정의 시크릿 파일을 삭제합니다. 풀에 사용할 수 있는 다른 계정이 없으면 스레드는 머신 로그인으로 돌아갑니다."
+ },
+ {
+  "en": "This diff was truncated for display.",
+  "ko": "이 diff는 표시를 위해 잘렸습니다."
+ },
+ {
+  "en": "Threads that use its models will say so and wait until someone signs in again.",
+  "ko": "이 공급자의 모델을 사용하는 스레드는 이를 알리고 누군가 다시 로그인할 때까지 기다립니다."
+ },
+ {
+  "en": "Turn off remote access?",
+  "ko": "원격 액세스를 끄시겠습니까?"
+ },
+ {
+  "en": "Turning off keeps this bb signed in to your bb account.",
+  "ko": "꺼도 이 bb는 bb 계정에 로그인된 상태로 유지됩니다."
+ },
+ {
+  "en": "Turning off…",
+  "ko": "끄는 중…"
+ },
+ {
+  "en": "Uncommitted changes",
+  "ko": "커밋하지 않은 변경 사항"
+ },
+ {
+  "en": "Unified",
+  "ko": "통합"
+ },
+ {
+  "en": "Untracked",
+  "ko": "추적 안 됨"
+ },
+ {
+  "en": "Usage limit",
+  "ko": "사용 한도"
+ },
+ {
+  "en": "Usage refreshed",
+  "ko": "사용량 새로 고침됨"
+ },
+ {
+  "en": "Use an API key",
+  "ko": "API 키 사용"
+ },
+ {
+  "en": "Use template",
+  "ko": "템플릿 사용"
+ },
+ {
+  "en": "Use the parent Account Pooler",
+  "ko": "상위 Account Pooler 사용"
+ },
+ {
+  "en": "Using the parent Account Pooler",
+  "ko": "상위 Account Pooler 사용 중"
+ },
+ {
+  "en": "Viewed files",
+  "ko": "확인한 파일"
+ },
+ {
+  "en": "Waiting for the sign-in to finish…",
+  "ko": "로그인 완료를 기다리는 중…"
+ },
+ {
+  "en": "Waiting for you to authorize… expires in",
+  "ko": "승인을 기다리는 중… 만료까지"
+ },
+ {
+  "en": "Which account new conversations start on. Ongoing conversations keep their account until the provider refuses it.",
+  "ko": "새 대화를 시작할 계정입니다. 진행 중인 대화는 공급자가 거부할 때까지 기존 계정을 유지합니다."
+ },
+ {
+  "en": "Work, Personal…",
+  "ko": "업무, 개인…"
+ },
+ {
+  "en": "Working directory unavailable",
+  "ko": "작업 디렉터리를 사용할 수 없음"
+ },
+ {
+  "en": "Your bb will be reachable again at:",
+  "ko": "다음 주소에서 다시 bb에 접속할 수 있습니다:"
+ },
+ {
+  "en": "Your browser blocked copying. The URL is selected; copy it manually.",
+  "ko": "브라우저가 복사를 차단했습니다. URL이 선택되어 있으니 직접 복사하세요."
+ },
+ {
+  "en": "Your browser blocked copying. The code is selected; copy it manually.",
+  "ko": "브라우저가 복사를 차단했습니다. 코드가 선택되어 있으니 직접 복사하세요."
+ },
+ {
+  "en": "bb connect is on",
+  "ko": "bb connect 켜짐"
+ },
+ {
+  "en": "bb connect is reconnecting…",
+  "ko": "bb connect 다시 연결하는 중…"
+ },
+ {
+  "en": "bb connect is starting…",
+  "ko": "bb connect 시작하는 중…"
+ },
+ {
+  "en": "bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it.",
+  "ko": "bb harness는 얼리 어답터용 기능이며 꺼져 있습니다. 로그인해서 사용하려면 설정 → 실험 기능에서 bb harness를 켜세요."
+ },
+ {
+  "en": "bb reads this worktree's changes once it is available.",
+  "ko": "이 워크트리를 사용할 수 있게 되면 bb가 변경 사항을 읽습니다."
+ },
+ {
+  "en": "bb reads this worktree's changes once the machine is resumed.",
+  "ko": "머신이 재개되면 bb가 이 워크트리의 변경 사항을 읽습니다."
+ },
+ {
+  "en": "getbb.app rejected the new pairing.",
+  "ko": "getbb.app이 새 페어링을 거부했습니다."
+ },
+ {
+  "en": "no output — silent gate, nothing surfaced",
+  "ko": "출력 없음 — 조용한 게이트, 표시할 내용 없음"
+ },
+ {
+  "en": "not accepting",
+  "ko": ""
+ },
+ {
+  "en": "refreshing usage…",
+  "ko": "사용량 새로 고치는 중…"
+ },
+ {
+  "en": "unknown reason",
+  "ko": "알 수 없는 이유"
+ },
+ {
+  "en": "· refreshing…",
+  "ko": ""
+ },
+ {
+  "en": "— bb keeps retrying, and remote access starts once it does.",
+  "ko": "— bb가 계속 다시 시도하며, 성공하면 원격 액세스가 시작됩니다."
+ },
+ {
+  "en": "— check which account this bb uses under bb account.",
+  "ko": "— bb account에서 이 bb가 사용하는 계정을 확인하세요."
+ },
+ {
+  "en": "— check your connection, then try again.",
+  "ko": "— 연결을 확인한 다음 다시 시도하세요."
+ },
+ {
+  "en": "— each code works once.",
+  "ko": "— 코드는 각각 한 번만 사용할 수 있습니다."
+ },
+ {
+  "en": "— they only last 10 minutes.",
+  "ko": "— 코드는 10분 동안만 유효합니다."
+ },
+ {
+  "en": "— turn bb account on under Plugins, then try again.",
+  "ko": "— ‘플러그인’에서 bb account를 켠 다음 다시 시도하세요."
+ },
+ {
+  "en": "(empty message)",
+  "ko": "(빈 메시지)"
+ },
+ {
+  "en": "Address",
+  "ko": "주소"
+ },
+ {
+  "en": "Agent tool",
+  "ko": "에이전트 도구"
+ },
+ {
+  "en": "App surface",
+  "ko": "앱 화면"
+ },
+ {
+  "en": "Automations panel options",
+  "ko": "‘자동화’ 패널 옵션"
+ },
+ {
+  "en": "Change status, currently Backlog",
+  "ko": "상태 변경, 현재 백로그"
+ },
+ {
+  "en": "Change status, currently Canceled",
+  "ko": "상태 변경, 현재 취소됨"
+ },
+ {
+  "en": "Change status, currently Done",
+  "ko": "상태 변경, 현재 완료"
+ },
+ {
+  "en": "Change status, currently In Progress",
+  "ko": "상태 변경, 현재 진행 중"
+ },
+ {
+  "en": "Change status, currently In Review",
+  "ko": "상태 변경, 현재 검토 중"
+ },
+ {
+  "en": "Change status, currently Todo",
+  "ko": "상태 변경, 현재 할 일"
+ },
+ {
+  "en": "Compact context",
+  "ko": "컨텍스트 압축"
+ },
+ {
+  "en": "Configuration warning",
+  "ko": "구성 경고"
+ },
+ {
+  "en": "Context clear interrupted",
+  "ko": "컨텍스트 지우기 중단됨"
+ },
+ {
+  "en": "Context cleared",
+  "ko": "컨텍스트 지워짐"
+ },
+ {
+  "en": "Context compacted",
+  "ko": "컨텍스트 압축됨"
+ },
+ {
+  "en": "Context window exceeded",
+  "ko": "컨텍스트 창 초과"
+ },
+ {
+  "en": "Create a plugin options",
+  "ko": "‘플러그인 만들기’ 옵션"
+ },
+ {
+  "en": "Deprecation notice",
+  "ko": "지원 중단 알림"
+ },
+ {
+  "en": "Error event",
+  "ko": "오류 이벤트"
+ },
+ {
+  "en": "Failed to fetch",
+  "ko": "가져오지 못함"
+ },
+ {
+  "en": "Fast mode",
+  "ko": "빠른 모드"
+ },
+ {
+  "en": "Filter plugins by category: All categories",
+  "ko": "카테고리별 플러그인 필터: 모든 카테고리"
+ },
+ {
+  "en": "Goal controls",
+  "ko": "목표 컨트롤"
+ },
+ {
+  "en": "Headers",
+  "ko": "헤더"
+ },
+ {
+  "en": "Host disconnected",
+  "ko": "호스트 연결 끊김"
+ },
+ {
+  "en": "Load failed",
+  "ko": "불러오지 못함"
+ },
+ {
+  "en": "Maximum turns reached",
+  "ko": "최대 턴 수 도달"
+ },
+ {
+  "en": "New automation options",
+  "ko": "‘새 자동화’ 옵션"
+ },
+ {
+  "en": "New bb skill options",
+  "ko": "‘새 bb 스킬’ 옵션"
+ },
+ {
+  "en": "New plugin options",
+  "ko": "‘새 플러그인’ 옵션"
+ },
+ {
+  "en": "New thread options",
+  "ko": "‘새 스레드’ 옵션"
+ },
+ {
+  "en": "Newest compatible",
+  "ko": "최신 호환 버전"
+ },
+ {
+  "en": "Open GitHub details",
+  "ko": "GitHub 세부 정보 열기"
+ },
+ {
+  "en": "Operation interrupted",
+  "ko": "작업 중단됨"
+ },
+ {
+  "en": "Operation update",
+  "ko": "작업 업데이트"
+ },
+ {
+  "en": "Ownership change completed",
+  "ko": "소유권 변경 완료"
+ },
+ {
+  "en": "Ownership change failed",
+  "ko": "소유권 변경 실패"
+ },
+ {
+  "en": "Progress update",
+  "ko": "진행 상황 업데이트"
+ },
+ {
+  "en": "Provider authorization failed",
+  "ko": "공급자 인증 실패"
+ },
+ {
+  "en": "Provider billing issue",
+  "ko": "공급자 결제 문제"
+ },
+ {
+  "en": "Provider budget exceeded",
+  "ko": "공급자 예산 초과"
+ },
+ {
+  "en": "Provider connection failed",
+  "ko": "공급자 연결 실패"
+ },
+ {
+  "en": "Provider failed after too many attempts",
+  "ko": "시도 횟수가 너무 많아 공급자 처리 실패"
+ },
+ {
+  "en": "Provider internal error",
+  "ko": "공급자 내부 오류"
+ },
+ {
+  "en": "Provider output token limit reached",
+  "ko": "공급자 출력 토큰 한도 도달"
+ },
+ {
+  "en": "Provider policy blocked request",
+  "ko": "공급자 정책이 요청을 차단함"
+ },
+ {
+  "en": "Provider rate limit reached",
+  "ko": "공급자 속도 제한 도달"
+ },
+ {
+  "en": "Provider rejected request",
+  "ko": "공급자가 요청을 거부함"
+ },
+ {
+  "en": "Provider sandbox error",
+  "ko": "공급자 샌드박스 오류"
+ },
+ {
+  "en": "Provider session was replaced; provider-side context was lost.",
+  "ko": "공급자 세션이 대체되어 공급자 측 컨텍스트가 손실되었습니다."
+ },
+ {
+  "en": "Provider stream disconnected",
+  "ko": "공급자 스트림 연결 끊김"
+ },
+ {
+  "en": "Provider turn stopped responding",
+  "ko": "공급자 턴이 응답하지 않음"
+ },
+ {
+  "en": "Provisioning thread",
+  "ko": "스레드 프로비저닝 중"
+ },
+ {
+  "en": "Provisioning thread failed",
+  "ko": "스레드 프로비저닝 실패"
+ },
+ {
+  "en": "Provisioning thread interrupted",
+  "ko": "스레드 프로비저닝 중단됨"
+ },
+ {
+  "en": "Queued message not found",
+  "ko": "대기 중인 메시지를 찾을 수 없음"
+ },
+ {
+  "en": "Start fresh context in this thread",
+  "ko": "이 스레드에서 새 컨텍스트 시작"
+ },
+ {
+  "en": "Stopped manually",
+  "ko": "수동으로 중지됨"
+ },
+ {
+  "en": "Stopped — host daemon restarted",
+  "ko": "중지됨 — 호스트 데몬이 다시 시작됨"
+ },
+ {
+  "en": "Stopped — provider turn stopped responding",
+  "ko": "중지됨 — 공급자 턴이 응답하지 않음"
+ },
+ {
+  "en": "Structured output retries exhausted",
+  "ko": "구조화된 출력 재시도 횟수 소진"
+ },
+ {
+  "en": "System error",
+  "ko": "시스템 오류"
+ },
+ {
+  "en": "Tasks panel options",
+  "ko": "‘작업’ 패널 옵션"
+ },
+ {
+  "en": "Thread details: Project checkout",
+  "ko": "스레드 세부 정보: 프로젝트 작업 사본"
+ },
+ {
+  "en": "Thread integration",
+  "ko": "스레드 통합"
+ },
+ {
+  "en": "Thread interrupted because the host daemon disconnected",
+  "ko": "호스트 데몬 연결이 끊겨 스레드가 중단됨"
+ },
+ {
+  "en": "Thread rollback failed",
+  "ko": "스레드 롤백 실패"
+ },
+ {
+  "en": "Tool execution interrupted",
+  "ko": "도구 실행 중단됨"
+ },
+ {
+  "en": "Turn is not steerable",
+  "ko": "이 턴에는 끼어들 수 없음"
+ },
+ {
+  "en": "Voice transcription was cancelled",
+  "ko": "음성 받아쓰기가 취소됨"
+ },
+ {
+  "en": "bb (built-in)",
+  "ko": "bb (기본 제공)"
+ },
+ {
+  "en": "built-in",
+  "ko": "기본 제공"
+ },
+ {
+  "en": "offline",
+  "ko": "오프라인"
+ },
+ {
+  "en": "Signed in with an API key, but this provider offers no models for that kind of sign-in",
+  "ko": "API 키로 로그인됨, 하지만 이 공급자에는 이 로그인 방식으로 쓸 수 있는 모델이 없음"
+ },
+ {
+  "en": "Signed in with a subscription, but this provider offers no models for that kind of sign-in",
+  "ko": "구독으로 로그인됨, 하지만 이 공급자에는 이 로그인 방식으로 쓸 수 있는 모델이 없음"
+ },
+ {
+  "en": "Signed in, but this provider offers no models for that kind of sign-in",
+  "ko": "로그인됨, 하지만 이 공급자에는 이 로그인 방식으로 쓸 수 있는 모델이 없음"
+ }
+]
