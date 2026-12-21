@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.72 (bb 0.52.0)
+## 0.12.73 (bb 0.52.0)
 
 - Traditional Chinese translates the 285 strings of the bb 0.52.0 snapshot
   from the built-in plugins' chunks (#159, #161): the settings of Account
@@ -19,9 +19,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   notice "Archived <n> threads" and a plugin command's description in
   Settings → Keyboard, "Plugin: <plugin id>", are templates in Traditional
   Chinese.
-- Rows in Traditional Chinese, as in Ukrainian and Spanish (0.12.71): bb
-  connect's remote-access-off sentence with this bb's address in it and
-  its sign-in hint with the private URL, each read as one sentence, and
+- Rows in Traditional Chinese, as in Ukrainian and Spanish (0.12.71) and
+  Brazilian Portuguese and Korean (0.12.72): bb connect's remote-access-off
+  sentence with this bb's address in it and its sign-in hint with the
+  private URL, each read as one sentence, and
   the texts that end in a name bb puts after them ("Sign out of
   <account>", "Signed in again to <account>", "Connected <account>",
   "Couldn't read changes in <repository>: <error>"), so an account or a
@@ -36,6 +37,32 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 - Traditional Chinese glossary: pool, quota, token, subscription, model
   provider, threshold, failover, port, whitespace, file extension,
   untracked, the diff layouts and render.
+
+## 0.12.72 (bb 0.52.0)
+
+- Brazilian Portuguese and Korean cover the 284 strings of the bb 0.52.0
+  snapshot from the built-in plugins' chunks (#159, #161): the settings of
+  Account Pooler and bb connect, the Git panel, Automations, bb harness's
+  sign-in to a model provider. Open in tier 2 are the same 17 strings as in
+  Japanese.
+- Both translate the 74 runtime strings of Japanese's list that they lacked:
+  status rows the bb server sends ("Context compacted", "Provider rate
+  limit reached"), "Change status, currently <status>", "Fast mode", the
+  options menus of the new-item buttons.
+- Templates in both: the bulk-archive notice "Archived <n> threads", a
+  plugin command's description in Settings → Keyboard, "Plugin: <plugin
+  id>", and bb harness's sign-in status with its count of models ("Signed
+  in with an API key, 3 models"), with an exact entry for each status
+  without models.
+- bb connect's sentence with remote access off reads as one sentence with
+  this bb's address in it, and its sign-in hint as one sentence around the
+  private URL (rows), in both. "Sign out of <name>", "Signed in again to
+  <name>" and "Couldn't read changes in <repository>" keep the name as
+  written (rows, as uk and es in #327, #330); the link "Revoke a device you
+  no longer use" and the Account Pooler hub's "not accepting" and
+  "· refreshing…" stay English, since the text around them does.
+- Glossaries: pool, quota, the Account Pooler's strategies, token, failover,
+  subscription, model provider, automation runs and the Git panel's terms.
 
 ## 0.12.71 (bb 0.52.0)
 

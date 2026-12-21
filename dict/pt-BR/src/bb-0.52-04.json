@@ -1,0 +1,1446 @@
+[
+ {
+  "en": "1 file",
+  "pt-BR": "1 arquivo"
+ },
+ {
+  "en": "7 day",
+  "pt-BR": "7 dias"
+ },
+ {
+  "en": "A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines.",
+  "pt-BR": "Um endereço web privado para o seu servidor do bb, como me.getbb.app, para usar o bb em qualquer navegador ou no celular. Seus projetos e arquivos continuam nas suas máquinas."
+ },
+ {
+  "en": "API key",
+  "pt-BR": "Chave de API"
+ },
+ {
+  "en": "Account id",
+  "pt-BR": "ID da conta"
+ },
+ {
+  "en": "Account priority",
+  "pt-BR": "Prioridade da conta"
+ },
+ {
+  "en": "Account selection",
+  "pt-BR": "Seleção de conta"
+ },
+ {
+  "en": "Add API key",
+  "pt-BR": "Adicionar chave de API"
+ },
+ {
+  "en": "Add API key…",
+  "pt-BR": "Adicionar chave de API…"
+ },
+ {
+  "en": "Add a Claude or Codex account and threads on every machine will route through it. Your machine's own login keeps working until then.",
+  "pt-BR": "Adicione uma conta Claude ou Codex e as conversas de todas as máquinas passarão por ela. Até lá, o login da própria máquina continua funcionando."
+ },
+ {
+  "en": "Add a prompt before changing this automation",
+  "pt-BR": "Adicione um prompt antes de alterar esta automação"
+ },
+ {
+  "en": "Add a prompt before running this automation.",
+  "pt-BR": "Adicione um prompt antes de executar esta automação."
+ },
+ {
+  "en": "Add account",
+  "pt-BR": "Adicionar conta"
+ },
+ {
+  "en": "Add an Anthropic API key",
+  "pt-BR": "Adicionar uma chave de API da Anthropic"
+ },
+ {
+  "en": "Add an account to",
+  "pt-BR": "Adicionar conta em"
+ },
+ {
+  "en": "Add another",
+  "pt-BR": "Adicionar outra"
+ },
+ {
+  "en": "Add another account",
+  "pt-BR": "Adicionar outra conta"
+ },
+ {
+  "en": "Add mobile device",
+  "pt-BR": "Adicionar dispositivo móvel"
+ },
+ {
+  "en": "Agents can expose their dev servers too — same owner sign-in required to view.",
+  "pt-BR": "Os agentes também podem expor os servidores de desenvolvimento deles — para ver, é preciso o mesmo login do proprietário."
+ },
+ {
+  "en": "Ahead",
+  "pt-BR": "À frente"
+ },
+ {
+  "en": "All changes",
+  "pt-BR": "Todas as alterações"
+ },
+ {
+  "en": "All types",
+  "pt-BR": "Todos os tipos"
+ },
+ {
+  "en": "Always start on the highest account in the list that has room, so the pool returns to it as soon as it recovers.",
+  "pt-BR": "Sempre começar pela conta mais alta da lista que tenha folga, para que o pool volte a ela assim que ela se recuperar."
+ },
+ {
+  "en": "An error occurred when generating the expression description. Check the cron expression syntax.",
+  "pt-BR": "Ocorreu um erro ao gerar a descrição da expressão. Verifique a sintaxe da expressão cron."
+ },
+ {
+  "en": "Another sign-in or a sign-out replaced this one.",
+  "pt-BR": "Outro login ou um logout substituiu este."
+ },
+ {
+  "en": "Anthropic API key",
+  "pt-BR": "Chave de API da Anthropic"
+ },
+ {
+  "en": "April",
+  "pt-BR": "Abril"
+ },
+ {
+  "en": "At",
+  "pt-BR": "Às"
+ },
+ {
+  "en": "August",
+  "pt-BR": "Agosto"
+ },
+ {
+  "en": "Authorization URL copied",
+  "pt-BR": "URL de autorização copiada"
+ },
+ {
+  "en": "Automation deleted",
+  "pt-BR": "Automação excluída"
+ },
+ {
+  "en": "Automation name",
+  "pt-BR": "Nome da automação"
+ },
+ {
+  "en": "Automation prompt",
+  "pt-BR": "Prompt da automação"
+ },
+ {
+  "en": "Automation route required",
+  "pt-BR": "Rota da automação obrigatória"
+ },
+ {
+  "en": "Automation updated",
+  "pt-BR": "Automação atualizada"
+ },
+ {
+  "en": "Back to first",
+  "pt-BR": "Voltar à primeira"
+ },
+ {
+  "en": "Behind",
+  "pt-BR": "Atrás"
+ },
+ {
+  "en": "Binary file.",
+  "pt-BR": "Arquivo binário."
+ },
+ {
+  "en": "Branch has diverged.",
+  "pt-BR": "A branch divergiu."
+ },
+ {
+  "en": "Branch is behind its merge base.",
+  "pt-BR": "A branch está atrás da base de mesclagem."
+ },
+ {
+  "en": "CI failure triage",
+  "pt-BR": "Triagem de falhas de CI"
+ },
+ {
+  "en": "Calendar",
+  "pt-BR": "Calendário"
+ },
+ {
+  "en": "Claude Code threads on every machine route through these accounts.",
+  "pt-BR": "As conversas do Claude Code em todas as máquinas passam por estas contas."
+ },
+ {
+  "en": "Claude authorization code",
+  "pt-BR": "Código de autorização do Claude"
+ },
+ {
+  "en": "Clear file filter",
+  "pt-BR": "Limpar filtro de arquivos"
+ },
+ {
+  "en": "Close filename search",
+  "pt-BR": "Fechar busca por nome de arquivo"
+ },
+ {
+  "en": "Codex threads route through these ChatGPT accounts.",
+  "pt-BR": "As conversas do Codex passam por estas contas do ChatGPT."
+ },
+ {
+  "en": "Codex user code",
+  "pt-BR": "Código de usuário do Codex"
+ },
+ {
+  "en": "Collapse all files",
+  "pt-BR": "Recolher todos os arquivos"
+ },
+ {
+  "en": "Commit changes",
+  "pt-BR": "Fazer commit das alterações"
+ },
+ {
+  "en": "Commit created",
+  "pt-BR": "Commit criado"
+ },
+ {
+  "en": "Commit failed",
+  "pt-BR": "Falha no commit"
+ },
+ {
+  "en": "Commit queued",
+  "pt-BR": "Commit na fila"
+ },
+ {
+  "en": "Committed",
+  "pt-BR": "Com commit"
+ },
+ {
+  "en": "Committed changes",
+  "pt-BR": "Alterações com commit"
+ },
+ {
+  "en": "Copy Codex sign-in code",
+  "pt-BR": "Copiar código de login do Codex"
+ },
+ {
+  "en": "Copy URL",
+  "pt-BR": "Copiar URL"
+ },
+ {
+  "en": "Copy install link",
+  "pt-BR": "Copiar link de instalação"
+ },
+ {
+  "en": "Could not load phone pairing:",
+  "pt-BR": "Não foi possível carregar o pareamento do celular:"
+ },
+ {
+  "en": "Couldn't load automations.",
+  "pt-BR": "Não foi possível carregar as automações."
+ },
+ {
+  "en": "Couldn't load bb connect:",
+  "pt-BR": "Não foi possível carregar o bb connect:"
+ },
+ {
+  "en": "Couldn't reach getbb.app for a pairing code. bb keeps trying.",
+  "pt-BR": "Não foi possível acessar o getbb.app para obter um código de pareamento. O bb continua tentando."
+ },
+ {
+  "en": "Couldn't reach getbb.app to start sign-in. Check your connection, then try again.",
+  "pt-BR": "Não foi possível acessar o getbb.app para iniciar o login. Verifique sua conexão e tente de novo."
+ },
+ {
+  "en": "Couldn't reach getbb.app.",
+  "pt-BR": "Não foi possível acessar o getbb.app."
+ },
+ {
+  "en": "Couldn't reach the Connect service to create a code — check your connection, then try again.",
+  "pt-BR": "Não foi possível acessar o serviço Connect para criar um código — verifique sua conexão e tente de novo."
+ },
+ {
+  "en": "Couldn't read changes in",
+  "pt-BR": "Não foi possível ler as alterações em"
+ },
+ {
+  "en": "Create a commit from the current uncommitted changes.",
+  "pt-BR": "Criar um commit com as alterações atuais sem commit."
+ },
+ {
+  "en": "Creating commit",
+  "pt-BR": "Criando commit"
+ },
+ {
+  "en": "Custom schedule",
+  "pt-BR": "Agendamento personalizado"
+ },
+ {
+  "en": "December",
+  "pt-BR": "Dezembro"
+ },
+ {
+  "en": "Delete automation",
+  "pt-BR": "Excluir automação"
+ },
+ {
+  "en": "Delete automation?",
+  "pt-BR": "Excluir automação?"
+ },
+ {
+  "en": "Dependency drift",
+  "pt-BR": "Dependências defasadas"
+ },
+ {
+  "en": "Diff settings",
+  "pt-BR": "Ajustes do diff"
+ },
+ {
+  "en": "Don't have the app yet?",
+  "pt-BR": "Ainda não tem o app?"
+ },
+ {
+  "en": "Each machine reaches the pool with its own token. Rotate one if it may have leaked; the old token keeps working for ten minutes.",
+  "pt-BR": "Cada máquina acessa o pool com o próprio token. Renove um token se ele puder ter vazado; o token antigo continua funcionando por dez minutos."
+ },
+ {
+  "en": "Each new code works once.",
+  "pt-BR": "Cada código novo funciona uma vez."
+ },
+ {
+  "en": "Edit prompt",
+  "pt-BR": "Editar prompt"
+ },
+ {
+  "en": "Edit with chat",
+  "pt-BR": "Editar pelo chat"
+ },
+ {
+  "en": "Email",
+  "pt-BR": "E-mail"
+ },
+ {
+  "en": "Enter this code at",
+  "pt-BR": "Digite este código em"
+ },
+ {
+  "en": "Existing thread",
+  "pt-BR": "Conversa existente"
+ },
+ {
+  "en": "Expand all files",
+  "pt-BR": "Expandir todos os arquivos"
+ },
+ {
+  "en": "Expired automation; edit to reschedule",
+  "pt-BR": "Automação expirada; edite para reagendar"
+ },
+ {
+  "en": "Expired — edit to reschedule",
+  "pt-BR": "Expirada — edite para reagendar"
+ },
+ {
+  "en": "Expiring quota first",
+  "pt-BR": "Cota a expirar"
+ },
+ {
+  "en": "Expose",
+  "pt-BR": "Expor"
+ },
+ {
+  "en": "Expose a port",
+  "pt-BR": "Expor uma porta"
+ },
+ {
+  "en": "Extra usage available",
+  "pt-BR": "Uso extra disponível"
+ },
+ {
+  "en": "Fable 7 day",
+  "pt-BR": "Fable 7 dias"
+ },
+ {
+  "en": "Failed to load file diff",
+  "pt-BR": "Falha ao carregar o diff do arquivo"
+ },
+ {
+  "en": "Failed to load git diff",
+  "pt-BR": "Falha ao carregar o diff do Git"
+ },
+ {
+  "en": "Failed to load remote-access status:",
+  "pt-BR": "Falha ao carregar o status do acesso remoto:"
+ },
+ {
+  "en": "Failed to load this file's diff.",
+  "pt-BR": "Falha ao carregar o diff deste arquivo."
+ },
+ {
+  "en": "Failed to start git action",
+  "pt-BR": "Falha ao iniciar a ação do Git"
+ },
+ {
+  "en": "Failed to update Viewed.",
+  "pt-BR": "Falha ao atualizar Visto."
+ },
+ {
+  "en": "Failed to update merge base branch",
+  "pt-BR": "Falha ao atualizar a branch da base de mesclagem"
+ },
+ {
+  "en": "February",
+  "pt-BR": "Fevereiro"
+ },
+ {
+  "en": "File extensions",
+  "pt-BR": "Extensões de arquivo"
+ },
+ {
+  "en": "Filter changed files by path",
+  "pt-BR": "Filtrar arquivos alterados por caminho"
+ },
+ {
+  "en": "Filter files, e.g. *.md, docs/**, !*.test.ts",
+  "pt-BR": "Filtrar arquivos, ex.: *.md, docs/**, !*.test.ts"
+ },
+ {
+  "en": "Finish signing in on",
+  "pt-BR": "Conclua o login em"
+ },
+ {
+  "en": "Folder not found.",
+  "pt-BR": "Pasta não encontrada."
+ },
+ {
+  "en": "Generate a new code",
+  "pt-BR": "Gerar um novo código"
+ },
+ {
+  "en": "Generate a new code, then scan it or enter it in the bb mobile app.",
+  "pt-BR": "Gere um novo código e escaneie-o ou digite-o no app bb para celular."
+ },
+ {
+  "en": "Getting a pairing code…",
+  "pt-BR": "Obtendo um código de pareamento…"
+ },
+ {
+  "en": "Haiku 7 day",
+  "pt-BR": "Haiku 7 dias"
+ },
+ {
+  "en": "Hide whitespace",
+  "pt-BR": "Ocultar espaços em branco"
+ },
+ {
+  "en": "How much of any usage limit an account can use before new conversations prefer other accounts. Past it, the account keeps serving its conversations until the provider refuses it.",
+  "pt-BR": "Quanto de qualquer limite de uso uma conta pode usar antes que novas conversas prefiram outras contas. Depois disso, a conta continua atendendo as conversas dela até que o provedor a recuse."
+ },
+ {
+  "en": "I have the app",
+  "pt-BR": "Já tenho o app"
+ },
+ {
+  "en": "Install link copied",
+  "pt-BR": "Link de instalação copiado"
+ },
+ {
+  "en": "Install the bb app on your phone:",
+  "pt-BR": "Instale o app bb no celular:"
+ },
+ {
+  "en": "Its priority, enabled state, and pinned conversations are unchanged.",
+  "pt-BR": "A prioridade, o estado de ativação e as conversas fixadas dela não mudam."
+ },
+ {
+  "en": "Keep",
+  "pt-BR": "Manter"
+ },
+ {
+  "en": "Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover.",
+  "pt-BR": "Continuar usando a conta atual até ela chegar perto de um limite ou falhar e depois descer na lista. As contas anteriores não voltam a ser usadas quando se recuperam."
+ },
+ {
+  "en": "Last used",
+  "pt-BR": "Último uso"
+ },
+ {
+  "en": "Loading automation",
+  "pt-BR": "Carregando automação"
+ },
+ {
+  "en": "Loading automations",
+  "pt-BR": "Carregando automações"
+ },
+ {
+  "en": "Loading changes",
+  "pt-BR": "Carregando alterações"
+ },
+ {
+  "en": "Loading diff",
+  "pt-BR": "Carregando diff"
+ },
+ {
+  "en": "Loading runs",
+  "pt-BR": "Carregando execuções"
+ },
+ {
+  "en": "Local commits pending merge.",
+  "pt-BR": "Commits locais aguardando mesclagem."
+ },
+ {
+  "en": "Lower numbers come first in the failover order. Ties follow the order accounts were added. Existing conversations stay pinned.",
+  "pt-BR": "Números menores vêm primeiro na ordem de failover. Em caso de empate, vale a ordem em que as contas foram adicionadas. As conversas existentes continuam fixadas."
+ },
+ {
+  "en": "Machine tokens",
+  "pt-BR": "Tokens das máquinas"
+ },
+ {
+  "en": "Make default",
+  "pt-BR": "Tornar padrão"
+ },
+ {
+  "en": "Metered fallback stored in the Account Pooler's protected secret directory.",
+  "pt-BR": "Reserva paga por uso, armazenada no diretório protegido de segredos do Account Pooler."
+ },
+ {
+  "en": "Metered fallback, never routes first",
+  "pt-BR": "Reserva paga por uso, nunca é usada primeiro"
+ },
+ {
+  "en": "Mobile pairing code",
+  "pt-BR": "Código de pareamento do celular"
+ },
+ {
+  "en": "Model providers",
+  "pt-BR": "Provedores de modelos"
+ },
+ {
+  "en": "Must be above 0% and at most 100%.",
+  "pt-BR": "Deve ser maior que 0% e no máximo 100%."
+ },
+ {
+  "en": "Must be an HTTP or HTTPS URL.",
+  "pt-BR": "Deve ser uma URL HTTP ou HTTPS."
+ },
+ {
+  "en": "Must be at most 1.",
+  "pt-BR": "Deve ser no máximo 1."
+ },
+ {
+  "en": "Must be greater than 0.",
+  "pt-BR": "Deve ser maior que 0."
+ },
+ {
+  "en": "Next run",
+  "pt-BR": "Próxima execução"
+ },
+ {
+  "en": "No accounts in the pool",
+  "pt-BR": "Nenhuma conta no pool"
+ },
+ {
+  "en": "No accounts yet.",
+  "pt-BR": "Nenhuma conta ainda."
+ },
+ {
+  "en": "No automations match these filters.",
+  "pt-BR": "Nenhuma automação corresponde a estes filtros."
+ },
+ {
+  "en": "No changed files detected.",
+  "pt-BR": "Nenhum arquivo alterado detectado."
+ },
+ {
+  "en": "No changed files match the current filters.",
+  "pt-BR": "Nenhum arquivo alterado corresponde aos filtros atuais."
+ },
+ {
+  "en": "No changes",
+  "pt-BR": "Sem alterações"
+ },
+ {
+  "en": "No diff to display.",
+  "pt-BR": "Nenhum diff para exibir."
+ },
+ {
+  "en": "No extension",
+  "pt-BR": "Sem extensão"
+ },
+ {
+  "en": "No files match filter",
+  "pt-BR": "Nenhum arquivo corresponde ao filtro"
+ },
+ {
+  "en": "No git repository in this worktree.",
+  "pt-BR": "Nenhum repositório Git neste worktree."
+ },
+ {
+  "en": "No local changes.",
+  "pt-BR": "Nenhuma alteração local."
+ },
+ {
+  "en": "No machine has a token yet.",
+  "pt-BR": "Nenhuma máquina tem token ainda."
+ },
+ {
+  "en": "No renderable diff for this file.",
+  "pt-BR": "Nenhum diff exibível para este arquivo."
+ },
+ {
+  "en": "No runs yet.",
+  "pt-BR": "Nenhuma execução ainda."
+ },
+ {
+  "en": "No usage limits observed yet.",
+  "pt-BR": "Nenhum limite de uso observado ainda."
+ },
+ {
+  "en": "Not scheduled",
+  "pt-BR": "Sem agendamento"
+ },
+ {
+  "en": "Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below.",
+  "pt-BR": "Ainda não há login em nenhum provedor de modelos, então o bb harness não tem modelo para usar. Entre em um deles abaixo."
+ },
+ {
+  "en": "One time",
+  "pt-BR": "Uma vez"
+ },
+ {
+  "en": "Only whitespace changes.",
+  "pt-BR": "Só alterações de espaços em branco."
+ },
+ {
+  "en": "Open the bb app and scan this code:",
+  "pt-BR": "Abra o app bb e escaneie este código:"
+ },
+ {
+  "en": "Open the dashboard",
+  "pt-BR": "Abrir o painel"
+ },
+ {
+  "en": "Open the verification page, sign in to ChatGPT, and enter this code.",
+  "pt-BR": "Abra a página de verificação, entre no ChatGPT e digite este código."
+ },
+ {
+  "en": "Opens ChatGPT with a device code",
+  "pt-BR": "Abre o ChatGPT com um código de dispositivo"
+ },
+ {
+  "en": "Opens claude.ai, paste the code back",
+  "pt-BR": "Abre o claude.ai; depois cole o código aqui"
+ },
+ {
+  "en": "Opus 7 day",
+  "pt-BR": "Opus 7 dias"
+ },
+ {
+  "en": "Other 7 day",
+  "pt-BR": "Outros 7 dias"
+ },
+ {
+  "en": "Page",
+  "pt-BR": "Página"
+ },
+ {
+  "en": "Pair your phone",
+  "pt-BR": "Parear celular"
+ },
+ {
+  "en": "Parent Account Pooler available",
+  "pt-BR": "Account Pooler pai disponível"
+ },
+ {
+  "en": "Paste code#state here",
+  "pt-BR": "Cole code#state aqui"
+ },
+ {
+  "en": "Pause automation",
+  "pt-BR": "Pausar automação"
+ },
+ {
+  "en": "Phone paired",
+  "pt-BR": "Celular pareado"
+ },
+ {
+  "en": "Port",
+  "pt-BR": "Porta"
+ },
+ {
+  "en": "Port must be an integer between 1 and 65535",
+  "pt-BR": "A porta deve ser um número inteiro entre 1 e 65535"
+ },
+ {
+  "en": "Port to share",
+  "pt-BR": "Porta para compartilhar"
+ },
+ {
+  "en": "Press ⌘C",
+  "pt-BR": "Pressione ⌘C"
+ },
+ {
+  "en": "Previous",
+  "pt-BR": "Anterior"
+ },
+ {
+  "en": "Prompt",
+  "pt-BR": "Prompt"
+ },
+ {
+  "en": "Prompt required",
+  "pt-BR": "Prompt obrigatório"
+ },
+ {
+  "en": "QR code to pair the bb mobile app",
+  "pt-BR": "QR code para parear o app bb para celular"
+ },
+ {
+  "en": "Quota switch threshold",
+  "pt-BR": "Limiar de troca de cota"
+ },
+ {
+  "en": "Refresh usage",
+  "pt-BR": "Atualizar uso"
+ },
+ {
+  "en": "Release readiness",
+  "pt-BR": "Prontidão para lançamento"
+ },
+ {
+  "en": "Remote access is off",
+  "pt-BR": "O acesso remoto está desativado"
+ },
+ {
+  "en": "Remote access turned off",
+  "pt-BR": "Acesso remoto desativado"
+ },
+ {
+  "en": "Remote access uses your bb account. Once you sign in, this bb gets a private URL like",
+  "pt-BR": "O acesso remoto usa sua conta bb. Depois que você entrar, este bb recebe uma URL privada como"
+ },
+ {
+  "en": "Remote devices can't reach this bb right now. Local access is unaffected.",
+  "pt-BR": "Dispositivos remotos não conseguem acessar este bb agora. O acesso local não é afetado."
+ },
+ {
+  "en": "Reset filters",
+  "pt-BR": "Redefinir filtros"
+ },
+ {
+  "en": "Results pagination",
+  "pt-BR": "Paginação dos resultados"
+ },
+ {
+  "en": "Resume automation",
+  "pt-BR": "Retomar automação"
+ },
+ {
+  "en": "Retry resume",
+  "pt-BR": "Tentar retomar de novo"
+ },
+ {
+  "en": "Reuse environment",
+  "pt-BR": "Reutilizar ambiente"
+ },
+ {
+  "en": "Revoke a device you no longer use",
+  "pt-BR": ""
+ },
+ {
+  "en": "Rotate",
+  "pt-BR": "Renovar"
+ },
+ {
+  "en": "Run now",
+  "pt-BR": "Executar agora"
+ },
+ {
+  "en": "Run once, at startup",
+  "pt-BR": "Executar uma vez, na inicialização"
+ },
+ {
+  "en": "Run started",
+  "pt-BR": "Execução iniciada"
+ },
+ {
+  "en": "Runs",
+  "pt-BR": "Execuções"
+ },
+ {
+  "en": "Runs unavailable.",
+  "pt-BR": "Execuções indisponíveis."
+ },
+ {
+  "en": "Save Prompt",
+  "pt-BR": "Salvar prompt"
+ },
+ {
+  "en": "Saved prompt",
+  "pt-BR": "Prompt salvo"
+ },
+ {
+  "en": "Scan or enter a code.",
+  "pt-BR": "Escaneie ou digite um código."
+ },
+ {
+  "en": "Scan this with the bb mobile app, or enter the code by hand.",
+  "pt-BR": "Escaneie isto com o app bb para celular ou digite o código à mão."
+ },
+ {
+  "en": "Scan with your phone's camera.",
+  "pt-BR": "Escaneie com a câmera do celular."
+ },
+ {
+  "en": "Schedule",
+  "pt-BR": "Agendamento"
+ },
+ {
+  "en": "Script",
+  "pt-BR": "Script"
+ },
+ {
+  "en": "Script content unavailable.",
+  "pt-BR": "Conteúdo do script indisponível."
+ },
+ {
+  "en": "Script contents",
+  "pt-BR": "Conteúdo do script"
+ },
+ {
+  "en": "Search automations",
+  "pt-BR": "Buscar automações"
+ },
+ {
+  "en": "Search filenames",
+  "pt-BR": "Buscar nomes de arquivo"
+ },
+ {
+  "en": "Secondary limit",
+  "pt-BR": "Limite secundário"
+ },
+ {
+  "en": "Set priority…",
+  "pt-BR": "Definir prioridade…"
+ },
+ {
+  "en": "Shared ports",
+  "pt-BR": "Portas compartilhadas"
+ },
+ {
+  "en": "Show pairing code",
+  "pt-BR": "Mostrar código de pareamento"
+ },
+ {
+  "en": "Sign in again…",
+  "pt-BR": "Entrar de novo…"
+ },
+ {
+  "en": "Sign in at claude.ai, then paste the code from the final page.",
+  "pt-BR": "Entre no claude.ai e depois cole o código da página final."
+ },
+ {
+  "en": "Sign in to Claude",
+  "pt-BR": "Entrar no Claude"
+ },
+ {
+  "en": "Sign in to Codex",
+  "pt-BR": "Entrar no Codex"
+ },
+ {
+  "en": "Sign out of",
+  "pt-BR": "Sair de"
+ },
+ {
+  "en": "Sign-in code copied",
+  "pt-BR": "Código de login copiado"
+ },
+ {
+  "en": "Signed in again to",
+  "pt-BR": "Login refeito em"
+ },
+ {
+  "en": "Signed in with a subscription",
+  "pt-BR": "Conectado com assinatura"
+ },
+ {
+  "en": "Signed in with an API key",
+  "pt-BR": "Conectado com chave de API"
+ },
+ {
+  "en": "Signed in. Remote access is starting…",
+  "pt-BR": "Login feito. O acesso remoto está iniciando…"
+ },
+ {
+  "en": "Signed in. Turning on bb connect…",
+  "pt-BR": "Login feito. Ativando o bb connect…"
+ },
+ {
+  "en": "Sonnet 7 day",
+  "pt-BR": "Sonnet 7 dias"
+ },
+ {
+  "en": "Split",
+  "pt-BR": "Dividido"
+ },
+ {
+  "en": "Spread load",
+  "pt-BR": "Dividir carga"
+ },
+ {
+  "en": "Squash-merge check incomplete; counts may include already-merged commits.",
+  "pt-BR": "Verificação de squash merge incompleta; as contagens podem incluir commits já mesclados."
+ },
+ {
+  "en": "Stale worktrees",
+  "pt-BR": "Worktrees obsoletos"
+ },
+ {
+  "en": "Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last.",
+  "pt-BR": "Começar pela conta cuja cota semanal é redefinida primeiro, para que ela seja usada antes de se perder. Contas sem redefinição conhecida vão por último."
+ },
+ {
+  "en": "Start on the account with the fewest active conversations, then the one with the most weekly quota to spare.",
+  "pt-BR": "Começar pela conta com menos conversas ativas e, depois, pela que tem mais cota semanal sobrando."
+ },
+ {
+  "en": "Starting sign-in…",
+  "pt-BR": "Iniciando o login…"
+ },
+ {
+  "en": "Starting the sign-in…",
+  "pt-BR": "Iniciando o login…"
+ },
+ {
+  "en": "Stay until limit",
+  "pt-BR": "Até o limite"
+ },
+ {
+  "en": "That code has expired.",
+  "pt-BR": "Esse código expirou."
+ },
+ {
+  "en": "That code is invalid or has expired.",
+  "pt-BR": "Esse código é inválido ou expirou."
+ },
+ {
+  "en": "That code was already used.",
+  "pt-BR": "Esse código já foi usado."
+ },
+ {
+  "en": "The bb account plugin is off.",
+  "pt-BR": "O plugin bb account está desativado."
+ },
+ {
+  "en": "The bb account plugin is off. Turn it on under Plugins, then try again.",
+  "pt-BR": "O plugin bb account está desativado. Ative-o em Plugins e tente de novo."
+ },
+ {
+  "en": "The key is kept sealed on this bb server and is not shown again.",
+  "pt-BR": "A chave fica guardada, lacrada, neste servidor do bb e não é exibida de novo."
+ },
+ {
+  "en": "The sign-in did not finish.",
+  "pt-BR": "O login não terminou."
+ },
+ {
+  "en": "The stored automation configuration cannot be read.",
+  "pt-BR": "Não é possível ler a configuração salva da automação."
+ },
+ {
+  "en": "The stored configuration cannot be read.",
+  "pt-BR": "Não é possível ler a configuração salva."
+ },
+ {
+  "en": "This bb is signed out of your bb account, so it can't pair a phone.",
+  "pt-BR": "Este bb não está conectado à sua conta bb, então não pode parear um celular."
+ },
+ {
+  "en": "This bb is signed out. Open Manage to sign in, then try again.",
+  "pt-BR": "Este bb está desconectado. Abra Gerenciar para entrar e tente de novo."
+ },
+ {
+  "en": "This bb saved the pairing, but getbb.app hasn't returned your account yet.",
+  "pt-BR": "Este bb salvou o pareamento, mas o getbb.app ainda não retornou sua conta."
+ },
+ {
+  "en": "This code works once.",
+  "pt-BR": "Este código funciona uma vez."
+ },
+ {
+  "en": "This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available.",
+  "pt-BR": "Isto exclui o arquivo de segredo da conta. As conversas voltam ao login da máquina quando nenhuma outra conta do pool está disponível."
+ },
+ {
+  "en": "This diff was truncated for display.",
+  "pt-BR": "Este diff foi truncado para exibição."
+ },
+ {
+  "en": "Threads that use its models will say so and wait until someone signs in again.",
+  "pt-BR": "As conversas que usam os modelos dele vão avisar e esperar até que alguém entre de novo."
+ },
+ {
+  "en": "Turn off remote access?",
+  "pt-BR": "Desativar o acesso remoto?"
+ },
+ {
+  "en": "Turning off keeps this bb signed in to your bb account.",
+  "pt-BR": "Desativar mantém este bb conectado à sua conta bb."
+ },
+ {
+  "en": "Turning off…",
+  "pt-BR": "Desativando…"
+ },
+ {
+  "en": "Uncommitted changes",
+  "pt-BR": "Alterações sem commit"
+ },
+ {
+  "en": "Unified",
+  "pt-BR": "Unificado"
+ },
+ {
+  "en": "Untracked",
+  "pt-BR": "Não rastreado"
+ },
+ {
+  "en": "Usage limit",
+  "pt-BR": "Limite de uso"
+ },
+ {
+  "en": "Usage refreshed",
+  "pt-BR": "Uso atualizado"
+ },
+ {
+  "en": "Use an API key",
+  "pt-BR": "Usar uma chave de API"
+ },
+ {
+  "en": "Use template",
+  "pt-BR": "Usar template"
+ },
+ {
+  "en": "Use the parent Account Pooler",
+  "pt-BR": "Usar o Account Pooler pai"
+ },
+ {
+  "en": "Using the parent Account Pooler",
+  "pt-BR": "Usando o Account Pooler pai"
+ },
+ {
+  "en": "Viewed files",
+  "pt-BR": "Arquivos vistos"
+ },
+ {
+  "en": "Waiting for the sign-in to finish…",
+  "pt-BR": "Aguardando o login terminar…"
+ },
+ {
+  "en": "Waiting for you to authorize… expires in",
+  "pt-BR": "Aguardando sua autorização… expira em"
+ },
+ {
+  "en": "Which account new conversations start on. Ongoing conversations keep their account until the provider refuses it.",
+  "pt-BR": "Em qual conta as novas conversas começam. As conversas em andamento mantêm a conta delas até que o provedor a recuse."
+ },
+ {
+  "en": "Work, Personal…",
+  "pt-BR": "Trabalho, Pessoal…"
+ },
+ {
+  "en": "Working directory unavailable",
+  "pt-BR": "Diretório de trabalho indisponível"
+ },
+ {
+  "en": "Your bb will be reachable again at:",
+  "pt-BR": "Seu bb voltará a ficar acessível em:"
+ },
+ {
+  "en": "Your browser blocked copying. The URL is selected; copy it manually.",
+  "pt-BR": "Seu navegador bloqueou a cópia. A URL está selecionada; copie-a manualmente."
+ },
+ {
+  "en": "Your browser blocked copying. The code is selected; copy it manually.",
+  "pt-BR": "Seu navegador bloqueou a cópia. O código está selecionado; copie-o manualmente."
+ },
+ {
+  "en": "bb connect is on",
+  "pt-BR": "O bb connect está ativado"
+ },
+ {
+  "en": "bb connect is reconnecting…",
+  "pt-BR": "O bb connect está reconectando…"
+ },
+ {
+  "en": "bb connect is starting…",
+  "pt-BR": "O bb connect está iniciando…"
+ },
+ {
+  "en": "bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it.",
+  "pt-BR": "O bb harness é um recurso para early adopters e está desativado. Para entrar e usá-lo, ative o bb harness em Ajustes → Experimentos."
+ },
+ {
+  "en": "bb reads this worktree's changes once it is available.",
+  "pt-BR": "O bb lê as alterações deste worktree assim que ele estiver disponível."
+ },
+ {
+  "en": "bb reads this worktree's changes once the machine is resumed.",
+  "pt-BR": "O bb lê as alterações deste worktree assim que a máquina for retomada."
+ },
+ {
+  "en": "getbb.app rejected the new pairing.",
+  "pt-BR": "O getbb.app rejeitou o novo pareamento."
+ },
+ {
+  "en": "no output — silent gate, nothing surfaced",
+  "pt-BR": "sem saída — verificação silenciosa, nada a relatar"
+ },
+ {
+  "en": "not accepting",
+  "pt-BR": ""
+ },
+ {
+  "en": "refreshing usage…",
+  "pt-BR": "atualizando o uso…"
+ },
+ {
+  "en": "unknown reason",
+  "pt-BR": "motivo desconhecido"
+ },
+ {
+  "en": "· refreshing…",
+  "pt-BR": ""
+ },
+ {
+  "en": "— bb keeps retrying, and remote access starts once it does.",
+  "pt-BR": "— o bb continua tentando, e o acesso remoto começa quando conseguir."
+ },
+ {
+  "en": "— check which account this bb uses under bb account.",
+  "pt-BR": "— veja em bb account qual conta este bb usa."
+ },
+ {
+  "en": "— check your connection, then try again.",
+  "pt-BR": "— verifique sua conexão e tente de novo."
+ },
+ {
+  "en": "— each code works once.",
+  "pt-BR": "— cada código funciona uma vez."
+ },
+ {
+  "en": "— they only last 10 minutes.",
+  "pt-BR": "— eles só valem por 10 minutos."
+ },
+ {
+  "en": "— turn bb account on under Plugins, then try again.",
+  "pt-BR": "— ative o bb account em Plugins e tente de novo."
+ },
+ {
+  "en": "(empty message)",
+  "pt-BR": "(mensagem vazia)"
+ },
+ {
+  "en": "Address",
+  "pt-BR": "Endereço"
+ },
+ {
+  "en": "Agent tool",
+  "pt-BR": "Ferramenta de agente"
+ },
+ {
+  "en": "App surface",
+  "pt-BR": "Superfície do app"
+ },
+ {
+  "en": "Automations panel options",
+  "pt-BR": "Opções do painel “Automações”"
+ },
+ {
+  "en": "Change status, currently Backlog",
+  "pt-BR": "Mudar status, atual: Backlog"
+ },
+ {
+  "en": "Change status, currently Canceled",
+  "pt-BR": "Mudar status, atual: Cancelada"
+ },
+ {
+  "en": "Change status, currently Done",
+  "pt-BR": "Mudar status, atual: Concluído"
+ },
+ {
+  "en": "Change status, currently In Progress",
+  "pt-BR": "Mudar status, atual: Em andamento"
+ },
+ {
+  "en": "Change status, currently In Review",
+  "pt-BR": "Mudar status, atual: Em revisão"
+ },
+ {
+  "en": "Change status, currently Todo",
+  "pt-BR": "Mudar status, atual: A fazer"
+ },
+ {
+  "en": "Compact context",
+  "pt-BR": "Compactar contexto"
+ },
+ {
+  "en": "Configuration warning",
+  "pt-BR": "Aviso de configuração"
+ },
+ {
+  "en": "Context clear interrupted",
+  "pt-BR": "Limpeza do contexto interrompida"
+ },
+ {
+  "en": "Context cleared",
+  "pt-BR": "Contexto limpo"
+ },
+ {
+  "en": "Context compacted",
+  "pt-BR": "Contexto compactado"
+ },
+ {
+  "en": "Context window exceeded",
+  "pt-BR": "Janela de contexto excedida"
+ },
+ {
+  "en": "Create a plugin options",
+  "pt-BR": "Opções de “Criar um plugin”"
+ },
+ {
+  "en": "Deprecation notice",
+  "pt-BR": "Aviso de descontinuação"
+ },
+ {
+  "en": "Error event",
+  "pt-BR": "Evento de erro"
+ },
+ {
+  "en": "Failed to fetch",
+  "pt-BR": "Falha ao buscar"
+ },
+ {
+  "en": "Fast mode",
+  "pt-BR": "Modo rápido"
+ },
+ {
+  "en": "Filter plugins by category: All categories",
+  "pt-BR": "Filtrar plugins por categoria: Todas as categorias"
+ },
+ {
+  "en": "Goal controls",
+  "pt-BR": "Controles do objetivo"
+ },
+ {
+  "en": "Headers",
+  "pt-BR": "Cabeçalhos"
+ },
+ {
+  "en": "Host disconnected",
+  "pt-BR": "Host desconectado"
+ },
+ {
+  "en": "Load failed",
+  "pt-BR": "Falha ao carregar"
+ },
+ {
+  "en": "Maximum turns reached",
+  "pt-BR": "Número máximo de turnos atingido"
+ },
+ {
+  "en": "New automation options",
+  "pt-BR": "Opções de “Nova automação”"
+ },
+ {
+  "en": "New bb skill options",
+  "pt-BR": "Opções de “Nova habilidade do bb”"
+ },
+ {
+  "en": "New plugin options",
+  "pt-BR": "Opções de “Novo plugin”"
+ },
+ {
+  "en": "New thread options",
+  "pt-BR": "Opções de “Nova conversa”"
+ },
+ {
+  "en": "Newest compatible",
+  "pt-BR": "Mais recente compatível"
+ },
+ {
+  "en": "Open GitHub details",
+  "pt-BR": "Abrir detalhes do GitHub"
+ },
+ {
+  "en": "Operation interrupted",
+  "pt-BR": "Operação interrompida"
+ },
+ {
+  "en": "Operation update",
+  "pt-BR": "Atualização da operação"
+ },
+ {
+  "en": "Ownership change completed",
+  "pt-BR": "Troca de proprietário concluída"
+ },
+ {
+  "en": "Ownership change failed",
+  "pt-BR": "Falha na troca de proprietário"
+ },
+ {
+  "en": "Progress update",
+  "pt-BR": "Atualização de progresso"
+ },
+ {
+  "en": "Provider authorization failed",
+  "pt-BR": "Falha na autorização do provedor"
+ },
+ {
+  "en": "Provider billing issue",
+  "pt-BR": "Problema de cobrança do provedor"
+ },
+ {
+  "en": "Provider budget exceeded",
+  "pt-BR": "Orçamento do provedor excedido"
+ },
+ {
+  "en": "Provider connection failed",
+  "pt-BR": "Falha na conexão com o provedor"
+ },
+ {
+  "en": "Provider failed after too many attempts",
+  "pt-BR": "O provedor falhou após tentativas demais"
+ },
+ {
+  "en": "Provider internal error",
+  "pt-BR": "Erro interno do provedor"
+ },
+ {
+  "en": "Provider output token limit reached",
+  "pt-BR": "Limite de tokens de saída do provedor atingido"
+ },
+ {
+  "en": "Provider policy blocked request",
+  "pt-BR": "A política do provedor bloqueou a solicitação"
+ },
+ {
+  "en": "Provider rate limit reached",
+  "pt-BR": "Limite de taxa do provedor atingido"
+ },
+ {
+  "en": "Provider rejected request",
+  "pt-BR": "O provedor rejeitou a solicitação"
+ },
+ {
+  "en": "Provider sandbox error",
+  "pt-BR": "Erro no sandbox do provedor"
+ },
+ {
+  "en": "Provider session was replaced; provider-side context was lost.",
+  "pt-BR": "A sessão do provedor foi substituída; o contexto do lado do provedor foi perdido."
+ },
+ {
+  "en": "Provider stream disconnected",
+  "pt-BR": "Stream do provedor desconectado"
+ },
+ {
+  "en": "Provider turn stopped responding",
+  "pt-BR": "O turno do provedor parou de responder"
+ },
+ {
+  "en": "Provisioning thread",
+  "pt-BR": "Provisionando conversa"
+ },
+ {
+  "en": "Provisioning thread failed",
+  "pt-BR": "Falha ao provisionar a conversa"
+ },
+ {
+  "en": "Provisioning thread interrupted",
+  "pt-BR": "Provisionamento da conversa interrompido"
+ },
+ {
+  "en": "Queued message not found",
+  "pt-BR": "Mensagem na fila não encontrada"
+ },
+ {
+  "en": "Start fresh context in this thread",
+  "pt-BR": "Iniciar novo contexto nesta conversa"
+ },
+ {
+  "en": "Stopped manually",
+  "pt-BR": "Parado manualmente"
+ },
+ {
+  "en": "Stopped — host daemon restarted",
+  "pt-BR": "Parado — o daemon do host reiniciou"
+ },
+ {
+  "en": "Stopped — provider turn stopped responding",
+  "pt-BR": "Parado — o turno do provedor parou de responder"
+ },
+ {
+  "en": "Structured output retries exhausted",
+  "pt-BR": "Tentativas de saída estruturada esgotadas"
+ },
+ {
+  "en": "System error",
+  "pt-BR": "Erro do sistema"
+ },
+ {
+  "en": "Tasks panel options",
+  "pt-BR": "Opções do painel “Tarefas”"
+ },
+ {
+  "en": "Thread details: Project checkout",
+  "pt-BR": "Detalhes da conversa: Cópia do projeto"
+ },
+ {
+  "en": "Thread integration",
+  "pt-BR": "Integração com conversas"
+ },
+ {
+  "en": "Thread interrupted because the host daemon disconnected",
+  "pt-BR": "Conversa interrompida porque o daemon do host se desconectou"
+ },
+ {
+  "en": "Thread rollback failed",
+  "pt-BR": "Falha ao reverter a conversa"
+ },
+ {
+  "en": "Tool execution interrupted",
+  "pt-BR": "Execução da ferramenta interrompida"
+ },
+ {
+  "en": "Turn is not steerable",
+  "pt-BR": "Não é possível guiar este turno"
+ },
+ {
+  "en": "Voice transcription was cancelled",
+  "pt-BR": "A transcrição de voz foi cancelada"
+ },
+ {
+  "en": "bb (built-in)",
+  "pt-BR": "bb (integrado)"
+ },
+ {
+  "en": "built-in",
+  "pt-BR": "integrado"
+ },
+ {
+  "en": "offline",
+  "pt-BR": "offline"
+ },
+ {
+  "en": "Signed in with an API key, but this provider offers no models for that kind of sign-in",
+  "pt-BR": "Conectado com chave de API, mas este provedor não oferece modelos para esse tipo de login"
+ },
+ {
+  "en": "Signed in with a subscription, but this provider offers no models for that kind of sign-in",
+  "pt-BR": "Conectado com assinatura, mas este provedor não oferece modelos para esse tipo de login"
+ },
+ {
+  "en": "Signed in, but this provider offers no models for that kind of sign-in",
+  "pt-BR": "Conectado, mas este provedor não oferece modelos para esse tipo de login"
+ }
+]

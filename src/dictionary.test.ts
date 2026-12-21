@@ -1295,6 +1295,71 @@ describe("the bulk-archive notice and a plugin command's description (Settings �
   });
 });
 
+describe("bb 0.52.0 chunk strings, ja's runtime keys and the templates of #161 in pt-BR and ko", () => {
+  const LANGS = ["pt-BR", "ko"] as const;
+  const matchers = Object.fromEntries(LANGS.map((lang) => [lang, compilePatterns(lang, PATTERNS[lang])]));
+  const tr = (lang: (typeof LANGS)[number], english: string) =>
+    translateValue(DICTIONARIES[lang], english, matchers[lang]) ?? english;
+
+  it("translates every key of ja's runtime strings (dict/ja/src/bb-0.52-04.json)", () => {
+    const keys: { en: string }[] = JSON.parse(
+      readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "dict", "ja", "src", "bb-0.52-04.json"), "utf8"),
+    );
+    // Brazilian Portuguese "offline" reads the same as English, like German.
+    const same: Record<string, readonly string[]> = { "pt-BR": ["offline"], ko: [] };
+    for (const lang of LANGS) {
+      const missing = keys.map((entry) => entry.en).filter((english) => tr(lang, english) === english);
+      expect(missing, lang).toEqual(same[lang]);
+    }
+  });
+
+  it("translates the bulk-archive notice, a plugin command's description and bb harness's sign-in status by template", () => {
+    const CASES: Record<(typeof LANGS)[number], Record<string, string>> = {
+      "pt-BR": {
+        "Archived 1 thread": "1 conversa arquivada",
+        "Archived 12 threads": "12 conversas arquivadas",
+        "Plugin: bb--git": "Plugin: bb--git",
+        "Signed in with an API key, 1 model": "Conectado com chave de API, 1 modelo",
+        "Signed in with a subscription, 3 models": "Conectado com assinatura, 3 modelos",
+        "Signed in, 12 models": "Conectado, 12 modelos",
+      },
+      ko: {
+        "Archived 1 thread": "스레드 1개 보관됨",
+        "Archived 12 threads": "스레드 12개 보관됨",
+        "Plugin: account-pool": "플러그인: account-pool",
+        "Signed in with an API key, 1 model": "API 키로 로그인됨, 모델 1개",
+        "Signed in with a subscription, 3 models": "구독으로 로그인됨, 모델 3개",
+        "Signed in, 12 models": "로그인됨, 모델 12개",
+      },
+    };
+    for (const lang of LANGS) {
+      for (const [english, expected] of Object.entries(CASES[lang])) {
+        expect(DICTIONARIES[lang][english], english).toBeUndefined();
+        expect(tr(lang, english)).toBe(expected);
+        expect(matchers[lang].translate(english)).toBe(expected);
+      }
+    }
+  });
+
+  it("translates the sign-in status without models by exact entries", () => {
+    const tail = ", but this provider offers no models for that kind of sign-in";
+    expect(DICTIONARIES["pt-BR"][`Signed in with an API key${tail}`]).toBe(
+      "Conectado com chave de API, mas este provedor não oferece modelos para esse tipo de login",
+    );
+    expect(DICTIONARIES.ko[`Signed in${tail}`]).toBe("로그인됨, 하지만 이 공급자에는 이 로그인 방식으로 쓸 수 있는 모델이 없음");
+  });
+
+  it("translates the built-in plugins' chunk strings", () => {
+    expect(tr("pt-BR", "No accounts yet.")).toBe("Nenhuma conta ainda.");
+    expect(tr("pt-BR", "Uncommitted changes")).toBe("Alterações sem commit");
+    expect(tr("pt-BR", "Model providers")).toBe("Provedores de modelos");
+    expect(tr("ko", "Pair your phone")).toBe("휴대폰 페어링");
+    expect(tr("ko", "Delete automation?")).toBe("자동화를 삭제하시겠습니까?");
+    // A sentence bb splits around a link reads as a label and a value.
+    expect(tr("ko", "Finish signing in on")).toBe("다음에서 로그인을 완료하세요:");
+  });
+});
+
 /**
  * uk and es take what ja got in #159 (#161): the strings the bb 0.52.0
  * snapshot gained from the chunks of built-in plugins, the runtime strings

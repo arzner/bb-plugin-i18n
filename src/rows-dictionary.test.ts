@@ -74,7 +74,7 @@ const COUNTS = [1, 2, 5, 21];
  * ago", #306).
  */
 const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
-  "pt-BR": ["branch", "plugin", "issue", "pull", "request", "min"],
+  "pt-BR": ["branch", "plugin", "issue", "pull", "request", "min", "URL"],
   es: ["plan", "plugin", "pull", "request", "min", "URL"],
   // Kept as written by the glossary's rule 1 (bb connect's "private URL like …").
   uk: ["URL"],
@@ -583,12 +583,12 @@ describe.each(REGISTRY)("branches named like a row's pieces, side by side (#164)
 /**
  * Settings → bb connect with remote access off (bb 0.52.0): bb writes its
  * sentence, then the address of this bb if it has one (" at me.getbb.app"),
- * then the period, as three text nodes of one paragraph. Japanese (#78),
- * Traditional Chinese, Ukrainian and Spanish (#161) read it as one sentence
- * with the address in its place. Per language: the sentence with the
- * address, then without one.
+ * then the period, as three text nodes of one paragraph. Japanese, Korean
+ * and Traditional Chinese put the address inside the sentence (#78, #161);
+ * Brazilian Portuguese keeps bb's order and translates " at" with the
+ * sentence (#161).
  */
-const REMOTE_ACCESS_OFF_SHOWN: Record<string, readonly [string, string]> = {
+const CONNECT_OFF_SHOWN: Partial<Record<DictionaryLocale, readonly [string, string]>> = {
   ja: [
     "この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再び me.getbb.app でアクセスできます。",
     "この bb は bb アカウントにサインインしたままです。リモートアクセスをオンにすると、再びアクセスできます。",
@@ -597,19 +597,19 @@ const REMOTE_ACCESS_OFF_SHOWN: Record<string, readonly [string, string]> = {
     "此 bb 仍保持登入你的 bb 帳號。開啟遠端存取後，即可再次透過 me.getbb.app 存取。",
     "此 bb 仍保持登入你的 bb 帳號。開啟遠端存取後，即可再次存取。",
   ],
-  uk: [
-    "Цей bb залишається в твоєму обліковому записі bb. Увімкни віддалений доступ, щоб знову зв’язатися з ним за адресою me.getbb.app.",
-    "Цей bb залишається в твоєму обліковому записі bb. Увімкни віддалений доступ, щоб знову зв’язатися з ним.",
+  "pt-BR": [
+    "Este bb continua conectado à sua conta bb. Ative o acesso remoto para acessá-lo de novo em me.getbb.app.",
+    "Este bb continua conectado à sua conta bb. Ative o acesso remoto para acessá-lo de novo.",
   ],
-  es: [
-    "Este bb mantiene la sesión iniciada en tu cuenta de bb. Activa el acceso remoto para volver a acceder a él en me.getbb.app.",
-    "Este bb mantiene la sesión iniciada en tu cuenta de bb. Activa el acceso remoto para volver a acceder a él.",
+  ko: [
+    "이 bb는 bb 계정에 로그인된 상태로 유지됩니다. 원격 액세스를 켜면 me.getbb.app에서 다시 접속할 수 있습니다.",
+    "이 bb는 bb 계정에 로그인된 상태로 유지됩니다. 원격 액세스를 켜면 다시 접속할 수 있습니다.",
   ],
 };
 
-describe.each(Object.keys(REMOTE_ACCESS_OFF_SHOWN) as DictionaryLocale[])("the remote-access-off sentence of bb connect in %s", (locale) => {
+describe.each(Object.keys(CONNECT_OFF_SHOWN) as DictionaryLocale[])("the remote-access-off sentence of bb connect in %s", (locale) => {
   const SENTENCE = "This bb stays signed in to your bb account. Turn remote access on to reach it again";
-  const [withAddress, withoutAddress] = REMOTE_ACCESS_OFF_SHOWN[locale]!;
+  const [withAddress, withoutAddress] = CONNECT_OFF_SHOWN[locale]!;
 
   it("reads as one sentence with the address inside it", () => {
     const paragraph = render(SENTENCE, " at me.getbb.app", ".");
@@ -627,7 +627,92 @@ describe.each(Object.keys(REMOTE_ACCESS_OFF_SHOWN) as DictionaryLocale[])("the r
   });
 });
 
+/**
+ * bb's texts that end in a name it puts after them (#161, #330): the name is
+ * an account's or a repository's and stays as written, even where it reads
+ * like one of bb's labels ("Email", "Schedule"); bb connect's sign-in hint
+ * reads as one sentence around the private URL.
+ */
+const NAMED_TEXTS_PT_KO: Record<"pt-BR" | "ko", Record<"signOut" | "signedInAgain" | "changes" | "privateUrl", string>> = {
+  "pt-BR": {
+    signOut: "Sair de Email",
+    signedInAgain: "Login refeito em Email",
+    changes: "Não foi possível ler as alterações em Schedule: permission denied",
+    privateUrl:
+      "O acesso remoto usa sua conta bb. Depois que você entrar, este bb recebe uma URL privada como you.getbb.app. Seu código e seus dados ficam nesta máquina.",
+  },
+  ko: {
+    signOut: "로그아웃: Email",
+    signedInAgain: "다시 로그인함: Email",
+    changes: "변경 사항을 읽을 수 없음: Schedule: permission denied",
+    privateUrl:
+      "원격 액세스는 bb 계정을 사용합니다. 로그인하면 이 bb에 다음과 같은 비공개 URL이 부여됩니다: you.getbb.app. 코드와 데이터는 이 머신에 그대로 남습니다.",
+  },
+};
+
+describe.each(["pt-BR", "ko"] as const)("bb's texts that end in a name, in %s (#161)", (locale) => {
+  it("keeps an account's and a repository's name as written", () => {
+    const button = document.createElement("button");
+    button.append("Sign out of ", "Email");
+    document.body.append(button);
+    const heading = document.createElement("h3");
+    heading.append("Signed in again to ", "Email");
+    document.body.append(heading);
+    const status = render("Couldn't read changes in ", "Schedule", ": ", "permission denied");
+    start(locale);
+    expect(button.textContent).toBe(NAMED_TEXTS_PT_KO[locale].signOut);
+    expect(heading.textContent).toBe(NAMED_TEXTS_PT_KO[locale].signedInAgain);
+    expect(status.textContent).toBe(NAMED_TEXTS_PT_KO[locale].changes);
+  });
+
+  it("reads bb connect's sign-in hint with the private URL as one sentence", () => {
+    const paragraph = document.createElement("p");
+    const url = document.createElement("span");
+    url.append("you.", "getbb.app");
+    paragraph.append(
+      "Remote access uses your bb account. Once you sign in, this bb gets a private URL like",
+      " ",
+      url,
+      ". Your code and data stay on this machine.",
+    );
+    document.body.append(paragraph);
+    start(locale);
+    expect(paragraph.textContent).toBe(NAMED_TEXTS_PT_KO[locale].privateUrl);
+    expect(url.textContent).toBe("you.getbb.app");
+  });
+});
+
 /** The same sentence in uk and es (#161): with the address, and without. */
+const REMOTE_ACCESS_OFF: Record<"uk" | "es", readonly [string, string]> = {
+  uk: [
+    "Цей bb залишається в твоєму обліковому записі bb. Увімкни віддалений доступ, щоб знову зв’язатися з ним за адресою me.getbb.app.",
+    "Цей bb залишається в твоєму обліковому записі bb. Увімкни віддалений доступ, щоб знову зв’язатися з ним.",
+  ],
+  es: [
+    "Este bb mantiene la sesión iniciada en tu cuenta de bb. Activa el acceso remoto para volver a acceder a él en me.getbb.app.",
+    "Este bb mantiene la sesión iniciada en tu cuenta de bb. Activa el acceso remoto para volver a acceder a él.",
+  ],
+};
+
+describe.each(["uk", "es"] as const)("the remote-access-off sentence of bb connect in %s", (locale) => {
+  const SENTENCE = "This bb stays signed in to your bb account. Turn remote access on to reach it again";
+
+  it("reads as one sentence with the address in its place", () => {
+    const paragraph = render(SENTENCE, " at me.getbb.app", ".");
+    start(locale);
+    expect(paragraph.textContent).toBe(REMOTE_ACCESS_OFF[locale][0]);
+    translator!.stop();
+    translator = null;
+    expect(paragraph.textContent).toBe(`${SENTENCE} at me.getbb.app.`);
+  });
+
+  it("reads as one sentence without an address", () => {
+    const paragraph = render(SENTENCE, ".");
+    start(locale);
+    expect(paragraph.textContent).toBe(REMOTE_ACCESS_OFF[locale][1]);
+  });
+});
+
 /**
  * bb's texts that end in a name it puts after them (#161): the name is an
  * account's or a repository's and stays as written, even where it reads
