@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.76 (bb 0.52.0)
+## 0.12.75 (bb 0.52.0)
 
 - The Account Pooler's Rotate button of a machine's token, "Rotate the
   token for <machine>", is read in all nine languages (#320): a name hint
