@@ -2103,7 +2103,10 @@ item is done in that pull request unless it says otherwise.
    - `dict/<code>/src/bb-X.Y-NN.json`: the strings of the current snapshot.
      `npm run strings -- --todo <code> --out todo.json` lists them by tier;
      translate tiers 1–3 (see [docs/RELEASE.md](docs/RELEASE.md), step 2);
-     tier 4, the developer plugins, stays English, as in every language.
+     tier 4, the developer plugins, stays English, as in every language,
+     except "On this page" (Theme Preview's heading): the template
+     "On {name}" would read it half-English, so every language has the
+     exact entry (`src/dictionary.test.ts`).
    - `dict/<code>/core.json`: strings seen at runtime (`[]` to start).
    - `dict/<code>/patterns.json`: every template of the other languages, with
      the plural forms in the CLDR order of the new language.

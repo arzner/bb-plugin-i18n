@@ -296,9 +296,9 @@ export function templateReport(check, version) {
     lines.push(
       `warning: ${check.uncovered.length} of bb's templates ${pick(check.uncovered.length, "has", "have")} ` +
         `no template in any language and no exclusion. ` +
-        `For each that bb shows, add a template (dict/<lang>/patterns.json) or a row (rows.json) ` +
-        `in every language and check again; add what still warns, and tier 4 (developer plugins, ` +
-        `English on purpose), to ${EXCLUSIONS_FILE} with the reason:`,
+        `For each of tiers 1–3 that bb shows, add a template (dict/<lang>/patterns.json) or a row ` +
+        `(rows.json) in every language and check again; add what still warns, and tier 4 (developer ` +
+        `plugins, English on purpose), to ${EXCLUSIONS_FILE} with the reason:`,
       ...check.uncovered.map(listed),
     );
   }
