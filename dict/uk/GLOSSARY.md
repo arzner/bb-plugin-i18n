@@ -914,8 +914,8 @@ it: «Заверши вхід на», «Вийти з», «… спливає ч
 remote-access-off sentence is two rows (`rows.json`): «… щоб знову
 зв’язатися з ним за адресою me.getbb.app.»
 
-A name bb puts after its own words (the account after "Sign out of" and
-"Signed in again to", the repository after "Couldn't read changes in") is a
+A name bb puts after its own words (the account after "Sign out of",
+"Signed in again to" and "Connected", the repository after "Couldn't read changes in") is a
 fixed slot of a row, so an account named "Email" stays "Email". Two texts
 stay English on purpose, so the line does not mix languages: the link
 "Revoke a device you no longer use" inside bb connect's English message
