@@ -931,6 +931,7 @@ shared chunks.
 | Unified / Split (the diff view) | Unificado / Dividido |
 | whitespace (in a diff) | espacios en blanco: «Ocultar espacios en blanco» |
 | Change status, currently &lt;status&gt; (a task's status button) | Cambiar estado, actualmente: Listo |
+| Account dialog footer (Account Pooler; one row that does not wrap): Refresh usage, Sign in again | Actualizar, Entrar (context entries next to "Disable"/"Enable" and "Refresh usage") |
 | Signed in with an API key / with a subscription, &lt;n&gt; models (bb harness's sign-in status, one text) | Sesión iniciada con una clave de API, 3 modelos; …, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión |
 
 A sentence bb splits before a link or a value ("Finish signing in on" +

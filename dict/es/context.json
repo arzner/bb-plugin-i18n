@@ -148,5 +148,29 @@
     "es": "Activa",
     "markup": "account-active",
     "note": "the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account, agreeing with the account («cuenta», as «usada» in its row); bb's general \"Active\" («Activos») names several things in bb's lists and filters (threads, automations, tasks)"
+  },
+  {
+    "en": "Email",
+    "es": "Email",
+    "ancestorAriaLabel": "Signed in",
+    "note": "bb harness's list of signed-in accounts (aria-label \"Signed in\"): an account's title is its label as the person wrote it; an account named like this label keeps its name, as in the button \"Sign out of <name>\" beside it (#161)"
+  },
+  {
+    "en": "Refresh usage",
+    "es": "Actualizar",
+    "siblingText": "Disable",
+    "note": "Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161)"
+  },
+  {
+    "en": "Refresh usage",
+    "es": "Actualizar",
+    "siblingText": "Enable",
+    "note": "Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161)"
+  },
+  {
+    "en": "Sign in again",
+    "es": "Entrar",
+    "siblingText": "Refresh usage",
+    "note": "Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161); «Entrar», the glossary's short sign-in"
   }
 ]

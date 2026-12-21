@@ -44,10 +44,6 @@
   "uk": "Змінити статус, зараз: Завдання"
  },
  {
-  "en": "Compact context",
-  "uk": "Стиснути контекст"
- },
- {
   "en": "Configuration warning",
   "uk": "Попередження конфігурації"
  },
@@ -234,10 +230,6 @@
  {
   "en": "Signed in, but this provider offers no models for that kind of sign-in",
   "uk": "Вхід виконано, але цей провайдер не має моделей для такого способу входу"
- },
- {
-  "en": "Start fresh context in this thread",
-  "uk": "Почати новий контекст у цьому треді"
  },
  {
   "en": "Stopped manually",

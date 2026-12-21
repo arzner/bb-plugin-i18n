@@ -848,6 +848,7 @@
 | Sidebar thread list | Список тредів на бічній панелі | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
 | Sign in | Увійти | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-06.json` |
 | Sign in again | Увійти знову | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Sign in again | Увійти<br>*only next to "Refresh usage"* | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161) | `context.json` |
 | Sign in again from the app | Увійди знову із застосунку | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in another device | Вхід на іншому пристрої | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
 | Sign in at claude.ai, then paste the code from the final page. | Увійди на claude.ai, потім встав код з останньої сторінки. | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -954,7 +955,7 @@
 | Start a thread in the active project. | Почати тред в активному проєкті. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Start again | Почати знову | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Запускати Claude Code з інструментами браузера Claude in Chrome. Потрібні розширення Chrome і вхід у claude.ai на хості. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Start fresh context in this thread | Почати новий контекст у цьому треді |  | `src/bb-0.52-05.json` |
+| Start fresh context in this thread | Почати свіжий контекст у треді |  | `src/bb-0.52-03.json` |
 | Start from an example | Почати з прикладу | ToolsView (text) | `src/bb-0.51-06.json` |
 | Start from: | Почати з: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | Починати з облікового запису, чия тижнева квота скидається найраніше, щоб її використали, поки вона не згоріла. Облікові записи з невідомим часом скидання йдуть останніми. | plugin account-pool (text) | `src/bb-0.52-04.json` |

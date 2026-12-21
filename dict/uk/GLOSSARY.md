@@ -904,6 +904,7 @@ shared chunks.
 | Unified / Split (the diff view) | Об’єднаний / Розділений |
 | whitespace (in a diff) | пробіли: «Приховати пробіли» |
 | Change status, currently &lt;status&gt; (a task's status button) | Змінити статус, зараз: Готово |
+| Account dialog footer (Account Pooler; one row that does not wrap): Refresh usage, Sign in again | Оновити, Увійти (a context entry next to "Refresh usage") |
 | Signed in with an API key / with a subscription, &lt;n&gt; models (bb harness's sign-in status, one text) | Вхід виконано з API-ключем, 3 моделі; …, але цей провайдер не має моделей для такого способу входу |
 
 A sentence bb splits before a link or a value ("Finish signing in on" +

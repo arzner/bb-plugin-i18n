@@ -44,10 +44,6 @@
   "es": "Cambiar estado, actualmente: Pendiente"
  },
  {
-  "en": "Compact context",
-  "es": "Compactar contexto"
- },
- {
   "en": "Configuration warning",
   "es": "Advertencia de configuración"
  },
@@ -234,10 +230,6 @@
  {
   "en": "Signed in, but this provider offers no models for that kind of sign-in",
   "es": "Sesión iniciada, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión"
- },
- {
-  "en": "Start fresh context in this thread",
-  "es": "Empezar un contexto nuevo en este hilo"
  },
  {
   "en": "Stopped manually",

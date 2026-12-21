@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ROWS, type DictionaryLocale } from "./dictionaries/index.js";
-import { dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
+import { contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
 import { compileRows, literalsOf, splitMarkers } from "./rows.js";
 import { translateValue } from "./translate.js";
 import { Translator } from "./translator.js";
@@ -643,10 +643,11 @@ describe.each(["uk", "es"] as const)("the remote-access-off sentence of bb conne
  * account's or a repository's and stays as written, even where it reads
  * like one of bb's labels ("Email", "Schedule").
  */
-const NAMED_TEXTS: Record<"uk" | "es", Record<"signOut" | "signedInAgain" | "changes" | "privateUrl", string>> = {
+const NAMED_TEXTS: Record<"uk" | "es", Record<"signOut" | "signedInAgain" | "connected" | "changes" | "privateUrl", string>> = {
   uk: {
     signOut: "Вийти з Email",
     signedInAgain: "Знову виконано вхід у Email",
+    connected: "Під’єднано Email",
     changes: "Не вдалося прочитати зміни в Schedule: permission denied",
     privateUrl:
       "Віддалений доступ використовує твій обліковий запис bb. Після входу цей bb отримає приватну URL-адресу на кшталт you.getbb.app. Твій код і дані залишаються на цій машині.",
@@ -654,10 +655,17 @@ const NAMED_TEXTS: Record<"uk" | "es", Record<"signOut" | "signedInAgain" | "cha
   es: {
     signOut: "Cerrar sesión en Email",
     signedInAgain: "Sesión iniciada de nuevo en Email",
+    connected: "Conectado Email",
     changes: "No se pudieron leer los cambios de Schedule: permission denied",
     privateUrl:
       "El acceso remoto usa tu cuenta de bb. Al iniciar sesión, este bb obtiene una URL privada como you.getbb.app. Tu código y tus datos se quedan en esta máquina.",
   },
+};
+
+/** The footer of the Account Pooler's account dialog on a 390 px phone (#161): Disable, Refresh usage, Sign in again, Remove. */
+const ACCOUNT_FOOTER: Record<"uk" | "es", readonly string[]> = {
+  uk: ["Вимкнути", "Оновити", "Увійти", "Прибрати"],
+  es: ["Desactivar", "Actualizar", "Entrar", "Quitar"],
 };
 
 describe.each(["uk", "es"] as const)("bb's texts that end in a name, in %s (#161)", (locale) => {
@@ -668,10 +676,14 @@ describe.each(["uk", "es"] as const)("bb's texts that end in a name, in %s (#161
     const heading = document.createElement("h3");
     heading.append("Signed in again to ", "Email");
     document.body.append(heading);
+    const connected = document.createElement("h3");
+    connected.append("Connected ", "Email");
+    document.body.append(connected);
     const status = render("Couldn't read changes in ", "Schedule", ": ", "permission denied");
     start(locale);
     expect(button.textContent).toBe(NAMED_TEXTS[locale].signOut);
     expect(heading.textContent).toBe(NAMED_TEXTS[locale].signedInAgain);
+    expect(connected.textContent).toBe(NAMED_TEXTS[locale].connected);
     expect(status.textContent).toBe(NAMED_TEXTS[locale].changes);
   });
 
@@ -684,6 +696,56 @@ describe.each(["uk", "es"] as const)("bb's texts that end in a name, in %s (#161
     start(locale);
     expect(paragraph.textContent).toBe(NAMED_TEXTS[locale].privateUrl);
     expect(url.textContent).toBe("you.getbb.app");
+  });
+
+  it("keeps an account's title in bb harness's list of signed-in accounts as written", () => {
+    // The title and the button "Sign out of <name>" beside it name the same
+    // account; "Email" is a label of bb's (the Account Pooler's details).
+    const list = document.createElement("div");
+    list.setAttribute("aria-label", "Signed in");
+    const title = document.createElement("span");
+    title.textContent = "Email";
+    const button = document.createElement("button");
+    button.append("Sign out of ", "Email");
+    const row = document.createElement("div");
+    row.append(title, button);
+    list.append(row);
+    document.body.append(list);
+    translator = new Translator({
+      dictionary: dictionaryFor(locale),
+      templates: patternsFor(locale),
+      rows: rowsFor(locale),
+      context: contextFor(locale),
+      root: document.body,
+      editorPlaceholders: [],
+    });
+    translator.start();
+    expect(title.textContent).toBe("Email");
+    expect(button.textContent).toBe(NAMED_TEXTS[locale].signOut);
+  });
+
+  it("gives the Account Pooler's account dialog footer its short words", () => {
+    const footer = document.createElement("div");
+    for (const label of ["Disable", "Refresh usage", "Sign in again"]) {
+      const button = document.createElement("button");
+      button.textContent = label;
+      footer.append(button);
+    }
+    footer.append(document.createElement("span"));
+    const remove = document.createElement("button");
+    remove.textContent = "Remove";
+    footer.append(remove);
+    document.body.append(footer);
+    translator = new Translator({
+      dictionary: dictionaryFor(locale),
+      templates: patternsFor(locale),
+      rows: rowsFor(locale),
+      context: contextFor(locale),
+      root: document.body,
+      editorPlaceholders: [],
+    });
+    translator.start();
+    expect([...footer.querySelectorAll("button")].map((button) => button.textContent)).toEqual(ACCOUNT_FOOTER[locale]);
   });
 });
 

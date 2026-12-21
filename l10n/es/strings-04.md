@@ -236,6 +236,8 @@
 | Refresh GitHub data | Actualizar datos de GitHub | plugin github (aria-label) | `src/bb-0.51-10.json` |
 | Refresh tasks | Actualizar tareas | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Refresh usage | Actualizar uso | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Refresh usage | Actualizar<br>*only next to "Disable"* | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161) | `context.json` |
+| Refresh usage | Actualizar<br>*only next to "Enable"* | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161) | `context.json` |
 | Refreshing file | Actualizando archivo | FilePreview (aria-label, text) | `src/bb-0.51-05.json` |
 | Refreshing the marketplace failed | No se pudo actualizar el marketplace | SettingsView (text) | `src/bb-0.51-05.json` |
 | refreshing usage… | actualizando uso… | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -847,6 +849,7 @@
 | Sidebar thread list | Lista de hilos de la barra lateral | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
 | Sign in | Iniciar sesión | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-06.json` |
 | Sign in again | Volver a iniciar sesión | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Sign in again | Entrar<br>*only next to "Refresh usage"* | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161); «Entrar», the glossary's short sign-in | `context.json` |
 | Sign in again from the app | Vuelve a iniciar sesión desde la app | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in another device | Iniciar sesión en otro dispositivo | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
 | Sign in at claude.ai, then paste the code from the final page. | Inicia sesión en claude.ai y luego pega el código de la última página. | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -953,7 +956,7 @@
 | Start a thread in the active project. | Inicia un hilo en el proyecto activo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Start again | Empezar de nuevo | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Inicia Claude Code con las herramientas de navegador de Claude in Chrome. Requiere la extensión de Chrome e iniciar sesión en claude.ai en el host. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Start fresh context in this thread | Empezar un contexto nuevo en este hilo |  | `src/bb-0.52-05.json` |
+| Start fresh context in this thread | Iniciar contexto nuevo en este hilo |  | `src/bb-0.52-03.json` |
 | Start from an example | Empezar desde un ejemplo | ToolsView (text) | `src/bb-0.51-06.json` |
 | Start from: | Empezar desde: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | Empezar por la cuenta cuya cuota semanal se reinicia antes, para aprovecharla antes de perderla. Las cuentas sin reinicio conocido van al final. | plugin account-pool (text) | `src/bb-0.52-04.json` |

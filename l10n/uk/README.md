@@ -59,8 +59,8 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 84 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 25 |
-| sentences translated as one unit | 90 |
+| context-dependent translations | 27 |
+| sentences translated as one unit | 91 |
 | window titles | 40 |
 
 ## Strings
@@ -516,6 +516,8 @@ else the string's own row applies.
 | interrupted | as the word of bb's markup "timeline-row-status" | перервано | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 | parent | as the word of bb's markup "mention-relation" | батьківський тред | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
 | Active | as the word of bb's markup "account-active" | Активний | the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account; bb's general "Active" («Активні») names several things in bb's lists and filters (threads, automations, tasks) |
+| Email | inside an element with aria-label "Signed in" | *kept in English on purpose* | bb harness's list of signed-in accounts (aria-label "Signed in"): an account's title is its label as the person wrote it; an account named like this label keeps its name, as in the button "Sign out of \<name\>" beside it (#161) |
+| Sign in again | next to "Refresh usage" | Увійти | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161) |
 
 ## Sentences translated as one unit
 
@@ -579,6 +581,7 @@ Lines of the English column are spellings of the same sentence.
 | Remote access uses your bb account. Once you sign in, this bb gets a private URL like │ \[…\] │ \[…\] │ . Your code and data stay on this machine. | Віддалений доступ використовує твій обліковий запис bb. Після входу цей bb отримає приватну URL-адресу на кшталт │ \[…\] │ \[…\] │ . Твій код і дані залишаються на цій машині. | Settings → bb connect, signed out: the sentence, then "you." and this server's domain in a code span, then the rest of the sentence; both stay as bb writes them |
 | Sign out of │ \[…\] | Вийти з │ \[…\] | Settings → Plugins → bb harness: the button that confirms signing out; bb writes "Sign out of " and the provider's or the account's name as two text nodes, and the name stays as written |
 | Signed in again to │ \[…\] | Знову виконано вхід у │ \[…\] | Account Pooler: the heading after signing in to an account again; the account's label stays as written |
+| Connected │ \[…\] | Під’єднано │ \[…\] | Account Pooler: the heading after signing in to a new account; the account's label stays as written |
 | Couldn't read changes in │ \[…\] │ : │ \[…\] | Не вдалося прочитати зміни в │ \[…\] │ : │ \[…\] | Git panel: a repository whose changes bb could not read; the repository's label or path and the error stay as written |
 | `{n}` thread │ selected<br>`{n}` threads │ selected | **1, 21, 31:** Вибрано: `{n}` тред │ ∅<br>**2, 3, 4:** Вибрано: `{n}` треди │ ∅<br>**0, 5, 6:** Вибрано: `{n}` тредів │ ∅<br>**0.5:** Вибрано: `{n}` треду │ ∅ | bulk thread menu (several sidebar threads selected, right-click): bb renders the count and " selected" as two text nodes of one header |
 | Open │ \[…\] │ and discard your unsaved changes? | Відкрити │ \[…\] │ і відкинути незбережені зміни? | Monaco editor: another file opened over unsaved edits; the file name stays as it is |
