@@ -1228,6 +1228,80 @@ describe("Japanese runtime strings of bb 0.52.0 (#78)", () => {
   });
 });
 
+/**
+ * uk and es take what ja got in #159 (#161): the strings the bb 0.52.0
+ * snapshot gained from the chunks of built-in plugins, the runtime strings
+ * of `dict/ja/src/bb-0.52-04.json`, and the bulk-archive and plugin-line
+ * templates.
+ */
+const RUNTIME_052: readonly string[] = (
+  JSON.parse(
+    readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "dict", "ja", "src", "bb-0.52-04.json"), "utf8"),
+  ) as { en: string }[]
+).map((entry) => entry.en);
+
+const STRINGS_052: Record<"uk" | "es", Record<string, string>> = {
+  uk: {
+    "No accounts yet.": "Облікових записів ще немає.",
+    "Pair your phone": "Сполучити телефон",
+    "Uncommitted changes": "Незакомічені зміни",
+    "Delete automation?": "Видалити автоматизацію?",
+    "Model providers": "Провайдери моделей",
+    "Finish signing in on": "Заверши вхід на",
+    "Context compacted": "Контекст стиснуто",
+    "Turn is not steerable": "Цей хід не можна скерувати",
+    "Clear shortcut for Archive thread": "Очистити сполучення для «Архівувати тред»",
+    "Change status, currently In Review": "Змінити статус, зараз: На рев’ю",
+    "Archived 1 thread": "Архівовано 1 тред",
+    "Archived 3 threads": "Архівовано 3 треди",
+    "Archived 5 threads": "Архівовано 5 тредів",
+    "Archived 21 threads": "Архівовано 21 тред",
+    "Plugin: bb--git": "Плагін: bb--git",
+  },
+  es: {
+    "No accounts yet.": "Aún no hay cuentas.",
+    "Pair your phone": "Vincular tu teléfono",
+    "Uncommitted changes": "Cambios sin commit",
+    "Delete automation?": "¿Eliminar la automatización?",
+    "Model providers": "Proveedores de modelos",
+    "Finish signing in on": "Termina de iniciar sesión en",
+    "Context compacted": "Contexto compactado",
+    "Turn is not steerable": "Este turno no se puede guiar",
+    "Clear shortcut for Archive thread": "Quitar el atajo de «Archivar hilo»",
+    "Change status, currently In Review": "Cambiar estado, actualmente: En revisión",
+    "Archived 1 thread": "1 hilo archivado",
+    "Archived 12 threads": "12 hilos archivados",
+  },
+};
+
+const PLUGIN_DETAILS_052: Record<"uk" | "es", string> = {
+  uk: "Подробиці про плагін «GitHub»",
+  es: "Ver detalles del plugin «GitHub»",
+};
+
+describe.each(["uk", "es"] as const)("bb 0.52.0 chunk and runtime strings in %s (#161)", (locale) => {
+  const matcher = patternsFor(locale);
+  const t = (english: string) => translateValue(DICTIONARIES[locale], english, matcher);
+
+  it.each(Object.entries(STRINGS_052[locale]))("translates %j", (english, expected) => {
+    expect(t(english)).toBe(expected);
+  });
+
+  it("translates every runtime string ja translates, by key or by template", () => {
+    // "Open GitHub details" is the hint of a plugin's card: a name hint of
+    // the place `plugin`, which knows whose name it is (#162, #208).
+    const missing = RUNTIME_052.filter((english) => english !== "Open GitHub details" && t(english) === null);
+    expect(missing).toEqual([]);
+    expect(nameHintsFor(locale)!.translate("plugin", "Open GitHub details", "GitHub")).toBe(PLUGIN_DETAILS_052[locale]);
+  });
+
+  it("has the command palette's plugin line as a template", () => {
+    // Spanish says "Plugin: bb--git" as English does: the template keeps it
+    // as written on purpose (README, "same as English").
+    expect(PATTERNS[locale].some((entry) => entry.en === "Plugin: {name}")).toBe(true);
+  });
+});
+
 describe("machine types Laptop and Cloud, and Desktop for both meanings (#148)", () => {
   // bb 0.52.0 labels a machine's kind with {laptop: "Laptop", desktop:
   // "Desktop", server: "Server", cloud: "Cloud"}: the Machine type select in

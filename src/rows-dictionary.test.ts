@@ -600,6 +600,37 @@ describe("the remote-access-off sentence of bb connect in ja", () => {
   });
 });
 
+/** The same sentence in uk and es (#161): with the address, and without. */
+const REMOTE_ACCESS_OFF: Record<"uk" | "es", readonly [string, string]> = {
+  uk: [
+    "Цей bb залишається в твоєму обліковому записі bb. Увімкни віддалений доступ, щоб знову зв’язатися з ним за адресою me.getbb.app.",
+    "Цей bb залишається в твоєму обліковому записі bb. Увімкни віддалений доступ, щоб знову зв’язатися з ним.",
+  ],
+  es: [
+    "Este bb mantiene la sesión iniciada en tu cuenta de bb. Activa el acceso remoto para volver a acceder a él en me.getbb.app.",
+    "Este bb mantiene la sesión iniciada en tu cuenta de bb. Activa el acceso remoto para volver a acceder a él.",
+  ],
+};
+
+describe.each(["uk", "es"] as const)("the remote-access-off sentence of bb connect in %s", (locale) => {
+  const SENTENCE = "This bb stays signed in to your bb account. Turn remote access on to reach it again";
+
+  it("reads as one sentence with the address in its place", () => {
+    const paragraph = render(SENTENCE, " at me.getbb.app", ".");
+    start(locale);
+    expect(paragraph.textContent).toBe(REMOTE_ACCESS_OFF[locale][0]);
+    translator!.stop();
+    translator = null;
+    expect(paragraph.textContent).toBe(`${SENTENCE} at me.getbb.app.`);
+  });
+
+  it("reads as one sentence without an address", () => {
+    const paragraph = render(SENTENCE, ".");
+    start(locale);
+    expect(paragraph.textContent).toBe(REMOTE_ACCESS_OFF[locale][1]);
+  });
+});
+
 /**
  * The header of the bulk thread menu (#150), as bb 0.52.0 renders it: one
  * element with two text nodes, the count (`1 thread`, `${n} threads`) and

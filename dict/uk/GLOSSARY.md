@@ -879,3 +879,34 @@ The headings keep the words of the general entries «Активність», «�
 «{n} файл». «подробиці ↗» is «Подробиці» ("Details") in bb's lowercase; the
 badge says «агент» lowercase like bb's "agent". Check names and labels
 beside them stay as their authors wrote them (#257).
+
+## Account Pooler, bb connect, the Git panel and Automations (#161)
+
+The settings and panels of the built-in plugins that bb 0.52.0 loads from
+shared chunks.
+
+| English | Ukrainian |
+|---|---|
+| pool (the Account Pooler's accounts) | пул: «У пулі немає облікових записів» |
+| quota | квота: «Поріг перемикання за квотою», «тижнева квота» |
+| failover order | порядок перемикання при збої |
+| metered fallback (an API key in the pool) | платний резервний варіант |
+| Rotate (a machine's token) | Замінити: «Заміни токен, якщо він міг витекти» |
+| Account selection: Stay until limit, Back to first, Spread load, Expiring quota first | Вибір облікового запису: Залишатися до ліміту, Повертатися до першого, Розподіляти навантаження, Спершу квота, що спливає |
+| &lt;model&gt; 7 day (a usage window of one model family) | Opus за 7 днів |
+| expose (a port, a dev server) | відкрити доступ: «Відкрити доступ до порту»; «Спільні порти» |
+| run (an automation's run) / Run now | запуск / Запустити зараз |
+| schedule (an automation's) | розклад: «Власний розклад», «Не заплановано» |
+| Ahead / Behind (a branch against its merge base) | Попереду / Позаду |
+| Untracked (a file) | Не відстежується |
+| Committed / committed changes | Закомічено / закомічені зміни |
+| Unified / Split (the diff view) | Об’єднаний / Розділений |
+| whitespace (in a diff) | пробіли: «Приховати пробіли» |
+| Change status, currently &lt;status&gt; (a task's status button) | Змінити статус, зараз: Готово |
+
+A sentence bb splits before a link or a value ("Finish signing in on" +
+the link, "Sign out of" + the provider, "Waiting for you to authorize…
+expires in" + the time) is translated so that the value reads right after
+it: «Заверши вхід на», «Вийти з», «… спливає через». bb connect's
+remote-access-off sentence is two rows (`rows.json`): «… щоб знову
+зв’язатися з ним за адресою me.getbb.app.»

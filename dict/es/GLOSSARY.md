@@ -906,3 +906,34 @@ The headings keep the words of the general entries («Actividad», «Archivos
 cambiados») with bb's count after «·». «detalles ↗» and «⚡ agente» keep bb's
 lowercase. Check names and labels beside them stay as their authors wrote
 them (#257).
+
+## Account Pooler, bb connect, the Git panel and Automations (#161)
+
+The settings and panels of the built-in plugins that bb 0.52.0 loads from
+shared chunks.
+
+| English | Spanish |
+|---|---|
+| pool (the Account Pooler's accounts) | pool (el pool), a loanword like «plugin»: «No hay cuentas en el pool» |
+| quota | cuota: «Umbral de cambio por cuota», «cuota semanal» |
+| failover order | orden de conmutación por error |
+| metered fallback (an API key in the pool) | respaldo de pago |
+| Rotate (a machine's token) | Rotar: «Rota uno si puede haberse filtrado» |
+| Account selection: Stay until limit, Back to first, Spread load, Expiring quota first | Selección de cuenta: Seguir hasta el límite, Volver a la primera, Repartir la carga, Primero la cuota que caduca |
+| &lt;model&gt; 7 day (a usage window of one model family) | Opus 7 días |
+| expose (a port, a dev server) | exponer: «Exponer un puerto»; «Puertos compartidos» |
+| run (an automation's run) / Run now | ejecución / Ejecutar ahora |
+| schedule (an automation's) | programación: «Programación personalizada», «Sin programar» |
+| Ahead / Behind (a branch against its merge base) | Por delante / Por detrás |
+| Untracked (a file) | Sin seguimiento |
+| Committed / committed changes | Con commit / cambios con commit (like «sin commit») |
+| Unified / Split (the diff view) | Unificado / Dividido |
+| whitespace (in a diff) | espacios en blanco: «Ocultar espacios en blanco» |
+| Change status, currently &lt;status&gt; (a task's status button) | Cambiar estado, actualmente: Listo |
+
+A sentence bb splits before a link or a value ("Finish signing in on" +
+the link, "Sign out of" + the provider, "Waiting for you to authorize…
+expires in" + the time) is translated so that the value reads right after
+it: «Termina de iniciar sesión en», «Cerrar sesión de», «… caduca en».
+bb connect's remote-access-off sentence is two rows (`rows.json`): «… para
+volver a acceder a él en me.getbb.app.»

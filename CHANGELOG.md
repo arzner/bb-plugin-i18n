@@ -3,6 +3,28 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.69 (bb 0.52.0)
+
+- Ukrainian and Spanish translate what Japanese got in 0.12.8 (#161, part
+  2): the settings and panels of the built-in plugins that bb 0.52.0
+  loads from shared chunks (Account Pooler, bb connect, the Git panel,
+  Automations, bb harness sign-in), 277 strings each in
+  `dict/<lang>/src/bb-0.52-04.json`, and the runtime strings bb 0.52.0
+  still renders outside the snapshot, 73 each in `bb-0.52-05.json`
+  (status rows the bb server sends such as "Context compacted" and
+  "Provider rate limit reached", "Change status, currently <status>",
+  the "… options" menus, "Fast mode", "offline"). The other keys of ja's
+  list were translated already by templates (the shortcut recorder's
+  "Clear/Reset shortcut for <action>", "<provider> update available") or
+  by name hints ("Open GitHub details" on a plugin's card).
+- Both languages get the bulk-archive notice "Archived <n> threads"
+  («Архівовано 5 тредів», «5 hilos archivados») and the command palette's
+  plugin line "Plugin: <id>" («Плагін: bb--git»; Spanish keeps
+  "Plugin: bb--git" on purpose) as templates, and bb connect's
+  remote-access-off sentence reads as one sentence with this bb's address
+  in it (two rows, as in Japanese).
+- README: Ukrainian ~4800, Spanish ~4750 strings.
+
 ## 0.12.68 (bb 0.52.0)
 
 - The Account Pooler's "Machine tokens" list (the pool's hub settings)
