@@ -2324,6 +2324,26 @@ the experiment is off. The other menus of these pages are left to the
 popover pass (#132), and the placeholders of the key form, like every
 placeholder, are not measured for clipping (#336).
 
+The throwaway bb's directory (`bb-livecheck-XXXXXX` in the temp directory:
+its data, its log and the demo repository, some 60 MB) goes at the end of
+the run, also after a failure or a signal. First bb is stopped, together
+with what is left of the run's own processes (bb's workers and agents run in
+sessions of their own), and nothing else is ever signalled. The directory
+stays, with the reason in the log, while some other process uses it (an
+editor, a shell) or bb does not stop. `--keep` leaves the bb running and
+keeps the directory; the run prints how to stop the bb and remove it. On a
+signal it stops the bb anyway and keeps the directory. A run that is killed
+cannot clean up, so every run first removes what earlier runs left there: a
+directory the live check made (its marker says so, or it holds only what the
+check puts there), unchanged for a day, that no process uses (none names it
+in its arguments or works inside it), whose run is gone and whose bb no
+longer answers (`tools/livecheck-cleanup.mjs`). When something cannot be
+read or told (a probe that times out), it stays; so does one with another
+tool's marker. With `--base` the demo repository of the agent threads stays,
+since that bb's project points there; a later run removes it once that bb is
+gone. A `--base` run that fails before it asks for the project removes it at
+once.
+
 `npm run livecheck:docker` runs the same check in a container
 ([docker/livecheck/Dockerfile](docker/livecheck/Dockerfile): Node 24, Google
 Chrome, the CJK font CI installs, and bb-app of the snapshot's version, one
@@ -2350,7 +2370,11 @@ later runs reuse it, and a new bb version only adds its own layers.
 - Memory is capped at 3 GB (a full run peaks near 2.3 GB;
   `LIVECHECK_DOCKER_MEMORY` changes it).
 - Images of old bb versions stay until removed:
-  `docker image rm bb-plugin-i18n-livecheck:bb-<version>`.
+  `docker image rm bb-plugin-i18n-livecheck:bb-<version>`. The throwaway
+  bb's directory is in the container and goes with it; the scratch
+  directory of the image build (`livecheck-docker-XXXXXX` in the temp
+  directory) goes after the build, and one left by a killed build is
+  removed by a later one, by the rule above.
 - It needs Docker Engine on Linux for the current user and Chrome's Linux
   build (x86-64 only); like the bare-host run, start it outside a command
   sandbox. Rootless Docker is handled (the report then belongs to the
@@ -2364,7 +2388,12 @@ something already answering on the throwaway bb's port, and against a stand-in
 server with a page that shows no translation, one whose connection drops, and
 two translated pages covered by bb's first-run guide and by a dialog. The last
 two runs must end in "Not checked" entries of the report, not in a crash, and
-no covered page may be scored.
+no covered page may be scored. No run may leave a temp directory of the check
+behind, and before the first-screen run the smoke plants six leftovers next
+to it: that run must remove the two that may go (two days old, nothing uses
+them) and keep the four that may not (changed an hour ago, in a process's
+arguments, a bb still answering at its address, someone else's files under
+such a name).
 Each run writes its reports and logs to a new `smoke-XXXXXX` directory in
 `livecheck-report-smoke/` (or `--out`). CI runs it on every pull request and
 on `main` (job `livecheck-smoke`; the release waits for it). It is not part of `npm test` (it needs Docker
