@@ -570,8 +570,8 @@ in its place, never for another label of the same shape.
 | Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | プラグイン「`{name}`」をオフにする |
 | Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | マーケットプレイス「`{name}`」を追加しました |
 | Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | マーケットプレイス「`{name}`」を削除しますか？ |
-| `{name}` tab actions | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | タブ「`{name}`」の操作 |
-| Close `{name}` | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | タブ「`{name}`」を閉じる |
+| `{name}` tab actions | the close button of a tab in a thread's panel and the tab's context menu (the tab's label as the tab shows it) | タブ「`{name}`」の操作 |
+| Close `{name}` | the close button of a tab in a thread's panel and the tab's context menu (the tab's label as the tab shows it) | タブ「`{name}`」を閉じる |
 | Collapse `{name}` | the button that folds a card's body (the card's title as its toggle shows it) | 「`{name}`」を折りたたむ |
 | From `{name}` | the sender of a queued message, its hint (the thread that sent it, or bb's "Agent") | 送信元：`{name}` |
 | `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | 質問「`{name}`」への回答 |

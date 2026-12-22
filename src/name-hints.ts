@@ -392,7 +392,7 @@ export function describePlace(place: NamePlace): string {
     case "machine-token":
       return "the Rotate button of a machine's row in the Account Pooler's \"Machine tokens\" list (the machine's name)";
     case "panel-tab":
-      return "the close button of a tab in a thread's panel (the tab's label as the tab shows it)";
+      return "the close button of a tab in a thread's panel and the tab's context menu (the tab's label as the tab shows it)";
     case "queued-sender":
       return "the sender of a queued message, its hint (the thread that sent it, or bb's \"Agent\")";
     case "answer-field":

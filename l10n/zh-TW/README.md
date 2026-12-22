@@ -575,8 +575,8 @@ in its place, never for another label of the same shape.
 | Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 關閉外掛「`{name}`」 |
 | Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | 已新增外掛市集「`{name}`」 |
 | Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | 要移除外掛市集「`{name}`」嗎？ |
-| `{name}` tab actions | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | 「`{name}`」分頁的動作 |
-| Close `{name}` | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | 關閉「`{name}`」分頁 |
+| `{name}` tab actions | the close button of a tab in a thread's panel and the tab's context menu (the tab's label as the tab shows it) | 「`{name}`」分頁的動作 |
+| Close `{name}` | the close button of a tab in a thread's panel and the tab's context menu (the tab's label as the tab shows it) | 關閉「`{name}`」分頁 |
 | Collapse `{name}` | the button that folds a card's body (the card's title as its toggle shows it) | 收合「`{name}`」 |
 | From `{name}` | the sender of a queued message, its hint (the thread that sent it, or bb's "Agent") | 來自 `{name}` |
 | `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | 問題「`{name}`」的回答 |

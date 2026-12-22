@@ -575,8 +575,8 @@ in its place, never for another label of the same shape.
 | Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 끄기 |
 | Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | “`{name}`” 마켓플레이스를 추가했습니다 |
 | Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | “`{name}`” 마켓플레이스를 제거하시겠습니까? |
-| `{name}` tab actions | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | “`{name}`” 탭 작업 |
-| Close `{name}` | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | “`{name}`” 탭 닫기 |
+| `{name}` tab actions | the close button of a tab in a thread's panel and the tab's context menu (the tab's label as the tab shows it) | “`{name}`” 탭 작업 |
+| Close `{name}` | the close button of a tab in a thread's panel and the tab's context menu (the tab's label as the tab shows it) | “`{name}`” 탭 닫기 |
 | Collapse `{name}` | the button that folds a card's body (the card's title as its toggle shows it) | “`{name}`” 접기 |
 | From `{name}` | the sender of a queued message, its hint (the thread that sent it, or bb's "Agent") | 보낸 사람: `{name}` |
 | `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | “`{name}`” 질문 답변 |

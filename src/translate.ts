@@ -1521,19 +1521,27 @@ export const THREAD_WORDS_SELECTOR = [
 export const WORKFLOW_TOGGLE_SELECTOR = [
   'button:has(> span [data-icon="Workflow"])',
   'button:has(> span[data-icon="Workflow"])',
+  'button:has(> svg[data-icon="Workflow"])',
 ].join(",");
 
 /**
- * The workflows plugin's tab of a run in a thread's panel (bb 0.52
- * thread-and-compose `Ch`, a `plugin-panel` tab titled with the run's name):
- * its select button, the label in it with its `title`, and in the compact
- * strip the button's `aria-label`, the label too. Told by the tab's icon,
- * the plugin's `Workflow` in a panel tab's size (`max-md:pointer-coarse:size-5`);
- * the plugin's own page in a tab (`plugin-detail`, "Workflows") has the
- * same icon at `size-3.5` only, and its label is bb's.
+ * The select button of the workflows plugin's tab of a run in a thread's
+ * panel (bb 0.52 thread-and-compose `Ch`, a `plugin-panel` tab titled with
+ * the run's name), told by the tab's icon: the plugin's `Workflow` (bb's
+ * `svg`, or a `span` of an icon a theme replaces) at a panel tab's size
+ * (`max-md:pointer-coarse:size-5`). The plugin's own page in a tab
+ * (`plugin-detail`, "Workflows") has the same icon at `size-3.5` only, and
+ * its label is bb's. In the compact strip the button's `aria-label` is
+ * the label too (translator.ts `keptHint`).
  */
-const WORKFLOW_TAB_SELECTOR =
-  '[data-tab-pill] > button:has(> span > span[data-icon="Workflow"][class~="max-md:pointer-coarse:size-5"])';
+export const WORKFLOW_TAB_BUTTON_SELECTOR = ["svg", "span"]
+  .map((icon) => `[data-tab-pill] > button:has(> span > ${icon}[data-icon="Workflow"][class~="max-md:pointer-coarse:size-5"])`)
+  .join(",");
+
+/** The label in that button, with its `title` (`sr-only` in the compact strip's icon-only tabs). */
+const WORKFLOW_TAB_SELECTOR = WORKFLOW_TAB_BUTTON_SELECTOR.split(",")
+  .map((button) => `${button} > span:is([class~="truncate"], [class~="sr-only"])`)
+  .join(",");
 
 /**
  * A workflow's name and description where bb shows them outside a message
@@ -1546,7 +1554,8 @@ const WORKFLOW_TAB_SELECTOR =
  *   "workflow-panel"]`): the name in its heading and the description below
  *   it; bb's "Phases", "Run details", "Agent calls", "Stop workflow" stay
  *   labels. And the panel's tab, which the plugin titles with the run's
- *   name (`WORKFLOW_TAB_SELECTOR`): its label, `title` and `aria-label`;
+ *   name (`WORKFLOW_TAB_SELECTOR`): its label and `title`, and the
+ *   compact strip's `aria-label` of its button;
  *   bb's "Workflow run", the plugin's title of a tab without the run's
  *   name, is a label there (translator.ts `namedByBb`).
  *

@@ -44,7 +44,7 @@ const WORDS: readonly string[] = [
 ];
 
 /** Workflows' names as the plugin takes them (kebab-case, workflows `Da`) that are keys of the dictionaries. */
-const WORKFLOW_NAMES: readonly string[] = ["failed", "warm", "built-in", "search", ...WORDS];
+const WORKFLOW_NAMES: readonly string[] = ["failed", "warm", "built-in", "search", "all", "workflows", ...WORDS];
 
 /** A stand-in name no entry reads: a hint's template with it, the stand-in replaced, is the hint with a name kept whole. */
 const STAND_IN = "Zqxjv";
@@ -53,17 +53,21 @@ const STAND_IN = "Zqxjv";
 // bb 0.52.0's markup
 // ---------------------------------------------------------------------------
 
-/** bb's icon (`Jn` with an icon around shared-ui's `Icon`): the motion span, the icon's span, the svg. */
+/** bb's icon (`Jn` with an icon around shared-ui's `Icon`, a built-in icon an `svg` of its own): the motion span, the icon. */
 const icon = (name: string) =>
   `<span data-icon-root="" class="inline-flex size-6 shrink-0 items-center justify-center size-3.5" data-motion="shine">` +
-  `<span data-icon="${name}" data-icon-root="" class="size-full" aria-hidden="true"><svg viewBox="0 0 24 24"></svg></span></span>`;
+  `<svg data-icon="${name}" data-icon-root="" class="size-full" aria-hidden="true" viewBox="0 0 24 24"></svg></span>`;
 
-/** The row of a workflow's toggle (thread-detail `zX`, the plugin's `Mt`): the icon, the name, the agents, the time, the progress. */
-const workflowRow = (name: string, agents: string) =>
+/**
+ * The row of a workflow's toggle (thread-detail `zX`, the plugin's `Mt`):
+ * the icon, the name, the agents (one text in `zX`, `RX`; four in `Mt`,
+ * `[n, "/", s, " agents"]`), the time, the progress.
+ */
+const workflowRow = (name: string, agents: string, split = false) =>
   icon("Workflow") +
   `<span class="flex min-w-0 flex-1 items-center gap-1.5 text-left">` +
   `<span id="wf-name" class="min-w-0 truncate font-medium text-foreground" title="${escape(name)}">${escape(name)}</span>` +
-  `<span id="wf-agents" class="shrink-0 text-2xs tabular-nums text-subtle-foreground">${agents}</span>` +
+  `<span id="wf-agents" class="shrink-0 text-2xs tabular-nums text-subtle-foreground">${split ? agents.replace(/^(\d+)\/(\d+)( agents)$/, "$1<!---->/<!---->$2<!---->$3") : agents}</span>` +
   `<span class="shrink-0 text-2xs tabular-nums text-subtle-foreground"><span>3m</span></span></span>` +
   `<div class="flex gap-1 w-16 shrink-0" role="presentation" aria-hidden="true"><span class="h-[3px] min-w-1 flex-1 rounded-full"></span></div>`;
 
@@ -96,7 +100,7 @@ const pluginWorkflow = (name: string) =>
   `<section aria-label="Workflow" class="overflow-hidden rounded-lg border" style="min-height: 32px;">` +
   `<div id="wf-group" role="group" aria-label="${escape(`Workflow controls: ${name}`)}" class="flex w-full items-stretch">` +
   `<button type="button" id="wf-toggle" aria-expanded="false" aria-controls="wf-body" aria-label="${escape(`Workflow: ${name}`)}" class="flex min-h-8">` +
-  workflowRow(name, "2/5 agents") +
+  workflowRow(name, "2/5 agents", true) +
   `<svg data-icon="ChevronDown" aria-hidden="true"></svg></button>` +
   `<button type="button" id="wf-open" aria-label="${escape(`Open workflow ${name} in side panel`)}" class="flex size-8"><svg data-icon="ArrowRight" aria-hidden="true"></svg></button></div>` +
   `<section id="wf-body" role="region" aria-labelledby="wf-toggle" aria-hidden="true" inert="" class="grid overflow-hidden">` +
@@ -129,11 +133,12 @@ const panelTab = (
   compact = false,
 ) => {
   const visual = { file: "File", bb: "Terminal", workflow: "Workflow", "workflows-page": "Workflow" }[kind];
+  // A panel tab's icon (`GF`) and the plugin's page's (`WA` with `size-3.5`), bb's built-in icons as `svg`.
   const size = kind === "workflows-page" ? "shrink-0 size-3.5" : "size-3.5 shrink-0 max-md:pointer-coarse:size-5";
   const tab =
     `<div data-tab-pill="" class="group/tab-pill relative inline-flex h-7 shrink-0 items-center rounded-md">` +
     `<button type="button" id="tab-select"${compact ? ` aria-label="${escape(label)}"` : ""} aria-pressed="true" class="flex h-full min-w-0 items-center rounded-md pl-1.5 pr-2${kind === "file" ? " max-md:pointer-coarse:pl-3.5" : ""}${compact ? " px-2" : ""}">` +
-    `<span class="inline-flex size-4 shrink-0 items-center justify-center mr-1.5"><span data-icon="${visual}" data-icon-root="" class="${size}"><svg></svg></span></span>` +
+    `<span class="inline-flex size-4 shrink-0 items-center justify-center mr-1.5"><svg data-icon="${visual}" data-icon-root="" class="${size}" aria-hidden="true"></svg></span>` +
     `<span id="tab-label" class="truncate max-w-[160px]"${compact ? "" : ` title="${escape(label)}"`}>${escape(label)}</span></button>` +
     `<button type="button" id="tab-close" aria-label="${escape(`Close ${label}`)}" data-tab-pill-close="true" class="pointer-events-none absolute left-1 top-1/2 z-10">` +
     `<span class="inline-flex size-full items-center justify-center rounded-sm"><svg data-icon="X" aria-hidden="true"></svg></span></button></div>`;
@@ -307,6 +312,8 @@ describe.each(REGISTRY)("workflows, Codex's goal and plugins' question forms in 
       expect(byId("wf-group").getAttribute("aria-label")).toBe(aroundName((value) => `Workflow controls: ${value}`, name));
       expect(byId("wf-open").getAttribute("aria-label")).toBe(aroundName((value) => `Open workflow ${value} in side panel`, name));
       expect(byId("wf-fold").getAttribute("aria-label")).toBe(aroundName((value) => `Collapse workflow ${value}`, name));
+      // The plugin's count of agents in four texts is read by no entry yet, as before (#366).
+      expect(byId("wf-agents").textContent).toBe("2/5 agents");
     });
 
     it("translates the hints of a workflow's card in a language that has their templates", () => {
@@ -342,6 +349,11 @@ describe.each(REGISTRY)("workflows, Codex's goal and plugins' question forms in 
       expect(byId("tab-menu").getAttribute("aria-label")).toBe(hints.translate("panel-tab", "Workflows tab actions", "Workflows", shown));
       start(panelTab("Workflows", "workflows-page", null, true));
       expect(byId("tab-select").getAttribute("aria-label")).toBe(shown);
+    });
+
+    it("tells a run's tab by an icon a theme draws as a span too", () => {
+      start(panelTab("failed", "workflow").replace(/<svg data-icon="Workflow"([^>]*)><\/svg>/, '<span data-icon="Workflow"$1><svg></svg></span>'));
+      expect(byId("tab-label").textContent).toBe("failed");
     });
   });
 

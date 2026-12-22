@@ -138,6 +138,7 @@ import {
   USAGE_WINDOW_NAME_SELECTOR,
   USER_CONTENT_SELECTOR,
   WORKFLOW_NAME_SELECTOR,
+  WORKFLOW_TAB_BUTTON_SELECTOR,
   WORKFLOW_TOGGLE_SELECTOR,
   normalizeKey,
   questionTabFallback,
@@ -3250,7 +3251,7 @@ export class Translator {
   /**
    * The name of the workflow whose card above the composer `element` is a
    * control of (#359): the card's toggle (`WORKFLOW_TOGGLE_SELECTOR`,
-   * "Workflow: <name>"), the workflows plugin's group around it and the
+   * "Workflow: <name>"; not the stack's, which controls nothing), the workflows plugin's group around it and the
    * button beside it ("Workflow controls: <name>", "Open workflow <name>
    * in side panel"), and the button that folds the card's body, a region
    * the toggle names ("Collapse workflow <name>"), read from the name the
@@ -3260,7 +3261,9 @@ export class Translator {
   private workflowName(element: Element): string | null {
     let toggle: Element | null = null;
     if (element.matches(WORKFLOW_TOGGLE_SELECTOR)) {
-      toggle = element;
+      // One card's toggle; the stack's ("<n> workflows running. Show all")
+      // controls nothing and its hint holds no name.
+      toggle = element.hasAttribute("aria-controls") ? element : null;
     } else if (element.matches(WORKFLOW_GROUP) || element.parentElement?.matches(WORKFLOW_GROUP) === true) {
       const group = element.matches(WORKFLOW_GROUP) ? element : element.parentElement!;
       toggle = [...group.children].find((child) => child.matches(WORKFLOW_TOGGLE_SELECTOR)) ?? null;
@@ -3276,6 +3279,18 @@ export class Translator {
     if (shown == null) return null;
     const name = this.englishTextOf(shown, true, NAME_TEXT_LENGTH);
     return name.trim().length === 0 ? null : name;
+  }
+
+  /**
+   * Whether `english`, the `aria-label` of `element`, is the label of the
+   * workflows plugin's tab of a run whose select button `element` is
+   * (`WORKFLOW_TAB_BUTTON_SELECTOR`, the compact strip names the button so),
+   * kept as the label is (#359): the run's name, but bb's "Workflow run".
+   */
+  private workflowTabHint(element: Element, english: string): boolean {
+    if (!element.matches(PANEL_TAB_SELECT) || !element.matches(WORKFLOW_TAB_BUTTON_SELECTOR)) return false;
+    const label = element.parentElement!.querySelector(PANEL_TAB_LABEL);
+    return label !== null && english !== WORKFLOW_TAB_FALLBACK && this.englishTextOf(label, true) === english;
   }
 
   /**
@@ -5199,8 +5214,7 @@ export class Translator {
       return element.localName === "button" && this.questionShellByBb(element.closest(QUESTION_SHELL_SELECTOR));
     }
     if (element.matches(WORKFLOW_NAME_SELECTOR)) {
-      const label = element.matches(PANEL_TAB_SELECT) ? element.parentElement!.querySelector(PANEL_TAB_LABEL) : null;
-      return label != null && this.englishTextOf(label, true) === WORKFLOW_TAB_FALLBACK;
+      return element.closest("[data-tab-pill]") !== null && this.englishTextOf(element, true) === WORKFLOW_TAB_FALLBACK;
     }
     if (element.matches(PROJECT_CONTROL_LABEL_SELECTOR)) {
       const control = element.closest(PROJECT_CONTROL);
@@ -6143,6 +6157,7 @@ export class Translator {
     if (attribute === "aria-label") {
       return (
         (element.matches(QUESTION_SHELL_SELECTOR) && !this.questionShellByBb(element)) ||
+        this.workflowTabHint(element, english) ||
         element.matches(MACHINE_NAME_LABEL_SELECTOR) ||
         element.matches(USAGE_PANEL_ACCOUNT_SELECTOR) ||
         element.matches(USAGE_PROVIDER_TAB_SELECTOR) ||

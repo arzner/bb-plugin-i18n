@@ -13,8 +13,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
     description in the plugin's panel of a run, and the run's tab (its
     label, `title` and, in the compact strip, `aria-label`). The card's
     hints read the name whole ("Workflow: <name>", "Collapse workflow
-    <name>"); "2/5 agents", "Phases", "Run details" and the plugin's own
-    page in a tab ("Workflows") stay translated;
+    <name>"); the card's "2/5 agents", "Phases", "Run details" and the
+    plugin's own page in a tab ("Workflows") stay translated (the
+    plugin's own card writes its count in pieces, English as before, #366);
   - Codex's goal above the composer ("No goal objective." stays bb's);
   - the question forms of ask-user-question, Codex and Pi: the question,
     the options, the tabs and the short label in the answer field's hint,
@@ -30,7 +31,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   all nine languages, same translations): a file named "Open workspace in
   QA" stays the file's name; no template reads the hint anywhere else.
 - A workflow's progress (phase titles, agent labels and errors) is left
-  for #364.
+  for #364, the workflows plugin's count of agents for #366.
 
 ## 0.12.86 (bb 0.52.0)
 
