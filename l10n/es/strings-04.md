@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pin | Fijar | index (label, title) | `src/bb-0.51-05.json` |
+| Pin or unpin the focused thread. | Fija o desfija el hilo enfocado. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin or unpin thread | Fijar o desfijar hilo | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin thread context | Fijar contexto del hilo | thread-detail (text) | `src/bb-0.51-05.json` |
+| Pink | Rosa | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
+| Pinned | Fijados | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
+| Pinned actions | Acciones de la sección «Fijados» |  | `core.json` |
+| Pinned memory | Recuerdo fijado | plugin memory (aria-label) | `src/bb-0.51-09.json` |
+| Pinned threads are never archived, moved to cold storage or deleted. | Los hilos fijados nunca se archivan, se mueven al almacenamiento en frío ni se eliminan. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | Hilos fijados, secciones personalizadas, proyectos, máquinas e hilos anidados. | plugin thread-list (description) | `src/bb-0.51-09.json` |
 | Plan | *same as English* | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Planifica y sigue el trabajo en BB, delega tareas a agentes y mantén el contexto de las tareas conectado con los hilos que las ejecutan. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
@@ -1000,14 +1009,5 @@
 | Specific hosts | Hosts concretos | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
 | Speed | Velocidad | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
 | Spend control | Control del gasto | plugin provider-codex (label) | `src/bb-0.51-11.json` |
-| Split | Dividido | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
-| Split bottom | Dividir abajo |  | `src/bb-0.52-templates.json` |
-| Split left | Dividir a la izquierda |  | `src/bb-0.52-templates.json` |
-| Split right | Dividir a la derecha |  | `src/bb-0.52-templates.json` |
-| Split sizes must match its child count | Los tamaños de la división deben coincidir con su número de hijos | index (message) | `src/bb-0.51-06.json` |
-| Split sizes must sum to 1 | Los tamaños de la división deben sumar 1 | index (message) | `src/bb-0.51-06.json` |
-| Split top | Dividir arriba |  | `src/bb-0.52-templates.json` |
-| Splits for everyone | Divisiones para todos | SettingsView (headline) | `src/bb-0.51-06.json` |
-| Spread load | Repartir la carga | plugin account-pool (spread) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

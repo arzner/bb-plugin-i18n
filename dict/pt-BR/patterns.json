@@ -498,5 +498,14 @@
   { "en": "Switch to {name}", "pt-BR": "Mudar para {name}", "place": "menu-item" },
   { "en": "{name} disconnected", "pt-BR": "{name} desconectado", "place": "host-notice" },
   { "en": "Running {name}", "pt-BR": "Rodando {name}", "place": "tool-row" },
-  { "en": "Ran {name}", "pt-BR": "Executado: {name}", "place": "tool-row" }
+  { "en": "Ran {name}", "pt-BR": "Executado: {name}", "place": "tool-row" },
+  { "en": "Model fallback: {name} → {name2}", "pt-BR": "Modelo alternativo: {name} → {name2}", "place": "notice-row" },
+  { "en": "Reconnecting... {name}/{name2}", "pt-BR": "Reconectando... {name}/{name2}", "place": "notice-row" },
+  { "en": "{name} was denied automatically", "pt-BR": "{name} foi negado automaticamente", "place": "notice-row" },
+  { "en": "MCP server \"{name}\" needs you to sign in again", "pt-BR": "O servidor MCP “{name}” pede que você entre de novo", "place": "notice-row" },
+  { "en": "The agent did not apply {name}", "pt-BR": "O agente não aplicou {name}", "place": "notice-row" },
+  { "en": "{name} could not restore the previous session; continuing in a fresh session without in-agent history.", "pt-BR": "{name} não conseguiu restaurar a sessão anterior; continuando em uma sessão nova sem o histórico do agente.", "place": "notice-row" },
+  { "en": "{name} was not shown to the model", "pt-BR": "{name} não foi mostrado ao modelo", "place": "notice-row" },
+  { "en": "Prompt blocked by a UserPromptSubmit hook: {name}", "pt-BR": "Prompt bloqueado por um hook UserPromptSubmit: {name}", "place": "notice-row" },
+  { "en": "Failed to leave Plan mode: {name}", "pt-BR": "Falha ao sair do modo plano: {name}", "place": "notice-row" }
 ]

@@ -1,0 +1,102 @@
+[
+ {
+  "en": "Warning",
+  "zh-TW": "警告"
+ },
+ {
+  "en": "Command thread.start failed",
+  "zh-TW": "命令 thread.start 失敗"
+ },
+ {
+  "en": "Command turn.submit failed",
+  "zh-TW": "命令 turn.submit 失敗"
+ },
+ {
+  "en": "Thread start was interrupted",
+  "zh-TW": "對話啟動已中斷"
+ },
+ {
+  "en": "Thread interrupted because bb restarted",
+  "zh-TW": "bb 已重新啟動，對話已中斷"
+ },
+ {
+  "en": "Thread interrupted because the connection to the host was lost",
+  "zh-TW": "與主機的連線中斷，對話已中斷"
+ },
+ {
+  "en": "Thread interrupted because the bb server restarted",
+  "zh-TW": "bb 伺服器已重新啟動，對話已中斷"
+ },
+ {
+  "en": "Live runtime work failed because the provider stopped sending progress",
+  "zh-TW": "提供者停止傳送進度，執行中的工作失敗"
+ },
+ {
+  "en": "Stopped — connection to host was lost",
+  "zh-TW": "已停止 — 與主機的連線中斷"
+ },
+ {
+  "en": "Stopped because the machine was removed",
+  "zh-TW": "機器已移除，已停止"
+ },
+ {
+  "en": "Stopped because the bb server restarted",
+  "zh-TW": "bb 伺服器已重新啟動，已停止"
+ },
+ {
+  "en": "Model refused the request",
+  "zh-TW": "模型拒絕了請求"
+ },
+ {
+  "en": "The agent stopped at its output limit",
+  "zh-TW": "代理程式在輸出上限處停止"
+ },
+ {
+  "en": "The agent stopped at its request limit",
+  "zh-TW": "代理程式在請求上限處停止"
+ },
+ {
+  "en": "The agent declined to continue",
+  "zh-TW": "代理程式拒絕繼續"
+ },
+ {
+  "en": "The agent stopped the turn",
+  "zh-TW": "代理程式停止了這個回合"
+ },
+ {
+  "en": "The agent ended the turn without replying",
+  "zh-TW": "代理程式未回覆就結束了這個回合"
+ },
+ {
+  "en": "bb answered the agent without you",
+  "zh-TW": "bb 已代你回覆代理程式"
+ },
+ {
+  "en": "The agent reported that context compaction failed",
+  "zh-TW": "代理程式回報上下文壓縮失敗"
+ },
+ {
+  "en": "The agent cancelled context compaction",
+  "zh-TW": "代理程式取消了上下文壓縮"
+ },
+ {
+  "en": "Pi run failed",
+  "zh-TW": "Pi 執行失敗"
+ },
+ {
+  "en": "Pi run interrupted unexpectedly; no automatic resume was attempted",
+  "zh-TW": "Pi 執行意外中斷；未嘗試自動繼續"
+ },
+ {
+  "en": "Automatic context compaction was interrupted",
+  "zh-TW": "自動上下文壓縮被中斷"
+ },
+ {
+  "en": "A picture was not shown to the model",
+  "zh-TW": "一張圖片未顯示給模型"
+ },
+ {
+  "en": "unknown error",
+  "zh-TW": "未知錯誤"
+ }
+]

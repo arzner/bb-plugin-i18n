@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't change automatic bb updates. | Не вдалося змінити автоматичні оновлення bb. | index (text) | `src/bb-0.51-02.json` |
+| Couldn't check for updates | Не вдалося перевірити оновлення | SettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't check npm for a newer release. | Не вдалося знайти новіший випуск у npm. | SettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't check this agent | Не вдалося перевірити цього агента | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
+| Couldn't check this thread's pull request | Не вдалося перевірити пул-реквест цього треду | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't copy upgrade command | Не вдалося скопіювати команду оновлення | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
 | Couldn't create that folder. | Не вдалося створити цю теку. | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't determine the latest desktop release. | Не вдалося визначити останній випуск застосунку для ПК. | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1007,10 +1012,5 @@
 | Install link copied | Посилання на встановлення скопійовано | plugin connect (successMessage) | `src/bb-0.52-04.json` |
 | Install Tailscale | Встановити Tailscale | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Install Tailscale on the machine running this bb server, then sign in. | Встанови Tailscale на машині, де працює цей сервер bb, а потім увійди. | plugin tailscale (body) | `src/bb-0.51-09.json` |
-| Install Tailscale on this server's machine to reach bb over your tailnet | Встанови Tailscale на машині цього сервера, щоб дістатися до bb через tailnet | plugin tailscale (message) | `src/bb-0.51-11.json` |
-| Install the bb app on your phone: | Встанови застосунок bb на телефон: | plugin connect (text) | `src/bb-0.52-04.json` |
-| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | Встанови bb CLI, щоб користуватися ним поза bb. Ти зможеш керувати bb з будь-якого термінала, як і агенти поза bb, наприклад Claude Code чи Codex. Треди в bb уже мають його. | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | Встанови їх у \~/.agents/skills і \~/.claude/skills, щоб агенти поза bb могли користуватися bb CLI. | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install this plugin, bundled with BB. | Встанови цей плагін, що постачається разом із BB. | ToolsView (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

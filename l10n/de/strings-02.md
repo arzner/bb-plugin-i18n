@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Cold storage | Kaltspeicher | plugin storage-retention (text, title) | `src/bb-0.51.json` |
+| Cold storage moves archived threads out of bb’s database into compressed files. | Der Kaltspeicher verschiebt archivierte Threads aus der Datenbank von bb in komprimierte Dateien. | plugin storage-retention (text) | `src/bb-0.51.json` |
+| Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | Bearbeite Markdown-Dokumente direkt im Text zusammen mit Agents. Bearbeite direkt in Threads, nimm Vorschläge eines Agents an oder lehne sie ab und mache Änderungen rückgängig oder wiederhole sie. | marketplace, plugin docs (description, manifest.description) | `src/bb-0.50-26.json` |
 | Collapse | Einklappen | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.50-24.json` |
 | Collapse all files | Alle Dateien einklappen | plugin git (text) | `src/bb-0.50-30.json` |
 | Collapse background activity | Hintergrundaktivität einklappen |  | `src/bb-0.52-templates.json` |
@@ -43,6 +46,8 @@
 | Command finished without reporting success. | Der Befehl wurde beendet, ohne Erfolg zu melden. | root-compose (text) | `src/bb-0.50-02.json` |
 | Command Line | Kommandozeile | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Command line | Kommandozeile | SettingsView (title) | `src/bb-0.50-20.json` |
+| Command thread.start failed | Befehl thread.start fehlgeschlagen |  | `src/bb-0.52-notices.json` |
+| Command turn.submit failed | Befehl turn.submit fehlgeschlagen |  | `src/bb-0.52-notices.json` |
 | Command used | Verwendeter Befehl | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | command, and a skill that teaches every agent to use it. | -Befehl und ein Skill, der jedem Agent beibringt, ihn zu verwenden. |  | `src/bb-0.50-07.json` |
 | Command: | Befehl: | thread-detail (text) | `src/bb-0.50-22.json` |
@@ -1006,10 +1011,5 @@
 | Failed to pin thread. | Thread konnte nicht angeheftet werden. | index (fallbackMessage, text) | `src/bb-0.50-02.json` |
 | Failed to pin threads. | Threads konnten nicht angeheftet werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to queue message | Nachricht konnte nicht in die Warteschlange gestellt werden | index, thread-detail (text) | `src/bb-0.50-05.json` |
-| Failed to queue message. | Nachricht konnte nicht in die Warteschlange gestellt werden. |  | `src/bb-0.50-08.json` |
-| Failed to regenerate title. | Titel konnte nicht neu erzeugt werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
-| Failed to reload plugin | Plugin konnte nicht neu geladen werden | ToolsView (text) | `src/bb-0.50-25.json` |
-| Failed to remove folder. | Ordner konnte nicht entfernt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
-| Failed to remove project. | Projekt konnte nicht entfernt werden. | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.50-05.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

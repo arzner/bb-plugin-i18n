@@ -1,11 +1,18 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/ja/, build: npm run dict -->
 
-# ja review sheet: page 4 of 5
+# ja review sheet: page 4 of 6
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| PDF preview | PDF プレビュー | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
+| PDF viewer | PDF ビューアー | plugin pdf-preview (title) | `src/bb-0.51-08.json` |
+| Per-run agent concurrency | 実行あたりのエージェント同時実行数 | plugin workflows (label) | `src/bb-0.51-10.json` |
+| Permanently delete a thread in cold storage | コールドストレージのスレッドを完全に削除 | plugin storage-retention (summary) | `src/bb-0.51-10.json` |
+| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | アーカイブ後にファイルを完全に削除します。すでにアーカイブ済みのスレッドも対象です。会話とアップロードした添付ファイルは残ります。ピン留めしたスレッドは対象外です。 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Permanently, after this long in the archive. | アーカイブされてからこの期間が過ぎたら、完全に削除します。 | plugin storage-retention (description) | `src/bb-0.51-08.json` |
+| Permission denied | 権限が拒否されました | thread-detail (text) | `src/bb-0.51-04.json` |
 | Permission denied: | 権限が拒否されました： | thread-detail (text) | `src/bb-0.51-04.json` |
 | Permission grant interrupted | 権限の付与が中断されました | thread-detail (text) | `src/bb-0.51-04.json` |
 | Permission grant interrupted: | 権限の付与が中断されました： | thread-detail (text) | `src/bb-0.51-04.json` |
@@ -27,6 +34,8 @@
 | Phases | フェーズ | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Phone paired | スマートフォンをペアリングしました | plugin connect (text) | `src/bb-0.52-03.json` |
 | Pi provider | Pi プロバイダー | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
+| Pi run failed | Pi の実行に失敗しました |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | Pi の実行が予期せず中断されました。自動再開は試行されていません |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 別の保存先を選ぶか、「既存のフォルダー」オプションで既存のフォルダーを指定してください。 | root-compose (text) | `src/bb-0.51-04.json` |
 | Pick a time in the future. | 未来の時刻を選んでください。 | plugin-frontend (text) | `src/bb-0.51-04.json` |
 | Pick a time within the next year. | 1年以内の時刻を選んでください。 | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-04.json` |
@@ -997,14 +1006,5 @@
 | Sign in with browser (recommended) | ブラウザーでサインイン（推奨） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Sign in with device code (when signing in from another device) | デバイスコードでサインイン（別のデバイスからサインインする場合） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Sign out | サインアウト | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-09.json` |
-| Sign out of | サインアウト： | plugin bb-harness (text) | `src/bb-0.52-03.json` |
-| Sign out of a connection's server and delete the stored token | 接続先サーバーからサインアウトし、保存されたトークンを削除 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Sign out of your bb account? | bb アカウントからサインアウトしますか？ | plugin bb-account (text) | `src/bb-0.51-09.json` |
-| Sign this bb in to your getbb.app account | この bb を getbb.app のアカウントにサインイン | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Sign-in | サインイン | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
-| Sign-in code | サインインコード | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-09.json` |
-| Sign-in code copied | サインインコードをコピーしました | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Sign-in didn't finish · try again | サインインが完了しませんでした · 再試行 | OnboardingFirstRun (signInFailed) | `src/bb-0.51-05.json` |
-| Sign-in didn't finish. | サインインが完了しませんでした。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

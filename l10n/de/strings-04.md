@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Message from Agent | Nachricht vom Agent |  | `src/bb-0.50-09.json` |
+| Message link copied | Nachrichtenlink kopiert | thread-detail (text) | `src/bb-0.50-23.json` |
+| Message metadata | Metadaten der Nachricht | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.50-18.json` |
+| Message not found | Nachricht nicht gefunden | thread-detail (text) | `src/bb-0.50-23.json` |
+| Message queue edge cases: | Randfälle der Nachrichten-Warteschlange: |  | `src/bb-0.50-09.json` |
+| Message this thread | Diesem Thread schreiben |  | `src/bb-0.50-09.json` |
 | Messaged agent | Nachricht an Agent gesendet | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | Messages | Nachrichten |  | `src/claude-code-context.json` |
 | Messages above send together | Die Nachrichten oben werden zusammen gesendet | QueuedMessagesList (aria-label, text) | `src/bb-0.50-19.json` |
@@ -53,6 +59,7 @@
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | Modell-ID, die der Anbieter akzeptiert; standardmäßig vom aufrufenden Thread, Projekt oder Anbieter | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | Spielraum der Modell-Lanes: Claude, Codex, OpenCode Go und OpenRouter an einem Ort. |  | `src/bb-0.50-10.json` |
 | Model providers | Modellanbieter | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | Das Modell hat die Anfrage abgelehnt | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | Modell-Anmeldungen | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Modelle | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
 | Modified | Geändert | plugin git (label) | `src/bb-0.50-30.json` |
@@ -789,6 +796,8 @@
 | Pi provider | Pi-Anbieter | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
 | Pi provider plugin details | Details zum Plugin Pi provider |  | `src/bb-0.50-11.json` |
 | pi reserves this name for itself. It cannot be edited here. | pi reserviert diesen Namen für sich. Er kann hier nicht bearbeitet werden. |  | `src/bb-0.50-11.json` |
+| Pi run failed | Pi-Lauf fehlgeschlagen |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | Pi-Lauf unerwartet unterbrochen; keine automatische Fortsetzung versucht |  | `src/bb-0.52-notices.json` |
 | Pi update available | Pi-Update verfügbar |  | `src/bb-0.50-11.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | Der eigene Katalog von pi wurde nicht gefunden – Speichern ist blockiert, bis er geprüft werden kann. |  | `src/bb-0.50-11.json` |
 | Pi: Loading models... | Pi: Modelle werden geladen… |  | `src/bb-0.50-11.json` |
@@ -1004,14 +1013,5 @@
 | Prototyping lab | Prototyping-Labor | thread-detail (title) | `src/bb-0.50-25.json` |
 | Provider | Anbieter | ProjectDetailSettingsView, index, plugin account-pool +19 (text, label) | `src/bb-0.50-18.json` |
 | Provider authorization failed | Autorisierung beim Anbieter fehlgeschlagen |  | `src/bb-0.50-11.json` |
-| Provider billing issue | Abrechnungsproblem beim Anbieter |  | `src/bb-0.50-11.json` |
-| Provider budget exceeded | Budget des Anbieters überschritten |  | `src/bb-0.50-11.json` |
-| Provider CLI install did not finish | Installation der Anbieter-CLI wurde nicht abgeschlossen | index, root-compose (text) | `src/bb-0.50-03.json` |
-| Provider CLIs | Anbieter-CLIs | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.50-15.json` |
-| Provider connection failed | Verbindung zum Anbieter fehlgeschlagen |  | `src/bb-0.50-11.json` |
-| Provider error | Fehler des Anbieters | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.50-36.json` |
-| Provider error (error) | Anbieterfehler (Fehler) |  | `src/bb-0.50-11.json` |
-| Provider failed after too many attempts | Anbieter nach zu vielen Versuchen fehlgeschlagen |  | `src/bb-0.50-11.json` |
-| Provider icon | Anbietersymbol |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pick an environment | 選擇環境 | root-compose (label) | `src/bb-0.51-05.json` |
+| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | 請恰好選擇一個排程旗標和一種執行模式：代理程式（--prompt）或指令碼（--script 或 --script-file）。省略的 --provider 和 --model 會繼承呼叫對話、專案或使用者／提供者的預設值。 | plugin automations (description) | `src/bb-0.52-02.json` |
+| Pick them. | 請選擇專案。 | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Pin | 釘選 | index (label, title) | `src/bb-0.51-05.json` |
+| Pin or unpin the focused thread. | 釘選或取消釘選目前聚焦的對話。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin or unpin thread | 釘選或取消釘選對話 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin thread context | 釘選對話上下文 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Pink | 粉紅色 | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
+| Pinned | 已釘選 | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
 | Pinned actions | 「已釘選」區段操作 |  | `core.json` |
 | Pinned memory | 釘選的記憶 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | 已釘選的對話永遠不會被封存、移入冷儲存或刪除。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -997,14 +1006,5 @@
 | Source not found. Check the marketplace listing. | 找不到來源。請檢查外掛市集中的項目。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source profile | 來源設定檔 | SettingsView (aria-label) | `src/bb-0.51-06.json` |
 | Source unavailable. Try again. | 來源無法使用，請重試。 | ToolsView (text) | `src/bb-0.51-06.json` |
-| Spawned agent | 已建立代理程式 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
-| Spawning agent | 正在建立代理程式 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
-| Spawns a new worktree | 建立一個新工作樹 | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
-| Speak to check your microphone. | 說話以檢查你的麥克風。 | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
-| Specific hosts | 指定主機 | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
-| Speed | 速度 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
-| Spend control | 支出控制 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
-| Split | 分欄檢視 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
-| Split bottom | 向下分割 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

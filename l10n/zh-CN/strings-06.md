@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Soothing pastel — Latte light, Mocha dark | 舒缓的柔和色调 — Latte 浅色，Mocha 深色 | index (description) | `src/bb-0.51-06.json` |
+| Sort | 排序 | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-14.json` |
+| Sort by | 排序方式 | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-14.json` |
+| Sort field for the chronological organization. | 按时间顺序整理时使用的排序字段。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
+| Sort order for the chronological sidebar organization. | 侧边栏按时间整理时的排序方式。 | index (text) | `src/bb-0.51-06.json` |
+| Sort tasks | 排序任务 | plugin tasks (mobileTitle) | `src/bb-0.51-11.json` |
+| Sort: Automation name, ascending | 排序：自动化名称，升序 |  | `src/bb-0.51-04.json` |
+| Sort: Plugin name, ascending | 排序：插件名称，升序 |  | `src/bb-0.51-04.json` |
+| Source | 来源 | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-14.json` |
 | Source access denied. Check repository permissions. | 无权访问来源。请检查仓库权限。 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Source actions | 源操作 |  | `src/bb-0.51-04.json` |
 | Source checkout | 源工作副本 | SettingsView (text) | `src/bb-0.51-13.json` |
@@ -128,9 +137,12 @@
 | Stop turn | 停止轮次 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-09.json` |
 | Stop workflow | 停止工作流 | plugin workflows (text) | `src/bb-0.51-11.json` |
 | Stopped | 已停止 | ToolsView (label) | `src/bb-0.51-14.json` |
+| Stopped because the bb server restarted | 已停止，因为 bb 服务器已重启 |  | `src/bb-0.52-notices.json` |
+| Stopped because the machine was removed | 已停止，因为机器已被移除 |  | `src/bb-0.52-notices.json` |
 | Stopped manually | 已手动停止 |  | `src/bb-0.51-04.json` |
 | Stopped shell | 已停止 shell | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Stopped task | 已停止任务 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Stopped — connection to host was lost | 已停止 — 与主机的连接已丢失 |  | `src/bb-0.52-notices.json` |
 | Stopped — host daemon restarted | 已停止 — 主机守护进程已重启 |  | `src/bb-0.51-04.json` |
 | Stopped — provider turn stopped responding | 已停止 — 提供商轮次已停止响应 |  | `src/bb-0.51-04.json` |
 | Stopping run... | 正在停止运行… |  | `src/bb-0.51-04.json` |
@@ -268,8 +280,15 @@
 | The advisor found a real problem worth fixing, but not a blocking one. | Advisor 发现了一个值得修复的真实问题，但不阻塞。 |  | `src/bb-0.51-04.json` |
 | The advisor found something it thinks must be fixed before this work is finished. | Advisor 发现了它认为在完成这项工作前必须修复的问题。 |  | `src/bb-0.51-04.json` |
 | The advisor reviewed this turn and found nothing actionable. | Advisor 审阅了本轮，未发现需要处理的问题。 |  | `src/bb-0.51-04.json` |
+| The agent cancelled context compaction | 智能体取消了上下文压缩 |  | `src/bb-0.52-notices.json` |
+| The agent declined to continue | 智能体拒绝继续 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent ended the turn without replying | 智能体未回复就结束了本轮次 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | 智能体从未收到这条消息。 | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reported that context compaction failed | 智能体报告上下文压缩失败 |  | `src/bb-0.52-notices.json` |
+| The agent stopped at its output limit | 智能体在输出上限处停止 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent stopped at its request limit | 智能体在请求上限处停止 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped before finishing this turn. | 智能体在完成本轮之前停止了。 | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent stopped the turn | 智能体停止了本轮次 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent was told this before and did not resolve it. | 之前已告知过智能体这一点，但它没有解决。 |  | `src/bb-0.51-04.json` |
 | The app asks for the camera, the microphone, and the photo library only when you attach an image or dictate a prompt. That content goes to your bb server. It does not go to us. | 只有在你附加图片或口述提示词时，应用才会请求相机、麦克风和照片图库权限。这些内容会发送到你的 bb 服务器，不会发送给我们。 |  | `src/bb-0.51-04.json` |
 | The app name must not be blank. | 应用名称不能为空。 | plugin environment-modal-sandbox (message) | `src/bb-0.51-09.json` |
@@ -542,6 +561,9 @@
 | Thread ids whose child threads are collapsed. | 已折叠子对话的对话 ID。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Thread info | 对话信息 | index (tooltip) | `src/bb-0.51-06.json` |
 | Thread integration | 对话集成 |  | `src/bb-0.51-05.json` |
+| Thread interrupted because bb restarted | 对话已中断，因为 bb 已重启 |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the bb server restarted | 对话已中断，因为 bb 服务器已重启 |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the connection to the host was lost | 对话已中断，因为与主机的连接已丢失 |  | `src/bb-0.52-notices.json` |
 | Thread interrupted because the host daemon disconnected | 对话已中断，因为主机守护进程已断开 |  | `src/bb-0.51-05.json` |
 | Thread interrupted because the host daemon disconnected (error) | 对话已中断，因为主机守护进程已断开（error） |  | `src/bb-0.51-05.json` |
 | Thread is archived | 对话已归档 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -559,6 +581,7 @@
 | Thread restored | 已恢复对话 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread rollback failed | 对话回滚失败 |  | `src/bb-0.51-05.json` |
 | Thread search results | 对话搜索结果 |  | `src/bb-0.51-05.json` |
+| Thread start was interrupted | 对话启动已中断 |  | `src/bb-0.52-notices.json` |
 | Thread starting | 对话正在启动 | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | 对话正在停止 | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | 对话存储 | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
@@ -744,6 +767,7 @@
 | Unknown checkout | 未知工作副本 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | unknown checkout | 未知工作副本 | plugin git, thread-detail (label) | `src/bb-0.51-09.json` |
 | Unknown error | 未知错误 | SettingsView (text) | `src/bb-0.51-13.json` |
+| unknown error | 未知错误 |  | `src/bb-0.52-notices.json` |
 | Unknown folder resolution failure | 未知的文件夹解析错误 | plugin git (message) | `src/bb-0.52-02.json` |
 | Unknown machine | 未知机器 | plugin thread-list (label) | `src/bb-0.51-11.json` |
 | Unknown project | 未知项目 | SettingsView, plugin storage-retention (text) | `src/bb-0.51-13.json` |
@@ -976,6 +1000,7 @@
 | Warm worktrees | 预热工作树 | plugin environment-git-worktree (label, title) | `src/bb-0.51-08.json` |
 | Warm worktrees, multi-folder projects, and new agents | 预热工作树、多文件夹项目和新的智能体 | SettingsView (headline) | `src/bb-0.51-13.json` |
 | Warn when offline | 离线时提醒 | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | 警告 |  | `src/bb-0.52-notices.json` |
 | Warnings | 警告 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | was interrupted | 已中断 |  | `core.json` |
 | We do not read, store, or train on your prompts, your code, or your agent conversations. | 我们不会读取、存储你的提示词、代码或智能体对话，也不会用它们训练模型。 |  | `src/bb-0.51-05.json` |
@@ -983,30 +1008,5 @@
 | We do not share it with advertisers. | 我们不会与广告商共享这些数据。 |  | `src/bb-0.51-05.json` |
 | We will update this page when the product changes, and we will move the date at the top. bb is open source, so you can also read the history of this page in the repository. | 产品变化时我们会更新此页面，并修改顶部的日期。bb 是开源的，你也可以在仓库中查看此页面的历史记录。 |  | `src/bb-0.51-05.json` |
 | We'll show the next bb release here. | 下一个 bb 版本将显示在这里。 |  | `src/bb-0.51-05.json` |
-| Web | 网页 | SettingsView (label) | `src/bb-0.51-13.json` |
-| Web notifications | 网页通知 | plugin push-notifications (label) | `src/bb-0.51-10.json` |
-| Web Push Notify | *same as English* |  | `src/bb-0.51-05.json` |
-| Web Push Notify settings | Web Push Notify 设置 |  | `src/bb-0.51-05.json` |
-| web search | 网页搜索 |  | `core.json` |
-| Weekly | 每周 | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-09.json` |
-| Weekly limit | 每周限额 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
-| Weekly usage | 每周用量 |  | `core.json` |
-| What bb collects, what stays on your own machines, and what bb connect can see. | bb 收集哪些数据、哪些数据保留在你自己的机器上，以及 bb connect 能看到什么。 |  | `src/bb-0.51-05.json` |
-| What can bb do, and how can you (my agent) interact with it? Summarize bb's capabilities and how you'd use the bb CLI to work with threads and projects. | bb 能做什么？你（我的智能体）如何与它交互？请总结 bb 的功能，以及你会如何使用 bb CLI 处理对话和项目。 |  | `src/bb-0.51-05.json` |
-| What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | 侧边栏中“新建对话”、插件、技能和插件页面由谁绘制。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
-| What Enter does in the prompt box while the thread runs. | 对话运行时在输入框中按 Enter 的作用。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| What is thread storage? | 什么是对话存储？ | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
-| What new threads in this project start with. bb remembers the last options you used here. | 此项目中新对话的初始设置。bb 会记住你在这里最后使用的选项。 | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |
-| What should change? | 需要改什么？ | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
-| What the relay can see. | 中继能看到什么。 |  | `src/bb-0.51-05.json` |
-| What we do not do | 我们不做的事 |  | `src/bb-0.51-05.json` |
-| What you can build with bb plugins | 你可以用 bb 插件构建什么 | ToolsView (ariaLabel) | `src/bb-0.51-14.json` |
-| What's new | 新功能 |  | `src/bb-0.51-05.json` |
-| What's new in bb | bb 新功能 | SettingsView (text) | `src/bb-0.51-13.json` |
-| When | 时间 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-12.json` |
-| When a machine's connection to the server drops for under 30 seconds, it picks up where it left off instead of reconnecting from scratch, so its terminals and running requests carry on. Applies from the next drop. | 当机器与服务器的连接中断不到 30 秒时，它会从中断处继续，而不是从头重新连接，因此其终端和正在进行的请求会继续运行。从下一次中断开始生效。 |  | `src/bb-0.51-05.json` |
-| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn a provider off to keep every step of its finished turns visible. | 轮次结束时，将其工作折叠为一行“Worked for”，并保持最终回答可见。对某个提供商关闭此项，可保持其已完成轮次的每个步骤都可见。 |  | `src/bb-0.51-05.json` |
-| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | 轮次结束后，将其工作折叠为一行“已工作”，并保持最终回答可见。关闭折叠可让已完成轮次的每一步都保持可见。 | SettingsView (text) | `src/bb-0.51-13.json` |
-| When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | 当空闲对话至少占用 100k 个 token 且其提示词缓存已过期时，输入框会在你下次发送前提议先压缩。适用于受支持的提供商（例如 Claude Code、Pi）。 | SettingsView (description) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

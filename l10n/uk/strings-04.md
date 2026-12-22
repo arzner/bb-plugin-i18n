@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pick them. | Вибери їх. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Pin | Закріпити | index (label, title) | `src/bb-0.51-05.json` |
+| Pin or unpin the focused thread. | Закріпити або відкріпити тред у фокусі. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin or unpin thread | Закріпити або відкріпити тред | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin thread context | Закріпити контекст треду | thread-detail (text) | `src/bb-0.51-05.json` |
+| Pink | Рожевий | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
+| Pinned | Закріплені | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
+| Pinned actions | Дії з розділом «Закріплені» |  | `core.json` |
+| Pinned memory | Закріплений спогад | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | Закріплені треди ніколи не архівуються, не переносяться в холодне сховище й не видаляються. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | Закріплені треди, власні розділи, проєкти, машини й вкладені треди. | plugin thread-list (description) | `src/bb-0.51-09.json` |
 | Plan | План | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
@@ -998,14 +1007,5 @@
 | Speak to check your microphone. | Скажи щось, щоб перевірити мікрофон. | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
 | Specific hosts | Окремі хости | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
 | Speed | Швидкість | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
-| Spend control | Контроль витрат | plugin provider-codex (label) | `src/bb-0.51-11.json` |
-| Split | Розділений | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
-| Split bottom | Розділити: знизу |  | `src/bb-0.52-templates.json` |
-| Split left | Розділити: ліворуч |  | `src/bb-0.52-templates.json` |
-| Split right | Розділити: праворуч |  | `src/bb-0.52-templates.json` |
-| Split sizes must match its child count | Розміри розділення мають відповідати кількості дочірніх елементів | index (message) | `src/bb-0.51-06.json` |
-| Split sizes must sum to 1 | Сума розмірів розділення має дорівнювати 1 | index (message) | `src/bb-0.51-06.json` |
-| Split top | Розділити: зверху |  | `src/bb-0.52-templates.json` |
-| Splits for everyone | Розділення для всіх | SettingsView (headline) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sign in at claude.ai, then paste the code from the final page. | Melde dich bei claude.ai an und füge dann den Code von der letzten Seite ein. | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Sign in other browsers, phones and computers to this bb. | Andere Browser, Handys und Computer bei diesem bb anmelden. | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
+| Sign in to | Anmelden bei | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.50-16.json` |
+| Sign in to bb Connect again… | Erneut bei bb Connect anmelden… | index (unauthorized) | `src/bb-0.51.json` |
+| Sign in to bb Connect… | Bei bb Connect anmelden… | index (no-credential) | `src/bb-0.51.json` |
+| Sign in to Claude | Bei Claude anmelden | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Sign in to Codex | Bei Codex anmelden | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | Melde dich an, um dieses bb mit deinem getbb.app-Konto zu verknüpfen. Fernzugriff und gehostete Dienste wie das Erzeugen von Titeln und Commit-Nachrichten verwenden es. | plugin bb-account (text) | `src/bb-0.50-28.json` |
+| Sign in to Tailscale | Bei Tailscale anmelden | plugin tailscale (title) | `src/bb-0.51.json` |
 | Sign in to Tailscale on the machine running this bb server. | Melde dich auf dem Rechner mit diesem bb-Server bei Tailscale an. | plugin tailscale (body) | `src/bb-0.51.json` |
 | Sign in to this bb | Bei diesem bb anmelden | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in to your bb account | Bei deinem bb-Konto anmelden | plugin bb-account, plugin connect (text) | `src/bb-0.50-28.json` |
@@ -201,9 +210,12 @@
 | Stop turn | Runde stoppen | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.50-18.json` |
 | Stop workflow | Workflow stoppen | plugin workflows (text) | `src/bb-0.50-35.json` |
 | Stopped | Gestoppt | ToolsView (label) | `src/bb-0.50-26.json` |
+| Stopped because the bb server restarted | Gestoppt, weil der bb-Server neu gestartet wurde |  | `src/bb-0.52-notices.json` |
+| Stopped because the machine was removed | Gestoppt, weil der Rechner entfernt wurde |  | `src/bb-0.52-notices.json` |
 | Stopped manually | Manuell gestoppt |  | `src/bb-0.50-13.json` |
 | Stopped shell | Shell gestoppt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
 | Stopped task | Aufgabe gestoppt | plugin provider-claude-code (completed) | `src/bb-0.50-36.json` |
+| Stopped — connection to host was lost | Gestoppt – Verbindung zum Host verloren |  | `src/bb-0.52-notices.json` |
 | Stopped — host daemon restarted | Gestoppt – Host-Daemon neu gestartet |  | `src/bb-0.50-13.json` |
 | Stopped — provider turn stopped responding | Gestoppt – die Runde beim Anbieter reagierte nicht mehr |  | `src/bb-0.50-13.json` |
 | Stopping run... | Lauf wird gestoppt… |  | `src/bb-0.50-13.json` |
@@ -347,8 +359,15 @@
 | The advisor found something it thinks must be fixed before this work is finished. | Advisor hat etwas gefunden, das seiner Meinung nach behoben werden muss, bevor diese Arbeit fertig ist. |  | `src/bb-0.50-14.json` |
 | The advisor reviewed this turn and found nothing actionable. | Advisor hat diese Runde geprüft und nichts Handlungsbedürftiges gefunden. |  | `src/bb-0.50-14.json` |
 | The agent asks through | Der Agent fragt über |  | `src/bb-0.50-14.json` |
+| The agent cancelled context compaction | Der Agent hat die Komprimierung des Kontexts abgebrochen |  | `src/bb-0.52-notices.json` |
+| The agent declined to continue | Der Agent hat das Weitermachen abgelehnt | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent ended the turn without replying | Der Agent hat die Runde ohne Antwort beendet | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | Der Agent hat diese Nachricht nie erhalten. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reported that context compaction failed | Der Agent meldet, dass die Komprimierung des Kontexts fehlgeschlagen ist |  | `src/bb-0.52-notices.json` |
+| The agent stopped at its output limit | Der Agent hat am Ausgabelimit angehalten | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent stopped at its request limit | Der Agent hat am Anfragelimit angehalten | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped before finishing this turn. | Der Agent hat vor dem Ende dieser Runde gestoppt. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent stopped the turn | Der Agent hat die Runde gestoppt | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent was told this before and did not resolve it. | Der Agent wurde schon einmal darauf hingewiesen und hat es nicht behoben. |  | `src/bb-0.50-14.json` |
 | The app asks for the camera, the microphone, and the photo library only when you attach an image or dictate a prompt. That content goes to your bb server. It does not go to us. | Die App fragt nur dann nach Kamera, Mikrofon und Fotomediathek, wenn du ein Bild anhängst oder einen Prompt diktierst. Diese Inhalte gehen an deinen bb-Server, nicht an uns. |  | `src/bb-0.50-14.json` |
 | The app name must not be blank. | Der Name der App darf nicht leer sein. | plugin environment-modal-sandbox (message) | `src/bb-0.50-35.json` |
@@ -621,6 +640,9 @@
 | Thread ids whose child threads are collapsed. | IDs der Threads, deren Unter-Threads eingeklappt sind. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Thread info | Thread-Info | index (tooltip) | `src/bb-0.50-04.json` |
 | Thread integration | Thread-Integration |  | `src/bb-0.50-14.json` |
+| Thread interrupted because bb restarted | Thread unterbrochen, weil bb neu gestartet wurde |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the bb server restarted | Thread unterbrochen, weil der bb-Server neu gestartet wurde |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the connection to the host was lost | Thread unterbrochen, weil die Verbindung zum Host verloren ging |  | `src/bb-0.52-notices.json` |
 | Thread interrupted because the host daemon disconnected | Thread unterbrochen, weil der Host-Daemon getrennt wurde |  | `src/bb-0.50-14.json` |
 | Thread interrupted because the host daemon disconnected (error) | Thread unterbrochen, weil der Host-Daemon getrennt wurde (Fehler) |  | `src/bb-0.50-14.json` |
 | Thread is archived | Thread ist archiviert | thread-detail (text) | `src/bb-0.50-23.json` |
@@ -638,6 +660,7 @@
 | Thread restored | Thread wiederhergestellt | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Thread rollback failed | Zurücksetzen des Threads fehlgeschlagen |  | `src/bb-0.50-14.json` |
 | Thread search results | Ergebnisse der Thread-Suche |  | `src/bb-0.50-14.json` |
+| Thread start was interrupted | Start des Threads wurde unterbrochen |  | `src/bb-0.52-notices.json` |
 | Thread starting | Thread wird gestartet | index (title) | `src/bb-0.50-04.json` |
 | Thread stopping | Thread wird gestoppt | index (title) | `src/bb-0.50-04.json` |
 | Thread storage | Thread-Speicher | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.50-16.json` |
@@ -829,6 +852,7 @@
 | Unknown checkout | Unbekannter Checkout | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
 | unknown checkout | unbekannter Checkout | plugin git, thread-detail (label) | `src/bb-0.50-18.json` |
 | Unknown error | Unbekannter Fehler | SettingsView (text) | `src/bb-0.50-21.json` |
+| unknown error | unbekannter Fehler |  | `src/bb-0.52-notices.json` |
 | Unknown folder resolution failure | Unbekannter Fehler beim Auflösen des Ordners | plugin git (message) | `src/bb-0.52-02.json` |
 | Unknown machine | Unbekannter Rechner | plugin thread-list (label) | `src/bb-0.50-35.json` |
 | Unknown project | Unbekanntes Projekt | SettingsView, plugin storage-retention (text) | `src/bb-0.50-21.json` |
@@ -984,29 +1008,5 @@
 | Video editor | Videoeditor | thread-detail (title) | `src/bb-0.50-26.json` |
 | View all | Alle anzeigen | ToolsView (text) | `src/bb-0.50-26.json` |
 | View details | Details ansehen | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.50-22.json` |
-| View details for grilling | Details zu grilling anzeigen |  | `src/bb-0.50-14.json` |
-| View details for handoff | Details zu handoff anzeigen |  | `src/bb-0.50-14.json` |
-| View details for implement | Details zu implement anzeigen |  | `src/bb-0.50-14.json` |
-| View details for prototype | Details zu prototype anzeigen |  | `src/bb-0.50-14.json` |
-| View details for research | Details zu research anzeigen |  | `src/bb-0.50-14.json` |
-| View details for tdd | Details zu tdd anzeigen |  | `src/bb-0.50-14.json` |
-| View details for teach | Details zu teach anzeigen |  | `src/bb-0.50-14.json` |
-| View details for triage | Details zu triage anzeigen |  | `src/bb-0.50-14.json` |
-| View details for wayfinder | Details zu wayfinder anzeigen |  | `src/bb-0.50-14.json` |
-| View details for wizard | Details zu wizard anzeigen |  | `src/bb-0.50-14.json` |
-| View installed plugin | Installiertes Plugin ansehen | ToolsView (label) | `src/bb-0.50-26.json` |
-| View listing | Eintrag ansehen | ToolsView (label) | `src/bb-0.50-26.json` |
-| View log | Protokoll ansehen | SettingsView, root-compose (label, openTooltip) | `src/bb-0.50-21.json` |
-| View on GitHub | Auf GitHub ansehen | SettingsView (openLabel) | `src/bb-0.50-21.json` |
-| view on GitHub ↗ | auf GitHub ansehen ↗ | plugin github (text) | `src/bb-0.50-31.json` |
-| View on X | Auf X ansehen |  | `src/bb-0.50-14.json` |
-| View provider usage in plugin settings and an optional sidebar footer card. | Nutzung der Anbieter in den Plugin-Einstellungen, optional in der Seitenleiste. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.50-27.json` |
-| View review | Review ansehen |  | `src/bb-0.50-14.json` |
-| View the failed bb update | Das fehlgeschlagene bb-Update ansehen | SettingsView (openLabel) | `src/bb-0.50-21.json` |
-| View the source → | Quellcode ansehen → |  | `src/bb-0.50-14.json` |
-| Viewed | Angesehen | plugin git, thread-detail (text) | `src/bb-0.50-18.json` |
-| Viewed files | Angesehene Dateien | plugin git (text) | `src/bb-0.50-30.json` |
-| Viewed image | Bild angesehen | thread-detail (completed) | `src/bb-0.50-36.json` |
-| Viewed image: | Bild angesehen: |  | `src/bb-0.50-24.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

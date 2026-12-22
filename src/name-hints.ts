@@ -164,9 +164,24 @@
  *   is that label alone; `{name}` is the tool's name, read from the label
  *   itself. Only the row's first piece is read, and only where it is a
  *   tool's: before the provider's title of the call, or alone in a row
- *   whose icon is the glyph bb's providers give such a tool. A command's
- *   description in the same markup ("Running tests"), a Codex agent's
- *   reasoning heading and the same words anywhere else are no such label.
+ *   whose icon is the glyph bb's providers give such a tool. The same
+ *   running label titles the approval card of the tool's call when the
+ *   provider gives no reason (#379, `Cm`: its `h3`, text and `title`), and
+ *   the prompt beside that card in a parent's panel of its child (`Fm`):
+ *   there it is read where it names the tool the card's ask names. A
+ *   command's description in the same markup ("Running tests"), a Codex
+ *   agent's reasoning heading, a provider's reason and the same words
+ *   anywhere else are no such label.
+ * - `notice-row`: the title of a warning's or an error's row in a thread's
+ *   timeline (#380, bb 0.52 thread-detail `Ap`; the server's
+ *   `parseOperationMessage` and `buildTimelineErrorDisplay`): one of bb's
+ *   sentences, or a provider plugin's, around a provider's values ("Model
+ *   fallback: <model> → <model>", "<tool> was denied automatically",
+ *   Codex's "Reconnecting... 2/5"), and the row's `title`, the message with
+ *   bb's status after it. The names are read from the message itself
+ *   (`TEXT_NAMES`): an entry holds only where its words split the message
+ *   one way, and a reconnect's only around digits. No other template reads
+ *   such a row: what else it shows is the provider's own message.
  *
  * In the places of a machine's token, a checkout, an account, a connection, a skill, an
  * automation, a CSV table, a marketplace, a provider's notice, a panel's
@@ -216,6 +231,7 @@ export const NAME_PLACES = [
   "host-notice",
   "menu-item",
   "tool-row",
+  "notice-row",
 ] as const;
 
 export type NamePlace = (typeof NAME_PLACES)[number];
@@ -248,6 +264,7 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
   "host-notice": 1,
   "menu-item": 1,
   "tool-row": 1,
+  "notice-row": 2,
 };
 
 /**
@@ -260,6 +277,15 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
  * (`readingsIn`).
  */
 export const ADJACENT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["usage-machine"]);
+
+/**
+ * The places whose names the translator reads from the hint itself, not
+ * from the page: a warning's or an error's message (`notice-row`). Two
+ * names there may stand with a mark of bb's between them and no word
+ * ("<model> → <model>", "2/5"): the translator takes an entry only where
+ * its words split the message one way (`readingsIn`).
+ */
+export const TEXT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["notice-row"]);
 
 /**
  * The names a place shows, in the order of its hints' `{name}`, `{name2}`,
@@ -415,7 +441,9 @@ export function describePlace(place: NamePlace): string {
     case "menu-item":
       return "the label of a menu's item or a palette's option that names an app, a viewer or a server";
     case "tool-row":
-      return "the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name)";
+      return "the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name)";
+    case "notice-row":
+      return "the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message)";
   }
 }
 
@@ -454,7 +482,9 @@ export function checkNameHintEntry(
   // Words between two names tell where one ends: "Pool {name} {name2}"
   // could split "Pool A B C" two ways. Where the page gives the first name
   // (`ADJACENT_NAMES`), something between them is enough, a space.
-  const between = ADJACENT_NAMES.has(place) ? /\S|^ $/ : /[A-Za-z]{2}/;
+  // Where the names are read from the hint itself (`TEXT_NAMES`), a mark
+  // of bb's between them is enough ("{name} → {name2}").
+  const between = ADJACENT_NAMES.has(place) ? /\S|^ $/ : TEXT_NAMES.has(place) ? /\S/ : /[A-Za-z]{2}/;
   const named = en.replace(LABEL_SLOT, "\u0000");
   if (
     named.split(PLACEHOLDER).some((piece, index, parts) => index % 2 === 0 && index > 0 && index < parts.length - 1 && !between.test(piece))

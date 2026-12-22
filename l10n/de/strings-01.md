@@ -76,6 +76,7 @@
 | A one-time code, valid for 10 minutes. | Ein Einmalcode, 10 Minuten gültig. | SettingsView (description) | `src/bb-0.52-01.json` |
 | A persistent second-model reviewer for bb coding threads. | Ein dauerhafter Reviewer mit einem zweiten Modell für Coding-Threads in bb. |  | `src/bb-0.50-05.json` |
 | A persistent telemetry opt-out is available in settings. | In den Einstellungen kannst du Telemetrie dauerhaft deaktivieren. |  | `src/bb-0.50-05.json` |
+| A picture was not shown to the model | Ein Bild wurde dem Modell nicht gezeigt |  | `src/bb-0.52-notices.json` |
 | A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | Ein Ort, an dem dein Agent Dinge ablegt, die nicht ins Repository gehören, etwa Pläne, Berichte und Notizdateien, die du nicht committen willst. Leeren entfernt diese Dateien endgültig. Dein Unterhaltungsverlauf und hochgeladene Anhänge werden getrennt aufbewahrt. | plugin storage-retention (text) | `src/bb-0.50-32.json` |
 | A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines. | Eine private Webadresse für deinen bb-Server, etwa me.getbb.app, um bb aus jedem Browser oder auf deinem Handy zu nutzen. Deine Projekte und Dateien bleiben auf deinen Rechnern. | plugin connect (text) | `src/bb-0.50-29.json` |
 | A project needs at least one checkout. | Ein Projekt braucht mindestens einen Checkout. | ProjectDetailSettingsView (text) | `src/bb-0.50-18.json` |
@@ -460,6 +461,7 @@
 | Automatic (Markdown PRO) | Auto (Markdown PRO) |  | `src/bb-0.50-06.json` |
 | Automatic (Markdown) | Auto (Markdown) |  | `src/bb-0.50-06.json` |
 | Automatic (PDF viewer) | Auto (PDF-Viewer) |  | `src/bb-0.50-06.json` |
+| Automatic context compaction was interrupted | Automatische Komprimierung des Kontexts wurde unterbrochen |  | `src/bb-0.52-notices.json` |
 | Automatic GH\_TOKEN | Automatisches GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.50-18.json` |
 | Automatic GH\_TOKEN value | Wert des automatischen GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.50-18.json` |
 | Automatic retention | Automatische Aufbewahrung | plugin storage-retention (title) | `src/bb-0.50-32.json` |
@@ -519,6 +521,7 @@
 | bb account login | Anmeldung beim bb-Konto | plugin bb-account (text) | `src/bb-0.50-28.json` |
 | BB actions | BB-Aktionen |  | `src/bb-0.50-06.json` |
 | bb advisor | *same as English* |  | `src/bb-0.50-06.json` |
+| bb answered the agent without you | bb hat dem Agenten ohne dich geantwortet |  | `src/bb-0.52-notices.json` |
 | bb app update | bb-App-Update | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | BB fragt nach, bevor Links wie linear:// in einer anderen App geöffnet werden. Freigaben bleiben auf diesem Gerät und werden nicht synchronisiert. | SettingsView (description) | `src/bb-0.50-19.json` |
 | bb can control, customize, and automate itself, laying the groundwork for your own software factory. | bb kann sich selbst steuern, anpassen und automatisieren und legt damit den Grundstein für deine eigene Softwarefabrik. |  | `src/bb-0.50-06.json` |
@@ -1009,8 +1012,5 @@
 | Codex user code | Codex-Nutzercode | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
 | Codex, Claude Code and Pi updates available | Updates für Codex, Claude Code und Pi verfügbar |  | `src/bb-0.50-07.json` |
 | Codex: Loading models... | Codex: Modelle werden geladen… |  | `src/bb-0.50-07.json` |
-| Cold storage | Kaltspeicher | plugin storage-retention (text, title) | `src/bb-0.51.json` |
-| Cold storage moves archived threads out of bb’s database into compressed files. | Der Kaltspeicher verschiebt archivierte Threads aus der Datenbank von bb in komprimierte Dateien. | plugin storage-retention (text) | `src/bb-0.51.json` |
-| Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | Bearbeite Markdown-Dokumente direkt im Text zusammen mit Agents. Bearbeite direkt in Threads, nimm Vorschläge eines Agents an oder lehne sie ab und mache Änderungen rückgängig oder wiederhole sie. | marketplace, plugin docs (description, manifest.description) | `src/bb-0.50-26.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

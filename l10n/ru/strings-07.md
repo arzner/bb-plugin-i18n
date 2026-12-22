@@ -6,6 +6,30 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Uninstall Custom instructions | Удалить «Свои инструкции» |  | `src/wave2-04.json` |
+| Uninstall Dispatch | Удалить Dispatch |  | `src/wave2-04.json` |
+| Uninstall Handoff | Удалить Handoff |  | `src/wave2-04.json` |
+| Uninstall Headroom | Удалить Headroom |  | `src/wave2-04.json` |
+| Uninstall Inline visualizations | Удалить «Встроенные визуализации» |  | `src/wave2-04.json` |
+| Uninstall Keep Awake | Удалить «Не давать уснуть» |  | `src/wave2-04.json` |
+| Uninstall Lanes | Удалить Lanes |  | `src/wave2-07.json` |
+| Uninstall Memory | Удалить «Память» |  | `src/wave2-04.json` |
+| Uninstall Pi provider | Удалить «Провайдер Pi» |  | `src/wave2-04.json` |
+| Uninstall plugin? | Удалить плагин? | ToolsView (title) | `src/wave2-11.json` |
+| Uninstall Provider retry | Удалить «Повтор у провайдера» |  | `src/wave2-04.json` |
+| Uninstall Remote access | Удалить «Удалённый доступ» |  | `src/wave2-04.json` |
+| Uninstall Secrets | Удалить «Секреты» |  | `src/wave2-04.json` |
+| Uninstall Side chat | Удалить «Сайд-чат» |  | `src/wave2-04.json` |
+| Uninstall Tasks | Удалить «Задачи» |  | `src/wave2-04.json` |
+| Uninstall Workflows | Удалить «Воркфлоу» |  | `src/wave2-04.json` |
+| Unknown | Неизвестно | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/wave2-01.json` |
+| Unknown (detected) | Неизвестно (автоопределение) |  | `src/bb-0.52-02.json` |
+| Unknown checkout | Неизвестная рабочая копия | plugin environment-project-checkout (text) | `src/wave2-04.json` |
+| unknown checkout | неизвестное состояние | plugin git, thread-detail (label) | `src/wave2-07.json` |
+| Unknown error | Неизвестная ошибка | SettingsView (text) | `src/wave2-11.json` |
+| unknown error | неизвестная ошибка |  | `src/bb-0.52-notices.json` |
+| Unknown folder resolution failure | Неизвестная ошибка определения папки | plugin git (message) | `src/bb-0.52-02.json` |
+| Unknown machine | Неизвестная машина | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
 | Unknown project | Неизвестный проект | SettingsView, plugin storage-retention (text) | `src/wave2-11.json` |
 | unknown reason | неизвестная причина | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Unlimited | Без лимита | plugin concurrency-limit (placeholder) | `core.json` |
@@ -287,6 +311,7 @@
 | Warm worktrees | Готовые рабочие деревья | plugin environment-git-worktree (label, title) | `src/bb-0.51.json` |
 | Warm worktrees, multi-folder projects, and new agents | Готовые рабочие деревья, проекты из нескольких папок и новые агенты | SettingsView (headline) | `src/bb-0.51.json` |
 | Warn when offline | Предупреждать, когда не в сети | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | Предупреждение |  | `src/bb-0.52-notices.json` |
 | Warnings | Предупреждения | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | was interrupted | прервано |  | `core.json` |
 | We do not read, store, or train on your prompts, your code, or your agent conversations. | Мы не читаем и не храним твои промпты, код и разговоры с агентами, а также не обучаемся на них. |  | `src/wave2-11.json` |

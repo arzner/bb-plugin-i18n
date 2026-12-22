@@ -1,11 +1,16 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/ja/, build: npm run dict -->
 
-# ja review sheet: page 2 of 5
+# ja review sheet: page 2 of 6
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not check which keys to re-enter. | 再入力が必要なキーを確認できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not copy the document | ドキュメントをコピーできませんでした | plugin docs (text) | `src/bb-0.51-07.json` |
+| Could not copy the link | リンクをコピーできませんでした | plugin github (text) | `src/bb-0.51-07.json` |
+| Could not derive a project name from that path. | そのパスからプロジェクト名を判別できませんでした。 | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
+| Could not list files | ファイルを一覧表示できませんでした | plugin monaco-editor (error) | `src/bb-0.51-07.json` |
 | Could not list the machines. | マシンを一覧表示できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not load machine variables. Try refreshing this page. | マシンの変数を読み込めませんでした。このページを再読み込みしてみてください。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Could not load models. | モデルを読み込めませんでした。 | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-02.json` |
@@ -1007,10 +1012,5 @@
 | Inbox | 受信トレイ | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | インシデントのデバッグ | plugin skills (label) | `src/bb-0.51-03.json` |
 | Include a project directory | プロジェクトのディレクトリを含める | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Include hosts added in the future. Only macOS and Windows hosts are supported. | 今後追加されるホストも含めます。macOS と Windows のホストのみに対応しています。 | plugin keep-awake (description) | `src/bb-0.51-08.json` |
-| Included | 同梱 | plugin skills (label) | `src/bb-0.51-03.json` |
-| Included in plugin | プラグインに同梱 | plugin skills (text) | `src/bb-0.51-03.json` |
-| Included plugins cannot be uninstalled. | 同梱のプラグインはアンインストールできません。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Included with | 同梱元： | plugin skills (prefix) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

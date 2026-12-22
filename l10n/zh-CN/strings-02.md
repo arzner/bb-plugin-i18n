@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Collapse Personal section | 收起“个人”分区 |  | `core.json` |
+| Collapse Pinned section | 收起“已置顶”分区 |  | `core.json` |
+| Collapse prompt box | 收起提示词框 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
 | Collapse provider usage | 收起提供商用量 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Collapse queued messages | 收起排队的消息 | QueuedMessagesList (label) | `src/bb-0.51-12.json` |
 | Collapse thread is archived | 收起“对话已归档” |  | `src/bb-0.52-templates.json` |
@@ -25,6 +28,8 @@
 | Command finished without reporting success. | 命令已结束，但未报告成功。 | root-compose (text) | `src/bb-0.51-06.json` |
 | Command Line | 命令行 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Command line | 命令行 | SettingsView (title) | `src/bb-0.51-12.json` |
+| Command thread.start failed | 命令 thread.start 失败 |  | `src/bb-0.52-notices.json` |
+| Command turn.submit failed | 命令 turn.submit 失败 |  | `src/bb-0.52-notices.json` |
 | Command used | 已使用的命令 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Command: | 命令： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Commands | 命令 | CommandPaletteBody, plugin-frontend, plugin plugin-api-docs (agent-command, aria-label, listLabel) | `src/bb-0.51-05.json` |
@@ -1006,10 +1011,5 @@
 | Failed to send queued message. | 无法发送排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
 | Failed to start git action | 无法启动 Git 操作 | plugin git (text) | `src/bb-0.51-02.json` |
 | Failed to start terminal. | 无法启动终端。 | thread-and-compose (errorMessage, fallbackMessage) | `src/bb-0.51-13.json` |
-| Failed to start voice recording | 无法开始语音录制 | thread-and-compose (text) | `src/bb-0.51-07.json` |
-| Failed to stop background task. | 无法停止后台任务。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to stop thread | 无法停止对话 | index (text) | `src/bb-0.51-06.json` |
-| Failed to stop thread. | 无法停止对话。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to submit answer | 无法提交回答 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

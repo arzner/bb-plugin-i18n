@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Install Tailscale on this server's machine to reach bb over your tailnet | Встанови Tailscale на машині цього сервера, щоб дістатися до bb через tailnet | plugin tailscale (message) | `src/bb-0.51-11.json` |
+| Install the bb app on your phone: | Встанови застосунок bb на телефон: | plugin connect (text) | `src/bb-0.52-04.json` |
+| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | Встанови bb CLI, щоб користуватися ним поза bb. Ти зможеш керувати bb з будь-якого термінала, як і агенти поза bb, наприклад Claude Code чи Codex. Треди в bb уже мають його. | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | Встанови їх у \~/.agents/skills і \~/.claude/skills, щоб агенти поза bb могли користуватися bb CLI. | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install this plugin, bundled with BB. | Встанови цей плагін, що постачається разом із BB. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Installed | Встановлено | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
 | Installed by | Ким встановлено | ToolsView (label) | `src/bb-0.52-01.json` |
 | Installed plugins | Встановлені плагіни | index (label) | `src/bb-0.51-03.json` |
@@ -174,6 +179,7 @@
 | Live dashboard | Жива панель | thread-detail (title) | `src/bb-0.51-03.json` |
 | Live microphone preview | Живий перегляд мікрофона | MicrophonePreferences (aria-label) | `src/bb-0.51-03.json` |
 | Live preview | Живий перегляд | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Live runtime work failed because the provider stopped sending progress | Робота не вдалася: провайдер перестав повідомляти про перебіг виконання |  | `src/bb-0.52-notices.json` |
 | Load diff | Завантажити диф | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
 | Load earlier activity | Завантажити попередню активність | thread-detail (text) | `src/bb-0.51-03.json` |
 | Load failed | Не вдалося завантажити |  | `src/bb-0.52-05.json` |
@@ -438,6 +444,7 @@
 | Model fallback | Резервна модель | thread-detail (ariaLabel, text) | `src/bb-0.51-04.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | ID моделі, який приймає провайдер; типово від треду, що викликає, проєкту або провайдера | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model providers | Провайдери моделей | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | Модель відмовилася виконати запит | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | Вхід до провайдерів моделей | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Моделі | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | Змінено | plugin git (label) | `src/bb-0.51-09.json` |
@@ -1002,19 +1009,12 @@
 | Phases | Фази | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | Телефон сполучено | plugin connect (text) | `src/bb-0.52-04.json` |
 | Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Pi run failed | Запуск Pi не вдався |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | Запуск Pi несподівано перервано; автоматичне відновлення не виконувалося |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Вибери інше місце призначення або скористайся варіантом наявної теки, щоб указати на те, що там уже є. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | Вибери час у майбутньому. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | Вибери час у межах наступного року. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
 | Pick an environment | Вибери середовище | root-compose (label) | `src/bb-0.51-05.json` |
 | Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | Вибери рівно один прапорець розкладу й один режим виконання: агент (--prompt) або скрипт (--script чи --script-file). Без --provider і --model успадковуються значення треду, що викликає, проєкту або користувача й провайдера. | plugin automations (description) | `src/bb-0.52-02.json` |
-| Pick them. | Вибери їх. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
-| Pin | Закріпити | index (label, title) | `src/bb-0.51-05.json` |
-| Pin or unpin the focused thread. | Закріпити або відкріпити тред у фокусі. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Pin or unpin thread | Закріпити або відкріпити тред | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Pin thread context | Закріпити контекст треду | thread-detail (text) | `src/bb-0.51-05.json` |
-| Pink | Рожевий | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
-| Pinned | Закріплені | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
-| Pinned actions | Дії з розділом «Закріплені» |  | `core.json` |
-| Pinned memory | Закріплений спогад | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

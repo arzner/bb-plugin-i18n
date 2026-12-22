@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Spawned agent | 已建立代理程式 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Spawning agent | 正在建立代理程式 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Spawns a new worktree | 建立一個新工作樹 | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
+| Speak to check your microphone. | 說話以檢查你的麥克風。 | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
+| Specific hosts | 指定主機 | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
+| Speed | 速度 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
+| Spend control | 支出控制 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Split | 分欄檢視 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
+| Split bottom | 向下分割 |  | `src/bb-0.52-templates.json` |
 | Split left | 向左分割 |  | `src/bb-0.52-templates.json` |
 | Split right | 向右分割 |  | `src/bb-0.52-templates.json` |
 | Split sizes must match its child count | 分割畫面尺寸數量必須與其子項數量一致 | index (message) | `src/bb-0.51-06.json` |
@@ -85,9 +94,12 @@
 | Stop turn | 停止回合 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-06.json` |
 | Stop workflow | 停止工作流程 | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Stopped | 已停止 | ToolsView (label) | `src/bb-0.51-06.json` |
+| Stopped because the bb server restarted | bb 伺服器已重新啟動，已停止 |  | `src/bb-0.52-notices.json` |
+| Stopped because the machine was removed | 機器已移除，已停止 |  | `src/bb-0.52-notices.json` |
 | Stopped manually | 已手動停止 |  | `src/bb-0.52-05.json` |
 | Stopped shell | 已停止 shell | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Stopped task | 已停止任務 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Stopped — connection to host was lost | 已停止 — 與主機的連線中斷 |  | `src/bb-0.52-notices.json` |
 | Stopped — host daemon restarted | 已停止 — 主機常駐程式已重新啟動 |  | `src/bb-0.52-05.json` |
 | Stopped — provider turn stopped responding | 已停止 — 提供者回合停止回應 |  | `src/bb-0.52-05.json` |
 | Stopping running work | 正在停止執行中的工作 | server-move (text) | `src/bb-0.51-06.json` |
@@ -199,8 +211,15 @@
 | The ACP agent exited while its session was being restored; the session was restored before continuing. | ACP 代理程式在還原工作階段期間結束；工作階段已在繼續之前還原。 | plugin provider-acp (reason) | `src/bb-0.51-11.json` |
 | The active | *kept in English on purpose* | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine | 你開啟 bb 的位址，登入完成後會返回此處，例如 https://you.getbb.app。預設為 bb 的公開位址或這台機器 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| The agent cancelled context compaction | 代理程式取消了上下文壓縮 |  | `src/bb-0.52-notices.json` |
+| The agent declined to continue | 代理程式拒絕繼續 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent ended the turn without replying | 代理程式未回覆就結束了這個回合 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | 代理程式從未收到這則訊息。 | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reported that context compaction failed | 代理程式回報上下文壓縮失敗 |  | `src/bb-0.52-notices.json` |
+| The agent stopped at its output limit | 代理程式在輸出上限處停止 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent stopped at its request limit | 代理程式在請求上限處停止 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped before finishing this turn. | 代理程式在完成本回合之前停止了。 | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent stopped the turn | 代理程式停止了這個回合 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The app name must not be blank. | 應用程式名稱不能是空的。 | plugin environment-modal-sandbox (message) | `src/bb-0.51-11.json` |
 | The author catalog is not available. | 作者目錄無法使用。 | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | bb account 外掛已關閉。 | plugin connect (lead) | `src/bb-0.52-04.json` |
@@ -437,6 +456,9 @@
 | Thread ids whose child threads are collapsed. | 已摺疊子對話的對話 ID。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread info | 對話資訊 | index (tooltip) | `src/bb-0.51-07.json` |
 | Thread integration | 對話整合 |  | `src/bb-0.52-05.json` |
+| Thread interrupted because bb restarted | bb 已重新啟動，對話已中斷 |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the bb server restarted | bb 伺服器已重新啟動，對話已中斷 |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the connection to the host was lost | 與主機的連線中斷，對話已中斷 |  | `src/bb-0.52-notices.json` |
 | Thread interrupted because the host daemon disconnected | 主機常駐程式中斷連線，對話已中斷 |  | `src/bb-0.52-05.json` |
 | Thread is archived | 對話已封存 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread lifecycles shown in the list: active, archived, or both. At least one is required. | 清單中顯示的對話狀態：使用中、已封存或兩者。至少選擇一種。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -452,6 +474,7 @@
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 | Thread restored | 已還原對話 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread rollback failed | 對話回溯失敗 |  | `src/bb-0.52-05.json` |
+| Thread start was interrupted | 對話啟動已中斷 |  | `src/bb-0.52-notices.json` |
 | Thread starting | 對話正在啟動 | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | 對話正在停止 | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | 對話儲存 | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
@@ -599,6 +622,7 @@
 | Unknown checkout | 未知工作副本 | plugin environment-project-checkout (text) | `src/bb-0.51-10.json` |
 | unknown checkout | 未知工作副本 | plugin git, thread-detail (label) | `src/bb-0.51-07.json` |
 | Unknown error | 未知錯誤 | SettingsView (text) | `src/bb-0.51-07.json` |
+| unknown error | 未知錯誤 |  | `src/bb-0.52-notices.json` |
 | Unknown folder resolution failure | 不明的資料夾解析錯誤 | plugin git (message) | `src/bb-0.52-02.json` |
 | Unknown machine | 未知機器 | plugin thread-list (label) | `src/bb-0.51-10.json` |
 | Unknown project | 未知專案 | SettingsView, plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -789,6 +813,7 @@
 | Warm worktrees | 預熱工作樹 | plugin environment-git-worktree (label, title) | `src/bb-0.51-10.json` |
 | Warm worktrees, multi-folder projects, and new agents | 預熱工作樹、多資料夾專案和新的代理程式 | SettingsView (headline) | `src/bb-0.51-07.json` |
 | Warn when offline | 離線時警告 | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | 警告 |  | `src/bb-0.52-notices.json` |
 | Warnings | 警告 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | was interrupted | 已中斷 |  | `core.json` |
 | Web | 網頁 | SettingsView (label) | `src/bb-0.51-07.json` |

@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4818 |
+| translated | 4843 |
 | kept in English on purpose | 58 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 395 |
-| hints with the name their place shows | 96 |
+| hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 32 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't check this thread's pull reques… |
-| [2](strings-02.md) | Couldn't copy upgrade command | Installed |
-| [3](strings-03.md) | Installed by | Pinned threads are never archived, moved… |
-| [4](strings-04.md) | Pinned threads, custom sections, project… | Spread load |
-| [5](strings-05.md) | Squash merge | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't cancel the scheduled bb update. |
+| [2](strings-02.md) | Couldn't change automatic bb updates. | Install Tailscale on this server's machi… |
+| [3](strings-03.md) | Install the bb app on your phone: | Pick them. |
+| [4](strings-04.md) | Pin | Spend control |
+| [5](strings-05.md) | Split | ⚡ agent |
 
 ## Templates
 
@@ -593,8 +593,17 @@ in its place, never for another label of the same shape.
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Abrir con `{name}` |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Cambiar a `{name}` |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` desconectado |
-| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | En curso: `{name}` |
-| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | Ejecutado: `{name}` |
+| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | En curso: `{name}` |
+| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | Ejecutado: `{name}` |
+| Model fallback: `{name}` → `{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Modelo alternativo: `{name}` → `{name2}` |
+| Reconnecting... `{name}`/`{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Reconectando... `{name}`/`{name2}` |
+| `{name}` was denied automatically | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` se denegó automáticamente |
+| MCP server "`{name}`" needs you to sign in again | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | El servidor MCP «`{name}`» requiere volver a iniciar sesión |
+| The agent did not apply `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | El agente no aplicó `{name}` |
+| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` no pudo restaurar la sesión anterior; se continúa en una sesión nueva sin el historial del agente. |
+| `{name}` was not shown to the model | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` no se mostró al modelo |
+| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Prompt bloqueado por un hook UserPromptSubmit: `{name}` |
+| Failed to leave Plan mode: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | No se pudo salir del modo plan: `{name}` |
 
 ## The sidebar's usage panel
 

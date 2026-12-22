@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to start voice recording | 无法开始语音录制 | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Failed to stop background task. | 无法停止后台任务。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to stop thread | 无法停止对话 | index (text) | `src/bb-0.51-06.json` |
+| Failed to stop thread. | 无法停止对话。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to submit answer | 无法提交回答 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
 | Failed to submit response | 无法提交回复 | index (text) | `src/bb-0.51-06.json` |
 | Failed to turn off plugin safe mode | 无法关闭插件安全模式 | index (text) | `src/bb-0.51-06.json` |
 | Failed to turn on plugin safe mode | 无法开启插件安全模式 | index (text) | `src/bb-0.51-06.json` |
@@ -703,6 +708,7 @@
 | Live microphone preview | 实时麦克风预览 | MicrophonePreferences (aria-label) | `src/bb-0.51-07.json` |
 | Live model choices from each enrolled bb machine. | 每台已注册 bb 机器的实时模型选项。 |  | `src/bb-0.51-02.json` |
 | Live preview | 实时预览 | MicrophonePreferences (text) | `src/bb-0.51-07.json` |
+| Live runtime work failed because the provider stopped sending progress | 运行中的工作失败，因为提供商已停止发送进度 |  | `src/bb-0.52-notices.json` |
 | Load diff | 加载差异 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-14.json` |
 | Load each plugin's stylesheet so the browser can skip it inside other plugins' UI, such as the sidebar and composer, which makes style updates there cheaper. bb marks plugin UI that a plugin labeled the old way so its styles still apply. Applies after a reload. | 单独加载每个插件的样式表，使浏览器可以在其他插件的界面（如侧边栏和输入框）中跳过它，从而降低那里的样式更新开销。bb 会标记以旧方式标注的插件界面，使其样式仍然生效。重新加载后生效。 |  | `src/bb-0.51-02.json` |
 | Load earlier activity | 加载更早的活动 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -1005,11 +1011,5 @@
 | Modal image ID | Modal 镜像 ID | plugin environment-modal-sandbox (text, label) | `src/bb-0.51-09.json` |
 | Modal Sandbox \[Experimental\] | Modal Sandbox \[实验性\] | marketplace, plugin environment-modal-sandbox, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Modal sandbox options | Modal 沙箱选项 | plugin environment-modal-sandbox (aria-label) | `src/bb-0.51-09.json` |
-| Modal token id | Modal 令牌 ID | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
-| Modal token secret | Modal 令牌密钥 | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
-| Model | 模型 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks +1 (text, label) | `src/bb-0.51-07.json` |
-| Model fallback | 备用模型 | thread-detail (ariaLabel, text) | `src/bb-0.51-13.json` |
-| Model id the provider accepts; defaults to the calling thread, project, or provider default | 提供商接受的模型 ID；默认取自调用对话、项目或提供商默认值 | plugin automations (description) | `src/bb-0.52-02.json` |
-| Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | 模型通道余量：Claude、Codex、OpenCode Go 和 OpenRouter 集中显示。 |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

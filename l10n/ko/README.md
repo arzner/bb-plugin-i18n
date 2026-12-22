@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4870 |
+| translated | 4895 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 392 |
-| hints with the name their place shows | 96 |
+| hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
 | sentences translated as one unit | 104 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't check npm for a newer release. |
-| [2](strings-02.md) | Couldn't check this agent | Install the bb CLI for use outside bb. Y… |
-| [3](strings-03.md) | Install them into \~/.agents/skills and \~… | Pinned |
-| [4](strings-04.md) | Pinned actions | Split bottom |
-| [5](strings-05.md) | Split left | ⚡ agent |
+| [1](strings-01.md) | % left | Could not stop this turn. Try again. |
+| [2](strings-02.md) | Couldn't cancel the move. | Install link copied |
+| [3](strings-03.md) | Install Tailscale | Pick a time within the next year. |
+| [4](strings-04.md) | Pick an environment | Source unavailable. Try again. |
+| [5](strings-05.md) | Spawned agent | ⚡ agent |
 
 ## Templates
 
@@ -587,8 +587,17 @@ in its place, never for another label of the same shape.
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}`에서 열기 |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}` 서버로 전환 |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` 연결 끊김 |
-| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | `{name}` 실행 중 |
-| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | `{name}` 실행함 |
+| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` 실행 중 |
+| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` 실행함 |
+| Model fallback: `{name}` → `{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 모델 대체: `{name}` → `{name2}` |
+| Reconnecting... `{name}`/`{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 다시 연결하는 중… `{name}`/`{name2}` |
+| `{name}` was denied automatically | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` 자동 거부됨 |
+| MCP server "`{name}`" needs you to sign in again | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | MCP 서버 "`{name}`"에 다시 로그인해야 함 |
+| The agent did not apply `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 에이전트가 적용하지 않음: `{name}` |
+| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}`: 이전 세션을 복원하지 못해 에이전트 내 기록 없이 새 세션으로 계속합니다. |
+| `{name}` was not shown to the model | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}`: 모델에 표시되지 않음 |
+| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | UserPromptSubmit 후크가 프롬프트를 차단함: `{name}` |
+| Failed to leave Plan mode: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 계획 모드를 종료하지 못함: `{name}` |
 
 ## The sidebar's usage panel
 

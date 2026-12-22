@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't change automatic bb updates. | No se pudieron cambiar las actualizaciones automáticas de bb. | index (text) | `src/bb-0.51-02.json` |
+| Couldn't check for updates | No se pudieron buscar actualizaciones | SettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't check npm for a newer release. | No se pudo buscar una versión más reciente en npm. | SettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't check this agent | No se pudo comprobar este agente | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
+| Couldn't check this thread's pull request | No se pudo comprobar la pull request de este hilo | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't copy upgrade command | No se pudo copiar el comando de actualización | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
 | Couldn't create that folder. | No se pudo crear esa carpeta. | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't determine the latest desktop release. | No se pudo determinar la última versión de escritorio. | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1007,10 +1012,5 @@
 | Install Tailscale | Instalar Tailscale | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Install Tailscale on the machine running this bb server, then sign in. | Instala Tailscale en la máquina que ejecuta este servidor de bb e inicia sesión. | plugin tailscale (body) | `src/bb-0.51-09.json` |
 | Install Tailscale on this server's machine to reach bb over your tailnet | Instala Tailscale en la máquina de este servidor para llegar a bb por tu tailnet | plugin tailscale (message) | `src/bb-0.51-11.json` |
-| Install the bb app on your phone: | Instala la app de bb en tu teléfono: | plugin connect (text) | `src/bb-0.52-04.json` |
-| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | Instala la CLI de bb para usarla fuera de bb. Puedes controlar bb desde cualquier terminal, y también los agentes de fuera de bb, como Claude Code o Codex. Los hilos de bb ya la tienen. | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | Instálalas en \~/.agents/skills y \~/.claude/skills para que los agentes de fuera de bb puedan usar la CLI de bb. | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install this plugin, bundled with BB. | Instala este plugin, incluido con BB. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Installed | Instalado | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

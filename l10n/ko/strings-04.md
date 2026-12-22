@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pick an environment | 환경 선택 | root-compose (label) | `src/bb-0.51-05.json` |
+| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | 일정 플래그 하나와 실행 모드 하나를 정확히 선택하세요: 에이전트(--prompt) 또는 스크립트(--script 또는 --script-file). --provider와 --model을 생략하면 호출한 스레드, 프로젝트 또는 사용자/공급자 기본값을 이어받습니다. | plugin automations (description) | `src/bb-0.52-02.json` |
+| Pick them. | 직접 선택합니다. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Pin | 고정 | index (label, title) | `src/bb-0.51-05.json` |
+| Pin or unpin the focused thread. | 포커스된 스레드를 고정하거나 고정 해제합니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin or unpin thread | 스레드 고정/고정 해제 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin thread context | 스레드 컨텍스트 고정 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Pink | 분홍색 | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
+| Pinned | 고정됨 | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
 | Pinned actions | ‘고정됨’ 섹션 작업 |  | `core.json` |
 | Pinned memory | 고정된 메모리 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | 고정된 스레드는 보관되거나, 콜드 스토리지로 옮겨지거나, 삭제되지 않습니다. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -997,14 +1006,5 @@
 | Source not found. Check the marketplace listing. | 소스를 찾을 수 없습니다. 마켓플레이스 등록 정보를 확인하세요. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source profile | 원본 프로필 | SettingsView (aria-label) | `src/bb-0.51-06.json` |
 | Source unavailable. Try again. | 소스를 사용할 수 없습니다. 다시 시도하세요. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Spawned agent | 에이전트 생성함 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
-| Spawning agent | 에이전트 생성 중 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
-| Spawns a new worktree | 새 워크트리 생성 | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
-| Speak to check your microphone. | 마이크를 확인하려면 말해 보세요. | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
-| Specific hosts | 특정 호스트 | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
-| Speed | 속도 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
-| Spend control | 지출 관리 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
-| Split | 분할 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
-| Split bottom | 아래쪽으로 분할 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

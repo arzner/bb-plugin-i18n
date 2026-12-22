@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Install the bb app on your phone: | Instala la app de bb en tu teléfono: | plugin connect (text) | `src/bb-0.52-04.json` |
+| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | Instala la CLI de bb para usarla fuera de bb. Puedes controlar bb desde cualquier terminal, y también los agentes de fuera de bb, como Claude Code o Codex. Los hilos de bb ya la tienen. | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | Instálalas en \~/.agents/skills y \~/.claude/skills para que los agentes de fuera de bb puedan usar la CLI de bb. | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install this plugin, bundled with BB. | Instala este plugin, incluido con BB. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Installed | Instalado | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
 | Installed by | Instalado por | ToolsView (label) | `src/bb-0.52-01.json` |
 | Installed plugins | Plugins instalados | index (label) | `src/bb-0.51-03.json` |
 | Installed version unknown | Versión instalada desconocida | root-compose (text) | `src/bb-0.51-03.json` |
@@ -173,6 +178,7 @@
 | Live dashboard | Panel en vivo | thread-detail (title) | `src/bb-0.51-03.json` |
 | Live microphone preview | Vista previa del micrófono en vivo | MicrophonePreferences (aria-label) | `src/bb-0.51-03.json` |
 | Live preview | Vista previa en vivo | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Live runtime work failed because the provider stopped sending progress | El trabajo en curso falló porque el proveedor dejó de enviar progreso |  | `src/bb-0.52-notices.json` |
 | Load diff | Cargar diff | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
 | Load earlier activity | Cargar actividad anterior | thread-detail (text) | `src/bb-0.51-03.json` |
 | Load failed | Error al cargar |  | `src/bb-0.52-05.json` |
@@ -437,6 +443,7 @@
 | Model fallback | Modelo alternativo | thread-detail (ariaLabel, text) | `src/bb-0.51-04.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | ID de modelo que acepta el proveedor; por defecto, el del hilo que llama, el proyecto o el proveedor | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model providers | Proveedores de modelos | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | El modelo rechazó la solicitud | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | Inicios de sesión de modelos | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Modelos | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | Modificado | plugin git (label) | `src/bb-0.51-09.json` |
@@ -1001,20 +1008,13 @@
 | Phases | Fases | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | Teléfono vinculado | plugin connect (text) | `src/bb-0.52-04.json` |
 | Pi provider | Proveedor Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Pi run failed | Falló la ejecución de Pi |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | La ejecución de Pi se interrumpió inesperadamente; no se intentó reanudarla automáticamente |  | `src/bb-0.52-notices.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Elige otro destino o usa la opción de carpeta existente para apuntar a lo que ya hay. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | Elige una hora futura. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | Elige una hora dentro del próximo año. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
 | Pick an environment | Elige un entorno | root-compose (label) | `src/bb-0.51-05.json` |
 | Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | Elige exactamente una opción de programación y un modo de ejecución: agente (--prompt) o script (--script o --script-file). Si se omiten --provider y --model, se heredan los valores por defecto del hilo que llama, del proyecto o del usuario o proveedor. | plugin automations (description) | `src/bb-0.52-02.json` |
 | Pick them. | Elígelos. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
-| Pin | Fijar | index (label, title) | `src/bb-0.51-05.json` |
-| Pin or unpin the focused thread. | Fija o desfija el hilo enfocado. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Pin or unpin thread | Fijar o desfijar hilo | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Pin thread context | Fijar contexto del hilo | thread-detail (text) | `src/bb-0.51-05.json` |
-| Pink | Rosa | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
-| Pinned | Fijados | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
-| Pinned actions | Acciones de la sección «Fijados» |  | `core.json` |
-| Pinned memory | Recuerdo fijado | plugin memory (aria-label) | `src/bb-0.51-09.json` |
-| Pinned threads are never archived, moved to cold storage or deleted. | Los hilos fijados nunca se archivan, se mueven al almacenamiento en frío ni se eliminan. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

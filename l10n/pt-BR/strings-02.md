@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't cancel the move. | Não foi possível cancelar a mudança. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't cancel the scheduled bb update. | Não foi possível cancelar a atualização agendada do bb. | index (text) | `src/bb-0.51-02.json` |
+| Couldn't change automatic bb updates. | Não foi possível alterar as atualizações automáticas do bb. | index (text) | `src/bb-0.51-02.json` |
+| Couldn't check for updates | Não foi possível procurar atualizações | SettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't check npm for a newer release. | Não foi possível procurar uma versão mais nova no npm. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check this agent | Não foi possível verificar este agente | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
 | Couldn't check this thread's pull request | Não foi possível verificar o pull request desta conversa | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't copy upgrade command | Não foi possível copiar o comando de atualização | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
@@ -1007,10 +1012,5 @@
 | Install from source | Instalar da origem | ToolsView (label) | `src/bb-0.51-03.json` |
 | Install link copied | Link de instalação copiado | plugin connect (successMessage) | `src/bb-0.52-04.json` |
 | Install Tailscale | Instalar Tailscale | plugin tailscale (title) | `src/bb-0.51-09.json` |
-| Install Tailscale on the machine running this bb server, then sign in. | Instale o Tailscale na máquina que roda este servidor bb e entre. | plugin tailscale (body) | `src/bb-0.51-09.json` |
-| Install Tailscale on this server's machine to reach bb over your tailnet | Instale o Tailscale na máquina deste servidor para acessar o bb pela sua tailnet | plugin tailscale (message) | `src/bb-0.51-11.json` |
-| Install the bb app on your phone: | Instale o app bb no celular: | plugin connect (text) | `src/bb-0.52-04.json` |
-| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | Instale a CLI do bb para usar fora do bb. Você pode controlar o bb de qualquer terminal, e agentes fora do bb também, como Claude Code ou Codex. As conversas no bb já a têm. | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | Instale-as em \~/.agents/skills e \~/.claude/skills para que agentes fora do bb possam usar a CLI do bb. | SettingsView (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

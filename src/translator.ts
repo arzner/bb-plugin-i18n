@@ -15,7 +15,7 @@ import { bbStrings } from "./collection.js";
 import { Collector, instanceOf, isTemplate, namesIn } from "./collector.js";
 import type { ContextMarkup, ContextProbe, ContextRules } from "./context.js";
 import type { RowEntry, RowMatch, RowPiece, RowRules } from "./rows.js";
-import type { NamePlace, NameHintRules, PlaceNames } from "./name-hints.js";
+import { readingsIn, type NameHintEntry, type NamePlace, type NameHintRules, type PlaceNames } from "./name-hints.js";
 import { LABEL_SEPARATOR, LINE_BREAK } from "./patterns.js";
 import { splitUsageHints, type UsageHint, type UsagePanelRules } from "./usage-panel.js";
 import { TitleTranslator } from "./title-translator.js";
@@ -97,6 +97,7 @@ import {
   MENTION_NAME_LABEL_SELECTOR,
   MENTION_PLUGIN_LABEL_SELECTOR,
   MENTION_PLUGIN_SUBTITLE_SELECTOR,
+  NOTICE_ROW_ID,
   ONGOING_TITLE_SELECTOR,
   PATH_LABEL_SELECTOR,
   PATH_MARK,
@@ -125,12 +126,15 @@ import {
   QUESTION_SHELL_SELECTOR,
   QUESTION_TAB_LABEL_SELECTOR,
   REASONING_TITLE_SELECTOR,
+  ROW_HEADER_TITLE_SELECTOR,
+  SUMMARY_TONE_SELECTOR,
   TERMINAL_HOST_FALLBACKS,
   TERMINAL_HOST_SELECTOR,
   TIMELINE_THREAD_LINK_SELECTOR,
   TIMELINE_ROW_STATUS_SELECTOR,
   TIMELINE_TITLE_SELECTOR,
   TOOL_ROW_TITLE_SELECTOR,
+  WORK_SUMMARY_ROW_ID,
   TRANSLATABLE_ATTRIBUTES,
   TRAILING_PUNCTUATION,
   TRANSLATE_NO,
@@ -1014,6 +1018,73 @@ function iconRowTitle(row: Element): boolean {
   return piece !== null && row.matches(ICON_ROW_TITLE_SELECTOR) && onlyPiece(row, piece);
 }
 
+/** The id of the timeline row that `element` is in (`data-timeline-row-id`, the nearest), or `null`. */
+function timelineRowId(element: Element): string | null {
+  return element.closest("[data-timeline-row-id]")?.getAttribute("data-timeline-row-id") ?? null;
+}
+
+/**
+ * Whether `row`, a span with a `title`, is the title of a work summary's
+ * row of one piece (#378, `WORK_SUMMARY_ROW_ID`, no icon) not in bb's
+ * subtle tone: a bundle's verb alone ("Working"), or, in bb harness's
+ * rollup while its turn runs, the ongoing indicator's label ("Working...",
+ * "Thinking…" or the heading of the agent's reasoning) or the latest
+ * step's own title (a command's description, a provider's label of a tool
+ * or of a plugin's form, "Asking a question"). No lead tells an agent's
+ * words from bb's label there: read by exact entries only. A closed step's
+ * summary ("Explored 3 files, ran 1 command", `SUMMARY_TONE_SELECTOR`)
+ * keeps its templates, and so does an inactive bundle's verb, in the same
+ * subtle colour (`accent: "subtle"`): "Worked" is bb's either way.
+ */
+function summaryPieceTitle(row: Element): boolean {
+  const piece = row.firstElementChild;
+  if (piece === null || row.previousElementSibling !== null || piece.matches(SUMMARY_TONE_SELECTOR)) return false;
+  if (!row.matches(ROW_HEADER_TITLE_SELECTOR) || !onlyPiece(row, piece)) return false;
+  return timelineRowId(row)?.includes(WORK_SUMMARY_ROW_ID) === true;
+}
+
+/**
+ * Whether `row`, a span with a `title`, is the title of a warning's or an
+ * error's row of the timeline (#380, `NOTICE_ROW_ID`), its one piece bb's
+ * words, a provider plugin's or the provider's own message. Read by exact
+ * entries and the entries of `notice-row` only (`noticeText`), never by
+ * another template.
+ */
+function noticeRowTitle(row: Element): boolean {
+  const piece = row.firstElementChild;
+  if (piece === null || !row.matches(ROW_HEADER_TITLE_SELECTOR) || !onlyPiece(row, piece)) return false;
+  const id = timelineRowId(row);
+  return id !== null && NOTICE_ROW_ID.test(id);
+}
+
+/** Whether `piece` is the one piece of a work summary's row of one piece (`summaryPieceTitle`). */
+function summaryPiece(piece: Element): boolean {
+  const row = piece.parentElement;
+  return row !== null && row.firstElementChild === piece && row.hasAttribute("title") && summaryPieceTitle(row);
+}
+
+/** Whether `piece` is the one piece of a warning's or an error's row (`noticeRowTitle`). */
+function noticePiece(piece: Element): boolean {
+  const row = piece.parentElement;
+  return row !== null && row.firstElementChild === piece && row.hasAttribute("title") && noticeRowTitle(row);
+}
+
+/**
+ * Whether `piece` is the one piece of a timeline row that no lead of bb's
+ * tells (#358, #378, #380): a row with a leading icon of an agent's work
+ * (`iconRowPiece`), a work summary's of one piece (`summaryPiece`), a
+ * warning's or an error's (`noticePiece`). No template but a place's own
+ * reads it.
+ */
+function exactOnlyPiece(piece: Element): boolean {
+  return iconRowPiece(piece) || summaryPiece(piece) || noticePiece(piece);
+}
+
+/** Whether `row`, a span with a `title`, is the title of such a row (`exactOnlyPiece`). */
+function exactOnlyTitle(row: Element): boolean {
+  return iconRowTitle(row) || summaryPieceTitle(row) || noticeRowTitle(row);
+}
+
 /**
  * Where `piece`, the first piece of `row`, shows the heading of an agent's
  * reasoning (#358): a reasoning row (`REASONING_TITLE_SELECTOR`) or the
@@ -1481,6 +1552,24 @@ function approvalKind(card: Element): ApprovalKind {
   return card.querySelector("li") !== null ? "lines" : "empty";
 }
 
+/**
+ * The line of a tool call's ask that names the tool after the provider's
+ * headline (bb 0.52 thread-detail `YJ`: "Tool: <tool>"), and the headline's
+ * place, which holds the tool itself where the provider gave no headline.
+ */
+const ASK_TOOL_LINE = ":scope > p";
+const ASK_HEADLINE = ':scope > div:first-child > span[class~="font-mono"]';
+/**
+ * The values an entry of `notice-row` holds only (#380): Codex's progress
+ * of a reconnect, which bb shows as the title only in its own shape
+ * (thread-view `reconnectProgressPattern`, "Reconnecting... 2/5").
+ */
+const NOTICE_VALUES: ReadonlyMap<string, RegExp> = new Map([["Reconnecting... {name}/{name2}", /^\d+$/]]);
+/** What bb writes before the tool in that line. */
+const ASK_TOOL_LEAD = "Tool: ";
+/** The words before a tool's name in the label a provider builds from it while the tool runs (#358). */
+const RUNNING_TOOL = "Running ";
+
 export class Translator {
   private readonly dictionary: Readonly<Record<string, string>>;
   private readonly templates: TemplateMatcher | null;
@@ -1494,6 +1583,8 @@ export class Translator {
   private readonly pluginNames: PluginNameRules | null;
   private readonly userEntries: Readonly<Record<string, string>> | null;
   private readonly editorPlaceholders: readonly string[];
+  /** The name hints of `notice-row` (#380), read from the language's entries once a page shows a warning or an error. */
+  private noticeEntries: readonly NameHintEntry[] | undefined;
   /** Values found in an editor on the page that have a rule. */
   private readonly foundPlaceholders: string[] = [];
   /** The values with a rule: the list and those found. */
@@ -2472,9 +2563,10 @@ export class Translator {
       // read there by exact entries only (#350); one that may be a label of
       // a place around a name is read for where it is now (`namedText`).
       !developerPlugin(node.parentElement) &&
-      // So is one bb moved into a timeline row of one piece with a leading
-      // icon, read by exact entries only there (#358).
-      !iconRowPiece(node.parentElement) &&
+      // So is one bb moved into a timeline row of one piece that no lead
+      // tells, read by exact entries (and its place's) only there (#358,
+      // #378, #380).
+      !exactOnlyPiece(node.parentElement) &&
       !this.mayBeNamedText(english)
     ) {
       return;
@@ -2606,9 +2698,11 @@ export class Translator {
     const note = this.usageNote(parent);
     // A developer plugin's own words stay English (#160, #350): only an
     // exact entry, a label it shares with bb, reads them there.
-    // A timeline row of one piece with a leading icon has no lead to tell
-    // an agent's description from bb's label (#358): exact entries only.
-    const templates = note || developerPlugin(parent) || (parent !== null && iconRowPiece(parent)) ? null : this.templates;
+    // A timeline row of one piece with a leading icon, a work summary's of
+    // one piece, a warning's or an error's has no lead to tell an agent's
+    // or a provider's words from bb's label (#358, #378, #380): exact
+    // entries only (a place's own are read before, `namedText`).
+    const templates = note || developerPlugin(parent) || (parent !== null && exactOnlyPiece(parent)) ? null : this.templates;
     const resolution = resolveValue(this.dictionary, english, templates, this.contextAt(node, parent));
     if (note && !((resolution.via === "exact" || resolution.via === "context") && resolution.entry === resolution.key)) {
       return { output: null, known: false };
@@ -2690,9 +2784,10 @@ export class Translator {
         this.usageHinted.get(element)?.has(attribute) !== true &&
         !this.inUsageWindow(element, attribute) &&
         !developerPlugin(element) &&
-        // A timeline row of one piece with a leading icon reads its `title`
-        // as its piece (#358): moved into one, the hint is read again.
-        !(attribute === "title" && iconRowTitle(element))
+        // A timeline row of one piece that no lead tells reads its `title`
+        // as its piece (#358, #378, #380): moved into one, the hint is read
+        // again.
+        !(attribute === "title" && exactOnlyTitle(element))
       ) {
         continue;
       }
@@ -2716,7 +2811,7 @@ export class Translator {
         let resolution = resolveValue(
           this.dictionary,
           english,
-          developerPlugin(element) || (attribute === "title" && iconRowTitle(element)) ? null : this.templates,
+          developerPlugin(element) || (attribute === "title" && exactOnlyTitle(element)) ? null : this.templates,
           this.contextAt(element, element),
         );
         // In the header of a group a person named (a section, a project, a
@@ -3130,6 +3225,9 @@ export class Translator {
     } else if (attribute === "title") {
       const sender = this.queuedSender(element, english);
       if (sender !== null) return { place: "queued-sender", names: [sender.name], shown: sender.shown };
+      // The approval card's title of a tool call without a reason (#379).
+      const tool = this.cardToolName(element, english);
+      if (tool !== null) return { place: "tool-row", names: [tool] };
     }
     // A provider's notice in the compose area: the section bb names by the
     // notice's title, "<provider> not installed".
@@ -3219,6 +3317,14 @@ export class Translator {
   private namedText(node: Text, english: string): string | null | undefined {
     const parent = node.parentElement;
     if (parent === null || this.nameHints === null || !this.nameHints.fits(english) || developerPlugin(parent)) return undefined;
+    // A warning's or an error's message (#380): by an entry of
+    // `notice-row`, the values read from the message, where no exact entry
+    // reads it whole (the user's own included).
+    if (noticePiece(parent)) {
+      if (this.userLabel(node, parent, english)) return undefined;
+      if (resolveValue(this.dictionary, english, null, this.contextAt(node, parent)).via !== undefined) return undefined;
+      return this.noticeText(english) ?? undefined;
+    }
     const found = this.namedTextPlace(node, parent, english);
     if (found === null || this.userLabel(node, parent, english)) return undefined;
     return this.nameHints.translate(found.place, english, found.name);
@@ -3254,7 +3360,10 @@ export class Translator {
    *   that begins with the same words ("Open in editor ({name})").
    * - `tool-row`: the label a provider builds from a tool's name, the
    *   first piece of the tool's row in the timeline (#358,
-   *   `toolRowName`): "Running <tool>", "Ran <tool>".
+   *   `toolRowName`): "Running <tool>", "Ran <tool>"; and the title of the
+   *   approval card of the tool's call without a reason, and the prompt
+   *   beside it in a parent's panel of its child, "Running <tool>" for the
+   *   tool the card asks for (#379, `cardToolName`).
    *
    * `null` for any other text.
    */
@@ -3264,7 +3373,7 @@ export class Translator {
       return name.trim().length === 0 || name === HOST_FALLBACK ? null : { place: "host-notice", name };
     }
     if (parent.childNodes.length === 1) {
-      const tool = this.toolRowName(parent, english);
+      const tool = this.toolRowName(parent, english) ?? this.cardToolName(parent, english);
       if (tool !== null) return { place: "tool-row", name: tool };
     }
     const lead = MENU_ITEM_LEADS.find(([word]) => english.startsWith(word));
@@ -3306,33 +3415,82 @@ export class Translator {
 
   /**
    * The translation of `english`, the `title` of a timeline row of one
-   * piece with a leading icon (#358, `iconRowTitle`), where it is that
-   * piece as bb wrote it, alone or with bb's duration after it ("Read file
-   * (3s)", bb 0.52 thread-detail `If`): the piece as the row reads it, by
-   * the name hints of `tool-row` in a tool's row (`toolRowName`) or by an
-   * exact entry, then the duration as bb wrote it, in parentheses as the
-   * language writes them (`joinSummaryStatus`). `null` (English) where no
-   * entry reads the piece; `undefined` for any other hint (a row's with a
-   * status or a badge goes the usual way, exact entries only), and for one
-   * the user's own entries translate as a whole.
+   * piece that no lead tells (#358, #378, #380, `exactOnlyTitle`), where
+   * it is that piece as bb wrote it, alone or with bb's duration after it
+   * ("Read file (3s)", bb 0.52 thread-detail `If`), and in a warning's or
+   * an error's row with bb's status ("Provider rate limit reached
+   * (error)"): the piece as the row reads it (`onePieceText`), then the
+   * duration as bb wrote it or the status as the row shows it (its context
+   * entry, `joinRowStatus`), in parentheses as the language writes them
+   * (`joinSummaryStatus`). `null` (English) where no entry reads the piece
+   * or the status; `undefined` for any other hint (a row's with a badge,
+   * or with a status in another row, goes the usual way, exact entries
+   * only), and for one the user's own entries translate as a whole.
    */
   private onePieceRowHint(element: Element, attribute: string, english: string): string | null | undefined {
-    if (attribute !== "title" || !iconRowTitle(element) || this.userLabel(element, element, english)) return undefined;
+    if (attribute !== "title" || !exactOnlyTitle(element) || this.userLabel(element, element, english)) return undefined;
     const piece = element.firstElementChild!;
     const label = this.englishTextOf(piece, true, NAME_TEXT_LENGTH);
-    let duration: string | null = null;
+    let after: string | null = null;
     if (english !== label) {
       const decoration = piece.nextElementSibling;
-      if (decoration === null || decoration.nextElementSibling !== null || !decoration.matches(ROW_DURATION)) return undefined;
-      duration = this.englishTextOf(decoration, true, NAME_TEXT_LENGTH);
-      if (duration.length === 0 || english !== `${label} (${duration})`) return undefined;
+      if (decoration === null || decoration.nextElementSibling !== null) return undefined;
+      if (decoration.matches(ROW_DURATION)) {
+        after = this.englishTextOf(decoration, true, NAME_TEXT_LENGTH);
+        if (after.length === 0 || english !== `${label} (${after})`) return undefined;
+      } else {
+        // bb's status after a warning's or an error's message (`Ap`).
+        const split = noticeRowTitle(element) ? splitSummaryStatus(english) : null;
+        if (split === null || !split.single || split.summary !== label) return undefined;
+        const word = this.rowStatusWord(decoration, split.status, split.duration);
+        if (word === null) return undefined;
+        const status = resolveValue(this.dictionary, split.status, this.templates, this.contextAt(word.firstChild ?? word, word));
+        if (status.hit === undefined || status.hit.length === 0) return null;
+        after = joinRowStatus(split.duration, status.hit);
+      }
     }
-    const name = this.toolRowName(piece, label);
-    const output =
-      (name === null ? null : (this.nameHints?.translate("tool-row", label, name) ?? null)) ??
-      resolveValue(this.dictionary, label, null, this.contextAt(piece.firstChild ?? piece, piece)).output;
+    const output = this.onePieceText(piece, label);
     if (output === null) return null;
-    return duration === null ? output : joinSummaryStatus(output, duration);
+    return after === null ? output : joinSummaryStatus(output, after);
+  }
+
+  /**
+   * The translation of `english`, the one piece `piece` of a timeline row
+   * that no lead tells (`exactOnlyPiece`), as its row reads it: by the name
+   * hints of `tool-row` in a tool's row (`toolRowName`), by an exact entry,
+   * or, in a warning's or an error's row, by the entries of `notice-row`
+   * (`noticeText`); `null` for none.
+   */
+  private onePieceText(piece: Element, english: string): string | null {
+    const name = this.toolRowName(piece, english);
+    const tool = name === null ? null : (this.nameHints?.translate("tool-row", english, name) ?? null);
+    if (tool !== null) return tool;
+    const exact = resolveValue(this.dictionary, english, null, this.contextAt(piece.firstChild ?? piece, piece));
+    if (exact.via !== undefined || !noticePiece(piece)) return exact.output;
+    return this.noticeText(english);
+  }
+
+  /**
+   * The translation of `english`, a warning's or an error's message in its
+   * row (#380, `noticeRowTitle`), by an entry of `notice-row`: one of bb's
+   * sentences around a provider's values ("Model fallback: <model> →
+   * <model>", "<tool> was denied automatically"), the values read from the
+   * message itself, as bb wrote them. `null` where none reads it, or where
+   * an entry's words split the message more than one way.
+   */
+  private noticeText(english: string): string | null {
+    const hints = this.nameHints;
+    if (hints === null || !hints.fits(english)) return null;
+    this.noticeEntries ??= hints.entries().filter((entry) => entry.place === "notice-row");
+    for (const entry of this.noticeEntries) {
+      const readings = readingsIn(entry.en, english);
+      if (readings.length !== 1) continue;
+      const values = NOTICE_VALUES.get(entry.en);
+      if (values !== undefined && !readings[0]!.every((value) => values.test(value))) continue;
+      const output = hints.translate("notice-row", english, readings[0]!);
+      if (output !== null) return output;
+    }
+    return null;
   }
 
   /**
@@ -5459,13 +5617,59 @@ export class Translator {
    * the agent's provider gave for an approval: it is the title of the
    * approval card or of the plan card (`APPROVAL_TITLE_SELECTOR`) and not
    * one of bb's own titles there (approval-card.ts; the plan card's
-   * `PLAN_REVIEW_TITLE`), read exactly as written.
+   * `PLAN_REVIEW_TITLE`; a tool's label built from the tool the card asks
+   * for, `cardToolName`), read exactly as written.
    */
   private providerTitle(element: Element, english: string): boolean {
     if (!element.matches(APPROVAL_TITLE_SELECTOR)) return false;
     if (element.closest(PLAN_REVIEW_CARD_SELECTOR) !== null) return english !== PLAN_REVIEW_TITLE;
     const card = element.closest(APPROVAL_CARD_SELECTOR);
-    return card !== null && !isBbApprovalTitle(english, approvalKind(card));
+    return card !== null && !isBbApprovalTitle(english, approvalKind(card)) && this.askedToolLabel(card, english) === null;
+  }
+
+  /**
+   * The tool's name in `english`, the text or the `title` of `element` as
+   * bb wrote it, where it is the label a provider built from the name of
+   * the tool an approval card asks for (#379, bb 0.52 thread-detail `Cm`:
+   * the card's title without a reason is the tool's running label,
+   * "Running <tool>"): the card's title (`APPROVAL_TITLE_SELECTOR`), or the
+   * prompt beside a child's card in its parent (`CHILD_PROMPT_SELECTOR`,
+   * `Fm`). The name hints of `tool-row` read it. `null` anywhere else, and
+   * for a reason the provider gave that reads so ("Running tests" where the
+   * card asks for another tool).
+   */
+  private cardToolName(element: Element, english: string): string | null {
+    if (!english.startsWith(RUNNING_TOOL)) return null;
+    let card: Element | null = null;
+    if (element.matches(APPROVAL_TITLE_SELECTOR)) card = element.closest(APPROVAL_CARD_SELECTOR);
+    else if (element.matches(CHILD_PROMPT_SELECTOR)) card = childCard(element);
+    if (card === null || !card.matches(APPROVAL_CARD_SELECTOR)) return null;
+    return this.askedToolLabel(card, english);
+  }
+
+  /**
+   * The tool's name in `english` where it is exactly "Running <tool>" for
+   * the tool the ask of the approval card `card` names (bb 0.52 `YJ`, a tool
+   * call's card: the "Tool: " line after the provider's headline, else the
+   * headline's place, which shows the tool itself), and no exact entry
+   * reads it (bb's "Running command", the user's own entry). `null`
+   * otherwise.
+   */
+  private askedToolLabel(card: Element, english: string): string | null {
+    if (!english.startsWith(RUNNING_TOOL)) return null;
+    const ask = card.querySelector(APPROVAL_TOOL_SELECTOR);
+    if (ask === null) return null;
+    const line = ask.querySelector(ASK_TOOL_LINE);
+    let tool: string | null = null;
+    if (line !== null) {
+      const text = this.englishTextOf(line, true, NAME_TEXT_LENGTH);
+      tool = text.startsWith(ASK_TOOL_LEAD) ? text.slice(ASK_TOOL_LEAD.length) : null;
+    } else {
+      const headline = ask.querySelector(ASK_HEADLINE);
+      tool = headline === null ? null : this.englishTextOf(headline, true, NAME_TEXT_LENGTH);
+    }
+    if (tool === null || tool.trim().length === 0 || english !== `${RUNNING_TOOL}${tool}`) return null;
+    return resolveValue(this.dictionary, english, null, null).via === undefined ? tool : null;
   }
 
   /**
@@ -5494,6 +5698,9 @@ export class Translator {
       if (kind === "question" && [...card.querySelectorAll(QUESTION_LEGEND)].some((legend) => legend.textContent === english)) {
         return true;
       }
+      // A tool call's card without a reason: the tool's running label,
+      // built from the tool the card asks for (#379).
+      if (kind === "tool" && this.askedToolLabel(card, english) !== null) return false;
       return !isBbChildPrompt(english, kind);
     }
     const row = element.parentElement;

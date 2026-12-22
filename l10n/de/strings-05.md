@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Provider billing issue | Abrechnungsproblem beim Anbieter |  | `src/bb-0.50-11.json` |
+| Provider budget exceeded | Budget des Anbieters überschritten |  | `src/bb-0.50-11.json` |
+| Provider CLI install did not finish | Installation der Anbieter-CLI wurde nicht abgeschlossen | index, root-compose (text) | `src/bb-0.50-03.json` |
+| Provider CLIs | Anbieter-CLIs | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.50-15.json` |
+| Provider connection failed | Verbindung zum Anbieter fehlgeschlagen |  | `src/bb-0.50-11.json` |
+| Provider error | Fehler des Anbieters | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.50-36.json` |
+| Provider error (error) | Anbieterfehler (Fehler) |  | `src/bb-0.50-11.json` |
+| Provider failed after too many attempts | Anbieter nach zu vielen Versuchen fehlgeschlagen |  | `src/bb-0.50-11.json` |
+| Provider icon | Anbietersymbol |  | `src/bb-0.50-11.json` |
 | Provider icons | Anbietersymbole | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Provider id, for example claude-code or codex; defaults to the calling thread, project, or user default | Anbieter-ID, zum Beispiel claude-code oder codex; standardmäßig vom aufrufenden Thread, Projekt oder Nutzer | plugin automations (description) | `src/bb-0.52-02.json` |
 | Provider internal error | Interner Fehler des Anbieters |  | `src/bb-0.50-11.json` |
@@ -998,14 +1007,5 @@
 | Sign in again from the app | Melde dich in der App erneut an | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in again… | Erneut anmelden… | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Sign in another device | Anderes Gerät anmelden | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sign in at claude.ai, then paste the code from the final page. | Melde dich bei claude.ai an und füge dann den Code von der letzten Seite ein. | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Sign in other browsers, phones and computers to this bb. | Andere Browser, Handys und Computer bei diesem bb anmelden. | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
-| Sign in to | Anmelden bei | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.50-16.json` |
-| Sign in to bb Connect again… | Erneut bei bb Connect anmelden… | index (unauthorized) | `src/bb-0.51.json` |
-| Sign in to bb Connect… | Bei bb Connect anmelden… | index (no-credential) | `src/bb-0.51.json` |
-| Sign in to Claude | Bei Claude anmelden | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Sign in to Codex | Bei Codex anmelden | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | Melde dich an, um dieses bb mit deinem getbb.app-Konto zu verknüpfen. Fernzugriff und gehostete Dienste wie das Erzeugen von Titeln und Commit-Nachrichten verwenden es. | plugin bb-account (text) | `src/bb-0.50-28.json` |
-| Sign in to Tailscale | Bei Tailscale anmelden | plugin tailscale (title) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -492,5 +492,14 @@
   { "en": "Switch to {name}", "ja": "{name} に切り替え", "place": "menu-item" },
   { "en": "{name} disconnected", "ja": "{name} が切断されました", "place": "host-notice" },
   { "en": "Running {name}", "ja": "{name} を実行中", "place": "tool-row" },
-  { "en": "Ran {name}", "ja": "{name} を実行しました", "place": "tool-row" }
+  { "en": "Ran {name}", "ja": "{name} を実行しました", "place": "tool-row" },
+  { "en": "Model fallback: {name} → {name2}", "ja": "モデルのフォールバック：{name} → {name2}", "place": "notice-row" },
+  { "en": "Reconnecting... {name}/{name2}", "ja": "再接続しています… {name}/{name2}", "place": "notice-row" },
+  { "en": "{name} was denied automatically", "ja": "{name} は自動的に拒否されました", "place": "notice-row" },
+  { "en": "MCP server \"{name}\" needs you to sign in again", "ja": "MCP サーバー「{name}」に再度サインインする必要があります", "place": "notice-row" },
+  { "en": "The agent did not apply {name}", "ja": "エージェントは {name} を適用しませんでした", "place": "notice-row" },
+  { "en": "{name} could not restore the previous session; continuing in a fresh session without in-agent history.", "ja": "{name} は前のセッションを復元できませんでした。エージェント内の履歴なしで新しいセッションを続行します。", "place": "notice-row" },
+  { "en": "{name} was not shown to the model", "ja": "{name} はモデルに表示されませんでした", "place": "notice-row" },
+  { "en": "Prompt blocked by a UserPromptSubmit hook: {name}", "ja": "UserPromptSubmit フックによってプロンプトがブロックされました：{name}", "place": "notice-row" },
+  { "en": "Failed to leave Plan mode: {name}", "ja": "プランモードを終了できませんでした：{name}", "place": "notice-row" }
 ]

@@ -730,7 +730,8 @@ the general entry; it needs no entry of its own.
 
 | English | Japanese |
 |---|---|
-| Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline only: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | 「mcp__notes を実行中」「mcp__notes を実行しました」, as 「{name} を実行しました」 before; the tool's name as written |
+| Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline, and "Running &lt;tool&gt;" as the title of the approval card of the tool's call without a reason, #379: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | 「mcp__notes を実行中」「mcp__notes を実行しました」, as 「{name} を実行しました」 before; the tool's name as written |
+| Model fallback: &lt;model&gt; → &lt;model&gt; / Reconnecting... 2/5 / Warning (the title of a warning's or an error's row in the timeline: bb's sentences around a provider's values, the name hints of `notice-row`, #380; the provider's own message there stays as written) | 「モデルのフォールバック：a → b」, like 「モデルのフォールバック」; 「再接続しています… 2/5」; 「警告」; the values as written, a server's name in 「」 |
 | Permission granted for this turn: / …for this session: | このターンの権限を付与しました： / このセッションの権限を付与しました： |
 | Failed to create / delete / rename / edit (the path after it) | 作成 / 削除 / 名前の変更 / 編集に失敗しました |
 | Interrupted while creating / deleting / renaming / editing | 作成中 / 削除中 / 名前の変更中 / 編集中に中断されました |

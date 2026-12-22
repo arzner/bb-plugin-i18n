@@ -1,0 +1,102 @@
+[
+ {
+  "en": "Warning",
+  "ja": "警告"
+ },
+ {
+  "en": "Command thread.start failed",
+  "ja": "コマンド thread.start に失敗しました"
+ },
+ {
+  "en": "Command turn.submit failed",
+  "ja": "コマンド turn.submit に失敗しました"
+ },
+ {
+  "en": "Thread start was interrupted",
+  "ja": "スレッドの開始が中断されました"
+ },
+ {
+  "en": "Thread interrupted because bb restarted",
+  "ja": "bb が再起動したため、スレッドが中断されました"
+ },
+ {
+  "en": "Thread interrupted because the connection to the host was lost",
+  "ja": "ホストへの接続が失われたため、スレッドが中断されました"
+ },
+ {
+  "en": "Thread interrupted because the bb server restarted",
+  "ja": "bb サーバーが再起動したため、スレッドが中断されました"
+ },
+ {
+  "en": "Live runtime work failed because the provider stopped sending progress",
+  "ja": "プロバイダーが進捗の送信を停止したため、実行中の作業に失敗しました"
+ },
+ {
+  "en": "Stopped — connection to host was lost",
+  "ja": "停止しました — ホストへの接続が失われました"
+ },
+ {
+  "en": "Stopped because the machine was removed",
+  "ja": "マシンが削除されたため停止しました"
+ },
+ {
+  "en": "Stopped because the bb server restarted",
+  "ja": "bb サーバーが再起動したため停止しました"
+ },
+ {
+  "en": "Model refused the request",
+  "ja": "モデルがリクエストを拒否しました"
+ },
+ {
+  "en": "The agent stopped at its output limit",
+  "ja": "エージェントが出力の上限で停止しました"
+ },
+ {
+  "en": "The agent stopped at its request limit",
+  "ja": "エージェントがリクエストの上限で停止しました"
+ },
+ {
+  "en": "The agent declined to continue",
+  "ja": "エージェントが続行を拒否しました"
+ },
+ {
+  "en": "The agent stopped the turn",
+  "ja": "エージェントがターンを停止しました"
+ },
+ {
+  "en": "The agent ended the turn without replying",
+  "ja": "エージェントが応答せずにターンを終了しました"
+ },
+ {
+  "en": "bb answered the agent without you",
+  "ja": "bb がユーザーに代わってエージェントに回答しました"
+ },
+ {
+  "en": "The agent reported that context compaction failed",
+  "ja": "エージェントからコンテキストの圧縮に失敗したと報告がありました"
+ },
+ {
+  "en": "The agent cancelled context compaction",
+  "ja": "エージェントがコンテキストの圧縮をキャンセルしました"
+ },
+ {
+  "en": "Pi run failed",
+  "ja": "Pi の実行に失敗しました"
+ },
+ {
+  "en": "Pi run interrupted unexpectedly; no automatic resume was attempted",
+  "ja": "Pi の実行が予期せず中断されました。自動再開は試行されていません"
+ },
+ {
+  "en": "Automatic context compaction was interrupted",
+  "ja": "自動のコンテキスト圧縮が中断されました"
+ },
+ {
+  "en": "A picture was not shown to the model",
+  "ja": "画像はモデルに表示されませんでした"
+ },
+ {
+  "en": "unknown error",
+  "ja": "不明なエラー"
+ }
+]

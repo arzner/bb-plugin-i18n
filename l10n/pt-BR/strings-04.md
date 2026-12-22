@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pick an environment | Escolha um ambiente | root-compose (label) | `src/bb-0.51-05.json` |
+| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | Escolha exatamente uma opção de agendamento e um modo de execução: agente (--prompt) ou script (--script ou --script-file). Sem --provider e --model, valem os padrões da conversa que chama, do projeto ou do usuário/provedor. | plugin automations (description) | `src/bb-0.52-02.json` |
+| Pick them. | Escolha-os. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Pin | Fixar | index (label, title) | `src/bb-0.51-05.json` |
+| Pin or unpin the focused thread. | Fixar ou desafixar a conversa em foco. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin or unpin thread | Fixar ou desafixar conversa | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin thread context | Fixar contexto da conversa | thread-detail (text) | `src/bb-0.51-05.json` |
+| Pink | Rosa | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
+| Pinned | Fixada | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
 | Pinned actions | Ações da seção “Fixada” |  | `core.json` |
 | Pinned memory | Memória fixada | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | Conversas fixadas nunca são arquivadas, movidas para o armazenamento frio nem excluídas. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -997,14 +1006,5 @@
 | Source not found. Check the marketplace listing. | Origem não encontrada. Verifique a listagem no marketplace. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source profile | Perfil de origem | SettingsView (aria-label) | `src/bb-0.51-06.json` |
 | Source unavailable. Try again. | Origem indisponível. Tente de novo. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Spawned agent | Agente criado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
-| Spawning agent | Criando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
-| Spawns a new worktree | Cria um novo worktree | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
-| Speak to check your microphone. | Fale para testar seu microfone. | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
-| Specific hosts | Hosts específicos | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
-| Speed | Velocidade | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
-| Spend control | Controle de gastos | plugin provider-codex (label) | `src/bb-0.51-11.json` |
-| Split | Dividido | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
-| Split bottom | Dividir abaixo |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

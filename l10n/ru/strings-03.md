@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to delete thread. | Не удалось удалить тред. | index (errorMessage, text) | `src/wave2-08.json` |
+| Failed to delete threads. | Не удалось удалить треды. | index (text) | `src/bb-0.50.json` |
+| Failed to edit | Не удалось изменить |  | `core.json` |
+| Failed to edit message | Не удалось изменить сообщение | index (text) | `src/wave2-08.json` |
+| Failed to edit queued message | Не удалось изменить сообщение в очереди | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50.json` |
 | Failed to edit the message | Не удалось изменить сообщение | thread-detail (fallbackMessage) | `src/wave2-08.json` |
 | Failed to edit the message. | Не удалось изменить сообщение. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
 | Failed to exit Plan mode. | Не удалось выйти из режима плана. | thread-detail (failureMessage) | `src/wave2-08.json` |
@@ -833,6 +838,7 @@
 | Live microphone preview | Живое превью микрофона | MicrophonePreferences (aria-label) | `src/bb-0.50.json` |
 | Live model choices from each enrolled bb machine. | Доступные модели каждой подключённой машины bb. |  | `core.json` |
 | Live preview | Живое превью | MicrophonePreferences (text) | `src/bb-0.50.json` |
+| Live runtime work failed because the provider stopped sending progress | Работа не удалась: провайдер перестал сообщать о ходе выполнения |  | `src/bb-0.52-notices.json` |
 | live updates are about 4x smaller. | живые обновления примерно в 4 раза меньше. |  | `src/wave5.json` |
 | Load diff | Загрузить дифф | TimelineFileDiffBlock, plugin git (text) | `src/batch1.json` |
 | Load each plugin's stylesheet so the browser can skip it inside other plugins' UI, such as the sidebar and composer, which makes style updates there cheaper. bb marks plugin UI that a plugin labeled the old way so its styles still apply. Applies after a reload. | Загружать таблицу стилей каждого плагина отдельно, чтобы браузер мог пропускать её внутри интерфейса других плагинов, например в боковой панели и поле ввода. Так обновление стилей там становится дешевле. bb помечает интерфейс плагинов, размеченный по-старому, чтобы их стили продолжали применяться. Применяется после перезагрузки. |  | `src/bb-0.50.json` |
@@ -1003,11 +1009,5 @@
 | Main | Основное | plugin-frontend (aria-label) | `src/bb-0.50.json` |
 | Make bb yours | Настрой bb под себя | OnboardingFirstRun (title) | `src/bb-0.50.json` |
 | Make default | Сделать основным | plugin bb-harness (text) | `src/batch3.json` |
-| Make prompt box larger | Увеличить поле ввода |  | `core.json` |
-| Make prompt box smaller | Уменьшить поле ввода |  | `core.json` |
-| Make sure no agent is still working in them. This can’t be undone. | Убедись, что в них не работает ни один агент. Это нельзя отменить. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Make the selected BB guide skills available to agents. | Сделать выбранные навыки BB guide доступными агентам. | plugin bb-guide (description) | `src/bb-0.50-plugins.json` |
-| makeAttachmentsConfig(), \[\]); const history = useMemo | *same as English* |  | `src/wave2-12.json` |
-| Making a code… | Создание кода… | SettingsView (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

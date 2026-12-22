@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4931 |
+| translated | 4956 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 387 |
-| hints with the name their place shows | 96 |
+| hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
 | sentences translated as one unit | 104 |
@@ -68,11 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not list files |
-| [2](strings-02.md) | Could not list the machines. | Included with |
-| [3](strings-03.md) | Included with BB | Permission denied |
-| [4](strings-04.md) | Permission denied: | Sign-in didn't finish. |
-| [5](strings-05.md) | Sign-in failed. Try again. | ⚡ agent |
+| [1](strings-01.md) | % left | Could not check whether the checkout exi… |
+| [2](strings-02.md) | Could not check which keys to re-enter. | Include a project directory |
+| [3](strings-03.md) | Include hosts added in the future. Only… | Pay as you go |
+| [4](strings-04.md) | PDF preview | Sign out |
+| [5](strings-05.md) | Sign out of | — each code works once. |
+| [6](strings-06.md) | — they only last 10 minutes. | ⚡ agent |
 
 ## Templates
 
@@ -582,8 +583,17 @@ in its place, never for another label of the same shape.
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}` で開く |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | `{name}` に切り替え |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` が切断されました |
-| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | `{name}` を実行中 |
-| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | `{name}` を実行しました |
+| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` を実行中 |
+| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` を実行しました |
+| Model fallback: `{name}` → `{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | モデルのフォールバック：`{name}` → `{name2}` |
+| Reconnecting... `{name}`/`{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 再接続しています… `{name}`/`{name2}` |
+| `{name}` was denied automatically | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` は自動的に拒否されました |
+| MCP server "`{name}`" needs you to sign in again | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | MCP サーバー「`{name}`」に再度サインインする必要があります |
+| The agent did not apply `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | エージェントは `{name}` を適用しませんでした |
+| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` は前のセッションを復元できませんでした。エージェント内の履歴なしで新しいセッションを続行します。 |
+| `{name}` was not shown to the model | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` はモデルに表示されませんでした |
+| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | UserPromptSubmit フックによってプロンプトがブロックされました：`{name}` |
+| Failed to leave Plan mode: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | プランモードを終了できませんでした：`{name}` |
 
 ## The sidebar's usage panel
 

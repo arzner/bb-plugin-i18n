@@ -497,5 +497,14 @@
   { "en": "Switch to {name}", "zh-TW": "切換到 {name}", "place": "menu-item" },
   { "en": "{name} disconnected", "zh-TW": "{name} 已中斷連線", "place": "host-notice" },
   { "en": "Running {name}", "zh-TW": "正在執行 {name}", "place": "tool-row" },
-  { "en": "Ran {name}", "zh-TW": "已執行 {name}", "place": "tool-row" }
+  { "en": "Ran {name}", "zh-TW": "已執行 {name}", "place": "tool-row" },
+  { "en": "Model fallback: {name} → {name2}", "zh-TW": "備用模型：{name} → {name2}", "place": "notice-row" },
+  { "en": "Reconnecting... {name}/{name2}", "zh-TW": "正在重新連線… {name}/{name2}", "place": "notice-row" },
+  { "en": "{name} was denied automatically", "zh-TW": "{name} 已被自動拒絕", "place": "notice-row" },
+  { "en": "MCP server \"{name}\" needs you to sign in again", "zh-TW": "MCP 伺服器「{name}」需要你重新登入", "place": "notice-row" },
+  { "en": "The agent did not apply {name}", "zh-TW": "代理程式未套用 {name}", "place": "notice-row" },
+  { "en": "{name} could not restore the previous session; continuing in a fresh session without in-agent history.", "zh-TW": "{name} 無法還原先前的工作階段；將在不含代理程式內記錄的新工作階段中繼續。", "place": "notice-row" },
+  { "en": "{name} was not shown to the model", "zh-TW": "{name} 未顯示給模型", "place": "notice-row" },
+  { "en": "Prompt blocked by a UserPromptSubmit hook: {name}", "zh-TW": "提示詞被 UserPromptSubmit hook 封鎖：{name}", "place": "notice-row" },
+  { "en": "Failed to leave Plan mode: {name}", "zh-TW": "無法結束計畫模式：{name}", "place": "notice-row" }
 ]

@@ -497,5 +497,14 @@
   { "en": "Switch to {name}", "zh-CN": "切换到 {name}", "place": "menu-item" },
   { "en": "{name} disconnected", "zh-CN": "{name} 已断开连接", "place": "host-notice" },
   { "en": "Running {name}", "zh-CN": "正在运行 {name}", "place": "tool-row" },
-  { "en": "Ran {name}", "zh-CN": "已运行 {name}", "place": "tool-row" }
+  { "en": "Ran {name}", "zh-CN": "已运行 {name}", "place": "tool-row" },
+  { "en": "Model fallback: {name} → {name2}", "zh-CN": "备用模型：{name} → {name2}", "place": "notice-row" },
+  { "en": "Reconnecting... {name}/{name2}", "zh-CN": "正在重新连接… {name}/{name2}", "place": "notice-row" },
+  { "en": "{name} was denied automatically", "zh-CN": "{name} 已被自动拒绝", "place": "notice-row" },
+  { "en": "MCP server \"{name}\" needs you to sign in again", "zh-CN": "MCP 服务器“{name}”需要你重新登录", "place": "notice-row" },
+  { "en": "The agent did not apply {name}", "zh-CN": "智能体未应用 {name}", "place": "notice-row" },
+  { "en": "{name} could not restore the previous session; continuing in a fresh session without in-agent history.", "zh-CN": "{name} 无法恢复上一个会话；将在不含智能体内历史记录的新会话中继续。", "place": "notice-row" },
+  { "en": "{name} was not shown to the model", "zh-CN": "{name} 未展示给模型", "place": "notice-row" },
+  { "en": "Prompt blocked by a UserPromptSubmit hook: {name}", "zh-CN": "提示词被 UserPromptSubmit 钩子阻止：{name}", "place": "notice-row" },
+  { "en": "Failed to leave Plan mode: {name}", "zh-CN": "无法退出计划模式：{name}", "place": "notice-row" }
 ]
