@@ -103,11 +103,14 @@ import { chromium } from "playwright-core";
 import {
   RUN_ENV,
   WORK_PREFIX,
+  dirId,
   familyOf,
   groupAlive,
   listProcesses,
+  procStat,
   removeDir,
   shellQuote,
+  startOf,
   stopRun,
   sweep,
   writeMarker,
@@ -296,8 +299,17 @@ function findBbApp(version) {
 let bb = null;
 /** This run's temp directory (WORK_PREFIX): the throwaway bb's, or with --base the demo repository's. */
 let work = null;
-/** When this run started, for the MARKER of its directory. */
-const started = new Date().toISOString();
+/** `dirId` of `work` when it was made: what is removed at the end must still be that directory. */
+let workId = null;
+/** What the MARKER of this run's directory says about the run itself. */
+const thisRun = { pid: process.pid, pidStart: startOf(process.pid), started: new Date().toISOString() };
+
+/** Makes this run's directory, with its MARKER (`extra`: more of it); false when the marker cannot be written. */
+function makeWork(extra) {
+  work = mkdtempSync(join(tmpdir(), WORK_PREFIX));
+  workId = dirId(work);
+  return writeMarker(work, { ...thisRun, ...extra });
+}
 
 /**
  * Environment for every bb command: none of the BB_* variables of the thread
@@ -348,9 +360,8 @@ async function startBb() {
     );
   }
   const app = findBbApp(bbVersion);
-  work = mkdtempSync(join(tmpdir(), WORK_PREFIX));
   // Which run made it: a later run's sweep leaves it while this one lives.
-  writeMarker(work, { pid: process.pid, base, started });
+  makeWork({ base });
   const dataDir = join(work, "data");
   mkdirSync(dataDir);
   const logPath = join(work, "bb.log");
@@ -369,8 +380,9 @@ async function startBb() {
     // knows its own processes (tools/livecheck-cleanup.mjs stopRun).
     { stdio: ["ignore", logFile, logFile], detached: true, env: { ...testEnv(), [RUN_ENV]: work } },
   );
-  bb = { app, dataDir, pid: child.pid, exited: null };
-  writeMarker(work, { pid: process.pid, bbPid: child.pid, base, started });
+  // Its start time tells the launcher from a later process with its pid.
+  bb = { app, dataDir, pid: child.pid, start: startOf(child.pid), exited: null };
+  writeMarker(work, { ...thisRun, bbPid: child.pid, bbStart: bb.start, base });
   child.on("exit", (code) => {
     bb.exited = code ?? "signal";
   });
@@ -391,6 +403,25 @@ async function startBb() {
   throw new Error(`bb did not answer on ${base} within 120s`);
 }
 
+/**
+ * Whether the process group named by bb's launcher's pid is still this
+ * run's. Until the launcher's end is seen it is (the pid cannot be anyone
+ * else's before it is reaped); after it, only while no other process has
+ * taken that pid: a pid is not given out again while a group still has it,
+ * so a process with it means the group is gone and that one is someone
+ * else's.
+ */
+function groupIsOurs() {
+  if (bb.exited === null) return true;
+  try {
+    return procStat(bb.pid) === null;
+  } catch {
+    return false;
+  }
+}
+/** Whether something of bb's process group is left (`groupIsOurs`, `groupAlive`). */
+const groupLeft = () => groupIsOurs() && groupAlive(bb.pid);
+
 let stopping = null;
 /** This run's bb's process tree, taken before it is stopped (`familyOf`). */
 let family = new Set();
@@ -404,7 +435,7 @@ function stopBb() {
   if (!bb) return Promise.resolve(true);
   stopping ??= (async () => {
     try {
-      family = familyOf(listProcesses() ?? [], bb.pid);
+      if (groupIsOurs()) family = familyOf(listProcesses() ?? [], bb.pid, bb.start);
     } catch {}
     try {
       execFileSync(process.execPath, [join(bb.app, "dist", "bb-app.js"), "stop", "--data-dir", bb.dataDir], {
@@ -414,13 +445,13 @@ function stopBb() {
       });
     } catch {}
     for (const signal of ["SIGTERM", "SIGKILL"]) {
-      if (!groupAlive(bb.pid)) break;
+      if (!groupLeft()) break;
       try {
         process.kill(-bb.pid, signal);
       } catch {}
-      for (let i = 0; i < 20 && groupAlive(bb.pid); i += 1) await sleep(500);
+      for (let i = 0; i < 20 && groupLeft(); i += 1) await sleep(500);
     }
-    return !groupAlive(bb.pid);
+    return !groupLeft();
   })();
   return stopping;
 }
@@ -431,48 +462,59 @@ const removeCommand = () => `rm -rf -- ${shellQuote(work)}`;
 
 let finishing = null;
 /**
- * The end of every run, after the report or on a `signal`: stops the
+ * The end of every run, after the report or on a signal: stops the
  * throwaway bb and what is left of this run's processes, then removes this
  * run's directory. With --keep it says how to do both by hand instead; on a
  * signal it stops bb and this run's processes even then, and keeps the
  * directory. With --base the directory is the demo repository of that bb's
- * project and stays. Once (a second call waits for the first); never throws.
+ * project and stays, unless the project was never asked for. Once (a
+ * second call waits for the first); never throws.
  */
-function finish({ signal = false } = {}) {
+function finish() {
   finishing ??= (async () => {
     try {
+      // A signal that came during the synchronous end of the run (the
+      // report) is handled first: it decides what --keep keeps.
+      await new Promise((resolve) => setImmediate(resolve));
       if (external) {
-        if (work) {
+        if (!work) return;
+        if (demoAsked) {
           log(`the demo repository of ${base} stays in ${work}: its project "demo" points there; a later run removes it once nothing answers at ${base}`);
+        } else if (dirId(work) === workId) {
+          removeDir(work);
+          log(`removed ${work}: no project of ${base} was made for it`);
+        } else {
+          log(`${work} stays: it is not the directory this run made any more`);
         }
         return;
       }
-      if (values.keep && !signal) {
-        if (bb && bb.exited === null && groupAlive(bb.pid)) log(`bb is still running on ${base}; stop it with: ${stopCommand()}`);
-        if (work) log(`kept ${work}; remove it with: ${removeCommand()}`);
+      if (values.keep && signalled === null) {
+        const running = Boolean(bb) && groupLeft();
+        if (running) log(`bb is still running on ${base}; stop it with: ${stopCommand()}`);
+        if (work) log(`kept ${work}; ${running ? "once bb is stopped, " : ""}remove it with: ${removeCommand()}`);
         return;
       }
-      const gone = await stopBb();
+      const stopped = await stopBb();
       if (!work) return;
-      if (!gone) {
-        log(`bb's processes (group ${bb.pid}) did not stop; its data stays in ${work}`);
+      // Also when bb's group did not stop: its workers in sessions of their own may.
+      const rest = await stopRun(work, { family, log });
+      const why = !stopped
+        ? `bb's processes (group ${bb.pid}) did not stop`
+        : !rest
+          ? "the processes cannot be listed, so nothing tells whether it is still in use"
+          : rest.left.length
+            ? `pid ${rest.left.join(", ")} of this run did not stop`
+            : rest.foreign.length
+              ? `pid ${rest.foreign.join(", ")} use it and are not this run's`
+              : dirId(work) !== workId
+                ? "it is not the directory this run made any more"
+                : null;
+      if (why) {
+        log(`${work} stays: ${why}; a later run removes it once nothing uses it`);
         return;
       }
-      const run = await stopRun(work, { family, log });
       if (values.keep) {
         log(`kept ${work}; remove it with: ${removeCommand()}`);
-        return;
-      }
-      if (!run) {
-        log(`the processes cannot be listed, so nothing tells whether ${work} is still in use; it stays`);
-        return;
-      }
-      if (run.left.length) {
-        log(`pid ${run.left.join(", ")} of this run did not stop; ${work} stays`);
-        return;
-      }
-      if (run.foreign.length) {
-        log(`pid ${run.foreign.join(", ")} use ${work} and are not this run's; it stays (a later run removes it once nothing uses it)`);
         return;
       }
       removeDir(work);
@@ -689,6 +731,8 @@ function turnOnExperiments() {
 }
 
 let demo = null;
+/** Whether the demo project was asked for (--base: from then on its directory stays). */
+let demoAsked = false;
 
 /** A demo git repository registered as project "demo" in the test bb. */
 function demoProject() {
@@ -697,8 +741,7 @@ function demoProject() {
     // --base: a directory of this run's own, for the bb at that address. Its
     // marker keeps it from a later sweep while that bb answers: without one
     // the project would have no protection, so it is not registered.
-    work = mkdtempSync(join(tmpdir(), WORK_PREFIX));
-    if (!writeMarker(work, { pid: process.pid, base, started })) {
+    if (!makeWork({ base })) {
       removeDir(work);
       work = null;
       throw new Error("the marker of the demo repository cannot be written");
@@ -714,6 +757,8 @@ function demoProject() {
 
   const machines = bbJson(["machine", "list"]);
   const machine = (machines.machines ?? machines.hosts ?? machines)[0].id;
+  // From here a project may point at the directory, even when the command fails.
+  demoAsked = true;
   const project = bbJson(["project", "create", "--name", "demo", "--root", root, "--machine", machine]).id;
   demo = { project, machine, root };
   return demo;
@@ -1618,7 +1663,7 @@ let signalled = null;
 for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) {
   process.on(signal, () => {
     signalled ??= 128 + (signal === "SIGINT" ? 2 : signal === "SIGTERM" ? 15 : 1);
-    finish({ signal: true }).finally(() => process.exit(signalled));
+    finish().finally(() => process.exit(signalled));
   });
 }
 

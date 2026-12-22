@@ -1,5 +1,16 @@
-import { spawn } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, symlinkSync, utimesSync, writeFileSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  renameSync,
+  rmSync,
+  symlinkSync,
+  utimesSync,
+  writeFileSync,
+} from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -16,6 +27,7 @@ import {
   ago,
   alive,
   answers,
+  dirId,
   familyOf,
   groupAlive,
   identity,
@@ -25,12 +37,16 @@ import {
   madeBy,
   madeByCheck,
   mentions,
+  oursByMarker,
   parsePs,
   parseStat,
   pathsIn,
   procStat,
   readMarker,
+  removeDir,
+  runs,
   shellQuote,
+  startOf,
   stopRun,
   sweep,
   tempRoots,
@@ -78,6 +94,30 @@ function leftover(parent, name, changed, { marker } = {}) {
 const child = (args, options = {}) =>
   spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)", ...args], { stdio: "ignore", ...options });
 const spawned = (process_) => new Promise((resolve) => process_.once("spawn", resolve));
+
+/**
+ * A /proc of made-up processes: by pid, `state`, `pgrp`, `start`, `args`,
+ * `cwd` (a link), and `stat: "dir"` for a state that cannot be read.
+ */
+function fakeProc(processes) {
+  const proc = root();
+  for (const [pid, { state = "S", pgrp = Number(pid), start = "1000", args = ["sleep"], cwd, stat }] of Object.entries(processes)) {
+    const dir = join(proc, pid);
+    mkdirSync(dir);
+    if (stat === "dir") mkdirSync(join(dir, "stat"));
+    else {
+      const fields = Array.from({ length: 40 }, () => "0");
+      fields[0] = state;
+      fields[1] = "1";
+      fields[2] = String(pgrp);
+      fields[19] = start;
+      writeFileSync(join(dir, "stat"), `${pid} (x) ${fields.join(" ")}`);
+    }
+    writeFileSync(join(dir, "cmdline"), `${args.join("\0")}\0`);
+    if (cwd) symlinkSync(cwd, join(dir, "cwd"));
+  }
+  return proc;
+}
 
 describe("madeBy", () => {
   it("takes the names mkdtemp gives for the prefix, nothing else", () => {
@@ -154,6 +194,13 @@ describe("pathsIn", () => {
     expect(pathsIn("--data-dir=data", "/tmp/x")).toEqual(["/tmp/x/--data-dir=data", "/tmp/x/data"]);
   });
 
+  it("takes a file: URI as its path", () => {
+    expect(pathsIn("file:///tmp/bb-livecheck-AbC123/data/bb.db?mode=ro", null)).toEqual(["/tmp/bb-livecheck-AbC123/data/bb.db"]);
+    expect(pathsIn("--db=file:/tmp/bb-livecheck-AbC123/x", null)).toEqual(["/tmp/bb-livecheck-AbC123/x"]);
+    expect(pathsIn("file://host/share/x", null)).toEqual([]);
+    expect(usersOf([{ pid: 9, args: ["sqlite3", "file:///tmp/bb-livecheck-AbC123/data/bb.db"], cwd: "/" }], "/tmp/bb-livecheck-AbC123")).toEqual([9]);
+  });
+
   it("resolves relative ones against the working directory, and has none without it", () => {
     expect(pathsIn("bb-livecheck-AbC123/bb.log", "/tmp")).toEqual(["/tmp/bb-livecheck-AbC123/bb.log"]);
     expect(pathsIn("../bb.log", "/tmp/bb-livecheck-AbC123/demo")).toEqual(["/tmp/bb-livecheck-AbC123/bb.log"]);
@@ -221,6 +268,15 @@ describe("parseStat and procStat", () => {
   it.runIf(linux)("knows a live process and not a gone one", () => {
     expect(procStat(process.pid)).toMatchObject({ ppid: process.ppid });
     expect(procStat(GONE)).toBeNull();
+    expect(startOf(process.pid)).toBe(procStat(process.pid).start);
+    expect(startOf(GONE)).toBeNull();
+  });
+
+  it("throws when the state is there but cannot be read, and leaves out a zombie", () => {
+    const proc = fakeProc({ 4242: { stat: "dir" }, 4243: { state: "Z" } });
+    expect(() => procStat(4242, proc)).toThrow(/EISDIR/);
+    expect(procStat(4243, proc)).toBeNull();
+    expect(startOf(4242, proc)).toBeNull();
   });
 });
 
@@ -239,6 +295,9 @@ describe("familyOf", () => {
     expect([...familyOf(list, 100)].sort()).toEqual(["100:a", "101:b", "102:c", "103:f", "200:d", "201:e"]);
     expect(identity({ pid: 5, start: null })).toBe("5:");
     expect(familyOf([], 100).size).toBe(0);
+    // Its start time as it was: the same tree; another: the pid went to someone else, whose group it is.
+    expect(familyOf(list, 100, "a").size).toBe(6);
+    expect(familyOf(list, 100, "z").size).toBe(0);
   });
 });
 
@@ -267,6 +326,7 @@ describe("keepReason", () => {
   it("keeps a directory of a run that is still alive, or whose bb answers", () => {
     expect(reason({ runs: [77] })).toBe("its run is still alive (pid 77)");
     expect(reason({ answers: true })).toBe("its bb still answers");
+    expect(reason({ answers: null })).toBe("whether its bb still answers cannot be told");
   });
 
   it("takes another age", () => {
@@ -281,6 +341,28 @@ describe("alive", () => {
   });
 });
 
+describe("runs", () => {
+  it.runIf(linux)("knows this process by its start time, and not a gone one or one with another start", () => {
+    const start = procStat(process.pid).start;
+    expect(runs(process.pid)).toBe(true);
+    expect(runs(process.pid, start)).toBe(true);
+    expect(runs(process.pid, "1")).toBe(false);
+    expect(runs(GONE)).toBe(false);
+    for (const pid of [0, -1, 1.5, undefined]) expect(runs(pid), String(pid)).toBe(false);
+  });
+
+  it("takes a zombie for gone, and one whose state cannot be read for running", () => {
+    const proc = fakeProc({ 4242: { state: "Z" }, 4243: { stat: "dir" } });
+    expect(runs(4242, null, { proc, platform: "linux" })).toBe(false);
+    expect(runs(4243, null, { proc, platform: "linux" })).toBe(true);
+  });
+
+  it("asks only whether the pid exists where there is no /proc", () => {
+    expect(runs(process.pid, "1", { platform: "darwin" })).toBe(true);
+    expect(runs(GONE, null, { platform: "darwin" })).toBe(false);
+  });
+});
+
 describe("groupAlive", () => {
   it("is true while a process of the group lives, and never for pid 0 or 1", async () => {
     const leader = child([], { detached: true });
@@ -292,6 +374,20 @@ describe("groupAlive", () => {
     expect(groupAlive(leader.pid)).toBe(false);
     for (const pgid of [0, 1, -5, GONE, Number.NaN]) expect(groupAlive(pgid), String(pgid)).toBe(false);
   });
+
+  it("takes a group of zombies for gone (signal 0 still reaches it), not one whose member cannot be read", async () => {
+    const leader = child([], { detached: true });
+    await spawned(leader);
+    try {
+      const zombie = fakeProc({ [leader.pid]: { state: "Z", pgrp: leader.pid } });
+      expect(groupAlive(leader.pid, { proc: zombie, platform: "linux" })).toBe(false);
+      const unreadable = fakeProc({ [leader.pid]: { stat: "dir" } });
+      expect(groupAlive(leader.pid, { proc: unreadable, platform: "linux" })).toBe(true);
+      expect(groupAlive(leader.pid, { proc: zombie, platform: "darwin" })).toBe(true);
+    } finally {
+      leader.kill("SIGKILL");
+    }
+  });
 });
 
 describe("markers", () => {
@@ -301,10 +397,33 @@ describe("markers", () => {
     expect(writeMarker(dir, { pid: 1, bbPid: 2, base: "http://127.0.0.1:39886", started: "x" })).toBe(true);
     expect(writeMarker(join(dir, "missing"), { pid: 1 })).toBe(false);
     expect(readMarker(dir)).toEqual({ tool: TOOL, pid: 1, bbPid: 2, base: "http://127.0.0.1:39886", started: "x" });
-    for (const text of ["[1]", "null", "4", "{", JSON.stringify({ pid: 1 }), JSON.stringify({ tool: "other", pid: 1 })]) {
+    // Cut short (a run killed while it wrote it): says nothing.
+    for (const text of ["", "{", '{"tool":']) {
       writeFileSync(join(dir, MARKER), text);
       expect(readMarker(dir), text).toBeNull();
     }
+    // Another tool's file of that name.
+    for (const text of ["[1]", "null", "4", JSON.stringify({ pid: 1 }), JSON.stringify({ tool: "other", pid: 1 })]) {
+      writeFileSync(join(dir, MARKER), text);
+      expect(readMarker(dir), text).toBe(false);
+    }
+  });
+
+  it("takes no link, pipe, directory or large file for a marker, and does not wait on a pipe", () => {
+    const real = root();
+    writeMarker(real, { pid: 1 });
+    const linked = root();
+    symlinkSync(join(real, MARKER), join(linked, MARKER));
+    expect(readMarker(linked)).toBe(false);
+    const piped = root();
+    execFileSync("mkfifo", [join(piped, MARKER)]);
+    expect(readMarker(piped)).toBe(false);
+    const nested = root();
+    mkdirSync(join(nested, MARKER));
+    expect(readMarker(nested)).toBe(false);
+    const large = root();
+    writeFileSync(join(large, MARKER), JSON.stringify({ tool: TOOL, pad: "x".repeat(70000) }));
+    expect(readMarker(large)).toBe(false);
   });
 
   it.skipIf(root0)("throws when a marker is there but cannot be read", () => {
@@ -326,24 +445,95 @@ describe("madeByCheck", () => {
     return dir;
   };
 
-  it("knows a throwaway bb's directory and a --base run's demo repository", () => {
+  it("knows a throwaway bb's directory and a --base run's demo repository, and an empty one", () => {
     expect(madeByCheck(make(["bb.log", "data/"]), WORK_PREFIX)).toBe(true);
-    expect(madeByCheck(make(["bb.log", "data/", "demo/", MARKER]), WORK_PREFIX)).toBe(true);
+    expect(madeByCheck(make(["bb.log", "data/", "demo/", "outside/", MARKER]), WORK_PREFIX)).toBe(true);
     expect(madeByCheck(make(["demo/.git/"]), WORK_PREFIX)).toBe(true);
     expect(madeByCheck(make(["demo/.git/", "outside/"]), WORK_PREFIX)).toBe(true);
+    expect(madeByCheck(make([]), WORK_PREFIX)).toBe(true);
   });
 
-  it("takes nothing else under such a name", () => {
-    for (const entries of [[], ["notes.txt"], ["bb.log"], ["data/"], ["data/", "bb.log/"], ["demo/"], ["demo/.git/", "notes.txt"]]) {
+  it("takes nothing else under such a name: another entry, an entry of another kind, a link", () => {
+    for (const entries of [
+      ["notes.txt"],
+      ["bb.log"],
+      ["data/"],
+      ["data/", "bb.log/"],
+      ["demo/"],
+      ["demo/.git/", "notes.txt"],
+      ["bb.log", "data/", "notes.txt"],
+      ["bb.log", "data", "demo/"],
+      [`${MARKER}/`, "bb.log", "data/"],
+    ]) {
       expect(madeByCheck(make(entries), WORK_PREFIX), entries.join(",")).toBe(false);
     }
+    const linked = make(["data/"]);
+    symlinkSync("/etc/hostname", join(linked, "bb.log"));
+    expect(madeByCheck(linked, WORK_PREFIX)).toBe(false);
+    const linkedDemo = make([]);
+    symlinkSync(root(), join(linkedDemo, "demo"));
+    expect(madeByCheck(linkedDemo, WORK_PREFIX)).toBe(false);
   });
 
   it("knows an image build's scratch: nothing, or its image ID", () => {
     expect(madeByCheck(make([]), BUILD_PREFIX)).toBe(true);
     expect(madeByCheck(make(["image-id", MARKER]), BUILD_PREFIX)).toBe(true);
     expect(madeByCheck(make(["image-id", "other"]), BUILD_PREFIX)).toBe(false);
-    expect(madeByCheck(make([]), "other-")).toBe(false);
+    expect(madeByCheck(make(["image-id/"]), BUILD_PREFIX)).toBe(false);
+    expect(madeByCheck(make(["bb.log"]), "other-")).toBe(false);
+  });
+
+  it("goes by the marker first: the check's, another tool's, or none that says anything", () => {
+    const ours = make(["notes.txt"]);
+    writeMarker(ours, { pid: 1 });
+    expect(oursByMarker(ours, WORK_PREFIX)).toBe(true);
+    const others = make(["bb.log", "data/"]);
+    writeFileSync(join(others, MARKER), JSON.stringify({ tool: "other" }));
+    expect(oursByMarker(others, WORK_PREFIX)).toBe(false);
+    const scratchOfOthers = make([]);
+    writeFileSync(join(scratchOfOthers, MARKER), JSON.stringify({ tool: "other" }));
+    expect(oursByMarker(scratchOfOthers, BUILD_PREFIX)).toBe(false);
+    const cut = make(["bb.log", "data/"]);
+    writeFileSync(join(cut, MARKER), "");
+    expect(oursByMarker(cut, WORK_PREFIX)).toBe(true);
+  });
+});
+
+describe("removeDir and dirId", () => {
+  it("removes a directory and all in it, its marker last", () => {
+    const dir = join(root(), "bb-livecheck-Rm0001");
+    mkdirSync(join(dir, "data", "deep"), { recursive: true });
+    writeFileSync(join(dir, "data", "deep", "x"), "x");
+    writeMarker(dir, { pid: 1 });
+    const id = dirId(dir);
+    expect(id).toMatch(/^\d+:\d+$/);
+    removeDir(dir);
+    expect(existsSync(dir)).toBe(false);
+    expect(dirId(dir)).toBeNull();
+    expect(() => removeDir(dir)).not.toThrow();
+  });
+
+  it.skipIf(root0)("leaves the marker when the removal is cut short", () => {
+    const dir = join(root(), "bb-livecheck-Rm0002");
+    mkdirSync(join(dir, "data", "locked"), { recursive: true });
+    writeFileSync(join(dir, "data", "locked", "x"), "x");
+    writeMarker(dir, { pid: 1 });
+    chmodSync(join(dir, "data", "locked"), 0o500);
+    try {
+      expect(() => removeDir(dir)).toThrow(/EACCES/);
+      expect(readdirSync(dir).sort()).toEqual(["data", MARKER].sort());
+      expect(readMarker(dir)).toMatchObject({ pid: 1 });
+    } finally {
+      chmodSync(join(dir, "data", "locked"), 0o700);
+    }
+  });
+
+  it("knows no link or file as a directory", () => {
+    const temp = root();
+    writeFileSync(join(temp, "file"), "");
+    symlinkSync(temp, join(temp, "link"));
+    expect(dirId(join(temp, "file"))).toBeNull();
+    expect(dirId(join(temp, "link"))).toBeNull();
   });
 });
 
@@ -438,6 +628,19 @@ describe("answers", () => {
       await new Promise((resolve) => server.close(resolve));
     }
     expect(await answers(`http://127.0.0.1:${port}`)).toBe(false);
+  });
+
+  it("cannot tell when the address does not answer in time", async () => {
+    const sockets = new Set();
+    const silent = createServer(() => {});
+    silent.on("connection", (socket) => sockets.add(socket));
+    await new Promise((resolve) => silent.listen(0, "127.0.0.1", resolve));
+    try {
+      expect(await answers(`http://127.0.0.1:${silent.address().port}`, { timeout: 200 })).toBeNull();
+    } finally {
+      for (const socket of sockets) socket.destroy();
+      await new Promise((resolve) => silent.close(resolve));
+    }
   });
 });
 
@@ -570,6 +773,48 @@ describe("sweep", () => {
     );
   });
 
+  it("looks at the directory again after the processes: one replaced while they are listed stays", async () => {
+    const temp = root();
+    const swapped = leftover(temp, "bb-livecheck-Swap02", NOW - 3 * DAY, { marker: { pid: GONE } });
+    let calls = 0;
+    const processes = () => {
+      calls += 1;
+      renameSync(swapped, `${swapped}.old`);
+      scratch.push(`${swapped}.old`);
+      leftover(temp, "bb-livecheck-Swap02", NOW - 3 * DAY, { marker: { pid: GONE } });
+      return [];
+    };
+    const result = await sweep(options([temp], { processes }));
+    expect(calls).toBe(1);
+    expect(result).toEqual({ removed: [], kept: [{ path: swapped, reason: "replaced meanwhile" }] });
+  });
+
+  it("keeps one of another tool's marker, and one whose bb cannot be told", async () => {
+    const temp = root();
+    const others = leftover(temp, "bb-livecheck-Othr01", NOW - 3 * DAY);
+    writeFileSync(join(others, MARKER), JSON.stringify({ tool: "other" }));
+    touch(join(others, MARKER), NOW - 3 * DAY);
+    touch(others, NOW - 3 * DAY);
+    const unsure = leftover(temp, "bb-livecheck-Slow01", NOW - 3 * DAY, { marker: { pid: GONE, base: "http://127.0.0.1:39886" } });
+    const result = await sweep(options([temp], { probe: async () => null }));
+    expect(result.removed).toEqual([]);
+    expect(result.kept).toEqual(
+      expect.arrayContaining([
+        { path: others, reason: "not made by the live check" },
+        { path: unsure, reason: "whether its bb still answers cannot be told" },
+      ]),
+    );
+  });
+
+  it.runIf(linux)("goes by the start times in the marker: a pid now of another process does not keep it", async () => {
+    const temp = root();
+    const start = procStat(process.pid).start;
+    const reused = leftover(temp, "bb-livecheck-Reus01", NOW - 3 * DAY, { marker: { pid: process.pid, pidStart: "1" } });
+    const live = leftover(temp, "bb-livecheck-Live02", NOW - 3 * DAY, { marker: { pid: process.pid, pidStart: start } });
+    const result = await sweep(options([temp]));
+    expect(result).toEqual({ removed: [reused], kept: [{ path: live, reason: `its run is still alive (pid ${process.pid})` }] });
+  });
+
   it("sees a directory reached through a linked root once", async () => {
     const temp = root();
     const real = join(temp, "real");
@@ -673,7 +918,72 @@ describe("listProcesses and stopRun", () => {
     ]);
   });
 
+  it("lists them again once they stopped: one started meanwhile is stopped too, another user is told", async () => {
+    const dir = "/tmp/bb-livecheck-AbC123";
+    const worker = { pid: GONE, ppid: 1, pgrp: GONE, start: "1", args: [], cwd: null };
+    const spawnedMeanwhile = { pid: GONE + 1, ppid: 1, pgrp: GONE + 1, start: "2", args: [], cwd: null };
+    const shell = { pid: GONE + 2, ppid: 1, pgrp: GONE + 2, start: "3", args: ["bash"], cwd: dir };
+    const running = new Set([GONE]);
+    const lists = [[worker], [spawnedMeanwhile, shell], [shell]];
+    vi.spyOn(process, "kill").mockImplementation((pid) => {
+      running.delete(pid);
+      // The worker starts another one as it ends.
+      if (pid === GONE) running.add(GONE + 1);
+      return true;
+    });
+    const result = await stopRun(dir, {
+      processes: () => lists.shift() ?? [],
+      environ: (pid) => (pid === GONE || pid === GONE + 1 ? [`${RUN_ENV}=${dir}`] : []),
+      stat: (pid) => (running.has(pid) ? { start: String(pid - GONE + 1) } : null),
+      wait: 300,
+    });
+    expect(result).toEqual({ left: [], foreign: [GONE + 2] });
+    expect(process.kill.mock.calls).toEqual([
+      [GONE, "SIGTERM"],
+      [GONE + 1, "SIGTERM"],
+    ]);
+  });
+
+  it("counts a process whose state cannot be read as left, and gives up after its rounds", async () => {
+    vi.spyOn(process, "kill").mockImplementation(() => true);
+    const item = { pid: GONE, ppid: 1, pgrp: GONE, start: "9", args: [], cwd: null };
+    const unreadable = await stopRun("/tmp/bb-livecheck-AbC123", {
+      family: new Set([`${GONE}:9`]),
+      processes: () => [item],
+      environ: () => null,
+      stat: () => {
+        throw Object.assign(new Error("EIO"), { code: "EIO" });
+      },
+      wait: 300,
+    });
+    expect(unreadable).toEqual({ left: [GONE], foreign: [] });
+    // One that is always back (a new one each time it is stopped): the last list still has it.
+    const ended = new Set();
+    process.kill.mockImplementation((pid) => ended.add(pid));
+    let next = GONE;
+    const respawning = await stopRun("/tmp/bb-livecheck-AbC123", {
+      processes: () => [{ ...item, pid: ++next, start: String(next) }],
+      environ: () => [`${RUN_ENV}=/tmp/bb-livecheck-AbC123`],
+      stat: (pid) => (ended.has(pid) ? null : { start: String(pid) }),
+      wait: 300,
+      rounds: 2,
+    });
+    expect(respawning).toEqual({ left: [next], foreign: [] });
+    expect(next).toBe(GONE + 3);
+  });
+
   it("resolves with null when the processes cannot be listed", async () => {
     expect(await stopRun("/tmp/bb-livecheck-AbC123", { processes: () => null })).toBeNull();
+  });
+
+  it.skipIf(root0)("lists no processes when one of this user's cannot be read; another user's that cannot be read is left out", () => {
+    const proc = fakeProc({ 4242: { args: ["node"], cwd: "/" }, 4243: { args: ["bash"], cwd: "/" } });
+    expect(listProcesses({ proc }).map(({ pid }) => pid).sort()).toEqual([4242, 4243]);
+    chmodSync(join(proc, "4243", "cmdline"), 0);
+    expect(listProcesses({ proc })).toBeNull();
+    chmodSync(join(proc, "4243", "cmdline"), 0o600);
+    rmSync(join(proc, "4243", "stat"));
+    mkdirSync(join(proc, "4243", "stat"));
+    expect(listProcesses({ proc })).toBeNull();
   });
 });

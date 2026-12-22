@@ -2293,12 +2293,15 @@ editor, a shell) or bb does not stop. `--keep` leaves the bb running and
 keeps the directory; the run prints how to stop the bb and remove it. On a
 signal it stops the bb anyway and keeps the directory. A run that is killed
 cannot clean up, so every run first removes what earlier runs left there: a
-directory the live check made (its marker says so, or it has the shape of
-one), unchanged for a day, that no process uses (none names it in its
-arguments or works inside it) and whose bb no longer answers
-(`tools/livecheck-cleanup.mjs`). When something cannot be read, it stays.
-With `--base` the demo repository of the agent threads stays, since that
-bb's project points there; a later run removes it once that bb is gone.
+directory the live check made (its marker says so, or it holds only what the
+check puts there), unchanged for a day, that no process uses (none names it
+in its arguments or works inside it), whose run is gone and whose bb no
+longer answers (`tools/livecheck-cleanup.mjs`). When something cannot be
+read or told (a probe that times out), it stays; so does one with another
+tool's marker. With `--base` the demo repository of the agent threads stays,
+since that bb's project points there; a later run removes it once that bb is
+gone. A `--base` run that fails before it asks for the project removes it at
+once.
 
 `npm run livecheck:docker` runs the same check in a container
 ([docker/livecheck/Dockerfile](docker/livecheck/Dockerfile): Node 24, Google

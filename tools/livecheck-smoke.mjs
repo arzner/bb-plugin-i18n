@@ -433,6 +433,11 @@ async function plantLeftovers() {
       }
       if (busy) {
         const child = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)", dir], { stdio: "ignore" });
+        // A spawn that fails (EAGAIN) fails the planting, through the catch below.
+        await new Promise((resolve, reject) => {
+          child.once("spawn", resolve);
+          child.once("error", reject);
+        });
         helpers.push(() => child.kill("SIGKILL"));
       }
       // The entries first: writing them changes the directory's own time.
