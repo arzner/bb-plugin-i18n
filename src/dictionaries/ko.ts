@@ -5546,6 +5546,8 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Open with {name}", text: "{name}에서 열기", place: "menu-item" },
   { en: "Switch to {name}", text: "{name} 서버로 전환", place: "menu-item" },
   { en: "{name} disconnected", text: "{name} 연결 끊김", place: "host-notice" },
+  { en: "Running {name}", text: "{name} 실행 중", place: "tool-row" },
+  { en: "Ran {name}", text: "{name} 실행함", place: "tool-row" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

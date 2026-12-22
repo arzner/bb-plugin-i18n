@@ -380,12 +380,6 @@
     ]
   },
   {
-    "why": "A provider's tool while it runs, \"Running <tool>\" (#353): a plain template would also read an agent's own words in the timeline's rows of one piece and in the ongoing indicator, where bb shows the heading of a Codex agent's reasoning (\"Running tests\") with the same markup as its own labels; it waits for those rows to be told apart (#358).",
-    "shapes": [
-      "Running {}"
-    ]
-  },
-  {
     "why": "Errors bb throws or a bundled library builds whose message no screen of bb 0.52.0 shows (#273): the changelog's and its release metadata's requests in Settings → Updates (SettingsView `co`, `fo`: the page shows its own \"Couldn't load the changelog.\" or nothing), a module bb prefetches in the background (index: \"Prefetch failed: {}\", caught and dropped), the discovery of the apps a file opens in (index `mV`: a failed request leaves the menu without targets) and the HTTP error of sonner's `toast.promise` for a `Response` (plugin-frontend), which bb never calls.",
     "shapes": [
       "Changelog request failed ({})",

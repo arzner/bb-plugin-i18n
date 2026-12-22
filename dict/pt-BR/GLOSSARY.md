@@ -832,6 +832,7 @@ context entry of its markup; bb's general "Active" of lists and filters stays «
 
 | English | Brazilian Portuguese |
 |---|---|
+| Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline only: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | «Rodando mcp__notes» (short: a phone's row has no room for «Em execução:» or «Executando» beside the provider's title), «Executado: mcp__notes», as «Executado: {name}» before; the tool's name as written |
 | Permission granted for this turn: / …for this session: | Permissão concedida para este turno: / para esta sessão: |
 | Failed to create / delete / rename / edit (the path after it) | Falha ao criar / excluir / renomear / editar |
 | Interrupted while creating / deleting / renaming / editing | Interrompido ao criar / excluir / renomear / editar |

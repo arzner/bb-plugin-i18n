@@ -6777,6 +6777,8 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Open with {name}", text: "Mit {name} öffnen", place: "menu-item" },
   { en: "Switch to {name}", text: "Zu {name} wechseln", place: "menu-item" },
   { en: "{name} disconnected", text: "{name} getrennt", place: "host-notice" },
+  { en: "Running {name}", text: "{name} läuft", place: "tool-row" },
+  { en: "Ran {name}", text: "{name} ausgeführt", place: "tool-row" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

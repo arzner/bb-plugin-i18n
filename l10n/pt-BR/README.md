@@ -56,7 +56,7 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 539 |
-| hints with the name their place shows | 94 |
+| hints with the name their place shows | 96 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 29 |
@@ -737,6 +737,8 @@ in its place, never for another label of the same shape.
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Abrir com `{name}` |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Mudar para `{name}` |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` desconectado |
+| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | Rodando `{name}` |
+| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | Executado: `{name}` |
 
 ## The sidebar's usage panel
 

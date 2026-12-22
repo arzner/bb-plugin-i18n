@@ -496,6 +496,8 @@
   { "en": "Open with {name}", "ko": "{name}에서 열기", "place": "menu-item" },
   { "en": "Switch to {name}", "ko": "{name} 서버로 전환", "place": "menu-item" },
   { "en": "{name} disconnected", "ko": "{name} 연결 끊김", "place": "host-notice" },
+  { "en": "Running {name}", "ko": "{name} 실행 중", "place": "tool-row" },
+  { "en": "Ran {name}", "ko": "{name} 실행함", "place": "tool-row" },
   { "en": "A compatible update to {name} is still available. Retry when you’re ready.", "ko": "{name} 버전의 호환 업데이트를 계속 사용할 수 있습니다. 준비되면 다시 시도하세요." },
   { "en": "Abandon only if {name} isn't running the server. If it already took over, two servers will run with the same data.", "ko": "{name}에서 서버가 실행되고 있지 않을 때만 이전을 중단하세요. 이미 그쪽으로 넘어갔다면 서버 두 개가 같은 데이터로 실행됩니다." },
   { "en": "Actions for {n} threads", "ko": "스레드 {n}개 작업" },

@@ -158,6 +158,15 @@
  *   built-in preview"), and the same words anywhere else (an agent's
  *   description of a command, "Switch to the main branch") are no such
  *   label.
+ * - `tool-row`: the label a provider builds from a tool's name in the
+ *   tool's row of a thread's timeline (#358, bb 0.52 thread-detail `Bf`, a
+ *   text: "Running <tool>", "Ran <tool>"), and the row's `title` where it
+ *   is that label alone; `{name}` is the tool's name, read from the label
+ *   itself. Only the row's first piece is read, and only where it is a
+ *   tool's: before the provider's title of the call, or alone in a row
+ *   whose icon is the glyph bb's providers give such a tool. A command's
+ *   description in the same markup ("Running tests"), a Codex agent's
+ *   reasoning heading and the same words anywhere else are no such label.
  *
  * In the places of a machine's token, a checkout, an account, a connection, a skill, an
  * automation, a CSV table, a marketplace, a provider's notice, a panel's
@@ -206,6 +215,7 @@ export const NAME_PLACES = [
   "card",
   "host-notice",
   "menu-item",
+  "tool-row",
 ] as const;
 
 export type NamePlace = (typeof NAME_PLACES)[number];
@@ -237,6 +247,7 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
   "card": 1,
   "host-notice": 1,
   "menu-item": 1,
+  "tool-row": 1,
 };
 
 /**
@@ -403,6 +414,8 @@ export function describePlace(place: NamePlace): string {
       return "the notice at the end of a thread's timeline while its machine is disconnected (the machine's name)";
     case "menu-item":
       return "the label of a menu's item or a palette's option that names an app, a viewer or a server";
+    case "tool-row":
+      return "the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name)";
   }
 }
 

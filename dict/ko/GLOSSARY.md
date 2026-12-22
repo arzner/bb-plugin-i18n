@@ -795,6 +795,7 @@ entry; it needs no entry of its own.
 
 | English | Korean |
 |---|---|
+| Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline only: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | "mcp__notes 실행 중", "mcp__notes 실행함", as "{name} 실행함" before; the tool's name as written |
 | Permission granted for this turn: / …for this session: | 이번 턴 권한 부여됨: / 이번 세션 권한 부여됨: |
 | Failed to create / delete / rename / edit (the path after it) | 생성 / 삭제 / 이름 변경 / 편집 실패 |
 | Interrupted while creating / deleting / renaming / editing | 생성 / 삭제 / 이름 변경 / 편집 중 중단됨 |

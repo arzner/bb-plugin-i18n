@@ -496,6 +496,8 @@
   { "en": "Open with {name}", "zh-CN": "用 {name} 打开", "place": "menu-item" },
   { "en": "Switch to {name}", "zh-CN": "切换到 {name}", "place": "menu-item" },
   { "en": "{name} disconnected", "zh-CN": "{name} 已断开连接", "place": "host-notice" },
+  { "en": "Running {name}", "zh-CN": "正在运行 {name}", "place": "tool-row" },
+  { "en": "Ran {name}", "zh-CN": "已运行 {name}", "place": "tool-row" },
   { "en": "A compatible update to {name} is still available. Retry when you’re ready.", "zh-CN": "到 {name} 的兼容更新仍然可用。准备好后再重试。" },
   { "en": "Abandon only if {name} isn't running the server. If it already took over, two servers will run with the same data.", "zh-CN": "仅当 {name} 上没有运行服务器时才放弃迁移。如果迁移已在那里完成，将有两个服务器使用同一份数据运行。" },
   { "en": "Actions for {n} threads", "zh-CN": "{n} 个对话的操作" },

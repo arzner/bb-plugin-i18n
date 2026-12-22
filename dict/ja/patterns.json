@@ -491,6 +491,8 @@
   { "en": "Open with {name}", "ja": "{name} で開く", "place": "menu-item" },
   { "en": "Switch to {name}", "ja": "{name} に切り替え", "place": "menu-item" },
   { "en": "{name} disconnected", "ja": "{name} が切断されました", "place": "host-notice" },
+  { "en": "Running {name}", "ja": "{name} を実行中", "place": "tool-row" },
+  { "en": "Ran {name}", "ja": "{name} を実行しました", "place": "tool-row" },
   { "en": "A compatible update to {name} is still available. Retry when you’re ready.", "ja": "{name} への互換性のあるアップデートは引き続き利用できます。準備ができたら再試行してください。" },
   { "en": "Abandon only if {name} isn't running the server. If it already took over, two servers will run with the same data.", "ja": "{name} でサーバーが実行されていない場合にのみ移行を中止してください。すでに引き継がれている場合、2 つのサーバーが同じデータで実行されます。" },
   { "en": "Actions for {n} threads", "ja": "{n}件のスレッドの操作" },

@@ -639,6 +639,7 @@ general entry; it needs no entry of its own.
 
 | English | German |
 |---|---|
+| Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline only: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | „mcp__notes läuft“, „mcp__notes ausgeführt“, as „{name} ausgeführt“ before; the tool's name as written |
 | Read (a row's lead before the path of a file the agent has read; a context entry, `timelineRow: lead`; the action "Read" elsewhere stays „Lesen“) | Gelesen |
 | Permission granted for this turn: / …for this session: (a row's lead, the permission after it; without a colon when there is none) | Berechtigung für diese Runde erteilt: / für diese Sitzung erteilt: |
 | Failed to create / delete / rename / edit (a file change's lead, the path after it) | Erstellen / Löschen / Umbenennen / Bearbeiten fehlgeschlagen |
