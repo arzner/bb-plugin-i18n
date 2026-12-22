@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Modal token secret | Modal-Token-Secret | plugin environment-modal-sandbox (label) | `src/bb-0.50-35.json` |
+| Model | Modell | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks +1 (text, label) | `src/bb-0.50-16.json` |
+| Model fallback | Ersatzmodell | thread-detail (ariaLabel, text) | `src/bb-0.50-23.json` |
+| Model id the provider accepts; defaults to the calling thread, project, or provider default | Modell-ID, die der Anbieter akzeptiert; standardmäßig vom aufrufenden Thread, Projekt oder Anbieter | plugin automations (description) | `src/bb-0.52-02.json` |
+| Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | Spielraum der Modell-Lanes: Claude, Codex, OpenCode Go und OpenRouter an einem Ort. |  | `src/bb-0.50-10.json` |
 | Model providers | Modellanbieter | plugin bb-harness (title) | `src/bb-0.52-04.json` |
 | Model sign-ins | Modell-Anmeldungen | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Modelle | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
@@ -600,6 +605,8 @@
 | Open Workspace | Arbeitsbereich öffnen |  | `src/bb-0.50-23.json` |
 | Open workspace in Htop (Ctrl + O) | Arbeitsbereich in Htop öffnen (Ctrl + O) |  | `src/bb-0.50-11.json` |
 | Open worktree settings, such as warm worktrees | Worktree-Einstellungen öffnen, etwa vorbereitete Worktrees | plugin environment-git-worktree (title) | `src/bb-0.51.json` |
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI (Abo für ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI drosselt die Nutzungsabfragen für dieses Konto. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI drosselt die Nutzungsabfragen für dieses Konto. Der letzte Stand wird angezeigt. |  | `core.json` |
 | opened by | geöffnet von<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
@@ -1005,12 +1012,5 @@
 | Published | Veröffentlicht | ToolsView (recently-added) | `src/bb-0.50-25.json` |
 | Pull request | Pull Request | plugin github-pr-status, plugin theme-preview (label, text, title) | `src/bb-0.50-31.json` |
 | Pull request actions | Aktionen für den Pull Request | plugin github-pr-status (aria-label) | `src/bb-0.50-30.json` |
-| Pull request was not merged | Pull Request wurde nicht gemergt | plugin github-pr-status (fallback) | `src/bb-0.50-31.json` |
-| Pull request was not updated | Pull Request wurde nicht aktualisiert | plugin github-pr-status (fallback) | `src/bb-0.50-31.json` |
-| Pull requests | Pull Requests | plugin github-pr-status, plugin github (text, label, mobileTitle +1) | `src/bb-0.50-31.json` |
-| Purple | Lila | SettingsView, plugin tasks (label, purple) | `src/bb-0.50-21.json` |
-| Push notifications | Push-Benachrichtigungen | marketplace, plugin plugin-api-docs, plugin push-notifications (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
-| Push to your phone via ntfy.sh when a thread needs your attention. | Per ntfy.sh eine Push-Nachricht ans Handy senden, wenn ein Thread deine Aufmerksamkeit braucht. |  | `src/bb-0.50-11.json` |
-| Pushed the guard and a follow-up. Re-running the suite. | Den Guard und eine Nachfrage gepusht. Testsuite läuft erneut. |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

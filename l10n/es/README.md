@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4754 |
-| kept in English on purpose | 55 |
+| translated | 4759 |
+| kept in English on purpose | 58 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't load this project. |
-| [2](strings-02.md) | Couldn't load this task | Invalid source. Check the marketplace li… |
-| [3](strings-03.md) | Invalid task link. Expected a task key l… | Plugin update queued |
-| [4](strings-04.md) | Plugin updated | Stop editing sent message |
-| [5](strings-05.md) | Stop every plugin you installed, keeping… | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't load the changelog. |
+| [2](strings-02.md) | Couldn't load the installed plugin. | Invalid git branch name |
+| [3](strings-03.md) | Invalid parent directory. | Plugin settings |
+| [4](strings-04.md) | Plugin source | Stop agents that have been idle this lon… |
+| [5](strings-05.md) | Stop all and move | ⚡ agent |
 
 ## Templates
 

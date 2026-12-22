@@ -66,7 +66,7 @@
 | A star on GitHub helps bb grow. | Зірка на GitHub допомагає bb розвиватися. | plugin github-star (text) | `src/bb-0.51-08.json` |
 | A thread cannot be its own parent. | Тред не може бути власним батьківським тредом. | index (body) | `src/bb-0.51-01.json` |
 | A thread to send to; repeat for each thread | Тред, куди надіслати; повтори для кожного треду | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
-| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | Тред, чий останній запит був щонайменше такого розміру, стискається в підсумок приблизно через десять хвилин після останньої відповіді, поки провайдер ще тримає його в кеші, щоб наступне повідомлення починалося з невеликого контексту. Лише з моделлю, чий кеш зберігається достатньо довго. Для моделі з меншим вікном розмір не більший за 70% вікна. 0 вимикає це; більше нічого від цього не змінюється. Зміна застосовується з наступної відповіді треду. |  | `src/bb-0.52-harness.json` |
+| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | Тред, чий останній запит був щонайменше такого розміру, стискається в підсумок приблизно через десять хвилин після останньої відповіді, поки провайдер ще тримає його в кеші, щоб наступне повідомлення починалося з невеликого контексту. Лише з моделлю, чий кеш зберігається достатньо довго. Для моделі з меншим вікном розмір не більший за 70% вікна. 0 вимикає це; більше нічого від цього не змінюється. Зміна застосовується з наступної відповіді треду. | plugin bb-harness (description) | `src/bb-0.52-harness.json` |
 | A tool that is off is hidden from every agent. | Вимкнений інструмент приховано від усіх агентів. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Abandon move | Перервати перенесення | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
 | Abandon move… | Перервати перенесення… | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -80,7 +80,7 @@
 | Accept | Прийняти | plugin docs, plugin mcp-gateway, plugin provider-acp +2 (text, label) | `src/bb-0.51-08.json` |
 | Accept Edits | Приймати правки | plugin tasks, thread-and-compose (accept-edits, label) | `src/bb-0.51-01.json` |
 | Account id | ID облікового запису | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Account Pooler | *kept in English on purpose* | plugin account-pool (label) | `src/bb-0.51-11.json` |
+| Account Pooler | *kept in English on purpose* | plugin account-pool, plugin bb-harness (label, name) | `src/bb-0.51-11.json` |
 | Account Pooler \[Experimental\] | Account Pooler \[Експеримент\] | marketplace, plugin account-pool, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Account Pooler, push notifications, and a new plugin catalog | Account Pooler, push-сповіщення та новий каталог плагінів | SettingsView (headline) | `src/bb-0.51-01.json` |
 | Account priority | Пріоритет облікового запису | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
@@ -257,6 +257,7 @@
 | Another sign-in or a sign-out replaced this one. | Цей вхід замінено іншим входом або виходом. | plugin connect (lead) | `src/bb-0.52-04.json` |
 | Another sign-in or a sign-out replaced this one. Check the account above. | Цей вхід замінено іншим входом або виходом. Перевір обліковий запис вище. | plugin bb-account (superseded) | `src/bb-0.51-08.json` |
 | Answered | Відповідь надано | plugin provider-codex, thread-detail (text, title) | `src/bb-0.51-01.json` |
+| Anthropic (Claude Pro/Max) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Anthropic API key | API-ключ Anthropic | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
 | Anthropic is rate-limiting usage checks for this account. | Anthropic обмежує частоту перевірок використання цього облікового запису. |  | `core.json` |
 | Anthropic is rate-limiting usage checks for this account. Showing last update. | Anthropic обмежує частоту перевірок використання цього облікового запису. Показано останнє оновлення. |  | `core.json` |
@@ -542,6 +543,7 @@
 | Change a connection | Змінити підключення | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | Змінити теку для клону | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | Змінити теку | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.51-01.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | Змінює одне з MCP-підключень bb. Вимкнення для цього треду (enabledForThread: false), вимкнення для цього проєкту та вимкнення інструментів відбуваються одразу. Усе, що дає більше доступу (увімкнення, повторне увімкнення інструмента, нова адреса, нові ключі, поширення на всі проєкти), показується користувачеві карткою і виконується, лише якщо він схвалить; результат надійде пізніше повідомленням. | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
 | Change routes | Змінити маршрути | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Change send time | Змінити час надсилання | QueuedMessagesList (text) | `src/bb-0.51-01.json` |
 | Change status | Змінити статус | plugin tasks (mobileTitle) | `src/bb-0.51-08.json` |
@@ -567,7 +569,7 @@
 | Changing the AI service failed | Не вдалося змінити сервіс ШІ | SettingsView (text) | `src/bb-0.51-01.json` |
 | Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread. | Налаштування каналів застосовуються до цього сервера bb. Кожному браузеру потрібен дозвіл. Клацни сповіщення, щоб відкрити його тред. | plugin push-notifications (text) | `src/bb-0.51-08.json` |
 | Chat with other bb users and follow development on GitHub. | Спілкуйся з іншими користувачами bb і стеж за розробкою на GitHub. |  | `src/bb-0.51-01.json` |
-| ChatGPT through Account Pooler | ChatGPT через Account Pooler |  | `src/bb-0.52-harness.json` |
+| ChatGPT through Account Pooler | ChatGPT через Account Pooler | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Check | Перевірити | AddMachineDialog, NotificationCenterPanel, OnboardingFirstRun +4 (buttonLabel, completed, text) | `src/bb-0.51-01.json` |
 | Check address | Перевірити адресу | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | Check again | Перевірити ще раз | MachineRenameDialog, plugin tailscale (aria-label, text) | `src/bb-0.51-01.json` |
@@ -692,7 +694,7 @@
 | Claude Code writable folders changed | Теки, доступні Claude Code для запису, змінилися | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude in Chrome | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude session failed to initialize | Не вдалося ініціалізувати сеанс Claude | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
-| Claude through Account Pooler | Claude через Account Pooler |  | `src/bb-0.52-harness.json` |
+| Claude through Account Pooler | Claude через Account Pooler | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Clean up | Очистити | plugin storage-retention (action, title) | `src/bb-0.51-08.json` |
 | Clean up plugin cache | Очистити кеш плагінів | app-command-metadata (text) | `src/bb-0.51-01.json` |
 | Cleanup failed | Не вдалося очистити | SettingsView, plugin-frontend, plugin git (text) | `src/bb-0.51-01.json` |
@@ -835,7 +837,7 @@
 | Community | Спільнота | SettingsView (title) | `src/bb-0.51-02.json` |
 | Compact a resting thread above this many tokens | Стискати тред у спокої понад стільки токенів | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Compact before resuming expired sessions | Стискати перед відновленням прострочених сеансів | SettingsView (label) | `src/bb-0.51-02.json` |
-| Compact context | Стиснути контекст |  | `src/bb-0.52-03.json` |
+| Compact context | Стиснути контекст | server (description) | `src/bb-0.52-03.json` |
 | Compact first | Спершу стиснути | thread-detail (label) | `src/bb-0.51-02.json` |
 | Compacted context | Контекст стиснуто | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.51-11.json` |
 | Compacting context | Стискає контекст | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (pending) | `src/bb-0.51-11.json` |
@@ -1013,7 +1015,5 @@
 | Couldn't load surrounding context. | Не вдалося завантажити навколишній контекст. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 | Couldn't load tasks | Не вдалося завантажити завдання | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't load the changelog. | Не вдалося завантажити журнал змін. | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't load the installed plugin. | Не вдалося завантажити встановлений плагін. | ToolsView (message) | `src/bb-0.51-02.json` |
-| Couldn't load this project. | Не вдалося завантажити цей проєкт. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

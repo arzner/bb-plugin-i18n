@@ -1,0 +1,42 @@
+[
+ {
+  "en": "Anthropic (Claude Pro/Max)",
+  "zh-TW": "",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "GitHub Copilot",
+  "zh-TW": "",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "OpenAI (ChatGPT Plus/Pro)",
+  "zh-TW": "",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "Kimi Code (subscription)",
+  "zh-TW": "Kimi Code（訂閱）",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "Meta (Muse subscription)",
+  "zh-TW": "Meta（Muse 訂閱）",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "OpenAI (ChatGPT subscription)",
+  "zh-TW": "OpenAI（ChatGPT 訂閱）",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "xAI (Grok/X subscription)",
+  "zh-TW": "xAI（Grok/X 訂閱）",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message.",
+  "zh-TW": "修改 bb 的一個 MCP 連線。為此對話關閉（enabledForThread: false）、為此專案關閉以及關閉工具會立即生效。任何擴大存取權限的操作（開啟、重新開啟某個工具、新位址、新金鑰、擴展到所有專案）都會以卡片形式顯示給使用者，只有在使用者核准後才會執行；結果稍後會以訊息送達。",
+  "context": "plugin:mcp-gateway/server · description (the agent tool bb_mcp_update_connection, shown under Capabilities on the plugin's page, #338)"
+ }
+]

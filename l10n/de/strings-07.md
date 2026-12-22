@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| We do not share it with advertisers. | Wir geben sie nicht an Werbetreibende weiter. |  | `src/bb-0.50-15.json` |
+| We will update this page when the product changes, and we will move the date at the top. bb is open source, so you can also read the history of this page in the repository. | Wir aktualisieren diese Seite, wenn sich das Produkt ändert, und passen das Datum oben an. bb ist Open Source, du kannst den Verlauf dieser Seite also auch im Repository nachlesen. |  | `src/bb-0.50-15.json` |
+| We'll show the next bb release here. | Hier zeigen wir das nächste bb-Release an. |  | `src/bb-0.50-15.json` |
+| Web | *same as English* | SettingsView (label) | `src/bb-0.50-21.json` |
+| Web notifications | Web-Benachrichtigungen | plugin push-notifications (label) | `src/bb-0.50-37.json` |
+| Web Push Notify | *same as English* |  | `src/bb-0.50-15.json` |
+| Web Push Notify settings | Einstellungen von Web Push Notify |  | `src/bb-0.50-15.json` |
 | web search | Websuche |  | `core.json` |
 | Weekly | Wöchentlich | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.50-27.json` |
 | Weekly limit | Wochenlimit | plugin provider-codex (label) | `src/bb-0.50-36.json` |
@@ -145,6 +152,7 @@
 | Wrote files | Dateien geschrieben | plugin provider-acp (completed) | `src/bb-0.50-36.json` |
 | Wrote plan | Plan geschrieben | plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | wrote plugin: tasks | Plugin geschrieben: tasks |  | `src/bb-0.50-15.json` |
+| xAI (Grok/X subscription) | xAI (Abo für Grok/X) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | XHigh | Sehr hoch | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
 | Yellow | Gelb | SettingsView, plugin tasks (label, yellow) | `src/bb-0.50-21.json` |
 | Yes | Ja | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.50-18.json` |

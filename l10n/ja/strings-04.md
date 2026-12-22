@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plan review | プランのレビュー | thread-detail (label) | `src/bb-0.51-04.json` |
+| Plan usage | プランの使用量 | plugin provider-acp (label) | `src/bb-0.51-10.json` |
+| Plan, track, route, schedule, or automate work. | 作業を計画・追跡・振り分け・スケジュール・自動化します。 | index, marketplace (description) | `src/bb-0.51-04.json` |
+| Plans, mockups, and files you open will show up here. | 開いたプラン、モックアップ、ファイルがここに表示されます。 | NewTabPage (text) | `src/bb-0.51-04.json` |
+| Please try again | もう一度お試しください | index (description) | `src/bb-0.51-04.json` |
+| Please try again. | もう一度お試しください。 | thread-and-compose (description) | `src/bb-0.51-04.json` |
+| Please try opening the link again. | リンクをもう一度開いてみてください。 | thread-detail (description) | `src/bb-0.51-04.json` |
 | Plugin | プラグイン | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-04.json` |
 | Plugin action failed | プラグインの操作に失敗しました | plugin-frontend (text) | `src/bb-0.51-04.json` |
 | Plugin API Tester | プラグイン API テスター | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
@@ -999,12 +1006,5 @@
 | Source not found. Check the marketplace listing. | ソースが見つかりません。マーケットプレイスの掲載情報を確認してください。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Source profile | 取り込み元のプロファイル | SettingsView (aria-label) | `src/bb-0.51-05.json` |
 | Source unavailable. Try again. | ソースを利用できません。もう一度お試しください。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Spawned agent | エージェントを起動しました | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
-| Spawning agent | エージェントを起動中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
-| Spawns a new worktree | 新しいワークツリーを作成 | plugin tasks (aria-label, text) | `src/bb-0.51-09.json` |
-| Speak to check your microphone. | 話してマイクを確認してください。 | MicrophonePreferences (text) | `src/bb-0.51-05.json` |
-| Specific hosts | 特定のホスト | plugin keep-awake (aria-label, text) | `src/bb-0.51-09.json` |
-| Speed | 速度 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-05.json` |
-| Spend control | 支出の管理 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

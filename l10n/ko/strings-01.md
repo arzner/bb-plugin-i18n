@@ -68,7 +68,7 @@
 | A star on GitHub helps bb grow. | GitHub에서 스타를 누르면 bb가 성장하는 데 도움이 됩니다. | plugin github-star (text) | `src/bb-0.51-08.json` |
 | A thread cannot be its own parent. | 스레드는 자기 자신의 상위 스레드가 될 수 없습니다. | index (body) | `src/bb-0.51-01.json` |
 | A thread to send to; repeat for each thread | 보낼 스레드. 스레드마다 반복합니다 | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
-| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | 마지막 요청이 이 크기 이상이었던 스레드는 마지막 응답 후 약 10분 뒤, 공급자의 캐시에 아직 남아 있을 때 요약되어 다음 메시지가 작은 컨텍스트에서 시작됩니다. 캐시가 충분히 오래 유지되는 모델에서만 적용됩니다. 창이 더 작은 모델에서는 이 크기가 창의 최대 70%입니다. 0이면 꺼지며, 그 밖에는 아무것도 바뀌지 않습니다. 변경 사항은 스레드의 다음 응답부터 적용됩니다. |  | `src/bb-0.52-harness.json` |
+| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | 마지막 요청이 이 크기 이상이었던 스레드는 마지막 응답 후 약 10분 뒤, 공급자의 캐시에 아직 남아 있을 때 요약되어 다음 메시지가 작은 컨텍스트에서 시작됩니다. 캐시가 충분히 오래 유지되는 모델에서만 적용됩니다. 창이 더 작은 모델에서는 이 크기가 창의 최대 70%입니다. 0이면 꺼지며, 그 밖에는 아무것도 바뀌지 않습니다. 변경 사항은 스레드의 다음 응답부터 적용됩니다. | plugin bb-harness (description) | `src/bb-0.52-harness.json` |
 | A tool that is off is hidden from every agent. | 꺼진 도구는 모든 에이전트에게 숨겨집니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Abandon move | 이전 중단 | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
 | Abandon move… | 이전 중단… | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -82,7 +82,7 @@
 | Accept | 수락 | plugin docs, plugin mcp-gateway, plugin provider-acp +2 (text, label) | `src/bb-0.51-08.json` |
 | Accept Edits | 편집 자동 승인 | plugin tasks, thread-and-compose (accept-edits, label) | `src/bb-0.51-01.json` |
 | Account id | 계정 ID | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Account Pooler | *kept in English on purpose* | plugin account-pool (label) | `src/bb-0.51-11.json` |
+| Account Pooler | *kept in English on purpose* | plugin account-pool, plugin bb-harness (label, name) | `src/bb-0.51-11.json` |
 | Account Pooler \[Experimental\] | Account Pooler \[실험적\] | marketplace, plugin account-pool, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Account Pooler, push notifications, and a new plugin catalog | Account Pooler, 푸시 알림, 새 플러그인 카탈로그 | SettingsView (headline) | `src/bb-0.51-01.json` |
 | Account priority | 계정 우선순위 | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
@@ -258,6 +258,7 @@
 | Another sign-in or a sign-out replaced this one. | 다른 로그인 또는 로그아웃이 이를 대체했습니다. | plugin connect (lead) | `src/bb-0.52-04.json` |
 | Another sign-in or a sign-out replaced this one. Check the account above. | 다른 로그인 또는 로그아웃이 이를 대체했습니다. 위의 계정을 확인하세요. | plugin bb-account (superseded) | `src/bb-0.51-08.json` |
 | Answered | 답변함 | plugin provider-codex, thread-detail (text, title) | `src/bb-0.51-01.json` |
+| Anthropic (Claude Pro/Max) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Anthropic API key | Anthropic API 키 | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
 | Anthropic is rate-limiting usage checks for this account. | Anthropic이 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. |  | `core.json` |
 | Anthropic is rate-limiting usage checks for this account. Showing last update. | Anthropic이 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
@@ -542,6 +543,7 @@
 | Change a connection | 연결 변경 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | 복제 위치 변경 | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | 폴더 변경 | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.51-01.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | bb의 MCP 연결 하나를 변경합니다. 이 스레드에서 끄기(enabledForThread: false), 이 프로젝트에서 끄기, 도구 끄기는 바로 적용됩니다. 접근 권한을 넓히는 변경(켜기, 도구 다시 켜기, 새 주소, 새 키, 모든 프로젝트로 확장)은 사용자에게 카드로 표시되며 승인한 경우에만 적용됩니다. 결과는 나중에 메시지로 전달됩니다. | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
 | Change routes | 경로 변경 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Change send time | 보낼 시간 변경 | QueuedMessagesList (text) | `src/bb-0.51-01.json` |
 | Change status | 상태 변경 | plugin tasks (mobileTitle) | `src/bb-0.51-08.json` |
@@ -567,7 +569,7 @@
 | Changing the AI service failed | AI 서비스를 변경하지 못했습니다 | SettingsView (text) | `src/bb-0.51-01.json` |
 | Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread. | 채널 설정은 이 bb 서버에 적용됩니다. 브라우저마다 권한이 필요합니다. 알림을 클릭하면 해당 스레드가 열립니다. | plugin push-notifications (text) | `src/bb-0.51-08.json` |
 | Chat with other bb users and follow development on GitHub. | 다른 bb 사용자와 대화하고 GitHub에서 개발 소식을 받아 보세요. |  | `src/bb-0.51-01.json` |
-| ChatGPT through Account Pooler | ChatGPT(Account Pooler 경유) |  | `src/bb-0.52-harness.json` |
+| ChatGPT through Account Pooler | ChatGPT(Account Pooler 경유) | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Check | 확인 | AddMachineDialog, NotificationCenterPanel, OnboardingFirstRun +4 (buttonLabel, completed, text) | `src/bb-0.51-01.json` |
 | Check address | 주소 확인 | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | Check again | 다시 확인 | MachineRenameDialog, plugin tailscale (aria-label, text) | `src/bb-0.51-01.json` |
@@ -692,7 +694,7 @@
 | Claude Code writable folders changed | Claude Code 쓰기 가능 폴더 변경됨 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude in Chrome | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude session failed to initialize | Claude 세션을 초기화하지 못했습니다 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
-| Claude through Account Pooler | Claude(Account Pooler 경유) |  | `src/bb-0.52-harness.json` |
+| Claude through Account Pooler | Claude(Account Pooler 경유) | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Clean up | 정리 | plugin storage-retention (action, title) | `src/bb-0.51-08.json` |
 | Clean up plugin cache | 플러그인 캐시 정리 | app-command-metadata (text) | `src/bb-0.51-01.json` |
 | Cleanup failed | 정리 실패 | SettingsView, plugin-frontend, plugin git (text) | `src/bb-0.51-01.json` |
@@ -835,7 +837,7 @@
 | Community | 커뮤니티 | SettingsView (title) | `src/bb-0.51-02.json` |
 | Compact a resting thread above this many tokens | 쉬고 있는 스레드가 이 토큰 수를 넘으면 압축 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Compact before resuming expired sessions | 만료된 세션을 재개하기 전에 압축 | SettingsView (label) | `src/bb-0.51-02.json` |
-| Compact context | 컨텍스트 압축 |  | `src/bb-0.52-04.json` |
+| Compact context | 컨텍스트 압축 | server (description) | `src/bb-0.52-03.json` |
 | Compact first | 먼저 압축 | thread-detail (label) | `src/bb-0.51-02.json` |
 | Compacted context | 컨텍스트 압축함 | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.51-11.json` |
 | Compacting context | 컨텍스트 압축 중 | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (pending) | `src/bb-0.51-11.json` |
@@ -1011,7 +1013,5 @@
 | Couldn't load skills. | 스킬을 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load skills.sh. | skills.sh를 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load surrounding context. | 주변 컨텍스트를 불러올 수 없습니다. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
-| Couldn't load tasks | 작업을 불러올 수 없음 | plugin tasks (title) | `src/bb-0.51-08.json` |
-| Couldn't load the changelog. | 변경 로그를 불러올 수 없습니다. | SettingsView (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

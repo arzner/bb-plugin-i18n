@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6079 |
-| kept in English on purpose | 2 |
+| translated | 6084 |
+| kept in English on purpose | 5 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command line |
-| [2](strings-02.md) | Command used | Failed workflow: |
-| [3](strings-03.md) | Failed · try again | Moving attachments to the selected proje… |
-| [4](strings-04.md) | Moving file | Re-pair |
-| [5](strings-05.md) | Reach machines over several routes | Start Claude Code with the Claude in Chr… |
-| [6](strings-06.md) | Start fresh context in this thread | Works with |
-| [7](strings-07.md) | Workspace | 🧠 Extended |
+| [1](strings-01.md) | % left | Command finished without reporting succe… |
+| [2](strings-02.md) | Command Line | Failed tool: |
+| [3](strings-03.md) | Failed turn | Move to section |
+| [4](strings-04.md) | Move to top level | Ran tool: |
+| [5](strings-05.md) | Ran web search: | Start a background fetch of origin, or o… |
+| [6](strings-06.md) | Start a corrective turn now, or it will… | Working directory unavailable |
+| [7](strings-07.md) | Working for you | 🧠 Extended |
 
 ## Templates
 
