@@ -717,7 +717,8 @@ export const AGENT_TOOL_DESCRIPTION = "registerTool.description";
  *   (`stringConstants`), spelled out: mcp-gateway's `bb_mcp_add_connection`
  *   and `bb_mcp_import_connections` share a sentence, `` `Ask the person to
  *   connect… ${vw} If the server needs…` ``;
- * - a name of one of `constants` (ask-user-question's `description: S`).
+ * - a name of one of `constants` (ask-user-question's `description: S`),
+ *   also as a shorthand (`{ name, description }`).
  *
  * A template with any other slot is a template (`templateOf`), read as
  * before. Only a plugin's server is read so (`extractFrom`): the SDK gives
@@ -727,7 +728,9 @@ export const AGENT_TOOL_DESCRIPTION = "registerTool.description";
  */
 export function agentToolDescription(node, constants) {
   if (!ts.isStringLiteralLike(node) && !ts.isTemplateExpression(node) && !ts.isIdentifier(node)) return null;
-  const held = heldBy(node);
+  // `{ name, description }`: the shorthand's name is the constant's.
+  const shorthand = ts.isIdentifier(node) && node.parent !== undefined && ts.isShorthandPropertyAssignment(node.parent) && node.parent.name === node;
+  const held = shorthand ? { name: node.text, object: node.parent.parent } : heldBy(node);
   if (held === null || held.name !== "description") return null;
   const call = held.object.parent;
   if (call === undefined || !ts.isCallExpression(call) || call.arguments[0] !== held.object) return null;

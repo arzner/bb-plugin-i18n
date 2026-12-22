@@ -25,7 +25,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   `stringConstants`, now shared with bb's server's lifecycle messages: a
   name that a minified bundle also binds to a class or a function
   expression, or that a loop or `++`/`--` assigns, is no constant), or as
-  the name of such a constant, up to 1400 characters
+  the name of such a constant (also the shorthand `{ description }`), up to 1400 characters
   (`MAX_TOOL_DESCRIPTION_LENGTH`) and without the markup and paragraph
   filters; a host daemon's bundle is not read so. Nothing else changes: the bb 0.52.0
   snapshot gains the 6 descriptions it did not have (7191 strings), the 6

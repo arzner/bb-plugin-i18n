@@ -384,7 +384,8 @@ describe("extract", () => {
         'var vz="Class sentence.";function k(){class vz{}return vz}',
         'var vf="Function sentence.";var g=function vf(){};',
         'var vq="OK",vb="{}";',
-        'var vd="Looped sentence.";var ve="Destructured loop sentence.";var vi="Counted sentence.";',
+        'var vd="Looped sentence.";var ve="Destructured loop sentence.";var vi="Counted sentence.";var vj="Counted down sentence.";',
+        'const description="Shorthand tool description.";',
         "function register(e){",
         // A literal "{}" in the text, or a constant's value, is text, not a slot.
         "e.agents.registerTool({name:`bb_x_json`,description:`Send {} then ${vq}.`});",
@@ -394,6 +395,9 @@ describe("extract", () => {
         'for(vd of list)e.agents.registerTool({name:"bb_x_loop",description:vd});',
         "for([ve] in table);e.agents.registerTool({name:`bb_x_in`,description:`Before ${ve} after.`});",
         'vi++;e.agents.registerTool({name:"bb_x_count",description:vi});',
+        '--vj;e.agents.registerTool({name:"bb_x_count_down",description:vj});',
+        // The shorthand of a constant named `description`.
+        'e.agents.registerTool({name:"bb_x_shorthand",description});',
         "e.agents.registerTool({name:`bb_x_add`,description:`Ask the person to add a server. ${vw} The result arrives later as a message.`,parameters:p});",
         'e.agents.registerTool({name:"bb_x_call",description:"Call a tool by its full name (<connection>__<tool>)."});',
         "e.agents.registerTool({name:`bb_x_result`,description:'Return your response with {\"value\": ...} once.'});",
@@ -643,6 +647,7 @@ describe("extract", () => {
       "Bare agents tool description.",
       "Send {} then OK.",
       "Pass {} for none.",
+      "Shorthand tool description.",
       TOOL_TEXT(MAX_TOOL_DESCRIPTION_LENGTH),
     ]) {
       expect(byText.get(text), text).toEqual({ en: text, where: ["plugin:mcp-gateway/server"], as: TOOL });
@@ -661,6 +666,7 @@ describe("extract", () => {
       "Function sentence.",
       "Looped sentence.",
       "Counted sentence.",
+      "Counted down sentence.",
       "Host sends {} then Host constant.",
     ]) {
       expect(byText.has(absent), absent).toBe(false);

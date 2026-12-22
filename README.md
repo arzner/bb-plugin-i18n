@@ -1175,7 +1175,8 @@ characters). It is read as the literal, as a template whose every slot names
 a string constant of the bundle, spelled out as for bb's server
 (mcp-gateway's `bb_mcp_add_connection` and `bb_mcp_import_connections`
 share a sentence that way; a literal `{}` in the text stays text), or as
-the name of such a constant (ask-user-question's); a name the bundle binds
+the name of such a constant (ask-user-question's; also the shorthand
+`{ description }`); a name the bundle binds
 or assigns again anywhere (a parameter, a class, a loop's variable, `++`)
 is no constant. A host daemon has no `agents.registerTool`, so only a
 plugin's server is read so. The description is read up to 1400 characters
