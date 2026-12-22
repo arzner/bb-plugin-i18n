@@ -51,7 +51,7 @@ import {
 import { BB_TOOL_DONE_LABELS } from "./dictionaries/bb-strings.js";
 import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
 import { joinRowStatus, joinSummaryStatus, splitSummaryStatus } from "./summary-status.js";
-import { QUEUED_WAIT, queuedArea } from "./queued-status.js";
+import { QUEUED_ROW, QUEUED_WAIT, queuedArea } from "./queued-status.js";
 import {
   ACCOUNT_DIALOG_SELECTOR,
   ACCOUNT_PLAN_FALLBACKS,
@@ -175,13 +175,16 @@ import {
   type TemplateMatcher,
 } from "./translate.js";
 
+/** The protected areas, all and all but a queued message's row (`queuedArea`). */
+const PROTECTED_AREAS = { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW };
+
 /**
  * Whether a text right inside `element` is in a protected area
  * (`PROTECTED_SELECTOR`): bb's status of a queued message in its row is
  * not (`queuedArea`, #352), unless another protection holds it too.
  */
 function inProtectedArea(element: Element): boolean {
-  return queuedArea(element, PROTECTED_BESIDES_QUEUED_ROW);
+  return queuedArea(element, PROTECTED_AREAS);
 }
 
 export interface TranslatorStats {
@@ -6019,12 +6022,15 @@ export class Translator {
   }
 
   /**
-   * A queued message's wait in its row whose icon bb changed (in place or
-   * by another element): its status is read again, as the icon tells a
-   * retry's wait from a superseded one (`queuedStatus`, #352).
+   * bb changed something in a queued message's row (an element replaced or
+   * added, an icon in place): the row's wait is read again, as its row's
+   * cell and its icon tell a retry's wait from another (`queuedStatus`,
+   * #352).
    */
   private queueQueuedWait(element: Element | null): void {
-    if (element?.matches(QUEUED_WAIT) === true) this.queue.add(element);
+    const row = element?.closest(QUEUED_ROW);
+    if (row == null) return;
+    for (const wait of row.querySelectorAll(QUEUED_WAIT)) this.queue.add(wait);
   }
 
   private queueMentionRow(node: Node): void {

@@ -966,7 +966,7 @@
 | Send to main thread | Отправить в главный тред | plugin side-chat (label, title) | `src/batch4.json` |
 | Send voice input | Отправить голосовой ввод | plugin-frontend (text) | `src/wave5.json` |
 | Sender thread unavailable | Тред отправителя недоступен | index (text) | `src/wave2-04.json` |
-| Sending after bb restarts to update | Отправится после перезапуска bb для обновления | thread-detail (text) | `src/bb-0.50.json` |
+| Sending after bb restarts to update | Отправится после обновления bb | thread-detail (text) | `src/bb-0.50.json` |
 | Sending response… | Отправка ответа… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
 | Sending when the thread stops | Отправится, когда тред остановится | thread-detail (text) | `src/bb-0.50.json` |
 | Sending… | Отправка… | QueuedMessagesList (text) | `src/bb-0.50.json` |

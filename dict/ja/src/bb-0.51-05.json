@@ -769,7 +769,7 @@
  },
  {
   "en": "Sending after bb restarts to update",
-  "ja": "bb がアップデートのために再起動した後に送信"
+  "ja": "bb のアップデート後に送信"
  },
  {
   "en": "Sending when the thread stops",

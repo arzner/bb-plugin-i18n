@@ -5,7 +5,7 @@ import { runInNewContext } from "node:vm";
 import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
 
-import { PROTECTED_BESIDES_QUEUED_ROW, TRAILING_PUNCTUATION, translateValue } from "../src/translate.ts";
+import { PROTECTED_BESIDES_QUEUED_ROW, PROTECTED_SELECTOR, TRAILING_PUNCTUATION, translateValue } from "../src/translate.ts";
 import { queuedArea } from "../src/queued-status.ts";
 import { DATA_LINE_LABELS } from "../src/approval-card.ts";
 import { CONTEXT, DICTIONARIES, PATTERNS, ROWS } from "../src/dictionaries/index.ts";
@@ -563,13 +563,14 @@ describe("queuedSource and the page's protected areas (#352)", () => {
   it("tells a protected area in the page as the plugin does", () => {
     const { window } = new JSDOM(`<!doctype html><body>${markup}</body>`);
     const { document, MutationObserver } = window;
-    const protection = { source: queuedSource(root), others: PROTECTED_BESIDES_QUEUED_ROW };
+    const areas = { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW };
+    const protection = { source: queuedSource(root), areas };
     const script = pageScript({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: [], protection });
     runInNewContext(script, { window, document, MutationObserver, WeakMap });
     const elements = [...document.body.querySelectorAll("*")];
     expect(elements.length).toBeGreaterThan(30);
     for (const element of elements) {
-      expect(window.__i18nProtected(element), element.outerHTML).toBe(queuedArea(element, PROTECTED_BESIDES_QUEUED_ROW));
+      expect(window.__i18nProtected(element), element.outerHTML).toBe(queuedArea(element, areas));
     }
     const at = (id) => window.__i18nProtected(document.getElementById(id));
     // bb's status in a row is scored and measured, the rest of the row not.

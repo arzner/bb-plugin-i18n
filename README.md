@@ -1521,12 +1521,15 @@ placeholders:
   bb's in it ("ssh exited 1 · Retry"), and also one that another kind of
   template would read ("Creating Modal Sandbox…" after "Cleanup failed: "
   stays English). A `{name}` or a `{label}` right before a `{message}`
-  takes the shortest text that lets the template match, so the message
-  keeps every word: "Held by Loop · ssh exited 1 · Retry" holds the
-  plugin Loop for "ssh exited 1 · Retry" (#352). Templates with a
-  `{message}` are tried before all others, and one whose words match
-  claims the label: a message it cannot hold (several lines, too long)
-  leaves the label as bb wrote it. So a
+  must split from it one way only: where bb's words between the two stand
+  in the name or in the message too ("Held by Loop · ssh exited 1 ·
+  Retry", the plugin Loop held for "ssh exited 1 · Retry" or a plugin
+  "Loop · ssh exited 1" held for "Retry"; "Failed to attach Plan:
+  Q4.pdf: Request failed"), the label stays as bb wrote it (#352); a
+  reading where a leading `{label}` is none of bb's strings does not
+  count. Templates with a `{message}` are tried before all others, and
+  one whose words match claims the label: a message it cannot hold
+  (several lines, too long) leaves the label as bb wrote it. So a
   name that starts with the words before a message is read as that
   message: a machine provider named "Cleanup failed: QA" shows its update
   notice as «Очистка не удалась: QA update available» (an error is free

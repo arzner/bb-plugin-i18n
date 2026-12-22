@@ -294,8 +294,8 @@ describe("templates with messages", () => {
     expect(MESSAGES.translate(`Machine resume failed: ${"x".repeat(241)}`)).toBeNull();
   });
 
-  // A name or a label right before a message takes the shortest text, so a
-  // message with bb's words between the two in it stays whole (#392).
+  // A name or a label right before a message: where bb's words between the
+  // two stand in either, the key does not tell the name from the message (#392).
   const BEFORE = compilePatterns(
     "ru",
     [
@@ -303,21 +303,36 @@ describe("templates with messages", () => {
       { en: "Failed to attach {name}: {message}", text: "Не удалось прикрепить {name}: {message}" },
       { en: "{label} Test failed: {message}", text: "{label} Проверка не пройдена: {message}" },
       { en: "Needs recovery: {message} Run cleanup {name} --recover.", text: "Нужно восстановление: {message} Запустите cleanup {name} --recover." },
+      { en: "{name} update available", text: "Доступно обновление {name}" },
     ],
     { labels: new Set(["Ready.", "Retry"]) },
   );
   const held = (key: string) => BEFORE.match(key, translateLabel)?.text;
 
-  it("leave a message after a name all of its words (#392)", () => {
-    expect(held("Held by Loop · ssh exited 1 · Retry")).toBe("Удерживает Loop · ssh exited 1 · Retry");
+  it("read a name and a message that split one way only (#392)", () => {
     expect(held("Held by Loop · Retry")).toBe("Удерживает Loop · Повторить");
-    expect(held("Failed to attach notes.txt: File too large: 20 MB")).toBe(
-      "Не удалось прикрепить notes.txt: File too large: 20 MB",
-    );
+    expect(held("Held by Loop · ssh exited 1")).toBe("Удерживает Loop · ssh exited 1");
+    expect(held("Failed to attach notes.txt: File too large")).toBe("Не удалось прикрепить notes.txt: File too large");
   });
 
-  it("leave a message after a label all of its words (#392)", () => {
+  it("leave a label as bb wrote it where bb's words between a name and a message stand in either (#392)", () => {
+    // In the message: the plugin Loop held for "ssh exited 1 · Retry".
+    expect(BEFORE.match("Held by Loop · ssh exited 1 · Retry", translateLabel)).toBeNull();
+    // In the name: a file "Plan: Q4.pdf" that failed with "Request failed".
+    expect(BEFORE.match("Failed to attach Plan: Q4.pdf: Request failed", translateLabel)).toBeNull();
+    expect(BEFORE.match("Failed to attach Report: Cleanup failed: Request failed", translateLabel)).toBeNull();
+    // One of bb's words between them, once: one reading only.
+    expect(held("Failed to attach Report: Cleanup failed")).toBe("Не удалось прикрепить Report: Cleanup failed");
+    // Claimed: no other template reads it either.
+    expect(BEFORE.match("Held by Loop · a · Plugin update available", translateLabel)).toBeNull();
+    expect(BEFORE.translate("Held by Loop · ssh exited 1 · Retry")).toBeNull();
+  });
+
+  it("read a label before a message where only one reading starts with bb's string (#392)", () => {
     expect(held("Ready. Test failed: timeout Test failed: 3")).toBe("Ready. Проверка не пройдена: timeout Test failed: 3");
+    expect(held("Ready. Test failed: a Ready. Test failed: b")).toBe("Ready. Проверка не пройдена: a Ready. Test failed: b");
+    // Both readings start with it: either may be right.
+    expect(BEFORE.match("Ready. · x Test failed: y Test failed: z", translateLabel)).toBeNull();
   });
 
   it("keep a greedy name after a message", () => {

@@ -198,6 +198,7 @@ let { base } = target;
 const {
   ATTRIBUTE_PROTECTED_SELECTOR,
   PROTECTED_BESIDES_QUEUED_ROW,
+  PROTECTED_SELECTOR,
   TRAILING_PUNCTUATION,
   TRANSLATE_NO,
   TRANSLATE_YES,
@@ -212,7 +213,7 @@ const { workSummaryRules } = await import(pathToFileURL(join(root, "src", "patte
 const engine = engineSource(root);
 // Where the plugin leaves a text as written, as it reads it: bb's status in
 // a queued message's protected row is translated (#352).
-const protection = { source: queuedSource(root), others: PROTECTED_BESIDES_QUEUED_ROW };
+const protection = { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } };
 
 const locales = selectLocales(values.locale, registryLocales());
 

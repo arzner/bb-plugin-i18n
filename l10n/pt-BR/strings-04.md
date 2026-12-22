@@ -793,7 +793,7 @@
 | Send to main thread | Enviar para a conversa principal | plugin side-chat (label, title) | `src/bb-0.51-10.json` |
 | Send voice input | Enviar entrada de voz | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Sender thread unavailable | Conversa remetente indisponível | index (text) | `src/bb-0.51-06.json` |
-| Sending after bb restarts to update | Será enviada depois que o bb reiniciar para atualizar | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sending after bb restarts to update | Será enviada após o bb atualizar | thread-detail (text) | `src/bb-0.51-06.json` |
 | Sending response… | Enviando resposta… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-10.json` |
 | Sending when the thread stops | Será enviada quando a conversa parar | thread-detail (text) | `src/bb-0.51-06.json` |
 | Sending… | Enviando… | QueuedMessagesList (text) | `src/bb-0.51-06.json` |

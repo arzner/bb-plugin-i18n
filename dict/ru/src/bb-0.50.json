@@ -3671,7 +3671,7 @@
  },
  {
   "en": "Sending after bb restarts to update",
-  "ru": "Отправится после перезапуска bb для обновления",
+  "ru": "Отправится после обновления bb",
   "context": "thread-detail · text"
  },
  {
@@ -4511,7 +4511,7 @@
  },
  {
   "en": "Turn didn't start · sends on the next turn",
-  "ru": "Ход не начался · отправится в следующем ходе",
+  "ru": "Ход не начался · уйдёт со следующим",
   "context": "thread-detail · text"
  },
  {

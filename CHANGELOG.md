@@ -23,16 +23,19 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   language (#390). Tests on bb 0.52.0's markup in every language
   (`src/queued-status.test.ts`). The live check scores and measures the
   row's status as the plugin reads it (the page runs
-  `src/queued-status.ts`). ru, de, pt-BR, uk: shorter "Not sent · a newer
-  message was sent after it" («Не отправлено · уже отправлено новое
-  сообщение»), de also "Sending after bb restarts to update", which did
-  not fit the row at 390px.
-- A `{name}` or `{label}` right before a `{message}` takes the shortest
-  text, so a message keeps all of its words: "Held by Loop · ssh exited 1
-  · Retry" holds the plugin Loop for "ssh exited 1 · Retry" instead of
-  translating "Retry" as bb's message (in the queue's header too), and
-  "Failed to attach notes.txt: File too large: 20 MB" keeps the file's
-  name.
+  `src/queued-status.ts`). Shorter statuses where they did not fit a row
+  at 390px, also beside the sender of another agent's message: "Not sent
+  · a newer message was sent after it" (ru, de, pt-BR, uk: «Не
+  отправлено · уже отправлено новое сообщение»), "Turn didn't start ·
+  sends on the next turn" and "Sending after bb restarts to update" (de,
+  es, ja, pt-BR, ru, uk), "Held by <plugin> · <reason>" (de, ko) and a
+  retry's cell "Retry failed turn from <time>" (de, pt-BR).
+- A `{name}` or `{label}` right before a `{message}` must split from it
+  one way only. Where bb's words between the two stand in the name or in
+  the message too, the label stays as bb wrote it: "Held by Loop · ssh
+  exited 1 · Retry" (in the queue's header too) no longer translates
+  "Retry" as bb's message, and "Failed to attach Plan: Q4.pdf: Request
+  failed" no longer cuts the file's name at its colon.
 - zh-TW: the Docs plugin's vault is 保存庫 everywhere, as the glossary says
   and as Microsoft's Taiwanese interfaces word it (金鑰保存庫, 復原服務保存庫);
   nine entries said 保管庫, zh-CN's 保管库 (#370).

@@ -16,7 +16,8 @@ import { PROTECTED_BESIDES_QUEUED_ROW, PROTECTED_SELECTOR, translateValue } from
 import { Translator } from "./translator.js";
 
 /** Whether the translator leaves a text right inside `element` as written for its protected area. */
-const inProtectedArea = (element: Element) => queuedArea(element, PROTECTED_BESIDES_QUEUED_ROW);
+const inProtectedArea = (element: Element) =>
+  queuedArea(element, { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW });
 
 let translator: Translator | null = null;
 afterEach(() => {
@@ -169,13 +170,17 @@ describe.each(REGISTRY)("bb's status of a queued message in its row in %s (#352)
     expect(byId("hold-key").textContent).toContain("Tasks");
   });
 
-  it("keeps a plugin's reason with bb's separator and words in it whole", () => {
+  it("leaves a plugin's hold as written where bb's separator stands in its reason too", () => {
+    // The plugin Loop held for "ssh exited 1 · Retry", or "Loop · ssh exited
+    // 1" held for "Retry": the text does not tell (#392).
     const status = "Held by Loop · ssh exited 1 · Retry";
+    expect(translate(status)).toBeNull();
     start(header(wait("in-header", status, { icon: null })) + `<ul>${queuedRow(0, messageCell("cell", "Deploy"), wait("in-row", status, { icon: null }))}</ul>`);
-    expect(byId("in-row").textContent).toBe(translate(status));
-    expect(byId("in-row").textContent).toBe(byId("in-header").textContent);
-    expect(byId("in-row").textContent).toContain("Loop");
-    expect(byId("in-row").textContent).toContain("ssh exited 1 · Retry");
+    expect(byId("in-row").textContent).toBe(status);
+    expect(byId("in-header").textContent).toBe(status);
+    const once = "Held by Loop · ssh exited 1";
+    expect(translate(once)).not.toBeNull();
+    expect(translate(once)).toContain("ssh exited 1");
   });
 
   it("reads a plugin's hold whose icon is bb's retry icon", () => {
@@ -215,7 +220,7 @@ describe.each(REGISTRY)("bb's status of a queued message in its row in %s (#352)
 
   it("reads a retry's status that a template would translate outside the row", () => {
     // The guard is what keeps it: the same status in the header is read.
-    const status = "Held by Tasks · Waiting for a reviewer · attempt 1";
+    const status = "Held by Tasks · Waiting for a reviewer";
     expect(translate(status)).not.toBeNull();
     start(header(wait("in-header", status, { icon: "RotateCcw" })) + `<ul>${queuedRow(0, retryCell("retry", "Resume after bb restarted"), wait("in-row", status, { icon: "RotateCcw" }))}</ul>`);
     expect(byId("in-header").textContent).toBe(translate(status));
@@ -343,6 +348,26 @@ describe.each(REGISTRY)("bb's status of a queued message in its row in %s (#352)
       expect(text.textContent).toBe(translate(status));
     },
   );
+
+  it("reads both waits again where bb swaps a retry's cell and a message's cell between rows", async () => {
+    // Not what bb 0.52.0 does (a row keeps its message's kind), but the
+    // cell is what tells a retry's wait.
+    const status = "Waiting for your reply";
+    start(
+      `<ul>${queuedRow(0, retryCell("retry", "Resume after bb restarted"), wait("first", status, { icon: "RotateCcw" }))}` +
+        `${queuedRow(1, messageCell("cell", "Deploy"), wait("second", status, { icon: "RotateCcw" }))}</ul>`,
+    );
+    expect(byId("first").textContent).toBe(status);
+    expect(byId("second").textContent).toBe(translate(status));
+    const retry = byId("retry").parentElement!;
+    const message = byId("cell");
+    const retryHome = retry.parentElement!;
+    message.parentElement!.append(retry);
+    retryHome.append(message);
+    await flushed();
+    expect(byId("first").textContent).toBe(translate(status));
+    expect(byId("second").textContent).toBe(status);
+  });
 
   it("gives the English back to a status of ours that bb moves into the message's cell", async () => {
     start(`<ul>${queuedRow(0, messageCell("cell", "Deploy"), processing("processing", "Sending…"))}</ul>`);

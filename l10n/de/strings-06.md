@@ -789,7 +789,7 @@
 | Try reloading it. | Lade es neu. | ToolsView (text) | `src/bb-0.50-04.json` |
 | Turn bb into | Mach aus bb | ToolsView (headlineLead) | `src/bb-0.50-26.json` |
 | Turn bb into … | Mach aus bb … |  | `src/bb-0.50-14.json` |
-| Turn didn't start · sends on the next turn | Runde nicht gestartet · wird in der nächsten Runde gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
+| Turn didn't start · sends on the next turn | Nicht gestartet · in der nächsten Runde | thread-detail (text) | `src/bb-0.50-23.json` |
 | Turn failed | Runde fehlgeschlagen | thread-detail (text) | `src/bb-0.52-01.json` |
 | Turn finished — reply needed | Runde beendet – Antwort nötig |  | `src/bb-0.50-14.json` |
 | Turn is not steerable | Die Runde lässt sich nicht lenken |  | `src/bb-0.50-14.json` |

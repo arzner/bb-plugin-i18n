@@ -436,10 +436,10 @@ examples of the numbers it is used for.
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | **1:** To-do-Liste: `{n}` von `{n2}` Punkt erledigt<br>**0, 2, 3:** To-do-Liste: `{n}` von `{n2}` Punkten erledigt |
 | `{n}`/`{n2}` complete | `{n}`/`{n2}` erledigt |
 | `{n}`/`{n2}` steps done | **1:** `{n}`/`{n2}` Schritt erledigt<br>**0, 2, 3:** `{n}`/`{n2}` Schritte erledigt |
-| Retry failed turn from {label} | Fehlgeschlagene Runde von {label} wiederholen |
+| Retry failed turn from {label} | Runde von {label} wiederholen |
 | Scheduled for {label} | Geplant für {label} |
 | Scheduled for Tomorrow `{name}` | Geplant für morgen, `{name}` |
-| Held by `{name}` · {message} | Von `{name}` zurückgehalten · {message} |
+| Held by `{name}` · {message} | `{name}` hält zurück · {message} |
 | Waiting for `{name}` to be ready | Warte, bis `{name}` bereit ist |
 | Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | **1:** Zuständigkeit für `{n}` Thread geändert<br>**0, 2, 3:** Zuständigkeit für `{n}` Threads geändert |
 | Show `{n}` more line<br>Show `{n}` more lines | **1:** `{n}` weitere Zeile anzeigen<br>**0, 2, 3:** `{n}` weitere Zeilen anzeigen |

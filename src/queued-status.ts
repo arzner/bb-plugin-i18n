@@ -68,13 +68,26 @@ export function queuedStatus(element: Element): boolean {
 }
 
 /**
- * Whether a text right inside `element` is in a protected area: in one of
- * `others`, the selector of every protected area but a queued message's
- * row (translate.ts `PROTECTED_BESIDES_QUEUED_ROW`), or in such a row
- * outside bb's status (`queuedStatus`). So another protection holds bb's
- * status in a row too: a `data-bb-i18n-skip` on the row or around it.
+ * The protected areas, for `queuedArea`: all of them (translate.ts
+ * `PROTECTED_SELECTOR`) and all but a queued message's row
+ * (`PROTECTED_BESIDES_QUEUED_ROW`).
  */
-export function queuedArea(element: Element, others: string): boolean {
-  if (element.closest(others) !== null) return true;
-  return element.closest(QUEUED_ROW) !== null && !queuedStatus(element);
+export interface ProtectedAreas {
+  readonly all: string;
+  readonly others: string;
+}
+
+/**
+ * Whether a text right inside `element` is in a protected area: in one of
+ * `areas.others`, or in a queued message's row outside bb's status
+ * (`queuedStatus`). So another protection holds bb's status in a row too:
+ * a `data-bb-i18n-skip` on the row or around it. One `closest` where no
+ * row is the nearest area, as for any text.
+ */
+export function queuedArea(element: Element, areas: ProtectedAreas): boolean {
+  const area = element.closest(areas.all);
+  if (area === null) return false;
+  if (!area.matches(QUEUED_ROW) || area.matches(areas.others)) return true;
+  if (area.parentElement?.closest(areas.others) != null) return true;
+  return !queuedStatus(element);
 }

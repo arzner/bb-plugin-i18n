@@ -441,7 +441,7 @@
   { "en": "To-do list: {n} of {n2} item complete|To-do list: {n} of {n2} items complete", "pt-BR": "Lista de tarefas: {n} de {n2} item concluído|Lista de tarefas: {n} de {n2} itens concluídos" },
   { "en": "{n}/{n2} complete", "pt-BR": "{n}/{n2} concluído|{n}/{n2} concluídos" },
   { "en": "{n}/{n2} steps done", "pt-BR": "{n}/{n2} etapa concluída|{n}/{n2} etapas concluídas" },
-  { "en": "Retry failed turn from {label}", "pt-BR": "Tentar de novo o turno que falhou em {label}" },
+  { "en": "Retry failed turn from {label}", "pt-BR": "Repetir o turno com falha de {label}" },
   { "en": "Scheduled for {label}", "pt-BR": "Agendado para {label}" },
   { "en": "Scheduled for Tomorrow {name}", "pt-BR": "Agendado para amanhã, {name}" },
   { "en": "Held by {name} · {message}", "pt-BR": "Retido por {name} · {message}" },

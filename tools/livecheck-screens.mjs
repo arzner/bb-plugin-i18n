@@ -1460,9 +1460,10 @@ export function pageInputs({
  * `window.__i18nClippedPlaceholder` from the functions above; and
  * `window.__i18nProtected` (null without `protection`), whether a text
  * right inside an element is in a protected area as the plugin reads it
- * (src/translate.ts `inProtectedArea`): `protection.source` is
+ * (src/translator.ts `inProtectedArea`): `protection.source` is
  * src/queued-status.ts (tools/livecheck-engine.mjs `queuedSource`),
- * `protection.others` src/translate.ts `PROTECTED_BESIDES_QUEUED_ROW`.
+ * `protection.areas` its `ProtectedAreas` (src/translate.ts
+ * `PROTECTED_SELECTOR` and `PROTECTED_BESIDES_QUEUED_ROW`).
  */
 export function pageScript({ list, punctuation, sources, entries = [], templatePairs = [], summary = null, protection = null }) {
   const reads = summary && {
@@ -1488,6 +1489,6 @@ export function pageScript({ list, punctuation, sources, entries = [], templateP
     `window.__i18nClippedPlaceholder = (${clippedPlaceholder});`,
     protection === null
       ? "window.__i18nProtected = null;"
-      : `window.__i18nProtected = ((queued, others) => (element) => queued.queuedArea(element, others))(${protection.source}, ${JSON.stringify(protection.others)});`,
+      : `window.__i18nProtected = ((queued, areas) => (element) => queued.queuedArea(element, areas))(${protection.source}, ${JSON.stringify(protection.areas)});`,
   ].join("\n");
 }

@@ -193,6 +193,14 @@ interface CompiledPattern {
    * every template fails.
    */
   readonly grouped: RegExp | null;
+  /**
+   * `regex`, `indexed` and `grouped` again with a `{name}` or `{label}`
+   * right before a `{message}` taking the shortest text (`nameSource`), or
+   * `null` where no slot stands there. Where the two read the key apart,
+   * bb's words between the slot and the message stand in one of them too
+   * and the key does not say which: the label stays as bb wrote it.
+   */
+  readonly fewest: { readonly regex: RegExp; readonly indexed: RegExp; readonly grouped: RegExp | null } | null;
   readonly slots: readonly string[];
   /** The regex group that captures each of `slots`, in turn. */
   readonly groups: readonly number[];
@@ -515,11 +523,8 @@ export const LINE_BREAK = /[\n\r\u2028\u2029]/;
 /** What a `{name}` may not start or end with (CompileOptions.nameEdges). */
 const NAME_EDGE = { "any-space": String.raw`\S`, "ascii-space": String.raw`[^\t\n\f\r ]` } as const;
 /**
- * A `{name}`'s or a `{label}`'s source. A lazy one takes the shortest text
- * that lets the template match: a slot right before a `{message}` (only bb's
- * words between them), so the message, a server's free text that may hold
- * bb's separators, keeps all of its words ("Held by Loop · ssh exited 1 ·
- * Retry" is "Loop" held for "ssh exited 1 · Retry").
+ * A `{name}`'s or a `{label}`'s source, the longest text that lets the
+ * template match; a lazy one, the shortest (`CompiledPattern.fewest`).
  */
 const nameSource = (length: number, edge: string, lazy = false) => {
   const fewest = lazy ? "?" : "";
@@ -636,6 +641,10 @@ function compileAlternative(
   let group = 0;
   let source = "^";
   let groupedSource = "^";
+  // The same with a slot right before a `{message}` lazy (`fewest`).
+  let fewestSource = "^";
+  let fewestGroupedSource = "^";
+  let beforeMessage = false;
   let anchor = "";
   let literalLength = 0;
   let last = 0;
@@ -643,6 +652,8 @@ function compileAlternative(
   const addLiteral = (literal: string) => {
     source += escapeRegExp(literal);
     groupedSource += escapeRegExp(literal);
+    fewestSource += escapeRegExp(literal);
+    fewestGroupedSource += escapeRegExp(literal);
     literalLength += literal.length;
     if (literal.trim().length > anchor.trim().length) anchor = literal;
   };
@@ -673,25 +684,25 @@ function compileAlternative(
       const reference = `(\\${groups[slot]!})`;
       source += reference;
       groupedSource += reference;
+      fewestSource += reference;
+      fewestGroupedSource += reference;
       repeats.push({ group: ++group, slot });
       last = match.index + match[0].length;
       continue;
     }
     // A `{message}` and a `{list}` read like a `{label}`: one line of up to
     // 240 characters; a list's items decide whether it matches. A slot right
-    // before a `{message}` leaves it the rest (nameSource).
+    // before a `{message}` is read the shortest way too (`fewest`).
     const next = placeholders[index + 1]?.[1];
-    const lazy = next !== undefined && slotKind(next) === "message";
+    const lazy = kind !== "number" && next !== undefined && slotKind(next) === "message";
+    if (lazy) beforeMessage = true;
     const wide = kind === "label" || kind === "message" || kind === "list";
-    const words = wide
-      ? lazy
-        ? sources.lazyLabel
-        : sources.label
-      : lazy
-        ? sources.lazyName
-        : sources.name;
+    const words = wide ? sources.label : sources.name;
+    const fewestWords = lazy ? (wide ? sources.lazyLabel : sources.lazyName) : words;
     source += kind === "number" ? NUMBER_SOURCE : words;
     groupedSource += kind === "number" ? groupedNumber : words;
+    fewestSource += kind === "number" ? NUMBER_SOURCE : fewestWords;
+    fewestGroupedSource += kind === "number" ? groupedNumber : fewestWords;
     slots.push(name);
     groups.push(++group);
     last = match.index + match[0].length;
@@ -699,6 +710,8 @@ function compileAlternative(
   addLiteral(en.slice(last));
   source += "$";
   groupedSource += "$";
+  fewestSource += "$";
+  fewestGroupedSource += "$";
 
   if (slots.length === 0) {
     throw new Error(`"${en}": a template needs at least one placeholder`);
@@ -737,6 +750,13 @@ function compileAlternative(
     regex: new RegExp(source),
     indexed: new RegExp(source, "d"),
     grouped: pluralSlot === null ? null : new RegExp(groupedSource, "d"),
+    fewest: beforeMessage
+      ? {
+          regex: new RegExp(fewestSource),
+          indexed: new RegExp(fewestSource, "d"),
+          grouped: pluralSlot === null ? null : new RegExp(fewestGroupedSource, "d"),
+        }
+      : null,
     slots,
     groups,
     repeats,
@@ -977,16 +997,35 @@ export function compilePatterns(
       if (messagesOnly && pattern.messageSlots.length === 0) continue;
       if (pattern.anchor.length > 0 && !key.includes(pattern.anchor)) continue;
       if (grouped && pattern.grouped === null) continue;
-      const found = (grouped ? pattern.grouped! : source === undefined ? pattern.regex : pattern.indexed).exec(key);
+      const regexOf = (of: Pick<CompiledPattern, "regex" | "indexed" | "grouped">) =>
+        grouped ? of.grouped! : source === undefined ? of.regex : of.indexed;
+      let found = regexOf(pattern).exec(key);
       if (found === null) continue;
+      // A template that starts with a `{label}` reads only one of bb's
+      // strings there (its first piece).
+      const leads = (match: RegExpExecArray) => {
+        if (pattern.leadingLabel === null || labels === undefined) return true;
+        const value = match[pattern.groups[pattern.slots.indexOf(pattern.leadingLabel)]!]!;
+        return labels.has(piecesOf(value)[0]!);
+      };
+      // A slot right before a `{message}`: where its longest and its
+      // shortest reading both hold, bb's words between the two stand in the
+      // name (a file "Plan: Q4.pdf") or in the message ("ssh exited 1 ·
+      // Retry") and the key does not tell which. The template claims the
+      // label and leaves it as bb wrote it, as for a message it cannot hold.
+      if (pattern.fewest !== null) {
+        const shortest = regexOf(pattern.fewest).exec(key)!;
+        if (pattern.groups.some((group) => shortest[group] !== found![group])) {
+          const longestLeads = leads(found);
+          if (longestLeads && leads(shortest)) return null;
+          if (!longestLeads) found = shortest;
+        }
+      }
       // The values as the key reads them pick the plural form and the
       // leading label; what passes through comes from `source`.
       const values = new Map<string, string>();
-      pattern.slots.forEach((name, index) => values.set(name, found[pattern.groups[index]!]!));
-      if (pattern.leadingLabel !== null) {
-        const first = piecesOf(values.get(pattern.leadingLabel)!)[0]!;
-        if (labels !== undefined && !labels.has(first)) continue;
-      }
+      pattern.slots.forEach((name, index) => values.set(name, found![pattern.groups[index]!]!));
+      if (!leads(found)) continue;
       // What passes through comes from bb's text, where a value must still
       // be one line within its slot's limit: the key's single space may
       // stand for a line break or a long run of spaces (#141).

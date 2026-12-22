@@ -413,7 +413,7 @@
  },
  {
   "en": "Sending after bb restarts to update",
-  "de": "Wird nach dem Update-Neustart von bb gesendet"
+  "de": "Wird nach dem bb-Update gesendet"
  },
  {
   "en": "Sending when the thread stops",
@@ -581,7 +581,7 @@
  },
  {
   "en": "Turn didn't start · sends on the next turn",
-  "de": "Runde nicht gestartet · wird in der nächsten Runde gesendet"
+  "de": "Nicht gestartet · in der nächsten Runde"
  },
  {
   "en": "Type a message before submitting it.",

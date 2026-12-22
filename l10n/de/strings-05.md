@@ -815,7 +815,7 @@
 | Send to main thread | An den Haupt-Thread senden | plugin side-chat (label, title) | `src/bb-0.50-32.json` |
 | Send voice input | Spracheingabe senden | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | Sender thread unavailable | Absender-Thread nicht verfügbar | index (text) | `src/bb-0.50-04.json` |
-| Sending after bb restarts to update | Wird nach dem Update-Neustart von bb gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
+| Sending after bb restarts to update | Wird nach dem bb-Update gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
 | Sending response… | Antwort wird gesendet… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.50-32.json` |
 | Sending when the thread stops | Wird gesendet, wenn der Thread stoppt | thread-detail (text) | `src/bb-0.50-23.json` |
 | Sending… | Wird gesendet… | QueuedMessagesList (text) | `src/bb-0.50-19.json` |

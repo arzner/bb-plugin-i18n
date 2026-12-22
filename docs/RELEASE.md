@@ -748,10 +748,13 @@ drawer and a thread's long-press menu). Both follow the same rules:
   height and the height its text needs ("40px high, needs 60px"), since
   its widths are the same, and both where its width cuts it too (#382).
   bb's status in a queued message's row is measured like any label
-  (#352), though no screen of the check queues a message: check a longer
-  translation of one by hand at 390px. A skills.sh description in the skills
+  (#352), though no screen of the check queues a message yet (#393): check a
+  longer translation of one by hand at 390px. A skills.sh description in the skills
   registry is no label of bb's and has no entry (README, Known
-  limitations): one clipped there means an entry crept in; drop it.
+  limitations): one clipped there means an entry crept in. Look the
+  key up in `dict/source/bb-app.jsonl` and the templates first: drop the
+  entry only where it is none of bb's strings (a description that
+  equals one of bb's labels, or a template's text, keeps its entry).
 - **Clipped placeholders**: the same for the translated placeholder of an
   empty input or textarea, measured with its font against the room Chrome
   gives it (an input's width, a textarea's lines), counted only where the

@@ -965,7 +965,7 @@
 | Try reloading it. | Попробуй перезагрузить. | ToolsView (text) | `src/bb-0.50.json` |
 | Turn bb into | Преврати bb в | ToolsView (headlineLead) | `src/wave2-01.json` |
 | Turn bb into … | Преврати bb в… |  | `src/wave2-07.json` |
-| Turn didn't start · sends on the next turn | Ход не начался · отправится в следующем ходе | thread-detail (text) | `src/bb-0.50.json` |
+| Turn didn't start · sends on the next turn | Ход не начался · уйдёт со следующим | thread-detail (text) | `src/bb-0.50.json` |
 | Turn failed | Ход завершился с ошибкой | thread-detail (text) | `src/bb-0.52-01.json` |
 | Turn finished — reply needed | Ход завершён — нужен ответ |  | `core.json` |
 | Turn is not steerable | Этот ход нельзя направить |  | `src/wave2-11.json` |
