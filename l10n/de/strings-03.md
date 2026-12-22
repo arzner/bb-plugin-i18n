@@ -282,6 +282,7 @@
 | Free, open source, and local-first. Install in under a minute. | Kostenlos, Open Source und local-first. In unter einer Minute installiert. |  | `src/bb-0.50-08.json` |
 | Fresher models, cross-provider questions | Neuere Modelle, Fragen über Anbieter hinweg | SettingsView (headline) | `src/bb-0.50-20.json` |
 | From | Von | QueuedMessagesList (text) | `src/bb-0.50-19.json` |
+| From | Von<br>*only as the word of bb's markup "queued-sender"* | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word | `context.json` |
 | From a terminal: | Aus einem Terminal: | plugin bb-account (text) | `src/bb-0.50-28.json` |
 | Frontend Parent | Übergeordnetes Frontend |  | `src/bb-0.50-08.json` |
 | Full | Voll | thread-and-compose (text) | `src/bb-0.50-16.json` |

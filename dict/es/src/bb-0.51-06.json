@@ -173,7 +173,7 @@
  },
  {
   "en": "Sending when the thread stops",
-  "es": "Se enviará cuando el hilo se detenga"
+  "es": "Se enviará al parar el hilo"
  },
  {
   "en": "Sending…",

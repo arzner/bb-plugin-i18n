@@ -991,6 +991,7 @@ again." after the link "Get a new code" of a rejected pairing.
 | Split left, right, top, bottom (drop zones, next to "Move left": «Mover a la izquierda») | «Dividir a la izquierda», «… a la derecha», «Dividir arriba», «Dividir abajo» |
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | «Cerrar la pestaña «README.md»», «Contraer «Plan»» |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | «De Fix the login», «Respuesta a la pregunta «Database»» |
+| a queued message's row (#389, #390, #399): bb's "From" before the sender (the words of the hint "From {name}"), a system notice ("&lt;thread&gt; finished"), the countdown after a scheduled send ("in 5m") and bb's words of a retry's status ("held by &lt;plugin&gt; · &lt;reason&gt;", "retrying at &lt;time&gt;", "attempt 2"); the thread, the tool, the path, the plugin and the reasons as written | «De Fix the login», «Fix the login terminó» as in the timeline, «Resultado de Bash entregado», «en 5 min», «retenido por Tasks · …», «reintento a las 17:30», «se reanuda a las 17:30», «intento 2»; a status there is no longer than its English where it can be: «Envío: 17:30», «Se enviará al parar el hilo», «Esperando el inicio del turno» |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | «studio-mac desconectado», as bb's own «Host desconectado» |
 
 ## A workflow's card and panel: progress, count of agents (#364, #366)

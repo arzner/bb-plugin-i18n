@@ -806,7 +806,7 @@
 | Sender thread unavailable | Тред відправника недоступний | index (text) | `src/bb-0.51-06.json` |
 | Sending after bb restarts to update | Надішлеться після оновлення bb | thread-detail (text) | `src/bb-0.51-06.json` |
 | Sending response… | Надсилання відповіді… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-10.json` |
-| Sending when the thread stops | Надішлеться, коли тред зупиниться | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sending when the thread stops | Після зупинки треду | thread-detail (text) | `src/bb-0.51-06.json` |
 | Sending… | Надсилання… | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Sends | Надсилання | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-06.json` |
 | Sent | Надіслано | thread-detail (text) | `src/bb-0.51-06.json` |

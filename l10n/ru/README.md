@@ -56,10 +56,10 @@ generated from the dictionary files named in the column File by
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 594 |
-| hints with the name their place shows | 136 |
+| hints with the name their place shows | 154 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 31 |
+| context-dependent translations | 32 |
 | sentences translated as one unit | 107 |
 | window titles | 40 |
 
@@ -438,8 +438,8 @@ examples of the numbers it is used for.
 | `{n}`/`{n2}` complete | Выполнено: `{n}`/`{n2}` |
 | `{n}`/`{n2}` steps done | Выполнено шагов: `{n}`/`{n2}` |
 | Retry failed turn from {label} | Повторить сбойный ход ({label}) |
-| Scheduled for {label} | Запланировано на {label} |
-| Scheduled for Tomorrow `{name}` | Запланировано на завтра, `{name}` |
+| Scheduled for {label} | Отправка в {label} |
+| Scheduled for Tomorrow `{name}` | Отправка завтра в `{name}` |
 | Held by `{name}` · {message} | Удерживает `{name}` · {message} |
 | Waiting for `{name}` to be ready | Ожидание готовности `{name}` |
 | Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | Владелец изменён у тредов: `{n}` |
@@ -788,7 +788,25 @@ in its place, never for another label of the same shape.
 | `{name}` tab actions | the close button of a tab in a thread's panel and the tab's context menu (the tab's label as the tab shows it) | Действия с вкладкой «`{name}`» |
 | Close `{name}` | the close button of a tab in a thread's panel and the tab's context menu (the tab's label as the tab shows it) | Закрыть вкладку «`{name}`» |
 | Collapse `{name}` | the button that folds a card's body (the card's title as its toggle shows it) | Свернуть «`{name}`» |
-| From `{name}` | the sender of a queued message, its hint (the thread that sent it, or bb's "Agent") | Отправитель: `{name}` |
+| From `{name}` | the sender of a queued message, its hint (the thread that sent it, or bb's "Agent") | От: `{name}` |
+| `{name}` finished | a system notice in a queued message's row, its text and its hint (the thread's title, the tool's name or the path, read from the notice by its icon's kind) | `{name}` завершено |
+| `{name}` failed | a system notice in a queued message's row, its text and its hint (the thread's title, the tool's name or the path, read from the notice by its icon's kind) | `{name}` завершено с ошибкой |
+| `{name}` was interrupted | a system notice in a queued message's row, its text and its hint (the thread's title, the tool's name or the path, read from the notice by its icon's kind) | `{name}` прервано |
+| `{name}` needs attention | a system notice in a queued message's row, its text and its hint (the thread's title, the tool's name or the path, read from the notice by its icon's kind) | `{name}` требует внимания |
+| `{name}` assigned to you | a system notice in a queued message's row, its text and its hint (the thread's title, the tool's name or the path, read from the notice by its icon's kind) | `{name}` назначено тебе |
+| `{name}` unassigned | a system notice in a queued message's row, its text and its hint (the thread's title, the tool's name or the path, read from the notice by its icon's kind) | `{name}` назначение снято |
+| Delivered `{name}` result | a system notice in a queued message's row, its text and its hint (the thread's title, the tool's name or the path, read from the notice by its icon's kind) | Доставлен результат `{name}` |
+| Continued in `{name}` | a system notice in a queued message's row, its text and its hint (the thread's title, the tool's name or the path, read from the notice by its icon's kind) | Продолжено в `{name}` |
+| in `{name}`s | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | через `{name}` с |
+| in `{name}`m | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | через `{name}` мин |
+| in `{name}`h | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | через `{name}` ч |
+| in `{name}`d | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | через `{name}` дн. |
+| attempt `{name}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | попытка `{name}` |
+| retrying at `{name}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | повтор в `{name}` |
+| retrying at Tomorrow `{name}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | повтор завтра в `{name}` |
+| resuming at `{name}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | продолжение в `{name}` |
+| resuming at Tomorrow `{name}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | продолжение завтра в `{name}` |
+| held by `{name}` · `{name2}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | удерживает `{name}` · `{name2}` |
 | `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | Ответ на вопрос «`{name}`» |
 | Open in `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Открыть в `{name}` |
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Открыть с помощью `{name}` |
@@ -920,6 +938,7 @@ else the string's own row applies.
 | API key | inside an element with aria-label "Signed in" | Ключ | bb harness: the placeholder of a model provider's API key form (one row with Save and Cancel that does not wrap), in its list "Signed in"; the general entry does not fit the field on a 390 px phone (#336). Elsewhere "API key" (the Account Pooler's account kind, the plugin API docs) keeps the general entry |
 | elapsed | as the word of bb's markup "workflow-run-time" | с запуска | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" |
 | total | as the word of bb's markup "workflow-run-time" | всего | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
+| From | as the word of bb's markup "queued-sender" | От: | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word |
 
 ## Sentences translated as one unit
 

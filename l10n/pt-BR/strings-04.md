@@ -808,7 +808,7 @@
 | Sender thread unavailable | Conversa remetente indisponível | index (text) | `src/bb-0.51-06.json` |
 | Sending after bb restarts to update | Será enviada após o bb atualizar | thread-detail (text) | `src/bb-0.51-06.json` |
 | Sending response… | Enviando resposta… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-10.json` |
-| Sending when the thread stops | Enviada quando a conversa parar | thread-detail (text) | `src/bb-0.51-06.json` |
+| Sending when the thread stops | Envio ao parar a conversa | thread-detail (text) | `src/bb-0.51-06.json` |
 | Sending… | Enviando… | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Sends | Envia | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-06.json` |
 | Sent | Enviada | thread-detail (text) | `src/bb-0.51-06.json` |

@@ -8,8 +8,8 @@ import { describe, expect, it } from "vitest";
 import { PROTECTED_BESIDES_QUEUED_ROW, PROTECTED_SELECTOR, TRAILING_PUNCTUATION, translateValue } from "../src/translate.ts";
 import { queuedArea } from "../src/queued-status.ts";
 import { DATA_LINE_LABELS } from "../src/approval-card.ts";
-import { CONTEXT, DICTIONARIES, PATTERNS, ROWS } from "../src/dictionaries/index.ts";
-import { dictionaryFor, patternsFor, rowsFor } from "../src/engine.ts";
+import { CONTEXT, DICTIONARIES, NAME_HINTS, PATTERNS, ROWS } from "../src/dictionaries/index.ts";
+import { dictionaryFor, nameHintsFor, patternsFor, rowsFor } from "../src/engine.ts";
 import * as patternsModule from "../src/patterns.ts";
 import * as rowsModule from "../src/rows.ts";
 import { engineSource, queuedSource } from "./livecheck-engine.mjs";
@@ -53,6 +53,11 @@ import {
   templatePairSources,
   translationMatcher,
   screenRoutes,
+  checksQueue,
+  queuedStatusClips,
+  QUEUE_SCREEN_STEPS,
+  QUEUE_STATUSES,
+  QUEUE_SCREENS,
   slug,
   templateSources,
   translatedMatcher,
@@ -573,9 +578,13 @@ describe("queuedSource and the page's protected areas (#352)", () => {
       expect(window.__i18nProtected(element), element.outerHTML).toBe(queuedArea(element, areas));
     }
     const at = (id) => window.__i18nProtected(document.getElementById(id));
-    // bb's status in a row is scored and measured, the rest of the row not.
-    expect(["wait", "sending", "retry", "superseded", "header-wait", "label"].map(at)).toEqual([false, false, false, false, false, false]);
-    expect(["cell", "wait-countdown", "from", "failed", "retry-wait", "skipped", "code"].map(at)).toEqual([true, true, true, true, true, true, true]);
+    // bb's words in a row are scored and measured, the rest of the row
+    // not: the countdown and a retry's status by their place (#390), and a
+    // "From" outside a sender's line is none (#389).
+    expect(["wait", "sending", "retry", "superseded", "header-wait", "label", "wait-countdown", "retry-wait"].map(at)).toEqual([
+      false, false, false, false, false, false, false, false,
+    ]);
+    expect(["cell", "from", "failed", "skipped", "code"].map(at)).toEqual([true, true, true, true, true]);
   });
 
   it("is none without the plugin's module", () => {
@@ -1627,5 +1636,109 @@ describe("spellingsOf and exactText", () => {
   it("quote a label for an attribute selector", () => {
     const { document } = new JSDOM('<!doctype html><body><button aria-label=\'Say "hi" \\ bye\'></button></body>').window;
     expect(document.querySelectorAll(`[aria-label="${cssString('Say "hi" \\ bye')}"]`)).toHaveLength(1);
+  });
+});
+
+describe("a queued message's row on the page of the shipped dictionaries (#389, #390)", () => {
+  describe.each(Object.keys(PATTERNS))("in %s", (locale) => {
+    // What tools/livecheck.mjs gives the page: the places it reads on a screen.
+    const inputs = pageInputs({
+      dictionary: DICTIONARIES[locale],
+      context: CONTEXT[locale],
+      patterns: PATTERNS[locale],
+      rows: ROWS[locale],
+      placed: NAME_HINTS[locale].filter(({ place }) => place === "queued-notice" || place === "queued-wait"),
+      punctuation: TRAILING_PUNCTUATION.source,
+      rules: workSummaryRules(locale),
+      locale,
+    });
+    const isTranslated = translatedMatcher(inputs);
+    const isTranslation = translationMatcher(inputs);
+    const hints = nameHintsFor(locale);
+
+    it.each([
+      ["queued-wait", "in 5m", ["5"]],
+      ["queued-wait", "in 12h", ["12"]],
+      ["queued-wait", "attempt 2", ["2"]],
+      ["queued-notice", "Review translations finished", ["Review translations"]],
+      ["queued-notice", "Delivered Bash result", ["Bash"]],
+    ])("counts what the plugin writes for %s %j as its translation", (place, english, names) => {
+      const written = hints.translate(place, english, names);
+      expect(written, english).not.toBeNull();
+      expect(isTranslated(written), written).toBe(true);
+      expect(isTranslation(english, written), written).toBe(true);
+      // Not another countdown's.
+      expect(isTranslation("in 7m", written)).toBe(false);
+    });
+
+    it("counts the sender's From as a translation by its context entry", () => {
+      const lead = CONTEXT[locale].find((entry) => entry.en === "From" && entry.value === "queued-sender").text;
+      expect(isTranslated(lead), lead).toBe(true);
+      expect(isTranslation("From", lead), lead).toBe(true);
+    });
+  });
+});
+
+describe("the queue's screens (#393)", () => {
+  it("are asked for beside the routes, or come with every default route", () => {
+    expect(checksQueue([])).toBe(true);
+    expect(checksQueue(["/settings"])).toBe(false);
+    expect(checksQueue([QUEUE_SCREENS])).toBe(true);
+    expect(screenRoutes([QUEUE_SCREENS, "/settings"])).toEqual(["/settings"]);
+    expect(screenRoutes([QUEUE_SCREENS])).toEqual([]);
+    expect(screenRoutes([])).not.toContain(QUEUE_SCREENS);
+  });
+
+  it("measure each of bb's statuses in a copy of the first row's line, beside the countdown where bb shows one", () => {
+    const { window } = new JSDOM(
+      `<!doctype html><body><ul><li data-queued-message-row=""><div><div class="min-w-0 flex-1">` +
+        `<div data-queued-message-metadata="" class="flex"><span data-queued-message-wait=""><svg data-icon="TimeSchedule"></svg>` +
+        `<span id="status" class="min-w-0 truncate">Geplant für 5:30 PM</span><span id="countdown" class="shrink-0 tabular-nums">· in 1 Std.</span></span></div>` +
+        `</div></div></li></ul></body>`,
+    );
+    const { document } = window;
+    // No layout in jsdom: a status clips past 20 characters, 12 beside the countdown.
+    const seen = [];
+    window.__i18nClipped = (box) => box.scrollWidth > box.clientWidth;
+    window.__i18nClipSize = (box) => ({ width: box.clientWidth, needed: box.scrollWidth });
+    for (const name of ["clientWidth", "scrollWidth"]) {
+      Object.defineProperty(window.HTMLElement.prototype, name, {
+        configurable: true,
+        get() {
+          if (!this.classList.contains("truncate")) return 0;
+          const countdown = this.parentElement.querySelector(".tabular-nums");
+          const beside = countdown !== null && countdown.style.display !== "none";
+          seen.push([this.textContent, beside]);
+          return name === "clientWidth" ? (beside ? 12 : 20) : this.textContent.length;
+        },
+      });
+    }
+    window.getComputedStyle = () => ({ overflowX: "hidden", textOverflow: "ellipsis", overflowY: "visible" });
+    const statuses = [
+      { english: "Scheduled for 5:30", text: "Geplant 5:30", countdown: true },
+      { english: "Scheduled for 5:30 PM", text: "Geplant für 5:30 PM", countdown: true },
+      { english: "Waiting for turn", text: "Warte auf den Start der Runde", countdown: false },
+      { english: "Sending when the thread stops", text: "Versand beim Stopp des Threads", countdown: false },
+    ];
+    const clipped = runInNewContext(`(${queuedStatusClips})(statuses, document)`, { statuses, document, window, getComputedStyle: window.getComputedStyle });
+    // Clipped where the English fits; not where it is cut itself.
+    expect(clipped).toEqual([{ text: "Warte auf den Start der Runde", english: "Waiting for turn", width: 20, needed: 29 }]);
+    expect(seen.some(([text, beside]) => text === "Geplant 5:30" && beside)).toBe(true);
+    expect(seen.some(([text, beside]) => text === "Warte auf den Start der Runde" && !beside)).toBe(true);
+    // The row stays as it was, and the copy is gone.
+    expect(document.getElementById("status").textContent).toBe("Geplant für 5:30 PM");
+    expect(document.getElementById("countdown").style.display).toBe("");
+    expect(document.querySelectorAll("[data-queued-message-metadata]")).toHaveLength(1);
+    expect(runInNewContext(`(${queuedStatusClips})([], document)`, { document: new JSDOM("<p></p>").window.document })).toEqual([]);
+  });
+
+  it("measure every wait status of bb's, scheduled ones beside the countdown", () => {
+    expect(QUEUE_STATUSES.filter(({ countdown }) => countdown).map(({ english }) => english)).toEqual([
+      "Scheduled for 5:30 PM",
+      "Scheduled for Tomorrow 5:30 PM",
+    ]);
+    expect(QUEUE_STATUSES).toHaveLength(12);
+    expect(QUEUE_SCREEN_STEPS.folded.scope).toBe("header[data-queued-messages-mode]");
+    expect(QUEUE_SCREEN_STEPS.open.scope).toBe("[data-queued-message-row]");
   });
 });

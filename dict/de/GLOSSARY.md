@@ -850,6 +850,7 @@ again." after the link "Get a new code" of a rejected pairing.
 | Click to … (a tooltip's hint) | „Zum … klicken“, as „Zum Einklappen klicken“ |
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353: the tab's label and the card's title as they show it) | „Tab „README.md“ schließen“, „„Plan“ einklappen“ |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | „Von Fix the login“, „Antwort auf Frage „Database““, like bb's „Antwort auf Frage 2“ |
+| a queued message's row (#389, #390, #399): bb's "From" before the sender (the words of the hint "From {name}"), a system notice ("&lt;thread&gt; finished"), the countdown after a scheduled send ("in 5m") and bb's words of a retry's status ("held by &lt;plugin&gt; · &lt;reason&gt;", "retrying at &lt;time&gt;", "attempt 2"); the thread, the tool, the path, the plugin and the reasons as written | „Von Fix the login“, „Fix the login fertig“ as in the timeline, „Ergebnis von Bash zugestellt“, „in 5 Min.“, „Tasks hält zurück · …“, „neuer Versuch um 17:30“, „Fortsetzung um 17:30“, „Versuch 2“; a status there is no longer than its English where it can be: „Versand bei Thread-Stopp“ |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | „studio-mac getrennt“, as bb's own „Host getrennt“ |
 
 ## A workflow's card and panel: progress, count of agents (#364, #366)

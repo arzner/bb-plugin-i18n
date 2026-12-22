@@ -80,6 +80,26 @@ const SHAPES: readonly (readonly [string, NameHintEntry["place"]])[] = [
   ["Refresh {name}", "marketplace"],
   ["Remove {name}", "marketplace"],
   ["Reorder {name}", "sortable"],
+  // #389, #390: a queued message's system notice, its countdown and bb's
+  // words of a retry's status.
+  ["{name} finished", "queued-notice"],
+  ["{name} failed", "queued-notice"],
+  ["{name} was interrupted", "queued-notice"],
+  ["{name} needs attention", "queued-notice"],
+  ["{name} assigned to you", "queued-notice"],
+  ["{name} unassigned", "queued-notice"],
+  ["Delivered {name} result", "queued-notice"],
+  ["Continued in {name}", "queued-notice"],
+  ["in {name}s", "queued-wait"],
+  ["in {name}m", "queued-wait"],
+  ["in {name}h", "queued-wait"],
+  ["in {name}d", "queued-wait"],
+  ["attempt {name}", "queued-wait"],
+  ["retrying at {name}", "queued-wait"],
+  ["retrying at Tomorrow {name}", "queued-wait"],
+  ["resuming at {name}", "queued-wait"],
+  ["resuming at Tomorrow {name}", "queued-wait"],
+  ["held by {name} · {name2}", "queued-wait"],
 ];
 
 const RU: readonly NameHintEntry[] = [

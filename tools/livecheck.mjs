@@ -41,8 +41,16 @@
  * only)" in report.md, screenshots <locale>/dialog-*.png) and never reach
  * the coverage of the screens or the CI gate.
  *
+ * The queue's screens (#393): on its throwaway bb the check queues two
+ * messages on a placeholder thread of its own, scheduled two hours on, and
+ * checks the queue folded (`queue`) and open (`queue-open`), each scored
+ * inside the queue only, in both layouts; then it measures each of bb's
+ * statuses of a waiting message in the first row (`queue-statuses`, a
+ * status cut where bb's English fits counts as a clipped label). Without
+ * routes on the command line, or with the word `queue` among them.
+ *
  * Usage:
- *   node tools/livecheck.mjs [options] [route…]
+ *   node tools/livecheck.mjs [options] [route…] [queue]
  *
  *   --locale <l,l>       languages to check (default: every dictionary in
  *                        src/dictionaries/); CI runs one language per job
@@ -154,6 +162,10 @@ import {
   EXPERIMENTS,
   LAYOUTS,
   OPEN_MENUS,
+  QUEUE_SCREEN_STEPS,
+  QUEUE_STATUSES,
+  checksQueue,
+  queuedStatusClips,
   exactText,
   menuItems,
   readSelect,
@@ -203,14 +215,23 @@ const {
   TRANSLATE_NO,
   TRANSLATE_YES,
   USER_CONTENT_SELECTOR,
+  translateValue,
 } = await import(
   pathToFileURL(join(root, "src", "translate.ts")).href
 );
 
 // How the engine tells and joins a work summary of several concepts (#280),
 // and the engine itself, for the page: it reads bb's English of one.
-const { workSummaryRules } = await import(pathToFileURL(join(root, "src", "patterns.ts")).href);
+const { compilePatterns, workSummaryRules } = await import(pathToFileURL(join(root, "src", "patterns.ts")).href);
+// bb's strings, which tell a template's leading label (src/engine.ts `patternsFor`).
+const { BB_STRINGS } = await import(pathToFileURL(join(root, "src", "dictionaries", "bb-strings.ts")).href);
 const engine = engineSource(root);
+/**
+ * The places of the name hints whose texts the plugin translates on a
+ * checked screen, read by the page like templates (`pageInputs`
+ * `placed`): a queued message's notice and the words of its wait.
+ */
+const SCREEN_PLACES = ["queued-notice", "queued-wait"];
 // Where the plugin leaves a text as written, as it reads it: bb's status in
 // a queued message's protected row is translated (#352).
 const protection = { source: queuedSource(root), areas: { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW } };
@@ -221,8 +242,10 @@ const dictionaries = {};
 const contextEntries = {};
 /** What each language's page script takes (`pageInputs`). */
 const inputs = {};
+/** bb's statuses of a queued message and what the plugin writes for each, per language (`queuedStatusClips`, #393). */
+const queueStatuses = {};
 for (const code of locales) {
-  const { default: dictionary, patterns = [], context = [], rows = [] } = await import(
+  const { default: dictionary, patterns = [], context = [], rows = [], nameHints = [] } = await import(
     pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href
   );
   dictionaries[code] = dictionary;
@@ -232,12 +255,23 @@ for (const code of locales) {
     context,
     patterns,
     rows,
+    // A queued message's notice and the words of its wait, which the
+    // plugin reads by their place (#389, #390).
+    placed: nameHints.filter(({ place }) => SCREEN_PLACES.includes(place)),
     punctuation: TRAILING_PUNCTUATION.source,
     rules: workSummaryRules(code),
     locale: code,
     engine,
     protection,
   });
+  // As the plugin reads them in a queued row (`translateValue` with its
+  // templates, engine.ts `patternsFor`).
+  const templates = compilePatterns(code, patterns, { labels: new Set(BB_STRINGS), workSummaries: true });
+  queueStatuses[code] = QUEUE_STATUSES.map(({ english, countdown }) => ({
+    english,
+    countdown,
+    text: translateValue(dictionary, english, templates) ?? english,
+  }));
 }
 
 const bbVersion =
@@ -809,6 +843,35 @@ function placeholderThread() {
   }
 }
 
+/** A person's messages of the queue's thread (#393): one reads like bb's status, and stays as written. */
+const QUEUED_TEXTS = ["Deploy the docs site", "Waiting for your reply"];
+
+/**
+ * A thread with queued messages for the queue's screens (#393), on the
+ * check's throwaway bb, CI's too: a placeholder thread, as for the phone's
+ * menu, and two messages scheduled two hours on (`thread tell --send-at`).
+ * bb queues each with "Scheduled for <time>" and the countdown "· in 1h",
+ * in its row and above the folded queue. A wait that bb sets itself (a
+ * machine to be ready, a plugin's hold) is out of reach; every status's
+ * translation is measured in the row instead (`queuedStatusClips`).
+ */
+function queueThread() {
+  try {
+    const { project, machine } = demoProject();
+    const created = bbJson([
+      "thread", "create", "--project", project, "--machine", machine,
+      "--provider", "pi", "--model", "livecheck-placeholder", "--title", "Queued messages",
+      "--prompt", "Reply with OK.",
+    ]);
+    for (const text of QUEUED_TEXTS) bbJson(["thread", "tell", created.id, text, "--send-at", "2h"]);
+    log(`thread ${created.id}: ${QUEUED_TEXTS.length} messages queued for the queue's screens`);
+    return { id: created.id, title: "Queued messages" };
+  } catch (error) {
+    problem(`thread of the queue's screens not set up: ${String(error.stderr ?? error).slice(0, 200)}`);
+    return null;
+  }
+}
+
 /** Waits until each thread is idle or `timeout` ("280s") is over, all at once. */
 function waitThreads(ids, timeout) {
   return Promise.all(
@@ -1117,7 +1180,7 @@ const cutPlaceholders = ({ placeholders = [] }) => (placeholders.length ? `  pla
  * `agentWords`: per agent thread, what the agent or its provider wrote into
  * the cards it waits on (`agentTexts`); its screens do not count them.
  */
-async function checkLocale(browser, code, threads, menuThread, agentWords) {
+async function checkLocale(browser, code, threads, menuThread, agentWords, queue = null) {
   const dir = join(values.out, code);
   mkdirSync(dir, { recursive: true });
   const result = { ...newLocaleResult(), compact: newLocaleResult() };
@@ -1261,6 +1324,34 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
         if (stuck) log(`${code} thread-${id}-expanded${suffix}: ${stuck} toggle(s) stayed collapsed`);
         await page.waitForTimeout(1500);
         await record(`thread-${id}-expanded`, false, agent);
+      }
+    }
+    // A thread's queue (#393): folded, then open, and every status of bb's
+    // measured in its first row.
+    if (shots && queue) {
+      const { folded, open, toggle, row, status } = QUEUE_SCREEN_STEPS;
+      // bb opens the queue where there is room (a desktop's composer), and
+      // folds it on a phone: folded first, its header shows the status.
+      const shown = async () => {
+        await page.waitForSelector(folded.scope, { state: "visible", timeout: 15000 });
+        const fold = page.locator(`${folded.scope} > button[aria-expanded="true"]`);
+        if ((await fold.count()) > 0) await fold.first().click({ timeout: 5000 });
+        await page.waitForSelector(status, { state: "visible", timeout: 15000 });
+        // The header bb renders anew is translated in the plugin's next pass.
+        await settle(page);
+      };
+      if (await visit(`/threads/${queue.id}`, folded.name, [], shown, folded.scope)) {
+        try {
+          await page.locator(toggle).first().click({ timeout: 5000 });
+          await page.waitForSelector(row, { state: "visible", timeout: 15000 });
+          await settle(page);
+          await record(open.name, false, [], open.scope);
+          const clipped = await page.evaluate(queuedStatusClips, queueStatuses[code]);
+          noteClipped(target, `queue-statuses${suffix}`, clipped);
+          log(`${code} ${`queue-statuses${suffix}`.padEnd(52)} ${QUEUE_STATUSES.length} statuses measured, clipped ${clipped.length}`);
+        } catch (error) {
+          problem(`${code} ${open.name}@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
+        }
       }
     }
     if (phone) await checkPhoneMenus(page, code, menuThread, record);
@@ -1836,13 +1927,16 @@ try {
   // The phone's long-press menu needs a thread row; any thread does. A running
   // --base instance is not changed: the first row in its drawer is used.
   const menuThread = threads[0] ?? (bb ? placeholderThread() : null);
+  // A thread's queue (#393): on the check's own bb only, with every route
+  // or when asked for.
+  const queue = bb && checksQueue(positionals) ? queueThread() : null;
   // What the agents wrote into the cards they wait on (the question of
   // "Question"), read once: their screens do not count it.
   const agentWords = new Map(threads.map(({ id }) => [id, agentTexts(pendingOf(id))]));
   for (const [id, texts] of agentWords) {
     if (texts.length) log(`thread ${id}: ${texts.length} text(s) of the agent not counted: ${texts.map((text) => JSON.stringify(text)).join(", ")}`);
   }
-  for (const code of locales) results[code] = await checkLocale(browser, code, threads, menuThread, agentWords);
+  for (const code of locales) results[code] = await checkLocale(browser, code, threads, menuThread, agentWords, queue);
   if (values.shots) await marketplaceShots(browser, threads);
   // The dialogs come after every screen and screenshot: what they need never
   // shows on one.

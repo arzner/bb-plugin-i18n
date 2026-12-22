@@ -828,6 +828,7 @@
 | Free space | 可用空間 |  | `src/claude-code-context.json` |
 | Fresher models, cross-provider questions | 更新穎的模型，跨提供者提問 | SettingsView (headline) | `src/bb-0.51-03.json` |
 | From | *kept in English on purpose* | QueuedMessagesList (text) | `src/bb-0.51-03.json` |
+| From | 來自<br>*only as the word of bb's markup "queued-sender"* | bb's "From" before the sender of a queued message in its row (QueuedMessagesList \`Ut\`, #389), in the words of the line's hint "From {name}" (patterns.json, place queued-sender); the general "From" is another place's word | `context.json` |
 | From a terminal: | 在終端機中： | plugin bb-account (text) | `src/bb-0.51-09.json` |
 | Full | 完整 | thread-and-compose (text) | `src/bb-0.51-03.json` |
 | Full Access | 完整存取 | plugin plugin-api-docs, plugin tasks, thread-and-compose (text, full, label) | `src/bb-0.51-03.json` |

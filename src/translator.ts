@@ -51,7 +51,19 @@ import {
 import { BB_TOOL_DONE_LABELS } from "./dictionaries/bb-strings.js";
 import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
 import { joinRowStatus, joinSummaryStatus, splitSummaryStatus } from "./summary-status.js";
-import { QUEUED_ROW, QUEUED_WAIT, queuedArea } from "./queued-status.js";
+import {
+  countdownNumber,
+  QUEUED_ANY_WAIT,
+  QUEUED_NOTICE,
+  QUEUED_ROW,
+  QUEUED_WAIT,
+  queuedArea,
+  queuedNotice,
+  queuedPlace,
+  readRetryStatus,
+  RETRY_HOLD,
+  type RetryStatus,
+} from "./queued-status.js";
 import {
   ACCOUNT_DIALOG_SELECTOR,
   ACCOUNT_PLAN_FALLBACKS,
@@ -808,6 +820,18 @@ const COLLAPSE_LEAD = "Collapse ";
  */
 const QUEUED_SENDER = "[data-queued-message-sender]";
 const QUEUED_SENDER_LEAD = "From ";
+/** bb's own sender of an agent's queued message without a thread (#389). */
+const QUEUED_AGENT = "Agent";
+/** What bb writes before its countdown after a scheduled send, a text of its own in bb's DOM (#390). */
+const COUNTDOWN_DOT = "· ";
+/** What bb joins the parts of a retry's status with (#390). */
+const RETRY_SEPARATOR = " · ";
+/** bb's day before a time tomorrow ("Tomorrow 5:30 PM", plugin-frontend `a_`). */
+const TOMORROW = "Tomorrow ";
+/** A queued message's row and a wait above the queue: where an element tells what a text of ours is (#352, #389, #390). */
+const QUEUED_AREA = `${QUEUED_ROW}, ${QUEUED_ANY_WAIT}`;
+/** Whether the text `node` is in a queued message's row or a wait above the queue (`QUEUED_AREA`). */
+const inQueuedArea = (node: Node): boolean => node.parentElement?.closest(QUEUED_AREA) != null;
 /**
  * The body of a card that folds (bb 0.52 plugin-frontend `p3`, #353): a
  * region named by its toggle, the button that folds it at its end (`m3`,
@@ -1937,6 +1961,8 @@ export class Translator {
           if (control !== null) this.queue.add(control);
           else if (!this.queueIconRow(target)) this.queueMentionRow(target);
           this.queueQueuedWait(target.parentElement);
+          // Above the queue a retry's wait is told by its icon (#390).
+          if (target.parentElement?.matches(QUEUED_ANY_WAIT) === true) this.queue.add(target.parentElement);
           continue;
         }
         // A link got or lost its address, an element a control's role: the
@@ -2666,13 +2692,28 @@ export class Translator {
       // tells, read by exact entries (and its place's) only there (#358,
       // #378, #380, #385).
       this.onePiece(node.parentElement) === null &&
-      !this.mayBeNamedText(english)
+      !this.mayBeNamedText(english) &&
+      // And one in a queued message's row or wait, where its element tells
+      // what it is (#352, #389, #390): a retry's wait by its row's cell
+      // and its icon, a notice by its icon.
+      !inQueuedArea(node)
     ) {
       return;
     }
     // A node the plugin tracks was found outside a protected area above.
     // bb's status of a queued message in its protected row is read (#352).
     if (!tracked && inProtectedArea(node.parentElement)) return;
+    // bb's words in a queued message's row and wait that only their place
+    // reads (#389, #390): a system notice, the sender's "From" and "Agent",
+    // the countdown, a retry's status. Looked at again wherever bb moves
+    // them.
+    const queued = this.queuedText(node, english);
+    if (queued !== undefined) {
+      const next = queued ?? (ours ? english : null);
+      if (next !== null) this.writeTranslation(node, english, next);
+      this.placedTexts.add(node);
+      return;
+    }
     // The tooltip of a button whose hint holds the name of its place (a
     // group's new-thread button: "New thread in <project>") repeats that
     // hint: it reads as the button's hint does (`tooltipHint`). The title
@@ -2889,7 +2930,10 @@ export class Translator {
         // A timeline row of one piece that no lead tells reads its `title`
         // as its piece (#358, #378, #380, #385): moved into one, or out of
         // one, the hint is read again.
-        !(attribute === "title" && (this.onePieceRow(element) !== null || this.rowHinted.has(element)))
+        !(attribute === "title" && (this.onePieceRow(element) !== null || this.rowHinted.has(element))) &&
+        // So is a queued message's system notice: its `title` reads as its
+        // text, by its icon (#389).
+        !(attribute === "title" && element.matches(QUEUED_NOTICE))
       ) {
         continue;
       }
@@ -2897,10 +2941,19 @@ export class Translator {
       // A hint around the name its place shows: translated by the place's
       // name hints only, or not at all (`nameHint`); a usage window's hints
       // by the panel's frames only, as a whole, or not at all (`usageHint`).
-      const usage = this.usageHint(element, attribute, english);
-      const mention = usage !== undefined ? undefined : this.mentionRowHint(element, attribute, english);
+      // A queued message's system notice: its `title` reads as its text
+      // (#389, `queuedHint`).
+      const queued = this.queuedHint(element, attribute, english);
+      const usage = queued !== undefined ? undefined : this.usageHint(element, attribute, english);
+      const mention = queued !== undefined || usage !== undefined ? undefined : this.mentionRowHint(element, attribute, english);
       let placed =
-        usage !== undefined ? usage : mention !== undefined ? mention : this.nameHint(element, attribute, english);
+        queued !== undefined
+          ? queued
+          : usage !== undefined
+            ? usage
+            : mention !== undefined
+              ? mention
+              : this.nameHint(element, attribute, english);
       // A timeline row of one piece with a leading icon (#358): its `title`
       // reads as the piece does, bb's duration after it as written.
       if (placed === undefined && !named) {
@@ -3853,6 +3906,135 @@ export class Translator {
     if (normalizeKey(last.textContent ?? "") !== normalizeKey(name)) return null;
     if (last.querySelector(MENTION) !== null) return { name };
     return { name, shown: (value) => resolveValue(this.dictionary, value, null).output ?? value };
+  }
+
+  /**
+   * The translation of `english`, the text `node` of bb's words in a
+   * queued message's row or wait that only their place reads (#389, #390,
+   * queued-status.ts `queuedPlace`), or `null` to keep it as written:
+   *
+   * - a system notice's text, by the entries of `queued-notice` around the
+   *   name the notice's icon tells (`queuedNotice`), or bb's notice
+   *   without a name by its templates and exact entries
+   *   (`queuedNoticeText`);
+   * - bb's "From" before a sender, by its context entry of the markup
+   *   `queued-sender` only (the exact entry "From" is another place's
+   *   word), and bb's "Agent" after it by its exact entry;
+   * - the countdown after a scheduled send, "in 5m" (with the "· " before
+   *   it where it is one text), by the entries of `queued-wait`;
+   * - a retry's status, bb's words in it by the entries of `queued-wait`,
+   *   the failed turn's reason, the plugin's name, its reason and the time
+   *   as written (`retryText`).
+   *
+   * `undefined` for any other text (bb's status in a row is a label, as
+   * above the queue), and for one the user's own entries translate as a
+   * whole.
+   */
+  private queuedText(node: Text, english: string): string | null | undefined {
+    const parent = node.parentElement;
+    if (parent === null) return undefined;
+    const place = queuedPlace(parent);
+    if (place === null || place === "status" || this.userLabel(node, parent, english)) return undefined;
+    const core = english.trim();
+    const edge = (output: string | null) =>
+      output === null ? null : english.slice(0, english.indexOf(core)) + output + english.slice(english.indexOf(core) + core.length);
+    switch (place) {
+      case "notice":
+        return edge(this.queuedNoticeText(parent.parentElement!, core, node));
+      case "sender-lead": {
+        const lead = resolveValue(this.dictionary, core, null, this.contextAt(node, parent));
+        return lead.via === "context" ? edge(lead.output) : null;
+      }
+      case "sender-agent":
+        return core === QUEUED_AGENT ? edge(resolveValue(this.dictionary, core, null).output) : null;
+      case "countdown": {
+        // bb's DOM holds "· " and "in 5m" as two texts of the span.
+        const dot = core.startsWith(COUNTDOWN_DOT) ? COUNTDOWN_DOT : "";
+        const time = core.slice(dot.length);
+        const number = countdownNumber(time);
+        const output = number === null ? null : (this.nameHints?.translate("queued-wait", time, number) ?? null);
+        return edge(output === null ? null : dot + output);
+      }
+      case "retry": {
+        // Above the queue only bb's icon tells a retry, which a plugin's
+        // hold may show as its own: a status of another shape is a label
+        // there. In a row the retry's cell tells it.
+        const status = readRetryStatus(core);
+        if (status === null) return parent.closest(QUEUED_ROW) === null ? undefined : null;
+        return edge(this.retryText(status));
+      }
+    }
+  }
+
+  /**
+   * The translation of the `title` of a queued message's system notice
+   * (`QUEUED_NOTICE`, #389), read as the notice's text is
+   * (`queuedNoticeText`):
+   * `null` to keep it as written; `undefined` for any other hint, and for
+   * one the user's own entries translate as a whole.
+   */
+  private queuedHint(element: Element, attribute: string, english: string): string | null | undefined {
+    if (attribute !== "title" || !element.matches(QUEUED_NOTICE) || element.closest(QUEUED_ROW) === null) return undefined;
+    if (this.userEntry(resolveValue(this.dictionary, english, null, this.contextAt(element, element)).entry)) return undefined;
+    return this.queuedNoticeText(element, english, element);
+  }
+
+  /**
+   * The translation of `english`, a queued message's system notice in its
+   * cell `notice` (its text, or its `title`; `self` the node it is read
+   * for), by the kind its icon tells (`queuedNotice`): around a name by the
+   * entries of `queued-notice`, the name whole as written; bb's notice
+   * without a name ("3 threads updated", "System Message") by its
+   * templates and exact entries. `null` to keep it as written.
+   */
+  private queuedNoticeText(notice: Element, english: string, self: Node): string | null {
+    const icon = notice.querySelector(":scope > [data-icon]")?.getAttribute("data-icon") ?? null;
+    const reading = queuedNotice(icon, english);
+    if (reading === null) return null;
+    if (reading === "label") return resolveValue(this.dictionary, english, this.templates, this.contextAt(self, notice)).output;
+    return this.nameHints?.translate("queued-notice", english, reading.name) ?? null;
+  }
+
+  /**
+   * A retry's status `status` (`readRetryStatus`) with bb's words in the
+   * language's, by the entries of `queued-wait`: "held by <plugin> ·
+   * <reason>" (every split of the plugin's name and its reason at bb's
+   * separator reading the same, else as written), "retrying at <time>"
+   * ("Tomorrow <time>" by its own entry where the language has one),
+   * "attempt <n>"; the failed turn's reason as written. `null` where none
+   * of bb's words has an entry.
+   */
+  private retryText(status: RetryStatus): string | null {
+    const hints = this.nameHints;
+    if (hints === null) return null;
+    let read = false;
+    const piece = (hint: string, output: string | null) => {
+      if (output !== null) read = true;
+      return output ?? hint;
+    };
+    const parts: string[] = [];
+    if (status.head !== null) parts.push(status.head);
+    if (status.hold !== null) {
+      const hint = `${RETRY_HOLD}${status.hold}`;
+      // The plugin's name and its reason may hold bb's separator too: the
+      // hold is read where every split gives one translation.
+      const pieces = status.hold.split(RETRY_SEPARATOR);
+      let output: string | null | undefined;
+      for (let at = 1; at < pieces.length && output !== null; at += 1) {
+        const names = [pieces.slice(0, at).join(RETRY_SEPARATOR), pieces.slice(at).join(RETRY_SEPARATOR)];
+        const split = hints.translate("queued-wait", hint, names);
+        output = output === undefined || output === split ? split : null;
+      }
+      parts.push(piece(hint, output ?? null));
+    }
+    if (status.time !== null) {
+      const hint = `${status.time.resuming ? "resuming" : "retrying"} at ${status.time.at}`;
+      const tomorrow = status.time.at.startsWith(TOMORROW) ? hints.translate("queued-wait", hint, status.time.at.slice(TOMORROW.length)) : null;
+      parts.push(piece(hint, tomorrow ?? hints.translate("queued-wait", hint, status.time.at)));
+    }
+    const attempt = `attempt ${status.attempt}`;
+    parts.push(piece(attempt, hints.translate("queued-wait", attempt, status.attempt)));
+    return read ? parts.join(RETRY_SEPARATOR) : null;
   }
 
   /**

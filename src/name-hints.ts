@@ -188,6 +188,21 @@
  *   holds only where its words split the message one way, and a
  *   reconnect's only around digits. No other template reads such a row:
  *   what else it shows is the provider's own message.
+ * - `queued-notice`: a system notice's text in a queued message's row
+ *   (#389, bb 0.52 QueuedMessagesList `Mt`, thread-detail `zL`) and its
+ *   cell's `title`: "<thread> finished", "<thread> assigned to you",
+ *   "Delivered <tool> result", "Continued in <path>"; `{name}` is the
+ *   thread's title, the tool's name or the path, read from the text by the
+ *   kind the notice's icon tells (queued-status.ts `queuedNotice`), so a
+ *   thread titled "Build failed" that finished is "Build failed".
+ * - `queued-wait`: bb's words in a queued message's wait (#390, `Pt`, in
+ *   its row and above the queue): the countdown after a scheduled send
+ *   ("in 5m", `{name}` the number) and the parts of a retry's status
+ *   ("held by <plugin> · <reason>", "retrying at <time>", "resuming at
+ *   Tomorrow <time>", "attempt <n>"), each read from the status by bb's
+ *   shape (queued-status.ts `readRetryStatus`); the failed turn's reason
+ *   before them stays as written, and so do the plugin's name and its
+ *   reason (`{name}`, `{name2}`) and the time.
  *
  * In the places of a machine's token, a checkout, an account, a connection, a skill, an
  * automation, a CSV table, a marketplace, a provider's notice, a panel's
@@ -238,6 +253,8 @@ export const NAME_PLACES = [
   "menu-item",
   "tool-row",
   "notice-row",
+  "queued-notice",
+  "queued-wait",
 ] as const;
 
 export type NamePlace = (typeof NAME_PLACES)[number];
@@ -271,6 +288,8 @@ const PLACE_NAMES: Readonly<Record<NamePlace, number>> = {
   "menu-item": 1,
   "tool-row": 1,
   "notice-row": 4,
+  "queued-notice": 1,
+  "queued-wait": 2,
 };
 
 /**
@@ -286,12 +305,16 @@ export const ADJACENT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["usage
 
 /**
  * The places whose names the translator reads from the hint itself, not
- * from the page: a warning's or an error's message (`notice-row`). Two
- * names there may stand with a mark of bb's between them and no word
- * ("<model> → <model>", "2/5"): the translator takes an entry only where
- * its words split the message one way (`readingsIn`).
+ * from the page: a warning's or an error's message (`notice-row`), a
+ * queued message's system notice and the parts of its wait
+ * (`queued-notice`, `queued-wait`, read by bb's shapes in
+ * queued-status.ts). Two names there may stand with a mark of bb's
+ * between them and no word ("<model> → <model>", "2/5", "held by <plugin>
+ * · <reason>"): the translator takes an entry only where its words split
+ * the message one way (`readingsIn`; a retry's hold where every split
+ * reads the same).
  */
-export const TEXT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["notice-row"]);
+export const TEXT_NAMES: ReadonlySet<NamePlace> = new Set<NamePlace>(["notice-row", "queued-notice", "queued-wait"]);
 
 /**
  * The names a place shows, in the order of its hints' `{name}`, `{name2}`,
@@ -334,7 +357,9 @@ export interface NameHintRules {
   ): string | null;
   /**
    * Whether `hint` has the words of an entry around some name, of any
-   * place but `notice-row` (whose messages `readNotice` reads). A hint the
+   * place but those whose names the translator reads from the text
+   * (`TEXT_NAMES`: `readNotice` reads a warning's message, queued-status.ts
+   * a queued message's notice and wait). A hint the
    * translator gave such a translation is looked at again where bb puts it:
    * moved out of its place, it gets its English back.
    */
@@ -451,6 +476,10 @@ export function describePlace(place: NamePlace): string {
       return "the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name)";
     case "notice-row":
       return "the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message)";
+    case "queued-notice":
+      return "a system notice in a queued message's row, its text and its hint (the thread's title, the tool's name or the path, read from the notice by its icon's kind)";
+    case "queued-wait":
+      return "a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written";
   }
 }
 
@@ -562,8 +591,10 @@ export function compileNameHints(entries: readonly NameHintEntry[]): NameHintRul
   // An entry without a `{label}` goes first: it spells the whole hint.
   for (const shapes of byPlace.values()) shapes.sort((left, right) => Number(left.slots.includes(LABEL)) - Number(right.slots.includes(LABEL)));
   // The prefilter of the places whose names the page gives: a warning's
-  // or an error's message is read by `readNotice`, never through `fits`.
-  const all = [...byPlace.entries()].flatMap(([place, shapes]) => (place === "notice-row" ? [] : shapes));
+  // or an error's message is read by `readNotice`, a queued message's
+  // notice and wait by bb's shapes (translator.ts `queuedText`), never
+  // through `fits`.
+  const all = [...byPlace.entries()].flatMap(([place, shapes]) => (TEXT_NAMES.has(place) ? [] : shapes));
   return {
     size: entries.length,
     entries: () => entries,

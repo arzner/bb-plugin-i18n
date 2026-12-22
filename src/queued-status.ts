@@ -1,29 +1,59 @@
 /**
- * bb's status of a queued message in the message's own row (#352), bb 0.52
- * QueuedMessagesList. The row is protected (`PROTECTED_SELECTOR` of
- * translate.ts), but these elements hold only bb's words, the same ones the
- * queue's header translates:
+ * bb's words in a queued message's own row (#352, #389, #390), bb 0.52
+ * QueuedMessagesList, and in a wait above the queue (the queue's header,
+ * `Ft`). The row is protected (`PROTECTED_SELECTOR` of translate.ts), but
+ * these elements hold only bb's words, or bb's words around a name or a
+ * value that their place tells (`queuedPlace`):
  *
- * - the wait (`Pt`, `[data-queued-message-wait]`), its status in its
- *   `truncate` span (thread-detail `MZ`): "Scheduled for Tomorrow 17:30",
- *   "Waiting for <machine> to be ready", "Held by <plugin> · <reason>",
- *   "Waiting for your reply"; a machine's or a plugin's name as written,
- *   the plugin's reason as a `{message}` reads (as written, unless it is
- *   one of bb's messages), as in the header. Not a failed turn's wait
- *   (`data-queued-message-failed`: the status is the failure's reason, a
- *   provider's error) nor a retry's (`queuedStatus`: the failed turn's
- *   reason comes first, bb's words after it, #390); the countdown after
- *   the status ("· in 5m") is not either (#390);
- * - the cell of a retry (`At`): bb's sentence ("Resume after bb
- *   restarted", "Retry failed turn from <time>") in a span with its
- *   `title`, the cell without one (a message's cell has a `title`,
- *   `QUEUED_MESSAGE_SELECTOR`, and its text no span with one);
- * - the label while bb sends, edits or deletes the message (`Ht`,
- *   `[data-queued-message-processing]`): "Sending…", "Editing…",
- *   "Deleting…".
+ * - `status`, bb's status of the message, read as the queue's header reads
+ *   it, by exact entries and templates:
+ *   - the wait (`Pt`, `[data-queued-message-wait]`), its status in its
+ *     `truncate` span (thread-detail `MZ`): "Scheduled for Tomorrow
+ *     17:30", "Waiting for <machine> to be ready", "Held by <plugin> ·
+ *     <reason>", "Waiting for your reply"; a machine's or a plugin's name
+ *     as written, the plugin's reason as a `{message}` reads (as written,
+ *     unless it is one of bb's messages), as in the header. Not a failed
+ *     turn's wait (`data-queued-message-failed`: the status is the
+ *     failure's reason, a provider's error) nor a retry's (`retry`);
+ *   - the cell of a retry (`At`): bb's sentence ("Resume after bb
+ *     restarted", "Retry failed turn from <time>") in a span with its
+ *     `title`, the cell without one (a message's cell has a `title`,
+ *     `QUEUED_MESSAGE_SELECTOR`, and its text no span with one);
+ *   - the label while bb sends, edits or deletes the message (`Ht`,
+ *     `[data-queued-message-processing]`): "Sending…", "Editing…",
+ *     "Deleting…".
+ * - `retry`, a retry's status in its wait (`MZ` for a retry): the failed
+ *   turn's reason, then bb's words, "held by <plugin> · <reason>",
+ *   "retrying at <time>" or "resuming at <time>", "attempt <n>", joined with
+ *   " · " (`readRetryStatus`). Only bb's words are translated, by the
+ *   entries of the place `queued-wait`; the failed turn's reason, the
+ *   plugin's name and its reason stay as written. In a row it is told by
+ *   the row's retry cell; above the queue, where there is none, by bb's
+ *   retry icon (`AZ`: `RotateCcw`) and its shape.
+ * - `countdown`, the countdown after a scheduled send (`DZ`, in a span of
+ *   its own after the status, "· " and "in 5m", two texts in bb's DOM), in
+ *   a row and above the queue: by the entries of `queued-wait` only, which
+ *   no other "in 5m" of bb's reads ("5m" may be five million tokens).
+ * - `notice`, a system notice's text (`Mt`, `[data-queued-message-system-
+ *   notice]`): bb's words around a thread's title, a tool's name or a path,
+ *   joined with spaces (thread-detail `zL`), "<title> finished",
+ *   "Delivered <tool> result", "Continued in <path>". The kind is told by
+ *   the notice's icon (`HL`), so a thread titled "Build failed" that
+ *   finished reads "Build failed" and "finished" (`queuedNotice`). Read by
+ *   the entries of the place `queued-notice`, the name whole as written;
+ *   bb's notices without a name ("3 threads updated", "System Message") by
+ *   their templates and exact entries. The notice's `title`, the same text,
+ *   reads the same way.
+ * - `sender-lead`, bb's "From" before a sender's name
+ *   (`[data-queued-message-sender]`): by its context entry of the markup
+ *   `queued-sender` only, the words of the line's hint "From {name}" (the
+ *   exact entry "From" is a word of other places).
+ * - `sender-agent`, bb's "Agent" for an agent's message without a thread
+ *   (a span of its own after "From"): by its exact entry, as the line's
+ *   hint names it. The thread that sent a message is a mention, protected.
  *
- * Only the text right inside these elements. The rest of the row stays
- * protected: the message, a system notice, the sender's line (#389).
+ * The rest of the row stays protected: the message and its cell's `title`,
+ * a failed turn's reason, a thread's mention.
  *
  * The module has no imports: the live check runs it in the page
  * (tools/livecheck-engine.mjs `queuedSource`), so it scores and measures
@@ -33,38 +63,73 @@
 /** The row of a queued message (QueuedMessagesList `Ut`), a protected area (translate.ts `PROTECTED_SELECTOR`). */
 export const QUEUED_ROW = "[data-queued-message-row]";
 
+/** A wait (`Pt`): in a row, or above the queue in its header (`Ft`). */
+const WAIT = "[data-queued-message-wait]";
+/** A wait's status, after its icon. */
+const WAIT_STATUS = `${WAIT} > span[class~="truncate"]`;
+/** The countdown after a scheduled send's status (`DZ`). */
+const COUNTDOWN = `${WAIT} > span[class~="tabular-nums"]`;
 /** The cell of a retry (`At`): bb's sentence in a span with its `title`, none on the cell. */
 const QUEUED_RETRY_CELL = 'div[class~="overflow-hidden"][class~="text-foreground"]:not([title]) > span[title]:only-child';
+/** The label while bb sends, edits or deletes a message (`Ht`). */
+const PROCESSING = '[data-queued-message-processing] > span[class~="truncate"]';
+/** A system notice's cell (`Mt`): the kind's icon, then the notice's text in a span; its `title` the same text. */
+export const QUEUED_NOTICE = "[data-queued-message-system-notice]";
+const NOTICE_TEXT = `${QUEUED_NOTICE} > span[class~="truncate"]`;
+/** The sender's line (`Ut`): bb's "From", then the sending thread's mention or bb's "Agent". */
+const SENDER = "[data-queued-message-sender]";
+const SENDER_LEAD = `${SENDER} > span[class~="shrink-0"]:first-child`;
+const SENDER_AGENT = `${SENDER} > span[class~="truncate"]:last-child:not(:first-child)`;
 
-/** The elements of bb's status in a row (see above). */
-export const QUEUED_STATUS_SELECTOR = [
-  `${QUEUED_ROW} [data-queued-message-wait]:not([data-queued-message-failed]) > span[class~="truncate"]`,
-  `${QUEUED_ROW} ${QUEUED_RETRY_CELL}`,
-  `${QUEUED_ROW} [data-queued-message-processing] > span[class~="truncate"]`,
-].join(", ");
+/** Every element of bb's words in a row (`queuedPlace`), above all those of a wait. */
+export const QUEUED_STATUS_SELECTOR = [WAIT_STATUS, COUNTDOWN, QUEUED_RETRY_CELL, PROCESSING, NOTICE_TEXT, SENDER_LEAD, SENDER_AGENT]
+  .map((place) => `${QUEUED_ROW} ${place}`)
+  .join(", ");
 
 /** A queued message's wait in its row (`Pt`). */
-export const QUEUED_WAIT = `${QUEUED_ROW} [data-queued-message-wait]`;
-/** A wait's status (`Pt`). */
-const QUEUED_WAIT_STATUS = "[data-queued-message-wait] > span";
+export const QUEUED_WAIT = `${QUEUED_ROW} ${WAIT}`;
+/** A wait, in a row or above the queue. */
+export const QUEUED_ANY_WAIT = WAIT;
 /** The icon of a message bb no longer sends (thread-detail `AZ`): a failed turn's or a superseded one's. */
 const QUEUED_NOT_SENT_ICON = '[data-icon="AlertCircle"]';
+/** The icon of a retry's wait (`AZ`). */
+const RETRY_ICON = '[data-icon="RotateCcw"]';
+
+/** What a text right inside an element of a queued message's row or wait is (see above). */
+export type QueuedPlace = "status" | "retry" | "countdown" | "notice" | "sender-lead" | "sender-agent";
 
 /**
- * Whether a text right inside `element` is bb's status of a queued message
- * in its row (`QUEUED_STATUS_SELECTOR`), and not a retry's wait, whose
- * status starts with the failed turn's reason. A retry is told by its row,
- * which holds a retry's cell (`At`), not by the wait's `RotateCcw` icon: a
- * plugin's hold shows the plugin's own icon, which may be that one too. In
- * a retry's row only a superseded wait is bb's own words (thread-detail
- * `MZ`: "Not sent · a newer message was sent after it", its icon
- * `AlertCircle`).
+ * Which of bb's words a text right inside `element` is (see above): in a
+ * queued message's row, or a wait's countdown or a retry's status above
+ * the queue; `null` for any other text, the rest of the row too. A retry
+ * is told by its row, which holds a retry's cell (`At`), not by the wait's
+ * `RotateCcw` icon: a plugin's hold shows the plugin's own icon, which may
+ * be that one too. In a retry's row only a superseded wait is bb's own
+ * sentence (thread-detail `MZ`: "Not sent · a newer message was sent
+ * after it", its icon `AlertCircle`). Above the queue there is no cell:
+ * there bb's retry icon tells it, and the retry's shape (`readRetryStatus`)
+ * where it is read.
  */
+export function queuedPlace(element: Element): QueuedPlace | null {
+  if (element.matches(COUNTDOWN)) return "countdown";
+  const row = element.closest(QUEUED_ROW);
+  if (element.matches(WAIT_STATUS)) {
+    if (element.parentElement!.hasAttribute("data-queued-message-failed")) return null;
+    if (row === null) return element.previousElementSibling?.matches(RETRY_ICON) === true ? "retry" : null;
+    if (row.querySelector(QUEUED_RETRY_CELL) === null) return "status";
+    return element.previousElementSibling?.matches(QUEUED_NOT_SENT_ICON) === true ? "status" : "retry";
+  }
+  if (row === null) return null;
+  if (element.matches(QUEUED_RETRY_CELL) || element.matches(PROCESSING)) return "status";
+  if (element.matches(NOTICE_TEXT)) return "notice";
+  if (element.matches(SENDER_LEAD)) return "sender-lead";
+  if (element.matches(SENDER_AGENT)) return "sender-agent";
+  return null;
+}
+
+/** Whether a text right inside `element` is bb's words in a queued message's row (`queuedPlace`). */
 export function queuedStatus(element: Element): boolean {
-  if (!element.matches(QUEUED_STATUS_SELECTOR)) return false;
-  if (!element.matches(QUEUED_WAIT_STATUS)) return true;
-  if (element.closest(QUEUED_ROW)?.querySelector(QUEUED_RETRY_CELL) == null) return true;
-  return element.previousElementSibling?.matches(QUEUED_NOT_SENT_ICON) === true;
+  return element.closest(QUEUED_ROW) !== null && queuedPlace(element) !== null;
 }
 
 /**
@@ -79,8 +144,8 @@ export interface ProtectedAreas {
 
 /**
  * Whether a text right inside `element` is in a protected area: in one of
- * `areas.others`, or in a queued message's row outside bb's status
- * (`queuedStatus`). So another protection holds bb's status in a row too:
+ * `areas.others`, or in a queued message's row outside bb's words
+ * (`queuedStatus`). So another protection holds bb's words in a row too:
  * a `data-bb-i18n-skip` on the row or around it. One `closest` where no
  * row is the nearest area, as for any text.
  */
@@ -90,4 +155,118 @@ export function queuedArea(element: Element, areas: ProtectedAreas): boolean {
   if (!area.matches(QUEUED_ROW) || area.matches(areas.others)) return true;
   if (area.parentElement?.closest(areas.others) != null) return true;
   return !queuedStatus(element);
+}
+
+/** What bb joins the parts of a wait's status with (`MZ`). */
+const SEPARATOR = " · ";
+/** bb's words before a plugin's name in a retry's status (`MZ`; a wait that is no retry's says "Held by "). */
+export const RETRY_HOLD = "held by ";
+const RETRY_ATTEMPT = /^attempt (\d+)$/;
+const RETRY_TIME = /^(resuming|retrying) at (\S(?:.*\S)?)$/;
+
+/**
+ * A retry's status as bb builds it (`MZ`), from its end: the parts, each
+ * as written.
+ */
+export interface RetryStatus {
+  /**
+   * What comes before bb's words: the failed turn's reason, a provider's
+   * error (it may hold " · " itself); `null` where there is none (after
+   * "bb restarted"). Where the reason and a plugin's hold do not split
+   * one way, the hold is part of it, as written.
+   */
+  readonly head: string | null;
+  /** After "held by ": the plugin's name and its reason, " · " between (either may hold one too). */
+  readonly hold: string | null;
+  /** "resuming at <time>" (after bb restarted) or "retrying at <time>", the time as bb wrote it. */
+  readonly time: { readonly resuming: boolean; readonly at: string } | null;
+  /** The attempt's number. */
+  readonly attempt: string;
+}
+
+/**
+ * `text` read as a retry's status (thread-detail `MZ` for a retry), or
+ * `null` where it is none: `[<reason>] · [held by <plugin> · <reason>] ·
+ * [resuming|retrying at <time>] · attempt <n>`. It ends in "attempt <n>",
+ * and the time is the part before it; "resuming" has no reason before
+ * it, so what is left starts with the hold or is empty; with "retrying"
+ * there is a reason, so the hold is one part after it that starts with
+ * bb's "held by ". Two such parts do not tell which one is bb's: what is
+ * left stays as written then (`head`). A status that starts with "Held by "
+ * is a plugin's hold of a message that is no retry (above the queue).
+ */
+export function readRetryStatus(text: string): RetryStatus | null {
+  const parts = text.split(SEPARATOR);
+  const attempt = RETRY_ATTEMPT.exec(parts.pop()!);
+  if (attempt === null) return null;
+  const at = parts.length > 0 ? RETRY_TIME.exec(parts[parts.length - 1]!) : null;
+  if (at !== null) parts.pop();
+  const time = at === null ? null : { resuming: at[1] === "resuming", at: at[2]! };
+  if (parts.length > 0 && parts[0]!.startsWith("Held by ")) return null;
+  const holds = parts.flatMap((part, index) => (part.startsWith(RETRY_HOLD) ? [index] : []));
+  const status = (head: readonly string[], hold: readonly string[]): RetryStatus => ({
+    head: head.length === 0 ? null : head.join(SEPARATOR),
+    hold: hold.length === 0 ? null : hold.join(SEPARATOR).slice(RETRY_HOLD.length),
+    time,
+    attempt: attempt[1]!,
+  });
+  if (time?.resuming === true) {
+    // After bb restarted: no reason, only a plugin's hold may come first.
+    if (parts.length > 0 && holds[0] !== 0) return null;
+    return status([], parts);
+  }
+  // A retry at a time has a reason first; without a time it may have none.
+  const after = holds.filter((index) => (time === null ? index >= 0 : index > 0));
+  if (time !== null && parts.length === 0) return null;
+  if (after.length !== 1) return status(parts, []);
+  return status(parts.slice(0, after[0]), parts.slice(after[0]));
+}
+
+/** bb's countdown after a scheduled send (`DZ`): "in 5s", "in 5m", "in 3h", "in 2d". */
+const COUNTDOWN_TEXT = /^in (\d+)[smhd]$/;
+
+/** The number of bb's countdown `text` ("in 5m": "5"), or `null` for any other text. */
+export function countdownNumber(text: string): string | null {
+  return COUNTDOWN_TEXT.exec(text)?.[1] ?? null;
+}
+
+/**
+ * bb's system notices with a name (thread-detail `zL`), each with the icon
+ * of its kind (`HL`): bb's words before the name and after it.
+ */
+const NOTICE_SHAPES: readonly { readonly icon: string; readonly lead: string; readonly end: string }[] = [
+  { icon: "CircleCheck", lead: "", end: " finished" },
+  { icon: "CircleX", lead: "", end: " failed" },
+  { icon: "AlertCircle", lead: "", end: " was interrupted" },
+  { icon: "AlertTriangle", lead: "", end: " needs attention" },
+  { icon: "ChildThread", lead: "", end: " assigned to you" },
+  { icon: "UserRound", lead: "", end: " unassigned" },
+  { icon: "Toolbox", lead: "Delivered ", end: " result" },
+  { icon: "FolderOpen", lead: "Continued in ", end: "" },
+];
+/** bb's notices without a name, by the icon of their kind (`zL`, `HL`): their templates read them. */
+const NOTICE_COUNTS: readonly { readonly icon: string; readonly shape: RegExp }[] = [
+  { icon: "ChildThread", shape: /^Ownership changed for \d+ threads$/ },
+  { icon: "ListTodo", shape: /^\d+ threads updated$/ },
+];
+/** bb's notice for a kind it cannot name (`LL`), with any kind's icon. */
+const SYSTEM_MESSAGE = "System Message";
+
+/**
+ * How bb's system notice `text` in a queued message's row reads, with the
+ * icon `icon` of its kind (`data-icon`, or `null`): `{ name }`, the name it
+ * holds, where it is a notice around one (the place `queued-notice` reads
+ * it); `"label"` where it is one of bb's notices without a name, which
+ * exact entries and templates read; `null` for any other text, kept as
+ * written.
+ */
+export function queuedNotice(icon: string | null, text: string): { readonly name: string } | "label" | null {
+  if (text === SYSTEM_MESSAGE) return "label";
+  if (NOTICE_COUNTS.some((count) => count.icon === icon && count.shape.test(text))) return "label";
+  for (const { icon: kind, lead, end } of NOTICE_SHAPES) {
+    if (kind !== icon || !text.startsWith(lead) || !text.endsWith(end)) continue;
+    const name = text.slice(lead.length, text.length - end.length);
+    return name.trim().length === 0 ? null : { name };
+  }
+  return null;
 }

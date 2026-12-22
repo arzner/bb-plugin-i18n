@@ -1067,6 +1067,7 @@ otherwise (#102).
 | Split left, right, top, bottom (drop zones, next to "Move left": 移到左側) | 向左分割、向右分割、向上分割、向下分割 |
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | 關閉「README.md」分頁，收合「計畫」 |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | 來自 Fix the login，問題「Database」的回答 |
+| a queued message's row (#389, #390, #399): bb's "From" before the sender (the words of the hint "From {name}"), a system notice ("&lt;thread&gt; finished"), the countdown after a scheduled send ("in 5m") and bb's words of a retry's status ("held by &lt;plugin&gt; · &lt;reason&gt;", "retrying at &lt;time&gt;", "attempt 2"); the thread, the tool, the path, the plugin and the reasons as written | 來自 Fix the login、Fix the login 已完成（as in the timeline）、已送達 Bash 的結果、5 分鐘後、由 Tasks 暫留 · …、將於 17:30 重試、將於 17:30 繼續、第 2 次嘗試 |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | studio-mac 已中斷連線 |
 
 ## A workflow's card and panel: progress, count of agents (#364, #366)

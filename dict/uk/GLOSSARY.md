@@ -965,7 +965,8 @@ again." after the link "Get a new code" of a rejected pairing.
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | «Надішлеться сьогодні о 17:30», «… завтра о …» |
 | Split left, right, top, bottom (drop zones, next to "Move left": «Ліворуч») | «Розділити: ліворуч», «… праворуч», «… зверху», «… знизу» |
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353: the tab's label and the card's title as they show it) | «Закрити вкладку «README.md»», «Згорнути «План»» |
-| From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | «Відправник: Fix the login», «Відповідь на запитання «Database»» |
+| From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | «Від: Fix the login», «Відповідь на запитання «Database»» |
+| a queued message's row (#389, #390, #399): bb's "From" before the sender (the words of the hint "From {name}"), a system notice ("&lt;thread&gt; finished"), the countdown after a scheduled send ("in 5m") and bb's words of a retry's status ("held by &lt;plugin&gt; · &lt;reason&gt;", "retrying at &lt;time&gt;", "attempt 2"); the thread, the tool, the path, the plugin and the reasons as written | «Від: Fix the login» (short: the line beside the status has 318 px at 390 px), «Fix the login завершено» as in the timeline, «Доставлено результат Bash», «за 5 хв», «утримує Tasks · …», «повтор о 17:30», «продовження о 17:30», «спроба 2»; a status there is no longer than its English where it can be: «Надсилання о 17:30», «Після зупинки треду» |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | «Машину «studio-mac» від’єднано» |
 
 ## A workflow's card and panel: progress, count of agents (#364, #366)
