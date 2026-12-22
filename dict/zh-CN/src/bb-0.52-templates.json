@@ -1,0 +1,78 @@
+[
+  {
+    "en": "Split left",
+    "zh-CN": "向左拆分"
+  },
+  {
+    "en": "Split right",
+    "zh-CN": "向右拆分"
+  },
+  {
+    "en": "Split top",
+    "zh-CN": "向上拆分"
+  },
+  {
+    "en": "Split bottom",
+    "zh-CN": "向下拆分"
+  },
+  {
+    "en": "Machine is paused",
+    "zh-CN": "机器已暂停"
+  },
+  {
+    "en": "Machine is pausing…",
+    "zh-CN": "机器正在暂停…"
+  },
+  {
+    "en": "Machine is resuming…",
+    "zh-CN": "机器正在恢复…"
+  },
+  {
+    "en": "Resume after bb restarted",
+    "zh-CN": "bb 重启后继续"
+  },
+  {
+    "en": "Default mode",
+    "zh-CN": "默认模式"
+  },
+  {
+    "en": "Ultrafast mode",
+    "zh-CN": "Ultrafast 模式"
+  },
+  {
+    "en": "Collapse thread is archived",
+    "zh-CN": "收起“对话已归档”"
+  },
+  {
+    "en": "Collapse environment unavailable",
+    "zh-CN": "收起“环境不可用”"
+  },
+  {
+    "en": "Collapse machine removed",
+    "zh-CN": "收起“机器已移除”"
+  },
+  {
+    "en": "Collapse machine removal in progress",
+    "zh-CN": "收起“正在移除机器”"
+  },
+  {
+    "en": "Collapse machine cleanup failed",
+    "zh-CN": "收起“机器清理失败”"
+  },
+  {
+    "en": "Collapse background agents",
+    "zh-CN": "收起后台智能体"
+  },
+  {
+    "en": "Collapse background commands",
+    "zh-CN": "收起后台命令"
+  },
+  {
+    "en": "Collapse background scripts",
+    "zh-CN": "收起后台脚本"
+  },
+  {
+    "en": "Collapse background activity",
+    "zh-CN": "收起后台活动"
+  }
+]

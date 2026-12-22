@@ -948,3 +948,13 @@ again." after the link "Get a new code" of a rejected pairing.
 | &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | «OpenAI (підписка ChatGPT)», «Kimi Code (підписка)»: «підписка» as in «Вхід виконано з підпискою», the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | «Лише режим коду», «Код і напряму», «Лише напряму» |
 | API key (the placeholder of bb harness's API key form, in its lists "Model providers" and "Signed in"; `context.json`, #336) | «Ключ»: the general «API-ключ» (74 px) does not fit the field on a 390 px phone, which «Зберегти» and «Скасувати» leave 48 px; the form's button «Використати API-ключ» and its note («Ключ зберігається…») name it |
+
+## A thread's screen: queue, prompt cache, background work (#273)
+
+| English | uk |
+|---|---|
+| prompt cache | кеш промпту: «Кеш промпту сплив: …» |
+| &lt;n&gt; tokens of a thread's history, the count as bb writes it ("950", "12k", "1m") | «950 токенів», «12k токенів»: after "k" or "m" the plural of many, one form; where agreement is awkward, the count in parentheses or after a colon |
+| queued message &lt;n&gt; | «повідомлення 2 у черзі», «Видалити повідомлення 2 з черги» |
+| Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | «Надішлеться сьогодні о 17:30», «… завтра о …» |
+| Split left, right, top, bottom (drop zones, next to "Move left": «Ліворуч») | «Розділити: ліворуч», «… праворуч», «… зверху», «… знизу» |

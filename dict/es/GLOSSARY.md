@@ -973,3 +973,13 @@ again." after the link "Get a new code" of a rejected pairing.
 | &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | «OpenAI (suscripción a ChatGPT)», «Kimi Code (suscripción)»: «suscripción» as in «Sesión iniciada con una suscripción», the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | «Solo modo código», «Código y directo», «Solo directo» |
 | API key (the placeholder of bb harness's API key form, in its lists "Model providers" and "Signed in"; `context.json`, #336) | «Clave»: the general «Clave de API» (96 px) does not fit the field on a 390 px phone, which «Guardar» and «Cancelar» leave 73 px; the form's button «Usar una clave de API» and its note name the key |
+
+## A thread's screen: queue, prompt cache, background work (#273)
+
+| English | es |
+|---|---|
+| prompt cache | caché del prompt: «La caché del prompt caducó: …» |
+| &lt;n&gt; tokens, the count as bb writes it ("950", "12k", "1m") | «950 tokens», «12k tokens» |
+| queued message &lt;n&gt; | «el mensaje en cola 2»: «Eliminar el mensaje en cola 2» |
+| Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | «Se enviará hoy a las 17:30», «… el Dec 5 a las …» |
+| Split left, right, top, bottom (drop zones, next to "Move left": «Mover a la izquierda») | «Dividir a la izquierda», «… a la derecha», «Dividir arriba», «Dividir abajo» |

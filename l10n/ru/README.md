@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6150 |
+| translated | 6169 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 270 |
+| templates | 385 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 29 |
-| sentences translated as one unit | 99 |
+| sentences translated as one unit | 103 |
 | window titles | 40 |
 
 ## Strings
@@ -70,12 +70,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Code expired |
-| [2](strings-02.md) | Code expired, start again. | Failed to load Tailscale status: |
-| [3](strings-03.md) | Failed to load terminals. | Max |
-| [4](strings-04.md) | Max effort plus automatic task delegatio… | price not listed\* |
-| [5](strings-05.md) | price unknown | Show diff |
-| [6](strings-06.md) | Show diff panel | Updates with bb |
-| [7](strings-07.md) | Updating | 🧠 Extended |
+| [2](strings-02.md) | Code expired, start again. | Failed to load file diff |
+| [3](strings-03.md) | Failed to load git diff | Markdown formatting in prompt box |
+| [4](strings-04.md) | Markdown view mode | Preview and validate bb themes across re… |
+| [5](strings-05.md) | Preview PDF files with the browser's bui… | Show again |
+| [6](strings-06.md) | Show all | Update or reinstall bb. |
+| [7](strings-07.md) | Update outside the version range | 🧠 Extended |
 
 ## Templates
 
@@ -363,6 +363,121 @@ examples of the numbers it is used for.
 | No plugins match "`{name}`" with these filters. | Нет плагинов, подходящих под «`{name}`» с этими фильтрами. |
 | Delete "`{name}`" from its current location? This cannot be undone. | Удалить «`{name}`» из текущего расположения? Это действие нельзя отменить. |
 | `{n}` plugins listed. Adding a marketplace installs nothing. | Плагинов в каталоге: `{n}`. Добавление маркетплейса ничего не устанавливает. |
+| Change when queued message `{n}` sends | Изменить время отправки сообщения `{n}` в очереди |
+| Delete queued message `{n}` | Удалить сообщение `{n}` из очереди |
+| Edit queued message `{n}` | Изменить сообщение `{n}` в очереди |
+| Editing queued message `{n}` | Изменение сообщения `{n}` в очереди |
+| Reorder queued message `{n}` | Переместить сообщение `{n}` в очереди |
+| Send queued message `{n}` now | Отправить сообщение `{n}` из очереди сейчас |
+| Steer queued message `{n}` when ready | Направить сообщение `{n}` из очереди, когда будет готово |
+| Queued message `{n}` actions | Действия с сообщением `{n}` в очереди |
+| `{n}` attachment<br>`{n}` attachments | **1, 21, 31:** `{n}` вложение<br>**2, 3, 4:** `{n}` вложения<br>**0, 5, 6, 0.5:** `{n}` вложений |
+| Sending today at `{name}` | Отправится сегодня в `{name}` |
+| Sending tomorrow at `{name}` | Отправится завтра в `{name}` |
+| Sending `{name}` at `{name2}` | Отправится `{name}` в `{name2}` |
+| Local time · `{name}` | Местное время · `{name}` |
+| Local time · `{name}` (`{name2}`) | Местное время · `{name}` (`{name2}`) |
+| Compact `{n}` tokens before sending | **1, 21, 31:** Сжать `{n}` токен перед отправкой<br>**2, 3, 4:** Сжать `{n}` токена перед отправкой<br>**0, 5, 6, 0.5:** Сжать `{n}` токенов перед отправкой |
+| Compact `{n}`k tokens before sending | Сжать `{n}`k токенов перед отправкой |
+| Compact `{n}`m tokens before sending | Сжать `{n}`m токенов перед отправкой |
+| Keep all `{n}` tokens of history | **1, 21, 31:** Сохранить всю историю (`{n}` токен)<br>**2, 3, 4:** Сохранить всю историю (`{n}` токена)<br>**0, 5, 6, 0.5:** Сохранить всю историю (`{n}` токенов) |
+| Keep all `{n}`k tokens of history | Сохранить всю историю (`{n}`k токенов) |
+| Keep all `{n}`m tokens of history | Сохранить всю историю (`{n}`m токенов) |
+| Compact `{n}` | Сжать `{n}` |
+| Compact `{n}`k | Сжать `{n}`k |
+| Compact `{n}`m | Сжать `{n}`m |
+| Compact `{n}` tokens, then send (Enter) | **1, 21, 31:** Сжать `{n}` токен, затем отправить (Enter)<br>**2, 3, 4:** Сжать `{n}` токена, затем отправить (Enter)<br>**0, 5, 6, 0.5:** Сжать `{n}` токенов, затем отправить (Enter) |
+| Compact `{n}`k tokens, then send (Enter) | Сжать `{n}`k токенов, затем отправить (Enter) |
+| Compact `{n}`m tokens, then send (Enter) | Сжать `{n}`m токенов, затем отправить (Enter) |
+| Send with all `{n}` tokens. | **1, 21, 31:** Отправить со всей историей (`{n}` токен).<br>**2, 3, 4:** Отправить со всей историей (`{n}` токена).<br>**0, 5, 6, 0.5:** Отправить со всей историей (`{n}` токенов). |
+| Send with all `{n}`k tokens. | Отправить со всей историей (`{n}`k токенов). |
+| Send with all `{n}`m tokens. | Отправить со всей историей (`{n}`m токенов). |
+| Prompt cache expired: compacting `{n}` tokens before sending | Кэш промпта истёк: перед отправкой будет сжато токенов: `{n}` |
+| Prompt cache expired: compacting `{n}`k tokens before sending | Кэш промпта истёк: перед отправкой будет сжато токенов: `{n}`k |
+| Prompt cache expired: compacting `{n}`m tokens before sending | Кэш промпта истёк: перед отправкой будет сжато токенов: `{n}`m |
+| Prompt cache expired: keeping all `{n}` tokens | **1, 21, 31:** Кэш промпта истёк: вся история сохраняется (`{n}` токен)<br>**2, 3, 4:** Кэш промпта истёк: вся история сохраняется (`{n}` токена)<br>**0, 5, 6, 0.5:** Кэш промпта истёк: вся история сохраняется (`{n}` токенов) |
+| Prompt cache expired: keeping all `{n}`k tokens | Кэш промпта истёк: вся история сохраняется (`{n}`k токенов) |
+| Prompt cache expired: keeping all `{n}`m tokens | Кэш промпта истёк: вся история сохраняется (`{n}`m токенов) |
+| The next send keeps all `{n}` tokens. Click to compact first | **1, 21, 31:** Следующая отправка сохранит всю историю (`{n}` токен). Нажми, чтобы сначала сжать<br>**2, 3, 4:** Следующая отправка сохранит всю историю (`{n}` токена). Нажми, чтобы сначала сжать<br>**0, 5, 6, 0.5:** Следующая отправка сохранит всю историю (`{n}` токенов). Нажми, чтобы сначала сжать |
+| The next send keeps all `{n}`k tokens. Click to compact first | Следующая отправка сохранит всю историю (`{n}`k токенов). Нажми, чтобы сначала сжать |
+| The next send keeps all `{n}`m tokens. Click to compact first | Следующая отправка сохранит всю историю (`{n}`m токенов). Нажми, чтобы сначала сжать |
+| The prompt cache expired. The next send compacts `{n}` tokens first. Click to keep full history | **1, 21, 31:** Кэш промпта истёк. Следующая отправка сначала сожмёт историю (`{n}` токен). Нажми, чтобы сохранить всю историю<br>**2, 3, 4:** Кэш промпта истёк. Следующая отправка сначала сожмёт историю (`{n}` токена). Нажми, чтобы сохранить всю историю<br>**0, 5, 6, 0.5:** Кэш промпта истёк. Следующая отправка сначала сожмёт историю (`{n}` токенов). Нажми, чтобы сохранить всю историю |
+| The prompt cache expired. The next send compacts `{n}`k tokens first. Click to keep full history | Кэш промпта истёк. Следующая отправка сначала сожмёт историю (`{n}`k токенов). Нажми, чтобы сохранить всю историю |
+| The prompt cache expired. The next send compacts `{n}`m tokens first. Click to keep full history | Кэш промпта истёк. Следующая отправка сначала сожмёт историю (`{n}`m токенов). Нажми, чтобы сохранить всю историю |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}` tokens, which is slower and costs more. | **1, 21, 31:** Тред простаивал дольше, чем живёт кэш промпта, поэтому следующее сообщение заново обработает всю историю (`{n}` токен): это медленнее и дороже.<br>**2, 3, 4:** Тред простаивал дольше, чем живёт кэш промпта, поэтому следующее сообщение заново обработает всю историю (`{n}` токена): это медленнее и дороже.<br>**0, 5, 6, 0.5:** Тред простаивал дольше, чем живёт кэш промпта, поэтому следующее сообщение заново обработает всю историю (`{n}` токенов): это медленнее и дороже. |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}`k tokens, which is slower and costs more. | Тред простаивал дольше, чем живёт кэш промпта, поэтому следующее сообщение заново обработает всю историю (`{n}`k токенов): это медленнее и дороже. |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}`m tokens, which is slower and costs more. | Тред простаивал дольше, чем живёт кэш промпта, поэтому следующее сообщение заново обработает всю историю (`{n}`m токенов): это медленнее и дороже. |
+| Asked by the agent through `{name}` | Агент спрашивает через `{name}` |
+| Requested by `{name}` | Запрошено: `{name}` |
+| Loading the `{name}` form | Загрузка формы `{name}` |
+| Waiting for `{name}` to load. | Ожидание загрузки `{name}`. |
+| `{name}` didn't load. | `{name}` не загрузился. |
+| Show `{name}` with | Показывать `{name}` с помощью |
+| Collapse workflow `{name}` | Свернуть воркфлоу «`{name}`» |
+| Workflow: `{name}` | Воркфлоу: `{name}` |
+| Collapse `{n}` workflow<br>Collapse `{n}` workflows | Свернуть воркфлоу (`{n}`) |
+| `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | Выполняется воркфлоу: `{n}`. Показать все |
+| `{n}`/`{n2}` agents | Агенты: `{n}`/`{n2}` |
+| Background agent: `{name}` | Фоновый агент: `{name}` |
+| Background agent: `{name}` · Model `{name2}` | Фоновый агент: `{name}` · Модель `{name2}` |
+| Background command: `{name}` | Фоновая команда: `{name}` |
+| Background script: `{name}` | Фоновый скрипт: `{name}` |
+| Stop background agent: `{name}` | Остановить фоновый агент: `{name}` |
+| Stop background command: `{name}` | Остановить фоновую команду: `{name}` |
+| Stop background script: `{name}` | Остановить фоновый скрипт: `{name}` |
+| What `{name}` is doing | Что делает: `{name}` |
+| Model: `{name}` | Модель: `{name}` |
+| To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | Список дел: выполнено `{n}` из `{n2}` |
+| `{n}`/`{n2}` complete | Выполнено: `{n}`/`{n2}` |
+| `{n}`/`{n2}` steps done | Выполнено шагов: `{n}`/`{n2}` |
+| Retry failed turn from {label} | Повторить неудавшийся ход ({label}) |
+| Scheduled for {label} | Запланировано на {label} |
+| Scheduled for Tomorrow `{name}` | Запланировано на завтра, `{name}` |
+| Held by `{name}` · {message} | Удерживает `{name}` · {message} |
+| Waiting for `{name}` to be ready | Ожидание готовности `{name}` |
+| Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | Владелец изменён у тредов: `{n}` |
+| Show `{n}` more line<br>Show `{n}` more lines | **1, 21, 31:** Показать ещё `{n}` строку<br>**2, 3, 4:** Показать ещё `{n}` строки<br>**0, 5, 6, 0.5:** Показать ещё `{n}` строк |
+| Preview of `{n}` character. The full output loads when this finishes.<br>Preview of `{n}` characters. The full output loads when this finishes. | Превью: символов `{n}`. Полный вывод загрузится, когда это завершится. |
+| Preview of `{n}` character. The full output exceeds the detail response limit.<br>Preview of `{n}` characters. The full output exceeds the detail response limit. | Превью: символов `{n}`. Полный вывод превышает лимит ответа с подробностями. |
+| Preview of `{n}` character. The full output is no longer available because its retention period ended.<br>Preview of `{n}` characters. The full output is no longer available because its retention period ended. | Превью: символов `{n}`. Полный вывод больше недоступен: срок его хранения истёк. |
+| Loading the full output (`{n}` character)…<br>Loading the full output (`{n}` characters)… | Загрузка полного вывода (символов: `{n}`)… |
+| Failed to load the full output (`{n}` character).<br>Failed to load the full output (`{n}` characters). | Не удалось загрузить полный вывод (символов: `{n}`). |
+| `{n}` character<br>`{n}` characters | **1, 21, 31:** `{n}` символ<br>**2, 3, 4:** `{n}` символа<br>**0, 5, 6, 0.5:** `{n}` символов |
+| Generated image: `{name}` | Сгенерированное изображение: `{name}` |
+| Viewed image: `{name}` | Просмотренное изображение: `{name}` |
+| Open image preview: `{name}` | Открыть превью изображения: `{name}` |
+| Open `{name}` in full screen preview | Открыть `{name}` в полноэкранном превью |
+| Copy path for `{name}` | Копировать путь: `{name}` |
+| Open `{name}` in editor | Открыть `{name}` в редакторе |
+| `{name}` has no changes to expand | В `{name}` нет изменений для показа |
+| `{name}` image preview | Превью изображения `{name}` |
+| Open in editor (`{name}`) | Открыть в редакторе (`{name}`) |
+| detached `{name}` | отделенный `{name}` |
+| `{name}` (empty) | `{name}` (пустая) |
+| Unknown checkout: {message} | Неизвестная рабочая копия: {message} |
+| Could not load models for `{name}`. | Не удалось загрузить модели `{name}`. |
+| `{name}` (current thread) | `{name}` (текущий тред) |
+| Provider, model and reasoning (`{name}`) | Провайдер, модель и рассуждение (`{name}`) |
+| Turn on {label} to use this model | Включи «{label}», чтобы использовать эту модель |
+| Turn off {label} to use this model | Выключи «{label}», чтобы использовать эту модель |
+| Not available with {label} set to {label2} | Недоступно, когда «{label}»: {label2} |
+| Microphone `{n}` | Микрофон `{n}` |
+| Attachment only (`{n}` file)<br>Attachment only (`{n}` files) | **1, 21, 31:** Только вложение (`{n}` файл)<br>**2, 3, 4:** Только вложение (`{n}` файла)<br>**0, 5, 6, 0.5:** Только вложение (`{n}` файлов) |
+| Attachment only (`{name}`) | Только вложение (`{name}`) |
+| Failed to attach: `{name}` | Не удалось вложить: `{name}` |
+| Failed to attach `{name}`: {message} | Не удалось вложить `{name}`: {message} |
+| Question `{n}` answer | Ответ на вопрос `{n}` |
+| Filter and sort: {label}, {label2} | Фильтр и сортировка: {label}, {label2} |
+| Filter and sort: {label}, {label2}, ascending | Фильтр и сортировка: {label}, {label2}, по возрастанию |
+| Filter and sort: {label}, {label2}, descending | Фильтр и сортировка: {label}, {label2}, по убыванию |
+| {label}, ascending. Sort descending | {label}, по возрастанию. Сортировать по убыванию |
+| {label}, descending. Sort ascending | {label}, по убыванию. Сортировать по возрастанию |
+| Use `{name}`+Enter to open in split. Use Escape to return to commands. | Нажми `{name}`+Enter, чтобы открыть рядом. Нажми Escape, чтобы вернуться к командам. |
+| {label} (Esc) | {label} (Esc) |
+| `{name}` tab actions | Действия с вкладкой «`{name}`» |
+| Thread details: `{name}` | Сведения о треде: `{name}` |
+| Thread: `{name}` | Тред: `{name}` |
+| `{n}`+ results | Результатов: `{n}`+ |
 
 ## Hints with the name their place shows
 
@@ -654,6 +769,10 @@ Lines of the English column are spellings of the same sentence.
 | Hub │ accepting │ · │ \[…\] │ in flight · used by │ no machines | Хаб │ принимает запросы │ · │ \[…\] │ в работе · │ ни одна машина не использует | Account Pooler: the hub line before any machine uses the hub (bb writes "no machines" in the machines' place) (#330) |
 | Hub │ not accepting │ · │ \[…\] │ in flight · used by │ no machines | Хаб │ не принимает запросы │ · │ \[…\] │ в работе · │ ни одна машина не использует | Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330) |
 | Open the │ \[…\] │ sign-in page | Войти в │ \[…\] │ ∅ | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
+| Sends │ today at `{name}` | Отправится │ сегодня в `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
+| Sends │ tomorrow at `{name}` | Отправится │ завтра в `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
+| Sends │ `{name}` at `{name2}` | Отправится │ `{name}` в `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
+| Always show │ \[…\] │ with | Всегда показывать │ \[…\] │ с помощью | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

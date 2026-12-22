@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin installation queued | Встановлення плагіна в черзі | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin installed | Плагін встановлено | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin is up to date | Плагін має останню версію | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin marketplaces | Маркетплейси плагінів | index (label) | `src/bb-0.51-05.json` |
+| Plugin not found. | Плагін не знайдено. | ToolsView (message) | `src/bb-0.51-05.json` |
+| Plugin pages | Сторінки плагінів | CommandPaletteBody (group) | `src/bb-0.51-05.json` |
+| Plugin publishing skill | Навичка публікації плагінів | plugin bb-guide (label) | `src/bb-0.51-11.json` |
+| Plugin removal failed | Не вдалося видалити плагін | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin removed from bb | Плагін прибрано з bb | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin returned an unexpected createSideChat response. | Плагін повернув неочікувану відповідь createSideChat. | plugin side-chat (text) | `src/bb-0.51-09.json` |
+| Plugin RPC request failed | Помилка RPC-запиту плагіна | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
+| Plugin safe mode is off | Безпечний режим плагінів вимкнено | index (text) | `src/bb-0.51-05.json` |
+| Plugin safe mode is on | Безпечний режим плагінів увімкнено | index (text) | `src/bb-0.51-05.json` |
 | Plugin settings | Налаштування плагінів | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
 | Plugin source | Джерело плагіна | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 | Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Плагін, що малює поле введення: ключ плагіна на кшталт bb--composer/composer або \_\_automatic\_\_ для першого поля введення зі встановленого тобою плагіна, а потім вбудованого плагіна Composer. Ключ вимкненого або видаленого плагіна поводиться як \_\_automatic\_\_. Якщо не ввімкнено жодного плагіна поля введення, поле введення не показується. | index (text) | `src/bb-0.51-05.json` |
@@ -416,6 +429,7 @@
 | Result | Результат | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Results pagination | Посторінкова навігація результатів | plugin automations (aria-label) | `src/bb-0.52-04.json` |
 | Resume | Відновити | MachineRenameDialog, plugin git, thread-detail (text, label) | `src/bb-0.51-05.json` |
+| Resume after bb restarted | Продовжити після перезапуску bb |  | `src/bb-0.52-templates.json` |
 | Resume automation | Відновити автоматизацію | plugin automations (label) | `src/bb-0.52-04.json` |
 | Resume interrupted threads after a restart | Відновлювати перервані треди після перезапуску | SettingsView (aria-label, label) | `src/bb-0.51-05.json` |
 | Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward. | Відновлювати треди, перервані оновленням, збоєм або перезапуском, і повідомляти агентові, що обірвалося. Повідомлення з черги надсилаються після цього. | SettingsView (description) | `src/bb-0.51-05.json` |
@@ -948,8 +962,12 @@
 | Speed | Швидкість | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
 | Spend control | Контроль витрат | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Split | Розділений | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
+| Split bottom | Розділити: знизу |  | `src/bb-0.52-templates.json` |
+| Split left | Розділити: ліворуч |  | `src/bb-0.52-templates.json` |
+| Split right | Розділити: праворуч |  | `src/bb-0.52-templates.json` |
 | Split sizes must match its child count | Розміри розділення мають відповідати кількості дочірніх елементів | index (message) | `src/bb-0.51-06.json` |
 | Split sizes must sum to 1 | Сума розмірів розділення має дорівнювати 1 | index (message) | `src/bb-0.51-06.json` |
+| Split top | Розділити: зверху |  | `src/bb-0.52-templates.json` |
 | Splits for everyone | Розділення для всіх | SettingsView (headline) | `src/bb-0.51-06.json` |
 | Spread load | Розподіляти | plugin account-pool (spread) | `src/bb-0.52-04.json` |
 | Squash merge | Злиття squash | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
@@ -989,24 +1007,5 @@
 | Starting sign in… | Початок входу… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
 | Starting sign-in… | Початок входу… | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Starting terminal | Запуск термінала | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
-| Starting terminal… | Запуск термінала… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
-| Starting the new server | Запуск нового сервера | server-move (text) | `src/bb-0.51-06.json` |
-| Starting the sign-in… | Початок входу… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Starting thread... | Запуск треду... | root-compose, thread-detail (text) | `src/bb-0.51-06.json` |
-| Starting workflow | Запускає робочий процес | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
-| Starting... | Запуск... | thread-detail (text) | `src/bb-0.51-06.json` |
-| Starting… | Запуск… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-06.json` |
-| state — open, closed, merged | статус — open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
-| Status | Статус | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
-| Status unavailable | Статус недоступний | MachineSettingsView (text) | `src/bb-0.51-06.json` |
-| Stay until limit | До ліміту | plugin account-pool (stay) | `src/bb-0.52-04.json` |
-| Stays on if bb stops or this plugin is turned off. Remove turns it off. | Лишається ввімкненим, якщо bb зупиниться або цей плагін вимкнуть. «Прибрати» вимикає його. | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Steer | Скерувати | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
-| Steer current run (Enter) | Скерувати поточний хід (Enter) |  | `core.json` |
-| Steer failed | Не вдалося скерувати | thread-detail (text) | `src/bb-0.51-06.json` |
-| Steer pending | Скерування очікує | thread-detail (text) | `src/bb-0.51-06.json` |
-| Steer when ready | Скерувати, коли буде готово | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Steer when ready (Enter) | Скерувати, коли буде готово (Enter) |  | `core.json` |
-| Stop | Зупинити | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

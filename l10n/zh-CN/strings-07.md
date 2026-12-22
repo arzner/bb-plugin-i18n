@@ -6,6 +6,25 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Work › Q3 | 工作 › Q3 |  | `src/bb-0.51-05.json` |
+| Work, Personal… | 工作、个人… | plugin bb-harness (placeholder) | `src/bb-0.52-04.json` |
+| Worked | 已工作 | thread-detail (text, verb) | `src/bb-0.51-13.json` |
+| Worked for | 已工作 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Worked for (8m 14s) | 已工作（8m 14s） |  | `src/bb-0.51-05.json` |
+| Worked for … | 已工作 … |  | `src/bb-0.51-05.json` |
+| Worked for... | 已工作… |  | `src/bb-0.51-05.json` |
+| Worker thread | 工作对话 |  | `src/bb-0.51-05.json` |
+| Workflow | 工作流 | plugin-frontend, plugin-ui, plugin workflows +1 (aria-label, ariaLabel, tasks-and-workflows +1) | `src/bb-0.51-08.json` |
+| Workflow file inside the origin folder; relative paths resolve from the CLI working directory | 源文件夹中的工作流文件；相对路径从 CLI 的工作目录解析 | plugin workflows (description) | `src/bb-0.52-02.json` |
+| Workflow finished | 工作流已完成 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Workflow run | 工作流运行 | plugin workflows (title) | `src/bb-0.51-11.json` |
+| Workflow run not found. | 未找到工作流运行记录。 | plugin workflows (text) | `src/bb-0.51-11.json` |
+| Workflow running | 工作流运行中 | plugin-frontend (workflow) | `src/bb-0.51-08.json` |
+| Workflows | 工作流 | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.51-07.json` |
+| Working | 工作中 | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.51-11.json` |
+| Working directory unavailable | 工作目录不可用 | plugin automations (text) | `src/bb-0.51-05.json` |
+| Working for you | 为你工作 | ToolsView (text) | `src/bb-0.51-14.json` |
+| Working locally | 本地 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Working remotely | 远程 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Working tree | 工作目录 |  | `src/bb-0.51-05.json` |
 | Working with agents | 与智能体协作 |  | `src/bb-0.51-05.json` |

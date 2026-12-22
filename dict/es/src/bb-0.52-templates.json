@@ -1,0 +1,78 @@
+[
+  {
+    "en": "Split left",
+    "es": "Dividir a la izquierda"
+  },
+  {
+    "en": "Split right",
+    "es": "Dividir a la derecha"
+  },
+  {
+    "en": "Split top",
+    "es": "Dividir arriba"
+  },
+  {
+    "en": "Split bottom",
+    "es": "Dividir abajo"
+  },
+  {
+    "en": "Machine is paused",
+    "es": "La máquina está en pausa"
+  },
+  {
+    "en": "Machine is pausing…",
+    "es": "La máquina se está pausando…"
+  },
+  {
+    "en": "Machine is resuming…",
+    "es": "La máquina se está reanudando…"
+  },
+  {
+    "en": "Resume after bb restarted",
+    "es": "Reanudar tras el reinicio de bb"
+  },
+  {
+    "en": "Default mode",
+    "es": "Modo por defecto"
+  },
+  {
+    "en": "Ultrafast mode",
+    "es": "Modo Ultrafast"
+  },
+  {
+    "en": "Collapse thread is archived",
+    "es": "Contraer: el hilo está archivado"
+  },
+  {
+    "en": "Collapse environment unavailable",
+    "es": "Contraer: entorno no disponible"
+  },
+  {
+    "en": "Collapse machine removed",
+    "es": "Contraer: máquina eliminada"
+  },
+  {
+    "en": "Collapse machine removal in progress",
+    "es": "Contraer: eliminación de la máquina en curso"
+  },
+  {
+    "en": "Collapse machine cleanup failed",
+    "es": "Contraer: falló la limpieza de la máquina"
+  },
+  {
+    "en": "Collapse background agents",
+    "es": "Contraer los agentes en segundo plano"
+  },
+  {
+    "en": "Collapse background commands",
+    "es": "Contraer los comandos en segundo plano"
+  },
+  {
+    "en": "Collapse background scripts",
+    "es": "Contraer los scripts en segundo plano"
+  },
+  {
+    "en": "Collapse background activity",
+    "es": "Contraer la actividad en segundo plano"
+  }
+]

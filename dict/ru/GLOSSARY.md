@@ -856,3 +856,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | «OpenAI (подписка ChatGPT)», «Kimi Code (подписка)»: «подписка» as in «Вход по подписке», the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | «Только режим кода», «Код и напрямую», «Только напрямую» |
 | API key (the placeholder of bb harness's API key form, in its lists "Model providers" and "Signed in"; `context.json`, #336) | «Ключ»: the general «Ключ API» (73 px) does not fit the field on a 390 px phone, which «Сохранить» and «Отмена» leave 58 px; the form's button «Использовать ключ API» and its note («Ключ хранится…») name it |
+
+## A thread's screen: queue, prompt cache, background work (#273)
+
+| English | ru |
+|---|---|
+| prompt cache (a thread idle past it; the composer's card and the send button) | кэш промпта: «Кэш промпта истёк: …» |
+| &lt;n&gt; tokens of a thread's history, the count as bb writes it ("950", "12k", "1m") | «950 токенов», «12k токенов»: after "k" or "m" the plural of many, one form; where a verb or an adjective would have to agree, the count goes in parentheses or after a colon («Сохранить всю историю (950 токенов)», «будет сжато токенов: 12k») |
+| queued message &lt;n&gt; (the hints of a queued message's buttons) | «сообщение 2 в очереди», «Удалить сообщение 2 из очереди» |
+| Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; (a send time; the time in the browser's format) | «Отправится сегодня в 17:30», «… завтра в …», «… Dec 5 в …» |
+| Split left, right, top, bottom (a dragged tab's drop zones, next to "Move left": «Влево») | «Разделить: слева», «Разделить: справа», «Разделить: сверху», «Разделить: снизу» |
+| Question &lt;n&gt; answer (bb's short label of the n-th question, when the agent gave none) | «Ответ на вопрос 2» |

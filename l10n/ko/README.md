@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4811 |
+| translated | 4830 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 271 |
+| templates | 386 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 96 |
+| sentences translated as one unit | 100 |
 | window titles | 40 |
 
 ## Strings
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't load surrounding context. |
-| [2](strings-02.md) | Couldn't load tasks | Invalid custom theme name |
-| [3](strings-03.md) | Invalid diff target | Plugin RPC request failed |
-| [4](strings-04.md) | Plugin safe mode is off | Steer |
-| [5](strings-05.md) | Steer current run (Enter) | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't load bb connect: |
+| [2](strings-02.md) | Couldn't load folders. | Interrupted fetch: |
+| [3](strings-03.md) | Interrupted image generation | Plugin Guide is unavailable in the catal… |
+| [4](strings-04.md) | Plugin install cancelled | Started workflow |
+| [5](strings-05.md) | Starting | ⚡ agent |
 
 ## Templates
 
@@ -359,6 +359,121 @@ of the same label. ko has no plural forms: a translation is a single line.
 | No plugins match "`{name}`" with these filters. | 이 필터에서 "`{name}`"에 일치하는 플러그인이 없습니다. |
 | Delete "`{name}`" from its current location? This cannot be undone. | "`{name}`" 스킬을 현재 위치에서 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다. |
 | `{n}` plugins listed. Adding a marketplace installs nothing. | 플러그인 `{n}`개가 등록되어 있습니다. 마켓플레이스를 추가해도 아무것도 설치되지 않습니다. |
+| Change when queued message `{n}` sends | 대기 중인 메시지 `{n}`의 보낼 시간 변경 |
+| Delete queued message `{n}` | 대기 중인 메시지 `{n}` 삭제 |
+| Edit queued message `{n}` | 대기 중인 메시지 `{n}` 편집 |
+| Editing queued message `{n}` | 대기 중인 메시지 `{n}` 편집 중 |
+| Reorder queued message `{n}` | 대기 중인 메시지 `{n}` 순서 변경 |
+| Send queued message `{n}` now | 대기 중인 메시지 `{n}` 지금 보내기 |
+| Steer queued message `{n}` when ready | 준비되면 대기 중인 `{n}`번 메시지로 끼어들기 |
+| Queued message `{n}` actions | 대기 중인 메시지 `{n}` 작업 |
+| `{n}` attachment<br>`{n}` attachments | 첨부 파일 `{n}`개 |
+| Sending today at `{name}` | 오늘 `{name}`에 보냅니다 |
+| Sending tomorrow at `{name}` | 내일 `{name}`에 보냅니다 |
+| Sending `{name}` at `{name2}` | `{name}` `{name2}`에 보냅니다 |
+| Local time · `{name}` | 현지 시간 · `{name}` |
+| Local time · `{name}` (`{name2}`) | 현지 시간 · `{name}`(`{name2}`) |
+| Compact `{n}` tokens before sending | 보내기 전에 토큰 `{n}`개 압축 |
+| Compact `{n}`k tokens before sending | 보내기 전에 토큰 `{n}`k 압축 |
+| Compact `{n}`m tokens before sending | 보내기 전에 토큰 `{n}`m 압축 |
+| Keep all `{n}` tokens of history | 전체 기록 유지(토큰 `{n}`개) |
+| Keep all `{n}`k tokens of history | 전체 기록 유지(토큰 `{n}`k) |
+| Keep all `{n}`m tokens of history | 전체 기록 유지(토큰 `{n}`m) |
+| Compact `{n}` | `{n}` 압축 |
+| Compact `{n}`k | `{n}`k 압축 |
+| Compact `{n}`m | `{n}`m 압축 |
+| Compact `{n}` tokens, then send (Enter) | 토큰 `{n}`개 압축 후 보내기(Enter) |
+| Compact `{n}`k tokens, then send (Enter) | 토큰 `{n}`k 압축 후 보내기(Enter) |
+| Compact `{n}`m tokens, then send (Enter) | 토큰 `{n}`m 압축 후 보내기(Enter) |
+| Send with all `{n}` tokens. | 토큰 `{n}`개를 모두 유지한 채 보냅니다. |
+| Send with all `{n}`k tokens. | 토큰 `{n}`k를 모두 유지한 채 보냅니다. |
+| Send with all `{n}`m tokens. | 토큰 `{n}`m를 모두 유지한 채 보냅니다. |
+| Prompt cache expired: compacting `{n}` tokens before sending | 프롬프트 캐시 만료: 보내기 전에 토큰 `{n}`개 압축 |
+| Prompt cache expired: compacting `{n}`k tokens before sending | 프롬프트 캐시 만료: 보내기 전에 토큰 `{n}`k 압축 |
+| Prompt cache expired: compacting `{n}`m tokens before sending | 프롬프트 캐시 만료: 보내기 전에 토큰 `{n}`m 압축 |
+| Prompt cache expired: keeping all `{n}` tokens | 프롬프트 캐시 만료: 토큰 `{n}`개 모두 유지 |
+| Prompt cache expired: keeping all `{n}`k tokens | 프롬프트 캐시 만료: 토큰 `{n}`k 모두 유지 |
+| Prompt cache expired: keeping all `{n}`m tokens | 프롬프트 캐시 만료: 토큰 `{n}`m 모두 유지 |
+| The next send keeps all `{n}` tokens. Click to compact first | 다음에 보낼 때 토큰 `{n}`개를 모두 유지합니다. 클릭하여 먼저 압축 |
+| The next send keeps all `{n}`k tokens. Click to compact first | 다음에 보낼 때 토큰 `{n}`k를 모두 유지합니다. 클릭하여 먼저 압축 |
+| The next send keeps all `{n}`m tokens. Click to compact first | 다음에 보낼 때 토큰 `{n}`m를 모두 유지합니다. 클릭하여 먼저 압축 |
+| The prompt cache expired. The next send compacts `{n}` tokens first. Click to keep full history | 프롬프트 캐시가 만료되었습니다. 다음에 보낼 때 먼저 토큰 `{n}`개를 압축합니다. 클릭하여 전체 기록 유지 |
+| The prompt cache expired. The next send compacts `{n}`k tokens first. Click to keep full history | 프롬프트 캐시가 만료되었습니다. 다음에 보낼 때 먼저 토큰 `{n}`k를 압축합니다. 클릭하여 전체 기록 유지 |
+| The prompt cache expired. The next send compacts `{n}`m tokens first. Click to keep full history | 프롬프트 캐시가 만료되었습니다. 다음에 보낼 때 먼저 토큰 `{n}`m를 압축합니다. 클릭하여 전체 기록 유지 |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}` tokens, which is slower and costs more. | 이 스레드가 프롬프트 캐시 유효 시간보다 오래 쉬고 있어서 다음 메시지가 토큰 `{n}`개를 모두 다시 처리합니다. 더 느리고 비용도 더 듭니다. |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}`k tokens, which is slower and costs more. | 이 스레드가 프롬프트 캐시 유효 시간보다 오래 쉬고 있어서 다음 메시지가 토큰 `{n}`k를 모두 다시 처리합니다. 더 느리고 비용도 더 듭니다. |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}`m tokens, which is slower and costs more. | 이 스레드가 프롬프트 캐시 유효 시간보다 오래 쉬고 있어서 다음 메시지가 토큰 `{n}`m를 모두 다시 처리합니다. 더 느리고 비용도 더 듭니다. |
+| Asked by the agent through `{name}` | 에이전트가 `{name}` 플러그인을 통해 질문함 |
+| Requested by `{name}` | `{name}` 플러그인이 요청함 |
+| Loading the `{name}` form | `{name}` 양식 불러오는 중 |
+| Waiting for `{name}` to load. | `{name}` 플러그인을 불러오기를 기다리는 중입니다. |
+| `{name}` didn't load. | `{name}` 플러그인을 불러오지 못했습니다. |
+| Show `{name}` with | `{name}` 표시에 사용 |
+| Collapse workflow `{name}` | “`{name}`” 워크플로 접기 |
+| Workflow: `{name}` | 워크플로: `{name}` |
+| Collapse `{n}` workflow<br>Collapse `{n}` workflows | 워크플로 `{n}`개 접기 |
+| `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | 워크플로 `{n}`개 실행 중. 모두 보기 |
+| `{n}`/`{n2}` agents | 에이전트 `{n}`/`{n2}` |
+| Background agent: `{name}` | 백그라운드 에이전트: `{name}` |
+| Background agent: `{name}` · Model `{name2}` | 백그라운드 에이전트: `{name}` · 모델 `{name2}` |
+| Background command: `{name}` | 백그라운드 명령: `{name}` |
+| Background script: `{name}` | 백그라운드 스크립트: `{name}` |
+| Stop background agent: `{name}` | 백그라운드 에이전트 중지: `{name}` |
+| Stop background command: `{name}` | 백그라운드 명령 중지: `{name}` |
+| Stop background script: `{name}` | 백그라운드 스크립트 중지: `{name}` |
+| What `{name}` is doing | `{name}` 진행 상황 |
+| Model: `{name}` | 모델: `{name}` |
+| To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | 할 일 목록: `{n2}`개 중 `{n}`개 완료 |
+| `{n}`/`{n2}` complete | `{n}`/`{n2}` 완료 |
+| `{n}`/`{n2}` steps done | `{n}`/`{n2}`단계 완료 |
+| Retry failed turn from {label} | {label}에 실패한 턴 다시 시도 |
+| Scheduled for {label} | 예약됨: {label} |
+| Scheduled for Tomorrow `{name}` | 예약됨: 내일 `{name}` |
+| Held by `{name}` · {message} | `{name}` 플러그인이 보류함 · {message} |
+| Waiting for `{name}` to be ready | `{name}` 준비 대기 중 |
+| Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | 스레드 `{n}`개의 담당자가 변경됨 |
+| Show `{n}` more line<br>Show `{n}` more lines | `{n}`줄 더 보기 |
+| Preview of `{n}` character. The full output loads when this finishes.<br>Preview of `{n}` characters. The full output loads when this finishes. | `{n}`자 미리 보기입니다. 완료되면 전체 출력을 불러옵니다. |
+| Preview of `{n}` character. The full output exceeds the detail response limit.<br>Preview of `{n}` characters. The full output exceeds the detail response limit. | `{n}`자 미리 보기입니다. 전체 출력이 상세 응답 한도를 넘습니다. |
+| Preview of `{n}` character. The full output is no longer available because its retention period ended.<br>Preview of `{n}` characters. The full output is no longer available because its retention period ended. | `{n}`자 미리 보기입니다. 보관 기간이 끝나 전체 출력을 더 이상 볼 수 없습니다. |
+| Loading the full output (`{n}` character)…<br>Loading the full output (`{n}` characters)… | 전체 출력 불러오는 중(`{n}`자)… |
+| Failed to load the full output (`{n}` character).<br>Failed to load the full output (`{n}` characters). | 전체 출력을 불러오지 못했습니다(`{n}`자). |
+| `{n}` character<br>`{n}` characters | `{n}`자 |
+| Generated image: `{name}` | 생성된 이미지: `{name}` |
+| Viewed image: `{name}` | 본 이미지: `{name}` |
+| Open image preview: `{name}` | 이미지 미리 보기 열기: `{name}` |
+| Open `{name}` in full screen preview | `{name}` 전체 화면 미리 보기로 열기 |
+| Copy path for `{name}` | `{name}` 경로 복사 |
+| Open `{name}` in editor | 편집기에서 `{name}` 열기 |
+| `{name}` has no changes to expand | `{name}`에 펼칠 변경 사항이 없음 |
+| `{name}` image preview | `{name}` 이미지 미리 보기 |
+| Open in editor (`{name}`) | 편집기에서 열기(`{name}`) |
+| detached `{name}` | 분리된 `{name}` |
+| `{name}` (empty) | `{name}`(비어 있음) |
+| Unknown checkout: {message} | 알 수 없는 작업 사본: {message} |
+| Could not load models for `{name}`. | `{name}` 모델을 불러오지 못했습니다. |
+| `{name}` (current thread) | `{name}`(현재 스레드) |
+| Provider, model and reasoning (`{name}`) | 공급자, 모델, 추론(`{name}`) |
+| Turn on {label} to use this model | 이 모델을 사용하려면 “{label}” 옵션을 켜세요 |
+| Turn off {label} to use this model | 이 모델을 사용하려면 “{label}” 옵션을 끄세요 |
+| Not available with {label} set to {label2} | “{label}” 옵션 값이 “{label2}”일 때 사용할 수 없음 |
+| Microphone `{n}` | 마이크 `{n}` |
+| Attachment only (`{n}` file)<br>Attachment only (`{n}` files) | 첨부 파일만(파일 `{n}`개) |
+| Attachment only (`{name}`) | 첨부 파일만(`{name}`) |
+| Failed to attach: `{name}` | 첨부하지 못함: `{name}` |
+| Failed to attach `{name}`: {message} | 첨부하지 못함(`{name}`): {message} |
+| Question `{n}` answer | 질문 `{n}` 답변 |
+| Filter and sort: {label}, {label2} | 필터 및 정렬: {label}, {label2} |
+| Filter and sort: {label}, {label2}, ascending | 필터 및 정렬: {label}, {label2}, 오름차순 |
+| Filter and sort: {label}, {label2}, descending | 필터 및 정렬: {label}, {label2}, 내림차순 |
+| {label}, ascending. Sort descending | {label}, 오름차순. 내림차순으로 정렬 |
+| {label}, descending. Sort ascending | {label}, 내림차순. 오름차순으로 정렬 |
+| Use `{name}`+Enter to open in split. Use Escape to return to commands. | `{name}`+Enter로 분할 창에서 엽니다. Esc로 명령으로 돌아갑니다. |
+| {label} (Esc) | {label}(Esc) |
+| `{name}` tab actions | “`{name}`” 탭 작업 |
+| Thread details: `{name}` | 스레드 세부 정보: `{name}` |
+| Thread: `{name}` | 스레드: `{name}` |
+| `{n}`+ results | 결과 `{n}`개 이상 |
 
 ## Hints with the name their place shows
 
@@ -626,6 +741,10 @@ Lines of the English column are spellings of the same sentence.
 | Hub │ accepting │ · │ `{n}` │ in flight · used by │ no machines | 허브 │ 요청 수락 중 │ · │ `{n}`건 처리 중 │ · 사용 머신: │ 없음 | Account Pooler: the hub line before any machine uses the hub (bb writes "no machines" in the machines' place) (#330) |
 | Hub │ not accepting │ · │ `{n}` │ in flight · used by │ no machines | 허브 │ 요청 수락 안 함 │ · │ `{n}`건 처리 중 │ · 사용 머신: │ 없음 | Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330) |
 | Open the │ \[…\] │ sign-in page | ∅ │ \[…\] │ 로그인 페이지 열기 | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
+| Sends │ today at `{name}` | 보낼 시간: │ 오늘 `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
+| Sends │ tomorrow at `{name}` | 보낼 시간: │ 내일 `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
+| Sends │ `{name}` at `{name2}` | 보낼 시간: │ `{name}` `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
+| Always show │ \[…\] │ with | 항상 │ \[…\] │ 표시에 사용 | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

@@ -6,6 +6,25 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Waiting for turn to start | Warte auf Start der Runde | thread-detail (text) | `src/bb-0.50-24.json` |
+| Waiting for workspace | Warte auf Arbeitsbereich |  | `src/bb-0.50-24.json` |
+| Waiting for you to approve it. You can approve from any device. | Warte auf deine Bestätigung. Du kannst sie auf jedem Gerät bestätigen. | plugin bb-account, plugin connect (text) | `src/bb-0.50-28.json` |
+| Waiting for you to authorize… expires in | Warte auf deine Autorisierung… läuft ab in | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Waiting for your reply | Wartet auf deine Antwort | thread-detail (text) | `src/bb-0.50-24.json` |
+| Waiting… | Warte… | OnboardingFirstRun (busyLabel) | `src/bb-0.50-16.json` |
+| Walk through agent detection and adding projects again. | Agent-Erkennung und das Hinzufügen von Projekten noch einmal durchlaufen. |  | `src/bb-0.50-14.json` |
+| Walk through connecting an agent, adding projects, plugins, and devices again. | Das Verbinden eines Agents und das Hinzufügen von Projekten, Plugins und Geräten noch einmal durchlaufen. | SettingsView (description) | `src/bb-0.50-21.json` |
+| warm | bereit | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
+| Warm retro earth tones | Warme Retro-Erdtöne | index (description) | `src/bb-0.50-04.json` |
+| Warm worktrees | Vorbereitete Worktrees | plugin environment-git-worktree (label, title) | `src/bb-0.51.json` |
+| Warm worktrees, multi-folder projects, and new agents | Vorbereitete Worktrees, Projekte mit mehreren Ordnern und neue Agents | SettingsView (headline) | `src/bb-0.51.json` |
+| Warn when offline | Warnen, wenn offline | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warnings | Warnungen | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| was interrupted | unterbrochen |  | `core.json` |
+| We do not read, store, or train on your prompts, your code, or your agent conversations. | Wir lesen und speichern deine Prompts, deinen Code und deine Agent-Unterhaltungen nicht und trainieren nicht damit. |  | `src/bb-0.50-14.json` |
+| We do not sell your data. | Wir verkaufen deine Daten nicht. |  | `src/bb-0.50-15.json` |
+| We do not share it with advertisers. | Wir geben sie nicht an Werbetreibende weiter. |  | `src/bb-0.50-15.json` |
+| We will update this page when the product changes, and we will move the date at the top. bb is open source, so you can also read the history of this page in the repository. | Wir aktualisieren diese Seite, wenn sich das Produkt ändert, und passen das Datum oben an. bb ist Open Source, du kannst den Verlauf dieser Seite also auch im Repository nachlesen. |  | `src/bb-0.50-15.json` |
 | We'll show the next bb release here. | Hier zeigen wir das nächste bb-Release an. |  | `src/bb-0.50-15.json` |
 | Web | *same as English* | SettingsView (label) | `src/bb-0.50-21.json` |
 | Web notifications | Web-Benachrichtigungen | plugin push-notifications (label) | `src/bb-0.50-37.json` |

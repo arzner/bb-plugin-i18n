@@ -842,3 +842,13 @@ full-width colon above
 | Google AI Ultra plan (a model provider) | Google AI Ultra 套餐 |
 | &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | OpenAI（ChatGPT 订阅）, Kimi Code（订阅）: 订阅 as in 已通过订阅登录, full-width parentheses as in Claude（通过 Account Pooler）, the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | 仅代码模式、代码模式和直接调用、仅直接调用 |
+
+## A thread's screen: queue, prompt cache, background work (#273)
+
+| English | zh-CN |
+|---|---|
+| prompt cache | 提示缓存：“提示缓存已过期：……” |
+| &lt;n&gt; tokens, the count as bb writes it ("950", "12k", "1m") | “950 个 token”; after "k" or "m" no counter: “12k token” |
+| queued message &lt;n&gt; | 排队消息 2：“删除排队消息 2” |
+| Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | “将于今天 17:30 发送”、“将于明天 ……”、“将于 Dec 5 …… 发送” |
+| Split left, right, top, bottom (drop zones, next to "Move left": 移到左侧) | 向左拆分、向右拆分、向上拆分、向下拆分 |
