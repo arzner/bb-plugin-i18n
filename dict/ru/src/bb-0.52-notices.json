@@ -1,0 +1,102 @@
+[
+ {
+  "en": "Warning",
+  "ru": "Предупреждение"
+ },
+ {
+  "en": "Command thread.start failed",
+  "ru": "Сбой команды thread.start"
+ },
+ {
+  "en": "Command turn.submit failed",
+  "ru": "Сбой команды turn.submit"
+ },
+ {
+  "en": "Thread start was interrupted",
+  "ru": "Запуск треда прерван"
+ },
+ {
+  "en": "Thread interrupted because bb restarted",
+  "ru": "Тред прерван: bb перезапущен"
+ },
+ {
+  "en": "Thread interrupted because the connection to the host was lost",
+  "ru": "Тред прерван: потеряно соединение с хостом"
+ },
+ {
+  "en": "Thread interrupted because the bb server restarted",
+  "ru": "Тред прерван: сервер bb перезапущен"
+ },
+ {
+  "en": "Live runtime work failed because the provider stopped sending progress",
+  "ru": "Работа не удалась: провайдер перестал сообщать о ходе выполнения"
+ },
+ {
+  "en": "Stopped — connection to host was lost",
+  "ru": "Остановлено — потеряно соединение с хостом"
+ },
+ {
+  "en": "Stopped because the machine was removed",
+  "ru": "Остановлено — машина удалена"
+ },
+ {
+  "en": "Stopped because the bb server restarted",
+  "ru": "Остановлено — сервер bb перезапущен"
+ },
+ {
+  "en": "Model refused the request",
+  "ru": "Модель отказалась выполнить запрос"
+ },
+ {
+  "en": "The agent stopped at its output limit",
+  "ru": "Агент остановился на лимите вывода"
+ },
+ {
+  "en": "The agent stopped at its request limit",
+  "ru": "Агент остановился на лимите запросов"
+ },
+ {
+  "en": "The agent declined to continue",
+  "ru": "Агент отказался продолжать"
+ },
+ {
+  "en": "The agent stopped the turn",
+  "ru": "Агент остановил ход"
+ },
+ {
+  "en": "The agent ended the turn without replying",
+  "ru": "Агент завершил ход без ответа"
+ },
+ {
+  "en": "bb answered the agent without you",
+  "ru": "bb ответил агенту за тебя"
+ },
+ {
+  "en": "The agent reported that context compaction failed",
+  "ru": "Агент сообщил, что сжатие контекста не удалось"
+ },
+ {
+  "en": "The agent cancelled context compaction",
+  "ru": "Агент отменил сжатие контекста"
+ },
+ {
+  "en": "Pi run failed",
+  "ru": "Запуск Pi не удался"
+ },
+ {
+  "en": "Pi run interrupted unexpectedly; no automatic resume was attempted",
+  "ru": "Запуск Pi неожиданно прерван; автоматическое возобновление не выполнялось"
+ },
+ {
+  "en": "Automatic context compaction was interrupted",
+  "ru": "Автоматическое сжатие контекста прервано"
+ },
+ {
+  "en": "A picture was not shown to the model",
+  "ru": "Изображение не показано модели"
+ },
+ {
+  "en": "unknown error",
+  "ru": "неизвестная ошибка"
+ }
+]

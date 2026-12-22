@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pi provider | Proveedor Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Pi run failed | Falló la ejecución de Pi |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | La ejecución de Pi se interrumpió inesperadamente; no se intentó reanudarla automáticamente |  | `src/bb-0.52-notices.json` |
+| Pick a different destination, or use the existing-folder option to point at what's already there. | Elige otro destino o usa la opción de carpeta existente para apuntar a lo que ya hay. | root-compose (text) | `src/bb-0.51-05.json` |
+| Pick a time in the future. | Elige una hora futura. | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Pick a time within the next year. | Elige una hora dentro del próximo año. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
+| Pick an environment | Elige un entorno | root-compose (label) | `src/bb-0.51-05.json` |
+| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | Elige exactamente una opción de programación y un modo de ejecución: agente (--prompt) o script (--script o --script-file). Si se omiten --provider y --model, se heredan los valores por defecto del hilo que llama, del proyecto o del usuario o proveedor. | plugin automations (description) | `src/bb-0.52-02.json` |
+| Pick them. | Elígelos. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Pin | Fijar | index (label, title) | `src/bb-0.51-05.json` |
 | Pin or unpin the focused thread. | Fija o desfija el hilo enfocado. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Pin or unpin thread | Fijar o desfijar hilo | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -1000,14 +1009,5 @@
 | Sort tasks | Ordenar tareas | plugin tasks (mobileTitle) | `src/bb-0.51-10.json` |
 | Source | Origen | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
 | Source access denied. Check repository permissions. | Acceso al origen denegado. Revisa los permisos del repositorio. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Source checkout | Copia del código fuente | SettingsView (text) | `src/bb-0.51-06.json` |
-| Source checkout could not be determined | No se pudo determinar la copia del código fuente | plugin storage-retention (description) | `src/bb-0.51-10.json` |
-| Source checkout path | Ruta de la copia del código fuente | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Source code | Código fuente | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
-| Source code, issues, and releases for the bb project. | Código fuente, incidencias y versiones del proyecto bb. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Source files in the file preview and plugin views. | Archivos fuente en la vista previa de archivos y en las vistas de plugins. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| Source not found. Check the marketplace listing. | Origen no encontrado. Revisa la ficha del marketplace. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Source profile | Perfil de origen | SettingsView (aria-label) | `src/bb-0.51-06.json` |
-| Source unavailable. Try again. | Origen no disponible. Inténtalo de nuevo. | ToolsView (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

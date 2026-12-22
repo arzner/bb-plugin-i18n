@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machines and configuration | Машины и конфигурация |  | `src/wave6.json` |
+| Machines cannot reach this bb yet | Машины пока не могут достучаться до этого bb | root-compose (text, title) | `src/bb-0.50.json` |
+| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects. | Машины узнают все маршруты из «Настройки» → «Машины» (например, bb connect, Tailscale, локальная сеть или свой адрес) и подключаются по первому отвечающему в твоём порядке, переходя к следующему, когда он перестаёт работать. Позволяет добавить маршрут через локальную сеть. Применяется при следующем подключении каждой машины. |  | `src/bb-0.51.json` |
+| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in. | Машины узнают все маршруты из «Настройки» → «Машины» (например, bb connect, Tailscale, локальная сеть или свой адрес) и подключаются по первому отвечающему в твоём порядке. Добавляет «Настройки» → «Устройства», где можно выполнить вход в других браузерах, на телефонах и компьютерах и сделать вход обязательным, что нужно маршруту через локальную сеть. Выключение этого параметра выключает и «Требовать вход». | SettingsView (description) | `src/bb-0.52-01.json` |
+| Machines offline | Машины не в сети | sidebar-update-preferences (text) | `src/bb-0.50.json` |
+| macOS or Linux | macOS или Linux | AddMachineDialog (label) | `src/bb-0.50.json` |
 | Main | Основное | plugin-frontend (aria-label) | `src/bb-0.50.json` |
 | Make bb yours | Настрой bb под себя | OnboardingFirstRun (title) | `src/bb-0.50.json` |
 | Make default | Сделать основным | plugin bb-harness (text) | `src/batch3.json` |
@@ -158,6 +164,7 @@
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | ID модели, который принимает провайдер; по умолчанию от вызывающего треда, проекта или провайдера | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | Запас лимитов моделей: Claude, Codex, OpenCode Go и OpenRouter в одном месте. |  | `src/wave4-plugins.json` |
 | Model providers | Провайдеры моделей | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | Модель отказалась выполнить запрос | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | Вход к провайдерам моделей | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | model.isDefault) ?? availableModels\[0\]; const reasoningOptions: PickerOption | *same as English* |  | `src/wave2-12.json` |
 | MODEL\_SEARCH\_MIN\_OPTIONS; return ( | *kept in English on purpose* |  | `src/wave2-09.json` |
@@ -920,6 +927,8 @@
 | Pi Gateways settings | Настройки шлюзов Pi |  | `src/wave6.json` |
 | Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `core.json` |
 | pi reserves this name for itself. It cannot be edited here. | Это имя pi занял под себя. Здесь его редактировать нельзя. |  | `src/pi-gateways.json` |
+| Pi run failed | Запуск Pi не удался |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | Запуск Pi неожиданно прерван; автоматическое возобновление не выполнялось |  | `src/bb-0.52-notices.json` |
 | Pi update available | Доступно обновление Pi |  | `src/wave6.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | Собственный каталог pi не найден — сохранение заблокировано, пока это нельзя проверить. |  | `src/pi-gateways.json` |
 | Pi: Loading models... | Pi: Загрузка моделей... |  | `src/wave6.json` |
@@ -1006,14 +1015,5 @@
 | Plugin update queued | Обновление плагина в очереди | PluginUpdateJobsHost (text) | `src/bb-0.50.json` |
 | Plugin updated | Плагин обновлён | PluginUpdateJobsHost (text) | `src/bb-0.50.json` |
 | Plugin updates | Обновления плагинов | SettingsView (label) | `src/wave5.json` |
-| Plugins | Плагины | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `core.json` |
-| Plugins add app surfaces, commands, services, schedules, and skills to bb. Install an official plugin, or describe your own and build it from a prompt. | Плагины добавляют в bb элементы интерфейса, команды, службы, расписания и навыки. Установи официальный плагин или опиши свой и собери его из промпта. |  | `src/wave2-06.json` |
-| Plugins options | Опции плагинов |  | `src/wave6.json` |
-| Plugins run as full-trust code with access to your computer. Only install from sources you trust. | Плагины выполняются как доверенный код с полным доступом к твоему компьютеру. Устанавливай их только из надежных источников. | plugin-ui (text) | `src/wave3.json` |
-| Plugins that ship with bb. | Плагины, которые поставляются с bb. | marketplace (description) | `src/bb-0.50-plugins.json` |
-| Plugins → connect | Плагины → connect |  | `src/wave2-06.json` |
-| Plus | *kept in English on purpose* | settings-section (text) | `src/wave2-06.json` |
-| Point localhost links at this host. | Направляй localhost-ссылки на этот хост. |  | `src/wave2-02.json` |
-| Port | Порт | plugin connect (placeholder) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

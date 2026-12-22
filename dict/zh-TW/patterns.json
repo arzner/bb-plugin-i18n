@@ -646,5 +646,14 @@
   { "en": "{label} The {name} plugin is not loaded. Test failed: {message}", "zh-TW": "{label} 未載入 {name} 外掛。測試失敗：{message}" },
   { "en": "The server moved from {name} to {name2}. The old server data is still on {name}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. {name} has to be online to delete it.", "zh-TW": "伺服器已從 {name} 遷移到 {name2}。舊的伺服器資料仍在 {name} 上，並已鎖定，以免 bb 用它啟動伺服器。可以保留它作為備份，或在新伺服器正常運作後刪除它。要刪除它，{name} 必須在線上。" },
   { "en": "Plugin for {name} code blocks", "zh-TW": "{name} 程式碼區塊的外掛" },
-  { "en": "Plugin for .{name} files", "zh-TW": ".{name} 檔案的外掛" }
+  { "en": "Plugin for .{name} files", "zh-TW": ".{name} 檔案的外掛" },
+  { "en": "Model fallback: {name} → {name2}", "zh-TW": "備用模型：{name} → {name2}", "place": "notice-row" },
+  { "en": "Reconnecting... {name}/{name2}", "zh-TW": "正在重新連線… {name}/{name2}", "place": "notice-row" },
+  { "en": "{name} was denied automatically", "zh-TW": "{name} 已被自動拒絕", "place": "notice-row" },
+  { "en": "MCP server \"{name}\" needs you to sign in again", "zh-TW": "MCP 伺服器「{name}」需要你重新登入", "place": "notice-row" },
+  { "en": "The agent did not apply {name}", "zh-TW": "代理程式未套用 {name}", "place": "notice-row" },
+  { "en": "{name} could not restore the previous session; continuing in a fresh session without in-agent history.", "zh-TW": "{name} 無法還原先前的工作階段；將在不含代理程式內記錄的新工作階段中繼續。", "place": "notice-row" },
+  { "en": "{name} was not shown to the model", "zh-TW": "{name} 未顯示給模型", "place": "notice-row" },
+  { "en": "Prompt blocked by a UserPromptSubmit hook: {name}", "zh-TW": "提示詞被 UserPromptSubmit hook 封鎖：{name}", "place": "notice-row" },
+  { "en": "Failed to leave Plan mode: {name}", "zh-TW": "無法結束計畫模式：{name}", "place": "notice-row" }
 ]

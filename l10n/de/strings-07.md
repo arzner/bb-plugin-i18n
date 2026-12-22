@@ -6,6 +6,30 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| User answer requested | Antwort des Nutzers angefordert | thread-detail (text) | `src/bb-0.50-23.json` |
+| User commands | Benutzerbefehle | plugin-frontend (user-command) | `src/bb-0.50-17.json` |
+| User decided | Vom Nutzer entschieden |  | `src/bb-0.50-14.json` |
+| User messages | Nachrichten des Nutzers |  | `src/bb-0.50-14.json` |
+| using a terminal? | lieber im Terminal? |  | `src/bb-0.50-14.json` |
+| Using the parent Account Pooler | Übergeordneter Account Pooler wird verwendet | plugin account-pool (label) | `src/bb-0.50-27.json` |
+| Utilities | Hilfsmittel | marketplace (displayName) | `src/bb-0.50-26.json` |
+| Value | Wert | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.50-18.json` |
+| Value copied | Wert kopiert | plugin git, thread-detail (successMessage) | `src/bb-0.50-18.json` |
+| Variable | *same as English* |  | `src/bb-0.50-14.json` |
+| Variable name already exists. | Der Variablenname existiert bereits. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
+| Vault | *same as English* | plugin docs (aria-label) | `src/bb-0.50-29.json` |
+| Vault host | Vault-Host | plugin docs (aria-label) | `src/bb-0.50-29.json` |
+| Verifying the debounce once more. | Debounce wird noch einmal geprüft. |  | `src/bb-0.50-14.json` |
+| Version | *same as English* | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.50-22.json` |
+| Video | *same as English* | ToolsView, thread-detail (label, text) | `src/bb-0.50-26.json` |
+| Video editor | Videoeditor | thread-detail (title) | `src/bb-0.50-26.json` |
+| View all | Alle anzeigen | ToolsView (text) | `src/bb-0.50-26.json` |
+| View details | Details ansehen | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.50-22.json` |
+| View details for grilling | Details zu grilling anzeigen |  | `src/bb-0.50-14.json` |
+| View details for handoff | Details zu handoff anzeigen |  | `src/bb-0.50-14.json` |
+| View details for implement | Details zu implement anzeigen |  | `src/bb-0.50-14.json` |
+| View details for prototype | Details zu prototype anzeigen |  | `src/bb-0.50-14.json` |
+| View details for research | Details zu research anzeigen |  | `src/bb-0.50-14.json` |
 | View details for tdd | Details zu tdd anzeigen |  | `src/bb-0.50-14.json` |
 | View details for teach | Details zu teach anzeigen |  | `src/bb-0.50-14.json` |
 | View details for triage | Details zu triage anzeigen |  | `src/bb-0.50-14.json` |
@@ -78,6 +102,7 @@
 | Warm worktrees | Vorbereitete Worktrees | plugin environment-git-worktree (label, title) | `src/bb-0.51.json` |
 | Warm worktrees, multi-folder projects, and new agents | Vorbereitete Worktrees, Projekte mit mehreren Ordnern und neue Agents | SettingsView (headline) | `src/bb-0.51.json` |
 | Warn when offline | Warnen, wenn offline | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | Warnung |  | `src/bb-0.52-notices.json` |
 | Warnings | Warnungen | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | was interrupted | unterbrochen |  | `core.json` |
 | We do not read, store, or train on your prompts, your code, or your agent conversations. | Wir lesen und speichern deine Prompts, deinen Code und deine Agent-Unterhaltungen nicht und trainieren nicht damit. |  | `src/bb-0.50-14.json` |

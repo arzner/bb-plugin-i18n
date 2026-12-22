@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Mobile apps | 移动应用 | index (label) | `src/bb-0.51-12.json` |
+| Mobile bb preview: a prompt asks for a task management system, and the agent builds it as a plugin | 移动版 bb 预览：一条提示词要求创建任务管理系统，智能体将其构建为插件 |  | `src/bb-0.51-03.json` |
+| Mobile notifications | 移动端通知 | plugin push-notifications (label) | `src/bb-0.51-10.json` |
+| Mobile pairing code | 移动设备配对码 | plugin connect (aria-label, label) | `src/bb-0.51-03.json` |
+| Mock CLI Traffic | 模拟 CLI 流量 |  | `src/bb-0.51-03.json` |
+| Modal app name | Modal 应用名称 | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
 | Modal image ID | Modal 镜像 ID | plugin environment-modal-sandbox (text, label) | `src/bb-0.51-09.json` |
 | Modal Sandbox \[Experimental\] | Modal Sandbox \[实验性\] | marketplace, plugin environment-modal-sandbox, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Modal sandbox options | Modal 沙箱选项 | plugin environment-modal-sandbox (aria-label) | `src/bb-0.51-09.json` |
@@ -16,6 +22,7 @@
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | 提供商接受的模型 ID；默认取自调用对话、项目或提供商默认值 | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | 模型通道余量：Claude、Codex、OpenCode Go 和 OpenRouter 集中显示。 |  | `src/bb-0.51-03.json` |
 | Model providers | 模型提供商 | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | 模型拒绝了请求 | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | 模型登录 | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | 模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Modified | 已修改 | plugin git (label) | `src/bb-0.51-09.json` |
@@ -731,6 +738,8 @@
 | Pi Gateways settings | Pi Gateways 设置 |  | `src/bb-0.51-03.json` |
 | Pi provider | Pi 提供商 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | pi reserves this name for itself. It cannot be edited here. | pi 为自身保留了此名称，无法在此编辑。 |  | `src/bb-0.51-03.json` |
+| Pi run failed | Pi 运行失败 |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 运行意外中断；未尝试自动恢复 |  | `src/bb-0.52-notices.json` |
 | Pi update available | Pi 有可用更新 |  | `src/bb-0.51-03.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | 未找到 pi 自身的目录 — 在可以检查之前无法保存。 |  | `src/bb-0.51-03.json` |
 | Pi: Loading models... | Pi：正在加载模型… |  | `src/bb-0.51-03.json` |
@@ -1003,14 +1012,5 @@
 | Push to your phone via ntfy.sh when a thread needs your attention. | 当对话需要你关注时，通过 ntfy.sh 推送到你的手机。 |  | `src/bb-0.51-03.json` |
 | Pushed the guard and a follow-up. Re-running the suite. | 已推送防护代码和一个追问，正在重新运行测试套件。 |  | `src/bb-0.51-03.json` |
 | Pushed timeline updates | 推送的时间线更新 |  | `src/bb-0.51-03.json` |
-| Put the numbers your team actually checks on the bb homepage. | 把团队真正关注的数据放到 bb 主页上。 | thread-detail (hook) | `src/bb-0.51-14.json` |
-| Put your agents to work. | 让你的智能体开始工作。 |  | `src/bb-0.51-03.json` |
-| QA override for Anthropic traffic. | Anthropic 流量的 QA 覆盖设置。 |  | `src/bb-0.51-03.json` |
-| QA override for ChatGPT Codex traffic. | ChatGPT Codex 流量的 QA 覆盖设置。 |  | `src/bb-0.51-03.json` |
-| QR code to pair the bb mobile app | 用于配对 bb 移动应用的二维码 | plugin connect (alt) | `src/bb-0.51-03.json` |
-| QR code to sign another device in | 用于登录另一台设备的二维码 | SettingsView (alt) | `src/bb-0.52-01.json` |
-| Question | 问题 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Question for you | 有个问题问你 |  | `src/bb-0.51-03.json` |
-| Question timeout | 问题超时 | plugin ask-user-question (label) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

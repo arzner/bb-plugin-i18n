@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to restore workspace. | 无法恢复工作区。 |  | `src/bb-0.51-06.json` |
+| Failed to retry the turn. | 无法重试该轮次。 | thread-and-compose (errorMessage) | `src/bb-0.52-01.json` |
+| Failed to run environment action. | 无法运行环境操作。 |  | `src/bb-0.51-02.json` |
+| Failed to send message | 无法发送消息 | index, thread-detail (fallbackMessage, text) | `src/bb-0.51-06.json` |
+| Failed to send message. | 无法发送消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
 | Failed to send queued message | 无法发送排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
 | Failed to send queued message. | 无法发送排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
 | Failed to start git action | 无法启动 Git 操作 | plugin git (text) | `src/bb-0.51-02.json` |
@@ -712,6 +717,7 @@
 | Live microphone preview | 实时麦克风预览 | MicrophonePreferences (aria-label) | `src/bb-0.51-07.json` |
 | Live model choices from each enrolled bb machine. | 每台已注册 bb 机器的实时模型选项。 |  | `src/bb-0.51-02.json` |
 | Live preview | 实时预览 | MicrophonePreferences (text) | `src/bb-0.51-07.json` |
+| Live runtime work failed because the provider stopped sending progress | 运行中的工作失败，因为提供商已停止发送进度 |  | `src/bb-0.52-notices.json` |
 | Load diff | 加载差异 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-14.json` |
 | Load each plugin's stylesheet so the browser can skip it inside other plugins' UI, such as the sidebar and composer, which makes style updates there cheaper. bb marks plugin UI that a plugin labeled the old way so its styles still apply. Applies after a reload. | 单独加载每个插件的样式表，使浏览器可以在其他插件的界面（如侧边栏和输入框）中跳过它，从而降低那里的样式更新开销。bb 会标记以旧方式标注的插件界面，使其样式仍然生效。重新加载后生效。 |  | `src/bb-0.51-02.json` |
 | Load earlier activity | 加载更早的活动 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -1005,11 +1011,5 @@
 | Mobile | 移动端 | index (label) | `src/bb-0.51-06.json` |
 | Mobile app | 移动应用 |  | `src/bb-0.51-03.json` |
 | Mobile app downloads | 移动应用下载 | SettingsView (aria-label) | `src/bb-0.51-12.json` |
-| Mobile apps | 移动应用 | index (label) | `src/bb-0.51-12.json` |
-| Mobile bb preview: a prompt asks for a task management system, and the agent builds it as a plugin | 移动版 bb 预览：一条提示词要求创建任务管理系统，智能体将其构建为插件 |  | `src/bb-0.51-03.json` |
-| Mobile notifications | 移动端通知 | plugin push-notifications (label) | `src/bb-0.51-10.json` |
-| Mobile pairing code | 移动设备配对码 | plugin connect (aria-label, label) | `src/bb-0.51-03.json` |
-| Mock CLI Traffic | 模拟 CLI 流量 |  | `src/bb-0.51-03.json` |
-| Modal app name | Modal 应用名称 | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Inspect storage and manage thread retention (JSON output) | 檢查儲存空間並管理對話保留（JSON 輸出） | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Install | 安裝 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
+| Install a compatible version. | 請安裝相容的版本。 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install bb CLI skills | 安裝 bb CLI 技能 | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install date unavailable | 安裝日期無法使用 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install from | 安裝來源 | ToolsView (label) | `src/bb-0.51-03.json` |
 | Install from npm, a Git repository, or a local path. | 從 npm、Git 存放庫或本機路徑安裝。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install from source | 從來源安裝 | ToolsView (label) | `src/bb-0.51-03.json` |
@@ -184,6 +189,7 @@
 | Live dashboard | 即時儀表板 | thread-detail (title) | `src/bb-0.51-03.json` |
 | Live microphone preview | 即時麥克風預覽 | MicrophonePreferences (aria-label) | `src/bb-0.51-03.json` |
 | Live preview | 即時預覽 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Live runtime work failed because the provider stopped sending progress | 提供者停止傳送進度，執行中的工作失敗 |  | `src/bb-0.52-notices.json` |
 | Load diff | 載入差異 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
 | Load earlier activity | 載入更早的活動 | thread-detail (text) | `src/bb-0.51-03.json` |
 | Load failed | 載入失敗 |  | `src/bb-0.52-05.json` |
@@ -448,6 +454,7 @@
 | Model fallback | 備用模型 | thread-detail (ariaLabel, text) | `src/bb-0.51-04.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | 提供者接受的模型 ID；預設取自呼叫對話、專案或提供者預設值 | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model providers | 模型提供者 | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | 模型拒絕了請求 | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | 模型登入 | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | 模型 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | 已修改 | plugin git (label) | `src/bb-0.51-09.json` |
@@ -1009,12 +1016,5 @@
 | Personal actions | 「個人」區段操作 |  | `core.json` |
 | Personal folder | 個人資料夾 | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
 | Personal workspace | 個人工作區 |  | `src/bb-0.51-09.json` |
-| Personalize how bb looks and feels. | 個人化 bb 的外觀和操作體驗。 | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Phases | 階段 | plugin workflows (text) | `src/bb-0.51-09.json` |
-| Phone paired | 手機已配對 | plugin connect (text) | `src/bb-0.52-04.json` |
-| Pi provider | Pi 提供者 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Pick a different destination, or use the existing-folder option to point at what's already there. | 請選擇其他目標，或使用「已有資料夾」選項指向已存在的內容。 | root-compose (text) | `src/bb-0.51-05.json` |
-| Pick a time in the future. | 請選擇未來的時間。 | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Pick a time within the next year. | 請選擇一年以內的時間。 | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

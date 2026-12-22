@@ -748,6 +748,60 @@ export const TOOL_ROW_TITLE_SELECTOR = TOOL_ROW_ICONS.map(
 ).join(", ");
 
 /**
+ * The title of a timeline row in the row's header: in the `inline-flex`
+ * span, right after the row's icon if it has one (bb 0.52 thread-detail
+ * `kL`, `uI`, with `bL`), or, in a system row that does not unfold, in the
+ * two `block` spans that clamp it to two lines (`uI` with `SL`, `bL` with
+ * `wrap`).
+ */
+export const ROW_HEADER_TITLE_SELECTOR =
+  'span[class~="inline-flex"] > span[title], span[class~="inline-flex"] > span[class~="flex-1"] > span[class~="block"] > span[title]';
+
+/**
+ * What a timeline row's id (`data-timeline-row-id`, nearest) holds in a
+ * work summary's row (#378, bb 0.52 thread-detail `Ld`:
+ * `<thread>:<turn>:work-summary:<its first step's id>`): a bundle of an
+ * agent's steps, or a closed step. Such a row has no icon (`_W`). A
+ * bundle's title of one piece is bb's verb alone ("Working", "Worked",
+ * `Pd`) or, in bb harness's rollup while its turn runs (`wp`, the
+ * provider's `experimental_activeTurnDisplay: "rollup"`), the ongoing
+ * indicator's label (`xG`: "Working...", "Thinking…", or the heading of
+ * the agent's reasoning) or its latest step's own title while that step
+ * runs (`Cp`: a command's description, a provider's label of a tool),
+ * with that step's decorations. A closed step's summary is in bb's
+ * summary tone (`SUMMARY_TONE_SELECTOR`) and keeps its templates.
+ */
+export const WORK_SUMMARY_ROW_ID = ":work-summary:";
+
+/** bb's summary tone of a timeline row's piece (bb 0.52 `uL("summary")`): a closed step's summary, a row in it. */
+export const SUMMARY_TONE_SELECTOR = '[class~="text-subtle-foreground"]';
+
+/**
+ * A timeline row's id (`data-timeline-row-id`, nearest) of a warning's or
+ * an error's row (#380), told by the id because such a row is drawn two
+ * ways: unfolding with a detail (`kL`), and without one in the two spans
+ * of a system row (`SL`). Ids (bb 0.52, nested ones after their parent's
+ * `<row>:child:`):
+ *
+ * - `<thread>:op:warning:<seq>` and `<thread>:op:deprecation:<seq>`
+ *   (`parseOperationMessage`, the icon `AlertTriangle`): bb's own title
+ *   ("Model fallback: <model> → <model>", "Deprecation notice",
+ *   "Configuration warning", "Warning"), a provider plugin's summary
+ *   ("Model refused the request", "<tool> was denied automatically") or
+ *   the provider's own summary as it came;
+ * - `<thread>:error:<seq>` (`parseErrorMessage`, an error's or a
+ *   reconnect's row, no icon): bb's title (`buildTimelineErrorDisplay`: a
+ *   provider error's category, "Provider error", "System error", one of the
+ *   server's own errors, Codex's "Reconnecting... 2/5", which bb shows only
+ *   in that shape), a provider plugin's message or the provider's own,
+ *   with bb's status "error" after it.
+ */
+export const NOTICE_ROW_ID = /:(?:op:(?:warning|deprecation)|error):\d+$/;
+
+/** The id's end of an error's or a reconnect's row among them (`NOTICE_ROW_ID`). */
+export const ERROR_ROW_ID = /:error:\d+$/;
+
+/**
  * bb's status in a row of a thread's timeline (bb 0.52 thread-detail `yL`,
  * `mL`): the last span of a decoration right in the row's title, mono and
  * dimmed (`ml-px opacity-75`): "error" or "interrupted" after a single row

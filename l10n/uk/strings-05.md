@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Source access denied. Check repository permissions. | Доступ до джерела заборонено. Перевір дозволи репозиторію. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source checkout | Робоча копія вихідного коду | SettingsView (text) | `src/bb-0.51-06.json` |
+| Source checkout could not be determined | Не вдалося визначити робочу копію вихідного коду | plugin storage-retention (description) | `src/bb-0.51-10.json` |
+| Source checkout path | Шлях до робочої копії вихідного коду | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Source code | Вихідний код | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
+| Source code, issues, and releases for the bb project. | Вихідний код, задачі й випуски проєкту bb. | SettingsView (description) | `src/bb-0.51-06.json` |
+| Source files in the file preview and plugin views. | Вихідні файли в перегляді файлів і поданнях плагінів. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
+| Source not found. Check the marketplace listing. | Джерело не знайдено. Перевір запис у маркетплейсі. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source profile | Профіль-джерело | SettingsView (aria-label) | `src/bb-0.51-06.json` |
 | Source unavailable. Try again. | Джерело недоступне. Спробуй ще раз. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Spawned agent | Агента запущено | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Spawning agent | Запускає агента | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -95,9 +104,12 @@
 | Stop turn | Зупинити хід | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-06.json` |
 | Stop workflow | Зупинити робочий процес | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Stopped | Зупинено | ToolsView (label) | `src/bb-0.51-06.json` |
+| Stopped because the bb server restarted | Зупинено — сервер bb перезапущено |  | `src/bb-0.52-notices.json` |
+| Stopped because the machine was removed | Зупинено — машину видалено |  | `src/bb-0.52-notices.json` |
 | Stopped manually | Зупинено вручну |  | `src/bb-0.52-05.json` |
 | Stopped shell | Оболонку зупинено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Stopped task | Задачу зупинено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Stopped — connection to host was lost | Зупинено — втрачено з’єднання з хостом |  | `src/bb-0.52-notices.json` |
 | Stopped — host daemon restarted | Зупинено — демон хоста перезапущено |  | `src/bb-0.52-05.json` |
 | Stopped — provider turn stopped responding | Зупинено — хід провайдера перестав відповідати |  | `src/bb-0.52-05.json` |
 | Stopping running work | Зупинення поточної роботи | server-move (text) | `src/bb-0.51-06.json` |
@@ -211,8 +223,15 @@
 | The ACP agent exited while its session was being restored; the session was restored before continuing. | Агент ACP завершив роботу під час відновлення сеансу; сеанс відновлено перед продовженням. | plugin provider-acp (reason) | `src/bb-0.51-11.json` |
 | The active | *kept in English on purpose* | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine | Адреса, за якою ти відкриваєш bb і куди повертається вхід, наприклад https://you.getbb.app. Типово публічна адреса bb або ця машина | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| The agent cancelled context compaction | Агент скасував стиснення контексту |  | `src/bb-0.52-notices.json` |
+| The agent declined to continue | Агент відмовився продовжувати | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent ended the turn without replying | Агент завершив хід без відповіді | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | Агент так і не отримав це повідомлення. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reported that context compaction failed | Агент повідомив, що стиснення контексту не вдалося |  | `src/bb-0.52-notices.json` |
+| The agent stopped at its output limit | Агент зупинився на ліміті виводу | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent stopped at its request limit | Агент зупинився на ліміті запитів | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped before finishing this turn. | Агент зупинився, не завершивши цей хід. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent stopped the turn | Агент зупинив хід | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The app name must not be blank. | Назва застосунку не може бути порожньою. | plugin environment-modal-sandbox (message) | `src/bb-0.51-11.json` |
 | The author catalog is not available. | Каталог автора недоступний. | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | Плагін bb account вимкнено. | plugin connect (lead) | `src/bb-0.52-04.json` |
@@ -449,6 +468,9 @@
 | Thread ids whose child threads are collapsed. | ID тредів, дочірні треди яких згорнуто. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread info | Відомості про тред | index (tooltip) | `src/bb-0.51-07.json` |
 | Thread integration | Інтеграція з тредами |  | `src/bb-0.52-05.json` |
+| Thread interrupted because bb restarted | Тред перервано: bb перезапущено |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the bb server restarted | Тред перервано: сервер bb перезапущено |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the connection to the host was lost | Тред перервано: втрачено з’єднання з хостом |  | `src/bb-0.52-notices.json` |
 | Thread interrupted because the host daemon disconnected | Тред перервано: демон хоста від’єднався |  | `src/bb-0.52-05.json` |
 | Thread is archived | Тред в архіві | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread lifecycles shown in the list: active, archived, or both. At least one is required. | Етапи життя тредів, показані в списку: активні, архівовані або обидва. Потрібен принаймні один. | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -464,6 +486,7 @@
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 | Thread restored | Тред відновлено | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread rollback failed | Не вдалося відкотити тред |  | `src/bb-0.52-05.json` |
+| Thread start was interrupted | Запуск треда перервано |  | `src/bb-0.52-notices.json` |
 | Thread starting | Запуск треду | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | Тред зупиняється | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | Сховище треду | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
@@ -611,6 +634,7 @@
 | Unknown checkout | Невідома робоча копія | plugin environment-project-checkout (text) | `src/bb-0.51-10.json` |
 | unknown checkout | невідомий стан | plugin git, thread-detail (label) | `src/bb-0.51-07.json` |
 | Unknown error | Невідома помилка | SettingsView (text) | `src/bb-0.51-07.json` |
+| unknown error | невідома помилка |  | `src/bb-0.52-notices.json` |
 | Unknown folder resolution failure | Невідома помилка визначення теки | plugin git (message) | `src/bb-0.52-02.json` |
 | Unknown machine | Невідома машина | plugin thread-list (label) | `src/bb-0.51-10.json` |
 | Unknown project | Невідомий проєкт | SettingsView, plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -801,6 +825,7 @@
 | Warm worktrees | Готові робочі дерева | plugin environment-git-worktree (label, title) | `src/bb-0.51-10.json` |
 | Warm worktrees, multi-folder projects, and new agents | Готові робочі дерева, проєкти з кількома теками й нові агенти | SettingsView (headline) | `src/bb-0.51-07.json` |
 | Warn when offline | Попереджати, коли не в мережі | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | Попередження |  | `src/bb-0.52-notices.json` |
 | Warnings | Попередження | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | was interrupted | перервано |  | `core.json` |
 | Web | *kept in English on purpose* | SettingsView (label) | `src/bb-0.51-07.json` |

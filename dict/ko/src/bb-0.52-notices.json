@@ -1,0 +1,102 @@
+[
+ {
+  "en": "Warning",
+  "ko": "경고"
+ },
+ {
+  "en": "Command thread.start failed",
+  "ko": "thread.start 명령 실패"
+ },
+ {
+  "en": "Command turn.submit failed",
+  "ko": "turn.submit 명령 실패"
+ },
+ {
+  "en": "Thread start was interrupted",
+  "ko": "스레드 시작이 중단됨"
+ },
+ {
+  "en": "Thread interrupted because bb restarted",
+  "ko": "bb가 다시 시작되어 스레드가 중단됨"
+ },
+ {
+  "en": "Thread interrupted because the connection to the host was lost",
+  "ko": "호스트 연결이 끊겨 스레드가 중단됨"
+ },
+ {
+  "en": "Thread interrupted because the bb server restarted",
+  "ko": "bb 서버가 다시 시작되어 스레드가 중단됨"
+ },
+ {
+  "en": "Live runtime work failed because the provider stopped sending progress",
+  "ko": "공급자가 진행 상황 전송을 멈춰 실행 중인 작업이 실패함"
+ },
+ {
+  "en": "Stopped — connection to host was lost",
+  "ko": "중지됨 — 호스트 연결이 끊김"
+ },
+ {
+  "en": "Stopped because the machine was removed",
+  "ko": "머신이 제거되어 중지됨"
+ },
+ {
+  "en": "Stopped because the bb server restarted",
+  "ko": "bb 서버가 다시 시작되어 중지됨"
+ },
+ {
+  "en": "Model refused the request",
+  "ko": "모델이 요청을 거부함"
+ },
+ {
+  "en": "The agent stopped at its output limit",
+  "ko": "에이전트가 출력 한도에서 멈춤"
+ },
+ {
+  "en": "The agent stopped at its request limit",
+  "ko": "에이전트가 요청 한도에서 멈춤"
+ },
+ {
+  "en": "The agent declined to continue",
+  "ko": "에이전트가 계속하기를 거부함"
+ },
+ {
+  "en": "The agent stopped the turn",
+  "ko": "에이전트가 턴을 중지함"
+ },
+ {
+  "en": "The agent ended the turn without replying",
+  "ko": "에이전트가 응답 없이 턴을 종료함"
+ },
+ {
+  "en": "bb answered the agent without you",
+  "ko": "bb가 사용자 대신 에이전트에 답함"
+ },
+ {
+  "en": "The agent reported that context compaction failed",
+  "ko": "에이전트가 컨텍스트 압축 실패를 보고함"
+ },
+ {
+  "en": "The agent cancelled context compaction",
+  "ko": "에이전트가 컨텍스트 압축을 취소함"
+ },
+ {
+  "en": "Pi run failed",
+  "ko": "Pi 실행 실패"
+ },
+ {
+  "en": "Pi run interrupted unexpectedly; no automatic resume was attempted",
+  "ko": "Pi 실행이 예기치 않게 중단됨. 자동 재개를 시도하지 않음"
+ },
+ {
+  "en": "Automatic context compaction was interrupted",
+  "ko": "자동 컨텍스트 압축이 중단됨"
+ },
+ {
+  "en": "A picture was not shown to the model",
+  "ko": "이미지가 모델에 표시되지 않음"
+ },
+ {
+  "en": "unknown error",
+  "ko": "알 수 없는 오류"
+ }
+]

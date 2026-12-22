@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not scan this machine. | 이 머신을 스캔할 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not send this response. Try again or stop the turn. | 이 응답을 보낼 수 없습니다. 다시 시도하거나 턴을 중지하세요. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
+| Could not start the download. | 다운로드를 시작할 수 없습니다. | plugin-frontend (description) | `src/bb-0.51-02.json` |
+| Could not stop this turn. Try again. | 이 턴을 중지할 수 없습니다. 다시 시도하세요. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
+| Couldn't cancel the move. | 이전을 취소할 수 없습니다. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't cancel the scheduled bb update. | 예약된 bb 업데이트를 취소할 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't change automatic bb updates. | bb 자동 업데이트 설정을 변경할 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't check for updates | 업데이트를 확인할 수 없음 | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1007,10 +1012,5 @@
 | Inspect and manage BB through the CLI. | CLI로 BB를 살펴보고 관리합니다. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | 머신 저장 공간을 살펴보고, 오래된 스레드를 자동으로 보관하거나 콜드 스토리지로 옮기거나 삭제합니다. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
 | Inspect or control the computers bb runs on. | bb가 실행되는 컴퓨터를 살펴보거나 제어합니다. | index, marketplace (description) | `src/bb-0.51-03.json` |
-| Inspect storage and manage thread retention (JSON output) | 저장 공간 확인 및 스레드 보존 관리(JSON 출력) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Install | 설치 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
-| Install a compatible version. | 호환되는 버전을 설치하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install bb CLI skills | bb CLI 스킬 설치 | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install date unavailable | 설치 날짜를 알 수 없음 | ToolsView (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

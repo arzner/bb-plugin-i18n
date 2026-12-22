@@ -646,5 +646,14 @@
   { "en": "{label} The {name} plugin is not loaded. Test failed: {message}", "zh-CN": "{label} 未加载 {name} 插件。测试失败：{message}" },
   { "en": "The server moved from {name} to {name2}. The old server data is still on {name}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. {name} has to be online to delete it.", "zh-CN": "服务器已从 {name} 迁移到 {name2}。旧的服务器数据仍在 {name} 上，并已锁定，以免 bb 用它启动服务器。可以保留它作为备份，或在新服务器正常工作后删除它。要删除它，{name} 必须在线。" },
   { "en": "Plugin for {name} code blocks", "zh-CN": "{name} 代码块的插件" },
-  { "en": "Plugin for .{name} files", "zh-CN": ".{name} 文件的插件" }
+  { "en": "Plugin for .{name} files", "zh-CN": ".{name} 文件的插件" },
+  { "en": "Model fallback: {name} → {name2}", "zh-CN": "备用模型：{name} → {name2}", "place": "notice-row" },
+  { "en": "Reconnecting... {name}/{name2}", "zh-CN": "正在重新连接… {name}/{name2}", "place": "notice-row" },
+  { "en": "{name} was denied automatically", "zh-CN": "{name} 已被自动拒绝", "place": "notice-row" },
+  { "en": "MCP server \"{name}\" needs you to sign in again", "zh-CN": "MCP 服务器“{name}”需要你重新登录", "place": "notice-row" },
+  { "en": "The agent did not apply {name}", "zh-CN": "智能体未应用 {name}", "place": "notice-row" },
+  { "en": "{name} could not restore the previous session; continuing in a fresh session without in-agent history.", "zh-CN": "{name} 无法恢复上一个会话；将在不含智能体内历史记录的新会话中继续。", "place": "notice-row" },
+  { "en": "{name} was not shown to the model", "zh-CN": "{name} 未展示给模型", "place": "notice-row" },
+  { "en": "Prompt blocked by a UserPromptSubmit hook: {name}", "zh-CN": "提示词被 UserPromptSubmit 钩子阻止：{name}", "place": "notice-row" },
+  { "en": "Failed to leave Plan mode: {name}", "zh-CN": "无法退出计划模式：{name}", "place": "notice-row" }
 ]

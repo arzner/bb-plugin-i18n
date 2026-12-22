@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Personalize how bb looks and feels. | 個人化 bb 的外觀和操作體驗。 | index, marketplace (description) | `src/bb-0.51-05.json` |
+| Phases | 階段 | plugin workflows (text) | `src/bb-0.51-09.json` |
+| Phone paired | 手機已配對 | plugin connect (text) | `src/bb-0.52-04.json` |
+| Pi provider | Pi 提供者 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Pi run failed | Pi 執行失敗 |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 執行意外中斷；未嘗試自動繼續 |  | `src/bb-0.52-notices.json` |
+| Pick a different destination, or use the existing-folder option to point at what's already there. | 請選擇其他目標，或使用「已有資料夾」選項指向已存在的內容。 | root-compose (text) | `src/bb-0.51-05.json` |
+| Pick a time in the future. | 請選擇未來的時間。 | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Pick a time within the next year. | 請選擇一年以內的時間。 | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
 | Pick an environment | 選擇環境 | root-compose (label) | `src/bb-0.51-05.json` |
 | Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | 請恰好選擇一個排程旗標和一種執行模式：代理程式（--prompt）或指令碼（--script 或 --script-file）。省略的 --provider 和 --model 會繼承呼叫對話、專案或使用者／提供者的預設值。 | plugin automations (description) | `src/bb-0.52-02.json` |
 | Pick them. | 請選擇專案。 | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
@@ -997,14 +1006,5 @@
 | Something went wrong. Please close this window and try again. | 出了點問題。請關閉此視窗後重試。 | index (message) | `src/bb-0.51-06.json` |
 | Sonnet 7 day | Sonnet 7 天 | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
 | Soothing pastel — Latte light, Mocha dark | 舒緩的柔和色調 — Latte 淺色，Mocha 深色 | index (description) | `src/bb-0.51-06.json` |
-| Sort | 排序 | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
-| Sort by | 排序方式 | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
-| Sort field for the chronological organization. | 依時間順序整理時使用的排序欄位。 | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Sort order for the chronological sidebar organization. | 側邊欄依時間整理時的排序方式。 | index (text) | `src/bb-0.51-06.json` |
-| Sort tasks | 排序任務 | plugin tasks (mobileTitle) | `src/bb-0.51-10.json` |
-| Source | 來源 | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
-| Source access denied. Check repository permissions. | 無權存取來源。請檢查存放庫權限。 | ToolsView (text) | `src/bb-0.51-06.json` |
-| Source checkout | 來源工作副本 | SettingsView (text) | `src/bb-0.51-06.json` |
-| Source checkout could not be determined | 無法確定來源工作副本 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

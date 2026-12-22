@@ -10,7 +10,10 @@
  *   one per kind of card (`ApprovalKind`): `COMMAND_TITLE` for a command,
  *   `FILE_CHANGE_TITLE` and `PERMISSION_TITLE` for file changes and a
  *   permission, the tool's label ("Running command") for an ACP agent's
- *   tool call. Only bb's title of the card's own kind is translated; a
+ *   tool call, or the label its provider built from the name of the tool
+ *   the card asks for ("Running <tool>", #379: the translator reads it
+ *   with the card's ask, by the `tool-row` name hints). Only bb's title of
+ *   the card's own kind is translated; a
  *   reason stays as the provider wrote it, even one that reads like a
  *   label, a template or bb's title of another kind of card.
  * - Its detail lines are one text node each, a label of bb's and a value

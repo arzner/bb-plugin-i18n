@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Close the focused chat pane when more than one is open. | Закрыть область чата в фокусе, если открыто больше одной. | app-command-metadata (text) | `src/wave2-02.json` |
+| Close toast | Закрыть уведомление | plugin-frontend (text) | `src/bb-0.50.json` |
+| Close video preview | Закрыть превью видео | plugin-sdk-thread-members (text) | `src/bb-0.50.json` |
 | Close voice preferences | Закрыть настройки голоса | plugin-frontend (aria-label) | `src/bb-0.50.json` |
 | CLOSED | ЗАКРЫТ | plugin github (closed) | `src/bb-0.50-plugins.json` |
 | Closed | Закрыт | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/wave2-08.json` |
@@ -90,6 +93,8 @@
 | Command finished without reporting success. | Команда завершилась, не сообщив об успехе. | root-compose (text) | `src/wave2-08.json` |
 | Command Line | Командная строка | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Command line | Командная строка | SettingsView (title) | `src/wave5.json` |
+| Command thread.start failed | Сбой команды thread.start |  | `src/bb-0.52-notices.json` |
+| Command turn.submit failed | Сбой команды turn.submit |  | `src/bb-0.52-notices.json` |
 | Command used | Использованная команда | AddMachineDialog (text) | `src/bb-0.50.json` |
 | command, and a skill that teaches every agent to use it. | команду, а также навык, который научит каждого агента им пользоваться. |  | `src/wave2-12.json` |
 | Command: | Команда: | thread-detail (text) | `src/wave2-08.json` |
@@ -1010,10 +1015,5 @@
 | Failed to create | Не удалось создать |  | `core.json` |
 | Failed to create project. | Не удалось создать проект. | index (errorMessage) | `src/wave2-08.json` |
 | Failed to create section. | Не удалось создать раздел. | plugin thread-list (text) | `src/wave2-05.json` |
-| Failed to create thread | Не удалось создать тред | index, thread-detail (fallbackMessage, text) | `src/wave2-08.json` |
-| Failed to create thread. | Не удалось создать тред. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
-| Failed to delete | Не удалось удалить |  | `core.json` |
-| Failed to delete plugin | Не удалось удалить плагин |  | `src/wave2-08.json` |
-| Failed to delete queued message | Не удалось удалить сообщение из очереди | plugin-sdk-thread-members (fallbackMessage) | `src/wave2-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

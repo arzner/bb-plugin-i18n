@@ -3,6 +3,33 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.95 (bb 0.52.0)
+
+- The rows of a warning and of an error in a thread's timeline keep the
+  provider's message as written (#380): no template reads it any more, in
+  the row and in its `title`. bb's own titles there are read by exact
+  entries and by the name hints of a new place, `notice-row`, the
+  provider's values read from the message itself, in all nine languages:
+  "Model fallback: <model> → <model>" («Резервная модель: a → b»), Codex's
+  "Reconnecting... 2/5", "Warning", the server's errors ("Thread start was
+  interrupted", "Command turn.submit failed"), three more reasons a thread
+  stopped, and the provider plugins' warnings and errors ("Model refused
+  the request", "<tool> was denied automatically", "MCP server "<name>"
+  needs you to sign in again", "Prompt blocked by a UserPromptSubmit hook:
+  <reason>"). An error's `title` reads as its message, bb's status after it
+  («Ошибка провайдера (ошибка)»).
+- bb harness's row of its running turn (its rollup, #378) is read by exact
+  entries only: the heading of the agent's reasoning there and the latest
+  step's description stay as written, no template reads them; bb's
+  "Working...", "Thinking…", "Worked" and a plugin's form ("Asking a
+  question") stay translated.
+- The approval card of a tool call without a reason, titled by the tool's
+  running label its provider built from the tool's name ("Running
+  mcp__notes"), is translated where the card's ask names that tool (#379),
+  in the card's title and in the prompt beside the card in a parent's panel
+  of its child, by the `tool-row` entry; a reason that reads so ("Running
+  tests") stays the provider's.
+
 ## 0.12.94 (bb 0.52.0)
 
 - The live check reads a work summary of several concepts (#263) as the
@@ -565,7 +592,6 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   translated there as before, and "On this page" stays in all nine
   languages: without it the template "On {name}" would give Theme Preview
   a half-English heading.
-
 
 ## 0.12.75 (bb 0.52.0)
 

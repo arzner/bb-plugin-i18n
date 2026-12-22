@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6228 |
+| translated | 6253 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 540 |
-| hints with the name their place shows | 96 |
+| hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 31 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close video preview |
-| [2](strings-02.md) | Close voice preferences | Failed to delete queued message |
-| [3](strings-03.md) | Failed to delete queued message. | macOS or Linux |
-| [4](strings-04.md) | Main | Port |
-| [5](strings-05.md) | Port module to TS | Set which project folders get worktrees… |
-| [6](strings-06.md) | Sets the machine's icon and whether it w… | Uninstall Headroom |
-| [7](strings-07.md) | Uninstall Inline visualizations | 🧠 Extended |
+| [1](strings-01.md) | % left | Close the active panel tab or terminal. |
+| [2](strings-02.md) | Close the focused chat pane when more th… | Failed to create section. |
+| [3](strings-03.md) | Failed to create thread | Machines and apps use this address to re… |
+| [4](strings-04.md) | Machines and configuration | Plugin updates |
+| [5](strings-05.md) | Plugins | Set up a project on it → |
+| [6](strings-06.md) | Set up by bb | Unavailable — machine removed |
+| [7](strings-07.md) | Uncommitted | 🧠 Extended |
 
 ## Templates
 
@@ -740,8 +740,17 @@ in its place, never for another label of the same shape.
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Открыть с помощью `{name}` |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Переключиться на `{name}` |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | Машина «`{name}`» отключена |
-| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | Запуск: `{name}` |
-| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | Выполнено: `{name}` |
+| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | Запуск: `{name}` |
+| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | Выполнено: `{name}` |
+| Model fallback: `{name}` → `{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Резервная модель: `{name}` → `{name2}` |
+| Reconnecting... `{name}`/`{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Переподключение... `{name}`/`{name2}` |
+| `{name}` was denied automatically | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` был автоматически отклонён |
+| MCP server "`{name}`" needs you to sign in again | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | MCP-сервер «`{name}`»: нужно снова войти |
+| The agent did not apply `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Агент не применил `{name}` |
+| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}`: не удалось восстановить прошлую сессию, работа продолжится в новой сессии без истории агента. |
+| `{name}` was not shown to the model | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}`: не показано модели |
+| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Промпт заблокирован хуком UserPromptSubmit: `{name}` |
+| Failed to leave Plan mode: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Не удалось выйти из режима плана: `{name}` |
 
 ## The sidebar's usage panel
 

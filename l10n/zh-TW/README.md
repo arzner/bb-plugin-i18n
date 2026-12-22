@@ -50,13 +50,13 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4889 |
+| translated | 4914 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 541 |
-| hints with the name their place shows | 96 |
+| hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
 | sentences translated as one unit | 104 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't cancel the move. |
-| [2](strings-02.md) | Couldn't cancel the scheduled bb update. | Install date unavailable |
-| [3](strings-03.md) | Install from | Pick a time within the next year. |
-| [4](strings-04.md) | Pick an environment | Source checkout could not be determined |
-| [5](strings-05.md) | Source checkout path | ⚡ agent |
+| [1](strings-01.md) | % left | Could not save — unsaved changes |
+| [2](strings-02.md) | Could not scan this machine. | Inspect or control the computers bb runs… |
+| [3](strings-03.md) | Inspect storage and manage thread retent… | Personal workspace |
+| [4](strings-04.md) | Personalize how bb looks and feels. | Soothing pastel — Latte light, Mocha dar… |
+| [5](strings-05.md) | Sort | ⚡ agent |
 
 ## Templates
 
@@ -736,8 +736,17 @@ in its place, never for another label of the same shape.
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | 用 `{name}` 開啟 |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | 切換到 `{name}` |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` 已中斷連線 |
-| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | 正在執行 `{name}` |
-| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | 已執行 `{name}` |
+| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | 正在執行 `{name}` |
+| Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | 已執行 `{name}` |
+| Model fallback: `{name}` → `{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 備用模型：`{name}` → `{name2}` |
+| Reconnecting... `{name}`/`{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 正在重新連線… `{name}`/`{name2}` |
+| `{name}` was denied automatically | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` 已被自動拒絕 |
+| MCP server "`{name}`" needs you to sign in again | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | MCP 伺服器「`{name}`」需要你重新登入 |
+| The agent did not apply `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 代理程式未套用 `{name}` |
+| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` 無法還原先前的工作階段；將在不含代理程式內記錄的新工作階段中繼續。 |
+| `{name}` was not shown to the model | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` 未顯示給模型 |
+| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 提示詞被 UserPromptSubmit hook 封鎖：`{name}` |
+| Failed to leave Plan mode: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 無法結束計畫模式：`{name}` |
 
 ## The sidebar's usage panel
 

@@ -82,6 +82,7 @@
 | A one-time code, valid for 10 minutes. | Одноразовый код, действует 10 минут. | SettingsView (description) | `src/bb-0.52-01.json` |
 | A persistent second-model reviewer for bb coding threads. | Постоянный ревьюер на базе второй модели для тредов кодинга bb. |  | `src/wave3.json` |
 | A persistent telemetry opt-out is available in settings. | В настройках доступно постоянное отключение телеметрии. |  | `src/wave6.json` |
+| A picture was not shown to the model | Изображение не показано модели |  | `src/bb-0.52-notices.json` |
 | A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | Место, где агент хранит то, чему не место в репозитории: планы, отчёты и черновые файлы, которые не нужно коммитить. Очистка удаляет эти файлы навсегда. История разговора и загруженные вложения хранятся отдельно. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines. | Личный веб-адрес твоего сервера bb, например me.getbb.app, чтобы пользоваться bb из любого браузера или с телефона. Твои проекты и файлы остаются на твоих машинах. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | A project needs at least one checkout. | Проекту нужна хотя бы одна рабочая копия. | ProjectDetailSettingsView (text) | `src/bb-0.50.json` |
@@ -482,6 +483,7 @@
 | Automatic (Markdown PRO) | Авто (Markdown PRO) |  | `src/wave5.json` |
 | Automatic (Markdown) | Авто (Markdown) |  | `core.json` |
 | Automatic (PDF viewer) | Авто (просмотр PDF) |  | `src/wave5.json` |
+| Automatic context compaction was interrupted | Автоматическое сжатие контекста прервано |  | `src/bb-0.52-notices.json` |
 | Automatic GH\_TOKEN | Автоматический GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.50.json` |
 | Automatic GH\_TOKEN value | Значение автоматического GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.50.json` |
 | Automatic retention | Автоматическое хранение | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
@@ -540,6 +542,7 @@
 | bb account login | Вход в аккаунт bb | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
 | BB actions | Действия BB |  | `core.json` |
 | bb advisor | советник bb |  | `src/wave2-11.json` |
+| bb answered the agent without you | bb ответил агенту за тебя |  | `src/bb-0.52-notices.json` |
 | bb app update | Обновление приложения bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | BB спрашивает перед открытием ссылок вроде linear:// в другом приложении. Разрешения хранятся на этом устройстве и не синхронизируются. | SettingsView (description) | `src/bb-0.50.json` |
 | bb can control, customize, and automate itself, laying the groundwork for your own software factory. | bb может управлять собой, настраивать и автоматизировать себя, создавая основу для твоей собственной фабрики ПО. |  | `src/wave2-11.json` |
@@ -1010,8 +1013,5 @@
 | Close tabs to the right | Закрыть вкладки справа | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
 | Close terminal find | Закрыть поиск в терминале | ThreadTerminalView (aria-label) | `src/bb-0.50.json` |
 | Close the active panel tab or terminal. | Закрыть активную вкладку панели или терминал. | app-command-metadata (text) | `src/wave2-02.json` |
-| Close the focused chat pane when more than one is open. | Закрыть область чата в фокусе, если открыто больше одной. | app-command-metadata (text) | `src/wave2-02.json` |
-| Close toast | Закрыть уведомление | plugin-frontend (text) | `src/bb-0.50.json` |
-| Close video preview | Закрыть превью видео | plugin-sdk-thread-members (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

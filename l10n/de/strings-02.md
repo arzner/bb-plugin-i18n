@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex upstream base URL | Upstream-Basis-URL für Codex |  | `src/bb-0.50-27.json` |
+| Codex user code | Codex-Nutzercode | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
+| Codex, Claude Code and Pi updates available | Updates für Codex, Claude Code und Pi verfügbar |  | `src/bb-0.50-07.json` |
 | Codex: Loading models... | Codex: Modelle werden geladen… |  | `src/bb-0.50-07.json` |
 | Cold storage | Kaltspeicher | plugin storage-retention (text, title) | `src/bb-0.51.json` |
 | Cold storage moves archived threads out of bb’s database into compressed files. | Der Kaltspeicher verschiebt archivierte Threads aus der Datenbank von bb in komprimierte Dateien. | plugin storage-retention (text) | `src/bb-0.51.json` |
@@ -47,6 +50,8 @@
 | Command finished without reporting success. | Der Befehl wurde beendet, ohne Erfolg zu melden. | root-compose (text) | `src/bb-0.50-02.json` |
 | Command Line | Kommandozeile | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Command line | Kommandozeile | SettingsView (title) | `src/bb-0.50-20.json` |
+| Command thread.start failed | Befehl thread.start fehlgeschlagen |  | `src/bb-0.52-notices.json` |
+| Command turn.submit failed | Befehl turn.submit fehlgeschlagen |  | `src/bb-0.52-notices.json` |
 | Command used | Verwendeter Befehl | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | command, and a skill that teaches every agent to use it. | -Befehl und ein Skill, der jedem Agent beibringt, ihn zu verwenden. |  | `src/bb-0.50-07.json` |
 | Command: | Befehl: | thread-detail (text) | `src/bb-0.50-22.json` |
@@ -1006,10 +1011,5 @@
 | Failed to mark thread unread. | Thread konnte nicht als ungelesen markiert werden. | index (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to mark threads read | Threads konnten nicht als gelesen markiert werden | index (text) | `src/bb-0.50-02.json` |
 | Failed to mark threads unread | Threads konnten nicht als ungelesen markiert werden | index (text) | `src/bb-0.50-02.json` |
-| Failed to merge pull request | Pull Request konnte nicht gemergt werden | plugin github-pr-status (failure) | `src/bb-0.50-30.json` |
-| Failed to move thread. | Thread konnte nicht verschoben werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Failed to move threads. | Threads konnten nicht verschoben werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Failed to open file externally | Datei konnte nicht extern geöffnet werden | AppFileExternalNavigationDispatcher (text) | `src/bb-0.50-01.json` |
-| Failed to open file locally | Datei konnte nicht lokal geöffnet werden | plugin-frontend, thread-detail (text) | `src/bb-0.50-17.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

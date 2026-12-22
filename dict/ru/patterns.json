@@ -648,5 +648,14 @@
   { "en": "{label} The {name} plugin is not loaded. Test failed: {message}", "ru": "{label} Плагин {name} не загружен. Проверка не удалась: {message}" },
   { "en": "The server moved from {name} to {name2}. The old server data is still on {name}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. {name} has to be online to delete it.", "ru": "Сервер перенесён с {name} на {name2}. Старые данные сервера остались на {name} и заблокированы, чтобы bb не запустил из них сервер. Оставь их как резервную копию или удали, когда новый сервер заработает. Чтобы удалить их, машина {name} должна быть в сети." },
   { "en": "Plugin for {name} code blocks", "ru": "Плагин для блоков кода {name}" },
-  { "en": "Plugin for .{name} files", "ru": "Плагин для файлов .{name}" }
+  { "en": "Plugin for .{name} files", "ru": "Плагин для файлов .{name}" },
+  { "en": "Model fallback: {name} → {name2}", "ru": "Резервная модель: {name} → {name2}", "place": "notice-row" },
+  { "en": "Reconnecting... {name}/{name2}", "ru": "Переподключение... {name}/{name2}", "place": "notice-row" },
+  { "en": "{name} was denied automatically", "ru": "{name} был автоматически отклонён", "place": "notice-row" },
+  { "en": "MCP server \"{name}\" needs you to sign in again", "ru": "MCP-сервер «{name}»: нужно снова войти", "place": "notice-row" },
+  { "en": "The agent did not apply {name}", "ru": "Агент не применил {name}", "place": "notice-row" },
+  { "en": "{name} could not restore the previous session; continuing in a fresh session without in-agent history.", "ru": "{name}: не удалось восстановить прошлую сессию, работа продолжится в новой сессии без истории агента.", "place": "notice-row" },
+  { "en": "{name} was not shown to the model", "ru": "{name}: не показано модели", "place": "notice-row" },
+  { "en": "Prompt blocked by a UserPromptSubmit hook: {name}", "ru": "Промпт заблокирован хуком UserPromptSubmit: {name}", "place": "notice-row" },
+  { "en": "Failed to leave Plan mode: {name}", "ru": "Не удалось выйти из режима плана: {name}", "place": "notice-row" }
 ]

@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| In 5 minutes | 5分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In another project | 別のプロジェクト | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| In context | コンテキスト内 | thread-detail (text) | `src/bb-0.51-03.json` |
+| In Progress | 進行中 | plugin tasks (in\_progress) | `src/bb-0.51-08.json` |
+| In progress | 進行中 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
+| in repository | リポジトリ内<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
 | In Review | レビュー中 | plugin tasks (in\_review) | `src/bb-0.51-08.json` |
 | Inbox | 受信トレイ | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incident debug | インシデントのデバッグ | plugin skills (label) | `src/bb-0.51-03.json` |
@@ -217,6 +223,7 @@
 | Live dashboard | ライブダッシュボード | thread-detail (title) | `src/bb-0.51-03.json` |
 | Live microphone preview | マイクのライブプレビュー | MicrophonePreferences (aria-label) | `src/bb-0.51-03.json` |
 | Live preview | ライブプレビュー | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Live runtime work failed because the provider stopped sending progress | プロバイダーが進捗の送信を停止したため、実行中の作業に失敗しました |  | `src/bb-0.52-notices.json` |
 | Load diff | 差分を読み込む | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
 | Load earlier activity | 以前のアクティビティを読み込む | thread-detail (text) | `src/bb-0.51-03.json` |
 | Load failed | 読み込みに失敗しました |  | `src/bb-0.52-04.json` |
@@ -481,6 +488,7 @@
 | Model fallback | モデルのフォールバック | thread-detail (ariaLabel, text) | `src/bb-0.51-03.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | プロバイダーが受け付けるモデル ID。デフォルトは呼び出し元のスレッド、プロジェクト、またはプロバイダーの既定値です | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model providers | モデルプロバイダー | plugin bb-harness (title) | `src/bb-0.52-03.json` |
+| Model refused the request | モデルがリクエストを拒否しました | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | モデルのサインイン | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | モデル | ModelReasoningMenu (text) | `src/bb-0.51-03.json` |
 | Modified | 変更済み | plugin git (label) | `src/bb-0.51-08.json` |
@@ -1008,12 +1016,5 @@
 | Paste | 貼り付け | ThreadTerminalView (text, label) | `src/bb-0.51-04.json` |
 | Paste code#state here | ここに code#state を貼り付け | plugin account-pool (placeholder) | `src/bb-0.52-03.json` |
 | Paste the address the browser ended on | ブラウザーが最後に表示したアドレスを貼り付け | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Paste the code | コードを貼り付け | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code Anthropic shows after you sign in: | サインイン後に Anthropic が表示するコードを貼り付けてください： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code here | ここにコードを貼り付け | AddMachineDialog (placeholder) | `src/bb-0.51-04.json` |
-| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | .env ファイルの内容を貼り付けます。同じ名前の既存の変数は置き換えられます。セクションを保存するまでは何も保存されません。 | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
-| Paste the key; bb sends it as Bearer | キーを貼り付けてください。bb は Bearer として送信します | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Pause automation | オートメーションを一時停止 | plugin automations (label) | `src/bb-0.52-03.json` |
-| Paused | 一時停止中 | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

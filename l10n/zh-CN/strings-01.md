@@ -77,6 +77,7 @@
 | A one-time code, valid for 10 minutes. | 一次性代码，10 分钟内有效。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | A persistent second-model reviewer for bb coding threads. | 为 bb 编程对话提供的常驻第二模型审阅者。 |  | `src/bb-0.51-01.json` |
 | A persistent telemetry opt-out is available in settings. | 可在设置中永久关闭遥测。 |  | `src/bb-0.51-01.json` |
+| A picture was not shown to the model | 一张图片未展示给模型 |  | `src/bb-0.52-notices.json` |
 | A place for your agent to keep things that don’t belong in the repo, like plans, reports, and scratch files you don’t want to commit. Clearing it removes those files for good. Your conversation history and uploaded attachments are kept separately. | 供智能体存放不属于仓库内容的地方，例如计划、报告以及你不想提交的草稿文件。清空会永久删除这些文件。对话历史和上传的附件单独保存。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | A private web address for your bb server, like me.getbb.app, to use bb from any browser or your phone. Your projects and files stay on your machines. | 为你的 bb 服务器提供一个私有网址（如 me.getbb.app），可在任意浏览器或手机上使用 bb。你的项目和文件仍保留在你的机器上。 | plugin connect (text) | `src/bb-0.51-01.json` |
 | A project needs at least one checkout. | 项目至少需要一个工作副本。 | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |
@@ -454,6 +455,7 @@
 | Automatic (Markdown PRO) | 自动（Markdown PRO） |  | `src/bb-0.51-01.json` |
 | Automatic (Markdown) | 自动（Markdown） |  | `src/bb-0.51-01.json` |
 | Automatic (PDF viewer) | 自动（PDF 查看器） |  | `src/bb-0.51-01.json` |
+| Automatic context compaction was interrupted | 自动上下文压缩被中断 |  | `src/bb-0.52-notices.json` |
 | Automatic GH\_TOKEN | 自动 GH\_TOKEN | ProjectsSettingsSection (aria-label) | `src/bb-0.51-12.json` |
 | Automatic GH\_TOKEN value | 自动 GH\_TOKEN 的值 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-12.json` |
 | Automatic retention | 自动保留 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
@@ -510,6 +512,7 @@
 | bb (built-in) | bb（内置） |  | `src/bb-0.51-01.json` |
 | BB actions | BB 操作 |  | `src/bb-0.51-01.json` |
 | bb advisor | *same as English* |  | `src/bb-0.51-01.json` |
+| bb answered the agent without you | bb 已代你回复智能体 |  | `src/bb-0.52-notices.json` |
 | bb app update | bb 应用更新 | SidebarUpdatesBadge (aria-label) | `src/bb-0.52-01.json` |
 | BB asks before opening links like linear:// in another app. Approvals stay on this device and aren't synced. | 在其他应用中打开 linear:// 之类的链接前，BB 会先询问。批准记录保存在此设备上，不会同步。 | SettingsView (description) | `src/bb-0.51-12.json` |
 | bb can control, customize, and automate itself, laying the groundwork for your own software factory. | bb 可以控制、定制和自动化自身，为你自己的软件工厂打下基础。 |  | `src/bb-0.51-01.json` |
@@ -1009,8 +1012,5 @@
 | Collapse environment unavailable | 收起“环境不可用” |  | `src/bb-0.52-templates.json` |
 | Collapse finished turns | 折叠已完成的轮次 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Collapse machine cleanup failed | 收起“机器清理失败” |  | `src/bb-0.52-templates.json` |
-| Collapse machine removal in progress | 收起“正在移除机器” |  | `src/bb-0.52-templates.json` |
-| Collapse machine removed | 收起“机器已移除” |  | `src/bb-0.52-templates.json` |
-| Collapse machine status | 收起机器状态 | thread-detail (collapseLabel) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

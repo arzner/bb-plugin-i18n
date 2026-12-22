@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Skip notifications for the thread you're viewing | 正在查看的对话不发送通知 |  | `src/bb-0.51-04.json` |
+| Skip this version | 跳过此版本 | SettingsView (label) | `src/bb-0.51-13.json` |
+| Skipped | 已跳过 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-12.json` |
+| Skipped until a newer version | 已跳过，直到有更新的版本 | SettingsView (text) | `src/bb-0.51-13.json` |
+| Smart skill index compaction — usage-ranked, budget-capped skill lists. | 智能技能索引压缩 — 按使用频率排序、受预算限制的技能列表。 |  | `src/bb-0.51-04.json` |
+| Snappier UI: | 更灵敏的界面： |  | `src/bb-0.51-04.json` |
+| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 沙箱空闲达到此时长后创建快照并停止。设为 0 则持续运行，直到达到 Modal 的 24 小时沙箱上限。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-09.json` |
+| Snapshotting the filesystem… | 正在为文件系统创建快照… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Some changes could not be saved. Your edits are retained; try saving again. | 部分更改无法保存。你的编辑已保留，请再次尝试保存。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Some plugins did not start | 部分插件未能启动 | index (text) | `src/bb-0.51-06.json` |
 | Some terminal output was unavailable after reconnect | 重新连接后，部分终端输出不可用 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
 | Some threads are limited by a parent thread | 部分对话受父对话限制 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
@@ -144,9 +153,12 @@
 | Stop turn | 停止轮次 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-09.json` |
 | Stop workflow | 停止工作流 | plugin workflows (text) | `src/bb-0.51-11.json` |
 | Stopped | 已停止 | ToolsView (label) | `src/bb-0.51-14.json` |
+| Stopped because the bb server restarted | 已停止，因为 bb 服务器已重启 |  | `src/bb-0.52-notices.json` |
+| Stopped because the machine was removed | 已停止，因为机器已被移除 |  | `src/bb-0.52-notices.json` |
 | Stopped manually | 已手动停止 |  | `src/bb-0.51-04.json` |
 | Stopped shell | 已停止 shell | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Stopped task | 已停止任务 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Stopped — connection to host was lost | 已停止 — 与主机的连接已丢失 |  | `src/bb-0.52-notices.json` |
 | Stopped — host daemon restarted | 已停止 — 主机守护进程已重启 |  | `src/bb-0.51-04.json` |
 | Stopped — provider turn stopped responding | 已停止 — 提供商轮次已停止响应 |  | `src/bb-0.51-04.json` |
 | Stopping run... | 正在停止运行… |  | `src/bb-0.51-04.json` |
@@ -286,8 +298,15 @@
 | The advisor found a real problem worth fixing, but not a blocking one. | Advisor 发现了一个值得修复的真实问题，但不阻塞。 |  | `src/bb-0.51-04.json` |
 | The advisor found something it thinks must be fixed before this work is finished. | Advisor 发现了它认为在完成这项工作前必须修复的问题。 |  | `src/bb-0.51-04.json` |
 | The advisor reviewed this turn and found nothing actionable. | Advisor 审阅了本轮，未发现需要处理的问题。 |  | `src/bb-0.51-04.json` |
+| The agent cancelled context compaction | 智能体取消了上下文压缩 |  | `src/bb-0.52-notices.json` |
+| The agent declined to continue | 智能体拒绝继续 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent ended the turn without replying | 智能体未回复就结束了本轮次 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | 智能体从未收到这条消息。 | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reported that context compaction failed | 智能体报告上下文压缩失败 |  | `src/bb-0.52-notices.json` |
+| The agent stopped at its output limit | 智能体在输出上限处停止 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent stopped at its request limit | 智能体在请求上限处停止 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped before finishing this turn. | 智能体在完成本轮之前停止了。 | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent stopped the turn | 智能体停止了本轮次 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent was told this before and did not resolve it. | 之前已告知过智能体这一点，但它没有解决。 |  | `src/bb-0.51-04.json` |
 | The app asks for the camera, the microphone, and the photo library only when you attach an image or dictate a prompt. That content goes to your bb server. It does not go to us. | 只有在你附加图片或口述提示词时，应用才会请求相机、麦克风和照片图库权限。这些内容会发送到你的 bb 服务器，不会发送给我们。 |  | `src/bb-0.51-04.json` |
 | The app name must not be blank. | 应用名称不能为空。 | plugin environment-modal-sandbox (message) | `src/bb-0.51-09.json` |
@@ -561,6 +580,9 @@
 | Thread ids whose child threads are collapsed. | 已折叠子对话的对话 ID。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Thread info | 对话信息 | index (tooltip) | `src/bb-0.51-06.json` |
 | Thread integration | 对话集成 |  | `src/bb-0.51-05.json` |
+| Thread interrupted because bb restarted | 对话已中断，因为 bb 已重启 |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the bb server restarted | 对话已中断，因为 bb 服务器已重启 |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the connection to the host was lost | 对话已中断，因为与主机的连接已丢失 |  | `src/bb-0.52-notices.json` |
 | Thread interrupted because the host daemon disconnected | 对话已中断，因为主机守护进程已断开 |  | `src/bb-0.51-05.json` |
 | Thread interrupted because the host daemon disconnected (error) | 对话已中断，因为主机守护进程已断开（error） |  | `src/bb-0.51-05.json` |
 | Thread is archived | 对话已归档 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -578,6 +600,7 @@
 | Thread restored | 已恢复对话 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread rollback failed | 对话回滚失败 |  | `src/bb-0.51-05.json` |
 | Thread search results | 对话搜索结果 |  | `src/bb-0.51-05.json` |
+| Thread start was interrupted | 对话启动已中断 |  | `src/bb-0.52-notices.json` |
 | Thread starting | 对话正在启动 | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | 对话正在停止 | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | 对话存储 | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
@@ -763,6 +786,7 @@
 | Unknown checkout | 未知工作副本 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
 | unknown checkout | 未知工作副本 | plugin git, thread-detail (label) | `src/bb-0.51-09.json` |
 | Unknown error | 未知错误 | SettingsView (text) | `src/bb-0.51-13.json` |
+| unknown error | 未知错误 |  | `src/bb-0.52-notices.json` |
 | Unknown folder resolution failure | 未知的文件夹解析错误 | plugin git (message) | `src/bb-0.52-02.json` |
 | Unknown machine | 未知机器 | plugin thread-list (label) | `src/bb-0.51-11.json` |
 | Unknown project | 未知项目 | SettingsView, plugin storage-retention (text) | `src/bb-0.51-13.json` |
@@ -984,29 +1008,5 @@
 | Waiting for this computer to connect… | 正在等待此计算机连接… | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
 | Waiting for turn to start | 正在等待轮次开始 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Waiting for workspace | 正在等待工作区 |  | `src/bb-0.51-13.json` |
-| Waiting for you to approve it. You can approve from any device. | 正在等待你批准，你可以在任意设备上批准。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
-| Waiting for you to authorize… expires in | 正在等待你授权… 剩余有效期 | plugin account-pool (text) | `src/bb-0.51-05.json` |
-| Waiting for your reply | 等待你的回复 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting… | 正在等待… | OnboardingFirstRun (busyLabel) | `src/bb-0.51-07.json` |
-| Walk through agent detection and adding projects again. | 重新进行智能体检测和项目添加。 |  | `src/bb-0.51-05.json` |
-| Walk through connecting an agent, adding projects, plugins, and devices again. | 重新走一遍连接智能体、添加项目、插件和设备的流程。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| warm | 已就绪 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
-| Warm retro earth tones | 温暖的复古大地色调 | index (description) | `src/bb-0.51-07.json` |
-| Warm worktrees | 预热工作树 | plugin environment-git-worktree (label, title) | `src/bb-0.51-08.json` |
-| Warm worktrees, multi-folder projects, and new agents | 预热工作树、多文件夹项目和新的智能体 | SettingsView (headline) | `src/bb-0.51-13.json` |
-| Warn when offline | 离线时提醒 | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
-| Warnings | 警告 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
-| was interrupted | 已中断 |  | `core.json` |
-| We do not read, store, or train on your prompts, your code, or your agent conversations. | 我们不会读取、存储你的提示词、代码或智能体对话，也不会用它们训练模型。 |  | `src/bb-0.51-05.json` |
-| We do not sell your data. | 我们不会出售你的数据。 |  | `src/bb-0.51-05.json` |
-| We do not share it with advertisers. | 我们不会与广告商共享这些数据。 |  | `src/bb-0.51-05.json` |
-| We will update this page when the product changes, and we will move the date at the top. bb is open source, so you can also read the history of this page in the repository. | 产品变化时我们会更新此页面，并修改顶部的日期。bb 是开源的，你也可以在仓库中查看此页面的历史记录。 |  | `src/bb-0.51-05.json` |
-| We'll show the next bb release here. | 下一个 bb 版本将显示在这里。 |  | `src/bb-0.51-05.json` |
-| Web | 网页 | SettingsView (label) | `src/bb-0.51-13.json` |
-| Web notifications | 网页通知 | plugin push-notifications (label) | `src/bb-0.51-10.json` |
-| Web Push Notify | *same as English* |  | `src/bb-0.51-05.json` |
-| Web Push Notify settings | Web Push Notify 设置 |  | `src/bb-0.51-05.json` |
-| web search | 网页搜索 |  | `core.json` |
-| Weekly | 每周 | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

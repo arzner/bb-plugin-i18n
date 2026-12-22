@@ -6,6 +6,29 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Uncommitted | Незакоммиченные | plugin git, plugin plugin-api-docs (anchor, label, uncommitted) | `src/wave5.json` |
+| Uncommitted changes | Незакоммиченные изменения | plugin git (label) | `src/wave2-01.json` |
+| Uncommitted files | Незакоммиченные файлы | plugin git (label) | `src/wave5.json` |
+| Understand or control token, context-window, and provider-quota use. | Разбирайся в расходе токенов, контекстного окна и квот провайдеров и управляй им. | index, marketplace (description) | `src/bb-0.50.json` |
+| Understand, inspect, build, or debug bb and its plugin surfaces. | Изучай, исследуй, создавай и отлаживай bb и его точки расширения для плагинов. | index, marketplace (description) | `src/bb-0.50.json` |
+| Undo | Отменить | index, plugin docs, plugin monaco-editor (text, label) | `src/batch4.json` |
+| Unexpected cleanup result | Неожиданный результат очистки | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Unexpected status payload. | Неожиданный ответ о статусе. | plugin connect, plugin tailscale (text) | `src/bb-0.50-plugins.json` |
+| Unidentified sources | Нераспознанные источники | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
+| Unified | Единый | plugin git (text) | `src/bb-0.50-plugins.json` |
+| Unified and split diffs from the bb code theme. | Единые и раздельные диффы из темы кода bb. | PluginChoiceSettings (description) | `src/wave2-11.json` |
+| Uninstall | Удалить | ToolsView (text) | `src/bb-0.50.json` |
+| Uninstall ACP providers | Удалить «Провайдеры ACP» |  | `src/wave2-04.json` |
+| Uninstall Advisor | Удалить Advisor |  | `src/wave2-04.json` |
+| Uninstall Agent Proxy | Удалить Agent Proxy |  | `src/wave2-04.json` |
+| Uninstall Ask User Question | Удалить «Вопрос пользователю» |  | `src/wave2-04.json` |
+| Uninstall Automations | Удалить «Автоматизации» |  | `src/wave2-04.json` |
+| Uninstall Claude Code provider | Удалить «Провайдер Claude Code» |  | `src/wave2-04.json` |
+| Uninstall Codex provider | Удалить «Провайдер Codex» |  | `src/wave2-04.json` |
+| Uninstall Custom instructions | Удалить «Свои инструкции» |  | `src/wave2-04.json` |
+| Uninstall Dispatch | Удалить Dispatch |  | `src/wave2-04.json` |
+| Uninstall Handoff | Удалить Handoff |  | `src/wave2-04.json` |
+| Uninstall Headroom | Удалить Headroom |  | `src/wave2-04.json` |
 | Uninstall Inline visualizations | Удалить «Встроенные визуализации» |  | `src/wave2-04.json` |
 | Uninstall Keep Awake | Удалить «Не давать уснуть» |  | `src/wave2-04.json` |
 | Uninstall Lanes | Удалить Lanes |  | `src/wave2-07.json` |
@@ -23,6 +46,7 @@
 | Unknown checkout | Неизвестная рабочая копия | plugin environment-project-checkout (text) | `src/wave2-04.json` |
 | unknown checkout | неизвестное состояние | plugin git, thread-detail (label) | `src/wave2-07.json` |
 | Unknown error | Неизвестная ошибка | SettingsView (text) | `src/wave2-11.json` |
+| unknown error | неизвестная ошибка |  | `src/bb-0.52-notices.json` |
 | Unknown folder resolution failure | Неизвестная ошибка определения папки | plugin git (message) | `src/bb-0.52-02.json` |
 | Unknown machine | Неизвестная машина | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
 | Unknown project | Неизвестный проект | SettingsView, plugin storage-retention (text) | `src/wave2-11.json` |
@@ -306,6 +330,7 @@
 | Warm worktrees | Готовые рабочие деревья | plugin environment-git-worktree (label, title) | `src/bb-0.51.json` |
 | Warm worktrees, multi-folder projects, and new agents | Готовые рабочие деревья, проекты из нескольких папок и новые агенты | SettingsView (headline) | `src/bb-0.51.json` |
 | Warn when offline | Предупреждать, когда не в сети | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | Предупреждение |  | `src/bb-0.52-notices.json` |
 | Warnings | Предупреждения | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | was interrupted | прервано |  | `core.json` |
 | We do not read, store, or train on your prompts, your code, or your agent conversations. | Мы не читаем и не храним твои промпты, код и разговоры с агентами, а также не обучаемся на них. |  | `src/wave2-11.json` |
