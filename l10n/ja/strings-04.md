@@ -881,7 +881,7 @@
 | Send to main thread | メインのスレッドに送信 | plugin side-chat (label, title) | `src/bb-0.51-09.json` |
 | Send voice input | 音声入力を送信 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Sender thread unavailable | 送信元スレッドを利用できません | index (text) | `src/bb-0.51-05.json` |
-| Sending after bb restarts to update | bb がアップデートのために再起動した後に送信 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Sending after bb restarts to update | bb のアップデート後に送信 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Sending response… | 応答を送信しています… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-09.json` |
 | Sending when the thread stops | スレッドの停止時に送信 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Sending… | 送信しています… | QueuedMessagesList (text) | `src/bb-0.51-05.json` |

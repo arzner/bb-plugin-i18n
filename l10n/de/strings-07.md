@@ -6,14 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Usage Tracker plugin details | Details zum Plugin Usage Tracker |  | `src/bb-0.50-14.json` |
-| Usage unavailable. | Nutzung nicht verfügbar. | plugin provider-usage (unavailable) | `src/bb-0.50-32.json` |
-| Use 1–10 uppercase letters and digits, starting with a letter. | Verwende 1–10 Großbuchstaben und Ziffern, beginnend mit einem Buchstaben. | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Use a private getbb.app address. | Eine private getbb.app-Adresse verwenden. | plugin connect (description) | `src/bb-0.50-35.json` |
-| Use a worktree you already have | Einen vorhandenen Worktree verwenden | plugin environment-git-worktree (title) | `src/bb-0.50-30.json` |
-| Use an API key | API-Schlüssel verwenden | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Use an API key or header | API-Schlüssel oder Header verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use bb away from this computer | Nutze bb auch abseits dieses Computers | OnboardingFirstRun (title) | `src/bb-0.50-04.json` |
 | Use bb from your phone | Nutze bb vom Handy aus |  | `src/bb-0.50-21.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch oder Ukrainisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
 | Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch oder Spanisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
@@ -281,7 +273,6 @@
 | Write something … | Schreib etwas … | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.50-28.json` |
 | Write to | Schreiben nach |  | `src/bb-0.50-15.json` |
 | Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | Schreibt den Bereich mit einem Manifest .bb-docs-state.json in einen lokalen Ordner. Bearbeite die Dateien mit normalen Tools, dann führe bb docs status und bb docs push aus. | plugin docs (description) | `src/bb-0.52-02.json` |
-| Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | Dokumente für Agents schreiben. Verwende das beim Erstellen oder Bearbeiten von Skills oder beim Ändern von AGENTS.md oder CLAUDE.md. |  | `src/bb-0.50-15.json` |
 | Writing file | Schreibt Datei | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Writing files | Schreibt Dateien | plugin provider-acp (pending) | `src/bb-0.50-36.json` |
 | Writing plan | Schreibt Plan | plugin provider-codex (pending) | `src/bb-0.50-36.json` |

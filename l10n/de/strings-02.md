@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon. | Codex erhält die von dir gewählten Skills als Skills, ACP-Agents erhalten zusätzliche beschreibbare Ordner, Modelle von omp und opencode zeigen, welcher Dienst sie ausführt, und die Ultrafast-Stufe von Codex hat ein eigenes Symbol. |  | `src/bb-0.50-07.json` |
-| Codex threads route through these ChatGPT accounts. | Codex-Threads laufen über diese ChatGPT-Konten. | plugin account-pool (description) | `src/bb-0.50-27.json` |
 | Codex token exchange returned an invalid response. Start again. | Der Codex-Token-Austausch hat eine ungültige Antwort zurückgegeben. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Codex update available | Codex-Update verfügbar |  | `src/bb-0.50-07.json` |
 | Codex upstream base URL | Upstream-Basis-URL für Codex |  | `src/bb-0.50-27.json` |
@@ -1011,5 +1009,7 @@
 | Failed to load remote-access status: | Status des Fernzugriffs konnte nicht geladen werden: | plugin connect (text) | `src/bb-0.50-29.json` |
 | Failed to load subagent activity. | Aktivität des Subagents konnte nicht geladen werden. | thread-detail (label) | `src/bb-0.50-22.json` |
 | Failed to load suggestions | Vorschläge konnten nicht geladen werden | plugin composer (text) | `src/bb-0.50-28.json` |
+| Failed to load Tailscale status: | Tailscale-Status konnte nicht geladen werden: | plugin tailscale (text) | `src/bb-0.51.json` |
+| Failed to load terminals. | Terminals konnten nicht geladen werden. | ThreadTerminalPanel (text) | `src/bb-0.50-24.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

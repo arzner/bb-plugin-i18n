@@ -105,7 +105,7 @@ a few Taiwanese words read better there than Simplified characters or English.
 | compact (context) | 壓縮 | |
 | sandbox | 沙箱 | |
 | secret | 機密 | |
-| vault (Docs plugin) | 保存庫 | |
+| vault (Docs plugin) | 保存庫 | Microsoft's Taiwan word (金鑰保存庫, 復原服務保存庫); 保管庫 is zh-CN's 保管库 (#370) |
 | route (how machines reach the server) | 路由 | |
 | warm worktrees (set up ahead of time) | 預熱工作樹 | the badge "3 warm" → 3 個已就緒 |
 | cold storage (archived threads moved to files) | 冷儲存 | |
@@ -652,6 +652,7 @@ Rejected or corrected after s2twp:
 | 超时 | 超時 | 逾時 | |
 | 令牌 | 令牌 | 權杖 / Token | auth / model tokens |
 | 凭据 | 憑據 | 認證資料 | |
+| 保管库 (vault) | 保管庫 | 保存庫 | Microsoft Taiwan's word for a vault |
 | 证书 | 證書 | 憑證 | |
 | 身份 | 身份 | 身分 | |
 | 批准 | 批准 | 核准 | |

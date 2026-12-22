@@ -6,14 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Viewed image: | 已查看图片： |  | `src/bb-0.51-05.json` |
-| Viewing | 正在查看 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Viewing image | 正在查看图片 | thread-detail (pending) | `src/bb-0.51-13.json` |
-| Viewing image: | 正在查看图片： |  | `src/bb-0.51-05.json` |
-| Voice capture was aborted | 语音录制已中止 | thread-and-compose (text) | `src/bb-0.51-08.json` |
-| Voice Input | 语音输入 |  | `src/bb-0.51-13.json` |
-| Voice input | 语音输入 | SettingsView, thread-detail (label, title) | `src/bb-0.51-13.json` |
-| Voice input failed | 语音输入失败 | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.51-08.json` |
 | Voice input is not supported in this browser | 此浏览器不支持语音输入 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Voice input needs an HTTPS connection to this server | 语音输入需要与此服务器建立 HTTPS 连接 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Voice preferences | 语音偏好设置 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
@@ -195,7 +187,6 @@
 | Write something … | 写点什么… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-08.json` |
 | Write to | 写入到 |  | `src/bb-0.51-05.json` |
 | Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | 将范围写入带有 .bb-docs-state.json 清单的本地目录。用普通工具编辑文件，然后运行 bb docs status 和 bb docs push。 | plugin docs (description) | `src/bb-0.52-02.json` |
-| Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | 为智能体撰写文档。在创建或编辑技能，或修改 AGENTS.md 或 CLAUDE.md 时使用。 |  | `src/bb-0.51-05.json` |
 | Writing file | 正在写入文件 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
 | Writing files | 正在写入文件 | plugin provider-acp (pending) | `src/bb-0.51-09.json` |
 | Writing plan | 正在编写计划 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |

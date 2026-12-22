@@ -1375,6 +1375,24 @@ export function isClipped({ clientWidth, scrollWidth, clientHeight, scrollHeight
 }
 
 /**
+ * In the page: what the report says of a label that `clipped` (`isClipped`)
+ * finds clipped, from the same box: its width and the width its text needs
+ * (`width`, `needed`), and where its height cuts it, a line clamp (#382),
+ * also its height and the height its text needs (`height`,
+ * `neededHeight`) and whether its width cuts it too (`widthCut`). A label
+ * cut by a line clamp is as wide as its text, so its widths alone read
+ * "461px, needs 461px"; one that scrolls sideways is wider than its box,
+ * but not cut there.
+ */
+export function clipSize(box, clipped) {
+  const size = { width: box.clientWidth, needed: box.scrollWidth };
+  // Clipped with its width out of the question: its height cuts it.
+  if (!clipped({ ...box, scrollWidth: box.clientWidth })) return size;
+  const widthCut = clipped({ ...box, scrollHeight: box.clientHeight });
+  return { ...size, height: box.clientHeight, neededHeight: box.scrollHeight, widthCut };
+}
+
+/**
  * What `pageScript` takes for one language, from its dictionary module
  * (src/dictionaries/<lang>.ts: `dictionary`, its default export, and
  * `context`, `patterns`, `rows`): the dictionary values and pairs, context
@@ -1390,7 +1408,17 @@ export function isClipped({ clientWidth, scrollWidth, clientHeight, scrollHeight
  * summary-specific pairing is disabled: a summary pairs with its English
  * only where a template's pair reads both ("Ran {name}").
  */
-export function pageInputs({ dictionary, context = [], patterns = [], rows = [], punctuation, rules, locale, engine = null }) {
+export function pageInputs({
+  dictionary,
+  context = [],
+  patterns = [],
+  rows = [],
+  punctuation,
+  rules,
+  locale,
+  engine = null,
+  protection = null,
+}) {
   // Translations of dict/<lang>/context.json count as translations too; an
   // entry that keeps its label English in one place does not, or that label
   // would count as translated everywhere.
@@ -1418,18 +1446,26 @@ export function pageInputs({ dictionary, context = [], patterns = [], rows = [],
       engine === null
         ? null
         : { engine, locale, templates: patterns, rows, labels: countless ? { [rules.countless]: countless } : {}, exact },
+    protection,
   };
 }
 
 /**
  * The init script of every checked page: `window.__i18nTranslated`,
- * `window.__i18nEnglish`, `window.__i18nClipped`, `window.__i18nSummary`
+ * `window.__i18nEnglish`, `window.__i18nClipped`, `window.__i18nClipSize`,
+ * `window.__i18nSummary`
  * (null without `summary`), `window.__i18nTranslation`,
  * `window.__i18nOriginals`, `window.__i18nPlaceholderOriginals`,
  * `window.__i18nPlaceholderBox`, `window.__i18nInEnglish` and
- * `window.__i18nClippedPlaceholder` from the functions above.
+ * `window.__i18nClippedPlaceholder` from the functions above; and
+ * `window.__i18nProtected` (null without `protection`), whether a text
+ * right inside an element is in a protected area as the plugin reads it
+ * (src/translator.ts `inProtectedArea`): `protection.source` is
+ * src/queued-status.ts (tools/livecheck-engine.mjs `queuedSource`),
+ * `protection.areas` its `ProtectedAreas` (src/translate.ts
+ * `PROTECTED_SELECTOR` and `PROTECTED_BESIDES_QUEUED_ROW`).
  */
-export function pageScript({ list, punctuation, sources, entries = [], templatePairs = [], summary = null }) {
+export function pageScript({ list, punctuation, sources, entries = [], templatePairs = [], summary = null, protection = null }) {
   const reads = summary && {
     locale: summary.locale,
     templates: summary.templates,
@@ -1441,6 +1477,7 @@ export function pageScript({ list, punctuation, sources, entries = [], templateP
     `window.__i18nTranslated = (${translatedMatcher})(${JSON.stringify({ list, punctuation, sources })});`,
     `window.__i18nEnglish = (${countsAsEnglish});`,
     `window.__i18nClipped = (${isClipped});`,
+    `window.__i18nClipSize = (box) => (${clipSize})(box, window.__i18nClipped);`,
     summary === null
       ? "window.__i18nSummary = null;"
       : `window.__i18nSummary = (${summaryMatcher})((${summary.engine})(), ${JSON.stringify(reads)});`,
@@ -1450,5 +1487,8 @@ export function pageScript({ list, punctuation, sources, entries = [], templateP
     `window.__i18nPlaceholderBox = (${placeholderBox});`,
     `window.__i18nInEnglish = (${inEnglishLayout});`,
     `window.__i18nClippedPlaceholder = (${clippedPlaceholder});`,
+    protection === null
+      ? "window.__i18nProtected = null;"
+      : `window.__i18nProtected = ((queued, areas) => (element) => queued.queuedArea(element, areas))(${protection.source}, ${JSON.stringify(protection.areas)});`,
   ].join("\n");
 }

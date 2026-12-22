@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to remove section. | 删除分区失败。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
-| Failed to remove source. | 无法移除源。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to rename | 重命名失败 |  | `core.json` |
 | Failed to rename section. | 无法重命名分区。 |  | `src/bb-0.51-02.json` |
 | Failed to rename terminal. | 无法重命名终端。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
@@ -339,7 +337,6 @@
 | Grant Claude agent access to your Design projects | 授予 Claude 智能体访问你的 Design 项目的权限 |  | `src/bb-0.51-02.json` |
 | Gray | 灰色 | plugin tasks (label) | `src/bb-0.51-11.json` |
 | Green | 绿色 | SettingsView, plugin tasks (green, label) | `src/bb-0.51-12.json` |
-| Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases. | 就计划、决策或想法对用户进行毫不留情的追问。在用户想要对自己的思路进行压力测试，或使用任何“grill”触发短语时使用。 |  | `src/bb-0.51-02.json` |
 | grok usage printed an unexpected answer. | grok usage 输出了意外的结果。 | plugin provider-acp (message) | `src/bb-0.51-09.json` |
 | Group tab here | 在此分组标签页 | ThreadSecondaryPanel (label) | `src/bb-0.51-14.json` |
 | Groups | 分组 | plugin thread-list (aria-label, text) | `src/bb-0.51-11.json` |
@@ -585,7 +582,6 @@
 | Invalid source. Check the marketplace listing. | 来源无效。请检查插件市场中的条目。 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Invalid task link. Expected a task key like TSK-4. | 任务链接无效。应为 TSK-4 这样的任务编号。 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Invalid voice recording | 无效的语音录音 | thread-and-compose (text) | `src/bb-0.52-01.json` |
-| Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent. | 基于高可信度的一手资料调查问题，并将结论记录为仓库中的 Markdown 文件。在用户希望研究某个主题、收集文档或 API 事实，或将阅读工作委托给后台智能体时使用。 |  | `src/bb-0.51-02.json` |
 | Is the sidebar visible | 侧边栏是否可见 |  | `src/bb-0.51-02.json` |
 | Issue created | Issue 已创建 | plugin github (text) | `src/bb-0.51-09.json` |
 | issued just now | 刚刚签发 |  | `core.json` |
@@ -1010,5 +1006,9 @@
 | Metadata | 元数据 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Metered fallback stored in the Account Pooler's protected secret directory. | 存储在 Account Pooler 受保护机密目录中的按量计费备用项。 | plugin account-pool (text) | `src/bb-0.51-03.json` |
 | Metered fallback, never routes first | 按量计费备用项，绝不优先路由 | plugin account-pool (text) | `src/bb-0.51-03.json` |
+| Method not allowed. | 不允许的方法。 | plugin mcp-gateway, plugin mcp (message) | `src/bb-0.51-09.json` |
+| Microphone | 麦克风 | MicrophonePreferences, SettingsView, plugin-frontend +1 (aria-label, text, title) | `src/bb-0.51-07.json` |
+| Microphone devices unavailable | 麦克风设备不可用 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Microphone disconnected during recording. Choose another microphone. | 录音期间麦克风断开连接。请选择其他麦克风。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

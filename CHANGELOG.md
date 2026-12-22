@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.97 (bb 0.52.0)
+## 0.12.99 (bb 0.52.0)
 
 - Templates in all nine languages for the labels of the Storage &
   retention plugin that bb 0.52.0 builds around a size, a time, a count or
@@ -51,6 +51,61 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   of tiers 2 to 4.
 - Glossaries, README ("Known limitations").
 
+## 0.12.97 (bb 0.52.0)
+
+- A queued message's row translates bb's status of the message as the
+  queue's header does (#352). The row is protected for the message it
+  holds, so its wait («Запланировано на завтра, 17:30», «Ожидание
+  готовности studio-mac»), a retry's cell ("Resume after bb restarted",
+  whose hint was translated already) and "Sending…", "Editing…",
+  "Deleting…" stayed English there. They are a place of their own now
+  (`QUEUED_STATUS_SELECTOR`, `queuedStatus` and `queuedArea` in the new
+  `src/queued-status.ts`): only the text right inside them, and not a
+  failed turn's wait (`data-queued-message-failed`, its text the
+  failure's reason) or a retry's (a row with a retry's cell, its status
+  led by the failed turn's reason; a plugin's icon may be bb's
+  `RotateCcw`), which stay as written, also when bb turns a wait into a
+  failed one and keeps its text. A skip marker on the row keeps it all.
+  The message, a system notice and the sender's line stay protected
+  (#389); a retry's status and the countdown have no entry in any
+  language (#390). Tests on bb 0.52.0's markup in every language
+  (`src/queued-status.test.ts`). The live check scores and measures the
+  row's status as the plugin reads it (the page runs
+  `src/queued-status.ts`). Shorter statuses where they did not fit a row
+  at 390px, also beside the sender of another agent's message: "Not sent
+  · a newer message was sent after it" (ru, de, pt-BR, uk: «Не
+  отправлено · уже отправлено новое сообщение»), "Turn didn't start ·
+  sends on the next turn" and "Sending after bb restarts to update" (de,
+  es, ja, pt-BR, ru, uk), "Sending when the thread stops" (de, ru,
+  pt-BR), "Held by <plugin> · <reason>" (de, ko) and a retry's cell
+  "Retry failed turn from <time>" (de, es, pt-BR, ru).
+- A `{name}` or `{label}` right before a `{message}` must split from it
+  one way only. Where bb's words between the two stand in the name or in
+  the message too, the label stays as bb wrote it: "Held by Loop · ssh
+  exited 1 · Retry" (in the queue's header too) no longer translates
+  "Retry" as bb's message, and "Failed to attach Plan: Q4.pdf: Request
+  failed" no longer cuts the file's name at its colon. Such a label, and
+  one whose message the template cannot hold, stays whole also where a
+  count grouped with a space would let another template read part of it
+  ("Held by Loop · timeout · 1 000 cookies imported").
+- zh-TW: the Docs plugin's vault is 保存庫 everywhere, as the glossary says
+  and as Microsoft's Taiwanese interfaces word it (金鑰保存庫, 復原服務保存庫);
+  nine entries said 保管庫, zh-CN's 保管库 (#370).
+- ru, de, zh-CN: the descriptions of nine skills from the skills.sh
+  catalog (mattpocock/skills: "Grill the user relentlessly…", "Investigate
+  a question against high-trust primary sources…", …) are no longer in the
+  dictionaries (#382). The skills registry shows skills.sh's catalog: each
+  description is its author's text, fetched at run time, not one of bb's
+  strings, and the other six languages never had them. Their German and
+  Russian translations needed three lines where bb clamps the card's
+  description to two, which failed the live check's gate whenever
+  skills.sh listed the skill (every pull request's gate since the
+  "grilling" skill came back to the list, #398). The live check's report gives a label that a
+  line clamp cuts its height ("40px high, needs 60px") instead of two equal
+  widths ("461px, needs 461px", read as a sub-pixel cut in #381), and both
+  where its width cuts it too (`clipSize` in
+  `tools/livecheck-screens.mjs`).
+
 ## 0.12.96 (bb 0.52.0)
 
 - Templates in all nine languages for the labels of the composer, bb's
@@ -89,6 +144,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "Settings (<keys>)") stay English in the #375 group. "Not looked at
   yet" keeps tiers 2 to 4 (679 shapes).
 - Glossaries, README ("Known limitations").
+
 ## 0.12.95 (bb 0.52.0)
 
 - The rows of a warning and of an error in a thread's timeline keep the

@@ -293,7 +293,7 @@
  },
  {
   "en": "Invalid Docs link. Expected a vault and a Markdown or HTML path.",
-  "zh-TW": "無效的 Docs 連結。應包含保管庫以及 Markdown 或 HTML 路徑。"
+  "zh-TW": "無效的 Docs 連結。應包含保存庫以及 Markdown 或 HTML 路徑。"
  },
  {
   "en": "Invalid task link. Expected a task key like TSK-4.",
@@ -529,7 +529,7 @@
  },
  {
   "en": "Loading vaults…",
-  "zh-TW": "正在載入保管庫…"
+  "zh-TW": "正在載入保存庫…"
  },
  {
   "en": "Loading worktrees...",

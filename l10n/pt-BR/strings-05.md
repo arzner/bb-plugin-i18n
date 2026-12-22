@@ -623,7 +623,7 @@
 | Try again. | Tente de novo. | SettingsView, index (description, fallbackMessage) | `src/bb-0.51-07.json` |
 | Try reloading it. | Tente recarregá-lo. | ToolsView (text) | `src/bb-0.51-07.json` |
 | Turn bb into | *kept in English on purpose* | ToolsView (headlineLead) | `src/bb-0.51-07.json` |
-| Turn didn't start · sends on the next turn | O turno não começou · será enviada no próximo turno | thread-detail (text) | `src/bb-0.51-07.json` |
+| Turn didn't start · sends on the next turn | O turno não começou · vai no próximo | thread-detail (text) | `src/bb-0.51-07.json` |
 | Turn failed | O turno falhou | thread-detail (text) | `src/bb-0.52-01.json` |
 | Turn is not steerable | Não é possível guiar este turno |  | `src/bb-0.52-04.json` |
 | Turn off | Desativar | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |

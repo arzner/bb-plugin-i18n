@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6229 |
+| translated | 6220 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collapse background scripts |
-| [2](strings-02.md) | Collapse changed files | Failed to remove project. |
-| [3](strings-03.md) | Failed to remove section. | Metered fallback, never routes first |
-| [4](strings-04.md) | Method not allowed. | Provider usage refresh failed |
-| [5](strings-05.md) | Provider, model and reasoning | Sign out of a connection's server and de… |
-| [6](strings-06.md) | Sign out of your bb account? | Viewed image |
-| [7](strings-07.md) | Viewed image: | 🧠 Extended |
+| [1](strings-01.md) | % left | Collapse environment unavailable |
+| [2](strings-02.md) | Collapse finished turns | Failed to remove source. |
+| [3](strings-03.md) | Failed to rename | Microphone disconnected during recording… |
+| [4](strings-04.md) | Microphone disconnected. Switching to an… | Provider-independent durable memory for… |
+| [5](strings-05.md) | Providers | Sign-in code |
+| [6](strings-06.md) | Sign-in code copied | Voice input failed |
+| [7](strings-07.md) | Voice input is not supported in this bro… | 🧠 Extended |
 
 ## Templates
 

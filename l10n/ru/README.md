@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6294 |
+| translated | 6285 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close suggestions |
-| [2](strings-02.md) | Close tab | Failed to connect to bb on this device |
-| [3](strings-03.md) | Failed to copy | Machine maintenance |
-| [4](strings-04.md) | Machine name | Plugin name |
-| [5](strings-05.md) | Plugin not found | Sentry triage is re-running tests; LIN-4… |
-| [6](strings-06.md) | Serve ports are in use | Turn on plugin safe mode |
-| [7](strings-07.md) | Turn on Require sign-in before you open… | 🧠 Extended |
+| [1](strings-01.md) | % left | Close tabs to the right |
+| [2](strings-02.md) | Close terminal find | Failed to copy branch name |
+| [3](strings-03.md) | Failed to copy commit SHA | Machine removal in progress |
+| [4](strings-04.md) | Machine removed | Plugin removal failed |
+| [5](strings-05.md) | Plugin removed from bb | Server machine |
+| [6](strings-06.md) | Server move | Two more inputs could reuse this. Noted… |
+| [7](strings-07.md) | Type | 🧠 Extended |
 
 ## Templates
 
@@ -437,7 +437,7 @@ examples of the numbers it is used for.
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | Список дел: выполнено `{n}` из `{n2}` |
 | `{n}`/`{n2}` complete | Выполнено: `{n}`/`{n2}` |
 | `{n}`/`{n2}` steps done | Выполнено шагов: `{n}`/`{n2}` |
-| Retry failed turn from {label} | Повторить неудавшийся ход ({label}) |
+| Retry failed turn from {label} | Повторить сбойный ход ({label}) |
 | Scheduled for {label} | Запланировано на {label} |
 | Scheduled for Tomorrow `{name}` | Запланировано на завтра, `{name}` |
 | Held by `{name}` · {message} | Удерживает `{name}` · {message} |

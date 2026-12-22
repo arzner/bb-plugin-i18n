@@ -275,11 +275,6 @@
   "context": "routes/index.tsx"
  },
  {
-  "en": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
-  "ru": "Устроить пользователю жесткий допрос по поводу плана, решения или идеи. Используй, когда пользователь хочет проверить свои мысли на прочность или использует любые триггерные фразы со словом «grill».",
-  "context": "видно в интерфейсе (замер покрытия)"
- },
- {
   "en": "Htop",
   "ru": "Htop",
   "context": "видно в интерфейсе (замер покрытия)"
@@ -293,11 +288,6 @@
   "en": "Inter, sans-serif",
   "ru": "",
   "context": "components/ui/markdown-mermaid-diagram.tsx"
- },
- {
-  "en": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
-  "ru": "Исследовать вопрос по надежным первоисточникам и сохранить выводы в репозитории в виде Markdown-файла. Используй, когда пользователь хочет исследовать тему, собрать факты о документации или API либо поручить фоновому агенту изучение материалов.",
-  "context": "видно в интерфейсе (замер покрытия)"
  },
  {
   "en": "Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively.",

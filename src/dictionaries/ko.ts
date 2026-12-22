@@ -5327,7 +5327,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Retry failed turn from {label}", text: "{label}에 실패한 턴 다시 시도" },
   { en: "Scheduled for {label}", text: "예약됨: {label}" },
   { en: "Scheduled for Tomorrow {name}", text: "예약됨: 내일 {name}" },
-  { en: "Held by {name} · {message}", text: "{name} 플러그인이 보류함 · {message}" },
+  { en: "Held by {name} · {message}", text: "{name}에서 보류 · {message}" },
   { en: "Waiting for {name} to be ready", text: "{name} 준비 대기 중" },
   { en: "Ownership changed for {n} thread|Ownership changed for {n} threads", text: "스레드 {n}개의 담당자가 변경됨" },
   { en: "Show {n} more line|Show {n} more lines", text: "{n}줄 더 보기" },

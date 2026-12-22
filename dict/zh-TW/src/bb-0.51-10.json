@@ -413,7 +413,7 @@
  },
  {
   "en": "Search this vault",
-  "zh-TW": "搜尋此保管庫"
+  "zh-TW": "搜尋此保存庫"
  },
  {
   "en": "Search titles",
@@ -1273,11 +1273,11 @@
  },
  {
   "en": "Vault",
-  "zh-TW": "保管庫"
+  "zh-TW": "保存庫"
  },
  {
   "en": "Vault host",
-  "zh-TW": "保管庫主機"
+  "zh-TW": "保存庫主機"
  },
  {
   "en": "View provider usage in plugin settings and an optional sidebar footer card.",

@@ -424,7 +424,6 @@
 | Ask the person to remove one of bb's MCP connections, with its stored keys and sign-in. bb shows them a card; nothing is removed unless they approve, and the result arrives later as a message. | Просит пользователя удалить одно из MCP-подключений bb вместе с сохранёнными ключами и входом. bb показывает ему карточку; без его одобрения ничего не удаляется, а результат придёт позже сообщением. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Ask the person to sign in to an MCP connection that needs an OAuth sign-in (a call failed with "needs you to sign in"). bb shows them a sign-in card in this thread; the result (signed in, or declined) arrives later as a message. | Просит пользователя войти в MCP-подключение, которому нужен вход через OAuth (вызов завершился ошибкой «needs you to sign in»). bb показывает ему карточку входа в этом треде; результат (вход выполнен или отклонён) придёт позже сообщением. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Ask User Question | Вопрос пользователю | marketplace, plugin ask-user-question, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `core.json` |
-| Ask which skill or flow fits your situation. A router over the skills in this repo. | Спроси, какой навык или сценарий подходит для твоей ситуации. Это маршрутизатор по навыкам в этом репозитории. |  | `src/wave2-04.json` |
 | Asked | Спросил | plugin ask-user-question, thread-detail (completed, text) | `src/bb-0.50.json` |
 | Asked a question | Задан вопрос | plugin ask-user-question, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.50-plugins.json` |
 | Asked to add an MCP connection | Запрошено добавление MCP-подключения | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -669,7 +668,6 @@
 | Bug fixes | Исправления ошибок |  | `src/wave5.json` |
 | Build | Сборка |  | `core.json` |
 | Build a tasks plugin | Создать плагин задач |  | `src/wave2-04.json` |
-| Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR. | Строй и уточняй доменную модель проекта. Используй при обсуждении терминологии кодовой базы, написании или правке CONTEXT.md, а также фиксации или правке ADR. |  | `src/wave2-02.json` |
 | buildDiffFileTarget(target, mergeBaseRef), \[target, mergeBaseRef\], ); return useMemo | *same as English* |  | `src/wave2-12.json` |
 | buildMessageDirectiveRegistry(messageDirectiveSlots), \[messageDirectiveSlots\], ); const resolveSegmentLinkHref = useMemo | *same as English* |  | `src/wave2-12.json` |
 | buildQueuedMessagePreviewText(queuedMessage.content), \[queuedMessage.content\], ); return ( | *same as English* |  | `src/wave2-12.json` |
@@ -1013,5 +1011,7 @@
 | Close popup | Закрыть всплывающее окно | plugin-frontend (text) | `src/bb-0.50.json` |
 | Close search | Закрыть поиск | ThreadInfoEntries, plugin docs (aria-label) | `src/batch1.json` |
 | Close suggestions | Закрыть подсказки | plugin composer (aria-label) | `src/wave6.json` |
+| Close tab | Закрыть вкладку | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
+| Close tabs to the right | Закрыть вкладки справа | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

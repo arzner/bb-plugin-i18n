@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Close tab | Закрыть вкладку | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
-| Close tabs to the right | Закрыть вкладки справа | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
 | Close terminal find | Закрыть поиск в терминале | ThreadTerminalView (aria-label) | `src/bb-0.50.json` |
 | Close the active panel tab or terminal. | Закрыть активную вкладку панели или терминал. | app-command-metadata (text) | `src/wave2-02.json` |
 | Close the focused chat pane when more than one is open. | Закрыть область чата в фокусе, если открыто больше одной. | app-command-metadata (text) | `src/wave2-02.json` |
@@ -1015,5 +1013,7 @@
 | Failed to clear Goal. | Не удалось очистить цель. | plugin provider-codex (failureMessage) | `src/wave2-08.json` |
 | Failed to close terminal. | Не удалось закрыть терминал. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
 | Failed to connect to bb on this device | Не удалось подключиться к bb на этом устройстве | SettingsView (fallbackMessage) | `src/bb-0.50.json` |
+| Failed to copy | Не удалось скопировать | ThreadTerminalView, TimelineFileDiffBlock, index +5 (errorMessage, text) | `src/wave2-01.json` |
+| Failed to copy branch name | Не удалось скопировать имя ветки | plugin git, thread-detail (copyErrorMessage) | `src/wave2-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

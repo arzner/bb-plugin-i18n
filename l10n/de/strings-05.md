@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Project path must point to a project directory, not the filesystem root. | Der Projektpfad muss auf ein Projektverzeichnis zeigen, nicht auf das Wurzelverzeichnis des Dateisystems. | index (text) | `src/bb-0.50-03.json` |
-| Project settings | Projekteinstellungen | index, plugin thread-list (aria-label, text) | `src/bb-0.50-05.json` |
-| Project source has no commits. Create an initial commit before creating a worktree | Die Projektquelle hat keine Commits. Erstelle einen ersten Commit, bevor du einen Worktree anlegst |  | `src/bb-0.50-11.json` |
-| Project source unavailable | Projektquelle nicht verfügbar |  | `src/bb-0.50-11.json` |
-| Project Sources | Projektquellen |  | `src/bb-0.50-11.json` |
 | Project worktree counts on this machine | Anzahl der Projekt-Worktrees auf diesem Rechner | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Project: Agent chooses | Projekt: Agent entscheidet |  | `core.json` |
 | Project: All projects | Projekt: Alle Projekte |  | `core.json` |
@@ -843,9 +838,9 @@
 | Send to main thread | An den Haupt-Thread senden | plugin side-chat (label, title) | `src/bb-0.50-32.json` |
 | Send voice input | Spracheingabe senden | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | Sender thread unavailable | Absender-Thread nicht verfügbar | index (text) | `src/bb-0.50-04.json` |
-| Sending after bb restarts to update | Wird gesendet, nachdem bb für das Update neu gestartet ist | thread-detail (text) | `src/bb-0.50-23.json` |
+| Sending after bb restarts to update | Wird nach dem bb-Update gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
 | Sending response… | Antwort wird gesendet… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.50-32.json` |
-| Sending when the thread stops | Wird gesendet, wenn der Thread stoppt | thread-detail (text) | `src/bb-0.50-23.json` |
+| Sending when the thread stops | Sendet, wenn der Thread stoppt | thread-detail (text) | `src/bb-0.50-23.json` |
 | Sending… | Wird gesendet… | QueuedMessagesList (text) | `src/bb-0.50-19.json` |
 | Sends | Sendet | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.50-19.json` |
 | Sent | Gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
@@ -1007,5 +1002,10 @@
 | Show right panel (⌘ J) | Rechten Bereich anzeigen (⌘ J) |  | `src/bb-0.50-13.json` |
 | Show session cost, plan usage, and what's contributing to your limits | Sitzungskosten, Tarifnutzung und das, was zu deinen Limits beiträgt, anzeigen |  | `src/bb-0.50-13.json` |
 | Show setup guide | Einrichtungsleitfaden anzeigen | SettingsView (text) | `src/bb-0.50-21.json` |
+| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Kurze Zusammenfassungen für Befehle anzeigen, die Dateien lesen, auflisten oder durchsuchen. Ausschalten, um den Befehlstext zu zeigen und jeden Befehl zum Ansehen seiner Ausgabe aufklappen zu können. | SettingsView (description) | `src/bb-0.50-21.json` |
+| Show shortcut badges after holding Command or Control. | Tastenkürzel-Badges anzeigen, wenn Command oder Control gedrückt gehalten wird. | SettingsView (description) | `src/bb-0.50-21.json` |
+| Show source | Quelltext anzeigen | plugin inline-vis (text) | `src/bb-0.50-31.json` |
+| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Systembenachrichtigungen anzeigen, solange bb in einem Browser geöffnet ist. Jeder Browser braucht die Berechtigung für Benachrichtigungen. | plugin push-notifications (description) | `src/bb-0.50-37.json` |
+| Show system notifications while the bb desktop app is running. | Systembenachrichtigungen anzeigen, solange die bb-Desktop-App läuft. | plugin push-notifications (description) | `src/bb-0.50-37.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

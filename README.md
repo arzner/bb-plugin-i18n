@@ -164,7 +164,7 @@ Matches are exact and only outside protected subtrees:
 | message bodies, yours and the agent's | `[data-markdown-preview]`, `[data-message-column]` |
 | a plugin's overview on its page: the listing's Markdown under bb's heading "Overview" (bb 0.52, #368) | `[data-plugin-overview]`; see [A plugin's overview](#a-plugins-overview) |
 | diffs in the timeline | `[data-timeline-file-diff]` |
-| queued messages | `[data-queued-message-row]`; the `title` of a message's cell in its row and the queue's rows while its list loads, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) (#353) |
+| queued messages | `[data-queued-message-row]`, but for bb's status of the message in it (#352, below); the `title` of a message's cell in its row and the queue's rows while its list loads, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) (#353) |
 | code and command output | `pre`, `code`, `kbd`, `samp` |
 | what you type | `textarea`, `input`, `contenteditable` |
 | `@` mentions | `[data-prompt-mention]` |
@@ -608,7 +608,7 @@ language:
 | a warning's or an error's row (bb 0.52, #380) | the provider's own message: a warning's summary (Codex's deprecation and config notices, an ACP agent's), an error's text (Claude Code's, Codex's, an ACP agent's, Pi's), read by no template, with the row's `title` | bb's titles ("Model fallback: <model> → <model>", "Deprecation notice", "Configuration warning", "Warning", a provider error's category, "Provider error", "System error", the server's own errors, Codex's "Reconnecting... 2/5") and its provider plugins' ("Model refused the request", "<tool> was denied automatically"), by exact entries and the `notice-row` name hints; the row's `title` as its piece, bb's status after it | the row's id (`NOTICE_ROW_ID`), drawn both ways bb draws a system row (`ROW_HEADER_TITLE_SELECTOR`) |
 | a child thread's card in its parent | the prompt after the child's title: the question (also one that reads like bb's prompt, where the card's `legend` asks it), the reason, the command, the tool | bb's prompt for a card without one: "User answer requested" beside a question card, "Plan ready for review" beside a plan, "File changes pending approval" or "Permission request" beside detail lines, a running tool's label beside a tool call, also one built from the name of the tool the card asks for (#379); a plugin's card keeps its title translated as before, but a plugin's request for an agent's question (#359, the title its shell keeps); a plugin's request sits in bb's wrapper `div[data-testid="plugin-request-banner"]` inside the box; with several children waiting, the counter "1 of 3" between "Previous question" and "Next question" and the screen readers' "Question 2 of 3" | `div:has(> div > section[data-presentation="inline"]) > div:first-child > p > a + span:last-child`, told by the card next to it |
 | the answer field's hint ("<short label> answer") | the question's short label: the hint is translated by the answer field's name hint (`answer-field`, #353) around the label kept whole, even where "<label> answer" is a label of bb's ("Submit answer") | bb's own "Question 2" on the second question ("Question {n} answer") | the question card's `textarea` |
-| a queued message (bb 0.52, #353) | the message in its row, with its cell's `title` (a system notice's too, which the row shows English, #352); the queue's rows while its list loads | the hints of the row's buttons, the sender's "From <sender>" (a name hint, `queued-sender`), the queue's header | `[data-queued-message-row] div[title].overflow-hidden.text-foreground`; `section > header + div[aria-busy="true"] > div > span.truncate` (`QUEUED_MESSAGE_SELECTOR`) |
+| a queued message (bb 0.52, #353) | the message in its row, with its cell's `title` (a system notice's too, which the row shows English, #389); the queue's rows while its list loads; in the row, a failed turn's reason and a retry's status, which starts with it (#352) | the hints of the row's buttons, the sender's "From <sender>" (a name hint, `queued-sender`), the queue's header; in the row, bb's status of the message as the header reads it (#352): the wait ("Scheduled for Tomorrow 17:30", "Waiting for <machine> to be ready", "Held by <plugin> · <reason>"), a retry's cell ("Resume after bb restarted") and "Sending…", "Editing…", "Deleting…" | `[data-queued-message-row] div[title].overflow-hidden.text-foreground`; `section > header + div[aria-busy="true"] > div > span.truncate` (`QUEUED_MESSAGE_SELECTOR`); bb's status in the row: the `truncate` span of `[data-queued-message-wait]` without `data-queued-message-failed` and not a retry's (in a row with a retry's cell, unless the wait shows `AlertCircle`, a superseded message), a retry's `span[title]` in a cell without one, the `truncate` span of `[data-queued-message-processing]` (`QUEUED_STATUS_SELECTOR` and `queuedStatus` in `src/queued-status.ts`) |
 | the background work's card (bb 0.52, #353) | a task's description in the card's single row, beside the toggle's count and in its list, with its `title`; a script's call after "Waiting for" and its last notice after "Said"; the description where the card's hints hold it ("Stop background command: <description>"), read whole | "Running background command:", the count, "Stop", "Said", "Waiting for", "Nothing printed yet", "Model: <id>" | `div.min-h-8.cursor-default > span.flex-1 > span.truncate[title]`, `#thread-background-commands-card-toggle span[title]`, `#thread-background-commands-card-body` (`BACKGROUND_TASK_SELECTOR`); the output is a `pre` |
 | the thread's outline, the to-do list, the plan, a question's history (bb 0.52, #353) | each message's preview in the outline and the title of the thread that sent one (read whole in its `title` "Thread: <title>"); a to-do item and a plan's step with its `title`, the plan's explanation; Plan mode's prompt with its `title`; an answered question as the agent asked it and the answer | "Agent messages", "Your messages", the to-do card's count, "No prompt text.", "No answer" | `[data-thread-toc] li span.line-clamp-2`, `#thread-todo-card-body li > span[title]`, `li[data-plan-step-status] > span[title]`, the `p` before `ul[data-testid="plan-steps-body"]`, the plan card's `p.whitespace-pre-wrap[title]`, `div.space-y-3.leading-snug` (`THREAD_WORDS_SELECTOR`) |
 | a child's question in the child threads card (bb 0.52, #353) | the prompt after the child's title in the card's toggle and in the child's row, text and `title` | bb's own prompts there ("User answer requested", "Plan ready for review", a running tool's label) | `span.items-baseline > span.whitespace-pre + span[title].flex-1` |
@@ -1520,9 +1520,16 @@ placeholders:
   system's error, stays as bb wrote it, also one with ` · ` or a word of
   bb's in it ("ssh exited 1 · Retry"), and also one that another kind of
   template would read ("Creating Modal Sandbox…" after "Cleanup failed: "
-  stays English). Templates with a `{message}` are tried before all
-  others, and one whose words match claims the label: a message it cannot
-  hold (several lines, too long) leaves the label as bb wrote it. So a
+  stays English). A `{name}` or a `{label}` right before a `{message}`
+  must split from it one way only: where bb's words between the two stand
+  in the name or in the message too ("Held by Loop · ssh exited 1 ·
+  Retry", the plugin Loop held for "ssh exited 1 · Retry" or a plugin
+  "Loop · ssh exited 1" held for "Retry"; "Failed to attach Plan:
+  Q4.pdf: Request failed"), the label stays as bb wrote it (#352); a
+  reading where a leading `{label}` is none of bb's strings does not
+  count. Templates with a `{message}` are tried before all others, and
+  one whose words match claims the label: a message it cannot hold
+  (several lines, too long) leaves the label as bb wrote it. So a
   name that starts with the words before a message is read as that
   message: a machine provider named "Cleanup failed: QA" shows its update
   notice as «Очистка не удалась: QA update available» (an error is free
@@ -2626,6 +2633,8 @@ Layout: `src/translate.ts` holds the pure rules (what to translate, what to
 leave alone), `src/translator.ts` works with the live DOM and reverts,
 `src/patterns.ts` compiles templates, `src/context.ts` checks and matches
 context entries, `src/rows.ts` checks, decodes and matches row entries,
+`src/queued-status.ts` tells bb's status in a queued message's protected
+row (the live check runs it in its page too),
 `src/titles.ts` checks and matches window title entries,
 `src/title-translator.ts` watches and restores the window title, `src/plugin-names.ts` holds the list of third-party plugin
 names the server sends and the window reads, `src/plugin-catalog.ts` reads
@@ -2911,9 +2920,19 @@ section.
   in its hints, bb's own ("Terminal") included, since the panel's strip
   does not tell a file named "Settings" from a tab of bb's; the close
   button's hint "Close <tab>" says the tab's label as the tab shows it
-  (#353). bb's status of a queued message (its
-  time, a retry after bb restarted) is translated above the queue but
-  stays English in the message's own row, whose text is protected (#352).
+  (#353). In a queued message's row, whose text is protected, bb's status
+  is translated as above the queue (#352), but a failed turn's reason stays
+  as written there (above the queue it is read like a label), and so does
+  a retry's status, which starts with the failed turn's reason; bb's words
+  of a retry's status ("attempt 2", "retrying at 17:30") and the countdown
+  after a scheduled send ("· in 5m") have no entry and stay English in
+  both places (#390). A system notice in the queue ("<thread> finished")
+  and the sender's "From" stay English in the row (#389). The skills
+  registry's descriptions are skills.sh's: each skill's author wrote it,
+  bb fetches it at run time and its strings do not carry it, so no
+  dictionary has an entry for one (#382); one that equals a label of bb's
+  is still read like that label, and the live check counts them as
+  English left (#391).
   A file's name (#204) is still translated when it equals a key where bb
   0.52 shows it with nothing that tells a file apart: the label of a file
   preview's tab, with its hint, in the panel's compact strip of tabs

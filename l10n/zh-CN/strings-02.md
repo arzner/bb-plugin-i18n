@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Collapse changed files | 折叠已更改的文件 | plugin git (collapseLabel) | `src/bb-0.51-09.json` |
-| Collapse environment unavailable | 收起“环境不可用” |  | `src/bb-0.52-templates.json` |
 | Collapse finished turns | 折叠已完成的轮次 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Collapse machine cleanup failed | 收起“机器清理失败” |  | `src/bb-0.52-templates.json` |
 | Collapse machine removal in progress | 收起“正在移除机器” |  | `src/bb-0.52-templates.json` |
@@ -1011,5 +1009,7 @@
 | Failed to reload plugin | 无法重新加载插件 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Failed to remove folder. | 无法移除文件夹。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to remove project. | 无法移除项目。 | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.51-06.json` |
+| Failed to remove section. | 删除分区失败。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
+| Failed to remove source. | 无法移除源。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

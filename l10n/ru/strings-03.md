@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to copy | Не удалось скопировать | ThreadTerminalView, TimelineFileDiffBlock, index +5 (errorMessage, text) | `src/wave2-01.json` |
-| Failed to copy branch name | Не удалось скопировать имя ветки | plugin git, thread-detail (copyErrorMessage) | `src/wave2-08.json` |
 | Failed to copy commit SHA | Не удалось скопировать SHA коммита | plugin git, thread-detail (copyErrorMessage, text) | `src/wave2-05.json` |
 | Failed to copy directory | Не удалось скопировать каталог | ThreadInfoEntries (text) | `src/wave2-08.json` |
 | Failed to copy file contents | Не удалось скопировать содержимое файла | FilePreview (errorMessage) | `src/bb-0.50.json` |
@@ -435,7 +433,6 @@
 | Grant Claude agent access to your Design projects | Предоставить агенту Claude доступ к твоим проектам Design |  | `src/wave5.json` |
 | Gray | Серый | plugin tasks (label) | `src/bb-0.50-plugins.json` |
 | Green | Зелёный | SettingsView, plugin tasks (green, label) | `core.json` |
-| Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases. | Устроить пользователю жесткий допрос по поводу плана, решения или идеи. Используй, когда пользователь хочет проверить свои мысли на прочность или использует любые триггерные фразы со словом «grill». |  | `src/wave3.json` |
 | Grok Build | *kept in English on purpose* |  | `src/wave2-09.json` |
 | grok usage printed an unexpected answer. | grok usage вернул неожиданный ответ. | plugin provider-acp (message) | `src/bb-0.51.json` |
 | Group tab here | Сгруппировать вкладку здесь | ThreadSecondaryPanel (label) | `src/wave2-09.json` |
@@ -700,7 +697,6 @@
 | Invalid source. Check the marketplace listing. | Недопустимый источник. Проверь запись в маркетплейсе. | ToolsView (text) | `src/bb-0.50.json` |
 | Invalid task link. Expected a task key like TSK-4. | Недопустимая ссылка на задачу. Ожидается ключ задачи вида TSK-4. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Invalid voice recording | Недопустимая голосовая запись | thread-and-compose (text) | `src/bb-0.52-01.json` |
-| Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent. | Исследовать вопрос по надежным первоисточникам и сохранить выводы в репозитории в виде Markdown-файла. Используй, когда пользователь хочет исследовать тему, собрать факты о документации или API либо поручить фоновому агенту изучение материалов. |  | `src/wave3.json` |
 | is set as a project variable, ACP agents keep file-write approvals on the tool call's row and accept messages | установлена как переменная проекта, ACP-агенты держат подтверждения записи файлов в строке вызова инструмента и принимают сообщения |  | `src/wave5.json` |
 | Is the sidebar visible | Видна ли боковая панель |  | `src/wave2-09.json` |
 | isRecentExpanded ? recentItems : recentItems.slice(0, THREAD\_RECENT\_ITEMS\_VISIBLE\_LIMIT), \[isRecentExpanded, recentItems\], ); const recentEntries = useMemo | *same as English* |  | `src/wave2-12.json` |
@@ -1009,5 +1005,9 @@
 | Machine is pausing… | Машина приостанавливается… |  | `src/bb-0.52-templates.json` |
 | Machine is resuming… | Машина возобновляет работу… |  | `src/bb-0.52-templates.json` |
 | Machine maintenance | Обслуживание машины | MachineSettingsView (aria-label) | `src/bb-0.50.json` |
+| Machine name | Имя машины | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/batch1.json` |
+| Machine name or id (defaults to the server, or first online machine) | Имя или ID машины (по умолчанию сервер или первая машина в сети) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Machine operating system | Операционная система машины | AddMachineDialog (aria-label) | `src/bb-0.50.json` |
+| Machine removal in progress | Машина удаляется | plugin-frontend (removing, text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

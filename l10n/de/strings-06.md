@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Kurze Zusammenfassungen für Befehle anzeigen, die Dateien lesen, auflisten oder durchsuchen. Ausschalten, um den Befehlstext zu zeigen und jeden Befehl zum Ansehen seiner Ausgabe aufklappen zu können. | SettingsView (description) | `src/bb-0.50-21.json` |
-| Show shortcut badges after holding Command or Control. | Tastenkürzel-Badges anzeigen, wenn Command oder Control gedrückt gehalten wird. | SettingsView (description) | `src/bb-0.50-21.json` |
-| Show source | Quelltext anzeigen | plugin inline-vis (text) | `src/bb-0.50-31.json` |
-| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Systembenachrichtigungen anzeigen, solange bb in einem Browser geöffnet ist. Jeder Browser braucht die Berechtigung für Benachrichtigungen. | plugin push-notifications (description) | `src/bb-0.50-37.json` |
-| Show system notifications while the bb desktop app is running. | Systembenachrichtigungen anzeigen, solange die bb-Desktop-App läuft. | plugin push-notifications (description) | `src/bb-0.50-37.json` |
 | Show terminal | Terminal anzeigen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
 | Show the branch's GitHub pull request in the Info tab | Den GitHub-Pull-Request des Branches im Tab „Info“ anzeigen |  | `src/bb-0.50-13.json` |
 | Show the chat count next to a project | Anzahl der Chats neben einem Projekt anzeigen |  | `src/bb-0.50-13.json` |
@@ -353,7 +348,6 @@
 | Tasks Pro | *same as English* |  | `src/bb-0.50-13.json` |
 | Tasks Pro panel options | Optionen des Bereichs Tasks Pro |  | `src/bb-0.50-13.json` |
 | Teach bb to … | bb beibringen, … |  | `src/bb-0.50-13.json` |
-| Teach the user a new skill or concept, within this workspace. | Dem Nutzer in diesem Arbeitsbereich einen neuen Skill oder ein neues Konzept beibringen. |  | `src/bb-0.50-13.json` |
 | Teal | Türkis | SettingsView, plugin tasks (label, teal) | `src/bb-0.50-21.json` |
 | Team | *same as English* |  | `src/bb-0.50-13.json` |
 | Technical details | Technische Details | ToolsView (summary) | `src/bb-0.50-26.json` |
@@ -818,10 +812,9 @@
 | Try again | Erneut versuchen | AddMachineDialog, BrowserTabDeck, MachineRenameDialog +8 (text) | `src/bb-0.50-01.json` |
 | Try again. | Versuche es erneut. | SettingsView, index (description, fallbackMessage) | `src/bb-0.50-21.json` |
 | Try reloading it. | Lade es neu. | ToolsView (text) | `src/bb-0.50-04.json` |
-| Turn a decision you can't fully answer into a questionnaire for someone else to fill in. | Mach aus einer Entscheidung, die du nicht ganz beantworten kannst, einen Fragebogen, den jemand anderes ausfüllt. |  | `src/bb-0.50-14.json` |
 | Turn bb into | Mach aus bb | ToolsView (headlineLead) | `src/bb-0.50-26.json` |
 | Turn bb into … | Mach aus bb … |  | `src/bb-0.50-14.json` |
-| Turn didn't start · sends on the next turn | Runde nicht gestartet · wird in der nächsten Runde gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
+| Turn didn't start · sends on the next turn | Nicht gestartet · in der nächsten Runde | thread-detail (text) | `src/bb-0.50-23.json` |
 | Turn failed | Runde fehlgeschlagen | thread-detail (text) | `src/bb-0.52-01.json` |
 | Turn finished — reply needed | Runde beendet – Antwort nötig |  | `src/bb-0.50-14.json` |
 | Turn is not steerable | Die Runde lässt sich nicht lenken |  | `src/bb-0.50-14.json` |
@@ -833,7 +826,6 @@
 | Turn on MagicDNS | MagicDNS aktivieren | plugin tailscale (title) | `src/bb-0.51.json` |
 | Turn on plugin safe mode | Plugin-Sicherheitsmodus einschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Schalte „Anmeldung verlangen“ ein, bevor du bb über die Route im lokalen Netzwerk, Tailscale oder einen Proxy für andere Geräte öffnest. Dieser Computer muss sich nie anmelden. | SettingsView (text) | `src/bb-0.52-01.json` |
-| Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. | Die aktuelle Unterhaltung in eine Spezifikation verwandeln und im Issue-Tracker des Projekts veröffentlichen: kein Interview, nur eine Zusammenfassung dessen, was schon besprochen wurde. |  | `src/bb-0.50-14.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Schalte das aus, wenn deine Agent-CLIs außerhalb von bb aktualisiert werden. Diese Seite listet ihre Updates weiterhin. | SettingsView (description) | `src/bb-0.51.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Schalte das aus, um für alle neuen Runden die Standard-Service-Stufe zu verwenden, auch für Runden aus Nachrichten in der Warteschlange und Automatisierungen. | SettingsView (description) | `src/bb-0.50-21.json` |
 | Turning off keeps this bb signed in to your bb account. | Nach dem Ausschalten bleibt dieses bb bei deinem bb-Konto angemeldet. | plugin connect (note) | `src/bb-0.50-29.json` |
@@ -1008,5 +1000,13 @@
 | Usage resources could not be listed. | Die Nutzungsressourcen konnten nicht aufgelistet werden. |  | `core.json` |
 | Usage resources could not be listed. Showing last update. | Die Nutzungsressourcen konnten nicht aufgelistet werden. Der letzte Stand wird angezeigt. |  | `core.json` |
 | Usage source | Quelle der Nutzung | plugin provider-usage (aria-label, mobileTitle) | `src/bb-0.50-32.json` |
+| Usage Tracker plugin details | Details zum Plugin Usage Tracker |  | `src/bb-0.50-14.json` |
+| Usage unavailable. | Nutzung nicht verfügbar. | plugin provider-usage (unavailable) | `src/bb-0.50-32.json` |
+| Use 1–10 uppercase letters and digits, starting with a letter. | Verwende 1–10 Großbuchstaben und Ziffern, beginnend mit einem Buchstaben. | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Use a private getbb.app address. | Eine private getbb.app-Adresse verwenden. | plugin connect (description) | `src/bb-0.50-35.json` |
+| Use a worktree you already have | Einen vorhandenen Worktree verwenden | plugin environment-git-worktree (title) | `src/bb-0.50-30.json` |
+| Use an API key | API-Schlüssel verwenden | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Use an API key or header | API-Schlüssel oder Header verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use bb away from this computer | Nutze bb auch abseits dieses Computers | OnboardingFirstRun (title) | `src/bb-0.50-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

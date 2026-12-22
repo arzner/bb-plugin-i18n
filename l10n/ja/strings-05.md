@@ -684,7 +684,7 @@
 | Try again. | もう一度お試しください。 | SettingsView, index (description, fallbackMessage) | `src/bb-0.51-06.json` |
 | Try reloading it. | 再読み込みしてみてください。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | Turn bb into | *kept in English on purpose* | ToolsView (headlineLead) | `src/bb-0.51-06.json` |
-| Turn didn't start · sends on the next turn | ターンが開始されませんでした · 次のターンで送信します | thread-detail (text) | `src/bb-0.51-06.json` |
+| Turn didn't start · sends on the next turn | ターン未開始 · 次のターンで送信 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Turn failed | ターンが失敗しました | thread-detail (text) | `src/bb-0.52-01.json` |
 | Turn is not steerable | このターンには割り込めません |  | `src/bb-0.52-04.json` |
 | Turn off | オフにする | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-06.json` |

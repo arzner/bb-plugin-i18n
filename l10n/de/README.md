@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6188 |
+| translated | 6179 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex provider routing changed; conversa… |
-| [2](strings-02.md) | Codex receives the skills you pick as sk… | Failed to load suggestions |
-| [3](strings-03.md) | Failed to load Tailscale status: | MCP tools |
-| [4](strings-04.md) | Med | Project path must be an absolute path. |
-| [5](strings-05.md) | Project path must point to a project dir… | Show setup guide |
-| [6](strings-06.md) | Show short summaries for commands that r… | Usage source |
-| [7](strings-07.md) | Usage Tracker plugin details | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex threads route through these ChatGP… |
+| [2](strings-02.md) | Codex token exchange returned an invalid… | Failed to load terminals. |
+| [3](strings-03.md) | Failed to load the board: | Memory \& Context |
+| [4](strings-04.md) | Memory (MiB) | Project Sources |
+| [5](strings-05.md) | Project worktree counts on this machine | Show system notifications while the bb d… |
+| [6](strings-06.md) | Show terminal | Use bb away from this computer |
+| [7](strings-07.md) | Use bb from your phone | 🧠 Extended |
 
 ## Templates
 
@@ -436,10 +436,10 @@ examples of the numbers it is used for.
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | **1:** To-do-Liste: `{n}` von `{n2}` Punkt erledigt<br>**0, 2, 3:** To-do-Liste: `{n}` von `{n2}` Punkten erledigt |
 | `{n}`/`{n2}` complete | `{n}`/`{n2}` erledigt |
 | `{n}`/`{n2}` steps done | **1:** `{n}`/`{n2}` Schritt erledigt<br>**0, 2, 3:** `{n}`/`{n2}` Schritte erledigt |
-| Retry failed turn from {label} | Fehlgeschlagene Runde von {label} wiederholen |
+| Retry failed turn from {label} | Runde von {label} wiederholen |
 | Scheduled for {label} | Geplant für {label} |
 | Scheduled for Tomorrow `{name}` | Geplant für morgen, `{name}` |
-| Held by `{name}` · {message} | Von `{name}` zurückgehalten · {message} |
+| Held by `{name}` · {message} | `{name}` hält zurück · {message} |
 | Waiting for `{name}` to be ready | Warte, bis `{name}` bereit ist |
 | Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | **1:** Zuständigkeit für `{n}` Thread geändert<br>**0, 2, 3:** Zuständigkeit für `{n}` Threads geändert |
 | Show `{n}` more line<br>Show `{n}` more lines | **1:** `{n}` weitere Zeile anzeigen<br>**0, 2, 3:** `{n}` weitere Zeilen anzeigen |

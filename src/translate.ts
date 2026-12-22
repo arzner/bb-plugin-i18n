@@ -43,8 +43,12 @@ export const PLUGIN_OVERVIEW_SELECTOR = "[data-plugin-overview]";
  *
  * A plugin's overview on its page (`PLUGIN_OVERVIEW_SELECTOR`) is protected
  * the same way: it is the listing's own prose, not a label of bb's.
+ *
+ * A queued message's row is protected for the message it holds; bb's status
+ * of the message in it is translated all the same (`queuedArea` of
+ * queued-status.ts, with `PROTECTED_BESIDES_QUEUED_ROW`, #352).
  */
-export const PROTECTED_SELECTOR = [
+const PROTECTED_AREAS = [
   "[data-markdown-preview]",
   "[data-message-column]",
   PLUGIN_OVERVIEW_SELECTOR,
@@ -72,7 +76,8 @@ export const PROTECTED_SELECTOR = [
   '[contenteditable]:not([contenteditable="false"])',
   ".cm-editor",
   ".monaco-editor",
-].join(",");
+];
+export const PROTECTED_SELECTOR = PROTECTED_AREAS.join(",");
 
 /**
  * The name in the header of a machine's group in the sidebar organized by
@@ -1634,7 +1639,7 @@ export const HARNESS_ACCOUNT_TITLE_SELECTOR =
  *   (`Mt`, `data-queued-message-system-notice`), its `title` the notice's
  *   text, a thread's title, a path or a tool's name with bb's words ("<title>
  *   finished", "Continued in <path>"), read as the row shows it, English
- *   (#352). A retry's cell has no `title` of its own: bb's "Retry failed
+ *   (#389). A retry's cell has no `title` of its own: bb's "Retry failed
  *   turn from …" in the `title` of its span stays a label, and so do the
  *   hints of the row's buttons.
  * - The queue while its list loads (thread-detail `eQ`): bb's card with
@@ -1647,6 +1652,13 @@ export const QUEUED_MESSAGE_SELECTOR = [
   '[data-queued-message-row] div[title][class~="overflow-hidden"][class~="text-foreground"]',
   'section > header + div[aria-busy="true"][class~="overflow-hidden"] > div[class~="px-3.5"] > span.truncate:only-child',
 ].join(",");
+
+/**
+ * Every protected area but a queued message's row (`QUEUED_ROW` of
+ * queued-status.ts): what protects bb's status in a row too (`queuedArea`,
+ * #352).
+ */
+export const PROTECTED_BESIDES_QUEUED_ROW = PROTECTED_AREAS.filter((area) => area !== "[data-queued-message-row]").join(",");
 
 /** The background work's card (thread-detail `cZ`): its toggle and its list, by bb's ids. */
 const BACKGROUND_CARD_TOGGLE = "#thread-background-commands-card-toggle";

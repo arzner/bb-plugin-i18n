@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plugin not found | Плагин не найден |  | `src/wave2-10.json` |
-| Plugin not found. | Плагин не найден. | ToolsView (message) | `src/wave2-03.json` |
-| Plugin pages | Страницы плагинов | CommandPaletteBody (group) | `src/bb-0.50.json` |
-| Plugin publishing skill | Навык публикации плагинов | plugin bb-guide (label) | `src/bb-0.51.json` |
-| Plugin removal failed | Не удалось удалить плагин | ToolsView (text) | `src/bb-0.50.json` |
 | Plugin removed from bb | Плагин убран из bb | ToolsView (text) | `src/wave2-10.json` |
 | Plugin returned an unexpected createSideChat response. | Плагин вернул неожиданный ответ createSideChat. | plugin side-chat (text) | `src/bb-0.50-plugins.json` |
 | Plugin RPC request failed | Ошибка RPC-запроса плагина | plugin-frontend, plugin git (message) | `src/bb-0.50.json` |
@@ -994,9 +989,9 @@
 | Send to main thread | Отправить в главный тред | plugin side-chat (label, title) | `src/batch4.json` |
 | Send voice input | Отправить голосовой ввод | plugin-frontend (text) | `src/wave5.json` |
 | Sender thread unavailable | Тред отправителя недоступен | index (text) | `src/wave2-04.json` |
-| Sending after bb restarts to update | Отправится после перезапуска bb для обновления | thread-detail (text) | `src/bb-0.50.json` |
+| Sending after bb restarts to update | Отправится после обновления bb | thread-detail (text) | `src/bb-0.50.json` |
 | Sending response… | Отправка ответа… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
-| Sending when the thread stops | Отправится, когда тред остановится | thread-detail (text) | `src/bb-0.50.json` |
+| Sending when the thread stops | Отправится после остановки треда | thread-detail (text) | `src/bb-0.50.json` |
 | Sending… | Отправка… | QueuedMessagesList (text) | `src/bb-0.50.json` |
 | Sends | Отправки | QueuedMessagesList, plugin scheduled-send (text) | `src/wave5.json` |
 | Sent | Отправлено | thread-detail (text) | `src/bb-0.50.json` |
@@ -1007,5 +1002,10 @@
 | Sent to main thread | Отправлено в основной тред | plugin side-chat (text) | `src/bb-0.50-plugins.json` |
 | Sent to the agent just now | Отправлено агенту только что |  | `src/wave5.json` |
 | Sentry triage is re-running tests; LIN-482 is verifying. | Триаж Sentry перезапускает тесты; LIN-482 выполняет проверку. |  | `src/wave3.json` |
+| Serve ports are in use | Порты Serve заняты | plugin tailscale (title) | `src/bb-0.51.json` |
+| Server | Сервер | MachineSettingsView, SettingsView, index (text, server) | `src/wave5.json` |
+| Server (detected) | Сервер (автоопределение) |  | `src/bb-0.52-02.json` |
+| Server address | Адрес сервера | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.50.json` |
+| Server machine | Машина сервера | plugin docs (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

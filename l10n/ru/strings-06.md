@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Serve ports are in use | Порты Serve заняты | plugin tailscale (title) | `src/bb-0.51.json` |
-| Server | Сервер | MachineSettingsView, SettingsView, index (text, server) | `src/wave5.json` |
-| Server (detected) | Сервер (автоопределение) |  | `src/bb-0.52-02.json` |
-| Server address | Адрес сервера | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.50.json` |
-| Server machine | Машина сервера | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | Server move | Перенос сервера | SettingsView, thread-detail (label, title) | `src/wave5.json` |
 | Server move abandoned | Перенос сервера прерван | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
 | Server move cancelled | Перенос сервера отменён | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
@@ -525,7 +520,6 @@
 | Tasks Pro | Задачи Pro |  | `src/wave6.json` |
 | Tasks Pro panel options | Опции панели Задач Pro |  | `src/wave6.json` |
 | Teach bb to … | Научить bb … |  | `src/wave2-11.json` |
-| Teach the user a new skill or concept, within this workspace. | Обучи пользователя новому навыку или концепции в этом рабочем пространстве. |  | `src/wave2-07.json` |
 | Teal | Бирюзовый | SettingsView, plugin tasks (label, teal) | `core.json` |
 | Team | Команда |  | `src/wave5.json` |
 | Technical details | Технические сведения | ToolsView (summary) | `src/wave2-04.json` |
@@ -994,10 +988,9 @@
 | Try again | Попробовать снова | AddMachineDialog, BrowserTabDeck, MachineRenameDialog +8 (text) | `src/batch4.json` |
 | Try again. | Попробуй снова. | SettingsView, index (description, fallbackMessage) | `src/bb-0.50.json` |
 | Try reloading it. | Попробуй перезагрузить. | ToolsView (text) | `src/bb-0.50.json` |
-| Turn a decision you can't fully answer into a questionnaire for someone else to fill in. | Преврати решение, на которое не можешь ответить полностью, в опросник для заполнения другим человеком. |  | `src/wave2-07.json` |
 | Turn bb into | Преврати bb в | ToolsView (headlineLead) | `src/wave2-01.json` |
 | Turn bb into … | Преврати bb в… |  | `src/wave2-07.json` |
-| Turn didn't start · sends on the next turn | Ход не начался · отправится в следующем ходе | thread-detail (text) | `src/bb-0.50.json` |
+| Turn didn't start · sends on the next turn | Ход не начался · уйдёт со следующим | thread-detail (text) | `src/bb-0.50.json` |
 | Turn failed | Ход завершился с ошибкой | thread-detail (text) | `src/bb-0.52-01.json` |
 | Turn finished — reply needed | Ход завершён — нужен ответ |  | `core.json` |
 | Turn is not steerable | Этот ход нельзя направить |  | `src/wave2-11.json` |
@@ -1008,5 +1001,12 @@
 | Turn on HTTPS certificates | Включи HTTPS-сертификаты | plugin tailscale (title) | `src/bb-0.51.json` |
 | Turn on MagicDNS | Включи MagicDNS | plugin tailscale (title) | `src/bb-0.51.json` |
 | Turn on plugin safe mode | Включить безопасный режим плагинов | app-command-metadata (text) | `src/wave5.json` |
+| Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Включи «Требовать вход», прежде чем открывать bb другим устройствам через маршрут локальной сети, Tailscale или прокси. Этому компьютеру входить не нужно никогда. | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Выключи, если CLI агентов обновляются вне bb. Эта страница всё равно показывает их обновления. | SettingsView (description) | `src/bb-0.51.json` |
+| Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Отключи, чтобы использовать сервисный уровень по умолчанию для всех новых ходов, включая ходы из очереди сообщений и автоматизаций. | SettingsView (description) | `src/wave5.json` |
+| Turning off keeps this bb signed in to your bb account. | После выключения этот bb остаётся в аккаунте bb. | plugin connect (note) | `src/bb-0.50-plugins.json` |
+| Turning off… | Выключение… | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| turns merged PRs into concise customer-facing release notes with links and risk notes | превращает влитые PR в краткие примечания к релизу для пользователей со ссылками и описанием рисков | plugin skills (description) | `src/batch4.json` |
+| Two more inputs could reuse this. Noted it on LIN-482. | Ещё два поля ввода могли бы использовать это повторно. Отмечено в LIN-482. |  | `src/wave2-07.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

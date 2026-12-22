@@ -51,6 +51,7 @@ import {
 import { BB_TOOL_DONE_LABELS } from "./dictionaries/bb-strings.js";
 import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
 import { joinRowStatus, joinSummaryStatus, splitSummaryStatus } from "./summary-status.js";
+import { QUEUED_ROW, QUEUED_WAIT, queuedArea } from "./queued-status.js";
 import {
   ACCOUNT_DIALOG_SELECTOR,
   ACCOUNT_PLAN_FALLBACKS,
@@ -126,6 +127,7 @@ import {
   QUESTION_REQUEST_WORDS_SELECTOR,
   QUESTION_SHELL_SELECTOR,
   QUESTION_TAB_LABEL_SELECTOR,
+  PROTECTED_BESIDES_QUEUED_ROW,
   REASONING_TITLE_SELECTOR,
   ROW_HEADER_TITLE_SELECTOR,
   STORAGE_COLD_TITLE_SELECTOR,
@@ -174,6 +176,18 @@ import {
   type Resolution,
   type TemplateMatcher,
 } from "./translate.js";
+
+/** The protected areas, all and all but a queued message's row (`queuedArea`). */
+const PROTECTED_AREAS = { all: PROTECTED_SELECTOR, others: PROTECTED_BESIDES_QUEUED_ROW };
+
+/**
+ * Whether a text right inside `element` is in a protected area
+ * (`PROTECTED_SELECTOR`): bb's status of a queued message in its row is
+ * not (`queuedArea`, #352), unless another protection holds it too.
+ */
+function inProtectedArea(element: Element): boolean {
+  return queuedArea(element, PROTECTED_AREAS);
+}
 
 export interface TranslatorStats {
   /** How many text nodes hold translated text right now. */
@@ -1746,12 +1760,15 @@ export class Translator {
       // (`projectHintName`).
       // `href`, `role`: an element turns into a control or no longer is
       // one, which rows keep to (`keepsToControls`, #164).
+      // `data-queued-message-failed`: a queued message's wait turns into a
+      // failed turn's or back, its status maybe the same text (#352).
       attributeFilter: [
         ...TRANSLATABLE_ATTRIBUTES,
         "aria-describedby",
         "aria-labelledby",
         "aria-expanded",
         "data-icon",
+        "data-queued-message-failed",
         "href",
         "role",
       ],
@@ -1853,6 +1870,7 @@ export class Translator {
           const control = target.closest(PROJECT_CONTROL);
           if (control !== null) this.queue.add(control);
           else if (!this.queueIconRow(target)) this.queueMentionRow(target);
+          this.queueQueuedWait(target.parentElement);
           continue;
         }
         // A link got or lost its address, an element a control's role: the
@@ -1943,7 +1961,10 @@ export class Translator {
         this.queueUsagePanel(record.target);
         // A piece replaced, added or removed: the rows around are read
         // again, and so are the row words that wait there.
-        if (record.target.nodeType === Node.ELEMENT_NODE) this.touch(record.target as Element, true);
+        if (record.target.nodeType === Node.ELEMENT_NODE) {
+          this.touch(record.target as Element, true);
+          this.queueQueuedWait(record.target as Element);
+        }
       }
     }
     if (places !== null) this.queueNamedPlaces(places);
@@ -2470,7 +2491,7 @@ export class Translator {
       this.keptAsWritten(node.parentElement) ||
       isMarketplaceTitle(node) ||
       sentence?.names[sentence.at] === true ||
-      (tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null) ||
+      (tracked && inProtectedArea(node.parentElement)) ||
       this.providerTitle(node.parentElement, english) ||
       this.agentWords(node.parentElement, english)
     ) {
@@ -2559,7 +2580,8 @@ export class Translator {
       return;
     }
     // A node the plugin tracks was found outside a protected area above.
-    if (!tracked && node.parentElement.closest(PROTECTED_SELECTOR) !== null) return;
+    // bb's status of a queued message in its protected row is read (#352).
+    if (!tracked && inProtectedArea(node.parentElement)) return;
     // The tooltip of a button whose hint holds the name of its place (a
     // group's new-thread button: "New thread in <project>") repeats that
     // hint: it reads as the button's hint does (`tooltipHint`). The title
@@ -5468,10 +5490,10 @@ export class Translator {
 
   /**
    * Whether a text in `parent` keeps bb's English: `keptAsWritten`, or a
-   * protected area (`PROTECTED_SELECTOR`).
+   * protected area (`inProtectedArea`).
    */
   private keepsEnglish(parent: Element | null): boolean {
-    return parent !== null && (this.keptAsWritten(parent) || parent.closest(PROTECTED_SELECTOR) !== null);
+    return parent !== null && (this.keptAsWritten(parent) || inProtectedArea(parent));
   }
 
   /**
@@ -6002,6 +6024,18 @@ export class Translator {
     if (!title.matches(TIMELINE_TITLE_SELECTOR)) return false;
     this.queue.add(title);
     return true;
+  }
+
+  /**
+   * bb changed something in a queued message's row (an element replaced or
+   * added, an icon in place): the row's wait is read again, as its row's
+   * cell and its icon tell a retry's wait from another (`queuedStatus`,
+   * #352).
+   */
+  private queueQueuedWait(element: Element | null): void {
+    // bb 0.52.0's row (`Ut`) has one wait (`Pt`).
+    const wait = element?.closest(QUEUED_ROW)?.querySelector(QUEUED_WAIT);
+    if (wait != null) this.queue.add(wait);
   }
 
   private queueMentionRow(node: Node): void {
