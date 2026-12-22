@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Skills | *same as English* | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.50-21.json` |
 | Skills options | Skill-Optionen |  | `src/bb-0.50-13.json` |
 | Skip | Überspringen | SidebarUpdatesBadge (text) | `src/bb-0.51.json` |
 | Skip attachments and open task | Anhänge überspringen und Aufgabe öffnen | plugin tasks (text) | `src/bb-0.50-34.json` |
@@ -1006,6 +1007,5 @@
 | Walk through agent detection and adding projects again. | Agent-Erkennung und das Hinzufügen von Projekten noch einmal durchlaufen. |  | `src/bb-0.50-14.json` |
 | Walk through connecting an agent, adding projects, plugins, and devices again. | Das Verbinden eines Agents und das Hinzufügen von Projekten, Plugins und Geräten noch einmal durchlaufen. | SettingsView (description) | `src/bb-0.50-21.json` |
 | warm | bereit | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
-| Warm retro earth tones | Warme Retro-Erdtöne | index (description) | `src/bb-0.50-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -31,12 +31,16 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   Plugin API docs' reference text over 400 characters. bb harness's server
   gives its settings page these names as the labels of a provider's sign-in
   methods, which bb 0.52.0's page does not show yet.
-- What the longer limit adds that never reaches the screen (agent tool and
-  CLI descriptions, a preference's description, tracing docs, two SVG
-  paths, bb harness's test stand-in sign-ins) is in
-  `dict/source/not-ui.json`; the 4 templates, all longer than the 240
-  characters a template is matched against, are excluded with that
-  reason (`dict/source/templates-excluded.json`).
+- The description of mcp-gateway's agent tool `bb_mcp_update_connection`
+  (404 characters), which a plugin's page shows under Capabilities, is
+  translated in all nine languages. The other agent tools' descriptions
+  there stay English for now (#342).
+- What the longer limit adds that never reaches the screen (a CLI
+  command's description, a preference's description, ask-user-question's
+  tool result, bb harness's tracing docs, two SVG paths, bb harness's test stand-in
+  sign-ins) is in `dict/source/not-ui.json`; the 4 templates, all longer
+  than the 240 characters a template is matched against, are excluded
+  with their reasons (`dict/source/templates-excluded.json`).
 - Glossaries: a provider's sign-in with a subscription, in every language.
 
 ## 0.12.75 (bb 0.52.0)

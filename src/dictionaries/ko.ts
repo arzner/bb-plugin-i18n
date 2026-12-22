@@ -507,6 +507,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Change a connection": "연결 변경",
   "Change clone destination": "복제 위치 변경",
   "Change folder": "폴더 변경",
+  "Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message.": "bb의 MCP 연결 하나를 변경합니다. 이 스레드에서 끄기(enabledForThread: false), 이 프로젝트에서 끄기, 도구 끄기는 바로 적용됩니다. 접근 권한을 넓히는 변경(켜기, 도구 다시 켜기, 새 주소, 새 키, 모든 프로젝트로 확장)은 사용자에게 카드로 표시되며 승인한 경우에만 적용됩니다. 결과는 나중에 메시지로 전달됩니다.",
   "Change routes": "경로 변경",
   "Change send time": "보낼 시간 변경",
   "Change status": "상태 변경",

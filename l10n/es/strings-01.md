@@ -544,6 +544,7 @@
 | Change a connection | Cambiar una conexión | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | Cambiar destino del clon | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | Cambiar carpeta | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.51-01.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | Cambia una de las conexiones MCP de bb. Desactivarla para este hilo (enabledForThread: false), desactivarla para este proyecto y desactivar herramientas ocurre al instante. Todo lo que da más acceso (activarla, volver a activar una herramienta, una dirección nueva, claves nuevas, extenderla a todos los proyectos) se muestra al usuario como una tarjeta y solo ocurre si lo aprueba; el resultado llega más tarde como un mensaje. | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
 | Change routes | Cambiar rutas | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Change send time | Cambiar hora de envío | QueuedMessagesList (text) | `src/bb-0.51-01.json` |
 | Change status | Cambiar estado | plugin tasks (mobileTitle) | `src/bb-0.51-08.json` |
@@ -1014,6 +1015,5 @@
 | Couldn't load skills.sh. | No se pudo cargar skills.sh. | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load surrounding context. | No se pudo cargar el contexto circundante. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 | Couldn't load tasks | No se pudieron cargar las tareas | plugin tasks (title) | `src/bb-0.51-08.json` |
-| Couldn't load the changelog. | No se pudieron cargar las novedades. | SettingsView (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

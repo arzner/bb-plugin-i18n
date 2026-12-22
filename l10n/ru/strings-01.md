@@ -719,6 +719,7 @@
 | Change a connection | Изменить подключение | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | Изменить папку для клона | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | Сменить папку | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.50.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | Изменяет одно из MCP-подключений bb. Выключение для этого треда (enabledForThread: false), выключение для этого проекта и выключение инструментов выполняются сразу. Всё, что даёт больше доступа (включение, повторное включение инструмента, новый адрес, новые ключи, перенос на все проекты), показывается пользователю карточкой и выполняется, только если он одобрит; результат придёт позже сообщением. | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
 | Change routes | Изменить маршруты | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Change send time | Изменить время отправки | QueuedMessagesList (text) | `src/bb-0.50.json` |
 | Change status | Изменить статус | plugin tasks (mobileTitle) | `src/bb-0.50-plugins.json` |
@@ -1013,6 +1014,5 @@
 | Code | *kept in English on purpose* | plugin-frontend, thread-and-compose (text) | `src/wave2-08.json` |
 | Code \& Reviews | Код и ревью | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Code block | Блок кода | plugin tasks (label) | `src/bb-0.50-plugins.json` |
-| Code expired | Срок действия кода истёк | SettingsView, plugin connect (text) | `src/batch2.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

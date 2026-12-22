@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show changed files and the merge base above the composer. | Показывать изменённые файлы и базу слияния над полем ввода. | plugin git (description) | `src/bb-0.50-plugins.json` |
 | Show changes | Показать изменения |  | `src/wave2-10.json` |
 | Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Показывать собственные запросы подтверждения Claude Code в режиме Full Access: правила permissions.ask, хуки PreToolUse, отвечающие ask, и встроенные проверки безопасности Claude Code. Если выключено, одобряется каждый запрос, и треды без присмотра никогда не ждут. Применяется со следующего хода. | plugin provider-claude-code (description) | `src/bb-0.50-plugins.json` |
 | Show Commit button | Показывать кнопку коммита | plugin git (label) | `src/wave5.json` |
@@ -1006,6 +1007,5 @@
 | Update the BB mobile app to open application links. | Обнови мобильное приложение BB, чтобы открывать ссылки приложений. | index (text) | `src/bb-0.50.json` |
 | Update this app to reconnect | Обнови это приложение, чтобы переподключиться | SettingsView (text) | `src/batch4.json` |
 | Update to | Обновить до | ToolsView (text) | `src/bb-0.50.json` |
-| Update x.y.z | Обновить до x.y.z |  | `src/wave2-11.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

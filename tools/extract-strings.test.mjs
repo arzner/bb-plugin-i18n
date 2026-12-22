@@ -63,7 +63,9 @@ describe("looksLikeText", () => {
     "%d files",
     "Use %i items",
     "Value: %j",
-    "Object %O, %o",
+    "Took %f seconds",
+    "Object %o here",
+    "Object %O here",
   ])("drops %j", (value) => {
     expect(looksLikeText(value)).toBe(false);
   });
@@ -209,6 +211,10 @@ describe("extract", () => {
         'var o2={name:"Shorthand subscription",isSubscription};',
         'var o3={name:flag?"Branch subscription":"Other branch subscription",isSubscription:!1};',
         'var o4={name:["Listed name A","Listed name B"],isSubscription:!0};',
+        'var o5={name:ready&&"Primary name"||"Fallback name",isSubscription:!0};',
+        // Neither in a list nor a sign-in; a model whose `provider` key is computed.
+        'var standalone={name:"Standalone model",api:"openai-completions"};',
+        'var p4=[{name:"Computed provider model",api:"openai-completions",["provider"]:"openai"}];',
         'var m$=[{id:XS.claude,api:"anthropic-messages",name:"Claude through Account Pooler",accounts:"Claude",upstream:qO},' +
           '{id:XS.codex,api:"openai-codex-responses",name:"ChatGPT through Account Pooler",accounts:"Codex"}];',
         // A model names its provider; one keyed by its id is no list entry either.
@@ -259,7 +265,8 @@ describe("extract", () => {
         'function z(a){a.step("Not a report step");}',
       ].join("\n"),
     );
-    // bb's own server: only the lifecycle messages it writes into a machine's row.
+    // bb's own server: only the lifecycle messages it writes into a machine's row
+    // and its built-in commands' descriptions.
     file(
       "server/dist/start-server.js",
       [
@@ -327,6 +334,7 @@ describe("extract", () => {
         'const userCommand = { name: "u", source: "command", origin: "user", description: "User command description" };',
         'const computed = { name: "c", source: kind, origin: "builtin", description: "Computed source description" };',
         'const mention = { kind: "command", source: "command", origin: "builtin", label: "Compact mention label" };',
+        'const branches = { source: "command", origin: "builtin", description: (mode ?? "Default mode") ? "Compact now" : ready && "Compact when idle" };',
         // Environments, errors and logs of the server are not read.
         'function env(tx) { tx.update(environments).set({ statusMessage: "Setting up project on machine" }); }',
         'function retry(deps) { updateEnvironment(deps, { statusMessage: "Retrying environment setup" }); }',
@@ -387,12 +395,20 @@ describe("extract", () => {
 
   it("reads the descriptions of bb's built-in commands from bb's server (#326)", () => {
     const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
-    for (const text of ["Start fresh context in this thread", "Compact context", "Compact the context now"]) {
+    for (const text of [
+      "Start fresh context in this thread",
+      "Compact context",
+      "Compact the context now",
+      "Compact now",
+      "Compact when idle",
+    ]) {
       expect(byText.get(text), text).toEqual({ en: text, where: ["server"], as: ["description"] });
       expect(tierOf(byText.get(text)), text).toBe(1);
     }
-    // Another source or origin, a source that is no literal, another property.
+    // Another source or origin, a source that is no literal, another
+    // property, a condition of the description.
     for (const absent of [
+      "Default mode",
       "Skill description here",
       "User command description",
       "Computed source description",
@@ -412,6 +428,8 @@ describe("extract", () => {
       "Shorthand subscription",
       "Branch subscription",
       "Other branch subscription",
+      "Primary name",
+      "Fallback name",
       "Claude through Account Pooler",
       "ChatGPT through Account Pooler",
     ]) {
@@ -419,6 +437,8 @@ describe("extract", () => {
     }
     for (const absent of [
       "Listed name A",
+      "Standalone model",
+      "Computed provider model",
       "Claude X Model",
       "Listed Model One",
       "Anthropic Provider",
@@ -618,7 +638,7 @@ describe("extract", () => {
       "Spawn {} failed badly",
       "Orphan {} title", // a chunk no entry loads
       "Setting up {} on machine", // an environment's status, not a machine's
-      "Server {} label", // bb's server: lifecycle messages only
+      "Server {} label", // bb's server: lifecycle messages and built-in commands only
     ]) {
       expect(shapes, absent).not.toContain(absent);
     }

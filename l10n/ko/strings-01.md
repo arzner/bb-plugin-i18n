@@ -544,6 +544,7 @@
 | Change a connection | 연결 변경 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | 복제 위치 변경 | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | 폴더 변경 | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.51-01.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | bb의 MCP 연결 하나를 변경합니다. 이 스레드에서 끄기(enabledForThread: false), 이 프로젝트에서 끄기, 도구 끄기는 바로 적용됩니다. 접근 권한을 넓히는 변경(켜기, 도구 다시 켜기, 새 주소, 새 키, 모든 프로젝트로 확장)은 사용자에게 카드로 표시되며 승인한 경우에만 적용됩니다. 결과는 나중에 메시지로 전달됩니다. | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
 | Change routes | 경로 변경 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Change send time | 보낼 시간 변경 | QueuedMessagesList (text) | `src/bb-0.51-01.json` |
 | Change status | 상태 변경 | plugin tasks (mobileTitle) | `src/bb-0.51-08.json` |
@@ -1012,6 +1013,5 @@
 | Couldn't load skill. | 스킬을 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load skills. | 스킬을 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load skills.sh. | skills.sh를 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load surrounding context. | 주변 컨텍스트를 불러올 수 없습니다. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

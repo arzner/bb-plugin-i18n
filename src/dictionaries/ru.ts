@@ -633,6 +633,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Change a connection": "Изменить подключение",
   "Change clone destination": "Изменить папку для клона",
   "Change folder": "Сменить папку",
+  "Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message.": "Изменяет одно из MCP-подключений bb. Выключение для этого треда (enabledForThread: false), выключение для этого проекта и выключение инструментов выполняются сразу. Всё, что даёт больше доступа (включение, повторное включение инструмента, новый адрес, новые ключи, перенос на все проекты), показывается пользователю карточкой и выполняется, только если он одобрит; результат придёт позже сообщением.",
   "Change routes": "Изменить маршруты",
   "Change send time": "Изменить время отправки",
   "Change status": "Изменить статус",

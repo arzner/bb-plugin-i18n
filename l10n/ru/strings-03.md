@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to load PDF: | Не удалось загрузить PDF: | plugin pdf-preview (text) | `src/bb-0.50-plugins.json` |
 | Failed to load projects. | Не удалось загрузить проекты. | root-compose (text) | `src/batch3.json` |
 | Failed to load remote-access status: | Не удалось загрузить статус удалённого доступа: | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Failed to load subagent activity. | Не удалось загрузить активность субагента. | thread-detail (label) | `src/bb-0.50.json` |
@@ -1008,6 +1009,5 @@
 | Marketplace removed | Маркетплейс удалён | SettingsView (text) | `src/wave2-09.json` |
 | Marketplace source | Источник маркетплейса | SettingsView (aria-label) | `src/batch2.json` |
 | Marketplace subdirectory | Подпапка маркетплейса | SettingsView (aria-label) | `src/bb-0.50.json` |
-| Marking pull request ready | Пометка пул-реквеста как готового | plugin github-pr-status (loading) | `src/wave2-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

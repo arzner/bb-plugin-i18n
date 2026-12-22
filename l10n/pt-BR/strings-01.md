@@ -546,6 +546,7 @@
 | Change a connection | Alterar uma conexão | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | Alterar destino do clone | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | Alterar pasta | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.51-01.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | Altera uma das conexões MCP do bb. Desativar para esta conversa (enabledForThread: false), desativar para este projeto e desativar ferramentas acontecem na hora. Tudo o que dá mais acesso (ativar, reativar uma ferramenta, um endereço novo, chaves novas, estender a todos os projetos) é mostrado ao usuário como um cartão e só acontece se ele aprovar; o resultado chega depois como uma mensagem. | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
 | Change routes | Alterar rotas | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Change send time | Alterar horário de envio | QueuedMessagesList (text) | `src/bb-0.51-01.json` |
 | Change status | Mudar status | plugin tasks (mobileTitle) | `src/bb-0.51-08.json` |
@@ -1014,6 +1015,5 @@
 | Couldn't load skill. | Não foi possível carregar a habilidade. | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load skills. | Não foi possível carregar as habilidades. | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load skills.sh. | Não foi possível carregar o skills.sh. | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load surrounding context. | Não foi possível carregar o contexto ao redor. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

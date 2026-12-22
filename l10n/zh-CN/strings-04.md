@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Move steps | 迁移步骤 | ServerMoveOverlayController (aria-label) | `src/bb-0.51-12.json` |
 | Move the bb server to another machine from Settings → Machines, and export or import server data with bb server. | 在“设置 → 机器”中将 bb 服务器迁移到另一台机器，并使用 bb server 导出或导入服务器数据。 | SettingsView (description) | `src/bb-0.51-12.json` |
 | Move the server to | 将服务器迁移到 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Move to project | 移到项目 | plugin tasks (aria-label, text) | `src/bb-0.51-11.json` |
@@ -1011,6 +1012,5 @@
 | Ran security\_scan | 已运行 security\_scan |  | `src/bb-0.51-04.json` |
 | Ran skill | 已运行技能 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Ran subagent: | 已运行子智能体： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Ran tool | 已运行工具 | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

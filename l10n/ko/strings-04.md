@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin returned an unexpected createSideChat response. | 플러그인이 예상하지 못한 createSideChat 응답을 반환했습니다. | plugin side-chat (text) | `src/bb-0.51-09.json` |
 | Plugin RPC request failed | 플러그인 RPC 요청 실패 | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
 | Plugin safe mode is off | 플러그인 안전 모드 꺼짐 | index (text) | `src/bb-0.51-05.json` |
 | Plugin safe mode is on | 플러그인 안전 모드 켜짐 | index (text) | `src/bb-0.51-05.json` |
@@ -1006,6 +1007,5 @@
 | Status | 상태 | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
 | Status unavailable | 상태를 사용할 수 없음 | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | Stay until limit | 한도까지 유지 | plugin account-pool (stay) | `src/bb-0.52-04.json` |
-| Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb가 중지되거나 이 플러그인을 꺼도 켜진 상태로 유지됩니다. 제거하면 꺼집니다. | plugin tailscale (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

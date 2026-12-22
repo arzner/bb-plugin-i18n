@@ -500,6 +500,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Change a connection": "Alterar uma conexão",
   "Change clone destination": "Alterar destino do clone",
   "Change folder": "Alterar pasta",
+  "Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message.": "Altera uma das conexões MCP do bb. Desativar para esta conversa (enabledForThread: false), desativar para este projeto e desativar ferramentas acontecem na hora. Tudo o que dá mais acesso (ativar, reativar uma ferramenta, um endereço novo, chaves novas, estender a todos os projetos) é mostrado ao usuário como um cartão e só acontece se ele aprovar; o resultado chega depois como uma mensagem.",
   "Change routes": "Alterar rotas",
   "Change send time": "Alterar horário de envio",
   "Change status": "Mudar status",

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin safe mode is off | Безпечний режим плагінів вимкнено | index (text) | `src/bb-0.51-05.json` |
 | Plugin safe mode is on | Безпечний режим плагінів увімкнено | index (text) | `src/bb-0.51-05.json` |
 | Plugin settings | Налаштування плагінів | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
 | Plugin source | Джерело плагіна | ToolsView (aria-label) | `src/bb-0.51-05.json` |
@@ -1007,6 +1008,5 @@
 | Steer failed | Не вдалося скерувати | thread-detail (text) | `src/bb-0.51-06.json` |
 | Steer pending | Скерування очікує | thread-detail (text) | `src/bb-0.51-06.json` |
 | Steer when ready | Скерувати, коли буде готово | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Steer when ready (Enter) | Скерувати, коли буде готово (Enter) |  | `core.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

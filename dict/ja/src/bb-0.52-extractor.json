@@ -38,5 +38,10 @@
   "en": "availability: 'fixed' creates one pinned, non-closable destination per owner and tab id. availability: 'action' adds a launcher for closable instances; only actions accept run, default params and persisted instance params. Identical params focus the existing instance; different params open siblings. useVisible controls the fixed tab or launcher, never existing action instances. Hooks and components run in plugin scope with crash isolation.",
   "ja": "",
   "context": "plugin:plugin-api-docs/app · reference (developer reference with the SDK's words, kept English like the rest of it, #338)"
+ },
+ {
+  "en": "Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message.",
+  "ja": "bb の MCP 接続を 1 つ変更します。このスレッドでのオフ（enabledForThread: false）、このプロジェクトでのオフ、ツールのオフはすぐに反映されます。アクセスを広げる変更（オンにする、ツールを再びオンにする、新しいアドレス、新しいキー、すべてのプロジェクトへの適用）はカードとしてユーザーに表示され、承認された場合にのみ実行されます。結果は後でメッセージとして届きます。",
+  "context": "plugin:mcp-gateway/server · description (the agent tool bb_mcp_update_connection, shown under Capabilities on the plugin's page, #338)"
  }
 ]

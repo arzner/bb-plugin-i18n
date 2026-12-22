@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load the changelog. | Не вдалося завантажити журнал змін. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load the installed plugin. | Не вдалося завантажити встановлений плагін. | ToolsView (message) | `src/bb-0.51-02.json` |
 | Couldn't load this project. | Не вдалося завантажити цей проєкт. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load this task | Не вдалося завантажити це завдання | plugin tasks (text) | `src/bb-0.51-08.json` |
@@ -1011,6 +1012,5 @@
 | Interrupted while renaming | Перервано під час перейменування |  | `core.json` |
 | Interrupted workflow: | Робочий процес перервано: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | Неприпустима назва власної теми | index (text) | `src/bb-0.51-03.json` |
-| Invalid diff target | Неприпустима ціль дифу | index (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

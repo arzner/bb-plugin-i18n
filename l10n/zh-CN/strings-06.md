@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Star current draft | 收藏当前草稿 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Star draft | 收藏草稿 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Star on GitHub | 在 GitHub 上加星标 | plugin github-star (text) | `src/bb-0.51-09.json` |
 | Star prompt | 收藏提示词 | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
@@ -1006,6 +1007,5 @@
 | Worked for... | 已工作… |  | `src/bb-0.51-05.json` |
 | Worker thread | 工作对话 |  | `src/bb-0.51-05.json` |
 | Workflow | 工作流 | plugin-frontend, plugin-ui, plugin workflows +1 (aria-label, ariaLabel, tasks-and-workflows +1) | `src/bb-0.51-08.json` |
-| Workflow file inside the origin folder; relative paths resolve from the CLI working directory | 源文件夹中的工作流文件；相对路径从 CLI 的工作目录解析 | plugin workflows (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

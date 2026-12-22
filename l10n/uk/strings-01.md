@@ -544,6 +544,7 @@
 | Change a connection | Змінити підключення | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | Змінити теку для клону | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | Змінити теку | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.51-01.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | Змінює одне з MCP-підключень bb. Вимкнення для цього треду (enabledForThread: false), вимкнення для цього проєкту та вимкнення інструментів відбуваються одразу. Усе, що дає більше доступу (увімкнення, повторне увімкнення інструмента, нова адреса, нові ключі, поширення на всі проєкти), показується користувачеві карткою і виконується, лише якщо він схвалить; результат надійде пізніше повідомленням. | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
 | Change routes | Змінити маршрути | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Change send time | Змінити час надсилання | QueuedMessagesList (text) | `src/bb-0.51-01.json` |
 | Change status | Змінити статус | plugin tasks (mobileTitle) | `src/bb-0.51-08.json` |
@@ -1014,6 +1015,5 @@
 | Couldn't load skills.sh. | Не вдалося завантажити skills.sh. | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load surrounding context. | Не вдалося завантажити навколишній контекст. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 | Couldn't load tasks | Не вдалося завантажити завдання | plugin tasks (title) | `src/bb-0.51-08.json` |
-| Couldn't load the changelog. | Не вдалося завантажити журнал змін. | SettingsView (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

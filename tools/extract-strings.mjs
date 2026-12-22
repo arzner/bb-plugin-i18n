@@ -189,9 +189,9 @@ export function looksLikeText(raw) {
   // Tailwind-like class lists: several tokens, all of them lowercase-dashed.
   if (/^[a-z0-9:/[\]!.%_-]+(?: [a-z0-9:/[\]!.%_-]+)+$/.test(text) && /-/.test(text))
     return false;
-  // Format strings and SQL. A specifier is never followed by a letter, so a
-  // percent sign glued to a word ("100%done") is prose; "%s" and "%d files"
-  // are not (#338).
+  // Format strings and SQL. A specifier followed by a letter is taken for
+  // prose ("100%done"), "%s" and "%d files" are code (#338). The price: a
+  // specifier glued to a unit ("took %dms") reads as text too.
   if (/%[sdifoOj](?![A-Za-z])/.test(text)) return false;
   if (/^(SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|PRAGMA|WITH) /.test(text))
     return false;
@@ -524,9 +524,16 @@ function holderOf(node) {
   return object && ts.isObjectLiteralExpression(object) ? object : null;
 }
 
+/** A property's name, also a computed one written as a string (`["provider"]: …`), or `null`. */
+function keyOf(property) {
+  const name = property.name;
+  if (name && ts.isComputedPropertyName(name) && ts.isStringLiteralLike(name.expression)) return name.expression.text;
+  return propertyName(property);
+}
+
 /** The property of an object literal written `<name>: …`, or `undefined`. */
 function propertyOf(object, name) {
-  return object.properties.find((property) => ts.isPropertyAssignment(property) && propertyName(property) === name);
+  return object.properties.find((property) => ts.isPropertyAssignment(property) && keyOf(property) === name);
 }
 
 /**
@@ -534,7 +541,21 @@ function propertyOf(object, name) {
  * (`<name>: …`, shorthand, a method or an accessor).
  */
 function hasProperty(object, name) {
-  return object.properties.some((property) => propertyName(property) === name);
+  return object.properties.some((property) => keyOf(property) === name);
+}
+
+/**
+ * The property whose value a literal is (`valueOf`: the literal or a branch
+ * of it, never a condition, the left side of `&&`, a piece of a list or an
+ * argument), by its name, and the object literal that holds it; `null` for a
+ * literal that is no property's value.
+ */
+function heldBy(node) {
+  const value = valueOf(node);
+  const property = value.parent;
+  if (!property || !ts.isPropertyAssignment(property) || property.initializer !== value) return null;
+  const object = property.parent;
+  return ts.isObjectLiteralExpression(object) ? { name: keyOf(property), object } : null;
 }
 
 /** The value of an object literal's property of that name when it is a string literal, else `null`. */
@@ -574,17 +595,18 @@ export function isHostStatusMessage(node) {
  * "clear", source: "command", origin: "builtin", description: "Start fresh
  * context in this thread", … }`, #326): the `description` of an object
  * whose `source` is "command" and `origin` "builtin", both written as
- * literals. The menu shows it under its heading "Commands". The server's
+ * literals, the literal or a branch of it (`heldBy`), not its condition.
+ * The menu shows it under its heading "Commands". The server's
  * other objects of that shape pass a provider's own description on
  * (`description: command.description`), which is no literal.
  */
 export function isBuiltInCommandDescription(node) {
-  if (positionOf(node) !== "description") return false;
-  const object = holderOf(node);
+  const held = heldBy(node);
   return (
-    object !== null &&
-    stringPropertyOf(object, "source") === "command" &&
-    stringPropertyOf(object, "origin") === "builtin"
+    held !== null &&
+    held.name === "description" &&
+    stringPropertyOf(held.object, "source") === "command" &&
+    stringPropertyOf(held.object, "origin") === "builtin"
   );
 }
 
@@ -604,16 +626,13 @@ export function isBuiltInCommandDescription(node) {
  *   model's definition also names its `api`, but it names its `provider` too
  *   (and bb 0.52's sit in objects keyed by the model's id, not in lists).
  *
- * The `name` must be the literal itself or a branch of it, not a piece of a
- * list (`name: ["A", "B"]`).
+ * The `name` must be the literal itself or a branch of it (`heldBy`), not a
+ * piece of a list (`name: ["A", "B"]`).
  */
 export function isProviderName(node) {
-  const value = valueOf(node);
-  const property = value.parent;
-  if (!property || !ts.isPropertyAssignment(property) || property.initializer !== value) return false;
-  if (propertyName(property) !== "name") return false;
-  const object = property.parent;
-  if (!ts.isObjectLiteralExpression(object)) return false;
+  const held = heldBy(node);
+  if (held === null || held.name !== "name") return false;
+  const { object } = held;
   if (hasProperty(object, "isSubscription")) return true;
   return (
     object.parent !== undefined &&
@@ -625,8 +644,8 @@ export function isProviderName(node) {
 
 /**
  * Climbs from an expression to the value it is part of: through parentheses,
- * the branches of `a ? "x" : "y"` (never its condition) and a fallback
- * (`a ?? "x"`, `a || "x"`).
+ * the branches of `a ? "x" : "y"` (never its condition), a fallback (`a ??
+ * "x"`, `a || "x"`) and the right side of `a && "x"` (never its left side).
  */
 function valueOf(node) {
   let value = node;
@@ -638,6 +657,13 @@ function valueOf(node) {
     else if (
       ts.isBinaryExpression(parent) &&
       [ts.SyntaxKind.BarBarToken, ts.SyntaxKind.QuestionQuestionToken].includes(parent.operatorToken.kind)
+    )
+      value = parent;
+    // `ready && "x"`: its right side is the value, its left side a condition.
+    else if (
+      ts.isBinaryExpression(parent) &&
+      parent.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken &&
+      parent.right === value
     )
       value = parent;
     else return value;

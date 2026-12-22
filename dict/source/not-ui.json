@@ -195,7 +195,6 @@
  "Cannot specify both `message` and `error` params",
  "Cannot stringify circular structure without alias nodes",
  "Carousel",
- "Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message.",
  "Changed file path",
  "Changed file path (repeatable)",
  "Char",

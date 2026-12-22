@@ -1049,8 +1049,9 @@ code into shared chunks (`dist/chunks/chunk-<hash>.js`); the tool reads every
 chunk that an entry (`app.js`, `server.js`, `host.js`) imports, statically or
 lazily, and files its strings under that entry (`plugin:git/app`), so a
 chunk's hash never shows up in the snapshot. Of bb's own server
-(`server/dist/start-server.js`) it reads only a machine's lifecycle
-messages, the `statusMessage` the server passes to `updateHost` or
+(`server/dist/start-server.js`) it reads a machine's lifecycle messages
+and its built-in commands (below), nothing else: the lifecycle messages
+are the `statusMessage` the server passes to `updateHost` or
 `insertHost` ("Saving the filesystem before terminating compute.", filed
 under `server`), also what a function of the server returns where its
 result is that `statusMessage` (`needsRecoveryMessage`, #268), a string
@@ -1059,7 +1060,8 @@ constant its template names spelled out ("Needs recovery: {}" of
 the machine's status line, its notice and its entry among the issues in
 Settings (#174). It also reads the descriptions of bb's built-in commands
 of the composer's commands menu, the `description` of an object with
-`source: "command"` and `origin: "builtin"` (`BUILT_IN_PROVIDER_COMMANDS`:
+`source: "command"` and `origin: "builtin"`, the literal or a branch of it
+(`BUILT_IN_PROVIDER_COMMANDS`:
 "Start fresh context in this thread" of /clear, "Compact context" of
 /compact, filed under `server` as `description`, #326); a test fails until
 every language translates them. The steps a

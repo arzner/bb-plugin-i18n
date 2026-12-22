@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load surrounding context. | 無法載入周圍的上下文。 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 | Couldn't load tasks | 無法載入任務 | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't load the changelog. | 無法載入更新記錄。 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load the installed plugin. | 無法載入已安裝的外掛。 | ToolsView (message) | `src/bb-0.51-02.json` |
@@ -1011,6 +1012,5 @@
 | Interrupted while deleting | 刪除時被中斷 |  | `core.json` |
 | Interrupted while editing | 編輯時被中斷 |  | `core.json` |
 | Interrupted while renaming | 重新命名時被中斷 |  | `core.json` |
-| Interrupted workflow: | 工作流程被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

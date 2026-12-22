@@ -616,6 +616,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Change a connection": "Verbindung ändern",
   "Change clone destination": "Klon-Ziel ändern",
   "Change folder": "Ordner ändern",
+  "Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message.": "Ändert eine der MCP-Verbindungen von bb. Für diesen Thread ausschalten (enabledForThread: false), für dieses Projekt ausschalten und Tools ausschalten geschieht sofort. Alles, was mehr Zugriff gibt (einschalten, ein Tool wieder einschalten, eine neue Adresse, neue Schlüssel, auf alle Projekte ausweiten), wird dem Nutzer als Karte gezeigt und geschieht nur, wenn er es freigibt; das Ergebnis kommt später als Nachricht.",
   "Change routes": "Routen ändern",
   "Change send time": "Sendezeit ändern",
   "Change status": "Status ändern",

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Source profile | 取り込み元のプロファイル | SettingsView (aria-label) | `src/bb-0.51-05.json` |
 | Source unavailable. Try again. | ソースを利用できません。もう一度お試しください。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Spawned agent | エージェントを起動しました | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Spawning agent | エージェントを起動中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |

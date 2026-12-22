@@ -669,6 +669,7 @@
 | Change a connection | 更改连接 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | 更改克隆位置 | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | 更改文件夹 | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.51-11.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | 修改 bb 的一个 MCP 连接。为此对话关闭（enabledForThread: false）、为此项目关闭以及关闭工具会立即生效。任何扩大访问权限的操作（开启、重新开启某个工具、新地址、新密钥、扩展到所有项目）都会以卡片形式展示给用户，只有在用户批准后才会执行；结果稍后以消息形式送达。 | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
 | Change routes | 更改路由 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Change send time | 更改发送时间 | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
 | Change status | 更改状态 | plugin tasks (mobileTitle) | `src/bb-0.51-11.json` |
@@ -1011,6 +1012,5 @@
 | Command descriptions | 命令描述 | plugin provider-claude-code (label) | `src/bb-0.51-10.json` |
 | Command expired | 命令已过期 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Command expires in | 命令过期时间 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Command finished without reporting success. | 命令已结束，但未报告成功。 | root-compose (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

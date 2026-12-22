@@ -682,6 +682,7 @@
 | Change a connection | Verbindung ändern | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | Klon-Ziel ändern | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | Ordner ändern | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.50-18.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | Ändert eine der MCP-Verbindungen von bb. Für diesen Thread ausschalten (enabledForThread: false), für dieses Projekt ausschalten und Tools ausschalten geschieht sofort. Alles, was mehr Zugriff gibt (einschalten, ein Tool wieder einschalten, eine neue Adresse, neue Schlüssel, auf alle Projekte ausweiten), wird dem Nutzer als Karte gezeigt und geschieht nur, wenn er es freigibt; das Ergebnis kommt später als Nachricht. | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
 | Change routes | Routen ändern | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Change send time | Sendezeit ändern | QueuedMessagesList (text) | `src/bb-0.50-19.json` |
 | Change status | Status ändern | plugin tasks (mobileTitle) | `src/bb-0.50-34.json` |
@@ -1011,6 +1012,5 @@
 | Collapse machine status | Rechnerstatus einklappen | thread-detail (collapseLabel) | `src/bb-0.50-22.json` |
 | Collapse parent thread | Übergeordneten Thread einklappen | thread-detail (collapseLabel) | `src/bb-0.50-22.json` |
 | Collapse Personal section | Abschnitt „Persönlich“ einklappen |  | `core.json` |
-| Collapse Pinned section | Abschnitt „Angeheftet“ einklappen |  | `core.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

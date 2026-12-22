@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4758 |
+| translated | 4759 |
 | kept in English on purpose | 57 |
 | same as English | 48 |
 | not used: sentence fragment | 0 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't load surrounding context. |
-| [2](strings-02.md) | Couldn't load tasks | Invalid custom theme name |
-| [3](strings-03.md) | Invalid diff target | Plugin returned an unexpected createSide… |
-| [4](strings-04.md) | Plugin RPC request failed | Stays on if bb stops or this plugin is t… |
-| [5](strings-05.md) | Steer | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't load skills.sh. |
+| [2](strings-02.md) | Couldn't load surrounding context. | Interrupted workflow: |
+| [3](strings-03.md) | Invalid custom theme name | Plugin removed from bb |
+| [4](strings-04.md) | Plugin returned an unexpected createSide… | Stay until limit |
+| [5](strings-05.md) | Stays on if bb stops or this plugin is t… | ⚡ agent |
 
 ## Templates
 

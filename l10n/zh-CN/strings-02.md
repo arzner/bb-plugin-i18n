@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Command finished without reporting success. | 命令已结束，但未报告成功。 | root-compose (text) | `src/bb-0.51-06.json` |
 | Command Line | 命令行 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Command line | 命令行 | SettingsView (title) | `src/bb-0.51-12.json` |
 | Command used | 已使用的命令 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
@@ -1009,6 +1010,5 @@
 | Failed to update notifications | 无法更新通知 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Failed to update project. | 无法更新项目。 | index (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to update pull request | 无法更新 Pull Request | plugin github-pr-status (failure) | `src/bb-0.51-09.json` |
-| Failed to update queued message | 无法更新排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

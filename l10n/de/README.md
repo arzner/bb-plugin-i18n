@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6050 |
+| translated | 6051 |
 | kept in English on purpose | 31 |
 | same as English | 131 |
 | not used: sentence fragment | 1 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collapse Pinned section |
-| [2](strings-02.md) | Collapse prompt box | Failed to send message |
-| [3](strings-03.md) | Failed to send message. | Mock CLI Traffic |
-| [4](strings-04.md) | Modal app name | Provisioning thread interrupted |
-| [5](strings-05.md) | Provisioning thread... | Skills |
-| [6](strings-06.md) | Skills options | Warm retro earth tones |
-| [7](strings-07.md) | Warm worktrees | 🧠 Extended |
+| [1](strings-01.md) | % left | Collapse Personal section |
+| [2](strings-02.md) | Collapse Pinned section | Failed to run environment action. |
+| [3](strings-03.md) | Failed to send message | Mobile pairing code |
+| [4](strings-04.md) | Mock CLI Traffic | Provisioning thread failed |
+| [5](strings-05.md) | Provisioning thread interrupted | Skill not found. |
+| [6](strings-06.md) | Skills | warm |
+| [7](strings-07.md) | Warm retro earth tones | 🧠 Extended |
 
 ## Templates
 

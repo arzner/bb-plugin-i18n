@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Update x.y.z | Обновить до x.y.z |  | `src/wave2-11.json` |
 | Updated | Обновлено | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.50.json` |
 | Updated at | Дата изменения | ThreadSearchPaletteMode, plugin thread-list (label) | `src/batch4.json` |
 | Updated plan | План обновлён | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/wave2-11.json` |

@@ -544,6 +544,7 @@
 | Change a connection | 變更連線 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | 變更 clone 位置 | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | 變更資料夾 | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.51-01.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | 修改 bb 的一個 MCP 連線。為此對話關閉（enabledForThread: false）、為此專案關閉以及關閉工具會立即生效。任何擴大存取權限的操作（開啟、重新開啟某個工具、新位址、新金鑰、擴展到所有專案）都會以卡片形式顯示給使用者，只有在使用者核准後才會執行；結果稍後會以訊息送達。 | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
 | Change routes | 變更路由 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Change send time | 變更傳送時間 | QueuedMessagesList (text) | `src/bb-0.51-01.json` |
 | Change status | 變更狀態 | plugin tasks (mobileTitle) | `src/bb-0.51-08.json` |
@@ -1012,6 +1013,5 @@
 | Couldn't load skill. | 無法載入技能。 | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load skills. | 無法載入技能。 | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load skills.sh. | 無法載入 skills.sh。 | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load surrounding context. | 無法載入周圍的上下文。 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)
