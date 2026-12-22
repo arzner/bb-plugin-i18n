@@ -11,9 +11,11 @@ import {
   importsOf,
   isSvgPath,
   looksLikePhrase,
+  isToolDescriptionText,
   looksLikeText,
   main,
   MAX_LENGTH,
+  MAX_TOOL_DESCRIPTION_LENGTH,
   templateOf,
 } from "./extract-strings.mjs";
 import { tierOf } from "./snapshot.mjs";
@@ -37,6 +39,17 @@ describe("looksLikeText", () => {
     "M1 EC2",
   ])("keeps %j", (value) => {
     expect(looksLikeText(value)).toBe(true);
+  });
+
+  it("reads an agent tool's description up to MAX_TOOL_DESCRIPTION_LENGTH, markup and paragraphs included (#342)", () => {
+    expect(MAX_TOOL_DESCRIPTION_LENGTH).toBe(1400);
+    expect(isToolDescriptionText(TOOL_TEXT(MAX_TOOL_DESCRIPTION_LENGTH))).toBe(true);
+    expect(isToolDescriptionText(TOOL_TEXT(MAX_TOOL_DESCRIPTION_LENGTH + 1))).toBe(false);
+    expect(isToolDescriptionText('Return {"value": ...} once.')).toBe(true);
+    expect(isToolDescriptionText("Use it when blocked.\n\nUsage notes:\n- Users can pick one")).toBe(true);
+    // Without two Latin letters it is no description.
+    expect(isToolDescriptionText("—")).toBe(false);
+    expect(isToolDescriptionText("1 2")).toBe(false);
   });
 
   it("reads strings up to MAX_LENGTH characters (#338)", () => {
@@ -142,6 +155,9 @@ describe("importsOf", () => {
 });
 
 /** bb harness's description of "Compact a resting thread above this many tokens" (bb 0.52.0). */
+/** An agent tool's description of exactly `length` characters, with a placeholder (#342). */
+const TOOL_TEXT = (length) => "Call <connection>__<tool> by its full name. ".repeat(40).slice(0, length - 1) + ".";
+
 const IDLE_COMPACTION =
   "A thread whose last request was at least this large is summarized about ten minutes after its last answer, " +
   "while the provider still has it in its cache, so that its next message starts from a small context. Only with " +
@@ -357,6 +373,44 @@ describe("extract", () => {
         'function z(a){a.step("Not a report step");}',
       ].join("\n"),
     );
+    // The agent tools a plugin's server registers: a plugin's page lists them
+    // under Capabilities with their descriptions (#342).
+    file(
+      "server/dist/builtin-plugins/mcp-gateway/dist/server.js",
+      [
+        'var vw="By default it is for every thread in every project.";',
+        'var vx="Shadowed sentence.";function sh(vx){return vx}',
+        'var vy="Reassigned sentence.";vy="Other sentence.";',
+        'var vz="Class sentence.";function k(){class vz{}return vz}',
+        'var vf="Function sentence.";var g=function vf(){};',
+        "function register(e){",
+        "e.agents.registerTool({name:`bb_x_add`,description:`Ask the person to add a server. ${vw} The result arrives later as a message.`,parameters:p});",
+        'e.agents.registerTool({name:"bb_x_call",description:"Call a tool by its full name (<connection>__<tool>)."});',
+        "e.agents.registerTool({name:`bb_x_result`,description:'Return your response with {\"value\": ...} once.'});",
+        'e.agents.registerTool({name:"bb_x_branch",description:wide?"Wide tool description.":("Narrow tool description.")});',
+        `e.agents.registerTool({name:"bb_x_long",description:${JSON.stringify(TOOL_TEXT(MAX_TOOL_DESCRIPTION_LENGTH))}});`,
+        `e.agents.registerTool({name:"bb_x_too_long",description:${JSON.stringify(TOOL_TEXT(MAX_TOOL_DESCRIPTION_LENGTH + 1))}});`,
+        'agents.registerTool({name:"bb_x_bare",description:"Bare agents tool description."});',
+        // A slot that is a value, or a name bound or assigned elsewhere: a template.
+        "e.agents.registerTool({name:`bb_x_run`,description:`Run ${n} tools at once`});",
+        "e.agents.registerTool({name:`bb_x_shadow`,description:`Before the constant. ${vx} After the constant.`});",
+        "e.agents.registerTool({name:`bb_x_reassigned`,description:`Before it. ${vy} After it.`});",
+        "e.agents.registerTool({name:`bb_x_class`,description:`Before a class. ${vz} After a class.`});",
+        "e.agents.registerTool({name:`bb_x_fn`,description:`Before a function. ${vf} After a function.`});",
+        'e.agents.registerTool({name:"bb_x_unknown",description:D});',
+        // Not an agent tool of bb's plugin SDK: another argument, another
+        // registry, the MCP SDK's tool of bb's own MCP server (the mcp plugin).
+        'e.agents.registerTool(other,{description:"Second argument description."});',
+        'e.tools.registerTool({name:"bb_x_other",description:"Other registry description."});',
+        't.registerTool("run",{title:"Control bb",description:"Run a JavaScript snippet on the bb server."});',
+        "}",
+      ].join("\n"),
+    );
+    file(
+      "server/dist/builtin-plugins/ask-user-question/dist/server.js",
+      'var j="AskUserQuestion",S=`Use this tool only when you are blocked.\n\nUsage notes:\n- Users can always select "Other"`;' +
+        "function r(e){e.agents.registerTool({name:j,description:S,parameters:O})}",
+    );
     // bb's own server: only the lifecycle messages it writes into a machine's row
     // and its built-in commands' descriptions.
     file(
@@ -557,6 +611,50 @@ describe("extract", () => {
     const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
     expect(IDLE_COMPACTION.length).toBe(437);
     expect(byText.get(IDLE_COMPACTION)).toEqual({ en: IDLE_COMPACTION, where: ["plugin:bb-harness/server"], as: ["description"] });
+  });
+
+  it("reads the descriptions of the agent tools a plugin's server registers (#342)", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    const TOOL = ["registerTool.description"];
+    for (const text of [
+      // A string constant in a slot is spelled out.
+      "Ask the person to add a server. By default it is for every thread in every project. The result arrives later as a message.",
+      // Placeholders and code that the markup filter of other strings drops.
+      "Call a tool by its full name (<connection>__<tool>).",
+      'Return your response with {"value": ...} once.',
+      "Wide tool description.",
+      "Narrow tool description.",
+      "Bare agents tool description.",
+      TOOL_TEXT(MAX_TOOL_DESCRIPTION_LENGTH),
+    ]) {
+      expect(byText.get(text), text).toEqual({ en: text, where: ["plugin:mcp-gateway/server"], as: TOOL });
+      expect(tierOf(byText.get(text)), text).toBe(3);
+    }
+    // A string constant named as the description, with its paragraphs and list.
+    const ask = 'Use this tool only when you are blocked. Usage notes: - Users can always select "Other"';
+    expect(byText.get(ask)).toEqual({ en: ask, where: ["plugin:ask-user-question/server"], as: TOOL });
+    expect(byText.has(TOOL_TEXT(MAX_TOOL_DESCRIPTION_LENGTH + 1))).toBe(false);
+    // The constant itself is no description; a name that is no constant reads nothing.
+    for (const absent of ["By default it is for every thread in every project.", "Shadowed sentence.", "Class sentence.", "Function sentence."]) {
+      expect(byText.has(absent), absent).toBe(false);
+    }
+    // Another argument, another registry, the MCP SDK's tool: a plain description.
+    for (const text of ["Second argument description.", "Other registry description.", "Run a JavaScript snippet on the bb server."]) {
+      expect(byText.get(text)?.as, text).toEqual(["description"]);
+    }
+    // A slot that is a value, a name bound by a parameter, a class or a
+    // function of the same name, or assigned again: a template, as before.
+    const shapes = new Map(extractTemplates(dir).map((entry) => [entry.shape, entry]));
+    for (const shape of [
+      "Run {} tools at once",
+      "Before the constant. {} After the constant.",
+      "Before it. {} After it.",
+      "Before a class. {} After a class.",
+      "Before a function. {} After a function.",
+    ]) {
+      expect(shapes.get(shape), shape).toEqual({ shape, where: ["plugin:mcp-gateway/server"], as: ["description"] });
+    }
+    expect([...shapes.keys()].some((shape) => shape.startsWith("Ask the person to add a server."))).toBe(false);
   });
 
   it("skips class names, comparisons, templates, vendors and backend noise", () => {

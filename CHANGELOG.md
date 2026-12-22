@@ -3,6 +3,35 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.85 (bb 0.52.0)
+
+- The descriptions of bb's built-in plugins' agent tools are translated in
+  all nine languages (#342): a plugin's page lists its agent tools under
+  Capabilities, each with its description, which bb writes for the agent.
+  The translations say what the tool does, name the agent where the
+  English says "you" and keep the tools' names, parameters, commands and
+  placeholders as written (a new glossary row in every language, and one
+  for "card"). mcp-gateway's `bb_mcp_add_connection`,
+  `bb_mcp_import_connections`, `bb_mcp_sign_in`,
+  `bb_mcp_remove_connection`, `bb_mcp_list_connections`,
+  `bb_mcp_search_tools`, `bb_mcp_call_tool` and `bb_mcp_test_connection`
+  (`bb_mcp_update_connection` since 0.12.79), workflows' `bb_workflow_run`
+  and `bb_workflow_result`, and ask-user-question's `AskUserQuestion`.
+- `npm run strings` reads an agent tool's description by a rule of its own
+  (`agentToolDescription`, `as: registerTool.description`): the
+  `description` of `agents.registerTool({ … })` in a plugin's server, as a
+  literal, as a template whose every slot names a string constant of the
+  bundle (spelled out, `stringConstants`, now shared with bb's server's
+  lifecycle messages; a name that a minified bundle also binds to a class or
+  a function expression is no constant), or as the name of such a constant,
+  up to 1400 characters (`MAX_TOOL_DESCRIPTION_LENGTH`) and without the
+  markup and paragraph filters. Nothing else changes: the bb 0.52.0
+  snapshot gains the 6 descriptions it did not have (7191 strings), the 6
+  it had are filed under the new `as`, and the templates of
+  `bb_mcp_add_connection` and `bb_mcp_import_connections` leave the
+  template snapshot (1448 templates) and `dict/source/templates-excluded.json`.
+  A dictionary test requires every such description in every language.
+
 ## 0.12.84 (bb 0.52.0)
 
 - `npm run strings` drops 17 tier 1 entries of every language's `--todo`

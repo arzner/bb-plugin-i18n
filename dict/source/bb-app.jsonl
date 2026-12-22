@@ -508,8 +508,9 @@
 {"en":"Ask for a follow-up…","where":["plugin:plugin-api-docs/app"],"as":["children"]}
 {"en":"Ask for changes","where":["plugin:docs/app"],"as":["label"]}
 {"en":"Ask for inputs, such as a branch, on the new-thread screen","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
-{"en":"Ask the person to remove one of bb's MCP connections, with its stored keys and sign-in. bb shows them a card; nothing is removed unless they approve, and the result arrives later as a message.","where":["plugin:mcp-gateway/server"],"as":["description"]}
-{"en":"Ask the person to sign in to an MCP connection that needs an OAuth sign-in (a call failed with \"needs you to sign in\"). bb shows them a sign-in card in this thread; the result (signed in, or declined) arrives later as a message.","where":["plugin:mcp-gateway/server"],"as":["description"]}
+{"en":"Ask the person to connect a remote MCP server to bb. bb shows them a card with exactly what will be added; nothing is added until they approve. By default it is for every thread in every project; the card lets the person narrow it to this project or this thread before approving. If the server needs an API key, declare it in secrets and the person types it into a masked form; if it uses OAuth, declare nothing: the person signs in after approving. The result arrives later as a message: do not call again while waiting.","where":["plugin:mcp-gateway/server"],"as":["registerTool.description"]}
+{"en":"Ask the person to remove one of bb's MCP connections, with its stored keys and sign-in. bb shows them a card; nothing is removed unless they approve, and the result arrives later as a message.","where":["plugin:mcp-gateway/server"],"as":["registerTool.description"]}
+{"en":"Ask the person to sign in to an MCP connection that needs an OAuth sign-in (a call failed with \"needs you to sign in\"). bb shows them a sign-in card in this thread; the result (signed in, or declined) arrives later as a message.","where":["plugin:mcp-gateway/server"],"as":["registerTool.description"]}
 {"en":"Asked","where":["plugin:ask-user-question/server","thread-detail"],"as":["completed","text"]}
 {"en":"Asked a question","where":["plugin:ask-user-question/server","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/server"],"as":["completed"]}
 {"en":"Asked to add an MCP connection","where":["plugin:mcp-gateway/server"],"as":["completed"]}
@@ -747,6 +748,7 @@
 {"en":"Cache-write tokens.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"en":"Calendar","where":["plugin:automations/app"],"as":["text"]}
 {"en":"Call a tool by the name `bb mcp-gateway tools` shows","where":["plugin:mcp-gateway/server"],"as":["summary"]}
+{"en":"Call a tool of one of bb's MCP connections by its full name (<connection>__<tool>, as bb_mcp_search_tools returns it). If the server asks the user a question, bb shows it to the user and the result arrives later as a message.","where":["plugin:mcp-gateway/server"],"as":["registerTool.description"]}
 {"en":"Call its server from its UI with schema-checked RPC and typed refusals","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Call the worker from server code over typed RPC","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Callback required as last argument","where":["browser","plugin:connect/app"],"as":["text"]}
@@ -830,7 +832,7 @@
 {"en":"Change a connection","where":["plugin:mcp-gateway/server"],"as":["summary"]}
 {"en":"Change clone destination","where":["root-compose"],"as":["aria-label"]}
 {"en":"Change folder","where":["ProjectDetailSettingsView","ProjectPathDialog"],"as":["label","text"]}
-{"en":"Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message.","where":["plugin:mcp-gateway/server"],"as":["description"]}
+{"en":"Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message.","where":["plugin:mcp-gateway/server"],"as":["registerTool.description"]}
 {"en":"Change routes","where":["AddMachineDialog"],"as":["children"]}
 {"en":"Change send time","where":["QueuedMessagesList"],"as":["children"]}
 {"en":"Change status","where":["plugin:tasks/app"],"as":["mobileTitle"]}
@@ -860,7 +862,7 @@
 {"en":"Check for desktop releases","where":["SettingsView"],"as":["actionLabel"]}
 {"en":"Check microphone access","where":["SettingsView"],"as":["children"]}
 {"en":"Check that a connection's server answers","where":["plugin:mcp-gateway/server"],"as":["summary"]}
-{"en":"Check that bb can reach one MCP connection, and report the server's name, protocol version and tool count, or the error.","where":["plugin:mcp-gateway/server"],"as":["description"]}
+{"en":"Check that bb can reach one MCP connection, and report the server's name, protocol version and tool count, or the error.","where":["plugin:mcp-gateway/server"],"as":["registerTool.description"]}
 {"en":"Check that the destination app is installed.","where":["index"],"as":["description"]}
 {"en":"Check the path, then reload.","where":["ToolsView"],"as":["text"]}
 {"en":"Check the push-sender service in `bb plugin list`.","where":["plugin:push-notifications/server"],"as":["hint"]}
@@ -1927,6 +1929,7 @@
 {"en":"Exchanging authorization code for tokens...","where":["plugin:bb-harness/server"],"as":["message"]}
 {"en":"Exclusive slots","where":["plugin:plugin-api-docs/app","plugin:plugin-api-docs/server"],"as":["title"]}
 {"en":"Execute a command in a debug sandbox","where":["plugin:environment-modal-sandbox/server"],"as":["summary"]}
+{"en":"Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.","where":["plugin:workflows/server"],"as":["registerTool.description"]}
 {"en":"Execution aborted","where":["plugin:bb-harness/server"],"as":["message"]}
 {"en":"Execution environment","where":["plugin:tasks/app"],"as":["aria-label","label"]}
 {"en":"Execution settings changed; the Claude session was rebuilt to apply them.","where":["plugin:provider-claude-code/host"],"as":["reason"]}
@@ -2252,7 +2255,8 @@
 {"en":"Find in terminal","where":["ThreadTerminalView","app-command-metadata"],"as":["aria-label","text"]}
 {"en":"Find in window","where":["app-command-metadata"],"as":["text"]}
 {"en":"Find plugin releases outside the saved version range and change the range to take one","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
-{"en":"Find tools offered by bb's MCP connections. Returns each tool's full name, description and input schema. Leave query out to list every tool. Call a tool you found with bb_mcp_call_tool.","where":["plugin:mcp-gateway/server"],"as":["description"]}
+{"en":"Find the MCP servers other agents (Claude Code, Codex, OpenCode, Gemini, .mcp.json) have configured on a machine. A thread without an environment must pass machine (and optionally projectPath). or ask the person to import some into bb. Without names it only lists what it found. With names bb shows the person one card listing exactly those servers and imports them if they approve; the result then arrives later as a message. By default it is for every thread in every project; the card lets the person narrow it to this project or this thread before approving. Values the configs reference (keys) are entered by the person, never copied by you.","where":["plugin:mcp-gateway/server"],"as":["registerTool.description"]}
+{"en":"Find tools offered by bb's MCP connections. Returns each tool's full name, description and input schema. Leave query out to list every tool. Call a tool you found with bb_mcp_call_tool.","where":["plugin:mcp-gateway/server"],"as":["registerTool.description"]}
 {"en":"Find, identify, organize, or archive threads.","where":["index","marketplace"],"as":["description"]}
 {"en":"Finder","where":["thread-detail"],"as":["finder"]}
 {"en":"Finding files","where":["plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host"],"as":["pending"]}
@@ -2925,7 +2929,7 @@
 {"en":"List servers in your agents’ settings or copy selected definitions to bb","where":["plugin:mcp-gateway/server"],"as":["summary"]}
 {"en":"List shared ports and their public URLs","where":["plugin:connect/server"],"as":["summary"]}
 {"en":"List starred prompts, most recently used first","where":["plugin:prompt-library/server"],"as":["summary"]}
-{"en":"List the MCP servers connected to bb (its MCP connections) that this thread can see: short name, name, address and whether each is on for this thread.","where":["plugin:mcp-gateway/server"],"as":["description"]}
+{"en":"List the MCP servers connected to bb (its MCP connections) that this thread can see: short name, name, address and whether each is on for this thread.","where":["plugin:mcp-gateway/server"],"as":["registerTool.description"]}
 {"en":"List the MCP servers connected to bb, or which are on in one project or thread","where":["plugin:mcp-gateway/server"],"as":["summary"]}
 {"en":"List the connections of this project, each on or off there","where":["plugin:mcp-gateway/server"],"as":["description"]}
 {"en":"List the connections of this thread, each on or off there","where":["plugin:mcp-gateway/server"],"as":["description"]}
@@ -6389,6 +6393,8 @@
 {"en":"Use this bb from any device, anywhere — powered by getbb.app.","where":["plugin:connect/app"],"as":["description"]}
 {"en":"Use this destination","where":["root-compose"],"as":["aria-label"]}
 {"en":"Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet.","where":["plugin:tailscale/server"],"as":["description"]}
+{"en":"Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select \"Other\" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add \"(Recommended)\" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional `preview` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect).","where":["plugin:ask-user-question/server"],"as":["registerTool.description"]}
+{"en":"Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {\"value\": ...} to provide the structured output.","where":["plugin:workflows/server"],"as":["registerTool.description"]}
 {"en":"Use this when a login expired, was revoked, or was shared with another program. Prints the browser or device step and exits; finish it with `bb pool account login-complete` (Claude) or `bb pool account login-poll` (Codex). The new login must belong to the same account.","where":["plugin:account-pool/server"],"as":["description"]}
 {"en":"Use uppercase letters, numbers, and underscores; start with a letter or underscore.","where":["ProjectsSettingsSection"],"as":["text"]}
 {"en":"Use your automation tool on BB-owned tabs","where":["plugin:plugin-api-docs/app"],"as":["tagline"]}

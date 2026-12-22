@@ -972,6 +972,8 @@ again." after the link "Get a new code" of a rejected pairing.
 | Google AI Ultra plan (a model provider) | «Plan Google AI Ultra» |
 | &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | «OpenAI (suscripción a ChatGPT)», «Kimi Code (suscripción)»: «suscripción» as in «Sesión iniciada con una suscripción», the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | «Solo modo código», «Código y directo», «Solo directo» |
+| an agent tool's description (a plugin's page → Capabilities, #342) | written for the agent, translated as what the tool does: "you" (the agent) is «el agente», "the person" «el usuario», an instruction to the agent a statement of what the agent does; tool names, parameters (`query`, `names`, `secrets`), commands and placeholders (`<connection>__<tool>`) stay as written, and so do the words the agent writes or reads literally ("(Recommended)", "needs you to sign in") |
+| card (what bb shows the person to approve: a connection, a sign-in) | tarjeta; «tarjeta de inicio de sesión», «le muestra una tarjeta» |
 
 ## A thread's screen: queue, prompt cache, background work (#273)
 

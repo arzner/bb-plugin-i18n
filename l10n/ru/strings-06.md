@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show | Показать | ProjectsSettingsSection, plugin mcp-gateway, plugin secrets (text) | `src/bb-0.50.json` |
+| Show 1 more line | Показать ещё 1 строку | thread-detail (text) | `src/bb-0.50.json` |
+| Show a thread's changes, pull request, and parent and child threads in a card at the upper-right of each thread pane instead of above the composer. A header button opens or pins it; wide panes keep it beside the transcript. | Показывать изменения треда, пул-реквест и родительский с дочерними тредами в карточке в правом верхнем углу каждой области треда вместо места над полем ввода. Кнопка в заголовке открывает или закрепляет её; широкие области держат её рядом с перепиской. |  | `src/wave5.json` |
+| Show a warning in the sidebar while this machine is offline. Default for cloud machines: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для облачных машин: включено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for desktops: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для ПК: включено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for laptops: off. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для ноутбуков: выключено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for machines of unknown type: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для машин неизвестного типа: включено. |  | `src/bb-0.52-02.json` |
+| Show a warning in the sidebar while this machine is offline. Default for servers: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для серверов: включено. |  | `src/bb-0.52-02.json` |
+| Show again | Показать снова |  | `src/wave2-07.json` |
 | Show all | Показать все | SettingsView, plugin mcp-gateway (text) | `src/wave5.json` |
 | Show all machines | Показать все машины | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.50.json` |
 | Show all notifications | Показать все уведомления | app-command-metadata (text) | `src/wave5.json` |
@@ -998,14 +1007,5 @@
 | Update check failed | Не удалось проверить обновления | SettingsView (text) | `src/wave2-11.json` |
 | Update check incomplete | Проверка обновлений не завершена |  | `src/wave2-04.json` |
 | Update completed without a job; this BB server predates background updates | Обновление завершилось без задания; этот сервер BB старше фоновых обновлений | index (text) | `src/bb-0.50-plugins.json` |
-| Update didn't finish | Обновление не завершено | SettingsView (text) | `src/wave2-11.json` |
-| Update failed | Обновление не удалось | ToolsView (aria-label, text, label) | `core.json` |
-| Update in terminal | Обновить в терминале | update-state (label) | `src/bb-0.50.json` |
-| Update it to keep using bb when sign-in is required. | Обнови его, чтобы пользоваться bb, когда вход обязателен. | root-compose (updateBenefit) | `src/bb-0.52-01.json` |
-| Update log copied | Журнал обновления скопирован | AppUpdateHostViews (successMessage) | `src/bb-0.50.json` |
-| Update needed | Нужно обновление | OnboardingFirstRun (updateNeeded) | `src/bb-0.50.json` |
-| Update needs attention | Обновление требует внимания | ToolsView (aria-label) | `src/batch2.json` |
-| Update now | Обновить сейчас | SettingsView (label) | `src/bb-0.50.json` |
-| Update or reinstall bb. | Обнови или переустанови bb. | ToolsView (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

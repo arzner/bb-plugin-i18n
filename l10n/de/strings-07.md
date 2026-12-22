@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Waiting for it to connect… | Warte auf Verbindung… | AddMachineDialog (text) | `src/bb-0.50-01.json` |
+| Waiting for it to connect… this dialog closes itself. | Warte auf Verbindung… dieser Dialog schließt sich von selbst. |  | `src/bb-0.50-14.json` |
+| Waiting for it to connect… this page updates automatically. | Warte auf Verbindung… diese Seite aktualisiert sich automatisch. |  | `src/bb-0.50-14.json` |
+| Waiting for machine connection | Warte auf die Verbindung des Rechners | server (report.step) | `src/bb-0.52-03.json` |
+| Waiting for permission | Warte auf Berechtigung | thread-detail (text) | `src/bb-0.50-24.json` |
+| Waiting for permissions | Warte auf Berechtigungen | thread-detail (text) | `src/bb-0.50-24.json` |
+| Waiting for reconnection | Warte auf erneute Verbindung |  | `src/bb-0.50-14.json` |
+| Waiting for the machine to connect… | Warte, bis sich der Rechner verbindet… | AddMachineDialog (text) | `src/bb-0.50-01.json` |
+| Waiting for the machine to reconnect… | Warte, bis sich der Rechner wieder verbindet… | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
+| Waiting for the sign-in to finish… | Warte auf den Abschluss der Anmeldung… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Waiting for this computer to connect… | Warte, bis sich dieser Computer verbindet… | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
 | Waiting for turn to start | Warte auf Start der Runde | thread-detail (text) | `src/bb-0.50-24.json` |
 | Waiting for workspace | Warte auf Arbeitsbereich |  | `src/bb-0.50-24.json` |
 | Waiting for you to approve it. You can approve from any device. | Warte auf deine Bestätigung. Du kannst sie auf jedem Gerät bestätigen. | plugin bb-account, plugin connect (text) | `src/bb-0.50-28.json` |

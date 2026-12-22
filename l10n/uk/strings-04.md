@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin commands | Команди плагінів | SettingsView (label) | `src/bb-0.51-05.json` |
+| Plugin details | Відомості про плагін | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-05.json` |
+| Plugin Development | Розробка плагінів | marketplace (displayName) | `src/bb-0.51-09.json` |
+| Plugin dispatch hook failed | Збій хука dispatch плагіна | index (title) | `src/bb-0.51-05.json` |
+| Plugin examples | Приклади плагінів | ToolsView (tablistLabel) | `src/bb-0.51-05.json` |
+| Plugin files are missing. | Файли плагіна відсутні. | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin Guide is unavailable in the catalog. | Plugin Guide недоступний у каталозі. | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin install cancelled | Встановлення плагіна скасовано | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin installation failed | Не вдалося встановити плагін | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin installation queued | Встановлення плагіна в черзі | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin installed | Плагін встановлено | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin is up to date | Плагін має останню версію | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
@@ -998,14 +1007,5 @@
 | Start voice input | Почати голосове введення | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-06.json` |
 | Start voice input · Right-click for voice preferences | Почати голосове введення · Клацни правою кнопкою для налаштувань голосу | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Start writing… | Почни писати… | plugin docs (placeholder) | `src/bb-0.51-10.json` |
-| Started | Почато | plugin workflows (text) | `src/bb-0.51-10.json` |
-| Started background command | Фонову команду запущено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Started workflow | Робочий процес запущено | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
-| Starting | Запуск | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
-| Starting background command | Запускає фонову команду | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Starting enrolled machine | Запуск зареєстрованої машини | server (report.step) | `src/bb-0.52-03.json` |
-| Starting sign in… | Початок входу… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
-| Starting sign-in… | Початок входу… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Starting terminal | Запуск термінала | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

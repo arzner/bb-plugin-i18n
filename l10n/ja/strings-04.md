@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pi provider | Pi プロバイダー | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
+| Pick a different destination, or use the existing-folder option to point at what's already there. | 別の保存先を選ぶか、「既存のフォルダー」オプションで既存のフォルダーを指定してください。 | root-compose (text) | `src/bb-0.51-04.json` |
+| Pick a time in the future. | 未来の時刻を選んでください。 | plugin-frontend (text) | `src/bb-0.51-04.json` |
+| Pick a time within the next year. | 1年以内の時刻を選んでください。 | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-04.json` |
+| Pick an environment | 環境を選択 | root-compose (label) | `src/bb-0.51-04.json` |
+| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | スケジュールのフラグを1つと実行モードを1つ選んでください：エージェント（--prompt）またはスクリプト（--script または --script-file）。--provider と --model を省略すると、呼び出し元のスレッド、プロジェクト、またはユーザー/プロバイダーの既定値を引き継ぎます。 | plugin automations (description) | `src/bb-0.52-02.json` |
+| Pick them. | プロジェクトを選択します。 | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Pin | ピン留め | index (label, title) | `src/bb-0.51-04.json` |
+| Pin or unpin the focused thread. | フォーカス中のスレッドをピン留め、またはピン留めを解除します。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Pin or unpin thread | スレッドのピン留めを切り替え | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | Pin thread context | スレッドのコンテキストをピン留め | thread-detail (text) | `src/bb-0.51-04.json` |
 | Pink | ピンク | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-04.json` |
@@ -997,14 +1006,5 @@
 | Skipped until a newer version | 新しいバージョンまでスキップ | SettingsView (text) | `src/bb-0.51-05.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | アイドル状態がこの時間続いたら、サンドボックスのスナップショットを作成して停止します。0 にすると、Modal のサンドボックスの上限である24時間まで実行し続けます。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-10.json` |
 | Snapshotting the filesystem… | ファイルシステムのスナップショットを作成しています… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-05.json` |
-| Some changes could not be saved. Your edits are retained; try saving again. | 一部の変更を保存できませんでした。編集内容は残っています。もう一度保存してください。 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Some plugins did not start | 一部のプラグインが起動しませんでした | index (text) | `src/bb-0.51-05.json` |
-| Some terminal output was unavailable after reconnect | 再接続後、ターミナルの出力の一部を取得できませんでした | ThreadTerminalView (text) | `src/bb-0.51-05.json` |
-| Some threads are limited by a parent thread | 一部のスレッドは親スレッドによって制限されています | plugin push-notifications (text) | `src/bb-0.51-09.json` |
-| Something went wrong. Please close this window and try again. | 問題が発生しました。このウィンドウを閉じて、もう一度お試しください。 | index (message) | `src/bb-0.51-05.json` |
-| Sonnet 7 day | Sonnet 7日間 | plugin account-pool (sonnet) | `src/bb-0.52-03.json` |
-| Soothing pastel — Latte light, Mocha dark | やさしいパステル — ライトは Latte、ダークは Mocha | index (description) | `src/bb-0.51-05.json` |
-| Sort | 並べ替え | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-05.json` |
-| Sort by | 並べ替え | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

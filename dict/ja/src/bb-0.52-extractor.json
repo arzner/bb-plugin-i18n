@@ -37,6 +37,61 @@
  {
   "en": "Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message.",
   "ja": "bb の MCP 接続を1つ変更します。このスレッドでのオフ（enabledForThread: false）、このプロジェクトでのオフ、ツールのオフはすぐに反映されます。アクセスを広げる変更（オンにする、ツールを再びオンにする、新しいアドレス、新しいキー、すべてのプロジェクトへの適用）はカードとしてユーザーに表示され、承認された場合にのみ実行されます。結果は後でメッセージとして届きます。",
-  "context": "plugin:mcp-gateway/server · description (the agent tool bb_mcp_update_connection, shown under Capabilities on the plugin's page, #338)"
+  "context": "plugin:mcp-gateway/server · registerTool.description (the agent tool bb_mcp_update_connection, shown under Capabilities on the plugin's page, #342)"
+ },
+ {
+  "en": "Ask the person to connect a remote MCP server to bb. bb shows them a card with exactly what will be added; nothing is added until they approve. By default it is for every thread in every project; the card lets the person narrow it to this project or this thread before approving. If the server needs an API key, declare it in secrets and the person types it into a masked form; if it uses OAuth, declare nothing: the person signs in after approving. The result arrives later as a message: do not call again while waiting.",
+  "ja": "リモートの MCP サーバーを bb に接続するようユーザーに依頼します。bb は追加される内容を正確に示すカードを表示し、承認されるまで何も追加されません。デフォルトではすべてのプロジェクトのすべてのスレッドが対象で、ユーザーは承認前にカードでこのプロジェクトまたはこのスレッドに絞り込めます。サーバーに API キーが必要な場合は、エージェントが secrets で宣言し、ユーザーがマスクされたフォームに入力します。OAuth を使う場合は何も宣言せず、ユーザーが承認後にサインインします。結果は後でメッセージとして届くため、待っている間エージェントは再度呼び出しません。",
+  "context": "plugin:mcp-gateway/server · registerTool.description (the agent tool bb_mcp_add_connection, shown under Capabilities on the plugin's page, #342)"
+ },
+ {
+  "en": "Find the MCP servers other agents (Claude Code, Codex, OpenCode, Gemini, .mcp.json) have configured on a machine. A thread without an environment must pass machine (and optionally projectPath). or ask the person to import some into bb. Without names it only lists what it found. With names bb shows the person one card listing exactly those servers and imports them if they approve; the result then arrives later as a message. By default it is for every thread in every project; the card lets the person narrow it to this project or this thread before approving. Values the configs reference (keys) are entered by the person, never copied by you.",
+  "ja": "他のエージェント（Claude Code、Codex、OpenCode、Gemini、.mcp.json）がマシンに設定した MCP サーバーを探すか、その一部を bb にインポートするようユーザーに依頼します。環境のないスレッドは machine（必要に応じて projectPath も）を渡す必要があります。names がなければ、見つかったものを一覧表示するだけです。names があれば、bb はそのサーバーだけを並べた1枚のカードをユーザーに表示し、承認されればインポートします。結果はその後メッセージとして届きます。デフォルトではすべてのプロジェクトのすべてのスレッドが対象で、ユーザーは承認前にカードでこのプロジェクトまたはこのスレッドに絞り込めます。設定が参照する値（キー）はユーザーが入力し、エージェントがコピーすることはありません。",
+  "context": "plugin:mcp-gateway/server · registerTool.description (the agent tool bb_mcp_import_connections, shown under Capabilities on the plugin's page, #342)"
+ },
+ {
+  "en": "Ask the person to sign in to an MCP connection that needs an OAuth sign-in (a call failed with \"needs you to sign in\"). bb shows them a sign-in card in this thread; the result (signed in, or declined) arrives later as a message.",
+  "ja": "OAuth サインインが必要な MCP 接続へのサインインをユーザーに依頼します（呼び出しが \"needs you to sign in\" で失敗した場合）。bb はこのスレッドにサインインカードを表示し、結果（サインイン済み、または拒否）は後でメッセージとして届きます。",
+  "context": "plugin:mcp-gateway/server · registerTool.description (the agent tool bb_mcp_sign_in, shown under Capabilities on the plugin's page, #342)"
+ },
+ {
+  "en": "Ask the person to remove one of bb's MCP connections, with its stored keys and sign-in. bb shows them a card; nothing is removed unless they approve, and the result arrives later as a message.",
+  "ja": "bb の MCP 接続を1つ、保存済みのキーとサインインごと削除するようユーザーに依頼します。bb はカードを表示し、承認されない限り何も削除されません。結果は後でメッセージとして届きます。",
+  "context": "plugin:mcp-gateway/server · registerTool.description (the agent tool bb_mcp_remove_connection, shown under Capabilities on the plugin's page, #342)"
+ },
+ {
+  "en": "List the MCP servers connected to bb (its MCP connections) that this thread can see: short name, name, address and whether each is on for this thread.",
+  "ja": "このスレッドから見える、bb に接続された MCP サーバー（bb の MCP 接続）を一覧表示します。短い名前、名前、アドレス、それぞれがこのスレッドでオンかどうかを示します。",
+  "context": "plugin:mcp-gateway/server · registerTool.description (the agent tool bb_mcp_list_connections, shown under Capabilities on the plugin's page, #342)"
+ },
+ {
+  "en": "Find tools offered by bb's MCP connections. Returns each tool's full name, description and input schema. Leave query out to list every tool. Call a tool you found with bb_mcp_call_tool.",
+  "ja": "bb の MCP 接続が提供するツールを検索します。各ツールの完全な名前、説明、入力スキーマを返します。query を省略するとすべてのツールを一覧表示します。見つけたツールは bb_mcp_call_tool で呼び出します。",
+  "context": "plugin:mcp-gateway/server · registerTool.description (the agent tool bb_mcp_search_tools, shown under Capabilities on the plugin's page, #342)"
+ },
+ {
+  "en": "Call a tool of one of bb's MCP connections by its full name (<connection>__<tool>, as bb_mcp_search_tools returns it). If the server asks the user a question, bb shows it to the user and the result arrives later as a message.",
+  "ja": "bb の MCP 接続のツールを完全な名前（<connection>__<tool>、bb_mcp_search_tools が返す形式）で呼び出します。サーバーがユーザーに質問した場合、bb がそれをユーザーに表示し、結果は後でメッセージとして届きます。",
+  "context": "plugin:mcp-gateway/server · registerTool.description (the agent tool bb_mcp_call_tool, shown under Capabilities on the plugin's page, #342)"
+ },
+ {
+  "en": "Check that bb can reach one MCP connection, and report the server's name, protocol version and tool count, or the error.",
+  "ja": "bb が1つの MCP 接続に到達できるかを確認し、サーバーの名前、プロトコルのバージョン、ツールの数、またはエラーを報告します。",
+  "context": "plugin:mcp-gateway/server · registerTool.description (the agent tool bb_mcp_test_connection, shown under Capabilities on the plugin's page, #342)"
+ },
+ {
+  "en": "Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.",
+  "ja": "複数のサブエージェントを決定的にオーケストレーションするワークフロースクリプトを実行します。ワークフローはバックグラウンドで動作し、このツールは実行 ID と `previewDirective` をすぐに返します。呼び出しが成功すると、エージェントはそのディレクティブを独立した行にちょうど1回出力し（コードブロックには入れません）、BB がチャットに進行状況をライブ表示します。完了通知は呼び出し元のスレッドに送られます。簡潔な要約は `bb workflows status <run-id>` で確認できます。詳しい履歴は、`bb workflows history <run-id> --cursor <call-index> --limit <1-100>` の上限付き JSONL ページを選択したマシン上のファイルにリダイレクトし（マシンのないスレッドには `$BB_THREAD_STORAGE` がありません）、通常のファイルシステムツールでそのファイルを確認します。",
+  "context": "plugin:workflows/server · registerTool.description (the agent tool bb_workflow_run, shown under Capabilities on the plugin's page, #342)"
+ },
+ {
+  "en": "Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {\"value\": ...} to provide the structured output.",
+  "ja": "要求された構造化形式でエージェントの最終的な応答を返します。エージェントは応答の最後に {\"value\": ...} を指定してこのツールを必ずちょうど1回呼び出し、構造化された出力を渡します。",
+  "context": "plugin:workflows/server · registerTool.description (the agent tool bb_workflow_result, shown under Capabilities on the plugin's page, #342)"
+ },
+ {
+  "en": "Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select \"Other\" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add \"(Recommended)\" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional `preview` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect).",
+  "ja": "このツールは、本当にユーザーが下すべき判断でエージェントが行き詰まったときにだけ使います。つまり、依頼内容、コード、妥当なデフォルトのいずれからも決められない判断です。使い方のメモ： - ユーザーはいつでも「その他」を選んで自由に入力できます - multiSelect: true を指定すると、1つの質問で複数の回答を選べます - 特定の選択肢を勧める場合、エージェントはそれをリストの先頭に置き、ラベルの末尾に「(Recommended)」を付けます。これは、ユーザーの回答によってエージェントの次の行動が変わる判断のためのもので、一般的なデフォルトがある選択や、エージェントが自分でコードベースを確認できる事実のためのものではありません。そうした場合、エージェントは妥当な選択肢を選び、応答でそれに触れて先に進みます。プレビュー機能：ユーザーが見比べる必要がある具体的な成果物を示すときは、選択肢の省略可能な `preview` フィールドを使います： - UI のレイアウトやコンポーネントの ASCII モックアップ - 異なる実装を示すコードスニペット - 図のバリエーション - 設定の例。プレビューの内容は等幅のボックス内に Markdown として描画されます。改行を含む複数行のテキストに対応しています。プレビューは選択肢が選ばれるとその下に表示されます。ラベルと説明で十分な単純な好みの質問にはプレビューを使いません。注意：プレビューは単一選択の質問でのみ使えます（multiSelect では使えません）。",
+  "context": "plugin:ask-user-question/server · registerTool.description (the agent tool AskUserQuestion, shown under Capabilities on the plugin's page, #342)"
  }
 ]

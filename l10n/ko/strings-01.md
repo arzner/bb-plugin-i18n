@@ -309,6 +309,9 @@
 | Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server. | 데스크톱 앱을 종료하면 이 컴퓨터의 bb 서버에서 작업 중인 에이전트가 중지될 때 먼저 묻습니다. 이 창이 해당 서버를 사용하는 동안에만 표시됩니다. | SettingsView (description) | `src/bb-0.51-01.json` |
 | Ask for a follow-up. @ to mention files, folders, sections, or threads | 후속 질문하기. @로 파일, 폴더, 섹션, 스레드 멘션 | thread-detail (text) | `src/bb-0.51-01.json` |
 | Ask for changes | 변경 요청 | plugin docs (label) | `src/bb-0.51-08.json` |
+| Ask the person to connect a remote MCP server to bb. bb shows them a card with exactly what will be added; nothing is added until they approve. By default it is for every thread in every project; the card lets the person narrow it to this project or this thread before approving. If the server needs an API key, declare it in secrets and the person types it into a masked form; if it uses OAuth, declare nothing: the person signs in after approving. The result arrives later as a message: do not call again while waiting. | 원격 MCP 서버를 bb에 연결하도록 사용자에게 요청합니다. bb가 추가될 내용을 정확히 보여 주는 카드를 표시하며, 승인하기 전에는 아무것도 추가되지 않습니다. 기본적으로 모든 프로젝트의 모든 스레드에 적용되며, 사용자는 승인하기 전에 카드에서 이 프로젝트나 이 스레드로 범위를 좁힐 수 있습니다. 서버에 API 키가 필요하면 에이전트가 secrets에 선언하고 사용자가 마스킹된 양식에 입력합니다. OAuth를 사용하면 아무것도 선언하지 않으며, 사용자가 승인 후 로그인합니다. 결과는 나중에 메시지로 전달되므로, 기다리는 동안 에이전트는 다시 호출하지 않습니다. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Ask the person to remove one of bb's MCP connections, with its stored keys and sign-in. bb shows them a card; nothing is removed unless they approve, and the result arrives later as a message. | bb의 MCP 연결 하나를 저장된 키와 로그인 정보와 함께 제거하도록 사용자에게 요청합니다. bb가 카드를 표시하며, 승인하지 않으면 아무것도 제거되지 않고 결과는 나중에 메시지로 전달됩니다. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Ask the person to sign in to an MCP connection that needs an OAuth sign-in (a call failed with "needs you to sign in"). bb shows them a sign-in card in this thread; the result (signed in, or declined) arrives later as a message. | OAuth 로그인이 필요한 MCP 연결에 로그인하도록 사용자에게 요청합니다(호출이 "needs you to sign in"으로 실패한 경우). bb가 이 스레드에 로그인 카드를 표시하며, 결과(로그인 완료 또는 거절)는 나중에 메시지로 전달됩니다. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Ask User Question | 사용자에게 질문 | marketplace, plugin ask-user-question, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Asked | 질문함 | plugin ask-user-question, thread-detail (completed, text) | `src/bb-0.51-01.json` |
 | Asked a question | 질문함 | plugin ask-user-question, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.51-11.json` |
@@ -513,6 +516,7 @@
 | Cache hits | 캐시 적중 | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Calendar | 캘린더 | plugin automations (text) | `src/bb-0.52-04.json` |
 | Call a tool by the name \`bb mcp-gateway tools\` shows | \`bb mcp-gateway tools\`에 표시되는 이름으로 도구 호출 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Call a tool of one of bb's MCP connections by its full name (\<connection\>\_\_\<tool\>, as bb\_mcp\_search\_tools returns it). If the server asks the user a question, bb shows it to the user and the result arrives later as a message. | bb의 MCP 연결에 있는 도구를 전체 이름(\<connection\>\_\_\<tool\>, bb\_mcp\_search\_tools가 반환하는 형식)으로 호출합니다. 서버가 사용자에게 질문하면 bb가 사용자에게 질문을 표시하며, 결과는 나중에 메시지로 전달됩니다. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Called an MCP tool | MCP 도구 호출함 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Calling an MCP tool | MCP 도구 호출 중 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
 | Calm, configurable sounds for AI turns and attention events. | AI 턴과 확인이 필요한 이벤트를 위한 차분하고 설정 가능한 소리입니다. |  | `src/bb-0.51-12.json` |
@@ -543,7 +547,7 @@
 | Change a connection | 연결 변경 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | 복제 위치 변경 | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | 폴더 변경 | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.51-01.json` |
-| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | bb의 MCP 연결 하나를 변경합니다. 이 스레드에서 끄기(enabledForThread: false), 이 프로젝트에서 끄기, 도구 끄기는 바로 적용됩니다. 접근 권한을 넓히는 변경(켜기, 도구 다시 켜기, 새 주소, 새 키, 모든 프로젝트로 확장)은 사용자에게 카드로 표시되며 승인한 경우에만 적용됩니다. 결과는 나중에 메시지로 전달됩니다. | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | bb의 MCP 연결 하나를 변경합니다. 이 스레드에서 끄기(enabledForThread: false), 이 프로젝트에서 끄기, 도구 끄기는 바로 적용됩니다. 접근 권한을 넓히는 변경(켜기, 도구 다시 켜기, 새 주소, 새 키, 모든 프로젝트로 확장)은 사용자에게 카드로 표시되며 승인한 경우에만 적용됩니다. 결과는 나중에 메시지로 전달됩니다. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Change routes | 경로 변경 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Change send time | 보낼 시간 변경 | QueuedMessagesList (text) | `src/bb-0.51-01.json` |
 | Change status | 상태 변경 | plugin tasks (mobileTitle) | `src/bb-0.51-08.json` |
@@ -576,6 +580,7 @@
 | Check for desktop releases | 데스크톱 릴리스 확인 | SettingsView (actionLabel) | `src/bb-0.51-01.json` |
 | Check microphone access | 마이크 액세스 확인 | SettingsView (text) | `src/bb-0.51-01.json` |
 | Check that a connection's server answers | 연결된 서버가 응답하는지 확인 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Check that bb can reach one MCP connection, and report the server's name, protocol version and tool count, or the error. | bb가 MCP 연결 하나에 연결할 수 있는지 확인하고, 서버 이름, 프로토콜 버전, 도구 수 또는 오류를 보고합니다. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Check that the destination app is installed. | 대상 앱이 설치되어 있는지 확인하세요. | index (description) | `src/bb-0.51-01.json` |
 | Check the path, then reload. | 경로를 확인한 다음 다시 불러오세요. | ToolsView (text) | `src/bb-0.51-01.json` |
 | Checking | 확인 중 | MachineRenameDialog, plugin environment-project-checkout (text, label) | `src/bb-0.51-01.json` |
@@ -1008,10 +1013,5 @@
 | Couldn't create that folder. | 해당 폴더를 만들 수 없습니다. | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't determine the latest desktop release. | 최신 데스크톱 릴리스를 확인할 수 없습니다. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't dismiss the update result | 업데이트 결과를 닫을 수 없음 | index (text) | `src/bb-0.51-02.json` |
-| Couldn't install. Check your connection and retry. | 설치할 수 없습니다. 연결을 확인하고 다시 시도하세요. | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
-| Couldn't load agent | 에이전트를 불러올 수 없음 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
-| Couldn't load agents | 에이전트를 불러올 수 없음 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
-| Couldn't load automations. | 자동화를 불러올 수 없습니다. | plugin automations (message) | `src/bb-0.52-04.json` |
-| Couldn't load bb connect: | bb connect를 불러오지 못함: | plugin connect (text) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

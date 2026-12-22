@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't install. Check your connection and retry. | 無法安裝。請檢查網路連線後重試。 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
+| Couldn't load agent | 無法載入代理程式 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
+| Couldn't load agents | 無法載入代理程式 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
+| Couldn't load automations. | 無法載入自動化。 | plugin automations (message) | `src/bb-0.52-04.json` |
+| Couldn't load bb connect: | 無法載入 bb connect： | plugin connect (text) | `src/bb-0.52-04.json` |
 | Couldn't load folders. | 無法載入資料夾。 | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load more from skills.sh. | 無法從 skills.sh 載入更多內容。 | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load plugin. | 無法載入外掛。 | ToolsView (message) | `src/bb-0.51-02.json` |
@@ -432,6 +437,7 @@
 | Examples | 範例 | plugin automations, plugin skills, resource-list +1 (label, mobileTitle) | `src/bb-0.51-02.json` |
 | Exchanging authorization code for an API key... | 正在用授權碼換取 API 金鑰… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Exchanging authorization code for tokens... | 正在用授權碼換取權杖… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``執行一個以確定性方式協調多個子代理程式的工作流程指令碼。工作流程在背景執行——此工具會立即傳回執行 ID 和 `previewDirective`。呼叫成功後，代理程式會將該指令區塊單獨成行輸出恰好一次（不放在程式碼區塊中），讓 BB 在聊天中即時顯示進度。完成通知會傳送到發起工作流程的對話。`bb workflows status <run-id>` 提供簡要摘要。如需詳細歷程記錄，將 `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` 的一頁有上限的 JSONL 重新導向到所選機器上的檔案（沒有機器的對話沒有 `$BB_THREAD_STORAGE`），然後用一般的檔案系統工具檢視該檔案。`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | 執行環境 | plugin tasks (aria-label, label) | `src/bb-0.51-08.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | 執行設定已變更；已重建 Claude 工作階段以套用這些設定。 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Exercise and inspect bb plugin API surfaces during development. | 在開發期間試用和檢查 bb 外掛 API 介面。 | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-08.json` |
@@ -695,6 +701,8 @@
 | Find in page | 在頁面中尋找 | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/bb-0.51-03.json` |
 | Find in terminal | 在終端機中尋找 | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.51-03.json` |
 | Find in window | 在視窗中尋找 | app-command-metadata (text) | `src/bb-0.51-03.json` |
+| Find the MCP servers other agents (Claude Code, Codex, OpenCode, Gemini, .mcp.json) have configured on a machine. A thread without an environment must pass machine (and optionally projectPath). or ask the person to import some into bb. Without names it only lists what it found. With names bb shows the person one card listing exactly those servers and imports them if they approve; the result then arrives later as a message. By default it is for every thread in every project; the card lets the person narrow it to this project or this thread before approving. Values the configs reference (keys) are entered by the person, never copied by you. | 尋找其他代理程式（Claude Code、Codex、OpenCode、Gemini、.mcp.json）在某台機器上設定的 MCP 伺服器，或請使用者將其中一些匯入 bb。沒有環境的對話必須傳入 machine（可選擇再傳入 projectPath）。不帶 names 時只列出找到的內容。帶 names 時，bb 會向使用者顯示一張卡片，準確列出這些伺服器，並在使用者核准後匯入；結果隨後會以訊息送達。預設情況下，這些連線適用於所有專案中的所有對話；使用者可以在核准前透過卡片將其限定為此專案或此對話。設定中參照的值（金鑰）由使用者輸入，代理程式從不複製。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Find tools offered by bb's MCP connections. Returns each tool's full name, description and input schema. Leave query out to list every tool. Call a tool you found with bb\_mcp\_call\_tool. | 尋找 bb 的 MCP 連線提供的工具。傳回每個工具的完整名稱、描述和輸入結構描述。省略 query 即可列出所有工具。找到的工具以 bb\_mcp\_call\_tool 呼叫。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Find, identify, organize, or archive threads. | 尋找、識別、整理或封存對話。 | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Finding files | 正在尋找檔案 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Finish | 完成 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1003,14 +1011,5 @@
 | Installing plugin… | 正在安裝外掛… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
 | Installing… | 正在安裝… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
 | Installs | 安裝量 | ToolsView (most-installed) | `src/bb-0.51-03.json` |
-| Installs itself when you're idle | 在你閒置時自動安裝 | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
-| Installs when bb restarts | 在 bb 重新啟動時安裝 | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
-| Instructions | 指令 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
-| IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
-| Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
-| Interface | 介面 | SettingsView (title) | `src/bb-0.51-03.json` |
-| Interrupt (Control C) | 中斷（Control C） | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
-| interrupted | 已中斷<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
-| Interrupted fetch: | 取得被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

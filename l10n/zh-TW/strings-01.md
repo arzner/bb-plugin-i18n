@@ -309,6 +309,9 @@
 | Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server. | 如果結束桌面應用程式會使這台電腦 bb 伺服器上的代理程式停止工作，先詢問。僅在此視窗使用該伺服器時顯示。 | SettingsView (description) | `src/bb-0.51-01.json` |
 | Ask for a follow-up. @ to mention files, folders, sections, or threads | 繼續追問。輸入 @ 可提及檔案、資料夾、區段或對話 | thread-detail (text) | `src/bb-0.51-01.json` |
 | Ask for changes | 請求修改 | plugin docs (label) | `src/bb-0.51-08.json` |
+| Ask the person to connect a remote MCP server to bb. bb shows them a card with exactly what will be added; nothing is added until they approve. By default it is for every thread in every project; the card lets the person narrow it to this project or this thread before approving. If the server needs an API key, declare it in secrets and the person types it into a masked form; if it uses OAuth, declare nothing: the person signs in after approving. The result arrives later as a message: do not call again while waiting. | 請使用者將遠端 MCP 伺服器連線到 bb。bb 會向使用者顯示一張卡片，準確列出將要新增的內容；在使用者核准之前不會新增任何內容。預設情況下，該連線適用於所有專案中的所有對話；使用者可以在核准前透過卡片將其限定為此專案或此對話。如果伺服器需要 API 金鑰，代理程式會在 secrets 中宣告，使用者在遮蔽輸入的表單中鍵入；如果伺服器使用 OAuth，則無需宣告：使用者在核准後登入。結果稍後會以訊息送達：等待期間代理程式不會再次呼叫。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Ask the person to remove one of bb's MCP connections, with its stored keys and sign-in. bb shows them a card; nothing is removed unless they approve, and the result arrives later as a message. | 請使用者移除 bb 的一個 MCP 連線及其儲存的金鑰和登入資訊。bb 會向使用者顯示一張卡片；未經使用者核准不會移除任何內容，結果稍後會以訊息送達。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Ask the person to sign in to an MCP connection that needs an OAuth sign-in (a call failed with "needs you to sign in"). bb shows them a sign-in card in this thread; the result (signed in, or declined) arrives later as a message. | 請使用者登入需要 OAuth 登入的 MCP 連線（某次呼叫因 "needs you to sign in" 而失敗）。bb 會在此對話中向使用者顯示登入卡片；結果（已登入或已拒絕）稍後會以訊息送達。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Ask User Question | 向使用者提問 | marketplace, plugin ask-user-question, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Asked | 已提問 | plugin ask-user-question, thread-detail (completed, text) | `src/bb-0.51-01.json` |
 | Asked a question | 提了一個問題 | plugin ask-user-question, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.51-11.json` |
@@ -513,6 +516,7 @@
 | Cache hits | 快取命中 | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Calendar | 行事曆 | plugin automations (text) | `src/bb-0.52-04.json` |
 | Call a tool by the name \`bb mcp-gateway tools\` shows | 依 \`bb mcp-gateway tools\` 顯示的名稱呼叫工具 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Call a tool of one of bb's MCP connections by its full name (\<connection\>\_\_\<tool\>, as bb\_mcp\_search\_tools returns it). If the server asks the user a question, bb shows it to the user and the result arrives later as a message. | 依完整名稱（\<connection\>\_\_\<tool\>，即 bb\_mcp\_search\_tools 傳回的形式）呼叫 bb 某個 MCP 連線的工具。如果伺服器向使用者提問，bb 會將問題顯示給使用者，結果稍後會以訊息送達。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Called an MCP tool | 已呼叫 MCP 工具 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Calling an MCP tool | 正在呼叫 MCP 工具 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
 | Calm, configurable sounds for AI turns and attention events. | 為 AI 回合和需要注意的事件提供平和、可設定的提示音。 |  | `src/bb-0.51-12.json` |
@@ -543,7 +547,7 @@
 | Change a connection | 變更連線 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | 變更 clone 位置 | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | 變更資料夾 | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.51-01.json` |
-| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | 修改 bb 的一個 MCP 連線。為此對話關閉（enabledForThread: false）、為此專案關閉以及關閉工具會立即生效。任何擴大存取權限的操作（開啟、重新開啟某個工具、新位址、新金鑰、擴展到所有專案）都會以卡片形式顯示給使用者，只有在使用者核准後才會執行；結果稍後會以訊息送達。 | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | 修改 bb 的一個 MCP 連線。為此對話關閉（enabledForThread: false）、為此專案關閉以及關閉工具會立即生效。任何擴大存取權限的操作（開啟、重新開啟某個工具、新位址、新金鑰、擴展到所有專案）都會以卡片形式顯示給使用者，只有在使用者核准後才會執行；結果稍後會以訊息送達。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Change routes | 變更路由 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Change send time | 變更傳送時間 | QueuedMessagesList (text) | `src/bb-0.51-01.json` |
 | Change status | 變更狀態 | plugin tasks (mobileTitle) | `src/bb-0.51-08.json` |
@@ -576,6 +580,7 @@
 | Check for desktop releases | 檢查桌面版新版本 | SettingsView (actionLabel) | `src/bb-0.51-01.json` |
 | Check microphone access | 檢查麥克風權限 | SettingsView (text) | `src/bb-0.51-01.json` |
 | Check that a connection's server answers | 檢查連線的伺服器是否回應 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Check that bb can reach one MCP connection, and report the server's name, protocol version and tool count, or the error. | 檢查 bb 能否連上某個 MCP 連線，並回報伺服器名稱、通訊協定版本和工具數量，或回報錯誤。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Check that the destination app is installed. | 請檢查目標應用程式是否已安裝。 | index (description) | `src/bb-0.51-01.json` |
 | Check the path, then reload. | 檢查路徑，然後重新載入。 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Checking | 正在檢查 | MachineRenameDialog, plugin environment-project-checkout (text, label) | `src/bb-0.51-01.json` |
@@ -1008,10 +1013,5 @@
 | Couldn't create that folder. | 無法建立該資料夾。 | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't determine the latest desktop release. | 無法確定最新的桌面版本。 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't dismiss the update result | 無法關閉更新結果 | index (text) | `src/bb-0.51-02.json` |
-| Couldn't install. Check your connection and retry. | 無法安裝。請檢查網路連線後重試。 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
-| Couldn't load agent | 無法載入代理程式 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
-| Couldn't load agents | 無法載入代理程式 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
-| Couldn't load automations. | 無法載入自動化。 | plugin automations (message) | `src/bb-0.52-04.json` |
-| Couldn't load bb connect: | 無法載入 bb connect： | plugin connect (text) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

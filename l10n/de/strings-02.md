@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Collapse background agents | Hintergrund-Agents einklappen |  | `src/bb-0.52-templates.json` |
+| Collapse background commands | Hintergrundbefehle einklappen |  | `src/bb-0.52-templates.json` |
+| Collapse background scripts | Hintergrundskripte einklappen |  | `src/bb-0.52-templates.json` |
+| Collapse changed files | Geänderte Dateien einklappen | plugin git (collapseLabel) | `src/bb-0.50-30.json` |
+| Collapse environment unavailable | Einklappen: Umgebung nicht verfügbar |  | `src/bb-0.52-templates.json` |
 | Collapse finished turns | Abgeschlossene Runden einklappen | SettingsView (text) | `src/bb-0.50-20.json` |
 | Collapse machine cleanup failed | Einklappen: Aufräumen des Rechners fehlgeschlagen |  | `src/bb-0.52-templates.json` |
 | Collapse machine removal in progress | Einklappen: Rechner wird entfernt |  | `src/bb-0.52-templates.json` |
@@ -827,6 +832,7 @@
 | Examples | Beispiele | plugin automations, plugin skills, resource-list +1 (label, mobileTitle) | `src/bb-0.50-26.json` |
 | Exchanging authorization code for an API key... | Autorisierungscode wird gegen einen API-Schlüssel getauscht… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Exchanging authorization code for tokens... | Autorisierungscode wird gegen Tokens getauscht… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``Führt ein Workflow-Skript aus, das mehrere Subagents deterministisch steuert. Workflows laufen im Hintergrund — dieses Tool kehrt sofort mit einer Lauf-ID und einer `previewDirective` zurück. Nach einem erfolgreichen Aufruf gibt der Agent diese Direktive genau einmal in einer eigenen Zeile aus (nicht in einem Codeblock), damit BB den Fortschritt live im Chat zeigt. Eine Benachrichtigung über den Abschluss geht an den Thread, aus dem der Workflow gestartet wurde. `bb workflows status <run-id>` liefert eine kompakte Zusammenfassung. Für den ausführlichen Verlauf wird eine begrenzte JSONL-Seite von `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` in eine Datei auf einem ausgewählten Rechner umgeleitet (Threads ohne Rechner haben kein `$BB_THREAD_STORAGE`); danach wird die Datei mit den üblichen Dateisystem-Tools untersucht.`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | Ausführungsumgebung | plugin tasks (aria-label, label) | `src/bb-0.50-34.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | Ausführungseinstellungen geändert; die Claude-Sitzung wurde neu aufgebaut, um sie anzuwenden. | plugin provider-claude-code (reason) | `src/bb-0.50-36.json` |
 | Exercise and inspect bb plugin API surfaces during development. | Probiere die API-Oberflächen für bb-Plugins während der Entwicklung aus und untersuche sie. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.50-27.json` |
@@ -1004,11 +1010,5 @@
 | Failed to reorder pinned thread. | Reihenfolge des angehefteten Threads konnte nicht geändert werden. | plugin thread-list (fallbackMessage) | `src/bb-0.50-35.json` |
 | Failed to reorder pinned threads. | Angeheftete Threads konnten nicht umsortiert werden. |  | `src/bb-0.50-08.json` |
 | Failed to reorder project. | Projekt konnte nicht umsortiert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
-| Failed to reorder queued message | Nachricht in der Warteschlange konnte nicht verschoben werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
-| Failed to reorder queued message. | Nachricht in der Warteschlange konnte nicht verschoben werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to resolve pending interaction | Ausstehende Interaktion konnte nicht aufgelöst werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
-| Failed to resolve pending interaction. | Ausstehende Interaktion konnte nicht aufgelöst werden. | thread-detail (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to resolve plan review | Plan-Review konnte nicht abgeschlossen werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
-| Failed to restore archived threads | Archivierte Threads konnten nicht wiederhergestellt werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,14 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML ファイルのインライン可視化は、参照する画像、スタイルシート、スクリプト、メディアを一緒に運ぶため、bb connect 経由で bb を使うときも読み込まれます。ファイルが多いか大きいページは表示に時間がかかります。 | SettingsView (description) | `src/bb-0.52-01.json` |
+| inline-vis code blocks | inline-vis コードブロック |  | `src/bb-0.51-11.json` |
+| Input device | 入力デバイス | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Insert | 挿入 | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-08.json` |
+| Inspect and manage BB through the CLI. | CLI で BB を確認・管理します。 | plugin bb-guide (description) | `src/bb-0.51-10.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | マシンのストレージを確認し、古いスレッドを自動でアーカイブ、コールドストレージに移動、または削除します。 | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-08.json` |
+| Inspect or control the computers bb runs on. | bb が動作しているコンピューターを確認・操作します。 | index, marketplace (description) | `src/bb-0.51-03.json` |
+| Install | インストール | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
 | Install a compatible version. | 互換性のあるバージョンをインストールしてください。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | bb CLI スキルをインストール | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install date unavailable | インストール日は不明です | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -162,6 +170,7 @@
 | List the connections of this project, each on or off there | このプロジェクトの接続と、それぞれのオン/オフを一覧表示 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the connections of this thread, each on or off there | このスレッドの接続と、それぞれのオン/オフを一覧表示 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the header names still missing from an imported connection (no scan) | インポートした接続でまだ不足しているヘッダー名を一覧表示（スキャンなし） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| List the MCP servers connected to bb (its MCP connections) that this thread can see: short name, name, address and whether each is on for this thread. | このスレッドから見える、bb に接続された MCP サーバー（bb の MCP 接続）を一覧表示します。短い名前、名前、アドレス、それぞれがこのスレッドでオンかどうかを示します。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | List the MCP servers connected to bb, or which are on in one project or thread | bb に接続された MCP サーバー、または特定のプロジェクトやスレッドでオンになっているものを一覧表示 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | List the threads after this thread ID, the last one of the previous page | このスレッド ID（前のページの最後のもの）より後のスレッドを一覧表示 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | List the tools agents can call | エージェントが呼び出せるツールを一覧表示 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
@@ -1006,14 +1015,5 @@
 | Personalize how bb looks and feels. | bb の見た目と使い心地をカスタマイズします。 | index, marketplace (description) | `src/bb-0.51-04.json` |
 | Phases | フェーズ | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Phone paired | スマートフォンをペアリングしました | plugin connect (text) | `src/bb-0.52-03.json` |
-| Pi provider | Pi プロバイダー | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
-| Pick a different destination, or use the existing-folder option to point at what's already there. | 別の保存先を選ぶか、「既存のフォルダー」オプションで既存のフォルダーを指定してください。 | root-compose (text) | `src/bb-0.51-04.json` |
-| Pick a time in the future. | 未来の時刻を選んでください。 | plugin-frontend (text) | `src/bb-0.51-04.json` |
-| Pick a time within the next year. | 1年以内の時刻を選んでください。 | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-04.json` |
-| Pick an environment | 環境を選択 | root-compose (label) | `src/bb-0.51-04.json` |
-| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | スケジュールのフラグを1つと実行モードを1つ選んでください：エージェント（--prompt）またはスクリプト（--script または --script-file）。--provider と --model を省略すると、呼び出し元のスレッド、プロジェクト、またはユーザー/プロバイダーの既定値を引き継ぎます。 | plugin automations (description) | `src/bb-0.52-02.json` |
-| Pick them. | プロジェクトを選択します。 | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
-| Pin | ピン留め | index (label, title) | `src/bb-0.51-04.json` |
-| Pin or unpin the focused thread. | フォーカス中のスレッドをピン留め、またはピン留めを解除します。 | app-command-metadata (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

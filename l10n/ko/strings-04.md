@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin cache is already clean | 플러그인 캐시가 이미 정리되어 있습니다 | index (text) | `src/bb-0.51-05.json` |
+| Plugin categories | 플러그인 카테고리 | ToolsView (aria-label) | `src/bb-0.51-05.json` |
+| Plugin commands | 플러그인 명령 | SettingsView (label) | `src/bb-0.51-05.json` |
+| Plugin details | 플러그인 세부 정보 | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-05.json` |
+| Plugin Development | 플러그인 개발 | marketplace (displayName) | `src/bb-0.51-09.json` |
+| Plugin dispatch hook failed | 플러그인 디스패치 후크 실패 | index (title) | `src/bb-0.51-05.json` |
+| Plugin examples | 플러그인 예시 | ToolsView (tablistLabel) | `src/bb-0.51-05.json` |
+| Plugin files are missing. | 플러그인 파일이 없습니다. | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin Guide is unavailable in the catalog. | 카탈로그에서 Plugin Guide를 사용할 수 없습니다. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin install cancelled | 플러그인 설치 취소됨 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin installation failed | 플러그인 설치 실패 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin installation queued | 플러그인 설치가 대기열에 추가됨 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
@@ -997,14 +1006,5 @@
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 주간 할당량이 가장 먼저 초기화되는 계정부터 시작하여 사라지기 전에 사용합니다. 초기화 시점을 알 수 없는 계정은 마지막입니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | 활성 대화가 가장 적은 계정부터 시작하고, 그다음은 남은 주간 할당량이 가장 많은 계정입니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Start side chat | 사이드 채팅 시작 | plugin side-chat (title) | `src/bb-0.51-10.json` |
-| Start terminal | 터미널 시작 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
-| Start thread | 스레드 시작 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
-| Start using bb | bb 사용 시작 | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
-| Start voice input | 음성 입력 시작 | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-06.json` |
-| Start voice input · Right-click for voice preferences | 음성 입력 시작 · 음성 설정은 마우스 오른쪽 단추 클릭 | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| Start writing… | 작성 시작… | plugin docs (placeholder) | `src/bb-0.51-10.json` |
-| Started | 시작됨 | plugin workflows (text) | `src/bb-0.51-10.json` |
-| Started background command | 백그라운드 명령 시작함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Started workflow | 워크플로 시작함 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -411,6 +411,9 @@
 | Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server. | Спрашивать, если выход из приложения для ПК остановит агентов, работающих на сервере bb этого компьютера. Показывается, только пока это окно использует этот сервер. | SettingsView (description) | `src/bb-0.51.json` |
 | Ask for a follow-up. @ to mention files, folders, sections, or threads | Задай уточняющий вопрос. @ — упомянуть файлы, папки, разделы или треды | thread-detail (text) | `core.json` |
 | Ask for changes | Попросить изменения | plugin docs (label) | `src/bb-0.50-plugins.json` |
+| Ask the person to connect a remote MCP server to bb. bb shows them a card with exactly what will be added; nothing is added until they approve. By default it is for every thread in every project; the card lets the person narrow it to this project or this thread before approving. If the server needs an API key, declare it in secrets and the person types it into a masked form; if it uses OAuth, declare nothing: the person signs in after approving. The result arrives later as a message: do not call again while waiting. | Просит пользователя подключить к bb удалённый MCP-сервер. bb показывает ему карточку с тем, что именно будет добавлено; ничего не добавляется, пока он не одобрит. По умолчанию подключение действует для всех тредов во всех проектах; в карточке пользователь может до одобрения сузить его до этого проекта или этого треда. Если серверу нужен ключ API, агент объявляет его в secrets, и пользователь вводит его в форму со скрытым вводом; если сервер использует OAuth, объявлять ничего не нужно: пользователь входит после одобрения. Результат придёт позже сообщением: пока его нет, агент не вызывает инструмент повторно. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Ask the person to remove one of bb's MCP connections, with its stored keys and sign-in. bb shows them a card; nothing is removed unless they approve, and the result arrives later as a message. | Просит пользователя удалить одно из MCP-подключений bb вместе с сохранёнными ключами и входом. bb показывает ему карточку; без его одобрения ничего не удаляется, а результат придёт позже сообщением. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Ask the person to sign in to an MCP connection that needs an OAuth sign-in (a call failed with "needs you to sign in"). bb shows them a sign-in card in this thread; the result (signed in, or declined) arrives later as a message. | Просит пользователя войти в MCP-подключение, которому нужен вход через OAuth (вызов завершился ошибкой "needs you to sign in"). bb показывает ему карточку входа в этом треде; результат (вход выполнен или отклонён) придёт позже сообщением. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Ask User Question | Вопрос пользователю | marketplace, plugin ask-user-question, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `core.json` |
 | Ask which skill or flow fits your situation. A router over the skills in this repo. | Спроси, какой навык или сценарий подходит для твоей ситуации. Это маршрутизатор по навыкам в этом репозитории. |  | `src/wave2-04.json` |
 | Asked | Спросил | plugin ask-user-question, thread-detail (completed, text) | `src/bb-0.50.json` |
@@ -680,6 +683,7 @@
 | Cache the result for a few seconds, then refetch. | Кэшировать результат несколько секунд, затем запросить заново. |  | `src/wave2-04.json` |
 | Calendar | Календарь | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Call a tool by the name \`bb mcp-gateway tools\` shows | Вызвать инструмент по имени, которое показывает \`bb mcp-gateway tools\` | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Call a tool of one of bb's MCP connections by its full name (\<connection\>\_\_\<tool\>, as bb\_mcp\_search\_tools returns it). If the server asks the user a question, bb shows it to the user and the result arrives later as a message. | Вызывает инструмент одного из MCP-подключений bb по полному имени (\<connection\>\_\_\<tool\>, как его возвращает bb\_mcp\_search\_tools). Если сервер задаёт пользователю вопрос, bb показывает его пользователю, а результат придёт позже сообщением. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Called an MCP tool | Вызван инструмент MCP | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Calling an MCP tool | Вызов инструмента MCP | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
 | Calm, configurable sounds for AI turns and attention events. | Спокойные настраиваемые звуки для ходов агента и событий, требующих внимания. |  | `core.json` |
@@ -718,7 +722,7 @@
 | Change a connection | Изменить подключение | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | Изменить папку для клона | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | Сменить папку | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.50.json` |
-| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | Изменяет одно из MCP-подключений bb. Выключение для этого треда (enabledForThread: false), выключение для этого проекта и выключение инструментов выполняются сразу. Всё, что даёт больше доступа (включение, повторное включение инструмента, новый адрес, новые ключи, перенос на все проекты), показывается пользователю карточкой и выполняется, только если он одобрит; результат придёт позже сообщением. | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | Изменяет одно из MCP-подключений bb. Выключение для этого треда (enabledForThread: false), выключение для этого проекта и выключение инструментов выполняются сразу. Всё, что даёт больше доступа (включение, повторное включение инструмента, новый адрес, новые ключи, перенос на все проекты), показывается пользователю карточкой и выполняется, только если он одобрит; результат придёт позже сообщением. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Change routes | Изменить маршруты | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Change send time | Изменить время отправки | QueuedMessagesList (text) | `src/bb-0.50.json` |
 | Change status | Изменить статус | plugin tasks (mobileTitle) | `src/bb-0.50-plugins.json` |
@@ -756,6 +760,7 @@
 | Check for updates | Проверить обновления |  | `src/wave2-02.json` |
 | Check microphone access | Проверить доступ к микрофону | SettingsView (text) | `src/wave5.json` |
 | Check that a connection's server answers | Проверить, отвечает ли сервер подключения | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Check that bb can reach one MCP connection, and report the server's name, protocol version and tool count, or the error. | Проверяет, что bb может связаться с одним MCP-подключением, и сообщает имя сервера, версию протокола и число инструментов или ошибку. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Check that the destination app is installed. | Проверь, что приложение назначения установлено. | index (description) | `src/bb-0.50.json` |
 | Check the path, then reload. | Проверь путь и перезагрузи. | ToolsView (text) | `src/bb-0.50.json` |
 | Checked for blockers | Проверил наличие блокеров |  | `src/wave2-04.json` |
@@ -1009,10 +1014,5 @@
 | Closed Pull Request | Закрытый пул-реквест |  | `src/batch2.json` |
 | Closing agent | Закрывает агента | plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |
 | Cloud | Облако | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
-| Cloud (detected) | Облако (автоопределение) |  | `src/bb-0.52-02.json` |
-| Code | *kept in English on purpose* | plugin-frontend, thread-and-compose (text) | `src/wave2-08.json` |
-| Code \& Reviews | Код и ревью | marketplace (displayName) | `src/bb-0.50-plugins.json` |
-| Code block | Блок кода | plugin tasks (label) | `src/bb-0.50-plugins.json` |
-| Code expired | Срок действия кода истёк | SettingsView, plugin connect (text) | `src/batch2.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

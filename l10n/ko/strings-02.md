@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't install. Check your connection and retry. | 설치할 수 없습니다. 연결을 확인하고 다시 시도하세요. | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
+| Couldn't load agent | 에이전트를 불러올 수 없음 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
+| Couldn't load agents | 에이전트를 불러올 수 없음 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
+| Couldn't load automations. | 자동화를 불러올 수 없습니다. | plugin automations (message) | `src/bb-0.52-04.json` |
+| Couldn't load bb connect: | bb connect를 불러오지 못함: | plugin connect (text) | `src/bb-0.52-04.json` |
 | Couldn't load folders. | 폴더를 불러올 수 없습니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load more from skills.sh. | skills.sh에서 더 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load plugin. | 플러그인을 불러올 수 없습니다. | ToolsView (message) | `src/bb-0.51-02.json` |
@@ -432,6 +437,7 @@
 | Examples | 예시 | plugin automations, plugin skills, resource-list +1 (label, mobileTitle) | `src/bb-0.51-02.json` |
 | Exchanging authorization code for an API key... | 인증 코드를 API 키로 교환하는 중… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Exchanging authorization code for tokens... | 인증 코드를 토큰으로 교환하는 중… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``여러 하위 에이전트를 결정론적으로 조율하는 워크플로 스크립트를 실행합니다. 워크플로는 백그라운드에서 실행되며, 이 도구는 실행 ID와 `previewDirective`를 즉시 반환합니다. 호출이 성공하면 에이전트는 그 디렉티브를 별도의 줄에 정확히 한 번 출력하며(코드 블록 안이 아님), 그러면 BB가 채팅에 진행 상황을 실시간으로 표시합니다. 완료 알림은 워크플로를 시작한 스레드로 전송됩니다. `bb workflows status <run-id>`는 간단한 요약을 제공합니다. 자세한 기록은 `bb workflows history <run-id> --cursor <call-index> --limit <1-100>`의 크기가 제한된 JSONL 페이지를 선택한 머신의 파일로 리디렉션한 다음(머신이 없는 스레드에는 `$BB_THREAD_STORAGE`가 없음), 일반 파일 시스템 도구로 그 파일을 살펴봅니다.`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | 실행 환경 | plugin tasks (aria-label, label) | `src/bb-0.51-08.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | 실행 설정이 변경되어 이를 적용하도록 Claude 세션을 다시 만들었습니다. | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Exercise and inspect bb plugin API surfaces during development. | 개발 중에 bb 플러그인 API 화면 요소를 실행하고 살펴봅니다. | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-08.json` |
@@ -695,6 +701,8 @@
 | Find in page | 페이지에서 찾기 | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/bb-0.51-03.json` |
 | Find in terminal | 터미널에서 찾기 | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.51-03.json` |
 | Find in window | 창에서 찾기 | app-command-metadata (text) | `src/bb-0.51-03.json` |
+| Find the MCP servers other agents (Claude Code, Codex, OpenCode, Gemini, .mcp.json) have configured on a machine. A thread without an environment must pass machine (and optionally projectPath). or ask the person to import some into bb. Without names it only lists what it found. With names bb shows the person one card listing exactly those servers and imports them if they approve; the result then arrives later as a message. By default it is for every thread in every project; the card lets the person narrow it to this project or this thread before approving. Values the configs reference (keys) are entered by the person, never copied by you. | 다른 에이전트(Claude Code, Codex, OpenCode, Gemini, .mcp.json)가 머신에 구성한 MCP 서버를 찾거나, 그중 일부를 bb로 가져오도록 사용자에게 요청합니다. 환경이 없는 스레드는 machine(필요하면 projectPath도)을 전달해야 합니다. names가 없으면 찾은 항목을 나열하기만 합니다. names가 있으면 bb가 바로 그 서버들을 나열한 카드 한 장을 사용자에게 표시하고, 승인하면 가져옵니다. 결과는 그 후 메시지로 전달됩니다. 기본적으로 모든 프로젝트의 모든 스레드에 적용되며, 사용자는 승인하기 전에 카드에서 이 프로젝트나 이 스레드로 범위를 좁힐 수 있습니다. 구성에서 참조하는 값(키)은 사용자가 입력하며, 에이전트가 복사하지 않습니다. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Find tools offered by bb's MCP connections. Returns each tool's full name, description and input schema. Leave query out to list every tool. Call a tool you found with bb\_mcp\_call\_tool. | bb의 MCP 연결이 제공하는 도구를 찾습니다. 각 도구의 전체 이름, 설명, 입력 스키마를 반환합니다. query를 생략하면 모든 도구를 나열합니다. 찾은 도구는 bb\_mcp\_call\_tool로 호출합니다. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Find, identify, organize, or archive threads. | 스레드를 찾고, 식별하고, 정리하거나 보관합니다. | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Finding files | 파일 찾는 중 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Finish | 완료 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1003,14 +1011,5 @@
 | Installing plugin… | 플러그인 설치 중… | PluginInstallJobsHost (text) | `src/bb-0.51-03.json` |
 | Installing… | 설치하는 중… | OnboardingFirstRun, SettingsView, ToolsView +1 (busyLabel, text, running) | `src/bb-0.51-03.json` |
 | Installs | 설치 수 | ToolsView (most-installed) | `src/bb-0.51-03.json` |
-| Installs itself when you're idle | 사용하지 않을 때 스스로 설치됨 | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
-| Installs when bb restarts | bb를 다시 시작하면 설치됨 | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
-| Instructions | 지침 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
-| IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
-| Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
-| Interface | 인터페이스 | SettingsView (title) | `src/bb-0.51-03.json` |
-| Interrupt (Control C) | 중단(Control C) | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
-| interrupted | 중단<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
-| Interrupted fetch: | 가져오기 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
