@@ -120,7 +120,7 @@
 | Accessing bb from your phone | Доступ к bb с телефона |  | `src/bb-0.50.json` |
 | Account id | ID аккаунта | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | Account Pooler | *same as English* | plugin account-pool, plugin bb-harness (label, name) | `src/bb-0.50-plugins.json` |
-| Account Pooler \[Experimental\] | Account Pooler \[Экспериментально\] | marketplace, plugin account-pool, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave6.json` |
+| Account Pooler \[Experimental\] | Account Pooler \[Эксперимент\] | marketplace, plugin account-pool, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/wave6.json` |
 | Account Pooler, push notifications, and a new plugin catalog | Account Pooler, push-уведомления и новый каталог плагинов | SettingsView (headline) | `src/bb-0.50.json` |
 | Account priority | Приоритет аккаунта | plugin account-pool (aria-label) | `src/bb-0.50-plugins.json` |
 | Account selection | Выбор аккаунта | plugin account-pool (label, triggerAriaLabel) | `src/bb-0.52-04.json` |

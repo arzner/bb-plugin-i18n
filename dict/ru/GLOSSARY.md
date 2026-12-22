@@ -220,7 +220,10 @@ everywhere, also inside a sentence or a notice of bb's.
 Kept in English (product names): bb account, bb cloud AI, bb connect, bb harness,
 Account Pooler, BB guide, Plugin Guide, Modal Sandbox, BB Official, Tailscale
 (and Tailscale Serve, Funnel, MagicDNS). Only a
-tag next to a product name is translated: «Modal Sandbox [Экспериментально]».
+tag next to a product name is translated: «Modal Sandbox [Эксперимент]». The
+tag is a noun, «Эксперимент», also where bb shows it apart as a badge next to
+the name: the badge is about 90 px wide (Settings → Plugins, the page header
+on a phone), and «Экспериментальный» does not fit (#328).
 Third-party plugin names (Lanes, Headroom, Monaco, Noema, …) stay as they are.
 
 The settings section of this plugin keeps the English word so a lost user

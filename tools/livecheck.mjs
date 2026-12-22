@@ -13,6 +13,21 @@
  * drawer and the long-press menu of a thread row. The phone numbers are
  * reported apart (`compact` in report.json, `<code>@390` in report.md).
  *
+ * Before the screens the throwaway bb gets what the settings of two
+ * experiments need (EXPERIMENTS in tools/livecheck-screens.mjs, #328): the
+ * bb harness experiment, the Account Pooler plugin and a token of the
+ * pool for its machine. On their routes the check does more than look
+ * (ROUTE_STEPS): it opens Account Pooler's "Advanced" section before
+ * scoring the page and expects the threshold and the token's row there,
+ * opens the single-select menus of both pages (each menu a screen of its
+ * own, `<screen>-<name>`), picks each option once to check the trigger's
+ * fixed width for clipped labels, picks the option selected before again and
+ * reloads the page to see it back, and opens the API key form of bb
+ * harness's first provider that takes a key (nothing is saved). On a bb given
+ * with --base neither experiment is turned on, no pool token is minted and
+ * no option is picked; its agent threads and dialogs (and the plugins they
+ * enable) still run there unless --no-threads.
+ *
  * With agent threads, after every screen of every language, it opens bb's
  * dialogs and menus in each language (tools/livecheck-dialogs.mjs): thread
  * delete and archive dialogs, the same for two threads, the Monaco editor's
@@ -96,13 +111,21 @@ import {
   resolveCommand,
 } from "./livecheck-dialogs.mjs";
 import {
+  EXPERIMENTS,
   LAYOUTS,
+  OPEN_MENUS,
+  exactText,
+  menuItems,
+  readSelect,
+  spellingsOf,
   PHONE_HEADER_SELECTOR,
   coveringOverlay,
   overlaysFor,
   PHONE_WIDTH,
   pageScript,
+  routeSteps,
   screenRoutes,
+  cssString,
   slug,
   approvalLineEntries,
   listSources,
@@ -529,6 +552,42 @@ function threadState(id) {
   }
 }
 
+/**
+ * Turns on the experiments whose settings are among the screens
+ * (EXPERIMENTS, #328), in the throwaway bb only. Whatever does not switch on
+ * is a problem: those screens would show something else.
+ */
+function turnOnExperiments() {
+  const failure = (error) => String(error?.stderr ?? error).split("\n")[0].slice(0, 160);
+  for (const key of EXPERIMENTS.experiments) {
+    try {
+      bbCli(["settings", "experiment", key, "true"], { stdio: "ignore" });
+      log(`experiment ${key}: on`);
+    } catch (error) {
+      problem(`experiment ${key} not turned on: ${failure(error)}`);
+    }
+  }
+  for (const id of EXPERIMENTS.plugins) {
+    try {
+      bbCli(["plugin", "enable", id], { stdio: "ignore" });
+      log(`plugin ${id}: enabled`);
+    } catch (error) {
+      problem(`plugin ${id} not enabled: ${failure(error)}`);
+    }
+  }
+  // The pool's "Machine tokens" list gets a row: a token of this bb's own
+  // machine, minted here and never used. The pool gets no account: one would
+  // need a real login, and every Claude Code thread would go through it.
+  try {
+    const machines = bbJson(["machine", "list"]);
+    const machine = (machines.machines ?? machines.hosts ?? machines)[0].id;
+    bbCli(["pool", "token", "rotate", "--machine", machine], { stdio: "ignore" });
+    log(`Account Pooler: a token for machine ${machine}`);
+  } catch (error) {
+    problem(`Account Pooler: no machine token: ${failure(error)}`);
+  }
+}
+
 let demo = null;
 
 /** A demo git repository registered as project "demo" in the test bb. */
@@ -810,9 +869,11 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
      * Scores the screen, unless something covers it (`justOpened`: a route
      * was just opened, so an open dialog covers it too): such a screen is not
      * checked, its labels are not the screen's. False when not scored.
-     * `agent`: what an agent wrote on the screen, not scored.
+     * `agent`: what an agent wrote on the screen, not scored. `scope` (a
+     * selector): only what is inside it counts, a menu and not the screen
+     * behind it; a scope without a label is not scored either.
      */
-    const record = async (name, justOpened = false, agent = []) => {
+    const record = async (name, justOpened = false, agent = [], scope = null) => {
       if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
       const overlay = await page.evaluate(coveringOverlay, overlaysFor(justOpened));
       if (overlay) {
@@ -823,12 +884,29 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
         const marked = await page.evaluate(markAgentText, [agent, AGENT_TEXT_PLACES]);
         if (marked) log(`${code} ${name}@${width}: ${marked} text(s) of the agent not counted`);
       }
-      const scanned = await scan(page, phone ? PHONE_HEADER_SELECTOR : null);
+      const scanned = await scan(page, phone ? PHONE_HEADER_SELECTOR : null, scope);
+      if (scope && !scanned.translated && !scanned.left.length) {
+        problem(`${code} ${name}@${width}: no label in ${scope}`);
+        return false;
+      }
       if (shots) note(target, `${name}${suffix}`, scanned);
       else noteClipped(target, `${name}@${width}`, scanned.clipped);
       return true;
     };
-    const visit = async (route, name, agent = []) => {
+    /**
+     * Notes the clipped labels inside `scope` under `name` and counts them;
+     * nothing is scored. A scope without a label is an error: nothing was
+     * measured.
+     */
+    const clipsOf = async (name, scope) => {
+      const scanned = await scan(page, phone ? PHONE_HEADER_SELECTOR : null, scope);
+      if (!scanned.translated && !scanned.left.length) throw new Error(`no label to measure in ${scope}`);
+      noteClipped(target, shots ? `${name}${suffix}` : `${name}@${width}`, scanned.clipped);
+      return scanned.clipped.length;
+    };
+    const steps = { code, width, record, clipsOf, change: Boolean(bb) };
+    /** `prepare`: what is done on the route after it settled, before it is scored. */
+    const visit = async (route, name, agent = [], prepare = null) => {
       try {
         await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
         if (!(await settle(page))) {
@@ -836,13 +914,31 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
           if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
           return false;
         }
+        if (prepare) await prepare();
         return await record(name, true, agent);
       } catch (error) {
         problem(`${code} ${name}@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
         return false;
       }
     };
-    for (const route of ROUTES) await visit(route, slug(route));
+    for (const route of ROUTES) {
+      const name = slug(route);
+      const { expand, shows = [], seeded = [], selects = [], panels = [] } = routeSteps(route) ?? {};
+      const where = `${code} ${name}@${width}`;
+      const prepare = expand
+        ? async () => {
+            await expandAll(page, expand, where);
+            await expectLabels(page, code, [...shows, ...(steps.change ? seeded : [])], where);
+          }
+        : null;
+      if (!(await visit(route, name, [], prepare))) continue;
+      const reopen = async () => {
+        await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
+        if (!(await settle(page))) throw new Error("no translated label appeared");
+      };
+      for (const select of selects) await checkSelect(page, select, name, { ...steps, reopen });
+      for (const panel of panels) await checkPanel(page, panel, name, steps);
+    }
     if (shots) {
       for (const { id } of threads) {
         const agent = agentWords.get(id) ?? [];
@@ -953,6 +1049,220 @@ async function checkPhoneMenus(page, code, menuThread, record) {
     await record("thread-menu");
   } catch (error) {
     problem(`${code} thread-menu@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Steps on a route (ROUTE_STEPS of tools/livecheck-screens.mjs, #328)
+// ---------------------------------------------------------------------------
+
+/** Every spelling of bb's English `label` in a language (`spellingsOf`). */
+const spellings = (code, label) => spellingsOf(label, dictionaries[code], contextEntries[code]);
+
+/** The first line of an error, for a problem of a step. */
+const stepFailure = (error) => String(error).split("\n")[0].slice(0, 120);
+
+/**
+ * Opens every collapsed section whose trigger matches `selector`, one at a
+ * time (opening one may re-render the others), and lets the translation of
+ * what came in settle. Nothing to open is a problem: the screen would be
+ * scored without the labels it is meant to show.
+ */
+async function expandAll(page, selector, where) {
+  let opened = 0;
+  for (let i = 0; i < 10; i += 1) {
+    const trigger = await page
+      .locator(selector)
+      .filter({ visible: true })
+      .first()
+      .elementHandle({ timeout: 1000 })
+      .catch(() => null);
+    if (!trigger) break;
+    await trigger.click({ timeout: 5000 });
+    await page.waitForFunction(
+      (element) => !element.isConnected || element.getAttribute("aria-expanded") !== "false",
+      trigger,
+      { timeout: 5000 },
+    );
+    opened += 1;
+  }
+  if (!opened) problem(`${where}: nothing to expand (${selector})`);
+  // As on the route's first load: without it the screen is not scored.
+  if (!(await settle(page))) throw new Error("no translated label appeared after expanding");
+}
+
+/** Marks the panel being checked, and the ones that were there before it opened. */
+const PANEL_MARK = "data-livecheck-panel";
+const SEEN_MARK = "data-livecheck-seen";
+const OPEN_MENU = OPEN_MENUS.join(", ");
+const MENU_ITEMS = menuItems(OPEN_MENUS);
+
+/**
+ * After `expandAll`: every label of `labels` (bb's English) is on the page,
+ * in any of its spellings, so the section showed what it is meant to and
+ * not only a placeholder. A missing one is a problem.
+ */
+async function expectLabels(page, code, labels, where) {
+  for (const label of labels) {
+    const found = await page
+      .getByText(exactText(spellings(code, label)))
+      .filter({ visible: true })
+      .first()
+      .waitFor({ state: "visible", timeout: 5000 })
+      .then(() => true)
+      .catch(() => false);
+    if (!found) problem(`${where}: "${label}" is not shown`);
+  }
+}
+
+/**
+ * A single-select menu of a route (ROUTE_STEPS `selects`): the open menu is
+ * scored as the screen `<screen>-<name>`; with `change` (the check's own
+ * throwaway bb) every option is then picked once and the trigger checked for
+ * clipped labels with it. Once another option was clicked, whatever happens
+ * next, the option selected before is picked again at the end (unless the
+ * trigger shows it already), and `reopen` (the route loaded anew) shows that
+ * bb kept it; that it did not is a problem of its own.
+ *
+ * The trigger is looked up by its label every time, not held: bb may put a
+ * new button in its place after a pick.
+ */
+async function checkSelect(page, { label, name }, screen, { code, width, record, clipsOf, change, reopen }) {
+  const where = `${code} ${screen}-${name}@${width}`;
+  const triggers = spellings(code, label)
+    .map((text) => `button[aria-haspopup="menu"][aria-label="${cssString(text)}"]`)
+    .join(", ");
+  const trigger = page.locator(triggers).first();
+  const menu = page.locator(OPEN_MENU).first();
+  const items = page.locator(MENU_ITEMS);
+  /** The label the trigger shows now; null without a trigger. */
+  const showing = async () => (await page.evaluate(readSelect, [triggers, null])).current;
+  /**
+   * Until the trigger can be used and shows `want`, in the plugin's words.
+   * While its settings load bb shows the default on a disabled trigger, and
+   * keeps it there when they fail to load: that is not what bb saved.
+   */
+  const showsSoon = (want) =>
+    page.waitForFunction(
+      `(() => {
+        const button = document.querySelector(${JSON.stringify(triggers)});
+        const usable = Boolean(button && !button.disabled && button.getAttribute("aria-disabled") !== "true" && button.getClientRects().length);
+        return usable && (${readSelect})(${JSON.stringify([triggers, null])}).current === ${JSON.stringify(want)};
+      })()`,
+      undefined,
+      { timeout: 5000, polling: 200 },
+    );
+  let shown = null;
+  const open = async () => {
+    await trigger.click({ timeout: 5000 });
+    await menu.waitFor({ state: "visible", timeout: 5000 });
+    shown = await menu.elementHandle();
+    // The menu fades in, and the plugin translates what it brings.
+    await page.waitForTimeout(500);
+  };
+  // Closed, and past its fade or slide: a click on the trigger while the
+  // menu goes does not open it again.
+  const closed = async () => {
+    await page.waitForFunction(
+      (element) => !element.isConnected || element.getAttribute("data-state") !== "open",
+      shown,
+      { timeout: 5000 },
+    );
+    await page.waitForTimeout(500);
+  };
+  let titles = [];
+  let before = null;
+  // `changed`: an option other than the selected one was clicked, so the
+  // one selected before has to come back. `selected`: what the trigger
+  // shows now, null while a pick is under way or failed.
+  let changed = false;
+  let selected = null;
+  const pick = async (index) => {
+    await open();
+    if (titles[index] !== selected) {
+      changed = true;
+      selected = null;
+    }
+    await items.nth(index).click({ timeout: 5000 });
+    await closed();
+    await showsSoon(titles[index]);
+    selected = titles[index];
+    await page.waitForTimeout(300);
+  };
+  try {
+    await trigger.scrollIntoViewIfNeeded({ timeout: 5000 });
+    await open();
+    await record(`${screen}-${name}`, false, [], OPEN_MENU);
+    ({ current: before, titles } = await page.evaluate(readSelect, [triggers, MENU_ITEMS]));
+    await page.keyboard.press("Escape");
+    await closed();
+    if (!titles.length) {
+      problem(`${where}: the menu has no options`);
+      return;
+    }
+    if (!change) return;
+    if (!titles.includes(before)) {
+      problem(`${where}: the selected option ("${before}") is not in the menu; no option picked`);
+      return;
+    }
+    selected = before;
+    let clipped = 0;
+    for (let index = 0; index < titles.length; index += 1) {
+      await pick(index);
+      clipped += await clipsOf(`${screen}-${name}-${index + 1}`, triggers);
+      // Still this option: bb did not take the choice back while it was measured.
+      const after = await showing();
+      if (after !== titles[index]) {
+        selected = null;
+        throw new Error(`the trigger went back to "${after}" while option ${index + 1} was measured`);
+      }
+    }
+    log(`${code} ${`${screen}-${name}-1…${titles.length}@${width}`.padEnd(52)} each option picked, clipped ${clipped}`);
+  } catch (error) {
+    problem(`${where}: ${stepFailure(error)}`);
+    await page.keyboard.press("Escape").catch(() => {});
+  } finally {
+    if (changed) {
+      try {
+        await page.waitForTimeout(500);
+        if (selected !== before) await pick(titles.indexOf(before));
+        // bb saved it: the route loaded anew shows it too.
+        await reopen();
+        await showsSoon(before);
+      } catch (error) {
+        problem(`${where}: the option selected before ("${before}") may not be back: ${stepFailure(error)}`);
+      }
+    }
+  }
+}
+
+/**
+ * An inline panel of a route (ROUTE_STEPS `panels`): opened with its button,
+ * scored as the screen `<screen>-<name>` (only the panel), closed again.
+ */
+async function checkPanel(page, { open, within, panel, close, name }, screen, { code, width, record }) {
+  const marks = [PANEL_MARK, SEEN_MARK];
+  try {
+    // The panel is the one that opens now, not one that was there before.
+    await page.locator(panel).evaluateAll((list, mark) => list.forEach((element) => element.setAttribute(mark, "")), SEEN_MARK);
+    const button = page.locator(`${within} button`).filter({ hasText: exactText(spellings(code, open)) }).first();
+    await button.scrollIntoViewIfNeeded({ timeout: 5000 });
+    await button.click({ timeout: 5000 });
+    const shown = page.locator(panel).and(page.locator(`:not([${SEEN_MARK}])`)).first();
+    await shown.waitFor({ state: "visible", timeout: 5000 });
+    await shown.evaluate((element, mark) => element.setAttribute(mark, ""), PANEL_MARK);
+    await shown.scrollIntoViewIfNeeded({ timeout: 5000 });
+    await page.waitForTimeout(500);
+    await record(`${screen}-${name}`, false, [], `[${PANEL_MARK}]`);
+    await shown.locator("button").filter({ hasText: exactText(spellings(code, close)) }).first().click({ timeout: 5000 });
+    await shown.waitFor({ state: "hidden", timeout: 5000 });
+  } catch (error) {
+    problem(`${code} ${screen}-${name}@${width}: ${stepFailure(error)}`);
+  } finally {
+    await page
+      .locator(marks.map((mark) => `[${mark}]`).join(", "))
+      .evaluateAll((list, names) => list.forEach((element) => names.forEach((mark) => element.removeAttribute(mark))), marks)
+      .catch(() => {});
   }
 }
 
@@ -1212,6 +1522,7 @@ try {
     const list = installed.plugins ?? installed;
     if (!JSON.stringify(list).includes('"i18n"')) throw new Error("the plugin is not installed in the test bb");
     log("plugin installed from", root);
+    turnOnExperiments();
   }
   browser = await chromium.launch(
     process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" },

@@ -390,7 +390,7 @@
 | Mobile pairing code | Код сполучення мобільного пристрою | plugin connect (aria-label, label) | `src/bb-0.52-04.json` |
 | Modal app name | Назва застосунку Modal | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
 | Modal image ID | ID образу Modal | plugin environment-modal-sandbox (text, label) | `src/bb-0.51-09.json` |
-| Modal Sandbox \[Experimental\] | Modal Sandbox \[Експериментально\] | marketplace, plugin environment-modal-sandbox, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
+| Modal Sandbox \[Experimental\] | Modal Sandbox \[Експеримент\] | marketplace, plugin environment-modal-sandbox, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 | Modal sandbox options | Параметри пісочниці Modal | plugin environment-modal-sandbox (aria-label) | `src/bb-0.51-09.json` |
 | Modal token id | ID токена Modal | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
 | Modal token secret | Секрет токена Modal | plugin environment-modal-sandbox (label) | `src/bb-0.51-11.json` |
