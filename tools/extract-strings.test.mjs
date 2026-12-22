@@ -9,6 +9,7 @@ import {
   extract,
   extractTemplates,
   importsOf,
+  isSvgPath,
   looksLikePhrase,
   looksLikeText,
   main,
@@ -29,9 +30,11 @@ describe("looksLikeText", () => {
     "On a model with a smaller window the size is at most 70% of the window.",
     "Up to 30%off on every plan",
     // Not SVG path data (#355): a command without a number, a letter that
-    // is no command.
+    // is no command, an e that is no exponent.
     "M1 Mac",
     "M1 Max",
+    "M1 Pro v2",
+    "M1 EC2",
   ])("keeps %j", (value) => {
     expect(looksLikeText(value)).toBe(true);
   });
@@ -77,8 +80,20 @@ describe("looksLikeText", () => {
     "m12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 4a6 6 0 1 1 0 12A6 6 0 0 1 12 6z",
     "M10,20 L30,40 ZM50,60 L70,80 Z",
     "M4 6h16zm0 6h16z\n  M4 18h16z",
+    "M1e-5 0L2E+3 4zM0 0h1.e2z",
   ])("drops %j", (value) => {
     expect(looksLikeText(value)).toBe(false);
+  });
+});
+
+describe("isSvgPath", () => {
+  it("wants a moveto first and a command that draws (#355)", () => {
+    expect(isSvgPath("M2 3h4")).toBe(true);
+    expect(isSvgPath("m2 3zM4 5l1 1")).toBe(true);
+    // Without a moveto first, or one that only moves. looksLikeText drops
+    // both anyway, as they have no two letters in a row.
+    expect(isSvgPath("H2 3zM4 5")).toBe(false);
+    expect(isSvgPath("M2 M3")).toBe(false);
   });
 });
 

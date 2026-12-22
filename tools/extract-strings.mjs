@@ -171,14 +171,16 @@ export const MAX_LENGTH = 600;
  * SVG path data, an icon drawn in code (bb 0.52's marks of a machine's
  * operating system, "M0 0h11.377v11.372H0zM12.623 0H24…", #355): a moveto
  * and a number first, then nothing but path commands and numbers, every
- * command but a closepath followed by a number, and one command that draws.
- * "M1 Mac" or "M1 Max" is no path. Takes text with its whitespace collapsed.
+ * command but a closepath followed by a number, an `e` only as a number's
+ * exponent (`1e-5`), and one command that draws. "M1 Mac", "M1 Pro v2" or
+ * "M1 EC2" is no path. Takes text with its whitespace collapsed.
  */
 export function isSvgPath(text) {
   return (
     /^[Mm] ?[-+.\d]/.test(text) &&
     /^[-+.,\d eEMmLlHhVvCcSsQqTtAaZz]+$/.test(text) &&
     !/[MLHVCSQTA](?! ?[-+.\d])/i.test(text) &&
+    !/(?<![\d.])e|e(?![-+]?\d)/i.test(text) &&
     /[LHVCSQTAZ]/i.test(text)
   );
 }

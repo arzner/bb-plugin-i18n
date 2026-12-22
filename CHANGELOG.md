@@ -5,9 +5,9 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 
 ## 0.12.83 (bb 0.52.0)
 
-- `npm run strings` drops the last 17 tier 1 entries of every language's
-  `--todo` that never reach bb 0.52's screens (#355); nothing else enters,
-  leaves or changes. Tier 1: 55 in ru, 58 in de, 77 in zh-CN, 47 in ja, uk,
+- `npm run strings` drops 17 tier 1 entries of every language's `--todo`
+  that never reach bb 0.52's screens (#355); nothing else enters, leaves or
+  changes. Tier 1: 55 in ru, 58 in de, 77 in zh-CN, 47 in ja, uk,
   es, pt-BR, ko and zh-TW.
   - SVG path data is no text: a moveto and a number first, then nothing but
     path commands and numbers (the marks of a machine's operating system,
