@@ -672,6 +672,82 @@ export const APPROVAL_DETAIL_SELECTOR = `${APPROVAL_CARD_SELECTOR} li`;
 export const TIMELINE_TITLE_SELECTOR = "[data-timeline-row-id] span[title]";
 
 /**
+ * The icons of bb's rows of an operation whose titles are bb's sentences
+ * around a provider's values (bb 0.52 thread-detail `hW`): a warning or a
+ * deprecation ("Model fallback: <model> → <model>"), an interruption, a
+ * compaction, a context cleared. No row of an agent's work has them.
+ */
+const OPERATION_ROW_ICONS: readonly string[] = ["AlertTriangle", "AlertCircle", "CircleArrowShrink", "Clean"];
+
+/**
+ * The title of a timeline row of an agent's work after the row's leading
+ * icon (#358, bb 0.52 thread-detail `kL`, `sI` and `bL` in `span.inline-flex`;
+ * the icon an `svg` or a plugin's `span`, both `[data-icon-root]`): every
+ * row of an agent's work has one, and so do bb's rows of an operation,
+ * whose own icons (`OPERATION_ROW_ICONS`) this leaves out; a reasoning's
+ * is in. A closed step's summary, a turn and an error have none. Such a
+ * row of one piece has no lead of bb's to tell it by: a command's
+ * description (`Hf`) has the markup of a provider's label of a tool
+ * (`Bf`), so it is read by exact entries only (translator.ts).
+ */
+export const ICON_ROW_TITLE_SELECTOR =
+  `[data-timeline-row-id] span[class~="inline-flex"] > [data-icon-root]:first-child` +
+  OPERATION_ROW_ICONS.map((icon) => `:not([data-icon="${icon}"])`).join("") +
+  " + span[title]";
+
+/**
+ * The title of a reasoning row (#358, bb 0.52 thread-detail `Ap`: its icon
+ * `hW("reasoning")`, `AiBrain01`, the only row with it): bb's "Thinking…"
+ * or "Thought", or the heading of the agent's reasoning while it runs
+ * (agent-words.ts `isReasoningHeading`). A heading comes from the
+ * reasoning's text, so its row unfolds and always has this markup.
+ */
+export const REASONING_TITLE_SELECTOR = `[data-timeline-row-id] span[class~="inline-flex"] > [data-icon="AiBrain01"]:first-child + span[title]`;
+
+/**
+ * The title of the ongoing indicator below a thread's timeline while the
+ * agent thinks (#358, bb 0.52 thread-detail `SG`: a `kL` in `div.mt-4`,
+ * its header `min-h-7` and without an icon, outside the timeline's rows):
+ * bb's "Thinking…" or the heading of the agent's reasoning
+ * (agent-words.ts `isReasoningHeading`). Otherwise bb shows its
+ * "Working..." in a plain `div` instead.
+ */
+export const ONGOING_TITLE_SELECTOR =
+  'div[class~="mt-4"] > div > div[class~="group/timeline-row"] > [class~="min-h-7"] > span > span[class~="inline-flex"] > span[title]';
+
+/**
+ * The glyphs bb's providers give a tool whose label they build from its
+ * name (#358, bb 0.52): `Toolbox` (`toolPresentation` of Claude Code, Codex,
+ * ACP and the app's own; ACP's tools of no kind), `UserRound` (Codex's
+ * collab tools), and the glyphs of ACP's other kinds of tool
+ * (`toolKindPresentation`). ACP's `Terminal`, a tool that runs a command,
+ * is left out: a command's row has that glyph too, with the agent's
+ * description as its one piece.
+ */
+const TOOL_ROW_ICONS: readonly string[] = [
+  "Toolbox",
+  "UserRound",
+  "FileText",
+  "EditFile",
+  "Trash2",
+  "FolderEdit",
+  "Search",
+  "Brain",
+  "Globe",
+  "SlidersHorizontal",
+];
+
+/**
+ * The title of a tool's row of one piece whose label a provider may have
+ * built from the tool's name (#358, bb 0.52 thread-detail `Bf` without a
+ * title, `TOOL_ROW_ICONS`). The name hints of `tool-row` read its label
+ * (translator.ts).
+ */
+export const TOOL_ROW_TITLE_SELECTOR = TOOL_ROW_ICONS.map(
+  (icon) => `[data-timeline-row-id] span[class~="inline-flex"] > [data-icon="${icon}"]:first-child + span[title]`,
+).join(", ");
+
+/**
  * bb's status in a row of a thread's timeline (bb 0.52 thread-detail `yL`,
  * `mL`): the last span of a decoration right in the row's title, mono and
  * dimmed (`ml-px opacity-75`): "error" or "interrupted" after a single row

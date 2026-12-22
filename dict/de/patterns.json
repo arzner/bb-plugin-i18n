@@ -496,5 +496,7 @@
   { "en": "Open in {name}", "de": "In {name} öffnen", "place": "menu-item" },
   { "en": "Open with {name}", "de": "Mit {name} öffnen", "place": "menu-item" },
   { "en": "Switch to {name}", "de": "Zu {name} wechseln", "place": "menu-item" },
-  { "en": "{name} disconnected", "de": "{name} getrennt", "place": "host-notice" }
+  { "en": "{name} disconnected", "de": "{name} getrennt", "place": "host-notice" },
+  { "en": "Running {name}", "de": "{name} läuft", "place": "tool-row" },
+  { "en": "Ran {name}", "de": "{name} ausgeführt", "place": "tool-row" }
 ]

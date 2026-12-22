@@ -327,12 +327,6 @@
     ]
   },
   {
-    "why": "A provider's tool while it runs, \"Running <tool>\" (#353): a plain template would also read an agent's own words in the timeline's rows of one piece and in the ongoing indicator, where bb shows the heading of a Codex agent's reasoning (\"Running tests\") with the same markup as its own labels; it waits for those rows to be told apart (#358).",
-    "shapes": [
-      "Running {}"
-    ]
-  },
-  {
     "why": "Not looked at yet: bb 0.52.0's templates that had no template in any language when this list began (#273). Take a shape out when it gets a template, or move it to a group with its reason.",
     "shapes": [
       "\"availableModels\" contained a non-string entry ({}); the entry was ignored.",

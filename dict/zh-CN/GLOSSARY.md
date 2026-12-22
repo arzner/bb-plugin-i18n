@@ -657,6 +657,7 @@ entry; it needs no entry of its own.
 
 | English | Simplified Chinese |
 |---|---|
+| Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline only: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | 「正在运行 mcp__notes」「已运行 mcp__notes」, as 「已运行 {name}」 before; the tool's name as written |
 | Permission granted for this turn: / …for this session: | 已授予本轮权限： / 已授予本次会话权限： |
 | Failed to create / delete / rename / edit (the path after it) | 创建 / 删除 / 重命名 / 编辑失败 |
 | Interrupted while creating / deleting / renaming / editing | 创建 / 删除 / 重命名 / 编辑时被中断 |

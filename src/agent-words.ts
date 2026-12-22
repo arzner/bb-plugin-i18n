@@ -14,6 +14,13 @@
  *   label a provider gives a tool, then what the agent or its provider
  *   wrote: the permission it asked for, the command, the tool, the path,
  *   the query, the step of its plan (`AGENT_PIECE_LEADS`).
+ * - A timeline row of one piece has no lead (#358): a reasoning row's
+ *   heading (`Ap`, `Tf(detail)`) and the ongoing indicator's (`xG`) are
+ *   the agent's but for bb's few words there (`isReasoningHeading`); a
+ *   command's description (`Hf`) has the markup of a provider's label of a
+ *   tool without a title (`Bf`), so the translator reads such a row by
+ *   exact entries only, and the labels built from a tool's name in a tool's
+ *   row (`TOOL_NAME_LEADS`).
  * - The prompt beside a child thread's card in its parent (`Fm`): the
  *   question, the reason the provider gives for an approval, a command, a
  *   tool's name; or bb's own words when there is none ("User answer
@@ -149,6 +156,49 @@ const TOOL_LEADS: ReadonlySet<string> = new Set([...BB_TOOL_LABELS, ...BB_TOOL_D
 const PIECE_LEADS: ReadonlySet<string> = new Set(AGENT_PIECE_LEADS);
 
 /**
+ * The words of the labels bb's providers build from a tool's name (#358,
+ * bb 0.52 `toolPresentation` of Claude Code, Codex, ACP and the app's own,
+ * Codex's collab tools, ACP's tools of a kind): "Running <tool>" while it
+ * runs, "Ran <tool>" once it has run. Their place-bound templates
+ * (`tool-row`, name-hints.ts) read them in a tool's row only.
+ */
+export const TOOL_NAME_LEADS: readonly string[] = ["Running ", "Ran "];
+
+/**
+ * A lead of a tool's row with the provider's label built from a value
+ * (`Bf`): a tool's name after one of `TOOL_NAME_LEADS`, or a machine's after
+ * bb harness's "Reading on " and "Read on ", then the title the provider
+ * gave the call, or the path.
+ */
+const VALUE_TOOL_LEAD = /^(?:Running|Ran|Reading on|Read on) \S/;
+
+/**
+ * Whether `lead`, the first piece of a timeline row as bb wrote it, is the
+ * label a provider builds from a tool's name or a machine's (#358:
+ * "Ran mcp__notes", "Running spawn_agent", "Read on Studio"), and none of
+ * bb's other leads ("Ran tool", "Running tool:", "Running command").
+ */
+export function isValueToolLead(lead: string): boolean {
+  return VALUE_TOOL_LEAD.test(lead) && !PIECE_LEADS.has(lead) && !TOOL_LEADS.has(lead);
+}
+
+/** bb's own words in a reasoning row (bb 0.52 `Ap`): while it runs without a heading, and once done. */
+const REASONING_WORDS: readonly string[] = ["Thinking\u2026", "Thought"];
+
+/** bb's own words in the ongoing indicator below the timeline (`xG`): thinking without a heading, working. */
+const ONGOING_WORDS: readonly string[] = ["Thinking\u2026", "Working..."];
+
+/**
+ * Whether `text`, exactly as bb wrote it, is the heading of an agent's
+ * reasoning (#358, `Tf(detail)`: "Running tests", "Checking the build"):
+ * the one piece of a reasoning row (`where` `row`) or of the ongoing
+ * indicator (`ongoing`) that is none of bb's own words there.
+ */
+export function isReasoningHeading(text: string, where: "row" | "ongoing"): boolean {
+  return text.trim().length > 0 && !(where === "row" ? REASONING_WORDS : ONGOING_WORDS).includes(text);
+}
+
+/**
  * Leads after which bb puts the provider's data in parentheses as the
  * third piece (the second without a tool): a subagent's type after its task
  * (`np`, "(Explore)"), the reason a permission grant was interrupted (`dp`).
@@ -221,7 +271,8 @@ function bbPiece(lead: string, piece: string): boolean {
  *
  * The other rows of an agent's work: the piece after one of
  * `AGENT_PIECE_LEADS` or a provider's label of a tool (also a search's,
- * `SEARCH_LABELS`), or the third piece after "Waiting for approval" "to
+ * `SEARCH_LABELS`, and one built from the tool's name, `isValueToolLead`:
+ * "Ran mcp__notes" "<title>", #358), or the third piece after "Waiting for approval" "to
  * run" (`AGENT_PIECE_AFTER`), unless it reads as bb's own words there
  * (`bbPiece`: a command that reads exactly like bb's summary, "2 commands"
  * after "Ran", is taken for it; so is "for <query>" after a search's
@@ -241,7 +292,7 @@ export function isAgentRowPiece(pieces: readonly string[], index: number): boole
   const between = AGENT_PIECE_AFTER.get(lead);
   if (between !== undefined) return index === 2 && between.includes(pieces[1] ?? "") && !bbPiece("", piece);
   if (index === PARENTHESIZED_AFTER.get(lead)) return PARENTHESIZED.test(piece);
-  return index === 1 && (PIECE_LEADS.has(lead) || TOOL_LEADS.has(lead)) && !bbPiece(lead, piece);
+  return index === 1 && (PIECE_LEADS.has(lead) || TOOL_LEADS.has(lead) || isValueToolLead(lead)) && !bbPiece(lead, piece);
 }
 
 /**
