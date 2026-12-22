@@ -189,12 +189,15 @@ const SEPARATOR = " · ";
 export const RETRY_HOLD = "held by ";
 const RETRY_ATTEMPT = /^attempt (\d+)$/;
 /**
- * bb's time of a retry (plugin-frontend `a_`): the browser's time, after
- * "Tomorrow " or a date where it is a later day; a clock's digits in any
- * case, so "retrying at capacity" is no time of bb's.
+ * bb's time of a retry (plugin-frontend `a_`): the browser's time
+ * (`toLocaleTimeString`, an hour and two-digit minutes), after "Tomorrow "
+ * or a date where it is a later day. It ends in a clock's digits of any
+ * script, a mark of the day after them ("PM", "p.m.", "م") or not; the
+ * digits stand after no digit or dot, so an address "192.168.10.11" is no
+ * time. A clock of other marks ("17 h 30", fr-CA) is none either.
  */
 const RETRY_TIME = /^(resuming|retrying) at (\S.{0,38}\S)$/;
-const CLOCK = /\d{1,2}[:.]\d{2}/;
+const CLOCK = /(?<![\p{Nd}.])\p{Nd}{1,2}[:.]\p{Nd}{2}(?:\s?\p{L}[\p{L}.]{0,5})?$/u;
 
 /**
  * A retry's status as bb builds it (`MZ`), from its end: the parts, each
@@ -224,37 +227,48 @@ export interface RetryStatus {
  * row's retry cell says ("Resume after bb restarted", or "Retry failed
  * turn from …"); `null` where nothing tells (above the queue).
  *
- * It ends in "attempt <n>"; the part before it is bb's time where it reads
- * "resuming at" or "retrying at" and a time of bb's, with the verb of the
- * retry's kind ("resuming" after bb restarted). Then: after bb restarted
- * there is no reason, so what is left is a plugin's hold ("held by …") or
- * nothing; after a failed turn its reason comes first, and a hold after
- * it does not split from it one way (a reason may hold "· held by …"
- * too), so all of it stays as written (`head`). Where nothing tells the
- * kind and there is no time, the same: all before "attempt <n>" is `head`.
+ * It ends in "attempt <n>". The part before it is bb's time where it reads
+ * "resuming at" or "retrying at" and a time of bb's (`CLOCK`), with the
+ * verb of the retry's kind ("resuming" after bb restarted), and where what
+ * is left before it is of that kind's shape: after bb restarted there is
+ * no reason, so a plugin's hold ("held by <plugin> · <reason>") or
+ * nothing; after a failed turn its reason, never empty (the server's). A
+ * plugin's or a provider's reason may read "resuming at 17:30" itself:
+ * where the rest is of no shape with the time taken, the part is the
+ * reason's. After a failed turn a hold does not split from its reason one
+ * way (a reason may hold "· held by …" too), so all before the time stays
+ * as written (`head`); and so does all before "attempt <n>" where nothing
+ * tells the kind and no time does. A reason that ends in "· retrying at
+ * 17:30" without bb's time reads as bb's time: the status does not tell.
  */
 export function readRetryStatus(text: string, restarted: boolean | null = null): RetryStatus | null {
   const parts = text.split(SEPARATOR);
   const attempt = RETRY_ATTEMPT.exec(parts.pop()!);
   if (attempt === null) return null;
+  /** The status with `rest` before the time `time` (or before "attempt <n>"), `null` where it is of no shape of bb's. */
+  const read = (rest: readonly string[], time: RetryStatus["time"]): RetryStatus | null => {
+    const kind = restarted ?? time?.resuming ?? null;
+    const status = (head: readonly string[], hold: readonly string[]): RetryStatus => ({
+      head: head.length === 0 ? null : head.join(SEPARATOR),
+      hold: hold.length === 0 ? null : hold.join(SEPARATOR).slice(RETRY_HOLD.length),
+      time,
+      attempt: attempt[1]!,
+    });
+    if (kind === true) {
+      // After bb restarted: no reason, a plugin's hold or nothing first.
+      if (rest.length === 0) return status([], []);
+      return rest.length >= 2 && rest[0]!.startsWith(RETRY_HOLD) ? status([], rest) : null;
+    }
+    // After a failed turn its reason comes first.
+    if (kind === false && time !== null && rest.join(SEPARATOR).trim().length === 0) return null;
+    return status(rest, []);
+  };
   const at = parts.length > 0 ? RETRY_TIME.exec(parts[parts.length - 1]!) : null;
-  const time =
-    at !== null && CLOCK.test(at[2]!) && (restarted === null || restarted === (at[1] === "resuming"))
-      ? { resuming: at[1] === "resuming", at: at[2]! }
-      : null;
-  if (time !== null) parts.pop();
-  const status = (head: readonly string[], hold: readonly string[]): RetryStatus => ({
-    head: head.length === 0 ? null : head.join(SEPARATOR),
-    hold: hold.length === 0 ? null : hold.join(SEPARATOR).slice(RETRY_HOLD.length),
-    time,
-    attempt: attempt[1]!,
-  });
-  if ((restarted ?? time?.resuming) === true) {
-    // After bb restarted: no reason, only a plugin's hold may come first.
-    if (parts.length > 0 && !parts[0]!.startsWith(RETRY_HOLD)) return null;
-    return status([], parts);
+  if (at !== null && CLOCK.test(at[2]!) && (restarted === null || restarted === (at[1] === "resuming"))) {
+    const timed = read(parts.slice(0, -1), { resuming: at[1] === "resuming", at: at[2]! });
+    if (timed !== null) return timed;
   }
-  return status(parts, []);
+  return read(parts, null);
 }
 
 /** bb's countdown after a scheduled send (`DZ`): "in 5s", "in 5m", "in 3h", "in 2d". */

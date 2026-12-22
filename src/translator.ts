@@ -840,6 +840,8 @@ const RESUME_SENTENCE = "Resume after bb restarted";
 const RETRY_SENTENCE = "Retry failed turn from ";
 /** A wait above the queue or a system notice, whose element bb may change in place (#389, #390). */
 const QUEUED_CHANGES = `${QUEUED_ANY_WAIT}, ${QUEUED_NOTICE}`;
+/** A retry's cell's sentence in its row, whose `title` tells the retry's kind (#390). */
+const QUEUED_RETRY_SENTENCE = `${QUEUED_ROW} ${QUEUED_RETRY_CELL}`;
 /**
  * The body of a card that folds (bb 0.52 plugin-frontend `p3`, #353): a
  * region named by its toggle, the button that folds it at its end (`m3`,
@@ -2014,6 +2016,8 @@ export class Translator {
           // A mention row's hint tells whose its group's words are (#312).
           // Also one that lost its hint, no `button[title]` any more.
           if ((record.target as Element).matches(MENTION_ROW_BUTTON)) this.queueMentionRow(record.target);
+          // A retry's cell's sentence tells its wait's kind (#390).
+          if ((record.target as Element).matches(QUEUED_RETRY_SENTENCE)) this.queueQueuedWait(record.target as Element);
         }
         this.queueUsagePanel(record.target);
         // A sortable row's handle names another label now: the row's
@@ -2717,8 +2721,12 @@ export class Translator {
       !this.mayBeNamedText(english) &&
       // And one of bb's words in a queued message's row or wait, where its
       // element tells what it is (#352, #389, #390): a retry's wait by its
-      // row's cell or its icon, a notice by its icon.
-      !this.queuedTexts.has(node)
+      // row's cell or its icon, a notice by its icon; also a label of ours
+      // that turned into one there (a wait above the queue whose icon
+      // turned into bb's retry icon). The text is tracked: its reading is
+      // there already.
+      !this.queuedTexts.has(node) &&
+      readingOf().place === null
     ) {
       return;
     }

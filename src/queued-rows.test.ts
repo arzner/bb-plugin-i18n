@@ -374,6 +374,9 @@ describe.each(REGISTRY)("bb's words in a queued message's row and wait in %s (#3
       ["Error · held by proxy · upstream timeout · retrying at 5:30 PM · attempt 2", () => `Error · held by proxy · upstream timeout · ${time("retrying at 5:30 PM", "5:30 PM")} · ${attempt("2")}`],
       ["Server busy · retrying at next window · attempt 3", () => `Server busy · retrying at next window · ${attempt("3")}`],
       ["Held by proxy · retrying at 5:30 PM · attempt 3", () => `Held by proxy · ${time("retrying at 5:30 PM", "5:30 PM")} · ${attempt("3")}`],
+      // The review's second round: no time of bb's, a reason that is all of it.
+      ["Server busy · retrying at 192.168.10.11 · attempt 3", () => `Server busy · retrying at 192.168.10.11 · ${attempt("3")}`],
+      ["retrying at 17:30 · attempt 3", () => `retrying at 17:30 · ${attempt("3")}`],
       // "resuming" is bb's after bb restarted only.
       ["Overloaded · resuming at 5:30 PM · attempt 2", () => `Overloaded · resuming at 5:30 PM · ${attempt("2")}`],
     ] as const)("reads %j after a failed turn, its reason as written", (status, expected) => {
@@ -391,6 +394,8 @@ describe.each(REGISTRY)("bb's words in a queued message's row and wait in %s (#3
       ],
       // A plugin's reason that reads like bb's time but holds no clock.
       ["held by Tasks · retrying at capacity · attempt 2", () => `${hold("Tasks", "retrying at capacity")} · ${attempt("2")}`],
+      // A plugin's reason that reads like bb's time: the hold needs a reason.
+      ["held by Tasks · resuming at 17:30 · attempt 3", () => `${hold("Tasks", "resuming at 17:30")} · ${attempt("3")}`],
     ] as const)("reads %j after bb restarted, the plugin and its reason as written", (status, expected) => {
       start(restartRow(status));
       expect(byId("s").textContent).toBe(expected());
@@ -463,6 +468,27 @@ describe.each(REGISTRY)("bb's words in a queued message's row and wait in %s (#3
       },
     );
 
+    it("gives the English back where a wait above the queue of ours turns into a retry's of no clear shape", async () => {
+      const status = "Held by Tasks · attempt 2";
+      start(header(wait("h", status, { icon: "Folder" })));
+      const label = translate(status);
+      expect(byId("h").textContent).toBe(label ?? status);
+      byId("h").previousElementSibling!.replaceWith(document.createRange().createContextualFragment(icon("RotateCcw")));
+      await flushed();
+      expect(byId("h").textContent).toBe(status);
+    });
+
+    it("reads a retry's status again where bb turns its cell's sentence in place", async () => {
+      const status = "held by Tasks · paused · attempt 2";
+      start(restartRow(status));
+      expect(byId("s").textContent).toBe(`${hold("Tasks", "paused")} · ${attempt("2")}`);
+      const cell = byId("cell");
+      cell.setAttribute("title", "Retry failed turn from 9:00 AM");
+      cell.firstChild!.textContent = "Retry failed turn from 9:00 AM";
+      await flushed();
+      expect(byId("s").textContent).toBe(`held by Tasks · paused · ${attempt("2")}`);
+    });
+
     it("gives the English back to a retry's status bb moves into the message's cell", async () => {
       start(retryRow("Overloaded · attempt 1") + `<ul>${queuedRow(1, messageCell("m", "Deploy"))}</ul>`);
       const text = byId("s").firstChild!;
@@ -490,8 +516,19 @@ describe("the readings of queued-status.ts (#389, #390)", () => {
     // No time of bb's: no clock, or the other kind's verb.
     ["Overloaded · retrying at capacity · attempt 1", null, { head: "Overloaded · retrying at capacity", hold: null, time: null, attempt: "1" }],
     ["Overloaded · resuming at 9:00 · attempt 1", false, { head: "Overloaded · resuming at 9:00", hold: null, time: null, attempt: "1" }],
-    // An empty reason: bb joins it all the same.
-    [" · retrying at 9:00 · attempt 1", false, { head: "", hold: null, time: { resuming: false, at: "9:00" }, attempt: "1" }],
+    // "resuming" with a reason before it: the reason's words, as written.
+    ["Overloaded · resuming at 9:00 · attempt 1", null, { head: "Overloaded · resuming at 9:00", hold: null, time: null, attempt: "1" }],
+    // No reason before "retrying at": the reason is all of it (the server's is never empty).
+    ["retrying at 9:00 · attempt 1", null, { head: "retrying at 9:00", hold: null, time: null, attempt: "1" }],
+    [" · retrying at 9:00 · attempt 1", false, { head: " · retrying at 9:00", hold: null, time: null, attempt: "1" }],
+    // A plugin's reason "resuming at 17:30" after bb restarted: the hold needs its reason.
+    ["held by Tasks · resuming at 17:30 · attempt 3", true, { head: null, hold: "Tasks · resuming at 17:30", time: null, attempt: "3" }],
+    ["held by Tasks · resuming at 17:30 · attempt 3", null, { head: "held by Tasks · resuming at 17:30", hold: null, time: null, attempt: "3" }],
+    // Clocks of other scripts and marks, and what is none.
+    ["resuming at ٥:٣٠ م · attempt 2", null, { head: null, hold: null, time: { resuming: true, at: "٥:٣٠ م" }, attempt: "2" }],
+    ["x · retrying at 5:30 p.m. · attempt 2", null, { head: "x", hold: null, time: { resuming: false, at: "5:30 p.m." }, attempt: "2" }],
+    ["x · retrying at 下午5:30 · attempt 2", null, { head: "x", hold: null, time: { resuming: false, at: "下午5:30" }, attempt: "2" }],
+    ["x · retrying at 192.168.10.11 · attempt 2", null, { head: "x · retrying at 192.168.10.11", hold: null, time: null, attempt: "2" }],
   ] as const)("reads the retry's status %j (bb restarted: %s)", (text, restarted, expected) => {
     expect(readRetryStatus(text, restarted)).toEqual(expected);
   });
@@ -501,8 +538,9 @@ describe("the readings of queued-status.ts (#389, #390)", () => {
     ["attempt two", null],
     ["Overloaded", null],
     ["attempt 1 · Overloaded", null],
-    ["Overloaded · resuming at 9:00 · attempt 1", null],
     ["Overloaded · attempt 1", true],
+    ["held by Tasks · attempt 1", true],
+    ["resuming at 17 h 30 · attempt 2", true],
   ] as const)("reads %j as no retry's status of bb's (bb restarted: %s)", (text, restarted) => {
     expect(readRetryStatus(text, restarted)).toBeNull();
   });

@@ -2949,7 +2949,7 @@ section.
   run's last phase with agents and the run has no such calls: the markup
   tells the two apart in no other way. A queued message's send
   time on a later day keeps the date as the browser writes it
-  («Отправка в Dec 5 17:30»). A tab's label is no template's `{label}`
+  («Отправка: Dec 5 17:30»). A tab's label is no template's `{label}`
   in its hints, bb's own ("Terminal") included, since the panel's strip
   does not tell a file named "Settings" from a tab of bb's; the close
   button's hint "Close <tab>" says the tab's label as the tab shows it
@@ -2967,7 +2967,12 @@ section.
   a retry, which a plugin's hold may show as its own: a status there that
   starts with "Held by " reads as the plugin's hold, and one of that start
   that ends in "· attempt 2" stays as written (a retry whose reason starts
-  so, or a plugin's reason "attempt 2"). A retry's status counts as English
+  so, or a plugin's reason "attempt 2"). bb's time there is a clock's
+  digits at the end, a mark of the day after them or not: a reason that
+  ends in "· retrying at 17:30" while bb shows no time reads as bb's
+  time (the status does not tell), and a browser's clock of other marks
+  ("17 h 30" in Canadian French) is none, so a retry's status with one
+  stays as written. A retry's status counts as English
   left in the live check where its reason is English (the provider's). The skills
   registry's descriptions are skills.sh's: each skill's author wrote it,
   bb fetches it at run time and its strings do not carry it, so no
