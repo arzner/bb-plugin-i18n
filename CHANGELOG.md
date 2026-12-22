@@ -3,6 +3,22 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.92 (bb 0.52.0)
+
+- The live check counts a work summary of several concepts (#263) as a
+  translation of its English and checks it for clipped labels (#280):
+  «Исследовано: 3 файла, 1 поиск; изменено: 2 файла; выполнено: 1
+  команда», a closed step's header, and the rest of a group's header
+  after bb's verb («2 команды; исследовано: 1 файл»). Before, such a
+  summary counted neither as translated nor as English (in Japanese, one
+  with web research, «…1件の Web ページ…», as English left), and the
+  clipped-label check had no English to put back. `summarySources` in
+  `tools/livecheck-screens.mjs` builds the two regexes from the
+  language's templates of counts, its rows and the entry of "Updating
+  plan", with the matcher's own shapes of a summary's parts, separator
+  and casing (`workSummaryRules`, now exported by `src/patterns.ts` and
+  read by the matcher too; no change in what it translates).
+
 ## 0.12.91 (bb 0.52.0)
 
 - A workflow's progress keeps the words of the workflow's author and of
