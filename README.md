@@ -547,6 +547,7 @@ is one of the entries for that place with exactly that name in place of
 | `answer-field`: the answer field of an agent's question (#353, the question card's `textarea`) | "{name} answer" | the question's short label, the agent's, as written; bb's own "Question 2" keeps "Question {n} answer" |
 | `host-notice`: the notice at the end of a thread's timeline while its machine is disconnected (#353, thread-detail `yG`: `div.px-2.mt-4.text-destructive`, a text) | "{name} disconnected" | the machine's name, read from the notice itself, also where the whole notice reads like an entry of bb's (a machine named "Terminal"); bb's own "Host disconnected" for a thread without a machine keeps its exact entry |
 | `menu-item`: the whole label of a menu's item (`[role="menuitem"]`, "Open in …", "Open with …") or of the command palette's action (`[role="option"][data-palette-action-kind]`, "Switch to …") (#353, a text) | "Open in {name}", "Open with {name}", "Switch to {name}" | the app's, the viewer's or the server's name, read from the item's English; a label an exact entry knows keeps it ("Open with built-in preview"), and so does one a template of bb's own label reads that starts with the same words ("Open in editor ({name})"). The same words anywhere else (a thread's title in a plugin's picker of threads, "Switch to the main branch" as an agent's description of a command) are no such label. While the palette highlights a search, bb splits the label into pieces and it stays English |
+| `tool-row`: the label a provider builds from a tool's name, the first piece of the tool's row in a thread's timeline (#358, thread-detail `Bf`, a text), and the row's `title` where it is that label (with bb's duration after it) | "Running {name}", "Ran {name}" | the tool's name, read from the label itself, in a row whose second piece is the provider's title of the call, or that holds the label alone with one of the icons bb's providers give such a tool (`Toolbox`, Codex's collab tools' `UserRound`, ACP's kinds of tool but `Terminal`). A label an exact entry knows keeps it ("Ran tool", "Running command"). A command's description in a command's row ("Running tests", `Terminal`), a Codex agent's reasoning heading and the same words anywhere else are no such label; "Ran {name}" is also an ordinary template elsewhere, as before |
 
 The name goes into the translation byte for byte: a thread titled "Notes
 section actions" or "Fix (unsubmitted draft)" keeps its whole title, also
@@ -602,6 +603,7 @@ language:
 | the plan card's title (bb 0.52, a plan mode's "Ready to code?") | the reason the provider gives, text and `title` | "Ready to code?" when there is none, "Plan review", the hint "Click to collapse" | `section[data-testid="plan-review-banner"] h3` and its button |
 | a question's row in the timeline | the question after "Waiting for answer", "Delivering answer", "Answered" or "Asked"; after "Answered" the answer ("— Red, Blue"); the row's `title`, which reads the row whole | the lead; "2 questions", which bb writes for several questions (a question that reads so after "Answered" without an answer, or after "Asked", reads as bb's) | the pieces of `[data-timeline-row-id] span[title]`, read by bb's lead (`src/agent-words.ts`) |
 | the timeline's other rows of an agent's work (#186) | the piece after bb's lead: the permission after "Permission granted for this session:" (and "…for this turn:", "Permission granted:", "Permission denied:", "Permission grant interrupted:"), the command after "Running" or "Ran", the tool after "Ran tool" or "Running tool:", a subagent's, a background command's or a workflow's task, a subagent's type after its task ("(Explore)") and the reason an interrupted permission gives ("(offline)"), the path after "Read", "Edited", "Failed to edit" (and "create", "delete", "rename") or "Interrupted while editing" (and "creating", "deleting", "renaming"), the queries after "Ran web search:", the address after "Fetched:", the plan's step after "Updated plan"; a file the agent changed, the one piece bb marks with the timeline's accent (`.text-timeline-accent`: "Permission denied: <file>", "Edited <file>", "Waiting for approval to edit <file>"), also one named like bb's "file changes"; the piece after a provider's label of a tool ("Read file", "Ran command"; `BB_TOOL_LABELS`, `BB_TOOL_DONE_LABELS`), also a search's ("Searched" "<title>" where bb reads no query); the third piece after "Waiting for approval" "to run" ("to use", "to edit"), "Waiting for permission" or "Delivering permission" "to use"; the row's `title`, also a search's that holds the query | the lead and the label (Russian and German read "Read" there as a file the agent has read, a [context entry](#context-dependent-translations) of its own, and "Waiting for approval" "to edit" as a [row](#sentences-split-into-pieces) around the path); what bb writes in that place itself: "file changes" after "Permission denied:" (without the accent), "web search" for a search without queries, "2/5 steps done", a provider's label of a tool in the background without a title, a duration ("3s", an empty timer in its first second), and bb's summary of several pieces of work, read whole with the count each verb starts with ("Ran" "2 commands", "Edited" "3 files, ran 1 tool"); a search's row ("Searched files" "for <query>", "matching …", "in …", "files"), which is a [row](#sentences-split-into-pieces) of its own | the pieces of `[data-timeline-row-id] span[title]`, read by bb's lead (`AGENT_PIECE_LEADS` in `src/agent-words.ts`), not by bb's emphasized style, which a summary's rows do not show |
+| a timeline row of one piece (bb 0.52, #358) | the heading of the agent's reasoning while it runs (a Codex agent's "Running tests"), in its row and in the ongoing indicator below the timeline, with the `title`; the provider's title after a label built from the tool's name ("Ran mcp__notes" "<title>") and the path after bb harness's "Read on <machine>"; a command's description, read by no template (a row of an agent's work of one piece is read by exact entries only, see [Known limitations](#known-limitations)) | bb's "Thinking…" (no heading yet), "Thought" (done) and "Working..."; a provider's labels of a tool, its own ("Read file") and the ones built from the tool's name ("Running mcp__notes", "Ran mcp__notes", the `tool-row` name hints); the row's `title` as its piece, bb's duration after it | a reasoning row by its icon (`[data-icon="AiBrain01"]`, `REASONING_TITLE_SELECTOR`), the indicator by its header (`ONGOING_TITLE_SELECTOR`), a row of an agent's work by a leading icon (`ICON_ROW_TITLE_SELECTOR`), a tool's by its glyph (`TOOL_ROW_TITLE_SELECTOR`) |
 | a child thread's card in its parent | the prompt after the child's title: the question (also one that reads like bb's prompt, where the card's `legend` asks it), the reason, the command, the tool | bb's prompt for a card without one: "User answer requested" beside a question card, "Plan ready for review" beside a plan, "File changes pending approval" or "Permission request" beside detail lines, a running tool's label beside a tool call; a plugin's card keeps its title translated as before, but a plugin's request for an agent's question (#359, the title its shell keeps); a plugin's request sits in bb's wrapper `div[data-testid="plugin-request-banner"]` inside the box; with several children waiting, the counter "1 of 3" between "Previous question" and "Next question" and the screen readers' "Question 2 of 3" | `div:has(> div > section[data-presentation="inline"]) > div:first-child > p > a + span:last-child`, told by the card next to it |
 | the answer field's hint ("<short label> answer") | the question's short label: the hint is translated by the answer field's name hint (`answer-field`, #353) around the label kept whole, even where "<label> answer" is a label of bb's ("Submit answer") | bb's own "Question 2" on the second question ("Question {n} answer") | the question card's `textarea` |
 | a queued message (bb 0.52, #353) | the message in its row, with its cell's `title` (a system notice's too, which the row shows English, #352); the queue's rows while its list loads | the hints of the row's buttons, the sender's "From <sender>" (a name hint, `queued-sender`), the queue's header | `[data-queued-message-row] div[title].overflow-hidden.text-foreground`; `section > header + div[aria-busy="true"] > div > span.truncate` (`QUEUED_MESSAGE_SELECTOR`) |
@@ -626,7 +628,8 @@ The other places of an agent's words are told by bb's words next to them,
 read exactly as bb 0.52 writes them (`src/agent-words.ts`): a timeline row
 by its lead (a command that reads like bb's summary, "2 commands" after
 "Ran", is taken for bb's; a link to a thread, as in "<thread> assigned to
-<parent>", is never a lead, whatever the thread is called), a child thread's prompt by the kind of the card beside it, the
+<parent>", is never a lead, whatever the thread is called; a row of one
+piece by its icon, #358), a child thread's prompt by the kind of the card beside it, the
 plan card's title by bb's "Ready to code?". A translation of ours that bb
 moves there, or that a piece took before bb wrote the lead or the card
 next to it, gets its English back.
@@ -1569,7 +1572,10 @@ placeholders:
   hint as written whole, also one that reads like a key ("Build (3s,
   error)") or a template ("Ran (3s, error)"). A command's description that
   reads exactly like a provider's label ("Read file") cannot be told from
-  that label and is read as it.
+  that label and is read as it. Without a status, the hint of a row of an
+  agent's work of one piece reads as that piece, bb's duration after it as
+  written («Файл прочитан (3s)», «Выполнено: mcp__notes (3s)», #358); a
+  piece that stays English keeps its hint English too.
 - `|` in `en` separates English spellings (singular and plural); any of them
   matches.
 - `|` in the translation separates plural forms in the CLDR order of the
@@ -2879,9 +2885,9 @@ section.
   The labels of a thread's screen around one free value next to one
   common word ("Close <tab>", "Collapse <card>", "From <sender>", "<short
   label> answer", "<machine> disconnected", "Open in <app>", "Switch to
-  <server>") are read in their places only (#353, name hints); a provider's
-  tool while it runs, "Running <tool>", stays English: an agent's words in a
-  timeline row of one piece read the same (see below, #358). In a
+  <server>") are read in their places only (#353, name hints), and so are
+  a provider's labels of a tool built from its name, "Running <tool>" and
+  "Ran <tool>", in the tool's row of the timeline (#358, see below). In a
   workflow's progress (#364), a phase its author named "Other work" reads
   as the workflows plugin's own phase of calls without one while it is the
   run's last phase with agents and the run has no such calls: the markup
@@ -2907,15 +2913,24 @@ section.
   every menu opens on a phone, with nothing that tells the commit's apart).
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)
   are kept in the cards and in the places bb 0.52 repeats them that are
-  listed there. A timeline row of one piece has no lead to tell it by, so
-  what it shows is translated when it equals a key: a command shown by the
-  description the agent gave it, a form's title, a provider's label of a
-  tool that holds the tool's name ("Ran mcp__notes", read by the template
-  "Ran {name}"); and so is the piece after such a label. A template around
-  a name reads such a row too when the agent's words have its shape ("Open
-  README.md in editor" as a command's description, #358); so would
-  "Running {name}" the heading of a Codex agent's reasoning ("Running
-  tests"), which is why it is left out. A
+  listed there. A timeline row of one piece has no lead to tell it by
+  (#358): a row of an agent's work (one with a leading icon, but bb's rows
+  of a warning, an interruption, a compaction and a cleared context) is
+  read by exact entries only, so a command shown by the description the
+  agent gave it, or a form's title, is still translated when it equals a
+  key ("Settings"), and no template reads it ("Open README.md in editor"
+  stays as written). A provider's label of a tool built from the tool's
+  name ("Ran mcp__notes") is read by the `tool-row` name hints where the
+  row is a tool's: before the provider's title, or alone in a row whose
+  icon is one bb's providers give such a tool (`TOOL_ROW_ICONS` in
+  `src/translate.ts`). ACP's tool that runs a command has a command's icon
+  (`Terminal`), so its label without a title ("Running Bash") stays
+  English; a command's description that reads like such a label in a
+  tool's markup cannot be told from it. The row of bb harness's turn while
+  it runs (`activeTurnDisplay: "rollup"`) shows the ongoing indicator's
+  words and its latest step's title without an icon, and is read as
+  before (#378); so are the rows of a warning and of an error, a
+  provider's message among bb's own sentences (#380). A
   search's row reads bb's "for <query> in <folder>" as one sentence (see
   above), not as the agent's. A question that reads exactly like bb's "2 questions" is
   taken for bb's in an "Asked" row and in an "Answered" row without an

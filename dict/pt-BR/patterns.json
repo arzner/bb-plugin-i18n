@@ -496,5 +496,7 @@
   { "en": "Open in {name}", "pt-BR": "Abrir em {name}", "place": "menu-item" },
   { "en": "Open with {name}", "pt-BR": "Abrir com {name}", "place": "menu-item" },
   { "en": "Switch to {name}", "pt-BR": "Mudar para {name}", "place": "menu-item" },
-  { "en": "{name} disconnected", "pt-BR": "{name} desconectado", "place": "host-notice" }
+  { "en": "{name} disconnected", "pt-BR": "{name} desconectado", "place": "host-notice" },
+  { "en": "Running {name}", "pt-BR": "Em execução: {name}", "place": "tool-row" },
+  { "en": "Ran {name}", "pt-BR": "Executado: {name}", "place": "tool-row" }
 ]

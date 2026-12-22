@@ -3,6 +3,25 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.92 (bb 0.52.0)
+
+- A timeline row of one piece keeps an agent's words (#358). The heading
+  of an agent's reasoning while it runs (a Codex agent's "Running tests"),
+  in its row and in the ongoing indicator below the timeline, stays as
+  written with its `title`, also one that reads like a label ("Settings");
+  bb's own "Thinking…", "Thought" and "Working..." stay translated. A row
+  of an agent's work of one piece (a command's description, a provider's
+  label of a tool) is read by exact entries only: no template reads a
+  description any more ("Open README.md in editor" no longer reads
+  «Открыть README.md в редакторе»). Its `title` reads as the piece, bb's
+  duration after it as written («Файл прочитан (3s)»).
+- A provider's labels of a tool built from the tool's name are read in
+  the tool's row only, by the name hints of a new place, `tool-row`:
+  "Ran <tool>" as before and now "Running <tool>" too, in all nine
+  languages («Выполняется: mcp__notes»). The title a provider gives the
+  call after such a label, and the path after bb harness's "Read on
+  <machine>", stay as written, with the row's `title`.
+
 ## 0.12.91 (bb 0.52.0)
 
 - A workflow's progress keeps the words of the workflow's author and of

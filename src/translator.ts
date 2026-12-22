@@ -38,7 +38,16 @@ import {
   type PluginIdentity,
   type PluginNameRules,
 } from "./plugin-names.js";
-import { isAgentRowPiece, isBbChildPrompt, isBbChildPromptOfAnyKind, rowHoldsAgentWords, type ChildCardKind } from "./agent-words.js";
+import {
+  isAgentRowPiece,
+  isBbChildPrompt,
+  isBbChildPromptOfAnyKind,
+  isReasoningHeading,
+  isValueToolLead,
+  rowHoldsAgentWords,
+  TOOL_NAME_LEADS,
+  type ChildCardKind,
+} from "./agent-words.js";
 import { BB_TOOL_DONE_LABELS } from "./dictionaries/bb-strings.js";
 import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
 import { joinRowStatus, joinSummaryStatus, splitSummaryStatus } from "./summary-status.js";
@@ -69,6 +78,7 @@ import {
   GITHUB_REPOSITORY,
   GOAL_OBJECTIVE_FALLBACK,
   GOAL_OBJECTIVE_SELECTOR,
+  ICON_ROW_TITLE_SELECTOR,
   inQuestionForms,
   MACHINE_CHECKBOX_NAME,
   MACHINE_CHECKBOX_SELECTOR,
@@ -87,6 +97,7 @@ import {
   MENTION_NAME_LABEL_SELECTOR,
   MENTION_PLUGIN_LABEL_SELECTOR,
   MENTION_PLUGIN_SUBTITLE_SELECTOR,
+  ONGOING_TITLE_SELECTOR,
   PATH_LABEL_SELECTOR,
   PATH_MARK,
   PATH_TITLE_SELECTOR,
@@ -113,11 +124,13 @@ import {
   QUESTION_REQUEST_WORDS_SELECTOR,
   QUESTION_SHELL_SELECTOR,
   QUESTION_TAB_LABEL_SELECTOR,
+  REASONING_TITLE_SELECTOR,
   TERMINAL_HOST_FALLBACKS,
   TERMINAL_HOST_SELECTOR,
   TIMELINE_THREAD_LINK_SELECTOR,
   TIMELINE_ROW_STATUS_SELECTOR,
   TIMELINE_TITLE_SELECTOR,
+  TOOL_ROW_TITLE_SELECTOR,
   TRANSLATABLE_ATTRIBUTES,
   TRAILING_PUNCTUATION,
   TRANSLATE_NO,
@@ -964,6 +977,53 @@ function rowPieces(row: Element): Element[] {
     if (!child.matches(ROW_STATUS_DECORATION)) pieces.push(child);
   }
   return pieces;
+}
+
+/**
+ * bb 0.52's decorations after a timeline row's pieces (`yL`), none of them
+ * a piece (#358): a duration (`tabular-nums`, also the timer of a row that
+ * runs), a status (`ROW_STATUS_DECORATION`), a summary's status
+ * (`SUMMARY_STATUS_SELECTOR`) and a provider's badge (`self-center`, an
+ * icon with its hint).
+ */
+const ROW_DECORATION = [ROW_STATUS_DECORATION, SUMMARY_STATUS_SELECTOR, ROW_DURATION, 'span[class~="self-center"]'].join(", ");
+
+/** Whether `piece` is the one piece of the timeline row `row`: its first element, every element after it a decoration. */
+function onlyPiece(row: Element, piece: Element): boolean {
+  if (row.firstElementChild !== piece) return false;
+  for (let next = piece.nextElementSibling; next !== null; next = next.nextElementSibling) {
+    if (!next.matches(ROW_DECORATION)) return false;
+  }
+  return true;
+}
+
+/**
+ * Whether `piece` is the one piece of a timeline row with a leading icon
+ * (#358, `ICON_ROW_TITLE_SELECTOR`): a command's description, a provider's
+ * label of a tool, bb's own label of an operation; no lead tells which.
+ * Read by exact entries only.
+ */
+function iconRowPiece(piece: Element): boolean {
+  const row = piece.parentElement;
+  return row !== null && row.hasAttribute("title") && row.matches(ICON_ROW_TITLE_SELECTOR) && onlyPiece(row, piece);
+}
+
+/** Whether `row`, a span with a `title`, is the title of a timeline row of one piece with a leading icon (`iconRowPiece`). */
+function iconRowTitle(row: Element): boolean {
+  const piece = row.firstElementChild;
+  return piece !== null && row.matches(ICON_ROW_TITLE_SELECTOR) && onlyPiece(row, piece);
+}
+
+/**
+ * Where `piece`, the first piece of `row`, shows the heading of an agent's
+ * reasoning (#358): a reasoning row (`REASONING_TITLE_SELECTOR`) or the
+ * ongoing indicator below the timeline (`ONGOING_TITLE_SELECTOR`); `null`
+ * anywhere else.
+ */
+function headingPlace(row: Element, piece: Element): "row" | "ongoing" | null {
+  if (row.firstElementChild !== piece || !row.hasAttribute("title")) return null;
+  if (row.matches(REASONING_TITLE_SELECTOR)) return "row";
+  return row.matches(ONGOING_TITLE_SELECTOR) ? "ongoing" : null;
 }
 
 function isRowLead(piece: Element): boolean {
@@ -2541,7 +2601,9 @@ export class Translator {
     const note = this.usageNote(parent);
     // A developer plugin's own words stay English (#160, #350): only an
     // exact entry, a label it shares with bb, reads them there.
-    const templates = note || developerPlugin(parent) ? null : this.templates;
+    // A timeline row of one piece with a leading icon has no lead to tell
+    // an agent's description from bb's label (#358): exact entries only.
+    const templates = note || developerPlugin(parent) || (parent !== null && iconRowPiece(parent)) ? null : this.templates;
     const resolution = resolveValue(this.dictionary, english, templates, this.contextAt(node, parent));
     if (note && !((resolution.via === "exact" || resolution.via === "context") && resolution.entry === resolution.key)) {
       return { output: null, known: false };
@@ -2632,8 +2694,11 @@ export class Translator {
       // by the panel's frames only, as a whole, or not at all (`usageHint`).
       const usage = this.usageHint(element, attribute, english);
       const mention = usage !== undefined ? undefined : this.mentionRowHint(element, attribute, english);
-      const placed =
+      let placed =
         usage !== undefined ? usage : mention !== undefined ? mention : this.nameHint(element, attribute, english);
+      // A timeline row of one piece with a leading icon (#358): its `title`
+      // reads as the piece does, bb's duration after it as written.
+      if (placed === undefined && !named) placed = this.onePieceRowHint(element, attribute, english);
       let output: string | null;
       let missing = false;
       let missingText = english;
@@ -2643,7 +2708,7 @@ export class Translator {
         let resolution = resolveValue(
           this.dictionary,
           english,
-          developerPlugin(element) ? null : this.templates,
+          developerPlugin(element) || (attribute === "title" && iconRowTitle(element)) ? null : this.templates,
           this.contextAt(element, element),
         );
         // In the header of a group a person named (a section, a project, a
@@ -3154,7 +3219,13 @@ export class Translator {
   /** Whether `english` has the words of a text place's label (`namedTextPlace`), whatever the place. */
   private mayBeNamedText(english: string): boolean {
     if (this.nameHints === null) return false;
-    if (!english.endsWith(HOST_DISCONNECTED) && !MENU_ITEM_LEADS.some(([word]) => english.startsWith(word))) return false;
+    if (
+      !english.endsWith(HOST_DISCONNECTED) &&
+      !MENU_ITEM_LEADS.some(([word]) => english.startsWith(word)) &&
+      !TOOL_NAME_LEADS.some((word) => english.startsWith(word))
+    ) {
+      return false;
+    }
     return this.nameHints.fits(english);
   }
 
@@ -3173,6 +3244,9 @@ export class Translator {
    *   English. An exact entry of the label is bb's own wording there ("Open
    *   with built-in preview"), and so is a template of a label of bb's
    *   that begins with the same words ("Open in editor ({name})").
+   * - `tool-row`: the label a provider builds from a tool's name, the
+   *   first piece of the tool's row in the timeline (#358,
+   *   `toolRowName`): "Running <tool>", "Ran <tool>".
    *
    * `null` for any other text.
    */
@@ -3180,6 +3254,10 @@ export class Translator {
     if (english.endsWith(HOST_DISCONNECTED) && parent.childNodes.length === 1 && parent.matches(HOST_NOTICE)) {
       const name = english.slice(0, -HOST_DISCONNECTED.length);
       return name.trim().length === 0 || name === HOST_FALLBACK ? null : { place: "host-notice", name };
+    }
+    if (parent.childNodes.length === 1) {
+      const tool = this.toolRowName(parent, english);
+      if (tool !== null) return { place: "tool-row", name: tool };
     }
     const lead = MENU_ITEM_LEADS.find(([word]) => english.startsWith(word));
     if (lead === undefined) return null;
@@ -3191,6 +3269,62 @@ export class Translator {
     if (own.via === "exact" || own.via === "context") return null;
     if (own.via !== undefined && own.template?.split("|").some((spelling) => spelling.startsWith(lead[0]))) return null;
     return { place: "menu-item", name };
+  }
+
+  /**
+   * The tool's name in `english`, the text of `piece` as bb wrote it, where
+   * it is the label a provider built from the tool's name (#358, bb 0.52
+   * thread-detail `Bf`: "Running <tool>", "Ran <tool>", `TOOL_NAME_LEADS`)
+   * as the first piece of the tool's row in the timeline: before the
+   * provider's title of the call (the row's second piece, the provider's,
+   * `isAgentRowPiece`), or alone in a row whose icon is a tool's
+   * (`TOOL_ROW_TITLE_SELECTOR`). Not a label an exact entry knows (bb's
+   * own "Ran tool", "Running command", or the user's own entry), nor
+   * another lead of bb's. `null` anywhere else: a command's description
+   * "Running tests" in its row (a `Terminal`), a Codex agent's reasoning
+   * heading, the same words outside the timeline.
+   */
+  private toolRowName(piece: Element, english: string): string | null {
+    const lead = TOOL_NAME_LEADS.find((word) => english.startsWith(word));
+    const row = piece.parentElement;
+    if (lead === undefined || row === null || !isValueToolLead(english) || !isRowLead(piece)) return null;
+    const name = english.slice(lead.length);
+    if (name.trim().length === 0) return null;
+    if (resolveValue(this.dictionary, english, null, this.contextAt(piece.firstChild ?? piece, piece)).via !== undefined) return null;
+    if (onlyPiece(row, piece)) return row.matches(TOOL_ROW_TITLE_SELECTOR) ? name : null;
+    const pieces = rowPieces(row).map((each) => (each === piece ? english : this.pieceEnglish(each)));
+    return isAgentRowPiece(pieces, 1) ? name : null;
+  }
+
+  /**
+   * The translation of `english`, the `title` of a timeline row of one
+   * piece with a leading icon (#358, `iconRowTitle`), where it is that
+   * piece as bb wrote it, alone or with bb's duration after it ("Read file
+   * (3s)", bb 0.52 thread-detail `If`): the piece as the row reads it, by
+   * the name hints of `tool-row` in a tool's row (`toolRowName`) or by an
+   * exact entry, then the duration as bb wrote it, in parentheses as the
+   * language writes them (`joinSummaryStatus`). `null` (English) where no
+   * entry reads the piece; `undefined` for any other hint (a row's with a
+   * status or a badge goes the usual way, exact entries only), and for one
+   * the user's own entries translate as a whole.
+   */
+  private onePieceRowHint(element: Element, attribute: string, english: string): string | null | undefined {
+    if (attribute !== "title" || !iconRowTitle(element) || this.userLabel(element, element, english)) return undefined;
+    const piece = element.firstElementChild!;
+    const label = this.englishTextOf(piece, true, NAME_TEXT_LENGTH);
+    let duration: string | null = null;
+    if (english !== label) {
+      const decoration = piece.nextElementSibling;
+      if (decoration === null || decoration.nextElementSibling !== null || !decoration.matches(ROW_DURATION)) return undefined;
+      duration = this.englishTextOf(decoration, true, NAME_TEXT_LENGTH);
+      if (duration.length === 0 || english !== `${label} (${duration})`) return undefined;
+    }
+    const name = this.toolRowName(piece, label);
+    const output =
+      (name === null ? null : (this.nameHints?.translate("tool-row", label, name) ?? null)) ??
+      resolveValue(this.dictionary, label, null, this.contextAt(piece.firstChild ?? piece, piece)).output;
+    if (output === null) return null;
+    return duration === null ? output : joinSummaryStatus(output, duration);
   }
 
   /**
@@ -5355,7 +5489,13 @@ export class Translator {
       return !isBbChildPrompt(english, kind);
     }
     const row = element.parentElement;
-    if (row === null || !row.matches(TIMELINE_TITLE_SELECTOR)) return false;
+    if (row === null) return false;
+    // A timeline row of one piece has no lead (#358): a reasoning row's
+    // heading and the ongoing indicator's are the agent's, but bb's own few
+    // words there.
+    const heading = headingPlace(row, element);
+    if (heading !== null) return isReasoningHeading(english, heading);
+    if (!row.matches(TIMELINE_TITLE_SELECTOR)) return false;
     const pieces = rowPieces(row);
     const index = pieces.indexOf(element);
     if (index < 1 || pieces[0]!.matches(ROW_LINK)) return false;
@@ -6222,6 +6362,8 @@ export class Translator {
     if (element.matches(AGENT_TITLE_SELECTOR)) return true;
     if (element.matches(CHILD_QUESTION)) return !isBbChildPromptOfAnyKind(english);
     if (element.matches(TIMELINE_TITLE_SELECTOR)) return linksThread(element) || this.agentRow(element);
+    // The ongoing indicator's heading (#358): its `title` is the heading.
+    if (element.matches(ONGOING_TITLE_SELECTOR)) return this.headingRow(element, "ongoing");
     if (element.matches(FILE_PATH_TITLE_SELECTOR)) return true;
     if (this.commitOrCell(element)) return true;
     if (element.matches(PATH_TITLE_SELECTOR) && showsPath(element)) return true;
@@ -6269,9 +6411,20 @@ export class Translator {
    */
   private agentRow(row: Element): boolean {
     if (row.firstElementChild?.matches(ROW_LINK) === true) return false;
+    if (row.matches(REASONING_TITLE_SELECTOR)) return this.headingRow(row, "row");
     const pieces = rowPieces(row);
     if (pieces.some((piece, index) => index > 0 && piece.matches(ROW_FILE_PIECE))) return true;
     return rowHoldsAgentWords(pieces.map((piece) => this.pieceEnglish(piece)));
+  }
+
+  /**
+   * Whether the reasoning row or the ongoing indicator `row` (#358,
+   * `headingPlace`) shows the heading of the agent's reasoning, not bb's
+   * own words there (`isReasoningHeading`): its `title` is the heading.
+   */
+  private headingRow(row: Element, where: "row" | "ongoing"): boolean {
+    const piece = row.firstElementChild;
+    return piece !== null && isReasoningHeading(this.englishTextOf(piece, true, NAME_TEXT_LENGTH), where);
   }
 
   /**

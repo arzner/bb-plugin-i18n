@@ -497,5 +497,7 @@
   { "en": "Open in {name}", "uk": "Відкрити в {name}", "place": "menu-item" },
   { "en": "Open with {name}", "uk": "Відкрити за допомогою {name}", "place": "menu-item" },
   { "en": "Switch to {name}", "uk": "Перемкнутися на {name}", "place": "menu-item" },
-  { "en": "{name} disconnected", "uk": "Машину «{name}» від’єднано", "place": "host-notice" }
+  { "en": "{name} disconnected", "uk": "Машину «{name}» від’єднано", "place": "host-notice" },
+  { "en": "Running {name}", "uk": "Виконується: {name}", "place": "tool-row" },
+  { "en": "Ran {name}", "uk": "Виконано: {name}", "place": "tool-row" }
 ]

@@ -10,7 +10,7 @@
  */
 import { afterEach, describe, expect, it } from "vitest";
 
-import { isAgentRowPiece, isBbChildPrompt } from "./agent-words.js";
+import { isAgentRowPiece, isBbChildPrompt, isReasoningHeading, isValueToolLead } from "./agent-words.js";
 import { DICTIONARIES } from "./dictionaries/index.js";
 import { approvalLabelsFor, contextFor, dictionaryFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
 import { compilePatterns } from "./patterns.js";
@@ -159,6 +159,52 @@ describe("whose words a question's row holds (agent-words.ts)", () => {
     [["Waiting for answer ", "Settings"], [false, false]],
     [["Answered"], [false]],
   ])("%j", (pieces, expected) => {
+    expect(pieces.map((_, index) => isAgentRowPiece(pieces, index))).toEqual(expected);
+  });
+
+  it("tells a timeline row of one piece by bb's few words there (#358)", () => {
+    // A reasoning row: bb's while it runs without a heading, and once done.
+    expect(isReasoningHeading("Thinking\u2026", "row")).toBe(false);
+    expect(isReasoningHeading("Thought", "row")).toBe(false);
+    expect(isReasoningHeading("Running tests", "row")).toBe(true);
+    expect(isReasoningHeading("Thinking...", "row")).toBe(true);
+    expect(isReasoningHeading("Working...", "row")).toBe(true);
+    // The ongoing indicator: bb's while it thinks without a heading, or works.
+    expect(isReasoningHeading("Thinking\u2026", "ongoing")).toBe(false);
+    expect(isReasoningHeading("Working...", "ongoing")).toBe(false);
+    expect(isReasoningHeading("Thought", "ongoing")).toBe(true);
+    expect(isReasoningHeading(" ", "ongoing")).toBe(false);
+  });
+
+  it.each([
+    ["Ran mcp__notes", true],
+    ["Running spawn_agent", true],
+    ["Read on Studio", true],
+    ["Reading on Studio", true],
+    // bb's other leads and its providers' own labels.
+    ["Ran", false],
+    ["Running", false],
+    ["Ran tool", false],
+    ["Running tool:", false],
+    ["Running command", false],
+    ["Ran command", false],
+    ["Running in background:", false],
+    ["Ran web search:", false],
+    ["Read", false],
+    ["Ran  tests", false],
+    ["Explored mcp__notes", false],
+  ])("tells the lead %j built from a tool's name (#358)", (lead, expected) => {
+    expect(isValueToolLead(lead)).toBe(expected);
+  });
+
+  it.each([
+    [["Ran mcp__notes", "Settings"], [false, true]],
+    [["Running mcp__notes", "Search the notes"], [false, true]],
+    [["Read on Studio", "README.md"], [false, true]],
+    // bb's duration, an empty timer, and a provider's badge after a lead.
+    [["Ran mcp__notes", "3s"], [false, false]],
+    [["Running mcp__notes", ""], [false, false]],
+  ])("the piece after a lead built from a tool's name: %j", (pieces, expected) => {
     expect(pieces.map((_, index) => isAgentRowPiece(pieces, index))).toEqual(expected);
   });
 

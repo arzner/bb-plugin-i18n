@@ -495,5 +495,7 @@
   { "en": "Open in {name}", "zh-CN": "在 {name} 中打开", "place": "menu-item" },
   { "en": "Open with {name}", "zh-CN": "用 {name} 打开", "place": "menu-item" },
   { "en": "Switch to {name}", "zh-CN": "切换到 {name}", "place": "menu-item" },
-  { "en": "{name} disconnected", "zh-CN": "{name} 已断开连接", "place": "host-notice" }
+  { "en": "{name} disconnected", "zh-CN": "{name} 已断开连接", "place": "host-notice" },
+  { "en": "Running {name}", "zh-CN": "正在运行 {name}", "place": "tool-row" },
+  { "en": "Ran {name}", "zh-CN": "已运行 {name}", "place": "tool-row" }
 ]

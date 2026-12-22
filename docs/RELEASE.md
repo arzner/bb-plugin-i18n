@@ -191,7 +191,17 @@ look at the row builders in `thread-detail-*.js` (the functions that call
 `X(…, { em: true })` and the summary's verbs next to `Explored`), and
 follow a new or reworded lead, a new piece of bb's own in the agent's place
 and a new kind of row in `src/agent-words.ts` and
-`src/timeline-pieces.test.ts`. The places of #184 are read by markup as
+`src/timeline-pieces.test.ts`. A row of one piece is told by its icon
+(#358, `src/one-piece-rows.test.ts`): check that `hW` still gives a
+reasoning row `AiBrain01` and nothing else has it, that its pending title
+is still `Tf(detail) ?? "Thinking…"` and its done title "Thought", that the
+icons of bb's rows of an operation whose titles are bb's sentences
+(`OPERATION_ROW_ICONS` in `src/translate.ts`) are still those of no work
+row, that the providers still build "Running <tool>"/"Ran <tool>"
+(`toolPresentation`, Codex's collab tools, ACP's `toolKindPresentation`)
+with the glyphs of `TOOL_ROW_ICONS` and that a command's row still has
+`Terminal`, and that the ongoing indicator (`SG`, `xG`) still is a `kL` in
+`div.mt-4` with the header `min-h-7` and bb's "Thinking…" and "Working...". The places of #184 are read by markup as
 well: a machine's "Projects" row (`MachineSettingsView-*.js`), the dialog
 that installs bb's CLI skills (`SettingsView-*.js`, "Install bb CLI
 skills") and a child thread's title above its card (`thread-detail-*.js`,
