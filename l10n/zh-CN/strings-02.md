@@ -852,7 +852,7 @@
 | Failed subagent: | 子智能体失败： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Failed to add folder. | 无法添加文件夹。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to add local source. | 无法添加本地源。 | index (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to apply the code theme to the Pierre worker pool | 无法将代码主题应用到 Pierre 工作池 | pierre-worker-pool (text) | `src/bb-0.51-07.json` |
+| Failed to apply the code theme to the Pierre worker pool | 无法将代码主题应用到 Pierre 工作池 |  | `src/bb-0.51-07.json` |
 | Failed to archive environment threads | 无法归档环境中的对话 | index (fallbackMessage) | `src/bb-0.51-06.json` |
 | Failed to archive some threads | 部分对话无法归档 | index (fallbackMessage) | `src/bb-0.51-06.json` |
 | Failed to archive thread | 无法归档对话 | index (text) | `src/bb-0.51-06.json` |

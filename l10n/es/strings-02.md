@@ -472,7 +472,7 @@
 | Failed subagent: | Subagente con error: | thread-detail (text) | `src/bb-0.51-02.json` |
 | Failed to add folder. | No se pudo añadir la carpeta. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to add local source. | No se pudo añadir el origen local. | index (errorMessage) | `src/bb-0.51-02.json` |
-| Failed to apply the code theme to the Pierre worker pool | No se pudo aplicar el tema de código al grupo de workers de Pierre | pierre-worker-pool (text) | `src/bb-0.51-02.json` |
+| Failed to apply the code theme to the Pierre worker pool | No se pudo aplicar el tema de código al grupo de workers de Pierre |  | `src/bb-0.51-02.json` |
 | Failed to archive environment threads | No se pudieron archivar los hilos del entorno | index (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to archive some threads | No se pudieron archivar algunos hilos | index (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to archive thread | No se pudo archivar el hilo | index (text) | `src/bb-0.51-02.json` |

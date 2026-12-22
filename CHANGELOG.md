@@ -3,6 +3,29 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.82 (bb 0.52.0)
+
+- `npm run strings` no longer takes the errors of the syntax highlighters
+  and of the diff library's worker pool for bb's strings (#274). It skips
+  their chunks of the app bundle like other vendor code: Shiki's `core`,
+  `shiki`, `tokensToHtml` and `themes`, its regular expression engines
+  `engine-javascript` and `engine-oniguruma`, Highlights' `highlights` and
+  @pierre/diffs' `pierre-worker-pool`. Nothing in them reaches bb 0.52's
+  screens. That includes the code themes' display names, which no screen
+  lists ("Pierre Dark Tritanopia"), and bb's own "Failed to apply the code
+  theme to the Pierre worker pool", which goes to `console.error`. The bb
+  0.52.0 snapshot loses 103 strings and 95 templates (−103, templates
+  −95). Tier 1 of `--todo` loses 98 entries in ru, de and zh-CN and 100 in
+  the other six languages: 72 in ru, 75 in de, 94 in zh-CN, 64 in ja, uk,
+  es, pt-BR, ko and zh-TW. The group of these templates in
+  `dict/source/templates-excluded.json` goes with them.
+- ru, de and zh-CN drop their entries for "Pierre Dark Tritanopia" and
+  "Pierre Light Tritanopia", which only ru translated. The entries for
+  "Failed to apply the code theme to the Pierre worker pool" stay, as for
+  any string bb no longer has. The collection of untranslated strings no
+  longer keeps these errors. A `{label}` at the start of a template no
+  longer takes one of them for a label of bb's.
+
 ## 0.12.81 (bb 0.52.0)
 
 - Tests only, nothing changes for the user (#322). A full `npm test` run

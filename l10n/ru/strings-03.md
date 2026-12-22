@@ -655,7 +655,7 @@
 | It says: | Ответ: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | Она была открыта в bb на другом компьютере. | BrowserTabDeck (body) | `src/bb-0.50.json` |
 | It's saved in its composer so you can retry. | Оно сохранено в поле ввода, так что можно повторить. | thread-and-compose (description) | `src/bb-0.50.json` |
-| Italic | Курсив | core, plugin tasks (label, text) | `src/bb-0.50-plugins.json` |
+| Italic | Курсив | plugin tasks (label) | `src/bb-0.50-plugins.json` |
 | item, ); export const collapsedProjectIdsAtom = atomWithStorage | *same as English* |  | `src/wave2-12.json` |
 | item.id === activeId); const sampledIndices = new Set | *same as English* |  | `src/wave2-12.json` |
 | items.map(getItemKey), \[items\]); const rowCountContext = useMemo | *same as English* |  | `src/wave2-12.json` |

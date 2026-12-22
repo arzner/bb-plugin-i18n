@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6152 |
+| translated | 6150 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -72,10 +72,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Code expired |
 | [2](strings-02.md) | Code expired, start again. | Failed to load Tailscale status: |
 | [3](strings-03.md) | Failed to load terminals. | Max |
-| [4](strings-04.md) | Max effort plus automatic task delegatio… | Previous task |
-| [5](strings-05.md) | Previous thread | Show details |
-| [6](strings-06.md) | Show diagnostic events | Updates settings |
-| [7](strings-07.md) | Updates skipped from the sidebar update… | 🧠 Extended |
+| [4](strings-04.md) | Max effort plus automatic task delegatio… | price not listed\* |
+| [5](strings-05.md) | price unknown | Show diff |
+| [6](strings-06.md) | Show diff panel | Updates with bb |
+| [7](strings-07.md) | Updating | 🧠 Extended |
 
 ## Templates
 

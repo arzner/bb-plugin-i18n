@@ -461,7 +461,7 @@
 | Blocked by rules | ルールによりブロック | plugin github-pr-status (text) | `src/bb-0.51-07.json` |
 | Blue | 青 | SettingsView, plugin tasks (blue, label) | `src/bb-0.51-01.json` |
 | Board | ボード | plugin tasks (text) | `src/bb-0.51-07.json` |
-| Bold | 太字 | core, plugin tasks (label, text) | `src/bb-0.51-07.json` |
+| Bold | 太字 | plugin tasks (label) | `src/bb-0.51-07.json` |
 | Bootstrapping machine | マシンをセットアップしています | server (report.step) | `src/bb-0.52-05.json` |
 | Branch | ブランチ | PluginBranchPicker, plugin environment-project-checkout, plugin git +3 (anchor, aria-label, label +3) | `src/bb-0.51-01.json` |
 | Branch changes are unavailable because this checkout could not be inspected. | この作業コピーを確認できないため、ブランチを変更できません。 | plugin environment-project-checkout (guidance) | `src/bb-0.51-07.json` |

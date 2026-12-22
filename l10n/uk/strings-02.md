@@ -473,7 +473,7 @@
 | Failed subagent: | Помилка субагента: | thread-detail (text) | `src/bb-0.51-02.json` |
 | Failed to add folder. | Не вдалося додати теку. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-02.json` |
 | Failed to add local source. | Не вдалося додати локальне джерело. | index (errorMessage) | `src/bb-0.51-02.json` |
-| Failed to apply the code theme to the Pierre worker pool | Не вдалося застосувати тему коду до пулу воркерів Pierre | pierre-worker-pool (text) | `src/bb-0.51-02.json` |
+| Failed to apply the code theme to the Pierre worker pool | Не вдалося застосувати тему коду до пулу воркерів Pierre |  | `src/bb-0.51-02.json` |
 | Failed to archive environment threads | Не вдалося архівувати треди середовища | index (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to archive some threads | Не вдалося архівувати деякі треди | index (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to archive thread | Не вдалося архівувати тред | index (text) | `src/bb-0.51-02.json` |
