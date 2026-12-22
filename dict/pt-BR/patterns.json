@@ -482,7 +482,7 @@
   { "en": "{label}, descending. Sort ascending", "pt-BR": "{label}, decrescente. Ordenar de forma crescente" },
   { "en": "Use {name}+Enter to open in split. Use Escape to return to commands.", "pt-BR": "Use {name}+Enter para abrir em divisão. Use Escape para voltar aos comandos." },
   { "en": "{label} (Esc)", "pt-BR": "{label} (Esc)" },
-  { "en": "{name} tab actions", "pt-BR": "Ações da aba “{name}”" },
+  { "en": "{name} tab actions", "pt-BR": "Ações da aba “{name}”", "place": "panel-tab" },
   { "en": "Thread details: {name}", "pt-BR": "Detalhes da conversa: {name}" },
   { "en": "Thread: {name}", "pt-BR": "Conversa: {name}" },
   { "en": "{n}+ results", "pt-BR": "{n}+ resultados" },

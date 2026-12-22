@@ -121,11 +121,14 @@
  *   the notice's description repeats ("Install <provider> before starting
  *   a thread.").
  * - `panel-tab`: the close button of a tab in a thread's panel (#353,
- *   bb 0.52 tab-pill, `[data-tab-pill-close]`, "Close <label>"); `{name}`
- *   is the tab's label beside it, shown as the tab shows it: bb's own tab
- *   ("Terminal") in the language's words, a file's name as written. A file
- *   named like another template's end ("README (empty)", "disconnected")
- *   or like a label ("search") stays the tab's name.
+ *   bb 0.52 tab-pill, `[data-tab-pill-close]`, "Close <label>"), and the
+ *   tab's context menu (#359, ThreadSecondaryPanel `vt`, "<label> tab
+ *   actions", the menu a portal of its own, the tab the one whose trigger
+ *   it opened from); `{name}` is the tab's label, shown as the tab shows
+ *   it: bb's own tab ("Terminal") in the language's words, a file's name as
+ *   written. A file named like another template's end ("README (empty)",
+ *   "disconnected"), like a label ("search") or like a template's start
+ *   ("Open workspace in QA") stays the tab's name.
  * - `queued-sender`: the sender of a queued message (#353, bb 0.52
  *   QueuedMessagesList, `[data-queued-message-sender]`, its `title` "From
  *   <sender>"); `{name}` is the thread that sent it, as its mention shows
@@ -389,7 +392,7 @@ export function describePlace(place: NamePlace): string {
     case "machine-token":
       return "the Rotate button of a machine's row in the Account Pooler's \"Machine tokens\" list (the machine's name)";
     case "panel-tab":
-      return "the close button of a tab in a thread's panel (the tab's label as the tab shows it)";
+      return "the close button of a tab in a thread's panel and the tab's context menu (the tab's label as the tab shows it)";
     case "queued-sender":
       return "the sender of a queued message, its hint (the thread that sent it, or bb's \"Agent\")";
     case "answer-field":

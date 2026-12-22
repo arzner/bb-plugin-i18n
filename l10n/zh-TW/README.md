@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 390 |
-| hints with the name their place shows | 93 |
+| templates | 389 |
+| hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
 | sentences translated as one unit | 100 |
@@ -474,7 +474,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | {label}, descending. Sort ascending | {label}，遞減。改為遞增排序 |
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | 按 `{name}`+Enter 在分割畫面中開啟。按 Escape 返回命令。 |
 | {label} (Esc) | {label}（Esc） |
-| `{name}` tab actions | 「`{name}`」分頁的動作 |
 | Thread details: `{name}` | 對話詳細資訊：`{name}` |
 | Thread: `{name}` | 對話：`{name}` |
 | `{n}`+ results | `{n}`+ 個結果 |
@@ -576,7 +575,8 @@ in its place, never for another label of the same shape.
 | Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | 關閉外掛「`{name}`」 |
 | Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | 已新增外掛市集「`{name}`」 |
 | Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | 要移除外掛市集「`{name}`」嗎？ |
-| Close `{name}` | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | 關閉「`{name}`」分頁 |
+| `{name}` tab actions | the close button of a tab in a thread's panel and the tab's context menu (the tab's label as the tab shows it) | 「`{name}`」分頁的動作 |
+| Close `{name}` | the close button of a tab in a thread's panel and the tab's context menu (the tab's label as the tab shows it) | 關閉「`{name}`」分頁 |
 | Collapse `{name}` | the button that folds a card's body (the card's title as its toggle shows it) | 收合「`{name}`」 |
 | From `{name}` | the sender of a queued message, its hint (the thread that sent it, or bb's "Agent") | 來自 `{name}` |
 | `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | 問題「`{name}`」的回答 |

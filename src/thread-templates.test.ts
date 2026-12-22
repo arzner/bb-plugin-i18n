@@ -149,9 +149,9 @@ const LABELS: readonly Label[] = [
   { english: "Use ⌘+Enter to open in split. Use Escape to return to commands.", keep: ["⌘+"], words: ["open in split"] },
   { english: "Use Ctrl+Enter to open in split. Use Escape to return to commands.", keep: ["Ctrl+"], words: ["open in split"] },
   { english: "3+ results", keep: ["3"], words: ["results"] },
-  // The panel's tabs and the thread outline (ThreadSecondaryPanel, ThreadOutline, the thread details' row).
-  { english: `${FILE} tab actions`, keep: [FILE], words: ["tab actions"] },
-  { english: "Terminal tab actions", keep: ["Terminal"], words: ["tab actions"] },
+  // The thread outline (ThreadOutline, the thread details' row). A panel tab's
+  // "{name} tab actions" is a name hint of its place (#359,
+  // workflows-goal-question-forms.test.ts).
   { english: `Thread: ${NAME}`, keep: [NAME], words: [] },
 ];
 
@@ -168,7 +168,6 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "Show 22 more lines": "Показать ещё 22 строки",
     "Scheduled for Tomorrow 5:30 PM": "Запланировано на завтра, 5:30 PM",
     "Sending tomorrow at 17:30": "Отправится завтра в 17:30",
-    "Terminal tab actions": "Действия с вкладкой «Terminal»",
     "Question 2 answer": "Ответ на вопрос 2",
     "Collapse machine cleanup failed": "Свернуть: не удалось очистить машину",
     "Retry failed turn from Dec 5 5:30 PM": "Повторить неудавшийся ход (Dec 5 5:30 PM)",

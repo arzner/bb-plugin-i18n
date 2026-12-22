@@ -483,7 +483,7 @@
   { "en": "{label}, descending. Sort ascending", "ru": "{label}, по убыванию. Сортировать по возрастанию" },
   { "en": "Use {name}+Enter to open in split. Use Escape to return to commands.", "ru": "Нажми {name}+Enter, чтобы открыть рядом. Нажми Escape, чтобы вернуться к командам." },
   { "en": "{label} (Esc)", "ru": "{label} (Esc)" },
-  { "en": "{name} tab actions", "ru": "Действия с вкладкой «{name}»" },
+  { "en": "{name} tab actions", "ru": "Действия с вкладкой «{name}»", "place": "panel-tab" },
   { "en": "Thread details: {name}", "ru": "Сведения о треде: {name}" },
   { "en": "Thread: {name}", "ru": "Тред: {name}" },
   { "en": "{n}+ results", "ru": "Результатов: {n}+" },
