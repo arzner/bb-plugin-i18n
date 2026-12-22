@@ -3,6 +3,33 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.80 (bb 0.52.0)
+
+- Live check: throwaway bb directories no longer pile up in the temp
+  directory (#200). A run removes its `bb-livecheck-XXXXXX` directory at
+  the end, also after a failure, a report it could not write or a signal
+  during the stop. Before that it stops bb's whole process group and what
+  is left of the run's own processes: bb's workers and agents, which run in
+  sessions of their own, are found by the run's mark in their environment
+  and by bb's process tree, and nothing else is signalled. The directory
+  stays, with the reason in the log, while another process uses it or bb
+  does not stop. `--keep` keeps it and prints quoted commands to stop the
+  bb and remove it. Playwright's own signal handlers no longer end the run
+  before its cleanup, and a signal during the report still stops a kept
+  bb. Every run first sweeps what killed or kept runs left: a directory the
+  live check made (its marker, or only the entries the check puts there),
+  unchanged for a day, that no process uses, whose run is gone (pids with
+  their start times) and whose bb no longer answers, checked again right
+  before it goes (`tools/livecheck-cleanup.mjs`); what cannot be read or
+  told stays. With `--base` the demo repository of the agent threads now
+  gets a marked directory of the run's own that a later sweep removes, not
+  an anonymous one that stayed forever, and goes at once when the run fails
+  before it asks for the project. The image build of `livecheck:docker` and of the
+  smoke sweeps its scratch directories the same way. The smoke checks that
+  no run leaves a directory behind and that the sweep removes and keeps the
+  right ones. docs/RELEASE.md writes the reports into the worktree, not
+  into `$WORK`.
+
 ## 0.12.79 (bb 0.52.0)
 
 - `npm run strings` reads the descriptions of bb's built-in commands from
