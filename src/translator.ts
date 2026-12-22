@@ -818,14 +818,13 @@ const QUEUED_SENDER_LEAD = "From ";
 const CARD_BODY = 'section[role="region"][id][aria-labelledby]';
 const CARD_FOLD = 'div[class~="pb-1"] > button[aria-expanded="true"][aria-controls]:only-child';
 const CARD_TITLE = ':scope > span[class~="truncate"]';
+/** The colour dots before the label button's text in the Tasks plugin's new task dialog (`queueLabelButton`). */
+const LABEL_DOTS = 'span[class~="gap-0.5"]:has(> span[class~="size-2"][class~="rounded-full"])';
 /**
  * The notice at the end of a thread's timeline while its machine is
  * disconnected (bb 0.52 thread-detail `yG` with `m$`, #353): bb's muted
  * text in red, "<machine> disconnected".
  */
-/** The colour dots before the label button's text in the Tasks plugin's new task dialog (`queueLabelButton`). */
-const LABEL_DOTS = 'span[class~="gap-0.5"]:has(> span[class~="size-2"][class~="rounded-full"])';
-
 const HOST_NOTICE = 'div[class~="text-destructive"][class~="mt-4"][class~="px-2"]';
 const HOST_DISCONNECTED = " disconnected";
 /** What bb writes in the notice for a thread without a machine: "Host disconnected", bb's own label. */
