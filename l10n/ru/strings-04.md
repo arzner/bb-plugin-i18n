@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Machine suspension was interrupted; recovery will use the last persisted provider resource. | Приостановка машины была прервана; при восстановлении будет использован последний сохранённый ресурс провайдера. | server (statusMessage) | `src/bb-0.52-03.json` |
-| Machine tokens | Токены машины | plugin account-pool (label, title) | `src/bb-0.50-plugins.json` |
-| machine tunnels give up on a stalled handshake, such as after the computer sleeps mid-connect, and reconnect. bb connect next shows a bb page instead of frp's error page. | туннели машин прекращают зависшее рукопожатие — например, после сна компьютера в середине подключения — и переподключаются. bb connect next показывает страницу bb вместо страницы ошибки frp. |  | `src/wave5.json` |
-| Machine type | Тип машины | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine updates | Обновления машин |  | `src/wave5.json` |
 | Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | Машина, чью рабочую копию настроить, — ID из вывода \`bb host list\`; можно не указывать, если у проекта одна рабочая копия | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
 | Machine: Loading… | Машина: Загрузка… |  | `core.json` |
@@ -525,7 +521,7 @@
 | Not reviewed | Не проверено |  | `core.json` |
 | not running | не запущен | ToolsView (text) | `src/batch4.json` |
 | Not scheduled | Не запланировано | plugin automations (text) | `src/bb-0.50-plugins.json` |
-| Not sent · a newer message was sent after it | Не отправлено · после него было отправлено более новое сообщение | thread-detail (text) | `src/bb-0.50.json` |
+| Not sent · a newer message was sent after it | Не отправлено · уже отправлено новое сообщение | thread-detail (text) | `src/bb-0.50.json` |
 | Not set up | Не настроено | plugin tailscale (title) | `src/bb-0.51.json` |
 | Not set up for this project | Не настроено для этого проекта | root-compose (text) | `src/batch3.json` |
 | Not set up on any machine | Не настроен ни на одной машине | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
@@ -967,7 +963,6 @@
 | Pinned threads are never archived, moved to cold storage or deleted. | Закреплённые треды никогда не архивируются, не переносятся в холодное хранилище и не удаляются. | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | Закреплённые треды, свои разделы, проекты, машины и вложенные треды. | plugin thread-list (description) | `src/bb-0.50-plugins.json` |
 | Plan | План | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `core.json` |
-| Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. | Планируй большой объём работы (больше, чем вмещает одна сессия агента) как общую карту тикетов с решениями в своём трекере задач и закрывай их по одному, пока путь к цели не станет ясен. |  | `src/wave2-06.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Планирует и отслеживает работу в BB, раздаёт задачи агентам и держит контекст задачи связанным с рабочими тредами. | marketplace, plugin tasks (description, manifest.description) | `core.json` |
 | Plan Mode | Режим плана | thread-and-compose (label) | `src/bb-0.50.json` |
 | Plan mode active | Режим плана включён | plugin-frontend (plan-mode) | `src/bb-0.50.json` |
@@ -1015,5 +1010,10 @@
 | Plugin safe mode is on | Безопасный режим плагинов включён | index (text) | `src/bb-0.50.json` |
 | Plugin settings | Настройки плагинов | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.50.json` |
 | Plugin settings saved | Настройки плагина сохранены |  | `src/wave2-10.json` |
+| Plugin source | Источник плагина | ToolsView (aria-label) | `src/batch2.json` |
+| Plugin submission skill | Навык публикации плагинов |  | `src/bb-0.50-plugins.json` |
+| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или \_\_automatic\_\_ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин «Поле ввода». Ключ отключённого или удалённого плагина работает как \_\_automatic\_\_. Если ни один плагин поля ввода не включён, поле ввода не показывается. | index (text) | `src/bb-0.51.json` |
+| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. With no composer plugin enabled, no composer is shown. | Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или \_\_automatic\_\_ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин Composer. Если ни один плагин поля ввода не включён, поле ввода не показывается. |  | `src/bb-0.50.json` |
+| Plugin that draws the sidebar navigation: navigation/rail (the bundled Navigation plugin's icon rail on the sidebar's left edge), navigation/top-list (its labeled rows above the thread list), another plugin key, or \_\_automatic\_\_ for the first navigation from a plugin other than the bundled one, falling back to navigation/rail. Legacy \_\_builtin\_\_ and navigation/navigation resolve to \_\_automatic\_\_. | Плагин, который рисует навигацию в боковой панели: navigation/rail (полоса иконок встроенного плагина Navigation у левого края боковой панели), navigation/top-list (его подписанные строки над списком тредов), ключ другого плагина или \_\_automatic\_\_ — первая навигация из плагина, кроме встроенного, иначе navigation/rail. Устаревшие \_\_builtin\_\_ и navigation/navigation означают \_\_automatic\_\_. |  | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

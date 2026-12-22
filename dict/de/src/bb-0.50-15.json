@@ -176,10 +176,6 @@
   "de": "Schreiben nach"
  },
  {
-  "en": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
-  "de": "Dokumente für Agents schreiben. Verwende das beim Erstellen oder Bearbeiten von Skills oder beim Ändern von AGENTS.md oder CLAUDE.md."
- },
- {
   "en": "Written in models.json",
   "de": "Steht in models.json"
  },

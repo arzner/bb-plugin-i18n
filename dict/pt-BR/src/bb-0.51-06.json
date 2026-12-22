@@ -169,11 +169,11 @@
  },
  {
   "en": "Sending after bb restarts to update",
-  "pt-BR": "Será enviada depois que o bb reiniciar para atualizar"
+  "pt-BR": "Será enviada após o bb atualizar"
  },
  {
   "en": "Sending when the thread stops",
-  "pt-BR": "Será enviada quando a conversa parar"
+  "pt-BR": "Enviada quando a conversa parar"
  },
  {
   "en": "Sending…",

@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6269 |
+| translated | 6260 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close tab |
-| [2](strings-02.md) | Close tabs to the right | Failed to copy file name |
-| [3](strings-03.md) | Failed to copy file path | Machine storage |
-| [4](strings-04.md) | Machine suspension was interrupted; reco… | Plugin settings saved |
-| [5](strings-05.md) | Plugin source | Session Mode: Bypass Permissions |
-| [6](strings-06.md) | Session Mode: Code | Unarchive |
-| [7](strings-07.md) | Unarchive the parent thread first or cho… | 🧠 Extended |
+| [1](strings-01.md) | % left | Close terminal find |
+| [2](strings-02.md) | Close the active panel tab or terminal. | Failed to copy marketplace link. |
+| [3](strings-03.md) | Failed to copy message link | Machine type |
+| [4](strings-04.md) | Machine updates | Plugin that draws the sidebar navigation… |
+| [5](strings-05.md) | Plugin that renders the sidebar thread l… | Set due date |
+| [6](strings-06.md) | Set how many warm worktrees a project ke… | Unattributed |
+| [7](strings-07.md) | Unavailable | 🧠 Extended |
 
 ## Templates
 
@@ -437,7 +437,7 @@ examples of the numbers it is used for.
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | Список дел: выполнено `{n}` из `{n2}` |
 | `{n}`/`{n2}` complete | Выполнено: `{n}`/`{n2}` |
 | `{n}`/`{n2}` steps done | Выполнено шагов: `{n}`/`{n2}` |
-| Retry failed turn from {label} | Повторить неудавшийся ход ({label}) |
+| Retry failed turn from {label} | Повторить сбойный ход ({label}) |
 | Scheduled for {label} | Запланировано на {label} |
 | Scheduled for Tomorrow `{name}` | Запланировано на завтра, `{name}` |
 | Held by `{name}` · {message} | Удерживает `{name}` · {message} |

@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Session Mode: Code | Режим сессии: Code |  | `src/wave5.json` |
-| Session Mode: Plan | Режим сессии: План |  | `core.json` |
-| Set a goal — keep working until the condition is met | Поставить цель — работать, пока условие не выполнено |  | `src/wave5.json` |
-| Set a subdirectory when the repository keeps marketplace.json outside its root. | Укажи подпапку, если marketplace.json лежит не в корне репозитория. | SettingsView (text) | `src/bb-0.50.json` |
-| Set due date | Задать срок | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Set how many warm worktrees a project keeps | Задать, сколько готовых рабочих деревьев держит проект | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
 | Set priority | Задать приоритет | plugin account-pool, plugin tasks (mobileTitle, title) | `src/bb-0.50-plugins.json` |
 | Set priority to… | Задать приоритет… | plugin tasks (label) | `src/bb-0.50-plugins.json` |
@@ -501,7 +496,6 @@
 | Tasks Pro | Задачи Pro |  | `src/wave6.json` |
 | Tasks Pro panel options | Опции панели Задач Pro |  | `src/wave6.json` |
 | Teach bb to … | Научить bb … |  | `src/wave2-11.json` |
-| Teach the user a new skill or concept, within this workspace. | Обучи пользователя новому навыку или концепции в этом рабочем пространстве. |  | `src/wave2-07.json` |
 | Teal | Бирюзовый | SettingsView, plugin tasks (label, teal) | `core.json` |
 | Team | Команда |  | `src/wave5.json` |
 | Technical details | Технические сведения | ToolsView (summary) | `src/wave2-04.json` |
@@ -969,10 +963,9 @@
 | Try again | Попробовать снова | AddMachineDialog, BrowserTabDeck, MachineRenameDialog +8 (text) | `src/batch4.json` |
 | Try again. | Попробуй снова. | SettingsView, index (description, fallbackMessage) | `src/bb-0.50.json` |
 | Try reloading it. | Попробуй перезагрузить. | ToolsView (text) | `src/bb-0.50.json` |
-| Turn a decision you can't fully answer into a questionnaire for someone else to fill in. | Преврати решение, на которое не можешь ответить полностью, в опросник для заполнения другим человеком. |  | `src/wave2-07.json` |
 | Turn bb into | Преврати bb в | ToolsView (headlineLead) | `src/wave2-01.json` |
 | Turn bb into … | Преврати bb в… |  | `src/wave2-07.json` |
-| Turn didn't start · sends on the next turn | Ход не начался · отправится в следующем ходе | thread-detail (text) | `src/bb-0.50.json` |
+| Turn didn't start · sends on the next turn | Ход не начался · уйдёт со следующим | thread-detail (text) | `src/bb-0.50.json` |
 | Turn failed | Ход завершился с ошибкой | thread-detail (text) | `src/bb-0.52-01.json` |
 | Turn finished — reply needed | Ход завершён — нужен ответ |  | `core.json` |
 | Turn is not steerable | Этот ход нельзя направить |  | `src/wave2-11.json` |
@@ -984,7 +977,6 @@
 | Turn on MagicDNS | Включи MagicDNS | plugin tailscale (title) | `src/bb-0.51.json` |
 | Turn on plugin safe mode | Включить безопасный режим плагинов | app-command-metadata (text) | `src/wave5.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Включи «Требовать вход», прежде чем открывать bb другим устройствам через маршрут локальной сети, Tailscale или прокси. Этому компьютеру входить не нужно никогда. | SettingsView (text) | `src/bb-0.52-01.json` |
-| Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. | Преобразовать текущий разговор в спецификацию и опубликовать её в трекере задач проекта: без интервью, только обобщение уже обсуждённого. |  | `src/wave2-04.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Выключи, если CLI агентов обновляются вне bb. Эта страница всё равно показывает их обновления. | SettingsView (description) | `src/bb-0.51.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Отключи, чтобы использовать сервисный уровень по умолчанию для всех новых ходов, включая ходы из очереди сообщений и автоматизаций. | SettingsView (description) | `src/wave5.json` |
 | Turning off keeps this bb signed in to your bb account. | После выключения этот bb остаётся в аккаунте bb. | plugin connect (note) | `src/bb-0.50-plugins.json` |
@@ -1008,5 +1000,13 @@
 | Unable to check for updates. You can still download the latest APK. | Не удалось проверить обновления. Последний APK всё равно можно скачать. |  | `src/bb-0.50.json` |
 | Unable to read clipboard. Use your keyboard’s Paste action. | Не удалось прочитать буфер обмена. Используй вставку с клавиатуры. | ThreadTerminalView (text) | `src/bb-0.50.json` |
 | Unarchive | Из архива | index, thread-detail, thread-unarchive-button (label, text) | `core.json` |
+| Unarchive the parent thread first or choose another parent. | Сначала извлеки родительский тред из архива или выбери другого родителя. | index (body) | `src/wave2-04.json` |
+| Unarchive the thread first. | Сначала верни тред из архива. | index (body) | `src/wave2-02.json` |
+| Unarchive thread | Вернуть тред из архива | thread-unarchive-button (aria-label) | `core.json` |
+| Unarchiving... | Возврат из архива... | thread-detail (pendingLabel) | `src/bb-0.50.json` |
+| Unassign me | Снять с меня | plugin github (text) | `src/bb-0.50-plugins.json` |
+| Unassigned | Не назначено | SettingsView (text) | `core.json` |
+| unassigned | назначение снято |  | `core.json` |
+| Unattributed | Без категории |  | `src/claude-code-context.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

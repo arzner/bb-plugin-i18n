@@ -751,7 +751,7 @@
 | not resolved | не визначено | ToolsView (label) | `src/bb-0.51-07.json` |
 | not running | не запущено | ToolsView (text) | `src/bb-0.51-07.json` |
 | Not scheduled | Не заплановано | plugin automations (text) | `src/bb-0.52-04.json` |
-| Not sent · a newer message was sent after it | Не надіслано · після нього надіслали новіше повідомлення | thread-detail (text) | `src/bb-0.51-04.json` |
+| Not sent · a newer message was sent after it | Не надіслано · уже надіслано новіше повідомлення | thread-detail (text) | `src/bb-0.51-04.json` |
 | Not set up | Не налаштовано | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Not set up for this project | Не налаштовано для цього проєкту | root-compose (text) | `src/bb-0.51-04.json` |
 | Not set up on any machine | Не налаштовано на жодній машині | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |

@@ -193,6 +193,14 @@ interface CompiledPattern {
    * every template fails.
    */
   readonly grouped: RegExp | null;
+  /**
+   * `regex`, `indexed` and `grouped` again with a `{name}` or `{label}`
+   * right before a `{message}` taking the shortest text (`nameSource`), or
+   * `null` where no slot stands there. Where the two read the key apart,
+   * bb's words between the slot and the message stand in one of them too
+   * and the key does not say which: the label stays as bb wrote it.
+   */
+  readonly fewest: { readonly regex: RegExp; readonly indexed: RegExp; readonly grouped: RegExp | null } | null;
   readonly slots: readonly string[];
   /** The regex group that captures each of `slots`, in turn. */
   readonly groups: readonly number[];
@@ -510,12 +518,33 @@ function countOf(value: string, dots: boolean): number {
  * template from matching any text, at any length.
  */
 const LABEL_CEILING = 240;
+/**
+ * What `matchOnce` gives for a template with a `{message}` that matched
+ * bb's words around it but leaves the label as bb wrote it (a message it
+ * cannot hold, a name and a message that split two ways): no template
+ * reads the label, in any pass of `match`.
+ */
+const CLAIMED = Symbol("claimed");
 /** What ends a line: a `{name}` or `{label}` holds none, also as bb wrote it. */
 export const LINE_BREAK = /[\n\r\u2028\u2029]/;
 /** What a `{name}` may not start or end with (CompileOptions.nameEdges). */
 const NAME_EDGE = { "any-space": String.raw`\S`, "ascii-space": String.raw`[^\t\n\f\r ]` } as const;
-const nameSource = (length: number, edge: string) =>
-  String.raw`(${edge}(?:[^\n]{0,${Math.max(0, length - 2)}}${edge})?)`;
+/**
+ * A `{name}`'s or a `{label}`'s source, the longest text that lets the
+ * template match; a lazy one, the shortest (`CompiledPattern.fewest`).
+ */
+const nameSource = (length: number, edge: string, lazy = false) => {
+  const fewest = lazy ? "?" : "";
+  return String.raw`(${edge}(?:[^\n]{0,${Math.max(0, length - 2)}}${fewest}${edge})?${fewest})`;
+};
+
+/** The slot sources of a template: a name's, a label's and their lazy ones. */
+interface SlotSources {
+  readonly name: string;
+  readonly label: string;
+  readonly lazyName: string;
+  readonly lazyLabel: string;
+}
 
 export interface CompileOptions {
   /**
@@ -609,8 +638,7 @@ function compileAlternative(
   template: string,
   en: string,
   forms: readonly string[],
-  nameSlot: string,
-  labelSlot: string,
+  sources: SlotSources,
   requireWords: boolean,
   groupedNumber: string,
 ): CompiledPattern {
@@ -620,6 +648,10 @@ function compileAlternative(
   let group = 0;
   let source = "^";
   let groupedSource = "^";
+  // The same with a slot right before a `{message}` lazy (`fewest`).
+  let fewestSource = "^";
+  let fewestGroupedSource = "^";
+  let beforeMessage = false;
   let anchor = "";
   let literalLength = 0;
   let last = 0;
@@ -627,11 +659,14 @@ function compileAlternative(
   const addLiteral = (literal: string) => {
     source += escapeRegExp(literal);
     groupedSource += escapeRegExp(literal);
+    fewestSource += escapeRegExp(literal);
+    fewestGroupedSource += escapeRegExp(literal);
     literalLength += literal.length;
     if (literal.trim().length > anchor.trim().length) anchor = literal;
   };
 
-  for (const match of en.matchAll(PLACEHOLDER)) {
+  const placeholders = [...en.matchAll(PLACEHOLDER)];
+  for (const [index, match] of placeholders.entries()) {
     const name = match[1]!;
     const kind = slotKind(name);
     if (kind === null) {
@@ -656,15 +691,25 @@ function compileAlternative(
       const reference = `(\\${groups[slot]!})`;
       source += reference;
       groupedSource += reference;
+      fewestSource += reference;
+      fewestGroupedSource += reference;
       repeats.push({ group: ++group, slot });
       last = match.index + match[0].length;
       continue;
     }
     // A `{message}` and a `{list}` read like a `{label}`: one line of up to
-    // 240 characters; a list's items decide whether it matches.
-    const words = kind === "label" || kind === "message" || kind === "list" ? labelSlot : nameSlot;
+    // 240 characters; a list's items decide whether it matches. A slot right
+    // before a `{message}` is read the shortest way too (`fewest`).
+    const next = placeholders[index + 1]?.[1];
+    const lazy = kind !== "number" && next !== undefined && slotKind(next) === "message";
+    if (lazy) beforeMessage = true;
+    const wide = kind === "label" || kind === "message" || kind === "list";
+    const words = wide ? sources.label : sources.name;
+    const fewestWords = lazy ? (wide ? sources.lazyLabel : sources.lazyName) : words;
     source += kind === "number" ? NUMBER_SOURCE : words;
     groupedSource += kind === "number" ? groupedNumber : words;
+    fewestSource += kind === "number" ? NUMBER_SOURCE : fewestWords;
+    fewestGroupedSource += kind === "number" ? groupedNumber : fewestWords;
     slots.push(name);
     groups.push(++group);
     last = match.index + match[0].length;
@@ -672,6 +717,8 @@ function compileAlternative(
   addLiteral(en.slice(last));
   source += "$";
   groupedSource += "$";
+  fewestSource += "$";
+  fewestGroupedSource += "$";
 
   if (slots.length === 0) {
     throw new Error(`"${en}": a template needs at least one placeholder`);
@@ -710,6 +757,13 @@ function compileAlternative(
     regex: new RegExp(source),
     indexed: new RegExp(source, "d"),
     grouped: pluralSlot === null ? null : new RegExp(groupedSource, "d"),
+    fewest: beforeMessage
+      ? {
+          regex: new RegExp(fewestSource),
+          indexed: new RegExp(fewestSource, "d"),
+          grouped: pluralSlot === null ? null : new RegExp(fewestGroupedSource, "d"),
+        }
+      : null,
     slots,
     groups,
     repeats,
@@ -749,8 +803,13 @@ export function compilePatterns(
 ): PatternMatcher {
   const separator = splitLabels ? LABEL_SEPARATOR : null;
   const piecesOf = (value: string): string[] => (separator === null ? [value] : value.split(separator));
-  const nameSlot = nameSource(maxNameLength, NAME_EDGE[nameEdges]);
-  const labelSlot = nameSource(LABEL_CEILING, NAME_EDGE[nameEdges]);
+  const edge = NAME_EDGE[nameEdges];
+  const sources: SlotSources = {
+    name: nameSource(maxNameLength, edge),
+    label: nameSource(LABEL_CEILING, edge),
+    lazyName: nameSource(maxNameLength, edge, true),
+    lazyLabel: nameSource(LABEL_CEILING, edge, true),
+  };
   const categories = pluralCategories(locale);
   const rules = new Intl.PluralRules(locale);
   const groups = numberGroups(groupsWithDots(numberLocale));
@@ -774,7 +833,7 @@ export function compilePatterns(
       if ([...placeholdersOf(alternative)].sort().join(",") !== reference) {
         throw new Error(`"${entry.en}": alternatives differ in placeholders`);
       }
-      const pattern = compileAlternative(entry.en, alternative, forms, nameSlot, labelSlot, requireWords, groupedNumber);
+      const pattern = compileAlternative(entry.en, alternative, forms, sources, requireWords, groupedNumber);
       if (forms.length > 1 && pattern.pluralSlot === null) {
         throw new Error(`"${entry.en}": plural forms need a number placeholder`);
       }
@@ -867,6 +926,7 @@ export function compilePatterns(
    */
   const translatePart = (part: string, translateLabel?: LabelTranslator): PatternMatch | null => {
     const found = matchOnce(part, false, undefined, undefined, true);
+    if (found === CLAIMED) return null;
     if (found !== null) return found;
     if (part !== COUNTLESS_CONCEPT || translateLabel === undefined) return null;
     const text = translateLabel(part);
@@ -927,6 +987,9 @@ export function compilePatterns(
     // count included (#230).
     for (const grouped of groups.hint.test(key) ? [false, true] : [false]) {
       const found = matchOnce(key, grouped, translateLabel, source, false, messagesOnly);
+      // Claimed: the label stays as bb wrote it, also for the reading of
+      // grouped counts, where that template would not take part (#392).
+      if (found === CLAIMED) return null;
       if (found !== null) return found;
     }
     return null;
@@ -939,22 +1002,41 @@ export function compilePatterns(
     source?: SlotSource,
     countsOnly = false,
     messagesOnly = false,
-  ): PatternMatch | null => {
+  ): PatternMatch | typeof CLAIMED | null => {
     for (const pattern of byFirst.get(key.charAt(0)) ?? anyFirst) {
       if (countsOnly && !pattern.countsOnly) continue;
       if (messagesOnly && pattern.messageSlots.length === 0) continue;
       if (pattern.anchor.length > 0 && !key.includes(pattern.anchor)) continue;
       if (grouped && pattern.grouped === null) continue;
-      const found = (grouped ? pattern.grouped! : source === undefined ? pattern.regex : pattern.indexed).exec(key);
+      const regexOf = (of: Pick<CompiledPattern, "regex" | "indexed" | "grouped">) =>
+        grouped ? of.grouped! : source === undefined ? of.regex : of.indexed;
+      let found = regexOf(pattern).exec(key);
       if (found === null) continue;
+      // A template that starts with a `{label}` reads only one of bb's
+      // strings there (its first piece).
+      const leads = (match: RegExpExecArray) => {
+        if (pattern.leadingLabel === null || labels === undefined) return true;
+        const value = match[pattern.groups[pattern.slots.indexOf(pattern.leadingLabel)]!]!;
+        return labels.has(piecesOf(value)[0]!);
+      };
+      // A slot right before a `{message}`: where its longest and its
+      // shortest reading both hold, bb's words between the two stand in the
+      // name (a file "Plan: Q4.pdf") or in the message ("ssh exited 1 ·
+      // Retry") and the key does not tell which. The template claims the
+      // label and leaves it as bb wrote it, as for a message it cannot hold.
+      if (pattern.fewest !== null) {
+        const shortest = regexOf(pattern.fewest).exec(key)!;
+        if (pattern.groups.some((group) => shortest[group] !== found![group])) {
+          const longestLeads = leads(found);
+          if (longestLeads && leads(shortest)) return CLAIMED;
+          if (!longestLeads) found = shortest;
+        }
+      }
       // The values as the key reads them pick the plural form and the
       // leading label; what passes through comes from `source`.
       const values = new Map<string, string>();
-      pattern.slots.forEach((name, index) => values.set(name, found[pattern.groups[index]!]!));
-      if (pattern.leadingLabel !== null) {
-        const first = piecesOf(values.get(pattern.leadingLabel)!)[0]!;
-        if (labels !== undefined && !labels.has(first)) continue;
-      }
+      pattern.slots.forEach((name, index) => values.set(name, found![pattern.groups[index]!]!));
+      if (!leads(found)) continue;
       // What passes through comes from bb's text, where a value must still
       // be one line within its slot's limit: the key's single space may
       // stand for a line break or a long run of spaces (#141).
@@ -995,7 +1077,7 @@ export function compilePatterns(
       // claims the label: a message it cannot hold (several lines, too
       // long) leaves the whole label as bb wrote it, not to another template
       // that would read the message's words as a name (#268).
-      if (!fits && pattern.messageSlots.length > 0) return null;
+      if (!fits && pattern.messageSlots.length > 0) return CLAIMED;
       if (!fits) continue;
       // A list holds only where a count template takes each of its items;
       // its counts are digits, read from the key.

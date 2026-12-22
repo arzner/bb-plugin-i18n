@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to load timeline | Verlauf konnte nicht geladen werden | thread-detail (label) | `src/bb-0.50-22.json` |
-| Failed to load turn details. | Details der Runde konnten nicht geladen werden. | thread-detail (label) | `src/bb-0.50-22.json` |
 | Failed to load turn summary details. | Details der Rundenzusammenfassung konnten nicht geladen werden. | thread-detail (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to load your bb account: | Dein bb-Konto konnte nicht geladen werden: | plugin bb-account (text) | `src/bb-0.50-28.json` |
 | Failed to mark thread read | Thread konnte nicht als gelesen markiert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
@@ -365,7 +363,6 @@
 | Grant Claude agent access to your Design projects | Dem Claude-Agent Zugriff auf deine Design-Projekte geben |  | `src/bb-0.50-09.json` |
 | Gray | Grau | plugin tasks (label) | `src/bb-0.50-34.json` |
 | Green | Grün | SettingsView, plugin tasks (green, label) | `src/bb-0.50-21.json` |
-| Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases. | Den Nutzer unerbittlich zu einem Plan, einer Entscheidung oder Idee ausfragen. Verwende das, wenn der Nutzer sein Denken auf die Probe stellen will oder eine der „grill“-Auslöserphrasen verwendet. |  | `src/bb-0.50-09.json` |
 | grok usage printed an unexpected answer. | grok usage hat eine unerwartete Antwort ausgegeben. | plugin provider-acp (message) | `src/bb-0.51.json` |
 | Group tab here | Tab hier gruppieren | ThreadSecondaryPanel (label) | `src/bb-0.50-24.json` |
 | Groups | Gruppen | plugin thread-list (aria-label, text) | `src/bb-0.50-35.json` |
@@ -616,7 +613,6 @@
 | Invalid source. Check the marketplace listing. | Ungültige Quelle. Prüfe den Eintrag im Marktplatz. | ToolsView (text) | `src/bb-0.50-25.json` |
 | Invalid task link. Expected a task key like TSK-4. | Ungültiger Aufgabenlink. Erwartet wird ein Aufgabenschlüssel wie TSK-4. | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Invalid voice recording | Ungültige Sprachaufnahme | thread-and-compose (text) | `src/bb-0.52-01.json` |
-| Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent. | Eine Frage anhand vertrauenswürdiger Primärquellen untersuchen und die Ergebnisse als Markdown-Datei im Repo festhalten. Verwende das, wenn der Nutzer ein Thema recherchiert, Fakten zu Doku oder API gesammelt oder Lesearbeit an einen Hintergrund-Agent delegiert haben möchte. |  | `src/bb-0.50-09.json` |
 | is set as a project variable, ACP agents keep file-write approvals on the tool call's row and accept messages | als Projektvariable gesetzt ist, behalten ACP-Agents Freigaben für Dateischreibvorgänge in der Zeile des Tool-Aufrufs und nehmen Nachrichten an |  | `src/bb-0.50-09.json` |
 | Is the sidebar visible | Ist die Seitenleiste sichtbar |  | `src/bb-0.50-09.json` |
 | Issue created | Issue erstellt | plugin github (text) | `src/bb-0.50-31.json` |
@@ -1009,5 +1005,9 @@
 | Memory files | Erinnerungsdateien |  | `src/bb-0.50-09.json` |
 | Memory importance | Wichtigkeit der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
 | Memory kind | Art der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
+| Memory summary | Zusammenfassung der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
+| Memory tags | Tags der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
+| Mention a task or thread | Eine Aufgabe oder einen Thread erwähnen | plugin tasks (aria-label) | `src/bb-0.50-34.json` |
+| Mention thread | Thread erwähnen | index (label) | `src/bb-0.50-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

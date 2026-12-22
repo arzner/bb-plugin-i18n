@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Shows a plugin picker in the message, with the directive text, until you pick a plugin. | Zeigt in der Nachricht eine Plugin-Auswahl mit dem Text der Direktive, bis du ein Plugin wählst. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
-| Shows information above the thread composer. | Zeigt Informationen über dem Eingabefeld des Threads. | ToolsView (text) | `src/bb-0.50-26.json` |
-| Shows the directive's source text. | Zeigt den Quelltext der Direktive. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
-| Side chat | Nebenchat | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.50-27.json` |
-| Side chat and plugin thread chats match the main thread view: interactions, editing and forking messages, context usage, and the cards above the composer. | Nebenchat und Plugin-Thread-Chats entsprechen der Ansicht des Haupt-Threads: Interaktionen, Bearbeiten und Forken von Nachrichten, Kontextnutzung und die Karten über dem Eingabefeld. |  | `src/bb-0.50-13.json` |
 | Side chat of | Nebenchat von |  | `src/bb-0.50-13.json` |
 | Side chat of … | Nebenchat von … |  | `src/bb-0.50-13.json` |
 | Side chat plugin details | Details zum Plugin Side chat |  | `src/bb-0.50-13.json` |
@@ -329,7 +324,6 @@
 | Tasks Pro | *same as English* |  | `src/bb-0.50-13.json` |
 | Tasks Pro panel options | Optionen des Bereichs Tasks Pro |  | `src/bb-0.50-13.json` |
 | Teach bb to … | bb beibringen, … |  | `src/bb-0.50-13.json` |
-| Teach the user a new skill or concept, within this workspace. | Dem Nutzer in diesem Arbeitsbereich einen neuen Skill oder ein neues Konzept beibringen. |  | `src/bb-0.50-13.json` |
 | Teal | Türkis | SettingsView, plugin tasks (label, teal) | `src/bb-0.50-21.json` |
 | Team | *same as English* |  | `src/bb-0.50-13.json` |
 | Technical details | Technische Details | ToolsView (summary) | `src/bb-0.50-26.json` |
@@ -793,10 +787,9 @@
 | Try again | Erneut versuchen | AddMachineDialog, BrowserTabDeck, MachineRenameDialog +8 (text) | `src/bb-0.50-01.json` |
 | Try again. | Versuche es erneut. | SettingsView, index (description, fallbackMessage) | `src/bb-0.50-21.json` |
 | Try reloading it. | Lade es neu. | ToolsView (text) | `src/bb-0.50-04.json` |
-| Turn a decision you can't fully answer into a questionnaire for someone else to fill in. | Mach aus einer Entscheidung, die du nicht ganz beantworten kannst, einen Fragebogen, den jemand anderes ausfüllt. |  | `src/bb-0.50-14.json` |
 | Turn bb into | Mach aus bb | ToolsView (headlineLead) | `src/bb-0.50-26.json` |
 | Turn bb into … | Mach aus bb … |  | `src/bb-0.50-14.json` |
-| Turn didn't start · sends on the next turn | Runde nicht gestartet · wird in der nächsten Runde gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
+| Turn didn't start · sends on the next turn | Nicht gestartet · in der nächsten Runde | thread-detail (text) | `src/bb-0.50-23.json` |
 | Turn failed | Runde fehlgeschlagen | thread-detail (text) | `src/bb-0.52-01.json` |
 | Turn finished — reply needed | Runde beendet – Antwort nötig |  | `src/bb-0.50-14.json` |
 | Turn is not steerable | Die Runde lässt sich nicht lenken |  | `src/bb-0.50-14.json` |
@@ -808,7 +801,6 @@
 | Turn on MagicDNS | MagicDNS aktivieren | plugin tailscale (title) | `src/bb-0.51.json` |
 | Turn on plugin safe mode | Plugin-Sicherheitsmodus einschalten | app-command-metadata (text) | `src/bb-0.50-04.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Schalte „Anmeldung verlangen“ ein, bevor du bb über die Route im lokalen Netzwerk, Tailscale oder einen Proxy für andere Geräte öffnest. Dieser Computer muss sich nie anmelden. | SettingsView (text) | `src/bb-0.52-01.json` |
-| Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. | Die aktuelle Unterhaltung in eine Spezifikation verwandeln und im Issue-Tracker des Projekts veröffentlichen: kein Interview, nur eine Zusammenfassung dessen, was schon besprochen wurde. |  | `src/bb-0.50-14.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Schalte das aus, wenn deine Agent-CLIs außerhalb von bb aktualisiert werden. Diese Seite listet ihre Updates weiterhin. | SettingsView (description) | `src/bb-0.51.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Schalte das aus, um für alle neuen Runden die Standard-Service-Stufe zu verwenden, auch für Runden aus Nachrichten in der Warteschlange und Automatisierungen. | SettingsView (description) | `src/bb-0.50-21.json` |
 | Turning off keeps this bb signed in to your bb account. | Nach dem Ausschalten bleibt dieses bb bei deinem bb-Konto angemeldet. | plugin connect (note) | `src/bb-0.50-29.json` |
@@ -1008,5 +1000,13 @@
 | Use template | Vorlage verwenden | plugin automations (tooltipLabel) | `src/bb-0.50-28.json` |
 | Use Test to check this server. | Prüfe diesen Server mit „Testen“. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Use the collapsed sidebar list | Eingeklappte Liste der Seitenleiste verwenden |  | `src/bb-0.50-14.json` |
+| Use the parent Account Pooler | Übergeordneten Account Pooler verwenden | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
+| Use the repository's default branch | Den Standard-Branch des Repositorys verwenden | plugin environment-git-worktree (title) | `src/bb-0.50-30.json` |
+| Use the repository’s default branch | Den Standard-Branch des Repositorys verwenden | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
+| Use theirs | Andere Version übernehmen | plugin docs (text) | `src/bb-0.50-29.json` |
+| Use this bb from any device, anywhere — powered by getbb.app. | Nutze dieses bb von jedem Gerät, überall – ermöglicht durch getbb.app. | plugin connect (description) | `src/bb-0.50-29.json` |
+| Use this destination | Dieses Ziel verwenden | root-compose (aria-label) | `src/bb-0.50-19.json` |
+| Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | Die private Tailnet-Adresse dieses Servers nutzen (Tailscale Serve). Rechner müssen im selben Tailnet sein. | plugin tailscale (description) | `src/bb-0.51.json` |
+| Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select "Other" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional \`preview\` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect). | Der Agent nutzt dieses Tool nur, wenn er bei einer Entscheidung feststeckt, die wirklich der Nutzer treffen muss: einer, die er weder aus der Anfrage noch aus dem Code noch aus sinnvollen Standardwerten ableiten kann. Hinweise zur Nutzung: - Der Nutzer kann immer „Sonstiges“ wählen, um eine eigene Antwort einzugeben - Mit multiSelect: true lassen sich mehrere Antworten auf eine Frage auswählen - Empfiehlt der Agent eine bestimmte Option, setzt er sie an die erste Stelle der Liste und hängt „(Recommended)“ an ihr Label an. Gedacht ist das Tool für Entscheidungen, bei denen die Antwort des Nutzers den nächsten Schritt des Agents ändert — nicht für Entscheidungen mit einem üblichen Standard oder für Fakten, die der Agent selbst in der Codebasis prüfen kann. In solchen Fällen wählt der Agent die naheliegende Option, erwähnt sie in seiner Antwort und macht weiter. Vorschau: Das optionale Feld \`preview\` einer Option dient konkreten Artefakten, die der Nutzer visuell vergleichen muss: - ASCII-Mockups von Oberflächen oder Komponenten - Code-Snippets mit verschiedenen Implementierungen - Varianten von Diagrammen - Konfigurationsbeispiele. Der Inhalt der Vorschau wird als Markdown in einem Feld mit Festbreitenschrift dargestellt. Mehrzeiliger Text mit Zeilenumbrüchen wird unterstützt. Die Vorschau erscheint unter einer Option, sobald sie ausgewählt ist. Für einfache Fragen nach Vorlieben, bei denen Labels und Beschreibungen genügen, verwendet der Agent keine Vorschau. Hinweis: Vorschauen gibt es nur bei Fragen mit Einfachauswahl (nicht multiSelect). | plugin ask-user-question (registerTool.description) | `src/bb-0.52-extractor.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

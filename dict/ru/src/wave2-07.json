@@ -195,11 +195,6 @@
     "context": "views/thread-detail/ThreadDetailPromptArea.test.tsx"
   },
   {
-    "en": "Teach the user a new skill or concept, within this workspace.",
-    "ru": "Обучи пользователя новому навыку или концепции в этом рабочем пространстве.",
-    "context": "видно в интерфейсе (собрано копилкой)"
-  },
-  {
     "en": "That address is already taken. Pick another.",
     "ru": "Этот адрес уже занят. Выбери другой.",
     "context": "routes/dashboard.tsx"
@@ -298,11 +293,6 @@
     "en": "Triage the Sentry spike on checkout.",
     "ru": "Разобрать всплеск в Sentry при чекауте.",
     "context": "routes/index.tsx"
-  },
-  {
-    "en": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.",
-    "ru": "Преврати решение, на которое не можешь ответить полностью, в опросник для заполнения другим человеком.",
-    "context": "видно в интерфейсе (собрано копилкой)"
   },
   {
     "en": "Turn bb into …",
@@ -438,11 +428,6 @@
     "en": "Wrap long lines",
     "ru": "Переносить длинные строки",
     "context": "components/promptbox/banner/QueuedMessagesList.test.tsx"
-  },
-  {
-    "en": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
-    "ru": "Написание документации для агентов. Используй при создании или редактировании навыков, а также при изменении AGENTS.md или CLAUDE.md.",
-    "context": "видно в интерфейсе (собрано копилкой)"
   },
   {
     "en": "Wrote a failing test",

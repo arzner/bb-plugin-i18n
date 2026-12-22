@@ -40,10 +40,6 @@
   "de": "Dem Claude-Agent Zugriff auf deine Design-Projekte geben"
  },
  {
-  "en": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
-  "de": "Den Nutzer unerbittlich zu einem Plan, einer Entscheidung oder Idee ausfragen. Verwende das, wenn der Nutzer sein Denken auf die Probe stellen will oder eine der „grill“-Auslöserphrasen verwendet."
- },
- {
   "en": "Guided",
   "de": "Geführt"
  },
@@ -318,10 +314,6 @@
  {
   "en": "Invalid local path",
   "de": "Ungültiger lokaler Pfad"
- },
- {
-  "en": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
-  "de": "Eine Frage anhand vertrauenswürdiger Primärquellen untersuchen und die Ergebnisse als Markdown-Datei im Repo festhalten. Verwende das, wenn der Nutzer ein Thema recherchiert, Fakten zu Doku oder API gesammelt oder Lesearbeit an einen Hintergrund-Agent delegiert haben möchte."
  },
  {
   "en": "is set as a project variable, ACP agents keep file-write approvals on the tool call's row and accept messages",

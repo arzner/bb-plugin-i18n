@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6203 |
+| translated | 6194 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collapse changed files |
-| [2](strings-02.md) | Collapse environment unavailable | Failed to rename thread. |
-| [3](strings-03.md) | Failed to reorder pinned thread. | Microphone permission denied |
-| [4](strings-04.md) | Microphone warning: open voice preferenc… | Provisioning thread... |
-| [5](strings-05.md) | Proxied | Signs this bb in to your getbb.app accou… |
-| [6](strings-06.md) | Singleton context-management group has n… | Waiting for approval to edit |
-| [7](strings-07.md) | Waiting for completed turn | 🧠 Extended |
+| [1](strings-01.md) | % left | Collapse finished turns |
+| [2](strings-02.md) | Collapse machine cleanup failed | Failed to reorder pinned threads. |
+| [3](strings-03.md) | Failed to reorder project. | Missing |
+| [4](strings-04.md) | Missing from models.json | Pull request actions |
+| [5](strings-05.md) | Pull request was not merged | Skill creator skill |
+| [6](strings-06.md) | Skill install did not finish | Waiting for permission |
+| [7](strings-07.md) | Waiting for permissions | 🧠 Extended |
 
 ## Templates
 

@@ -6,14 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Unarchive the parent thread first or choose another parent. | Сначала извлеки родительский тред из архива или выбери другого родителя. | index (body) | `src/wave2-04.json` |
-| Unarchive the thread first. | Сначала верни тред из архива. | index (body) | `src/wave2-02.json` |
-| Unarchive thread | Вернуть тред из архива | thread-unarchive-button (aria-label) | `core.json` |
-| Unarchiving... | Возврат из архива... | thread-detail (pendingLabel) | `src/bb-0.50.json` |
-| Unassign me | Снять с меня | plugin github (text) | `src/bb-0.50-plugins.json` |
-| Unassigned | Не назначено | SettingsView (text) | `core.json` |
-| unassigned | назначение снято |  | `core.json` |
-| Unattributed | Без категории |  | `src/claude-code-context.json` |
 | Unavailable | Недоступен | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/pi-gateways.json` |
 | Unavailable for this version of BB. | Недоступно для этой версии BB. | ToolsView (text) | `src/bb-0.50.json` |
 | Unavailable method | Недоступный способ |  | `src/bb-0.50.json` |
@@ -484,7 +476,6 @@
 | Write something … | Напиши что-нибудь… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.50-plugins.json` |
 | Write to | Записывать в |  | `src/wave2-11.json` |
 | Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | Записывает область в локальную папку с манифестом .bb-docs-state.json. Измени файлы обычными инструментами, затем выполни bb docs status и bb docs push. | plugin docs (description) | `src/bb-0.52-02.json` |
-| Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | Написание документации для агентов. Используй при создании или редактировании навыков, а также при изменении AGENTS.md или CLAUDE.md. |  | `src/wave2-07.json` |
 | Writing file | Записывает файл | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
 | Writing files | Записывает файлы | plugin provider-acp (pending) | `src/bb-0.50-plugins.json` |
 | Writing plan | Пишет план | plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |

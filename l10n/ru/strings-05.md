@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plugin source | Источник плагина | ToolsView (aria-label) | `src/batch2.json` |
-| Plugin submission skill | Навык публикации плагинов |  | `src/bb-0.50-plugins.json` |
-| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или \_\_automatic\_\_ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин «Поле ввода». Ключ отключённого или удалённого плагина работает как \_\_automatic\_\_. Если ни один плагин поля ввода не включён, поле ввода не показывается. | index (text) | `src/bb-0.51.json` |
-| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. With no composer plugin enabled, no composer is shown. | Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или \_\_automatic\_\_ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин Composer. Если ни один плагин поля ввода не включён, поле ввода не показывается. |  | `src/bb-0.50.json` |
-| Plugin that draws the sidebar navigation: navigation/rail (the bundled Navigation plugin's icon rail on the sidebar's left edge), navigation/top-list (its labeled rows above the thread list), another plugin key, or \_\_automatic\_\_ for the first navigation from a plugin other than the bundled one, falling back to navigation/rail. Legacy \_\_builtin\_\_ and navigation/navigation resolve to \_\_automatic\_\_. | Плагин, который рисует навигацию в боковой панели: navigation/rail (полоса иконок встроенного плагина Navigation у левого края боковой панели), navigation/top-list (его подписанные строки над списком тредов), ключ другого плагина или \_\_automatic\_\_ — первая навигация из плагина, кроме встроенного, иначе navigation/rail. Устаревшие \_\_builtin\_\_ и navigation/navigation означают \_\_automatic\_\_. |  | `src/bb-0.50.json` |
 | Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. | Плагин, который рисует список тредов в боковой панели, или \_\_automatic\_\_ — первый установленный плагин списка тредов, кроме встроенного thread-list/thread-list, иначе он сам. Устаревший \_\_builtin\_\_ означает thread-list/thread-list. |  | `src/bb-0.50.json` |
 | Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | Плагин, который рисует список тредов в боковой панели, или \_\_automatic\_\_ — первый установленный плагин списка тредов, кроме встроенного thread-list/thread-list, иначе он сам. Устаревший \_\_builtin\_\_ означает thread-list/thread-list. Ключ отключённого или удалённого плагина работает как \_\_automatic\_\_. | index (text) | `src/bb-0.51.json` |
 | Plugin uninstall failed | Не удалось удалить плагин | ToolsView (text) | `src/bb-0.50.json` |
@@ -971,9 +966,9 @@
 | Send to main thread | Отправить в главный тред | plugin side-chat (label, title) | `src/batch4.json` |
 | Send voice input | Отправить голосовой ввод | plugin-frontend (text) | `src/wave5.json` |
 | Sender thread unavailable | Тред отправителя недоступен | index (text) | `src/wave2-04.json` |
-| Sending after bb restarts to update | Отправится после перезапуска bb для обновления | thread-detail (text) | `src/bb-0.50.json` |
+| Sending after bb restarts to update | Отправится после обновления bb | thread-detail (text) | `src/bb-0.50.json` |
 | Sending response… | Отправка ответа… | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.50-plugins.json` |
-| Sending when the thread stops | Отправится, когда тред остановится | thread-detail (text) | `src/bb-0.50.json` |
+| Sending when the thread stops | Отправится после остановки треда | thread-detail (text) | `src/bb-0.50.json` |
 | Sending… | Отправка… | QueuedMessagesList (text) | `src/bb-0.50.json` |
 | Sends | Отправки | QueuedMessagesList, plugin scheduled-send (text) | `src/wave5.json` |
 | Sent | Отправлено | thread-detail (text) | `src/bb-0.50.json` |
@@ -1007,5 +1002,10 @@
 | Session Mode: Build | Режим сессии: Сборка |  | `core.json` |
 | Session Mode: build | Режим сессии: build |  | `src/wave5.json` |
 | Session Mode: Bypass Permissions | Режим сессии: Обход разрешений |  | `src/wave6.json` |
+| Session Mode: Code | Режим сессии: Code |  | `src/wave5.json` |
+| Session Mode: Plan | Режим сессии: План |  | `core.json` |
+| Set a goal — keep working until the condition is met | Поставить цель — работать, пока условие не выполнено |  | `src/wave5.json` |
+| Set a subdirectory when the repository keeps marketplace.json outside its root. | Укажи подпапку, если marketplace.json лежит не в корне репозитория. | SettingsView (text) | `src/bb-0.50.json` |
+| Set due date | Задать срок | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

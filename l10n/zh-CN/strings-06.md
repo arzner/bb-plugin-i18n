@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Singleton context-management group has no message | 单例上下文管理组没有消息 |  | `src/bb-0.51-04.json` |
-| Size | 大小 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Size preset | 规格预设 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
-| Skill | 技能 | index, plugin skills (text) | `src/bb-0.51-06.json` |
-| Skill creator skill | 技能创建技能 | plugin bb-guide (label) | `src/bb-0.51-08.json` |
 | Skill install did not finish | 技能安装未完成 | index (text) | `src/bb-0.51-06.json` |
 | Skill name | 技能名称 | plugin skills (label) | `src/bb-0.51-14.json` |
 | Skill not found. | 未找到技能。 | plugin skills (message) | `src/bb-0.51-14.json` |
@@ -252,7 +247,6 @@
 | Tasks Pro | *same as English* |  | `src/bb-0.51-04.json` |
 | Tasks Pro panel options | Tasks Pro 面板选项 |  | `src/bb-0.51-04.json` |
 | Teach bb to … | 教 bb … |  | `src/bb-0.51-04.json` |
-| Teach the user a new skill or concept, within this workspace. | 在此工作区内教用户一项新技能或新概念。 |  | `src/bb-0.51-04.json` |
 | Teal | 青色 | SettingsView, plugin tasks (label, teal) | `src/bb-0.51-13.json` |
 | Team | 团队 |  | `src/bb-0.51-04.json` |
 | Technical details | 技术详情 | ToolsView (summary) | `src/bb-0.51-14.json` |
@@ -710,7 +704,6 @@
 | Try again | 重试 | AddMachineDialog, BrowserTabDeck, MachineRenameDialog +8 (text) | `src/bb-0.51-05.json` |
 | Try again. | 请重试。 | SettingsView, index (description, fallbackMessage) | `src/bb-0.51-13.json` |
 | Try reloading it. | 请尝试重新加载。 | ToolsView (text) | `src/bb-0.51-07.json` |
-| Turn a decision you can't fully answer into a questionnaire for someone else to fill in. | 把一个你无法完全回答的决策变成一份问卷，交给别人填写。 |  | `src/bb-0.51-05.json` |
 | Turn bb into … | 把 bb 变成 … |  | `src/bb-0.51-05.json` |
 | Turn didn't start · sends on the next turn | 轮次未开始 · 将在下一轮发送 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Turn failed | 轮次失败 | thread-detail (text) | `src/bb-0.52-01.json` |
@@ -724,7 +717,6 @@
 | Turn on MagicDNS | 开启 MagicDNS | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Turn on plugin safe mode | 开启插件安全模式 | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | 在通过本地网络路由、Tailscale 或代理向其他设备开放 bb 之前，请先开启“要求登录”。这台电脑永远无需登录。 | SettingsView (text) | `src/bb-0.52-01.json` |
-| Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. | 将当前对话整理成规格说明并发布到项目的问题跟踪器：不做访谈，只综合你们已讨论的内容。 |  | `src/bb-0.51-05.json` |
 | Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | 如果你的智能体 CLI 在 bb 之外更新，请关闭此项。此页面仍会列出它们的更新。 | SettingsView (description) | `src/bb-0.51-13.json` |
 | Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | 关闭后，所有新轮次（包括来自排队消息和自动化的轮次）都使用默认服务等级。 | SettingsView (description) | `src/bb-0.51-13.json` |
 | Turning off keeps this bb signed in to your bb account. | 关闭后，此 bb 仍保持登录你的 bb 账号。 | plugin connect (note) | `src/bb-0.51-05.json` |
@@ -1008,5 +1000,13 @@
 | Waiting for answers to | 正在等待以下问题的回答： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Waiting for approval | 正在等待批准 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Waiting for approval to edit | 正在等待编辑批准 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Waiting for completed turn | 正在等待轮次完成 |  | `src/bb-0.51-05.json` |
+| Waiting for environment | 正在等待环境 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for host to reconnect... | 正在等待主机重新连接… |  | `src/bb-0.51-05.json` |
+| Waiting for it to connect… | 正在等待连接… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Waiting for it to connect… this dialog closes itself. | 正在等待连接… 此对话框会自动关闭。 |  | `src/bb-0.51-05.json` |
+| Waiting for it to connect… this page updates automatically. | 正在等待连接… 此页面会自动更新。 |  | `src/bb-0.51-05.json` |
+| Waiting for machine connection | 正在等待机器连接 | server (report.step) | `src/bb-0.52-03.json` |
+| Waiting for permission | 正在等待权限 | thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

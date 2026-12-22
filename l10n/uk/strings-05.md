@@ -591,7 +591,7 @@
 | Try again. | Спробуй ще раз. | SettingsView, index (description, fallbackMessage) | `src/bb-0.51-07.json` |
 | Try reloading it. | Спробуй перезавантажити. | ToolsView (text) | `src/bb-0.51-07.json` |
 | Turn bb into | *kept in English on purpose* | ToolsView (headlineLead) | `src/bb-0.51-07.json` |
-| Turn didn't start · sends on the next turn | Хід не почався · надішлеться в наступному ході | thread-detail (text) | `src/bb-0.51-07.json` |
+| Turn didn't start · sends on the next turn | Хід не почався · піде в наступному | thread-detail (text) | `src/bb-0.51-07.json` |
 | Turn failed | Хід завершився з помилкою | thread-detail (text) | `src/bb-0.52-01.json` |
 | Turn is not steerable | Цей хід не можна скерувати |  | `src/bb-0.52-05.json` |
 | Turn off | Вимкнути | OnboardingFirstRun, plugin connect (text) | `src/bb-0.51-07.json` |

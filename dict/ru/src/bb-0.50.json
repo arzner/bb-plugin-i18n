@@ -2761,7 +2761,7 @@
  },
  {
   "en": "Not sent · a newer message was sent after it",
-  "ru": "Не отправлено · после него было отправлено более новое сообщение",
+  "ru": "Не отправлено · уже отправлено новое сообщение",
   "context": "thread-detail · text"
  },
  {
@@ -3671,12 +3671,12 @@
  },
  {
   "en": "Sending after bb restarts to update",
-  "ru": "Отправится после перезапуска bb для обновления",
+  "ru": "Отправится после обновления bb",
   "context": "thread-detail · text"
  },
  {
   "en": "Sending when the thread stops",
-  "ru": "Отправится, когда тред остановится",
+  "ru": "Отправится после остановки треда",
   "context": "thread-detail · text"
  },
  {
@@ -4511,7 +4511,7 @@
  },
  {
   "en": "Turn didn't start · sends on the next turn",
-  "ru": "Ход не начался · отправится в следующем ходе",
+  "ru": "Ход не начался · уйдёт со следующим",
   "context": "thread-detail · text"
  },
  {

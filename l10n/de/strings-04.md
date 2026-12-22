@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Memory summary | Zusammenfassung der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Memory tags | Tags der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Mention a task or thread | Eine Aufgabe oder einen Thread erwähnen | plugin tasks (aria-label) | `src/bb-0.50-34.json` |
-| Mention thread | Thread erwähnen | index (label) | `src/bb-0.50-03.json` |
 | Menu | Menü | index, plugin account-pool, plugin automations +13 (text, srLabel) | `src/bb-0.50-04.json` |
 | Merge | *same as English* | plugin environment-project-checkout, plugin github-pr-status (label, text) | `src/bb-0.50-30.json` |
 | Merge base | Merge-Basis | plugin git (text, label) | `src/bb-0.50-30.json` |
@@ -419,7 +415,7 @@
 | Not reviewed | Nicht geprüft |  | `src/bb-0.50-10.json` |
 | not running | läuft nicht | ToolsView (text) | `src/bb-0.50-25.json` |
 | Not scheduled | Nicht geplant | plugin automations (text) | `src/bb-0.50-28.json` |
-| Not sent · a newer message was sent after it | Nicht gesendet · danach wurde eine neuere Nachricht gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
+| Not sent · a newer message was sent after it | Nicht gesendet · eine neuere Nachricht wurde gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
 | Not set up | Nicht eingerichtet | plugin tailscale (title) | `src/bb-0.51.json` |
 | Not set up for this project | Für dieses Projekt nicht eingerichtet | root-compose (text) | `src/bb-0.50-17.json` |
 | Not set up on any machine | Auf keinem Rechner eingerichtet | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
@@ -846,7 +842,6 @@
 | Pinned threads are never archived, moved to cold storage or deleted. | Angeheftete Threads werden nie archiviert, in den Kaltspeicher verschoben oder gelöscht. | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | Angeheftete Threads, eigene Abschnitte, Projekte, Rechner und verschachtelte Threads. | plugin thread-list (description) | `src/bb-0.50-35.json` |
 | Plan | *same as English* | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.50-17.json` |
-| Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. | Plane ein großes Arbeitspaket (mehr, als eine Agent-Sitzung fassen kann) als gemeinsame Karte von Entscheidungstickets in deinem Issue-Tracker und löse sie nacheinander, bis der Weg zum Ziel klar ist. |  | `src/bb-0.50-11.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Plane und verfolge Arbeit in BB, delegiere Aufgaben an Agents und halte den Aufgabenkontext mit den ausführenden Threads verbunden. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.50-27.json` |
 | Plan Mode | Planmodus | thread-and-compose (label) | `src/bb-0.50-17.json` |
 | Plan mode active | Planmodus aktiv | plugin-frontend (plan-mode) | `src/bb-0.50-17.json` |
@@ -1014,5 +1009,10 @@
 | Project: No project | Projekt: Kein Projekt |  | `src/bb-0.50-11.json` |
 | Project: Personal | Projekt: Persönlich |  | `core.json` |
 | Project: Work in a project | Projekt: In einem Projekt arbeiten |  | `core.json` |
+| Projects | Projekte | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.50-15.json` |
+| Projects group tasks under a shared key prefix. | Projekte fassen Aufgaben unter einem gemeinsamen Schlüsselpräfix zusammen. | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Projects settings | Projekteinstellungen |  | `src/bb-0.50-11.json` |
+| Projects unavailable | Projekte nicht verfügbar |  | `src/bb-0.50-11.json` |
+| Projects, sections, and nested threads. | Projekte, Abschnitte und verschachtelte Threads. |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

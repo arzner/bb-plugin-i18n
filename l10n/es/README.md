@@ -439,7 +439,7 @@ examples of the numbers it is used for.
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | **1:** Lista de tareas: `{n}` de `{n2}` elemento completado<br>**1000000, 0, 2, 3:** Lista de tareas: `{n}` de `{n2}` elementos completados |
 | `{n}`/`{n2}` complete | **1:** `{n}`/`{n2}` completado<br>**1000000, 0, 2, 3:** `{n}`/`{n2}` completados |
 | `{n}`/`{n2}` steps done | **1:** `{n}`/`{n2}` paso hecho<br>**1000000, 0, 2, 3:** `{n}`/`{n2}` pasos hechos |
-| Retry failed turn from {label} | Reintentar el turno fallido de {label} |
+| Retry failed turn from {label} | Reintentar turno fallido de {label} |
 | Scheduled for {label} | Programado para {label} |
 | Scheduled for Tomorrow `{name}` | Programado para mañana, `{name}` |
 | Held by `{name}` · {message} | Retenido por `{name}` · {message} |

@@ -12,10 +12,6 @@
   "de": "Frag irgendwas. @, um Dateien oder Ordner zu erwähnen"
  },
  {
-  "en": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
-  "de": "Frag, welcher Skill oder Ablauf zu deiner Situation passt. Ein Wegweiser durch die Skills in diesem Repo."
- },
- {
   "en": "assigned to you",
   "de": "dir zugewiesen"
  },
@@ -190,10 +186,6 @@
  {
   "en": "Build a tasks plugin",
   "de": "Ein Aufgaben-Plugin bauen"
- },
- {
-  "en": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR.",
-  "de": "Das Domänenmodell eines Projekts aufbauen und schärfen. Verwende das bei Diskussionen über die Terminologie der Codebasis, beim Schreiben oder Bearbeiten einer CONTEXT.md oder beim Festhalten oder Bearbeiten eines ADR."
  },
  {
   "en": "Built an empty-cart fixture",

@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Microphone warning: open voice preferences | 麦克风警告：打开语音偏好设置 | plugin-frontend (text) | `src/bb-0.51-08.json` |
-| Minor | 轻微 |  | `src/bb-0.51-03.json` |
-| Missed its run time. Edit to reschedule. | 错过了运行时间。编辑以重新安排。 | plugin automations (disabledReason, text) | `src/bb-0.51-03.json` |
-| Missing | 缺失 | ToolsView (label) | `src/bb-0.51-06.json` |
 | Missing from models.json | models.json 中缺失 |  | `src/bb-0.51-03.json` |
 | Missing from models.json. | models.json 中缺失。 |  | `src/bb-0.51-03.json` |
 | missing — assignee, label | 缺少 — assignee、label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
@@ -779,7 +775,6 @@
 | Pinned threads are never archived, moved to cold storage or deleted. | 已置顶的对话永远不会被归档、移入冷存储或删除。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | 置顶对话、自定义分区、项目、机器和嵌套对话。 | plugin thread-list (description) | `src/bb-0.51-11.json` |
 | Plan | 计划 | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-08.json` |
-| Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear. | 将一大块工作（超出单个智能体会话的容量）规划为问题跟踪器上共享的决策工单地图，逐个解决，直到通往目标的道路清晰。 |  | `src/bb-0.51-03.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | 在 BB 中规划和跟踪工作，将任务委派给智能体，并保持任务上下文与执行对话关联。 | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-07.json` |
 | Plan Mode | 计划模式 | thread-and-compose (label) | `src/bb-0.51-08.json` |
 | Plan mode active | 计划模式已启用 | plugin-frontend (plan-mode) | `src/bb-0.51-08.json` |
@@ -1013,5 +1008,10 @@
 | Provisioning thread failed | 对话初始化失败 |  | `src/bb-0.51-03.json` |
 | Provisioning thread interrupted | 对话初始化被中断 |  | `src/bb-0.51-03.json` |
 | Provisioning thread... | 正在初始化对话… |  | `src/bb-0.51-03.json` |
+| Proxied | 已代理 | plugin account-pool (label) | `src/bb-0.51-08.json` |
+| Public on the internet (Funnel is on) | 在互联网上公开（Funnel 已开启） | plugin tailscale (title) | `src/bb-0.51-11.json` |
+| Published | 发布时间 | ToolsView (recently-added) | `src/bb-0.51-14.json` |
+| Pull request | Pull Request | plugin github-pr-status, plugin theme-preview (label, text, title) | `src/bb-0.51-09.json` |
+| Pull request actions | Pull Request 操作 | plugin github-pr-status (aria-label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

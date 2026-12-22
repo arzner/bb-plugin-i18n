@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Proxied | 已代理 | plugin account-pool (label) | `src/bb-0.51-08.json` |
-| Public on the internet (Funnel is on) | 在互联网上公开（Funnel 已开启） | plugin tailscale (title) | `src/bb-0.51-11.json` |
-| Published | 发布时间 | ToolsView (recently-added) | `src/bb-0.51-14.json` |
-| Pull request | Pull Request | plugin github-pr-status, plugin theme-preview (label, text, title) | `src/bb-0.51-09.json` |
-| Pull request actions | Pull Request 操作 | plugin github-pr-status (aria-label) | `src/bb-0.51-09.json` |
 | Pull request was not merged | Pull Request 未合并 | plugin github-pr-status (fallback) | `src/bb-0.51-09.json` |
 | Pull request was not updated | Pull Request 未更新 | plugin github-pr-status (fallback) | `src/bb-0.51-09.json` |
 | Pull requests | Pull Request | plugin github-pr-status, plugin github (text, label, mobileTitle +1) | `src/bb-0.51-09.json` |
@@ -1006,5 +1001,10 @@
 | Signing in… | 正在登录… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | 正在退出登录… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-08.json` |
 | Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | 将此 bb 登录到你的 getbb.app 账号，并保管其用于远程访问和托管服务的服务器凭据。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-07.json` |
+| Singleton context-management group has no message | 单例上下文管理组没有消息 |  | `src/bb-0.51-04.json` |
+| Size | 大小 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Size preset | 规格预设 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
+| Skill | 技能 | index, plugin skills (text) | `src/bb-0.51-06.json` |
+| Skill creator skill | 技能创建技能 | plugin bb-guide (label) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

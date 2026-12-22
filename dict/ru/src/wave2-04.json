@@ -245,11 +245,6 @@
   "context": "lib/app-command-metadata.ts"
  },
  {
-  "en": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.",
-  "ru": "Преобразовать текущий разговор в спецификацию и опубликовать её в трекере задач проекта: без интервью, только обобщение уже обсуждённого.",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Unarchive the parent thread first or choose another parent.",
   "ru": "Сначала извлеки родительский тред из архива или выбери другого родителя.",
   "context": "lib/lifecycle-errors.test.ts"
@@ -578,11 +573,6 @@
   "en": "Applies to file diffs in threads, the diff panel, and plugin views.",
   "ru": "Применяется к диффам файлов в тредах, панели диффов и представлениях плагинов.",
   "context": "components/settings/CodeRendererSettings.tsx"
- },
- {
-  "en": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
-  "ru": "Спроси, какой навык или сценарий подходит для твоей ситуации. Это маршрутизатор по навыкам в этом репозитории.",
-  "context": "видно в интерфейсе (собрано копилкой)"
  },
  {
   "en": "Attached image",

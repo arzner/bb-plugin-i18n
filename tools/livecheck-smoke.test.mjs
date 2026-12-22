@@ -108,6 +108,25 @@ describe("shapeErrors", () => {
   });
 });
 
+describe("shapeErrors of clipped labels (#382)", () => {
+  it("accepts a label's widths, and its heights with whether its width cuts it too", () => {
+    const run = screenRun().report;
+    run.locales.de.clipped = [
+      { text: "Einstellungen", screen: "settings", width: 40, needed: 80 },
+      { text: "Den Nutzer ausfragen.", screen: "extensions_skills", width: 461, needed: 461, height: 40, neededHeight: 60, widthCut: false },
+    ];
+    expect(shapeErrors(run)).toEqual([]);
+    for (const broken of [
+      { text: "Ordner", screen: "home", width: 20, needed: 30, height: 16, neededHeight: 32 },
+      { text: "Ordner", screen: "home", width: 20, needed: 30, widthCut: true },
+      { text: "Ordner", screen: "home", width: 20, needed: 30, height: 16, neededHeight: 32, widthCut: "yes" },
+    ]) {
+      run.locales.de.clipped = [broken];
+      expect(shapeErrors(run), JSON.stringify(broken)).toEqual(["locales.de: clipped is not a list of labels"]);
+    }
+  });
+});
+
 describe("shapeErrors of clipped placeholders (#336)", () => {
   it("accepts an input's widths and a textarea's lines, and names a broken list", () => {
     const run = screenRun().report;

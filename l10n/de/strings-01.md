@@ -405,7 +405,6 @@
 | Ask the person to remove one of bb's MCP connections, with its stored keys and sign-in. bb shows them a card; nothing is removed unless they approve, and the result arrives later as a message. | Bittet den Nutzer, eine der MCP-Verbindungen von bb samt gespeicherten Schlüsseln und Anmeldung zu entfernen. bb zeigt ihm eine Karte; ohne seine Freigabe wird nichts entfernt, und das Ergebnis kommt später als Nachricht. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Ask the person to sign in to an MCP connection that needs an OAuth sign-in (a call failed with "needs you to sign in"). bb shows them a sign-in card in this thread; the result (signed in, or declined) arrives later as a message. | Bittet den Nutzer, sich bei einer MCP-Verbindung anzumelden, die eine OAuth-Anmeldung braucht (ein Aufruf schlug mit „needs you to sign in“ fehl). bb zeigt ihm in diesem Thread eine Anmeldekarte; das Ergebnis (angemeldet oder abgelehnt) kommt später als Nachricht. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Ask User Question | Rückfrage an den Nutzer | marketplace, plugin ask-user-question, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.50-26.json` |
-| Ask which skill or flow fits your situation. A router over the skills in this repo. | Frag, welcher Skill oder Ablauf zu deiner Situation passt. Ein Wegweiser durch die Skills in diesem Repo. |  | `src/bb-0.50-06.json` |
 | Asked | Gefragt | plugin ask-user-question, thread-detail (completed, text) | `src/bb-0.50-17.json` |
 | Asked a question | Hat eine Frage gestellt | plugin ask-user-question, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.50-35.json` |
 | Asked to add an MCP connection | Hinzufügen einer MCP-Verbindung angefragt | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -636,7 +635,6 @@
 | Bug fixes | Fehlerbehebungen |  | `src/bb-0.50-06.json` |
 | Build | *same as English* |  | `core.json` |
 | Build a tasks plugin | Ein Aufgaben-Plugin bauen |  | `src/bb-0.50-06.json` |
-| Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR. | Das Domänenmodell eines Projekts aufbauen und schärfen. Verwende das bei Diskussionen über die Terminologie der Codebasis, beim Schreiben oder Bearbeiten einer CONTEXT.md oder beim Festhalten oder Bearbeiten eines ADR. |  | `src/bb-0.50-06.json` |
 | Built an empty-cart fixture | Fixture für einen leeren Warenkorb erstellt |  | `src/bb-0.50-06.json` |
 | Built in | Integriert | plugin-ui, plugin provider-acp (accessibleLabel, built-in, display) | `src/bb-0.50-17.json` |
 | Built-in | Integriert | plugin skills (bb-builtin) | `src/bb-0.50-25.json` |
@@ -1012,5 +1010,7 @@
 | Codex provider plugin details | Details zum Plugin Codex provider |  | `src/bb-0.50-07.json` |
 | Codex provider routing changed; conversation history was preserved. | Routing des Codex-Anbieters geändert; der Verlauf der Unterhaltung bleibt erhalten. | plugin provider-codex (reason) | `src/bb-0.51.json` |
 | Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon. | Codex erhält die von dir gewählten Skills als Skills, ACP-Agents erhalten zusätzliche beschreibbare Ordner, Modelle von omp und opencode zeigen, welcher Dienst sie ausführt, und die Ultrafast-Stufe von Codex hat ein eigenes Symbol. |  | `src/bb-0.50-07.json` |
+| Codex threads route through these ChatGPT accounts. | Codex-Threads laufen über diese ChatGPT-Konten. | plugin account-pool (description) | `src/bb-0.50-27.json` |
+| Codex token exchange returned an invalid response. Start again. | Der Codex-Token-Austausch hat eine ungültige Antwort zurückgegeben. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

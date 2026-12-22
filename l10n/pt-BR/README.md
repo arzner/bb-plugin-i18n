@@ -434,7 +434,7 @@ examples of the numbers it is used for.
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | **0, 1:** Lista de tarefas: `{n}` de `{n2}` item concluído<br>**1000000, 2, 3, 4:** Lista de tarefas: `{n}` de `{n2}` itens concluídos |
 | `{n}`/`{n2}` complete | **0, 1:** `{n}`/`{n2}` concluído<br>**1000000, 2, 3, 4:** `{n}`/`{n2}` concluídos |
 | `{n}`/`{n2}` steps done | **0, 1:** `{n}`/`{n2}` etapa concluída<br>**1000000, 2, 3, 4:** `{n}`/`{n2}` etapas concluídas |
-| Retry failed turn from {label} | Tentar de novo o turno que falhou em {label} |
+| Retry failed turn from {label} | Repetir turno com falha de {label} |
 | Scheduled for {label} | Agendado para {label} |
 | Scheduled for Tomorrow `{name}` | Agendado para amanhã, `{name}` |
 | Held by `{name}` · {message} | Retido por `{name}` · {message} |

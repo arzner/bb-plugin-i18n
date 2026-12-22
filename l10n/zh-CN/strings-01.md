@@ -397,7 +397,6 @@
 | Ask the person to remove one of bb's MCP connections, with its stored keys and sign-in. bb shows them a card; nothing is removed unless they approve, and the result arrives later as a message. | 请用户删除 bb 的一个 MCP 连接及其存储的密钥和登录信息。bb 会向用户显示一张卡片；未经用户批准不会删除任何内容，结果稍后以消息形式送达。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Ask the person to sign in to an MCP connection that needs an OAuth sign-in (a call failed with "needs you to sign in"). bb shows them a sign-in card in this thread; the result (signed in, or declined) arrives later as a message. | 请用户登录需要 OAuth 登录的 MCP 连接（某次调用因“needs you to sign in”失败）。bb 会在此对话中向用户显示登录卡片；结果（已登录或已拒绝）稍后以消息形式送达。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Ask User Question | 向用户提问 | marketplace, plugin ask-user-question, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| Ask which skill or flow fits your situation. A router over the skills in this repo. | 询问哪个技能或流程适合你的情况。这是本仓库技能的导航。 |  | `src/bb-0.51-01.json` |
 | Asked | 已提问 | plugin ask-user-question, thread-detail (completed, text) | `src/bb-0.51-08.json` |
 | Asked a question | 提了一个问题 | plugin ask-user-question, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.51-08.json` |
 | Asked to add an MCP connection | 已请求添加 MCP 连接 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
@@ -623,7 +622,6 @@
 | Bug fixes | 错误修复 |  | `src/bb-0.51-01.json` |
 | Build | 构建 |  | `core.json` |
 | Build a tasks plugin | 构建一个任务插件 |  | `src/bb-0.51-01.json` |
-| Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR. | 构建并完善项目的领域模型。在讨论代码库术语、编写或编辑 CONTEXT.md，或记录、编辑 ADR 时使用。 |  | `src/bb-0.51-01.json` |
 | Built an empty-cart fixture | 已构建空购物车测试夹具 |  | `src/bb-0.51-01.json` |
 | Built in | 内置 | plugin-ui, plugin provider-acp (accessibleLabel, built-in, display) | `src/bb-0.51-08.json` |
 | Built-in | 内置 | plugin skills (bb-builtin) | `src/bb-0.51-14.json` |
@@ -1012,5 +1010,7 @@
 | Collapse background commands | 收起后台命令 |  | `src/bb-0.52-templates.json` |
 | Collapse background scripts | 收起后台脚本 |  | `src/bb-0.52-templates.json` |
 | Collapse changed files | 折叠已更改的文件 | plugin git (collapseLabel) | `src/bb-0.51-09.json` |
+| Collapse environment unavailable | 收起“环境不可用” |  | `src/bb-0.52-templates.json` |
+| Collapse finished turns | 折叠已完成的轮次 | SettingsView (text) | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -63,7 +63,7 @@
 | Interrupted workflow: | 工作流程被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | 自訂主題名稱無效 | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 差異目標無效 | index (text) | `src/bb-0.51-03.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無效的 Docs 連結。應包含保管庫以及 Markdown 或 HTML 路徑。 | plugin docs (text) | `src/bb-0.51-09.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無效的 Docs 連結。應包含保存庫以及 Markdown 或 HTML 路徑。 | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | Git 分支名稱無效 | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | 上層目錄無效。 | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | 根目錄無效。 | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -287,7 +287,7 @@
 | Loading threads… | 正在載入對話… | ThreadInfoEntries (label) | `src/bb-0.51-04.json` |
 | Loading turn details... | 正在載入回合詳細資訊… | thread-detail (text) | `src/bb-0.51-04.json` |
 | Loading usage… | 正在載入用量… | plugin provider-usage (text, loading) | `src/bb-0.51-09.json` |
-| Loading vaults… | 正在載入保管庫… | plugin docs (text) | `src/bb-0.51-09.json` |
+| Loading vaults… | 正在載入保存庫… | plugin docs (text) | `src/bb-0.51-09.json` |
 | Loading worktrees... | 正在載入工作樹… | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
 | Loading... | 正在載入… | plugin connect, plugin tailscale, plugin tasks +1 (text) | `src/bb-0.51-04.json` |
 | Loading… | 正在載入… | MachineSettingsView, ProjectDetailSettingsView, ProjectsSettingsSection +15 (text, message, placeholder +1) | `src/bb-0.51-04.json` |

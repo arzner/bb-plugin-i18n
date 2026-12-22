@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6163 |
+| translated | 6154 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex receives the skills you pick as sk… |
-| [2](strings-02.md) | Codex threads route through these ChatGP… | Failed to load thread. |
-| [3](strings-03.md) | Failed to load timeline | Memory kind |
-| [4](strings-04.md) | Memory summary | Project: Work in a project |
-| [5](strings-05.md) | Projects | Showing variables for |
-| [6](strings-06.md) | Shows a plugin picker in the message, wi… | Use the collapsed sidebar list |
-| [7](strings-07.md) | Use the parent Account Pooler | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex token exchange returned an invalid… |
+| [2](strings-02.md) | Codex update available | Failed to load turn details. |
+| [3](strings-03.md) | Failed to load turn summary details. | Mention thread |
+| [4](strings-04.md) | Menu | Projects, sections, and nested threads. |
+| [5](strings-05.md) | Prompt | Side chat and plugin thread chats match… |
+| [6](strings-06.md) | Side chat of | Use this tool only when you are blocked… |
+| [7](strings-07.md) | Use this tool to return your final respo… | 🧠 Extended |
 
 ## Templates
 
@@ -436,10 +436,10 @@ examples of the numbers it is used for.
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | **1:** To-do-Liste: `{n}` von `{n2}` Punkt erledigt<br>**0, 2, 3:** To-do-Liste: `{n}` von `{n2}` Punkten erledigt |
 | `{n}`/`{n2}` complete | `{n}`/`{n2}` erledigt |
 | `{n}`/`{n2}` steps done | **1:** `{n}`/`{n2}` Schritt erledigt<br>**0, 2, 3:** `{n}`/`{n2}` Schritte erledigt |
-| Retry failed turn from {label} | Fehlgeschlagene Runde von {label} wiederholen |
+| Retry failed turn from {label} | Runde von {label} wiederholen |
 | Scheduled for {label} | Geplant für {label} |
 | Scheduled for Tomorrow `{name}` | Geplant für morgen, `{name}` |
-| Held by `{name}` · {message} | Von `{name}` zurückgehalten · {message} |
+| Held by `{name}` · {message} | `{name}` hält zurück · {message} |
 | Waiting for `{name}` to be ready | Warte, bis `{name}` bereit ist |
 | Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | **1:** Zuständigkeit für `{n}` Thread geändert<br>**0, 2, 3:** Zuständigkeit für `{n}` Threads geändert |
 | Show `{n}` more line<br>Show `{n}` more lines | **1:** `{n}` weitere Zeile anzeigen<br>**0, 2, 3:** `{n}` weitere Zeilen anzeigen |
