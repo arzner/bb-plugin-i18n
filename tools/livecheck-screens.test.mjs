@@ -520,7 +520,10 @@ describe("placeholderBox (#336)", () => {
   const field = (html, layout, pseudo = null) => {
     const { window } = new JSDOM(`<!doctype html><body>${html}</body>`);
     const element = window.document.body.firstElementChild;
-    for (const [name, value] of Object.entries(layout)) Object.defineProperty(element, name, { value });
+    // On the prototype, as placeholderBox reads it (a jsdom of its own).
+    for (const [name, value] of Object.entries(layout)) {
+      Object.defineProperty(window.HTMLElement.prototype, name, { get: () => value, configurable: true });
+    }
     const own = window.getComputedStyle.bind(window);
     window.getComputedStyle = (target, pseudoElement) => (pseudoElement ? pseudo : own(target));
     return element;
@@ -733,8 +736,11 @@ describe("clippedPlaceholder (#336)", () => {
       },
       measureText: (text) => ({ width: measure(text) }),
     };
-    const create = element.ownerDocument.createElement.bind(element.ownerDocument);
-    element.ownerDocument.createElement = (name) => (name === "canvas" ? { getContext: () => context } : create(name));
+    // On the prototype, as clippedPlaceholder calls it (a jsdom of its own).
+    const create = view.Document.prototype.createElement;
+    view.Document.prototype.createElement = function (name) {
+      return name === "canvas" ? { getContext: () => context } : create.call(this, name);
+    };
     view.getComputedStyle = ((own) => (target, pseudoElement) =>
       pseudoElement ? null : Object.assign(own(target), { fontFamily: "Inter", fontWeight: "400", fontStyle: "normal" }))(
       view.getComputedStyle,

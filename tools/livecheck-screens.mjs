@@ -484,7 +484,16 @@ export function recordOriginals(isTranslation, attribute = null) {
   if (typeof MutationObserver === "undefined" || typeof document === "undefined") return originals;
   const squeeze = (text) => text.replace(/\s+/g, " ").trim();
   const type = attribute === null ? "characterData" : "attributes";
-  const valueOf = attribute === null ? (node) => node.data : (node) => node.getAttribute(attribute);
+  // As Element's prototype has it: a form's named fields cover its own, and
+  // a subclass may.
+  const getAttribute = (node) => {
+    let found = null;
+    for (let proto = Object.getPrototypeOf(node); proto; proto = Object.getPrototypeOf(proto)) {
+      found = Object.getOwnPropertyDescriptor(proto, "getAttribute")?.value ?? found;
+    }
+    return found.call(node, attribute);
+  };
+  const valueOf = attribute === null ? (node) => node.data : getAttribute;
   new MutationObserver((records) => {
     for (const record of records) {
       const node = record.target;
@@ -525,10 +534,19 @@ export const PLACEHOLDER_FIELDS = "input[placeholder], textarea[placeholder]";
  * null. Where Chrome gives no size of `::placeholder` (not Chrome, the
  * unit tests: jsdom), the content box from `offsetWidth`: an input's
  * `clientWidth` leaves its padding out in Chrome, a textarea's does not.
- * Uses nothing outside its arguments.
+ * Reads the DOM as its prototypes have it (named fields and forms cover
+ * members). Uses nothing outside its arguments.
  */
 export function placeholderBox(element) {
-  const view = element.ownerDocument.defaultView;
+  // The window as the prototypes have it (`<form name="defaultView">`).
+  const chain = [];
+  for (let proto = Object.getPrototypeOf(element); proto; proto = Object.getPrototypeOf(proto)) chain.push(proto);
+  const document = Object.getOwnPropertyDescriptor(chain[chain.length - 3], "ownerDocument").get.call(element);
+  let view = null;
+  for (let proto = Object.getPrototypeOf(document); proto && !view; proto = Object.getPrototypeOf(proto)) {
+    view = Object.getOwnPropertyDescriptor(proto, "defaultView")?.get.call(document) ?? null;
+  }
+  const read = (prototype, name) => Object.getOwnPropertyDescriptor(prototype, name).get.call(element);
   const own = view.getComputedStyle(element);
   const pseudo = view.getComputedStyle(element, "::placeholder");
   const px = (value) => Number.parseFloat(value) || 0;
@@ -537,9 +555,9 @@ export function placeholderBox(element) {
   return {
     width:
       sized(pseudo?.width) ??
-      inner(element.offsetWidth, ["borderLeftWidth", "borderRightWidth", "paddingLeft", "paddingRight"]),
-    height: inner(element.offsetHeight, ["borderTopWidth", "borderBottomWidth", "paddingTop", "paddingBottom"]),
-    placeholderHeight: element.localName === "textarea" ? sized(pseudo?.height) : null,
+      inner(read(view.HTMLElement.prototype, "offsetWidth"), ["borderLeftWidth", "borderRightWidth", "paddingLeft", "paddingRight"]),
+    height: inner(read(view.HTMLElement.prototype, "offsetHeight"), ["borderTopWidth", "borderBottomWidth", "paddingTop", "paddingBottom"]),
+    placeholderHeight: read(view.Element.prototype, "localName") === "textarea" ? sized(pseudo?.height) : null,
   };
 }
 
@@ -570,14 +588,21 @@ export function placeholderBox(element) {
  * has none). Uses nothing outside its arguments.
  */
 export function clippedPlaceholder(element, box, english = null, measure = null) {
-  const view = element.ownerDocument.defaultView;
+  // The window and document as the prototypes have them (`<form name="defaultView">`).
+  const chain = [];
+  for (let proto = Object.getPrototypeOf(element); proto; proto = Object.getPrototypeOf(proto)) chain.push(proto);
+  const document = Object.getOwnPropertyDescriptor(chain[chain.length - 3], "ownerDocument").get.call(element);
+  let view = null;
+  for (let proto = Object.getPrototypeOf(document); proto && !view; proto = Object.getPrototypeOf(proto)) {
+    view = Object.getOwnPropertyDescriptor(proto, "defaultView")?.get.call(document) ?? null;
+  }
   const own = view.getComputedStyle(element);
   const pseudo = view.getComputedStyle(element, "::placeholder");
   const style = pseudo?.fontSize ? pseudo : own;
   const px = (value) => Number.parseFloat(value) || 0;
   let width = measure;
   if (width === null) {
-    const context = element.ownerDocument.createElement("canvas").getContext("2d");
+    const context = view.Document.prototype.createElement.call(document, "canvas").getContext("2d");
     const spacing = (value) => (!value || value === "normal" ? "0px" : value);
     width = (text, font) => {
       context.font = `${font.fontStyle} ${font.fontWeight} ${font.fontSize} ${font.fontFamily}`;
@@ -589,9 +614,9 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
   const transform = style.textTransform;
   const shown = (text) =>
     transform === "uppercase" ? text.toUpperCase() : transform === "lowercase" ? text.toLowerCase() : text;
-  const text = shown(element.getAttribute("placeholder") ?? "");
+  const text = shown(view.Element.prototype.getAttribute.call(element, "placeholder") ?? "");
   const englishText = english === null ? null : shown(english);
-  if (element.localName !== "textarea") {
+  if (Object.getOwnPropertyDescriptor(view.Element.prototype, "localName").get.call(element) !== "textarea") {
     const fits = (value) => width(value, style) <= box.width + 1;
     if (fits(text)) return null;
     if (englishText !== null && !fits(englishText)) return null;
@@ -689,12 +714,14 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
  * attributes (so rules for the body and its children hold), at the root's
  * width where the body lays its children out side by side, measured and
  * taken away in one synchronous step. The plugin and bb watch the page's
- * body, which does not change: no text, attribute or style of it, no
- * sibling that would change which rules match (`:last-child`), so no box
- * of the page changes and no scroll position moves.
+ * body, and nothing in it changes: no text, attribute or style. For that
+ * step the page's body is no longer the last child of `<html>`, so a rule
+ * that matches it by that (`body:last-child`) may not; the scroll
+ * positions that moves are put back.
  *
- * The English layout is an approximation: translated attributes other
- * than placeholders (`aria-label`, `title`, shown by CSS `attr()`) stay
+ * It is built for bb's own pages, not for markup made to break it, and the
+ * English layout is an approximation: translated attributes other than
+ * placeholders (`aria-label`, `title`, shown by CSS `attr()`) stay
  * translated, rules that match the root by its place among its siblings
  * do not match the copy, and a field in an open modal dialog, a popover or
  * a fullscreen element (the top layer, laid out apart) has no twin.
@@ -702,33 +729,47 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
  * The copy keeps the page's state and code out of the page: its radio
  * buttons get names of their own (in the page's groups they would uncheck
  * the page's), its fields the values, checks and selections of the page's
- * where the clone differs (a clone loses a selection), no `form`
- * attribute, no `autofocus`, no inline event handlers (`on…`), no
- * stylesheet links, no `<style>` with an `@import`, no external SVG
- * references, no `<meta http-equiv>` or `<base>`, and an image, a frame, an
- * embedded object, a video, an audio player, a custom element (an element
- * whose prototype is not its tag's: defined, or a built-in it customizes)
- * and an element with an open shadow root become empty boxes of their
- * size; a field in one of these, or a root that is one, has no twin. What
- * still can: a rule with a `url()` that matches the copy but not the page,
- * a closed shadow root of a plain element (it is not seen), `id`s twice
- * for the moment. All is read from the prototypes (a form's named fields
- * cover its DOM members, `<input name="localName">`), the twins are
- * paired before any is changed. Uses nothing outside its arguments.
+ * where the clone differs (a select's before the twins are paired: it may
+ * fill its `<selectedcontent>` anew), no `form` attribute, no `autofocus`,
+ * no inline event handlers (`on…`), no scripts (empty templates), no
+ * stylesheet links, no text in a `<style>` (the page's own applies), no
+ * external SVG references, no `<meta http-equiv>` or `<base>`, and an
+ * image, a frame, an embedded object, a video, an audio player, an element
+ * with code of its own (a name defined as a custom element, a prototype
+ * that is not its tag's: a built-in it customizes) and an element with an
+ * open shadow root become empty boxes of their size; nothing of these is
+ * read but their box. A field in one of these, a root that is one, or a
+ * body that is one has no twin. What still can: a rule with a `url()` that
+ * matches the copy but not the page, a closed shadow root of a plain
+ * element (it is not seen), `id`s twice for the moment. The DOM is read
+ * from the prototypes (a form's named fields cover its members,
+ * `<input name="localName">`), only the HTML members of HTML elements.
+ * Uses nothing outside its arguments.
  */
 export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measure, fields }) {
-  const document = list[0]?.ownerDocument;
   const results = new Map();
-  if (!document?.body) return results;
-  const view = document.defaultView;
+  if (!list.length) return results;
+  // The window and document as the prototypes have them (`<form name="defaultView">`).
+  const chain = [];
+  for (let proto = Object.getPrototypeOf(list[0]); proto; proto = Object.getPrototypeOf(proto)) chain.push(proto);
+  const document = Object.getOwnPropertyDescriptor(chain[chain.length - 3], "ownerDocument").get.call(list[0]);
+  let view = null;
+  for (let proto = Object.getPrototypeOf(document); proto && !view; proto = Object.getPrototypeOf(proto)) {
+    view = Object.getOwnPropertyDescriptor(proto, "defaultView")?.get.call(document) ?? null;
+  }
   const member = (prototype, name) => {
     const own = Object.getOwnPropertyDescriptor(prototype, name);
     return own.get ? (node) => own.get.call(node) : (node, ...args) => own.value.apply(node, args);
   };
   const { Node, Element, HTMLElement, HTMLInputElement, HTMLTextAreaElement, HTMLSelectElement, HTMLOptionElement } = view;
+  const body = member(view.Document.prototype, "body")(document);
+  const html = member(view.Document.prototype, "documentElement")(document);
+  const walkerOf = member(view.Document.prototype, "createTreeWalker");
+  const inert = member(view.Document.prototype, "implementation")(document).createHTMLDocument("");
+  if (!body || !html) return results;
+  const nodeTypeOf = member(Node.prototype, "nodeType");
   const parentOf = member(Node.prototype, "parentElement");
   const contains = member(Node.prototype, "contains");
-  const textOf = member(Node.prototype, "textContent");
   const localNameOf = member(Element.prototype, "localName");
   const namespaceOf = member(Element.prototype, "namespaceURI");
   const attributesOf = member(Element.prototype, "getAttributeNames");
@@ -739,8 +780,12 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
   const remove = member(Element.prototype, "remove");
   const replaceWith = member(Element.prototype, "replaceWith");
   const matches = member(Element.prototype, "matches");
+  const selectAll = member(Element.prototype, "querySelectorAll");
   const shadowOf = member(Element.prototype, "shadowRoot");
   const rectOf = member(Element.prototype, "getBoundingClientRect");
+  const scrollTopOf = member(Element.prototype, "scrollTop");
+  const scrollLeftOf = member(Element.prototype, "scrollLeft");
+  const scrollTo = (node, name, value) => Object.getOwnPropertyDescriptor(Element.prototype, name).set.call(node, value);
   const offsetWidthOf = member(HTMLElement.prototype, "offsetWidth");
   const offsetHeightOf = member(HTMLElement.prototype, "offsetHeight");
   const typeOf = member(HTMLInputElement.prototype, "type");
@@ -752,6 +797,8 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
   const optionsOf = member(HTMLSelectElement.prototype, "options");
   const selectedOf = member(HTMLOptionElement.prototype, "selected");
   const { SHOW_ELEMENT, SHOW_TEXT } = view.NodeFilter;
+  const HTML = "http://www.w3.org/1999/xhtml";
+  const SVG = "http://www.w3.org/2000/svg";
   const is = (node, selector) => {
     try {
       return matches(node, selector);
@@ -765,22 +812,32 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
     let node = field;
     for (let parent = parentOf(node); parent; node = parent, parent = parentOf(node)) {
       if (apart(parent)) return null;
-      if (parent === document.body) return node;
+      if (parent === body) return node;
     }
     return null;
   };
-  const inert = document.implementation.createHTMLDocument("");
   const prototypes = new Map();
-  // Code of its own a copy would run, or a shadow root it would not show.
+  // Code of its own a copy would run, or a shadow root it would not show:
+  // a name defined as a custom element, a prototype that is not its tag's
+  // (a custom element, a built-in it customizes), an open shadow root.
   const coded = (node) => {
     const name = localNameOf(node);
     const namespace = namespaceOf(node);
+    const customized = attributeOf(node, "is");
+    const defined = (value) => Boolean(value && value.includes("-") && view.customElements?.get(value));
+    if (defined(name) || defined(customized) || shadowOf(node) !== null) return true;
     const key = `${namespace} ${name}`;
-    if (!prototypes.has(key)) prototypes.set(key, Object.getPrototypeOf(inert.createElementNS(namespace, name)));
-    return Object.getPrototypeOf(node) !== prototypes.get(key) || shadowOf(node) !== null;
+    if (!prototypes.has(key)) {
+      try {
+        prototypes.set(key, Object.getPrototypeOf(inert.createElementNS(namespace, name)));
+      } catch {
+        // A name no element of the namespace can have (`xml:widget`).
+        prototypes.set(key, null);
+      }
+    }
+    return Object.getPrototypeOf(node) !== prototypes.get(key);
   };
   const LOADS = ["img", "video", "audio", "iframe", "frame", "object", "embed", "fencedframe", "portal"];
-  const SVG = "http://www.w3.org/2000/svg";
   const KEPT = [
     "display", "position", "top", "right", "bottom", "left", "float", "clear", "vertical-align",
     "margin-top", "margin-right", "margin-bottom", "margin-left", "align-self", "justify-self", "order",
@@ -790,23 +847,40 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
     node instanceof HTMLElement
       ? { width: offsetWidthOf(node), height: offsetHeightOf(node) }
       : { width: rectOf(node).width, height: rectOf(node).height };
+  if (coded(body)) return results;
   const roots = new Map();
   for (const field of list) {
     const root = rootOf(field);
     if (root && !coded(root)) roots.set(root, [...(roots.get(root) ?? []), field]);
   }
   const token = Math.random().toString(36).slice(2);
-  const sideBySide = !["block", "flow-root", "list-item"].includes(view.getComputedStyle(document.body).display);
+  const sideBySide = !["block", "flow-root", "list-item"].includes(view.getComputedStyle(body).display);
   for (const [root, measured] of roots) {
     const copy = inert.importNode(root, true);
-    // Paired before anything changes: a change may add nodes (a select's
-    // <selectedcontent>).
+    // A select's selection first: setting it may fill its <selectedcontent>
+    // anew, which the pairs below then hold.
+    const selects = [...(localNameOf(root) === "select" ? [root] : []), ...selectAll(root, "select")];
+    const copied = [...(localNameOf(copy) === "select" ? [copy] : []), ...selectAll(copy, "select")];
+    if (selects.length !== copied.length) continue;
+    selects.forEach((select, index) => {
+      const twin = copied[index];
+      if (namespaceOf(select) !== HTML || coded(select)) return;
+      if (multipleOf(select)) {
+        [...optionsOf(select)].forEach((option, at) => {
+          const other = twin.options[at];
+          if (other && other.selected !== selectedOf(option)) other.selected = selectedOf(option);
+        });
+      } else if (twin.selectedIndex !== selectedIndexOf(select)) {
+        twin.selectedIndex = selectedIndexOf(select);
+      }
+    });
+    // Paired before anything else changes.
     const pairs = [[root, copy]];
-    const nodes = document.createTreeWalker(root, SHOW_ELEMENT | SHOW_TEXT);
+    const nodes = walkerOf(document, root, SHOW_ELEMENT | SHOW_TEXT);
     const copies = inert.createTreeWalker(copy, SHOW_ELEMENT | SHOW_TEXT);
     let paired = true;
     for (let node = nodes.nextNode(), twin = copies.nextNode(); node || twin; node = nodes.nextNode(), twin = copies.nextNode()) {
-      if (!node || !twin || node.nodeType !== twin.nodeType) {
+      if (!node || !twin || nodeTypeOf(node) !== twin.nodeType) {
         paired = false;
         break;
       }
@@ -815,8 +889,9 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
     if (!paired) continue;
     const twins = new Map();
     const stands = [];
+    const scripts = [];
     for (const [node, twin] of pairs) {
-      if (node.nodeType === 3) {
+      if (nodeTypeOf(node) === 3) {
         const original = textOriginal(node);
         if (original !== undefined) twin.data = original;
         continue;
@@ -827,7 +902,8 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
         continue;
       }
       const name = localNameOf(node);
-      if (is(node, fields)) {
+      const namespace = namespaceOf(node);
+      if (namespace === HTML && is(node, fields)) {
         const original = placeholderOriginal(node);
         if (original !== undefined) setAttribute(twin, "placeholder", original);
         if (measured.includes(node)) twins.set(node, twin);
@@ -835,7 +911,20 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
       for (const attribute of attributesOf(twin)) {
         if (/^on/i.test(attribute) || attribute === "autofocus" || attribute === "form") removeAttribute(twin, attribute);
       }
-      if (name === "input") {
+      if (name === "script") {
+        scripts.push(twin);
+      } else if (name === "style") {
+        // The page's own applies to the copy as well; a second one would
+        // load its imports again and come later in the cascade.
+        twin.textContent = "";
+      } else if (namespace === SVG) {
+        for (const attribute of ["href", "xlink:href"]) {
+          const value = attributeOf(twin, attribute);
+          if (value !== null && !value.startsWith("#")) removeAttribute(twin, attribute);
+        }
+      } else if (namespace !== HTML) {
+        // MathML and the like: nothing to keep in step.
+      } else if (name === "input") {
         const type = typeOf(node);
         if (type !== "file" && twin.value !== inputValueOf(node)) twin.value = inputValueOf(node);
         if (twin.checked !== checkedOf(node)) twin.checked = checkedOf(node);
@@ -843,31 +932,18 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
         if (type === "image") stands.push([node, twin]);
       } else if (name === "textarea") {
         if (twin.value !== textareaValueOf(node)) twin.value = textareaValueOf(node);
-      } else if (name === "select") {
-        if (multipleOf(node)) {
-          [...optionsOf(node)].forEach((option, index) => {
-            const other = twin.options[index];
-            if (other && other.selected !== selectedOf(option)) other.selected = selectedOf(option);
-          });
-        } else if (twin.selectedIndex !== selectedIndexOf(node)) {
-          twin.selectedIndex = selectedIndexOf(node);
-        }
       } else if (name === "link") {
         removeAttribute(twin, "href");
         removeAttribute(twin, "imagesrcset");
-      } else if (name === "style" && /@import/i.test(textOf(node))) {
-        twin.textContent = "";
       } else if (name === "meta") {
         removeAttribute(twin, "http-equiv");
       } else if (name === "base") {
         removeAttribute(twin, "href");
-      } else if (namespaceOf(node) === SVG) {
-        for (const attribute of ["href", "xlink:href"]) {
-          if (attributeOf(twin, attribute) !== null && !attributeOf(twin, attribute).startsWith("#")) removeAttribute(twin, attribute);
-        }
+      } else if (LOADS.includes(name)) {
+        stands.push([node, twin]);
       }
-      if (LOADS.includes(name)) stands.push([node, twin]);
     }
+    for (const twin of scripts) replaceWith(twin, inert.createElement("template"));
     // Empty boxes of the size of what loads or runs code.
     for (const [node, twin] of stands) {
       if (twin === copy) continue;
@@ -897,14 +973,27 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
     }
     // A second body after the page's, with its attributes; `document.body`
     // stays the page's.
-    const body = inert.importNode(document.body, false);
-    for (const attribute of attributesOf(body)) if (/^on/i.test(attribute)) removeAttribute(body, attribute);
-    append(body, copy);
+    const second = inert.importNode(body, false);
+    for (const attribute of attributesOf(second)) if (/^on/i.test(attribute)) removeAttribute(second, attribute);
+    append(second, copy);
+    // Rules that match the page's body by its place (`body:last-child`)
+    // may change for the moment: scroll positions are put back.
+    const scrolled = [];
+    const all = walkerOf(document, html, SHOW_ELEMENT);
+    for (let node = all.currentNode; node; node = all.nextNode()) {
+      const top = scrollTopOf(node);
+      const left = scrollLeftOf(node);
+      if (top || left) scrolled.push([node, top, left]);
+    }
     try {
-      append(document.documentElement, body);
+      append(html, second);
       for (const [field, twin] of twins) if (contains(copy, twin)) results.set(field, measure(twin));
     } finally {
-      remove(body);
+      remove(second);
+      for (const [node, top, left] of scrolled) {
+        if (scrollTopOf(node) !== top) scrollTo(node, "scrollTop", top);
+        if (scrollLeftOf(node) !== left) scrollTo(node, "scrollLeft", left);
+      }
     }
   }
   return results;

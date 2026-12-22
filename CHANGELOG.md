@@ -15,15 +15,17 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   root (its ancestor right in the body) is copied with bb's English in its
   texts and placeholders into a second `<body>` after the page's for one
   synchronous step, and the English is measured on the field's twin there,
-  with the twin's own font. The page's body, which the plugin and bb
-  watch, does not change, so the plugin forgets none of its translations
-  and no scroll position moves; the copy leaves out what would load or run
-  (images, frames, media, custom elements and shadow hosts are empty boxes
-  of their size; event handler attributes, stylesheet links and `@import`s
-  go). The English layout is an approximation (translated `aria-label`s
-  and `title`s stay); a field in the top layer (a modal dialog, a
-  popover) or in a custom element has no twin and is measured in its own
-  box. Fields in bb's closed drawers (`inert`, off screen) are not
+  with the twin's own font. Nothing in the page's body, which the plugin
+  and bb watch, changes, so the plugin forgets none of its translations;
+  a scroll position a rule for the body's place moves for that step is put
+  back. The copy leaves out what would load or run on bb's pages (images,
+  frames, media, custom elements and shadow hosts are empty boxes of their
+  size; scripts, event handler attributes, stylesheet links and the text
+  of `<style>`s go) and reads the DOM from its prototypes. It is built for
+  bb's own pages, not for markup made to break it, and the English layout
+  is an approximation (translated `aria-label`s and `title`s stay); a
+  field in the top layer (a modal dialog, a popover) or in a custom
+  element has no twin and is measured in its own box. Fields in bb's closed drawers (`inert`, off screen) are not
   measured. They are reported apart from the clipped labels: report.json
   has `clippedPlaceholders` per layout, report.md a column and a list of
   their own, and the CI gate notes the rows with some without failing.

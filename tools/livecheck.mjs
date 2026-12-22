@@ -927,13 +927,23 @@ function scan(page, unclipped = null, scope = null) {
     // scored again).
     const off = new RegExp(translateNo, "i");
     const on = new RegExp(translateYes, "i");
+    // DOM members as the prototypes have them: a form's named fields cover
+    // its own (`<input name="parentElement">`), and so may a subclass.
+    const member = (prototype, name) => {
+      const own = Object.getOwnPropertyDescriptor(prototype, name);
+      return own.get ? (node) => own.get.call(node) : (node, ...args) => own.value.apply(node, args);
+    };
+    const parentOf = member(Node.prototype, "parentElement");
+    const closest = member(Element.prototype, "closest");
+    const attributeOf = member(Element.prototype, "getAttribute");
     const translationOff = (element) => {
-      let current = element.closest("[translate]");
+      let current = closest(element, "[translate]");
       while (current) {
-        const value = current.getAttribute("translate") ?? "";
+        const value = attributeOf(current, "translate") ?? "";
         if (off.test(value)) return true;
         if (on.test(value)) return false;
-        current = current.parentElement?.closest("[translate]") ?? null;
+        const parent = parentOf(current);
+        current = parent ? closest(parent, "[translate]") : null;
       }
       return false;
     };
@@ -1022,36 +1032,42 @@ function scan(page, unclipped = null, scope = null) {
     // (empty and rendered), cut where the English was not (#336).
     const placeholders = [];
     const squeeze = (text) => text.replace(/\s+/g, " ").trim();
+    const matches = member(Element.prototype, "matches");
     const recorded = (field) => {
       const record = window.__i18nPlaceholderOriginals.get(field);
-      return record && record.written === field.getAttribute("placeholder") ? record.original : undefined;
+      return record && record.written === attributeOf(field, "placeholder") ? record.original : undefined;
     };
     const cut = [];
-    // A scope may be a form, whose named fields cover its DOM members
-    // (`<input name="matches">`): the prototypes' are called.
-    const fieldsIn = (root) => [
-      ...(Element.prototype.matches.call(root, fields) ? [root] : []),
-      ...Element.prototype.querySelectorAll.call(root, fields),
-    ];
+    // A scope may be a form, with its named fields over its members.
+    // Only HTML ones: an `<input>` in an `<svg>` is none.
+    const namespaceOf = member(Element.prototype, "namespaceURI");
+    const fieldsIn = (root) =>
+      [...(matches(root, fields) ? [root] : []), ...member(Element.prototype, "querySelectorAll")(root, fields)].filter(
+        (field) => namespaceOf(field) === "http://www.w3.org/1999/xhtml",
+      );
+    const boxOf = member(Element.prototype, "getBoundingClientRect");
     // Out of the window in a fixed box: a closed drawer moved off screen.
     const offScreen = (field) => {
-      const box = field.getBoundingClientRect();
+      const box = boxOf(field);
       if (box.right > 0 && box.bottom > 0 && box.left < innerWidth && box.top < innerHeight) return false;
-      for (let node = field; node; node = node.parentElement) if (getComputedStyle(node).position === "fixed") return true;
+      for (let node = field; node; node = parentOf(node)) if (getComputedStyle(node).position === "fixed") return true;
       return false;
     };
+    const rectsOf = member(Element.prototype, "getClientRects");
+    const widthOf = member(HTMLElement.prototype, "offsetWidth");
+    const visible = member(Element.prototype, "checkVisibility");
     for (const root of roots) {
       for (const field of fieldsIn(root)) {
         // Rendered, by the same test with a scope and without: a fixed field
         // has no `offsetParent`.
-        if (!field.matches(":placeholder-shown") || !field.getClientRects().length || field.offsetWidth < 4) continue;
-        if (!field.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+        if (!matches(field, ":placeholder-shown") || !rectsOf(field).length || widthOf(field) < 4) continue;
+        if (!visible(field, { visibilityProperty: true, opacityProperty: true })) continue;
         // Put away by bb (the phone's closed drawers), as `coveringOverlay` has it.
-        if (field.closest('[inert], [aria-hidden="true"], [data-state="closed"]') || offScreen(field)) continue;
+        if (closest(field, '[inert], [aria-hidden="true"], [data-state="closed"]') || offScreen(field)) continue;
         // A hint is protected as the plugin protects hints: an input's own
         // text is protected, its placeholder is not.
-        if (field.closest(hintProtected) || field.closest(userContentSelector) || translationOff(field)) continue;
-        if (unclipped && field.closest(unclipped)) continue;
+        if (closest(field, hintProtected) || closest(field, userContentSelector) || translationOff(field)) continue;
+        if (unclipped && closest(field, unclipped)) continue;
         const english = recorded(field);
         if (english === undefined) continue;
         const box = window.__i18nPlaceholderBox(field);
@@ -1078,7 +1094,7 @@ function scan(page, unclipped = null, scope = null) {
         ? fitsInEnglish.get(field)
         : window.__i18nClippedPlaceholder(field, box, english) !== null;
       if (fits) {
-        placeholders.push({ text: squeeze(field.getAttribute("placeholder")), english: squeeze(english), ...measured });
+        placeholders.push({ text: squeeze(attributeOf(field, "placeholder")), english: squeeze(english), ...measured });
       }
     }
     return { left, translated, clipped, placeholders };

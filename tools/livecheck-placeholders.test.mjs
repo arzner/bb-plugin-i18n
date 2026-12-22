@@ -227,6 +227,7 @@ describe("inEnglishLayout (#336)", () => {
       `<object data="https://example.invalid/a.pdf"></object><embed src="https://example.invalid/a.swf">` +
       `<input type="image" src="https://example.invalid/b.png"><link rel="stylesheet" href="https://example.invalid/a.css">` +
       `<style id="import">@import url("https://example.invalid/b.css");</style><style id="plain">.x { color: red }</style>` +
+      `<script id="script" type="text/plain">window.ran = true</script>` +
       `<svg><use id="external" href="https://example.invalid/i.svg#a"></use><use id="local" href="#a"></use></svg>` +
       `<meta id="refresh" http-equiv="refresh" content="0"><base id="base" href="https://example.invalid/">` +
       `<details id="details" open ontoggle="window.toggled = true"><summary>s</summary></details>` +
@@ -281,6 +282,8 @@ describe("inEnglishLayout (#336)", () => {
           loading: copy.querySelectorAll("img, iframe, video, audio, object, embed, input[type=image], link[href]").length,
           stands: [...copy.querySelectorAll(":scope > span")].map((span) => span.style.width),
           styles: ["#import", "#plain"].map((id) => copy.querySelector(id).textContent),
+          scripts: copy.querySelectorAll("script").length,
+          templates: copy.querySelectorAll("template").length,
           uses: ["#external", "#local"].map((id) => copy.querySelector(id).getAttribute("href")),
           meta: copy.querySelector("#refresh").hasAttribute("http-equiv"),
           base: copy.querySelector("#base").hasAttribute("href"),
@@ -302,7 +305,10 @@ describe("inEnglishLayout (#336)", () => {
       multiple: [true, false, true],
       autofocus: false,
       loading: 0,
-      styles: ["", ".x { color: red }"],
+      // The page's own styles apply to the copy as they are.
+      styles: ["", ""],
+      scripts: 0,
+      templates: 1,
       uses: [null, "#a"],
       meta: false,
       base: false,
@@ -370,6 +376,81 @@ describe("inEnglishLayout (#336)", () => {
     expect(measured).toEqual(["field"]);
     expect(kinds).toEqual([["span", "span", "span", "input", "span", "span"]]);
     expect(made).toBe(made0);
+  });
+
+  it("reads nothing of an element whose name is defined but whose upgrade failed, and copies none", () => {
+    // An upgrade that failed before `super()` leaves the element plain; its
+    // copy would upgrade when inserted.
+    let made = 0;
+    let failed = false;
+    customElements.define(
+      "i18n-failing",
+      class extends HTMLElement {
+        constructor() {
+          if (!failed) {
+            failed = true;
+            throw new Error("not yet");
+          }
+          super();
+          made += 1;
+        }
+      },
+    );
+    const errors = [];
+    const onError = (event) => {
+      errors.push(event.error?.message);
+      event.preventDefault();
+    };
+    window.addEventListener("error", onError);
+    try {
+      document.body.innerHTML = `<main><i18n-failing id="failing"></i18n-failing><input id="field" placeholder="x"></main>`;
+    } finally {
+      window.removeEventListener("error", onError);
+    }
+    expect(Object.getPrototypeOf(byId("failing"))).toBe(HTMLElement.prototype);
+    const kinds = [];
+    const { measured } = copies(["field"], {
+      measure: (twin) => {
+        kinds.push([...twin.closest("body > *").children].map((child) => child.localName));
+        return twin.id;
+      },
+    });
+    expect(measured).toEqual(["field"]);
+    expect(kinds).toEqual([["span", "input"]]);
+    expect(made).toBe(0);
+  });
+
+  it("measures no SVG or MathML element as a field and keeps a name no namespace allows", () => {
+    // An <input> in an <svg> is an SVG element; `xml:widget` the HTML parser
+    // makes, createElementNS throws on it.
+    document.body.innerHTML =
+      `<main><svg><input id="svg" placeholder="x"></input><textArea placeholder="y"></textArea></svg>` +
+      `<math><input id="math" placeholder="z"></input></math><xml:widget id="widget">w</xml:widget>` +
+      `<input id="field" placeholder="x"></main>`;
+    expect(byId("svg").namespaceURI).toBe("http://www.w3.org/2000/svg");
+    expect(byId("widget").localName).toBe("xml:widget");
+    const kinds = [];
+    const { measured } = copies(["field", "svg", "math"], {
+      measure: (twin) => {
+        kinds.push([...twin.closest("body > *").children].map((child) => child.localName));
+        return twin.id;
+      },
+    });
+    // The SVG and MathML ones have twins but nothing HTML of them is read.
+    expect(measured).toEqual(["field"]);
+    expect(kinds).toEqual([["svg", "math", "span", "input"]]);
+  });
+
+  it("makes no twin in a body with code of its own", () => {
+    document.body.innerHTML = `<main><input id="field" placeholder="x"></main>`;
+    const prototype = Object.getPrototypeOf(document.body);
+    Object.setPrototypeOf(document.body, class extends HTMLBodyElement {}.prototype);
+    try {
+      expect(copies(["field"]).measured).toEqual([]);
+    } finally {
+      Object.setPrototypeOf(document.body, prototype);
+    }
+    expect(copies(["field"]).measured).toEqual(["field"]);
   });
 });
 
