@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to send queued message | 无法发送排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
+| Failed to send queued message. | 无法发送排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to start git action | 无法启动 Git 操作 | plugin git (text) | `src/bb-0.51-02.json` |
+| Failed to start terminal. | 无法启动终端。 | thread-and-compose (errorMessage, fallbackMessage) | `src/bb-0.51-13.json` |
+| Failed to start voice recording | 无法开始语音录制 | thread-and-compose (text) | `src/bb-0.51-07.json` |
+| Failed to stop background task. | 无法停止后台任务。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to stop thread | 无法停止对话 | index (text) | `src/bb-0.51-06.json` |
+| Failed to stop thread. | 无法停止对话。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to submit answer | 无法提交回答 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
 | Failed to submit response | 无法提交回复 | index (text) | `src/bb-0.51-06.json` |
 | Failed to turn off plugin safe mode | 无法关闭插件安全模式 | index (text) | `src/bb-0.51-06.json` |
 | Failed to turn on plugin safe mode | 无法开启插件安全模式 | index (text) | `src/bb-0.51-06.json` |
@@ -1002,14 +1011,5 @@
 | Mobile pairing code | 移动设备配对码 | plugin connect (aria-label, label) | `src/bb-0.51-03.json` |
 | Mock CLI Traffic | 模拟 CLI 流量 |  | `src/bb-0.51-03.json` |
 | Modal app name | Modal 应用名称 | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
-| Modal image ID | Modal 镜像 ID | plugin environment-modal-sandbox (text, label) | `src/bb-0.51-09.json` |
-| Modal Sandbox \[Experimental\] | Modal Sandbox \[实验性\] | marketplace, plugin environment-modal-sandbox, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| Modal sandbox options | Modal 沙箱选项 | plugin environment-modal-sandbox (aria-label) | `src/bb-0.51-09.json` |
-| Modal token id | Modal 令牌 ID | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
-| Modal token secret | Modal 令牌密钥 | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
-| Model | 模型 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks +1 (text, label) | `src/bb-0.51-07.json` |
-| Model fallback | 备用模型 | thread-detail (ariaLabel, text) | `src/bb-0.51-13.json` |
-| Model id the provider accepts; defaults to the calling thread, project, or provider default | 提供商接受的模型 ID；默认取自调用对话、项目或提供商默认值 | plugin automations (description) | `src/bb-0.52-02.json` |
-| Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | 模型通道余量：Claude、Codex、OpenCode Go 和 OpenRouter 集中显示。 |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

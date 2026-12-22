@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Задаёт значок машины и предупреждение, когда она не в сети. bb определяет тип по оборудованию. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
+| setShouldAutoFocusNewTab(false), \[\], ); const \[browserAddressFocusRequest, setBrowserAddressFocusRequest\] = useState | *kept in English on purpose* |  | `src/wave2-07.json` |
+| setting to keep being asked about | настройку, чтобы по-прежнему спрашивать о |  | `src/wave5.json` |
+| Setting up | Настройка | plugin-frontend (text) | `src/bb-0.52-01.json` |
+| Setting up environment... | Настройка окружения… | thread-detail (text) | `src/bb-0.52-01.json` |
+| Setting up Tailscale Serve… | Настройка Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51.json` |
+| Setting up workspace... | Настройка рабочей области… |  | `src/wave2-10.json` |
+| Setting up... | Настройка… | thread-detail (text) | `src/wave2-10.json` |
+| Settings | Настройки | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `core.json` |
+| Settings (Ctrl + ,) | Настройки (Ctrl + ,) |  | `src/wave5.json` |
+| Settings (⌘ ,) | Настройки (⌘ ,) |  | `src/wave5.json` |
+| Settings are unavailable while the plugin is error. | Настройки недоступны, пока в плагине ошибка. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | Настройки недоступны, пока плагин несовместим. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | Настройки недоступны, пока плагин отсутствует. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | Настройки недоступны, пока плагин запускается. |  | `src/bb-0.52-templates.json` |
+| Settings search results | Результаты поиска по настройкам | SettingsSidebar (aria-label) | `src/bb-0.50.json` |
 | Settings… | Настройки… | thread-detail (text) | `src/bb-0.51.json` |
 | Setup guide | Руководство по настройке | SettingsView, thread-detail (text, label, title) | `src/batch4.json` |
 | Setup method | Способ настройки | root-compose (aria-label) | `src/batch2.json` |
@@ -480,6 +496,8 @@
 | Terminals unavailable. | Терминалы недоступны. |  | `src/wave2-11.json` |
 | Test | Проверить | SettingsView, plugin mcp-gateway (text) | `src/pi-gateways.json` |
 | Test \& add | Проверить и добавить |  | `src/pi-gateways.json` |
+| Test commit messages | Проверить сообщения коммитов |  | `src/bb-0.52-templates.json` |
+| Test thread titles | Проверить названия тредов |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | MCP-подключение проверено | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight устанавливает новые версии приложения bb. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | Проверка MCP-подключения | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -683,6 +701,7 @@
 | This composer is not ready yet. | Это поле ввода ещё не готово. | thread-and-compose (text) | `src/bb-0.50.json` |
 | This composer isn't on screen. | Этого поля ввода нет на экране. | plugin-frontend (text) | `src/bb-0.50.json` |
 | This computer | Этот компьютер | OnboardingFirstRun (text) | `src/bb-0.50.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Этот компьютер — твой сервер bb. Добавляй ноутбуки или облачные машины, которые подключаются к нему и запускают агентов. Управлять машинами можно в любой момент в «Настройки \> Машины». |  | `src/bb-0.52-templates.json` |
 | This connection method is not installed. Choose another method above. | Этот способ подключения не установлен. Выбери другой способ выше. |  | `src/bb-0.50.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Это удалит файл секрета аккаунта. Треды вернутся к входу машины, если других аккаунтов в пуле нет. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | This desktop app | Это приложение для ПК | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
@@ -989,24 +1008,5 @@
 | Uninstall Dispatch | Удалить Dispatch |  | `src/wave2-04.json` |
 | Uninstall Handoff | Удалить Handoff |  | `src/wave2-04.json` |
 | Uninstall Headroom | Удалить Headroom |  | `src/wave2-04.json` |
-| Uninstall Inline visualizations | Удалить «Встроенные визуализации» |  | `src/wave2-04.json` |
-| Uninstall Keep Awake | Удалить «Не давать уснуть» |  | `src/wave2-04.json` |
-| Uninstall Lanes | Удалить Lanes |  | `src/wave2-07.json` |
-| Uninstall Memory | Удалить «Память» |  | `src/wave2-04.json` |
-| Uninstall Pi provider | Удалить «Провайдер Pi» |  | `src/wave2-04.json` |
-| Uninstall plugin? | Удалить плагин? | ToolsView (title) | `src/wave2-11.json` |
-| Uninstall Provider retry | Удалить «Повтор у провайдера» |  | `src/wave2-04.json` |
-| Uninstall Remote access | Удалить «Удалённый доступ» |  | `src/wave2-04.json` |
-| Uninstall Secrets | Удалить «Секреты» |  | `src/wave2-04.json` |
-| Uninstall Side chat | Удалить «Сайд-чат» |  | `src/wave2-04.json` |
-| Uninstall Tasks | Удалить «Задачи» |  | `src/wave2-04.json` |
-| Uninstall Workflows | Удалить «Воркфлоу» |  | `src/wave2-04.json` |
-| Unknown | Неизвестно | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/wave2-01.json` |
-| Unknown (detected) | Неизвестно (автоопределение) |  | `src/bb-0.52-02.json` |
-| Unknown checkout | Неизвестная рабочая копия | plugin environment-project-checkout (text) | `src/wave2-04.json` |
-| unknown checkout | неизвестное состояние | plugin git, thread-detail (label) | `src/wave2-07.json` |
-| Unknown error | Неизвестная ошибка | SettingsView (text) | `src/wave2-11.json` |
-| Unknown folder resolution failure | Неизвестная ошибка определения папки | plugin git (message) | `src/bb-0.52-02.json` |
-| Unknown machine | Неизвестная машина | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

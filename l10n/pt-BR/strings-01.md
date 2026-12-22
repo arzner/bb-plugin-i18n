@@ -16,6 +16,7 @@
 | (offline) | *same as English* | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (indisponível) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (você) | plugin github (text) | `src/bb-0.51-07.json` |
+| .markdown, .md, .mdx files | Arquivos .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .pdf files | Arquivos .pdf |  | `src/bb-0.51-12.json` |
 | 1 attachment | 1 anexo | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
 | 1 day | 1 dia | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -304,6 +305,7 @@
 | Arrow left | Seta para a esquerda | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow right | Seta para a direita | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow up | Seta para cima | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
+| ASAP | O quanto antes |  | `src/bb-0.52-templates.json` |
 | Ask a follow-up | Pedir uma continuação | thread-detail (text) | `src/bb-0.51-01.json` |
 | Ask anything. | Pergunte qualquer coisa. | root-compose (text) | `src/bb-0.51-01.json` |
 | Ask anything. @ to mention files or folders | Pergunte qualquer coisa. @ para mencionar arquivos ou pastas |  | `core.json` |
@@ -491,6 +493,7 @@
 | Browse plugins | Explorar plugins | ToolsView, index (text, label) | `src/bb-0.51-01.json` |
 | Browse skills | Explorar habilidades | plugin skills (label) | `src/bb-0.51-01.json` |
 | Browse the bb plugin API as an annotated map of the product. | Navegue pela API de plugins do bb como um mapa comentado do produto. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-08.json` |
+| Browse to the project folder, or edit the path directly. | Navegue até a pasta do projeto ou edite o caminho diretamente. |  | `src/bb-0.52-templates.json` |
 | Browse tracked GitHub repos, issues, and PRs | Navegar pelos repositórios, issues e PRs do GitHub acompanhados | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Browse, open, preview, or edit files and document vaults. | Navegar, abrir, visualizar ou editar arquivos e cofres de documentos. | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | Navegador | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
@@ -532,6 +535,7 @@
 | Can replace the thread composer; configured in Appearance. | Pode substituir a caixa de mensagem da conversa; configurado em Aparência. | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can't open this mic. Choose another. | Não é possível abrir este microfone. Escolha outro. | MicrophonePreferences (text) | `src/bb-0.51-01.json` |
 | Can't reach | Inacessível | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Can't reach this computer. Make sure bb is running there, then retry. | Não foi possível acessar este computador. Verifique se o bb está rodando lá e tente de novo. |  | `src/bb-0.52-templates.json` |
 | Can't reach this tab | Não é possível acessar esta aba | BrowserTabDeck (title) | `src/bb-0.51-01.json` |
 | Cancel | Cancelar | AddMachineDialog, ApplicationUrlDialogView, MachineRenameDialog +34 (text, label, tooltip) | `src/bb-0.51-01.json` |
 | Cancel move | Cancelar mudança | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -1013,9 +1017,5 @@
 | Could not start the download. | Não foi possível iniciar o download. | plugin-frontend (description) | `src/bb-0.51-02.json` |
 | Could not stop this turn. Try again. | Não foi possível parar este turno. Tente de novo. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Couldn't cancel the move. | Não foi possível cancelar a mudança. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
-| Couldn't cancel the scheduled bb update. | Não foi possível cancelar a atualização agendada do bb. | index (text) | `src/bb-0.51-02.json` |
-| Couldn't change automatic bb updates. | Não foi possível alterar as atualizações automáticas do bb. | index (text) | `src/bb-0.51-02.json` |
-| Couldn't check for updates | Não foi possível procurar atualizações | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't check npm for a newer release. | Não foi possível procurar uma versão mais nova no npm. | SettingsView (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

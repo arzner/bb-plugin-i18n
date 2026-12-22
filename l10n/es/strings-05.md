@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Spawned agent | Agente creado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Spawning agent | Creando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Spawns a new worktree | Crea un worktree nuevo | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
+| Speak to check your microphone. | Habla para comprobar el micrófono. | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
+| Specific hosts | Hosts concretos | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
+| Speed | Velocidad | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
+| Spend control | Control del gasto | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Split | Dividido | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
+| Split bottom | Dividir abajo |  | `src/bb-0.52-templates.json` |
+| Split left | Dividir a la izquierda |  | `src/bb-0.52-templates.json` |
+| Split right | Dividir a la derecha |  | `src/bb-0.52-templates.json` |
+| Split sizes must match its child count | Los tamaños de la división deben coincidir con su número de hijos | index (message) | `src/bb-0.51-06.json` |
+| Split sizes must sum to 1 | Los tamaños de la división deben sumar 1 | index (message) | `src/bb-0.51-06.json` |
+| Split top | Dividir arriba |  | `src/bb-0.52-templates.json` |
+| Splits for everyone | Divisiones para todos | SettingsView (headline) | `src/bb-0.51-06.json` |
+| Spread load | Repartir la carga | plugin account-pool (spread) | `src/bb-0.52-04.json` |
 | Squash merge | Fusión con squash | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
 | Squash merging pull request | Fusionando la pull request con squash | plugin github-pr-status (squash) | `src/bb-0.51-10.json` |
 | Squash-merge check incomplete; counts may include already-merged commits. | La comprobación de squash merges está incompleta; los recuentos pueden incluir commits ya fusionados. | plugin git (text) | `src/bb-0.52-04.json` |
@@ -166,6 +182,8 @@
 | Terminal received an invalid server message | La terminal recibió un mensaje del servidor no válido | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
 | Terminals | Terminales | SettingsView (title) | `src/bb-0.51-06.json` |
 | Test | Probar | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
+| Test commit messages | Probar los mensajes de commit |  | `src/bb-0.52-templates.json` |
+| Test thread titles | Probar los títulos de los hilos |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | Conexión MCP probada | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight instala las nuevas versiones de la app de bb. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | Probando una conexión MCP | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -331,6 +349,7 @@
 | This composer is not ready yet. | Este cuadro de mensaje aún no está listo. | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | Este cuadro de mensaje no está en pantalla. | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | Este equipo | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Este equipo es tu servidor de bb. Añade portátiles o máquinas en la nube que se conecten a él y ejecuten agentes. Gestiona las máquinas cuando quieras en Ajustes \> Máquinas. |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Esto elimina el archivo secreto de la cuenta. Los hilos vuelven al inicio de sesión de su máquina cuando no hay otra cuenta del pool disponible. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | This desktop app | Esta app de escritorio | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | This device | Este dispositivo | SettingsSidebar, SettingsView (text, label) | `src/bb-0.51-06.json` |

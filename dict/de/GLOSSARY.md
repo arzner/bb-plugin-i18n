@@ -859,3 +859,16 @@ again." after the link "Get a new code" of a rejected pairing.
 | &lt;time&gt; elapsed / &lt;time&gt; total (a run's time in the plugin's panel, bb's "1m 34s" as written) | „1m 34s vergangen“ while it runs, „1m 34s insgesamt“ once it is over |
 | not started (a phase's count before its first agent) | „nicht gestartet“, lowercase as bb writes it; bb's capitalized „Nicht gestartet“ elsewhere |
 | a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase with agents, is „Andere Arbeit“ |
+
+## Settings, the Plugins page, machines, the server's move (#273)
+
+| English | de |
+|---|---|
+| cookies (the BB browser's import of a browser's cookies, with a count) | „{n} Cookie|{n} Cookies“: „1 Cookie aus Chrome importiert“, „3 übersprungen“ |
+| old server copy | alte Serverkopie: „Alte Serverkopie auf {name} gelöscht“ |
+| switch over / take over (the server's move) | wechseln zu, übernehmen: „Alle Rechner und Apps wechseln zu {name}.“ |
+| version range | Versionsbereich |
+| rolled back | zurückgesetzt: „Update auf 1.2.0 fehlgeschlagen und zurückgesetzt.“ |
+| screenshot, avatar | Screenshot, Avatar: „Screenshot 2 von 5“, „GitHub-Avatar von {name}“ |
+| authorization code | Autorisierungscode: „Autorisierungscode für {name}“ (bb's own „Claude-Autorisierungscode“ keeps its entry) |
+| log (a provider CLI's setup or update log) | Einrichtungsprotokoll, Update-Protokoll: „Update-Protokoll von {name} ansehen“ |

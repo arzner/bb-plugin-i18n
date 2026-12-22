@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4931 |
+| translated | 4950 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 387 |
+| templates | 536 |
 | hints with the name their place shows | 96 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
@@ -68,11 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not list files |
-| [2](strings-02.md) | Could not list the machines. | Included with |
-| [3](strings-03.md) | Included with BB | Permission denied |
-| [4](strings-04.md) | Permission denied: | Sign-in didn't finish. |
-| [5](strings-05.md) | Sign-in failed. Try again. | ⚡ agent |
+| [1](strings-01.md) | % left | Could not check which keys to re-enter. |
+| [2](strings-02.md) | Could not copy the document | in repository |
+| [3](strings-03.md) | In Review | Paused |
+| [4](strings-04.md) | Pausing | Sign in to Tailscale |
+| [5](strings-05.md) | Sign in to Tailscale on the machine runn… | → fix thread opened |
+| [6](strings-06.md) | → rendering first cut | ⚡ agent |
 
 ## Templates
 
@@ -475,6 +476,155 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Thread details: `{name}` | スレッドの詳細：`{name}` |
 | Thread: `{name}` | スレッド：`{name}` |
 | `{n}`+ results | `{n}`件以上の結果 |
+| A compatible update to `{name}` is still available. Retry when you’re ready. | `{name}` への互換性のあるアップデートは引き続き利用できます。準備ができたら再試行してください。 |
+| Abandon only if `{name}` isn't running the server. If it already took over, two servers will run with the same data. | `{name}` でサーバーが実行されていない場合にのみ移行を中止してください。すでに引き継がれている場合、2 つのサーバーが同じデータで実行されます。 |
+| Actions for `{n}` threads | `{n}`件のスレッドの操作 |
+| All `{n}` machines are offline. | `{n}`台のマシンがすべてオフラインです。 |
+| Allow Full Disk Access for `{name}` | `{name}` にフルディスクアクセスを許可 |
+| Already installed for use outside bb at `{name}`, by npm. | bb の外で使うために npm で `{name}` にインストール済みです。 |
+| Also listed in `{name}` | `{name}` にも掲載 |
+| Also published in `{name}` | `{name}` でも公開 |
+| Another bb at `{name}` comes first on your PATH. Remove it to install this one. | `{name}` にある別の bb が PATH で先に見つかります。この bb をインストールするには、それを削除してください。 |
+| Another plugin with the ID “`{name}`” is installed from `{name2}`. Remove it to install this one. | ID「`{name}`」の別のプラグインが `{name2}` からインストールされています。このプラグインをインストールするには、それを削除してください。 |
+| Browse {label} plugins | 「{label}」カテゴリのプラグインを見る |
+| Browse to the project folder on `{name}`, or edit the path directly. | `{name}` 上のプロジェクトフォルダーを参照するか、パスを直接編集してください。 |
+| Can't import from `{name}` | `{name}` からインポートできません |
+| Can't reach `{name}`. Make sure bb is running there, then retry. | `{name}` に接続できません。そこで bb が実行されていることを確認してから再試行してください。 |
+| Cancel signing in to `{name}` | `{name}` へのサインインをキャンセル |
+| Category: {label} | カテゴリ：{label} |
+| Changelog for bb `{name}` | bb `{name}` の変更履歴 |
+| Check `{name}`'s CLIs again | `{name}` の CLI を再確認 |
+| Chooses `{name}` (from bb). | `{name}` を選択します（bb から）。 |
+| Chooses `{name}` (`{name2}`). | `{name}` を選択します（`{name2}`）。 |
+| Chooses `{name}`. | `{name}` を選択します。 |
+| Cleanup retried for `{name}` | `{name}` のクリーンアップを再試行しました |
+| Collapse finished `{name}` turns | 完了した `{name}` のターンを折りたたむ |
+| Copy plugin path: `{name}` | プラグインのパスをコピー：`{name}` |
+| Could not read `{name}`'s cookies. | `{name}` の Cookie を読み取れませんでした。 |
+| Couldn't change the permission limit for `{name}`. | `{name}` の権限の上限を変更できませんでした。 |
+| Couldn't change the settings for `{name}`. | `{name}` の設定を変更できませんでした。 |
+| Couldn't check `{name}`. | `{name}` を確認できませんでした。 |
+| Couldn't confirm the switch to `{name}` | `{name}` への切り替えを確認できませんでした |
+| Couldn't delete the old server copy on `{name}`. | `{name}` 上の古いサーバーのコピーを削除できませんでした。 |
+| Couldn't move the server to `{name}` | サーバーを `{name}` に移動できませんでした |
+| Couldn't remove `{name}`. | `{name}` を削除できませんでした。 |
+| Default shortcut for {label} | 「{label}」のデフォルトのショートカット |
+| Default shortcuts for {label} | 「{label}」のデフォルトのショートカット |
+| Deleted the old server copy on `{name}` | `{name}` 上の古いサーバーのコピーを削除しました |
+| Deleting `{name}` removes the project and every thread in it, including archived ones. Checkouts stay on disk. | 「`{name}`」を削除すると、プロジェクトとそのすべてのスレッド（アーカイブ済みを含む）が削除されます。作業コピーはディスクに残ります。 |
+| Disabling `{name}` failed | `{name}` を無効にできませんでした |
+| Enabling `{name}` failed | `{name}` を有効にできませんでした |
+| Enter an absolute WSL path on `{name}` to the project folder, such as /home/me/repo or /mnt/c/... | `{name}` 上のプロジェクトフォルダーへの WSL の絶対パスを入力してください（例：/home/me/repo、/mnt/c/...） |
+| Enter an absolute Windows path on `{name}` to the project folder, such as C:\\Users\\me\\repo. | `{name}` 上のプロジェクトフォルダーへの Windows の絶対パスを入力してください（例：C:\\Users\\me\\repo）。 |
+| Enter an absolute path on `{name}` to the project folder. | `{name}` 上のプロジェクトフォルダーへの絶対パスを入力してください。 |
+| Every machine and app is switching over to `{name}`. The move can't be cancelled now. | すべてのマシンとアプリが `{name}` に切り替わっています。移行はもうキャンセルできません。 |
+| Every thread in `{name}` on `{name2}` can read and write this folder. Pick a folder outside the project's checkout. | `{name2}` 上の「`{name}`」のすべてのスレッドがこのフォルダーを読み書きできます。プロジェクトの作業コピーの外にあるフォルダーを選んでください。 |
+| Failed to update `{name}`. | `{name}` を更新できませんでした。 |
+| Files named `{name}` | ファイル名 `{name}` |
+| Filter plugins by category: {label} | カテゴリでプラグインを絞り込む：{label} |
+| From the `{name}` plugin. | `{name}` プラグインから。 |
+| Global value for `{name}` | `{name}` のグローバル値 |
+| Global variable `{name}` | グローバル変数 `{name}` |
+| If `{name}` isn't running the server, abandon the move to keep the server here. If this server stops, run bb server unlock on this computer. | `{name}` でサーバーが実行されていない場合は、移行を中止してサーバーをここに残してください。このサーバーが停止した場合は、このコンピューターで bb server unlock を実行してください。 |
+| Import `{n}` cookie<br>Import `{n}` cookies | `{n}`個の Cookie をインポート |
+| Imported `{n}` cookie from `{name}`<br>Imported `{n}` cookies from `{name}` | `{name}` から `{n}`個の Cookie をインポートしました |
+| Install this `{name}` plugin from its listed npm package. | このプラグインを `{name}` が掲載している npm パッケージからインストールします。 |
+| Install this `{name}` plugin from its listed source repository. | このプラグインを `{name}` が掲載しているソースリポジトリからインストールします。 |
+| Installed at `{name}`, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb. | `{name}` にインストール済みですが、そのフォルダーが PATH にありません。bb の外で bb を使うには、そのフォルダーを PATH に追加してください。 |
+| Installed at `{name}`. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. | `{name}` にインストール済みです。どのターミナルからでも bb を操作でき、Claude Code や Codex など bb 外のエージェントも同様です。 |
+| Installed the bb CLI skills on `{name}` | `{name}` に bb CLI のスキルをインストールしました |
+| It isn’t compatible with this bb. `{name}` remains installed. | この bb と互換性がありません。`{name}` がインストールされたままです。 |
+| Kept as direct installs: `{name}` | 直接インストールとして保持：`{name}` |
+| Last refresh failed: {message} | 最後の更新に失敗しました：{message} |
+| Line `{n}`: expected NAME=value. | `{n}`行目：NAME=value の形式が必要です。 |
+| Line `{n}`: unexpected text after closing quote. | `{n}`行目：閉じ引用符の後に余分なテキストがあります。 |
+| Line `{n}`: unterminated " quote. | `{n}`行目：" の引用符が閉じられていません。 |
+| Line `{n}`: unterminated ' quote. | `{n}`行目：' の引用符が閉じられていません。 |
+| Marketplace to install `{name}` from | `{name}` のインストール元のマーケットプレイス |
+| Moving server to `{name}` | サーバーを `{name}` に移行中 |
+| Needs version `{name}` or newer | バージョン `{name}` 以降が必要です |
+| No cookies were imported from `{name}` | `{name}` から Cookie はインポートされませんでした |
+| No old server copy was left on `{name}` | `{name}` に古いサーバーのコピーは残っていませんでした |
+| Nothing to update across `{n}` plugins. | `{n}`個のプラグインすべてに更新はありません。 |
+| Plugin for {label} | 「{label}」のプラグイン |
+| Remove "`{name}`" and all of its threads? This cannot be undone. | 「`{name}`」とそのすべてのスレッドを削除しますか？この操作は元に戻せません。 |
+| Remove "`{name}`" from bb and delete its settings, secrets, stored files, and schedules? Its source files stay on disk. To move it to another directory, install the new path instead; that keeps its settings. | 「`{name}`」を bb から削除し、その設定、シークレット、保存されたファイル、スケジュールを削除しますか？ソースファイルはディスクに残ります。別のディレクトリに移すには、代わりに新しいパスをインストールしてください。そうすれば設定は保持されます。 |
+| Remove "`{name}`" from this project? This cannot be undone. | 「`{name}`」をこのプロジェクトから削除しますか？この操作は元に戻せません。 |
+| Remove `{name}` approval | `{name}` の承認を削除 |
+| Retry failed updates on `{name}` | `{name}` の失敗した更新を再試行 |
+| Retry on `{name}` now | `{name}` で今すぐ再試行 |
+| Retry update to `{name}` | `{name}` へのアップデートを再試行 |
+| Retry `{name}` update to `{name2}` | `{name}` の `{name2}` へのアップデートを再試行 |
+| Retrying the update on `{name}` | `{name}` でアップデートを再試行しています |
+| Retrying the update on `{n}` machines | `{n}`台のマシンでアップデートを再試行しています |
+| Review the update of `{name}` to `{name2}` | `{name}` の `{name2}` へのアップデートを確認 |
+| Revokes `{name}`'s access to this server. {label} | このサーバーへの `{name}` のアクセスを取り消します。{label} |
+| Run this command on `{name}` to bring it back online. It keeps the machine's projects, environments and history. | `{name}` でこのコマンドを実行すると、再びオンラインになります。マシンのプロジェクト、環境、履歴は保持されます。 |
+| Screenshot `{n}` of `{n2}` | スクリーンショット `{n}`/`{n2}` |
+| Server moved to `{name}` | サーバーを `{name}` に移行しました |
+| The bb machine on this computer added a bb at `{name}` that can run an older bb. Install replaces it with this one. | このコンピューターの bb マシンが、古い bb を実行できる bb を `{name}` に追加しました。インストールするとこの bb に置き換わります。 |
+| The marketplace now lists `{name}`. It may include breaking changes, so bb won’t install it until you review it. | マーケットプレイスは現在 `{name}` を掲載しています。互換性のない変更が含まれている可能性があるため、確認するまで bb はインストールしません。 |
+| The marketplace now lists `{name}`. Review it to change the range and update. | マーケットプレイスは現在 `{name}` を掲載しています。確認すると、範囲を変更して更新できます。 |
+| The new machine will connect to the bb server on `{name}`. Keep that computer on so the new machine can keep working. | 新しいマシンは `{name}` 上の bb サーバーに接続します。新しいマシンが動作し続けられるよう、そのコンピューターの電源を入れたままにしてください。 |
+| The server keeps running here. If `{name}` took over anyway, stop the server there. | サーバーはここで動作を続けます。それでも `{name}` でサーバーが起動した場合は、そちらのサーバーを停止してください。 |
+| The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. | サーバーは `{name}` から `{name2}` に移行しました。古いサーバーのデータは `{name}` に残っており、bb がそこからサーバーを起動しないようロックされています。バックアップとして残すか、新しいサーバーが動作したら削除してください。 |
+| The server on `{name}` is starting. This page opens `{name2}` as soon as it answers. | `{name}` 上のサーバーを起動しています。応答があり次第、このページで `{name2}` を開きます。 |
+| The server on `{name}` is starting. This page reconnects as soon as it answers. | `{name}` 上のサーバーを起動しています。応答があり次第、このページは再接続します。 |
+| The server restarted before the move to `{name}` finished, so nothing switched over. | `{name}` への移行が完了する前にサーバーが再起動したため、何も切り替わりませんでした。 |
+| This computer, `{name}`, is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | このコンピューター（`{name}`）が bb サーバーです。ノートPCやクラウドマシンを追加すると、このサーバーに接続してエージェントを実行します。マシンは「設定 \> マシン」でいつでも管理できます。 |
+| Uninstall "`{name}`" and delete its managed files, settings, secrets, stored files, and schedules? | 「`{name}`」をアンインストールし、管理対象のファイル、設定、シークレット、保存されたファイル、スケジュールを削除しますか？ |
+| Update all `{n}` CLI tool<br>Update all `{n}` CLI tools | `{n}`個の CLI ツールをすべて更新 |
+| Update retry requested for `{name}` | `{name}` のアップデートの再試行をリクエストしました |
+| Update to `{name}` failed and was rolled back. | `{name}` へのアップデートに失敗し、ロールバックされました。 |
+| Updating bb on `{name}` | `{name}` の bb を更新しています |
+| Updating `{n}` of `{n2}` | `{n2}`件中`{n}`件を更新しています |
+| Value for variable `{n}` | 変数 `{n}` の値 |
+| Variable name `{n}` | 変数名 `{n}` |
+| View `{name}` update log | `{name}` の更新ログを表示 |
+| You, from `{name}` | あなた（`{name}` から） |
+| bb couldn’t activate `{name}` and restored `{name2}`. | bb は `{name}` を有効にできず、`{name2}` を復元しました。 |
+| bb `{name}` has no changelog in the app. | bb `{name}` にはアプリ内の変更履歴がありません。 |
+| {label} Nothing is ready, so bb falls back. | {label} 準備できているものがないため、bb は代替手段を使います。 |
+| {label} Test failed: {message} | {label} テストに失敗しました：{message} |
+| {label} The `{name}` plugin is not loaded. | {label} `{name}` プラグインが読み込まれていません。 |
+| {label} Using `{name}`. | {label} `{name}` を使用しています。 |
+| {label} Using `{name}`. Test failed: {message} | {label} `{name}` を使用しています。テストに失敗しました：{message} |
+| {message}. The last catalog bb validated is still in use. | {message}。bb が最後に検証したカタログを引き続き使用しています。 |
+| `{n}` minutes | `{n}`分 |
+| `{n}` new commit on main<br>`{n}` new commits on main | main に `{n}`件の新しいコミット |
+| `{n}` of `{n2}` machines | `{n2}`台中`{n}`台のマシン |
+| `{n}` other machines have nothing to update | 他の `{n}`台のマシンには更新がありません |
+| `{n}` skipped | `{n}`件をスキップ |
+| `{n}` skipped (`{name}`) | `{n}`件をスキップ（`{name}`） |
+| `{n}` skipped (`{name}` and `{name2}`) | `{n}`件をスキップ（`{name}`、`{name2}`） |
+| `{n}` skipped (`{name}` and `{n2}` more) | `{n}`件をスキップ（`{name}` ほか `{n2}`件） |
+| `{n}` unarchived threads on this machine: | このマシン上のアーカイブされていないスレッド `{n}`件： |
+| `{n}` variable found.<br>`{n}` variables found. | `{n}`個の変数が見つかりました。 |
+| `{name}` (from bb) | `{name}`（bb から） |
+| `{name}` (listed by the marketplace) | `{name}`（マーケットプレイスの掲載） |
+| `{name}` (tags `{name2}`vX.Y.Z) | `{name}`（タグ `{name2}`vX.Y.Z） |
+| `{name}` authorization code | `{name}` の認可コード |
+| `{name}` didn't confirm that it took over, so this server stays up but read-only. bb keeps checking and finishes the move as soon as `{name}` answers. | `{name}` が引き継ぎを確認できなかったため、このサーバーは稼働を続けますが読み取り専用です。bb は確認を続け、`{name}` が応答し次第、移行を完了します。 |
+| `{name}` is available outside the version range `{name2}` this plugin follows. | `{name}` は、このプラグインが従うバージョン範囲 `{name2}` の外で利用できます。 |
+| `{name}` is switching over to the new server. This page opens it as soon as it's ready. | `{name}` は新しいサーバーに切り替わっています。準備ができ次第、このページで開きます。 |
+| `{name}` isn’t compatible with this bb | `{name}` はこの bb と互換性がありません |
+| `{name}` isn’t compatible with this bb. | `{name}` はこの bb と互換性がありません。 |
+| `{name}` screenshot `{n}` | `{name}` のスクリーンショット `{n}` |
+| `{name}` setup log copied | `{name}` のセットアップログをコピーしました |
+| `{name}` · `{n}` cookie imported<br>`{name}` · `{n}` cookies imported | `{name}` · `{n}`個の Cookie をインポート済み |
+| `{name}` — Previous version and data restored. | `{name}` — 以前のバージョンとデータを復元しました。 |
+| `{name}` — already installed | `{name}` — インストール済み |
+| `{name}`'s GitHub avatar | `{name}` の GitHub アバター |
+| `{name}`'s avatar | `{name}` のアバター |
+| `{name}`, automatically | `{name}`、自動 |
+| · subdirectory `{name}` | · サブディレクトリ `{name}` |
+| {label} Test: “`{name}`” from `{name2}` in `{n}` ms. | {label} テスト：`{name2}` から「`{name}`」（`{n}` ms）。 |
+| {label} Using `{name}`. Test: “`{name2}`” from `{name3}` in `{n}` ms. | {label} `{name}` を使用しています。テスト：`{name3}` から「`{name2}`」（`{n}` ms）。 |
+| {label} Nothing is ready, so bb falls back. Test failed: {message} | {label} 準備できているものがないため、bb は代替手段を使います。テストに失敗しました：{message} |
+| {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} `{name}` プラグインが読み込まれていません。テストに失敗しました：{message} |
+| The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | サーバーは `{name}` から `{name2}` に移行しました。古いサーバーのデータは `{name}` に残っており、bb がそこからサーバーを起動しないようロックされています。バックアップとして残すか、新しいサーバーが動作したら削除してください。削除するには `{name}` がオンラインである必要があります。 |
+| Plugin for `{name}` code blocks | `{name}` コードブロックのプラグイン |
+| Plugin for .`{name}` files | .`{name}` ファイルのプラグイン |
 
 ## Hints with the name their place shows
 

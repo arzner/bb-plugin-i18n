@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to open terminal | Terminal konnte nicht geöffnet werden | index (text) | `src/bb-0.50-02.json` |
+| Failed to pin thread. | Thread konnte nicht angeheftet werden. | index (fallbackMessage, text) | `src/bb-0.50-02.json` |
+| Failed to pin threads. | Threads konnten nicht angeheftet werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
+| Failed to queue message | Nachricht konnte nicht in die Warteschlange gestellt werden | index, thread-detail (text) | `src/bb-0.50-05.json` |
+| Failed to queue message. | Nachricht konnte nicht in die Warteschlange gestellt werden. |  | `src/bb-0.50-08.json` |
+| Failed to regenerate title. | Titel konnte nicht neu erzeugt werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
+| Failed to reload plugin | Plugin konnte nicht neu geladen werden | ToolsView (text) | `src/bb-0.50-25.json` |
+| Failed to remove folder. | Ordner konnte nicht entfernt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
+| Failed to remove project. | Projekt konnte nicht entfernt werden. | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.50-05.json` |
 | Failed to remove section. | Abschnitt konnte nicht entfernt werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Failed to remove source. | Quelle konnte nicht entfernt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to rename | Umbenennen fehlgeschlagen |  | `core.json` |
@@ -1001,14 +1010,5 @@
 | Merged Pull Request | Gemergter Pull Request |  | `src/bb-0.50-09.json` |
 | Merging pull request | Pull Request wird gemergt | plugin github-pr-status (merge) | `src/bb-0.50-30.json` |
 | Mermaid diagram | Mermaid-Diagramm | thread-detail (aria-label, text) | `src/bb-0.50-23.json` |
-| Message | Nachricht | ThreadOutline (text) | `src/bb-0.50-23.json` |
-| Message actions | Nachrichtenaktionen | plugin plugin-api-docs, thread-detail (aria-label, mobileTitle, title) | `src/bb-0.50-18.json` |
-| Message from | Nachricht von | thread-detail (text) | `src/bb-0.50-23.json` |
-| Message from Agent | Nachricht vom Agent |  | `src/bb-0.50-09.json` |
-| Message link copied | Nachrichtenlink kopiert | thread-detail (text) | `src/bb-0.50-23.json` |
-| Message metadata | Metadaten der Nachricht | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.50-18.json` |
-| Message not found | Nachricht nicht gefunden | thread-detail (text) | `src/bb-0.50-23.json` |
-| Message queue edge cases: | Randfälle der Nachrichten-Warteschlange: |  | `src/bb-0.50-09.json` |
-| Message this thread | Diesem Thread schreiben |  | `src/bb-0.50-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

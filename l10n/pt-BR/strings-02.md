@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't cancel the scheduled bb update. | Não foi possível cancelar a atualização agendada do bb. | index (text) | `src/bb-0.51-02.json` |
+| Couldn't change automatic bb updates. | Não foi possível alterar as atualizações automáticas do bb. | index (text) | `src/bb-0.51-02.json` |
+| Couldn't check for updates | Não foi possível procurar atualizações | SettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't check npm for a newer release. | Não foi possível procurar uma versão mais nova no npm. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check this agent | Não foi possível verificar este agente | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
 | Couldn't check this thread's pull request | Não foi possível verificar o pull request desta conversa | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't copy upgrade command | Não foi possível copiar o comando de atualização | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
@@ -394,6 +398,9 @@
 | Enter a variable name. | Digite um nome de variável. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | Digite um número inteiro. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter adiciona uma continuação, que roda quando o agente parar. Command+Enter (Ctrl+Enter no Windows e Linux) guia a execução. | SettingsView (description) | `src/bb-0.51-02.json` |
+| Enter an absolute path to the project folder. | Digite um caminho absoluto até a pasta do projeto. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo. | Digite um caminho absoluto do Windows até a pasta do projeto, como C:\\Users\\me\\repo. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/... | Digite um caminho absoluto do WSL até a pasta do projeto, como /home/me/repo ou /mnt/c/... |  | `src/bb-0.52-templates.json` |
 | Enter Anthropic API key | Digite a chave de API da Anthropic | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare account ID | Digite o ID da conta da Cloudflare | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare AI Gateway ID | Digite o ID do Cloudflare AI Gateway | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -543,11 +550,13 @@
 | Failed to delete skill. | Falha ao excluir a habilidade. | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | Falha ao excluir a conversa. | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | Falha ao excluir as conversas. | index (text) | `src/bb-0.51-02.json` |
+| Failed to disable plugin | Falha ao desativar o plugin |  | `src/bb-0.52-templates.json` |
 | Failed to edit | Falha ao editar |  | `core.json` |
 | Failed to edit message | Falha ao editar a mensagem | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | Falha ao editar a mensagem na fila | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | Falha ao editar a mensagem | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to edit the message. | Falha ao editar a mensagem. | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
+| Failed to enable plugin | Falha ao ativar o plugin |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | Falha ao sair do modo Plano. | thread-detail (failureMessage) | `src/bb-0.51-03.json` |
 | Failed to fetch | Falha ao buscar |  | `src/bb-0.52-04.json` |
 | Failed to fork thread. | Falha ao fazer fork da conversa. | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
@@ -1003,14 +1012,5 @@
 | Install bb CLI skills | Instalar habilidades da CLI do bb | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install date unavailable | Data de instalação indisponível | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install from | Instalar de | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install from npm, a Git repository, or a local path. | Instale do npm, de um repositório Git ou de um caminho local. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from source | Instalar da origem | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install link copied | Link de instalação copiado | plugin connect (successMessage) | `src/bb-0.52-04.json` |
-| Install Tailscale | Instalar Tailscale | plugin tailscale (title) | `src/bb-0.51-09.json` |
-| Install Tailscale on the machine running this bb server, then sign in. | Instale o Tailscale na máquina que roda este servidor bb e entre. | plugin tailscale (body) | `src/bb-0.51-09.json` |
-| Install Tailscale on this server's machine to reach bb over your tailnet | Instale o Tailscale na máquina deste servidor para acessar o bb pela sua tailnet | plugin tailscale (message) | `src/bb-0.51-11.json` |
-| Install the bb app on your phone: | Instale o app bb no celular: | plugin connect (text) | `src/bb-0.52-04.json` |
-| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | Instale a CLI do bb para usar fora do bb. Você pode controlar o bb de qualquer terminal, e agentes fora do bb também, como Claude Code ou Codex. As conversas no bb já a têm. | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | Instale-as em \~/.agents/skills e \~/.claude/skills para que agentes fora do bb possam usar a CLI do bb. | SettingsView (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pick an environment | 選擇環境 | root-compose (label) | `src/bb-0.51-05.json` |
+| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | 請恰好選擇一個排程旗標和一種執行模式：代理程式（--prompt）或指令碼（--script 或 --script-file）。省略的 --provider 和 --model 會繼承呼叫對話、專案或使用者／提供者的預設值。 | plugin automations (description) | `src/bb-0.52-02.json` |
+| Pick them. | 請選擇專案。 | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Pin | 釘選 | index (label, title) | `src/bb-0.51-05.json` |
+| Pin or unpin the focused thread. | 釘選或取消釘選目前聚焦的對話。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin or unpin thread | 釘選或取消釘選對話 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin thread context | 釘選對話上下文 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Pink | 粉紅色 | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
+| Pinned | 已釘選 | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
 | Pinned actions | 「已釘選」區段操作 |  | `core.json` |
 | Pinned memory | 釘選的記憶 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | 已釘選的對話永遠不會被封存、移入冷儲存或刪除。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -126,6 +135,7 @@
 | Project ids whose rows are collapsed. | 已摺疊列的專案 ID。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Project information | 專案資訊 | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 | Project name | 專案名稱 | plugin thread-list (label) | `src/bb-0.51-09.json` |
+| Project name cannot be empty. | 專案名稱不能為空。 |  | `src/bb-0.52-templates.json` |
 | Project name: | 專案名稱： | ProjectPathDialog (text) | `src/bb-0.51-05.json` |
 | Project path | 專案路徑 | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.51-05.json` |
 | Project path must be an absolute path. | 專案路徑必須是絕對路徑。 | index (text) | `src/bb-0.51-05.json` |
@@ -487,6 +497,7 @@
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | 重試下面的上傳、移除檔案以略過它，或全部略過並開啟任務。 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Retry turns after transient provider errors and when subscription limits reset. | 在提供者出現暫時性錯誤後以及訂閱限額重設時重試回合。 | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.51-10.json` |
 | Retry update | 重試更新 | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/bb-0.51-05.json` |
+| Retrying the update on the requested machine | 正在所要求的機器上重試更新 |  | `src/bb-0.52-templates.json` |
 | Retrying update… | 正在重試更新… | MachineRenameDialog (label) | `src/bb-0.51-05.json` |
 | Retrying… | 正在重試… | MachineSettingsView, SettingsView, plugin-frontend +1 (text) | `src/bb-0.51-05.json` |
 | Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app. | 從設定、外掛、技能或帶有自己側邊欄的外掛頁面返回應用程式。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -550,6 +561,7 @@
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | 從對話中執行該命令，或透過 --header 或 --bearer-stdin 傳入值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | 使用 --help 執行該命令以查看可接受的值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the enrollment command shown below | 執行下方顯示的註冊命令 | server (report.step) | `src/bb-0.52-03.json` |
+| Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | 在機器上執行此指令，使其重新上線。機器的專案、環境和歷史記錄會保留。 |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | 在要新增的機器上執行此命令。它會安裝 bb 並使該機器保持與此伺服器的連線。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | 執行中 | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | 代理程式執行中 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -811,6 +823,10 @@
 | Setting up workspace... | 正在設定工作區… |  | `src/bb-0.51-06.json` |
 | Setting up... | 正在設定… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | 設定 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
+| Settings are unavailable while the plugin is error. | 外掛發生錯誤期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | 外掛不相容期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | 外掛遺失期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | 外掛啟動期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
 | Settings search results | 設定搜尋結果 | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
 | Settings… | 設定… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Setup guide | 設定指南 | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
@@ -990,21 +1006,5 @@
 | Source access denied. Check repository permissions. | 無權存取來源。請檢查存放庫權限。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source checkout | 來源工作副本 | SettingsView (text) | `src/bb-0.51-06.json` |
 | Source checkout could not be determined | 無法確定來源工作副本 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
-| Source checkout path | 來源工作副本路徑 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Source code | 原始碼 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
-| Source code, issues, and releases for the bb project. | bb 專案的原始碼、Issue 和版本。 | SettingsView (description) | `src/bb-0.51-06.json` |
-| Source files in the file preview and plugin views. | 檔案預覽和外掛檢視中的原始檔。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| Source not found. Check the marketplace listing. | 找不到來源。請檢查外掛市集中的項目。 | ToolsView (text) | `src/bb-0.51-06.json` |
-| Source profile | 來源設定檔 | SettingsView (aria-label) | `src/bb-0.51-06.json` |
-| Source unavailable. Try again. | 來源無法使用，請重試。 | ToolsView (text) | `src/bb-0.51-06.json` |
-| Spawned agent | 已建立代理程式 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
-| Spawning agent | 正在建立代理程式 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
-| Spawns a new worktree | 建立一個新工作樹 | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
-| Speak to check your microphone. | 說話以檢查你的麥克風。 | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
-| Specific hosts | 指定主機 | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
-| Speed | 速度 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
-| Spend control | 支出控制 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
-| Split | 分欄檢視 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
-| Split bottom | 向下分割 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

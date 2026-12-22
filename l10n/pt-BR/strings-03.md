@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Install from npm, a Git repository, or a local path. | Instale do npm, de um repositório Git ou de um caminho local. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install from source | Instalar da origem | ToolsView (label) | `src/bb-0.51-03.json` |
+| Install link copied | Link de instalação copiado | plugin connect (successMessage) | `src/bb-0.52-04.json` |
+| Install Tailscale | Instalar Tailscale | plugin tailscale (title) | `src/bb-0.51-09.json` |
+| Install Tailscale on the machine running this bb server, then sign in. | Instale o Tailscale na máquina que roda este servidor bb e entre. | plugin tailscale (body) | `src/bb-0.51-09.json` |
+| Install Tailscale on this server's machine to reach bb over your tailnet | Instale o Tailscale na máquina deste servidor para acessar o bb pela sua tailnet | plugin tailscale (message) | `src/bb-0.51-11.json` |
+| Install the bb app on your phone: | Instale o app bb no celular: | plugin connect (text) | `src/bb-0.52-04.json` |
+| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | Instale a CLI do bb para usar fora do bb. Você pode controlar o bb de qualquer terminal, e agentes fora do bb também, como Claude Code ou Codex. As conversas no bb já a têm. | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | Instale-as em \~/.agents/skills e \~/.claude/skills para que agentes fora do bb possam usar a CLI do bb. | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install this plugin, bundled with BB. | Instalar este plugin, incluído com o BB. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Installed | Instalado | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
 | Installed by | Instalado por | ToolsView (label) | `src/bb-0.52-01.json` |
@@ -1007,14 +1016,5 @@
 | Pick a different destination, or use the existing-folder option to point at what's already there. | Escolha outro destino, ou use a opção de pasta existente para apontar para o que já está lá. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | Escolha um horário no futuro. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | Escolha um horário dentro do próximo ano. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
-| Pick an environment | Escolha um ambiente | root-compose (label) | `src/bb-0.51-05.json` |
-| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | Escolha exatamente uma opção de agendamento e um modo de execução: agente (--prompt) ou script (--script ou --script-file). Sem --provider e --model, valem os padrões da conversa que chama, do projeto ou do usuário/provedor. | plugin automations (description) | `src/bb-0.52-02.json` |
-| Pick them. | Escolha-os. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
-| Pin | Fixar | index (label, title) | `src/bb-0.51-05.json` |
-| Pin or unpin the focused thread. | Fixar ou desafixar a conversa em foco. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Pin or unpin thread | Fixar ou desafixar conversa | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Pin thread context | Fixar contexto da conversa | thread-detail (text) | `src/bb-0.51-05.json` |
-| Pink | Rosa | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
-| Pinned | Fixada | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

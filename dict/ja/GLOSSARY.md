@@ -953,3 +953,16 @@ full-width colon above
 | &lt;time&gt; elapsed / &lt;time&gt; total (a run's time in the plugin's panel, bb's "1m 34s" as written) | 1m 34s 経過 while it runs, 合計 1m 34s once it is over; where the time comes first (no agent yet) 1m 34s 経過, 1m 34s （合計） |
 | not started (a phase's count before its first agent) | 未開始 |
 | a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase with agents, is その他の作業 |
+
+## Settings, the Plugins page, machines, the server's move (#273)
+
+| English | ja |
+|---|---|
+| cookies (the BB browser's import, with a count) | Cookie, counter 個: 「{n}個の Cookie をインポート」, 「{n}件をスキップ」 |
+| old server copy | 古いサーバーのコピー |
+| switch over / take over (the server's move) | 切り替わる, 引き継ぐ: 「すべてのマシンとアプリが {name} に切り替わっています。」 |
+| version range | バージョン範囲 |
+| rolled back | ロールバック: 「1.2.0 へのアップデートに失敗し、ロールバックされました。」 |
+| screenshot, avatar | スクリーンショット, アバター |
+| authorization code | 認可コード (as bb's own 「Claude の認可コード」) |
+| log (a provider CLI's setup or update log) | セットアップログ, 更新ログ |

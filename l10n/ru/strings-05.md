@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Port module to TS | Перевести модуль на TS |  | `src/wave2-10.json` |
+| Port must be an integer between 1 and 65535 | Порт должен быть целым числом от 1 до 65535 | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| Port the settings panel | Перенести панель настроек |  | `src/wave2-06.json` |
+| Port to share | Порт для общего доступа | plugin connect (aria-label) | `src/bb-0.50-plugins.json` |
+| Post front matter is not closed | Front matter поста не закрыт |  | `src/wave2-10.json` |
+| Post must start with --- front matter | Пост должен начинаться с front matter --- |  | `src/wave2-10.json` |
+| Posting… | Публикация… | plugin github (text) | `src/bb-0.50-plugins.json` |
+| PR review | Ревью PR | plugin skills (label) | `src/batch3.json` |
+| PR unavailable | PR недоступен | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Prefer accounts below this quota fraction. Accounts above it still serve while the provider accepts them. | Предпочитать аккаунты ниже этой доли квоты. Аккаунты выше неё продолжают обслуживать, пока провайдер их принимает. |  | `src/bb-0.50-plugins.json` |
 | Preferences and drafts | Настройки и черновики |  | `src/wave2-10.json` |
 | Preferred microphone (unavailable) | Предпочитаемый микрофон (недоступен) | MicrophonePreferences (label) | `src/bb-0.50.json` |
@@ -79,6 +88,7 @@
 | Project ids whose rows are collapsed. | Свёрнутые строки проектов (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Project information | Информация о проекте | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
 | Project name | Название проекта | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
+| Project name cannot be empty. | Название проекта не может быть пустым. |  | `src/bb-0.52-templates.json` |
 | Project name: | Имя проекта: | ProjectPathDialog (text) | `src/batch4.json` |
 | Project path | Путь к проекту | ProjectPathDialog, RemotePathBrowser (aria-label) | `core.json` |
 | Project path must be an absolute path. | Путь проекта должен быть абсолютным. | index (text) | `src/bb-0.50.json` |
@@ -604,6 +614,7 @@
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | Повтори загрузки ниже, убери файл, чтобы пропустить его, или пропусти все и открой задачу. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Retry turns after transient provider errors and when subscription limits reset. | Повторять ходы после временных ошибок провайдера и когда сбрасываются лимиты подписки. | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.50-plugins.json` |
 | Retry update | Повторить обновление | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/wave2-01.json` |
+| Retrying the update on the requested machine | Повторное обновление на выбранной машине |  | `src/bb-0.52-templates.json` |
 | Retrying update… | Повтор обновления… | MachineRenameDialog (label) | `src/wave2-10.json` |
 | Retrying… | Повтор… | MachineSettingsView, SettingsView, plugin-frontend +1 (text) | `src/bb-0.50.json` |
 | Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app. | Вернуться из «Настроек», «Плагинов», «Навыков» или страницы плагина со своей боковой панелью в приложение. | app-command-metadata (text) | `src/wave5.json` |
@@ -683,6 +694,7 @@
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | Запусти команду из треда или передай значение через --header или --bearer-stdin. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | Запусти команду с --help, чтобы увидеть допустимые значения. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the enrollment command shown below | Выполни команду подключения, показанную ниже | server (report.step) | `src/bb-0.52-03.json` |
+| Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | Выполни эту команду на машине, чтобы вернуть её в сеть. Её проекты, окружения и история сохранятся. |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Выполни эту команду на машине, которую хочешь добавить. Она установит bb и будет держать машину подключённой к этому серверу. | AddMachineDialog (text) | `src/wave2-10.json` |
 | Running | Выполняется | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/batch2.json` |
 | Running advisor\_review | Выполняется advisor\_review |  | `src/wave6.json` |
@@ -995,17 +1007,5 @@
 | Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Настроить Tailscale Serve для этого bb (порт 443 или собственный порт bb, если 443 занят) | plugin tailscale (summary) | `src/bb-0.51.json` |
 | Set up, but not answering yet | Настроено, но пока не отвечает | plugin tailscale (title) | `src/bb-0.51.json` |
 | Set which project folders get worktrees in a machine's warm worktrees | Задать, для каких папок проекта создаются рабочие деревья среди готовых рабочих деревьев машины | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
-| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Задаёт значок машины и предупреждение, когда она не в сети. bb определяет тип по оборудованию. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
-| setShouldAutoFocusNewTab(false), \[\], ); const \[browserAddressFocusRequest, setBrowserAddressFocusRequest\] = useState | *kept in English on purpose* |  | `src/wave2-07.json` |
-| setting to keep being asked about | настройку, чтобы по-прежнему спрашивать о |  | `src/wave5.json` |
-| Setting up | Настройка | plugin-frontend (text) | `src/bb-0.52-01.json` |
-| Setting up environment... | Настройка окружения… | thread-detail (text) | `src/bb-0.52-01.json` |
-| Setting up Tailscale Serve… | Настройка Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51.json` |
-| Setting up workspace... | Настройка рабочей области… |  | `src/wave2-10.json` |
-| Setting up... | Настройка… | thread-detail (text) | `src/wave2-10.json` |
-| Settings | Настройки | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `core.json` |
-| Settings (Ctrl + ,) | Настройки (Ctrl + ,) |  | `src/wave5.json` |
-| Settings (⌘ ,) | Настройки (⌘ ,) |  | `src/wave5.json` |
-| Settings search results | Результаты поиска по настройкам | SettingsSidebar (aria-label) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

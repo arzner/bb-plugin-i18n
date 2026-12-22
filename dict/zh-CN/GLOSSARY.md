@@ -869,3 +869,16 @@ full-width colon above
 | &lt;time&gt; elapsed / &lt;time&gt; total (a run's time in the plugin's panel, bb's "1m 34s" as written) | 已运行 1m 34s while it runs, 共用时 1m 34s once it is over; where the time comes first (no agent yet) the word follows in parentheses after bb's space: 1m 34s （已运行）, 1m 34s （共用时） |
 | not started (a phase's count before its first agent) | 未开始 |
 | a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase with agents, is 其他工作 |
+
+## Settings, the Plugins page, machines, the server's move (#273)
+
+| English | zh-CN |
+|---|---|
+| cookies (the BB browser's import, with a count) | Cookie，量词「个」：“导入 {n} 个 Cookie”，“已跳过 {n} 个” |
+| old server copy | 旧服务器副本 |
+| switch over / take over (the server's move) | 切换到、接管：“所有机器和应用正在切换到 {name}。” |
+| version range | 版本范围 |
+| rolled back | 已回滚：“更新到 1.2.0 失败，已回滚。” |
+| screenshot, avatar | 截图、头像 |
+| authorization code | 授权码 |
+| log (a provider CLI's setup or update log) | 设置日志、更新日志 |

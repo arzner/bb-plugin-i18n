@@ -6,6 +6,25 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| View details for tdd | Details zu tdd anzeigen |  | `src/bb-0.50-14.json` |
+| View details for teach | Details zu teach anzeigen |  | `src/bb-0.50-14.json` |
+| View details for triage | Details zu triage anzeigen |  | `src/bb-0.50-14.json` |
+| View details for wayfinder | Details zu wayfinder anzeigen |  | `src/bb-0.50-14.json` |
+| View details for wizard | Details zu wizard anzeigen |  | `src/bb-0.50-14.json` |
+| View installed plugin | Installiertes Plugin ansehen | ToolsView (label) | `src/bb-0.50-26.json` |
+| View listing | Eintrag ansehen | ToolsView (label) | `src/bb-0.50-26.json` |
+| View log | Protokoll ansehen | SettingsView, root-compose (label, openTooltip) | `src/bb-0.50-21.json` |
+| View on GitHub | Auf GitHub ansehen | SettingsView (openLabel) | `src/bb-0.50-21.json` |
+| view on GitHub ↗ | auf GitHub ansehen ↗ | plugin github (text) | `src/bb-0.50-31.json` |
+| View on X | Auf X ansehen |  | `src/bb-0.50-14.json` |
+| View provider usage in plugin settings and an optional sidebar footer card. | Nutzung der Anbieter in den Plugin-Einstellungen, optional in der Seitenleiste. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.50-27.json` |
+| View review | Review ansehen |  | `src/bb-0.50-14.json` |
+| View the failed bb update | Das fehlgeschlagene bb-Update ansehen | SettingsView (openLabel) | `src/bb-0.50-21.json` |
+| View the source → | Quellcode ansehen → |  | `src/bb-0.50-14.json` |
+| Viewed | Angesehen | plugin git, thread-detail (text) | `src/bb-0.50-18.json` |
+| Viewed files | Angesehene Dateien | plugin git (text) | `src/bb-0.50-30.json` |
+| Viewed image | Bild angesehen | thread-detail (completed) | `src/bb-0.50-36.json` |
+| Viewed image: | Bild angesehen: |  | `src/bb-0.50-24.json` |
 | Viewing | Sieht an | thread-detail (text) | `src/bb-0.50-24.json` |
 | Viewing image | Sieht Bild an | thread-detail (pending) | `src/bb-0.50-36.json` |
 | Viewing image: | Bild wird angesehen: |  | `src/bb-0.50-24.json` |

@@ -1,6 +1,6 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/ja/, build: npm run dict -->
 
-# ja review sheet: page 1 of 5
+# ja review sheet: page 1 of 6
 
 [Index](README.md) · [Page 2 →](strings-02.md)
 
@@ -16,6 +16,7 @@
 | (offline) | （オフライン） | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | （利用不可） | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | （自分） | plugin github (text) | `src/bb-0.51-07.json` |
+| .markdown, .md, .mdx files | .markdown, .md, .mdx ファイル |  | `src/bb-0.52-templates.json` |
 | .pdf files | .pdf ファイル |  | `src/bb-0.51-11.json` |
 | 1 attachment | 1件の添付ファイル | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
 | 1 day | 1日 | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -301,6 +302,7 @@
 | Arrow left | 左矢印 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow right | 右矢印 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow up | 上矢印 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
+| ASAP | すぐに |  | `src/bb-0.52-templates.json` |
 | Ask a follow-up | フォローアップを入力 | thread-detail (text) | `src/bb-0.51-01.json` |
 | Ask anything. | 何でも聞いてください。 | root-compose (text) | `src/bb-0.51-01.json` |
 | Ask anything. @ to mention files or folders | 何でも聞いてください。@ でファイルやフォルダーをメンション |  | `core.json` |
@@ -487,6 +489,7 @@
 | Browse plugins | プラグインを探す | ToolsView, index (text, label) | `src/bb-0.51-01.json` |
 | Browse skills | スキルを探す | plugin skills (label) | `src/bb-0.51-01.json` |
 | Browse the bb plugin API as an annotated map of the product. | bb のプラグイン API を、注釈付きのプロダクトマップとして参照します。 | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-07.json` |
+| Browse to the project folder, or edit the path directly. | プロジェクトフォルダーを参照するか、パスを直接編集してください。 |  | `src/bb-0.52-templates.json` |
 | Browse tracked GitHub repos, issues, and PRs | 追跡中の GitHub のリポジトリ、Issue、PR を参照 | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Browse, open, preview, or edit files and document vaults. | ファイルやドキュメントの保管庫を参照・表示・プレビュー・編集します。 | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | ブラウザー | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
@@ -528,6 +531,7 @@
 | Can replace the thread composer; configured in Appearance. | スレッドの入力欄を置き換えられます。「外観」で設定します。 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can't open this mic. Choose another. | このマイクを使用できません。別のマイクを選んでください。 | MicrophonePreferences (text) | `src/bb-0.51-01.json` |
 | Can't reach | 接続できません | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Can't reach this computer. Make sure bb is running there, then retry. | このコンピューターに接続できません。そこで bb が実行されていることを確認してから再試行してください。 |  | `src/bb-0.52-templates.json` |
 | Can't reach this tab | このタブに接続できません | BrowserTabDeck (title) | `src/bb-0.51-01.json` |
 | Cancel | キャンセル | AddMachineDialog, ApplicationUrlDialogView, MachineRenameDialog +34 (text, label, tooltip) | `src/bb-0.51-01.json` |
 | Cancel move | 移行をキャンセル | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -1009,9 +1013,5 @@
 | Could not check installed browsers. | インストール済みのブラウザーを確認できませんでした。 | SettingsView (message) | `src/bb-0.51-02.json` |
 | Could not check whether the checkout exists | 作業コピーが存在するか確認できませんでした | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Could not check which keys to re-enter. | 再入力が必要なキーを確認できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not copy the document | ドキュメントをコピーできませんでした | plugin docs (text) | `src/bb-0.51-07.json` |
-| Could not copy the link | リンクをコピーできませんでした | plugin github (text) | `src/bb-0.51-07.json` |
-| Could not derive a project name from that path. | そのパスからプロジェクト名を判別できませんでした。 | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
-| Could not list files | ファイルを一覧表示できませんでした | plugin monaco-editor (error) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

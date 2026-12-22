@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Install from | 설치 위치: | ToolsView (label) | `src/bb-0.51-03.json` |
+| Install from npm, a Git repository, or a local path. | npm, Git 리포지토리 또는 로컬 경로에서 설치합니다. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install from source | 소스에서 설치 | ToolsView (label) | `src/bb-0.51-03.json` |
+| Install link copied | 설치 링크 복사됨 | plugin connect (successMessage) | `src/bb-0.52-04.json` |
+| Install Tailscale | Tailscale 설치 | plugin tailscale (title) | `src/bb-0.51-09.json` |
+| Install Tailscale on the machine running this bb server, then sign in. | 이 bb 서버를 실행하는 머신에 Tailscale을 설치한 다음 로그인하세요. | plugin tailscale (body) | `src/bb-0.51-09.json` |
+| Install Tailscale on this server's machine to reach bb over your tailnet | tailnet으로 bb에 접속하려면 이 서버 머신에 Tailscale을 설치하세요 | plugin tailscale (message) | `src/bb-0.51-11.json` |
+| Install the bb app on your phone: | 휴대폰에 bb 앱을 설치하세요: | plugin connect (text) | `src/bb-0.52-04.json` |
+| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | bb 밖에서 사용할 bb CLI를 설치합니다. 어떤 터미널에서든 bb를 제어할 수 있으며, Claude Code나 Codex처럼 bb 밖의 에이전트도 마찬가지입니다. bb의 스레드에는 이미 설치되어 있습니다. | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | bb 밖의 에이전트도 bb CLI를 쓸 수 있도록 \~/.agents/skills와 \~/.claude/skills에 설치합니다. | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install this plugin, bundled with BB. | BB에 포함된 이 플러그인을 설치합니다. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Installed | 설치됨 | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
@@ -1007,14 +1016,5 @@
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 다른 대상을 고르거나 기존 폴더 옵션으로 이미 있는 폴더를 지정하세요. | root-compose (text) | `src/bb-0.51-05.json` |
 | Pick a time in the future. | 미래 시간을 선택하세요. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | 1년 이내의 시간을 선택하세요. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
-| Pick an environment | 환경 선택 | root-compose (label) | `src/bb-0.51-05.json` |
-| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | 일정 플래그 하나와 실행 모드 하나를 정확히 선택하세요: 에이전트(--prompt) 또는 스크립트(--script 또는 --script-file). --provider와 --model을 생략하면 호출한 스레드, 프로젝트 또는 사용자/공급자 기본값을 이어받습니다. | plugin automations (description) | `src/bb-0.52-02.json` |
-| Pick them. | 직접 선택합니다. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
-| Pin | 고정 | index (label, title) | `src/bb-0.51-05.json` |
-| Pin or unpin the focused thread. | 포커스된 스레드를 고정하거나 고정 해제합니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Pin or unpin thread | 스레드 고정/고정 해제 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Pin thread context | 스레드 컨텍스트 고정 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Pink | 분홍색 | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
-| Pinned | 고정됨 | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

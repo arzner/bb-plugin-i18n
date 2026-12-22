@@ -16,6 +16,7 @@
 | (offline) | （離線） | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | （無法使用） | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | （你） | plugin github (text) | `src/bb-0.51-07.json` |
+| .markdown, .md, .mdx files | .markdown, .md, .mdx 檔案 |  | `src/bb-0.52-templates.json` |
 | .pdf files | .pdf 檔案 |  | `src/bb-0.51-12.json` |
 | 1 attachment | 1 個附件 | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
 | 1 day | 1 天 | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -301,6 +302,7 @@
 | Arrow left | 左箭頭 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow right | 右箭頭 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow up | 上箭頭 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
+| ASAP | 盡快 |  | `src/bb-0.52-templates.json` |
 | Ask a follow-up | 追問 | thread-detail (text) | `src/bb-0.51-01.json` |
 | Ask anything. | 儘管問。 | root-compose (text) | `src/bb-0.51-01.json` |
 | Ask anything. @ to mention files or folders | 儘管問。輸入 @ 提及檔案或資料夾 |  | `core.json` |
@@ -487,6 +489,7 @@
 | Browse plugins | 瀏覽外掛 | ToolsView, index (text, label) | `src/bb-0.51-01.json` |
 | Browse skills | 瀏覽技能 | plugin skills (label) | `src/bb-0.51-01.json` |
 | Browse the bb plugin API as an annotated map of the product. | 以帶註解的產品地圖形式瀏覽 bb 外掛 API。 | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-08.json` |
+| Browse to the project folder, or edit the path directly. | 瀏覽到專案資料夾，或直接編輯路徑。 |  | `src/bb-0.52-templates.json` |
 | Browse tracked GitHub repos, issues, and PRs | 瀏覽追蹤的 GitHub 存放庫、Issue 和 PR | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Browse, open, preview, or edit files and document vaults. | 瀏覽、開啟、預覽或編輯檔案和文件保管庫。 | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | 瀏覽器 | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
@@ -528,6 +531,7 @@
 | Can replace the thread composer; configured in Appearance. | 可以取代對話輸入框；在「外觀」中設定。 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can't open this mic. Choose another. | 無法開啟此麥克風，請選擇其他麥克風。 | MicrophonePreferences (text) | `src/bb-0.51-01.json` |
 | Can't reach | 無法連線 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Can't reach this computer. Make sure bb is running there, then retry. | 無法連線到這台電腦。請確認 bb 正在那裡執行，然後重試。 |  | `src/bb-0.52-templates.json` |
 | Can't reach this tab | 無法連線到此分頁 | BrowserTabDeck (title) | `src/bb-0.51-01.json` |
 | Cancel | 取消 | AddMachineDialog, ApplicationUrlDialogView, MachineRenameDialog +34 (text, label, tooltip) | `src/bb-0.51-01.json` |
 | Cancel move | 取消遷移 | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -1009,9 +1013,5 @@
 | Could not start the download. | 無法開始下載。 | plugin-frontend (description) | `src/bb-0.51-02.json` |
 | Could not stop this turn. Try again. | 無法停止本回合，請重試。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Couldn't cancel the move. | 無法取消遷移。 | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
-| Couldn't cancel the scheduled bb update. | 無法取消已排程的 bb 更新。 | index (text) | `src/bb-0.51-02.json` |
-| Couldn't change automatic bb updates. | 無法變更 bb 自動更新設定。 | index (text) | `src/bb-0.51-02.json` |
-| Couldn't check for updates | 無法檢查更新 | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't check npm for a newer release. | 無法在 npm 上檢查較新的版本。 | SettingsView (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

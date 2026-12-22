@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pick them. | Вибери їх. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Pin | Закріпити | index (label, title) | `src/bb-0.51-05.json` |
+| Pin or unpin the focused thread. | Закріпити або відкріпити тред у фокусі. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin or unpin thread | Закріпити або відкріпити тред | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin thread context | Закріпити контекст треду | thread-detail (text) | `src/bb-0.51-05.json` |
+| Pink | Рожевий | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
+| Pinned | Закріплені | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
+| Pinned actions | Дії з розділом «Закріплені» |  | `core.json` |
+| Pinned memory | Закріплений спогад | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | Закріплені треди ніколи не архівуються, не переносяться в холодне сховище й не видаляються. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | Закріплені треди, власні розділи, проєкти, машини й вкладені треди. | plugin thread-list (description) | `src/bb-0.51-09.json` |
 | Plan | План | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
@@ -124,6 +133,7 @@
 | Project ids whose rows are collapsed. | ID проєктів, рядки яких згорнуто. | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Project information | Відомості про проєкт | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 | Project name | Назва проєкту | plugin thread-list (label) | `src/bb-0.51-09.json` |
+| Project name cannot be empty. | Назва проєкту не може бути порожньою. |  | `src/bb-0.52-templates.json` |
 | Project name: | Назва проєкту: | ProjectPathDialog (text) | `src/bb-0.51-05.json` |
 | Project path | Шлях до проєкту | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.51-05.json` |
 | Project path must be an absolute path. | Шлях до проєкту має бути абсолютним. | index (text) | `src/bb-0.51-05.json` |
@@ -485,6 +495,7 @@
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | Повтори вивантаження нижче, прибери файл, щоб пропустити його, або пропусти всі й відкрий завдання. | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Retry turns after transient provider errors and when subscription limits reset. | Повторювати ходи після тимчасових помилок провайдера й після скидання лімітів підписки. | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.51-10.json` |
 | Retry update | Повторити оновлення | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/bb-0.51-05.json` |
+| Retrying the update on the requested machine | Повторне оновлення на вибраній машині |  | `src/bb-0.52-templates.json` |
 | Retrying update… | Повторне оновлення… | MachineRenameDialog (label) | `src/bb-0.51-05.json` |
 | Retrying… | Повтор… | MachineSettingsView, SettingsView, plugin-frontend +1 (text) | `src/bb-0.51-05.json` |
 | Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app. | Повернутися до застосунку з налаштувань, плагінів, навичок чи сторінки плагіна з власною бічною панеллю. | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -548,6 +559,7 @@
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | Запусти команду з треду або передай значення через --header чи --bearer-stdin. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | Запусти команду з --help, щоб побачити допустимі значення. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the enrollment command shown below | Виконай команду реєстрації, показану нижче | server (report.step) | `src/bb-0.52-03.json` |
+| Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | Виконай цю команду на машині, щоб повернути її в мережу. Її проєкти, середовища й історія збережуться. |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Виконай цю команду на машині, яку хочеш додати. Вона встановлює bb і тримає машину під’єднаною до цього сервера. | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | Виконується | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | Агент працює | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -808,6 +820,10 @@
 | Setting up workspace... | Налаштування робочого простору... |  | `src/bb-0.51-06.json` |
 | Setting up... | Налаштування... | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | Налаштування | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
+| Settings are unavailable while the plugin is error. | Налаштування недоступні, поки в плагіні помилка. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | Налаштування недоступні, поки плагін несумісний. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | Налаштування недоступні, поки плагін відсутній. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | Налаштування недоступні, поки плагін запускається. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Результати пошуку в налаштуваннях | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
 | Settings… | Налаштування… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Setup guide | Посібник із налаштування | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
@@ -991,21 +1007,5 @@
 | Source files in the file preview and plugin views. | Вихідні файли в перегляді файлів і поданнях плагінів. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
 | Source not found. Check the marketplace listing. | Джерело не знайдено. Перевір запис у маркетплейсі. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source profile | Профіль-джерело | SettingsView (aria-label) | `src/bb-0.51-06.json` |
-| Source unavailable. Try again. | Джерело недоступне. Спробуй ще раз. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Spawned agent | Агента запущено | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
-| Spawning agent | Запускає агента | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
-| Spawns a new worktree | Створює нове робоче дерево | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
-| Speak to check your microphone. | Скажи щось, щоб перевірити мікрофон. | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
-| Specific hosts | Окремі хости | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
-| Speed | Швидкість | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
-| Spend control | Контроль витрат | plugin provider-codex (label) | `src/bb-0.51-11.json` |
-| Split | Розділений | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
-| Split bottom | Розділити: знизу |  | `src/bb-0.52-templates.json` |
-| Split left | Розділити: ліворуч |  | `src/bb-0.52-templates.json` |
-| Split right | Розділити: праворуч |  | `src/bb-0.52-templates.json` |
-| Split sizes must match its child count | Розміри розділення мають відповідати кількості дочірніх елементів | index (message) | `src/bb-0.51-06.json` |
-| Split sizes must sum to 1 | Сума розмірів розділення має дорівнювати 1 | index (message) | `src/bb-0.51-06.json` |
-| Split top | Розділити: зверху |  | `src/bb-0.52-templates.json` |
-| Splits for everyone | Розділення для всіх | SettingsView (headline) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

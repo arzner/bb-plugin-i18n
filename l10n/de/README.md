@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6103 |
+| translated | 6122 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 390 |
+| templates | 539 |
 | hints with the name their place shows | 96 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collaborate with agents on editing Markd… |
-| [2](strings-02.md) | Collapse | Failed to remove project. |
-| [3](strings-03.md) | Failed to remove section. | Message this thread |
-| [4](strings-04.md) | Messaged agent | Provider icon |
-| [5](strings-05.md) | Provider icons | Sign in to Tailscale |
-| [6](strings-06.md) | Sign in to Tailscale on the machine runn… | Viewed image: |
-| [7](strings-07.md) | Viewing | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex, Claude Code and Pi updates availa… |
+| [2](strings-02.md) | Codex: Loading models... | Failed to open file locally |
+| [3](strings-03.md) | Failed to open terminal | Mermaid diagram |
+| [4](strings-04.md) | Message | Provider |
+| [5](strings-05.md) | Provider authorization failed | Sidebar tab group keys must match their… |
+| [6](strings-06.md) | Sidebar tab groups must map one-to-one t… | View details for research |
+| [7](strings-07.md) | View details for tdd | 🧠 Extended |
 
 ## Templates
 
@@ -483,6 +483,155 @@ examples of the numbers it is used for.
 | Thread details: `{name}` | Thread-Details: `{name}` |
 | Thread: `{name}` | Thread: `{name}` |
 | `{n}`+ results | `{n}`+ Ergebnisse |
+| A compatible update to `{name}` is still available. Retry when you’re ready. | Ein kompatibles Update auf `{name}` ist weiterhin verfügbar. Versuche es erneut, wenn es dir passt. |
+| Abandon only if `{name}` isn't running the server. If it already took over, two servers will run with the same data. | Gib den Umzug nur auf, wenn auf `{name}` kein Server läuft. Hat er den Server schon übernommen, laufen zwei Server mit denselben Daten. |
+| Actions for `{n}` threads | Aktionen für `{n}` Threads |
+| All `{n}` machines are offline. | Alle `{n}` Rechner sind offline. |
+| Allow Full Disk Access for `{name}` | Festplattenvollzugriff für `{name}` erlauben |
+| Already installed for use outside bb at `{name}`, by npm. | Bereits per npm für die Nutzung außerhalb von bb installiert unter `{name}`. |
+| Also listed in `{name}` | Auch gelistet in `{name}` |
+| Also published in `{name}` | Auch veröffentlicht in `{name}` |
+| Another bb at `{name}` comes first on your PATH. Remove it to install this one. | Ein anderes bb unter `{name}` steht in deinem PATH weiter vorne. Entferne es, um dieses zu installieren. |
+| Another plugin with the ID “`{name}`” is installed from `{name2}`. Remove it to install this one. | Ein anderes Plugin mit der ID „`{name}`“ ist aus `{name2}` installiert. Entferne es, um dieses zu installieren. |
+| Browse {label} plugins | Plugins der Kategorie „{label}“ ansehen |
+| Browse to the project folder on `{name}`, or edit the path directly. | Navigiere zum Projektordner auf `{name}` oder bearbeite den Pfad direkt. |
+| Can't import from `{name}` | Import aus `{name}` nicht möglich |
+| Can't reach `{name}`. Make sure bb is running there, then retry. | `{name}` ist nicht erreichbar. Prüfe, ob bb dort läuft, und versuche es erneut. |
+| Cancel signing in to `{name}` | Anmeldung bei `{name}` abbrechen |
+| Category: {label} | Kategorie: {label} |
+| Changelog for bb `{name}` | Changelog für bb `{name}` |
+| Check `{name}`'s CLIs again | CLIs auf `{name}` erneut prüfen |
+| Chooses `{name}` (from bb). | Wählt `{name}` (von bb). |
+| Chooses `{name}` (`{name2}`). | Wählt `{name}` (`{name2}`). |
+| Chooses `{name}`. | Wählt `{name}`. |
+| Cleanup retried for `{name}` | Aufräumen für `{name}` erneut gestartet |
+| Collapse finished `{name}` turns | Abgeschlossene Runden von `{name}` einklappen |
+| Copy plugin path: `{name}` | Plugin-Pfad kopieren: `{name}` |
+| Could not read `{name}`'s cookies. | Die Cookies von `{name}` konnten nicht gelesen werden. |
+| Couldn't change the permission limit for `{name}`. | Das Berechtigungslimit für `{name}` konnte nicht geändert werden. |
+| Couldn't change the settings for `{name}`. | Die Einstellungen für `{name}` konnten nicht geändert werden. |
+| Couldn't check `{name}`. | `{name}` konnte nicht geprüft werden. |
+| Couldn't confirm the switch to `{name}` | Wechsel zu `{name}` konnte nicht bestätigt werden |
+| Couldn't delete the old server copy on `{name}`. | Die alte Serverkopie auf `{name}` konnte nicht gelöscht werden. |
+| Couldn't move the server to `{name}` | Server konnte nicht zu `{name}` umziehen |
+| Couldn't remove `{name}`. | `{name}` konnte nicht entfernt werden. |
+| Default shortcut for {label} | Standard-Tastenkürzel für „{label}“ |
+| Default shortcuts for {label} | Standard-Tastenkürzel für „{label}“ |
+| Deleted the old server copy on `{name}` | Alte Serverkopie auf `{name}` gelöscht |
+| Deleting `{name}` removes the project and every thread in it, including archived ones. Checkouts stay on disk. | Beim Löschen von „`{name}`“ werden das Projekt und alle seine Threads entfernt, auch archivierte. Checkouts bleiben auf der Festplatte. |
+| Disabling `{name}` failed | Deaktivieren von `{name}` fehlgeschlagen |
+| Enabling `{name}` failed | Aktivieren von `{name}` fehlgeschlagen |
+| Enter an absolute WSL path on `{name}` to the project folder, such as /home/me/repo or /mnt/c/... | Gib einen absoluten WSL-Pfad zum Projektordner auf `{name}` ein, etwa /home/me/repo oder /mnt/c/... |
+| Enter an absolute Windows path on `{name}` to the project folder, such as C:\\Users\\me\\repo. | Gib einen absoluten Windows-Pfad zum Projektordner auf `{name}` ein, etwa C:\\Users\\me\\repo. |
+| Enter an absolute path on `{name}` to the project folder. | Gib einen absoluten Pfad zum Projektordner auf `{name}` ein. |
+| Every machine and app is switching over to `{name}`. The move can't be cancelled now. | Alle Rechner und Apps wechseln zu `{name}`. Der Umzug lässt sich jetzt nicht mehr abbrechen. |
+| Every thread in `{name}` on `{name2}` can read and write this folder. Pick a folder outside the project's checkout. | Jeder Thread in „`{name}`“ auf `{name2}` kann diesen Ordner lesen und schreiben. Wähle einen Ordner außerhalb des Checkouts des Projekts. |
+| Failed to update `{name}`. | `{name}` konnte nicht aktualisiert werden. |
+| Files named `{name}` | Dateien namens `{name}` |
+| Filter plugins by category: {label} | Plugins nach Kategorie filtern: {label} |
+| From the `{name}` plugin. | Aus dem Plugin `{name}`. |
+| Global value for `{name}` | Globaler Wert für `{name}` |
+| Global variable `{name}` | Globale Variable `{name}` |
+| If `{name}` isn't running the server, abandon the move to keep the server here. If this server stops, run bb server unlock on this computer. | Wenn auf `{name}` kein Server läuft, gib den Umzug auf, damit der Server hier bleibt. Stoppt dieser Server, führe auf diesem Computer bb server unlock aus. |
+| Import `{n}` cookie<br>Import `{n}` cookies | **1:** `{n}` Cookie importieren<br>**0, 2, 3:** `{n}` Cookies importieren |
+| Imported `{n}` cookie from `{name}`<br>Imported `{n}` cookies from `{name}` | **1:** `{n}` Cookie aus `{name}` importiert<br>**0, 2, 3:** `{n}` Cookies aus `{name}` importiert |
+| Install this `{name}` plugin from its listed npm package. | Dieses Plugin von `{name}` aus dem gelisteten npm-Paket installieren. |
+| Install this `{name}` plugin from its listed source repository. | Dieses Plugin von `{name}` aus dem gelisteten Quell-Repository installieren. |
+| Installed at `{name}`, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb. | Installiert unter `{name}`, aber der Ordner ist nicht in deinem PATH. Füge den Ordner zu deinem PATH hinzu, um bb außerhalb von bb zu nutzen. |
+| Installed at `{name}`. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. | Installiert unter `{name}`. Du kannst bb aus jedem Terminal steuern, ebenso Agents außerhalb von bb wie Claude Code oder Codex. |
+| Installed the bb CLI skills on `{name}` | bb-CLI-Skills auf `{name}` installiert |
+| It isn’t compatible with this bb. `{name}` remains installed. | Es ist nicht mit diesem bb kompatibel. `{name}` bleibt installiert. |
+| Kept as direct installs: `{name}` | Als direkte Installationen behalten: `{name}` |
+| Last refresh failed: {message} | Letzte Aktualisierung fehlgeschlagen: {message} |
+| Line `{n}`: expected NAME=value. | Zeile `{n}`: NAME=value erwartet. |
+| Line `{n}`: unexpected text after closing quote. | Zeile `{n}`: unerwarteter Text nach dem schließenden Anführungszeichen. |
+| Line `{n}`: unterminated " quote. | Zeile `{n}`: nicht geschlossenes "-Anführungszeichen. |
+| Line `{n}`: unterminated ' quote. | Zeile `{n}`: nicht geschlossenes '-Anführungszeichen. |
+| Marketplace to install `{name}` from | Marktplatz, aus dem `{name}` installiert wird |
+| Moving server to `{name}` | Server zieht zu `{name}` um |
+| Needs version `{name}` or newer | Benötigt Version `{name}` oder neuer |
+| No cookies were imported from `{name}` | Aus `{name}` wurden keine Cookies importiert |
+| No old server copy was left on `{name}` | Auf `{name}` war keine alte Serverkopie mehr |
+| Nothing to update across `{n}` plugins. | Bei allen `{n}` Plugins nichts zu aktualisieren. |
+| Plugin for {label} | Plugin für „{label}“ |
+| Remove "`{name}`" and all of its threads? This cannot be undone. | „`{name}`“ und alle seine Threads entfernen? Das lässt sich nicht rückgängig machen. |
+| Remove "`{name}`" from bb and delete its settings, secrets, stored files, and schedules? Its source files stay on disk. To move it to another directory, install the new path instead; that keeps its settings. | „`{name}`“ aus bb entfernen und seine Einstellungen, Secrets, gespeicherten Dateien und Zeitpläne löschen? Die Quelldateien bleiben auf der Festplatte. Um es in einen anderen Ordner zu verschieben, installiere stattdessen den neuen Pfad; so bleiben die Einstellungen erhalten. |
+| Remove "`{name}`" from this project? This cannot be undone. | „`{name}`“ aus diesem Projekt entfernen? Das lässt sich nicht rückgängig machen. |
+| Remove `{name}` approval | Freigabe für `{name}` entfernen |
+| Retry failed updates on `{name}` | Fehlgeschlagene Updates auf `{name}` wiederholen |
+| Retry on `{name}` now | Jetzt auf `{name}` wiederholen |
+| Retry update to `{name}` | Update auf `{name}` wiederholen |
+| Retry `{name}` update to `{name2}` | Update von `{name}` auf `{name2}` wiederholen |
+| Retrying the update on `{name}` | Update auf `{name}` wird wiederholt |
+| Retrying the update on `{n}` machines | Update auf `{n}` Rechnern wird wiederholt |
+| Review the update of `{name}` to `{name2}` | Update von `{name}` auf `{name2}` prüfen |
+| Revokes `{name}`'s access to this server. {label} | Entzieht `{name}` den Zugriff auf diesen Server. {label} |
+| Run this command on `{name}` to bring it back online. It keeps the machine's projects, environments and history. | Führe diesen Befehl auf `{name}` aus, um den Rechner wieder online zu bringen. Seine Projekte, Umgebungen und sein Verlauf bleiben erhalten. |
+| Screenshot `{n}` of `{n2}` | Screenshot `{n}` von `{n2}` |
+| Server moved to `{name}` | Server ist zu `{name}` umgezogen |
+| The bb machine on this computer added a bb at `{name}` that can run an older bb. Install replaces it with this one. | Der bb-Rechner auf diesem Computer hat unter `{name}` ein bb hinzugefügt, das ein älteres bb ausführen kann. Installieren ersetzt es durch dieses. |
+| The marketplace now lists `{name}`. It may include breaking changes, so bb won’t install it until you review it. | Der Marktplatz listet jetzt `{name}`. Das Update kann inkompatible Änderungen enthalten, daher installiert bb es erst, wenn du es geprüft hast. |
+| The marketplace now lists `{name}`. Review it to change the range and update. | Der Marktplatz listet jetzt `{name}`. Prüfe es, um den Bereich zu ändern und zu aktualisieren. |
+| The new machine will connect to the bb server on `{name}`. Keep that computer on so the new machine can keep working. | Der neue Rechner verbindet sich mit dem bb-Server auf `{name}`. Lass diesen Computer eingeschaltet, damit der neue Rechner weiterarbeiten kann. |
+| The server keeps running here. If `{name}` took over anyway, stop the server there. | Der Server läuft hier weiter. Falls `{name}` ihn doch übernommen hat, stoppe den Server dort. |
+| The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. | Der Server ist von `{name}` zu `{name2}` umgezogen. Die alten Serverdaten liegen noch auf `{name}`, gesperrt, damit bb daraus keinen Server startet. Behalte sie als Sicherung oder lösche sie, sobald der neue Server läuft. |
+| The server on `{name}` is starting. This page opens `{name2}` as soon as it answers. | Der Server auf `{name}` startet. Diese Seite öffnet `{name2}`, sobald er antwortet. |
+| The server on `{name}` is starting. This page reconnects as soon as it answers. | Der Server auf `{name}` startet. Diese Seite verbindet sich neu, sobald er antwortet. |
+| The server restarted before the move to `{name}` finished, so nothing switched over. | Der Server wurde neu gestartet, bevor der Umzug zu `{name}` fertig war, daher wurde nichts umgestellt. |
+| This computer, `{name}`, is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Dieser Computer, `{name}`, ist dein bb-Server. Füge Laptops oder Cloud-Rechner hinzu, die sich mit ihm verbinden und Agents ausführen. Rechner verwaltest du jederzeit unter Einstellungen \> Rechner. |
+| Uninstall "`{name}`" and delete its managed files, settings, secrets, stored files, and schedules? | „`{name}`“ deinstallieren und seine verwalteten Dateien, Einstellungen, Secrets, gespeicherten Dateien und Zeitpläne löschen? |
+| Update all `{n}` CLI tool<br>Update all `{n}` CLI tools | **1:** `{n}` CLI-Tool aktualisieren<br>**0, 2, 3:** Alle `{n}` CLI-Tools aktualisieren |
+| Update retry requested for `{name}` | Erneutes Update für `{name}` angefordert |
+| Update to `{name}` failed and was rolled back. | Update auf `{name}` fehlgeschlagen und zurückgesetzt. |
+| Updating bb on `{name}` | bb wird auf `{name}` aktualisiert |
+| Updating `{n}` of `{n2}` | `{n}` von `{n2}` wird aktualisiert |
+| Value for variable `{n}` | Wert für Variable `{n}` |
+| Variable name `{n}` | Variablenname `{n}` |
+| View `{name}` update log | Update-Protokoll von `{name}` ansehen |
+| You, from `{name}` | Du, aus `{name}` |
+| bb couldn’t activate `{name}` and restored `{name2}`. | bb konnte `{name}` nicht aktivieren und hat `{name2}` wiederhergestellt. |
+| bb `{name}` has no changelog in the app. | Für bb `{name}` gibt es in der App keinen Changelog. |
+| {label} Nothing is ready, so bb falls back. | {label} Nichts ist bereit, daher greift bb auf die Ausweichlösung zurück. |
+| {label} Test failed: {message} | {label} Test fehlgeschlagen: {message} |
+| {label} The `{name}` plugin is not loaded. | {label} Das Plugin `{name}` ist nicht geladen. |
+| {label} Using `{name}`. | {label} Verwendet `{name}`. |
+| {label} Using `{name}`. Test failed: {message} | {label} Verwendet `{name}`. Test fehlgeschlagen: {message} |
+| {message}. The last catalog bb validated is still in use. | {message}. Der zuletzt von bb geprüfte Katalog wird weiter verwendet. |
+| `{n}` minutes | **1:** `{n}` Minute<br>**0, 2, 3:** `{n}` Minuten |
+| `{n}` new commit on main<br>`{n}` new commits on main | **1:** `{n}` neuer Commit auf main<br>**0, 2, 3:** `{n}` neue Commits auf main |
+| `{n}` of `{n2}` machines | **1:** `{n}` von `{n2}` Rechner<br>**0, 2, 3:** `{n}` von `{n2}` Rechnern |
+| `{n}` other machines have nothing to update | Auf `{n}` weiteren Rechnern gibt es nichts zu aktualisieren |
+| `{n}` skipped | `{n}` übersprungen |
+| `{n}` skipped (`{name}`) | `{n}` übersprungen (`{name}`) |
+| `{n}` skipped (`{name}` and `{name2}`) | `{n}` übersprungen (`{name}` und `{name2}`) |
+| `{n}` skipped (`{name}` and `{n2}` more) | `{n}` übersprungen (`{name}` und `{n2}` weitere) |
+| `{n}` unarchived threads on this machine: | `{n}` nicht archivierte Threads auf diesem Rechner: |
+| `{n}` variable found.<br>`{n}` variables found. | **1:** `{n}` Variable gefunden.<br>**0, 2, 3:** `{n}` Variablen gefunden. |
+| `{name}` (from bb) | `{name}` (von bb) |
+| `{name}` (listed by the marketplace) | `{name}` (vom Marktplatz gelistet) |
+| `{name}` (tags `{name2}`vX.Y.Z) | `{name}` (Tags `{name2}`vX.Y.Z) |
+| `{name}` authorization code | Autorisierungscode für `{name}` |
+| `{name}` didn't confirm that it took over, so this server stays up but read-only. bb keeps checking and finishes the move as soon as `{name}` answers. | `{name}` hat die Übernahme nicht bestätigt, daher bleibt dieser Server aktiv, aber schreibgeschützt. bb prüft weiter und schließt den Umzug ab, sobald `{name}` antwortet. |
+| `{name}` is available outside the version range `{name2}` this plugin follows. | `{name}` ist außerhalb des Versionsbereichs `{name2}` verfügbar, dem dieses Plugin folgt. |
+| `{name}` is switching over to the new server. This page opens it as soon as it's ready. | `{name}` wechselt zum neuen Server. Diese Seite öffnet ihn, sobald er bereit ist. |
+| `{name}` isn’t compatible with this bb | `{name}` ist nicht mit diesem bb kompatibel |
+| `{name}` isn’t compatible with this bb. | `{name}` ist nicht mit diesem bb kompatibel. |
+| `{name}` screenshot `{n}` | `{name}`: Screenshot `{n}` |
+| `{name}` setup log copied | Einrichtungsprotokoll von `{name}` kopiert |
+| `{name}` · `{n}` cookie imported<br>`{name}` · `{n}` cookies imported | **1:** `{name}` · `{n}` Cookie importiert<br>**0, 2, 3:** `{name}` · `{n}` Cookies importiert |
+| `{name}` — Previous version and data restored. | `{name}` – Vorherige Version und Daten wiederhergestellt. |
+| `{name}` — already installed | `{name}` – bereits installiert |
+| `{name}`'s GitHub avatar | GitHub-Avatar von `{name}` |
+| `{name}`'s avatar | Avatar von `{name}` |
+| `{name}`, automatically | `{name}`, automatisch |
+| · subdirectory `{name}` | · Unterverzeichnis `{name}` |
+| {label} Test: “`{name}`” from `{name2}` in `{n}` ms. | {label} Test: „`{name}`“ von `{name2}` in `{n}` ms. |
+| {label} Using `{name}`. Test: “`{name2}`” from `{name3}` in `{n}` ms. | {label} Verwendet `{name}`. Test: „`{name2}`“ von `{name3}` in `{n}` ms. |
+| {label} Nothing is ready, so bb falls back. Test failed: {message} | {label} Nichts ist bereit, daher greift bb auf die Ausweichlösung zurück. Test fehlgeschlagen: {message} |
+| {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} Das Plugin `{name}` ist nicht geladen. Test fehlgeschlagen: {message} |
+| The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | Der Server ist von `{name}` zu `{name2}` umgezogen. Die alten Serverdaten liegen noch auf `{name}`, gesperrt, damit bb daraus keinen Server startet. Behalte sie als Sicherung oder lösche sie, sobald der neue Server läuft. Um sie zu löschen, muss `{name}` online sein. |
+| Plugin for `{name}` code blocks | Plugin für Codeblöcke `{name}` |
+| Plugin for .`{name}` files | Plugin für Dateien .`{name}` |
 
 ## Hints with the name their place shows
 

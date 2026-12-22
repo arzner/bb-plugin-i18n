@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't cancel the scheduled bb update. | 예약된 bb 업데이트를 취소할 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
+| Couldn't change automatic bb updates. | bb 자동 업데이트 설정을 변경할 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
+| Couldn't check for updates | 업데이트를 확인할 수 없음 | SettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't check npm for a newer release. | npm에서 새 릴리스를 확인할 수 없습니다. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check this agent | 이 에이전트를 확인할 수 없음 | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
 | Couldn't check this thread's pull request | 이 스레드의 풀 리퀘스트를 확인할 수 없음 | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't copy upgrade command | 업그레이드 명령을 복사할 수 없음 | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
@@ -394,6 +398,9 @@
 | Enter a variable name. | 변수 이름을 입력하세요. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | 정수를 입력하세요. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter는 후속 메시지를 추가하며, 에이전트가 멈추면 실행됩니다. Command+Enter(Windows와 Linux에서는 Ctrl+Enter)는 실행 중인 턴에 끼어듭니다. | SettingsView (description) | `src/bb-0.51-02.json` |
+| Enter an absolute path to the project folder. | 프로젝트 폴더에 대한 절대 경로를 입력하세요. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo. | 프로젝트 폴더에 대한 Windows 절대 경로를 입력하세요(예: C:\\Users\\me\\repo). |  | `src/bb-0.52-templates.json` |
+| Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/... | 프로젝트 폴더에 대한 WSL 절대 경로를 입력하세요(예: /home/me/repo 또는 /mnt/c/...). |  | `src/bb-0.52-templates.json` |
 | Enter Anthropic API key | Anthropic API 키 입력 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare account ID | Cloudflare 계정 ID 입력 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare AI Gateway ID | Cloudflare AI Gateway ID 입력 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -544,11 +551,13 @@
 | Failed to delete skill. | 스킬을 삭제하지 못했습니다. | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | 스레드를 삭제하지 못했습니다. | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | 스레드를 삭제하지 못했습니다. | index (text) | `src/bb-0.51-02.json` |
+| Failed to disable plugin | 플러그인 비활성화 실패 |  | `src/bb-0.52-templates.json` |
 | Failed to edit | 편집 실패 |  | `core.json` |
 | Failed to edit message | 메시지를 편집하지 못했습니다 | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | 대기 중인 메시지를 편집하지 못했습니다 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | 메시지를 편집하지 못했습니다 | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to edit the message. | 메시지를 편집하지 못했습니다. | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
+| Failed to enable plugin | 플러그인 활성화 실패 |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | 계획 모드를 종료하지 못했습니다. | thread-detail (failureMessage) | `src/bb-0.51-03.json` |
 | Failed to fetch | 가져오지 못함 |  | `src/bb-0.52-04.json` |
 | Failed to fork thread. | 스레드를 포크하지 못했습니다. | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
@@ -1003,14 +1012,5 @@
 | Install a compatible version. | 호환되는 버전을 설치하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | bb CLI 스킬 설치 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install date unavailable | 설치 날짜를 알 수 없음 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from | 설치 위치: | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install from npm, a Git repository, or a local path. | npm, Git 리포지토리 또는 로컬 경로에서 설치합니다. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from source | 소스에서 설치 | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install link copied | 설치 링크 복사됨 | plugin connect (successMessage) | `src/bb-0.52-04.json` |
-| Install Tailscale | Tailscale 설치 | plugin tailscale (title) | `src/bb-0.51-09.json` |
-| Install Tailscale on the machine running this bb server, then sign in. | 이 bb 서버를 실행하는 머신에 Tailscale을 설치한 다음 로그인하세요. | plugin tailscale (body) | `src/bb-0.51-09.json` |
-| Install Tailscale on this server's machine to reach bb over your tailnet | tailnet으로 bb에 접속하려면 이 서버 머신에 Tailscale을 설치하세요 | plugin tailscale (message) | `src/bb-0.51-11.json` |
-| Install the bb app on your phone: | 휴대폰에 bb 앱을 설치하세요: | plugin connect (text) | `src/bb-0.52-04.json` |
-| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | bb 밖에서 사용할 bb CLI를 설치합니다. 어떤 터미널에서든 bb를 제어할 수 있으며, Claude Code나 Codex처럼 bb 밖의 에이전트도 마찬가지입니다. bb의 스레드에는 이미 설치되어 있습니다. | SettingsView (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

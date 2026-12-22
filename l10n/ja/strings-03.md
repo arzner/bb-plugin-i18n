@@ -1,11 +1,20 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/ja/, build: npm run dict -->
 
-# ja review sheet: page 3 of 5
+# ja review sheet: page 3 of 6
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| In Review | レビュー中 | plugin tasks (in\_review) | `src/bb-0.51-08.json` |
+| Inbox | 受信トレイ | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incident debug | インシデントのデバッグ | plugin skills (label) | `src/bb-0.51-03.json` |
+| Include a project directory | プロジェクトのディレクトリを含める | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Include hosts added in the future. Only macOS and Windows hosts are supported. | 今後追加されるホストも含めます。macOS と Windows のホストのみに対応しています。 | plugin keep-awake (description) | `src/bb-0.51-08.json` |
+| Included | 同梱 | plugin skills (label) | `src/bb-0.51-03.json` |
+| Included in plugin | プラグインに同梱 | plugin skills (text) | `src/bb-0.51-03.json` |
+| Included plugins cannot be uninstalled. | 同梱のプラグインはアンインストールできません。 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with | 同梱元： | plugin skills (prefix) | `src/bb-0.51-03.json` |
 | Included with BB | BB に同梱 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Included with BB; disable this plugin instead. | BB に同梱されています。代わりにこのプラグインを無効にしてください。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incompatible | 互換性なし | ToolsView (label) | `src/bb-0.51-03.json` |
@@ -1006,14 +1015,5 @@
 | Paste the key; bb sends it as Bearer | キーを貼り付けてください。bb は Bearer として送信します | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Pause automation | オートメーションを一時停止 | plugin automations (label) | `src/bb-0.52-03.json` |
 | Paused | 一時停止中 | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-04.json` |
-| Pausing | 一時停止しています | plugin-frontend, plugin git (text) | `src/bb-0.51-04.json` |
-| Pay as you go | 従量課金 | plugin provider-acp (label) | `src/bb-0.51-10.json` |
-| PDF preview | PDF プレビュー | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
-| PDF viewer | PDF ビューアー | plugin pdf-preview (title) | `src/bb-0.51-08.json` |
-| Per-run agent concurrency | 実行あたりのエージェント同時実行数 | plugin workflows (label) | `src/bb-0.51-10.json` |
-| Permanently delete a thread in cold storage | コールドストレージのスレッドを完全に削除 | plugin storage-retention (summary) | `src/bb-0.51-10.json` |
-| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | アーカイブ後にファイルを完全に削除します。すでにアーカイブ済みのスレッドも対象です。会話とアップロードした添付ファイルは残ります。ピン留めしたスレッドは対象外です。 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
-| Permanently, after this long in the archive. | アーカイブされてからこの期間が過ぎたら、完全に削除します。 | plugin storage-retention (description) | `src/bb-0.51-08.json` |
-| Permission denied | 権限が拒否されました | thread-detail (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
