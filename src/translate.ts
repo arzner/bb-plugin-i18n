@@ -44,7 +44,7 @@ export const PLUGIN_OVERVIEW_SELECTOR = "[data-plugin-overview]";
  * A plugin's overview on its page (`PLUGIN_OVERVIEW_SELECTOR`) is protected
  * the same way: it is the listing's own prose, not a label of bb's.
  */
-export const PROTECTED_SELECTOR = [
+const PROTECTED_AREAS: readonly string[] = [
   "[data-markdown-preview]",
   "[data-message-column]",
   PLUGIN_OVERVIEW_SELECTOR,
@@ -72,7 +72,8 @@ export const PROTECTED_SELECTOR = [
   '[contenteditable]:not([contenteditable="false"])',
   ".cm-editor",
   ".monaco-editor",
-].join(",");
+];
+export const PROTECTED_SELECTOR = PROTECTED_AREAS.join(",");
 
 /**
  * The name in the header of a machine's group in the sidebar organized by
@@ -2122,7 +2123,7 @@ export const EDITOR_INSIDE_SELECTOR = ".ProseMirror *,.tiptap *";
  * plugin is installed for ("Search threads", "Reply…"). Only places where an
  * attribute value may be user data are listed here.
  */
-export const ATTRIBUTE_PROTECTED_SELECTOR = [
+const ATTRIBUTE_PROTECTED_AREAS: readonly string[] = [
   "[data-markdown-preview]",
   "[data-message-column]",
   PLUGIN_OVERVIEW_SELECTOR,
@@ -2141,7 +2142,17 @@ export const ATTRIBUTE_PROTECTED_SELECTOR = [
   "script",
   "noscript",
   "template",
-].join(",");
+];
+export const ATTRIBUTE_PROTECTED_SELECTOR = ATTRIBUTE_PROTECTED_AREAS.join(",");
+
+/**
+ * What protects an element besides its being a `pre` (`PROTECTED_SELECTOR`,
+ * `ATTRIBUTE_PROTECTED_SELECTOR` without "pre"): an error's body, a `pre`
+ * read as the one exception (#385, translator.ts `errorDetail`), stays
+ * protected where it carries another mark itself (`data-bb-i18n-skip`,
+ * `contenteditable`).
+ */
+export const PROTECTED_BESIDES_PRE = [...new Set([...PROTECTED_AREAS, ...ATTRIBUTE_PROTECTED_AREAS])].filter((area) => area !== "pre").join(",");
 
 /**
  * Values of the HTML `translate` attribute

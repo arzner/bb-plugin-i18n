@@ -149,7 +149,7 @@
  },
  {
   "en": "Claude Code exhausted structured output retries.",
-  "ru": "Claude Code исчерпал повторы структурированного вывода."
+  "ru": "Claude Code исчерпал попытки получить структурированный вывод."
  },
  {
   "en": "Claude Code reached the maximum number of turns.",

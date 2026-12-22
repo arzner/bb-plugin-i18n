@@ -912,7 +912,7 @@
 | Claude Code could not read this account's plan usage. | Claude Code не смог прочитать расход по тарифу этого аккаунта. | plugin provider-claude-code (message) | `src/bb-0.50-plugins.json` |
 | Claude Code could not read this account's plan usage. Showing last update. | Claude Code не смог прочитать расход по тарифу этого аккаунта. Показано последнее обновление. |  | `core.json` |
 | Claude Code exceeded the configured budget. | Claude Code превысил заданный бюджет. |  | `src/bb-0.52-notices.json` |
-| Claude Code exhausted structured output retries. | Claude Code исчерпал повторы структурированного вывода. |  | `src/bb-0.52-notices.json` |
+| Claude Code exhausted structured output retries. | Claude Code исчерпал попытки получить структурированный вывод. |  | `src/bb-0.52-notices.json` |
 | Claude Code failed during execution. | Claude Code завершился с ошибкой во время выполнения. |  | `src/bb-0.52-notices.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code вошёл с API-ключом, через облачного провайдера или с токеном \`claude setup-token\`, а так расход по тарифу прочитать нельзя. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code вошёл с API-ключом, через облачного провайдера или с токеном \`claude setup-token\`, а так расход по тарифу прочитать нельзя. Показано последнее обновление. |  | `core.json` |

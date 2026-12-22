@@ -117,7 +117,7 @@
  },
  {
   "en": "bb will resume the thread shortly.",
-  "zh-TW": "bb 即將恢復對話。"
+  "zh-TW": "bb 即將繼續對話。"
  },
  {
   "en": "Provider stopped sending progress while the thread was running",
@@ -137,7 +137,7 @@
  },
  {
   "en": "Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes.",
-  "zh-TW": "機器保留正在中斷本回合。其結果不屬於成功完成。機器恢復後請在新的回合中繼續。"
+  "zh-TW": "機器保留正在中斷本回合。其結果不屬於成功完成。機器繼續執行後請在新的回合中繼續。"
  },
  {
   "en": "Claude Code failed during execution.",

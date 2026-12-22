@@ -652,21 +652,16 @@ function holdsPieces(pieces: readonly string[], hint: string): boolean {
  * readings are as many as the places the words between them fit (`bb
  * i18n translate` lists the first few and counts the rest).
  */
-export function readingsIn(
-  en: string,
-  hint: string,
-  accept: (slot: number, value: string) => boolean = () => true,
-  most = Infinity,
-): readonly (readonly string[])[] {
+export function readingsIn(en: string, hint: string, rules: SlotRules = [], most = Infinity): readonly (readonly string[])[] {
   const pieces = en.split(PLACEHOLDER).filter((_, index) => index % 2 === 0);
   const slots = slotsOf(en);
   if (!holdsPieces(pieces, hint)) return [];
   const readings: string[][] = [];
   const end = hint.length - pieces[pieces.length - 1]!.length;
-  // A value a slot does not take (`accept`) ends that way at once, and the
-  // walk stops at `most` readings.
-  const takes = (position: number, value: string) => slots[position] === LABEL || accept(slots[position]!, value);
+  const ruleAt = (position: number) => (slots[position] === LABEL ? undefined : rules[slots[position]!]);
+  const takes = (position: number, value: string) => ruleAt(position)?.pattern?.test(value) ?? true;
   const walk = (index: number, at: number, values: string[]) => {
+    if (readings.length >= most) return;
     if (index === pieces.length - 1) {
       if (end - at < 1) return;
       const last = hint.slice(at, end);
@@ -680,9 +675,24 @@ export function readingsIn(
       return;
     }
     const piece = pieces[index]!;
-    const starts: number[] = [];
-    for (let found = hint.indexOf(piece, at + 1); found >= 0 && found <= end; found = hint.indexOf(piece, found + 1)) starts.push(found);
-    for (const start of starts.reverse()) {
+    const rule = ruleAt(values.length);
+    let starts: number[];
+    if (rule?.reads !== undefined) {
+      // A value read straight from the hint (digits): the next piece stands
+      // right after it, or this way ends.
+      rule.reads.lastIndex = at;
+      const read = rule.reads.exec(hint);
+      const after = read === null ? -1 : at + read[0].length;
+      starts = after > at && after <= end && hint.startsWith(piece, after) ? [after] : [];
+    } else {
+      starts = [];
+      for (let found = hint.indexOf(piece, at + 1); found >= 0 && found <= end; found = hint.indexOf(piece, found + 1)) {
+        starts.push(found);
+        if (rule?.first === true) break;
+      }
+      starts.reverse();
+    }
+    for (const start of starts) {
       if (readings.length >= most) return;
       const value = hint.slice(at, start);
       if (takes(values.length, value)) walk(index + 1, start + piece.length, [...values, value]);
@@ -691,6 +701,20 @@ export function readingsIn(
   walk(1, pieces[0]!.length, []);
   return readings;
 }
+
+/**
+ * What a slot of an entry takes (`readingsIn`), by the slot's index
+ * (`{name}` 0, `{name2}` 1, …): a value that matches `pattern`; `reads`, a
+ * sticky expression, reads the value straight from the hint (digits), the
+ * next piece right after it; `first`: the value ends where the next piece
+ * first stands (a command line before bb's words, which never hold them).
+ */
+export interface SlotRule {
+  readonly pattern?: RegExp;
+  readonly reads?: RegExp;
+  readonly first?: boolean;
+}
+export type SlotRules = readonly (SlotRule | undefined)[];
 
 /**
  * Codex's progress of a reconnect as bb shows it as an error row's title
@@ -770,25 +794,35 @@ const WARNING_NOTICES: ReadonlySet<string> = new Set([
 const DIAGNOSTIC_NOTICES: ReadonlySet<string> = new Set(["Unhandled {name} event"]);
 
 /**
- * The slots of a `notice-row` entry that hold a number only (`readNotice`):
- * an exit code, seconds, minutes, an attempt, a retry's counts and its
- * delay. A reading that puts other words there ("1): boom (code 2") is
- * none.
+ * What the slots of some `notice-row` entries take (`readNotice`,
+ * `SlotRules`): a number where bb writes one (an exit code, seconds,
+ * minutes, an attempt, a retry's counts and its delay; only an exit code
+ * has a sign), a model as bb harness names it ("<provider>/<model>"), a
+ * provider's id, an ACP agent's command line up to bb's words after it
+ * (so a message nested in the stderr stays the stderr's). A reading that
+ * puts other words there ("1): boom (code 2") is none.
  */
-const NOTICE_NUMBERS: ReadonlyMap<string, readonly number[]> = new Map([
-  ['Provider "{name}" exited unexpectedly with code {name2}', [1]],
-  ['ACP agent "{name}" exited unexpectedly (code {name2})', [1]],
-  ['ACP agent "{name}" exited unexpectedly (code {name2}): {name3}', [1]],
-  ["The provider accepted a turn but did not start it within {name}s. The request may be stalled; stopping the thread interrupts it.", [0]],
-  ["The provider did not start the turn within {name} minutes, so bb stopped it. Send a message to try again.", [0]],
-  ["The host stopped while the model was answering, on attempt {name}", [0]],
-  ["The host stopped while the deferred answer was fetched, on attempt {name}", [0]],
-  ["The generation was interrupted {name} times in a row in its {name2} phase", [0]],
-  ["Claude Code API retry {name}/{name2} after {name3}ms: {name4}", [0, 1, 2]],
+const DIGITS: SlotRule = { pattern: /^\d+$/, reads: /\d+/y };
+const EXIT_CODE: SlotRule = { pattern: /^-?\d+$/, reads: /-?\d+/y };
+const ACP_COMMAND: SlotRule = { pattern: /^(?!.*" exited unexpectedly)[^\n]+$/, first: true };
+const PROVIDER_ID: SlotRule = { pattern: /^[^"\s]+$/, first: true };
+const MODEL_REF: SlotRule = { pattern: /^[^\s/]+\/\S+$/ };
+const NOTICE_SLOTS: ReadonlyMap<string, SlotRules> = new Map<string, SlotRules>([
+  ['Provider "{name}" exited unexpectedly with code {name2}', [PROVIDER_ID, EXIT_CODE]],
+  ['Provider "{name}" exited unexpectedly with signal {name2}', [PROVIDER_ID]],
+  ['Provider "{name}" exited unexpectedly with unknown status', [PROVIDER_ID]],
+  ['ACP agent "{name}" exited unexpectedly', [ACP_COMMAND]],
+  ['ACP agent "{name}" exited unexpectedly (code {name2})', [ACP_COMMAND, EXIT_CODE]],
+  ['ACP agent "{name}" exited unexpectedly: {name2}', [ACP_COMMAND]],
+  ['ACP agent "{name}" exited unexpectedly (code {name2}): {name3}', [ACP_COMMAND, EXIT_CODE]],
+  ["The provider accepted a turn but did not start it within {name}s. The request may be stalled; stopping the thread interrupts it.", [DIGITS]],
+  ["The provider did not start the turn within {name} minutes, so bb stopped it. Send a message to try again.", [DIGITS]],
+  ["Model {name} is not available", [MODEL_REF]],
+  ["The host stopped while the model was answering, on attempt {name}", [DIGITS]],
+  ["The host stopped while the deferred answer was fetched, on attempt {name}", [DIGITS]],
+  ["The generation was interrupted {name} times in a row in its {name2} phase", [DIGITS]],
+  ["Claude Code API retry {name}/{name2} after {name3}ms: {name4}", [DIGITS, DIGITS, DIGITS]],
 ]);
-
-/** A number as bb writes one there: digits, an exit code's minus sign before them. */
-const NOTICE_NUMBER = /^-?\d+$/;
 
 /** The row a warning's, an error's or a diagnostic event's message stands in (`readNotice`). */
 export type NoticeRow = "warning" | "error" | "diagnostic";
@@ -842,10 +876,8 @@ export function readNotice(entries: readonly NameHintEntry[], message: string, r
   let tied = false;
   for (const entry of entries) {
     if (entry.place !== "notice-row" || entry.en === RECONNECT_ENTRY || !readsIn(entry.en, row)) continue;
-    const numbers = NOTICE_NUMBERS.get(entry.en);
-    const accept = numbers === undefined ? undefined : (slot: number, value: string) => !numbers.includes(slot) || NOTICE_NUMBER.test(value);
     // Two readings are enough to know there is no one way.
-    const readings = readingsIn(entry.en, message, accept, 2);
+    const readings = readingsIn(entry.en, message, NOTICE_SLOTS.get(entry.en), 2);
     if (readings.length !== 1) continue;
     const words = entry.en.replace(PLACEHOLDER, "").length;
     if (words < bestWords) continue;

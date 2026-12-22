@@ -102,6 +102,7 @@ import {
   DIAGNOSTIC_ROW_ID,
   OPERATION_ROW_ID,
   ROW_DETAIL_SELECTOR,
+  PROTECTED_BESIDES_PRE,
   ONGOING_TITLE_SELECTOR,
   PATH_LABEL_SELECTOR,
   PATH_MARK,
@@ -914,6 +915,8 @@ const CHILD_QUESTION = 'span[class~="items-baseline"] > span[class~="whitespace-
 const CHILD_QUESTION_ROW = "button[data-child-question-row]";
 /** The child's id in the address of its title's link beside its card in a parent's panel (`/threads/<id>`). */
 const CHILD_THREAD_HREF = /\/threads\/([^/?#]+)/;
+/** What stands for a system row's message before bb's status in its `title`, when the status is read (`onePieceRowHint`). */
+const STATUS_LEAD = "x";
 /** How many children's confirmed tool prompts a translator keeps (#384), the oldest given up first. */
 const CONFIRMED_CHILDREN = 64;
 /**
@@ -2004,6 +2007,9 @@ export class Translator {
         if (places !== null) this.queueToldTitle(record.target);
         if (places !== null) this.queueToolCard(record.target);
         this.queueChildToggle(record.target);
+        // A text added to or removed from an error's body: its text is read
+        // whole again (#385, `errorDetail`).
+        if (record.target.nodeType === Node.ELEMENT_NODE && (record.target as Element).tagName === "PRE") this.queue.add(record.target);
         this.queueUsagePanel(record.target);
         // A piece replaced, added or removed: the rows around are read
         // again, and so are the row words that wait there.
@@ -2526,8 +2532,13 @@ export class Translator {
     // read whole as the row's title is (`errorDetail`), or kept as written.
     if (node.parentElement.tagName === "PRE" && this.errorDetail(node.parentElement)) {
       const output = this.keptAsWritten(node.parentElement) ? null : this.errorDetailText(node, english);
-      if (output !== null) this.writeTranslation(node, english, output);
-      else if (ours) this.giveBack(node);
+      if (output !== null) {
+        this.writeTranslation(node, english, output);
+        // Moved out of the body, it is read where it is then.
+        this.placedTexts.add(node);
+      } else if (ours) {
+        this.giveBack(node);
+      }
       return;
     }
     // What the plugin wrote or holds in a row; nothing else can need its
@@ -3523,9 +3534,13 @@ export class Translator {
         if (after.length === 0 || english !== `${label} (${after})`) return undefined;
       } else {
         // bb's status after a system row's message (`Ap`): a warning's, an
-        // error's, a failed operation's.
-        const split = kind === "icon" || kind === "summary" ? null : splitSummaryStatus(english);
-        if (split === null || !split.single || split.summary !== label) return undefined;
+        // error's, a failed operation's; after the message as the row shows
+        // it, which may end in a space of the provider's.
+        const split =
+          kind === "icon" || kind === "summary" || !english.startsWith(`${label} (`)
+            ? null
+            : splitSummaryStatus(`${STATUS_LEAD}${english.slice(label.length)}`);
+        if (split === null || !split.single || split.summary !== STATUS_LEAD) return undefined;
         const word = this.rowStatusWord(decoration, split.status, split.duration);
         if (word === null) return undefined;
         const status = resolveValue(this.dictionary, split.status, this.templates, this.contextAt(word.firstChild ?? word, word));
@@ -3586,11 +3601,11 @@ export class Translator {
    * protected.
    */
   private errorDetail(element: Element): boolean {
-    if (!element.matches(ROW_DETAIL_SELECTOR)) return false;
+    if (!element.matches(ROW_DETAIL_SELECTOR) || element.matches(PROTECTED_BESIDES_PRE)) return false;
     const id = timelineRowId(element);
     if (id === null || !ERROR_ROW_ID.test(id)) return false;
     // Inside another protected area (a message, `data-bb-i18n-skip`, an
-    // editor) it stays protected.
+    // editor), or marked so itself, it stays protected.
     const outer = element.parentElement;
     return outer === null || (outer.closest(PROTECTED_SELECTOR) === null && outer.closest(ATTRIBUTE_PROTECTED_SELECTOR) === null);
   }
@@ -5946,24 +5961,23 @@ export class Translator {
     if (element.matches(CHILD_QUESTION)) return !isBbChildPromptOfAnyKind(english) && this.childToolName(element, english) === null;
     if (element.matches(CHILD_PROMPT_SELECTOR)) {
       const card = childCard(element);
+      const kind = card === null ? null : childCardKind(card);
+      // A tool call's card without a reason: the tool's running label,
+      // built from the tool the card asks for (#379), and so the same
+      // prompt beside the child's title without its card (#384); any
+      // other card (a question, a plugin's request) shows it is not.
+      const label = card !== null && kind === "tool" && this.askedToolLabel(card, english) !== null;
+      if (card !== null && english.startsWith(RUNNING_TOOL)) this.noteChildToolPrompt(element, english, label);
+      if (label) return false;
       // Beside a plugin's request for an agent's question bb writes the
       // request's title (`Fm`), as its shell does (#359).
       if (card?.matches(QUESTION_SHELL_SELECTOR) === true) return !this.questionShellByBb(card);
-      const kind = card === null ? null : childCardKind(card);
       if (card === null || kind === null) return false;
       // A question that reads like bb's prompt ("User answer requested")
       // is the agent's where the card asks it: its `legend` holds each
       // question as written.
       if (kind === "question" && [...card.querySelectorAll(QUESTION_LEGEND)].some((legend) => legend.textContent === english)) {
         return true;
-      }
-      // A tool call's card without a reason: the tool's running label,
-      // built from the tool the card asks for (#379), and so the same
-      // prompt beside the child's title without its card (#384).
-      if (english.startsWith(RUNNING_TOOL)) {
-        const label = kind === "tool" && this.askedToolLabel(card, english) !== null;
-        this.noteChildToolPrompt(element, english, label);
-        if (label) return false;
       }
       return !isBbChildPrompt(english, kind);
     }

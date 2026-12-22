@@ -799,6 +799,44 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
       expect(byId("odd").textContent).toBe("Claude Code API retry a/3 after 1000ms: unknown");
     });
 
+    it("keeps a model without bb harness's provider before it, a value on two lines, and a count with a sign", () => {
+      start(
+        at("bare", "Model gpt-5 is not available", 1) +
+          at("lines", "Model outage\ntrace is not available", 2) +
+          at("sign", "Claude Code API retry -1/3 after -100ms: unknown", 3) +
+          at("slashes", "Model openrouter/anthropic/claude is not available", 4),
+      );
+      expect(byId("bare").textContent).toBe("Model gpt-5 is not available");
+      expect(byId("lines").textContent).toBe("Model outage\ntrace is not available");
+      expect(byId("sign").textContent).toBe("Claude Code API retry -1/3 after -100ms: unknown");
+      expect(byId("slashes").textContent).toBe(notice("Model openrouter/anthropic/claude is not available", ["openrouter/anthropic/claude"]));
+    });
+
+    it("reads an ACP agent's message nested in another's stderr as the outer one's stderr", () => {
+      const nested = 'ACP agent "node" exited unexpectedly: ACP agent "wrapper" exited unexpectedly (code 2): err';
+      const negative = 'ACP agent "node" exited unexpectedly (code -1)';
+      start(at("nested", nested, 1) + at("negative", negative, 2));
+      expect(byId("nested").textContent).toBe(notice(nested, ["node", 'ACP agent "wrapper" exited unexpectedly (code 2): err']));
+      expect(byId("negative").textContent).toBe(notice(negative, ["node", "-1"]));
+    });
+
+    it("reads bb's status after a message that ends in a space, in the row's title", () => {
+      const message = 'ACP agent "acp" exited unexpectedly (code 2): oops ';
+      start(row("e", message, { rowId: ERROR, decorations: [[errorStatus("e"), "(error)"]] }));
+      const translated = notice(message, ["acp", "2", "oops "]);
+      expect(byId("e").textContent).toBe(translated);
+      expect(titleOf("e")).toBe(joinSummaryStatus(translated, errorWord()));
+    });
+
+    it("reads a stderr of repeated marks, the opening one too, in one way, quickly", () => {
+      const head = 'ACP agent "opencode" exited unexpectedly (code 1): ';
+      const tail = 'x" exited unexpectedly (code oops): '.repeat(3200);
+      const begun = performance.now();
+      start(withDetail(at("long", "Provider error", 1), "long", `${head}${tail}`));
+      expect(performance.now() - begun).toBeLessThan(2000);
+      expect(byId("long-detail").textContent).toBe(notice(`${head}${tail}`, ["opencode", "1", tail]));
+    });
+
     it("reads an exit code as digits only, and a long stderr of repeated marks in one way, quickly", () => {
       const agent = "opencode acp";
       const marks = `${"x): ".repeat(3000)}end`;
@@ -943,6 +981,35 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
       expect(detailOf("message")).toBe(detail);
     });
 
+    it.each([
+      ["data-bb-i18n-skip", 'data-bb-i18n-skip=""'],
+      ["data-bb-ru-skip", 'data-bb-ru-skip=""'],
+      ["data-markdown-preview", 'data-markdown-preview=""'],
+      ["contenteditable", 'contenteditable="true"'],
+    ])("keeps a body marked %s itself protected", (_, mark) => {
+      const detail = "Please retry the thread to continue.";
+      start(errorRow("e", "Provider error", detail).replace('<pre id="e-detail"', `<pre id="e-detail" ${mark}`));
+      expect(detailOf("e")).toBe(detail);
+    });
+
+    it("reads the body again when bb adds a text to it or takes one out, and our words back where bb moves them", async () => {
+      const detail = "Please retry the thread to continue.";
+      start(errorRow("one", "Provider error", detail) + errorRow("two", "Provider error", detail, `${ERROR}1`) + `<div id="plain"></div>`);
+      expect(detailOf("one")).toBe(bbWord(detail));
+      byId("one-detail").append(" More.");
+      await settle();
+      expect(detailOf("one")).toBe(`${detail} More.`);
+      byId("one-detail").lastChild!.remove();
+      await settle();
+      expect(detailOf("one")).toBe(bbWord(detail));
+      byId("two-detail").firstChild!.textContent = "Model vendor/foo is not available";
+      await settle();
+      expect(detailOf("two")).toBe(notice("Model vendor/foo is not available", ["vendor/foo"]));
+      byId("plain").append(byId("two-detail").firstChild!);
+      await settle();
+      expect(byId("plain").textContent).toBe(translateValue(dictionary, "Model vendor/foo is not available", templates) ?? "Model vendor/foo is not available");
+    });
+
     it("keeps the detail of another row protected", () => {
       const detail = "Please retry the thread to continue.";
       start(
@@ -1053,6 +1120,21 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
       await settle();
       expect(byId("row").textContent).toBe("Running mcp__notes");
       expect(byId("toggle").textContent).toBe("Running mcp__notes");
+    });
+
+    it("gives the label up once a question card of the child asks the same words", async () => {
+      const question = `<section data-testid="user-question-banner" data-presentation="inline" class="flex min-h-0 flex-col"><div><div data-question-form=""><fieldset><legend class="sr-only">Running mcp__notes</legend><div data-markdown-preview=""><p>Running mcp__notes</p></div></fieldset></div></div></section>`;
+      start(`<div id="body">${panelOf("thr_child", "Quartz", "Running mcp__notes", toolCard("mcp__notes"))}</div>`);
+      expect(byId("prompt").textContent).toBe(label());
+      byId("body").innerHTML = panelOf("thr_child", "Quartz", "Running mcp__notes", question);
+      await settle();
+      expect(byId("prompt").textContent).toBe("Running mcp__notes");
+      byId("body").innerHTML = folded("Quartz", [["row", "thr_child", "Quartz", "Running mcp__notes"]]);
+      await settle();
+      for (const id of ["row", "toggle"]) {
+        expect(byId(id).textContent, id).toBe("Running mcp__notes");
+        expect(byId(id).getAttribute("title"), id).toBe("Running mcp__notes");
+      }
     });
 
     it("keeps bb's own prompts and the agent's question as before", async () => {

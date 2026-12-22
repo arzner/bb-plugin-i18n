@@ -330,7 +330,7 @@
 | Machine name | 머신 이름 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | 머신 이름 또는 ID(기본값은 서버 또는 첫 번째 온라인 머신) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | 머신 운영 체제 | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
-| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | 머신 보존으로 이번 턴이 중단됩니다. 이 결과는 성공적인 완료가 아닙니다. 머신이 다시 시작되면 새 턴으로 계속하세요. |  | `src/bb-0.52-notices.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | 머신 보존으로 이번 턴이 중단됩니다. 이 결과는 성공적인 완료가 아닙니다. 머신이 재개되면 새 턴으로 계속하세요. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | 머신 제거 진행 중 | plugin-frontend (removing, text) | `src/bb-0.51-04.json` |
 | Machine removed | 머신 제거됨 | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-04.json` |
 | Machine setup cancelled | 머신 설정 취소됨 | AddMachineDialog (text) | `src/bb-0.51-04.json` |

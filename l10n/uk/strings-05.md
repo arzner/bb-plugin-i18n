@@ -266,7 +266,7 @@
 | The author catalog is not available. | Каталог автора недоступний. | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | Плагін bb account вимкнено. | plugin connect (lead) | `src/bb-0.52-04.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | Плагін bb account вимкнено. Увімкни його в розділі «Плагіни» й спробуй ще раз. | plugin connect (text) | `src/bb-0.52-04.json` |
-| The bb server restarted before the thread started. Send a message to try again. | Сервер bb перезапустився до запуску треда. Надішли повідомлення, щоб спробувати знову. |  | `src/bb-0.52-notices.json` |
+| The bb server restarted before the thread started. Send a message to try again. | Сервер bb перезапустився до запуску треду. Надішли повідомлення, щоб спробувати знову. |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | Браузер не може перетворити зображення з буфера обміну | index (text) | `src/bb-0.51-06.json` |
 | The browser cannot encode the clipboard image | Браузер не може закодувати зображення з буфера обміну | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | Браузер не зміг завантажити цю сторінку. Спробуй перезавантажити її або відкрити в зовнішній програмі. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
@@ -522,7 +522,7 @@
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 | Thread restored | Тред відновлено | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread rollback failed | Не вдалося відкотити тред |  | `src/bb-0.52-05.json` |
-| Thread start was interrupted | Запуск треда перервано |  | `src/bb-0.52-notices.json` |
+| Thread start was interrupted | Запуск треду перервано |  | `src/bb-0.52-notices.json` |
 | Thread starting | Запуск треду | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | Тред зупиняється | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | Сховище треду | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |

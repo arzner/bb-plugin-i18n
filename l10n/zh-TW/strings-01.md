@@ -455,7 +455,7 @@
 | BB request timed out after 1 second. | bb 請求在 1 秒後逾時。 |  | `src/bb-0.52-templates.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb 已儲存配對，但 getbb.app 尚未傳回你的帳號。bb 會繼續重試。 | plugin bb-account (profile\_unavailable) | `src/bb-0.51-10.json` |
 | bb update | bb 更新 | SidebarUpdatesBadge (aria-label) | `src/bb-0.51-07.json` |
-| bb will resume the thread shortly. | bb 即將恢復對話。 |  | `src/bb-0.52-notices.json` |
+| bb will resume the thread shortly. | bb 即將繼續對話。 |  | `src/bb-0.52-notices.json` |
 | BB worktrees | BB 工作樹 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | BB worktrees are the managed checkouts BB tracks. Other worktrees were added to the same repositories outside BB, for example by agents running git worktree add. Projects with a source here are included even when they have no worktrees. These counts are separate from thread files. | BB 工作樹是 BB 追蹤的受管工作副本。其他工作樹是在 BB 之外新增到同一存放庫的，例如代理程式執行 git worktree add 新增的。在此有來源的專案即使沒有工作樹也會列出。這些計數與對話檔案分開統計。 | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | bb · project | bb · 專案 | plugin skills (bb-project) | `src/bb-0.51-07.json` |

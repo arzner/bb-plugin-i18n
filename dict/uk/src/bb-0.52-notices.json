@@ -13,7 +13,7 @@
  },
  {
   "en": "Thread start was interrupted",
-  "uk": "Запуск треда перервано"
+  "uk": "Запуск треду перервано"
  },
  {
   "en": "Thread interrupted because bb restarted",
@@ -129,11 +129,11 @@
  },
  {
   "en": "bb lost the answer to the thread start and the machine is not running it. Send a message to try again.",
-  "uk": "bb втратив відповідь на запуск треда, а машина його не виконує. Надішли повідомлення, щоб спробувати знову."
+  "uk": "bb втратив відповідь на запуск треду, а машина його не виконує. Надішли повідомлення, щоб спробувати знову."
  },
  {
   "en": "The bb server restarted before the thread started. Send a message to try again.",
-  "uk": "Сервер bb перезапустився до запуску треда. Надішли повідомлення, щоб спробувати знову."
+  "uk": "Сервер bb перезапустився до запуску треду. Надішли повідомлення, щоб спробувати знову."
  },
  {
   "en": "Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes.",
@@ -149,7 +149,7 @@
  },
  {
   "en": "Claude Code exhausted structured output retries.",
-  "uk": "Claude Code вичерпав повтори структурованого виводу."
+  "uk": "Claude Code вичерпав спроби отримати структурований вивід."
  },
  {
   "en": "Claude Code reached the maximum number of turns.",

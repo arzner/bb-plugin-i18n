@@ -149,7 +149,7 @@
  },
  {
   "en": "Claude Code exhausted structured output retries.",
-  "pt-BR": "O Claude Code esgotou as novas tentativas de saída estruturada."
+  "pt-BR": "O Claude Code esgotou as tentativas de saída estruturada."
  },
  {
   "en": "Claude Code reached the maximum number of turns.",

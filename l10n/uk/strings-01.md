@@ -446,7 +446,7 @@
 | BB is retrying the cleanup | BB повторює очищення | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | bb keeps the token; the agent never sees it. | Токен зберігає bb; агент його ніколи не бачить. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | bb kept running the version it had before. | bb продовжив працювати на попередній версії. | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
-| bb lost the answer to the thread start and the machine is not running it. Send a message to try again. | bb втратив відповідь на запуск треда, а машина його не виконує. Надішли повідомлення, щоб спробувати знову. |  | `src/bb-0.52-notices.json` |
+| bb lost the answer to the thread start and the machine is not running it. Send a message to try again. | bb втратив відповідь на запуск треду, а машина його не виконує. Надішли повідомлення, щоб спробувати знову. |  | `src/bb-0.52-notices.json` |
 | bb MCP connections | MCP-підключення bb | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | bb notifications are working | Сповіщення bb працюють | plugin push-notifications (title) | `src/bb-0.51-11.json` |
 | BB Official | *kept in English on purpose* | OnboardingFirstRun, ToolsView, marketplace +3 (text, displayName, label +1) | `src/bb-0.51-01.json` |
@@ -705,7 +705,7 @@
 | Claude Code could not read this account's plan usage. | Claude Code не зміг прочитати використання тарифу цього облікового запису. | plugin provider-claude-code (message) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. Showing last update. | Claude Code не зміг прочитати використання тарифу цього облікового запису. Показано останнє оновлення. |  | `core.json` |
 | Claude Code exceeded the configured budget. | Claude Code перевищив заданий бюджет. |  | `src/bb-0.52-notices.json` |
-| Claude Code exhausted structured output retries. | Claude Code вичерпав повтори структурованого виводу. |  | `src/bb-0.52-notices.json` |
+| Claude Code exhausted structured output retries. | Claude Code вичерпав спроби отримати структурований вивід. |  | `src/bb-0.52-notices.json` |
 | Claude Code failed during execution. | Claude Code завершився з помилкою під час виконання. |  | `src/bb-0.52-notices.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code увійшов з API-ключем, через хмарного провайдера або з токеном \`claude setup-token\`, а так використання за планом прочитати не можна. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code увійшов з API-ключем, через хмарного провайдера або з токеном \`claude setup-token\`, а так використання за планом прочитати не можна. Показано останнє оновлення. |  | `core.json` |

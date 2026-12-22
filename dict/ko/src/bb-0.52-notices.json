@@ -117,7 +117,7 @@
  },
  {
   "en": "bb will resume the thread shortly.",
-  "ko": "bb가 곧 스레드를 다시 시작합니다."
+  "ko": "bb가 곧 스레드를 재개합니다."
  },
  {
   "en": "Provider stopped sending progress while the thread was running",
@@ -137,7 +137,7 @@
  },
  {
   "en": "Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes.",
-  "ko": "머신 보존으로 이번 턴이 중단됩니다. 이 결과는 성공적인 완료가 아닙니다. 머신이 다시 시작되면 새 턴으로 계속하세요."
+  "ko": "머신 보존으로 이번 턴이 중단됩니다. 이 결과는 성공적인 완료가 아닙니다. 머신이 재개되면 새 턴으로 계속하세요."
  },
  {
   "en": "Claude Code failed during execution.",

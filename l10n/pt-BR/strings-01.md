@@ -707,7 +707,7 @@
 | Claude Code could not read this account's plan usage. | O Claude Code não conseguiu ler o uso do plano desta conta. | plugin provider-claude-code (message) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. Showing last update. | O Claude Code não conseguiu ler o uso do plano desta conta. Mostrando a última atualização. |  | `core.json` |
 | Claude Code exceeded the configured budget. | O Claude Code excedeu o orçamento configurado. |  | `src/bb-0.52-notices.json` |
-| Claude Code exhausted structured output retries. | O Claude Code esgotou as novas tentativas de saída estruturada. |  | `src/bb-0.52-notices.json` |
+| Claude Code exhausted structured output retries. | O Claude Code esgotou as tentativas de saída estruturada. |  | `src/bb-0.52-notices.json` |
 | Claude Code failed during execution. | O Claude Code falhou durante a execução. |  | `src/bb-0.52-notices.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | O Claude Code está conectado com uma chave de API, um provedor de nuvem ou um token de \`claude setup-token\`, o que não permite ler o uso do plano. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | O Claude Code está conectado com uma chave de API, um provedor de nuvem ou um token de \`claude setup-token\`, o que não permite ler o uso do plano. Mostrando a última atualização. |  | `core.json` |

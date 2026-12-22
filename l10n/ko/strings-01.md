@@ -455,7 +455,7 @@
 | BB request timed out after 1 second. | bb 요청이 1초 후 시간 초과되었습니다. |  | `src/bb-0.52-templates.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb가 페어링을 저장했지만 getbb.app이 아직 계정을 반환하지 않았습니다. bb가 계속 다시 시도합니다. | plugin bb-account (profile\_unavailable) | `src/bb-0.51-10.json` |
 | bb update | bb 업데이트 | SidebarUpdatesBadge (aria-label) | `src/bb-0.51-07.json` |
-| bb will resume the thread shortly. | bb가 곧 스레드를 다시 시작합니다. |  | `src/bb-0.52-notices.json` |
+| bb will resume the thread shortly. | bb가 곧 스레드를 재개합니다. |  | `src/bb-0.52-notices.json` |
 | BB worktrees | BB 워크트리 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | BB worktrees are the managed checkouts BB tracks. Other worktrees were added to the same repositories outside BB, for example by agents running git worktree add. Projects with a source here are included even when they have no worktrees. These counts are separate from thread files. | BB 워크트리는 BB가 추적하는 관리형 작업 사본입니다. 기타 워크트리는 에이전트가 git worktree add를 실행하는 식으로 BB 밖에서 같은 리포지토리에 추가된 것입니다. 여기에 소스가 있는 프로젝트는 워크트리가 없어도 포함됩니다. 이 개수는 스레드 파일과 별개입니다. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | bb · project | bb · 프로젝트 | plugin skills (bb-project) | `src/bb-0.51-07.json` |
