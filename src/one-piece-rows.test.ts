@@ -274,6 +274,21 @@ describe.each(REGISTRY)("timeline rows of one piece in %s (#358)", (locale) => {
       expect(titleOf("t")).toBe("Running mcp__notes");
     });
 
+    it("reads the row again when bb adds its icon beside the title", async () => {
+      const description = "Waiting for PostgreSQL to be ready";
+      const outside = translateValue(dictionary, description, templates);
+      expect(outside, description).not.toBeNull();
+      start(row("c", description, { icon: null }));
+      expect(byId("c").textContent).toBe(outside);
+      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      icon.setAttribute("data-icon", "Terminal");
+      icon.setAttribute("data-icon-root", "");
+      byId("c-title").before(icon);
+      await settle();
+      expect(byId("c").textContent).toBe(description);
+      expect(titleOf("c")).toBe(description);
+    });
+
     it("keeps a description that reads like a tool's label in a command's row (its icon `Terminal`)", () => {
       start(row("c", "Running tests") + row("ran", "Ran mcp__notes"));
       expect(byId("c").textContent).toBe("Running tests");

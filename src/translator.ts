@@ -1854,6 +1854,8 @@ export class Translator {
           this.queueLabelledMenus(added);
           this.queueUsagePanel(added, true);
           if (places !== null) this.queueProviderNotice(added, true);
+          // A timeline row's leading icon bb added beside its title (#358).
+          if (added.nodeType === Node.ELEMENT_NODE) this.queueIconRow(added as Element);
         }
         if (record.removedNodes.length > 0) {
           places?.touched(record.target);
@@ -2318,7 +2320,6 @@ export class Translator {
     this.rereadChildPrompt(element);
     this.rereadQuestionShell(element);
     this.rereadWorkflowPhases(element);
-    this.queueIconRow(element);
 
     const walker = element.ownerDocument.createTreeWalker(
       element,
