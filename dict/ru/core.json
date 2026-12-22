@@ -1248,6 +1248,10 @@
     "ru": "Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском, бразильском португальском, корейском или традиционном китайском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются."
   },
   {
+    "en": "bb interface translation: dictionary state and untranslated strings",
+    "ru": "Перевод интерфейса bb: состояние словарей и непереведённые строки"
+  },
+  {
     "en": "Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.",
     "ru": "Интерфейс bb на русском, немецком, упрощённом китайском, японском, украинском, испанском, бразильском португальском или корейском: меню, настройки, диалоги и встроенные плагины. Офлайн-словари; переписка, код и то, что ты вводишь, не затрагиваются."
   },

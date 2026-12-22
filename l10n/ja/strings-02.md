@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not list the machines. | マシンを一覧表示できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not load machine variables. Try refreshing this page. | マシンの変数を読み込めませんでした。このページを再読み込みしてみてください。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
+| Could not load models. | モデルを読み込めませんでした。 | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-02.json` |
+| Could not load phone pairing: | スマートフォンのペアリングを読み込めませんでした： | plugin connect (text) | `src/bb-0.52-03.json` |
+| Could not load plugin settings. | プラグイン設定を読み込めませんでした。 | ToolsView (text) | `src/bb-0.51-02.json` |
+| Could not load the project's execution defaults. | プロジェクトの実行時のデフォルトを読み込めませんでした。 | root-compose (message) | `src/bb-0.51-02.json` |
 | Could not load vaults: | 保管庫を読み込めませんでした： | plugin docs (text) | `src/bb-0.51-07.json` |
 | Could not load worktrees. Select Existing worktree to retry. | ワークツリーを読み込めませんでした。再試行するには「既存のワークツリー」を選んでください。 | plugin environment-git-worktree (text) | `src/bb-0.51-07.json` |
 | Could not load. | 読み込めませんでした。 | index (text) | `src/bb-0.51-02.json` |
@@ -121,6 +127,7 @@
 | Create an isolated Git worktree for your changes. | 変更用に、隔離された Git ワークツリーを作成します。 | plugin environment-git-worktree (description) | `src/bb-0.51-09.json` |
 | Create and change BB plugins and SDK extensions. | BB のプラグインと SDK の拡張機能を作成・変更します。 | plugin bb-guide (description) | `src/bb-0.51-09.json` |
 | Create and improve BB skills. | BB のスキルを作成・改善します。 | plugin bb-guide (description) | `src/bb-0.51-09.json` |
+| Create and manage task-tracker projects, tasks, labels, and comments | タスクトラッカーのプロジェクト、タスク、ラベル、コメントを作成・管理 | plugin tasks (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Create and manage the places where threads run. | スレッドを実行する場所を作成・管理します。 | index, marketplace (description) | `src/bb-0.51-02.json` |
 | Create and manage where threads run, locally or in the cloud. | スレッドを実行する場所（ローカルまたはクラウド）を作成・管理します。 | index, marketplace (description) | `src/bb-0.51-02.json` |
 | Create folder | フォルダーを作成 | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-02.json` |
@@ -310,6 +317,7 @@
 | Discard your edits and load the latest saved file | 編集内容を破棄して、最後に保存されたファイルを読み込む | plugin monaco-editor (title) | `src/bb-0.51-07.json` |
 | Disconnected | 切断 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Discord | *kept in English on purpose* | SettingsView, thread-detail (label, title) | `src/bb-0.51-02.json` |
+| Discover and safely sync Docs vaults | 「ドキュメント」の保管庫を検出し、安全に同期 | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Discover plugins for bb. Install one, or describe your own and build it from a prompt. | bb のプラグインを探しましょう。インストールするか、作りたいプラグインを説明してプロンプトから作成できます。 | plugins-collection-copy (text) | `src/bb-0.51-02.json` |
 | Discovered from | 検出元： | plugin skills (prefix) | `src/bb-0.51-02.json` |
 | Disk space: | *kept in English on purpose* | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -508,6 +516,7 @@
 | Exporting server data | サーバーのデータをエクスポートしています | server-move (text) | `src/bb-0.51-02.json` |
 | Expose | 公開 | plugin connect (text) | `src/bb-0.52-03.json` |
 | Expose a port | ポートを公開 | plugin connect (text) | `src/bb-0.52-03.json` |
+| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | この bb が bb アカウントにサインインしたら、https://\<handle\>.getbb.app で接続できるようにする | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Extensions Page and Plugin Marketplaces | 拡張機能ページとプラグインマーケットプレイス | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Extra High | 最高 | plugin provider-claude-code, plugin provider-codex, plugin provider-pi +1 (label, xhigh) | `src/bb-0.51-02.json` |
 | Extra high | 非常に高い | plugin bb-harness (label) | `src/bb-0.52-02.json` |
@@ -1002,14 +1011,5 @@
 | Included in plugin | プラグインに同梱 | plugin skills (text) | `src/bb-0.51-03.json` |
 | Included plugins cannot be uninstalled. | 同梱のプラグインはアンインストールできません。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Included with | 同梱元： | plugin skills (prefix) | `src/bb-0.51-03.json` |
-| Included with BB | BB に同梱 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Included with BB; disable this plugin instead. | BB に同梱されています。代わりにこのプラグインを無効にしてください。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Incompatible | 互換性なし | ToolsView (label) | `src/bb-0.51-03.json` |
-| Indigo | 藍 | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Info | 情報 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
-| Inherited from | 継承元： | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Inline code | インラインコード | plugin tasks (label) | `src/bb-0.51-08.json` |
-| Inline visualization page | インライン可視化のページ | plugin inline-vis (title) | `src/bb-0.51-08.json` |
-| Inline visualizations | インライン可視化 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

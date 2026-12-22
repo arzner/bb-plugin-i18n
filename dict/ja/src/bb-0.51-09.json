@@ -37,7 +37,7 @@
  },
  {
   "en": "Routes Claude and Codex API traffic across provider account pools.",
-  "ja": "Claude と Codex の API トラフィックを、プロバイダーのアカウントプール間で振り分けます。"
+  "ja": "Claude と Codex の API トラフィックをアカウントプール間で振り分けます。"
  },
  {
   "en": "Row actions",

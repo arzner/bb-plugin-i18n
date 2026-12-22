@@ -2266,6 +2266,70 @@ describe("the descriptions of a plugin's agent tools under Capabilities on its p
   });
 });
 
+describe("the rest of a plugin's Capabilities on its page (#363)", () => {
+  // bb 0.52 lists beside the agent tools a plugin's command with its
+  // summary (`cli.register.summary`, tools/extract-strings.mjs
+  // `isCliCommandSummary`) and bb's own detail of a skill and of a mention
+  // provider (`capabilitySummary.detail`, `isCapabilityDetail`).
+  const summaries = SNAPSHOT.filter(({ as }) => as.includes("cli.register.summary")).map(({ en }) => en);
+  const details = SNAPSHOT.filter(({ as }) => as.includes("capabilitySummary.detail")).map(({ en }) => en);
+
+  it("translates every command summary and detail of bb's snapshot in every language", () => {
+    // A bb release that adds or rewords one fails here until every
+    // language has it.
+    expect(summaries).toEqual(
+      expect.arrayContaining([
+        "Run and inspect durable BB workflows",
+        "Expose this bb at https://<handle>.getbb.app once it is signed in to your bb account",
+        "Reach this bb privately at https://<machine>.<tailnet>.ts.net through Tailscale Serve",
+      ]),
+    );
+    expect(summaries.length).toBeGreaterThanOrEqual(29);
+    expect(details).toEqual(["Skill this plugin adds to your agents"]);
+    for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+      expect([...summaries, ...details].filter((text) => !dictionary[text]), locale).toEqual([]);
+    }
+  });
+
+  it("keeps the summaries out of dict/source/not-ui.json: they are on screen", () => {
+    expect(NOT_UI.filter((text) => summaries.includes(text) || details.includes(text))).toEqual([]);
+  });
+
+  it("keeps the placeholders of an address as written", () => {
+    for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+      expect(dictionary["Expose this bb at https://<handle>.getbb.app once it is signed in to your bb account"], locale).toContain(
+        "https://<handle>.getbb.app",
+      );
+      expect(dictionary["Reach this bb privately at https://<machine>.<tailnet>.ts.net through Tailscale Serve"], locale).toContain(
+        "https://<machine>.<tailnet>.ts.net",
+      );
+    }
+  });
+
+  it("translates this plugin's own command summary in every language", () => {
+    // server.ts registers `bb i18n` with it; bb shows it on this plugin's page.
+    const own = "bb interface translation: dictionary state and untranslated strings";
+    const server = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "server.ts"), "utf8");
+    expect(server).toContain(`summary: ${JSON.stringify(own)}`);
+    for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+      expect(dictionary[own], locale).toBeTruthy();
+    }
+  });
+
+  it("translates a mention provider's detail with its triggers as written", () => {
+    // `Mentions with ${triggers.join(", ")}`: "@" by default, GitHub's "@, #".
+    for (const locale of Object.keys(DICTIONARIES)) {
+      const key = locale as keyof typeof PATTERNS;
+      const matcher = compilePatterns(locale, PATTERNS[key]);
+      for (const triggers of ["@", "@, #", "$, !, ~"]) {
+        const translated = translateValue(DICTIONARIES[key], `Mentions with ${triggers}`, matcher);
+        expect(translated, `${locale} ${triggers}`).not.toBe(`Mentions with ${triggers}`);
+        expect(translated, `${locale} ${triggers}`).toContain(triggers);
+      }
+    }
+  });
+});
+
 describe("the Provider CLIs badge \"2 to fix\" in Settings → Machines → a machine (#168)", () => {
   // bb 0.52.0 renders the count and " to fix" as two text nodes of one badge;
   // " to fix" stays English on its own (dict/exclude.json), so only a row

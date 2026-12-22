@@ -173,6 +173,7 @@
   { "en": "Showing the first {n} rows.", "de": "Die ersten {n} Zeilen werden angezeigt." },
   { "en": "Showing the first {n} columns.", "de": "Die ersten {n} Spalten werden angezeigt." },
   { "en": "Showing the first {n} rows and {n2} columns.", "de": "Die ersten {n} Zeilen und {n2} Spalten werden angezeigt." },
+  { "en": "Mentions with {name}", "de": "Erwähnungen mit {name}" },
   { "en": "{name} CSV preview", "de": "CSV-Vorschau von „{name}“", "place": "csv" },
   { "en": "Show {name} panel", "de": "Bereich „{name}“ anzeigen" },
   { "en": "{name} is offline. Showing last update.", "de": "{name} ist offline. Der letzte Stand wird angezeigt.", "place": "usage-machine" },

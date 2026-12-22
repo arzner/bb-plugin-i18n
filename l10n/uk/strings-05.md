@@ -6,6 +6,34 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Squash merge | Злиття squash | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
+| Squash merging pull request | Злиття пул-реквесту через squash | plugin github-pr-status (squash) | `src/bb-0.51-10.json` |
+| Squash-merge check incomplete; counts may include already-merged commits. | Перевірку squash-злиттів не завершено; лічильники можуть містити вже злиті коміти. | plugin git (text) | `src/bb-0.52-04.json` |
+| Stale worktrees | Застарілі робочі дерева | plugin automations (label) | `src/bb-0.52-04.json` |
+| Star | Додати в обране | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star current draft | Додати поточну чернетку в обране | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star draft | Додати чернетку в обране | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star on GitHub | Поставити зірку на GitHub | plugin github-star (text) | `src/bb-0.51-10.json` |
+| Star prompt | Додати промпт в обране | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
+| Starred | Обране | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Start | Почати | plugin github (text) | `src/bb-0.51-10.json` |
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Почати фонове отримання origin або єдиного віддаленого репозиторію, якщо origin немає, для репозиторію середовища, не частіше ніж раз на 30 секунд для кожного репозиторію. Оновлені гілки надходять через branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
+| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | Почни завдання за своїм столом, а потім перевіряй його звідусіль. Ці параметри можна змінити пізніше в налаштуваннях. | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
+| Start a thread in the active project. | Почати тред в активному проєкті. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Start again | Почати знову | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Запускати Claude Code з інструментами браузера Claude in Chrome. Потрібні розширення Chrome і вхід у claude.ai на хості. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Start fresh context in this thread | Почати свіжий контекст у треді | server (description) | `src/bb-0.52-03.json` |
+| Start from an example | Почати з прикладу | ToolsView (text) | `src/bb-0.51-06.json` |
+| Start from: | Почати з: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
+| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | Починати з облікового запису, чия тижнева квота скидається найраніше, щоб її використали, поки вона не згоріла. Облікові записи з невідомим часом скидання йдуть останніми. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | Починати з облікового запису з найменшою кількістю активних розмов, а далі — з того, у якого лишилося найбільше тижневої квоти. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start side chat | Почати бічний чат | plugin side-chat (title) | `src/bb-0.51-10.json` |
+| Start terminal | Запустити термінал | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
+| Start thread | Почати тред | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
+| Start using bb | Почати роботу з bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
+| Start voice input | Почати голосове введення | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-06.json` |
+| Start voice input · Right-click for voice preferences | Почати голосове введення · Клацни правою кнопкою для налаштувань голосу | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Start writing… | Почни писати… | plugin docs (placeholder) | `src/bb-0.51-10.json` |
 | Started | Почато | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Started background command | Фонову команду запущено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Started workflow | Робочий процес запущено | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |

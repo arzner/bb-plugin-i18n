@@ -6,6 +6,34 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Split right | 向右分割 |  | `src/bb-0.52-templates.json` |
+| Split sizes must match its child count | 分割畫面尺寸數量必須與其子項數量一致 | index (message) | `src/bb-0.51-06.json` |
+| Split sizes must sum to 1 | 分割畫面尺寸之和必須為 1 | index (message) | `src/bb-0.51-06.json` |
+| Split top | 向上分割 |  | `src/bb-0.52-templates.json` |
+| Splits for everyone | 人人可用的分割畫面 | SettingsView (headline) | `src/bb-0.51-06.json` |
+| Spread load | 分散負載 | plugin account-pool (spread) | `src/bb-0.52-04.json` |
+| Squash merge | Squash 合併 | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
+| Squash merging pull request | 正在 Squash 合併 Pull Request | plugin github-pr-status (squash) | `src/bb-0.51-10.json` |
+| Squash-merge check incomplete; counts may include already-merged commits. | Squash 合併檢查未完成；計數可能包含已合併的提交。 | plugin git (text) | `src/bb-0.52-04.json` |
+| Stale worktrees | 過時的工作樹 | plugin automations (label) | `src/bb-0.52-04.json` |
+| Star | 收藏 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star current draft | 收藏目前草稿 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star draft | 收藏草稿 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star on GitHub | 在 GitHub 上加星號 | plugin github-star (text) | `src/bb-0.51-10.json` |
+| Star prompt | 收藏提示詞 | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
+| Starred | 已收藏 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Start | 開始 | plugin github (text) | `src/bb-0.51-10.json` |
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 在背景為環境的存放庫取得 origin（沒有 origin 時取得唯一的遠端存放庫），每個存放庫每 30 秒最多一次。重新整理後的分支透過 branches 提供。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
+| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | 在辦公桌前開始任務，然後隨時隨地檢視進度。稍後可在設定中變更。 | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
+| Start a thread in the active project. | 在使用中的專案中開始一個對話。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Start again | 重新開始 | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | 啟動 Claude Code 時附帶 Claude in Chrome 瀏覽器工具。需要在主機上安裝 Chrome 擴充功能並登入 claude.ai。 | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Start fresh context in this thread | 在此對話中開始全新的上下文 | server (description) | `src/bb-0.52-03.json` |
+| Start from an example | 從範例開始 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Start from: | 起點： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
+| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 從每週配額最快重設的帳號開始，讓配額在失效前用掉。重設時間不明的帳號排在最後。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | 從進行中對話最少的帳號開始，其次是每週配額剩餘最多的帳號。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start side chat | 開始側邊對話 | plugin side-chat (title) | `src/bb-0.51-10.json` |
 | Start terminal | 啟動終端機 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
 | Start thread | 開始對話 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
 | Start using bb | 開始使用 bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |

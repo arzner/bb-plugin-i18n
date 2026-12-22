@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to remove section. | Abschnitt konnte nicht entfernt werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Failed to remove source. | Quelle konnte nicht entfernt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
+| Failed to rename | Umbenennen fehlgeschlagen |  | `core.json` |
+| Failed to rename section. | Abschnitt konnte nicht umbenannt werden. |  | `src/bb-0.50-08.json` |
+| Failed to rename terminal. | Terminal konnte nicht umbenannt werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to rename thread. | Thread konnte nicht umbenannt werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
+| Failed to reorder pinned thread. | Reihenfolge des angehefteten Threads konnte nicht geändert werden. | plugin thread-list (fallbackMessage) | `src/bb-0.50-35.json` |
+| Failed to reorder pinned threads. | Angeheftete Threads konnten nicht umsortiert werden. |  | `src/bb-0.50-08.json` |
+| Failed to reorder project. | Projekt konnte nicht umsortiert werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to reorder queued message | Nachricht in der Warteschlange konnte nicht verschoben werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to reorder queued message. | Nachricht in der Warteschlange konnte nicht verschoben werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to resolve pending interaction | Ausstehende Interaktion konnte nicht aufgelöst werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
@@ -481,6 +490,9 @@
 | Insert | Einfügen | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.50-28.json` |
 | inside threads, and retryable host RPCs. | innerhalb von Threads und wiederholbare Host-RPCs. |  | `src/bb-0.50-09.json` |
 | Inspect advisor configuration and review history | Konfiguration von Advisor und Review-Verlauf ansehen |  | `src/bb-0.50-09.json` |
+| Inspect and change the sidebar thread list's layout preferences | Layout-Einstellungen der Thread-Liste in der Seitenleiste ansehen und ändern | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage an environment's GitHub pull request | Den GitHub-Pull-Request einer Umgebung ansehen und verwalten | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage automations (scheduled agent/script runs) | Automatisierungen (geplante Läufe von Agents oder Skripten) ansehen und verwalten | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage BB through the CLI. | BB über die CLI untersuchen und verwalten. | plugin bb-guide (description) | `src/bb-0.50-35.json` |
 | Inspect BB Pi provider support for message editing and context compaction. | Unterstützung des BB-Pi-Anbieters für das Bearbeiten von Nachrichten und das Komprimieren des Kontexts prüfen. |  | `src/bb-0.50-09.json` |
 | Inspect machine storage and automatically archive or delete old threads. | Prüfe den Speicher der Rechner und archiviere oder lösche alte Threads automatisch. |  | `src/bb-0.50-27.json` |
@@ -488,6 +500,7 @@
 | Inspect or change global and per-host limits on concurrently running BB threads. | Globale und Host-spezifische Limits für gleichzeitig laufende BB-Threads ansehen oder ändern. |  | `src/bb-0.50-09.json` |
 | Inspect or control the computers bb runs on. | Die Computer prüfen oder steuern, auf denen bb läuft. | index, marketplace (description) | `src/bb-0.50-04.json` |
 | Inspect or manage BB state with the bb CLI; use for BB commands and configuration. | BB-Status mit der bb CLI ansehen oder verwalten; für BB-Befehle und Konfiguration. |  | `src/bb-0.50-09.json` |
+| Inspect storage and manage thread retention (JSON output) | Speicher prüfen und die Aufbewahrung von Threads verwalten (Ausgabe als JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Installieren | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.50-16.json` |
 | Install a compatible version. | Installiere eine kompatible Version. | ToolsView (text) | `src/bb-0.50-03.json` |
 | Install a version compatible with this bb. | Installiere eine Version, die mit diesem bb kompatibel ist. |  | `src/bb-0.50-09.json` |
@@ -628,7 +641,7 @@
 | Keep using | Weiter verwenden | ToolsView (text) | `src/bb-0.50-25.json` |
 | Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover. | Das aktuelle Konto weiter nutzen, bis es sich einem Limit nähert oder ausfällt, dann in der Liste weitergehen. Frühere Konten werden nicht wieder genutzt, wenn sie sich erholen. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Keep waiting | Weiter warten | ServerMoveOverlayController (text) | `src/bb-0.50-19.json` |
-| Keep warm worktrees ready for new threads | Vorbereitete Worktrees für neue Threads bereithalten | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
+| Keep warm worktrees ready for new threads | Vorbereitete Worktrees für neue Threads bereithalten | plugin environment-git-worktree (cli.register.summary) | `src/bb-0.51.json` |
 | Keeping and deleting data | Daten aufbewahren und löschen |  | `src/bb-0.50-09.json` |
 | Keeps selected macOS and Windows hosts awake while bb is running. | Hält ausgewählte macOS- und Windows-Hosts wach, solange bb läuft. | marketplace, plugin keep-awake (description, manifest.description) | `src/bb-0.50-27.json` |
 | Keeps selected macOS hosts awake while bb is running. | Hält ausgewählte macOS-Hosts wach, solange bb läuft. |  | `src/bb-0.50-09.json` |
@@ -685,6 +698,7 @@
 | Less memory and bandwidth: | Weniger Arbeitsspeicher und Bandbreite: |  | `src/bb-0.50-09.json` |
 | Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Lässt jeden Anbieter dem Nutzer eine Multiple-Choice-Frage stellen, so wie es AskUserQuestion in Claude Code nativ tut. | marketplace, plugin ask-user-question (description, manifest.description) | `src/bb-0.50-26.json` |
 | Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions. | Lässt BB den integrierten Browser und Browser auf verbundenen Rechnern steuern, mit eingebetteten Vorschauen für Headless-Sitzungen. | marketplace, plugin browser-automation (description, manifest.description) | `src/bb-0.50-26.json` |
+| Let ChatGPT, Claude and other MCP clients control this bb | ChatGPT, Claude und andere MCP-Clients dieses bb steuern lassen | plugin mcp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Light | Hell | SettingsView, plugin theme-preview (label, light, text) | `src/bb-0.50-22.json` |
 | Limited by a parent thread | Durch einen übergeordneten Thread eingeschränkt | plugin push-notifications (text) | `src/bb-0.50-32.json` |
 | Limited by an ancestor thread | Durch einen Vorgänger-Thread eingeschränkt | plugin push-notifications (text) | `src/bb-0.50-32.json` |
@@ -908,7 +922,11 @@
 | Making a code… | Code wird erstellt… | SettingsView (text) | `src/bb-0.52-01.json` |
 | Manage | Verwalten | plugin mcp-gateway, plugin tasks (text) | `src/bb-0.50-01.json` |
 | Manage bb and provider CLI updates across all machines. | Updates von bb und Anbieter-CLIs auf allen Rechnern verwalten. |  | `src/bb-0.50-09.json` |
+| Manage bb cloud AI for titles, commit messages, and voice input | bb cloud AI für Titel, Commit-Nachrichten und Spracheingabe verwalten | plugin bb-ai (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage Claude and Codex accounts and inspect the Account Pooler hub | Claude- und Codex-Konten verwalten und den Hub des Account Pooler ansehen | plugin account-pool (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage machines in bb | Rechner in bb verwalten |  | `src/bb-0.50-09.json` |
+| Manage mobile, web, and desktop notifications | Benachrichtigungen auf Mobilgerät, im Web und auf dem Desktop verwalten | plugin push-notifications (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage pending automatic provider retries | Ausstehende automatische Anbieter-Wiederholungen verwalten | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Verwalte geplante bb-Arbeit über Projekte und Ordner hinweg. Automatisierungen führen wiederkehrende oder einmalige Aufgaben ohne manuelle Prompts aus. | plugin automations (description) | `src/bb-0.50-28.json` |
 | Managed in | Verwaltet in | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 | Manual | Manuell | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.50-34.json` |
@@ -992,23 +1010,5 @@
 | Message not found | Nachricht nicht gefunden | thread-detail (text) | `src/bb-0.50-23.json` |
 | Message queue edge cases: | Randfälle der Nachrichten-Warteschlange: |  | `src/bb-0.50-09.json` |
 | Message this thread | Diesem Thread schreiben |  | `src/bb-0.50-09.json` |
-| Messaged agent | Nachricht an Agent gesendet | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-36.json` |
-| Messages | Nachrichten |  | `src/claude-code-context.json` |
-| Messages above send together | Die Nachrichten oben werden zusammen gesendet | QueuedMessagesList (aria-label, text) | `src/bb-0.50-19.json` |
-| messages queued after you press Stop are sent instead of held, a queued message can no longer jump ahead of one that's still sending, and messages and child-thread notices that arrive while a thread compacts wait instead of failing. | Nachrichten, die nach dem Drücken von „Stoppen“ in die Warteschlange kommen, werden gesendet statt zurückgehalten, eine Nachricht in der Warteschlange kann keine noch sendende mehr überholen, und Nachrichten und Hinweise von Unter-Threads, die während des Komprimierens eines Threads eintreffen, warten, statt fehlzuschlagen. |  | `src/bb-0.50-09.json` |
-| Messaging agent | Schreibt Agent | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.50-36.json` |
-| Meta (Muse subscription) | Meta (Abo für Muse) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
-| Meta device authorization expired. Please restart login. | Geräteautorisierung für Meta abgelaufen. Starte die Anmeldung neu. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Meta login was denied. | Anmeldung bei Meta wurde abgelehnt. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Metadata | Metadaten | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Metered fallback stored in the Account Pooler's protected secret directory. | Kostenpflichtiger Ersatz, gespeichert im geschützten Secret-Verzeichnis von Account Pooler. | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Metered fallback, never routes first | Kostenpflichtiger Ersatz, wird nie zuerst verwendet | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Method not allowed. | Methode nicht erlaubt. | plugin mcp-gateway, plugin mcp (message) | `src/bb-0.50-35.json` |
-| Microphone | Mikrofon | MicrophonePreferences, SettingsView, plugin-frontend +1 (aria-label, text, title) | `src/bb-0.50-16.json` |
-| Microphone devices unavailable | Mikrofongeräte nicht verfügbar | thread-and-compose (text) | `src/bb-0.50-16.json` |
-| Microphone disconnected during recording. Choose another microphone. | Das Mikrofon wurde während der Aufnahme getrennt. Wähle ein anderes Mikrofon. | thread-and-compose (text) | `src/bb-0.50-16.json` |
-| Microphone disconnected. Switching to an available microphone… | Mikrofon getrennt. Wechsel zu einem verfügbaren Mikrofon… | thread-and-compose (text) | `src/bb-0.50-16.json` |
-| Microphone is already in use | Das Mikrofon wird bereits verwendet |  | `src/bb-0.50-09.json` |
-| Microphone is not providing audio. Check your microphone or choose another. | Das Mikrofon liefert keinen Ton. Prüfe dein Mikrofon oder wähle ein anderes. | thread-and-compose (text) | `src/bb-0.50-16.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,34 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Split right | Dividir à direita |  | `src/bb-0.52-templates.json` |
+| Split sizes must match its child count | Os tamanhos da divisão devem corresponder ao número de filhos | index (message) | `src/bb-0.51-06.json` |
+| Split sizes must sum to 1 | Os tamanhos da divisão devem somar 1 | index (message) | `src/bb-0.51-06.json` |
+| Split top | Dividir acima |  | `src/bb-0.52-templates.json` |
+| Splits for everyone | Divisões para todos | SettingsView (headline) | `src/bb-0.51-06.json` |
+| Spread load | Dividir carga | plugin account-pool (spread) | `src/bb-0.52-04.json` |
+| Squash merge | Mesclar com squash | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
+| Squash merging pull request | Mesclando o pull request com squash | plugin github-pr-status (squash) | `src/bb-0.51-10.json` |
+| Squash-merge check incomplete; counts may include already-merged commits. | Verificação de squash merge incompleta; as contagens podem incluir commits já mesclados. | plugin git (text) | `src/bb-0.52-04.json` |
+| Stale worktrees | Worktrees obsoletos | plugin automations (label) | `src/bb-0.52-04.json` |
+| Star | Marcar com estrela | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star current draft | Marcar rascunho atual com estrela | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star draft | Marcar rascunho com estrela | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star on GitHub | Dar estrela no GitHub | plugin github-star (text) | `src/bb-0.51-10.json` |
+| Star prompt | Marcar prompt com estrela | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
+| Starred | Com estrela | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Start | Iniciar | plugin github (text) | `src/bb-0.51-10.json` |
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Iniciar uma busca em segundo plano do origin, ou do único remoto quando não há origin, para o repositório de um ambiente, no máximo uma vez a cada 30 segundos por repositório. As branches atualizadas chegam por branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
+| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | Comece uma tarefa na sua mesa e acompanhe de qualquer lugar. Altere isto depois em Ajustes. | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
+| Start a thread in the active project. | Iniciar uma conversa no projeto ativo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Start again | Começar de novo | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Iniciar o Claude Code com as ferramentas de navegador do Claude in Chrome. Precisa da extensão do Chrome e de login no claude.ai no host. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
+| Start fresh context in this thread | Iniciar novo contexto nesta conversa | server (description) | `src/bb-0.52-03.json` |
+| Start from an example | Começar por um exemplo | ToolsView (text) | `src/bb-0.51-06.json` |
+| Start from: | Começar de: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
+| Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | Começar pela conta cuja cota semanal é redefinida primeiro, para que ela seja usada antes de se perder. Contas sem redefinição conhecida vão por último. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | Começar pela conta com menos conversas ativas e, depois, pela que tem mais cota semanal sobrando. | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Start side chat | Iniciar chat lateral | plugin side-chat (title) | `src/bb-0.51-10.json` |
 | Start terminal | Iniciar terminal | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
 | Start thread | Iniciar conversa | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
 | Start using bb | Começar a usar o bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |

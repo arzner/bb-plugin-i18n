@@ -1,0 +1,137 @@
+[
+ {
+  "en": "Add ACP agents from the official registry",
+  "zh-TW": "從官方登錄庫新增 ACP 代理程式",
+  "context": "plugin:provider-acp/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Browse tracked GitHub repos, issues, and PRs",
+  "zh-TW": "瀏覽追蹤的 GitHub 存放庫、Issue 和 PR",
+  "context": "plugin:github/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Configure global and per-host thread limits",
+  "zh-TW": "設定全域和每部主機的對話上限",
+  "context": "plugin:concurrency-limit/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Configure idle-sleep prevention",
+  "zh-TW": "設定防止閒置睡眠",
+  "context": "plugin:keep-awake/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Configure, build and debug Modal images",
+  "zh-TW": "設定、建置和偵錯 Modal 映像",
+  "context": "plugin:environment-modal-sandbox/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Create and manage task-tracker projects, tasks, labels, and comments",
+  "zh-TW": "建立和管理任務追蹤器的專案、任務、標籤和留言",
+  "context": "plugin:tasks/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Discover and safely sync Docs vaults",
+  "zh-TW": "探索並安全同步「文件」的保存庫",
+  "context": "plugin:docs/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Expose this bb at https://<handle>.getbb.app once it is signed in to your bb account",
+  "zh-TW": "此 bb 登入你的 bb 帳號後，即可透過 https://<handle>.getbb.app 存取",
+  "context": "plugin:connect/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Inspect and change the sidebar thread list's layout preferences",
+  "zh-TW": "檢視和變更側邊欄對話清單的版面配置偏好設定",
+  "context": "plugin:thread-list/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Inspect and manage an environment's GitHub pull request",
+  "zh-TW": "檢視和管理環境的 GitHub Pull Request",
+  "context": "plugin:github-pr-status/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Inspect and manage automations (scheduled agent/script runs)",
+  "zh-TW": "檢視和管理自動化（排程的代理程式/指令碼執行）",
+  "context": "plugin:automations/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Inspect storage and manage thread retention (JSON output)",
+  "zh-TW": "檢查儲存空間並管理對話保留（JSON 輸出）",
+  "context": "plugin:storage-retention/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Let ChatGPT, Claude and other MCP clients control this bb",
+  "zh-TW": "讓 ChatGPT、Claude 和其他 MCP 用戶端控制此 bb",
+  "context": "plugin:mcp/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Manage Claude and Codex accounts and inspect the Account Pooler hub",
+  "zh-TW": "管理 Claude 和 Codex 帳號並檢視 Account Pooler 中樞",
+  "context": "plugin:account-pool/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Manage bb cloud AI for titles, commit messages, and voice input",
+  "zh-TW": "管理用於標題、提交訊息和語音輸入的 bb cloud AI",
+  "context": "plugin:bb-ai/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Manage mobile, web, and desktop notifications",
+  "zh-TW": "管理行動裝置、網頁和桌面版通知",
+  "context": "plugin:push-notifications/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Manage pending automatic provider retries",
+  "zh-TW": "管理待處理的提供者自動重試",
+  "context": "plugin:provider-retry/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Persistent DevBrowser desktop and headless sessions",
+  "zh-TW": "持久的 DevBrowser 桌面和無頭工作階段",
+  "context": "plugin:browser-automation/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Reach this bb privately at https://<machine>.<tailnet>.ts.net through Tailscale Serve",
+  "zh-TW": "透過 Tailscale Serve 在 https://<machine>.<tailnet>.ts.net 私密連線到此 bb",
+  "context": "plugin:tailscale/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Read an environment's git status, changed files and diffs",
+  "zh-TW": "讀取環境的 git 狀態、已變更的檔案和差異",
+  "context": "plugin:git/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Read and maintain durable global and project memories",
+  "zh-TW": "讀取和維護持久的全域與專案記憶",
+  "context": "plugin:memory/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Read and update the custom instructions injected into agents",
+  "zh-TW": "讀取和更新注入到代理程式的自訂指令",
+  "context": "plugin:custom-instructions/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Run and inspect durable BB workflows",
+  "zh-TW": "執行和檢視持久的 BB 工作流程",
+  "context": "plugin:workflows/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Search previous prompts and manage starred prompts",
+  "zh-TW": "搜尋過去的提示詞並管理收藏的提示詞",
+  "context": "plugin:prompt-library/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Securely request credentials and write them to a dotenv file.",
+  "zh-TW": "安全地請求認證資料並將其寫入 dotenv 檔案。",
+  "context": "plugin:secrets/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Sign this bb in to your getbb.app account",
+  "zh-TW": "將此 bb 登入到你的 getbb.app 帳號",
+  "context": "plugin:bb-account/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
+ },
+ {
+  "en": "Skill this plugin adds to your agents",
+  "zh-TW": "此外掛為你的代理程式新增的技能",
+  "context": "server · capabilitySummary.detail (a skill's row under Capabilities on a plugin's page, #363)"
+ }
+]

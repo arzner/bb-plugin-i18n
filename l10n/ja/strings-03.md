@@ -6,13 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Included with BB | BB に同梱 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with BB; disable this plugin instead. | BB に同梱されています。代わりにこのプラグインを無効にしてください。 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incompatible | 互換性なし | ToolsView (label) | `src/bb-0.51-03.json` |
+| Indigo | 藍 | plugin tasks (label) | `src/bb-0.51-08.json` |
+| Info | 情報 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
+| Inherited from | 継承元： | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Inline code | インラインコード | plugin tasks (label) | `src/bb-0.51-08.json` |
+| Inline visualization page | インライン可視化のページ | plugin inline-vis (title) | `src/bb-0.51-08.json` |
+| Inline visualizations | インライン可視化 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML ファイルのインライン可視化は、参照する画像、スタイルシート、スクリプト、メディアを一緒に運ぶため、bb connect 経由で bb を使うときも読み込まれます。ファイルが多いか大きいページは表示に時間がかかります。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | inline-vis code blocks | inline-vis コードブロック |  | `src/bb-0.51-11.json` |
 | Input device | 入力デバイス | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 | Insert | 挿入 | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-08.json` |
+| Inspect and change the sidebar thread list's layout preferences | サイドバーのスレッド一覧のレイアウト設定を確認・変更 | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage an environment's GitHub pull request | 環境の GitHub プルリクエストを確認・管理 | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage automations (scheduled agent/script runs) | オートメーション（スケジュールされたエージェントやスクリプトの実行）を確認・管理 | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage BB through the CLI. | CLI で BB を確認・管理します。 | plugin bb-guide (description) | `src/bb-0.51-10.json` |
 | Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | マシンのストレージを確認し、古いスレッドを自動でアーカイブ、コールドストレージに移動、または削除します。 | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-08.json` |
 | Inspect or control the computers bb runs on. | bb が動作しているコンピューターを確認・操作します。 | index, marketplace (description) | `src/bb-0.51-03.json` |
+| Inspect storage and manage thread retention (JSON output) | ストレージを確認し、スレッドの保持を管理（JSON 出力） | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | インストール | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
 | Install a compatible version. | 互換性のあるバージョンをインストールしてください。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | bb CLI スキルをインストール | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -108,7 +121,7 @@
 | Keep using | 使い続ける | ToolsView (text) | `src/bb-0.51-03.json` |
 | Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover. | 現在のアカウントを上限に近づくか失敗するまで使い続け、その後リストの次のアカウントに移ります。前のアカウントは回復しても再び使われません。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Keep waiting | 待ち続ける | ServerMoveOverlayController (text) | `src/bb-0.51-03.json` |
-| Keep warm worktrees ready for new threads | 新しいスレッド用に準備済みワークツリーを用意しておく | plugin environment-git-worktree (summary) | `src/bb-0.51-10.json` |
+| Keep warm worktrees ready for new threads | 新しいスレッド用に準備済みワークツリーを用意しておく | plugin environment-git-worktree (cli.register.summary) | `src/bb-0.51-10.json` |
 | Keeps selected macOS and Windows hosts awake while bb is running. | bb の実行中は、選択した macOS と Windows のホストをスリープさせません。 | marketplace, plugin keep-awake (description, manifest.description) | `src/bb-0.51-08.json` |
 | Kept because a program is still running in this folder | このフォルダーでまだプログラムが実行中のため、残しています | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Kept because this machine’s BB can’t check for running programs yet; update BB on this machine | このマシンの BB はまだ実行中のプログラムを確認できないため、残しています。このマシンの BB をアップデートしてください | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -152,6 +165,7 @@
 | Legacy HTTP+SSE is not supported. | 旧式の HTTP+SSE はサポートされていません。 | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Claude Code の AskUserQuestion のように、どのプロバイダーからでもユーザーに選択式の質問ができるようにします。 | marketplace, plugin ask-user-question (description, manifest.description) | `src/bb-0.51-08.json` |
 | Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions. | BB にアプリ内ブラウザーと接続されたマシンのブラウザーを操作させ、ヘッドレスセッションをインラインでプレビューします。 | marketplace, plugin browser-automation (description, manifest.description) | `src/bb-0.51-08.json` |
+| Let ChatGPT, Claude and other MCP clients control this bb | ChatGPT、Claude などの MCP クライアントにこの bb を操作させる | plugin mcp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Light | ライト | SettingsView, plugin theme-preview (label, light, text) | `src/bb-0.51-03.json` |
 | Limited by a parent thread | 親スレッドによる制限 | plugin push-notifications (text) | `src/bb-0.51-08.json` |
 | Limited by an ancestor thread | 祖先のスレッドによる制限 | plugin push-notifications (text) | `src/bb-0.51-08.json` |
@@ -342,6 +356,10 @@
 | Make the selected BB guide skills available to agents. | 選択した BB guide のスキルをエージェントが使えるようにします。 | plugin bb-guide (description) | `src/bb-0.51-10.json` |
 | Making a code… | コードを作成中… | SettingsView (text) | `src/bb-0.52-01.json` |
 | Manage | 管理 | plugin mcp-gateway, plugin tasks (text) | `src/bb-0.51-08.json` |
+| Manage bb cloud AI for titles, commit messages, and voice input | タイトル、コミットメッセージ、音声入力に使う bb cloud AI を管理 | plugin bb-ai (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage Claude and Codex accounts and inspect the Account Pooler hub | Claude と Codex のアカウントを管理し、Account Pooler のハブを確認 | plugin account-pool (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage mobile, web, and desktop notifications | モバイル、Web、デスクトップの通知を管理 | plugin push-notifications (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage pending automatic provider retries | 保留中のプロバイダーの自動再試行を管理 | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | プロジェクトやフォルダーをまたいで、スケジュールされた bb の作業を管理します。オートメーションは、手動でプロンプトを送らなくても定期または1回限りのタスクを実行します。 | plugin automations (description) | `src/bb-0.51-11.json` |
 | Managed in | 管理場所： | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 | Manual | 手動 | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-03.json` |
@@ -997,23 +1015,5 @@
 | Permanently, after this long in the archive. | アーカイブされてからこの期間が過ぎたら、完全に削除します。 | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | Permission denied | 権限が拒否されました | thread-detail (text) | `src/bb-0.51-04.json` |
 | Permission denied: | 権限が拒否されました： | thread-detail (text) | `src/bb-0.51-04.json` |
-| Permission grant interrupted | 権限の付与が中断されました | thread-detail (text) | `src/bb-0.51-04.json` |
-| Permission grant interrupted: | 権限の付与が中断されました： | thread-detail (text) | `src/bb-0.51-04.json` |
-| Permission granted | 権限を付与しました | thread-detail (text) | `src/bb-0.51-04.json` |
-| Permission granted for this session | このセッションの権限を付与しました |  | `core.json` |
-| Permission granted for this turn | このターンの権限を付与しました |  | `core.json` |
-| Permission granted: | 権限を付与しました： | thread-detail (text) | `src/bb-0.51-04.json` |
-| Permission limit | 権限の上限 | MachineSettingsView (aria-label, title) | `src/bb-0.51-04.json` |
-| Permission mode | 権限モード | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-04.json` |
-| Permission request | 権限のリクエスト | thread-detail (text) | `src/bb-0.51-04.json` |
-| Permission: Network access | 権限：ネットワークアクセス |  | `core.json` |
-| Permissions | 権限 | plugin tasks (text, label) | `src/bb-0.51-08.json` |
-| Personal | 個人 | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-08.json` |
-| Personal actions | 「個人」セクションの操作 |  | `core.json` |
-| Personal folder | 個人フォルダー | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
-| Personal workspace | 個人ワークスペース |  | `src/bb-0.51-08.json` |
-| Personalize how bb looks and feels. | bb の見た目と使い心地をカスタマイズします。 | index, marketplace (description) | `src/bb-0.51-04.json` |
-| Phases | フェーズ | plugin workflows (text) | `src/bb-0.51-08.json` |
-| Phone paired | スマートフォンをペアリングしました | plugin connect (text) | `src/bb-0.52-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

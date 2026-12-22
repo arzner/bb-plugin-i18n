@@ -716,7 +716,10 @@ drawer and a thread's long-press menu). Both follow the same rules:
 - **Clipped labels**: shorten the translation and run the check again. A
   label counts as clipped only where its English text would have fitted. The
   page header of the phone layout is not checked for clipping: bb cuts its
-  breadcrumb with an ellipsis by design.
+  breadcrumb with an ellipsis by design. Nor, in any layout, are two labels
+  of a plugin's details: its panel tab's title (whole in its tooltip) and
+  its category link, which bb lets give way first (`UNCLIPPED_SELECTOR`,
+  #363).
 - **Clipped placeholders**: the same for the translated placeholder of an
   empty input or textarea, measured with its font against the room Chrome
   gives it (an input's width, a textarea's lines), counted only where the
@@ -746,6 +749,11 @@ key form (`…-key`; see the README,
 relabels a menu, the run says so under "Not checked" (an experiment not
 turned on, "nothing to expand", a menu or an option that did not open):
 update `EXPERIMENTS` and `ROUTE_STEPS` in `tools/livecheck-screens.mjs`.
+The same holds for the plugin pages (`plugins_workflows`,
+`plugins_agent_annotations`, `plugins_bb_mcp_gateway`, #363): only the
+plugin's details are scored, also in the phone layout where they open as a
+shelf; a moved panel shows as "no label in …", a plugin that did not turn
+on as `"Capabilities" is not shown`.
 When bb ships an experiment for everyone, drop it from `EXPERIMENTS` and keep
 its route and steps.
 

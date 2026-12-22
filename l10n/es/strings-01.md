@@ -108,6 +108,7 @@
 | Add a prompt before running this automation. | Añade un prompt antes de ejecutar esta automatización. | plugin automations (runDisabledReason) | `src/bb-0.52-04.json` |
 | Add a route | Añadir una ruta | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add account | Añadir cuenta | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Add ACP agents from the official registry | Añadir agentes ACP del registro oficial | plugin provider-acp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Add address | Añadir dirección | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add an account to | Añadir una cuenta a | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-04.json` |
 | Add an Anthropic API key | Añadir una clave de API de Anthropic | plugin account-pool (title) | `src/bb-0.52-04.json` |
@@ -434,6 +435,7 @@
 | BB development storage | Almacenamiento de desarrollo de BB | plugin storage-retention (title) | `src/bb-0.51-08.json` |
 | bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it. | bb harness es una función de pruebas anticipadas y está desactivada. Activa bb harness en Ajustes → Experimentos para iniciar sesión y usarlo. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | bb hit an error and stopped | bb encontró un error y se detuvo | index (text) | `src/bb-0.51-07.json` |
+| bb interface translation: dictionary state and untranslated strings | Traducción de la interfaz de bb: estado de los diccionarios y cadenas sin traducir |  | `core.json` |
 | BB is retrying the cleanup | BB está reintentando la limpieza | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | bb keeps the token; the agent never sees it. | bb guarda el token; el agente nunca lo ve. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | bb kept running the version it had before. | bb siguió ejecutando la versión que tenía antes. | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
@@ -487,6 +489,7 @@
 | Browse plugins | Explorar plugins | ToolsView, index (text, label) | `src/bb-0.51-01.json` |
 | Browse skills | Explorar habilidades | plugin skills (label) | `src/bb-0.51-01.json` |
 | Browse the bb plugin API as an annotated map of the product. | Explora la API de plugins de bb como un mapa anotado del producto. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-08.json` |
+| Browse tracked GitHub repos, issues, and PRs | Explorar los repositorios, incidencias y PR de GitHub que sigues | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Browse, open, preview, or edit files and document vaults. | Explora, abre, previsualiza o edita archivos y bóvedas de documentos. | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | Navegador | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
 | Browser annotations | Anotaciones del navegador | plugin agent-annotations (label) | `src/bb-0.51-11.json` |
@@ -874,7 +877,10 @@
 | Configuration | Configuración | SettingsView, ToolsView, plugin plugin-api-docs (anchor, text, label +1) | `src/bb-0.51-02.json` |
 | Configuration warning | Advertencia de configuración |  | `src/bb-0.52-05.json` |
 | Configure | Configurar | root-compose (text) | `src/bb-0.51-02.json` |
+| Configure global and per-host thread limits | Configurar los límites de hilos globales y por host | plugin concurrency-limit (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configure how machines should connect to this bb server. | Configura cómo deben conectarse las máquinas a este servidor de bb. | root-compose (text) | `src/bb-0.51-02.json` |
+| Configure idle-sleep prevention | Configurar la prevención de la suspensión por inactividad | plugin keep-awake (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Configure, build and debug Modal images | Configurar, compilar y depurar imágenes de Modal | plugin environment-modal-sandbox (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configured folder unavailable. | La carpeta configurada no está disponible. | ToolsView (text) | `src/bb-0.51-02.json` |
 | Confirm cleanup | Confirmar limpieza | plugin storage-retention (aria-label) | `src/bb-0.51-08.json` |
 | Confirm this code on | Confirma este código en | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
@@ -885,7 +891,7 @@
 | Connect a remote MCP server | Conectar un servidor MCP remoto | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Connect an MCP server once. Every agent in bb can use its tools. | Conecta un servidor MCP una vez. Cualquier agente de bb puede usar sus herramientas. | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again. | Conecta un servidor MCP a bb una vez y sus herramientas quedan disponibles para los agentes. Gestiona las conexiones con bb mcp-gateway; los valores de encabezado, como las claves de API, se guardan cifrados en este servidor y no se vuelven a mostrar. | SettingsView (description) | `src/bb-0.52-01.json` |
-| Connect MCP servers to bb once and use them from every agent | Conecta servidores MCP a bb una vez y úsalos desde cualquier agente | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Connect MCP servers to bb once and use them from every agent | Conectar servidores MCP a bb una vez y usarlos desde cualquier agente | plugin mcp-gateway (cli.register.summary) | `src/bb-0.52-02.json` |
 | Connect MCP servers to bb once and use them from every agent. | Conecta servidores MCP a bb una vez y úsalos desde cualquier agente. | marketplace, plugin mcp-gateway (description, manifest.description) | `src/bb-0.52-01.json` |
 | Connect Tailscale | Conectar Tailscale | plugin tailscale (title) | `src/bb-0.51-08.json` |
 | Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access. | Conecta este navegador a bb en este dispositivo para que pueda descubrir los editores instalados. bb solo contacta con el asistente local después de elegir Activar; el navegador puede pedir acceso a la red local. | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1011,11 +1017,5 @@
 | Couldn't check npm for a newer release. | No se pudo buscar una versión más reciente en npm. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check this agent | No se pudo comprobar este agente | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
 | Couldn't check this thread's pull request | No se pudo comprobar la pull request de este hilo | plugin tasks (title) | `src/bb-0.51-08.json` |
-| Couldn't copy upgrade command | No se pudo copiar el comando de actualización | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
-| Couldn't create that folder. | No se pudo crear esa carpeta. | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
-| Couldn't determine the latest desktop release. | No se pudo determinar la última versión de escritorio. | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't dismiss the update result | No se pudo descartar el resultado de la actualización | index (text) | `src/bb-0.51-02.json` |
-| Couldn't install. Check your connection and retry. | No se pudo instalar. Comprueba tu conexión y reintenta. | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
-| Couldn't load agent | No se pudo cargar el agente | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -145,6 +145,7 @@
 | Add a route | 添加路由 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Add a task management system | 添加任务管理系统 |  | `src/bb-0.51-01.json` |
 | Add account | 添加账号 | plugin account-pool (text) | `src/bb-0.51-01.json` |
+| Add ACP agents from the official registry | 从官方注册表添加 ACP 智能体 | plugin provider-acp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Add address | 添加地址 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Add an account to | 添加账号到 | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-04.json` |
 | Add an Anthropic API key | 添加 Anthropic API 密钥 | plugin account-pool (title) | `src/bb-0.51-01.json` |
@@ -528,6 +529,7 @@
 | bb finds your tools: | bb 找到了你的工具： |  | `src/bb-0.51-01.json` |
 | bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it. | bb harness 是面向早期体验者的功能，目前已关闭。要登录并使用它，请在“设置 → 实验功能”中开启 bb harness。 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | bb hit an error and stopped | bb 遇到错误并已停止 | index (text) | `src/bb-0.51-05.json` |
+| bb interface translation: dictionary state and untranslated strings | bb 界面翻译：词典状态和未翻译的字符串 |  | `core.json` |
 | bb is a developer tool. It is not directed at children under 13, and we do not knowingly collect their data. | bb 是一款开发者工具，不面向 13 岁以下儿童，我们不会有意收集他们的数据。 |  | `src/bb-0.51-01.json` |
 | bb is free and open source (MIT) | bb 免费且开源（MIT） |  | `src/bb-0.51-01.json` |
 | BB is retrying the cleanup | BB 正在重试清理 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -596,6 +598,7 @@
 | Browse plugins | 浏览插件 | ToolsView, index (text, label) | `src/bb-0.51-14.json` |
 | Browse skills | 浏览技能 | plugin skills (label) | `src/bb-0.51-05.json` |
 | Browse the bb plugin API as an annotated map of the product. | 以带注释的产品地图形式浏览 bb 插件 API。 | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-07.json` |
+| Browse tracked GitHub repos, issues, and PRs | 浏览跟踪的 GitHub 仓库、Issue 和 PR | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Browse, open, preview, or edit files and document vaults. | 浏览、打开、预览或编辑文件和文档保管库。 | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Browser | 浏览器 | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-05.json` |
 | Browser annotations | 浏览器批注 | plugin agent-annotations (label) | `src/bb-0.51-08.json` |
@@ -1009,8 +1012,5 @@
 | Collapse Personal section | 收起“个人”分区 |  | `core.json` |
 | Collapse Pinned section | 收起“已置顶”分区 |  | `core.json` |
 | Collapse prompt box | 收起提示词框 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
-| Collapse provider usage | 收起提供商用量 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
-| Collapse queued messages | 收起排队的消息 | QueuedMessagesList (label) | `src/bb-0.51-12.json` |
-| Collapse thread is archived | 收起“对话已归档” |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

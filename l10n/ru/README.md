@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6180 |
+| translated | 6208 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 388 |
+| templates | 389 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Cloud |
-| [2](strings-02.md) | Cloud (detected) | Failed to load |
-| [3](strings-03.md) | Failed to load commands | Mark read |
-| [4](strings-04.md) | Mark read / unread | Presets pick the provider, model, and gu… |
-| [5](strings-05.md) | Press a non-modifier key. | shouldStartComposingFromLocationState(lo… |
-| [6](strings-06.md) | Show | Update completed without a job; this BB… |
-| [7](strings-07.md) | Update didn't finish | 🧠 Extended |
+| [1](strings-01.md) | % left | Closed agent |
+| [2](strings-02.md) | Closed Pull Request | Failed to edit queued message |
+| [3](strings-03.md) | Failed to edit the message | Making a code… |
+| [4](strings-04.md) | Manage | Prefer accounts below this quota fractio… |
+| [5](strings-05.md) | Preferences and drafts | Settings… |
+| [6](strings-06.md) | Setup guide | Unknown project |
+| [7](strings-07.md) | unknown reason | 🧠 Extended |
 
 ## Templates
 
@@ -268,6 +268,7 @@ examples of the numbers it is used for.
 | Showing the first `{n}` rows. | Показаны первые строки (`{n}`). |
 | Showing the first `{n}` columns. | Показаны первые столбцы (`{n}`). |
 | Showing the first `{n}` rows and `{n2}` columns. | Показаны первые строки (`{n}`) и столбцы (`{n2}`). |
+| Mentions with `{name}` | Упоминания через `{name}` |
 | Show `{name}` panel | Показать панель «`{name}`» |
 | `{n}` processor<br>`{n}` processors | **1, 21, 31:** `{n}` процессор<br>**2, 3, 4:** `{n}` процессора<br>**0, 5, 6, 0.5:** `{n}` процессоров |
 | Auto (`{n}`) | Авто (`{n}`) |

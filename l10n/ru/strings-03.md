@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to edit the message | Не удалось изменить сообщение | thread-detail (fallbackMessage) | `src/wave2-08.json` |
+| Failed to edit the message. | Не удалось изменить сообщение. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
+| Failed to exit Plan mode. | Не удалось выйти из режима плана. | thread-detail (failureMessage) | `src/wave2-08.json` |
+| Failed to fetch | Не удалось загрузить |  | `src/wave5.json` |
+| Failed to fork thread. | Не удалось форкнуть тред. | thread-detail (fallbackMessage) | `src/bb-0.50.json` |
+| Failed to group queued messages | Не удалось сгруппировать сообщения в очереди | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/wave2-05.json` |
+| Failed to group queued messages. | Не удалось сгруппировать сообщения в очереди. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
+| Failed to install the bb CLI skills. | Не удалось установить навыки bb CLI. | SettingsView (errorMessage) | `src/wave2-08.json` |
+| Failed to load | Не удалось загрузить | plugin inline-vis (text) | `src/bb-0.50-plugins.json` |
 | Failed to load commands | Не удалось загрузить команды | plugin composer (text) | `src/wave2-08.json` |
 | Failed to load connect next status: | Не удалось загрузить статус connect next: |  | `src/bb-0.50-plugins.json` |
 | Failed to load details. | Не удалось загрузить подробности. | thread-detail (label) | `src/bb-0.50.json` |
@@ -558,6 +567,9 @@
 | Insert | Вставить | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.50-plugins.json` |
 | inside threads, and retryable host RPCs. | внутри тредов и повторяемые RPC хоста. |  | `src/wave5.json` |
 | Inspect advisor configuration and review history | Просмотр конфигурации советника и истории проверок |  | `src/wave2-09.json` |
+| Inspect and change the sidebar thread list's layout preferences | Просматривать и менять настройки вида списка тредов в боковой панели | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage an environment's GitHub pull request | Просматривать пул-реквест GitHub окружения и управлять им | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage automations (scheduled agent/script runs) | Просматривать автоматизации (запланированные запуски агентов и скриптов) и управлять ими | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage BB through the CLI. | Проверяй BB и управляй им через CLI. | plugin bb-guide (description) | `src/bb-0.50-plugins.json` |
 | Inspect BB Pi provider support for message editing and context compaction. | Проверка поддержки провайдера BB Pi для редактирования сообщений и сжатия контекста. |  | `src/wave6.json` |
 | Inspect machine storage and automatically archive or delete old threads. | Просматривай хранилище машин и автоматически архивируй или удаляй старые треды. |  | `src/bb-0.50-plugins.json` |
@@ -565,6 +577,7 @@
 | Inspect or change global and per-host limits on concurrently running BB threads. | Просмотр и изменение глобальных и хостовых лимитов одновременно работающих тредов BB. |  | `src/wave6.json` |
 | Inspect or control the computers bb runs on. | Проверяй компьютеры, на которых работает bb, и управляй ими. | index, marketplace (description) | `src/bb-0.50.json` |
 | Inspect or manage BB state with the bb CLI; use for BB commands and configuration. | Просмотр и управление состоянием BB через CLI bb; используй для команд и настройки BB. |  | `src/wave6.json` |
+| Inspect storage and manage thread retention (JSON output) | Просматривать хранилище и управлять сроками хранения тредов (вывод в JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Установить | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `core.json` |
 | Install a compatible version. | Установи совместимую версию. | ToolsView (text) | `src/bb-0.50.json` |
 | Install a version compatible with this bb. | Установи версию, совместимую с этой версией bb. |  | `src/wave2-09.json` |
@@ -713,7 +726,7 @@
 | Keep using | Продолжить использовать | ToolsView (text) | `src/bb-0.50.json` |
 | Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover. | Использовать текущий аккаунт, пока он не приблизится к лимиту или не откажет, затем перейти ниже по списку. Предыдущие аккаунты после восстановления больше не используются. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Keep waiting | Подождать ещё | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
-| Keep warm worktrees ready for new threads | Держать готовые рабочие деревья для новых тредов | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
+| Keep warm worktrees ready for new threads | Держать готовые рабочие деревья для новых тредов | plugin environment-git-worktree (cli.register.summary) | `src/bb-0.51.json` |
 | Keeping and deleting data | Хранение и удаление данных |  | `src/wave2-09.json` |
 | Keeps selected macOS and Windows hosts awake while bb is running. | Не даёт выбранным хостам macOS и Windows засыпать, пока работает bb. | marketplace, plugin keep-awake (description, manifest.description) | `src/bb-0.50-plugins.json` |
 | Keeps selected macOS hosts awake while bb is running. | Не даёт выбранным хостам macOS уснуть, пока работает bb. |  | `core.json` |
@@ -772,6 +785,7 @@
 | Less memory and bandwidth: | Меньше памяти и трафика: |  | `src/wave5.json` |
 | Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Позволяет любому провайдеру задать пользователю вопрос с вариантами ответа — так же, как это умеет AskUserQuestion в Claude Code. | marketplace, plugin ask-user-question (description, manifest.description) | `core.json` |
 | Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions. | Позволяет BB управлять встроенным браузером и браузерами на подключённых машинах, с превью для безголовых сессий. | marketplace, plugin browser-automation (description, manifest.description) | `src/bb-0.50-plugins.json` |
+| Let ChatGPT, Claude and other MCP clients control this bb | Дать ChatGPT, Claude и другим MCP-клиентам управлять этим bb | plugin mcp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Liberation Mono | *kept in English on purpose* |  | `src/wave2-09.json` |
 | Light | Светлая | SettingsView, plugin theme-preview (label, light, text) | `src/batch3.json` |
 | Limited by a parent thread | Ограничено родительским тредом | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
@@ -995,19 +1009,5 @@
 | Make the selected BB guide skills available to agents. | Сделать выбранные навыки BB guide доступными агентам. | plugin bb-guide (description) | `src/bb-0.50-plugins.json` |
 | makeAttachmentsConfig(), \[\]); const history = useMemo | *same as English* |  | `src/wave2-12.json` |
 | Making a code… | Создание кода… | SettingsView (text) | `src/bb-0.52-01.json` |
-| Manage | Управление | plugin mcp-gateway, plugin tasks (text) | `src/wave5.json` |
-| Manage bb and provider CLI updates across all machines. | Управление обновлениями bb и CLI провайдеров на всех машинах. |  | `src/wave5.json` |
-| Manage machines in bb | Управление машинами в bb |  | `src/wave2-09.json` |
-| Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Управление запланированными задачами bb по проектам и папкам. Автоматизации выполняют регулярные или разовые задачи без ручного ввода промптов. | plugin automations (description) | `src/wave3.json` |
-| Managed in | Управляется в | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
-| Manual | Вручную | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.50-plugins.json` |
-| Manual compact buffer | Буфер ручного сжатия |  | `src/claude-code-context.json` |
-| Manual install | Ручная установка | plugin provider-acp (manual-install) | `src/bb-0.50-plugins.json` |
-| Manually | Вручную |  | `src/batch1.json` |
-| Many of bb’s own features are built with the same tools you have. The GitHub integration, agent memory, scheduled jobs, and even remote access are all plugins. | Многие встроенные возможности bb созданы с помощью тех же инструментов, что доступны и тебе. Интеграция с GitHub, память агента, задачи по расписанию и даже удалённый доступ — всё это плагины. |  | `src/wave2-09.json` |
-| Marius Nouchet | *kept in English on purpose* |  | `src/wave2-03.json` |
-| Mark a file Viewed at a revision returned by files. | Отметить файл как просмотренный на ревизии, которую вернул files. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50.json` |
-| Mark as unread | Отметить непрочитанным |  | `src/wave5.json` |
-| Mark read | Пометить прочитанным | index (label) | `src/wave2-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

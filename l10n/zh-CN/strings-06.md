@@ -6,6 +6,34 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Source actions | 源操作 |  | `src/bb-0.51-04.json` |
+| Source checkout | 源工作副本 | SettingsView (text) | `src/bb-0.51-13.json` |
+| Source checkout could not be determined | 无法确定源工作副本 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
+| Source checkout path | 源工作副本路径 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Source code | 源代码 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-11.json` |
+| Source code, issues, and releases for the bb project. | bb 项目的源代码、Issue 和发布。 | SettingsView (description) | `src/bb-0.51-13.json` |
+| Source files in the file preview and plugin views. | 文件预览和插件视图中的源文件。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
+| Source not found. Check the marketplace listing. | 未找到来源。请检查插件市场中的条目。 | ToolsView (text) | `src/bb-0.51-14.json` |
+| Source profile | 源配置文件 | SettingsView (aria-label) | `src/bb-0.51-13.json` |
+| Source unavailable. Try again. | 来源不可用，请重试。 | ToolsView (text) | `src/bb-0.51-14.json` |
+| spawn a thread to fix the failing CI on main | 启动一个对话来修复 main 上失败的 CI |  | `src/bb-0.51-04.json` |
+| Spawned 1 worker | 已启动 1 个工作者 |  | `src/bb-0.51-04.json` |
+| Spawned 2 workers | 已启动 2 个工作者 |  | `src/bb-0.51-04.json` |
+| Spawned a subagent: | 已启动子智能体： |  | `src/bb-0.51-04.json` |
+| Spawned agent | 已创建智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| Spawning agent | 正在创建智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Spawns a new worktree | 新建一个工作树 | plugin tasks (aria-label, text) | `src/bb-0.51-11.json` |
+| Speak settings | 朗读设置 |  | `src/bb-0.51-04.json` |
+| Speak to check your microphone. | 说话以检查你的麦克风。 | MicrophonePreferences (text) | `src/bb-0.51-07.json` |
+| Special Case Handling | 特殊情况处理 |  | `src/bb-0.51-04.json` |
+| Specific hosts | 指定主机 | plugin keep-awake (aria-label, text) | `src/bb-0.51-09.json` |
+| Speed | 速度 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-07.json` |
+| Spend control | 支出控制 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
+| Split | 分栏 | plugin git, plugin theme-preview (text, label) | `src/bb-0.51-11.json` |
+| Split bottom | 向下拆分 |  | `src/bb-0.52-templates.json` |
+| Split diff view | 并排差异视图 |  | `src/bb-0.51-04.json` |
+| Split left | 向左拆分 |  | `src/bb-0.52-templates.json` |
+| Split right | 向右拆分 |  | `src/bb-0.52-templates.json` |
 | Split sizes must match its child count | 分屏尺寸数量必须与其子项数量一致 | index (message) | `src/bb-0.51-06.json` |
 | Split sizes must sum to 1 | 分屏尺寸之和必须为 1 | index (message) | `src/bb-0.51-06.json` |
 | Split top | 向上拆分 |  | `src/bb-0.52-templates.json` |
@@ -979,33 +1007,5 @@
 | When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | 轮次结束后，将其工作折叠为一行“已工作”，并保持最终回答可见。关闭折叠可让已完成轮次的每一步都保持可见。 | SettingsView (text) | `src/bb-0.51-13.json` |
 | When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | 当空闲对话至少占用 100k 个 token 且其提示词缓存已过期时，输入框会在你下次发送前提议先压缩。适用于受支持的提供商（例如 Claude Code、Pi）。 | SettingsView (description) | `src/bb-0.51-13.json` |
 | When stuck | 卡住时 | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-14.json` |
-| When to send | 发送时间 | QueuedMessagesList, plugin scheduled-send (aria-label) | `src/bb-0.51-12.json` |
-| When you open a thread whose turn finished while you were away, place the NEW divider before the turn's final assistant message, or the error that ended it, instead of before its first tool call. The turn's work stays above the divider. | 打开一个在你离开期间已完成轮次的对话时，将“新”分隔线放在该轮次最终助手消息（或结束该轮次的错误）之前，而不是第一个工具调用之前。该轮次的工作内容保留在分隔线上方。 |  | `src/bb-0.51-05.json` |
-| When you sign in to bb connect, we store: | 当你登录 bb connect 时，我们会存储： |  | `src/bb-0.51-05.json` |
-| When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | 远程使用 BB 时，告诉智能体通过 Connect 共享服务器。适用于新的智能体会话。 | plugin connect (description) | `src/bb-0.51-08.json` |
-| Where agent threads spawn for repos that are not attached to a BB project. | 对于未关联到 BB 项目的仓库，智能体对话在何处启动。 | plugin github (description) | `src/bb-0.51-09.json` |
-| Where agents run | 智能体运行的位置 | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
-| Where the API key lives | API 密钥存放位置 |  | `src/bb-0.51-05.json` |
-| Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | 连接所在位置："global" 表示所有项目（默认），项目 ID 表示仅该项目。在对话中，"project" 指对话所属的项目，用户可以在卡片上更改 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Where the connection exists: "global" for every project, or a project id for that project only | 连接所在位置："global" 表示所有项目，项目 ID 表示仅该项目 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Where the key should live from now on | 今后密钥应存放的位置 |  | `src/bb-0.51-05.json` |
-| Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | 此项目在每台机器上的位置，以及其对话在该机器上还可以读写的其他文件夹。机器需要先有主文件夹，才能为此项目运行对话。文件夹更改从每个对话的下一轮开始生效。 | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |
-| Where this project lives on each machine. A machine needs a checkout before it can run threads for this project. | 此项目在每台机器上的位置。机器需要有工作副本才能运行此项目的对话。 |  | `src/bb-0.51-05.json` |
-| Where you use bb | 你使用 bb 的位置 | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
-| Whether agent CLI updates appear in the sidebar update button. false leaves them out of its count, card, and the card's update button; Settings → Updates and bb updates still list them. | 智能体 CLI 更新是否显示在侧边栏更新按钮中。false 会将它们排除在按钮计数、卡片及卡片的更新按钮之外；“设置 → 更新”和 bb updates 仍会列出它们。 | index (text) | `src/bb-0.51-07.json` |
-| Whether sibling threads sharing a worktree collapse into one row. auto groups them in every organization except chronological. | 共享同一工作树的同级对话是否合并为一行。auto 在除时间顺序外的所有整理方式中分组。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
-| Whether sibling threads sharing a worktree environment collapse into one row. auto groups them in every organization mode except Custom. | 共享同一工作树环境的同级对话是否折叠为一行。auto 在除“自定义”以外的所有整理模式中对其分组。 | index (text) | `src/bb-0.51-07.json` |
-| Which account new conversations start on. Ongoing conversations keep their account until the provider refuses it. | 新对话从哪个账号开始。进行中的对话会继续使用原账号，直到提供商拒绝它。 | plugin account-pool (description) | `src/bb-0.52-04.json` |
-| Which connections agents can use in this project. A thread can still switch one off for itself. | 此项目中智能体可以使用哪些连接。对话仍可为自己关闭其中任意一个。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Which plugin draws your threads in the sidebar. | 由哪个插件在侧边栏中绘制你的对话。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
-| Which profile's cookies should be copied into the BB browser? | 要将哪个配置文件的 Cookie 复制到 BB 浏览器？ | SettingsView (text) | `src/bb-0.51-13.json` |
-| While it's on, older mobile apps connect only through bb connect, and plugins that call bb's API directly are refused until they're updated. | 开启后，旧版移动应用只能通过 bb connect 连接，直接调用 bb API 的插件会被拒绝，直到它们更新。 | SettingsView (text) | `src/bb-0.52-01.json` |
-| While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address directly. | 启用此插件后，bb 会提供一个 Model Context Protocol 端点。远程应用通过你的 bb 账号登录，并通过你的 bb connect 地址访问它；此机器上的应用可以直接使用本地地址。 |  | `src/bb-0.51-09.json` |
-| While this plugin is enabled, bb serves a Model Context Protocol endpoint. Remote apps sign in through your bb account and reach it at your bb connect address; apps on this machine can use the local address with this machine's local token. | 启用此插件后，bb 会提供 Model Context Protocol 端点。远程应用通过你的 bb account 登录，并通过你的 bb connect 地址访问；这台机器上的应用可以使用本地地址和这台机器的本地令牌。 | plugin mcp (description) | `src/bb-0.52-02.json` |
-| While you're using bb on a phone, browser, or the desktop app, that kind of device is notified right away and the others 90 seconds later, only if the thread is still unread. | 当你在手机、浏览器或桌面应用中使用 bb 时，该类设备会立即收到通知，其他设备在 90 秒后收到，且仅在对话仍未读时才会通知。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
-| Who can use it | 谁可以使用 | plugin mcp-gateway (aria-label, text, label) | `src/bb-0.52-02.json` |
-| Window and layout | 窗口与布局 | app-command-metadata (label) | `src/bb-0.51-07.json` |
-| Windows (via WSL), Linux \& remote machines | Windows（通过 WSL）、Linux 和远程机器 |  | `src/bb-0.51-05.json` |
-| Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo. | 不支持 Windows 网络路径。请将共享映射到驱动器号，并使用类似 C:\\Users\\me\\repo 的路径。 | index (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

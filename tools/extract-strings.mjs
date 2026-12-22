@@ -277,10 +277,11 @@ function listBundles(appDir) {
     }
     bundles.push(...chunkBundles(plugin, dist, entries));
   }
-  // bb's own server: only the lifecycle messages of a machine and the
-  // descriptions of its built-in commands (see `isHostStatusMessage`,
-  // `isBuiltInCommandDescription`), not the rest of its 9 MB of protocol
-  // and log text.
+  // bb's own server: only the lifecycle messages of a machine, the
+  // descriptions of its built-in commands and its details of a plugin's
+  // capabilities (see `isHostStatusMessage`, `isBuiltInCommandDescription`,
+  // `isCapabilityDetail`), not the rest of its 9 MB of protocol and log
+  // text.
   const server = join(appDir, "server", "dist", "start-server.js");
   if (existsSync(server)) bundles.push({ where: "server", path: server, app: false, server: true });
   return bundles;
@@ -764,6 +765,71 @@ export function isToolDescriptionText(raw) {
   return raw.length >= 2 && raw.length <= MAX_TOOL_DESCRIPTION_LENGTH && /[A-Za-z]{2}/.test(raw);
 }
 
+/** What a plugin's CLI command's summary is recorded as (`isCliCommandSummary`). */
+export const CLI_COMMAND_SUMMARY = "cli.register.summary";
+
+/**
+ * Whether a literal is the summary of the CLI command a plugin's server
+ * registers with bb's plugin SDK, `<x>.cli.register(<helper>({ name,
+ * summary, commands, … }))` (#363). bb 0.52 shows it on the plugin's page
+ * under Capabilities, beside the command ("bb workflows": "Run and inspect
+ * durable BB workflows"), from `cli.registration` of bb's server. The
+ * `summary` itself or a branch of it (`heldBy`), of an object with a `name`
+ * and `commands`: the shape of every built-in plugin's command (bb 0.52:
+ * 29), also where the object is built apart from the call (git's in a
+ * function of its own, secrets' in a variable it spreads into the call).
+ * A subcommand's object (`commands: { run: K8({ summary }) }`) has no
+ * `name`: its summary is the CLI's help, which bb shows nowhere.
+ */
+export function isCliCommandSummary(node) {
+  const held = heldBy(node);
+  return held !== null && held.name === "summary" && hasProperty(held.object, "name") && hasProperty(held.object, "commands");
+}
+
+/**
+ * Whether a CLI command's summary (`isCliCommandSummary`) or bb's detail of
+ * a capability (`isCapabilityDetail`) is read: one line (no line feed,
+ * carriage return or Unicode line or paragraph separator) of up to
+ * `MAX_LENGTH` characters, with two Latin letters. None of the other
+ * filters of `looksLikeText` applies: the place is exact, and a summary may
+ * name a placeholder in an address (connect's "Expose this bb at
+ * https://<handle>.getbb.app once…", tailscale's
+ * "https://<machine>.<tailnet>.ts.net"), which the markup filter drops.
+ */
+export function isPlaceLineText(raw) {
+  return raw.length >= 2 && raw.length <= MAX_LENGTH && !/[\n\r\u2028\u2029]/.test(raw) && /[A-Za-z]{2}/.test(raw);
+}
+
+/** What bb's detail of a capability is recorded as (`isCapabilityDetail`). */
+export const CAPABILITY_DETAIL = "capabilitySummary.detail";
+
+/** The kinds of a plugin's capability that bb's server lists (`capabilitySummary`, bb 0.52). */
+const CAPABILITY_KINDS = new Set(["skill", "theme", "agent-tool", "thread-integration"]);
+
+/**
+ * Whether a literal is bb's own detail of a row under Capabilities on a
+ * plugin's page (#363), written by `capabilitySummary` of bb's server: the
+ * `detail` of an object whose `kind` is a capability's kind, written as a
+ * literal, with an `id` and a `label` beside it, the literal or a branch of
+ * it (`heldBy`): a skill's `{ kind: "skill", id, label, detail: "Skill this
+ * plugin adds to your agents" }` and a mention provider's `{ kind:
+ * "thread-integration", …, detail: \`Mentions with ${triggers}\` }`, a
+ * template. A theme's and an agent tool's detail is the plugin's own text
+ * (`theme.description`, `tool.description`), no literal. The server's other
+ * objects with a `detail` (a plugin's update outcome, the checks of a
+ * server move) name no capability's kind.
+ */
+export function isCapabilityDetail(node) {
+  const held = heldBy(node);
+  return (
+    held !== null &&
+    held.name === "detail" &&
+    CAPABILITY_KINDS.has(stringPropertyOf(held.object, "kind")) &&
+    hasProperty(held.object, "id") &&
+    hasProperty(held.object, "label")
+  );
+}
+
 /**
  * Climbs from an expression to the value it is part of: through parentheses,
  * the branches of `a ? "x" : "y"` (never its condition), a fallback (`a ??
@@ -1076,7 +1142,14 @@ function extractFrom(bundle, found, templates) {
           record(into, key, bundle.where, "statusMessage");
         } else if (looksLikeText(raw) && isBuiltInCommandDescription(node)) {
           record(into, key, bundle.where, "description");
+        } else if (isPlaceLineText(raw) && isCapabilityDetail(node)) {
+          // Filed as `capabilitySummary.detail` (#363): a test requires it in every language.
+          record(into, key, bundle.where, CAPABILITY_DETAIL);
         }
+      } else if (pluginServer && isCliCommandSummary(node)) {
+        // Filed as `cli.register.summary` (#363), not under `summary`: a
+        // test requires it in every language.
+        if (isPlaceLineText(raw)) record(into, key, bundle.where, CLI_COMMAND_SUMMARY);
       } else if (kind === "backend" && isProviderName(node)) {
         if (looksLikeText(raw)) record(into, key, bundle.where, "name");
       } else {
