@@ -3,6 +3,31 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.77 (bb 0.52.0)
+
+- The live check opens the settings of two experiments, Settings →
+  Plugins → Account Pooler and → bb harness, on desktop and on a 390 px
+  phone (#328). Its throwaway bb turns on the bb harness experiment and
+  the Account Pooler plugin and gives its machine a pool token, so the
+  pages show the account selection, the quota switch threshold and a
+  machine token ("issued … · never used", in "Advanced", which the check
+  opens), and bb harness's configuration and model providers. The account
+  selection and bb harness's "How the agent calls tools" menus are screens
+  of their own; every option is picked once, so the select's fixed width
+  is checked with each label (#325 found clipped strategies by hand), and
+  the option selected before is picked again and checked after a reload.
+  bb harness's API key form is opened and closed without saving. Pool accounts, a signed-in model provider and
+  a subscription sign-in stay out: they need real logins. The other menus
+  are left to the popover pass (#132). New screens move the coverage.
+- Russian and Ukrainian: the "Experimental" badge of a plugin is
+  «Эксперимент», «Експеримент», and so is the tag in a plugin's name
+  («Account Pooler [Эксперимент]»): «Экспериментальный» and
+  «Експериментально» were cut in the badge next to Account Pooler's name
+  in the settings sidebar and in the page header on a phone. The glossaries
+  say so.
+- Japanese: Account Pooler's "Expiring quota first" is «リセットが早い順»;
+  «期限が近いクォータを優先» was cut in the account selection's trigger.
+
 ## 0.12.76 (bb 0.52.0)
 
 - The developer plugins (Plugin API docs, Theme Preview, Plugin API

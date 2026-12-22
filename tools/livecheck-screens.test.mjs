@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 import { JSDOM } from "jsdom";
@@ -10,6 +11,15 @@ import { patternsFor } from "../src/engine.ts";
 import {
   APPROVAL_DATA_LABELS,
   DEFAULT_ROUTES,
+  EXPERIMENTS,
+  OPEN_MENUS,
+  ROUTE_STEPS,
+  cssString,
+  exactText,
+  menuItems,
+  readSelect,
+  routeSteps,
+  spellingsOf,
   approvalLineEntries,
   countsAsEnglish,
   LAYOUTS,
@@ -34,8 +44,14 @@ describe("screenRoutes", () => {
   it("checks every default route when none is given", () => {
     const routes = screenRoutes([]);
     expect(routes).toEqual(DEFAULT_ROUTES);
-    expect(routes).toHaveLength(20);
+    expect(routes).toHaveLength(22);
     expect(routes).toContain("/settings/plugins/i18n");
+  });
+
+  it("checks the settings of the experiments the throwaway bb turns on (#328)", () => {
+    expect(DEFAULT_ROUTES).toContain("/settings/plugins/account-pool");
+    expect(DEFAULT_ROUTES).toContain("/settings/plugins/bb--harness");
+    expect(EXPERIMENTS).toEqual({ experiments: ["bbHarness"], plugins: ["account-pool"] });
   });
 
   it("checks only the routes given, in their order", () => {
@@ -570,5 +586,158 @@ describe("coveringOverlay", () => {
     // page.evaluate gets the function's source and runs it in the page.
     const inPage = runInNewContext(`(${coveringOverlay})`, { document });
     expect(inPage(overlaysFor(false))).toBe("the first-run guide (Projekte)");
+  });
+});
+
+describe("ROUTE_STEPS (#328)", () => {
+  const steps = Object.entries(ROUTE_STEPS);
+  const named = steps.flatMap(([route, { selects = [], panels = [] }]) =>
+    [...selects, ...panels].map(({ name }) => `${slug(route)}-${name}`),
+  );
+
+  it("are steps of default routes, and a route without any has none", () => {
+    for (const [route] of steps) expect(DEFAULT_ROUTES).toContain(route);
+    expect(routeSteps("/settings/plugins/account-pool")).toBe(ROUTE_STEPS["/settings/plugins/account-pool"]);
+    expect(routeSteps("/settings/appearance")).toBeNull();
+  });
+
+  it("name every screen of their own once, apart from the routes and the phone screens", () => {
+    expect(named).toEqual([
+      "settings_plugins_account_pool-selection",
+      "settings_plugins_bb_harness-tools",
+      "settings_plugins_bb_harness-key",
+    ]);
+    const screens = new Set([...DEFAULT_ROUTES.map(slug), "drawer", "thread-menu"]);
+    for (const name of named) expect(screens.has(name)).toBe(false);
+  });
+
+  it("give every select and panel the labels and selectors they need", () => {
+    const { document } = new JSDOM("<!doctype html><body></body>").window;
+    for (const [, { expand, selects = [], panels = [] }] of steps) {
+      if (expand) expect(() => document.querySelectorAll(expand)).not.toThrow();
+      for (const { label, name } of selects) {
+        expect(label).toMatch(/^[A-Z]/);
+        expect(name).toMatch(/^[a-z]+$/);
+      }
+      for (const { open, close, within, panel, name } of panels) {
+        expect(open).toMatch(/^[A-Z]/);
+        expect(close).toMatch(/^[A-Z]/);
+        expect(name).toMatch(/^[a-z]+$/);
+        expect(() => document.querySelectorAll(`${within}, ${panel}`)).not.toThrow();
+      }
+    }
+  });
+
+  it("look for bb's English labels, and for shown labels only in a section they expand", () => {
+    const snapshot = new Set(
+      readFileSync(new URL("../dict/source/bb-app.jsonl", import.meta.url), "utf8")
+        .split("\n")
+        .filter(Boolean)
+        .map((line) => JSON.parse(line).en),
+    );
+    for (const [, { expand, shows = [], seeded = [], selects = [], panels = [] }] of steps) {
+      if (shows.length || seeded.length) expect(expand).toBeTruthy();
+      const labels = [...shows, ...seeded, ...selects.map(({ label }) => label), ...panels.flatMap(({ open, close }) => [open, close])];
+      for (const label of labels) expect(snapshot.has(label), label).toBe(true);
+    }
+    expect(ROUTE_STEPS["/settings/plugins/account-pool"].shows).toEqual(["Quota switch threshold"]);
+    expect(ROUTE_STEPS["/settings/plugins/account-pool"].seeded).toEqual(["Rotate"]);
+  });
+
+  it("expand the Advanced section of Account Pooler, not its menus or an open section", () => {
+    const { document } = new JSDOM(`<!doctype html><body>
+      <div data-bb-plugin="account-pool">
+        <button id="selection" aria-label="Account selection" aria-haspopup="menu" aria-expanded="false">Stay until limit</button>
+        <button id="advanced" aria-expanded="false" data-state="closed">Advanced</button>
+        <button id="open" aria-expanded="true" data-state="open">Open already</button>
+        <button id="add" aria-haspopup="menu" aria-expanded="false">Add account</button>
+      </div>
+      <button id="elsewhere" aria-expanded="false">Projects</button>
+    </body>`).window;
+    const { expand } = ROUTE_STEPS["/settings/plugins/account-pool"];
+    expect([...document.querySelectorAll(expand)].map(({ id }) => id)).toEqual(["advanced"]);
+  });
+});
+
+describe("OPEN_MENUS", () => {
+  const { document } = new JSDOM(`<!doctype html><body>
+    <div role="dialog" id="sidebar" data-sidebar="panel" data-state="closed" inert data-vaul-drawer-direction="left">
+      <div role="menu" id="sidebar-menu" data-state="closed"></div>
+    </div>
+    <div role="menu" id="closing" data-state="closed"><div role="menuitem" id="gone">Gone</div></div>
+    <div role="menu" id="menu" data-state="open">
+      <div role="menuitem" id="stay"><span><span>Bis zum Limit</span><span>Das aktuelle Konto nutzen …</span></span></div>
+      <div role="menuitem" id="first">Zurück zum ersten</div>
+    </div>
+    <div role="dialog" id="drawer" data-persistent-drawer-content data-state="open">
+      <h2>Menü</h2><button role="menuitem" id="spread">Last verteilen</button>
+    </div>
+  </body>`).window;
+
+  it("finds an open menu and the phone's menu drawer, not a closed one or the sidebar drawer", () => {
+    expect([...document.querySelectorAll(OPEN_MENUS.join(", "))].map(({ id }) => id)).toEqual(["menu", "drawer"]);
+  });
+
+  it("finds the options of the open ones only", () => {
+    expect([...document.querySelectorAll(menuItems(OPEN_MENUS))].map(({ id }) => id)).toEqual(["stay", "first", "spread"]);
+  });
+});
+
+describe("readSelect", () => {
+  const { document } = new JSDOM(`<!doctype html><body>
+    <button data-livecheck-trigger aria-haspopup="menu"><span class="truncate">
+      Bis zum   Limit</span><svg></svg></button>
+    <div role="menu" data-state="open">
+      <div role="menuitem"><span><span>Bis zum Limit</span><span>Das aktuelle Konto nutzen …</span></span></div>
+      <div role="menuitem"> <span><span>Zurück zum ersten</span><span>Immer beim obersten …</span></span></div>
+      <div role="menuitem">Code mode only</div>
+    </div>
+  </body>`).window;
+
+  it("reads the trigger's label and each option's title, spaces squeezed", () => {
+    expect(readSelect(["[data-livecheck-trigger]", '[role="menu"] [role="menuitem"]'], document)).toEqual({
+      current: "Bis zum Limit",
+      titles: ["Bis zum Limit", "Zurück zum ersten", "Code mode only"],
+    });
+  });
+
+  it("reads only the trigger without an option selector, and nothing without a trigger", () => {
+    expect(readSelect(["[data-livecheck-trigger]", null], document)).toEqual({ current: "Bis zum Limit", titles: [] });
+    expect(readSelect(["[data-missing]", null], document)).toEqual({ current: null, titles: [] });
+  });
+
+  it("runs in the page as its own source", () => {
+    const window = new JSDOM(document.documentElement.outerHTML).window;
+    const result = runInNewContext(`(${readSelect})(["[data-livecheck-trigger]", null])`, {
+      document: window.document,
+    });
+    expect(result.current).toBe("Bis zum Limit");
+  });
+});
+
+describe("spellingsOf and exactText", () => {
+  it("know a label by its translation, its context translations and its English, once each", () => {
+    const dictionary = { Cancel: "Abbrechen", Save: "Save" };
+    const context = [
+      ["Cancel", "Verwerfen"],
+      ["Cancel", "Abbrechen"],
+      ["Close", "Schließen"],
+    ];
+    expect(spellingsOf("Cancel", dictionary, context)).toEqual(["Abbrechen", "Verwerfen", "Cancel"]);
+    expect(spellingsOf("Save", dictionary)).toEqual(["Save"]);
+    expect(spellingsOf("Use an API key", dictionary, context)).toEqual(["Use an API key"]);
+  });
+
+  it("match a whole label only, with the spaces around it, and escape what a regex would read", () => {
+    const pattern = exactText(["Abbrechen", "Cancel (1)"]);
+    expect(pattern.test(" Abbrechen ")).toBe(true);
+    expect(pattern.test("Cancel (1)")).toBe(true);
+    expect(pattern.test("Cancel 1")).toBe(false);
+    expect(pattern.test("Abbrechen und schließen")).toBe(false);
+  });
+
+  it("quote a label for an attribute selector", () => {
+    const { document } = new JSDOM('<!doctype html><body><button aria-label=\'Say "hi" \\ bye\'></button></body>').window;
+    expect(document.querySelectorAll(`[aria-label="${cssString('Say "hi" \\ bye')}"]`)).toHaveLength(1);
   });
 });
