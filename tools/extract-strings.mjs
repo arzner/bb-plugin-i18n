@@ -425,10 +425,29 @@ function positionOf(node) {
  * friends, Mermaid (its chunks carry an uppercase hash), KaTeX, xterm, graph
  * layout and drag-and-drop libraries. Syntax grammars and color themes need no
  * entry here: their literals are regular expressions and scope names, which
- * the text filter drops anyway.
+ * the text filter drops anyway. The code of the syntax highlighters is in
+ * `LIBRARY_CHUNK`.
  */
 const VENDOR_CHUNK =
   /^(boot-vendor|dist|worker-portable|rolldown-runtime|plugin-zod-runtime|katex|markdown-katex|xterm|addon-.*|cytoscape\..*|dagre.*|graphlib|d3-.*|rough\..*|sortable\..*|mermaid.*|.*Diagram.*|.*-[A-Z0-9]{8})$/;
+
+/**
+ * Chunks of the syntax highlighters and the diff library in the app bundle
+ * (#274), skipped like `VENDOR_CHUNK`: Shiki (`core`, `shiki`,
+ * `tokensToHtml`, and `themes` with @pierre/theming's collections of code
+ * themes), its regular expression engines (`engine-javascript`,
+ * oniguruma-to-es; `engine-oniguruma`), Highlights (`highlights`) and
+ * @pierre/diffs' worker pool (`pierre-worker-pool`). Their literals are the
+ * libraries' errors and names, thrown at or logged for a developer
+ * ("Atomic group cannot have flags", "AbBGyYzZ", "WorkerPoolManager: no
+ * workers configured"). Nothing in them reaches the screen in bb 0.52: not
+ * the code themes' display names ("Pierre Dark Tritanopia"; a theme names
+ * its code theme in its theme.json, no screen lists them), nor bb's own
+ * line in the worker pool's chunk, a `console.error` ("Failed to apply the
+ * code theme to the Pierre worker pool").
+ */
+const LIBRARY_CHUNK =
+  /^(core|shiki|tokensToHtml|themes|engine-javascript|engine-oniguruma|highlights|pierre-worker-pool)$/;
 
 /**
  * Plugin servers and host daemons are mostly protocol and vendored code. Only
@@ -465,7 +484,7 @@ export function looksLikePhrase(text) {
 
 function bundleClass(bundle) {
   if (bundle.server) return "server";
-  if (bundle.app) return VENDOR_CHUNK.test(bundle.where) ? null : "app";
+  if (bundle.app) return VENDOR_CHUNK.test(bundle.where) || LIBRARY_CHUNK.test(bundle.where) ? null : "app";
   return bundle.where.endsWith("/app") ? "app" : "backend";
 }
 

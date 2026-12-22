@@ -52,7 +52,7 @@ generated from the dictionary files named in the column File by
 |---|---|
 | translated | 6044 |
 | kept in English on purpose | 30 |
-| same as English | 131 |
+| same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
 | templates | 269 |
@@ -72,10 +72,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Collapse Pinned section |
 | [2](strings-02.md) | Collapse prompt box | Failed to start terminal. |
 | [3](strings-03.md) | Failed to start voice recording | Modal token id |
-| [4](strings-04.md) | Modal token secret | Pull request actions |
-| [5](strings-05.md) | Pull request was not merged | Skipped |
-| [6](strings-06.md) | Skipped until a newer version | We do not sell your data. |
-| [7](strings-07.md) | We do not share it with advertisers. | 🧠 Extended |
+| [4](strings-04.md) | Modal token secret | Pull request was not updated |
+| [5](strings-05.md) | Pull requests | slash command and skill lists come from… |
+| [6](strings-06.md) | Smart skill index compaction — usage-ran… | We will update this page when the produc… |
+| [7](strings-07.md) | We'll show the next bb release here. | 🧠 Extended |
 
 ## Templates
 

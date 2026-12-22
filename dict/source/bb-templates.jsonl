@@ -111,7 +111,6 @@
 {"shape":"Automatic continuation of the stream was interrupted: {}. The continuationToken can be used to resume (output yielded after a mid-hop checkpoint is re-generated).","where":["plugin:bb-harness/server"],"as":["message"]}
 {"shape":"Automatic continuation was interrupted after {} completed hop(s): {}. The partial interaction (status 'requires_continuation') and its continuationToken can be used to resume.","where":["plugin:bb-harness/server"],"as":["message"]}
 {"shape":"BB request timed out after {}.","where":["index"],"as":["text"]}
-{"shape":"Backref \"{}\" greater than number of captures","where":["engine-javascript"],"as":["text"]}
 {"shape":"Bad Request: the request headers and body disagree: {}","where":["plugin:mcp-gateway/server","plugin:mcp/server"],"as":["message"]}
 {"shape":"Behind {}","where":["plugin:github-pr-status/app"],"as":["text"]}
 {"shape":"Block scalar header includes extra characters: {}","where":["plugin:docs/app"],"as":["text"]}
@@ -130,7 +129,6 @@
 {"shape":"Cancel signing in to {}","where":["OnboardingFirstRun"],"as":["label"]}
 {"shape":"Cancelling the {} install","where":["ToolsView"],"as":["text"]}
 {"shape":"Cancelling {} install","where":["ToolsView"],"as":["text"]}
-{"shape":"Cannot assign to read only array index '{}'","where":["tokensToHtml"],"as":["text"]}
 {"shape":"Cannot replace node with {} parent","where":["plugin:docs/app"],"as":["text"]}
 {"shape":"Can’t be cleared: its {} checkout belongs to an environment that is being kept open. Delete that environment first.","where":["plugin:storage-retention/app"],"as":["text"]}
 {"shape":"Can’t be cleared: its {} checkout is still used by {}. Archive or move that work first.","where":["plugin:storage-retention/app"],"as":["text"]}
@@ -238,7 +236,6 @@
 {"shape":"Currently using {}.","where":["SettingsView"],"as":["description"]}
 {"shape":"Currently {}","where":["ToolsView"],"as":["text"]}
 {"shape":"Cwd: {}","where":["thread-detail"],"as":["text"]}
-{"shape":"Decorations {} and {} intersect.","where":["core"],"as":["text"]}
 {"shape":"Default for {}: {}.","where":["MachineSettingsView"],"as":["text"]}
 {"shape":"Delete \"{}\" from its current location? This cannot be undone.","where":["plugin:skills/app"],"as":["description"]}
 {"shape":"Delete files of {} or more from {}. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone.","where":["plugin:storage-retention/app"],"as":["detail"]}
@@ -302,7 +299,6 @@
 {"shape":"Exhausted{}","where":["plugin:account-pool/app"],"as":["label"]}
 {"shape":"Expand {} section","where":["plugin:thread-list/app"],"as":["aria-label","expandLabel"]}
 {"shape":"Expand {} threads","where":["plugin:thread-list/app"],"as":["expandLabel"]}
-{"shape":"Expected \"{}\" to be a single code point","where":["engine-javascript"],"as":["text"]}
 {"shape":"Expected '1.1', '1.2' or null as first argument, but found: {}","where":["plugin:docs/app"],"as":["text"]}
 {"shape":"Expected YAML collection at {}. Remaining path: {}","where":["plugin:docs/app"],"as":["text"]}
 {"shape":"Expected [key, value] tuple: {}","where":["plugin:docs/app"],"as":["text"]}
@@ -321,8 +317,6 @@
 {"shape":"Failed to attach: {}","where":["plugin-sdk-thread-members"],"as":["text"]}
 {"shape":"Failed to delete automation: {}","where":["plugin:automations/app"],"as":["text"]}
 {"shape":"Failed to disable {}","where":["index"],"as":["text"]}
-{"shape":"Failed to find end index for decoration {}","where":["core"],"as":["text"]}
-{"shape":"Failed to find start index for decoration {}","where":["core"],"as":["text"]}
 {"shape":"Failed to load favicon image: {}","where":["index"],"as":["text"]}
 {"shape":"Failed to load the full output ({}).","where":["thread-detail"],"as":["text"]}
 {"shape":"Failed to load {}","where":["plugin:monaco-editor/app"],"as":["text"]}
@@ -369,18 +363,11 @@
 {"shape":"Global variable {}","where":["ProjectsSettingsSection"],"as":["text"]}
 {"shape":"Go to {} on this page","where":["plugin:plugin-api-docs/app"],"as":["aria-label"]}
 {"shape":"Go to {} on {}","where":["plugin:plugin-api-docs/app"],"as":["aria-label"]}
-{"shape":"Grammar for language \"{}\" not loaded","where":["shiki"],"as":["text"]}
-{"shape":"Grammar state language \"{}\" does not match highlight language \"{}\"","where":["core"],"as":["text"]}
-{"shape":"Grammar state themes \"{}\" do not contain highlight theme \"{}\"","where":["core"],"as":["text"]}
-{"shape":"Group name \"{}\" invalid in Oniguruma","where":["engine-javascript"],"as":["text"]}
-{"shape":"Group name not defined to the left \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"HTTP error! status: {}","where":["plugin-frontend"],"as":["text"]}
 {"shape":"Held by {} · {}","where":["thread-detail"],"as":["text"]}
 {"shape":"Held{}","where":["plugin:account-pool/app"],"as":["label"]}
 {"shape":"Hidden {}","where":["plugin:thread-list/app"],"as":["listLabel"]}
 {"shape":"Hide threads under {}","where":["root-compose"],"as":["aria-label"]}
-{"shape":"HighlightsHighlighter.attachLanguages: The Highlights lexer \"{}\" declares the reserved alias \"{}\".","where":["highlights"],"as":["text"]}
-{"shape":"HighlightsHighlighter.attachLanguages: The Highlights lexer \"{}\" does not declare \"{}\" as an alias.","where":["highlights"],"as":["text"]}
 {"shape":"History unavailable: {}","where":["plugin:prompt-library/app"],"as":["text"]}
 {"shape":"Hook event \"{}\" must be an array of matchers; received {} — {}.","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"shape":"Hook event \"{}\" must be an array of matchers; received {}. This entry was ignored.","where":["plugin:provider-claude-code/host"],"as":["message"]}
@@ -399,10 +386,6 @@
 {"shape":"Imported {}.","where":["plugin:mcp-gateway/app"],"as":["text"]}
 {"shape":"Importing from {}…","where":["SettingsView"],"as":["text"]}
 {"shape":"In project {}","where":["plugin:thread-list/app"],"as":["text"]}
-{"shape":"Incomplete or invalid Unicode property \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Incomplete or invalid escape \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Incomplete or invalid named callout \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Incomplete, invalid, or unsupported octal code point \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Inline script body, at most {} characters","where":["plugin:automations/server"],"as":["description"]}
 {"shape":"Input length: {}, exceeds maximum allowed length: {}","where":["plugin:git/app"],"as":["text"]}
 {"shape":"Install this {} plugin from its listed npm package.","where":["ToolsView"],"as":["text"]}
@@ -421,17 +404,10 @@
 {"shape":"Interrupted while {}","where":["thread-detail"],"as":["text"]}
 {"shape":"Invalid ACP model config option: {}","where":["plugin:provider-acp/host","plugin:provider-acp/server"],"as":["message"]}
 {"shape":"Invalid OpenAI Codex device auth token response: {}","where":["plugin:bb-harness/server"],"as":["message"]}
-{"shape":"Invalid POSIX class \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Invalid RPC response for {}","where":["plugin-frontend"],"as":["message"]}
 {"shape":"Invalid annotation id: {}","where":["plugin:agent-annotations/app"],"as":["text"]}
-{"shape":"Invalid backref name \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Invalid capture transfer to \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Invalid collection of marks for node {}: {}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"shape":"Invalid content for node {}: {}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
-{"shape":"Invalid decoration offset: {}. Code length: {}","where":["core"],"as":["text"]}
-{"shape":"Invalid decoration position {}. Line {} length: {}","where":["core"],"as":["text"]}
-{"shape":"Invalid decoration position {}. Lines length: {}","where":["core"],"as":["text"]}
-{"shape":"Invalid decoration range: {} - {}","where":["core"],"as":["text"]}
 {"shape":"Invalid discriminated union option at index \"{}\"","where":["plugin:composer/app"],"as":["text"]}
 {"shape":"Invalid element at key \"{}\": expected a Zod schema","where":["plugin:composer/app"],"as":["text"]}
 {"shape":"Invalid element found: {}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
@@ -442,19 +418,13 @@
 {"shape":"Invalid entry: its helper fields were ignored ({}), but its \"defaultSettings\" static payload was kept. No policy helper runs on {} from this entry.","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"shape":"Invalid escape sequence {}","where":["plugin:docs/app"],"as":["text"]}
 {"shape":"Invalid file path: {}","where":["index"],"as":["text"]}
-{"shape":"Invalid flag \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Invalid group name \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Invalid marketplace entry was ignored: {}","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"shape":"Invalid mention provider id \"{}\".","where":["index"],"as":["text"]}
-{"shape":"Invalid named callout \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Invalid or unsupported group option \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Invalid pair was degraded to a non-functional suppressor: {}. It keeps implicit AWS auto-pairing suppressed but re-signs nothing until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"shape":"Invalid pair was ignored: {}. SigV4 re-signing stays unconfigured for this pair until it is fixed.","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"shape":"Invalid pricing row was ignored ({}).","where":["plugin:provider-claude-code/host"],"as":["message"]}
-{"shape":"Invalid quantifier \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Invalid response status code {}","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
 {"shape":"Invalid schemaSpec field '{}.{}'","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
-{"shape":"Invalid unmatched \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Invalid vault path: {}","where":["plugin:docs/app"],"as":["text"]}
 {"shape":"Invalid {} panel layout: {}","where":["workspace-route"],"as":["text"]}
 {"shape":"It goes to {} only; the agent never sees it.","where":["plugin:mcp-gateway/server"],"as":["description"]}
@@ -470,8 +440,6 @@
 {"shape":"Kimi Code device token request failed (status {}){}","where":["plugin:bb-harness/server"],"as":["message"]}
 {"shape":"Kimi Code device token request failed with status {}{}","where":["plugin:bb-harness/server"],"as":["message"]}
 {"shape":"Known preferences: {}.","where":["plugin:thread-list/server"],"as":["hint"]}
-{"shape":"Language `{}` is not included in this bundle. You may want to load it from external source.","where":["core"],"as":["text"]}
-{"shape":"Language `{}` not found, you may need to load it first","where":["core"],"as":["text"]}
 {"shape":"Language name \"{}\" is shared by \"{}\" and \"{}\"","where":["thread-detail"],"as":["text"]}
 {"shape":"Last checked {} · {} archived · {} moved to cold storage · {} deleted{}","where":["plugin:storage-retention/app"],"as":["children"]}
 {"shape":"Last moved {}","where":["plugin:storage-retention/app"],"as":["text"]}
@@ -509,7 +477,6 @@
 {"shape":"Mark type `{}` not supported by Markdown renderer","where":["plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"shape":"Marketplace name \"{}\" is reserved for {}","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"shape":"Marketplace to install {} from","where":["ToolsView"],"as":["text"]}
-{"shape":"Max depth must be integer between 2 and 100; used {}","where":["engine-javascript"],"as":["text"]}
 {"shape":"Mention \"{}\" has an empty id.","where":["index"],"as":["text"]}
 {"shape":"Mention \"{}\" has no kind and no plugin to resolve it.","where":["index"],"as":["text"]}
 {"shape":"Mention {} threads","where":["index"],"as":["label"]}
@@ -519,8 +486,6 @@
 {"shape":"Milliseconds to wait for the script. If it has not finished by then, the call returns its output so far and a job id, and the script goes on in the background. Default {}, at most {}. 0: go to the background at once. null: never; wait for the result.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"shape":"Missing , between {} items","where":["plugin:docs/app"],"as":["text"]}
 {"shape":"Missing , or : between {} items","where":["plugin:docs/app"],"as":["text"]}
-{"shape":"Missing color in color map - {}","where":["core"],"as":["text"]}
-{"shape":"Missing languages {}, required by {}","where":["core"],"as":["text"]}
 {"shape":"Missing prop `type` expected on `{}`","where":["ModelReasoningMenu"],"as":["text"]}
 {"shape":"Missing queryFn: '{}'","where":["plugin:automations/app","plugin:skills/app"],"as":["text"]}
 {"shape":"Missing required key \"{}\".","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
@@ -540,18 +505,9 @@
 {"shape":"Moved {} · {}","where":["plugin:storage-retention/app"],"as":["children"]}
 {"shape":"Moved {}, but could not preserve its drop position: {}","where":["plugin:docs/app"],"as":["text"]}
 {"shape":"Moving server to {}","where":["ServerMoveOverlayController"],"as":["text"]}
-{"shape":"Multibyte code \"{}\" incomplete or invalid in Oniguruma","where":["engine-javascript"],"as":["text"]}
 {"shape":"Name must be {} characters or fewer.","where":["index","plugin:thread-list/app"],"as":["text"]}
 {"shape":"Name of {}","where":["plugin:bb-harness/app"],"as":["aria-label"]}
 {"shape":"Name shown for the device, at most {} characters","where":["plugin:push-notifications/server"],"as":["description"]}
-{"shape":"Named callout allows only one argument \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Named callout argument must be a number \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Named callout argument one must be a tag or number \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Named callout argument three must be a tag or number \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Named callout arguments not allowed \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Named callout must have one or two arguments \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Named callout must have three arguments \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Named callout tag with empty value not allowed \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Needs recovery: {}","where":["server"],"as":["statusMessage"]}
 {"shape":"Needs recovery: {} {}","where":["server"],"as":["statusMessage"]}
 {"shape":"Needs update · daemon protocol {} · server protocol 297","where":["root-compose"],"as":["text"]}
@@ -572,7 +528,6 @@
 {"shape":"No group element found for id \"{}\"","where":["workspace-route"],"as":["text"]}
 {"shape":"No group found for id \"{}\"","where":["workspace-route"],"as":["text"]}
 {"shape":"No layout data found for index {}","where":["workspace-route"],"as":["text"]}
-{"shape":"No loader registered for theme \"{}\"","where":["tokensToHtml"],"as":["text"]}
 {"shape":"No local changes relative to {}.","where":["plugin:git/app"],"as":["text"]}
 {"shape":"No model is signed in. Sign in under {}.","where":["plugin:bb-harness/server"],"as":["message"]}
 {"shape":"No old server copy was left on {}","where":["MachineSettingsView"],"as":["text"]}
@@ -591,7 +546,6 @@
 {"shape":"No skills.sh resources match \"{}\"","where":["plugin:skills/app"],"as":["message"]}
 {"shape":"No step type {} defined","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"shape":"No threads in cold storage match “{}”.","where":["plugin:storage-retention/app"],"as":["children"]}
-{"shape":"No valid theme loader registered for \"{}\"","where":["tokensToHtml"],"as":["text"]}
 {"shape":"No {} annotation","where":["plugin:plugin-api-docs/app"],"as":["text"]}
 {"shape":"No {} in the tracked repos.","where":["plugin:github/app"],"as":["message"]}
 {"shape":"No {} match this filter.","where":["plugin:github/app"],"as":["message"]}
@@ -600,13 +554,11 @@
 {"shape":"Not a YAML token: {}","where":["plugin:docs/app"],"as":["text"]}
 {"shape":"Not a valid tag: {}","where":["plugin:docs/app"],"as":["text"]}
 {"shape":"Not available with {} set to {}","where":["workspace-route"],"as":["text"]}
-{"shape":"Not enough capturing groups defined to the left \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Not found on {}. Pick another machine above.","where":["ThreadSecondaryPanelTabContent"],"as":["text"]}
 {"shape":"Nothing to change on {}.","where":["plugin:mcp-gateway/server"],"as":["message"]}
 {"shape":"Nothing to update across {} plugins.","where":["SettingsView"],"as":["children"]}
 {"shape":"Nothing to update {}.{}","where":["SettingsView"],"as":["message"]}
 {"shape":"Notify {}","where":["plugin:tasks/app"],"as":["text"]}
-{"shape":"Number of lines in code element ({}) does not match the number of lines in the source ({}). Failed to apply decorations.","where":["core"],"as":["text"]}
 {"shape":"OAuth · {}","where":["plugin:account-pool/app"],"as":["children"]}
 {"shape":"Offline · last seen {}","where":["plugin:storage-retention/app"],"as":["children"]}
 {"shape":"On {}","where":["OnboardingFirstRun","plugin:plugin-api-docs/app","root-compose"],"as":["text","title"]}
@@ -644,7 +596,6 @@
 {"shape":"Override {}","where":["ProjectsSettingsSection"],"as":["text"]}
 {"shape":"Ownership changed for {} threads","where":["thread-detail"],"as":["text"]}
 {"shape":"PDF request failed with status {}.","where":["plugin:pdf-preview/app"],"as":["text"]}
-{"shape":"POSIX class \"{}\" requires min target ES2024 or non-strict accuracy","where":["engine-javascript"],"as":["text"]}
 {"shape":"PR #{}","where":["plugin:github-pr-status/app"],"as":["mobileTitle"]}
 {"shape":"Panel constraints not found for index {}","where":["workspace-route"],"as":["text"]}
 {"shape":"Panel data not found for index {}","where":["workspace-route"],"as":["text"]}
@@ -792,7 +743,6 @@
 {"shape":"Settings are unavailable while the plugin is {}.","where":["ToolsView"],"as":["children"]}
 {"shape":"Settings-sourced marketplace name must match its {} key (got key \"{}\" but source.name \"{}\")","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"shape":"Shift-{}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
-{"shape":"ShikiEditorTokenizer: line {} has no record","where":["shiki"],"as":["text"]}
 {"shape":"Show a warning in the sidebar while this machine is offline. {}","where":["MachineSettingsView"],"as":["text"]}
 {"shape":"Show image preview for {}","where":["plugin:git/app"],"as":["text"]}
 {"shape":"Show raw SVG diff for {}","where":["plugin:git/app"],"as":["text"]}
@@ -880,21 +830,6 @@
 {"shape":"The {} plugin's thread list stopped working.","where":["index"],"as":["description"]}
 {"shape":"The {} plugin's thread list stopped working; showing {} until you reload it.","where":["index"],"as":["description"]}
 {"shape":"The {} tag has no suffix","where":["plugin:docs/app"],"as":["text"]}
-{"shape":"Theme \"{}\" cannot be resolved from a worker context. Themes must be pre-resolved on the main thread and passed to the worker via the resolvedThemes parameter.","where":["tokensToHtml"],"as":["text"]}
-{"shape":"Theme \"{}\" does not support Highlights","where":["highlights"],"as":["text"]}
-{"shape":"Theme \"{}\" does not support Shiki","where":["shiki"],"as":["text"]}
-{"shape":"Theme \"{}\" has not been resolved","where":["highlights","shiki","tokensToHtml"],"as":["text"]}
-{"shape":"Theme \"{}\" is a TextMate theme; register a Zed theme with registerCustomTheme(name, loader, 'zed') for Highlights.","where":["tokensToHtml"],"as":["text"]}
-{"shape":"Theme \"{}\" is a Zed theme; use preferredHighlighter: 'highlights' or register a TextMate theme for Shiki.","where":["tokensToHtml"],"as":["text"]}
-{"shape":"Theme \"{}\" is already registered","where":["tokensToHtml"],"as":["text"]}
-{"shape":"Theme \"{}\" is an empty Zed theme family.","where":["tokensToHtml"],"as":["text"]}
-{"shape":"Theme \"{}\" is only registered for TextMate; use registerCustomTheme(name, loader, 'zed') for Highlights.","where":["tokensToHtml"],"as":["text"]}
-{"shape":"Theme \"{}\" is only registered for Zed; use registerCustomTheme(name, loader, 'textmate') for Shiki.","where":["tokensToHtml"],"as":["text"]}
-{"shape":"Theme `{}` is not included in this bundle. You may want to load it from external source.","where":["core"],"as":["text"]}
-{"shape":"Theme `{}` not found, you may need to load it first","where":["core"],"as":["text"]}
-{"shape":"Theme collection already contains theme \"{}\"","where":["themes"],"as":["text"]}
-{"shape":"Theme collection does not contain theme \"{}\"","where":["themes"],"as":["text"]}
-{"shape":"Theme collection pick already includes theme \"{}\"","where":["themes"],"as":["text"]}
 {"shape":"There is no mark type named '{}'. Maybe you forgot to add the extension?","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"shape":"There is no mark type {} in this schema","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"shape":"There is no node type named '{}'. Maybe you forgot to add the extension?","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
@@ -930,23 +865,10 @@
 {"shape":"Unable to preload CSS for {}","where":["index"],"as":["text"]}
 {"shape":"Unarchive {}","where":["index"],"as":["label"]}
 {"shape":"Unassigned from #{}","where":["plugin:github/app"],"as":["text"]}
-{"shape":"Unclosed character class{}","where":["engine-javascript"],"as":["text"]}
-{"shape":"Undefined callout name \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Unenforceable entry was kept: {}; it can never match a marketplace source, but marketplace restrictions stay active","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"shape":"Unexpected , in {}","where":["plugin:docs/app"],"as":["text"]}
-{"shape":"Unexpected absence function kind \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Unexpected assertion kind \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Unexpected character set kind \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Unexpected directive kind \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Unexpected empty item in {}","where":["plugin:docs/app"],"as":["text"]}
-{"shape":"Unexpected escape \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Unexpected flag modifier \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Unexpected group kind \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Unexpected named callout kind \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Unexpected node type \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Unexpected target \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Unexpected token in block scalar header: {}","where":["plugin:docs/app"],"as":["text"]}
-{"shape":"Unexpected token type \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Unexpected undefined{}","where":["plugin:git/app","useCompilerSafeVirtualizer"],"as":["text"]}
 {"shape":"Unexpected value: {}","where":["index","thread-detail"],"as":["text"]}
 {"shape":"Unexpected {} at node end","where":["plugin:docs/app"],"as":["text"]}
@@ -955,7 +877,6 @@
 {"shape":"Unexpected {} token in YAML document","where":["plugin:docs/app","plugin:docs/server","plugin:provider-acp/host","plugin:provider-acp/server"],"as":["message"]}
 {"shape":"Unexpected {} token in YAML stream","where":["plugin:docs/app","plugin:docs/server","plugin:provider-acp/host","plugin:provider-acp/server"],"as":["message"]}
 {"shape":"Unhandled realtime subscription target: {}","where":["index"],"as":["text"]}
-{"shape":"Unicode property \"{}\" can't be case-insensitive when other chars have specific case","where":["engine-javascript"],"as":["text"]}
 {"shape":"Uninstall \"{}\" and delete its managed files, settings, secrets, stored files, and schedules?","where":["ToolsView"],"as":["text"]}
 {"shape":"Unknown checkout: {}","where":["plugin:git/app","thread-detail"],"as":["title"]}
 {"shape":"Unknown custom tag {}; use one of {}","where":["plugin:docs/app"],"as":["text"]}
@@ -963,7 +884,6 @@
 {"shape":"Unknown global {}","where":["plugin:bb-harness/server"],"as":["message"]}
 {"shape":"Unknown hook event \"{}\" was ignored. Valid events: {}","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"shape":"Unknown option: {}","where":["plugin:provider-pi/app"],"as":["text"]}
-{"shape":"Unknown priority {} in scope selector","where":["core"],"as":["text"]}
 {"shape":"Unknown schema \"{}\"; use one of {} or define customTags array","where":["plugin:docs/app"],"as":["text"]}
 {"shape":"Unknown settings section \"{}\"","where":["index"],"as":["text"]}
 {"shape":"Unknown settings section {}","where":["index"],"as":["text"]}
@@ -973,15 +893,8 @@
 {"shape":"Unresolved plain scalar {}","where":["plugin:docs/app"],"as":["text"]}
 {"shape":"Unresolved tag: {}","where":["plugin:docs/app"],"as":["text"]}
 {"shape":"Unsupported YAML version {}","where":["plugin:docs/app"],"as":["text"]}
-{"shape":"Unsupported absence function kind \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Unsupported attribute {} for {} of type {}","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
-{"shape":"Unsupported callout \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Unsupported conditional \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Unsupported control character \"{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Unsupported default string type {}","where":["plugin:docs/app"],"as":["text"]}
-{"shape":"Unsupported meta \"{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Unsupported named callout \"(*{}\"","where":["engine-javascript"],"as":["text"]}
-{"shape":"Unsupported text segment boundary \"\\{}\"","where":["engine-javascript"],"as":["text"]}
 {"shape":"Unsupported token (type: {})","where":["plugin:docs/app"],"as":["text"]}
 {"shape":"Unsupported token {}","where":["plugin:docs/app"],"as":["text"]}
 {"shape":"Update all {} CLI tool{}","where":["SettingsView"],"as":["label"]}
@@ -1040,10 +953,6 @@
 {"shape":"When enabled, localhost URLs are rewritten to use the same host or IP address you use to open BB. For example: {} → {}","where":["PluginChoiceSettings"],"as":["text"]}
 {"shape":"Who can use {}","where":["plugin:mcp-gateway/app"],"as":["aria-label"]}
 {"shape":"Worker exited with code {} before the script settled","where":["plugin:bb-harness/server"],"as":["message"]}
-{"shape":"WorkerPoolManager.primeFileHighlightCache: priming highlight cache requires file.cacheKey; skipping \"{}\".","where":["pierre-worker-pool"],"as":["text"]}
-{"shape":"WorkerPoolManager: all {} worker slots failed","where":["pierre-worker-pool"],"as":["text"]}
-{"shape":"WorkerPoolManager: worker failed: {}","where":["pierre-worker-pool"],"as":["text"]}
-{"shape":"WorkerPoolManager: worker initialization timed out after {}ms","where":["pierre-worker-pool"],"as":["text"]}
 {"shape":"Workflow controls: {}","where":["plugin:workflows/app"],"as":["aria-label"]}
 {"shape":"Workflow: {}","where":["plugin:workflows/app","thread-detail"],"as":["aria-label","text"]}
 {"shape":"Working directory: {}","where":["plugin:automations/app"],"as":["text"]}
@@ -1185,8 +1094,6 @@
 {"shape":"{} cannot be a resizable SharedArrayBuffer.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
 {"shape":"{} cannot be a view on a resizable array buffer.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
 {"shape":"{} cannot be a view on a shared array buffer.","where":["plugin:account-pool/server","plugin:push-notifications/server"],"as":["message"]}
-{"shape":"{} cannot be used with global recursion","where":["engine-javascript"],"as":["text"]}
-{"shape":"{} cannot be used with recursion of capturing groups","where":["engine-javascript"],"as":["text"]}
 {"shape":"{} changed lines.","where":["plugin:git/app"],"as":["children"]}
 {"shape":"{} characters","where":["plugin:prompt-library/app","thread-detail"],"as":["children","text"]}
 {"shape":"{} checkout actions","where":["ProjectDetailSettingsView"],"as":["text"]}
@@ -1508,9 +1415,7 @@
 {"shape":"{}: loading preferences failed: {}","where":["plugin:thread-list/app"],"as":["text"]}
 {"shape":"{}: must be an array when set","where":["index"],"as":["text"]}
 {"shape":"{}: run and params require action availability","where":["index"],"as":["text"]}
-{"shape":"{}: the lexer cannot save its state; build it with buildHighlightsLexer","where":["highlights"],"as":["text"]}
 {"shape":"{}: unknown field \"{}\"","where":["index"],"as":["text"]}
-{"shape":"{}: unsupported token record format; rebuild the lexer with buildHighlightsLexer","where":["highlights"],"as":["text"]}
 {"shape":"{}: useVisible must be a function","where":["index"],"as":["text"]}
 {"shape":"{}: {} is required when query is enabled","where":["index"],"as":["text"]}
 {"shape":"{}: {} selected","where":["resource-list"],"as":["text"]}

@@ -74,6 +74,14 @@ longer has; remove those from the list. The group "Not looked at yet"
 holds bb 0.52.0's templates that nobody had looked at when the list began
 (#273); a release's new templates never go there.
 
+The chunks of the syntax highlighters and of the diff library's worker
+pool (`LIBRARY_CHUNK` in `tools/extract-strings.mjs`: Shiki, its regular
+expression engines, Highlights, @pierre/diffs' worker pool) are skipped
+like other vendor code (#274). When such a library's errors show up among
+the tier 1 strings or templates under a chunk's new name, add the name to
+`LIBRARY_CHUNK`. If bb ever shows a label from one of these chunks (a
+code theme's name in a picker), read that chunk again instead.
+
 `PLUGIN_CAPTIONS` in `src/plugin-names.ts` lists bb's titles that stand next
 to a plugin's name (the install and update notices, the banner of plugins
 that are not running); a test checks those without a number against the

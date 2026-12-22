@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Working for you | 为你工作 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Working locally | 本地 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Working remotely | 远程 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Working tree | 工作目录 |  | `src/bb-0.51-05.json` |
 | Working with agents | 与智能体协作 |  | `src/bb-0.51-05.json` |

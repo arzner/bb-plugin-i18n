@@ -22,7 +22,7 @@
 | It says: | Respuesta: | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | Se abrió en bb en otro equipo. | BrowserTabDeck (body) | `src/bb-0.51-03.json` |
 | It's saved in its composer so you can retry. | Se guardó en su cuadro de mensaje para que puedas reintentar. | thread-and-compose (description) | `src/bb-0.51-03.json` |
-| Italic | Cursiva | core, plugin tasks (label, text) | `src/bb-0.51-09.json` |
+| Italic | Cursiva | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source. | Su catálogo y sus iconos en caché se eliminan. Los plugins instalados desde él siguen funcionando como instalaciones directas y siguen buscando actualizaciones en su origen registrado. | SettingsView (description) | `src/bb-0.51-03.json` |
 | Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | Sus commits que no están en ninguna rama ni etiqueta quedan inaccesibles, y git los elimina en una limpieza posterior. | plugin storage-retention (unsavedCommits) | `src/bb-0.51-09.json` |
 | Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | Su servidor de desarrollo está en ejecución. BB lo detendrá y luego eliminará su base de datos, registros y archivos de hilos. La copia del código fuente se conserva. No se puede deshacer. | plugin storage-retention (detail) | `src/bb-0.51-09.json` |
@@ -658,7 +658,7 @@
 | No usage sources available. | No hay orígenes de uso disponibles. | plugin provider-usage (noSources) | `src/bb-0.51-09.json` |
 | No workflow runs were found for this thread. | No se encontraron ejecuciones de flujos de trabajo para este hilo. | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Nobody until switched on | Nadie hasta que se active | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| None | Ninguno | MachineSettingsView, ThreadInfoEntries, core +4 (text, label, none +1) | `src/bb-0.51-04.json` |
+| None | Ninguno | MachineSettingsView, ThreadInfoEntries, plugin mcp-gateway +3 (text, label, none +1) | `src/bb-0.51-04.json` |
 | none active | ninguno activo | plugin tasks (text) | `src/bb-0.51-11.json` |
 | None detected | No se detectó ninguno | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | None installed | Ninguno instalado | MachineSettingsView (text) | `src/bb-0.51-04.json` |

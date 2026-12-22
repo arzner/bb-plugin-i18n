@@ -52,7 +52,7 @@ generated from the dictionary files named in the column File by
 |---|---|
 | translated | 6084 |
 | kept in English on purpose | 5 |
-| same as English | 30 |
+| same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
 | templates | 271 |
@@ -71,10 +71,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Command finished without reporting succe… |
 | [2](strings-02.md) | Command Line | Failed tool: |
 | [3](strings-03.md) | Failed turn | Move to section |
-| [4](strings-04.md) | Move to top level | Ran tool: |
-| [5](strings-05.md) | Ran web search: | Start a background fetch of origin, or o… |
-| [6](strings-06.md) | Start a corrective turn now, or it will… | Working directory unavailable |
-| [7](strings-07.md) | Working for you | 🧠 Extended |
+| [4](strings-04.md) | Move to top level | Ran workflow: |
+| [5](strings-05.md) | Rate limited | Start a new conversation |
+| [6](strings-06.md) | Start a new thread | Working locally |
+| [7](strings-07.md) | Working remotely | 🧠 Extended |
 
 ## Templates
 

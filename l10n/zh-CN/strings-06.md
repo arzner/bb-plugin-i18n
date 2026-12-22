@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Start a corrective turn now, or it will be shared with the agent on your next message. | 立即开始一个纠正轮次，否则它会随你的下一条消息一起发送给智能体。 |  | `src/bb-0.51-04.json` |
-| Start a new conversation | 开始新对话 |  | `src/bb-0.51-04.json` |
 | Start a new thread | 开始新对话 |  | `src/bb-0.51-04.json` |
 | Start a task at your desk, then check on it from anywhere. Change these later in Settings. | 在办公桌前开始任务，然后随时随地查看进度。稍后可在设置中更改。 | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
 | Start a thread in the active project. | 在活动项目中开始一个对话。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -1007,5 +1005,7 @@
 | Workflows | 工作流 | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.51-07.json` |
 | Working | 工作中 | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.51-11.json` |
 | Working directory unavailable | 工作目录不可用 | plugin automations (text) | `src/bb-0.51-05.json` |
+| Working for you | 为你工作 | ToolsView (text) | `src/bb-0.51-14.json` |
+| Working locally | 本地 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

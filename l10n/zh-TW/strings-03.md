@@ -25,7 +25,7 @@
 | It says: | 伺服器訊息： | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | It was opened in bb on a different computer. | 它是在另一台電腦上的 bb 中開啟的。 | BrowserTabDeck (body) | `src/bb-0.51-03.json` |
 | It's saved in its composer so you can retry. | 它已儲存在其輸入框中，你可以重試。 | thread-and-compose (description) | `src/bb-0.51-03.json` |
-| Italic | 斜體 | core, plugin tasks (label, text) | `src/bb-0.51-09.json` |
+| Italic | 斜體 | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Its catalog and cached icons are deleted. Plugins installed from it keep running as direct installs and keep checking for updates from their recorded source. | 其目錄和快取的圖示將被刪除。從中安裝的外掛會作為直接安裝繼續執行，並繼續從記錄的來源檢查更新。 | SettingsView (description) | `src/bb-0.51-03.json` |
 | Its commits that aren’t on any branch or tag become unreachable, and git deletes them in a later cleanup. | 它上面不屬於任何分支或標籤的提交將無法再存取，git 會在之後的清理中刪除它們。 | plugin storage-retention (unsavedCommits) | `src/bb-0.51-09.json` |
 | Its dev server is running. BB will stop it, then delete its database, logs, and thread files. The source checkout is kept. This can’t be undone. | 其開發伺服器正在執行。BB 會先停止它，然後刪除其資料庫、記錄和對話檔案。來源工作副本會保留。此操作無法復原。 | plugin storage-retention (detail) | `src/bb-0.51-09.json` |
@@ -660,7 +660,7 @@
 | No usage sources available. | 沒有可用的用量來源。 | plugin provider-usage (noSources) | `src/bb-0.51-09.json` |
 | No workflow runs were found for this thread. | 找不到此對話的工作流程執行記錄。 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Nobody until switched on | 開啟前無人可用 | plugin mcp-gateway (label) | `src/bb-0.52-02.json` |
-| None | 無 | MachineSettingsView, ThreadInfoEntries, core +4 (text, label, none +1) | `src/bb-0.51-04.json` |
+| None | 無 | MachineSettingsView, ThreadInfoEntries, plugin mcp-gateway +3 (text, label, none +1) | `src/bb-0.51-04.json` |
 | none active | 無使用中項目 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | None detected | 未偵測到 | ProjectDetailSettingsView (text) | `src/bb-0.51-04.json` |
 | None installed | 未安裝 | MachineSettingsView (text) | `src/bb-0.51-04.json` |

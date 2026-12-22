@@ -3601,8 +3601,6 @@ const dictionary: Readonly<Record<string, string>> = {
   "Pick them.": "Выбери их.",
   "Pick up skills added or changed on disk during this session": "Подхватывать навыки, добавленные или изменённые на диске во время этой сессии",
   "Pick your address": "Выбери свой адрес",
-  "Pierre Dark Tritanopia": "Pierre Тёмная (тританопия)",
-  "Pierre Light Tritanopia": "Pierre Светлая (тританопия)",
   "Pin": "Закрепить",
   "Pin or unpin the focused thread.": "Закрепить или открепить выбранный тред.",
   "Pin or unpin thread": "Закрепить или открепить тред",
