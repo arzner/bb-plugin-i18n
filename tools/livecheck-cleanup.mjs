@@ -42,7 +42,11 @@
  *
  * What a run checks is the processes of this machine and the directories
  * of this user: /tmp keeps another user from renaming or replacing them,
- * and the user's own processes are not guarded against. Where /proc is
+ * and the user's own processes are not guarded against. A process whose
+ * working directory cannot be read (another user's, or one of this user's
+ * that may not be traced, like gpg-agent) counts by its arguments only:
+ * taking it for unknown would stop every sweep on a machine with such a
+ * daemon. Where /proc is
  * missing (not Linux), `ps` lists the processes, without their start times
  * or working directories.
  */
@@ -130,10 +134,16 @@ export function mentions(text, dir) {
 /** Whether `path` is `dir` or inside it. */
 const inside = (path, dir) => path === dir || path.startsWith(`${dir}/`);
 
-/** The path a file: URI names (`file:///tmp/x/bb.db?mode=ro`); null when it names none. */
-function filePath(part) {
+/**
+ * The path a file: URI names (`file:///tmp/x/bb.db?mode=ro`); a relative
+ * one (SQLite's `file:x/bb.db`) against the working directory `cwd`. Null
+ * when it names none, or a relative one has no `cwd`.
+ */
+function filePath(part, cwd) {
+  const rest = part.slice("file:".length);
   try {
-    return fileURLToPath(part);
+    if (rest.startsWith("/")) return fileURLToPath(part);
+    return cwd ? resolve(cwd, decodeURIComponent(rest.split(/[?#]/)[0])) : null;
   } catch {
     return null;
   }
@@ -152,7 +162,7 @@ export function pathsIn(arg, cwd) {
   return parts
     .filter(Boolean)
     .map((part) =>
-      /^file:/i.test(part) ? filePath(part) : isAbsolute(part) ? resolve(part) : cwd ? resolve(cwd, part) : null,
+      /^file:/i.test(part) ? filePath(part, cwd) : isAbsolute(part) ? resolve(part) : cwd ? resolve(cwd, part) : null,
     )
     .filter(Boolean);
 }
@@ -319,6 +329,14 @@ export function familyOf(processes, leader, start = null) {
   }
   return family;
 }
+
+/**
+ * Resolves once the event loop went through a whole turn, polling
+ * included: a signal that came during synchronous work (the report) has
+ * had its handler run by then, even when this is called from an I/O
+ * callback (one turn would only reach that turn's check phase).
+ */
+export const signalsHandled = () => new Promise((resolve) => setImmediate(() => setImmediate(resolve)));
 
 /** Whether a process with this pid exists (one of another user counts too). */
 export function alive(pid) {
@@ -687,6 +705,11 @@ export async function sweep({
           reason = keepReason({ ...facts, changed: lastChange(path), users, runs: runsOf() }, { now: current(), staleMs });
         }
       }
+      // One known by its shape gets a marker first: a removal cut short
+      // (removeDir takes the marker last) leaves one a later sweep knows.
+      if (!reason && !marker && !writeMarker(path, { pid: process.pid, pidStart: startOf(process.pid), started: new Date().toISOString() })) {
+        reason = "its marker cannot be written before it goes";
+      }
       if (reason) {
         keep(path, reason);
         continue;
@@ -707,9 +730,10 @@ export async function sweep({
  * those whose environment names this run (RUN_ENV=`dir`). SIGTERM, then
  * SIGKILL, each only to the very process found (its start time); then the
  * processes are listed again, as one that was ending may have started
- * another (up to `rounds` times). Resolves with `{ left, foreign }` as that
- * last list has them: the pids of this run still alive (one whose state
- * cannot be read counts), and those of other processes that use `dir`
+ * another (up to `rounds` times), until a list has none of this run's.
+ * Resolves with `{ left, foreign }` as that last list has them: the pids of
+ * this run still alive (one whose state cannot be read counts; after the
+ * last round, all it lists), and those of other processes that use `dir`
  * (never signalled); null when the processes cannot be listed.
  */
 export async function stopRun(
@@ -744,8 +768,12 @@ export async function stopRun(
       dir,
       aliases,
     );
+    if (!ours.length) return { left: [], foreign };
+    // Still some after the last round: they may be new ones each time.
+    if (round >= rounds) return { left: ours.map(({ pid }) => pid), foreign };
     let left = ours.filter(same);
-    if (!left.length || round >= rounds) return { left: left.map(({ pid }) => pid), foreign };
+    // All of them ended since the list (one may have started another): list again.
+    if (!left.length) continue;
     log(`stopping ${left.length} process(es) of this run still running: pid ${left.map(({ pid }) => pid).join(", ")}`);
     for (const signal of ["SIGTERM", "SIGKILL"]) {
       if (!left.length) break;

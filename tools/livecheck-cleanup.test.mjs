@@ -46,6 +46,7 @@ import {
   removeDir,
   runs,
   shellQuote,
+  signalsHandled,
   startOf,
   stopRun,
   sweep,
@@ -198,6 +199,9 @@ describe("pathsIn", () => {
     expect(pathsIn("file:///tmp/bb-livecheck-AbC123/data/bb.db?mode=ro", null)).toEqual(["/tmp/bb-livecheck-AbC123/data/bb.db"]);
     expect(pathsIn("--db=file:/tmp/bb-livecheck-AbC123/x", null)).toEqual(["/tmp/bb-livecheck-AbC123/x"]);
     expect(pathsIn("file://host/share/x", null)).toEqual([]);
+    // SQLite's relative form, against the working directory.
+    expect(pathsIn("file:bb-livecheck-AbC123/data/bb.db?mode=ro", "/tmp")).toContain("/tmp/bb-livecheck-AbC123/data/bb.db");
+    expect(pathsIn("file:bb-livecheck-AbC123/data/bb.db", null)).toEqual([]);
     expect(usersOf([{ pid: 9, args: ["sqlite3", "file:///tmp/bb-livecheck-AbC123/data/bb.db"], cwd: "/" }], "/tmp/bb-livecheck-AbC123")).toEqual([9]);
   });
 
@@ -331,6 +335,32 @@ describe("keepReason", () => {
 
   it("takes another age", () => {
     expect(keepReason({ ...old, changed: NOW - 2 * 3600000 }, { now: NOW, staleMs: 3600000 })).toBeNull();
+  });
+});
+
+describe("signalsHandled", () => {
+  it("lets a signal in that came during synchronous work in an I/O callback", async () => {
+    const module = new URL("./livecheck-cleanup.mjs", import.meta.url).href;
+    const script = `
+      import { createServer } from "node:http";
+      import { signalsHandled } from ${JSON.stringify(module)};
+      let signalled = null;
+      process.on("SIGTERM", () => { signalled = 143; });
+      const server = createServer((_, response) => response.end("x"));
+      server.listen(0, "127.0.0.1", () => {
+        fetch("http://127.0.0.1:" + server.address().port).then((response) => response.text()).then(async () => {
+          process.kill(process.pid, "SIGTERM");
+          const end = Date.now() + 200;
+          while (Date.now() < end);
+          await signalsHandled();
+          console.log(signalled);
+          process.exit(0);
+        });
+      });`;
+    for (let i = 0; i < 3; i += 1) {
+      const out = execFileSync(process.execPath, ["--input-type=module", "-e", script], { encoding: "utf8" });
+      expect(out.trim()).toBe("143");
+    }
   });
 });
 
@@ -835,6 +865,23 @@ describe("sweep", () => {
     expect(existsSync(locked)).toBe(true);
   });
 
+  it.skipIf(root0)("marks one known by its shape before it goes, so a removal cut short leaves one it knows", async () => {
+    const temp = root();
+    const dir = leftover(temp, "bb-livecheck-Cut001", NOW - 3 * DAY);
+    mkdirSync(join(dir, "data", "locked"));
+    writeFileSync(join(dir, "data", "locked", "x"), "x");
+    chmodSync(join(dir, "data", "locked"), 0o500);
+    for (const entry of ["data/locked", "data"]) touch(join(dir, entry), NOW - 3 * DAY);
+    try {
+      const result = await sweep(options([temp]));
+      expect(result).toEqual({ removed: [], kept: [{ path: dir, reason: "not removed: EACCES" }] });
+      expect(readMarker(dir)).toMatchObject({ tool: TOOL, pid: process.pid });
+      expect(oursByMarker(dir, WORK_PREFIX)).toBe(true);
+    } finally {
+      chmodSync(join(dir, "data", "locked"), 0o700);
+    }
+  });
+
   it("goes by the latest change inside, not by the directory's own time", async () => {
     const temp = root();
     const dir = leftover(temp, "bb-livecheck-Log001", NOW - 3 * DAY);
@@ -942,6 +989,23 @@ describe("listProcesses and stopRun", () => {
       [GONE, "SIGTERM"],
       [GONE + 1, "SIGTERM"],
     ]);
+  });
+
+  it("lists again when the ones it found ended before it signalled them (one may have started another)", async () => {
+    const dir = "/tmp/bb-livecheck-AbC123";
+    const parent = { pid: GONE, ppid: 1, pgrp: GONE, start: "1", args: [], cwd: null };
+    const started = { pid: GONE + 1, ppid: 1, pgrp: GONE + 1, start: "2", args: [], cwd: dir };
+    const running = new Set([GONE + 1]);
+    const lists = [[parent], [started]];
+    vi.spyOn(process, "kill").mockImplementation((pid) => running.delete(pid));
+    const result = await stopRun(dir, {
+      processes: () => (lists.length ? lists.shift() : [...running].map(() => started)),
+      environ: () => [`${RUN_ENV}=${dir}`],
+      stat: (pid) => (running.has(pid) ? { start: "2" } : null),
+      wait: 300,
+    });
+    expect(result).toEqual({ left: [], foreign: [] });
+    expect(process.kill.mock.calls).toEqual([[GONE + 1, "SIGTERM"]]);
   });
 
   it("counts a process whose state cannot be read as left, and gives up after its rounds", async () => {

@@ -104,12 +104,13 @@ import {
   RUN_ENV,
   WORK_PREFIX,
   dirId,
+  environOf,
   familyOf,
   groupAlive,
   listProcesses,
-  procStat,
   removeDir,
   shellQuote,
+  signalsHandled,
   startOf,
   stopRun,
   sweep,
@@ -406,18 +407,16 @@ async function startBb() {
 /**
  * Whether the process group named by bb's launcher's pid is still this
  * run's. Until the launcher's end is seen it is (the pid cannot be anyone
- * else's before it is reaped); after it, only while no other process has
- * taken that pid: a pid is not given out again while a group still has it,
- * so a process with it means the group is gone and that one is someone
- * else's.
+ * else's before it is reaped); after it, only while a member of the group
+ * carries this run's mark (RUN_ENV): a pid is not given out again while a
+ * group still has it, so one of this run's in it means it is the run's.
+ * Where that cannot be read (no /proc), it is not.
  */
-function groupIsOurs() {
+function groupIsOurs(listed = listProcesses()) {
   if (bb.exited === null) return true;
-  try {
-    return procStat(bb.pid) === null;
-  } catch {
-    return false;
-  }
+  if (!listed || !work) return false;
+  const mark = `${RUN_ENV}=${work}`;
+  return listed.some(({ pid, pgrp }) => pgrp === bb.pid && Boolean(environOf(pid)?.includes(mark)));
 }
 /** Whether something of bb's process group is left (`groupIsOurs`, `groupAlive`). */
 const groupLeft = () => groupIsOurs() && groupAlive(bb.pid);
@@ -435,7 +434,8 @@ function stopBb() {
   if (!bb) return Promise.resolve(true);
   stopping ??= (async () => {
     try {
-      if (groupIsOurs()) family = familyOf(listProcesses() ?? [], bb.pid, bb.start);
+      const listed = listProcesses();
+      if (groupIsOurs(listed)) family = familyOf(listed ?? [], bb.pid, bb.start);
     } catch {}
     try {
       execFileSync(process.execPath, [join(bb.app, "dist", "bb-app.js"), "stop", "--data-dir", bb.dataDir], {
@@ -475,7 +475,7 @@ function finish() {
     try {
       // A signal that came during the synchronous end of the run (the
       // report) is handled first: it decides what --keep keeps.
-      await new Promise((resolve) => setImmediate(resolve));
+      await signalsHandled();
       if (external) {
         if (!work) return;
         if (demoAsked) {
@@ -491,7 +491,7 @@ function finish() {
       if (values.keep && signalled === null) {
         const running = Boolean(bb) && groupLeft();
         if (running) log(`bb is still running on ${base}; stop it with: ${stopCommand()}`);
-        if (work) log(`kept ${work}; ${running ? "once bb is stopped, " : ""}remove it with: ${removeCommand()}`);
+        if (work) log(`kept ${work}; once ${running ? "bb is stopped and " : ""}nothing uses it any more, remove it with: ${removeCommand()}`);
         return;
       }
       const stopped = await stopBb();
