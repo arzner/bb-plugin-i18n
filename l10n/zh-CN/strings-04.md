@@ -6,12 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Mock CLI Traffic | 模拟 CLI 流量 |  | `src/bb-0.51-03.json` |
+| Modal app name | Modal 应用名称 | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
+| Modal image ID | Modal 镜像 ID | plugin environment-modal-sandbox (text, label) | `src/bb-0.51-09.json` |
+| Modal Sandbox \[Experimental\] | Modal Sandbox \[实验性\] | marketplace, plugin environment-modal-sandbox, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
+| Modal sandbox options | Modal 沙箱选项 | plugin environment-modal-sandbox (aria-label) | `src/bb-0.51-09.json` |
+| Modal token id | Modal 令牌 ID | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
 | Modal token secret | Modal 令牌密钥 | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
 | Model | 模型 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks +1 (text, label) | `src/bb-0.51-07.json` |
 | Model fallback | 备用模型 | thread-detail (ariaLabel, text) | `src/bb-0.51-13.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | 提供商接受的模型 ID；默认取自调用对话、项目或提供商默认值 | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | 模型通道余量：Claude、Codex、OpenCode Go 和 OpenRouter 集中显示。 |  | `src/bb-0.51-03.json` |
 | Model providers | 模型提供商 | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | 模型拒绝了请求 | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | 模型登录 | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | 模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Modified | 已修改 | plugin git (label) | `src/bb-0.51-09.json` |
@@ -727,6 +734,8 @@
 | Pi Gateways settings | Pi Gateways 设置 |  | `src/bb-0.51-03.json` |
 | Pi provider | Pi 提供商 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | pi reserves this name for itself. It cannot be edited here. | pi 为自身保留了此名称，无法在此编辑。 |  | `src/bb-0.51-03.json` |
+| Pi run failed | Pi 运行失败 |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 运行意外中断；未尝试自动恢复 |  | `src/bb-0.52-notices.json` |
 | Pi update available | Pi 有可用更新 |  | `src/bb-0.51-03.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | 未找到 pi 自身的目录 — 在可以检查之前无法保存。 |  | `src/bb-0.51-03.json` |
 | Pi: Loading models... | Pi：正在加载模型… |  | `src/bb-0.51-03.json` |
@@ -1003,14 +1012,5 @@
 | QA override for Anthropic traffic. | Anthropic 流量的 QA 覆盖设置。 |  | `src/bb-0.51-03.json` |
 | QA override for ChatGPT Codex traffic. | ChatGPT Codex 流量的 QA 覆盖设置。 |  | `src/bb-0.51-03.json` |
 | QR code to pair the bb mobile app | 用于配对 bb 移动应用的二维码 | plugin connect (alt) | `src/bb-0.51-03.json` |
-| QR code to sign another device in | 用于登录另一台设备的二维码 | SettingsView (alt) | `src/bb-0.52-01.json` |
-| Question | 问题 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Question for you | 有个问题问你 |  | `src/bb-0.51-03.json` |
-| Question timeout | 问题超时 | plugin ask-user-question (label) | `src/bb-0.51-08.json` |
-| Questions | 问题 | app-command-metadata (label) | `src/bb-0.51-06.json` |
-| Queue | 队列 | QueuedMessagesList, SettingsView, plugin composer +1 (text, label, queue) | `src/bb-0.51-12.json` |
-| Queue a message for when the host reconnects | 将消息排队，待主机重新连接后发送 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Queue a message to run after the stop | 将消息排队，在停止后运行 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Queue behind a running turn, or steer it into the running turn | 排在正在运行的轮次之后，或引导进正在运行的轮次 | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

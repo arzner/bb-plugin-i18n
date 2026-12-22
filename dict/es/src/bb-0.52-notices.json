@@ -1,0 +1,102 @@
+[
+ {
+  "en": "Warning",
+  "es": "Advertencia"
+ },
+ {
+  "en": "Command thread.start failed",
+  "es": "Falló el comando thread.start"
+ },
+ {
+  "en": "Command turn.submit failed",
+  "es": "Falló el comando turn.submit"
+ },
+ {
+  "en": "Thread start was interrupted",
+  "es": "Se interrumpió el inicio del hilo"
+ },
+ {
+  "en": "Thread interrupted because bb restarted",
+  "es": "Hilo interrumpido porque bb se reinició"
+ },
+ {
+  "en": "Thread interrupted because the connection to the host was lost",
+  "es": "Hilo interrumpido porque se perdió la conexión con el host"
+ },
+ {
+  "en": "Thread interrupted because the bb server restarted",
+  "es": "Hilo interrumpido porque se reinició el servidor de bb"
+ },
+ {
+  "en": "Live runtime work failed because the provider stopped sending progress",
+  "es": "El trabajo en curso falló porque el proveedor dejó de enviar progreso"
+ },
+ {
+  "en": "Stopped — connection to host was lost",
+  "es": "Detenido: se perdió la conexión con el host"
+ },
+ {
+  "en": "Stopped because the machine was removed",
+  "es": "Detenido porque se eliminó la máquina"
+ },
+ {
+  "en": "Stopped because the bb server restarted",
+  "es": "Detenido porque se reinició el servidor de bb"
+ },
+ {
+  "en": "Model refused the request",
+  "es": "El modelo rechazó la solicitud"
+ },
+ {
+  "en": "The agent stopped at its output limit",
+  "es": "El agente alcanzó su límite de salida"
+ },
+ {
+  "en": "The agent stopped at its request limit",
+  "es": "El agente alcanzó su límite de solicitudes"
+ },
+ {
+  "en": "The agent declined to continue",
+  "es": "El agente se negó a continuar"
+ },
+ {
+  "en": "The agent stopped the turn",
+  "es": "El agente detuvo el turno"
+ },
+ {
+  "en": "The agent ended the turn without replying",
+  "es": "El agente terminó el turno sin responder"
+ },
+ {
+  "en": "bb answered the agent without you",
+  "es": "bb respondió al agente sin ti"
+ },
+ {
+  "en": "The agent reported that context compaction failed",
+  "es": "El agente informó que falló la compactación del contexto"
+ },
+ {
+  "en": "The agent cancelled context compaction",
+  "es": "El agente canceló la compactación del contexto"
+ },
+ {
+  "en": "Pi run failed",
+  "es": "Falló la ejecución de Pi"
+ },
+ {
+  "en": "Pi run interrupted unexpectedly; no automatic resume was attempted",
+  "es": "La ejecución de Pi se interrumpió inesperadamente; no se intentó reanudarla automáticamente"
+ },
+ {
+  "en": "Automatic context compaction was interrupted",
+  "es": "Se interrumpió la compactación automática del contexto"
+ },
+ {
+  "en": "A picture was not shown to the model",
+  "es": "Una imagen no se mostró al modelo"
+ },
+ {
+  "en": "unknown error",
+  "es": "error desconocido"
+ }
+]

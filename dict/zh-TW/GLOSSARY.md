@@ -864,7 +864,8 @@ general entry; it needs no entry of its own.
 
 | English | Traditional Chinese |
 |---|---|
-| Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline only: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | 「正在執行 mcp__notes」「已執行 mcp__notes」, as 「已執行 {name}」 before; the tool's name as written |
+| Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline, and "Running &lt;tool&gt;" as the title of the approval card of the tool's call without a reason, #379: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | 「正在執行 mcp__notes」「已執行 mcp__notes」, as 「已執行 {name}」 before; the tool's name as written |
+| Model fallback: &lt;model&gt; → &lt;model&gt; / Reconnecting... 2/5 / Warning (the title of a warning's or an error's row in the timeline: bb's sentences around a provider's values, the name hints of `notice-row`, #380; the provider's own message there stays as written) | 「備用模型：a → b」, like 「備用模型」; 「正在重新連線… 2/5」; 「警告」; the values as written, a server's name in 「」 |
 | Permission granted for this turn: / …for this session: | 已授予本回合權限： / 已授予本次工作階段權限： |
 | Failed to create / delete / rename / edit (the path after it) | 建立 / 刪除 / 重新命名 / 編輯失敗 |
 | Interrupted while creating / deleting / renaming / editing | 建立 / 刪除 / 重新命名 / 編輯時被中斷 |

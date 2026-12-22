@@ -652,5 +652,14 @@
   { "en": "{label} The {name} plugin is not loaded. Test failed: {message}", "es": "{label} El plugin {name} no está cargado. Falló la prueba: {message}" },
   { "en": "The server moved from {name} to {name2}. The old server data is still on {name}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. {name} has to be online to delete it.", "es": "El servidor se trasladó de {name} a {name2}. Los datos antiguos del servidor siguen en {name}, bloqueados para que bb no inicie un servidor desde ellos. Consérvalos como copia de seguridad o elimínalos cuando el nuevo servidor funcione. Para eliminarlos, {name} tiene que estar en línea." },
   { "en": "Plugin for {name} code blocks", "es": "Plugin para bloques de código {name}" },
-  { "en": "Plugin for .{name} files", "es": "Plugin para archivos .{name}" }
+  { "en": "Plugin for .{name} files", "es": "Plugin para archivos .{name}" },
+  { "en": "Model fallback: {name} → {name2}", "es": "Modelo alternativo: {name} → {name2}", "place": "notice-row" },
+  { "en": "Reconnecting... {name}/{name2}", "es": "Reconectando... {name}/{name2}", "place": "notice-row" },
+  { "en": "{name} was denied automatically", "es": "{name} se denegó automáticamente", "place": "notice-row" },
+  { "en": "MCP server \"{name}\" needs you to sign in again", "es": "El servidor MCP «{name}» requiere volver a iniciar sesión", "place": "notice-row" },
+  { "en": "The agent did not apply {name}", "es": "El agente no aplicó {name}", "place": "notice-row" },
+  { "en": "{name} could not restore the previous session; continuing in a fresh session without in-agent history.", "es": "{name} no pudo restaurar la sesión anterior; se continúa en una sesión nueva sin el historial del agente.", "place": "notice-row" },
+  { "en": "{name} was not shown to the model", "es": "{name} no se mostró al modelo", "place": "notice-row" },
+  { "en": "Prompt blocked by a UserPromptSubmit hook: {name}", "es": "Prompt bloqueado por un hook UserPromptSubmit: {name}", "place": "notice-row" },
+  { "en": "Failed to leave Plan mode: {name}", "es": "No se pudo salir del modo plan: {name}", "place": "notice-row" }
 ]

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not start the download. | No se pudo iniciar la descarga. | plugin-frontend (description) | `src/bb-0.51-02.json` |
+| Could not stop this turn. Try again. | No se pudo detener este turno. Inténtalo de nuevo. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
+| Couldn't cancel the move. | No se pudo cancelar el traslado. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't cancel the scheduled bb update. | No se pudo cancelar la actualización programada de bb. | index (text) | `src/bb-0.51-02.json` |
+| Couldn't change automatic bb updates. | No se pudieron cambiar las actualizaciones automáticas de bb. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't check for updates | No se pudieron buscar actualizaciones | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check npm for a newer release. | No se pudo buscar una versión más reciente en npm. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check this agent | No se pudo comprobar este agente | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
@@ -1007,10 +1012,5 @@
 | Inspect storage and manage thread retention (JSON output) | Inspeccionar el almacenamiento y gestionar la retención de hilos (salida JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Instalar | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
 | Install a compatible version. | Instala una versión compatible. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install bb CLI skills | Instalar habilidades de la CLI de bb | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install date unavailable | Fecha de instalación no disponible | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from | Instalar desde | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install from npm, a Git repository, or a local path. | Instala desde npm, un repositorio Git o una ruta local. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from source | Instalar desde el código fuente | ToolsView (label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

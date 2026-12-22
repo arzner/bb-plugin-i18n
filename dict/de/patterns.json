@@ -647,5 +647,14 @@
   { "en": "{label} The {name} plugin is not loaded. Test failed: {message}", "de": "{label} Das Plugin {name} ist nicht geladen. Test fehlgeschlagen: {message}" },
   { "en": "The server moved from {name} to {name2}. The old server data is still on {name}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. {name} has to be online to delete it.", "de": "Der Server ist von {name} zu {name2} umgezogen. Die alten Serverdaten liegen noch auf {name}, gesperrt, damit bb daraus keinen Server startet. Behalte sie als Sicherung oder lösche sie, sobald der neue Server läuft. Um sie zu löschen, muss {name} online sein." },
   { "en": "Plugin for {name} code blocks", "de": "Plugin für Codeblöcke {name}" },
-  { "en": "Plugin for .{name} files", "de": "Plugin für Dateien .{name}" }
+  { "en": "Plugin for .{name} files", "de": "Plugin für Dateien .{name}" },
+  { "en": "Model fallback: {name} → {name2}", "de": "Ersatzmodell: {name} → {name2}", "place": "notice-row" },
+  { "en": "Reconnecting... {name}/{name2}", "de": "Verbindung wird wiederhergestellt... {name}/{name2}", "place": "notice-row" },
+  { "en": "{name} was denied automatically", "de": "{name} wurde automatisch abgelehnt", "place": "notice-row" },
+  { "en": "MCP server \"{name}\" needs you to sign in again", "de": "MCP-Server „{name}“ erfordert eine erneute Anmeldung", "place": "notice-row" },
+  { "en": "The agent did not apply {name}", "de": "Der Agent hat {name} nicht angewendet", "place": "notice-row" },
+  { "en": "{name} could not restore the previous session; continuing in a fresh session without in-agent history.", "de": "{name} konnte die vorherige Sitzung nicht wiederherstellen; es geht in einer neuen Sitzung ohne Verlauf im Agenten weiter.", "place": "notice-row" },
+  { "en": "{name} was not shown to the model", "de": "{name} wurde dem Modell nicht gezeigt", "place": "notice-row" },
+  { "en": "Prompt blocked by a UserPromptSubmit hook: {name}", "de": "Prompt durch einen UserPromptSubmit-Hook blockiert: {name}", "place": "notice-row" },
+  { "en": "Failed to leave Plan mode: {name}", "de": "Planmodus konnte nicht verlassen werden: {name}", "place": "notice-row" }
 ]

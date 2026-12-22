@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to move threads. | Threads konnten nicht verschoben werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Failed to open file externally | Datei konnte nicht extern geöffnet werden | AppFileExternalNavigationDispatcher (text) | `src/bb-0.50-01.json` |
+| Failed to open file locally | Datei konnte nicht lokal geöffnet werden | plugin-frontend, thread-detail (text) | `src/bb-0.50-17.json` |
+| Failed to open terminal | Terminal konnte nicht geöffnet werden | index (text) | `src/bb-0.50-02.json` |
+| Failed to pin thread. | Thread konnte nicht angeheftet werden. | index (fallbackMessage, text) | `src/bb-0.50-02.json` |
 | Failed to pin threads. | Threads konnten nicht angeheftet werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to queue message | Nachricht konnte nicht in die Warteschlange gestellt werden | index, thread-detail (text) | `src/bb-0.50-05.json` |
 | Failed to queue message. | Nachricht konnte nicht in die Warteschlange gestellt werden. |  | `src/bb-0.50-08.json` |
@@ -750,6 +755,7 @@
 | Live microphone preview | Live-Vorschau des Mikrofons | MicrophonePreferences (aria-label) | `src/bb-0.50-15.json` |
 | Live model choices from each enrolled bb machine. | Verfügbare Modelle jedes registrierten bb-Rechners. |  | `src/bb-0.50-09.json` |
 | Live preview | Live-Vorschau | MicrophonePreferences (text) | `src/bb-0.50-15.json` |
+| Live runtime work failed because the provider stopped sending progress | Laufende Arbeit fehlgeschlagen, weil der Anbieter keinen Fortschritt mehr gesendet hat |  | `src/bb-0.52-notices.json` |
 | live updates are about 4x smaller. | Live-Updates sind etwa 4-mal kleiner. |  | `src/bb-0.50-09.json` |
 | Load diff | Diff laden | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.50-24.json` |
 | Load each plugin's stylesheet so the browser can skip it inside other plugins' UI, such as the sidebar and composer, which makes style updates there cheaper. bb marks plugin UI that a plugin labeled the old way so its styles still apply. Applies after a reload. | Das Stylesheet jedes Plugins separat laden, damit der Browser es in der Oberfläche anderer Plugins wie Seitenleiste und Eingabefeld überspringen kann; das macht Style-Updates dort günstiger. bb markiert Plugin-Oberflächen, die ein Plugin auf die alte Art gekennzeichnet hat, damit ihre Styles weiter greifen. Wirkt nach einem Neuladen. |  | `src/bb-0.50-20.json` |
@@ -1004,11 +1010,5 @@
 | Merged | Gemergt | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.50-31.json` |
 | merged | gemergt<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
 | Merged Pull Request | Gemergter Pull Request |  | `src/bb-0.50-09.json` |
-| Merging pull request | Pull Request wird gemergt | plugin github-pr-status (merge) | `src/bb-0.50-30.json` |
-| Mermaid diagram | Mermaid-Diagramm | thread-detail (aria-label, text) | `src/bb-0.50-23.json` |
-| Message | Nachricht | ThreadOutline (text) | `src/bb-0.50-23.json` |
-| Message actions | Nachrichtenaktionen | plugin plugin-api-docs, thread-detail (aria-label, mobileTitle, title) | `src/bb-0.50-18.json` |
-| Message from | Nachricht von | thread-detail (text) | `src/bb-0.50-23.json` |
-| Message from Agent | Nachricht vom Agent |  | `src/bb-0.50-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

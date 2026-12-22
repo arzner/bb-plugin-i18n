@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Install | Instalar | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
+| Install a compatible version. | Instale uma versão compatível. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install bb CLI skills | Instalar habilidades da CLI do bb | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install date unavailable | Data de instalação indisponível | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install from | Instalar de | ToolsView (label) | `src/bb-0.51-03.json` |
 | Install from npm, a Git repository, or a local path. | Instale do npm, de um repositório Git ou de um caminho local. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install from source | Instalar da origem | ToolsView (label) | `src/bb-0.51-03.json` |
 | Install link copied | Link de instalação copiado | plugin connect (successMessage) | `src/bb-0.52-04.json` |
@@ -184,6 +189,7 @@
 | Live dashboard | Painel ao vivo | thread-detail (title) | `src/bb-0.51-03.json` |
 | Live microphone preview | Prévia ao vivo do microfone | MicrophonePreferences (aria-label) | `src/bb-0.51-03.json` |
 | Live preview | Prévia ao vivo | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Live runtime work failed because the provider stopped sending progress | O trabalho em andamento falhou porque o provedor parou de enviar progresso |  | `src/bb-0.52-notices.json` |
 | Load diff | Carregar diff | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
 | Load earlier activity | Carregar atividade anterior | thread-detail (text) | `src/bb-0.51-03.json` |
 | Load failed | Falha ao carregar |  | `src/bb-0.52-04.json` |
@@ -448,6 +454,7 @@
 | Model fallback | Modelo alternativo | thread-detail (ariaLabel, text) | `src/bb-0.51-04.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | ID do modelo que o provedor aceita; por padrão, o da conversa que chama, do projeto ou do provedor | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model providers | Provedores de modelos | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | O modelo recusou a solicitação | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | Logins de modelos | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Modelos | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | Modificado | plugin git (label) | `src/bb-0.51-09.json` |
@@ -1009,12 +1016,5 @@
 | Personal actions | Ações da seção “Pessoal” |  | `core.json` |
 | Personal folder | Pasta pessoal | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
 | Personal workspace | Espaço pessoal |  | `src/bb-0.51-09.json` |
-| Personalize how bb looks and feels. | Personalize a aparência e o jeito do bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Phases | Fases | plugin workflows (text) | `src/bb-0.51-09.json` |
-| Phone paired | Celular pareado | plugin connect (text) | `src/bb-0.52-04.json` |
-| Pi provider | Provedor Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Pick a different destination, or use the existing-folder option to point at what's already there. | Escolha outro destino, ou use a opção de pasta existente para apontar para o que já está lá. | root-compose (text) | `src/bb-0.51-05.json` |
-| Pick a time in the future. | Escolha um horário no futuro. | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Pick a time within the next year. | Escolha um horário dentro do próximo ano. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

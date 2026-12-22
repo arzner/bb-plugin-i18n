@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sort | 정렬 | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
+| Sort by | 정렬 기준 | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
+| Sort field for the chronological organization. | 시간순 구성의 정렬 기준 필드입니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Sort order for the chronological sidebar organization. | 시간순 사이드바 구성의 정렬 순서입니다. | index (text) | `src/bb-0.51-06.json` |
+| Sort tasks | 작업 정렬 | plugin tasks (mobileTitle) | `src/bb-0.51-10.json` |
+| Source | 소스 | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
+| Source access denied. Check repository permissions. | 소스 액세스가 거부되었습니다. 리포지토리 권한을 확인하세요. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source checkout | 소스 작업 사본 | SettingsView (text) | `src/bb-0.51-06.json` |
+| Source checkout could not be determined | 소스 작업 사본을 확인할 수 없습니다 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | Source checkout path | 소스 작업 사본 경로 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Source code | 소스 코드 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
 | Source code, issues, and releases for the bb project. | bb 프로젝트의 소스 코드, 이슈, 릴리스입니다. | SettingsView (description) | `src/bb-0.51-06.json` |
@@ -101,9 +110,12 @@
 | Stop turn | 턴 중지 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/bb-0.51-06.json` |
 | Stop workflow | 워크플로 중지 | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Stopped | 중지됨 | ToolsView (label) | `src/bb-0.51-06.json` |
+| Stopped because the bb server restarted | bb 서버가 다시 시작되어 중지됨 |  | `src/bb-0.52-notices.json` |
+| Stopped because the machine was removed | 머신이 제거되어 중지됨 |  | `src/bb-0.52-notices.json` |
 | Stopped manually | 수동으로 중지됨 |  | `src/bb-0.52-04.json` |
 | Stopped shell | 셸 중지함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Stopped task | 작업 중지함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Stopped — connection to host was lost | 중지됨 — 호스트 연결이 끊김 |  | `src/bb-0.52-notices.json` |
 | Stopped — host daemon restarted | 중지됨 — 호스트 데몬이 다시 시작됨 |  | `src/bb-0.52-04.json` |
 | Stopped — provider turn stopped responding | 중지됨 — 공급자 턴이 응답하지 않음 |  | `src/bb-0.52-04.json` |
 | Stopping running work | 실행 중인 작업을 중지하는 중 | server-move (text) | `src/bb-0.51-06.json` |
@@ -217,8 +229,15 @@
 | The ACP agent exited while its session was being restored; the session was restored before continuing. | 세션을 복원하는 동안 ACP 에이전트가 종료되었습니다. 계속하기 전에 세션을 복원했습니다. | plugin provider-acp (reason) | `src/bb-0.51-11.json` |
 | The active | *kept in English on purpose* | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | The address you open bb at, where the sign-in comes back to, such as https://you.getbb.app. Defaults to bb's public address, or this machine | bb를 여는 주소이며 로그인 후 이곳으로 돌아옵니다(예: https://you.getbb.app). 기본값은 bb의 공개 주소 또는 이 머신입니다 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| The agent cancelled context compaction | 에이전트가 컨텍스트 압축을 취소함 |  | `src/bb-0.52-notices.json` |
+| The agent declined to continue | 에이전트가 계속하기를 거부함 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent ended the turn without replying | 에이전트가 응답 없이 턴을 종료함 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | 에이전트가 이 메시지를 받지 못했습니다. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reported that context compaction failed | 에이전트가 컨텍스트 압축 실패를 보고함 |  | `src/bb-0.52-notices.json` |
+| The agent stopped at its output limit | 에이전트가 출력 한도에서 멈춤 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent stopped at its request limit | 에이전트가 요청 한도에서 멈춤 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped before finishing this turn. | 에이전트가 이번 턴을 마치기 전에 중지했습니다. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent stopped the turn | 에이전트가 턴을 중지함 | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The app name must not be blank. | 앱 이름은 비워 둘 수 없습니다. | plugin environment-modal-sandbox (message) | `src/bb-0.51-11.json` |
 | The author catalog is not available. | 작성자 카탈로그를 사용할 수 없습니다. | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | bb account 플러그인이 꺼져 있습니다. | plugin connect (lead) | `src/bb-0.52-04.json` |
@@ -456,6 +475,9 @@
 | Thread ids whose child threads are collapsed. | 하위 스레드가 접혀 있는 스레드 ID입니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
 | Thread info | 스레드 정보 | index (tooltip) | `src/bb-0.51-07.json` |
 | Thread integration | 스레드 통합 |  | `src/bb-0.52-04.json` |
+| Thread interrupted because bb restarted | bb가 다시 시작되어 스레드가 중단됨 |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the bb server restarted | bb 서버가 다시 시작되어 스레드가 중단됨 |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the connection to the host was lost | 호스트 연결이 끊겨 스레드가 중단됨 |  | `src/bb-0.52-notices.json` |
 | Thread interrupted because the host daemon disconnected | 호스트 데몬 연결이 끊겨 스레드가 중단됨 |  | `src/bb-0.52-04.json` |
 | Thread is archived | 보관된 스레드입니다 | thread-detail (text) | `src/bb-0.51-07.json` |
 | Thread lifecycles shown in the list: active, archived, or both. At least one is required. | 목록에 표시할 스레드 상태: 활성, 보관됨 또는 둘 다. 하나 이상 필요합니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -471,6 +493,7 @@
 | Thread requests are unavailable outside ThreadActionsProvider | *kept in English on purpose* | index (text) | `src/bb-0.51-07.json` |
 | Thread restored | 스레드 복원됨 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread rollback failed | 스레드 롤백 실패 |  | `src/bb-0.52-04.json` |
+| Thread start was interrupted | 스레드 시작이 중단됨 |  | `src/bb-0.52-notices.json` |
 | Thread starting | 스레드 시작하는 중 | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | 스레드 중지하는 중 | index (title) | `src/bb-0.51-07.json` |
 | Thread storage | 스레드 저장소 | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/bb-0.51-07.json` |
@@ -618,6 +641,7 @@
 | Unknown checkout | 알 수 없는 작업 사본 | plugin environment-project-checkout (text) | `src/bb-0.51-10.json` |
 | unknown checkout | 알 수 없는 작업 사본 | plugin git, thread-detail (label) | `src/bb-0.51-07.json` |
 | Unknown error | 알 수 없는 오류 | SettingsView (text) | `src/bb-0.51-07.json` |
+| unknown error | 알 수 없는 오류 |  | `src/bb-0.52-notices.json` |
 | Unknown folder resolution failure | 알 수 없는 폴더 확인 오류 | plugin git (message) | `src/bb-0.52-02.json` |
 | Unknown machine | 알 수 없는 머신 | plugin thread-list (label) | `src/bb-0.51-10.json` |
 | Unknown project | 알 수 없는 프로젝트 | SettingsView, plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -808,6 +832,7 @@
 | Warm worktrees | 준비된 워크트리 | plugin environment-git-worktree (label, title) | `src/bb-0.51-10.json` |
 | Warm worktrees, multi-folder projects, and new agents | 준비된 워크트리, 다중 폴더 프로젝트, 새 에이전트 | SettingsView (headline) | `src/bb-0.51-07.json` |
 | Warn when offline | 오프라인일 때 경고 | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | 경고 |  | `src/bb-0.52-notices.json` |
 | Warnings | 경고 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
 | was interrupted | 중단됨 |  | `core.json` |
 | Web | 웹 | SettingsView (label) | `src/bb-0.51-07.json` |

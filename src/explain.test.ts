@@ -323,6 +323,28 @@ describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) =
     ]);
   });
 
+  it("reads a warning's or an error's message as the timeline does (#380)", () => {
+    const notices = (text: string) => explain(locale, text).nameHints?.filter(({ place }) => place === "notice-row") ?? [];
+    expect(notices("Model fallback: gpt-4o \u2192 gpt-4o-mini")).toEqual([
+      {
+        translation: hints.translate("notice-row", "Model fallback: gpt-4o \u2192 gpt-4o-mini", ["gpt-4o", "gpt-4o-mini"]),
+        place: "notice-row",
+        name: "gpt-4o",
+        names: ["gpt-4o", "gpt-4o-mini"],
+        template: "Model fallback: {name} \u2192 {name2}",
+        file,
+      },
+    ]);
+    expect(notices("Reconnecting...  2/5").map(({ names }) => names)).toEqual([["2", "5"]]);
+    // bb's shapes only, one split, and an exact entry first.
+    expect(notices("Reconnecting... a/b")).toEqual([]);
+    expect(notices("Model fallback: a \u2192 b \u2192 c")).toEqual([]);
+    expect(notices("A picture was not shown to the model")).toEqual([]);
+    expect(notices("Prompt blocked by a UserPromptSubmit hook: Bash was denied automatically").map(({ template }) => template)).toEqual([
+      "Prompt blocked by a UserPromptSubmit hook: {name}",
+    ]);
+  });
+
   it("lists every split the words allow: the place and its name decide", () => {
     const text = "Open Fix (unsubmitted draft)";
     expect(explain(locale, text).nameHints?.map(({ place, name, template }) => [place, template, name])).toEqual([

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not scan this machine. | 無法掃描這台機器。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not send this response. Try again or stop the turn. | 無法傳送此回覆。請重試或停止本回合。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
+| Could not start the download. | 無法開始下載。 | plugin-frontend (description) | `src/bb-0.51-02.json` |
+| Could not stop this turn. Try again. | 無法停止本回合，請重試。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
+| Couldn't cancel the move. | 無法取消遷移。 | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't cancel the scheduled bb update. | 無法取消已排程的 bb 更新。 | index (text) | `src/bb-0.51-02.json` |
 | Couldn't change automatic bb updates. | 無法變更 bb 自動更新設定。 | index (text) | `src/bb-0.51-02.json` |
 | Couldn't check for updates | 無法檢查更新 | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1007,10 +1012,5 @@
 | Inspect and manage BB through the CLI. | 透過 CLI 檢查和管理 BB。 | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | 檢查機器儲存空間，並自動封存舊對話、將其移至冷儲存或刪除。 | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
 | Inspect or control the computers bb runs on. | 檢視或控制執行 bb 的電腦。 | index, marketplace (description) | `src/bb-0.51-03.json` |
-| Inspect storage and manage thread retention (JSON output) | 檢查儲存空間並管理對話保留（JSON 輸出） | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Install | 安裝 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
-| Install a compatible version. | 請安裝相容的版本。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install bb CLI skills | 安裝 bb CLI 技能 | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install date unavailable | 安裝日期無法使用 | ToolsView (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

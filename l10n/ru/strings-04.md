@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machines offline | Машины не в сети | sidebar-update-preferences (text) | `src/bb-0.50.json` |
+| macOS or Linux | macOS или Linux | AddMachineDialog (label) | `src/bb-0.50.json` |
+| Main | Основное | plugin-frontend (aria-label) | `src/bb-0.50.json` |
+| Make bb yours | Настрой bb под себя | OnboardingFirstRun (title) | `src/bb-0.50.json` |
+| Make default | Сделать основным | plugin bb-harness (text) | `src/batch3.json` |
+| Make prompt box larger | Увеличить поле ввода |  | `core.json` |
 | Make prompt box smaller | Уменьшить поле ввода |  | `core.json` |
 | Make sure no agent is still working in them. This can’t be undone. | Убедись, что в них не работает ни один агент. Это нельзя отменить. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Make the selected BB guide skills available to agents. | Сделать выбранные навыки BB guide доступными агентам. | plugin bb-guide (description) | `src/bb-0.50-plugins.json` |
@@ -154,6 +160,7 @@
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | ID модели, который принимает провайдер; по умолчанию от вызывающего треда, проекта или провайдера | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | Запас лимитов моделей: Claude, Codex, OpenCode Go и OpenRouter в одном месте. |  | `src/wave4-plugins.json` |
 | Model providers | Провайдеры моделей | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | Модель отказалась выполнить запрос | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | Вход к провайдерам моделей | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | model.isDefault) ?? availableModels\[0\]; const reasoningOptions: PickerOption | *same as English* |  | `src/wave2-12.json` |
 | MODEL\_SEARCH\_MIN\_OPTIONS; return ( | *kept in English on purpose* |  | `src/wave2-09.json` |
@@ -916,6 +923,8 @@
 | Pi Gateways settings | Настройки шлюзов Pi |  | `src/wave6.json` |
 | Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `core.json` |
 | pi reserves this name for itself. It cannot be edited here. | Это имя pi занял под себя. Здесь его редактировать нельзя. |  | `src/pi-gateways.json` |
+| Pi run failed | Запуск Pi не удался |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | Запуск Pi неожиданно прерван; автоматическое возобновление не выполнялось |  | `src/bb-0.52-notices.json` |
 | Pi update available | Доступно обновление Pi |  | `src/wave6.json` |
 | pi's own catalogue was not found — saving is blocked until it can be checked. | Собственный каталог pi не найден — сохранение заблокировано, пока это нельзя проверить. |  | `src/pi-gateways.json` |
 | Pi: Loading models... | Pi: Загрузка моделей... |  | `src/wave6.json` |
@@ -1006,14 +1015,5 @@
 | Plugins options | Опции плагинов |  | `src/wave6.json` |
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | Плагины выполняются как доверенный код с полным доступом к твоему компьютеру. Устанавливай их только из надежных источников. | plugin-ui (text) | `src/wave3.json` |
 | Plugins that ship with bb. | Плагины, которые поставляются с bb. | marketplace (description) | `src/bb-0.50-plugins.json` |
-| Plugins → connect | Плагины → connect |  | `src/wave2-06.json` |
-| Plus | *kept in English on purpose* | settings-section (text) | `src/wave2-06.json` |
-| Point localhost links at this host. | Направляй localhost-ссылки на этот хост. |  | `src/wave2-02.json` |
-| Port | Порт | plugin connect (placeholder) | `src/bb-0.50-plugins.json` |
-| Port module to TS | Перевести модуль на TS |  | `src/wave2-10.json` |
-| Port must be an integer between 1 and 65535 | Порт должен быть целым числом от 1 до 65535 | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Port the settings panel | Перенести панель настроек |  | `src/wave2-06.json` |
-| Port to share | Порт для общего доступа | plugin connect (aria-label) | `src/bb-0.50-plugins.json` |
-| Post front matter is not closed | Front matter поста не закрыт |  | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

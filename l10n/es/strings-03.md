@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Install bb CLI skills | Instalar habilidades de la CLI de bb | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install date unavailable | Fecha de instalación no disponible | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install from | Instalar desde | ToolsView (label) | `src/bb-0.51-03.json` |
+| Install from npm, a Git repository, or a local path. | Instala desde npm, un repositorio Git o una ruta local. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install from source | Instalar desde el código fuente | ToolsView (label) | `src/bb-0.51-03.json` |
 | Install link copied | Enlace de instalación copiado | plugin connect (successMessage) | `src/bb-0.52-04.json` |
 | Install Tailscale | Instalar Tailscale | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Install Tailscale on the machine running this bb server, then sign in. | Instala Tailscale en la máquina que ejecuta este servidor de bb e inicia sesión. | plugin tailscale (body) | `src/bb-0.51-09.json` |
@@ -182,6 +187,7 @@
 | Live dashboard | Panel en vivo | thread-detail (title) | `src/bb-0.51-03.json` |
 | Live microphone preview | Vista previa del micrófono en vivo | MicrophonePreferences (aria-label) | `src/bb-0.51-03.json` |
 | Live preview | Vista previa en vivo | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Live runtime work failed because the provider stopped sending progress | El trabajo en curso falló porque el proveedor dejó de enviar progreso |  | `src/bb-0.52-notices.json` |
 | Load diff | Cargar diff | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-03.json` |
 | Load earlier activity | Cargar actividad anterior | thread-detail (text) | `src/bb-0.51-03.json` |
 | Load failed | Error al cargar |  | `src/bb-0.52-05.json` |
@@ -446,6 +452,7 @@
 | Model fallback | Modelo alternativo | thread-detail (ariaLabel, text) | `src/bb-0.51-04.json` |
 | Model id the provider accepts; defaults to the calling thread, project, or provider default | ID de modelo que acepta el proveedor; por defecto, el del hilo que llama, el proyecto o el proveedor | plugin automations (description) | `src/bb-0.52-02.json` |
 | Model providers | Proveedores de modelos | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model refused the request | El modelo rechazó la solicitud | plugin provider-claude-code (summary) | `src/bb-0.52-notices.json` |
 | Model sign-ins | Inicios de sesión de modelos | plugin bb-harness (title) | `src/bb-0.52-01.json` |
 | Models | Modelos | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | Modified | Modificado | plugin git (label) | `src/bb-0.51-09.json` |
@@ -1009,12 +1016,5 @@
 | Personalize how bb looks and feels. | Personaliza el aspecto y la sensación de bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | Fases | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | Teléfono vinculado | plugin connect (text) | `src/bb-0.52-04.json` |
-| Pi provider | Proveedor Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Pick a different destination, or use the existing-folder option to point at what's already there. | Elige otro destino o usa la opción de carpeta existente para apuntar a lo que ya hay. | root-compose (text) | `src/bb-0.51-05.json` |
-| Pick a time in the future. | Elige una hora futura. | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Pick a time within the next year. | Elige una hora dentro del próximo año. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
-| Pick an environment | Elige un entorno | root-compose (label) | `src/bb-0.51-05.json` |
-| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | Elige exactamente una opción de programación y un modo de ejecución: agente (--prompt) o script (--script o --script-file). Si se omiten --provider y --model, se heredan los valores por defecto del hilo que llama, del proyecto o del usuario o proveedor. | plugin automations (description) | `src/bb-0.52-02.json` |
-| Pick them. | Elígelos. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -641,5 +641,14 @@
   { "en": "{label} The {name} plugin is not loaded. Test failed: {message}", "ja": "{label} {name} プラグインが読み込まれていません。テストに失敗しました：{message}" },
   { "en": "The server moved from {name} to {name2}. The old server data is still on {name}, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. {name} has to be online to delete it.", "ja": "サーバーは {name} から {name2} に移行しました。古いサーバーのデータは {name} に残っており、bb がそこからサーバーを起動しないようロックされています。バックアップとして残すか、新しいサーバーが動作したら削除してください。削除するには {name} がオンラインである必要があります。" },
   { "en": "Plugin for {name} code blocks", "ja": "{name} コードブロックのプラグイン" },
-  { "en": "Plugin for .{name} files", "ja": ".{name} ファイルのプラグイン" }
+  { "en": "Plugin for .{name} files", "ja": ".{name} ファイルのプラグイン" },
+  { "en": "Model fallback: {name} → {name2}", "ja": "フォールバック：{name} → {name2}", "place": "notice-row" },
+  { "en": "Reconnecting... {name}/{name2}", "ja": "再接続しています… {name}/{name2}", "place": "notice-row" },
+  { "en": "{name} was denied automatically", "ja": "{name} は自動的に拒否されました", "place": "notice-row" },
+  { "en": "MCP server \"{name}\" needs you to sign in again", "ja": "MCP サーバー「{name}」に再度サインインする必要があります", "place": "notice-row" },
+  { "en": "The agent did not apply {name}", "ja": "エージェントは {name} を適用しませんでした", "place": "notice-row" },
+  { "en": "{name} could not restore the previous session; continuing in a fresh session without in-agent history.", "ja": "{name} は前のセッションを復元できませんでした。エージェント内の履歴なしで新しいセッションを続行します。", "place": "notice-row" },
+  { "en": "{name} was not shown to the model", "ja": "{name} はモデルに表示されませんでした", "place": "notice-row" },
+  { "en": "Prompt blocked by a UserPromptSubmit hook: {name}", "ja": "UserPromptSubmit フックによってプロンプトがブロックされました：{name}", "place": "notice-row" },
+  { "en": "Failed to leave Plan mode: {name}", "ja": "プランモードを終了できませんでした：{name}", "place": "notice-row" }
 ]

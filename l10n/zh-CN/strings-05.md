@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| QR code to sign another device in | 用于登录另一台设备的二维码 | SettingsView (alt) | `src/bb-0.52-01.json` |
+| Question | 问题 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Question for you | 有个问题问你 |  | `src/bb-0.51-03.json` |
+| Question timeout | 问题超时 | plugin ask-user-question (label) | `src/bb-0.51-08.json` |
+| Questions | 问题 | app-command-metadata (label) | `src/bb-0.51-06.json` |
+| Queue | 队列 | QueuedMessagesList, SettingsView, plugin composer +1 (text, label, queue) | `src/bb-0.51-12.json` |
+| Queue a message for when the host reconnects | 将消息排队，待主机重新连接后发送 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Queue a message to run after the stop | 将消息排队，在停止后运行 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Queue behind a running turn, or steer it into the running turn | 排在正在运行的轮次之后，或引导进正在运行的轮次 | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
 | Queue follow-up (Enter) | 排队追问（Enter） |  | `src/bb-0.51-03.json` |
 | Queue follow-up (Enter), Ctrl + Enter to steer | 排队追问（Enter），Ctrl + Enter 引导 |  | `src/bb-0.51-03.json` |
 | Queue follow-up (Enter), Ctrl+Enter to steer | 排队追问（Enter），Ctrl+Enter 引导 |  | `src/bb-0.51-03.json` |
@@ -997,14 +1006,5 @@
 | Skipped | 已跳过 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-12.json` |
 | Skipped until a newer version | 已跳过，直到有更新的版本 | SettingsView (text) | `src/bb-0.51-13.json` |
 | Smart skill index compaction — usage-ranked, budget-capped skill lists. | 智能技能索引压缩 — 按使用频率排序、受预算限制的技能列表。 |  | `src/bb-0.51-04.json` |
-| Snappier UI: | 更灵敏的界面： |  | `src/bb-0.51-04.json` |
-| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 沙箱空闲达到此时长后创建快照并停止。设为 0 则持续运行，直到达到 Modal 的 24 小时沙箱上限。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-09.json` |
-| Snapshotting the filesystem… | 正在为文件系统创建快照… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
-| Some changes could not be saved. Your edits are retained; try saving again. | 部分更改无法保存。你的编辑已保留，请再次尝试保存。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
-| Some plugins did not start | 部分插件未能启动 | index (text) | `src/bb-0.51-06.json` |
-| Some terminal output was unavailable after reconnect | 重新连接后，部分终端输出不可用 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
-| Some threads are limited by a parent thread | 部分对话受父对话限制 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Some ticked models are in no catalogue seen here. They will be saved by name only. | 部分已勾选的模型不在此处已知的任何目录中，将只按名称保存。 |  | `src/bb-0.51-04.json` |
-| Something went wrong. Please close this window and try again. | 出了点问题。请关闭此窗口后重试。 | index (message) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Personalize how bb looks and feels. | bb의 모양과 느낌을 내 취향에 맞춥니다. | index, marketplace (description) | `src/bb-0.51-05.json` |
+| Phases | 단계 | plugin workflows (text) | `src/bb-0.51-09.json` |
+| Phone paired | 휴대폰 페어링됨 | plugin connect (text) | `src/bb-0.52-04.json` |
+| Pi provider | Pi 공급자 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Pi run failed | Pi 실행 실패 |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 실행이 예기치 않게 중단됨. 자동 재개를 시도하지 않음 |  | `src/bb-0.52-notices.json` |
+| Pick a different destination, or use the existing-folder option to point at what's already there. | 다른 대상을 고르거나 기존 폴더 옵션으로 이미 있는 폴더를 지정하세요. | root-compose (text) | `src/bb-0.51-05.json` |
+| Pick a time in the future. | 미래 시간을 선택하세요. | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Pick a time within the next year. | 1년 이내의 시간을 선택하세요. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
 | Pick an environment | 환경 선택 | root-compose (label) | `src/bb-0.51-05.json` |
 | Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | 일정 플래그 하나와 실행 모드 하나를 정확히 선택하세요: 에이전트(--prompt) 또는 스크립트(--script 또는 --script-file). --provider와 --model을 생략하면 호출한 스레드, 프로젝트 또는 사용자/공급자 기본값을 이어받습니다. | plugin automations (description) | `src/bb-0.52-02.json` |
 | Pick them. | 직접 선택합니다. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
@@ -997,14 +1006,5 @@
 | Something went wrong. Please close this window and try again. | 문제가 발생했습니다. 이 창을 닫고 다시 시도하세요. | index (message) | `src/bb-0.51-06.json` |
 | Sonnet 7 day | Sonnet 7일 | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
 | Soothing pastel — Latte light, Mocha dark | 부드러운 파스텔 — 라이트는 Latte, 다크는 Mocha | index (description) | `src/bb-0.51-06.json` |
-| Sort | 정렬 | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
-| Sort by | 정렬 기준 | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
-| Sort field for the chronological organization. | 시간순 구성의 정렬 기준 필드입니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Sort order for the chronological sidebar organization. | 시간순 사이드바 구성의 정렬 순서입니다. | index (text) | `src/bb-0.51-06.json` |
-| Sort tasks | 작업 정렬 | plugin tasks (mobileTitle) | `src/bb-0.51-10.json` |
-| Source | 소스 | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
-| Source access denied. Check repository permissions. | 소스 액세스가 거부되었습니다. 리포지토리 권한을 확인하세요. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Source checkout | 소스 작업 사본 | SettingsView (text) | `src/bb-0.51-06.json` |
-| Source checkout could not be determined | 소스 작업 사본을 확인할 수 없습니다 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

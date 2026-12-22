@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to delete | Не удалось удалить |  | `core.json` |
+| Failed to delete plugin | Не удалось удалить плагин |  | `src/wave2-08.json` |
+| Failed to delete queued message | Не удалось удалить сообщение из очереди | plugin-sdk-thread-members (fallbackMessage) | `src/wave2-08.json` |
+| Failed to delete queued message. | Не удалось удалить сообщение из очереди. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
+| Failed to delete skill. | Не удалось удалить навык. | plugin skills (text) | `src/wave2-08.json` |
 | Failed to delete thread. | Не удалось удалить тред. | index (errorMessage, text) | `src/wave2-08.json` |
 | Failed to delete threads. | Не удалось удалить треды. | index (text) | `src/bb-0.50.json` |
 | Failed to disable plugin | Не удалось отключить плагин |  | `src/bb-0.52-templates.json` |
@@ -838,6 +843,7 @@
 | Live microphone preview | Живое превью микрофона | MicrophonePreferences (aria-label) | `src/bb-0.50.json` |
 | Live model choices from each enrolled bb machine. | Доступные модели каждой подключённой машины bb. |  | `core.json` |
 | Live preview | Живое превью | MicrophonePreferences (text) | `src/bb-0.50.json` |
+| Live runtime work failed because the provider stopped sending progress | Работа не удалась: провайдер перестал сообщать о ходе выполнения |  | `src/bb-0.52-notices.json` |
 | live updates are about 4x smaller. | живые обновления примерно в 4 раза меньше. |  | `src/wave5.json` |
 | Load diff | Загрузить дифф | TimelineFileDiffBlock, plugin git (text) | `src/batch1.json` |
 | Load each plugin's stylesheet so the browser can skip it inside other plugins' UI, such as the sidebar and composer, which makes style updates there cheaper. bb marks plugin UI that a plugin labeled the old way so its styles still apply. Applies after a reload. | Загружать таблицу стилей каждого плагина отдельно, чтобы браузер мог пропускать её внутри интерфейса других плагинов, например в боковой панели и поле ввода. Так обновление стилей там становится дешевле. bb помечает интерфейс плагинов, размеченный по-старому, чтобы их стили продолжали применяться. Применяется после перезагрузки. |  | `src/bb-0.50.json` |
@@ -1003,11 +1009,5 @@
 | Machines cannot reach this bb yet | Машины пока не могут достучаться до этого bb | root-compose (text, title) | `src/bb-0.50.json` |
 | Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects. | Машины узнают все маршруты из «Настройки» → «Машины» (например, bb connect, Tailscale, локальная сеть или свой адрес) и подключаются по первому отвечающему в твоём порядке, переходя к следующему, когда он перестаёт работать. Позволяет добавить маршрут через локальную сеть. Применяется при следующем подключении каждой машины. |  | `src/bb-0.51.json` |
 | Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in. | Машины узнают все маршруты из «Настройки» → «Машины» (например, bb connect, Tailscale, локальная сеть или свой адрес) и подключаются по первому отвечающему в твоём порядке. Добавляет «Настройки» → «Устройства», где можно выполнить вход в других браузерах, на телефонах и компьютерах и сделать вход обязательным, что нужно маршруту через локальную сеть. Выключение этого параметра выключает и «Требовать вход». | SettingsView (description) | `src/bb-0.52-01.json` |
-| Machines offline | Машины не в сети | sidebar-update-preferences (text) | `src/bb-0.50.json` |
-| macOS or Linux | macOS или Linux | AddMachineDialog (label) | `src/bb-0.50.json` |
-| Main | Основное | plugin-frontend (aria-label) | `src/bb-0.50.json` |
-| Make bb yours | Настрой bb под себя | OnboardingFirstRun (title) | `src/bb-0.50.json` |
-| Make default | Сделать основным | plugin bb-harness (text) | `src/batch3.json` |
-| Make prompt box larger | Увеличить поле ввода |  | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

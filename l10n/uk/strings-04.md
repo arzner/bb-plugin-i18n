@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Phone paired | Телефон сполучено | plugin connect (text) | `src/bb-0.52-04.json` |
+| Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Pi run failed | Запуск Pi не вдався |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | Запуск Pi несподівано перервано; автоматичне відновлення не виконувалося |  | `src/bb-0.52-notices.json` |
+| Pick a different destination, or use the existing-folder option to point at what's already there. | Вибери інше місце призначення або скористайся варіантом наявної теки, щоб указати на те, що там уже є. | root-compose (text) | `src/bb-0.51-05.json` |
+| Pick a time in the future. | Вибери час у майбутньому. | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Pick a time within the next year. | Вибери час у межах наступного року. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
+| Pick an environment | Вибери середовище | root-compose (label) | `src/bb-0.51-05.json` |
+| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | Вибери рівно один прапорець розкладу й один режим виконання: агент (--prompt) або скрипт (--script чи --script-file). Без --provider і --model успадковуються значення треду, що викликає, проєкту або користувача й провайдера. | plugin automations (description) | `src/bb-0.52-02.json` |
 | Pick them. | Вибери їх. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Pin | Закріпити | index (label, title) | `src/bb-0.51-05.json` |
 | Pin or unpin the focused thread. | Закріпити або відкріпити тред у фокусі. | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -998,14 +1007,5 @@
 | Sort order for the chronological sidebar organization. | Порядок сортування для хронологічної організації бічної панелі. | index (text) | `src/bb-0.51-06.json` |
 | Sort tasks | Сортування завдань | plugin tasks (mobileTitle) | `src/bb-0.51-10.json` |
 | Source | Джерело | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
-| Source access denied. Check repository permissions. | Доступ до джерела заборонено. Перевір дозволи репозиторію. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Source checkout | Робоча копія вихідного коду | SettingsView (text) | `src/bb-0.51-06.json` |
-| Source checkout could not be determined | Не вдалося визначити робочу копію вихідного коду | plugin storage-retention (description) | `src/bb-0.51-10.json` |
-| Source checkout path | Шлях до робочої копії вихідного коду | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Source code | Вихідний код | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
-| Source code, issues, and releases for the bb project. | Вихідний код, задачі й випуски проєкту bb. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Source files in the file preview and plugin views. | Вихідні файли в перегляді файлів і поданнях плагінів. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| Source not found. Check the marketplace listing. | Джерело не знайдено. Перевір запис у маркетплейсі. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Source profile | Профіль-джерело | SettingsView (aria-label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

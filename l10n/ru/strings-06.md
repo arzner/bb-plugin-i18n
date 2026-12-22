@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Настрой Tailscale Serve для bb в «Настройки» → «Tailscale» или выполни bb tailscale setup | plugin tailscale (message) | `src/bb-0.51.json` |
+| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Настроить Tailscale Serve для этого bb (порт 443 или собственный порт bb, если 443 занят) | plugin tailscale (summary) | `src/bb-0.51.json` |
+| Set up, but not answering yet | Настроено, но пока не отвечает | plugin tailscale (title) | `src/bb-0.51.json` |
+| Set which project folders get worktrees in a machine's warm worktrees | Задать, для каких папок проекта создаются рабочие деревья среди готовых рабочих деревьев машины | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
+| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Задаёт значок машины и предупреждение, когда она не в сети. bb определяет тип по оборудованию. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
+| setShouldAutoFocusNewTab(false), \[\], ); const \[browserAddressFocusRequest, setBrowserAddressFocusRequest\] = useState | *kept in English on purpose* |  | `src/wave2-07.json` |
+| setting to keep being asked about | настройку, чтобы по-прежнему спрашивать о |  | `src/wave5.json` |
+| Setting up | Настройка | plugin-frontend (text) | `src/bb-0.52-01.json` |
+| Setting up environment... | Настройка окружения… | thread-detail (text) | `src/bb-0.52-01.json` |
 | Setting up Tailscale Serve… | Настройка Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51.json` |
 | Setting up workspace... | Настройка рабочей области… |  | `src/wave2-10.json` |
 | Setting up... | Настройка… | thread-detail (text) | `src/wave2-10.json` |
@@ -367,9 +376,12 @@
 | Stop turn | Остановить ход | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text) | `src/wave2-04.json` |
 | Stop workflow | Остановить воркфлоу | plugin workflows (text) | `src/bb-0.50-plugins.json` |
 | Stopped | Остановлено | ToolsView (label) | `src/batch4.json` |
+| Stopped because the bb server restarted | Остановлено — сервер bb перезапущен |  | `src/bb-0.52-notices.json` |
+| Stopped because the machine was removed | Остановлено — машина удалена |  | `src/bb-0.52-notices.json` |
 | Stopped manually | Остановлен вручную |  | `src/wave2-02.json` |
 | Stopped shell | Оболочка остановлена | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
 | Stopped task | Задача остановлена | plugin provider-claude-code (completed) | `src/wave5.json` |
+| Stopped — connection to host was lost | Остановлено — потеряно соединение с хостом |  | `src/bb-0.52-notices.json` |
 | Stopped — host daemon restarted | Остановлено — демон хоста перезапущен |  | `src/wave2-11.json` |
 | Stopped — provider turn stopped responding | Остановлено — ход провайдера перестал отвечать |  | `src/wave2-11.json` |
 | Stopping run... | Остановка запуска... |  | `src/wave2-11.json` |
@@ -531,8 +543,15 @@
 | The advisor found something it thinks must be fixed before this work is finished. | Advisor нашёл то, что нужно исправить до завершения работы. |  | `core.json` |
 | The advisor reviewed this turn and found nothing actionable. | Advisor проверил этот ход и не нашёл ничего требующего действий. |  | `core.json` |
 | The agent asks through | Агент спрашивает через |  | `src/wave2-11.json` |
+| The agent cancelled context compaction | Агент отменил сжатие контекста |  | `src/bb-0.52-notices.json` |
+| The agent declined to continue | Агент отказался продолжать | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent ended the turn without replying | Агент завершил ход без ответа | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent never received this message. | Агент не получил это сообщение. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent reported that context compaction failed | Агент сообщил, что сжатие контекста не удалось |  | `src/bb-0.52-notices.json` |
+| The agent stopped at its output limit | Агент остановился на лимите вывода | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
+| The agent stopped at its request limit | Агент остановился на лимите запросов | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent stopped before finishing this turn. | Агент остановился, не закончив этот ход. | thread-detail (text) | `src/bb-0.52-01.json` |
+| The agent stopped the turn | Агент остановил ход | plugin provider-acp (summary) | `src/bb-0.52-notices.json` |
 | The agent was told this before and did not resolve it. | Агент уже получал это замечание и не исправил его. |  | `core.json` |
 | The app asks for the camera, the microphone, and the photo library only when you attach an image or dictate a prompt. That content goes to your bb server. It does not go to us. | Приложение запрашивает доступ к камере, микрофону и медиатеке, только когда ты прикрепляешь изображение или диктуешь промпт. Этот контент отправляется на твой сервер bb. К нам он не поступает. |  | `src/wave2-11.json` |
 | The app name must not be blank. | Имя приложения не может быть пустым. | plugin environment-modal-sandbox (message) | `src/bb-0.50-plugins.json` |
@@ -807,6 +826,9 @@
 | Thread ids whose child threads are collapsed. | Треды со свёрнутыми дочерними тредами (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Thread info | Информация о треде | index (tooltip) | `src/batch2.json` |
 | Thread integration | Интеграция с тредами |  | `src/wave2-11.json` |
+| Thread interrupted because bb restarted | Тред прерван: bb перезапущен |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the bb server restarted | Тред прерван: сервер bb перезапущен |  | `src/bb-0.52-notices.json` |
+| Thread interrupted because the connection to the host was lost | Тред прерван: потеряно соединение с хостом |  | `src/bb-0.52-notices.json` |
 | Thread interrupted because the host daemon disconnected | Тред прерван: демон хоста отключился |  | `src/wave5.json` |
 | Thread interrupted because the host daemon disconnected (error) | Тред прерван: демон хоста отключился (ошибка) |  | `src/wave5.json` |
 | Thread is archived | Тред в архиве | thread-detail (text) | `src/wave2-01.json` |
@@ -824,6 +846,7 @@
 | Thread restored | Тред восстановлен | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Thread rollback failed | Не удалось откатить тред |  | `src/wave2-11.json` |
 | Thread search results | Результаты поиска тредов |  | `src/batch2.json` |
+| Thread start was interrupted | Запуск треда прерван |  | `src/bb-0.52-notices.json` |
 | Thread starting | Запуск треда | index (title) | `src/wave2-01.json` |
 | Thread stopping | Тред останавливается | index (title) | `src/wave2-02.json` |
 | Thread storage | Хранилище треда | NewTabPage, ThreadInfoEntries, plugin-frontend +2 (text, groupLabel, label +1) | `src/batch4.json` |
@@ -985,28 +1008,5 @@
 | Undo | Отменить | index, plugin docs, plugin monaco-editor (text, label) | `src/batch4.json` |
 | Unexpected cleanup result | Неожиданный результат очистки | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Unexpected status payload. | Неожиданный ответ о статусе. | plugin connect, plugin tailscale (text) | `src/bb-0.50-plugins.json` |
-| Unidentified sources | Нераспознанные источники | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
-| Unified | Единый | plugin git (text) | `src/bb-0.50-plugins.json` |
-| Unified and split diffs from the bb code theme. | Единые и раздельные диффы из темы кода bb. | PluginChoiceSettings (description) | `src/wave2-11.json` |
-| Uninstall | Удалить | ToolsView (text) | `src/bb-0.50.json` |
-| Uninstall ACP providers | Удалить «Провайдеры ACP» |  | `src/wave2-04.json` |
-| Uninstall Advisor | Удалить Advisor |  | `src/wave2-04.json` |
-| Uninstall Agent Proxy | Удалить Agent Proxy |  | `src/wave2-04.json` |
-| Uninstall Ask User Question | Удалить «Вопрос пользователю» |  | `src/wave2-04.json` |
-| Uninstall Automations | Удалить «Автоматизации» |  | `src/wave2-04.json` |
-| Uninstall Claude Code provider | Удалить «Провайдер Claude Code» |  | `src/wave2-04.json` |
-| Uninstall Codex provider | Удалить «Провайдер Codex» |  | `src/wave2-04.json` |
-| Uninstall Custom instructions | Удалить «Свои инструкции» |  | `src/wave2-04.json` |
-| Uninstall Dispatch | Удалить Dispatch |  | `src/wave2-04.json` |
-| Uninstall Handoff | Удалить Handoff |  | `src/wave2-04.json` |
-| Uninstall Headroom | Удалить Headroom |  | `src/wave2-04.json` |
-| Uninstall Inline visualizations | Удалить «Встроенные визуализации» |  | `src/wave2-04.json` |
-| Uninstall Keep Awake | Удалить «Не давать уснуть» |  | `src/wave2-04.json` |
-| Uninstall Lanes | Удалить Lanes |  | `src/wave2-07.json` |
-| Uninstall Memory | Удалить «Память» |  | `src/wave2-04.json` |
-| Uninstall Pi provider | Удалить «Провайдер Pi» |  | `src/wave2-04.json` |
-| Uninstall plugin? | Удалить плагин? | ToolsView (title) | `src/wave2-11.json` |
-| Uninstall Provider retry | Удалить «Повтор у провайдера» |  | `src/wave2-04.json` |
-| Uninstall Remote access | Удалить «Удалённый доступ» |  | `src/wave2-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

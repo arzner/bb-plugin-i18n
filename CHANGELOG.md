@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.95 (bb 0.52.0)
+## 0.12.96 (bb 0.52.0)
 
 - A queued message's row translates bb's status of the message as the
   queue's header does (#352). The row is protected for the message it
@@ -11,14 +11,28 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   готовности studio-mac»), a retry's cell ("Resume after bb restarted",
   whose hint was translated already) and "Sending…", "Editing…",
   "Deleting…" stayed English there. They are a place of their own now
-  (`QUEUED_STATUS_SELECTOR`, `inProtectedArea` in `src/translate.ts`):
-  only the text right inside them, and not a failed turn's wait
-  (`data-queued-message-failed`, its text the failure's reason) or a
-  retry's (its `RotateCcw` icon, its status led by the failed turn's
-  reason), which stay as written. The message, a system notice and the
-  sender's line stay protected (#389); a retry's status and the countdown
-  have no entry in any language (#390). Tests on bb 0.52.0's markup in
-  every language (`src/queued-status.test.ts`).
+  (`QUEUED_STATUS_SELECTOR`, `queuedStatus` and `queuedArea` in the new
+  `src/queued-status.ts`): only the text right inside them, and not a
+  failed turn's wait (`data-queued-message-failed`, its text the
+  failure's reason) or a retry's (a row with a retry's cell, its status
+  led by the failed turn's reason; a plugin's icon may be bb's
+  `RotateCcw`), which stay as written, also when bb turns a wait into a
+  failed one and keeps its text. A skip marker on the row keeps it all.
+  The message, a system notice and the sender's line stay protected
+  (#389); a retry's status and the countdown have no entry in any
+  language (#390). Tests on bb 0.52.0's markup in every language
+  (`src/queued-status.test.ts`). The live check scores and measures the
+  row's status as the plugin reads it (the page runs
+  `src/queued-status.ts`). ru, de, pt-BR, uk: shorter "Not sent · a newer
+  message was sent after it" («Не отправлено · уже отправлено новое
+  сообщение»), de also "Sending after bb restarts to update", which did
+  not fit the row at 390px.
+- A `{name}` or `{label}` right before a `{message}` takes the shortest
+  text, so a message keeps all of its words: "Held by Loop · ssh exited 1
+  · Retry" holds the plugin Loop for "ssh exited 1 · Retry" instead of
+  translating "Retry" as bb's message (in the queue's header too), and
+  "Failed to attach notes.txt: File too large: 20 MB" keeps the file's
+  name.
 - zh-TW: the Docs plugin's vault is 保存庫 everywhere, as the glossary says
   and as Microsoft's Taiwanese interfaces word it (金鑰保存庫, 復原服務保存庫);
   nine entries said 保管庫, zh-CN's 保管库 (#370).
@@ -32,8 +46,36 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   description to two, which failed the live check's gate whenever
   skills.sh listed the skill. The live check's report gives a label that a
   line clamp cuts its height ("40px high, needs 60px") instead of two equal
-  widths ("461px, needs 461px", read as a sub-pixel cut in #381)
-  (`clipSize` in `tools/livecheck-screens.mjs`).
+  widths ("461px, needs 461px", read as a sub-pixel cut in #381), and both
+  where its width cuts it too (`clipSize` in
+  `tools/livecheck-screens.mjs`).
+
+## 0.12.95 (bb 0.52.0)
+
+- The rows of a warning and of an error in a thread's timeline keep the
+  provider's message as written (#380): no template reads it any more, in
+  the row and in its `title`. bb's own titles there are read by exact
+  entries and by the name hints of a new place, `notice-row`, the
+  provider's values read from the message itself, in all nine languages:
+  "Model fallback: <model> → <model>" («Резервная модель: a → b»), Codex's
+  "Reconnecting... 2/5", "Warning", the server's errors ("Thread start was
+  interrupted", "Command turn.submit failed"), three more reasons a thread
+  stopped, and the provider plugins' warnings and errors ("Model refused
+  the request", "<tool> was denied automatically", "MCP server "<name>"
+  needs you to sign in again", "Prompt blocked by a UserPromptSubmit hook:
+  <reason>"). An error's `title` reads as its message, bb's status after it
+  («Ошибка провайдера (ошибка)»).
+- bb harness's row of its running turn (its rollup, #378) is read by exact
+  entries only: the heading of the agent's reasoning there and the latest
+  step's description stay as written, no template reads them; bb's
+  "Working...", "Thinking…", "Worked" and a plugin's form ("Asking a
+  question") stay translated.
+- The approval card of a tool call without a reason, titled by the tool's
+  running label its provider built from the tool's name ("Running
+  mcp__notes"), is translated where the card's ask names that tool (#379),
+  in the card's title and in the prompt beside the card in a parent's panel
+  of its child, by the `tool-row` entry; a reason that reads so ("Running
+  tests") stays the provider's.
 
 ## 0.12.94 (bb 0.52.0)
 
@@ -597,7 +639,6 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   translated there as before, and "On this page" stays in all nine
   languages: without it the template "On {name}" would give Theme Preview
   a half-English heading.
-
 
 ## 0.12.75 (bb 0.52.0)
 
