@@ -97,6 +97,7 @@
 | actions\[\].component | *kept in English on purpose* | index (composerCustomizations) | `src/bb-0.51-06.json` |
 | Active | アクティブ | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.51-01.json` |
 | Active child threads | アクティブな子スレッド | thread-detail (text) | `src/bb-0.51-01.json` |
+| Active threads | アクティブなスレッド |  | `src/bb-0.52-templates.json` |
 | Active workflows | アクティブなワークフロー | plugin workflows (aria-label) | `src/bb-0.51-07.json` |
 | Activity | アクティビティ | plugin tasks (aria-label, text) | `src/bb-0.51-07.json` |
 | Add | 追加 | AddMachineDialog, SettingsView, plugin provider-acp (text) | `src/bb-0.51-01.json` |
@@ -1012,6 +1013,5 @@
 | Copy path | パスをコピー | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
 | Copy relative path | 相対パスをコピー | plugin monaco-editor (label) | `src/bb-0.51-07.json` |
 | Copy setup log | セットアップログをコピー | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
-| Copy source checkout path | ソースの作業コピーのパスをコピー | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

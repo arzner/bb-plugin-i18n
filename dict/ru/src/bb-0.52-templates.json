@@ -218,5 +218,105 @@
   {
     "en": "More machines options",
     "ru": "Опции других машин"
+  },
+  {
+    "en": "Last used just now",
+    "ru": "Последнее использование: только что"
+  },
+  {
+    "en": "Last moved just now",
+    "ru": "Последний перенос: только что"
+  },
+  {
+    "en": "scanned just now",
+    "ru": "просканировано только что"
+  },
+  {
+    "en": "Active threads",
+    "ru": "Активные треды"
+  },
+  {
+    "en": "Source checkout path copied",
+    "ru": "Путь к рабочей копии исходников скопирован"
+  },
+  {
+    "en": "Dev data path copied",
+    "ru": "Путь к данным разработки скопирован"
+  },
+  {
+    "en": "Could not copy source checkout path",
+    "ru": "Не удалось скопировать путь к рабочей копии исходников"
+  },
+  {
+    "en": "Could not copy dev data path",
+    "ru": "Не удалось скопировать путь к данным разработки"
+  },
+  {
+    "en": "Select all archived threads",
+    "ru": "Выбрать все треды из архива"
+  },
+  {
+    "en": "Select all linked threads",
+    "ru": "Выбрать все связанные треды"
+  },
+  {
+    "en": "Select all other instances",
+    "ru": "Выбрать все другие экземпляры"
+  },
+  {
+    "en": "Select all unidentified sources",
+    "ru": "Выбрать все нераспознанные источники"
+  },
+  {
+    "en": "Remove all archived threads",
+    "ru": "Удалить все треды из архива"
+  },
+  {
+    "en": "Remove all linked threads",
+    "ru": "Удалить все связанные треды"
+  },
+  {
+    "en": "Remove all other instances",
+    "ru": "Удалить все другие экземпляры"
+  },
+  {
+    "en": "Remove all unidentified sources",
+    "ru": "Удалить все нераспознанные источники"
+  },
+  {
+    "en": "No files of 10 MB or more in archived threads.",
+    "ru": "В тредах из архива нет файлов размером от 10 МБ."
+  },
+  {
+    "en": "Delete thread from cold storage permanently",
+    "ru": "Удалить тред из холодного хранилища навсегда"
+  },
+  {
+    "en": "Delete their databases, logs, and thread files. Source checkouts are kept. This can’t be undone.",
+    "ru": "Удалить их базы данных, журналы и файлы тредов. Рабочие копии исходников сохранятся. Это нельзя отменить."
+  },
+  {
+    "en": "It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "ru": "В нём есть незакоммиченные изменения, они будут потеряны при удалении. Ветки сохранятся. Это нельзя отменить."
+  },
+  {
+    "en": "They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "ru": "Во всех есть незакоммиченные изменения, они будут потеряны при удалении. Их ветки сохранятся. Это нельзя отменить."
+  },
+  {
+    "en": "scanning…",
+    "ru": "сканирование…"
+  },
+  {
+    "en": "scan failed",
+    "ru": "сканирование не удалось"
+  },
+  {
+    "en": "not scanned",
+    "ru": "не просканировано"
+  },
+  {
+    "en": "Offline · last seen just now",
+    "ru": "Не в сети · была в сети только что"
   }
 ]

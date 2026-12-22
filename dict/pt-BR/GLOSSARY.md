@@ -1078,3 +1078,17 @@ again." after the link "Get a new code" of a rejected pairing.
 | threads with a parent | conversas com mãe (as «Notificar a mãe») |
 | B, KB, MB, GB | as bb writes them, a space after the number: «12 MB liberados» |
 | exit code, signal | código, sinal |
+
+## Storage & retention (#273, tier 2, part 1)
+
+| English | pt-BR |
+|---|---|
+| B, KB, MB, GB, TB (the plugin's sizes) | as bb writes them: «40 GB livres»; a size in bytes has no template («512 B») |
+| a relative time after a label | «Último uso: há 5 min», «Última movimentação: há 2 d»; the row's status in lowercase: «varrido há 3 h» |
+| development instance, dev instance | instância de desenvolvimento |
+| dev server | servidor de dev |
+| leftover checkout | cópia local restante |
+| orphaned storage | armazenamento órfão |
+| uncommitted change, commit on no branch | alteração sem commit, commit fora de qualquer branch |
+| storage action | ação de armazenamento |
+| a size freed after a count | «espaço liberado: 1.2 GB», no agreement with the count before it |

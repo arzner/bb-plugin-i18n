@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machine name | Имя машины | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/batch1.json` |
+| Machine name or id (defaults to the server, or first online machine) | Имя или ID машины (по умолчанию сервер или первая машина в сети) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Machine operating system | Операционная система машины | AddMachineDialog (aria-label) | `src/bb-0.50.json` |
+| Machine removal in progress | Машина удаляется | plugin-frontend (removing, text) | `src/bb-0.50.json` |
+| Machine removed | Машина удалена | plugin-frontend, plugin git (removed, text) | `src/bb-0.50.json` |
+| Machine setup cancelled | Настройка машины отменена | AddMachineDialog (text) | `src/bb-0.50.json` |
+| Machine setup closed | Настройка машины закрыта | AddMachineDialog (text) | `src/bb-0.50.json` |
+| Machine status | Статус машины | thread-detail (ariaLabel) | `src/bb-0.50.json` |
+| Machine storage | Хранилище машины | plugin storage-retention (text, title) | `src/bb-0.50-plugins.json` |
 | Machine suspension was interrupted; recovery will use the last persisted provider resource. | Приостановка машины была прервана; при восстановлении будет использован последний сохранённый ресурс провайдера. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Machine tokens | Токены машины | plugin account-pool (label, title) | `src/bb-0.50-plugins.json` |
 | machine tunnels give up on a stalled handshake, such as after the computer sleeps mid-connect, and reconnect. bb connect next shows a bb page instead of frp's error page. | туннели машин прекращают зависшее рукопожатие — например, после сна компьютера в середине подключения — и переподключаются. bb connect next показывает страницу bb вместо страницы ошибки frp. |  | `src/wave5.json` |
@@ -383,6 +392,7 @@
 | No files match filter | Нет файлов, подходящих под фильтр | plugin git (collapseAllDisabledReason) | `src/bb-0.50-plugins.json` |
 | No files match search. | Нет файлов, соответствующих поиску. | ThreadInfoEntries (message) | `src/wave2-09.json` |
 | No files match your search. | Нет файлов, подходящих под поиск. | NewTabPage (message) | `src/bb-0.50.json` |
+| No files of 10 MB or more in archived threads. | В тредах из архива нет файлов размером от 10 МБ. |  | `src/bb-0.52-templates.json` |
 | No files yet. | Пока нет файлов. |  | `src/wave2-06.json` |
 | No folder | Без папки | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | No folders yet — create one from the New project dialog. | Папок пока нет — создай папку в окне «Новый проект». | plugin tasks (text) | `src/bb-0.50-plugins.json` |
@@ -524,6 +534,7 @@
 | not resolved | не разрешено | ToolsView (label) | `src/batch4.json` |
 | Not reviewed | Не проверено |  | `core.json` |
 | not running | не запущен | ToolsView (text) | `src/batch4.json` |
+| not scanned | не просканировано |  | `src/bb-0.52-templates.json` |
 | Not scheduled | Не запланировано | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Not sent · a newer message was sent after it | Не отправлено · после него было отправлено более новое сообщение | thread-detail (text) | `src/bb-0.50.json` |
 | Not set up | Не настроено | plugin tailscale (title) | `src/bb-0.51.json` |
@@ -581,6 +592,7 @@
 | Official | Официальные | SettingsView (text) | `src/batch3.json` |
 | Offline | Не в сети | ProjectDetailSettingsView, ProjectPathDialog, SettingsView +8 (text, disabledReason, label +1) | `src/batch2.json` |
 | offline | не в сети |  | `src/wave6.json` |
+| Offline · last seen just now | Не в сети · была в сети только что |  | `src/bb-0.52-templates.json` |
 | Old | Старое | TimelineFileDiffBlock, plugin git (caption) | `src/bb-0.50.json` |
 | Old server copy | Старая копия сервера | MachineSettingsView (title) | `src/bb-0.50.json` |
 | Oldest first | Сначала старые | ToolsView (asc) | `src/bb-0.50.json` |
@@ -1003,17 +1015,5 @@
 | Plugin marketplaces | Маркетплейсы плагинов | index (label) | `src/batch2.json` |
 | Plugin marketplaces settings | Настройки маркетплейсов плагинов |  | `src/wave6.json` |
 | Plugin name | Название плагина |  | `src/batch2.json` |
-| Plugin not found | Плагин не найден |  | `src/wave2-10.json` |
-| Plugin not found. | Плагин не найден. | ToolsView (message) | `src/wave2-03.json` |
-| Plugin pages | Страницы плагинов | CommandPaletteBody (group) | `src/bb-0.50.json` |
-| Plugin publishing skill | Навык публикации плагинов | plugin bb-guide (label) | `src/bb-0.51.json` |
-| Plugin removal failed | Не удалось удалить плагин | ToolsView (text) | `src/bb-0.50.json` |
-| Plugin removed from bb | Плагин убран из bb | ToolsView (text) | `src/wave2-10.json` |
-| Plugin returned an unexpected createSideChat response. | Плагин вернул неожиданный ответ createSideChat. | plugin side-chat (text) | `src/bb-0.50-plugins.json` |
-| Plugin RPC request failed | Ошибка RPC-запроса плагина | plugin-frontend, plugin git (message) | `src/bb-0.50.json` |
-| Plugin safe mode is off | Безопасный режим плагинов выключен | index (text) | `src/bb-0.50.json` |
-| Plugin safe mode is on | Безопасный режим плагинов включён | index (text) | `src/bb-0.50.json` |
-| Plugin settings | Настройки плагинов | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.50.json` |
-| Plugin settings saved | Настройки плагина сохранены |  | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

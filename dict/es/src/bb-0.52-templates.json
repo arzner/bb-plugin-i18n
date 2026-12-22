@@ -234,5 +234,105 @@
   {
     "en": "Settings (Ctrl + ,)",
     "es": "Ajustes (Ctrl + ,)"
+  },
+  {
+    "en": "Last used just now",
+    "es": "Último uso: hace un momento"
+  },
+  {
+    "en": "Last moved just now",
+    "es": "Último movimiento: hace un momento"
+  },
+  {
+    "en": "scanned just now",
+    "es": "analizado hace un momento"
+  },
+  {
+    "en": "Active threads",
+    "es": "Hilos activos"
+  },
+  {
+    "en": "Source checkout path copied",
+    "es": "Ruta de la copia del código fuente copiada"
+  },
+  {
+    "en": "Dev data path copied",
+    "es": "Ruta de datos de desarrollo copiada"
+  },
+  {
+    "en": "Could not copy source checkout path",
+    "es": "No se pudo copiar la ruta de la copia del código fuente"
+  },
+  {
+    "en": "Could not copy dev data path",
+    "es": "No se pudo copiar la ruta de datos de desarrollo"
+  },
+  {
+    "en": "Select all archived threads",
+    "es": "Seleccionar todos los hilos archivados"
+  },
+  {
+    "en": "Select all linked threads",
+    "es": "Seleccionar todos los hilos vinculados"
+  },
+  {
+    "en": "Select all other instances",
+    "es": "Seleccionar todas las otras instancias"
+  },
+  {
+    "en": "Select all unidentified sources",
+    "es": "Seleccionar todos los orígenes sin identificar"
+  },
+  {
+    "en": "Remove all archived threads",
+    "es": "Quitar todos los hilos archivados"
+  },
+  {
+    "en": "Remove all linked threads",
+    "es": "Quitar todos los hilos vinculados"
+  },
+  {
+    "en": "Remove all other instances",
+    "es": "Quitar todas las otras instancias"
+  },
+  {
+    "en": "Remove all unidentified sources",
+    "es": "Quitar todos los orígenes sin identificar"
+  },
+  {
+    "en": "No files of 10 MB or more in archived threads.",
+    "es": "No hay archivos de 10 MB o más en los hilos archivados."
+  },
+  {
+    "en": "Delete thread from cold storage permanently",
+    "es": "Eliminar el hilo del almacenamiento en frío de forma permanente"
+  },
+  {
+    "en": "Delete their databases, logs, and thread files. Source checkouts are kept. This can’t be undone.",
+    "es": "Elimina sus bases de datos, registros y archivos de hilos. Se conservan las copias del código fuente. No se puede deshacer."
+  },
+  {
+    "en": "It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "es": "Tiene cambios sin commit, que se pierden al quitarlo. Sus ramas se conservan. No se puede deshacer."
+  },
+  {
+    "en": "They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "es": "Todos tienen cambios sin commit, que se pierden al quitarlos. Sus ramas se conservan. No se puede deshacer."
+  },
+  {
+    "en": "scanning…",
+    "es": "analizando…"
+  },
+  {
+    "en": "scan failed",
+    "es": "error al analizar"
+  },
+  {
+    "en": "not scanned",
+    "es": "sin analizar"
+  },
+  {
+    "en": "Offline · last seen just now",
+    "es": "Sin conexión · última conexión hace un momento"
   }
 ]

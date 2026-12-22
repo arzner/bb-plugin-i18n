@@ -234,5 +234,105 @@
   {
     "en": "Settings (Ctrl + ,)",
     "zh-TW": "設定（Ctrl + ,）"
+  },
+  {
+    "en": "Last used just now",
+    "zh-TW": "上次使用：剛剛"
+  },
+  {
+    "en": "Last moved just now",
+    "zh-TW": "上次移動：剛剛"
+  },
+  {
+    "en": "scanned just now",
+    "zh-TW": "剛剛已掃描"
+  },
+  {
+    "en": "Active threads",
+    "zh-TW": "使用中的對話"
+  },
+  {
+    "en": "Source checkout path copied",
+    "zh-TW": "已複製來源工作副本路徑"
+  },
+  {
+    "en": "Dev data path copied",
+    "zh-TW": "已複製開發資料路徑"
+  },
+  {
+    "en": "Could not copy source checkout path",
+    "zh-TW": "無法複製來源工作副本路徑"
+  },
+  {
+    "en": "Could not copy dev data path",
+    "zh-TW": "無法複製開發資料路徑"
+  },
+  {
+    "en": "Select all archived threads",
+    "zh-TW": "選取所有已封存的對話"
+  },
+  {
+    "en": "Select all linked threads",
+    "zh-TW": "選取所有關聯的對話"
+  },
+  {
+    "en": "Select all other instances",
+    "zh-TW": "選取所有其他執行個體"
+  },
+  {
+    "en": "Select all unidentified sources",
+    "zh-TW": "選取所有無法識別的來源"
+  },
+  {
+    "en": "Remove all archived threads",
+    "zh-TW": "移除所有已封存的對話"
+  },
+  {
+    "en": "Remove all linked threads",
+    "zh-TW": "移除所有關聯的對話"
+  },
+  {
+    "en": "Remove all other instances",
+    "zh-TW": "移除所有其他執行個體"
+  },
+  {
+    "en": "Remove all unidentified sources",
+    "zh-TW": "移除所有無法識別的來源"
+  },
+  {
+    "en": "No files of 10 MB or more in archived threads.",
+    "zh-TW": "已封存對話中沒有 10 MB 以上的檔案。"
+  },
+  {
+    "en": "Delete thread from cold storage permanently",
+    "zh-TW": "從冷儲存中永久刪除對話"
+  },
+  {
+    "en": "Delete their databases, logs, and thread files. Source checkouts are kept. This can’t be undone.",
+    "zh-TW": "刪除它們的資料庫、記錄和對話檔案。來源工作副本會保留。此操作無法復原。"
+  },
+  {
+    "en": "It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "zh-TW": "它有未提交的變更，移除後會遺失。分支會保留。此操作無法復原。"
+  },
+  {
+    "en": "They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "zh-TW": "它們都有未提交的變更，移除後會遺失。它們的分支會保留。此操作無法復原。"
+  },
+  {
+    "en": "scanning…",
+    "zh-TW": "正在掃描…"
+  },
+  {
+    "en": "scan failed",
+    "zh-TW": "掃描失敗"
+  },
+  {
+    "en": "not scanned",
+    "zh-TW": "未掃描"
+  },
+  {
+    "en": "Offline · last seen just now",
+    "zh-TW": "離線 · 上次上線：剛剛"
   }
 ]

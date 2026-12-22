@@ -1,11 +1,23 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/zh-TW/, build: npm run dict -->
 
-# zh-TW review sheet: page 4 of 5
+# zh-TW review sheet: page 4 of 6
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pay as you go | 依用量付費 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
+| PDF preview | PDF 預覽 | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
+| PDF viewer | PDF 檢視器 | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
+| Per-run agent concurrency | 每次執行的代理程式並行數 | plugin workflows (label) | `src/bb-0.51-11.json` |
+| Permanently delete a thread in cold storage | 永久刪除冷儲存中的對話 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
+| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | 封存後永久移除檔案，已封存的對話也包括在內。對話內容和上傳的附件會保留。已釘選的對話會被略過。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Permanently, after this long in the archive. | 在封存中達到此時長後永久刪除。 | plugin storage-retention (description) | `src/bb-0.51-09.json` |
+| Permission denied | 權限被拒絕 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission denied: | 權限被拒絕： | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted | 權限授予被中斷 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted: | 權限授予被中斷： | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted | 已授予權限 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted for this session | 已授予本次工作階段權限 |  | `core.json` |
 | Permission granted for this turn | 已授予本回合權限 |  | `core.json` |
 | Permission granted: | 已授予權限： | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -378,6 +390,10 @@
 | Remove | 移除 | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
 | Remove a connection and its stored headers | 移除連線及其已儲存的標頭 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Remove all | 全部移除 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Remove all archived threads | 移除所有已封存的對話 |  | `src/bb-0.52-templates.json` |
+| Remove all linked threads | 移除所有關聯的對話 |  | `src/bb-0.52-templates.json` |
+| Remove all other instances | 移除所有其他執行個體 |  | `src/bb-0.52-templates.json` |
+| Remove all unidentified sources | 移除所有無法識別的來源 |  | `src/bb-0.52-templates.json` |
 | Remove anyway | 仍然移除 | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
 | Remove attachment? | 移除附件？ | plugin tasks (title) | `src/bb-0.51-10.json` |
 | Remove attachments over the 25 MB limit before creating the task. | 建立任務前，請移除超過 25 MB 限制的附件。 | plugin tasks (text) | `src/bb-0.51-10.json` |
@@ -639,6 +655,7 @@
 | Scan | 掃描 | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan again | 重新掃描 | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
 | Scan all | 全部掃描 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| scan failed | 掃描失敗 |  | `src/bb-0.52-templates.json` |
 | Scan failed: | 掃描失敗： | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan machine | 掃描機器 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan or enter a code. | 掃描或輸入代碼。 | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -647,9 +664,11 @@
 | Scan this with the bb mobile app, or enter the code by hand. | 使用 bb 行動應用程式掃描，或手動輸入代碼。 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Scan with your phone's camera. | 使用手機相機掃描。 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Scanned | 已掃描 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| scanned just now | 剛剛已掃描 |  | `src/bb-0.52-templates.json` |
 | Scanning in the background. Large directories may take a few minutes. | 正在背景掃描。較大的目錄可能需要幾分鐘。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scanning this machine | 正在掃描這台機器 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scanning… | 正在掃描… | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| scanning… | 正在掃描… |  | `src/bb-0.52-templates.json` |
 | Schedule | 排程 | plugin automations (iconLabel) | `src/bb-0.52-04.json` |
 | Schedule recurring and one-shot agent or script work. | 排程週期性和一次性的代理程式或指令碼工作。 | marketplace, plugin automations (description, manifest.description) | `src/bb-0.51-10.json` |
 | Schedule send | 排程傳送 | plugin scheduled-send (text) | `src/bb-0.51-10.json` |
@@ -753,7 +772,11 @@
 | Select a project… | 選擇專案… | ToolsView (text) | `src/bb-0.51-06.json` |
 | Select a provider. | 請選擇提供者。 | root-compose (message) | `src/bb-0.51-06.json` |
 | Select all | 全選 | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| Select all archived threads | 選取所有已封存的對話 |  | `src/bb-0.52-templates.json` |
+| Select all linked threads | 選取所有關聯的對話 |  | `src/bb-0.52-templates.json` |
+| Select all other instances | 選取所有其他執行個體 |  | `src/bb-0.52-templates.json` |
 | Select all projects | 選擇所有專案 | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| Select all unidentified sources | 選取所有無法識別的來源 |  | `src/bb-0.52-templates.json` |
 | Select an environment. | 請選擇環境。 | root-compose (text) | `src/bb-0.51-06.json` |
 | Select Anthropic login method: | 選擇 Anthropic 登入方式： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Select branch | 選擇分支 | PluginBranchPicker, plugin git (text) | `src/bb-0.51-06.json` |
@@ -983,28 +1006,5 @@
 | Sign-in code | 登入代碼 | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
 | Sign-in code copied | 已複製登入代碼 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Sign-in didn't finish · try again | 登入未完成 · 重試 | OnboardingFirstRun (signInFailed) | `src/bb-0.51-06.json` |
-| Sign-in didn't finish. | 登入未完成。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
-| Sign-in failed. Try again. | 登入失敗。請再試一次。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Signed in | 已登入 | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
-| Signed in again to | 已重新登入 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Signed in with a subscription | 已透過訂閱登入 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with a subscription, but this provider offers no models for that kind of sign-in | 已透過訂閱登入，但此提供者沒有適用於這種登入方式的模型 |  | `src/bb-0.52-04.json` |
-| Signed in with an API key | 已透過 API 金鑰登入 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with an API key, but this provider offers no models for that kind of sign-in | 已透過 API 金鑰登入，但此提供者沒有適用於這種登入方式的模型 |  | `src/bb-0.52-04.json` |
-| Signed in · a tool needs more access | 已登入 · 某個工具需要更多權限 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in · renews by itself | 已登入 · 自動續期 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in, but this provider offers no models for that kind of sign-in | 已登入，但此提供者沒有適用於這種登入方式的模型 |  | `src/bb-0.52-04.json` |
-| Signed in. Remote access is starting… | 已登入，正在啟動遠端存取… | plugin connect (text) | `src/bb-0.52-04.json` |
-| Signed in. Turning on bb connect… | 已登入，正在開啟 bb connect… | plugin connect (text) | `src/bb-0.52-04.json` |
-| Signed-in devices | 已登入的裝置 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
-| Signing in… | 正在登入… | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Signing out… | 正在登出… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | 將此 bb 登入到你的 getbb.app 帳號，並保管其用於遠端存取和託管服務的伺服器認證資料。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
-| Size | 大小 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Size preset | 規格預設組合 | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
-| Skill | 技能 | index, plugin skills (text) | `src/bb-0.51-06.json` |
-| Skill creator skill | 技能建立器技能 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Skill install did not finish | 技能安裝未完成 | index (text) | `src/bb-0.51-06.json` |
-| Skill name | 技能名稱 | plugin skills (label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

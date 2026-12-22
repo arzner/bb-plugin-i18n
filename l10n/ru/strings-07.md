@@ -6,6 +6,31 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Включи «Требовать вход», прежде чем открывать bb другим устройствам через маршрут локальной сети, Tailscale или прокси. Этому компьютеру входить не нужно никогда. | SettingsView (text) | `src/bb-0.52-01.json` |
+| Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed. | Преобразовать текущий разговор в спецификацию и опубликовать её в трекере задач проекта: без интервью, только обобщение уже обсуждённого. |  | `src/wave2-04.json` |
+| Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Выключи, если CLI агентов обновляются вне bb. Эта страница всё равно показывает их обновления. | SettingsView (description) | `src/bb-0.51.json` |
+| Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Отключи, чтобы использовать сервисный уровень по умолчанию для всех новых ходов, включая ходы из очереди сообщений и автоматизаций. | SettingsView (description) | `src/wave5.json` |
+| Turning off keeps this bb signed in to your bb account. | После выключения этот bb остаётся в аккаунте bb. | plugin connect (note) | `src/bb-0.50-plugins.json` |
+| Turning off… | Выключение… | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| turns merged PRs into concise customer-facing release notes with links and risk notes | превращает влитые PR в краткие примечания к релизу для пользователей со ссылками и описанием рисков | plugin skills (description) | `src/batch4.json` |
+| Two more inputs could reuse this. Noted it on LIN-482. | Ещё два поля ввода могли бы использовать это повторно. Отмечено в LIN-482. |  | `src/wave2-07.json` |
+| Type | Тип | MachineSettingsView, plugin skills (aria-label, label) | `src/batch2.json` |
+| Type a message before submitting it. | Введи сообщение перед отправкой. | thread-detail (text) | `src/bb-0.50.json` |
+| Type a message first, then choose Send later. | Сначала введи сообщение, затем выбери «Отправить позже». | plugin scheduled-send (description) | `src/bb-0.50-plugins.json` |
+| Type a message first, then save it as a draft. | Сначала введи сообщение, затем сохрани его как черновик. | plugin drafts (description) | `src/bb-0.50-plugins.json` |
+| Type a message first. | Сначала введи сообщение. | plugin-frontend, root-compose (text) | `src/bb-0.50.json` |
+| Type at least 2 characters | Введи хотя бы 2 символа | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
+| Type to search files. | Введи текст для поиска файлов. | NewTabPage (text) | `src/wave2-11.json` |
+| Type to search mentions | Введи текст для поиска упоминаний | plugin composer (text) | `src/batch4.json` |
+| Type to search threads. | Введи текст для поиска тредов. |  | `src/wave2-11.json` |
+| Type your own answer… | Введи свой ответ… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/batch4.json` |
+| typeof window === "undefined" ? null : window.localStorage.getItem(storageKey), ); const \[state, setState\] = useState | *same as English* |  | `src/wave2-12.json` |
+| Ultra | Ультра | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/wave6.json` |
+| Ultrafast | *same as English* | plugin provider-codex (label) | `src/bb-0.50-plugins.json` |
+| Ultrafast mode | Режим Ultrafast |  | `src/bb-0.52-templates.json` |
+| Unable to check for updates. You can still download the latest APK. | Не удалось проверить обновления. Последний APK всё равно можно скачать. |  | `src/bb-0.50.json` |
+| Unable to read clipboard. Use your keyboard’s Paste action. | Не удалось прочитать буфер обмена. Используй вставку с клавиатуры. | ThreadTerminalView (text) | `src/bb-0.50.json` |
+| Unarchive | Из архива | index, thread-detail, thread-unarchive-button (label, text) | `core.json` |
 | Unarchive the parent thread first or choose another parent. | Сначала извлеки родительский тред из архива или выбери другого родителя. | index (body) | `src/wave2-04.json` |
 | Unarchive the thread first. | Сначала верни тред из архива. | index (body) | `src/wave2-02.json` |
 | Unarchive thread | Вернуть тред из архива | thread-unarchive-button (aria-label) | `core.json` |

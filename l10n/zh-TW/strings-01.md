@@ -1,6 +1,6 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/zh-TW/, build: npm run dict -->
 
-# zh-TW review sheet: page 1 of 5
+# zh-TW review sheet: page 1 of 6
 
 [Index](README.md) · [Page 2 →](strings-02.md)
 
@@ -97,6 +97,7 @@
 | actions\[\].component | *kept in English on purpose* | index (composerCustomizations) | `src/bb-0.51-07.json` |
 | Active | 使用中 | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.51-01.json` |
 | Active child threads | 進行中的子對話 | thread-detail (text) | `src/bb-0.51-01.json` |
+| Active threads | 使用中的對話 |  | `src/bb-0.52-templates.json` |
 | Active workflows | 進行中的工作流程 | plugin workflows (aria-label) | `src/bb-0.51-08.json` |
 | Activity | 活動 | plugin tasks (aria-label, text) | `src/bb-0.51-08.json` |
 | Add | 新增 | AddMachineDialog, SettingsView, plugin provider-acp (text) | `src/bb-0.51-01.json` |
@@ -991,6 +992,8 @@
 | Could not check installed browsers. | 無法檢查已安裝的瀏覽器。 | SettingsView (message) | `src/bb-0.51-02.json` |
 | Could not check whether the checkout exists | 無法檢查工作副本是否存在 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | 無法檢查需要重新輸入哪些金鑰。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not copy dev data path | 無法複製開發資料路徑 |  | `src/bb-0.52-templates.json` |
+| Could not copy source checkout path | 無法複製來源工作副本路徑 |  | `src/bb-0.52-templates.json` |
 | Could not copy the document | 無法複製文件 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not copy the link | 無法複製連結 | plugin github (text) | `src/bb-0.51-08.json` |
 | Could not derive a project name from that path. | 無法從該路徑推導出專案名稱。 | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
@@ -1010,8 +1013,5 @@
 | Could not open this link. Try again or decline the request. | 無法開啟此連結。請重試或拒絕該請求。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
 | Could not reach the server. Check that it is running and try again. | 無法連線到伺服器。請確認伺服器正在執行，然後重試。 | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
 | Could not reach this bb. Try again. | 無法連線到此 bb。請再試一次。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Could not read image | 無法讀取圖片 | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not read the folder's branch | 無法讀取資料夾的分支 | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
-| Could not refresh: | 重新整理失敗： | plugin workflows (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to load Tailscale status: | Tailscale-Status konnte nicht geladen werden: | plugin tailscale (text) | `src/bb-0.51.json` |
+| Failed to load terminals. | Terminals konnten nicht geladen werden. | ThreadTerminalPanel (text) | `src/bb-0.50-24.json` |
+| Failed to load the board: | Board konnte nicht geladen werden: | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Failed to load this file's diff. | Der Diff dieser Datei konnte nicht geladen werden. | plugin git (text) | `src/bb-0.50-30.json` |
+| Failed to load thread storage | Thread-Speicher konnte nicht geladen werden | index, plugin-frontend (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to load thread. | Thread konnte nicht geladen werden. | thread-detail (text) | `src/bb-0.50-22.json` |
 | Failed to load timeline | Verlauf konnte nicht geladen werden | thread-detail (label) | `src/bb-0.50-22.json` |
 | Failed to load turn details. | Details der Runde konnten nicht geladen werden. | thread-detail (label) | `src/bb-0.50-22.json` |
 | Failed to load turn summary details. | Details der Rundenzusammenfassung konnten nicht geladen werden. | thread-detail (errorMessage) | `src/bb-0.50-02.json` |
@@ -623,6 +629,7 @@
 | issued just now | gerade eben ausgestellt |  | `core.json` |
 | Issues | *same as English* | plugin github (text) | `src/bb-0.50-31.json` |
 | It did not come back to bb | Es kam nicht zu bb zurück | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Es hat nicht committete Änderungen, die beim Entfernen verloren gehen. Die Branches bleiben erhalten. Das kann nicht rückgängig gemacht werden. |  | `src/bb-0.52-templates.json` |
 | It is locked, which usually means a tool or agent still relies on it. | Er ist gesperrt, was meist bedeutet, dass ein Tool oder Agent noch darauf angewiesen ist. | plugin storage-retention (locked) | `src/bb-0.50-33.json` |
 | It is no longer a worktree of this repository | Er ist kein Worktree dieses Repositorys mehr | plugin storage-retention (notWorktree) | `src/bb-0.50-33.json` |
 | It may have been removed by an edit or hidden by a context clear. | Die Nachricht wurde möglicherweise durch eine Bearbeitung entfernt oder durch das Leeren des Kontexts ausgeblendet. | thread-detail (description) | `src/bb-0.50-23.json` |
@@ -698,9 +705,11 @@
 | Large files in archived threads | Große Dateien in archivierten Threads | plugin storage-retention (title) | `src/bb-0.50-33.json` |
 | Large-file cleanup started in the background. | Bereinigung großer Dateien im Hintergrund gestartet. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Last active | Zuletzt aktiv | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| Last moved just now | Zuletzt verschoben: gerade eben |  | `src/bb-0.52-templates.json` |
 | last seen Yesterday | zuletzt online gestern |  | `core.json` |
 | Last update failed | Letztes Update fehlgeschlagen | SettingsView (reason) | `src/bb-0.50-20.json` |
 | Last used | Zuletzt verwendet | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Last used just now | Zuletzt verwendet: gerade eben |  | `src/bb-0.52-templates.json` |
 | Later version | Spätere Version | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | Der zuletzt antwortende Agent kann nicht benachrichtigt werden | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Latest unknown | Neueste Version unbekannt | update-state (label) | `src/bb-0.50-26.json` |
@@ -1000,14 +1009,5 @@
 | MCP server · tool call approval | MCP-Server · Freigabe eines Tool-Aufrufs | plugin provider-codex (detail) | `src/bb-0.50-32.json` |
 | MCP server, bb CLI install, and Settings search | MCP-Server, Installation der bb CLI und Suche in den Einstellungen | SettingsView (headline) | `src/bb-0.50-20.json` |
 | MCP tools | MCP-Tools |  | `src/claude-code-context.json` |
-| Med | Mittel | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
-| Medium | Mittel | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `src/bb-0.50-17.json` |
-| Memory | Erinnerungen | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.50-27.json` |
-| Memory \& Context | Erinnerungen \& Kontext | marketplace (displayName) | `src/bb-0.50-26.json` |
-| Memory (MiB) | Arbeitsspeicher (MiB) | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
-| Memory details | Details der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Memory files | Erinnerungsdateien |  | `src/bb-0.50-09.json` |
-| Memory importance | Wichtigkeit der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Memory kind | Art der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

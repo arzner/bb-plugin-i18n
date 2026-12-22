@@ -1,6 +1,6 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/ko/, build: npm run dict -->
 
-# ko review sheet: page 1 of 5
+# ko review sheet: page 1 of 6
 
 [Index](README.md) · [Page 2 →](strings-02.md)
 
@@ -97,6 +97,7 @@
 | actions\[\].component | *kept in English on purpose* | index (composerCustomizations) | `src/bb-0.51-07.json` |
 | Active | 활성 | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.51-01.json` |
 | Active child threads | 활성 하위 스레드 | thread-detail (text) | `src/bb-0.51-01.json` |
+| Active threads | 활성 스레드 |  | `src/bb-0.52-templates.json` |
 | Active workflows | 활성 워크플로 | plugin workflows (aria-label) | `src/bb-0.51-08.json` |
 | Activity | 활동 | plugin tasks (aria-label, text) | `src/bb-0.51-08.json` |
 | Add | 추가 | AddMachineDialog, SettingsView, plugin provider-acp (text) | `src/bb-0.51-01.json` |
@@ -991,6 +992,8 @@
 | Could not check installed browsers. | 설치된 브라우저를 확인할 수 없습니다. | SettingsView (message) | `src/bb-0.51-02.json` |
 | Could not check whether the checkout exists | 작업 사본이 있는지 확인할 수 없습니다 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | 다시 입력할 키를 확인할 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not copy dev data path | 개발 데이터 경로를 복사할 수 없음 |  | `src/bb-0.52-templates.json` |
+| Could not copy source checkout path | 소스 작업 사본 경로를 복사할 수 없음 |  | `src/bb-0.52-templates.json` |
 | Could not copy the document | 문서를 복사할 수 없습니다 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not copy the link | 링크를 복사할 수 없습니다 | plugin github (text) | `src/bb-0.51-08.json` |
 | Could not derive a project name from that path. | 해당 경로에서 프로젝트 이름을 알아낼 수 없습니다. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
@@ -1010,8 +1013,5 @@
 | Could not open this link. Try again or decline the request. | 이 링크를 열 수 없습니다. 다시 시도하거나 요청을 거부하세요. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
 | Could not reach the server. Check that it is running and try again. | 서버에 연결할 수 없습니다. 서버가 실행 중인지 확인하고 다시 시도하세요. | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
 | Could not reach this bb. Try again. | 이 bb에 연결할 수 없습니다. 다시 시도하세요. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Could not read image | 이미지를 읽을 수 없습니다 | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not read the folder's branch | 폴더의 브랜치를 읽을 수 없습니다 | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
-| Could not refresh: | 새로 고칠 수 없음: | plugin workflows (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

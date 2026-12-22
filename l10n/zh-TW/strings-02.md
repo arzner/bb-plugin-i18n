@@ -1,11 +1,14 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/zh-TW/, build: npm run dict -->
 
-# zh-TW review sheet: page 2 of 5
+# zh-TW review sheet: page 2 of 6
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not read image | 無法讀取圖片 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not read the folder's branch | 無法讀取資料夾的分支 | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
+| Could not refresh: | 重新整理失敗： | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Could not resume the machine. | 無法恢復機器。 | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not revoke that device. | 無法撤銷該裝置。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not save the keys. | 無法儲存金鑰。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -212,8 +215,10 @@
 | Delete skill? | 刪除技能？ | plugin skills (title) | `src/bb-0.51-02.json` |
 | Delete the databases, logs, and thread files of development instances whose source checkout no longer exists. Development servers still running from those checkouts are stopped first. This can’t be undone. | 刪除來源工作副本已不存在的開發執行個體的資料庫、記錄和對話檔案。仍從這些工作副本執行的開發伺服器會先被停止。此操作無法復原。 | plugin storage-retention (detail) | `src/bb-0.51-08.json` |
 | Delete the old server copy? | 刪除舊的伺服器副本？ | MachineSettingsView (text) | `src/bb-0.51-02.json` |
+| Delete their databases, logs, and thread files. Source checkouts are kept. This can’t be undone. | 刪除它們的資料庫、記錄和對話檔案。來源工作副本會保留。此操作無法復原。 |  | `src/bb-0.52-templates.json` |
 | Delete these checkouts, including ignored files such as dependencies, build output, and local env files. Branches and commits on branches stay in the repository. | 刪除這些工作副本，包括相依套件、建置輸出和本機 env 檔案等被忽略的檔案。分支以及分支上的提交會保留在存放庫中。 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Delete thread | 刪除對話 |  | `core.json` |
+| Delete thread from cold storage permanently | 從冷儲存中永久刪除對話 |  | `src/bb-0.52-templates.json` |
 | Delete thread storage on archive | 封存時刪除對話儲存 | plugin storage-retention (aria-label, text, deleteStorageOnArchive) | `src/bb-0.51-08.json` |
 | Delete thread? | 刪除對話？ |  | `core.json` |
 | Deleted | 已刪除 | plugin git, thread-detail (deleted, label, text) | `src/bb-0.51-02.json` |
@@ -256,6 +261,7 @@
 | details ↗ | 詳細資訊 ↗ | plugin github (text) | `core.json` |
 | Detecting processors… | 正在偵測處理器… | plugin concurrency-limit (meta) | `src/bb-0.51-08.json` |
 | Dev data path | 開發資料路徑 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Dev data path copied | 已複製開發資料路徑 |  | `src/bb-0.52-templates.json` |
 | Dev server running at last scan | 上次掃描時開發伺服器正在執行 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Development data deleted | 已刪除開發資料 | plugin storage-retention (completed, development) | `src/bb-0.51-08.json` |
 | Development instances without a checkout | 沒有工作副本的開發執行個體 | plugin storage-retention (title) | `src/bb-0.51-08.json` |
@@ -1006,11 +1012,5 @@
 | Included with BB | 隨 BB 提供 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Included with BB; disable this plugin instead. | 隨 BB 提供；請改為停用此外掛。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incompatible | 不相容 | ToolsView (label) | `src/bb-0.51-03.json` |
-| Indigo | 靛藍 | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Info | 資訊 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
-| Inherited from | 繼承自 | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Inline code | 行內程式碼 | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Inline visualization page | 內嵌視覺化頁面 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
-| Inline visualizations | 內嵌視覺化 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

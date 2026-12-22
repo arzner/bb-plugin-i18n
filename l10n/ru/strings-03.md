@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to copy | Не удалось скопировать | ThreadTerminalView, TimelineFileDiffBlock, index +5 (errorMessage, text) | `src/wave2-01.json` |
+| Failed to copy branch name | Не удалось скопировать имя ветки | plugin git, thread-detail (copyErrorMessage) | `src/wave2-08.json` |
+| Failed to copy commit SHA | Не удалось скопировать SHA коммита | plugin git, thread-detail (copyErrorMessage, text) | `src/wave2-05.json` |
+| Failed to copy directory | Не удалось скопировать каталог | ThreadInfoEntries (text) | `src/wave2-08.json` |
+| Failed to copy file contents | Не удалось скопировать содержимое файла | FilePreview (errorMessage) | `src/bb-0.50.json` |
+| Failed to copy file name | Не удалось скопировать имя файла | ExperimentalFileLinkMenu, thread-detail (errorMessage) | `src/wave2-05.json` |
 | Failed to copy file path | Не удалось скопировать путь к файлу | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (errorMessage, text) | `src/wave2-03.json` |
 | Failed to copy marketplace link. | Не удалось скопировать ссылку на маркетплейс. | ToolsView (errorMessage) | `src/bb-0.50.json` |
 | Failed to copy message link | Не удалось скопировать ссылку на сообщение | thread-detail (text) | `src/bb-0.50.json` |
@@ -702,6 +708,7 @@
 | issued just now | выдан только что |  | `core.json` |
 | Issues | Задачи | plugin github (text) | `src/bb-0.50-plugins.json` |
 | It did not come back to bb | Не вернулось в bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | В нём есть незакоммиченные изменения, они будут потеряны при удалении. Ветки сохранятся. Это нельзя отменить. |  | `src/bb-0.52-templates.json` |
 | It is locked, which usually means a tool or agent still relies on it. | Оно заблокировано — обычно это значит, что инструмент или агент всё ещё на него полагается. | plugin storage-retention (locked) | `src/bb-0.50-plugins.json` |
 | It is no longer a worktree of this repository | Оно больше не является рабочим деревом этого репозитория | plugin storage-retention (notWorktree) | `src/bb-0.50-plugins.json` |
 | It may have been removed by an edit or hidden by a context clear. | Возможно, оно было удалено правкой или скрыто очисткой контекста. | thread-detail (description) | `src/bb-0.50.json` |
@@ -783,9 +790,11 @@
 | Large files in archived threads | Большие файлы в тредах из архива | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
 | Large-file cleanup started in the background. | Очистка больших файлов запущена в фоне. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Last active | Последняя активность | OnboardingFirstRun (text) | `src/wave6.json` |
+| Last moved just now | Последний перенос: только что |  | `src/bb-0.52-templates.json` |
 | last seen Yesterday | была в сети вчера |  | `core.json` |
 | Last update failed | Последнее обновление не удалось | SettingsView (reason) | `src/bb-0.50.json` |
 | Last used | Последнее использование | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
+| Last used just now | Последнее использование: только что |  | `src/bb-0.52-templates.json` |
 | Later version | В следующей версии | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | Последнего ответившего агента нельзя уведомить | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Latest unknown | Последняя версия неизвестна | update-state (label) | `src/bb-0.50.json` |
@@ -1000,14 +1009,5 @@
 | Machine is pausing… | Машина приостанавливается… |  | `src/bb-0.52-templates.json` |
 | Machine is resuming… | Машина возобновляет работу… |  | `src/bb-0.52-templates.json` |
 | Machine maintenance | Обслуживание машины | MachineSettingsView (aria-label) | `src/bb-0.50.json` |
-| Machine name | Имя машины | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/batch1.json` |
-| Machine name or id (defaults to the server, or first online machine) | Имя или ID машины (по умолчанию сервер или первая машина в сети) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Machine operating system | Операционная система машины | AddMachineDialog (aria-label) | `src/bb-0.50.json` |
-| Machine removal in progress | Машина удаляется | plugin-frontend (removing, text) | `src/bb-0.50.json` |
-| Machine removed | Машина удалена | plugin-frontend, plugin git (removed, text) | `src/bb-0.50.json` |
-| Machine setup cancelled | Настройка машины отменена | AddMachineDialog (text) | `src/bb-0.50.json` |
-| Machine setup closed | Настройка машины закрыта | AddMachineDialog (text) | `src/bb-0.50.json` |
-| Machine status | Статус машины | thread-detail (ariaLabel) | `src/bb-0.50.json` |
-| Machine storage | Хранилище машины | plugin storage-retention (text, title) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -1,11 +1,34 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/es/, build: npm run dict -->
 
-# es review sheet: page 5 of 5
+# es review sheet: page 5 of 6
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Signed in with an API key, but this provider offers no models for that kind of sign-in | Sesión iniciada con una clave de API, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión |  | `src/bb-0.52-05.json` |
+| Signed in · a tool needs more access | Sesión iniciada · una herramienta necesita más acceso | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in · renews by itself | Sesión iniciada · se renueva sola | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in, but this provider offers no models for that kind of sign-in | Sesión iniciada, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión |  | `src/bb-0.52-05.json` |
+| Signed in. Remote access is starting… | Sesión iniciada. El acceso remoto se está iniciando… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed in. Turning on bb connect… | Sesión iniciada. Activando bb connect… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed-in devices | Dispositivos con sesión iniciada | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
+| Signing in… | Iniciando sesión… | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Signing out… | Cerrando sesión… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Inicia sesión de este bb en tu cuenta de getbb.app y guarda su credencial de servidor para el acceso remoto y los servicios alojados. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
+| Size | Tamaño | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Size preset | Preajuste de tamaño | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
+| Skill | Habilidad | index, plugin skills (text) | `src/bb-0.51-06.json` |
+| Skill creator skill | Habilidad de creación de habilidades | plugin bb-guide (label) | `src/bb-0.51-11.json` |
+| Skill install did not finish | La instalación de la habilidad no terminó | index (text) | `src/bb-0.51-06.json` |
+| Skill name | Nombre de la habilidad | plugin skills (label) | `src/bb-0.51-06.json` |
+| Skill not found. | Habilidad no encontrada. | plugin skills (message) | `src/bb-0.51-06.json` |
+| Skill this plugin adds to your agents | Habilidad que este plugin añade a tus agentes | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
+| Skills | Habilidades | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
+| Skip | Omitir | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
+| Skip attachments and open task | Omitir adjuntos y abrir tarea | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Skip this version | Omitir esta versión | SettingsView (label) | `src/bb-0.51-06.json` |
+| Skipped | Omitido | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
 | Skipped until a newer version | Omitida hasta una versión más reciente | SettingsView (text) | `src/bb-0.51-06.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Hace una instantánea y detiene un sandbox inactivo tras este tiempo. Usa 0 para mantenerlo en marcha hasta el límite de 24 horas de Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
 | Snapshotting the filesystem… | Creando una instantánea del sistema de archivos… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
@@ -26,6 +49,7 @@
 | Source checkout | Copia del código fuente | SettingsView (text) | `src/bb-0.51-06.json` |
 | Source checkout could not be determined | No se pudo determinar la copia del código fuente | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | Source checkout path | Ruta de la copia del código fuente | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Source checkout path copied | Ruta de la copia del código fuente copiada |  | `src/bb-0.52-templates.json` |
 | Source code | Código fuente | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
 | Source code, issues, and releases for the bb project. | Código fuente, incidencias y versiones del proyecto bb. | SettingsView (description) | `src/bb-0.51-06.json` |
 | Source files in the file preview and plugin views. | Archivos fuente en la vista previa de archivos y en las vistas de plugins. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
@@ -361,6 +385,7 @@
 | Then reload. | Luego recarga. | ToolsView (text) | `src/bb-0.51-06.json` |
 | There is no new message to schedule or attach data to. | No hay ningún mensaje nuevo que programar ni al que adjuntar datos. | thread-detail (text) | `src/bb-0.51-06.json` |
 | There is nothing to send right now. | Ahora mismo no hay nada que enviar. | thread-detail (text) | `src/bb-0.51-06.json` |
+| They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Todos tienen cambios sin commit, que se pierden al quitarlos. Sus ramas se conservan. No se puede deshacer. |  | `src/bb-0.52-templates.json` |
 | Thinking | Pensando | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Thinking… | Pensando… | thread-detail (text) | `src/bb-0.51-06.json` |
 | This action cannot be undone. | Esta acción no se puede deshacer. | ThreadDeleteDialog (text) | `src/bb-0.51-06.json` |
@@ -983,8 +1008,5 @@
 | — use the tab's Open with menu to choose another viewer. | : usa el menú Abrir con de la pestaña para elegir otro visor. | plugin docs (errorHint) | `src/bb-0.51-11.json` |
 | ← Issues | ← Incidencias | plugin github (text) | `src/bb-0.51-11.json` |
 | → compare side by side | → comparar lado a lado | ToolsView (text) | `src/bb-0.51-07.json` |
-| → fix thread opened | → hilo de corrección abierto | ToolsView (text) | `src/bb-0.51-07.json` |
-| → rendering first cut | → renderizando el primer corte | ToolsView (text) | `src/bb-0.51-07.json` |
-| ⚡ agent | ⚡ agente | plugin github (text) | `core.json` |
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

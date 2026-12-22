@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4926 |
+| translated | 4951 |
 | kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 594 |
+| templates | 683 |
 | hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,11 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not revoke that device. |
-| [2](strings-02.md) | Could not save the keys. | inline-vis code blocks |
-| [3](strings-03.md) | Input device | Permission granted for this turn |
-| [4](strings-04.md) | Permission granted: | Skip this version |
-| [5](strings-05.md) | Skipped | ⚡ agent |
+| [1](strings-01.md) | % left | Could not read the folder's branch |
+| [2](strings-02.md) | Could not refresh: | Info |
+| [3](strings-03.md) | Inherited from | PDF preview |
+| [4](strings-04.md) | PDF viewer | Signed in with a subscription, but this… |
+| [5](strings-05.md) | Signed in with an API key | ← Issues |
+| [6](strings-06.md) | → compare side by side | ⚡ agent |
 
 ## Templates
 
@@ -685,6 +686,95 @@ examples of the numbers it is used for.
 | `{n}` updates available | **1, 21, 31:** Доступне `{n}` оновлення<br>**2, 3, 4:** Доступні `{n}` оновлення<br>**0, 5, 6, 0.5:** Доступно `{n}` оновлень |
 | Enter a value of at least -`{n}`. | Введи значення не менше ніж -`{n}`. |
 | Enter a value of at most -`{n}`. | Введи значення не більше ніж -`{n}`. |
+| Last used `{n}`m ago | Востаннє використано `{n}` хв тому |
+| Last used `{n}`h ago | Востаннє використано `{n}` год тому |
+| Last used `{n}`d ago | Востаннє використано `{n}` дн. тому |
+| Last moved `{n}`m ago | Останнє перенесення: `{n}` хв тому |
+| Last moved `{n}`h ago | Останнє перенесення: `{n}` год тому |
+| Last moved `{n}`d ago | Останнє перенесення: `{n}` дн. тому |
+| Last moved `{n}`m ago · `{n2}` moving | Останнє перенесення: `{n}` хв тому · переноситься: `{n2}` |
+| Last moved `{n}`h ago · `{n2}` moving | Останнє перенесення: `{n}` год тому · переноситься: `{n2}` |
+| Last moved `{n}`d ago · `{n2}` moving | Останнє перенесення: `{n}` дн. тому · переноситься: `{n2}` |
+| Moved `{n}`m ago · {label} | Перенесено `{n}` хв тому · {label} |
+| Moved `{n}`h ago · {label} | Перенесено `{n}` год тому · {label} |
+| Moved `{n}`d ago · {label} | Перенесено `{n}` дн. тому · {label} |
+| Moved just now · {label} | Перенесено щойно · {label} |
+| scanned `{n}`m ago | проскановано `{n}` хв тому |
+| scanned `{n}`h ago | проскановано `{n}` год тому |
+| scanned `{n}`d ago | проскановано `{n}` дн. тому |
+| Last moved just now · `{n}` moving | Останнє перенесення: щойно · переноситься: `{n}` |
+| `{n}` KB | `{n}` КБ |
+| `{n}` MB | `{n}` МБ |
+| `{n}` GB | `{n}` ГБ |
+| `{n}` TB | `{n}` ТБ |
+| `{n}` B free | Вільно `{n}` Б |
+| `{n}` KB free | Вільно `{n}` КБ |
+| `{n}` MB free | Вільно `{n}` МБ |
+| `{n}` GB free | Вільно `{n}` ГБ |
+| `{n}` TB free | Вільно `{n}` ТБ |
+| `{n}` B freed | Звільнено `{n}` Б |
+| `{n}` KB freed | Звільнено `{n}` КБ |
+| `{n}` MB freed | Звільнено `{n}` МБ |
+| `{n}` GB freed | Звільнено `{n}` ГБ |
+| `{n}` TB freed | Звільнено `{n}` ТБ |
+| `{n}` B in `{n2}` thread<br>`{n}` B in `{n2}` threads | **1, 21, 31:** `{n}` Б у `{n2}` треді<br>**2, 3, 4:** `{n}` Б у `{n2}` тредах<br>**0, 5, 6, 0.5:** `{n}` Б у `{n2}` тредах |
+| `{n}` KB in `{n2}` thread<br>`{n}` KB in `{n2}` threads | **1, 21, 31:** `{n}` КБ у `{n2}` треді<br>**2, 3, 4:** `{n}` КБ у `{n2}` тредах<br>**0, 5, 6, 0.5:** `{n}` КБ у `{n2}` тредах |
+| `{n}` MB in `{n2}` thread<br>`{n}` MB in `{n2}` threads | **1, 21, 31:** `{n}` МБ у `{n2}` треді<br>**2, 3, 4:** `{n}` МБ у `{n2}` тредах<br>**0, 5, 6, 0.5:** `{n}` МБ у `{n2}` тредах |
+| `{n}` GB in `{n2}` thread<br>`{n}` GB in `{n2}` threads | **1, 21, 31:** `{n}` ГБ у `{n2}` треді<br>**2, 3, 4:** `{n}` ГБ у `{n2}` тредах<br>**0, 5, 6, 0.5:** `{n}` ГБ у `{n2}` тредах |
+| `{n}` TB in `{n2}` thread<br>`{n}` TB in `{n2}` threads | **1, 21, 31:** `{n}` ТБ у `{n2}` треді<br>**2, 3, 4:** `{n}` ТБ у `{n2}` тредах<br>**0, 5, 6, 0.5:** `{n}` ТБ у `{n2}` тредах |
+| `{n}` B in `{n2}` dev instance<br>`{n}` B in `{n2}` dev instances | **1, 21, 31:** `{n}` Б в `{n2}` екземплярі розробки<br>**2, 3, 4:** `{n}` Б в `{n2}` екземплярах розробки<br>**0, 5, 6, 0.5:** `{n}` Б в `{n2}` екземплярах розробки |
+| `{n}` KB in `{n2}` dev instance<br>`{n}` KB in `{n2}` dev instances | **1, 21, 31:** `{n}` КБ в `{n2}` екземплярі розробки<br>**2, 3, 4:** `{n}` КБ в `{n2}` екземплярах розробки<br>**0, 5, 6, 0.5:** `{n}` КБ в `{n2}` екземплярах розробки |
+| `{n}` MB in `{n2}` dev instance<br>`{n}` MB in `{n2}` dev instances | **1, 21, 31:** `{n}` МБ в `{n2}` екземплярі розробки<br>**2, 3, 4:** `{n}` МБ в `{n2}` екземплярах розробки<br>**0, 5, 6, 0.5:** `{n}` МБ в `{n2}` екземплярах розробки |
+| `{n}` GB in `{n2}` dev instance<br>`{n}` GB in `{n2}` dev instances | **1, 21, 31:** `{n}` ГБ в `{n2}` екземплярі розробки<br>**2, 3, 4:** `{n}` ГБ в `{n2}` екземплярах розробки<br>**0, 5, 6, 0.5:** `{n}` ГБ в `{n2}` екземплярах розробки |
+| `{n}` TB in `{n2}` dev instance<br>`{n}` TB in `{n2}` dev instances | **1, 21, 31:** `{n}` ТБ в `{n2}` екземплярі розробки<br>**2, 3, 4:** `{n}` ТБ в `{n2}` екземплярах розробки<br>**0, 5, 6, 0.5:** `{n}` ТБ в `{n2}` екземплярах розробки |
+| `{n}` day<br>`{n}` days | **1, 21, 31:** `{n}` день<br>**2, 3, 4:** `{n}` дні<br>**0, 5, 6, 0.5:** `{n}` днів |
+| `{n}` week<br>`{n}` weeks | **1, 21, 31:** `{n}` тиждень<br>**2, 3, 4:** `{n}` тижні<br>**0, 5, 6, 0.5:** `{n}` тижнів |
+| `{n}` year<br>`{n}` years | **1, 21, 31:** `{n}` рік<br>**2, 3, 4:** `{n}` роки<br>**0, 5, 6, 0.5:** `{n}` років |
+| `{n}` worktree<br>`{n}` worktrees | **1, 21, 31:** `{n}` робоче дерево<br>**2, 3, 4:** `{n}` робочі дерева<br>**0, 5, 6, 0.5:** `{n}` робочих дерев |
+| `{n}` instance<br>`{n}` instances | **1, 21, 31:** `{n}` екземпляр<br>**2, 3, 4:** `{n}` екземпляри<br>**0, 5, 6, 0.5:** `{n}` екземплярів |
+| `{n}` development instance<br>`{n}` development instances | **1, 21, 31:** `{n}` екземпляр розробки<br>**2, 3, 4:** `{n}` екземпляри розробки<br>**0, 5, 6, 0.5:** `{n}` екземплярів розробки |
+| `{n}` uncommitted change<br>`{n}` uncommitted changes | **1, 21, 31:** `{n}` незакомічена зміна<br>**2, 3, 4:** `{n}` незакомічені зміни<br>**0, 5, 6, 0.5:** `{n}` незакомічених змін |
+| `{n}` commit on no branch<br>`{n}` commits on no branch | **1, 21, 31:** `{n}` коміт поза гілками<br>**2, 3, 4:** `{n}` коміти поза гілками<br>**0, 5, 6, 0.5:** `{n}` комітів поза гілками |
+| `{n}` uncommitted change · `{n2}` commit on no branch<br>`{n}` uncommitted change · `{n2}` commits on no branch<br>`{n}` uncommitted changes · `{n2}` commit on no branch<br>`{n}` uncommitted changes · `{n2}` commits on no branch | Незакомічених змін: `{n}` · комітів поза гілками: `{n2}` |
+| `{n}` thread · {label}<br>`{n}` threads · {label} | **1, 21, 31:** `{n}` тред · {label}<br>**2, 3, 4:** `{n}` треди · {label}<br>**0, 5, 6, 0.5:** `{n}` тредів · {label} |
+| `{n}` match · {label}<br>`{n}` matches · {label} | **1, 21, 31:** `{n}` збіг · {label}<br>**2, 3, 4:** `{n}` збіги · {label}<br>**0, 5, 6, 0.5:** `{n}` збігів · {label} |
+| Remove `{n}` checkout<br>Remove `{n}` checkouts | **1, 21, 31:** Видалити `{n}` робочу копію<br>**2, 3, 4:** Видалити `{n}` робочі копії<br>**0, 5, 6, 0.5:** Видалити `{n}` робочих копій |
+| Remove `{n}` worktree<br>Remove `{n}` worktrees | **1, 21, 31:** Видалити `{n}` робоче дерево<br>**2, 3, 4:** Видалити `{n}` робочі дерева<br>**0, 5, 6, 0.5:** Видалити `{n}` робочих дерев |
+| Remove all `{n}` | Видалити всі (`{n}`) |
+| Keep the `{n}` with changes | Залишити зі змінами (`{n}`) |
+| `{n}` storage action completed<br>`{n}` storage actions completed | Виконано дій зі сховищем: `{n}` |
+| `{n}` instance deleted<br>`{n}` instances deleted | Видалено екземплярів: `{n}` |
+| `{n}` instance removed · {label} freed<br>`{n}` instances removed · {label} freed | Видалено екземплярів: `{n}` · звільнено {label} |
+| Offline · last seen `{n}`m ago | Не в мережі · була в мережі `{n}` хв тому |
+| Offline · last seen `{n}`h ago | Не в мережі · була в мережі `{n}` год тому |
+| Offline · last seen `{n}`d ago | Не в мережі · була в мережі `{n}` дн. тому |
+| Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted | Остання перевірка: {label} · в архів: `{n}` · у холодне сховище: `{n2}` · видалено: `{n3}` |
+| Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted · `{n4}` failed | Остання перевірка: {label} · в архів: `{n}` · у холодне сховище: `{n2}` · видалено: `{n3}` · з помилкою: `{n4}` |
+| Nothing moved yet · `{n}` moving | Поки нічого не перенесено · переноситься: `{n}` |
+| Can’t be cleared: its `{name}` checkout belongs to an environment that is being kept open. Delete that environment first. | Не можна очистити: робоча копія `{name}` належить середовищу, яке залишається відкритим. Спершу видали це середовище. |
+| Can’t be cleared: its `{name}` checkout is still used by “`{name2}`”. Archive or move that work first. | Не можна очистити: робочу копію `{name}` ще використовує «`{name2}`». Спершу архівуй цю роботу або перенеси її. |
+| Can’t be cleared: its `{name}` checkout is still used by “`{name2}`” and `{n}` other thread. Archive or move that work first.<br>Can’t be cleared: its `{name}` checkout is still used by “`{name2}`” and `{n}` other threads. Archive or move that work first. | **1, 21, 31:** Не можна очистити: робочу копію `{name}` ще використовують «`{name2}`» і ще `{n}` тред. Спершу архівуй цю роботу або перенеси її.<br>**2, 3, 4:** Не можна очистити: робочу копію `{name}` ще використовують «`{name2}`» і ще `{n}` треди. Спершу архівуй цю роботу або перенеси її.<br>**0, 5, 6, 0.5:** Не можна очистити: робочу копію `{name}` ще використовують «`{name2}`» і ще `{n}` тредів. Спершу архівуй цю роботу або перенеси її. |
+| Clear stored files of any size from `{n}` archived thread. Pinned and running threads are skipped. Conversations and uploaded attachments are kept.<br>Clear stored files of any size from `{n}` archived threads. Pinned and running threads are skipped. Conversations and uploaded attachments are kept. | Очистити збережені файли будь-якого розміру в архівованих тредах (`{n}`). Закріплені й запущені треди пропускаються. Розмови й завантажені вкладення зберігаються. |
+| Delete files of 10 MB or more from `{n}` archived thread. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone.<br>Delete files of 10 MB or more from `{n}` archived threads. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone. | Видалити файли від 10 МБ в архівованих тредах (`{n}`). Менші файли й історія розмови збережуться. Закріплені треди пропускаються. Це не можна скасувати. |
+| Delete their databases, logs, and thread files. Source checkouts are kept. `{n}` dev server running at the last scan is stopped first. This can’t be undone.<br>Delete their databases, logs, and thread files. Source checkouts are kept. `{n}` dev servers running at the last scan are stopped first. This can’t be undone. | Видалити їхні бази даних, журнали й файли тредів. Робочі копії вихідного коду збережуться. Сервери розробки, що працювали під час останнього сканування, спершу буде зупинено (`{n}`). Це не можна скасувати. |
+| Delete `{name}` from cold storage permanently | Видалити «`{name}`» з холодного сховища назавжди |
+| Delete `{n}` large file ({label})?<br>Delete `{n}` large files ({label})? | Видалити великі файли (`{n}`, {label})? |
+| Delete {label} of stored files from `{n}` archived thread on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone.<br>Delete {label} of stored files from `{n}` archived threads on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone. | Видалити {label} збережених файлів в архівованих тредах (`{n}`) на цьому комп’ютері. Розмови й завантажені вкладення збережуться. Закріплені й запущені треди пропускаються. Це не можна скасувати. |
+| Free up {label} from archived threads | Звільнити {label} в архівованих тредах |
+| Kept because it has `{n}` uncommitted change<br>Kept because it has `{n}` uncommitted changes | Залишено, бо в ньому є незакомічені зміни (`{n}`) |
+| No threads in cold storage match “`{name}`”. | У холодному сховищі немає тредів за запитом «`{name}`». |
+| Remove `{n}` leftover checkout ({label})?<br>Remove `{n}` leftover checkouts ({label})? | Видалити залишені робочі копії (`{n}`, {label})? |
+| Remove `{n}` development instance ({label})?<br>Remove `{n}` development instances ({label})? | Видалити екземпляри розробки (`{n}`, {label})? |
+| Remove {label} of orphaned storage? | Видалити {label} осиротілих даних? |
+| Remove `{n}` worktree ({label})?<br>Remove `{n}` worktrees ({label})? | Видалити робочі дерева (`{n}`, {label})? |
+| Remove `{n}` worktree not used in {label} ({label2})?<br>Remove `{n}` worktrees not used in {label} ({label2})? | Видалити робочі дерева, які не використовувалися {label} (`{n}`, {label2})? |
+| Remove “`{name}`” anyway ({label})? | Усе одно видалити «`{name}`» ({label})? |
+| Stop and remove “`{name}`” ({label})? | Зупинити й видалити «`{name}`» ({label})? |
+| `{n}` development instance in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal.<br>`{n}` development instances in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal. | Екземпляри розробки в \~/.bb-dev, чиєї робочої копії вихідного коду більше немає: `{n}`. Сервери, які ще працюють із них, зупиняються перед видаленням. |
+| `{n}` file of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` file of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept. | Файлів від 10 МБ: `{n}`, в архівованих тредах: `{n2}`. Менші файли й історія розмови зберігаються. |
+| `{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected. | Файлів від 10 МБ у сховищі архівованих тредів: `{n}` (тредів: `{n2}`). Під час видалення менші файли, як-от звіти, збережуться, а історія розмови не зачіпається. |
+| `{n}` of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.<br>`{n}` of them have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | У деяких із них є незакомічені зміни (`{n}`), їх буде втрачено під час видалення. Їхні гілки збережуться. Це не можна скасувати. |
+| · `{n}` with uncommitted changes | · з незакоміченими змінами: `{n}` |
 
 ## Hints with the name their place shows
 

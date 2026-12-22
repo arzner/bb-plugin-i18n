@@ -1,6 +1,6 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/es/, build: npm run dict -->
 
-# es review sheet: page 1 of 5
+# es review sheet: page 1 of 6
 
 [Index](README.md) · [Page 2 →](strings-02.md)
 
@@ -96,6 +96,7 @@
 | Active | Activos | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.51-01.json` |
 | Active | Activa<br>*only as the word of bb's markup "account-active"* | the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account, agreeing with the account («cuenta», as «usada» in its row); bb's general "Active" («Activos») names several things in bb's lists and filters (threads, automations, tasks) | `context.json` |
 | Active child threads | Hilos hijo activos | thread-detail (text) | `src/bb-0.51-01.json` |
+| Active threads | Hilos activos |  | `src/bb-0.52-templates.json` |
 | Active workflows | Flujos de trabajo activos | plugin workflows (aria-label) | `src/bb-0.51-08.json` |
 | Activity | Actividad | plugin tasks (aria-label, text) | `src/bb-0.51-08.json` |
 | Add | Añadir | AddMachineDialog, SettingsView, plugin provider-acp (text) | `src/bb-0.51-01.json` |
@@ -993,6 +994,8 @@
 | Could not check installed browsers. | No se pudieron comprobar los navegadores instalados. | SettingsView (message) | `src/bb-0.51-02.json` |
 | Could not check whether the checkout exists | No se pudo comprobar si existe la copia de trabajo | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | No se pudo comprobar qué claves hay que volver a introducir. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not copy dev data path | No se pudo copiar la ruta de datos de desarrollo |  | `src/bb-0.52-templates.json` |
+| Could not copy source checkout path | No se pudo copiar la ruta de la copia del código fuente |  | `src/bb-0.52-templates.json` |
 | Could not copy the document | No se pudo copiar el documento | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not copy the link | No se pudo copiar el enlace | plugin github (text) | `src/bb-0.51-08.json` |
 | Could not derive a project name from that path. | No se pudo deducir un nombre de proyecto de esa ruta. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
@@ -1014,8 +1017,5 @@
 | Could not reach this bb. Try again. | No se pudo conectar con este bb. Inténtalo de nuevo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Could not read image | No se pudo leer la imagen | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not read the folder's branch | No se pudo leer la rama de la carpeta | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
-| Could not refresh: | No se pudo actualizar: | plugin workflows (text) | `src/bb-0.51-08.json` |
-| Could not resume the machine. | No se pudo reanudar la máquina. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
-| Could not revoke that device. | No se pudo revocar ese dispositivo. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

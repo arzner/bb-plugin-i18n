@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4882 |
+| translated | 4907 |
 | kept in English on purpose | 58 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 598 |
+| templates | 687 |
 | hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,11 +69,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not revoke that device. |
-| [2](strings-02.md) | Could not save the keys. | Input device |
-| [3](strings-03.md) | Insert | Permission granted: |
-| [4](strings-04.md) | Permission limit | Skipped |
-| [5](strings-05.md) | Skipped until a newer version | ⚡ agent |
+| [1](strings-01.md) | % left | Could not read the folder's branch |
+| [2](strings-02.md) | Could not refresh: | Inherited from |
+| [3](strings-03.md) | Inline code | PDF viewer |
+| [4](strings-04.md) | Per-run agent concurrency | Signed in with an API key |
+| [5](strings-05.md) | Signed in with an API key, but this prov… | → compare side by side |
+| [6](strings-06.md) | → fix thread opened | ⚡ agent |
 
 ## Templates
 
@@ -689,6 +690,95 @@ examples of the numbers it is used for.
 | `{n}` updates available | **1:** `{n}` actualización disponible<br>**1000000, 0, 2, 3:** `{n}` actualizaciones disponibles |
 | Enter a value of at least -`{n}`. | Escribe un valor de al menos -`{n}`. |
 | Enter a value of at most -`{n}`. | Escribe un valor de como máximo -`{n}`. |
+| Last used `{n}`m ago | Último uso: hace `{n}` min |
+| Last used `{n}`h ago | Último uso: hace `{n}` h |
+| Last used `{n}`d ago | Último uso: hace `{n}` d |
+| Last moved `{n}`m ago | Último movimiento: hace `{n}` min |
+| Last moved `{n}`h ago | Último movimiento: hace `{n}` h |
+| Last moved `{n}`d ago | Último movimiento: hace `{n}` d |
+| Last moved `{n}`m ago · `{n2}` moving | Último movimiento: hace `{n}` min · en curso: `{n2}` |
+| Last moved `{n}`h ago · `{n2}` moving | Último movimiento: hace `{n}` h · en curso: `{n2}` |
+| Last moved `{n}`d ago · `{n2}` moving | Último movimiento: hace `{n}` d · en curso: `{n2}` |
+| Moved `{n}`m ago · {label} | Movido hace `{n}` min · {label} |
+| Moved `{n}`h ago · {label} | Movido hace `{n}` h · {label} |
+| Moved `{n}`d ago · {label} | Movido hace `{n}` d · {label} |
+| Moved just now · {label} | Movido hace un momento · {label} |
+| scanned `{n}`m ago | analizado hace `{n}` min |
+| scanned `{n}`h ago | analizado hace `{n}` h |
+| scanned `{n}`d ago | analizado hace `{n}` d |
+| Last moved just now · `{n}` moving | Último movimiento: hace un momento · en curso: `{n}` |
+| `{n}` KB | `{n}` KB |
+| `{n}` MB | `{n}` MB |
+| `{n}` GB | `{n}` GB |
+| `{n}` TB | `{n}` TB |
+| `{n}` B free | **1:** `{n}` B libre<br>**1000000, 0, 2, 3:** `{n}` B libres |
+| `{n}` KB free | **1:** `{n}` KB libre<br>**1000000, 0, 2, 3:** `{n}` KB libres |
+| `{n}` MB free | **1:** `{n}` MB libre<br>**1000000, 0, 2, 3:** `{n}` MB libres |
+| `{n}` GB free | **1:** `{n}` GB libre<br>**1000000, 0, 2, 3:** `{n}` GB libres |
+| `{n}` TB free | **1:** `{n}` TB libre<br>**1000000, 0, 2, 3:** `{n}` TB libres |
+| `{n}` B freed | **1:** `{n}` B liberado<br>**1000000, 0, 2, 3:** `{n}` B liberados |
+| `{n}` KB freed | **1:** `{n}` KB liberado<br>**1000000, 0, 2, 3:** `{n}` KB liberados |
+| `{n}` MB freed | **1:** `{n}` MB liberado<br>**1000000, 0, 2, 3:** `{n}` MB liberados |
+| `{n}` GB freed | **1:** `{n}` GB liberado<br>**1000000, 0, 2, 3:** `{n}` GB liberados |
+| `{n}` TB freed | **1:** `{n}` TB liberado<br>**1000000, 0, 2, 3:** `{n}` TB liberados |
+| `{n}` B in `{n2}` thread<br>`{n}` B in `{n2}` threads | **1:** `{n}` B en `{n2}` hilo<br>**1000000, 0, 2, 3:** `{n}` B en `{n2}` hilos |
+| `{n}` KB in `{n2}` thread<br>`{n}` KB in `{n2}` threads | **1:** `{n}` KB en `{n2}` hilo<br>**1000000, 0, 2, 3:** `{n}` KB en `{n2}` hilos |
+| `{n}` MB in `{n2}` thread<br>`{n}` MB in `{n2}` threads | **1:** `{n}` MB en `{n2}` hilo<br>**1000000, 0, 2, 3:** `{n}` MB en `{n2}` hilos |
+| `{n}` GB in `{n2}` thread<br>`{n}` GB in `{n2}` threads | **1:** `{n}` GB en `{n2}` hilo<br>**1000000, 0, 2, 3:** `{n}` GB en `{n2}` hilos |
+| `{n}` TB in `{n2}` thread<br>`{n}` TB in `{n2}` threads | **1:** `{n}` TB en `{n2}` hilo<br>**1000000, 0, 2, 3:** `{n}` TB en `{n2}` hilos |
+| `{n}` B in `{n2}` dev instance<br>`{n}` B in `{n2}` dev instances | **1:** `{n}` B en `{n2}` instancia de desarrollo<br>**1000000, 0, 2, 3:** `{n}` B en `{n2}` instancias de desarrollo |
+| `{n}` KB in `{n2}` dev instance<br>`{n}` KB in `{n2}` dev instances | **1:** `{n}` KB en `{n2}` instancia de desarrollo<br>**1000000, 0, 2, 3:** `{n}` KB en `{n2}` instancias de desarrollo |
+| `{n}` MB in `{n2}` dev instance<br>`{n}` MB in `{n2}` dev instances | **1:** `{n}` MB en `{n2}` instancia de desarrollo<br>**1000000, 0, 2, 3:** `{n}` MB en `{n2}` instancias de desarrollo |
+| `{n}` GB in `{n2}` dev instance<br>`{n}` GB in `{n2}` dev instances | **1:** `{n}` GB en `{n2}` instancia de desarrollo<br>**1000000, 0, 2, 3:** `{n}` GB en `{n2}` instancias de desarrollo |
+| `{n}` TB in `{n2}` dev instance<br>`{n}` TB in `{n2}` dev instances | **1:** `{n}` TB en `{n2}` instancia de desarrollo<br>**1000000, 0, 2, 3:** `{n}` TB en `{n2}` instancias de desarrollo |
+| `{n}` day<br>`{n}` days | **1:** `{n}` día<br>**1000000, 0, 2, 3:** `{n}` días |
+| `{n}` week<br>`{n}` weeks | **1:** `{n}` semana<br>**1000000, 0, 2, 3:** `{n}` semanas |
+| `{n}` year<br>`{n}` years | **1:** `{n}` año<br>**1000000, 0, 2, 3:** `{n}` años |
+| `{n}` worktree<br>`{n}` worktrees | **1:** `{n}` worktree<br>**1000000, 0, 2, 3:** `{n}` worktrees |
+| `{n}` instance<br>`{n}` instances | **1:** `{n}` instancia<br>**1000000, 0, 2, 3:** `{n}` instancias |
+| `{n}` development instance<br>`{n}` development instances | **1:** `{n}` instancia de desarrollo<br>**1000000, 0, 2, 3:** `{n}` instancias de desarrollo |
+| `{n}` uncommitted change<br>`{n}` uncommitted changes | **1:** `{n}` cambio sin commit<br>**1000000, 0, 2, 3:** `{n}` cambios sin commit |
+| `{n}` commit on no branch<br>`{n}` commits on no branch | **1:** `{n}` commit fuera de toda rama<br>**1000000, 0, 2, 3:** `{n}` commits fuera de toda rama |
+| `{n}` uncommitted change · `{n2}` commit on no branch<br>`{n}` uncommitted change · `{n2}` commits on no branch<br>`{n}` uncommitted changes · `{n2}` commit on no branch<br>`{n}` uncommitted changes · `{n2}` commits on no branch | Cambios sin commit: `{n}` · commits fuera de toda rama: `{n2}` |
+| `{n}` thread · {label}<br>`{n}` threads · {label} | **1:** `{n}` hilo · {label}<br>**1000000, 0, 2, 3:** `{n}` hilos · {label} |
+| `{n}` match · {label}<br>`{n}` matches · {label} | **1:** `{n}` coincidencia · {label}<br>**1000000, 0, 2, 3:** `{n}` coincidencias · {label} |
+| Remove `{n}` checkout<br>Remove `{n}` checkouts | **1:** Quitar `{n}` copia de trabajo<br>**1000000, 0, 2, 3:** Quitar `{n}` copias de trabajo |
+| Remove `{n}` worktree<br>Remove `{n}` worktrees | **1:** Quitar `{n}` worktree<br>**1000000, 0, 2, 3:** Quitar `{n}` worktrees |
+| Remove all `{n}` | Quitar los `{n}` |
+| Keep the `{n}` with changes | Mantener los `{n}` con cambios |
+| `{n}` storage action completed<br>`{n}` storage actions completed | **1:** `{n}` acción de almacenamiento completada<br>**1000000, 0, 2, 3:** `{n}` acciones de almacenamiento completadas |
+| `{n}` instance deleted<br>`{n}` instances deleted | **1:** `{n}` instancia eliminada<br>**1000000, 0, 2, 3:** `{n}` instancias eliminadas |
+| `{n}` instance removed · {label} freed<br>`{n}` instances removed · {label} freed | **1:** `{n}` instancia quitada · espacio liberado: {label}<br>**1000000, 0, 2, 3:** `{n}` instancias quitadas · espacio liberado: {label} |
+| Offline · last seen `{n}`m ago | Sin conexión · última conexión hace `{n}` min |
+| Offline · last seen `{n}`h ago | Sin conexión · última conexión hace `{n}` h |
+| Offline · last seen `{n}`d ago | Sin conexión · última conexión hace `{n}` d |
+| Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted | Última revisión: {label} · archivados: `{n}` · movidos al almacenamiento en frío: `{n2}` · eliminados: `{n3}` |
+| Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted · `{n4}` failed | Última revisión: {label} · archivados: `{n}` · movidos al almacenamiento en frío: `{n2}` · eliminados: `{n3}` · con error: `{n4}` |
+| Nothing moved yet · `{n}` moving | Aún no se ha movido nada · en curso: `{n}` |
+| Can’t be cleared: its `{name}` checkout belongs to an environment that is being kept open. Delete that environment first. | No se puede borrar: su copia de trabajo `{name}` pertenece a un entorno que se mantiene abierto. Elimina primero ese entorno. |
+| Can’t be cleared: its `{name}` checkout is still used by “`{name2}`”. Archive or move that work first. | No se puede borrar: «`{name2}`» aún usa su copia de trabajo `{name}`. Archiva o mueve primero ese trabajo. |
+| Can’t be cleared: its `{name}` checkout is still used by “`{name2}`” and `{n}` other thread. Archive or move that work first.<br>Can’t be cleared: its `{name}` checkout is still used by “`{name2}`” and `{n}` other threads. Archive or move that work first. | **1:** No se puede borrar: «`{name2}`» y `{n}` hilo más aún usan su copia de trabajo `{name}`. Archiva o mueve primero ese trabajo.<br>**1000000, 0, 2, 3:** No se puede borrar: «`{name2}`» y `{n}` hilos más aún usan su copia de trabajo `{name}`. Archiva o mueve primero ese trabajo. |
+| Clear stored files of any size from `{n}` archived thread. Pinned and running threads are skipped. Conversations and uploaded attachments are kept.<br>Clear stored files of any size from `{n}` archived threads. Pinned and running threads are skipped. Conversations and uploaded attachments are kept. | **1:** Borra los archivos guardados de cualquier tamaño de `{n}` hilo archivado. Se omiten los hilos fijados y en ejecución. Se conservan las conversaciones y los adjuntos subidos.<br>**1000000, 0, 2, 3:** Borra los archivos guardados de cualquier tamaño de `{n}` hilos archivados. Se omiten los hilos fijados y en ejecución. Se conservan las conversaciones y los adjuntos subidos. |
+| Delete files of 10 MB or more from `{n}` archived thread. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone.<br>Delete files of 10 MB or more from `{n}` archived threads. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone. | **1:** Elimina los archivos de 10 MB o más de `{n}` hilo archivado. Se conservarán los archivos más pequeños y el historial de la conversación. Se omiten los hilos fijados. No se puede deshacer.<br>**1000000, 0, 2, 3:** Elimina los archivos de 10 MB o más de `{n}` hilos archivados. Se conservarán los archivos más pequeños y el historial de la conversación. Se omiten los hilos fijados. No se puede deshacer. |
+| Delete their databases, logs, and thread files. Source checkouts are kept. `{n}` dev server running at the last scan is stopped first. This can’t be undone.<br>Delete their databases, logs, and thread files. Source checkouts are kept. `{n}` dev servers running at the last scan are stopped first. This can’t be undone. | **1:** Elimina sus bases de datos, registros y archivos de hilos. Se conservan las copias del código fuente. Primero se detiene `{n}` servidor de desarrollo que estaba en ejecución en el último análisis. No se puede deshacer.<br>**1000000, 0, 2, 3:** Elimina sus bases de datos, registros y archivos de hilos. Se conservan las copias del código fuente. Primero se detienen `{n}` servidores de desarrollo que estaban en ejecución en el último análisis. No se puede deshacer. |
+| Delete `{name}` from cold storage permanently | Eliminar «`{name}`» del almacenamiento en frío de forma permanente |
+| Delete `{n}` large file ({label})?<br>Delete `{n}` large files ({label})? | **1:** ¿Eliminar `{n}` archivo grande ({label})?<br>**1000000, 0, 2, 3:** ¿Eliminar `{n}` archivos grandes ({label})? |
+| Delete {label} of stored files from `{n}` archived thread on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone.<br>Delete {label} of stored files from `{n}` archived threads on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone. | **1:** Elimina {label} de archivos guardados de `{n}` hilo archivado en esta máquina. Se conservan las conversaciones y los adjuntos subidos. Se omiten los hilos fijados y en ejecución. No se puede deshacer.<br>**1000000, 0, 2, 3:** Elimina {label} de archivos guardados de `{n}` hilos archivados en esta máquina. Se conservan las conversaciones y los adjuntos subidos. Se omiten los hilos fijados y en ejecución. No se puede deshacer. |
+| Free up {label} from archived threads | Libera {label} de hilos archivados |
+| Kept because it has `{n}` uncommitted change<br>Kept because it has `{n}` uncommitted changes | **1:** Se conserva porque tiene `{n}` cambio sin commit<br>**1000000, 0, 2, 3:** Se conserva porque tiene `{n}` cambios sin commit |
+| No threads in cold storage match “`{name}`”. | Ningún hilo del almacenamiento en frío coincide con «`{name}`». |
+| Remove `{n}` leftover checkout ({label})?<br>Remove `{n}` leftover checkouts ({label})? | **1:** ¿Quitar `{n}` copia de trabajo sobrante ({label})?<br>**1000000, 0, 2, 3:** ¿Quitar `{n}` copias de trabajo sobrantes ({label})? |
+| Remove `{n}` development instance ({label})?<br>Remove `{n}` development instances ({label})? | **1:** ¿Quitar `{n}` instancia de desarrollo ({label})?<br>**1000000, 0, 2, 3:** ¿Quitar `{n}` instancias de desarrollo ({label})? |
+| Remove {label} of orphaned storage? | ¿Quitar {label} de almacenamiento huérfano? |
+| Remove `{n}` worktree ({label})?<br>Remove `{n}` worktrees ({label})? | **1:** ¿Quitar `{n}` worktree ({label})?<br>**1000000, 0, 2, 3:** ¿Quitar `{n}` worktrees ({label})? |
+| Remove `{n}` worktree not used in {label} ({label2})?<br>Remove `{n}` worktrees not used in {label} ({label2})? | **1:** ¿Quitar `{n}` worktree sin usar en {label} ({label2})?<br>**1000000, 0, 2, 3:** ¿Quitar `{n}` worktrees sin usar en {label} ({label2})? |
+| Remove “`{name}`” anyway ({label})? | ¿Quitar «`{name}`» de todos modos ({label})? |
+| Stop and remove “`{name}`” ({label})? | ¿Detener y quitar «`{name}`» ({label})? |
+| `{n}` development instance in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal.<br>`{n}` development instances in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal. | **1:** `{n}` instancia de desarrollo en \~/.bb-dev cuya copia del código fuente ya no existe. Los servidores que aún se ejecutan desde ella se detienen antes de quitarla.<br>**1000000, 0, 2, 3:** `{n}` instancias de desarrollo en \~/.bb-dev cuya copia del código fuente ya no existe. Los servidores que aún se ejecutan desde ellas se detienen antes de quitarlas. |
+| `{n}` file of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` file of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept. | Archivos de 10 MB o más: `{n}`, en hilos archivados: `{n2}`. Se conservan los archivos más pequeños y el historial de la conversación. |
+| `{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected. | Archivos de 10 MB o más en el almacenamiento de hilos archivados: `{n}` (hilos: `{n2}`). Al eliminarlos se conservan los archivos más pequeños, como los informes, y el historial de la conversación no se ve afectado. |
+| `{n}` of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.<br>`{n}` of them have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | **1:** `{n}` de ellos tiene cambios sin commit, que se pierden al quitarlos. Sus ramas se conservan. No se puede deshacer.<br>**1000000, 0, 2, 3:** `{n}` de ellos tienen cambios sin commit, que se pierden al quitarlos. Sus ramas se conservan. No se puede deshacer. |
+| · `{n}` with uncommitted changes | · con cambios sin commit: `{n}` |
 
 ## Hints with the name their place shows
 

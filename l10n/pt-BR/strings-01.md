@@ -1,6 +1,6 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/pt-BR/, build: npm run dict -->
 
-# pt-BR review sheet: page 1 of 5
+# pt-BR review sheet: page 1 of 6
 
 [Index](README.md) · [Page 2 →](strings-02.md)
 
@@ -98,6 +98,7 @@
 | Active | Ativo | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.51-01.json` |
 | Active | Ativa<br>*only as the word of bb's markup "account-active"* | the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account, agreeing with the account («conta», as «usada» in its row); bb's general "Active" («Ativo») names several things in bb's lists and filters (threads, automations, tasks) | `context.json` |
 | Active child threads | Conversas filhas ativas | thread-detail (text) | `src/bb-0.51-01.json` |
+| Active threads | Conversas ativas |  | `src/bb-0.52-templates.json` |
 | Active workflows | Fluxos de trabalho ativos | plugin workflows (aria-label) | `src/bb-0.51-08.json` |
 | Activity | Atividade | plugin tasks (aria-label, text) | `src/bb-0.51-08.json` |
 | Add | Adicionar | AddMachineDialog, SettingsView, plugin provider-acp (text) | `src/bb-0.51-01.json` |
@@ -995,6 +996,8 @@
 | Could not check installed browsers. | Não foi possível verificar os navegadores instalados. | SettingsView (message) | `src/bb-0.51-02.json` |
 | Could not check whether the checkout exists | Não foi possível verificar se a cópia local existe | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | Não foi possível verificar quais chaves digitar de novo. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not copy dev data path | Não foi possível copiar o caminho dos dados de dev |  | `src/bb-0.52-templates.json` |
+| Could not copy source checkout path | Não foi possível copiar o caminho da cópia local de origem |  | `src/bb-0.52-templates.json` |
 | Could not copy the document | Não foi possível copiar o documento | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not copy the link | Não foi possível copiar o link | plugin github (text) | `src/bb-0.51-08.json` |
 | Could not derive a project name from that path. | Não foi possível obter um nome de projeto a partir desse caminho. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
@@ -1014,8 +1017,5 @@
 | Could not open this link. Try again or decline the request. | Não foi possível abrir este link. Tente de novo ou recuse o pedido. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
 | Could not reach the server. Check that it is running and try again. | Não foi possível acessar o servidor. Verifique se ele está rodando e tente de novo. | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
 | Could not reach this bb. Try again. | Não foi possível alcançar este bb. Tente de novo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Could not read image | Não foi possível ler a imagem | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not read the folder's branch | Não foi possível ler a branch da pasta | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
-| Could not refresh: | Não foi possível atualizar: | plugin workflows (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

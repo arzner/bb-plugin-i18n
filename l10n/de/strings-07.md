@@ -6,6 +6,31 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Usage Tracker plugin details | Details zum Plugin Usage Tracker |  | `src/bb-0.50-14.json` |
+| Usage unavailable. | Nutzung nicht verfügbar. | plugin provider-usage (unavailable) | `src/bb-0.50-32.json` |
+| Use 1–10 uppercase letters and digits, starting with a letter. | Verwende 1–10 Großbuchstaben und Ziffern, beginnend mit einem Buchstaben. | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Use a private getbb.app address. | Eine private getbb.app-Adresse verwenden. | plugin connect (description) | `src/bb-0.50-35.json` |
+| Use a worktree you already have | Einen vorhandenen Worktree verwenden | plugin environment-git-worktree (title) | `src/bb-0.50-30.json` |
+| Use an API key | API-Schlüssel verwenden | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Use an API key or header | API-Schlüssel oder Header verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use bb away from this computer | Nutze bb auch abseits dieses Computers | OnboardingFirstRun (title) | `src/bb-0.50-04.json` |
+| Use bb from your phone | Nutze bb vom Handy aus |  | `src/bb-0.50-21.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch oder Ukrainisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch oder Spanisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch, Spanisch oder brasilianischem Portugiesisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch, Spanisch, brasilianischem Portugiesisch oder Koreanisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
+| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch, Spanisch, brasilianischem Portugiesisch, Koreanisch oder traditionellem Chinesisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
+| Use branch name | Branch-Namen verwenden |  | `src/bb-0.50-14.json` |
+| Use Command, Control, or Alt with a key, or a function key | Verwende Command, Control oder Alt mit einer Taste oder eine Funktionstaste |  | `src/bb-0.50-04.json` |
+| Use Command, Control, or Alt with a key. | Verwende Command, Control oder Alt mit einer Taste. | SettingsView (text) | `src/bb-0.50-21.json` |
+| Use Enter to steer the current run and Command+Enter to queue a follow-up. | Mit Enter lenkst du den aktuellen Lauf, mit Command+Enter reihst du eine Nachfrage ein. |  | `src/bb-0.50-14.json` |
+| Use Escape to close the command palette. | Mit Escape schließt du die Befehlspalette. | PaletteInputBand (description) | `src/bb-0.50-04.json` |
+| Use Escape to return to commands. | Mit Escape kehrst du zu den Befehlen zurück. | ThreadSearchPaletteMode (text) | `src/bb-0.50-24.json` |
+| Use folder \& continue | Ordner verwenden \& weiter | root-compose (text) | `src/bb-0.50-19.json` |
+| Use my own OAuth app | Eigene OAuth-App verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use template | Vorlage verwenden | plugin automations (tooltipLabel) | `src/bb-0.50-28.json` |
+| Use Test to check this server. | Prüfe diesen Server mit „Testen“. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Use the collapsed sidebar list | Eingeklappte Liste der Seitenleiste verwenden |  | `src/bb-0.50-14.json` |
 | Use the parent Account Pooler | Übergeordneten Account Pooler verwenden | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
 | Use the repository's default branch | Den Standard-Branch des Repositorys verwenden | plugin environment-git-worktree (title) | `src/bb-0.50-30.json` |
 | Use the repository’s default branch | Den Standard-Branch des Repositorys verwenden | plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |

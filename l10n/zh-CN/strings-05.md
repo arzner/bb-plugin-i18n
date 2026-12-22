@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Provider, model and reasoning (Ctrl + Shift + M) | 提供商、模型和推理（Ctrl + Shift + M） |  | `src/bb-0.51-03.json` |
+| Provider, model and reasoning (⇧ ⌘ M) | 提供商、模型和推理（⇧ ⌘ M） |  | `src/bb-0.51-03.json` |
+| Provider, model, and reasoning | 提供商、模型和推理 | plugin tasks (label) | `src/bb-0.51-11.json` |
+| Provider-independent durable memory for agents. We recommend disabling provider-native memory when using this plugin. | 与提供商无关的智能体持久记忆。使用此插件时，建议停用提供商自带的记忆功能。 | marketplace, plugin memory (description, manifest.description) | `src/bb-0.51-07.json` |
+| Providers | 提供商 | index, plugin theme-preview, thread-and-compose (aria-label, label) | `src/bb-0.51-12.json` |
+| Providers settings | 提供商设置 |  | `src/bb-0.51-03.json` |
+| Provisioned thread | 已初始化的对话 |  | `src/bb-0.51-03.json` |
+| Provisioning | 正在初始化 | plugin-frontend (compactLabel, label, text) | `src/bb-0.51-08.json` |
+| Provisioning thread | 正在初始化对话 |  | `src/bb-0.51-03.json` |
+| Provisioning thread failed | 对话初始化失败 |  | `src/bb-0.51-03.json` |
+| Provisioning thread interrupted | 对话初始化被中断 |  | `src/bb-0.51-03.json` |
+| Provisioning thread... | 正在初始化对话… |  | `src/bb-0.51-03.json` |
 | Proxied | 已代理 | plugin account-pool (label) | `src/bb-0.51-08.json` |
 | Public on the internet (Funnel is on) | 在互联网上公开（Funnel 已开启） | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Published | 发布时间 | ToolsView (recently-added) | `src/bb-0.51-14.json` |
@@ -239,6 +251,10 @@
 | Remove | 移除 | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-07.json` |
 | Remove a connection and its stored headers | 移除连接及其已保存的请求头 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Remove all | 全部删除 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Remove all archived threads | 删除所有已归档的对话 |  | `src/bb-0.52-templates.json` |
+| Remove all linked threads | 删除所有关联的对话 |  | `src/bb-0.52-templates.json` |
+| Remove all other instances | 删除所有其他实例 |  | `src/bb-0.52-templates.json` |
+| Remove all unidentified sources | 删除所有无法识别的来源 |  | `src/bb-0.52-templates.json` |
 | Remove anyway | 仍然移除 | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-07.json` |
 | Remove attachment? | 删除附件？ | plugin tasks (title) | `src/bb-0.51-11.json` |
 | Remove attachments over the 25 MB limit before creating the task. | 创建任务前，请删除超过 25 MB 限制的附件。 | plugin tasks (text) | `src/bb-0.51-11.json` |
@@ -579,6 +595,7 @@
 | Scan | 扫描 | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan again | 重新扫描 | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
 | Scan all | 全部扫描 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| scan failed | 扫描失败 |  | `src/bb-0.52-templates.json` |
 | Scan failed: | 扫描失败： | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan machine | 扫描机器 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan or enter a code. | 扫描或输入代码。 | plugin connect (text) | `src/bb-0.51-04.json` |
@@ -588,9 +605,11 @@
 | scan to open on another device | 扫描以在其他设备上打开 |  | `src/bb-0.51-04.json` |
 | Scan with your phone's camera. | 使用手机相机扫描。 | plugin connect (text) | `src/bb-0.51-04.json` |
 | Scanned | 已扫描 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| scanned just now | 刚刚已扫描 |  | `src/bb-0.52-templates.json` |
 | Scanning in the background. Large directories may take a few minutes. | 正在后台扫描。较大的目录可能需要几分钟。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scanning this machine | 正在扫描这台机器 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scanning… | 正在扫描… | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| scanning… | 正在扫描… |  | `src/bb-0.52-templates.json` |
 | Schedule | 计划 | plugin automations (iconLabel) | `src/bb-0.51-04.json` |
 | Schedule or manage recurring and one-shot BB agent or script automations. | 计划或管理周期性和一次性的 BB 智能体或脚本自动化。 |  | `src/bb-0.51-04.json` |
 | Schedule recurring and one-shot agent or script work. | 安排周期性和一次性的智能体或脚本工作。 | marketplace, plugin automations (description, manifest.description) | `src/bb-0.51-07.json` |
@@ -704,9 +723,13 @@
 | Select a project… | 选择项目… | ToolsView (text) | `src/bb-0.51-14.json` |
 | Select a provider. | 请选择提供商。 | root-compose (message) | `src/bb-0.51-08.json` |
 | Select all | 全选 | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| Select all archived threads | 选择所有已归档的对话 |  | `src/bb-0.52-templates.json` |
 | Select all free | 全选免费 |  | `src/bb-0.51-04.json` |
+| Select all linked threads | 选择所有关联的对话 |  | `src/bb-0.52-templates.json` |
 | Select all listed | 全选列出项 |  | `src/bb-0.51-04.json` |
+| Select all other instances | 选择所有其他实例 |  | `src/bb-0.52-templates.json` |
 | Select all projects | 选择所有项目 | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| Select all unidentified sources | 选择所有无法识别的来源 |  | `src/bb-0.52-templates.json` |
 | Select an environment. | 请选择环境。 | root-compose (text) | `src/bb-0.51-08.json` |
 | Select Anthropic login method: | 选择 Anthropic 登录方式： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Select branch | 选择分支 | PluginBranchPicker, plugin git (text) | `src/bb-0.51-08.json` |
@@ -983,28 +1006,5 @@
 | Sign out of | 退出登录 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Sign out of a connection's server and delete the stored token | 退出连接服务器的登录并删除已保存的令牌 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Sign out of your bb account? | 退出你的 bb 账号？ | plugin bb-account (text) | `src/bb-0.51-08.json` |
-| Sign this bb in to or out of its getbb.app account with bb account, and check which account remote access and hosted services use. | 使用 bb account 将此 bb 登录或退出其 getbb.app 账号，并查看远程访问和托管服务使用的是哪个账号。 |  | `src/bb-0.51-04.json` |
-| Sign this bb in to your getbb.app account | 将此 bb 登录到你的 getbb.app 账号 | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Sign-in | 登录 | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
-| Sign-in code | 登录代码 | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-08.json` |
-| Sign-in code copied | 登录代码已复制 | plugin account-pool (text) | `src/bb-0.51-04.json` |
-| Sign-in didn't finish · try again | 登录未完成 · 重试 | OnboardingFirstRun (signInFailed) | `src/bb-0.51-07.json` |
-| Sign-in didn't finish. | 登录未完成。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
-| Sign-in failed. Try again. | 登录失败。请重试。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Signed in | 已登录 | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
-| Signed in again to | 已重新登录到 | plugin account-pool (text) | `src/bb-0.51-04.json` |
-| Signed in with a subscription | 已通过订阅登录 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with a subscription, but this provider offers no models for that kind of sign-in | 已通过订阅登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
-| Signed in with an API key | 已通过 API 密钥登录 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with an API key, but this provider offers no models for that kind of sign-in | 已通过 API 密钥登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
-| Signed in · a tool needs more access | 已登录 · 某个工具需要更多权限 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in · renews by itself | 已登录 · 自动续期 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in, but this provider offers no models for that kind of sign-in | 已登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
-| Signed in. Remote access is starting… | 已登录，正在启动远程访问… | plugin connect (text) | `src/bb-0.51-04.json` |
-| Signed in. Turning on bb connect… | 已登录，正在开启 bb connect… | plugin connect (text) | `src/bb-0.51-04.json` |
-| Signed-in devices | 已登录的设备 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
-| Signing in… | 正在登录… | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Signing out… | 正在退出登录… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-08.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | 将此 bb 登录到你的 getbb.app 账号，并保管其用于远程访问和托管服务的服务器凭据。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -234,5 +234,105 @@
   {
     "en": "Settings (Ctrl + ,)",
     "pt-BR": "Ajustes (Ctrl + ,)"
+  },
+  {
+    "en": "Last used just now",
+    "pt-BR": "Último uso: agora mesmo"
+  },
+  {
+    "en": "Last moved just now",
+    "pt-BR": "Última movimentação: agora mesmo"
+  },
+  {
+    "en": "scanned just now",
+    "pt-BR": "varrido agora mesmo"
+  },
+  {
+    "en": "Active threads",
+    "pt-BR": "Conversas ativas"
+  },
+  {
+    "en": "Source checkout path copied",
+    "pt-BR": "Caminho da cópia local de origem copiado"
+  },
+  {
+    "en": "Dev data path copied",
+    "pt-BR": "Caminho dos dados de dev copiado"
+  },
+  {
+    "en": "Could not copy source checkout path",
+    "pt-BR": "Não foi possível copiar o caminho da cópia local de origem"
+  },
+  {
+    "en": "Could not copy dev data path",
+    "pt-BR": "Não foi possível copiar o caminho dos dados de dev"
+  },
+  {
+    "en": "Select all archived threads",
+    "pt-BR": "Selecionar todas as conversas arquivadas"
+  },
+  {
+    "en": "Select all linked threads",
+    "pt-BR": "Selecionar todas as conversas vinculadas"
+  },
+  {
+    "en": "Select all other instances",
+    "pt-BR": "Selecionar todas as outras instâncias"
+  },
+  {
+    "en": "Select all unidentified sources",
+    "pt-BR": "Selecionar todas as origens não identificadas"
+  },
+  {
+    "en": "Remove all archived threads",
+    "pt-BR": "Remover todas as conversas arquivadas"
+  },
+  {
+    "en": "Remove all linked threads",
+    "pt-BR": "Remover todas as conversas vinculadas"
+  },
+  {
+    "en": "Remove all other instances",
+    "pt-BR": "Remover todas as outras instâncias"
+  },
+  {
+    "en": "Remove all unidentified sources",
+    "pt-BR": "Remover todas as origens não identificadas"
+  },
+  {
+    "en": "No files of 10 MB or more in archived threads.",
+    "pt-BR": "Nenhum arquivo de 10 MB ou mais nas conversas arquivadas."
+  },
+  {
+    "en": "Delete thread from cold storage permanently",
+    "pt-BR": "Excluir a conversa do armazenamento frio permanentemente"
+  },
+  {
+    "en": "Delete their databases, logs, and thread files. Source checkouts are kept. This can’t be undone.",
+    "pt-BR": "Exclui os bancos de dados, logs e arquivos de conversas. As cópias locais de origem são mantidas. Não é possível desfazer."
+  },
+  {
+    "en": "It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "pt-BR": "Ele tem alterações sem commit, que se perdem na remoção. Os branches são mantidos. Não é possível desfazer."
+  },
+  {
+    "en": "They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "pt-BR": "Todos têm alterações sem commit, que se perdem na remoção. Os branches são mantidos. Não é possível desfazer."
+  },
+  {
+    "en": "scanning…",
+    "pt-BR": "varrendo…"
+  },
+  {
+    "en": "scan failed",
+    "pt-BR": "falha na varredura"
+  },
+  {
+    "en": "not scanned",
+    "pt-BR": "não varrido"
+  },
+  {
+    "en": "Offline · last seen just now",
+    "pt-BR": "Offline · última conexão agora mesmo"
   }
 ]

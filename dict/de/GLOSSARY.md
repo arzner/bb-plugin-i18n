@@ -884,3 +884,17 @@ again." after the link "Get a new code" of a rejected pairing.
 | threads with a parent | Threads mit übergeordnetem Thread |
 | B, KB, MB, GB | as bb writes them, with a space after the number: „12 MB freigegeben“ |
 | exit code, signal | Code, Signal: „Befehl mit Code 127 beendet“ |
+
+## Storage & retention (#273, tier 2, part 1)
+
+| English | de |
+|---|---|
+| B, KB, MB, GB, TB (the plugin's sizes) | as bb writes them: „40 MB frei“; a size in bytes has no template ("512 B") |
+| a relative time after a label | „Zuletzt verwendet vor 5 Min.“; with a second count after it the days lose their plural form („vor 2 Tg.“); „gerade eben“ after a colon: „Zuletzt verwendet: gerade eben“ |
+| development instance, dev instance | Entwicklungsinstanz |
+| dev server | Entwicklungsserver |
+| leftover checkout | übrig gebliebener Checkout |
+| orphaned storage | verwaister Speicher |
+| uncommitted change, commit on no branch | nicht committete Änderung, Commit auf keinem Branch |
+| storage action | Speicheraktion |
+| not used in {period} | „{period} lang nicht verwendet“ (nominative: „30 Tage lang“) |

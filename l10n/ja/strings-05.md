@@ -6,6 +6,29 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show provider environment resolution and unhandled provider events for troubleshooting. | トラブルシューティング用にプロバイダー環境解決や未処理イベントを表示します。 | SettingsView (description) | `src/bb-0.51-05.json` |
+| Show pull request above the composer | 入力欄の上にプルリクエストを表示 | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
+| Show right panel | 右パネルを表示 | PluginPanelRightPanelHost, root-compose, thread-detail +1 (text) | `src/bb-0.51-05.json` |
+| Show setup guide | セットアップガイドを表示 | SettingsView (text) | `src/bb-0.51-05.json` |
+| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | ファイルを読み取り・一覧表示・検索するコマンドを短い要約で表示します。オフにするとコマンドのテキストを表示し、各コマンドを展開して出力を確認できます。 | SettingsView (description) | `src/bb-0.51-05.json` |
+| Show shortcut badges after holding Command or Control. | Command または Control を長押しするとショートカットのバッジを表示します。 | SettingsView (description) | `src/bb-0.51-05.json` |
+| Show source | ソースを表示 | plugin inline-vis (text) | `src/bb-0.51-09.json` |
+| Show system notifications while bb is open in a browser. Each browser needs notification permission. | ブラウザーで bb を開いている間、システム通知を表示します。ブラウザーごとに通知の許可が必要です。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
+| Show system notifications while the bb desktop app is running. | bb のデスクトップアプリの実行中に、システム通知を表示します。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
+| Show terminal | ターミナルを表示 | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
+| Show the next question without submitting. | 送信せずに次の質問を表示します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Show the previous question on a card with several questions. | 複数の質問があるカードで前の質問を表示します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Show the pull request's status, Mark ready and merge above the composer. | 入力欄の上に、プルリクエストのステータス、「準備完了にする」、マージを表示します。 | plugin github-pr-status (description) | `src/bb-0.51-10.json` |
+| Show thread info panel | スレッド情報パネルを表示 |  | `core.json` |
+| Show value | 値を表示 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| Show whether Keep Awake is enabled and which hosts it uses | 「スリープ防止」が有効かどうかと、使用するホストを表示します | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
+| Show whether Tailscale Serve reaches this bb, and its address | Tailscale Serve がこの bb に届いているかと、そのアドレスを表示 | plugin tailscale (summary) | `src/bb-0.51-10.json` |
+| Show who can use a connection, or switch it on or off for one project or thread | 接続を使えるユーザーを表示するか、特定のプロジェクトまたはスレッドでオン/オフを切り替える | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Showing variables for | 表示中の変数： | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
+| Shows a plugin picker in the message, with the directive text, until you pick a plugin. | プラグインを選ぶまで、メッセージ内にディレクティブのテキストとプラグインの選択肢を表示します。 | PluginChoiceSettings (description) | `src/bb-0.51-05.json` |
+| Shows information above the thread composer. | スレッドの入力欄の上に情報を表示します。 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Shows the directive's source text. | ディレクティブのソーステキストを表示します。 | PluginChoiceSettings (description) | `src/bb-0.51-05.json` |
+| Side chat | サイドチャット | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.51-09.json` |
 | Sidebar | サイドバー | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.51-05.json` |
 | Sidebar footer | サイドバーフッター | SettingsView, thread-detail (label, title) | `src/bb-0.51-05.json` |
 | Sidebar footer actions moved into the More menu. | サイドバーのフッターの操作は「その他」メニューに移動しました。 | index (text) | `src/bb-0.51-05.json` |
@@ -94,6 +117,7 @@
 | Source checkout | ソースの作業コピー | SettingsView (text) | `src/bb-0.51-05.json` |
 | Source checkout could not be determined | ソースの作業コピーを特定できませんでした | plugin storage-retention (description) | `src/bb-0.51-09.json` |
 | Source checkout path | ソースの作業コピーのパス | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Source checkout path copied | ソースの作業コピーのパスをコピーしました |  | `src/bb-0.52-templates.json` |
 | Source code | ソースコード | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-05.json` |
 | Source code, issues, and releases for the bb project. | bb プロジェクトのソースコード、Issue、リリース。 | SettingsView (description) | `src/bb-0.51-05.json` |
 | Source files in the file preview and plugin views. | ファイルプレビューとプラグインのビューに表示されるソースファイル。 | PluginChoiceSettings (description) | `src/bb-0.51-05.json` |
@@ -430,6 +454,7 @@
 | Then reload. | その後、再読み込みしてください。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | There is no new message to schedule or attach data to. | スケジュールやデータの添付ができる新しいメッセージがありません。 | thread-detail (text) | `src/bb-0.51-06.json` |
 | There is nothing to send right now. | 現在送信できるものはありません。 | thread-detail (text) | `src/bb-0.51-06.json` |
+| They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | すべてに未コミットの変更があり、削除すると失われます。ブランチは残ります。この操作は元に戻せません。 |  | `src/bb-0.52-templates.json` |
 | Thinking | 思考中 | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Thinking… | 思考中… | thread-detail (text) | `src/bb-0.51-06.json` |
 | This action cannot be undone. | この操作は取り消せません。 | ThreadDeleteDialog (text) | `src/bb-0.51-06.json` |
@@ -983,30 +1008,5 @@
 | Workspace no longer exists. | ワークスペースはもう存在しません。 |  | `src/bb-0.51-06.json` |
 | Workspace setup failed | ワークスペースのセットアップに失敗しました |  | `src/bb-0.51-06.json` |
 | Workspace setup failed. | ワークスペースのセットアップに失敗しました。 |  | `src/bb-0.51-06.json` |
-| Workspace starting | ワークスペースを起動中 |  | `src/bb-0.51-06.json` |
-| Workspace status unavailable | ワークスペースのステータスを取得できません |  | `src/bb-0.51-06.json` |
-| Workspace status unavailable. | ワークスペースのステータスを取得できません。 |  | `src/bb-0.51-06.json` |
-| Workspace unavailable | ワークスペースを利用できません |  | `src/bb-0.51-06.json` |
-| Worktree | ワークツリー | marketplace, plugin automations, plugin environment-git-worktree +4 (aria-label, displayName, firstParty +3) | `src/bb-0.51-09.json` |
-| Worktree group | ワークツリーのグループ | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Worktree removal started. | ワークツリーの削除を開始しました。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Worktree removed | ワークツリーを削除しました | plugin storage-retention (completed, text) | `src/bb-0.51-09.json` |
-| Worktree settings | ワークツリーの設定 | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
-| Worktrees | ワークツリー | plugin git (text, label, title) | `src/bb-0.52-02.json` |
-| Worktrees by project | プロジェクト別のワークツリー | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Worktrees created outside BB | BB の外で作成されたワークツリー | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Worktrees removed | ワークツリーを削除しました | plugin storage-retention (externalWorktrees) | `src/bb-0.51-09.json` |
-| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | 事前に準備されたワークツリーで、デフォルトブランチの新しいスレッドをすぐに開始できます。マシンごとに数を設定しない限り、各マシンはプロジェクトの数に従います。 | plugin environment-git-worktree (description) | `src/bb-0.51-09.json` |
-| Wrap lines | 行を折り返す | plugin git, thread-detail (text) | `src/bb-0.51-06.json` |
-| Write 1 path | 1件のパスに書き込みました | thread-detail (text) | `src/bb-0.51-06.json` |
-| Write a follow-up | フォローアップを入力 | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
-| Write a header as "Name: value", for example --header "X-Api-Key: abc". | ヘッダーは "Name: value" の形式で書いてください（例：--header "X-Api-Key: abc"）。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Write something … | 何か書いてください… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-09.json` |
-| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | 範囲を .bb-docs-state.json マニフェスト付きでローカルディレクトリに書き出します。通常のツールでファイルを編集してから、bb docs status と bb docs push を実行してください。 | plugin docs (description) | `src/bb-0.52-02.json` |
-| Writing file | ファイルに書き込み中 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Writing files | ファイルに書き込み中 | plugin provider-acp (pending) | `src/bb-0.51-10.json` |
-| Writing plan | プランを作成中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
-| Writing visualization… | 可視化を作成しています… | plugin inline-vis (text) | `src/bb-0.51-09.json` |
-| Written when you use the Commit action. | 「コミット」操作を使ったときに書き込まれます。 | SettingsView (hint) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

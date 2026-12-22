@@ -69,6 +69,36 @@ describe("templates with numbers", () => {
   });
 });
 
+describe("templates that start with a count (#273, tier 2, part 1)", () => {
+  // Tried only for a key that starts with a digit, as every reading of a
+  // number does; the ones that start with a name or a label stay for all.
+  const LEAD = compilePatterns("ru", [
+    { en: "{n} MB free", text: "Свободно {n} МБ" },
+    { en: "{n} file|{n} files", text: "{n} файл|{n} файла|{n} файлов" },
+    { en: "{name} is ready", text: "{name} готов" },
+    { en: "{label} · paired {label2}", text: "{label} · сопряжена {label2}" },
+    { en: "5 more on {name}", text: "Ещё 5 на {name}" },
+  ]);
+
+  it("read a key that starts with a digit, in any reading of the number", () => {
+    expect(LEAD.translate("40 MB free")).toBe("Свободно 40 МБ");
+    expect(LEAD.translate("1.5 MB free")).toBe("Свободно 1.5 МБ");
+    expect(LEAD.translate("1,024 files")).toBe("1,024 файла");
+    expect(translateValue({}, "9\u00a0500 files", LEAD)).toBe("9\u00a0500 файлов");
+    expect(LEAD.translate("1'000 files")).toBe("1'000 файлов");
+    // A literal that starts with a digit still reads its own key.
+    expect(LEAD.translate("5 more on Linux")).toBe("Ещё 5 на Linux");
+  });
+
+  it("never read a key that starts otherwise, and leave the others to every key", () => {
+    expect(LEAD.translate("Free 40 MB free")).toBeNull();
+    // bb's text around the key keeps its spaces; the key itself starts with the digit.
+    expect(translateValue({}, "  40 MB free ", LEAD)).toBe("  Свободно 40 МБ ");
+    expect(LEAD.translate("Docs is ready")).toBe("Docs готов");
+    expect(LEAD.translate("12 files is ready")).toBe("12 files готов");
+  });
+});
+
 describe("counts a browser groups with a space or an apostrophe (#230)", () => {
   // translate.ts collapses a no-break space into the key's ASCII space and
   // hands the template bb's text as written (`sourceOf`): `translateValue`

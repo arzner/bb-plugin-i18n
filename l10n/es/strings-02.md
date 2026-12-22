@@ -1,11 +1,14 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/es/, build: npm run dict -->
 
-# es review sheet: page 2 of 5
+# es review sheet: page 2 of 6
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not refresh: | No se pudo actualizar: | plugin workflows (text) | `src/bb-0.51-08.json` |
+| Could not resume the machine. | No se pudo reanudar la máquina. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not revoke that device. | No se pudo revocar ese dispositivo. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not save the keys. | No se pudieron guardar las claves. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not save the name. Try again. | No se pudo guardar el nombre. Inténtalo de nuevo. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
 | Could not save this setting | No se pudo guardar este ajuste | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
@@ -210,8 +213,10 @@
 | Delete skill? | ¿Eliminar habilidad? | plugin skills (title) | `src/bb-0.51-02.json` |
 | Delete the databases, logs, and thread files of development instances whose source checkout no longer exists. Development servers still running from those checkouts are stopped first. This can’t be undone. | Elimina las bases de datos, los registros y los archivos de hilos de las instancias de desarrollo cuya copia del código fuente ya no existe. Los servidores de desarrollo que aún se ejecutan desde esas copias se detienen antes. No se puede deshacer. | plugin storage-retention (detail) | `src/bb-0.51-08.json` |
 | Delete the old server copy? | ¿Eliminar la copia antigua del servidor? | MachineSettingsView (text) | `src/bb-0.51-02.json` |
+| Delete their databases, logs, and thread files. Source checkouts are kept. This can’t be undone. | Elimina sus bases de datos, registros y archivos de hilos. Se conservan las copias del código fuente. No se puede deshacer. |  | `src/bb-0.52-templates.json` |
 | Delete these checkouts, including ignored files such as dependencies, build output, and local env files. Branches and commits on branches stay in the repository. | Elimina estas copias de trabajo, incluidos los archivos ignorados como dependencias, resultados de compilación y archivos env locales. Las ramas y los commits de las ramas se quedan en el repositorio. | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Delete thread | Eliminar hilo |  | `core.json` |
+| Delete thread from cold storage permanently | Eliminar el hilo del almacenamiento en frío de forma permanente |  | `src/bb-0.52-templates.json` |
 | Delete thread storage on archive | Eliminar el almacenamiento del hilo al archivarlo | plugin storage-retention (aria-label, text, deleteStorageOnArchive) | `src/bb-0.51-08.json` |
 | Delete thread? | ¿Eliminar hilo? |  | `core.json` |
 | Deleted | Eliminado | plugin git, thread-detail (deleted, label, text) | `src/bb-0.51-02.json` |
@@ -254,6 +259,7 @@
 | details ↗ | detalles ↗ | plugin github (text) | `core.json` |
 | Detecting processors… | Detectando procesadores… | plugin concurrency-limit (meta) | `src/bb-0.51-08.json` |
 | Dev data path | Ruta de datos de desarrollo | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Dev data path copied | Ruta de datos de desarrollo copiada |  | `src/bb-0.52-templates.json` |
 | Dev server running at last scan | Servidor de desarrollo en ejecución en el último análisis | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Development data deleted | Datos de desarrollo eliminados | plugin storage-retention (completed, development) | `src/bb-0.51-08.json` |
 | Development instances without a checkout | Instancias de desarrollo sin copia de trabajo | plugin storage-retention (title) | `src/bb-0.51-08.json` |
@@ -1006,11 +1012,5 @@
 | Indigo | Índigo | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Info | *same as English* | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
 | Inherited from | Heredado de | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Inline code | Código en línea | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Inline visualization page | Página de visualización integrada | plugin inline-vis (title) | `src/bb-0.51-09.json` |
-| Inline visualizations | Visualizaciones integradas | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Las visualizaciones integradas de archivos HTML llevan consigo las imágenes, hojas de estilo, scripts y medios a los que hacen referencia, para que se carguen al usar bb a través de bb connect. Una página con muchos archivos o archivos grandes tarda más en aparecer. | SettingsView (description) | `src/bb-0.52-01.json` |
-| inline-vis code blocks | Bloques de código inline-vis |  | `src/bb-0.51-12.json` |
-| Input device | Dispositivo de entrada | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

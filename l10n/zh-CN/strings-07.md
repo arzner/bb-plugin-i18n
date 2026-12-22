@@ -6,6 +6,31 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Viewing | 正在查看 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Viewing image | 正在查看图片 | thread-detail (pending) | `src/bb-0.51-13.json` |
+| Viewing image: | 正在查看图片： |  | `src/bb-0.51-05.json` |
+| Voice capture was aborted | 语音录制已中止 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Voice Input | 语音输入 |  | `src/bb-0.51-13.json` |
+| Voice input | 语音输入 | SettingsView, thread-detail (label, title) | `src/bb-0.51-13.json` |
+| Voice input failed | 语音输入失败 | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.51-08.json` |
+| Voice input is not supported in this browser | 此浏览器不支持语音输入 | plugin-frontend (text) | `src/bb-0.51-08.json` |
+| Voice input needs an HTTPS connection to this server | 语音输入需要与此服务器建立 HTTPS 连接 | plugin-frontend (text) | `src/bb-0.51-08.json` |
+| Voice preferences | 语音偏好设置 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
+| Voice recording failed | 语音录制失败 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Voice transcription returned an empty result. | 语音转写返回了空结果。 |  | `src/bb-0.51-05.json` |
+| Voice transcription was cancelled | 语音转写已取消 |  | `src/bb-0.51-05.json` |
+| Wait a moment, then reload the plugin. | 请稍候，然后重新加载插件。 |  | `src/bb-0.51-05.json` |
+| Wait, then reload. | 请稍候，然后重新加载。 | ToolsView (text) | `src/bb-0.51-07.json` |
+| Waited for agents | 已等待智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| Waiting | 等待中 | ServerMoveOverlayController (label) | `src/bb-0.51-12.json` |
+| Waiting for | 正在等待 | thread-detail (text) | `src/bb-0.52-01.json` |
+| Waiting for a bb account sign-in | 正在等待登录 bb 账号 |  | `src/bb-0.51-05.json` |
+| Waiting for agents | 正在等待智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Waiting for another install to finish. Click to cancel. | 正在等待另一项安装完成。点击取消。 | ToolsView (text) | `src/bb-0.51-14.json` |
+| Waiting for answer | 正在等待回答 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Waiting for answers to | 正在等待以下问题的回答： | thread-detail (text) | `src/bb-0.51-13.json` |
+| Waiting for approval | 正在等待批准 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Waiting for approval to edit | 正在等待编辑批准 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Waiting for completed turn | 正在等待轮次完成 |  | `src/bb-0.51-05.json` |
 | Waiting for environment | 正在等待环境 | thread-detail (text) | `src/bb-0.52-01.json` |
 | Waiting for host to reconnect... | 正在等待主机重新连接… |  | `src/bb-0.51-05.json` |

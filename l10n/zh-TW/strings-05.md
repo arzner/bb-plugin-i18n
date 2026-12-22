@@ -1,11 +1,34 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/zh-TW/, build: npm run dict -->
 
-# zh-TW review sheet: page 5 of 5
+# zh-TW review sheet: page 5 of 6
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sign-in didn't finish. | 登入未完成。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
+| Sign-in failed. Try again. | 登入失敗。請再試一次。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Signed in | 已登入 | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
+| Signed in again to | 已重新登入 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription | 已透過訂閱登入 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription, but this provider offers no models for that kind of sign-in | 已透過訂閱登入，但此提供者沒有適用於這種登入方式的模型 |  | `src/bb-0.52-04.json` |
+| Signed in with an API key | 已透過 API 金鑰登入 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with an API key, but this provider offers no models for that kind of sign-in | 已透過 API 金鑰登入，但此提供者沒有適用於這種登入方式的模型 |  | `src/bb-0.52-04.json` |
+| Signed in · a tool needs more access | 已登入 · 某個工具需要更多權限 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in · renews by itself | 已登入 · 自動續期 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in, but this provider offers no models for that kind of sign-in | 已登入，但此提供者沒有適用於這種登入方式的模型 |  | `src/bb-0.52-04.json` |
+| Signed in. Remote access is starting… | 已登入，正在啟動遠端存取… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed in. Turning on bb connect… | 已登入，正在開啟 bb connect… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed-in devices | 已登入的裝置 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
+| Signing in… | 正在登入… | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Signing out… | 正在登出… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | 將此 bb 登入到你的 getbb.app 帳號，並保管其用於遠端存取和託管服務的伺服器認證資料。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
+| Size | 大小 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Size preset | 規格預設組合 | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
+| Skill | 技能 | index, plugin skills (text) | `src/bb-0.51-06.json` |
+| Skill creator skill | 技能建立器技能 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
+| Skill install did not finish | 技能安裝未完成 | index (text) | `src/bb-0.51-06.json` |
+| Skill name | 技能名稱 | plugin skills (label) | `src/bb-0.51-06.json` |
 | Skill not found. | 找不到技能。 | plugin skills (message) | `src/bb-0.51-06.json` |
 | Skill this plugin adds to your agents | 此外掛為你的代理程式新增的技能 | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
 | Skills | 技能 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
@@ -33,6 +56,7 @@
 | Source checkout | 來源工作副本 | SettingsView (text) | `src/bb-0.51-06.json` |
 | Source checkout could not be determined | 無法確定來源工作副本 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | Source checkout path | 來源工作副本路徑 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Source checkout path copied | 已複製來源工作副本路徑 |  | `src/bb-0.52-templates.json` |
 | Source code | 原始碼 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
 | Source code, issues, and releases for the bb project. | bb 專案的原始碼、Issue 和版本。 | SettingsView (description) | `src/bb-0.51-06.json` |
 | Source files in the file preview and plugin views. | 檔案預覽和外掛檢視中的原始檔。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
@@ -369,6 +393,7 @@
 | Then reload. | 然後重新載入。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | There is no new message to schedule or attach data to. | 沒有可排程或可附加資料的新訊息。 | thread-detail (text) | `src/bb-0.51-06.json` |
 | There is nothing to send right now. | 目前沒有可傳送的內容。 | thread-detail (text) | `src/bb-0.51-06.json` |
+| They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | 它們都有未提交的變更，移除後會遺失。它們的分支會保留。此操作無法復原。 |  | `src/bb-0.52-templates.json` |
 | Thinking | 思考中 | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Thinking… | 思考中… | thread-detail (text) | `src/bb-0.51-06.json` |
 | This action cannot be undone. | 此操作無法復原。 | ThreadDeleteDialog (text) | `src/bb-0.51-06.json` |
@@ -983,16 +1008,5 @@
 | · prunable | · 可清理 | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
 | · refreshing… | · 正在重新整理… | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | — bb keeps retrying, and remote access starts once it does. | — bb 會持續重試，成功後就會啟動遠端存取。 | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — check which account this bb uses under bb account. | — 請在 bb account 中查看此 bb 使用的是哪個帳號。 | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — check your connection, then try again. | — 請檢查網路連線，然後重試。 | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — each code works once. | — 每個代碼只能使用一次。 | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — they only last 10 minutes. | — 有效期只有 10 分鐘。 | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — turn bb account on under Plugins, then try again. | — 請在「外掛」中開啟 bb account，然後重試。 | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — use the tab's Open with menu to choose another viewer. | — 使用分頁的「開啟方式」選單選擇其他檢視器。 | plugin docs (errorHint) | `src/bb-0.51-11.json` |
-| ← Issues | ← Issue | plugin github (text) | `src/bb-0.51-11.json` |
-| → compare side by side | → 並排比較 | ToolsView (text) | `src/bb-0.51-07.json` |
-| → fix thread opened | → 已開啟修正對話 | ToolsView (text) | `src/bb-0.51-07.json` |
-| → rendering first cut | → 正在渲染初剪 | ToolsView (text) | `src/bb-0.51-07.json` |
-| ⚡ agent | *kept in English on purpose* | plugin github (text) | `core.json` |
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

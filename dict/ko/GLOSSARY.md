@@ -1030,3 +1030,16 @@ again." after the link "Get a new code" of a rejected pairing.
 | threads with a parent | 상위 스레드가 있는 스레드 |
 | B, KB, MB, GB | as bb writes them: “12MB 확보됨” |
 | exit code, signal | 코드, 신호 |
+
+## Storage & retention (#273, tier 2, part 1)
+
+| English | ko |
+|---|---|
+| B, KB, MB, GB, TB (the plugin's sizes) | as bb writes them, no space after the number as in 확보됨: 「40GB 사용 가능」 |
+| a relative time after a label | 「마지막 사용: 5분 전」, 「1일 전 이동됨」 |
+| development instance, dev instance | 개발 인스턴스 |
+| dev server | 개발 서버 |
+| leftover checkout | 남은 작업 사본 |
+| orphaned storage | 분리된 저장 공간 |
+| uncommitted change, commit on no branch | 커밋하지 않은 변경, 브랜치에 없는 커밋 |
+| storage action | 저장 공간 작업 |

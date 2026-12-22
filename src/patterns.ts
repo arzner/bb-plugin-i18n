@@ -230,6 +230,12 @@ interface CompiledPattern {
    * it starts with a placeholder.
    */
   readonly first: string | null;
+  /**
+   * The English starts with a count (`{n}`), which starts with a digit in
+   * every reading of a number (`NUMBER_SOURCE`, `groupedNumberSource`), so
+   * only a key that starts with a digit can match.
+   */
+  readonly digitFirst: boolean;
 }
 
 const PLACEHOLDER = /\{([a-z][a-z0-9]*)\}/g;
@@ -727,6 +733,7 @@ function compileAlternative(
     }),
     leadingLabel: slotKind(slots[0]!) === "label" && en.indexOf(`{${slots[0]}}`) === 0 ? slots[0]! : null,
     first: en.startsWith("{") ? null : en.charAt(0),
+    digitFirst: slotKind(slots[0]!) === "number" && en.indexOf(`{${slots[0]}}`) === 0,
   };
 }
 
@@ -806,11 +813,16 @@ export function compilePatterns(
   // the order of `compiled`: those whose English starts with that
   // character, and those that start with a placeholder (`anyFirst`). A
   // template that starts with a literal matches no key that starts
-  // otherwise, so a key skips most templates without a look.
-  const anyFirst = compiled.filter((pattern) => pattern.first === null);
+  // otherwise, so a key skips most templates without a look. One that
+  // starts with a count matches only a key that starts with a digit: it is
+  // in the lists of the ten digits, not in the others.
+  const anyFirst = compiled.filter((pattern) => pattern.first === null && !pattern.digitFirst);
   const byFirst = new Map<string, CompiledPattern[]>();
-  for (const first of new Set(compiled.map((pattern) => pattern.first))) {
-    if (first !== null) byFirst.set(first, compiled.filter((pattern) => pattern.first === null || pattern.first === first));
+  const firsts = new Set([...compiled.map((pattern) => pattern.first), ..."0123456789"]);
+  for (const first of firsts) {
+    if (first === null) continue;
+    const digit = first >= "0" && first <= "9";
+    byFirst.set(first, compiled.filter((pattern) => (pattern.first === null && (digit || !pattern.digitFirst)) || pattern.first === first));
   }
 
   // The count templates, the most specific first, as `compiled`.

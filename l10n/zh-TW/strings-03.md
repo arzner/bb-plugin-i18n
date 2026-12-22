@@ -1,11 +1,17 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/zh-TW/, build: npm run dict -->
 
-# zh-TW review sheet: page 3 of 5
+# zh-TW review sheet: page 3 of 6
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Indigo | 靛藍 | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Info | 資訊 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
+| Inherited from | 繼承自 | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Inline code | 行內程式碼 | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Inline visualization page | 內嵌視覺化頁面 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
+| Inline visualizations | 內嵌視覺化 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML 檔案的內嵌視覺化會帶上其參照的圖片、樣式表、指令碼和媒體，因此透過 bb connect 使用 bb 時也能載入。檔案多或大的頁面需要更長時間才會顯示。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | inline-vis code blocks | inline-vis 程式碼區塊 |  | `src/bb-0.51-12.json` |
 | Input device | 輸入裝置 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
@@ -74,6 +80,7 @@
 | issued just now | 剛剛簽發 |  | `core.json` |
 | Issues | Issue | plugin github (text) | `src/bb-0.51-09.json` |
 | It did not come back to bb | 未返回 bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | 它有未提交的變更，移除後會遺失。分支會保留。此操作無法復原。 |  | `src/bb-0.52-templates.json` |
 | It is locked, which usually means a tool or agent still relies on it. | 它已被鎖定，通常表示仍有工具或代理程式依賴它。 | plugin storage-retention (locked) | `src/bb-0.51-09.json` |
 | It is no longer a worktree of this repository | 它已不再是此存放庫的工作樹 | plugin storage-retention (notWorktree) | `src/bb-0.51-09.json` |
 | It may have been removed by an edit or hidden by a context clear. | 它可能已被編輯移除，或因清空上下文而被隱藏。 | thread-detail (description) | `src/bb-0.51-03.json` |
@@ -136,8 +143,10 @@
 | Large files in archived threads | 已封存對話中的大檔案 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Large-file cleanup started in the background. | 已在背景開始清理大檔案。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Last active | 上次活動 | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
+| Last moved just now | 上次移動：剛剛 |  | `src/bb-0.52-templates.json` |
 | Last update failed | 上次更新失敗 | SettingsView (reason) | `src/bb-0.51-03.json` |
 | Last used | 上次使用 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Last used just now | 上次使用：剛剛 |  | `src/bb-0.52-templates.json` |
 | Later version | 後續版本 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | 無法通知最近回覆的代理程式 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Latest unknown | 最新版本未知 | update-state (label) | `src/bb-0.51-03.json` |
@@ -632,6 +641,7 @@
 | No files match filter | 沒有符合篩選條件的檔案 | plugin git (collapseAllDisabledReason) | `src/bb-0.52-04.json` |
 | No files match search. | 沒有符合搜尋的檔案。 | ThreadInfoEntries (message) | `src/bb-0.51-04.json` |
 | No files match your search. | 沒有符合搜尋條件的檔案。 | NewTabPage (message) | `src/bb-0.51-04.json` |
+| No files of 10 MB or more in archived threads. | 已封存對話中沒有 10 MB 以上的檔案。 |  | `src/bb-0.52-templates.json` |
 | No folder | 無資料夾 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No folders yet — create one from the New project dialog. | 還沒有資料夾——請在「新增專案」對話方塊中建立。 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No git remote | 無 Git 遠端存放庫 | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
@@ -751,6 +761,7 @@
 | Not now | 稍後再說 | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
 | not resolved | 未解析 | ToolsView (label) | `src/bb-0.51-07.json` |
 | not running | 未執行 | ToolsView (text) | `src/bb-0.51-07.json` |
+| not scanned | 未掃描 |  | `src/bb-0.52-templates.json` |
 | Not scheduled | 未排程 | plugin automations (text) | `src/bb-0.52-04.json` |
 | Not sent · a newer message was sent after it | 未傳送 · 之後已傳送了較新的訊息 | thread-detail (text) | `src/bb-0.51-04.json` |
 | Not set up | 未設定 | plugin tailscale (title) | `src/bb-0.51-09.json` |
@@ -795,6 +806,7 @@
 | Official | 官方 | SettingsView (text) | `src/bb-0.51-04.json` |
 | Offline | 離線 | ProjectDetailSettingsView, ProjectPathDialog, SettingsView +8 (text, disabledReason, label +1) | `src/bb-0.51-04.json` |
 | offline | 離線 |  | `src/bb-0.52-05.json` |
+| Offline · last seen just now | 離線 · 上次上線：剛剛 |  | `src/bb-0.52-templates.json` |
 | Old | 舊 | TimelineFileDiffBlock, plugin git (caption) | `src/bb-0.51-04.json` |
 | Old server copy | 舊伺服器副本 | MachineSettingsView (title) | `src/bb-0.51-04.json` |
 | Oldest first | 最早的在前 | ToolsView (asc) | `src/bb-0.51-04.json` |
@@ -1004,17 +1016,5 @@
 | Pause automation | 暫停自動化 | plugin automations (label) | `src/bb-0.52-04.json` |
 | Paused | 已暫停 | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-05.json` |
 | Pausing | 正在暫停 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
-| Pay as you go | 依用量付費 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| PDF preview | PDF 預覽 | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
-| PDF viewer | PDF 檢視器 | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
-| Per-run agent concurrency | 每次執行的代理程式並行數 | plugin workflows (label) | `src/bb-0.51-11.json` |
-| Permanently delete a thread in cold storage | 永久刪除冷儲存中的對話 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
-| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | 封存後永久移除檔案，已封存的對話也包括在內。對話內容和上傳的附件會保留。已釘選的對話會被略過。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Permanently, after this long in the archive. | 在封存中達到此時長後永久刪除。 | plugin storage-retention (description) | `src/bb-0.51-09.json` |
-| Permission denied | 權限被拒絕 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission denied: | 權限被拒絕： | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted | 權限授予被中斷 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted: | 權限授予被中斷： | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted | 已授予權限 | thread-detail (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

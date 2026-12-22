@@ -130,6 +130,7 @@
 | Active | 活跃 | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.51-14.json` |
 | Active child thread: | 活动子对话： |  | `src/bb-0.51-01.json` |
 | Active child threads | 活跃的子对话 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Active threads | 活跃对话 |  | `src/bb-0.52-templates.json` |
 | Active workflows | 活跃的工作流 | plugin workflows (aria-label) | `src/bb-0.51-11.json` |
 | Activity | 动态 | plugin tasks (aria-label, text) | `src/bb-0.51-11.json` |
 | Adaptive | 自适应 |  | `src/bb-0.51-01.json` |
@@ -1011,6 +1012,5 @@
 | Collapse background agents | 收起后台智能体 |  | `src/bb-0.52-templates.json` |
 | Collapse background commands | 收起后台命令 |  | `src/bb-0.52-templates.json` |
 | Collapse background scripts | 收起后台脚本 |  | `src/bb-0.52-templates.json` |
-| Collapse changed files | 折叠已更改的文件 | plugin git (collapseLabel) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

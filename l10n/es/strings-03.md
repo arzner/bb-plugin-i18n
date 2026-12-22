@@ -1,11 +1,17 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/es/, build: npm run dict -->
 
-# es review sheet: page 3 of 5
+# es review sheet: page 3 of 6
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Inline code | Código en línea | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Inline visualization page | Página de visualización integrada | plugin inline-vis (title) | `src/bb-0.51-09.json` |
+| Inline visualizations | Visualizaciones integradas | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Las visualizaciones integradas de archivos HTML llevan consigo las imágenes, hojas de estilo, scripts y medios a los que hacen referencia, para que se carguen al usar bb a través de bb connect. Una página con muchos archivos o archivos grandes tarda más en aparecer. | SettingsView (description) | `src/bb-0.52-01.json` |
+| inline-vis code blocks | Bloques de código inline-vis |  | `src/bb-0.51-12.json` |
+| Input device | Dispositivo de entrada | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 | Insert | Insertar | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
 | Inspect and change the sidebar thread list's layout preferences | Ver y cambiar las preferencias de diseño de la lista de hilos de la barra lateral | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage an environment's GitHub pull request | Ver y gestionar la pull request de GitHub de un entorno | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
@@ -71,6 +77,7 @@
 | issued just now | emitido hace un momento |  | `core.json` |
 | Issues | Incidencias | plugin github (text) | `src/bb-0.51-09.json` |
 | It did not come back to bb | No volvió a bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Tiene cambios sin commit, que se pierden al quitarlo. Sus ramas se conservan. No se puede deshacer. |  | `src/bb-0.52-templates.json` |
 | It is locked, which usually means a tool or agent still relies on it. | Está bloqueado, lo que suele significar que una herramienta o un agente aún depende de él. | plugin storage-retention (locked) | `src/bb-0.51-09.json` |
 | It is no longer a worktree of this repository | Ya no es un worktree de este repositorio | plugin storage-retention (notWorktree) | `src/bb-0.51-09.json` |
 | It may have been removed by an edit or hidden by a context clear. | Puede que se eliminara con una edición o se ocultara al limpiar el contexto. | thread-detail (description) | `src/bb-0.51-03.json` |
@@ -133,9 +140,11 @@
 | Large files in archived threads | Archivos grandes en hilos archivados | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Large-file cleanup started in the background. | La limpieza de archivos grandes empezó en segundo plano. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Last active | Última actividad | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
+| Last moved just now | Último movimiento: hace un momento |  | `src/bb-0.52-templates.json` |
 | last seen Yesterday | última conexión ayer |  | `core.json` |
 | Last update failed | La última actualización falló | SettingsView (reason) | `src/bb-0.51-03.json` |
 | Last used | Último uso | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Last used just now | Último uso: hace un momento |  | `src/bb-0.52-templates.json` |
 | Later version | Versión posterior | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | No se puede notificar al último agente que respondió | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Latest unknown | Última versión desconocida | update-state (label) | `src/bb-0.51-03.json` |
@@ -630,6 +639,7 @@
 | No files match filter | Ningún archivo coincide con el filtro | plugin git (collapseAllDisabledReason) | `src/bb-0.52-04.json` |
 | No files match search. | Ningún archivo coincide con la búsqueda. | ThreadInfoEntries (message) | `src/bb-0.51-04.json` |
 | No files match your search. | Ningún archivo coincide con tu búsqueda. | NewTabPage (message) | `src/bb-0.51-04.json` |
+| No files of 10 MB or more in archived threads. | No hay archivos de 10 MB o más en los hilos archivados. |  | `src/bb-0.52-templates.json` |
 | No folder | Sin carpeta | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No folders yet — create one from the New project dialog. | Aún no hay carpetas: crea una desde el diálogo Nuevo proyecto. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No git remote | Sin remoto de git | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
@@ -749,6 +759,7 @@
 | Not now | Ahora no | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
 | not resolved | sin resolver | ToolsView (label) | `src/bb-0.51-07.json` |
 | not running | no está en ejecución | ToolsView (text) | `src/bb-0.51-07.json` |
+| not scanned | sin analizar |  | `src/bb-0.52-templates.json` |
 | Not scheduled | Sin programar | plugin automations (text) | `src/bb-0.52-04.json` |
 | Not sent · a newer message was sent after it | No enviado · se envió un mensaje más reciente después | thread-detail (text) | `src/bb-0.51-04.json` |
 | Not set up | Sin configurar | plugin tailscale (title) | `src/bb-0.51-09.json` |
@@ -793,6 +804,7 @@
 | Official | Oficial | SettingsView (text) | `src/bb-0.51-04.json` |
 | Offline | Sin conexión | ProjectDetailSettingsView, ProjectPathDialog, SettingsView +8 (text, disabledReason, label +1) | `src/bb-0.51-04.json` |
 | offline | sin conexión |  | `src/bb-0.52-05.json` |
+| Offline · last seen just now | Sin conexión · última conexión hace un momento |  | `src/bb-0.52-templates.json` |
 | Old | Antes | TimelineFileDiffBlock, plugin git (caption) | `src/bb-0.51-04.json` |
 | Old server copy | Copia antigua del servidor | MachineSettingsView (title) | `src/bb-0.51-04.json` |
 | Oldest first | Más antiguos primero | ToolsView (asc) | `src/bb-0.51-04.json` |
@@ -1004,17 +1016,5 @@
 | Pay as you go | Pago por uso | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | PDF preview | Vista previa de PDF | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 | PDF viewer | Visor de PDF | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
-| Per-run agent concurrency | Concurrencia de agentes por ejecución | plugin workflows (label) | `src/bb-0.51-11.json` |
-| Permanently delete a thread in cold storage | Elimina para siempre un hilo del almacenamiento en frío | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
-| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | Elimina para siempre los archivos después de archivar, también en los hilos ya archivados. Las conversaciones y los adjuntos subidos se conservan. Los hilos fijados se omiten. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Permanently, after this long in the archive. | Para siempre, tras este tiempo en el archivo. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
-| Permission denied | Permiso denegado | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission denied: | Permiso denegado: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted | Concesión de permiso interrumpida | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted: | Concesión de permiso interrumpida: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted | Permiso concedido | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted for this session | Permiso concedido para esta sesión |  | `core.json` |
-| Permission granted for this turn | Permiso concedido para este turno |  | `core.json` |
-| Permission granted: | Permiso concedido: | thread-detail (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

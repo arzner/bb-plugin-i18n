@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4934 |
+| translated | 4959 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 595 |
+| templates | 684 |
 | hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -68,11 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not refresh: |
-| [2](strings-02.md) | Could not resume the machine. | Inline visualizations |
-| [3](strings-03.md) | Inline visualizations of HTML files carr… | Permission granted |
-| [4](strings-04.md) | Permission granted for this session | Skill name |
-| [5](strings-05.md) | Skill not found. | ⚡ agent |
+| [1](strings-01.md) | % left | Could not reach this bb. Try again. |
+| [2](strings-02.md) | Could not read image | Incompatible |
+| [3](strings-03.md) | Indigo | Pausing |
+| [4](strings-04.md) | Pay as you go | Sign-in didn't finish · try again |
+| [5](strings-05.md) | Sign-in didn't finish. | — bb keeps retrying, and remote access s… |
+| [6](strings-06.md) | — check which account this bb uses under… | ⚡ agent |
 
 ## Templates
 
@@ -683,6 +684,95 @@ of the same label. ko has no plural forms: a translation is a single line.
 | `{n}` updates available | 업데이트 `{n}`개 사용 가능 |
 | Enter a value of at least -`{n}`. | -`{n}` 이상의 값을 입력하세요. |
 | Enter a value of at most -`{n}`. | -`{n}` 이하의 값을 입력하세요. |
+| Last used `{n}`m ago | 마지막 사용: `{n}`분 전 |
+| Last used `{n}`h ago | 마지막 사용: `{n}`시간 전 |
+| Last used `{n}`d ago | 마지막 사용: `{n}`일 전 |
+| Last moved `{n}`m ago | 마지막 이동: `{n}`분 전 |
+| Last moved `{n}`h ago | 마지막 이동: `{n}`시간 전 |
+| Last moved `{n}`d ago | 마지막 이동: `{n}`일 전 |
+| Last moved `{n}`m ago · `{n2}` moving | 마지막 이동: `{n}`분 전 · `{n2}`개 이동 중 |
+| Last moved `{n}`h ago · `{n2}` moving | 마지막 이동: `{n}`시간 전 · `{n2}`개 이동 중 |
+| Last moved `{n}`d ago · `{n2}` moving | 마지막 이동: `{n}`일 전 · `{n2}`개 이동 중 |
+| Moved `{n}`m ago · {label} | `{n}`분 전 이동됨 · {label} |
+| Moved `{n}`h ago · {label} | `{n}`시간 전 이동됨 · {label} |
+| Moved `{n}`d ago · {label} | `{n}`일 전 이동됨 · {label} |
+| Moved just now · {label} | 방금 이동됨 · {label} |
+| scanned `{n}`m ago | `{n}`분 전 검사함 |
+| scanned `{n}`h ago | `{n}`시간 전 검사함 |
+| scanned `{n}`d ago | `{n}`일 전 검사함 |
+| Last moved just now · `{n}` moving | 마지막 이동: 방금 · `{n}`개 이동 중 |
+| `{n}` KB | `{n}` KB |
+| `{n}` MB | `{n}` MB |
+| `{n}` GB | `{n}` GB |
+| `{n}` TB | `{n}` TB |
+| `{n}` B free | `{n}`B 사용 가능 |
+| `{n}` KB free | `{n}`KB 사용 가능 |
+| `{n}` MB free | `{n}`MB 사용 가능 |
+| `{n}` GB free | `{n}`GB 사용 가능 |
+| `{n}` TB free | `{n}`TB 사용 가능 |
+| `{n}` B freed | `{n}`B 확보됨 |
+| `{n}` KB freed | `{n}`KB 확보됨 |
+| `{n}` MB freed | `{n}`MB 확보됨 |
+| `{n}` GB freed | `{n}`GB 확보됨 |
+| `{n}` TB freed | `{n}`TB 확보됨 |
+| `{n}` B in `{n2}` thread<br>`{n}` B in `{n2}` threads | 스레드 `{n2}`개에 `{n}`B |
+| `{n}` KB in `{n2}` thread<br>`{n}` KB in `{n2}` threads | 스레드 `{n2}`개에 `{n}`KB |
+| `{n}` MB in `{n2}` thread<br>`{n}` MB in `{n2}` threads | 스레드 `{n2}`개에 `{n}`MB |
+| `{n}` GB in `{n2}` thread<br>`{n}` GB in `{n2}` threads | 스레드 `{n2}`개에 `{n}`GB |
+| `{n}` TB in `{n2}` thread<br>`{n}` TB in `{n2}` threads | 스레드 `{n2}`개에 `{n}`TB |
+| `{n}` B in `{n2}` dev instance<br>`{n}` B in `{n2}` dev instances | 개발 인스턴스 `{n2}`개에 `{n}`B |
+| `{n}` KB in `{n2}` dev instance<br>`{n}` KB in `{n2}` dev instances | 개발 인스턴스 `{n2}`개에 `{n}`KB |
+| `{n}` MB in `{n2}` dev instance<br>`{n}` MB in `{n2}` dev instances | 개발 인스턴스 `{n2}`개에 `{n}`MB |
+| `{n}` GB in `{n2}` dev instance<br>`{n}` GB in `{n2}` dev instances | 개발 인스턴스 `{n2}`개에 `{n}`GB |
+| `{n}` TB in `{n2}` dev instance<br>`{n}` TB in `{n2}` dev instances | 개발 인스턴스 `{n2}`개에 `{n}`TB |
+| `{n}` day<br>`{n}` days | `{n}`일 |
+| `{n}` week<br>`{n}` weeks | `{n}`주 |
+| `{n}` year<br>`{n}` years | `{n}`년 |
+| `{n}` worktree<br>`{n}` worktrees | 워크트리 `{n}`개 |
+| `{n}` instance<br>`{n}` instances | 인스턴스 `{n}`개 |
+| `{n}` development instance<br>`{n}` development instances | 개발 인스턴스 `{n}`개 |
+| `{n}` uncommitted change<br>`{n}` uncommitted changes | 커밋하지 않은 변경 `{n}`개 |
+| `{n}` commit on no branch<br>`{n}` commits on no branch | 브랜치에 없는 커밋 `{n}`개 |
+| `{n}` uncommitted change · `{n2}` commit on no branch<br>`{n}` uncommitted change · `{n2}` commits on no branch<br>`{n}` uncommitted changes · `{n2}` commit on no branch<br>`{n}` uncommitted changes · `{n2}` commits on no branch | 커밋하지 않은 변경 `{n}`개 · 브랜치에 없는 커밋 `{n2}`개 |
+| `{n}` thread · {label}<br>`{n}` threads · {label} | 스레드 `{n}`개 · {label} |
+| `{n}` match · {label}<br>`{n}` matches · {label} | 일치 `{n}`개 · {label} |
+| Remove `{n}` checkout<br>Remove `{n}` checkouts | 작업 사본 `{n}`개 제거 |
+| Remove `{n}` worktree<br>Remove `{n}` worktrees | 워크트리 `{n}`개 제거 |
+| Remove all `{n}` | `{n}`개 모두 제거 |
+| Keep the `{n}` with changes | 변경 사항이 있는 `{n}`개 유지 |
+| `{n}` storage action completed<br>`{n}` storage actions completed | 저장 공간 작업 `{n}`개 완료 |
+| `{n}` instance deleted<br>`{n}` instances deleted | 인스턴스 `{n}`개 삭제됨 |
+| `{n}` instance removed · {label} freed<br>`{n}` instances removed · {label} freed | 인스턴스 `{n}`개 제거됨 · {label} 확보됨 |
+| Offline · last seen `{n}`m ago | 오프라인 · 마지막 접속: `{n}`분 전 |
+| Offline · last seen `{n}`h ago | 오프라인 · 마지막 접속: `{n}`시간 전 |
+| Offline · last seen `{n}`d ago | 오프라인 · 마지막 접속: `{n}`일 전 |
+| Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted | 마지막 확인: {label} · 보관 `{n}`개 · 콜드 스토리지로 이동 `{n2}`개 · 삭제 `{n3}`개 |
+| Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted · `{n4}` failed | 마지막 확인: {label} · 보관 `{n}`개 · 콜드 스토리지로 이동 `{n2}`개 · 삭제 `{n3}`개 · 실패 `{n4}`개 |
+| Nothing moved yet · `{n}` moving | 아직 옮긴 항목 없음 · `{n}`개 이동 중 |
+| Can’t be cleared: its `{name}` checkout belongs to an environment that is being kept open. Delete that environment first. | 지울 수 없음: 작업 사본 `{name}`이(가) 열린 상태로 유지되는 환경에 속해 있습니다. 먼저 해당 환경을 삭제하세요. |
+| Can’t be cleared: its `{name}` checkout is still used by “`{name2}`”. Archive or move that work first. | 지울 수 없음: 작업 사본 `{name}`을(를) “`{name2}`”에서 아직 사용 중입니다. 먼저 해당 작업을 보관하거나 옮기세요. |
+| Can’t be cleared: its `{name}` checkout is still used by “`{name2}`” and `{n}` other thread. Archive or move that work first.<br>Can’t be cleared: its `{name}` checkout is still used by “`{name2}`” and `{n}` other threads. Archive or move that work first. | 지울 수 없음: 작업 사본 `{name}`을(를) “`{name2}`” 외 스레드 `{n}`개에서 아직 사용 중입니다. 먼저 해당 작업을 보관하거나 옮기세요. |
+| Clear stored files of any size from `{n}` archived thread. Pinned and running threads are skipped. Conversations and uploaded attachments are kept.<br>Clear stored files of any size from `{n}` archived threads. Pinned and running threads are skipped. Conversations and uploaded attachments are kept. | 보관된 스레드 `{n}`개에서 크기와 관계없이 저장된 파일을 지웁니다. 고정된 스레드와 실행 중인 스레드는 건너뜁니다. 대화와 업로드한 첨부 파일은 유지됩니다. |
+| Delete files of 10 MB or more from `{n}` archived thread. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone.<br>Delete files of 10 MB or more from `{n}` archived threads. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone. | 보관된 스레드 `{n}`개에서 10MB 이상인 파일을 삭제합니다. 더 작은 파일과 대화 기록은 유지됩니다. 고정된 스레드는 건너뜁니다. 이 작업은 되돌릴 수 없습니다. |
+| Delete their databases, logs, and thread files. Source checkouts are kept. `{n}` dev server running at the last scan is stopped first. This can’t be undone.<br>Delete their databases, logs, and thread files. Source checkouts are kept. `{n}` dev servers running at the last scan are stopped first. This can’t be undone. | 데이터베이스, 로그, 스레드 파일을 삭제합니다. 소스 작업 사본은 유지됩니다. 마지막 검사 때 실행 중이던 개발 서버 `{n}`개를 먼저 중지합니다. 이 작업은 되돌릴 수 없습니다. |
+| Delete `{name}` from cold storage permanently | “`{name}`”을(를) 콜드 스토리지에서 영구 삭제 |
+| Delete `{n}` large file ({label})?<br>Delete `{n}` large files ({label})? | 대용량 파일 `{n}`개({label})를 삭제할까요? |
+| Delete {label} of stored files from `{n}` archived thread on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone.<br>Delete {label} of stored files from `{n}` archived threads on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone. | 이 머신의 보관된 스레드 `{n}`개에서 저장된 파일 {label}을(를) 삭제합니다. 대화와 업로드한 첨부 파일은 유지됩니다. 고정된 스레드와 실행 중인 스레드는 건너뜁니다. 이 작업은 되돌릴 수 없습니다. |
+| Free up {label} from archived threads | 보관된 스레드에서 {label} 확보 |
+| Kept because it has `{n}` uncommitted change<br>Kept because it has `{n}` uncommitted changes | 커밋하지 않은 변경이 `{n}`개 있어서 유지됨 |
+| No threads in cold storage match “`{name}`”. | “`{name}`”과(와) 일치하는 콜드 스토리지 스레드가 없습니다. |
+| Remove `{n}` leftover checkout ({label})?<br>Remove `{n}` leftover checkouts ({label})? | 남은 작업 사본 `{n}`개({label})를 제거할까요? |
+| Remove `{n}` development instance ({label})?<br>Remove `{n}` development instances ({label})? | 개발 인스턴스 `{n}`개({label})를 제거할까요? |
+| Remove {label} of orphaned storage? | 분리된 저장 공간 {label}을(를) 제거할까요? |
+| Remove `{n}` worktree ({label})?<br>Remove `{n}` worktrees ({label})? | 워크트리 `{n}`개({label})를 제거할까요? |
+| Remove `{n}` worktree not used in {label} ({label2})?<br>Remove `{n}` worktrees not used in {label} ({label2})? | {label} 동안 사용하지 않은 워크트리 `{n}`개({label2})를 제거할까요? |
+| Remove “`{name}`” anyway ({label})? | 그래도 “`{name}`”({label})을(를) 제거할까요? |
+| Stop and remove “`{name}`” ({label})? | “`{name}`”({label})을(를) 중지 후 제거할까요? |
+| `{n}` development instance in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal.<br>`{n}` development instances in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal. | 소스 작업 사본이 더 이상 없는 \~/.bb-dev의 개발 인스턴스 `{n}`개입니다. 여기서 아직 실행 중인 서버는 제거 전에 중지됩니다. |
+| `{n}` file of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` file of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept. | 보관된 스레드 `{n2}`개에 10MB 이상인 파일이 `{n}`개 있습니다. 더 작은 파일과 대화 기록은 유지됩니다. |
+| `{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected. | 보관된 스레드 `{n2}`개의 저장소에 10MB 이상인 파일이 `{n}`개 있습니다. 삭제해도 보고서 같은 작은 파일은 유지되며 대화 기록에는 영향이 없습니다. |
+| `{n}` of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.<br>`{n}` of them have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | 그중 `{n}`개에 커밋하지 않은 변경이 있으며 제거하면 사라집니다. 브랜치는 유지됩니다. 이 작업은 되돌릴 수 없습니다. |
+| · `{n}` with uncommitted changes | · 커밋하지 않은 변경 있음: `{n}`개 |
 
 ## Hints with the name their place shows
 

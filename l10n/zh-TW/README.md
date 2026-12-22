@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4934 |
+| translated | 4959 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 595 |
+| templates | 684 |
 | hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -68,11 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not refresh: |
-| [2](strings-02.md) | Could not resume the machine. | Inline visualizations |
-| [3](strings-03.md) | Inline visualizations of HTML files carr… | Permission granted |
-| [4](strings-04.md) | Permission granted for this session | Skill name |
-| [5](strings-05.md) | Skill not found. | ⚡ agent |
+| [1](strings-01.md) | % left | Could not reach this bb. Try again. |
+| [2](strings-02.md) | Could not read image | Incompatible |
+| [3](strings-03.md) | Indigo | Pausing |
+| [4](strings-04.md) | Pay as you go | Sign-in didn't finish · try again |
+| [5](strings-05.md) | Sign-in didn't finish. | — bb keeps retrying, and remote access s… |
+| [6](strings-06.md) | — check which account this bb uses under… | ⚡ agent |
 
 ## Templates
 
@@ -683,6 +684,95 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | `{n}` updates available | `{n}` 個可用更新 |
 | Enter a value of at least -`{n}`. | 請輸入不小於 -`{n}` 的值。 |
 | Enter a value of at most -`{n}`. | 請輸入不大於 -`{n}` 的值。 |
+| Last used `{n}`m ago | 上次使用：`{n}` 分鐘前 |
+| Last used `{n}`h ago | 上次使用：`{n}` 小時前 |
+| Last used `{n}`d ago | 上次使用：`{n}` 天前 |
+| Last moved `{n}`m ago | 上次移動：`{n}` 分鐘前 |
+| Last moved `{n}`h ago | 上次移動：`{n}` 小時前 |
+| Last moved `{n}`d ago | 上次移動：`{n}` 天前 |
+| Last moved `{n}`m ago · `{n2}` moving | 上次移動：`{n}` 分鐘前 · 正在移動 `{n2}` 個 |
+| Last moved `{n}`h ago · `{n2}` moving | 上次移動：`{n}` 小時前 · 正在移動 `{n2}` 個 |
+| Last moved `{n}`d ago · `{n2}` moving | 上次移動：`{n}` 天前 · 正在移動 `{n2}` 個 |
+| Moved `{n}`m ago · {label} | `{n}` 分鐘前移動 · {label} |
+| Moved `{n}`h ago · {label} | `{n}` 小時前移動 · {label} |
+| Moved `{n}`d ago · {label} | `{n}` 天前移動 · {label} |
+| Moved just now · {label} | 剛剛移動 · {label} |
+| scanned `{n}`m ago | `{n}` 分鐘前已掃描 |
+| scanned `{n}`h ago | `{n}` 小時前已掃描 |
+| scanned `{n}`d ago | `{n}` 天前已掃描 |
+| Last moved just now · `{n}` moving | 上次移動：剛剛 · 正在移動 `{n}` 個 |
+| `{n}` KB | `{n}` KB |
+| `{n}` MB | `{n}` MB |
+| `{n}` GB | `{n}` GB |
+| `{n}` TB | `{n}` TB |
+| `{n}` B free | 可用 `{n}` B |
+| `{n}` KB free | 可用 `{n}` KB |
+| `{n}` MB free | 可用 `{n}` MB |
+| `{n}` GB free | 可用 `{n}` GB |
+| `{n}` TB free | 可用 `{n}` TB |
+| `{n}` B freed | 已釋放 `{n}` B |
+| `{n}` KB freed | 已釋放 `{n}` KB |
+| `{n}` MB freed | 已釋放 `{n}` MB |
+| `{n}` GB freed | 已釋放 `{n}` GB |
+| `{n}` TB freed | 已釋放 `{n}` TB |
+| `{n}` B in `{n2}` thread<br>`{n}` B in `{n2}` threads | `{n2}` 個對話共 `{n}` B |
+| `{n}` KB in `{n2}` thread<br>`{n}` KB in `{n2}` threads | `{n2}` 個對話共 `{n}` KB |
+| `{n}` MB in `{n2}` thread<br>`{n}` MB in `{n2}` threads | `{n2}` 個對話共 `{n}` MB |
+| `{n}` GB in `{n2}` thread<br>`{n}` GB in `{n2}` threads | `{n2}` 個對話共 `{n}` GB |
+| `{n}` TB in `{n2}` thread<br>`{n}` TB in `{n2}` threads | `{n2}` 個對話共 `{n}` TB |
+| `{n}` B in `{n2}` dev instance<br>`{n}` B in `{n2}` dev instances | `{n2}` 個開發執行個體共 `{n}` B |
+| `{n}` KB in `{n2}` dev instance<br>`{n}` KB in `{n2}` dev instances | `{n2}` 個開發執行個體共 `{n}` KB |
+| `{n}` MB in `{n2}` dev instance<br>`{n}` MB in `{n2}` dev instances | `{n2}` 個開發執行個體共 `{n}` MB |
+| `{n}` GB in `{n2}` dev instance<br>`{n}` GB in `{n2}` dev instances | `{n2}` 個開發執行個體共 `{n}` GB |
+| `{n}` TB in `{n2}` dev instance<br>`{n}` TB in `{n2}` dev instances | `{n2}` 個開發執行個體共 `{n}` TB |
+| `{n}` day<br>`{n}` days | `{n}` 天 |
+| `{n}` week<br>`{n}` weeks | `{n}` 週 |
+| `{n}` year<br>`{n}` years | `{n}` 年 |
+| `{n}` worktree<br>`{n}` worktrees | `{n}` 個工作樹 |
+| `{n}` instance<br>`{n}` instances | `{n}` 個執行個體 |
+| `{n}` development instance<br>`{n}` development instances | `{n}` 個開發執行個體 |
+| `{n}` uncommitted change<br>`{n}` uncommitted changes | `{n}` 處未提交的變更 |
+| `{n}` commit on no branch<br>`{n}` commits on no branch | `{n}` 個不在任何分支上的提交 |
+| `{n}` uncommitted change · `{n2}` commit on no branch<br>`{n}` uncommitted change · `{n2}` commits on no branch<br>`{n}` uncommitted changes · `{n2}` commit on no branch<br>`{n}` uncommitted changes · `{n2}` commits on no branch | `{n}` 處未提交的變更 · `{n2}` 個不在任何分支上的提交 |
+| `{n}` thread · {label}<br>`{n}` threads · {label} | `{n}` 個對話 · {label} |
+| `{n}` match · {label}<br>`{n}` matches · {label} | `{n}` 個符合 · {label} |
+| Remove `{n}` checkout<br>Remove `{n}` checkouts | 移除 `{n}` 個工作副本 |
+| Remove `{n}` worktree<br>Remove `{n}` worktrees | 移除 `{n}` 個工作樹 |
+| Remove all `{n}` | 全部移除（`{n}` 個） |
+| Keep the `{n}` with changes | 保留有變更的 `{n}` 個 |
+| `{n}` storage action completed<br>`{n}` storage actions completed | 已完成 `{n}` 項儲存操作 |
+| `{n}` instance deleted<br>`{n}` instances deleted | 已刪除 `{n}` 個執行個體 |
+| `{n}` instance removed · {label} freed<br>`{n}` instances removed · {label} freed | 已移除 `{n}` 個執行個體 · 已釋放 {label} |
+| Offline · last seen `{n}`m ago | 離線 · 上次上線：`{n}` 分鐘前 |
+| Offline · last seen `{n}`h ago | 離線 · 上次上線：`{n}` 小時前 |
+| Offline · last seen `{n}`d ago | 離線 · 上次上線：`{n}` 天前 |
+| Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted | 上次檢查：{label} · 封存 `{n}` 個 · 移至冷儲存 `{n2}` 個 · 刪除 `{n3}` 個 |
+| Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted · `{n4}` failed | 上次檢查：{label} · 封存 `{n}` 個 · 移至冷儲存 `{n2}` 個 · 刪除 `{n3}` 個 · 失敗 `{n4}` 個 |
+| Nothing moved yet · `{n}` moving | 尚未移動任何內容 · 正在移動 `{n}` 個 |
+| Can’t be cleared: its `{name}` checkout belongs to an environment that is being kept open. Delete that environment first. | 無法清除：工作副本 `{name}` 屬於一個保持開啟的環境。請先刪除該環境。 |
+| Can’t be cleared: its `{name}` checkout is still used by “`{name2}`”. Archive or move that work first. | 無法清除：工作副本 `{name}` 仍被「`{name2}`」使用。請先封存或移走該工作。 |
+| Can’t be cleared: its `{name}` checkout is still used by “`{name2}`” and `{n}` other thread. Archive or move that work first.<br>Can’t be cleared: its `{name}` checkout is still used by “`{name2}`” and `{n}` other threads. Archive or move that work first. | 無法清除：工作副本 `{name}` 仍被「`{name2}`」和另外 `{n}` 個對話使用。請先封存或移走該工作。 |
+| Clear stored files of any size from `{n}` archived thread. Pinned and running threads are skipped. Conversations and uploaded attachments are kept.<br>Clear stored files of any size from `{n}` archived threads. Pinned and running threads are skipped. Conversations and uploaded attachments are kept. | 清除 `{n}` 個已封存對話中任意大小的已儲存檔案。已釘選和正在執行的對話會被略過。對話內容和已上傳的附件會保留。 |
+| Delete files of 10 MB or more from `{n}` archived thread. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone.<br>Delete files of 10 MB or more from `{n}` archived threads. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone. | 從 `{n}` 個已封存對話中刪除 10 MB 以上的檔案。較小的檔案和對話記錄會保留。已釘選的對話會被略過。此操作無法復原。 |
+| Delete their databases, logs, and thread files. Source checkouts are kept. `{n}` dev server running at the last scan is stopped first. This can’t be undone.<br>Delete their databases, logs, and thread files. Source checkouts are kept. `{n}` dev servers running at the last scan are stopped first. This can’t be undone. | 刪除它們的資料庫、記錄和對話檔案。來源工作副本會保留。上次掃描時正在執行的 `{n}` 個開發伺服器會先停止。此操作無法復原。 |
+| Delete `{name}` from cold storage permanently | 從冷儲存中永久刪除「`{name}`」 |
+| Delete `{n}` large file ({label})?<br>Delete `{n}` large files ({label})? | 刪除 `{n}` 個大檔案（{label}）？ |
+| Delete {label} of stored files from `{n}` archived thread on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone.<br>Delete {label} of stored files from `{n}` archived threads on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone. | 從此機器上的 `{n}` 個已封存對話中刪除 {label} 已儲存檔案。對話內容和已上傳的附件會保留。已釘選和正在執行的對話會被略過。此操作無法復原。 |
+| Free up {label} from archived threads | 從已封存對話中釋放 {label} |
+| Kept because it has `{n}` uncommitted change<br>Kept because it has `{n}` uncommitted changes | 已保留，因為它有 `{n}` 處未提交的變更 |
+| No threads in cold storage match “`{name}`”. | 冷儲存中沒有符合「`{name}`」的對話。 |
+| Remove `{n}` leftover checkout ({label})?<br>Remove `{n}` leftover checkouts ({label})? | 移除 `{n}` 個遺留的工作副本（{label}）？ |
+| Remove `{n}` development instance ({label})?<br>Remove `{n}` development instances ({label})? | 移除 `{n}` 個開發執行個體（{label}）？ |
+| Remove {label} of orphaned storage? | 移除 {label} 孤立儲存？ |
+| Remove `{n}` worktree ({label})?<br>Remove `{n}` worktrees ({label})? | 移除 `{n}` 個工作樹（{label}）？ |
+| Remove `{n}` worktree not used in {label} ({label2})?<br>Remove `{n}` worktrees not used in {label} ({label2})? | 移除 {label}內未使用的 `{n}` 個工作樹（{label2}）？ |
+| Remove “`{name}`” anyway ({label})? | 仍然移除「`{name}`」（{label}）？ |
+| Stop and remove “`{name}`” ({label})? | 停止並移除「`{name}`」（{label}）？ |
+| `{n}` development instance in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal.<br>`{n}` development instances in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal. | \~/.bb-dev 中來源工作副本已不存在的 `{n}` 個開發執行個體。仍從中執行的伺服器會在移除前停止。 |
+| `{n}` file of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` file of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept. | `{n2}` 個已封存對話中有 `{n}` 個 10 MB 以上的檔案。較小的檔案和對話記錄會保留。 |
+| `{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected. | `{n2}` 個已封存對話的儲存中有 `{n}` 個 10 MB 以上的檔案。刪除它們會保留報告等較小的檔案，對話記錄不受影響。 |
+| `{n}` of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.<br>`{n}` of them have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | 其中 `{n}` 個有未提交的變更，移除後會遺失。它們的分支會保留。此操作無法復原。 |
+| · `{n}` with uncommitted changes | · 有未提交變更：`{n}` 個 |
 
 ## Hints with the name their place shows
 

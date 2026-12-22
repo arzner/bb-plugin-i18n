@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Method not allowed. | 不允许的方法。 | plugin mcp-gateway, plugin mcp (message) | `src/bb-0.51-09.json` |
+| Microphone | 麦克风 | MicrophonePreferences, SettingsView, plugin-frontend +1 (aria-label, text, title) | `src/bb-0.51-07.json` |
+| Microphone devices unavailable | 麦克风设备不可用 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Microphone disconnected during recording. Choose another microphone. | 录音期间麦克风断开连接。请选择其他麦克风。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Microphone disconnected. Switching to an available microphone… | 麦克风已断开，正在切换到可用的麦克风… | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Microphone is already in use | 麦克风已被占用 |  | `src/bb-0.51-03.json` |
+| Microphone is not providing audio. Check your microphone or choose another. | 麦克风没有输出声音。请检查麦克风或选择其他麦克风。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Microphone is unavailable or already in use | 麦克风不可用或已被占用 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Microphone permission denied | 麦克风权限被拒绝 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | Microphone warning: open voice preferences | 麦克风警告：打开语音偏好设置 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Minor | 轻微 |  | `src/bb-0.51-03.json` |
 | Missed its run time. Edit to reschedule. | 错过了运行时间。编辑以重新安排。 | plugin automations (disabledReason, text) | `src/bb-0.51-03.json` |
@@ -232,6 +241,7 @@
 | No files match filter | 没有符合筛选条件的文件 | plugin git (collapseAllDisabledReason) | `src/bb-0.51-03.json` |
 | No files match search. | 没有符合搜索的文件。 | ThreadInfoEntries (message) | `src/bb-0.51-14.json` |
 | No files match your search. | 没有符合搜索条件的文件。 | NewTabPage (message) | `src/bb-0.51-07.json` |
+| No files of 10 MB or more in archived threads. | 已归档对话中没有 10 MB 及以上的文件。 |  | `src/bb-0.52-templates.json` |
 | No files yet. | 还没有文件。 |  | `src/bb-0.51-03.json` |
 | No folder | 无文件夹 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | No folders yet — create one from the New project dialog. | 还没有文件夹——请在“新建项目”对话框中创建。 | plugin tasks (text) | `src/bb-0.51-11.json` |
@@ -371,6 +381,7 @@
 | not resolved | 未解析 | ToolsView (label) | `src/bb-0.51-14.json` |
 | Not reviewed | 未审阅 |  | `src/bb-0.51-03.json` |
 | not running | 未运行 | ToolsView (text) | `src/bb-0.51-14.json` |
+| not scanned | 未扫描 |  | `src/bb-0.52-templates.json` |
 | Not scheduled | 未安排 | plugin automations (text) | `src/bb-0.51-03.json` |
 | Not sent · a newer message was sent after it | 未发送 · 之后已发送了更新的消息 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Not set up | 未设置 | plugin tailscale (title) | `src/bb-0.51-11.json` |
@@ -424,6 +435,7 @@
 | Official | 官方 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Offline | 离线 | ProjectDetailSettingsView, ProjectPathDialog, SettingsView +8 (text, disabledReason, label +1) | `src/bb-0.51-07.json` |
 | offline | 离线 |  | `src/bb-0.51-03.json` |
+| Offline · last seen just now | 离线 · 上次在线：刚刚 |  | `src/bb-0.52-templates.json` |
 | Old | 旧 | TimelineFileDiffBlock, plugin git (caption) | `src/bb-0.51-14.json` |
 | Old server copy | 旧服务器副本 | MachineSettingsView (title) | `src/bb-0.51-07.json` |
 | Oldest first | 最早的在前 | ToolsView (asc) | `src/bb-0.51-14.json` |
@@ -1001,17 +1013,5 @@
 | Provider usage could not be loaded. | 无法加载提供商用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Provider usage refresh failed | 刷新提供商用量失败 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Provider, model and reasoning | 提供商、模型和推理 | thread-and-compose (text) | `src/bb-0.51-08.json` |
-| Provider, model and reasoning (Ctrl + Shift + M) | 提供商、模型和推理（Ctrl + Shift + M） |  | `src/bb-0.51-03.json` |
-| Provider, model and reasoning (⇧ ⌘ M) | 提供商、模型和推理（⇧ ⌘ M） |  | `src/bb-0.51-03.json` |
-| Provider, model, and reasoning | 提供商、模型和推理 | plugin tasks (label) | `src/bb-0.51-11.json` |
-| Provider-independent durable memory for agents. We recommend disabling provider-native memory when using this plugin. | 与提供商无关的智能体持久记忆。使用此插件时，建议停用提供商自带的记忆功能。 | marketplace, plugin memory (description, manifest.description) | `src/bb-0.51-07.json` |
-| Providers | 提供商 | index, plugin theme-preview, thread-and-compose (aria-label, label) | `src/bb-0.51-12.json` |
-| Providers settings | 提供商设置 |  | `src/bb-0.51-03.json` |
-| Provisioned thread | 已初始化的对话 |  | `src/bb-0.51-03.json` |
-| Provisioning | 正在初始化 | plugin-frontend (compactLabel, label, text) | `src/bb-0.51-08.json` |
-| Provisioning thread | 正在初始化对话 |  | `src/bb-0.51-03.json` |
-| Provisioning thread failed | 对话初始化失败 |  | `src/bb-0.51-03.json` |
-| Provisioning thread interrupted | 对话初始化被中断 |  | `src/bb-0.51-03.json` |
-| Provisioning thread... | 正在初始化对话… |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

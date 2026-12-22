@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Project path must point to a project directory, not the filesystem root. | Der Projektpfad muss auf ein Projektverzeichnis zeigen, nicht auf das Wurzelverzeichnis des Dateisystems. | index (text) | `src/bb-0.50-03.json` |
+| Project settings | Projekteinstellungen | index, plugin thread-list (aria-label, text) | `src/bb-0.50-05.json` |
+| Project source has no commits. Create an initial commit before creating a worktree | Die Projektquelle hat keine Commits. Erstelle einen ersten Commit, bevor du einen Worktree anlegst |  | `src/bb-0.50-11.json` |
+| Project source unavailable | Projektquelle nicht verfügbar |  | `src/bb-0.50-11.json` |
+| Project Sources | Projektquellen |  | `src/bb-0.50-11.json` |
+| Project worktree counts on this machine | Anzahl der Projekt-Worktrees auf diesem Rechner | plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| Project: Agent chooses | Projekt: Agent entscheidet |  | `core.json` |
+| Project: All projects | Projekt: Alle Projekte |  | `core.json` |
+| Project: Loading projects… | Projekt: Projekte werden geladen… |  | `core.json` |
+| Project: No project | Projekt: Kein Projekt |  | `src/bb-0.50-11.json` |
+| Project: Personal | Projekt: Persönlich |  | `core.json` |
+| Project: Work in a project | Projekt: In einem Projekt arbeiten |  | `core.json` |
 | Projects | Projekte | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.50-15.json` |
 | Projects group tasks under a shared key prefix. | Projekte fassen Aufgaben unter einem gemeinsamen Schlüsselpräfix zusammen. | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Projects settings | Projekteinstellungen |  | `src/bb-0.50-11.json` |
@@ -308,6 +320,10 @@
 | Remove | Entfernen | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.50-15.json` |
 | Remove a connection and its stored headers | Verbindung und ihre gespeicherten Header entfernen | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Remove all | Alle entfernen | plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| Remove all archived threads | Alle archivierten Threads entfernen |  | `src/bb-0.52-templates.json` |
+| Remove all linked threads | Alle verknüpften Threads entfernen |  | `src/bb-0.52-templates.json` |
+| Remove all other instances | Alle anderen Instanzen entfernen |  | `src/bb-0.52-templates.json` |
+| Remove all unidentified sources | Alle nicht erkannten Quellen entfernen |  | `src/bb-0.52-templates.json` |
 | Remove anyway | Trotzdem entfernen | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.50-15.json` |
 | Remove attachment? | Anhang entfernen? | plugin tasks (title) | `src/bb-0.50-34.json` |
 | Remove attachments over the 25 MB limit before creating the task. | Entferne Anhänge über dem Limit von 25 MB, bevor du die Aufgabe erstellst. | plugin tasks (text) | `src/bb-0.50-34.json` |
@@ -648,6 +664,7 @@
 | Scan | Scannen | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Scan again | Erneut suchen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
 | Scan all | Alle scannen | plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| scan failed | Scan fehlgeschlagen |  | `src/bb-0.52-templates.json` |
 | Scan failed: | Scan fehlgeschlagen: | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Scan machine | Rechner scannen | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Scan or enter a code. | Scanne einen Code oder gib ihn ein. | plugin connect (text) | `src/bb-0.50-29.json` |
@@ -657,9 +674,11 @@
 | scan to open on another device | scannen, um es auf einem anderen Gerät zu öffnen |  | `src/bb-0.50-13.json` |
 | Scan with your phone's camera. | Scanne mit der Kamera deines Handys. | plugin connect (text) | `src/bb-0.50-29.json` |
 | Scanned | Gescannt | plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| scanned just now | gerade eben gescannt |  | `src/bb-0.52-templates.json` |
 | Scanning in the background. Large directories may take a few minutes. | Scan läuft im Hintergrund. Große Verzeichnisse können ein paar Minuten dauern. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Scanning this machine | Dieser Rechner wird gescannt | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Scanning… | Wird gescannt… | plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| scanning… | wird gescannt… |  | `src/bb-0.52-templates.json` |
 | Schedule | Zeitplan | plugin automations (iconLabel) | `src/bb-0.50-28.json` |
 | Schedule or manage recurring and one-shot BB agent or script automations. | Wiederkehrende und einmalige Automatisierungen von BB-Agents oder Skripten planen oder verwalten. |  | `src/bb-0.50-13.json` |
 | Schedule recurring and one-shot agent or script work. | Plant wiederkehrende und einmalige Arbeit von Agents oder Skripten. | marketplace, plugin automations (description, manifest.description) | `src/bb-0.50-26.json` |
@@ -774,9 +793,13 @@
 | Select a project… | Projekt auswählen… | ToolsView (text) | `src/bb-0.50-26.json` |
 | Select a provider. | Wähle einen Anbieter. | root-compose (message) | `src/bb-0.50-17.json` |
 | Select all | Alle auswählen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| Select all archived threads | Alle archivierten Threads auswählen |  | `src/bb-0.52-templates.json` |
 | Select all free | Alle kostenlosen auswählen |  | `src/bb-0.50-13.json` |
+| Select all linked threads | Alle verknüpften Threads auswählen |  | `src/bb-0.52-templates.json` |
 | Select all listed | Alle aufgeführten auswählen |  | `src/bb-0.50-13.json` |
+| Select all other instances | Alle anderen Instanzen auswählen |  | `src/bb-0.52-templates.json` |
 | Select all projects | Alle Projekte auswählen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| Select all unidentified sources | Alle nicht erkannten Quellen auswählen |  | `src/bb-0.52-templates.json` |
 | Select an environment. | Wähle eine Umgebung. | root-compose (text) | `src/bb-0.50-17.json` |
 | Select Anthropic login method: | Anmeldemethode für Anthropic wählen: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Select branch | Branch auswählen | PluginBranchPicker, plugin git (text) | `src/bb-0.50-17.json` |
@@ -984,28 +1007,5 @@
 | Show right panel (⌘ J) | Rechten Bereich anzeigen (⌘ J) |  | `src/bb-0.50-13.json` |
 | Show session cost, plan usage, and what's contributing to your limits | Sitzungskosten, Tarifnutzung und das, was zu deinen Limits beiträgt, anzeigen |  | `src/bb-0.50-13.json` |
 | Show setup guide | Einrichtungsleitfaden anzeigen | SettingsView (text) | `src/bb-0.50-21.json` |
-| Show short summaries for commands that read, list, or search files. Turn off to show command text and let you expand each command to view its output. | Kurze Zusammenfassungen für Befehle anzeigen, die Dateien lesen, auflisten oder durchsuchen. Ausschalten, um den Befehlstext zu zeigen und jeden Befehl zum Ansehen seiner Ausgabe aufklappen zu können. | SettingsView (description) | `src/bb-0.50-21.json` |
-| Show shortcut badges after holding Command or Control. | Tastenkürzel-Badges anzeigen, wenn Command oder Control gedrückt gehalten wird. | SettingsView (description) | `src/bb-0.50-21.json` |
-| Show source | Quelltext anzeigen | plugin inline-vis (text) | `src/bb-0.50-31.json` |
-| Show system notifications while bb is open in a browser. Each browser needs notification permission. | Systembenachrichtigungen anzeigen, solange bb in einem Browser geöffnet ist. Jeder Browser braucht die Berechtigung für Benachrichtigungen. | plugin push-notifications (description) | `src/bb-0.50-37.json` |
-| Show system notifications while the bb desktop app is running. | Systembenachrichtigungen anzeigen, solange die bb-Desktop-App läuft. | plugin push-notifications (description) | `src/bb-0.50-37.json` |
-| Show terminal | Terminal anzeigen | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
-| Show the branch's GitHub pull request in the Info tab | Den GitHub-Pull-Request des Branches im Tab „Info“ anzeigen |  | `src/bb-0.50-13.json` |
-| Show the chat count next to a project | Anzahl der Chats neben einem Projekt anzeigen |  | `src/bb-0.50-13.json` |
-| Show the git branch in a row | Git-Branch in einer Zeile anzeigen |  | `src/bb-0.50-13.json` |
-| Show the latest release notes as a compact preview on the Updates page. | Die neuesten Release Notes als kompakte Vorschau auf der Seite „Updates“ anzeigen. |  | `src/bb-0.50-13.json` |
-| Show the next question without submitting. | Die nächste Frage anzeigen, ohne zu senden. | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Show the previous question on a card with several questions. | Die vorherige Frage einer Karte mit mehreren Fragen anzeigen. | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Show the pull request's status, Mark ready and merge above the composer. | Status des Pull Requests, „Als bereit markieren“ und Mergen über dem Eingabefeld anzeigen. | plugin github-pr-status (description) | `src/bb-0.50-35.json` |
-| Show the reviewer's work | Arbeit des Reviewers anzeigen |  | `src/bb-0.50-13.json` |
-| Show thread info panel | Thread-Info-Bereich anzeigen |  | `src/bb-0.50-13.json` |
-| Show unhandled provider events | Unbehandelte Anbieter-Ereignisse anzeigen |  | `src/bb-0.50-13.json` |
-| Show value | Wert anzeigen | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
-| Show whether Keep Awake is enabled and which hosts it uses | Anzeigen, ob „Wach halten“ aktiviert ist und welche Hosts es verwendet | plugin keep-awake (summary) | `src/plugin-names.json` |
-| Show whether Tailscale Serve reaches this bb, and its address | Anzeigen, ob Tailscale Serve dieses bb erreicht, und seine Adresse | plugin tailscale (summary) | `src/bb-0.51.json` |
-| Show which loaded skills are unused and costing context | Anzeigen, welche geladenen Skills ungenutzt sind und Kontext kosten |  | `src/bb-0.50-13.json` |
-| Show who can use a connection, or switch it on or off for one project or thread | Zeigen, wer eine Verbindung nutzen kann, oder sie für ein Projekt oder einen Thread an- oder ausschalten | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Showing cached catalog results because the latest search failed. | Zeige zwischengespeicherte Katalogergebnisse, weil die letzte Suche fehlgeschlagen ist. |  | `src/bb-0.50-13.json` |
-| Showing variables for | Variablen werden angezeigt für | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

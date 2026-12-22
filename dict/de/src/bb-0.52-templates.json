@@ -218,5 +218,105 @@
   {
     "en": "More machines options",
     "de": "Optionen für weitere Rechner"
+  },
+  {
+    "en": "Last used just now",
+    "de": "Zuletzt verwendet: gerade eben"
+  },
+  {
+    "en": "Last moved just now",
+    "de": "Zuletzt verschoben: gerade eben"
+  },
+  {
+    "en": "scanned just now",
+    "de": "gerade eben gescannt"
+  },
+  {
+    "en": "Active threads",
+    "de": "Aktive Threads"
+  },
+  {
+    "en": "Source checkout path copied",
+    "de": "Pfad des Quell-Checkouts kopiert"
+  },
+  {
+    "en": "Dev data path copied",
+    "de": "Pfad der Entwicklungsdaten kopiert"
+  },
+  {
+    "en": "Could not copy source checkout path",
+    "de": "Pfad des Quell-Checkouts konnte nicht kopiert werden"
+  },
+  {
+    "en": "Could not copy dev data path",
+    "de": "Pfad der Entwicklungsdaten konnte nicht kopiert werden"
+  },
+  {
+    "en": "Select all archived threads",
+    "de": "Alle archivierten Threads auswählen"
+  },
+  {
+    "en": "Select all linked threads",
+    "de": "Alle verknüpften Threads auswählen"
+  },
+  {
+    "en": "Select all other instances",
+    "de": "Alle anderen Instanzen auswählen"
+  },
+  {
+    "en": "Select all unidentified sources",
+    "de": "Alle nicht erkannten Quellen auswählen"
+  },
+  {
+    "en": "Remove all archived threads",
+    "de": "Alle archivierten Threads entfernen"
+  },
+  {
+    "en": "Remove all linked threads",
+    "de": "Alle verknüpften Threads entfernen"
+  },
+  {
+    "en": "Remove all other instances",
+    "de": "Alle anderen Instanzen entfernen"
+  },
+  {
+    "en": "Remove all unidentified sources",
+    "de": "Alle nicht erkannten Quellen entfernen"
+  },
+  {
+    "en": "No files of 10 MB or more in archived threads.",
+    "de": "Keine Dateien ab 10 MB in archivierten Threads."
+  },
+  {
+    "en": "Delete thread from cold storage permanently",
+    "de": "Thread endgültig aus dem Kaltspeicher löschen"
+  },
+  {
+    "en": "Delete their databases, logs, and thread files. Source checkouts are kept. This can’t be undone.",
+    "de": "Ihre Datenbanken, Logs und Thread-Dateien löschen. Quell-Checkouts bleiben erhalten. Das kann nicht rückgängig gemacht werden."
+  },
+  {
+    "en": "It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "de": "Es hat nicht committete Änderungen, die beim Entfernen verloren gehen. Die Branches bleiben erhalten. Das kann nicht rückgängig gemacht werden."
+  },
+  {
+    "en": "They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "de": "Alle haben nicht committete Änderungen, die beim Entfernen verloren gehen. Ihre Branches bleiben erhalten. Das kann nicht rückgängig gemacht werden."
+  },
+  {
+    "en": "scanning…",
+    "de": "wird gescannt…"
+  },
+  {
+    "en": "scan failed",
+    "de": "Scan fehlgeschlagen"
+  },
+  {
+    "en": "not scanned",
+    "de": "nicht gescannt"
+  },
+  {
+    "en": "Offline · last seen just now",
+    "de": "Offline · zuletzt online gerade eben"
   }
 ]

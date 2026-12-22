@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin not found | Плагин не найден |  | `src/wave2-10.json` |
+| Plugin not found. | Плагин не найден. | ToolsView (message) | `src/wave2-03.json` |
+| Plugin pages | Страницы плагинов | CommandPaletteBody (group) | `src/bb-0.50.json` |
+| Plugin publishing skill | Навык публикации плагинов | plugin bb-guide (label) | `src/bb-0.51.json` |
+| Plugin removal failed | Не удалось удалить плагин | ToolsView (text) | `src/bb-0.50.json` |
+| Plugin removed from bb | Плагин убран из bb | ToolsView (text) | `src/wave2-10.json` |
+| Plugin returned an unexpected createSideChat response. | Плагин вернул неожиданный ответ createSideChat. | plugin side-chat (text) | `src/bb-0.50-plugins.json` |
+| Plugin RPC request failed | Ошибка RPC-запроса плагина | plugin-frontend, plugin git (message) | `src/bb-0.50.json` |
+| Plugin safe mode is off | Безопасный режим плагинов выключен | index (text) | `src/bb-0.50.json` |
+| Plugin safe mode is on | Безопасный режим плагинов включён | index (text) | `src/bb-0.50.json` |
+| Plugin settings | Настройки плагинов | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.50.json` |
+| Plugin settings saved | Настройки плагина сохранены |  | `src/wave2-10.json` |
 | Plugin source | Источник плагина | ToolsView (aria-label) | `src/batch2.json` |
 | Plugin submission skill | Навык публикации плагинов |  | `src/bb-0.50-plugins.json` |
 | Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или \_\_automatic\_\_ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин «Поле ввода». Ключ отключённого или удалённого плагина работает как \_\_automatic\_\_. Если ни один плагин поля ввода не включён, поле ввода не показывается. | index (text) | `src/bb-0.51.json` |
@@ -442,6 +454,10 @@
 | Remove | Убрать | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `core.json` |
 | Remove a connection and its stored headers | Удалить подключение и его сохранённые заголовки | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Remove all | Удалить все | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Remove all archived threads | Удалить все треды из архива |  | `src/bb-0.52-templates.json` |
+| Remove all linked threads | Удалить все связанные треды |  | `src/bb-0.52-templates.json` |
+| Remove all other instances | Удалить все другие экземпляры |  | `src/bb-0.52-templates.json` |
+| Remove all unidentified sources | Удалить все нераспознанные источники |  | `src/bb-0.52-templates.json` |
 | Remove anyway | Всё равно удалить | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.50.json` |
 | Remove attachment? | Убрать вложение? | plugin tasks (title) | `src/bb-0.50-plugins.json` |
 | Remove attachments over the 25 MB limit before creating the task. | Убери вложения больше 25 МБ, прежде чем создавать задачу. | plugin tasks (text) | `src/bb-0.50-plugins.json` |
@@ -791,6 +807,7 @@
 | Scan | Сканировать | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Scan again | Сканировать снова | OnboardingFirstRun (text) | `src/bb-0.50.json` |
 | Scan all | Сканировать все | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| scan failed | сканирование не удалось |  | `src/bb-0.52-templates.json` |
 | Scan failed: | Сканирование не удалось: | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Scan machine | Сканировать машину | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Scan or enter a code. | Отсканируй или введи код. | plugin connect (text) | `src/bb-0.50-plugins.json` |
@@ -800,9 +817,11 @@
 | scan to open on another device | отсканируй, чтобы открыть на другом устройстве |  | `src/wave2-07.json` |
 | Scan with your phone's camera. | Отсканируй камерой телефона. | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Scanned | Просканировано | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| scanned just now | просканировано только что |  | `src/bb-0.52-templates.json` |
 | Scanning in the background. Large directories may take a few minutes. | Сканирование в фоне. Большие папки могут занять несколько минут. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Scanning this machine | Сканирование этой машины | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Scanning… | Сканирование… | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| scanning… | сканирование… |  | `src/bb-0.52-templates.json` |
 | Schedule | Расписание | plugin automations (iconLabel) | `src/bb-0.50-plugins.json` |
 | Schedule or manage recurring and one-shot BB agent or script automations. | Планирование и управление периодическими и разовыми автоматизациями агентов или скриптов BB. |  | `src/wave6.json` |
 | Schedule recurring and one-shot agent or script work. | Планирует повторяющиеся и разовые запуски агентов и скриптов. | marketplace, plugin automations (description, manifest.description) | `core.json` |
@@ -924,9 +943,13 @@
 | Select a project… | Выбери проект… | ToolsView (text) | `src/wave2-10.json` |
 | Select a provider. | Выбери провайдера. | root-compose (message) | `src/wave2-10.json` |
 | Select all | Выбрать все | OnboardingFirstRun (text) | `src/pi-gateways.json` |
+| Select all archived threads | Выбрать все треды из архива |  | `src/bb-0.52-templates.json` |
 | Select all free | Выбрать все бесплатные |  | `src/pi-gateways.json` |
+| Select all linked threads | Выбрать все связанные треды |  | `src/bb-0.52-templates.json` |
 | Select all listed | Выбрать все перечисленные |  | `src/pi-gateways.json` |
+| Select all other instances | Выбрать все другие экземпляры |  | `src/bb-0.52-templates.json` |
 | Select all projects | Выбрать все проекты | OnboardingFirstRun (text) | `src/wave6.json` |
+| Select all unidentified sources | Выбрать все нераспознанные источники |  | `src/bb-0.52-templates.json` |
 | Select an environment. | Выбери окружение. | root-compose (text) | `src/wave2-07.json` |
 | Select Anthropic login method: | Выбери способ входа в Anthropic: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Select branch | Выбрать ветку | PluginBranchPicker, plugin git (text) | `src/wave2-01.json` |
@@ -984,28 +1007,5 @@
 | Sent to main thread | Отправлено в основной тред | plugin side-chat (text) | `src/bb-0.50-plugins.json` |
 | Sent to the agent just now | Отправлено агенту только что |  | `src/wave5.json` |
 | Sentry triage is re-running tests; LIN-482 is verifying. | Триаж Sentry перезапускает тесты; LIN-482 выполняет проверку. |  | `src/wave3.json` |
-| Serve ports are in use | Порты Serve заняты | plugin tailscale (title) | `src/bb-0.51.json` |
-| Server | Сервер | MachineSettingsView, SettingsView, index (text, server) | `src/wave5.json` |
-| Server (detected) | Сервер (автоопределение) |  | `src/bb-0.52-02.json` |
-| Server address | Адрес сервера | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.50.json` |
-| Server machine | Машина сервера | plugin docs (text) | `src/bb-0.50-plugins.json` |
-| Server move | Перенос сервера | SettingsView, thread-detail (label, title) | `src/wave5.json` |
-| Server move abandoned | Перенос сервера прерван | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
-| Server move cancelled | Перенос сервера отменён | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
-| Server move stopped | Перенос сервера остановлен | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
-| Server not reachable | Сервер недоступен | BrowserTabDeck (text) | `src/wave2-07.json` |
-| Server performance diagnostics | Диагностика производительности сервера | SettingsView, thread-detail (label, title) | `src/bb-0.50.json` |
-| Server profiles | Профили на сервере |  | `src/wave2-10.json` |
-| Server Switcher | Переключатель серверов |  | `src/wave6.json` |
-| Server switcher | Переключатель серверов | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51.json` |
-| Servers | Серверы | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/wave5.json` |
-| Service | Служба | ToolsView (text) | `src/batch4.json` |
-| Service URL | Адрес сервиса |  | `src/pi-gateways.json` |
-| Session cost | Стоимость сессии | thread-detail (text) | `src/bb-0.50.json` |
-| Session grant | Разрешение на сессию | thread-detail (text) | `src/wave2-07.json` |
-| Session grant: Network access | Разрешение на сессию: доступ к сети |  | `core.json` |
-| Session Mode: Build | Режим сессии: Сборка |  | `core.json` |
-| Session Mode: build | Режим сессии: build |  | `src/wave5.json` |
-| Session Mode: Bypass Permissions | Режим сессии: Обход разрешений |  | `src/wave6.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

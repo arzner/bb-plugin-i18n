@@ -131,6 +131,7 @@
 | Active | Aktiv | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.50-24.json` |
 | Active child thread: | Aktiver Unter-Thread: |  | `src/bb-0.50-05.json` |
 | Active child threads | Aktive Unter-Threads | thread-detail (text) | `src/bb-0.50-22.json` |
+| Active threads | Aktive Threads |  | `src/bb-0.52-templates.json` |
 | Active workflows | Aktive Workflows | plugin workflows (aria-label) | `src/bb-0.50-35.json` |
 | Activity | Aktivität | plugin tasks (aria-label, text) | `src/bb-0.50-33.json` |
 | Adaptive | Adaptiv |  | `src/bb-0.50-05.json` |
@@ -1011,6 +1012,5 @@
 | Codex provider | Codex-Anbieter | marketplace, plugin plugin-api-docs, plugin provider-codex (displayName, firstParty, manifest.name) | `src/bb-0.50-27.json` |
 | Codex provider plugin details | Details zum Plugin Codex provider |  | `src/bb-0.50-07.json` |
 | Codex provider routing changed; conversation history was preserved. | Routing des Codex-Anbieters geändert; der Verlauf der Unterhaltung bleibt erhalten. | plugin provider-codex (reason) | `src/bb-0.51.json` |
-| Codex receives the skills you pick as skills, ACP agents receive extra writable folders, omp and opencode models show which service runs them, and Codex's Ultrafast tier has its own icon. | Codex erhält die von dir gewählten Skills als Skills, ACP-Agents erhalten zusätzliche beschreibbare Ordner, Modelle von omp und opencode zeigen, welcher Dienst sie ausführt, und die Ultrafast-Stufe von Codex hat ein eigenes Symbol. |  | `src/bb-0.50-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

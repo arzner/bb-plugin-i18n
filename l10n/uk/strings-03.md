@@ -1,11 +1,17 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/uk/, build: npm run dict -->
 
-# uk review sheet: page 3 of 5
+# uk review sheet: page 3 of 6
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Inherited from | Успадковано від | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Inline code | Вбудований код | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Inline visualization page | Сторінка вбудованої візуалізації | plugin inline-vis (title) | `src/bb-0.51-09.json` |
+| Inline visualizations | Вбудовані візуалізації | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Вбудовані візуалізації HTML-файлів несуть із собою зображення, стилі, скрипти й медіа, на які посилаються, тож вони завантажуються, коли ти користуєшся bb через bb connect. Сторінка з багатьма або великими файлами з’являється довше. | SettingsView (description) | `src/bb-0.52-01.json` |
+| inline-vis code blocks | Блоки коду inline-vis |  | `src/bb-0.51-12.json` |
 | Input device | Пристрій введення | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 | Insert | Вставити | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
 | Inspect and change the sidebar thread list's layout preferences | Переглядати й змінювати налаштування вигляду списку тредів на бічній панелі | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
@@ -72,6 +78,7 @@
 | issued just now | видано щойно |  | `core.json` |
 | Issues | Задачі | plugin github (text) | `src/bb-0.51-09.json` |
 | It did not come back to bb | Не повернулося в bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | У ньому є незакомічені зміни, їх буде втрачено під час видалення. Гілки збережуться. Це не можна скасувати. |  | `src/bb-0.52-templates.json` |
 | It is locked, which usually means a tool or agent still relies on it. | Воно заблоковане, що зазвичай означає, що інструмент чи агент досі на нього покладається. | plugin storage-retention (locked) | `src/bb-0.51-09.json` |
 | It is no longer a worktree of this repository | Воно більше не є робочим деревом цього репозиторію | plugin storage-retention (notWorktree) | `src/bb-0.51-09.json` |
 | It may have been removed by an edit or hidden by a context clear. | Можливо, його прибрало редагування або приховало очищення контексту. | thread-detail (description) | `src/bb-0.51-03.json` |
@@ -134,9 +141,11 @@
 | Large files in archived threads | Великі файли в архівованих тредах | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Large-file cleanup started in the background. | Очищення великих файлів запущено у фоні. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Last active | Остання активність | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
+| Last moved just now | Останнє перенесення: щойно |  | `src/bb-0.52-templates.json` |
 | last seen Yesterday | була в мережі вчора |  | `core.json` |
 | Last update failed | Останнє оновлення не вдалося | SettingsView (reason) | `src/bb-0.51-03.json` |
 | Last used | Востаннє використано | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Last used just now | Востаннє використано щойно |  | `src/bb-0.52-templates.json` |
 | Later version | У наступній версії | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | Агента, що відповів останнім, не можна сповістити | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Latest unknown | Остання версія невідома | update-state (label) | `src/bb-0.51-03.json` |
@@ -631,6 +640,7 @@
 | No files match filter | Немає файлів, що відповідають фільтру | plugin git (collapseAllDisabledReason) | `src/bb-0.52-04.json` |
 | No files match search. | Немає файлів, що відповідають пошуку. | ThreadInfoEntries (message) | `src/bb-0.51-04.json` |
 | No files match your search. | Немає файлів, що відповідають пошуку. | NewTabPage (message) | `src/bb-0.51-04.json` |
+| No files of 10 MB or more in archived threads. | В архівованих тредах немає файлів від 10 МБ. |  | `src/bb-0.52-templates.json` |
 | No folder | Без теки | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No folders yet — create one from the New project dialog. | Тек поки немає — створи теку в діалозі нового проєкту. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No git remote | Немає віддаленого git | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
@@ -750,6 +760,7 @@
 | Not now | Не зараз | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
 | not resolved | не визначено | ToolsView (label) | `src/bb-0.51-07.json` |
 | not running | не запущено | ToolsView (text) | `src/bb-0.51-07.json` |
+| not scanned | не проскановано |  | `src/bb-0.52-templates.json` |
 | Not scheduled | Не заплановано | plugin automations (text) | `src/bb-0.52-04.json` |
 | Not sent · a newer message was sent after it | Не надіслано · після нього надіслали новіше повідомлення | thread-detail (text) | `src/bb-0.51-04.json` |
 | Not set up | Не налаштовано | plugin tailscale (title) | `src/bb-0.51-09.json` |
@@ -794,6 +805,7 @@
 | Official | Офіційні | SettingsView (text) | `src/bb-0.51-04.json` |
 | Offline | Не в мережі | ProjectDetailSettingsView, ProjectPathDialog, SettingsView +8 (text, disabledReason, label +1) | `src/bb-0.51-04.json` |
 | offline | не в мережі |  | `src/bb-0.52-05.json` |
+| Offline · last seen just now | Не в мережі · була в мережі щойно |  | `src/bb-0.52-templates.json` |
 | Old | Старе | TimelineFileDiffBlock, plugin git (caption) | `src/bb-0.51-04.json` |
 | Old server copy | Стара копія сервера | MachineSettingsView (title) | `src/bb-0.51-04.json` |
 | Oldest first | Спершу старі | ToolsView (asc) | `src/bb-0.51-04.json` |
@@ -1004,17 +1016,5 @@
 | Pausing | Призупинення | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 | Pay as you go | Оплата за використання | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | PDF preview | Перегляд PDF | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
-| PDF viewer | Переглядач PDF | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
-| Per-run agent concurrency | Паралельність агентів на запуск | plugin workflows (label) | `src/bb-0.51-11.json` |
-| Permanently delete a thread in cold storage | Остаточно видалити тред із холодного сховища | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
-| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | Остаточно видаляти файли після архівування, зокрема для вже архівованих тредів. Розмови й вивантажені вкладення зберігаються. Закріплені треди пропускаються. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Permanently, after this long in the archive. | Остаточно, після такого часу в архіві. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
-| Permission denied | Доступ заборонено | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission denied: | Доступ заборонено: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted | Надання доступу перервано | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted: | Надання доступу перервано: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted | Доступ надано | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted for this session | Доступ надано на цей сеанс |  | `core.json` |
-| Permission granted for this turn | Доступ надано на цей хід |  | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
