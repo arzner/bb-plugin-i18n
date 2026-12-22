@@ -13,7 +13,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   branch from <branch>"), the Info panel's Git status ("Even with
   <branch>", "2 ahead of <branch>", "1 behind <branch>", "2 ahead, 1
   behind <branch>") and the Commit changes dialog's ("2 ahead, 1 behind
-  relative to <branch>", "2 ahead", "1 behind" without a base), the
+  relative to <branch>"; its helper's forms without a base, "2 ahead",
+  "1 behind", as well), the
   sidebar's machine alert ("<machine> is offline", "<machine> cleanup
   failed", the name quoted like the sidebar's other hints), Settings → Updates with one machine
   ("<machine> is offline.") and the description of the dialog that
@@ -27,7 +28,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 - Glossaries: ahead / behind / even with, a branch against its merge base.
 - `templates-excluded.json`: the branch picker's "Current ({})",
   "Checkout: {}" and "New branch from: {}" move to a group of their own,
-  labels bb renders in pieces with an exact entry for the prefix.
+  labels bb renders in pieces, the prefix translated like any label.
 
 ## 0.12.76 (bb 0.52.0)
 
