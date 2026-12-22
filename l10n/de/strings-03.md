@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to send message | Nachricht konnte nicht gesendet werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to send message. | Nachricht konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to send queued message | Nachricht aus der Warteschlange konnte nicht gesendet werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to send queued message. | Nachricht aus der Warteschlange konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
@@ -1011,5 +1010,6 @@
 | Mobile bb preview: a prompt asks for a task management system, and the agent builds it as a plugin | Mobile bb-Vorschau: Ein Prompt verlangt nach einer Aufgabenverwaltung, und der Agent baut sie als Plugin |  | `src/bb-0.50-10.json` |
 | Mobile notifications | Mobile Benachrichtigungen | plugin push-notifications (label) | `src/bb-0.50-37.json` |
 | Mobile pairing code | Kopplungscode für das Mobilgerät | plugin connect (aria-label, label) | `src/bb-0.50-29.json` |
+| Mock CLI Traffic | CLI-Verkehr simulieren |  | `src/bb-0.50-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

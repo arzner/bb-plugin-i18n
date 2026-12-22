@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Stop | Detener | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
 | Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | Detiene los agentes que llevan inactivos este tiempo para liberar memoria. Los hilos conservan su historial y siguen con tu próximo mensaje. Se comprueba cada 5 minutos. | SettingsView (description) | `src/bb-0.51-06.json` |
 | Stop all and move | Detener todo y trasladar | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
 | Stop and add text | Detener y añadir texto | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |

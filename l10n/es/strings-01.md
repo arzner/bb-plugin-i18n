@@ -375,7 +375,6 @@
 | Automation updated | Automatización actualizada | plugin automations (text) | `src/bb-0.52-04.json` |
 | Automations | Automatizaciones | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.51-01.json` |
 | Automations panel options | Opciones del panel de automatizaciones |  | `src/bb-0.52-05.json` |
-| availability: 'fixed' creates one pinned, non-closable destination per owner and tab id. availability: 'action' adds a launcher for closable instances; only actions accept run, default params and persisted instance params. Identical params focus the existing instance; different params open siblings. useVisible controls the fixed tab or launcher, never existing action instances. Hooks and components run in plugin scope with crash isolation. | *kept in English on purpose* | plugin plugin-api-docs (reference) | `src/bb-0.52-extractor.json` |
 | Available | Disponible | ToolsView, plugin workflows (text) | `src/bb-0.51-01.json` |
 | Available in | Disponible en | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | Disponible bajo demanda | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -1015,5 +1014,6 @@
 | Couldn't load skills.sh. | No se pudo cargar skills.sh. | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load surrounding context. | No se pudo cargar el contexto circundante. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 | Couldn't load tasks | No se pudieron cargar las tareas | plugin tasks (title) | `src/bb-0.51-08.json` |
+| Couldn't load the changelog. | No se pudieron cargar las novedades. | SettingsView (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

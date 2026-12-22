@@ -1165,8 +1165,10 @@ export function main(args = process.argv.slice(2), { root = REPOSITORY, log = (l
         .map((entry) => ({ tier: tierOf(entry), ...entry }))
         .sort((left, right) => left.tier - right.tier || (left.en < right.en ? -1 : 1));
       const tiers = Object.entries(Object.groupBy(todo, (entry) => entry.tier));
+      // Tier 4 stays English on purpose (#160): listed, not open work.
+      const note = (tier) => (tier === "4" ? " (developer plugins, English on purpose)" : "");
       log(
-        `todo ${values.todo}: ${tiers.map(([tier, rows]) => `tier ${tier}: ${rows.length}`).join(", ")}`,
+        `todo ${values.todo}: ${tiers.map(([tier, rows]) => `tier ${tier}: ${rows.length}${note(tier)}`).join(", ")}`,
       );
       const body = JSON.stringify(todo, null, 1) + "\n";
       if (values.out) writeFileSync(values.out, body);

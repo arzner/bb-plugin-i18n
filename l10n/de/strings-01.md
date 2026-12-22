@@ -474,7 +474,6 @@
 | Automations | Automatisierungen | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.50-04.json` |
 | Automations panel options | Optionen des Automatisierungsbereichs |  | `src/bb-0.50-06.json` |
 | Automations plugin details | Details zum Plugin Automations |  | `src/bb-0.50-06.json` |
-| availability: 'fixed' creates one pinned, non-closable destination per owner and tab id. availability: 'action' adds a launcher for closable instances; only actions accept run, default params and persisted instance params. Identical params focus the existing instance; different params open siblings. useVisible controls the fixed tab or launcher, never existing action instances. Hooks and components run in plugin scope with crash isolation. | *kept in English on purpose* | plugin plugin-api-docs (reference) | `src/bb-0.52-extractor.json` |
 | Available | Verfügbar | ToolsView, plugin workflows (text) | `src/bb-0.50-26.json` |
 | Available in | Verfügbar in | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | Bei Bedarf verfügbar | thread-detail (text) | `src/bb-0.50-22.json` |
@@ -1012,5 +1011,6 @@
 | Collapse machine status | Rechnerstatus einklappen | thread-detail (collapseLabel) | `src/bb-0.50-22.json` |
 | Collapse parent thread | Übergeordneten Thread einklappen | thread-detail (collapseLabel) | `src/bb-0.50-22.json` |
 | Collapse Personal section | Abschnitt „Persönlich“ einklappen |  | `core.json` |
+| Collapse Pinned section | Abschnitt „Angeheftet“ einklappen |  | `core.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

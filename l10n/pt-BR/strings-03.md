@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Invalid custom theme name | Nome de tema personalizado inválido | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | Destino de diff inválido | index (text) | `src/bb-0.51-03.json` |
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | Link de Documentos inválido. Esperado um cofre e um caminho Markdown ou HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | Nome de branch Git inválido | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
@@ -1015,5 +1014,6 @@
 | Plugin publishing skill | Habilidade de publicação de plugins | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Plugin removal failed | Falha ao remover o plugin | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin removed from bb | Plugin removido do bb | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin returned an unexpected createSideChat response. | O plugin retornou uma resposta inesperada de createSideChat. | plugin side-chat (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -51,7 +51,7 @@ generated from the dictionary files named in the column File by
 | Strings | Count |
 |---|---|
 | translated | 4872 |
-| kept in English on purpose | 53 |
+| kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not resume the machine. |
-| [2](strings-02.md) | Could not revoke that device. | Install Tailscale |
-| [3](strings-03.md) | Install Tailscale on the machine running… | Plan Mode |
-| [4](strings-04.md) | Plan mode active | Source not found. Check the marketplace… |
-| [5](strings-05.md) | Source profile | ⚡ agent |
+| [1](strings-01.md) | % left | Could not revoke that device. |
+| [2](strings-02.md) | Could not save the keys. | Install Tailscale on the machine running… |
+| [3](strings-03.md) | Install Tailscale on this server's machi… | Plan mode active |
+| [4](strings-04.md) | Plan ready for review | Source profile |
+| [5](strings-05.md) | Source unavailable. Try again. | ⚡ agent |
 
 ## Templates
 

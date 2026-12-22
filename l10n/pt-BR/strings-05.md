@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Stays on if bb stops or this plugin is turned off. Remove turns it off. | Continua ativo se o bb parar ou este plugin for desativado. Remover o desativa. | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Steer | Guiar | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
 | Steer current run (Enter) | Guiar a execução atual (Enter) |  | `core.json` |
 | Steer failed | Falha ao guiar | thread-detail (text) | `src/bb-0.51-06.json` |

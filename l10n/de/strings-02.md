@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Collapse Pinned section | Abschnitt „Angeheftet“ einklappen |  | `core.json` |
 | Collapse prompt box | Prompt-Feld einklappen | plugin composer (aria-label) | `src/bb-0.50-28.json` |
 | Collapse provider usage | Nutzung des Anbieters einklappen | plugin provider-usage (aria-label) | `src/bb-0.50-32.json` |
 | Collapse queued messages | Nachrichten in der Warteschlange einklappen | QueuedMessagesList (label) | `src/bb-0.50-19.json` |
@@ -1010,5 +1009,6 @@
 | Failed to restore workspace. | Arbeitsbereich konnte nicht wiederhergestellt werden. |  | `src/bb-0.50-02.json` |
 | Failed to retry the turn. | Runde konnte nicht wiederholt werden. | thread-and-compose (errorMessage) | `src/bb-0.52-01.json` |
 | Failed to run environment action. | Umgebungsaktion konnte nicht ausgeführt werden. |  | `src/bb-0.50-08.json` |
+| Failed to send message | Nachricht konnte nicht gesendet werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

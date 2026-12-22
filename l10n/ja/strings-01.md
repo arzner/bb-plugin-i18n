@@ -375,7 +375,6 @@
 | Automation updated | オートメーションを更新しました | plugin automations (text) | `src/bb-0.52-03.json` |
 | Automations | オートメーション | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.51-01.json` |
 | Automations panel options | 「オートメーション」パネルのオプション |  | `src/bb-0.52-04.json` |
-| availability: 'fixed' creates one pinned, non-closable destination per owner and tab id. availability: 'action' adds a launcher for closable instances; only actions accept run, default params and persisted instance params. Identical params focus the existing instance; different params open siblings. useVisible controls the fixed tab or launcher, never existing action instances. Hooks and components run in plugin scope with crash isolation. | *kept in English on purpose* | plugin plugin-api-docs (reference) | `src/bb-0.52-extractor.json` |
 | Available | 利用可能 | ToolsView, plugin workflows (text) | `src/bb-0.51-01.json` |
 | Available in | 利用範囲 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | オンデマンドで利用可能 | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -1013,5 +1012,6 @@
 | Could not read the folder's branch | フォルダーのブランチを読み取れませんでした | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
 | Could not refresh: | 更新できませんでした： | plugin workflows (text) | `src/bb-0.51-07.json` |
 | Could not resume the machine. | マシンを再開できませんでした。 | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not revoke that device. | そのデバイスを取り消せませんでした。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

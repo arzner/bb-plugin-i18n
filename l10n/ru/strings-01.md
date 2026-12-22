@@ -491,7 +491,6 @@
 | Automation updated | Автоматизация обновлена | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Automations | Автоматизации | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `core.json` |
 | Automations panel options | Параметры панели автоматизаций |  | `src/wave2-07.json` |
-| availability: 'fixed' creates one pinned, non-closable destination per owner and tab id. availability: 'action' adds a launcher for closable instances; only actions accept run, default params and persisted instance params. Identical params focus the existing instance; different params open siblings. useVisible controls the fixed tab or launcher, never existing action instances. Hooks and components run in plugin scope with crash isolation. | *kept in English on purpose* | plugin plugin-api-docs (reference) | `src/bb-0.52-extractor.json` |
 | Available | Доступно | ToolsView, plugin workflows (text) | `src/batch2.json` |
 | Available in | Доступно в | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | Доступно по запросу | thread-detail (text) | `src/wave6.json` |
@@ -1014,5 +1013,6 @@
 | Code | *kept in English on purpose* | plugin-frontend, thread-and-compose (text) | `src/wave2-08.json` |
 | Code \& Reviews | Код и ревью | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Code block | Блок кода | plugin tasks (label) | `src/bb-0.50-plugins.json` |
+| Code expired | Срок действия кода истёк | SettingsView, plugin connect (text) | `src/batch2.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Marking pull request ready | Пометка пул-реквеста как готового | plugin github-pr-status (loading) | `src/wave2-09.json` |
 | Marking... | Отмечаю... | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
 | Match case | Учитывать регистр | ThreadTerminalView (aria-label) | `src/bb-0.50.json` |
 | Math.abs(dx) \|\| chromeRect === null \|\| y | *kept in English on purpose* |  | `src/wave2-09.json` |
@@ -919,7 +918,6 @@
 | Plugin | Плагин | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `core.json` |
 | Plugin action failed | Не удалось выполнить действие плагина | plugin-frontend (text) | `src/bb-0.50.json` |
 | Plugin API Tester | Тестер API плагинов | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `core.json` |
-| Plugin API Tester is active | Тестер API плагинов активен | plugin plugin-api-tester (text) | `core.json` |
 | Plugin authoring skill | Навык создания плагинов | plugin bb-guide (label) | `src/bb-0.50-plugins.json` |
 | Plugin cache is already clean | Кеш плагинов уже чист | index (text) | `src/bb-0.50.json` |
 | Plugin categories | Категории плагинов | ToolsView (aria-label) | `src/bb-0.50.json` |
@@ -1015,5 +1013,7 @@
 | Previous | Назад | plugin automations, plugin plugin-api-docs (text) | `src/batch2.json` |
 | Previous image | Предыдущее изображение | plugin-sdk-thread-members (aria-label) | `src/batch2.json` |
 | Previous match | Предыдущее совпадение | BrowserTabDeck, ThreadTerminalView (aria-label, label) | `src/batch3.json` |
+| Previous New tab item | Предыдущий элемент «Новой вкладки» | app-command-metadata (text) | `src/wave5.json` |
+| Previous over the list | Предыдущий в списке |  | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

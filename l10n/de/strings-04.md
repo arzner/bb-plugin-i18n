@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Mock CLI Traffic | CLI-Verkehr simulieren |  | `src/bb-0.50-10.json` |
 | Modal app name | Name der Modal-App | plugin environment-modal-sandbox (label) | `src/bb-0.50-35.json` |
 | Modal image ID | Modal-Image-ID | plugin environment-modal-sandbox (text, label) | `src/bb-0.50-30.json` |
 | Modal Sandbox \[Experimental\] | Modal Sandbox \[Experimentell\] | marketplace, plugin environment-modal-sandbox, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/plugin-names.json` |
@@ -796,7 +795,6 @@
 | Plugin | *same as English* | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.50-26.json` |
 | Plugin action failed | Plugin-Aktion fehlgeschlagen | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | Plugin API Tester | Plugin-API-Tester | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/plugin-names.json` |
-| Plugin API Tester is active | Plugin-API-Tester ist aktiv | plugin plugin-api-tester (text) | `src/plugin-names.json` |
 | Plugin authoring skill | Skill zum Erstellen von Plugins | plugin bb-guide (label) | `src/bb-0.50-35.json` |
 | Plugin cache is already clean | Der Plugin-Cache ist bereits sauber | index (text) | `src/bb-0.50-03.json` |
 | Plugin categories | Plugin-Kategorien | ToolsView (aria-label) | `src/bb-0.50-25.json` |
@@ -1012,5 +1010,7 @@
 | Provisioning | Bereitstellung | plugin-frontend (compactLabel, label, text) | `src/bb-0.50-17.json` |
 | Provisioning thread | Thread wird bereitgestellt |  | `src/bb-0.50-11.json` |
 | Provisioning thread failed | Bereitstellung des Threads fehlgeschlagen |  | `src/bb-0.50-11.json` |
+| Provisioning thread interrupted | Bereitstellung des Threads unterbrochen |  | `src/bb-0.50-11.json` |
+| Provisioning thread... | Thread wird bereitgestellt… |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

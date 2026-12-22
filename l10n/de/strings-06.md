@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Skills | *same as English* | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.50-21.json` |
-| Skills options | Skill-Optionen |  | `src/bb-0.50-13.json` |
 | Skip | Überspringen | SidebarUpdatesBadge (text) | `src/bb-0.51.json` |
 | Skip attachments and open task | Anhänge überspringen und Aufgabe öffnen | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Skip notifications for the thread you're viewing | Keine Benachrichtigungen für den Thread, den du gerade ansiehst |  | `src/bb-0.50-21.json` |
@@ -557,7 +555,6 @@
 | Thread Content | Thread-Inhalte | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Thread context | Thread-Kontext | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.50-17.json` |
 | Thread context before sending | Thread-Kontext vor dem Senden | thread-detail (ariaLabel) | `src/bb-0.50-23.json` |
-| Thread context card | Thread-Kontextkarte | plugin plugin-api-docs (title) | `src/bb-0.50-21.json` |
 | Thread defaults | Thread-Standards | ProjectDetailSettingsView (title) | `src/bb-0.50-18.json` |
 | Thread deleted | Thread gelöscht | index (title) | `src/bb-0.50-04.json` |
 | Thread deleted from cold storage | Thread aus dem Kaltspeicher gelöscht | plugin storage-retention (text) | `src/bb-0.51.json` |
@@ -590,7 +587,6 @@
 | Thread outline | Thread-Gliederung | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51.json` |
 | Thread restored | Thread wiederhergestellt | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Thread rollback failed | Zurücksetzen des Threads fehlgeschlagen |  | `src/bb-0.50-14.json` |
-| Thread row metadata | Metadaten der Thread-Zeile | plugin plugin-api-docs (title) | `src/bb-0.50-37.json` |
 | Thread search results | Ergebnisse der Thread-Suche |  | `src/bb-0.50-14.json` |
 | Thread starting | Thread wird gestartet | index (title) | `src/bb-0.50-04.json` |
 | Thread stopping | Thread wird gestoppt | index (title) | `src/bb-0.50-04.json` |
@@ -1007,5 +1003,9 @@
 | Walk through agent detection and adding projects again. | Agent-Erkennung und das Hinzufügen von Projekten noch einmal durchlaufen. |  | `src/bb-0.50-14.json` |
 | Walk through connecting an agent, adding projects, plugins, and devices again. | Das Verbinden eines Agents und das Hinzufügen von Projekten, Plugins und Geräten noch einmal durchlaufen. | SettingsView (description) | `src/bb-0.50-21.json` |
 | warm | bereit | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
+| Warm retro earth tones | Warme Retro-Erdtöne | index (description) | `src/bb-0.50-04.json` |
+| Warm worktrees | Vorbereitete Worktrees | plugin environment-git-worktree (label, title) | `src/bb-0.51.json` |
+| Warm worktrees, multi-folder projects, and new agents | Vorbereitete Worktrees, Projekte mit mehreren Ordnern und neue Agents | SettingsView (headline) | `src/bb-0.51.json` |
+| Warn when offline | Warnen, wenn offline | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

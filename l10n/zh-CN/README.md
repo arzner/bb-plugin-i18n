@@ -50,8 +50,8 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6091 |
-| kept in English on purpose | 6 |
+| translated | 6088 |
+| kept in English on purpose | 5 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command expires in |
-| [2](strings-02.md) | Command finished without reporting succe… | Failed to update pull request |
-| [3](strings-03.md) | Failed to update queued message | Move server here |
-| [4](strings-04.md) | Move steps | Ran subagent: |
-| [5](strings-05.md) | Ran tool | Star |
-| [6](strings-06.md) | Star current draft | Workflow |
-| [7](strings-07.md) | Workflow file inside the origin folder;… | 🧠 Extended |
+| [1](strings-01.md) | % left | Command finished without reporting succe… |
+| [2](strings-02.md) | Command Line | Failed to update queued message |
+| [3](strings-03.md) | Failed to update queued message. | Move steps |
+| [4](strings-04.md) | Move the bb server to another machine fr… | Ran tool manage\_task |
+| [5](strings-05.md) | Ran tool read\_file | Star draft |
+| [6](strings-06.md) | Star on GitHub | Workflow run not found. |
+| [7](strings-07.md) | Workflow running | 🧠 Extended |
 
 ## Templates
 

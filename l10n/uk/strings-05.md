@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Steer when ready (Enter) | Скерувати, коли буде готово (Enter) |  | `core.json` |
 | Stop | Зупинити | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
 | Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | Зупиняти агентів, що простоюють стільки часу, щоб звільнити пам’ять. Треди зберігають історію й продовжують з твого наступного повідомлення. Перевіряється кожні 5 хвилин. | SettingsView (description) | `src/bb-0.51-06.json` |
 | Stop all and move | Зупинити все й перенести | MachineRenameDialog (text) | `src/bb-0.51-06.json` |

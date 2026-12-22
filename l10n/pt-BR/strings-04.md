@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plugin returned an unexpected createSideChat response. | O plugin retornou uma resposta inesperada de createSideChat. | plugin side-chat (text) | `src/bb-0.51-09.json` |
 | Plugin RPC request failed | Falha na requisição RPC do plugin | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
 | Plugin safe mode is off | O modo seguro de plugins está desativado | index (text) | `src/bb-0.51-05.json` |
 | Plugin safe mode is on | O modo seguro de plugins está ativado | index (text) | `src/bb-0.51-05.json` |
@@ -1007,5 +1006,6 @@
 | Status | *same as English* | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
 | Status unavailable | Status indisponível | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | Stay until limit | Até o limite | plugin account-pool (stay) | `src/bb-0.52-04.json` |
+| Stays on if bb stops or this plugin is turned off. Remove turns it off. | Continua ativo se o bb parar ou este plugin for desativado. Remover o desativa. | plugin tailscale (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

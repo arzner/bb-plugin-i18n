@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Code expired | Срок действия кода истёк | SettingsView, plugin connect (text) | `src/batch2.json` |
 | Code expired, start again. | Код истёк, начни заново. | plugin account-pool (message) | `src/bb-0.50-plugins.json` |
 | Code expires in | Код истекает через | SettingsView, plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Code mode and direct tools | Код и напрямую | plugin bb-harness (experimental\_optionLabels) | `src/bb-0.52-harness.json` |
@@ -1011,5 +1010,6 @@
 | Failed to load HTML preview. | Не удалось загрузить HTML-предпросмотр. | FilePreview (message) | `src/wave2-08.json` |
 | Failed to load message | Не удалось загрузить сообщение | thread-detail (text) | `src/bb-0.50.json` |
 | Failed to load models | Не удалось загрузить модели | thread-and-compose (text) | `src/wave2-05.json` |
+| Failed to load PDF: | Не удалось загрузить PDF: | plugin pdf-preview (text) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

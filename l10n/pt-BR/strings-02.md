@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Couldn't load surrounding context. | Não foi possível carregar o contexto ao redor. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 | Couldn't load tasks | Não foi possível carregar as tarefas | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't load the changelog. | Não foi possível carregar as novidades. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load the installed plugin. | Não foi possível carregar o plugin instalado. | ToolsView (message) | `src/bb-0.51-02.json` |
@@ -1012,5 +1011,6 @@
 | Interrupted while editing | Interrompido ao editar |  | `core.json` |
 | Interrupted while renaming | Interrompido ao renomear |  | `core.json` |
 | Interrupted workflow: | Fluxo de trabalho interrompido: | thread-detail (text) | `src/bb-0.51-03.json` |
+| Invalid custom theme name | Nome de tema personalizado inválido | index (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

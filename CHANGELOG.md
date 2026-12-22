@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.76 (bb 0.52.0)
+## 0.12.78 (bb 0.52.0)
 
 - `npm run strings` reads the descriptions of bb's built-in commands from
   bb's server (#326): the `description` of an object with `source:
@@ -22,13 +22,14 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   (+23 −0, templates +4 −0); the 2 command descriptions, bb harness's
   description of idle compaction and its providers "Claude through
   Account Pooler", "ChatGPT through Account Pooler" and "Google AI Ultra
-  plan" were translated already and are no runtime strings any more.
+  plan" were translated already and are no runtime strings any more. The
+  Plugin API docs' reference text it adds stays English like the rest of
+  the developer plugins (tier 4, #339), with no entry.
 - bb harness's sign-ins with a subscription, in all nine languages:
   "OpenAI (ChatGPT subscription)", "Kimi Code (subscription)", "Meta (Muse
   subscription)" and "xAI (Grok/X subscription)" («OpenAI (подписка
   ChatGPT)», „Kimi Code (Abo)“); "Anthropic (Claude Pro/Max)", "OpenAI
-  (ChatGPT Plus/Pro)" and "GitHub Copilot" stay as written, and so does the
-  Plugin API docs' reference text over 400 characters. bb harness's server
+  (ChatGPT Plus/Pro)" and "GitHub Copilot" stay as written. bb harness's server
   gives its settings page these names as the labels of a provider's sign-in
   methods, which bb 0.52.0's page does not show yet.
 - The description of mcp-gateway's agent tool `bb_mcp_update_connection`
@@ -44,6 +45,22 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   240 characters a template is matched against, are excluded with their
   reasons (`dict/source/templates-excluded.json`).
 - Glossaries: a provider's sign-in with a subscription, in every language.
+
+## 0.12.76 (bb 0.52.0)
+
+- The developer plugins (Plugin API docs, Theme Preview, Plugin API
+  Tester, tier 4 of `npm run strings -- --todo`) stay English in every
+  language, on purpose (#160). The README and `docs/RELEASE.md` say so,
+  and the `--todo` summary and the template warning mark tier 4 as English
+  on purpose, so a release does not treat it as open work. ru, de and
+  zh-CN drop the three entries they had only for those plugins ("Thread
+  context card" and "Thread row metadata", headings of the Plugin API
+  docs, and "Plugin API Tester is active"); the other languages never had
+  them. A label the developer plugins share with bb or another plugin is
+  translated there as before, and "On this page" stays in all nine
+  languages: without it the template "On {name}" would give Theme Preview
+  a half-English heading.
+
 
 ## 0.12.75 (bb 0.52.0)
 

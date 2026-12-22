@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Provisioning thread interrupted | Bereitstellung des Threads unterbrochen |  | `src/bb-0.50-11.json` |
-| Provisioning thread... | Thread wird bereitgestellt… |  | `src/bb-0.50-11.json` |
 | Proxied | Über Proxy | plugin account-pool (label) | `src/bb-0.50-35.json` |
 | Public on the internet (Funnel is on) | Öffentlich im Internet (Funnel ist an) | plugin tailscale (title) | `src/bb-0.51.json` |
 | Published | Veröffentlicht | ToolsView (recently-added) | `src/bb-0.50-25.json` |
@@ -1007,5 +1005,7 @@
 | Skill install did not finish | Skill-Installation wurde nicht abgeschlossen | index (text) | `src/bb-0.50-04.json` |
 | Skill name | Name des Skills | plugin skills (label) | `src/bb-0.50-26.json` |
 | Skill not found. | Skill nicht gefunden. | plugin skills (message) | `src/bb-0.50-26.json` |
+| Skills | *same as English* | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.50-21.json` |
+| Skills options | Skill-Optionen |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

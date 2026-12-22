@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Could not revoke that device. | そのデバイスを取り消せませんでした。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not save the keys. | キーを保存できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not save the name. Try again. | 名前を保存できませんでした。もう一度お試しください。 | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
 | Could not save this setting | この設定を保存できませんでした | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
@@ -1011,5 +1010,6 @@
 | Install from source | ソースからインストール | ToolsView (label) | `src/bb-0.51-03.json` |
 | Install link copied | インストールリンクをコピーしました | plugin connect (successMessage) | `src/bb-0.52-03.json` |
 | Install Tailscale | Tailscale をインストール | plugin tailscale (title) | `src/bb-0.51-08.json` |
+| Install Tailscale on the machine running this bb server, then sign in. | この bb サーバーを実行しているマシンに Tailscale をインストールしてから、サインインしてください。 | plugin tailscale (body) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

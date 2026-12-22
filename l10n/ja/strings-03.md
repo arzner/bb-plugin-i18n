@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Install Tailscale on the machine running this bb server, then sign in. | この bb サーバーを実行しているマシンに Tailscale をインストールしてから、サインインしてください。 | plugin tailscale (body) | `src/bb-0.51-08.json` |
 | Install Tailscale on this server's machine to reach bb over your tailnet | tailnet 経由で bb に接続するには、このサーバーのマシンに Tailscale をインストールしてください | plugin tailscale (message) | `src/bb-0.51-10.json` |
 | Install the bb app on your phone: | スマートフォンに bb アプリをインストール： | plugin connect (text) | `src/bb-0.52-03.json` |
 | Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | bb の外で使うために bb CLI をインストールします。どのターミナルからでも bb を操作でき、Claude Code や Codex など bb 外のエージェントも同様です。bb 内のスレッドには最初から入っています。 | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -1015,5 +1014,6 @@
 | Plan | プラン | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-04.json` |
 | Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | BB で作業を計画・追跡し、タスクをエージェントに任せ、タスクのコンテキストを作業スレッドと結び付けておきます。 | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-08.json` |
 | Plan Mode | プランモード | thread-and-compose (label) | `src/bb-0.51-04.json` |
+| Plan mode active | プランモード有効 | plugin-frontend (plan-mode) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

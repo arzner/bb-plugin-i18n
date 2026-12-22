@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Workflow file inside the origin folder; relative paths resolve from the CLI working directory | 源文件夹中的工作流文件；相对路径从 CLI 的工作目录解析 | plugin workflows (description) | `src/bb-0.52-02.json` |
-| Workflow finished | 工作流已完成 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Workflow run | 工作流运行 | plugin workflows (title) | `src/bb-0.51-11.json` |
-| Workflow run not found. | 未找到工作流运行记录。 | plugin workflows (text) | `src/bb-0.51-11.json` |
 | Workflow running | 工作流运行中 | plugin-frontend (workflow) | `src/bb-0.51-08.json` |
 | Workflows | 工作流 | marketplace, plugin plugin-api-docs, plugin workflows +1 (aria-label, ariaLabel, displayName +2) | `src/bb-0.51-07.json` |
 | Working | 工作中 | plugin tasks, thread-detail (aria-label, label, text +1) | `src/bb-0.51-11.json` |

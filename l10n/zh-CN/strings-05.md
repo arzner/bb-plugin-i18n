@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Ran tool | 已运行工具 | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.51-09.json` |
-| Ran tool manage\_task | 已运行工具 manage\_task |  | `src/bb-0.51-04.json` |
 | Ran tool read\_file | 已运行工具 read\_file |  | `src/bb-0.51-04.json` |
 | Ran tool run\_command | 已运行工具 run\_command |  | `src/bb-0.51-04.json` |
 | Ran tool search\_web | 已运行工具 search\_web |  | `src/bb-0.51-04.json` |
@@ -1006,5 +1004,7 @@
 | Stacked diff view | 堆叠差异视图 |  | `src/bb-0.51-04.json` |
 | Stale worktrees | 过时的工作树 | plugin automations (label) | `src/bb-0.51-04.json` |
 | Star | 收藏 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Star current draft | 收藏当前草稿 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
+| Star draft | 收藏草稿 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

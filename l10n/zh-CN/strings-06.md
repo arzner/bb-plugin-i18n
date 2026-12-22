@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Star current draft | 收藏当前草稿 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Star draft | 收藏草稿 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Star on GitHub | 在 GitHub 上加星标 | plugin github-star (text) | `src/bb-0.51-09.json` |
 | Star prompt | 收藏提示词 | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
 | Starred | 已收藏 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
@@ -478,7 +476,6 @@
 | Thread Content | 对话内容 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Thread context | 对话上下文 | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.51-13.json` |
 | Thread context before sending | 发送前的对话上下文 | thread-detail (ariaLabel) | `src/bb-0.51-13.json` |
-| Thread context card | 对话上下文卡片 | plugin plugin-api-docs (title) | `src/bb-0.51-09.json` |
 | Thread defaults | 对话默认设置 | ProjectDetailSettingsView (title) | `src/bb-0.51-11.json` |
 | Thread deleted | 对话已删除 | index (title) | `src/bb-0.51-06.json` |
 | Thread deleted from cold storage | 已从冷存储中删除对话 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -511,7 +508,6 @@
 | Thread outline | 对话大纲 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-11.json` |
 | Thread restored | 已恢复对话 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Thread rollback failed | 对话回滚失败 |  | `src/bb-0.51-05.json` |
-| Thread row metadata | 对话行元数据 | plugin plugin-api-docs (title) | `src/bb-0.51-09.json` |
 | Thread search results | 对话搜索结果 |  | `src/bb-0.51-05.json` |
 | Thread starting | 对话正在启动 | index (title) | `src/bb-0.51-07.json` |
 | Thread stopping | 对话正在停止 | index (title) | `src/bb-0.51-07.json` |
@@ -1007,5 +1003,9 @@
 | Worked for... | 已工作… |  | `src/bb-0.51-05.json` |
 | Worker thread | 工作对话 |  | `src/bb-0.51-05.json` |
 | Workflow | 工作流 | plugin-frontend, plugin-ui, plugin workflows +1 (aria-label, ariaLabel, tasks-and-workflows +1) | `src/bb-0.51-08.json` |
+| Workflow file inside the origin folder; relative paths resolve from the CLI working directory | 源文件夹中的工作流文件；相对路径从 CLI 的工作目录解析 | plugin workflows (description) | `src/bb-0.52-02.json` |
+| Workflow finished | 工作流已完成 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Workflow run | 工作流运行 | plugin workflows (title) | `src/bb-0.51-11.json` |
+| Workflow run not found. | 未找到工作流运行记录。 | plugin workflows (text) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

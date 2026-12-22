@@ -375,7 +375,6 @@
 | Automation updated | 자동화 업데이트됨 | plugin automations (text) | `src/bb-0.52-04.json` |
 | Automations | 자동화 | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.51-01.json` |
 | Automations panel options | ‘자동화’ 패널 옵션 |  | `src/bb-0.52-04.json` |
-| availability: 'fixed' creates one pinned, non-closable destination per owner and tab id. availability: 'action' adds a launcher for closable instances; only actions accept run, default params and persisted instance params. Identical params focus the existing instance; different params open siblings. useVisible controls the fixed tab or launcher, never existing action instances. Hooks and components run in plugin scope with crash isolation. | *kept in English on purpose* | plugin plugin-api-docs (reference) | `src/bb-0.52-extractor.json` |
 | Available | 사용 가능 | ToolsView, plugin workflows (text) | `src/bb-0.51-01.json` |
 | Available in | 사용 범위 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | 필요할 때 사용 가능 | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -1013,5 +1012,6 @@
 | Couldn't load skill. | 스킬을 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load skills. | 스킬을 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load skills.sh. | skills.sh를 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load surrounding context. | 주변 컨텍스트를 불러올 수 없습니다. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

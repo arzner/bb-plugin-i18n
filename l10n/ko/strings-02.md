@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Couldn't load surrounding context. | 주변 컨텍스트를 불러올 수 없습니다. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 | Couldn't load tasks | 작업을 불러올 수 없음 | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't load the changelog. | 변경 로그를 불러올 수 없습니다. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load the installed plugin. | 설치된 플러그인을 불러올 수 없습니다. | ToolsView (message) | `src/bb-0.51-02.json` |
@@ -1012,5 +1011,6 @@
 | Interrupted while deleting | 삭제 중 중단됨 |  | `core.json` |
 | Interrupted while editing | 편집 중 중단됨 |  | `core.json` |
 | Interrupted while renaming | 이름 변경 중 중단됨 |  | `core.json` |
+| Interrupted workflow: | 워크플로 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

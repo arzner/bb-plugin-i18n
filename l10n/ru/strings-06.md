@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Show changed files and the merge base above the composer. | Показывать изменённые файлы и базу слияния над полем ввода. | plugin git (description) | `src/bb-0.50-plugins.json` |
-| Show changes | Показать изменения |  | `src/wave2-10.json` |
 | Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Показывать собственные запросы подтверждения Claude Code в режиме Full Access: правила permissions.ask, хуки PreToolUse, отвечающие ask, и встроенные проверки безопасности Claude Code. Если выключено, одобряется каждый запрос, и треды без присмотра никогда не ждут. Применяется со следующего хода. | plugin provider-claude-code (description) | `src/bb-0.50-plugins.json` |
 | Show Commit button | Показывать кнопку коммита | plugin git (label) | `src/wave5.json` |
 | Show Commit in the thread header and actions menu. | Показывать «Коммит» в заголовке треда и меню действий. | plugin git (description) | `src/bb-0.50-plugins.json` |
@@ -730,7 +728,6 @@
 | Thread Content | Содержимое треда | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Thread context | Контекст треда | thread-detail (aria-label, text, mobileTitle) | `src/bb-0.50.json` |
 | Thread context before sending | Контекст треда перед отправкой | thread-detail (ariaLabel) | `core.json` |
-| Thread context card | Карточка контекста треда | plugin plugin-api-docs (title) | `src/wave5.json` |
 | Thread defaults | Параметры тредов по умолчанию | ProjectDetailSettingsView (title) | `src/bb-0.50.json` |
 | Thread deleted | Тред удалён | index (title) | `src/wave2-02.json` |
 | Thread deleted from cold storage | Тред удалён из холодного хранилища | plugin storage-retention (text) | `src/bb-0.51.json` |
@@ -763,7 +760,6 @@
 | Thread outline | Оглавление треда | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51.json` |
 | Thread restored | Тред восстановлен | plugin storage-retention (text) | `src/bb-0.51.json` |
 | Thread rollback failed | Не удалось откатить тред |  | `src/wave2-11.json` |
-| Thread row metadata | Метаданные строки треда | plugin plugin-api-docs (title) | `src/wave5.json` |
 | Thread search results | Результаты поиска тредов |  | `src/batch2.json` |
 | Thread starting | Запуск треда | index (title) | `src/wave2-01.json` |
 | Thread stopping | Тред останавливается | index (title) | `src/wave2-02.json` |
@@ -1007,5 +1003,9 @@
 | Update the BB mobile app to open application links. | Обнови мобильное приложение BB, чтобы открывать ссылки приложений. | index (text) | `src/bb-0.50.json` |
 | Update this app to reconnect | Обнови это приложение, чтобы переподключиться | SettingsView (text) | `src/batch4.json` |
 | Update to | Обновить до | ToolsView (text) | `src/bb-0.50.json` |
+| Update x.y.z | Обновить до x.y.z |  | `src/wave2-11.json` |
+| Updated | Обновлено | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.50.json` |
+| Updated at | Дата изменения | ThreadSearchPaletteMode, plugin thread-list (label) | `src/batch4.json` |
+| Updated plan | План обновлён | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/wave2-11.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

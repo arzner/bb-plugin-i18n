@@ -465,7 +465,6 @@
 | Automation updated | 自动化已更新 | plugin automations (text) | `src/bb-0.51-01.json` |
 | Automations | 自动化 | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.51-05.json` |
 | Automations panel options | 自动化面板选项 |  | `src/bb-0.51-01.json` |
-| availability: 'fixed' creates one pinned, non-closable destination per owner and tab id. availability: 'action' adds a launcher for closable instances; only actions accept run, default params and persisted instance params. Identical params focus the existing instance; different params open siblings. useVisible controls the fixed tab or launcher, never existing action instances. Hooks and components run in plugin scope with crash isolation. | *kept in English on purpose* | plugin plugin-api-docs (reference) | `src/bb-0.52-extractor.json` |
 | Available | 可用 | ToolsView, plugin workflows (text) | `src/bb-0.51-14.json` |
 | Available in | 可用范围 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | 按需可用 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -1012,5 +1011,6 @@
 | Command descriptions | 命令描述 | plugin provider-claude-code (label) | `src/bb-0.51-10.json` |
 | Command expired | 命令已过期 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Command expires in | 命令过期时间 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Command finished without reporting success. | 命令已结束，但未报告成功。 | root-compose (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

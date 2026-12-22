@@ -6,8 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Previous New tab item | Предыдущий элемент «Новой вкладки» | app-command-metadata (text) | `src/wave5.json` |
-| Previous over the list | Предыдущий в списке |  | `src/wave2-10.json` |
 | Previous panel tab | Предыдущая вкладка панели | app-command-metadata (text) | `src/wave5.json` |
 | Previous question | Предыдущий вопрос | app-command-metadata, thread-detail (aria-label, text) | `src/wave5.json` |
 | Previous slide | Предыдущий слайд | ToolsView (text) | `src/batch3.json` |
@@ -1007,5 +1005,7 @@
 | Show all notifications | Показать все уведомления | app-command-metadata (text) | `src/wave5.json` |
 | Show an environment's git status | Показать статус Git окружения | plugin git (summary) | `src/bb-0.52-02.json` |
 | Show as text | Показать как текст | PluginChoiceSettings (title) | `src/bb-0.51.json` |
+| Show changed files and the merge base above the composer. | Показывать изменённые файлы и базу слияния над полем ввода. | plugin git (description) | `src/bb-0.50-plugins.json` |
+| Show changes | Показать изменения |  | `src/wave2-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -375,7 +375,6 @@
 | Automation updated | 已更新自動化 | plugin automations (text) | `src/bb-0.52-04.json` |
 | Automations | 自動化 | index, marketplace, plugin automations +1 (anchor, text, displayName +4) | `src/bb-0.51-01.json` |
 | Automations panel options | 「自動化」面板選項 |  | `src/bb-0.52-05.json` |
-| availability: 'fixed' creates one pinned, non-closable destination per owner and tab id. availability: 'action' adds a launcher for closable instances; only actions accept run, default params and persisted instance params. Identical params focus the existing instance; different params open siblings. useVisible controls the fixed tab or launcher, never existing action instances. Hooks and components run in plugin scope with crash isolation. | *kept in English on purpose* | plugin plugin-api-docs (reference) | `src/bb-0.52-extractor.json` |
 | Available | 可用 | ToolsView, plugin workflows (text) | `src/bb-0.51-01.json` |
 | Available in | 可用範圍 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Available on demand | 依需求提供 | thread-detail (text) | `src/bb-0.51-01.json` |
@@ -1013,5 +1012,6 @@
 | Couldn't load skill. | 無法載入技能。 | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load skills. | 無法載入技能。 | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load skills.sh. | 無法載入 skills.sh。 | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load surrounding context. | 無法載入周圍的上下文。 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)
