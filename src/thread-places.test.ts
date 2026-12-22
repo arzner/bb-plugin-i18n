@@ -261,6 +261,14 @@ describe.each(REGISTRY)("names in their places and words kept on a thread's scre
     expect(byId("item-0").textContent).toBe("Switch to staging");
   });
 
+  it("reads a viewer's name of any length whole", () => {
+    // bb takes a file opener's title as its plugin gives it, of any length.
+    const viewer = `${"Markdown ".repeat(24)}preview (empty)`;
+    expect(`Open with ${viewer}`.length).toBeGreaterThan(220);
+    start(openMenu([`Open with ${viewer}`]));
+    expectPlaced(byId("item-0").textContent, "menu-item", `Open with ${viewer}`, viewer);
+  });
+
   it("keeps a template of bb's own label that starts like the place's", () => {
     start(openMenu(["Open in editor (⌘ E)"]));
     expect(byId("item-0").textContent).toBe(translate("Open in editor (⌘ E)"));
@@ -416,6 +424,17 @@ describe.each(REGISTRY)("names in their places and words kept on a thread's scre
     translator!.flush();
     expect(moving.textContent).toBe("Ran tests");
     expect(moving.getAttribute("title")).toBe("Ran tests");
+  });
+
+  it("takes a row of ours apart that bb moves into a developer plugin's page", async () => {
+    start(`<div id="docs" data-bb-plugin="plugin-api-docs"></div><p id="row"><span>Searched</span> <span id="query">for README</span></p>`);
+    const translated = byId("query").textContent;
+    // The row reads outside the plugin (rows.json: "Searched" + "for {name}").
+    expect(translated).not.toBe("for README");
+    byId("docs").append(byId("row"));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    translator!.flush();
+    expect(byId("query").textContent).toBe("for README");
   });
 
   it("protects what the reviews of #349 found and keeps it read by a template elsewhere", () => {

@@ -3125,7 +3125,7 @@ export class Translator {
     const lead = MENU_ITEM_LEADS.find(([word]) => english.startsWith(word));
     if (lead === undefined) return null;
     const item = parent.closest(lead[1]);
-    if (item === null || normalizeKey(this.englishTextOf(item, true)) !== normalizeKey(english)) return null;
+    if (item === null || normalizeKey(this.englishTextOf(item, true, NAME_TEXT_LENGTH)) !== normalizeKey(english)) return null;
     const name = english.slice(lead[0].length);
     if (name.trim().length === 0) return null;
     const own = resolveValue(this.dictionary, english, this.templates);
@@ -4984,7 +4984,9 @@ export class Translator {
     if (parent.closest(PROTECTED_SELECTOR) !== null || parent.closest(ATTRIBUTE_PROTECTED_SELECTOR) !== null) {
       return true;
     }
-    if (this.keptAsWritten(parent) || isMarketplaceTitle(text)) return true;
+    // A developer plugin's words: no row reads them, also one that starts
+    // outside its surface (#350).
+    if (this.keptAsWritten(parent) || isMarketplaceTitle(text) || developerPlugin(parent)) return true;
     const english = this.englishOf(text);
     if (this.approvalLine(parent) || this.providerTitle(parent, english) || this.agentWords(parent, english)) return true;
     const sentence = this.sentenceOf(text);
