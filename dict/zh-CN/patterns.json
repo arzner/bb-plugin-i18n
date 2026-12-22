@@ -423,6 +423,8 @@
   { "en": "Show {name} with", "zh-CN": "显示 {name} 时使用" },
   { "en": "Collapse workflow {name}", "zh-CN": "收起工作流“{name}”" },
   { "en": "Workflow: {name}", "zh-CN": "工作流：{name}" },
+  { "en": "Workflow controls: {name}", "zh-CN": "工作流“{name}”的控制" },
+  { "en": "Open workflow {name} in side panel", "zh-CN": "在侧边面板中打开工作流“{name}”" },
   { "en": "Collapse {n} workflow|Collapse {n} workflows", "zh-CN": "收起 {n} 个工作流" },
   { "en": "{n} workflow running. Show all|{n} workflows running. Show all", "zh-CN": "{n} 个工作流正在运行。显示全部" },
   { "en": "{n}/{n2} agents", "zh-CN": "{n}/{n2} 个智能体" },

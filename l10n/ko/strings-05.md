@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Split left | 왼쪽으로 분할 |  | `src/bb-0.52-templates.json` |
 | Split right | 오른쪽으로 분할 |  | `src/bb-0.52-templates.json` |
 | Split sizes must match its child count | 분할 크기는 하위 항목 수와 일치해야 합니다 | index (message) | `src/bb-0.51-06.json` |
 | Split sizes must sum to 1 | 분할 크기의 합은 1이어야 합니다 | index (message) | `src/bb-0.51-06.json` |
@@ -516,6 +517,7 @@
 | Top-level section order when the sidebar is organized by project. | 사이드바를 프로젝트별로 구성할 때 최상위 섹션의 순서입니다. | index (text) | `src/bb-0.51-07.json` |
 | Top-level section order when the sidebar is organized chronologically. | 사이드바를 시간순으로 구성할 때 최상위 섹션의 순서입니다. | index (text) | `src/bb-0.51-07.json` |
 | Total | 합계 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| total | 소요<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
 | Total run timeout | 전체 실행 시간 제한 | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Total run timeout (milliseconds) | 전체 실행 시간 제한(밀리초) | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | 추적하는 리포지토리는 연결된 프로젝트의 GitHub 원격과 extraRepos 설정에서 가져옵니다. | plugin github (description) | `src/bb-0.51-11.json` |

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pinned actions | Ações da seção “Fixada” |  | `core.json` |
 | Pinned memory | Memória fixada | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | Conversas fixadas nunca são arquivadas, movidas para o armazenamento frio nem excluídas. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | Conversas fixadas, seções personalizadas, projetos, máquinas e conversas aninhadas. | plugin thread-list (description) | `src/bb-0.51-09.json` |
@@ -1005,6 +1006,5 @@
 | Spend control | Controle de gastos | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Split | Dividido | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
 | Split bottom | Dividir abaixo |  | `src/bb-0.52-templates.json` |
-| Split left | Dividir à esquerda |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

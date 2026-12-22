@@ -4837,6 +4837,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "not resolved": "未解析",
   "not running": "未執行",
   "not shown": "未顯示",
+  "not started": "未開始",
   "notified the last responding agent": "已通知最近回覆的代理程式",
   "npm package": "npm 套件",
   "offline": "離線",
@@ -5216,6 +5217,8 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Show {name} with", text: "顯示 {name} 時使用" },
   { en: "Collapse workflow {name}", text: "收合工作流程「{name}」" },
   { en: "Workflow: {name}", text: "工作流程：{name}" },
+  { en: "Workflow controls: {name}", text: "工作流程「{name}」的控制項" },
+  { en: "Open workflow {name} in side panel", text: "在側邊面板中開啟工作流程「{name}」" },
   { en: "Collapse {n} workflow|Collapse {n} workflows", text: "收合 {n} 個工作流程" },
   { en: "{n} workflow running. Show all|{n} workflows running. Show all", text: "{n} 個工作流程正在執行。顯示全部" },
   { en: "{n}/{n2} agents", text: "{n}/{n2} 個代理程式" },
@@ -5417,6 +5420,8 @@ export const context: readonly ContextEntry[] = [
   { en: "error", text: "錯誤", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that failed, in a thread's timeline (\"Ran command npm test 3s error\", #271); the same word elsewhere (a plugin's state or value) stays as written" },
   { en: "interrupted", text: "已中斷", condition: "markup", value: "timeline-row-status", note: "bb's status after a single row of an agent's work that was interrupted, in a thread's timeline (\"Read file src/app.ts interrupted\", #271); the same word elsewhere stays as written" },
   { en: "parent", text: "父對話", condition: "markup", value: "mention-relation", note: "a thread's relation badge in the composer's mention menu (`@`), the thread being the parent of the one being written, like \"child thread\", \"same parent\" (#302); the row's hint \"<title> · parent\" reads it so too. A timeline row's lone \"parent\" is no badge (rows.json)" },
+  { en: "elapsed", text: "（已執行）", condition: "markup", value: "workflow-run-time", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents: bb's time (\"12s\"), a space and \"elapsed\" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login \"@elapsed\"" },
+  { en: "total", text: "（共耗時）", condition: "markup", value: "workflow-run-time", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents, once it is over: bb's time, a space and \"total\" (#366); with agents rows.json reads the line. The same word elsewhere stays as written" },
 ];
 
 export const titles: readonly TitleEntry[] = [
@@ -5563,4 +5568,8 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Sends__BB_NODE_B__tomorrow at {name}", text: "__BB_NODE_A__將於__BB_NODE_B__明天 {name} 傳送", note: "send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList `Je`), the time in the browser's format" },
   { en: "__BB_NODE_A__Sends__BB_NODE_B__{name} at {name2}", text: "__BB_NODE_A__將於__BB_NODE_B__{name} {name2} 傳送", note: "send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList `Je`), the time in the browser's format; a later day's date, as the browser writes it" },
   { en: "__BB_NODE_A__Always show__BB_FIXED_B____BB_NODE_C__with", text: "__BB_NODE_A__一律在顯示 __BB_FIXED_B__ __BB_NODE_C__時使用", note: "a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail `dO`)" },
+  { en: "__BB_NODE_A__{n}__BB_FIXED_B____BB_NODE_C__{n2}__BB_NODE_D__agents", text: "__BB_NODE_A__{n}__BB_FIXED_B____BB_NODE_C__{n2} __BB_NODE_D__個代理程式", note: "the workflows plugin's card of a run above the composer (`Mt`) and in a message (`Er`): the count of the run's agents as four text nodes, the finished ones, \"/\", all of them and \" agents\" (#366); thread-detail's card writes it as one text, read by the template \"{n}/{n2} agents\"" },
+  { en: "__BB_NODE_A__{n}/{n2} agents ·__BB_FIXED_B____BB_NODE_C__elapsed", text: "__BB_NODE_A__{n}/{n2} 個代理程式 · 已執行 __BB_FIXED_B____BB_NODE_C__", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name while it runs: the count of its agents and \" · \" as one text, the time (a fixed slot, as bb writes it: \"1m 34s\"), a space and \"elapsed\" (#366)" },
+  { en: "__BB_NODE_A__{n}/{n2} agents ·__BB_FIXED_B____BB_NODE_C__total", text: "__BB_NODE_A__{n}/{n2} 個代理程式 · 共耗時 __BB_FIXED_B____BB_NODE_C__", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name once it is over: the count of its agents and \" · \", the run's whole time (a fixed slot), a space and \"total\" (#366)" },
+  { en: "__BB_NODE_A__{n}/{n2} agents ·__BB_NODE_B__Not started", text: "__BB_NODE_A__{n}/{n2} 個代理程式 · __BB_NODE_B__未開始", note: "the workflows plugin's panel of a run (`Or`), the line under the run's name before it starts: the count of its agents and \" · \", then bb's \"Not started\" (#366)" },
 ];

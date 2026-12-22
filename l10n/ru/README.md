@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6208 |
+| translated | 6209 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 389 |
+| templates | 391 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 29 |
-| sentences translated as one unit | 103 |
+| context-dependent translations | 31 |
+| sentences translated as one unit | 107 |
 | window titles | 40 |
 
 ## Strings
@@ -72,10 +72,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Closed agent |
 | [2](strings-02.md) | Closed Pull Request | Failed to edit queued message |
 | [3](strings-03.md) | Failed to edit the message | Making a code… |
-| [4](strings-04.md) | Manage | Prefer accounts below this quota fractio… |
-| [5](strings-05.md) | Preferences and drafts | Settings… |
-| [6](strings-06.md) | Setup guide | Unknown project |
-| [7](strings-07.md) | unknown reason | 🧠 Extended |
+| [4](strings-04.md) | Manage | PR unavailable |
+| [5](strings-05.md) | Prefer accounts below this quota fractio… | Settings search results |
+| [6](strings-06.md) | Settings… | Unknown machine |
+| [7](strings-07.md) | Unknown project | 🧠 Extended |
 
 ## Templates
 
@@ -420,6 +420,8 @@ examples of the numbers it is used for.
 | Show `{name}` with | Показывать `{name}` с помощью |
 | Collapse workflow `{name}` | Свернуть воркфлоу «`{name}`» |
 | Workflow: `{name}` | Воркфлоу: `{name}` |
+| Workflow controls: `{name}` | Управление воркфлоу «`{name}`» |
+| Open workflow `{name}` in side panel | Открыть воркфлоу «`{name}`» в боковой панели |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | Свернуть воркфлоу (`{n}`) |
 | `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | Выполняется воркфлоу: `{n}`. Показать все |
 | `{n}`/`{n2}` agents | Агенты: `{n}`/`{n2}` |
@@ -671,6 +673,8 @@ else the string's own row applies.
 | Active | as the word of bb's markup "account-active" | Активен | the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account; bb's general "Active" («Активные») names several things in bb's lists and filters (threads, automations, tasks) |
 | API key | inside an element with aria-label "Model providers" | Ключ | bb harness: the placeholder of a model provider's API key form (one row with Save and Cancel that does not wrap), in its list "Model providers"; the general entry does not fit the field on a 390 px phone (#336). Elsewhere "API key" (the Account Pooler's account kind, the plugin API docs) keeps the general entry |
 | API key | inside an element with aria-label "Signed in" | Ключ | bb harness: the placeholder of a model provider's API key form (one row with Save and Cancel that does not wrap), in its list "Signed in"; the general entry does not fit the field on a 390 px phone (#336). Elsewhere "API key" (the Account Pooler's account kind, the plugin API docs) keeps the general entry |
+| elapsed | as the word of bb's markup "workflow-run-time" | с запуска | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" |
+| total | as the word of bb's markup "workflow-run-time" | всего | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 
 ## Sentences translated as one unit
 
@@ -786,6 +790,10 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ tomorrow at `{name}` | Отправится │ завтра в `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | Отправится │ `{name}` в `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
 | Always show │ \[…\] │ with | Всегда показывать │ \[…\] │ с помощью | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
+| `{n}` │ \[…\] │ `{n2}` │ agents | Агенты: `{n}` │ \[…\] │ `{n2}` │ ∅ | the workflows plugin's card of a run above the composer (\`Mt\`) and in a message (\`Er\`): the count of the run's agents as four text nodes, the finished ones, "/", all of them and " agents" (#366); thread-detail's card writes it as one text, read by the template "{n}/{n2} agents" |
+| `{n}`/`{n2}` agents · │ \[…\] │ elapsed | Агенты: `{n}`/`{n2}` · │ \[…\] │ с запуска | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
+| `{n}`/`{n2}` agents · │ \[…\] │ total | Агенты: `{n}`/`{n2}` · │ \[…\] │ всего | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
+| `{n}`/`{n2}` agents · │ Not started | Агенты: `{n}`/`{n2}` · │ Не начато | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
 
 ## Window titles
 

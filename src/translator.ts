@@ -90,6 +90,7 @@ import {
   PATH_LABEL_SELECTOR,
   PATH_MARK,
   PATH_TITLE_SELECTOR,
+  PHASE_TITLE_IN_GROUP,
   PICKER_BUTTON_NAME_SELECTOR,
   PICKER_ITEM_NAME_SELECTOR,
   PICKER_NAME_SELECTOR,
@@ -97,7 +98,9 @@ import {
   PLAN_REVIEW_CARD_SELECTOR,
   PLAN_REVIEW_TITLE,
   PICKER_COMMIT,
+  PLUGIN_AGENTS_PHASE_TITLE_SELECTOR,
   PLUGIN_UI_ATTRIBUTE,
+  PLUGIN_WORKFLOW_GROUP,
   PROTECTED_SELECTOR,
   PROJECT_CONTROL_LABEL_SELECTOR,
   PROJECT_CONTROL_NAME_SELECTOR,
@@ -138,8 +141,10 @@ import {
   USAGE_WINDOW_NAME_SELECTOR,
   USER_CONTENT_SELECTOR,
   WORKFLOW_NAME_SELECTOR,
+  WORKFLOW_PROGRESS_WORDS_SELECTOR,
   WORKFLOW_TAB_BUTTON_SELECTOR,
   WORKFLOW_TOGGLE_SELECTOR,
+  WORKFLOW_UNPHASED_TITLE,
   normalizeKey,
   questionTabFallback,
   pathComponentLabel,
@@ -2252,6 +2257,7 @@ export class Translator {
     this.translateAttributes(element);
     this.rereadChildPrompt(element);
     this.rereadQuestionShell(element);
+    this.rereadWorkflowPhases(element);
 
     const walker = element.ownerDocument.createTreeWalker(
       element,
@@ -5202,7 +5208,9 @@ export class Translator {
    * bb's own words in a place of #359: "No goal objective." for a Codex
    * goal without one (`GOAL_OBJECTIVE_FALLBACK`), the "<n> questions" a
    * plugin titles its request with (`questionShellByBb`), and "Workflow
-   * run", the workflows plugin's title of a run's panel tab.
+   * run", the workflows plugin's title of a run's panel tab; and of #364,
+   * the plugin's "Other work", the last phase of a run's progress
+   * (`workflowPhaseByBb`).
    */
   private namedByBb(element: Element): boolean {
     if (element.matches(MENTION_MENU_SELECTOR)) return this.mentionSlotByBb(element);
@@ -5216,6 +5224,7 @@ export class Translator {
     if (element.matches(WORKFLOW_NAME_SELECTOR)) {
       return element.closest("[data-tab-pill]") !== null && this.englishTextOf(element, true) === WORKFLOW_TAB_FALLBACK;
     }
+    if (element.matches(WORKFLOW_PROGRESS_WORDS_SELECTOR)) return this.workflowPhaseByBb(element);
     if (element.matches(PROJECT_CONTROL_LABEL_SELECTOR)) {
       const control = element.closest(PROJECT_CONTROL);
       return control !== null && control.closest(NEW_THREAD_FOOTER) === null && this.projectFilterByBb(control);
@@ -5242,6 +5251,49 @@ export class Translator {
     if (tab === null || tabs === null) return false;
     const position = [...tabs.querySelectorAll("button")].indexOf(tab) + 1;
     return position > 0 && this.questionLabelByBb(element, this.englishTextOf(element, true), position);
+  }
+
+  /**
+   * Whether `element`, a word of a workflow's progress
+   * (`WORKFLOW_PROGRESS_WORDS_SELECTOR`, #364), is the workflows plugin's
+   * own title of the phase it gathers a run's calls of no phase in, "Other
+   * work" (`WORKFLOW_UNPHASED_TITLE`, workflows `de`): the title of a phase
+   * with agents in the plugin's progress (`PLUGIN_AGENTS_PHASE_TITLE_SELECTOR`)
+   * that reads so, with no phase after it, as the plugin adds it only for
+   * such calls and always last. Read in English, exactly as written. A
+   * phase a workflow's author named so stays theirs while it has no agents
+   * or another phase follows (`rereadWorkflowPhases`); only the author's
+   * last phase of that name, with agents and no call of no phase, reads as
+   * the plugin's. thread-detail's progress, a provider's workflow, has no
+   * phase of bb's.
+   */
+  private workflowPhaseByBb(element: Element): boolean {
+    if (!element.matches(PLUGIN_AGENTS_PHASE_TITLE_SELECTOR) || this.englishTextOf(element, true) !== WORKFLOW_UNPHASED_TITLE) {
+      return false;
+    }
+    const group = element.closest(PLUGIN_WORKFLOW_GROUP);
+    if (group === null) return false;
+    for (let later = group.nextElementSibling; later !== null; later = later.nextElementSibling) {
+      if (later.querySelector(PHASE_TITLE_IN_GROUP) !== null) return false;
+    }
+    return true;
+  }
+
+  /**
+   * When bb adds a group to the workflows plugin's progress
+   * (`PLUGIN_WORKFLOW_GROUP`: a phase the workflow started after the
+   * others): the titles of the phases before it are read again, as a phase
+   * "Other work" that was the last is the author's now (`workflowPhaseByBb`).
+   */
+  private rereadWorkflowPhases(element: Element): void {
+    if (!element.matches(PLUGIN_WORKFLOW_GROUP)) return;
+    for (let earlier = element.previousElementSibling; earlier !== null; earlier = earlier.previousElementSibling) {
+      const title = earlier.querySelector(PHASE_TITLE_IN_GROUP);
+      if (title === null) continue;
+      for (const child of title.childNodes) {
+        if (child.nodeType === Node.TEXT_NODE) this.translateTextNode(child as Text);
+      }
+    }
   }
 
   /**

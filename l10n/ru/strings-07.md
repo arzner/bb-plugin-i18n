@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unknown project | Неизвестный проект | SettingsView, plugin storage-retention (text) | `src/wave2-11.json` |
 | unknown reason | неизвестная причина | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Unlimited | Без лимита | plugin concurrency-limit (placeholder) | `core.json` |
 | Unlink | Отвязать | plugin tasks (text, noneLabel) | `src/bb-0.50-plugins.json` |

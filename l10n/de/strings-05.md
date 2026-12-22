@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Provider icons | Anbietersymbole | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Provider id, for example claude-code or codex; defaults to the calling thread, project, or user default | Anbieter-ID, zum Beispiel claude-code oder codex; standardmäßig vom aufrufenden Thread, Projekt oder Nutzer | plugin automations (description) | `src/bb-0.52-02.json` |
 | Provider internal error | Interner Fehler des Anbieters |  | `src/bb-0.50-11.json` |
 | Provider logo | Anbieterlogo |  | `src/bb-0.50-11.json` |
@@ -1006,6 +1007,5 @@
 | Sign in to Codex | Bei Codex anmelden | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | Melde dich an, um dieses bb mit deinem getbb.app-Konto zu verknüpfen. Fernzugriff und gehostete Dienste wie das Erzeugen von Titeln und Commit-Nachrichten verwenden es. | plugin bb-account (text) | `src/bb-0.50-28.json` |
 | Sign in to Tailscale | Bei Tailscale anmelden | plugin tailscale (title) | `src/bb-0.51.json` |
-| Sign in to Tailscale on the machine running this bb server. | Melde dich auf dem Rechner mit diesem bb-Server bei Tailscale an. | plugin tailscale (body) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

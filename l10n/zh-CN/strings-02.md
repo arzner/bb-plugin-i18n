@@ -710,6 +710,7 @@
 | Editing notebook | 正在编辑笔记本 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Editing… | 正在编辑… | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
 | Edits | 编辑 | thread-and-compose (text) | `core.json` |
+| elapsed | （已运行）<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" | `context.json` |
 | Element type is invalid | 元素类型无效 |  | `src/bb-0.51-02.json` |
 | Email | 电子邮件 | plugin account-pool (text) | `src/bb-0.51-02.json` |
 | Email address | 电子邮件地址 |  | `src/bb-0.51-02.json` |

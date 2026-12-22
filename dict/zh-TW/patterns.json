@@ -423,6 +423,8 @@
   { "en": "Show {name} with", "zh-TW": "顯示 {name} 時使用" },
   { "en": "Collapse workflow {name}", "zh-TW": "收合工作流程「{name}」" },
   { "en": "Workflow: {name}", "zh-TW": "工作流程：{name}" },
+  { "en": "Workflow controls: {name}", "zh-TW": "工作流程「{name}」的控制項" },
+  { "en": "Open workflow {name} in side panel", "zh-TW": "在側邊面板中開啟工作流程「{name}」" },
   { "en": "Collapse {n} workflow|Collapse {n} workflows", "zh-TW": "收合 {n} 個工作流程" },
   { "en": "{n} workflow running. Show all|{n} workflows running. Show all", "zh-TW": "{n} 個工作流程正在執行。顯示全部" },
   { "en": "{n}/{n2} agents", "zh-TW": "{n}/{n2} 個代理程式" },

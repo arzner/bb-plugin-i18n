@@ -858,3 +858,13 @@ full-width colon above
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | 关闭“README.md”标签页，收起“计划” |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | 来自 Fix the login，问题“Database”的回答 |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | studio-mac 已断开连接 |
+
+## A workflow's card and panel: progress, count of agents (#364, #366)
+
+| English | zh-CN |
+|---|---|
+| side panel ("Open workflow &lt;name&gt; in side panel", the workflows plugin's card) | 侧边面板：在侧边面板中打开工作流“release-checks”；its controls 工作流“release-checks”的控制 |
+| &lt;n&gt;/&lt;total&gt; agents (the count of a run's agents; the plugin's card writes it in four texts, its panel with " · " before the time) | 2/5 个智能体, as thread-detail's card; the panel 2/5 个智能体 · 已运行 1m 34s |
+| &lt;time&gt; elapsed / &lt;time&gt; total (a run's time in the plugin's panel, bb's "1m 34s" as written) | 已运行 1m 34s while it runs, 共用时 1m 34s once it is over; where the time comes first (no agent yet) the word follows in parentheses after bb's space: 1m 34s （已运行）, 1m 34s （共用时） |
+| not started (a phase's count before its first agent) | 未开始 |
+| a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase with agents, is 其他工作 |

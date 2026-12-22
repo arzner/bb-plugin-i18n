@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sign in to Tailscale on the machine running this bb server. | Melde dich auf dem Rechner mit diesem bb-Server bei Tailscale an. | plugin tailscale (body) | `src/bb-0.51.json` |
 | Sign in to this bb | Bei diesem bb anmelden | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in to your bb account | Bei deinem bb-Konto anmelden | plugin bb-account, plugin connect (text) | `src/bb-0.50-28.json` |
 | Sign in to your bb account to use bb connect | Melde dich bei deinem bb-Konto an, um bb connect zu verwenden |  | `src/runtime.json` |
@@ -712,6 +713,7 @@
 | Top-level section order when the sidebar is organized by project. | Reihenfolge der obersten Abschnitte, wenn die Seitenleiste nach Projekt geordnet ist. | index (text) | `src/bb-0.50-04.json` |
 | Top-level section order when the sidebar is organized chronologically. | Reihenfolge der obersten Abschnitte, wenn die Seitenleiste chronologisch geordnet ist. | index (text) | `src/bb-0.50-04.json` |
 | Total | Gesamt | plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| total | insgesamt<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
 | Total run timeout | Gesamtzeitlimit des Laufs | plugin workflows (label) | `src/bb-0.50-37.json` |
 | Total run timeout (milliseconds) | Gesamtzeitlimit des Laufs (Millisekunden) | plugin workflows (label) | `src/bb-0.50-37.json` |
 | Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | Verfolgte Repositorys stammen aus den GitHub-Remotes der verknüpften Projekte sowie der Einstellung extraRepos. | plugin github (description) | `src/bb-0.50-35.json` |
@@ -1006,6 +1008,5 @@
 | Viewed files | Angesehene Dateien | plugin git (text) | `src/bb-0.50-30.json` |
 | Viewed image | Bild angesehen | thread-detail (completed) | `src/bb-0.50-36.json` |
 | Viewed image: | Bild angesehen: |  | `src/bb-0.50-24.json` |
-| Viewing | Sieht an | thread-detail (text) | `src/bb-0.50-24.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

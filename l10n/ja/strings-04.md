@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permission denied: | 権限が拒否されました： | thread-detail (text) | `src/bb-0.51-04.json` |
 | Permission grant interrupted | 権限の付与が中断されました | thread-detail (text) | `src/bb-0.51-04.json` |
 | Permission grant interrupted: | 権限の付与が中断されました： | thread-detail (text) | `src/bb-0.51-04.json` |
 | Permission granted | 権限を付与しました | thread-detail (text) | `src/bb-0.51-04.json` |
@@ -1005,6 +1006,5 @@
 | Sign-in code copied | サインインコードをコピーしました | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Sign-in didn't finish · try again | サインインが完了しませんでした · 再試行 | OnboardingFirstRun (signInFailed) | `src/bb-0.51-05.json` |
 | Sign-in didn't finish. | サインインが完了しませんでした。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
-| Sign-in failed. Try again. | サインインに失敗しました。もう一度お試しください。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

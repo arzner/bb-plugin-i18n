@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Source access denied. Check repository permissions. | 无权访问来源。请检查仓库权限。 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Source actions | 源操作 |  | `src/bb-0.51-04.json` |
 | Source checkout | 源工作副本 | SettingsView (text) | `src/bb-0.51-13.json` |
 | Source checkout could not be determined | 无法确定源工作副本 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
@@ -629,6 +630,7 @@
 | Top-level section order when the sidebar is organized by project. | 侧边栏按项目整理时顶层分区的顺序。 | index (text) | `src/bb-0.51-07.json` |
 | Top-level section order when the sidebar is organized chronologically. | 侧边栏按时间整理时顶层分区的顺序。 | index (text) | `src/bb-0.51-07.json` |
 | Total | 总计 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| total | （共用时）<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
 | Total run timeout | 运行总超时 | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Total run timeout (milliseconds) | 运行总超时（毫秒） | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | 跟踪的仓库来自已关联项目的 GitHub 远程以及 extraRepos 设置。 | plugin github (description) | `src/bb-0.51-09.json` |
@@ -1006,6 +1008,5 @@
 | When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn a provider off to keep every step of its finished turns visible. | 轮次结束时，将其工作折叠为一行“Worked for”，并保持最终回答可见。对某个提供商关闭此项，可保持其已完成轮次的每个步骤都可见。 |  | `src/bb-0.51-05.json` |
 | When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | 轮次结束后，将其工作折叠为一行“已工作”，并保持最终回答可见。关闭折叠可让已完成轮次的每一步都保持可见。 | SettingsView (text) | `src/bb-0.51-13.json` |
 | When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | 当空闲对话至少占用 100k 个 token 且其提示词缓存已过期时，输入框会在你下次发送前提议先压缩。适用于受支持的提供商（例如 Claude Code、Pi）。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| When stuck | 卡住时 | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-14.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

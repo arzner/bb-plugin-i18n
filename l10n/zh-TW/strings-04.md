@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pinned actions | 「已釘選」區段操作 |  | `core.json` |
 | Pinned memory | 釘選的記憶 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | 已釘選的對話永遠不會被封存、移入冷儲存或刪除。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | 釘選對話、自訂區段、專案、機器和巢狀對話。 | plugin thread-list (description) | `src/bb-0.51-09.json` |
@@ -1005,6 +1006,5 @@
 | Spend control | 支出控制 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Split | 分欄檢視 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
 | Split bottom | 向下分割 |  | `src/bb-0.52-templates.json` |
-| Split left | 向左分割 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

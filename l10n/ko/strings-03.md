@@ -732,6 +732,7 @@
 | Not signed in | 로그인 안 됨 | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.51-04.json` |
 | Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | 아직 어떤 모델 공급자에도 로그인하지 않아 bb harness가 사용할 모델이 없습니다. 아래에서 하나에 로그인하세요. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | 시작되지 않음 | plugin workflows (text) | `src/bb-0.51-09.json` |
+| not started | 시작되지 않음 |  | `src/bb-0.52-templates.json` |
 | Not tested | 테스트 안 함 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
 | Notes | 메모 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
@@ -1015,6 +1016,5 @@
 | Pin thread context | 스레드 컨텍스트 고정 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Pink | 분홍색 | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
 | Pinned | 고정됨 | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
-| Pinned actions | ‘고정됨’ 섹션 작업 |  | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
