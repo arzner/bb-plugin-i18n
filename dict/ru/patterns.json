@@ -863,7 +863,6 @@
   { "en": "Folder “{name}” was already deleted.", "ru": "Папка «{name}» уже удалена." },
   { "en": "Could not load the folder's contents: {message}", "ru": "Не удалось загрузить содержимое папки: {message}" },
   { "en": "Sub-task of {name}-{n}…", "ru": "Подзадача для {name}-{n}…" },
-  { "en": "Open {name}-{n} in Tasks", "ru": "Открыть {name}-{n} в «Задачах»" },
   { "en": "{n} agents", "ru": "{n} агент|{n} агента|{n} агентов" },
   { "en": "{n} agents working", "ru": "{n} агент работает|{n} агента работают|{n} агентов работают" },
   { "en": "{n} labels", "ru": "{n} метка|{n} метки|{n} меток" },
@@ -888,7 +887,7 @@
   { "en": "Could not save a copy: {message}", "ru": "Не удалось сохранить копию: {message}" },
   { "en": "Moved {name}, but could not preserve its drop position: {message}", "ru": "Перемещено: {name}. Не удалось сохранить место, куда его перетащили: {message}" },
   { "en": "Invalid vault path: {name}", "ru": "Недопустимый путь в хранилище: {name}" },
-  { "en": "Changes · {n} worktrees", "ru": "Изменения · рабочих деревьев: {n}" },
+  { "en": "Changes · {n} worktrees", "ru": "Изменения · {n} рабочее дерево|Изменения · {n} рабочих дерева|Изменения · {n} рабочих деревьев" },
   { "en": "All changes: {n} file|All changes: {n} files", "ru": "Все изменения: {n} файл|Все изменения: {n} файла|Все изменения: {n} файлов" },
   { "en": "All changes: {n} file, +{n2} -{n3}|All changes: {n} files, +{n2} -{n3}", "ru": "Все изменения — файлов: {n}, +{n2} -{n3}" },
   { "en": "All changes in {n} worktrees: {n2} file|All changes in {n} worktrees: {n2} files", "ru": "Все изменения в рабочих деревьях ({n}): {n2} файл|Все изменения в рабочих деревьях ({n}): {n2} файла|Все изменения в рабочих деревьях ({n}): {n2} файлов" },
@@ -914,5 +913,5 @@
   { "en": "· {n} passed, {n2} failed", "ru": "· пройдено: {n}, не пройдено: {n2}" },
   { "en": "· {n} passed, {n2} pending", "ru": "· пройдено: {n}, ожидают: {n2}" },
   { "en": "· {n} passed, {n2} failed, {n3} pending", "ru": "· пройдено: {n}, не пройдено: {n2}, ожидают: {n3}" },
-  { "en": "· {n} paused", "ru": "· приостановлено: {n}" }
+  { "en": "· {n} paused", "ru": "· {n} приостановлено" }
 ]

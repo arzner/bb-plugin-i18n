@@ -805,7 +805,7 @@
  },
  {
   "en": "Change status, currently Backlog",
-  "zh-CN": "更改状态，当前为“待办”"
+  "zh-CN": "更改状态，当前为“待规划”"
  },
  {
   "en": "Change status, currently Canceled",
@@ -813,7 +813,7 @@
  },
  {
   "en": "Change status, currently Done",
-  "zh-CN": "更改状态，当前为“已完成”"
+  "zh-CN": "更改状态，当前为“完成”"
  },
  {
   "en": "Change status, currently In Progress",
@@ -821,11 +821,11 @@
  },
  {
   "en": "Change status, currently In Review",
-  "zh-CN": "更改状态，当前为“审阅中”"
+  "zh-CN": "更改状态，当前为“审核中”"
  },
  {
   "en": "Change status, currently Todo",
-  "zh-CN": "更改状态，当前为“待处理”"
+  "zh-CN": "更改状态，当前为“待办”"
  },
  {
   "en": "Changelog — bb",

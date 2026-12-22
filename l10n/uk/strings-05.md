@@ -605,7 +605,7 @@
 | To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | Щоб узяти елемент для перетягування, натисни пробіл. Під час перетягування переміщуй елемент клавішами зі стрілками. Натисни пробіл ще раз, щоб покласти елемент на нове місце, або Escape, щоб скасувати. | plugin account-pool, plugin thread-list (draggable) | `src/bb-0.51-10.json` |
 | To-do list | Список справ | thread-detail (ariaLabel) | `src/bb-0.51-07.json` |
 | Today | Сьогодні | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.51-07.json` |
-| Todo | Завдання | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
+| Todo | До виконання | ToolsView, plugin tasks (label, todo) | `src/bb-0.51-07.json` |
 | Toggle diff | Показати/приховати диф | plugin git (title) | `src/bb-0.51-10.json` |
 | Toggle focused chat pane size | Перемкнути розмір області чату у фокусі | app-command-metadata (text) | `src/bb-0.51-07.json` |
 | Toggle model picker | Відкрити або закрити вибір моделі | app-command-metadata (text) | `src/bb-0.51-07.json` |

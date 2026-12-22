@@ -1121,7 +1121,7 @@ otherwise (#102).
 
 | English | zh-TW |
 |---|---|
-| a task's key in a sentence ("Open QA-4 in Tasks") | as bb writes it: 在「任務」中開啟 QA-4 |
+| a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: QA-4 的子任務… |
 | bb's fallback "default" (a preset's branch or machine) | 預設：工作樹 · main · 預設 |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | 3 個通過，1 個失敗，2 個待定 |
 | the Git plugin's tally ("3 files, +10 -2") | 3 個檔案，+10 -2 |

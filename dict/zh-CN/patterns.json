@@ -861,7 +861,6 @@
   { "en": "Folder “{name}” was already deleted.", "zh-CN": "文件夹“{name}”已被删除。" },
   { "en": "Could not load the folder's contents: {message}", "zh-CN": "无法加载文件夹的内容：{message}" },
   { "en": "Sub-task of {name}-{n}…", "zh-CN": "{name}-{n} 的子任务…" },
-  { "en": "Open {name}-{n} in Tasks", "zh-CN": "在“任务”中打开 {name}-{n}" },
   { "en": "{n} agents", "zh-CN": "{n} 个智能体" },
   { "en": "{n} agents working", "zh-CN": "{n} 个智能体工作中" },
   { "en": "{n} labels", "zh-CN": "{n} 个标签" },

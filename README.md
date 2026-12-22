@@ -3028,12 +3028,24 @@ section.
   Status's screen-reader labels and its row's tooltip, which join a pull
   request's number or title with bb's states by commas or line breaks
   ("Pull request #12, open, checks failing"), stay English too (#404).
-  The cards that a message shows for a task or a document are message
-  content and are not read. A preset's environment reads bb's fallback
+  The task tab's "Open <key> in Tasks" stays English with them: a
+  template would read the list's "Open QA-2: Follow up on GH-1 in Tasks"
+  of a task so titled. The cards that a message shows for a task or a
+  document are message content and are not read. A task's title in the
+  list and on the board, a board card's labels and a pull request's title
+  in GitHub PR Status's list stay as written (`TASK_TITLE_SELECTOR`), so a
+  title "3 agents" or "2 failing" is no count there; but where bb writes a
+  single label's or a single agent preset's name in the place of a count
+  (the task list's "2 labels", the board's "3 agents"), a name that reads
+  like such a count ("2 labels") is translated as one. A preset's environment reads bb's fallback
   "default" in the language's words ("Worktree · main · default"), also
   where a branch or a machine is named "default". A Docs toast whose name
   and message could split two ways ("Could not delete Plan: Q4.md:
-  request failed") stays English, as other such labels (#352).
+  request failed") stays English, as other such labels (#352). The Tasks
+  plugin's status "Todo" reads «К выполнению» and «До виконання» in
+  Russian and Ukrainian (a column of tasks to do, also in the Plugins
+  page's kanban picture), no longer «Задачи» and «Завдання», the
+  plugin's name.
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)
   are kept in the cards and in the places bb 0.52 repeats them that are
   listed there. A timeline row of one piece has no lead to tell it by

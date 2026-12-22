@@ -1021,9 +1021,10 @@ again." after the link "Get a new code" of a rejected pairing.
 
 | English | uk |
 |---|---|
-| a task's key in a sentence ("Open QA-4 in Tasks", "Sub-task of QA-4…") | as bb writes it: «Відкрити QA-4 у «Завданнях»», «Підзавдання для QA-4…» |
+| a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: «Підзавдання для QA-4…» |
 | bb's fallback "default" (a preset's branch or machine: "Worktree · main · default") | типово: «Робоче дерево · main · типово» |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | after a colon each: «пройдено: 3, не пройдено: 1, очікують: 2»; alone in a badge the count first: «2 з помилками», «1 виконується» |
 | the Git plugin's tally ("3 files, +10 -2") after a label | the count after the label in parentheses or after a colon: «Змінені файли (Незакомічені): 3, +10 -2», «Усі зміни — файлів: 3, +10 -2» |
-| paused (worktrees on a paused machine) | призупинено: «· призупинено: 1» |
+| paused (worktrees on a paused machine) | the count first, «· 1 призупинено» (the Git card's row is narrow; «Зміни · 2 робочі дерева» keeps the count in front too) |
+| a task's status "Todo" | До виконання (a column of the board; «Завдання» is the plugin's name) |
 | upload (a task's attachment) | вивантажити, as «Вивантаження» |

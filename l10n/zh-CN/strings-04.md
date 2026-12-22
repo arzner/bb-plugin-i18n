@@ -145,7 +145,7 @@
 | New annotation | 新建批注 | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
 | New automation | 新建自动化 | plugin automations (label) | `src/bb-0.51-03.json` |
 | New automation options | 新建自动化选项 |  | `src/bb-0.51-03.json` |
-| New Backlog task | 新建“待办”任务 |  | `src/bb-0.52-templates.json` |
+| New Backlog task | 新建“待规划”任务 |  | `src/bb-0.52-templates.json` |
 | New bb skill | 新建 bb 技能 | plugin skills (label) | `src/bb-0.51-14.json` |
 | New bb skill options | 新建 bb 技能选项 |  | `src/bb-0.51-03.json` |
 | New branch | 新分支 | plugin environment-project-checkout (text) | `src/bb-0.51-09.json` |
@@ -156,14 +156,14 @@
 | New display name | 新的显示名称 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | NEW divider before final assistant message | 最终助手消息前的“新”分隔线 |  | `src/bb-0.51-03.json` |
 | NEW divider before final assistant message: | 最终助手消息前的“新”分隔线： |  | `src/bb-0.51-03.json` |
-| New Done task | 新建“已完成”任务 |  | `src/bb-0.52-templates.json` |
+| New Done task | 新建“完成”任务 |  | `src/bb-0.52-templates.json` |
 | New experiments | 新实验 |  | `src/bb-0.51-03.json` |
 | New features, improvements, and fixes in every bb release. | 每个 bb 版本中的新功能、改进和修复。 |  | `src/bb-0.51-03.json` |
 | New folder | 新建文件夹 | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-12.json` |
 | New folder name | 新文件夹名称 | RemotePathBrowser, plugin tasks (aria-label, description) | `src/bb-0.51-12.json` |
 | New folder… | 新建文件夹… | plugin tasks (text) | `src/bb-0.51-11.json` |
 | New In Progress task | 新建“进行中”任务 |  | `src/bb-0.52-templates.json` |
-| New In Review task | 新建“审阅中”任务 |  | `src/bb-0.52-templates.json` |
+| New In Review task | 新建“审核中”任务 |  | `src/bb-0.52-templates.json` |
 | New issue | 新建 Issue | plugin github (text) | `src/bb-0.51-09.json` |
 | New label | 新建标签 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | New manual address | 新的手动地址 | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
@@ -192,7 +192,7 @@
 | New thread options | 新对话选项 |  | `src/bb-0.51-03.json` |
 | New thread — open in split | 新对话 — 在分屏中打开 |  | `src/bb-0.51-03.json` |
 | New to this local Cloud? | 初次使用这个本地 Cloud？ |  | `src/bb-0.51-03.json` |
-| New Todo task | 新建“待处理”任务 |  | `src/bb-0.52-templates.json` |
+| New Todo task | 新建“待办”任务 |  | `src/bb-0.52-templates.json` |
 | New window | 新建窗口 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | New worktree | 新建工作树 | plugin automations, plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-08.json` |
 | New worktrees require a Git repository with at least one commit | 新建工作树需要至少有一个提交的 Git 仓库 |  | `src/bb-0.51-03.json` |

@@ -574,7 +574,7 @@
 | Change status, currently Done | Змінити статус, зараз: Готово |  | `src/bb-0.52-05.json` |
 | Change status, currently In Progress | Змінити статус, зараз: У роботі |  | `src/bb-0.52-05.json` |
 | Change status, currently In Review | Змінити статус, зараз: На рев’ю |  | `src/bb-0.52-05.json` |
-| Change status, currently Todo | Змінити статус, зараз: Завдання |  | `src/bb-0.52-05.json` |
+| Change status, currently Todo | Змінити статус, зараз: До виконання |  | `src/bb-0.52-05.json` |
 | Change status… | Змінити статус… | plugin tasks (label) | `src/bb-0.51-08.json` |
 | Change what people see or do inside an open thread. | Змінюй, що люди бачать чи роблять у відкритому треді. | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Changed an MCP connection | Змінено MCP-підключення | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |

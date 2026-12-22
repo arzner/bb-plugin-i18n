@@ -856,7 +856,6 @@
   { "en": "Folder “{name}” was already deleted.", "ja": "フォルダー「{name}」はすでに削除されています。" },
   { "en": "Could not load the folder's contents: {message}", "ja": "フォルダーの内容を読み込めませんでした：{message}" },
   { "en": "Sub-task of {name}-{n}…", "ja": "{name}-{n} のサブタスク…" },
-  { "en": "Open {name}-{n} in Tasks", "ja": "{name}-{n} を「タスク」で開く" },
   { "en": "{n} agents", "ja": "{n}個のエージェント" },
   { "en": "{n} agents working", "ja": "{n}個のエージェントが作業中" },
   { "en": "{n} labels", "ja": "{n}個のラベル" },

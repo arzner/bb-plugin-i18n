@@ -862,7 +862,6 @@
   { "en": "Folder “{name}” was already deleted.", "de": "Der Ordner „{name}“ wurde bereits gelöscht." },
   { "en": "Could not load the folder's contents: {message}", "de": "Inhalt des Ordners konnte nicht geladen werden: {message}" },
   { "en": "Sub-task of {name}-{n}…", "de": "Unteraufgabe von {name}-{n}…" },
-  { "en": "Open {name}-{n} in Tasks", "de": "{name}-{n} in „Aufgaben“ öffnen" },
   { "en": "{n} agents", "de": "{n} Agent|{n} Agents" },
   { "en": "{n} agents working", "de": "{n} Agent arbeitet|{n} Agents arbeiten" },
   { "en": "{n} labels", "de": "{n} Label|{n} Labels" },

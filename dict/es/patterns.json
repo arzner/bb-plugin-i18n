@@ -867,7 +867,6 @@
   { "en": "Folder “{name}” was already deleted.", "es": "La carpeta «{name}» ya se había eliminado." },
   { "en": "Could not load the folder's contents: {message}", "es": "No se pudo cargar el contenido de la carpeta: {message}" },
   { "en": "Sub-task of {name}-{n}…", "es": "Subtarea de {name}-{n}…" },
-  { "en": "Open {name}-{n} in Tasks", "es": "Abrir {name}-{n} en Tareas" },
   { "en": "{n} agents", "es": "{n} agente|{n} agentes" },
   { "en": "{n} agents working", "es": "{n} agente trabajando|{n} agentes trabajando" },
   { "en": "{n} labels", "es": "{n} etiqueta|{n} etiquetas" },

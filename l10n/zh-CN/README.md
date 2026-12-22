@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 767 |
+| templates | 766 |
 | hints with the name their place shows | 136 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
@@ -805,7 +805,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Folder “`{name}`” was already deleted. | 文件夹“`{name}`”已被删除。 |
 | Could not load the folder's contents: {message} | 无法加载文件夹的内容：{message} |
 | Sub-task of `{name}`-`{n}`… | `{name}`-`{n}` 的子任务… |
-| Open `{name}`-`{n}` in Tasks | 在“任务”中打开 `{name}`-`{n}` |
 | `{n}` agents | `{n}` 个智能体 |
 | `{n}` agents working | `{n}` 个智能体工作中 |
 | `{n}` labels | `{n}` 个标签 |

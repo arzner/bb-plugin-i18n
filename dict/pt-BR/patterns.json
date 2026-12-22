@@ -862,7 +862,6 @@
   { "en": "Folder “{name}” was already deleted.", "pt-BR": "A pasta “{name}” já foi excluída." },
   { "en": "Could not load the folder's contents: {message}", "pt-BR": "Não foi possível carregar o conteúdo da pasta: {message}" },
   { "en": "Sub-task of {name}-{n}…", "pt-BR": "Subtarefa de {name}-{n}…" },
-  { "en": "Open {name}-{n} in Tasks", "pt-BR": "Abrir {name}-{n} em Tarefas" },
   { "en": "{n} agents", "pt-BR": "{n} agente|{n} agentes" },
   { "en": "{n} agents working", "pt-BR": "{n} agente trabalhando|{n} agentes trabalhando" },
   { "en": "{n} labels", "pt-BR": "{n} etiqueta|{n} etiquetas" },

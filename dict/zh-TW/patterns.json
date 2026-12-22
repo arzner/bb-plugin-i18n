@@ -861,7 +861,6 @@
   { "en": "Folder “{name}” was already deleted.", "zh-TW": "資料夾「{name}」已被刪除。" },
   { "en": "Could not load the folder's contents: {message}", "zh-TW": "無法載入資料夾的內容：{message}" },
   { "en": "Sub-task of {name}-{n}…", "zh-TW": "{name}-{n} 的子任務…" },
-  { "en": "Open {name}-{n} in Tasks", "zh-TW": "在「任務」中開啟 {name}-{n}" },
   { "en": "{n} agents", "zh-TW": "{n} 個代理程式" },
   { "en": "{n} agents working", "zh-TW": "{n} 個代理程式工作中" },
   { "en": "{n} labels", "zh-TW": "{n} 個標籤" },

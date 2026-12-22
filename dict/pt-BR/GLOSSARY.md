@@ -1099,7 +1099,7 @@ again." after the link "Get a new code" of a rejected pairing.
 
 | English | pt-BR |
 |---|---|
-| a task's key in a sentence ("Open QA-4 in Tasks") | as bb writes it: “Abrir QA-4 em Tarefas” |
+| a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: “Subtarefa de QA-4…” |
 | bb's fallback "default" (a preset's branch or machine) | padrão: “Worktree · main · padrão” |
 | the checks' counts ("3 passed, 1 failed, 2 pending"; checagens, feminine) | after a colon each: “aprovadas: 3, com falha: 1, pendentes: 2”; alone in a badge the count first: “2 falhando”, “1 em execução” |
 | the Git plugin's tally ("3 files, +10 -2") after a label | “Arquivos alterados (Sem commit): 3, +10 -2”, “Todas as alterações — arquivos: 3, +10 -2” |

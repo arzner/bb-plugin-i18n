@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 766 |
+| templates | 765 |
 | hints with the name their place shows | 136 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -807,7 +807,6 @@ examples of the numbers it is used for.
 | Folder “`{name}`” was already deleted. | Папка «`{name}`» уже удалена. |
 | Could not load the folder's contents: {message} | Не удалось загрузить содержимое папки: {message} |
 | Sub-task of `{name}`-`{n}`… | Подзадача для `{name}`-`{n}`… |
-| Open `{name}`-`{n}` in Tasks | Открыть `{name}`-`{n}` в «Задачах» |
 | `{n}` agents | **1, 21, 31:** `{n}` агент<br>**2, 3, 4:** `{n}` агента<br>**0, 5, 6, 0.5:** `{n}` агентов |
 | `{n}` agents working | **1, 21, 31:** `{n}` агент работает<br>**2, 3, 4:** `{n}` агента работают<br>**0, 5, 6, 0.5:** `{n}` агентов работают |
 | `{n}` labels | **1, 21, 31:** `{n}` метка<br>**2, 3, 4:** `{n}` метки<br>**0, 5, 6, 0.5:** `{n}` меток |
@@ -832,7 +831,7 @@ examples of the numbers it is used for.
 | Could not save a copy: {message} | Не удалось сохранить копию: {message} |
 | Moved `{name}`, but could not preserve its drop position: {message} | Перемещено: `{name}`. Не удалось сохранить место, куда его перетащили: {message} |
 | Invalid vault path: `{name}` | Недопустимый путь в хранилище: `{name}` |
-| Changes · `{n}` worktrees | Изменения · рабочих деревьев: `{n}` |
+| Changes · `{n}` worktrees | **1, 21, 31:** Изменения · `{n}` рабочее дерево<br>**2, 3, 4:** Изменения · `{n}` рабочих дерева<br>**0, 5, 6, 0.5:** Изменения · `{n}` рабочих деревьев |
 | All changes: `{n}` file<br>All changes: `{n}` files | **1, 21, 31:** Все изменения: `{n}` файл<br>**2, 3, 4:** Все изменения: `{n}` файла<br>**0, 5, 6, 0.5:** Все изменения: `{n}` файлов |
 | All changes: `{n}` file, +`{n2}` -`{n3}`<br>All changes: `{n}` files, +`{n2}` -`{n3}` | Все изменения — файлов: `{n}`, +`{n2}` -`{n3}` |
 | All changes in `{n}` worktrees: `{n2}` file<br>All changes in `{n}` worktrees: `{n2}` files | **1, 21, 31:** Все изменения в рабочих деревьях (`{n}`): `{n2}` файл<br>**2, 3, 4:** Все изменения в рабочих деревьях (`{n}`): `{n2}` файла<br>**0, 5, 6, 0.5:** Все изменения в рабочих деревьях (`{n}`): `{n2}` файлов |
@@ -858,7 +857,7 @@ examples of the numbers it is used for.
 | · `{n}` passed, `{n2}` failed | · пройдено: `{n}`, не пройдено: `{n2}` |
 | · `{n}` passed, `{n2}` pending | · пройдено: `{n}`, ожидают: `{n2}` |
 | · `{n}` passed, `{n2}` failed, `{n3}` pending | · пройдено: `{n}`, не пройдено: `{n2}`, ожидают: `{n3}` |
-| · `{n}` paused | · приостановлено: `{n}` |
+| · `{n}` paused | · `{n}` приостановлено |
 
 ## Hints with the name their place shows
 

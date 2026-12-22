@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 767 |
+| templates | 766 |
 | hints with the name their place shows | 136 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -804,7 +804,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Folder “`{name}`” was already deleted. | 資料夾「`{name}`」已被刪除。 |
 | Could not load the folder's contents: {message} | 無法載入資料夾的內容：{message} |
 | Sub-task of `{name}`-`{n}`… | `{name}`-`{n}` 的子任務… |
-| Open `{name}`-`{n}` in Tasks | 在「任務」中開啟 `{name}`-`{n}` |
 | `{n}` agents | `{n}` 個代理程式 |
 | `{n}` agents working | `{n}` 個代理程式工作中 |
 | `{n}` labels | `{n}` 個標籤 |

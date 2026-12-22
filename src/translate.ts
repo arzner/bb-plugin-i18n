@@ -1635,6 +1635,24 @@ export const STORAGE_THREAD_TITLE_SELECTOR = [
 ].join(",");
 
 /**
+ * Titles and names a person or an agent wrote that the Tasks and GitHub PR
+ * Status apps show beside bb's counts (bb 0.52, #273 tier 2 part 2): a
+ * task's title in a row of the task list (`[data-task-key]`, the row's
+ * span that spans two columns) and on a board card (its `line-clamp-2`
+ * line), a label's name on a board card (its chips in the card's last
+ * line), and a pull request's title in GitHub PR Status's list (`Pe`,
+ * `[data-pull-request-line]`, the line's truncated span). A title reads
+ * like a count as often as like a label ("3 agents", "2 running", "2
+ * failing"). Part of `USER_CONTENT_SELECTOR`.
+ */
+export const TASK_TITLE_SELECTOR = [
+  '[data-task-key] > span[class~="col-span-2"]',
+  '[data-task-key] > div[class~="line-clamp-2"]',
+  '[data-task-key] > div[class~="flex-wrap"] > span[class~="rounded-md"]',
+  '[data-pull-request-line] > span[class~="truncate"]',
+].join(",");
+
+/**
  * A thread's title in a row of cold storage (`Ui`: the row's one
  * `span.block.truncate`), the one place of `STORAGE_THREAD_TITLE_SELECTOR`
  * where the plugin writes bb's "Untitled thread" for a thread without a
@@ -2059,6 +2077,9 @@ export const USER_CONTENT_SELECTOR = [
   HARNESS_ACCOUNT_TITLE_SELECTOR,
   // A thread's title in the Storage & retention panel (#273).
   STORAGE_THREAD_TITLE_SELECTOR,
+  // A task's title and a board card's labels in the Tasks app, a pull
+  // request's title in GitHub PR Status's list (#273).
+  TASK_TITLE_SELECTOR,
   // A child thread's title above its card in the parent.
   CHILD_TITLE_SELECTOR,
   // A thread's title in a timeline row: a parent change, a child's notice.

@@ -690,12 +690,12 @@
 | Change routes | 更改路由 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Change send time | 更改发送时间 | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
 | Change status | 更改状态 | plugin tasks (mobileTitle) | `src/bb-0.51-11.json` |
-| Change status, currently Backlog | 更改状态，当前为“待办” |  | `src/bb-0.51-01.json` |
+| Change status, currently Backlog | 更改状态，当前为“待规划” |  | `src/bb-0.51-01.json` |
 | Change status, currently Canceled | 更改状态，当前为“已取消” |  | `src/bb-0.51-01.json` |
-| Change status, currently Done | 更改状态，当前为“已完成” |  | `src/bb-0.51-01.json` |
+| Change status, currently Done | 更改状态，当前为“完成” |  | `src/bb-0.51-01.json` |
 | Change status, currently In Progress | 更改状态，当前为“进行中” |  | `src/bb-0.51-01.json` |
-| Change status, currently In Review | 更改状态，当前为“审阅中” |  | `src/bb-0.51-01.json` |
-| Change status, currently Todo | 更改状态，当前为“待处理” |  | `src/bb-0.51-01.json` |
+| Change status, currently In Review | 更改状态，当前为“审核中” |  | `src/bb-0.51-01.json` |
+| Change status, currently Todo | 更改状态，当前为“待办” |  | `src/bb-0.51-01.json` |
 | Change status… | 更改状态… | plugin tasks (label) | `src/bb-0.51-11.json` |
 | Change what people see or do inside an open thread. | 更改用户在打开的对话中看到或能做的内容。 | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Changed an MCP connection | 已更改 MCP 连接 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |

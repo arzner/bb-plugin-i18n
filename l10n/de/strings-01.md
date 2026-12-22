@@ -705,7 +705,7 @@
 | Change status | Status ändern | plugin tasks (mobileTitle) | `src/bb-0.50-34.json` |
 | Change status, currently Backlog | Status ändern, aktuell Backlog |  | `src/bb-0.50-06.json` |
 | Change status, currently Canceled | Status ändern, aktuell Abgebrochen |  | `src/bb-0.50-06.json` |
-| Change status, currently Done | Status ändern, aktuell Erledigt |  | `src/bb-0.50-06.json` |
+| Change status, currently Done | Status ändern, aktuell Fertig |  | `src/bb-0.50-06.json` |
 | Change status, currently In Progress | Status ändern, aktuell In Arbeit |  | `src/bb-0.50-06.json` |
 | Change status, currently In Review | Status ändern, aktuell Im Review |  | `src/bb-0.50-06.json` |
 | Change status, currently Todo | Status ändern, aktuell Zu erledigen |  | `src/bb-0.50-06.json` |

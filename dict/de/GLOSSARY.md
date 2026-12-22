@@ -906,7 +906,7 @@ again." after the link "Get a new code" of a rejected pairing.
 
 | English | de |
 |---|---|
-| a task's key in a sentence ("Open QA-4 in Tasks", "Sub-task of QA-4…") | as bb writes it: „QA-4 in „Aufgaben“ öffnen“, „Unteraufgabe von QA-4…“ |
+| a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: „Unteraufgabe von QA-4…“ |
 | bb's fallback "default" (a preset's branch or machine: "Worktree · main · default") | Standard: „Worktree · main · Standard“ |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | after a colon each: „bestanden: 3, fehlgeschlagen: 1, ausstehend: 2“; alone in a badge the count first: „2 schlagen fehl“, „1 läuft“ |
 | the Git plugin's tally ("3 files, +10 -2") after a label | „Geänderte Dateien (Nicht committet): 3, +10 -2“, „Alle Änderungen – Dateien: 3, +10 -2“ |

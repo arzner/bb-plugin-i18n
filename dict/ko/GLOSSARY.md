@@ -1051,7 +1051,7 @@ again." after the link "Get a new code" of a rejected pairing.
 
 | English | ko |
 |---|---|
-| a task's key in a sentence ("Open QA-4 in Tasks") | as bb writes it: 작업에서 QA-4 열기 |
+| a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: QA-4의 하위 작업… |
 | bb's fallback "default" (a preset's branch or machine) | 기본값: 워크트리 · main · 기본값 |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | 통과 3개, 실패 1개, 대기 중 2개; alone in a badge: 2개 실패, 1개 실행 중 |
 | the Git plugin's tally ("3 files, +10 -2") | 파일 3개, +10 -2 |

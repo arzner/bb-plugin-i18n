@@ -13,8 +13,8 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   agents working", "2 labels", "12 open tasks"), a preset's environment
   ("Worktree · main · default"), a task's pull request chip, an
   attachment over the limit, a comment whose attachments failed, a
-  label's and a folder's deletion details, "Open QA-4 in Tasks" and
-  "Sub-task of QA-4…" (a task's key only); the Docs plugin's error
+  label's and a folder's deletion details, "Sub-task of QA-4…" (a task's
+  key only); the Docs plugin's error
   toasts ("Could not delete <path>: <error>"); the Git plugin's tallies
   ("All changes: 3 files, +10 -2", "Changes · 2 worktrees", the changed
   files' summary with a paused machine, "12 more files not shown"),
@@ -30,6 +30,14 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   priority menus ("Set priority, currently High"), the board's "New
   <status> task", the pickers' "Choose status…", the GitHub plugin's
   empty lists ("No issues match this filter.").
+- A task's title in the Tasks plugin's list and board, a board card's
+  labels and a pull request's title in GitHub PR Status's list stay as
+  written (`TASK_TITLE_SELECTOR`): a title "3 agents" is no count there.
+- The Tasks plugin's statuses read the same in a column, its add button
+  and the status menu: Russian and Ukrainian "Todo" is «К выполнению»,
+  «До виконання» (it was the plugin's name, «Задачи», «Завдання»), the
+  Chinese (Simplified) status menu and the German "Done" follow the
+  columns' words.
 - templates-excluded.json: the 90 tier 2 shapes of these apps leave "Not
   looked at yet" (433 remain): 32 with a template, 58 in groups
   with their reason, two new ones (labels that read the same in every

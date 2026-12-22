@@ -5679,7 +5679,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Folder “{name}” was already deleted.", text: "A pasta “{name}” já foi excluída." },
   { en: "Could not load the folder's contents: {message}", text: "Não foi possível carregar o conteúdo da pasta: {message}" },
   { en: "Sub-task of {name}-{n}…", text: "Subtarefa de {name}-{n}…" },
-  { en: "Open {name}-{n} in Tasks", text: "Abrir {name}-{n} em Tarefas" },
   { en: "{n} agents", text: "{n} agente|{n} agentes" },
   { en: "{n} agents working", text: "{n} agente trabalhando|{n} agentes trabalhando" },
   { en: "{n} labels", text: "{n} etiqueta|{n} etiquetas" },

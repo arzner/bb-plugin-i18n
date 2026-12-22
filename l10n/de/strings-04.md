@@ -202,7 +202,7 @@
 | New display name | Neuer Anzeigename | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | NEW divider before final assistant message | NEU-Trenner vor der letzten Antwort des Assistenten |  | `src/bb-0.50-10.json` |
 | NEW divider before final assistant message: | NEU-Trenner vor der letzten Antwort des Assistenten: |  | `src/bb-0.50-10.json` |
-| New Done task | Neue Aufgabe: Erledigt |  | `src/bb-0.52-templates.json` |
+| New Done task | Neue Aufgabe: Fertig |  | `src/bb-0.52-templates.json` |
 | New experiments | Neue Experimente |  | `src/bb-0.50-10.json` |
 | New features, improvements, and fixes in every bb release. | Neue Funktionen, Verbesserungen und Fehlerbehebungen in jedem bb-Release. |  | `src/bb-0.50-10.json` |
 | New folder | Neuer Ordner | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.50-19.json` |

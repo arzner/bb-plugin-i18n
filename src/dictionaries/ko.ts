@@ -5733,7 +5733,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Folder “{name}” was already deleted.", text: "“{name}” 폴더는 이미 삭제되었습니다." },
   { en: "Could not load the folder's contents: {message}", text: "폴더 내용을 불러오지 못했습니다: {message}" },
   { en: "Sub-task of {name}-{n}…", text: "{name}-{n}의 하위 작업…" },
-  { en: "Open {name}-{n} in Tasks", text: "작업에서 {name}-{n} 열기" },
   { en: "{n} agents", text: "에이전트 {n}개" },
   { en: "{n} agents working", text: "에이전트 {n}개 작업 중" },
   { en: "{n} labels", text: "레이블 {n}개" },
@@ -6127,6 +6126,6 @@ export const rows: readonly RowEntry[] = [
   { en: "__BB_NODE_A__Also linked to__BB_NODE_B__{n} other thread|__BB_NODE_A__Also linked to__BB_NODE_B__{n} other threads", text: "__BB_NODE_A__다른 연결된 스레드: __BB_NODE_B__{n}개", note: "Storage & retention: a BB development instance linked to several threads (`nl`): \"Also linked to\", a space and the count of the others as text nodes of one paragraph (#273)" },
   { en: "__BB_NODE_A__Create it__BB_NODE_B__inside {name}__BB_NODE_C__.", text: "__BB_NODE_A__폴더를 __BB_NODE_B__{name} 안에 만듭니다__BB_NODE_C__.", note: "Docs: the New folder dialog's description, \"Create it\", a space, \"inside <folder>\" or \"at the vault root\" and the period as text nodes of one paragraph (#273)" },
   { en: "__BB_NODE_A__Create it__BB_NODE_B__at the vault root__BB_NODE_C__.", text: "__BB_NODE_A__폴더를 __BB_NODE_B__보관소 루트에 만듭니다__BB_NODE_C__.", note: "Docs: the New folder dialog's description, \"Create it\", a space, \"inside <folder>\" or \"at the vault root\" and the period as text nodes of one paragraph (#273)" },
-  { en: "__BB_NODE_A__{n}__BB_NODE_B__PRs", text: "__BB_NODE_A__PR {n}__BB_NODE_B__개", note: "GitHub PR Status: a thread row's count of pull requests (`Os`), the count, \" PRs\", and with failing checks \" · \", their count and \" failing\" as text nodes (#273)" },
-  { en: "__BB_NODE_A__{n}__BB_NODE_B__PRs__BB_NODE_C__·__BB_NODE_D__{n2}__BB_NODE_E__failing", text: "__BB_NODE_A__PR {n}__BB_NODE_B__개__BB_NODE_C__ · 실패 __BB_NODE_D__{n2}__BB_NODE_E__개", note: "GitHub PR Status: a thread row's count of pull requests (`Os`), the count, \" PRs\", and with failing checks \" · \", their count and \" failing\" as text nodes (#273)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__PRs", text: "__BB_NODE_A__PR__BB_NODE_B__{n}개", note: "GitHub PR Status: a thread row's count of pull requests (`Os`), the count, \" PRs\", and with failing checks \" · \", their count and \" failing\" as text nodes (#273)" },
+  { en: "__BB_NODE_A__{n}__BB_NODE_B__PRs__BB_NODE_C__·__BB_NODE_D__{n2}__BB_NODE_E__failing", text: "__BB_NODE_A__PR__BB_NODE_B__{n}개__BB_NODE_C__· 실패__BB_NODE_D__{n2}개__BB_NODE_E__", note: "GitHub PR Status: a thread row's count of pull requests (`Os`), the count, \" PRs\", and with failing checks \" · \", their count and \" failing\" as text nodes (#273)" },
 ];

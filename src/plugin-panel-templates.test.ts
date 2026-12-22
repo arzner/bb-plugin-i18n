@@ -35,7 +35,6 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
   ["Folder “{name}” was already deleted.", "Folder “Roadmap” was already deleted.", ["Roadmap"]],
   ["Could not load the folder's contents: {message}", `Could not load the folder's contents: ${ERROR}`, [ERROR]],
   ["Sub-task of {name}-{n}…", "Sub-task of QA-12…", ["QA-12"]],
-  ["Open {name}-{n} in Tasks", "Open TSK-4 in Tasks", ["TSK-4"]],
   ["{n} agents", "3 agents", ["3"]],
   ["{n} agents working", "3 agents working", ["3"]],
   ["{n} labels", "2 labels", ["2"]],
@@ -150,11 +149,13 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "Changed files: 1 worktree, 2 files, 1 paused": "Изменённые файлы (1 рабочее дерево): 2, приостановлено: 1",
     "Worktree · main · default": "Рабочее дерево · main · по умолчанию",
     "Worktree · default · default": "Рабочее дерево · по умолчанию · по умолчанию",
-    "Open TSK-4 in Tasks": "Открыть TSK-4 в «Задачах»",
+    "Changes · 2 worktrees": "Изменения · 2 рабочих дерева",
+    "· 1 paused": "· 1 приостановлено",
+    "Used by 1 task — removing it detaches them.": "Используется в задачах: 1. При удалении метка будет с них снята.",
   },
   de: {
-    "1 agents working": "1 Agent arbeitet",
-    "All changes in 2 worktrees: 1 files": "Alle Änderungen in 2 Worktrees: 1 Datei",
+    "3 agents working": "3 Agents arbeiten",
+    "All changes in 2 worktrees: 1 file": "Alle Änderungen in 2 Worktrees: 1 Datei",
     "Delete label “needs-design”?": "Label „needs-design“ löschen?",
     "Worktree · default · Studio": "Worktree · Standard · Studio",
   },
@@ -171,7 +172,7 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "5 open tasks": "5 відкритих завдань",
   },
   es: {
-    "Used by 1 tasks — removing it detaches them.": "La usa 1 tarea; al eliminarla, se quita de ella.",
+    "Used by 1 task — removing it detaches them.": "La usa 1 tarea; al eliminarla, se quita de ella.",
     "· 3 passed, 1 failed": "· superadas: 3, fallidas: 1",
   },
   "pt-BR": {
@@ -185,6 +186,15 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "3 agents": "3 個代理程式",
     "Show raw SVG diff for a.svg": "顯示 a.svg 的原始 SVG 差異",
   },
+};
+
+/** The whole text of the rows where the languages' spacing rules matter (review round 2). */
+const ROW_TEXT: Partial<Record<DictionaryLocale, Record<string, string>>> = {
+  ja: { prs: "3件の PR", failing: "3件の PR · 失敗 1件", inside: "フォルダーを notes/2026 内に作成します。", root: "フォルダーを保管庫のルートに作成します。" },
+  ko: { prs: "PR 3개", failing: "PR 3개 · 실패 1개", inside: "폴더를 notes/2026 안에 만듭니다.", root: "폴더를 보관소 루트에 만듭니다." },
+  "zh-CN": { prs: "3 个 PR", failing: "3 个 PR · 1 个失败", inside: "将在 notes/2026 中创建。", root: "将在保管库根目录中创建。" },
+  "zh-TW": { prs: "3 個 PR", failing: "3 個 PR · 1 個失敗", inside: "將在 notes/2026 中建立。", root: "將在保存庫根目錄中建立。" },
+  ru: { prs: "3 PR", failing: "3 PR · 1 с ошибкой", inside: "Папка будет создана в notes/2026.", root: "Папка будет создана в корне хранилища." },
 };
 
 const STATUSES = ["Backlog", "Todo", "In Progress", "In Review", "Done", "Canceled"] as const;
@@ -231,6 +241,9 @@ const LEFT_OUT: readonly string[] = [
   "Open QA-2: Fix a bug",
   // The list's button of a task whose title ends like the task tab's button (review round 1).
   "Open QA-2: Fix a bug in Tasks",
+  // The task tab's button waits for #375: a template would read a title with another key (review round 2).
+  "Open TSK-4 in Tasks",
+  "Open QA-2: Follow up on GH-1 in Tasks",
   "Deleted notes/plan.md",
   "Moved notes/plan.md to archive",
   "Moved imports to the top level",
@@ -314,6 +327,10 @@ describe("labels of the Docs, Tasks, Git, GitHub, GitHub PR Status and composer 
 
     it(`${locale}: keeps a message that is none of bb's, and leaves an ambiguous split as written`, () => {
       expect(translate(`Could not delete notes/plan.md: ${ERROR}`)).toContain(ERROR);
+      // One of bb's own messages takes its translation inside the sentence.
+      const own = translate("Could not save a copy: Permission denied")!;
+      expect(own).toContain(dictionary["Permission denied"]!);
+      expect(own).not.toContain("Permission denied");
       // "Plan: Q4.md" and "Q4.md: Permission denied" both read as a name and a message (#352).
       expect(translate("Could not delete Plan: Q4.md: request failed")).toBeNull();
     });
@@ -328,6 +345,40 @@ describe("labels of the Docs, Tasks, Git, GitHub, GitHub PR Status and composer 
 
     it(`${locale}: leaves the labels of #375, #404 and the ones never read as written`, () => {
       for (const english of LEFT_OUT) expect(translate(english), english).toBeNull();
+    });
+
+    it(`${locale}: names a status in the board's add button as its column does`, () => {
+      for (const status of STATUSES) {
+        // A status that reads as in English (German, Brazilian Portuguese "Backlog") has no entry of its own.
+        const column = dictionary[status] ?? status;
+        expect(dictionary[`New ${status} task`], status).toContain(column);
+        expect(dictionary[`Change status, currently ${status}`], status).toContain(column);
+      }
+    });
+
+    it(`${locale}: keeps a task's, a label's and a pull request's title that reads like a count as written (review round 2)`, () => {
+      document.body.innerHTML =
+        // The task list's row (`[data-task-key]`): the title, then the row's count of agents.
+        `<div data-task-key="QA-1"><button type="button" aria-label="Open QA-1: 3 agents"></button>` +
+        `<span id="rowTitle" class="col-start-2 col-span-2 row-start-1 min-w-0 truncate text-sm @md:flex-1">3 agents</span>` +
+        `<span class="col-start-3 row-start-2 flex"><span id="rowAgents">3 agents</span></span></div>` +
+        // A board card (`NR`): the title, a label chip, and the card's count of working agents.
+        `<div data-task-key="QA-2"><div class="flex items-center gap-1.5"><span class="tabular-nums">QA-2</span><span id="cardAgents">2 agents working</span></div>` +
+        `<div id="cardTitle" class="mt-1 line-clamp-2 text-sm leading-snug font-medium">2 running</div>` +
+        `<div class="mt-1.5 flex flex-wrap items-center gap-1.5"><span id="cardLabel" class="flex items-center gap-1 rounded-md border border-border px-1.5 text-2xs text-muted-foreground"><span aria-hidden="true" class="size-1.5 rounded-full"></span>2 failing</span></div></div>` +
+        // GitHub PR Status's line (`Pe`): the number, the title, and a badge's count elsewhere.
+        `<span data-pull-request-line="12"><span class="shrink-0 font-mono tabular-nums">#12</span><span id="prTitle" class="min-w-0 truncate text-muted-foreground">3 agents</span></span>` +
+        `<span id="badge" data-pull-request-status="">2 failing</span>`;
+      translator = new Translator({ dictionary: dictionaryFor(locale), templates, rows: rowsFor(locale), root: document.body, editorPlaceholders: [] });
+      translator.start();
+      const text = (id: string) => document.getElementById(id)!.textContent!;
+      expect(text("rowTitle")).toBe("3 agents");
+      expect(text("cardTitle")).toBe("2 running");
+      expect(text("cardLabel")).toBe("2 failing");
+      expect(text("prTitle")).toBe("3 agents");
+      expect(text("rowAgents")).toBe(translate("3 agents"));
+      expect(text("cardAgents")).toBe(translate("2 agents working"));
+      expect(text("badge")).toBe(translate("2 failing"));
     });
 
     it(`${locale}: translates the labels bb splits into text nodes, as rows and pieces`, () => {
@@ -355,6 +406,11 @@ describe("labels of the Docs, Tasks, Git, GitHub, GitHub PR Status and composer 
       expect(text("suffix")).not.toContain("paused");
       expect(text("suffix")).toContain("1");
       expect(text("inside")).toContain("notes/2026");
+      const whole = ROW_TEXT[locale];
+      if (whole !== undefined) for (const [id, expected] of Object.entries(whole)) {
+        // An emptied piece keeps bb's leading space, invisible at the end of the badge.
+        expect(text(id).trimEnd(), id).toBe(expected);
+      }
       for (const id of ["inside", "root"]) {
         for (const word of ["Create it", "inside", "vault root"]) expect(text(id), id).not.toContain(word);
       }

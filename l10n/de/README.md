@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 765 |
+| templates | 764 |
 | hints with the name their place shows | 136 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -806,7 +806,6 @@ examples of the numbers it is used for.
 | Folder “`{name}`” was already deleted. | Der Ordner „`{name}`“ wurde bereits gelöscht. |
 | Could not load the folder's contents: {message} | Inhalt des Ordners konnte nicht geladen werden: {message} |
 | Sub-task of `{name}`-`{n}`… | Unteraufgabe von `{name}`-`{n}`… |
-| Open `{name}`-`{n}` in Tasks | `{name}`-`{n}` in „Aufgaben“ öffnen |
 | `{n}` agents | **1:** `{n}` Agent<br>**0, 2, 3:** `{n}` Agents |
 | `{n}` agents working | **1:** `{n}` Agent arbeitet<br>**0, 2, 3:** `{n}` Agents arbeiten |
 | `{n}` labels | **1:** `{n}` Label<br>**0, 2, 3:** `{n}` Labels |

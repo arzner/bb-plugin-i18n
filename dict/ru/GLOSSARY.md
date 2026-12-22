@@ -932,9 +932,10 @@ again." after the link "Get a new code" of a rejected pairing.
 
 | English | ru |
 |---|---|
-| a task's key in a sentence ("Open QA-4 in Tasks", "Sub-task of QA-4…") | as bb writes it: «Открыть QA-4 в «Задачах»», «Подзадача для QA-4…» |
+| a task's key in a sentence ("Sub-task of QA-4…") | as bb writes it: «Подзадача для QA-4…» |
 | bb's fallback "default" (a preset's branch or machine: "Worktree · main · default") | по умолчанию: «Рабочее дерево · main · по умолчанию» |
 | the checks' counts ("3 passed, 1 failed, 2 pending") | after a colon each: «пройдено: 3, не пройдено: 1, ожидают: 2»; alone in a badge the count first: «2 с ошибками», «1 выполняется» |
 | the Git plugin's tally ("3 files, +10 -2") after a label | the count after the label in parentheses or after a colon: «Изменённые файлы (Незакоммиченные): 3, +10 -2», «Все изменения — файлов: 3, +10 -2» |
-| paused (worktrees on a paused machine) | приостановлено: «· приостановлено: 1» |
+| paused (worktrees on a paused machine) | the count first, «· 1 приостановлено» (the Git card's row is narrow; «Изменения · 2 рабочих дерева» keeps the count in front too) |
+| a task's status "Todo" | К выполнению (a column of the board; «Задачи» is the plugin's name) |
 | the folder deletion's projects and subfolders | «проекты (1) и подпапки (3)» when both stand in one sentence |

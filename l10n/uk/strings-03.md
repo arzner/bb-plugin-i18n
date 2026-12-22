@@ -602,7 +602,7 @@
 | New thread in this environment | Новий тред у цьому середовищі | thread-detail (aria-label, text) | `src/bb-0.51-04.json` |
 | New thread in Threads | Новий тред у розділі «Треди» |  | `core.json` |
 | New thread options | Параметри нового треду |  | `src/bb-0.52-05.json` |
-| New Todo task | Нове завдання: Завдання |  | `src/bb-0.52-templates.json` |
+| New Todo task | Нове завдання: До виконання |  | `src/bb-0.52-templates.json` |
 | New window | Нове вікно | app-command-metadata (text) | `src/bb-0.51-04.json` |
 | New worktree | Нове робоче дерево | plugin automations, plugin environment-git-worktree, plugin tasks (new-worktree, text) | `src/bb-0.51-09.json` |
 | Newest compatible | Найновіша сумісна |  | `src/bb-0.52-05.json` |

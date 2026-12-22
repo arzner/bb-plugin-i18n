@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 767 |
+| templates | 766 |
 | hints with the name their place shows | 136 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -804,7 +804,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Folder “`{name}`” was already deleted. | “`{name}`” 폴더는 이미 삭제되었습니다. |
 | Could not load the folder's contents: {message} | 폴더 내용을 불러오지 못했습니다: {message} |
 | Sub-task of `{name}`-`{n}`… | `{name}`-`{n}`의 하위 작업… |
-| Open `{name}`-`{n}` in Tasks | 작업에서 `{name}`-`{n}` 열기 |
 | `{n}` agents | 에이전트 `{n}`개 |
 | `{n}` agents working | 에이전트 `{n}`개 작업 중 |
 | `{n}` labels | 레이블 `{n}`개 |
@@ -1193,8 +1192,8 @@ Lines of the English column are spellings of the same sentence.
 | Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | 다른 연결된 스레드: │ `{n}`개 | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
 | Create it │ inside `{name}` │ . | 폴더를 │ `{name}` 안에 만듭니다 │ . | Docs: the New folder dialog's description, "Create it", a space, "inside \<folder\>" or "at the vault root" and the period as text nodes of one paragraph (#273) |
 | Create it │ at the vault root │ . | 폴더를 │ 보관소 루트에 만듭니다 │ . | Docs: the New folder dialog's description, "Create it", a space, "inside \<folder\>" or "at the vault root" and the period as text nodes of one paragraph (#273) |
-| `{n}` │ PRs | PR `{n}` │ 개 | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
-| `{n}` │ PRs │ · │ `{n2}` │ failing | PR `{n}` │ 개 │ · 실패 │ `{n2}` │ 개 | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
+| `{n}` │ PRs | PR │ `{n}`개 | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
+| `{n}` │ PRs │ · │ `{n2}` │ failing | PR │ `{n}`개 │ · 실패 │ `{n2}`개 │ ∅ | GitHub PR Status: a thread row's count of pull requests (\`Os\`), the count, " PRs", and with failing checks " · ", their count and " failing" as text nodes (#273) |
 
 ## Window titles
 

@@ -969,7 +969,7 @@
 | To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. | Чтобы поднять перетаскиваемый элемент, нажми пробел. Во время перетаскивания перемещай элемент стрелками. Нажми пробел ещё раз, чтобы положить элемент на новое место, или escape для отмены. | plugin account-pool, plugin thread-list (draggable) | `src/wave5.json` |
 | To-do list | Список дел | thread-detail (ariaLabel) | `src/wave2-11.json` |
 | Today | Сегодня | index, plugin tasks, plugin theme-preview (text) | `src/bb-0.50.json` |
-| Todo | Задачи | ToolsView, plugin tasks (label, todo) | `src/batch2.json` |
+| Todo | К выполнению | ToolsView, plugin tasks (label, todo) | `src/batch2.json` |
 | Toggle diff | Показать/скрыть дифф | plugin git (title) | `src/wave2-01.json` |
 | Toggle focused chat pane size | Переключить размер области чата в фокусе | app-command-metadata (text) | `src/wave2-04.json` |
 | Toggle model picker | Открыть или закрыть выбор модели | app-command-metadata (text) | `src/wave2-04.json` |

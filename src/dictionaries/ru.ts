@@ -5592,7 +5592,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel.": "Чтобы поднять перетаскиваемый элемент, нажми пробел. Во время перетаскивания перемещай элемент стрелками. Нажми пробел ещё раз, чтобы положить элемент на новое место, или escape для отмены.",
   "To-do list": "Список дел",
   "Today": "Сегодня",
-  "Todo": "Задачи",
+  "Todo": "К выполнению",
   "Toggle Sidebar": "Переключить боковую панель",
   "Toggle diff": "Показать/скрыть дифф",
   "Toggle focused chat pane size": "Переключить размер области чата в фокусе",
@@ -7056,7 +7056,6 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Folder “{name}” was already deleted.", text: "Папка «{name}» уже удалена." },
   { en: "Could not load the folder's contents: {message}", text: "Не удалось загрузить содержимое папки: {message}" },
   { en: "Sub-task of {name}-{n}…", text: "Подзадача для {name}-{n}…" },
-  { en: "Open {name}-{n} in Tasks", text: "Открыть {name}-{n} в «Задачах»" },
   { en: "{n} agents", text: "{n} агент|{n} агента|{n} агентов" },
   { en: "{n} agents working", text: "{n} агент работает|{n} агента работают|{n} агентов работают" },
   { en: "{n} labels", text: "{n} метка|{n} метки|{n} меток" },
@@ -7081,7 +7080,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "Could not save a copy: {message}", text: "Не удалось сохранить копию: {message}" },
   { en: "Moved {name}, but could not preserve its drop position: {message}", text: "Перемещено: {name}. Не удалось сохранить место, куда его перетащили: {message}" },
   { en: "Invalid vault path: {name}", text: "Недопустимый путь в хранилище: {name}" },
-  { en: "Changes · {n} worktrees", text: "Изменения · рабочих деревьев: {n}" },
+  { en: "Changes · {n} worktrees", text: "Изменения · {n} рабочее дерево|Изменения · {n} рабочих дерева|Изменения · {n} рабочих деревьев" },
   { en: "All changes: {n} file|All changes: {n} files", text: "Все изменения: {n} файл|Все изменения: {n} файла|Все изменения: {n} файлов" },
   { en: "All changes: {n} file, +{n2} -{n3}|All changes: {n} files, +{n2} -{n3}", text: "Все изменения — файлов: {n}, +{n2} -{n3}" },
   { en: "All changes in {n} worktrees: {n2} file|All changes in {n} worktrees: {n2} files", text: "Все изменения в рабочих деревьях ({n}): {n2} файл|Все изменения в рабочих деревьях ({n}): {n2} файла|Все изменения в рабочих деревьях ({n}): {n2} файлов" },
@@ -7107,7 +7106,7 @@ export const patterns: readonly PatternEntry[] = [
   { en: "· {n} passed, {n2} failed", text: "· пройдено: {n}, не пройдено: {n2}" },
   { en: "· {n} passed, {n2} pending", text: "· пройдено: {n}, ожидают: {n2}" },
   { en: "· {n} passed, {n2} failed, {n3} pending", text: "· пройдено: {n}, не пройдено: {n2}, ожидают: {n3}" },
-  { en: "· {n} paused", text: "· приостановлено: {n}" },
+  { en: "· {n} paused", text: "· {n} приостановлено" },
 ];
 
 export const nameHints: readonly NameHintEntry[] = [

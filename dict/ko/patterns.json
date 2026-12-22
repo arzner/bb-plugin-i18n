@@ -861,7 +861,6 @@
   { "en": "Folder “{name}” was already deleted.", "ko": "“{name}” 폴더는 이미 삭제되었습니다." },
   { "en": "Could not load the folder's contents: {message}", "ko": "폴더 내용을 불러오지 못했습니다: {message}" },
   { "en": "Sub-task of {name}-{n}…", "ko": "{name}-{n}의 하위 작업…" },
-  { "en": "Open {name}-{n} in Tasks", "ko": "작업에서 {name}-{n} 열기" },
   { "en": "{n} agents", "ko": "에이전트 {n}개" },
   { "en": "{n} agents working", "ko": "에이전트 {n}개 작업 중" },
   { "en": "{n} labels", "ko": "레이블 {n}개" },
