@@ -1,71 +1,71 @@
 {
  "schema": 1,
- "commit": "7f8d62a833c3dd737d023ec7766088591087d8c0",
- "run": 51051307093,
- "date": "2026-12-22T12:10:54.805Z",
+ "commit": "cf72753aa0c6901b19efa9beb674f8a92ef35d84",
+ "run": 51055185097,
+ "date": "2026-12-22T12:30:58.726Z",
  "bbApp": "0.52.0",
  "locales": {
   "de": {
-   "coverage": 72.4,
-   "translatedNodes": 1396,
-   "englishNodes": 532,
-   "screens": 25,
+   "coverage": 71.9,
+   "translatedNodes": 1500,
+   "englishNodes": 587,
+   "screens": 28,
    "clipped": 0
   },
   "es": {
-   "coverage": 73.5,
-   "translatedNodes": 1418,
-   "englishNodes": 510,
-   "screens": 25,
+   "coverage": 74,
+   "translatedNodes": 1545,
+   "englishNodes": 542,
+   "screens": 28,
    "clipped": 0
   },
   "ja": {
-   "coverage": 77.7,
-   "translatedNodes": 1499,
-   "englishNodes": 430,
-   "screens": 25,
+   "coverage": 78.2,
+   "translatedNodes": 1632,
+   "englishNodes": 456,
+   "screens": 28,
    "clipped": 0
   },
   "ko": {
-   "coverage": 78.7,
-   "translatedNodes": 1519,
-   "englishNodes": 410,
-   "screens": 25,
+   "coverage": 79,
+   "translatedNodes": 1649,
+   "englishNodes": 439,
+   "screens": 28,
    "clipped": 0
   },
   "pt-BR": {
-   "coverage": 72.8,
-   "translatedNodes": 1403,
-   "englishNodes": 525,
-   "screens": 25,
+   "coverage": 73.3,
+   "translatedNodes": 1529,
+   "englishNodes": 558,
+   "screens": 28,
    "clipped": 0
   },
   "ru": {
-   "coverage": 78.8,
-   "translatedNodes": 1520,
-   "englishNodes": 408,
-   "screens": 25,
+   "coverage": 79.2,
+   "translatedNodes": 1653,
+   "englishNodes": 434,
+   "screens": 28,
    "clipped": 0
   },
   "uk": {
-   "coverage": 77.7,
-   "translatedNodes": 1498,
-   "englishNodes": 430,
-   "screens": 25,
+   "coverage": 78,
+   "translatedNodes": 1628,
+   "englishNodes": 459,
+   "screens": 28,
    "clipped": 0
   },
   "zh-CN": {
-   "coverage": 78.7,
-   "translatedNodes": 1518,
-   "englishNodes": 410,
-   "screens": 25,
+   "coverage": 79.1,
+   "translatedNodes": 1651,
+   "englishNodes": 436,
+   "screens": 28,
    "clipped": 0
   },
   "zh-TW": {
-   "coverage": 78.7,
-   "translatedNodes": 1518,
-   "englishNodes": 410,
-   "screens": 25,
+   "coverage": 79,
+   "translatedNodes": 1648,
+   "englishNodes": 439,
+   "screens": 28,
    "clipped": 0
   }
  },
@@ -73,66 +73,66 @@
   "width": 390,
   "locales": {
    "de": {
-    "coverage": 77.2,
-    "translatedNodes": 1292,
-    "englishNodes": 381,
-    "screens": 27,
+    "coverage": 76.3,
+    "translatedNodes": 1398,
+    "englishNodes": 434,
+    "screens": 30,
     "clipped": 0
    },
    "es": {
-    "coverage": 78.7,
-    "translatedNodes": 1316,
-    "englishNodes": 357,
-    "screens": 27,
+    "coverage": 78.8,
+    "translatedNodes": 1443,
+    "englishNodes": 389,
+    "screens": 30,
     "clipped": 0
    },
    "ja": {
-    "coverage": 83.3,
-    "translatedNodes": 1395,
-    "englishNodes": 279,
-    "screens": 27,
+    "coverage": 83.4,
+    "translatedNodes": 1528,
+    "englishNodes": 305,
+    "screens": 30,
     "clipped": 0
    },
    "ko": {
-    "coverage": 84.5,
-    "translatedNodes": 1415,
-    "englishNodes": 259,
-    "screens": 27,
+    "coverage": 84.3,
+    "translatedNodes": 1545,
+    "englishNodes": 288,
+    "screens": 30,
     "clipped": 0
    },
    "pt-BR": {
-    "coverage": 77.6,
-    "translatedNodes": 1299,
-    "englishNodes": 374,
-    "screens": 27,
+    "coverage": 77.8,
+    "translatedNodes": 1425,
+    "englishNodes": 407,
+    "screens": 30,
     "clipped": 0
    },
    "ru": {
-    "coverage": 84.6,
-    "translatedNodes": 1415,
-    "englishNodes": 258,
-    "screens": 27,
+    "coverage": 84.5,
+    "translatedNodes": 1548,
+    "englishNodes": 284,
+    "screens": 30,
     "clipped": 0
    },
    "uk": {
-    "coverage": 83.3,
-    "translatedNodes": 1394,
-    "englishNodes": 279,
-    "screens": 27,
+    "coverage": 83.2,
+    "translatedNodes": 1524,
+    "englishNodes": 308,
+    "screens": 30,
     "clipped": 0
    },
    "zh-CN": {
     "coverage": 84.5,
-    "translatedNodes": 1414,
-    "englishNodes": 259,
-    "screens": 27,
+    "translatedNodes": 1548,
+    "englishNodes": 285,
+    "screens": 30,
     "clipped": 0
    },
    "zh-TW": {
-    "coverage": 84.5,
-    "translatedNodes": 1414,
-    "englishNodes": 259,
-    "screens": 27,
+    "coverage": 84.3,
+    "translatedNodes": 1544,
+    "englishNodes": 288,
+    "screens": 30,
     "clipped": 0
    }
   }
