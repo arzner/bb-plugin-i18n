@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.96 (bb 0.52.0)
+## 0.12.98 (bb 0.52.0)
 
 - A diagnostic event's row (Settings' "Show diagnostic events") and a
   generic operation's row in a thread's timeline are told by their ids
@@ -20,20 +20,67 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   "ACP agent "<command>" exited unexpectedly (code 1): <stderr>", its
   warnings about a model's reasoning variant and its launch flag, and
   about the workspace's `.mcp.json` ("Cannot read …", "Ignored …",
-  "Skipped MCP server "<name>" from <file>: …", five reasons). An entry
-  reads the messages of its own row only.
-- An error's body, its detail, is read whole as its title is (#385): bb's
-  "Please retry the thread to continue.", "bb will resume the thread
-  shortly.", two more details of an interrupted thread and a title over
-  80 characters that bb moved there; the provider's detail (stderr, a
-  reconnect's cause) stays as written, and every other `pre` stays
-  protected.
+  "Skipped MCP server "<name>" from <file>: …", five reasons), the
+  server's errors over 80 characters ("The provider did not start the turn
+  within 10 minutes, …", "The server is moving to <machine>, …"), bb
+  harness's errors of a run ("Model <model> is not available", "The run
+  ended without an answer (<reason>)", "The host stopped while the model
+  was answering, on attempt 2") and Claude Code's ("Claude Code exceeded
+  the configured budget.", "Claude Code API retry 1/3 after 1000ms: …").
+  An entry reads the messages of its own row only, and a number only where
+  bb writes one.
+- An error's body, its detail, is read whole (#385), by bb's own details
+  exactly as bb writes them ("Please retry the thread to continue.", "bb
+  will resume the thread shortly.", the details of a lost thread start
+  and of a machine's preservation) and by the error's `notice-row`
+  entries (a title over 80 characters that bb moved there); the
+  provider's detail (stderr, a reconnect's cause, "Permission denied")
+  stays as written, and every other `pre` stays protected.
 - A waiting child's "Running <tool>" in the child threads card's list and
   in its folded toggle is translated once the child's card in the
   parent's panel showed that prompt to be the tool's label (#384), by the
-  `tool-row` entry; before that, and for a reason that reads so, it stays
-  as written.
+  `tool-row` entry: the list's row by the child's id, the folded toggle by
+  the one row with its title and prompt in the list bb keeps in the card's
+  body. Before that, and for a reason that reads so, it stays as written.
 
+## 0.12.96 (bb 0.52.0)
+
+- Templates in all nine languages for the labels of the composer, bb's
+  toasts and sidebar, the plugin forms, the browser's tab deck and the
+  resource lists that bb 0.52.0 builds around a name or a count (#273,
+  tier 1, part 3, the last): the shortcut in a hint ("Find in page (⌘F)",
+  "Toggle sidebar (…)"), bb's request timeout, a plugin's dispatch hook
+  that blocks or fails, the plugin cache's cleanup ("Freed 12 MB",
+  "Deleted 3 unused cached plugin versions."), errors of a request, the
+  clipboard and an attachment's size, a rename's length limit, the bulk
+  "Notify parent" hint, bb's update schedule and the threads it interrupts
+  or resumes, a sidebar plugin, a plugin's thread list or composer that
+  stopped working, a provider CLI's exit code or signal, a project's set-up
+  on a machine, the home screen's fold button of a thread's children, the
+  machine picker's protocol notice, the composer's
+  notices of a provider without a model or a plugin's input control, a
+  plugin form's checks (counts of options and characters, a number's
+  bounds, also below zero), the Plugins page's source filter and the
+  sidebar's count of updates. Names, versions, paths and counts pass
+  through as bb wrote them; bb's own label in a `{label}` slot (the
+  fallback thread list or composer) is translated.
+- Exact entries for the values bb puts in a slot: a plugin form's formats
+  ("Enter a valid email value.", uri, date, date-time), the resource lists'
+  menus ("More sections options", "More projects options", "More machines
+  options", "Search threads options", "Plugins options"), the settings
+  button's shortcuts, the one-thread forms of the update schedule, bb's
+  own composer and thread list that crashed or stopped working, and the
+  fallbacks "this local server" and an unknown signal.
+- templates-excluded.json: tier 1 is done. The last 81 tier 1 shapes leave
+  "Not looked at yet" (40 covered now, 41 in groups with their reason:
+  a helper's value per template, an exact entry per value, an SDK error,
+  a hint in a message, the archived screens' window title). 24 labels that
+  wrap a free value in a few common words ("Configure <provider>",
+  "<plugin> crashed", "<provider> install failed", "<commit> (+3
+  commits)", "Search: <query>",
+  "Settings (<keys>)") stay English in the #375 group. "Not looked at
+  yet" keeps tiers 2 to 4 (679 shapes).
+- Glossaries, README ("Known limitations").
 ## 0.12.95 (bb 0.52.0)
 
 - The rows of a warning and of an error in a thread's timeline keep the

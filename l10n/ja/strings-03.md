@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Image attachment | 添付画像 | ThreadOutline (text) | `src/bb-0.51-03.json` |
+| Image generation failed | 画像を生成できませんでした | thread-detail (text) | `src/bb-0.51-03.json` |
+| Image preview | 画像プレビュー | ImageTabLightboxContext (text) | `src/bb-0.51-03.json` |
+| Image preview unavailable. | 画像プレビューを利用できません。 | thread-detail (text) | `src/bb-0.51-03.json` |
+| Images | イメージ | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
+| Import | インポート | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
+| Import failed. | インポートに失敗しました。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Import from .env | .env からインポート | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Import up to 50 at a time. | 一度に50件までインポートできます。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Importance | 重要度 | plugin memory (text) | `src/bb-0.51-08.json` |
 | Imported | インポート済み | plugin skills (label) | `src/bb-0.51-03.json` |
 | Importing from this browser isn't possible on this platform. | このプラットフォームでは、このブラウザーからインポートできません。 | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
 | Importing… | インポート中… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -511,11 +521,14 @@
 | More footer actions | フッターのその他の操作 | index (aria-label, mobileTitle) | `src/bb-0.51-03.json` |
 | More from this author | この作成者のほかのプラグイン | ToolsView (label) | `src/bb-0.51-03.json` |
 | More keys to copy with --apply | --apply でコピーする追加のキー | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | その他のマシンのオプション |  | `src/bb-0.52-templates.json` |
 | More menu | その他のメニュー | SidebarFooterCustomize (label) | `src/bb-0.51-03.json` |
 | More menu items | その他のメニュー項目 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | More models | 他のモデル | ModelReasoningMenu (text) | `src/bb-0.51-03.json` |
 | More plugin actions | プラグインのその他の操作 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-03.json` |
 | More plugins | その他のプラグイン | index (label) | `src/bb-0.51-03.json` |
+| More projects options | その他のプロジェクトのオプション |  | `src/bb-0.52-templates.json` |
+| More sections options | その他のセクションのオプション |  | `src/bb-0.52-templates.json` |
 | More terminal keys | その他のターミナルキー | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
 | More update options | その他の更新オプション | SettingsView (triggerLabel) | `src/bb-0.51-03.json` |
 | Most first | 多い順 | ToolsView (desc) | `src/bb-0.51-03.json` |
@@ -1002,18 +1015,5 @@
 | Override | 上書き | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Override GH\_TOKEN | GH\_TOKEN を上書き | ProjectsSettingsSection (aria-label) | `src/bb-0.51-04.json` |
 | Overview | 概要 | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
-| Ownership change completed | 所有者の変更が完了しました |  | `src/bb-0.52-04.json` |
-| Ownership change failed | 所有者の変更に失敗しました |  | `src/bb-0.52-04.json` |
-| Page | ページ | plugin automations (text) | `src/bb-0.52-03.json` |
-| Page blocked | ページがブロックされました | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
-| Page unavailable | ページを利用できません | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
-| Pair | ペアリング | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-08.json` |
-| Pair your phone | スマートフォンをペアリング | plugin connect (text) | `src/bb-0.52-03.json` |
-| Pairing code | ペアリングコード | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-08.json` |
-| Palette | パレット | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-04.json` |
-| Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | パレットは、差分やファイルプレビューのシンタックスカラーを含む bb の配色を変更します。組み込みのパレットを選ぶか、プロンプトから作成できます。 | SettingsView, plugin theme-preview (text) | `src/bb-0.51-04.json` |
-| Pane arrangement | ペインの配置 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
-| Pane IDs must be unique | ペインの ID は重複できません | index (message) | `src/bb-0.51-04.json` |
-| Panel | パネル | thread-detail, workspace-route (label, text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

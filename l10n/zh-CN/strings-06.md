@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Signed in with a subscription | 已通过订阅登录 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription, but this provider offers no models for that kind of sign-in | 已通过订阅登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
+| Signed in with an API key | 已通过 API 密钥登录 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with an API key, but this provider offers no models for that kind of sign-in | 已通过 API 密钥登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
+| Signed in · a tool needs more access | 已登录 · 某个工具需要更多权限 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in · renews by itself | 已登录 · 自动续期 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in, but this provider offers no models for that kind of sign-in | 已登录，但此提供商没有适用于这种登录方式的模型 |  | `src/bb-0.52-04.json` |
+| Signed in. Remote access is starting… | 已登录，正在启动远程访问… | plugin connect (text) | `src/bb-0.51-04.json` |
+| Signed in. Turning on bb connect… | 已登录，正在开启 bb connect… | plugin connect (text) | `src/bb-0.51-04.json` |
+| Signed-in devices | 已登录的设备 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
+| Signing in… | 正在登录… | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Signing out… | 正在退出登录… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-08.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | 将此 bb 登录到你的 getbb.app 账号，并保管其用于远程访问和托管服务的服务器凭据。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-07.json` |
 | Singleton context-management group has no message | 单例上下文管理组没有消息 |  | `src/bb-0.51-04.json` |
 | Size | 大小 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Size preset | 规格预设 | plugin environment-modal-sandbox (text) | `src/bb-0.51-09.json` |
@@ -332,6 +345,7 @@
 | The browser cannot encode the clipboard image | 浏览器无法编码剪贴板中的图片 | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | 浏览器无法加载此页面。请尝试重新加载或在外部打开。 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | The browser could not open the PDF viewer. | 浏览器无法打开 PDF 查看器。 | plugin pdf-preview (message) | `src/bb-0.51-09.json` |
+| The browser could not reach this local server. Start the server, then reload. | 浏览器无法访问此本地服务器。请启动服务器，然后重新加载。 |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | 无法读取浏览器的 Cookie 数据库。 | plugin-frontend (readFailed) | `src/bb-0.51-08.json` |
 | The changelog has no releases | 更新日志中没有发布 | SettingsView (text) | `src/bb-0.51-13.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | 工作副本将被删除，包括被忽略的文件。其分支会保留。此操作无法撤销。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -606,7 +620,9 @@
 | Thread link copied | 对话链接已复制 | index (text) | `src/bb-0.51-07.json` |
 | Thread list | 对话列表 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | 无法加载对话列表。 | index (message) | `src/bb-0.51-07.json` |
+| Thread list crashed | 对话列表崩溃 |  | `src/bb-0.52-templates.json` |
 | Thread list plugin crashed | 对话列表插件崩溃 |  | `src/bb-0.51-05.json` |
+| Thread list stopped working. | 对话列表已停止工作。 |  | `src/bb-0.52-templates.json` |
 | Thread Management | 对话管理 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Thread name | 对话名称 | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
 | Thread needs user input | 对话需要用户输入 | plugin-frontend (waiting-for-input) | `src/bb-0.51-08.json` |
@@ -992,21 +1008,5 @@
 | Voice input failed | 语音输入失败 | plugin-frontend, thread-and-compose (aria-label, text) | `src/bb-0.51-08.json` |
 | Voice input is not supported in this browser | 此浏览器不支持语音输入 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Voice input needs an HTTPS connection to this server | 语音输入需要与此服务器建立 HTTPS 连接 | plugin-frontend (text) | `src/bb-0.51-08.json` |
-| Voice preferences | 语音偏好设置 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
-| Voice recording failed | 语音录制失败 | thread-and-compose (text) | `src/bb-0.51-08.json` |
-| Voice transcription returned an empty result. | 语音转写返回了空结果。 |  | `src/bb-0.51-05.json` |
-| Voice transcription was cancelled | 语音转写已取消 |  | `src/bb-0.51-05.json` |
-| Wait a moment, then reload the plugin. | 请稍候，然后重新加载插件。 |  | `src/bb-0.51-05.json` |
-| Wait, then reload. | 请稍候，然后重新加载。 | ToolsView (text) | `src/bb-0.51-07.json` |
-| Waited for agents | 已等待智能体 | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
-| Waiting | 等待中 | ServerMoveOverlayController (label) | `src/bb-0.51-12.json` |
-| Waiting for | 正在等待 | thread-detail (text) | `src/bb-0.52-01.json` |
-| Waiting for a bb account sign-in | 正在等待登录 bb 账号 |  | `src/bb-0.51-05.json` |
-| Waiting for agents | 正在等待智能体 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
-| Waiting for another install to finish. Click to cancel. | 正在等待另一项安装完成。点击取消。 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Waiting for answer | 正在等待回答 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting for answers to | 正在等待以下问题的回答： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting for approval | 正在等待批准 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting for approval to edit | 正在等待编辑批准 | thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

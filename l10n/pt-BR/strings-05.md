@@ -1,11 +1,28 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/pt-BR/, build: npm run dict -->
 
-# pt-BR review sheet: page 5 of 5
+# pt-BR review sheet: page 5 of 6
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Signed in, but this provider offers no models for that kind of sign-in | Conectado, mas este provedor não oferece modelos para esse tipo de login |  | `src/bb-0.52-04.json` |
+| Signed in. Remote access is starting… | Login feito. O acesso remoto está iniciando… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed in. Turning on bb connect… | Login feito. Ativando o bb connect… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed-in devices | Dispositivos conectados | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
+| Signing in… | Entrando… | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Signing out… | Saindo… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Faz login deste bb na sua conta getbb.app e guarda a credencial do servidor para acesso remoto e serviços hospedados. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
+| Size | Tamanho | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Size preset | Predefinição de tamanho | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
+| Skill | Habilidade | index, plugin skills (text) | `src/bb-0.51-06.json` |
+| Skill creator skill | Habilidade de criação de habilidades | plugin bb-guide (label) | `src/bb-0.51-11.json` |
+| Skill install did not finish | A instalação da habilidade não terminou | index (text) | `src/bb-0.51-06.json` |
+| Skill name | Nome da habilidade | plugin skills (label) | `src/bb-0.51-06.json` |
+| Skill not found. | Habilidade não encontrada. | plugin skills (message) | `src/bb-0.51-06.json` |
+| Skill this plugin adds to your agents | Habilidade que este plugin adiciona aos seus agentes | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
+| Skills | Habilidades | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
+| Skip | Pular | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
 | Skip attachments and open task | Pular anexos e abrir tarefa | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Skip this version | Pular esta versão | SettingsView (label) | `src/bb-0.51-06.json` |
 | Skipped | Pulado | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
@@ -260,6 +277,7 @@
 | The browser cannot encode the clipboard image | O navegador não consegue codificar a imagem da área de transferência | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | O navegador não conseguiu carregar esta página. Tente recarregar ou abrir externamente. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
 | The browser could not open the PDF viewer. | O navegador não conseguiu abrir o visualizador de PDF. | plugin pdf-preview (message) | `src/bb-0.51-10.json` |
+| The browser could not reach this local server. Start the server, then reload. | O navegador não conseguiu acessar este servidor local. Inicie o servidor e recarregue. |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | Não foi possível ler o banco de cookies do navegador. | plugin-frontend (readFailed) | `src/bb-0.51-06.json` |
 | The changelog has no releases | As novidades não têm nenhuma versão | SettingsView (text) | `src/bb-0.51-06.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | A cópia local é excluída, incluindo os arquivos ignorados. A branch dela é mantida. Isto não pode ser desfeito. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -500,6 +518,8 @@
 | Thread link copied | Link da conversa copiado | index (text) | `src/bb-0.51-07.json` |
 | Thread list | Lista de conversas | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | Não foi possível carregar a lista de conversas. | index (message) | `src/bb-0.51-07.json` |
+| Thread list crashed | A lista de conversas travou |  | `src/bb-0.52-templates.json` |
+| Thread list stopped working. | A lista de conversas parou de funcionar. |  | `src/bb-0.52-templates.json` |
 | Thread Management | Gestão de conversas | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread name | Nome da conversa | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
 | Thread needs user input | A conversa precisa de uma resposta do usuário | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |
@@ -988,7 +1008,5 @@
 | ← Issues | *same as English* | plugin github (text) | `src/bb-0.51-11.json` |
 | → compare side by side | → comparar lado a lado | ToolsView (text) | `src/bb-0.51-07.json` |
 | → fix thread opened | → conversa de correção aberta | ToolsView (text) | `src/bb-0.51-07.json` |
-| → rendering first cut | → renderizando primeiro corte | ToolsView (text) | `src/bb-0.51-07.json` |
-| ⚡ agent | ⚡ agente | plugin github (text) | `core.json` |
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

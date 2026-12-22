@@ -1,11 +1,21 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/pt-BR/, build: npm run dict -->
 
-# pt-BR review sheet: page 3 of 5
+# pt-BR review sheet: page 3 of 6
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Incompatible | Incompatível | ToolsView (label) | `src/bb-0.51-03.json` |
+| Indigo | Índigo | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Info | *same as English* | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
+| Inherited from | Herdado de | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Inline code | Código em linha | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Inline visualization page | Página de visualização embutida | plugin inline-vis (title) | `src/bb-0.51-09.json` |
+| Inline visualizations | Visualizações embutidas | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Visualizações embutidas de arquivos HTML levam junto as imagens, folhas de estilo, scripts e mídias que referenciam, para que carreguem quando você usa o bb pelo bb connect. Uma página com muitos arquivos ou arquivos grandes demora mais para aparecer. | SettingsView (description) | `src/bb-0.52-01.json` |
+| inline-vis code blocks | Blocos de código inline-vis |  | `src/bb-0.51-12.json` |
+| Input device | Dispositivo de entrada | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 | Insert | Inserir | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
 | Inspect and change the sidebar thread list's layout preferences | Ver e alterar as preferências de layout da lista de conversas da barra lateral | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage an environment's GitHub pull request | Ver e gerenciar o pull request do GitHub de um ambiente | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
@@ -477,11 +487,14 @@
 | More footer actions | Mais ações do rodapé | index (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More from this author | Mais deste autor | ToolsView (label) | `src/bb-0.51-04.json` |
 | More keys to copy with --apply | Mais chaves para copiar com --apply | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | Opções de mais máquinas |  | `src/bb-0.52-templates.json` |
 | More menu | Menu Mais | SidebarFooterCustomize (label) | `src/bb-0.51-04.json` |
 | More menu items | Itens do menu Mais | SidebarFooterCustomize (aria-label) | `src/bb-0.51-04.json` |
 | More models | Mais modelos | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | More plugin actions | Mais ações do plugin | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More plugins | Mais plugins | index (label) | `src/bb-0.51-04.json` |
+| More projects options | Opções de mais projetos |  | `src/bb-0.52-templates.json` |
+| More sections options | Opções de mais seções |  | `src/bb-0.52-templates.json` |
 | More terminal keys | Mais teclas do terminal | ThreadTerminalView (label) | `src/bb-0.51-04.json` |
 | More update options | Mais opções de atualização | SettingsView (triggerLabel) | `src/bb-0.51-04.json` |
 | Most first | Mais primeiro | ToolsView (desc) | `src/bb-0.51-04.json` |
@@ -1003,18 +1016,5 @@
 | Pausing | Pausando | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 | Pay as you go | Pagamento por uso | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | PDF preview | Prévia de PDF | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
-| PDF viewer | Visualizador de PDF | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
-| Per-run agent concurrency | Concorrência de agentes por execução | plugin workflows (label) | `src/bb-0.51-11.json` |
-| Permanently delete a thread in cold storage | Excluir permanentemente uma conversa do armazenamento frio | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
-| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | Remover permanentemente os arquivos após arquivar, inclusive de conversas já arquivadas. As conversas e os anexos enviados são mantidos. Conversas fixadas são ignoradas. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Permanently, after this long in the archive. | Permanentemente, depois desse tempo no arquivo. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
-| Permission denied | Permissão negada | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission denied: | Permissão negada: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted | Concessão de permissão interrompida | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted: | Concessão de permissão interrompida: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted | Permissão concedida | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted for this session | Permissão concedida para esta sessão |  | `core.json` |
-| Permission granted for this turn | Permissão concedida para este turno |  | `core.json` |
-| Permission granted: | Permissão concedida: | thread-detail (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not reach this bb. Try again. | No se pudo conectar con este bb. Inténtalo de nuevo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Could not read image | No se pudo leer la imagen | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not read the folder's branch | No se pudo leer la rama de la carpeta | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
+| Could not refresh: | No se pudo actualizar: | plugin workflows (text) | `src/bb-0.51-08.json` |
+| Could not resume the machine. | No se pudo reanudar la máquina. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not revoke that device. | No se pudo revocar ese dispositivo. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not save the keys. | No se pudieron guardar las claves. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not save the name. Try again. | No se pudo guardar el nombre. Inténtalo de nuevo. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
 | Could not save this setting | No se pudo guardar este ajuste | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
@@ -403,7 +409,11 @@
 | Enter a prompt or attach a file. | Escribe un prompt o adjunta un archivo. | root-compose (text) | `src/bb-0.51-02.json` |
 | Enter a text value. | Escribe un valor de texto. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter a URL | Escribe una URL | BrowserTabDeck (placeholder) | `src/bb-0.51-02.json` |
+| Enter a valid date value. | Escribe una fecha válida. |  | `src/bb-0.52-templates.json` |
+| Enter a valid date-time value. | Escribe una fecha y hora válidas. |  | `src/bb-0.52-templates.json` |
+| Enter a valid email value. | Escribe un correo electrónico válido. |  | `src/bb-0.52-templates.json` |
 | Enter a valid HTTP or HTTPS URL without credentials | Escribe una URL HTTP o HTTPS válida sin credenciales | AddMachineDialog (text) | `src/bb-0.51-02.json` |
+| Enter a valid uri value. | Escribe un URI válido. |  | `src/bb-0.52-templates.json` |
 | Enter a variable name. | Escribe un nombre de variable. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | Escribe un número entero. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Intro añade un seguimiento que se ejecuta cuando el agente se detiene. Comando+Intro (Ctrl+Intro en Windows y Linux) guía la ejecución. | SettingsView (description) | `src/bb-0.51-02.json` |
@@ -1002,15 +1012,5 @@
 | Included with BB; disable this plugin instead. | Incluido con BB; desactiva este plugin en su lugar. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incompatible | *same as English* | ToolsView (label) | `src/bb-0.51-03.json` |
 | Indigo | Índigo | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Info | *same as English* | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
-| Inherited from | Heredado de | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Inline code | Código en línea | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Inline visualization page | Página de visualización integrada | plugin inline-vis (title) | `src/bb-0.51-09.json` |
-| Inline visualizations | Visualizaciones integradas | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Las visualizaciones integradas de archivos HTML llevan consigo las imágenes, hojas de estilo, scripts y medios a los que hacen referencia, para que se carguen al usar bb a través de bb connect. Una página con muchos archivos o archivos grandes tarda más en aparecer. | SettingsView (description) | `src/bb-0.52-01.json` |
-| inline-vis code blocks | Bloques de código inline-vis |  | `src/bb-0.51-12.json` |
-| Input device | Dispositivo de entrada | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
-| Insert | Insertar | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
-| Inspect and change the sidebar thread list's layout preferences | Ver y cambiar las preferencias de diseño de la lista de hilos de la barra lateral | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

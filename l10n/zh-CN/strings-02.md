@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Collapse all files | 折叠所有文件 | plugin git (text) | `src/bb-0.51-01.json` |
+| Collapse background activity | 收起后台活动 |  | `src/bb-0.52-templates.json` |
+| Collapse background agents | 收起后台智能体 |  | `src/bb-0.52-templates.json` |
 | Collapse background commands | 收起后台命令 |  | `src/bb-0.52-templates.json` |
 | Collapse background scripts | 收起后台脚本 |  | `src/bb-0.52-templates.json` |
 | Collapse changed files | 折叠已更改的文件 | plugin git (collapseLabel) | `src/bb-0.51-09.json` |
@@ -33,6 +36,7 @@
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | 以逗号分隔的“owner/repo”列表，作为从 BB 项目中发现的仓库之外的额外跟踪仓库。 | plugin github (description) | `src/bb-0.51-09.json` |
 | Command | 命令 | index (text) | `src/bb-0.51-06.json` |
 | Command descriptions | 命令描述 | plugin provider-claude-code (label) | `src/bb-0.51-10.json` |
+| Command exited after signal unknown | 命令因未知信号退出 |  | `src/bb-0.52-templates.json` |
 | Command expired | 命令已过期 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Command expires in | 命令过期时间 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Command finished without reporting success. | 命令已结束，但未报告成功。 | root-compose (text) | `src/bb-0.51-06.json` |
@@ -85,7 +89,9 @@
 | Composer | 输入框 | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/bb-0.51-11.json` |
 | Composer and models | 输入框与模型 | app-command-metadata (label) | `src/bb-0.51-06.json` |
 | Composer controls — experimental. | 输入框控件 — 实验性。 |  | `src/bb-0.51-01.json` |
+| Composer crashed | 输入框崩溃 |  | `src/bb-0.52-templates.json` |
 | Composer plugin crashed | 输入框插件崩溃 |  | `src/bb-0.51-01.json` |
+| Composer stopped working. | 输入框已停止工作。 |  | `src/bb-0.52-templates.json` |
 | Composer submission listener failed | 输入框提交监听器失败 | plugin-frontend (text) | `src/bb-0.51-07.json` |
 | Compress large messages on the live connection, such as timeline updates, which cuts their size about 4x for remote access. Applies when the app reconnects. | 压缩实时连接上的大型消息（如时间线更新），远程访问时可将其体积缩小约 4 倍。在应用重新连接时生效。 |  | `src/bb-0.51-01.json` |
 | Compressed live updates | 压缩的实时更新 |  | `src/bb-0.51-01.json` |
@@ -757,8 +763,12 @@
 | Enter a prompt or attach a file. | 请输入提示词或附加文件。 | root-compose (text) | `src/bb-0.51-07.json` |
 | Enter a text value. | 请输入文本值。 | plugin-frontend (text) | `src/bb-0.51-07.json` |
 | Enter a URL | 输入 URL | BrowserTabDeck (placeholder) | `src/bb-0.51-05.json` |
+| Enter a valid date value. | 请输入有效的日期。 |  | `src/bb-0.52-templates.json` |
+| Enter a valid date-time value. | 请输入有效的日期和时间。 |  | `src/bb-0.52-templates.json` |
 | Enter a valid email address. | 请输入有效的电子邮件地址。 |  | `src/bb-0.51-02.json` |
+| Enter a valid email value. | 请输入有效的电子邮件地址。 |  | `src/bb-0.52-templates.json` |
 | Enter a valid HTTP or HTTPS URL without credentials | 请输入不含凭据的有效 HTTP 或 HTTPS URL | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Enter a valid uri value. | 请输入有效的 URI。 |  | `src/bb-0.52-templates.json` |
 | Enter a variable name. | 请输入变量名。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Enter a whole number. | 请输入整数。 | plugin-frontend (text) | `src/bb-0.51-07.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter 添加追问，在智能体停止后运行。Command+Enter（Windows 和 Linux 上为 Ctrl+Enter）引导当前运行。 | SettingsView (description) | `src/bb-0.51-12.json` |
@@ -1001,15 +1011,5 @@
 | Failed to regenerate title. | 无法重新生成标题。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
 | Failed to reload plugin | 无法重新加载插件 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Failed to remove folder. | 无法移除文件夹。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to remove project. | 无法移除项目。 | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.51-06.json` |
-| Failed to remove section. | 删除分区失败。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
-| Failed to remove source. | 无法移除源。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to rename | 重命名失败 |  | `core.json` |
-| Failed to rename section. | 无法重命名分区。 |  | `src/bb-0.51-02.json` |
-| Failed to rename terminal. | 无法重命名终端。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to rename thread. | 无法重命名对话。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
-| Failed to reorder pinned thread. | 调整置顶对话顺序失败。 | plugin thread-list (fallbackMessage) | `src/bb-0.51-11.json` |
-| Failed to reorder pinned threads. | 无法重新排序置顶对话。 |  | `src/bb-0.51-02.json` |
-| Failed to reorder project. | 无法重新排序项目。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

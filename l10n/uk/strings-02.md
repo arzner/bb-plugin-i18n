@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not reach this bb. Try again. | Не вдалося зв’язатися з цим bb. Спробуй ще раз. | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Could not read image | Не вдалося прочитати зображення | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not read the folder's branch | Не вдалося прочитати гілку теки | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
+| Could not refresh: | Не вдалося оновити: | plugin workflows (text) | `src/bb-0.51-08.json` |
+| Could not resume the machine. | Не вдалося відновити машину. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not revoke that device. | Не вдалося відкликати цей пристрій. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not save the keys. | Не вдалося зберегти ключі. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not save the name. Try again. | Не вдалося зберегти назву. Спробуй ще раз. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
 | Could not save this setting | Не вдалося зберегти це налаштування | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
@@ -403,7 +409,11 @@
 | Enter a prompt or attach a file. | Введи промпт або вклади файл. | root-compose (text) | `src/bb-0.51-02.json` |
 | Enter a text value. | Введи текстове значення. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter a URL | Введи URL | BrowserTabDeck (placeholder) | `src/bb-0.51-02.json` |
+| Enter a valid date value. | Введи коректну дату. |  | `src/bb-0.52-templates.json` |
+| Enter a valid date-time value. | Введи коректні дату й час. |  | `src/bb-0.52-templates.json` |
+| Enter a valid email value. | Введи коректну адресу електронної пошти. |  | `src/bb-0.52-templates.json` |
 | Enter a valid HTTP or HTTPS URL without credentials | Введи дійсну URL-адресу HTTP або HTTPS без облікових даних | AddMachineDialog (text) | `src/bb-0.51-02.json` |
+| Enter a valid uri value. | Введи коректний URI. |  | `src/bb-0.52-templates.json` |
 | Enter a variable name. | Введи назву змінної. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | Введи ціле число. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter додає уточнення. Воно виконається, коли агент зупиниться. Command+Enter (Ctrl+Enter у Windows і Linux) скеровує поточний хід. | SettingsView (description) | `src/bb-0.51-02.json` |
@@ -1002,15 +1012,5 @@
 | Included with BB | Входить до BB | ToolsView (text) | `src/bb-0.51-03.json` |
 | Included with BB; disable this plugin instead. | Входить до BB; натомість вимкни цей плагін. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incompatible | Несумісний | ToolsView (label) | `src/bb-0.51-03.json` |
-| Indigo | Індиго | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Info | Інфо | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
-| Inherited from | Успадковано від | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Inline code | Вбудований код | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Inline visualization page | Сторінка вбудованої візуалізації | plugin inline-vis (title) | `src/bb-0.51-09.json` |
-| Inline visualizations | Вбудовані візуалізації | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Вбудовані візуалізації HTML-файлів несуть із собою зображення, стилі, скрипти й медіа, на які посилаються, тож вони завантажуються, коли ти користуєшся bb через bb connect. Сторінка з багатьма або великими файлами з’являється довше. | SettingsView (description) | `src/bb-0.52-01.json` |
-| inline-vis code blocks | Блоки коду inline-vis |  | `src/bb-0.51-12.json` |
-| Input device | Пристрій введення | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
-| Insert | Вставити | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

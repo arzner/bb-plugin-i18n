@@ -1,6 +1,6 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/zh-TW/, build: npm run dict -->
 
-# zh-TW review sheet: page 1 of 5
+# zh-TW review sheet: page 1 of 6
 
 [Index](README.md) · [Page 2 →](strings-02.md)
 
@@ -27,6 +27,8 @@
 | 1 plugin isn’t running | 1 個外掛未執行 | ToolsView (text) | `src/bb-0.51-01.json` |
 | 1 second | 1 秒 | index (text) | `src/bb-0.51-01.json` |
 | 1 thread | 1 個對話 | index, plugin-frontend, plugin bulk-reply (text) | `src/bb-0.51-01.json` |
+| 1 thread is running. Updating restarts bb and interrupts it. | 有 1 個對話正在執行。更新會重新啟動 bb 並中斷它。 |  | `src/bb-0.52-templates.json` |
+| 1 thread is running. Updating restarts bb, and it resumes after the update. | 有 1 個對話正在執行。更新會重新啟動 bb，更新後它會繼續執行。 |  | `src/bb-0.52-templates.json` |
 | 1 unarchived thread on this machine: | 此機器上有 1 個未封存的對話： | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | 1 update available | 1 個可用更新 | SidebarUpdatesBadge (text) | `src/bb-0.51-01.json` |
 | 1 warm worktree | 1 個預熱工作樹 | plugin environment-git-worktree (text) | `src/bb-0.51-07.json` |
@@ -450,6 +452,7 @@
 | bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs, updates, or runs plugin code. | bb 從這些外掛市集讀取外掛目錄。新增時會驗證並快取其目錄，絕不會安裝、更新或執行外掛程式碼。 | SettingsView (text) | `src/bb-0.51-07.json` |
 | bb reads this worktree's changes once it is available. | 此工作樹可用後，bb 會讀取其變更。 | plugin git (text) | `src/bb-0.52-04.json` |
 | bb reads this worktree's changes once the machine is resumed. | 機器繼續執行後，bb 會讀取此工作樹的變更。 | plugin git (text) | `src/bb-0.52-04.json` |
+| BB request timed out after 1 second. | bb 請求在 1 秒後逾時。 |  | `src/bb-0.52-templates.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb 已儲存配對，但 getbb.app 尚未傳回你的帳號。bb 會繼續重試。 | plugin bb-account (profile\_unavailable) | `src/bb-0.51-10.json` |
 | bb update | bb 更新 | SidebarUpdatesBadge (aria-label) | `src/bb-0.51-07.json` |
 | bb will resume the thread shortly. | bb 即將恢復對話。 |  | `src/bb-0.52-notices.json` |
@@ -840,6 +843,7 @@
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | 以逗號分隔的「owner/repo」清單，作為從 BB 專案中發現的存放庫之外的額外追蹤存放庫。 | plugin github (description) | `src/bb-0.51-11.json` |
 | Command | 命令 | index (text) | `src/bb-0.51-01.json` |
 | Command descriptions | 命令描述 | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
+| Command exited after signal unknown | 命令因未知訊號結束 |  | `src/bb-0.52-templates.json` |
 | Command expired | 命令已過期 | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Command expires in | 命令過期時間 | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Command finished without reporting success. | 命令已結束，但未回報成功。 | root-compose (text) | `src/bb-0.51-02.json` |
@@ -884,6 +888,8 @@
 | Completed | 已完成 | plugin automations, plugin plugin-api-docs, plugin tasks (text, label) | `src/bb-0.51-08.json` |
 | Composer | 輸入框 | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/bb-0.51-02.json` |
 | Composer and models | 輸入框與模型 | app-command-metadata (label) | `src/bb-0.51-02.json` |
+| Composer crashed | 輸入框當掉 |  | `src/bb-0.52-templates.json` |
+| Composer stopped working. | 輸入框已停止運作。 |  | `src/bb-0.52-templates.json` |
 | Composer submission listener failed | 輸入框送出監聽器失敗 | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Concurrency limit | 並行上限 | marketplace, plugin concurrency-limit, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Concurrent workflow runs across the plugin (1-32). | 整個外掛中可同時進行的工作流程執行數（1–32）。 | plugin workflows (description) | `src/bb-0.51-11.json` |
@@ -1007,11 +1013,5 @@
 | Could not make a pairing code. | 無法產生配對碼。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not open Plugin Guide | 無法開啟外掛指南 | ToolsView (text) | `src/bb-0.51-02.json` |
 | Could not open this file | 無法開啟此檔案 | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
-| Could not open this link. Try again or decline the request. | 無法開啟此連結。請重試或拒絕該請求。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
-| Could not reach the server. Check that it is running and try again. | 無法連線到伺服器。請確認伺服器正在執行，然後重試。 | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
-| Could not reach this bb. Try again. | 無法連線到此 bb。請再試一次。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Could not read image | 無法讀取圖片 | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not read the folder's branch | 無法讀取資料夾的分支 | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
-| Could not refresh: | 重新整理失敗： | plugin workflows (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

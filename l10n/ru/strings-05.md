@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin not found. | Плагин не найден. | ToolsView (message) | `src/wave2-03.json` |
+| Plugin pages | Страницы плагинов | CommandPaletteBody (group) | `src/bb-0.50.json` |
+| Plugin publishing skill | Навык публикации плагинов | plugin bb-guide (label) | `src/bb-0.51.json` |
+| Plugin removal failed | Не удалось удалить плагин | ToolsView (text) | `src/bb-0.50.json` |
+| Plugin removed from bb | Плагин убран из bb | ToolsView (text) | `src/wave2-10.json` |
+| Plugin returned an unexpected createSideChat response. | Плагин вернул неожиданный ответ createSideChat. | plugin side-chat (text) | `src/bb-0.50-plugins.json` |
+| Plugin RPC request failed | Ошибка RPC-запроса плагина | plugin-frontend, plugin git (message) | `src/bb-0.50.json` |
+| Plugin safe mode is off | Безопасный режим плагинов выключен | index (text) | `src/bb-0.50.json` |
+| Plugin safe mode is on | Безопасный режим плагинов включён | index (text) | `src/bb-0.50.json` |
+| Plugin settings | Настройки плагинов | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.50.json` |
+| Plugin settings saved | Настройки плагина сохранены |  | `src/wave2-10.json` |
+| Plugin source | Источник плагина | ToolsView (aria-label) | `src/batch2.json` |
+| Plugin submission skill | Навык публикации плагинов |  | `src/bb-0.50-plugins.json` |
 | Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или \_\_automatic\_\_ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин «Поле ввода». Ключ отключённого или удалённого плагина работает как \_\_automatic\_\_. Если ни один плагин поля ввода не включён, поле ввода не показывается. | index (text) | `src/bb-0.51.json` |
 | Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. With no composer plugin enabled, no composer is shown. | Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или \_\_automatic\_\_ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин Composer. Если ни один плагин поля ввода не включён, поле ввода не показывается. |  | `src/bb-0.50.json` |
 | Plugin that draws the sidebar navigation: navigation/rail (the bundled Navigation plugin's icon rail on the sidebar's left edge), navigation/top-list (its labeled rows above the thread list), another plugin key, or \_\_automatic\_\_ for the first navigation from a plugin other than the bundled one, falling back to navigation/rail. Legacy \_\_builtin\_\_ and navigation/navigation resolve to \_\_automatic\_\_. | Плагин, который рисует навигацию в боковой панели: navigation/rail (полоса иконок встроенного плагина Navigation у левого края боковой панели), navigation/top-list (его подписанные строки над списком тредов), ключ другого плагина или \_\_automatic\_\_ — первая навигация из плагина, кроме встроенного, иначе navigation/rail. Устаревшие \_\_builtin\_\_ и navigation/navigation означают \_\_automatic\_\_. |  | `src/bb-0.50.json` |
@@ -994,18 +1007,5 @@
 | Server move cancelled | Перенос сервера отменён | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
 | Server move stopped | Перенос сервера остановлен | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
 | Server not reachable | Сервер недоступен | BrowserTabDeck (text) | `src/wave2-07.json` |
-| Server performance diagnostics | Диагностика производительности сервера | SettingsView, thread-detail (label, title) | `src/bb-0.50.json` |
-| Server profiles | Профили на сервере |  | `src/wave2-10.json` |
-| Server Switcher | Переключатель серверов |  | `src/wave6.json` |
-| Server switcher | Переключатель серверов | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51.json` |
-| Servers | Серверы | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/wave5.json` |
-| Service | Служба | ToolsView (text) | `src/batch4.json` |
-| Service URL | Адрес сервиса |  | `src/pi-gateways.json` |
-| Session cost | Стоимость сессии | thread-detail (text) | `src/bb-0.50.json` |
-| Session grant | Разрешение на сессию | thread-detail (text) | `src/wave2-07.json` |
-| Session grant: Network access | Разрешение на сессию: доступ к сети |  | `core.json` |
-| Session Mode: Build | Режим сессии: Сборка |  | `core.json` |
-| Session Mode: build | Режим сессии: build |  | `src/wave5.json` |
-| Session Mode: Bypass Permissions | Режим сессии: Обход разрешений |  | `src/wave6.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

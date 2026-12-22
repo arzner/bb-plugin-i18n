@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Med | Mittel | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
+| Medium | Mittel | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `src/bb-0.50-17.json` |
+| Memory | Erinnerungen | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.50-27.json` |
+| Memory \& Context | Erinnerungen \& Kontext | marketplace (displayName) | `src/bb-0.50-26.json` |
+| Memory (MiB) | Arbeitsspeicher (MiB) | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
+| Memory details | Details der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
+| Memory files | Erinnerungsdateien |  | `src/bb-0.50-09.json` |
+| Memory importance | Wichtigkeit der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
+| Memory kind | Art der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
+| Memory summary | Zusammenfassung der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
 | Memory tags | Tags der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
 | Mention a task or thread | Eine Aufgabe oder einen Thread erwähnen | plugin tasks (aria-label) | `src/bb-0.50-34.json` |
 | Mention thread | Thread erwähnen | index (label) | `src/bb-0.50-03.json` |
@@ -92,12 +102,15 @@
 | More footer actions | Weitere Aktionen der Fußzeile | index (aria-label, mobileTitle) | `src/bb-0.50-03.json` |
 | More from this author | Mehr von diesem Autor | ToolsView (label) | `src/bb-0.50-25.json` |
 | More keys to copy with --apply | Weitere Schlüssel zum Kopieren mit --apply | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | Optionen für weitere Rechner |  | `src/bb-0.52-templates.json` |
 | More menu | Menü „Mehr“ | SidebarFooterCustomize (label) | `src/bb-0.50-22.json` |
 | More menu items | Einträge im Menü „Mehr“ | SidebarFooterCustomize (aria-label) | `src/bb-0.50-22.json` |
 | More models | Mehr Modelle | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
 | More pages | Weitere Seiten |  | `src/bb-0.50-10.json` |
 | More plugin actions | Weitere Plugin-Aktionen | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.50-16.json` |
 | More plugins | Weitere Plugins | index (label) | `src/bb-0.50-03.json` |
+| More projects options | Optionen für weitere Projekte |  | `src/bb-0.52-templates.json` |
+| More sections options | Optionen für weitere Abschnitte |  | `src/bb-0.52-templates.json` |
 | More sidebar navigation | Weitere Navigation der Seitenleiste |  | `src/bb-0.50-10.json` |
 | More terminal keys | Weitere Terminaltasten | ThreadTerminalView (label) | `src/bb-0.50-24.json` |
 | More update options | Weitere Update-Optionen | SettingsView (triggerLabel) | `src/bb-0.50-20.json` |
@@ -1001,18 +1014,5 @@
 | Project path | Projektpfad | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.50-18.json` |
 | Project path must be an absolute path. | Der Projektpfad muss ein absoluter Pfad sein. | index (text) | `src/bb-0.50-03.json` |
 | Project path must point to a project directory, not the filesystem root. | Der Projektpfad muss auf ein Projektverzeichnis zeigen, nicht auf das Wurzelverzeichnis des Dateisystems. | index (text) | `src/bb-0.50-03.json` |
-| Project settings | Projekteinstellungen | index, plugin thread-list (aria-label, text) | `src/bb-0.50-05.json` |
-| Project source has no commits. Create an initial commit before creating a worktree | Die Projektquelle hat keine Commits. Erstelle einen ersten Commit, bevor du einen Worktree anlegst |  | `src/bb-0.50-11.json` |
-| Project source unavailable | Projektquelle nicht verfügbar |  | `src/bb-0.50-11.json` |
-| Project Sources | Projektquellen |  | `src/bb-0.50-11.json` |
-| Project worktree counts on this machine | Anzahl der Projekt-Worktrees auf diesem Rechner | plugin storage-retention (text) | `src/bb-0.50-33.json` |
-| Project: Agent chooses | Projekt: Agent entscheidet |  | `core.json` |
-| Project: All projects | Projekt: Alle Projekte |  | `core.json` |
-| Project: Loading projects… | Projekt: Projekte werden geladen… |  | `core.json` |
-| Project: No project | Projekt: Kein Projekt |  | `src/bb-0.50-11.json` |
-| Project: Personal | Projekt: Persönlich |  | `core.json` |
-| Project: Work in a project | Projekt: In einem Projekt arbeiten |  | `core.json` |
-| Projects | Projekte | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.50-15.json` |
-| Projects group tasks under a shared key prefix. | Projekte fassen Aufgaben unter einem gemeinsamen Schlüsselpräfix zusammen. | plugin tasks (text) | `src/bb-0.50-34.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy on select | 選択時にコピー | SettingsView (aria-label, label) | `src/bb-0.51-02.json` |
+| Copy pairing code | ペアリングコードをコピー | SettingsView, plugin connect (copyLabel, label) | `src/bb-0.52-01.json` |
+| Copy path | パスをコピー | ToolsView, plugin skills (text) | `src/bb-0.51-02.json` |
+| Copy relative path | 相対パスをコピー | plugin monaco-editor (label) | `src/bb-0.51-07.json` |
+| Copy setup log | セットアップログをコピー | ProviderCliInstallLogDialog (label) | `src/bb-0.51-02.json` |
+| Copy source checkout path | ソースの作業コピーのパスをコピー | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Copy the upgrade command | アップグレードコマンドをコピー | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
 | Copy the whole address from the browser's address bar, starting with http. | ブラウザーのアドレスバーから、http で始まるアドレス全体をコピーしてください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Copy this key from the scan (repeat or give additional keys) | スキャン結果からこのキーをコピー（繰り返すか、追加のキーを指定） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -438,7 +444,11 @@
 | Enter a prompt or attach a file. | プロンプトを入力するかファイルを添付してください。 | root-compose (text) | `src/bb-0.51-02.json` |
 | Enter a text value. | テキストを入力してください。 | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter a URL | URL を入力 | BrowserTabDeck (placeholder) | `src/bb-0.51-02.json` |
+| Enter a valid date value. | 有効な日付を入力してください。 |  | `src/bb-0.52-templates.json` |
+| Enter a valid date-time value. | 有効な日時を入力してください。 |  | `src/bb-0.52-templates.json` |
+| Enter a valid email value. | 有効なメールアドレスを入力してください。 |  | `src/bb-0.52-templates.json` |
 | Enter a valid HTTP or HTTPS URL without credentials | 認証情報を含まない有効な HTTP または HTTPS の URL を入力してください | AddMachineDialog (text) | `src/bb-0.51-02.json` |
+| Enter a valid uri value. | 有効な URI を入力してください。 |  | `src/bb-0.52-templates.json` |
 | Enter a variable name. | 変数名を入力してください。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | 整数を入力してください。 | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter でフォローアップを追加し、エージェントが停止した後に実行します。Command+Enter（Windows と Linux では Ctrl+Enter）で実行中のターンに割り込みます。 | SettingsView (description) | `src/bb-0.51-02.json` |
@@ -1001,15 +1011,5 @@
 | Idle | 待機中 | plugin tasks (label) | `src/bb-0.51-08.json` |
 | Ignored invalid realtime message | 無効なリアルタイムメッセージを無視しました | index (text) | `src/bb-0.51-03.json` |
 | Image | 画像 | plugin environment-modal-sandbox, thread-detail (aria-label, text) | `src/bb-0.51-03.json` |
-| Image attachment | 添付画像 | ThreadOutline (text) | `src/bb-0.51-03.json` |
-| Image generation failed | 画像を生成できませんでした | thread-detail (text) | `src/bb-0.51-03.json` |
-| Image preview | 画像プレビュー | ImageTabLightboxContext (text) | `src/bb-0.51-03.json` |
-| Image preview unavailable. | 画像プレビューを利用できません。 | thread-detail (text) | `src/bb-0.51-03.json` |
-| Images | イメージ | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
-| Import | インポート | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
-| Import failed. | インポートに失敗しました。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Import from .env | .env からインポート | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Import up to 50 at a time. | 一度に50件までインポートできます。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Importance | 重要度 | plugin memory (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

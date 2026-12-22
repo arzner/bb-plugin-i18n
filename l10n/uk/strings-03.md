@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Indigo | Індиго | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Info | Інфо | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
+| Inherited from | Успадковано від | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Inline code | Вбудований код | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Inline visualization page | Сторінка вбудованої візуалізації | plugin inline-vis (title) | `src/bb-0.51-09.json` |
+| Inline visualizations | Вбудовані візуалізації | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Вбудовані візуалізації HTML-файлів несуть із собою зображення, стилі, скрипти й медіа, на які посилаються, тож вони завантажуються, коли ти користуєшся bb через bb connect. Сторінка з багатьма або великими файлами з’являється довше. | SettingsView (description) | `src/bb-0.52-01.json` |
+| inline-vis code blocks | Блоки коду inline-vis |  | `src/bb-0.51-12.json` |
+| Input device | Пристрій введення | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Insert | Вставити | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
 | Inspect and change the sidebar thread list's layout preferences | Переглядати й змінювати налаштування вигляду списку тредів на бічній панелі | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage an environment's GitHub pull request | Переглядати пул-реквест GitHub середовища й керувати ним | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage automations (scheduled agent/script runs) | Переглядати автоматизації (заплановані запуски агентів і скриптів) і керувати ними | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
@@ -476,11 +486,14 @@
 | More footer actions | Інші дії нижньої панелі | index (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More from this author | Ще від цього автора | ToolsView (label) | `src/bb-0.51-04.json` |
 | More keys to copy with --apply | Додаткові ключі для копіювання з --apply | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | Опції інших машин |  | `src/bb-0.52-templates.json` |
 | More menu | Меню «Ще» | SidebarFooterCustomize (label) | `src/bb-0.51-04.json` |
 | More menu items | Пункти меню «Ще» | SidebarFooterCustomize (aria-label) | `src/bb-0.51-04.json` |
 | More models | Більше моделей | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | More plugin actions | Інші дії плагіна | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More plugins | Інші плагіни | index (label) | `src/bb-0.51-04.json` |
+| More projects options | Опції інших проєктів |  | `src/bb-0.52-templates.json` |
+| More sections options | Опції інших розділів |  | `src/bb-0.52-templates.json` |
 | More terminal keys | Інші клавіші термінала | ThreadTerminalView (label) | `src/bb-0.51-04.json` |
 | More update options | Інші параметри оновлення | SettingsView (triggerLabel) | `src/bb-0.51-04.json` |
 | Most first | Спершу найбільше | ToolsView (desc) | `src/bb-0.51-04.json` |
@@ -1003,18 +1016,5 @@
 | PDF preview | Перегляд PDF | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 | PDF viewer | Переглядач PDF | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
 | Per-run agent concurrency | Паралельність агентів на запуск | plugin workflows (label) | `src/bb-0.51-11.json` |
-| Permanently delete a thread in cold storage | Остаточно видалити тред із холодного сховища | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
-| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | Остаточно видаляти файли після архівування, зокрема для вже архівованих тредів. Розмови й вивантажені вкладення зберігаються. Закріплені треди пропускаються. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Permanently, after this long in the archive. | Остаточно, після такого часу в архіві. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
-| Permission denied | Доступ заборонено | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission denied: | Доступ заборонено: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted | Надання доступу перервано | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted: | Надання доступу перервано: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted | Доступ надано | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted for this session | Доступ надано на цей сеанс |  | `core.json` |
-| Permission granted for this turn | Доступ надано на цей хід |  | `core.json` |
-| Permission granted: | Доступ надано: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission limit | Ліміт дозволів | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
-| Permission mode | Режим доступу | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

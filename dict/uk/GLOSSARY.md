@@ -990,3 +990,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | screenshot, avatar | знімок екрана, аватар |
 | authorization code | код авторизації |
 | log (a provider CLI's setup or update log) | журнал налаштування, журнал оновлення (as «Копіювати журнал оновлення») |
+
+## The composer, bb's toasts, the sidebar and plugin forms (#273, part 3)
+
+| English | uk |
+|---|---|
+| crashed / stopped working | збій (as «Збій плагіна навігації бічної панелі»), перестав працювати; a slot's free name in «…» with «більше не працює» |
+| input control | елемент введення |
+| a plugin form's checks | imperative on ти: «Вибери щонайменше 2 варіанти.», «Введи не більше ніж 80 символів.» |
+| threads with a parent | дочірні треди |
+| B, KB, MB, GB | Б, КБ, МБ, ГБ after the number: «Звільнено 12 МБ» |
+| exit code, signal | код, сигнал: «Команда завершилася з кодом 127» |

@@ -44,6 +44,8 @@
 | 1 project | 1 个项目 |  | `src/bb-0.51-01.json` |
 | 1 second | 1 秒 | index (text) | `src/bb-0.51-05.json` |
 | 1 thread | 1 个对话 | index, plugin-frontend, plugin bulk-reply (text) | `src/bb-0.51-05.json` |
+| 1 thread is running. Updating restarts bb and interrupts it. | 有 1 个对话正在运行。更新会重启 bb 并中断它。 |  | `src/bb-0.52-templates.json` |
+| 1 thread is running. Updating restarts bb, and it resumes after the update. | 有 1 个对话正在运行。更新会重启 bb，更新后它会继续运行。 |  | `src/bb-0.52-templates.json` |
 | 1 unarchived thread on this machine: | 此机器上有 1 个未归档的对话： | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | 1 update available | 1 个可用更新 | SidebarUpdatesBadge (text) | `src/bb-0.51-05.json` |
 | 1 week | 1 周 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -549,6 +551,7 @@
 | bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs, updates, or runs plugin code. | bb 从这些插件市场读取插件目录。添加时会验证并缓存其目录，绝不会安装、更新或运行插件代码。 | SettingsView (text) | `src/bb-0.51-12.json` |
 | bb reads this worktree's changes once it is available. | 此工作树可用后，bb 会读取其更改。 | plugin git (text) | `src/bb-0.52-04.json` |
 | bb reads this worktree's changes once the machine is resumed. | 机器恢复后，bb 会读取此工作树的更改。 | plugin git (text) | `src/bb-0.52-04.json` |
+| BB request timed out after 1 second. | bb 请求在 1 秒后超时。 |  | `src/bb-0.52-templates.json` |
 | bb runs on your own machines. Your prompts, your code, and your files go to the bb server that you run, and from there to the AI provider that you choose. They do not come to us. | bb 运行在你自己的机器上。你的提示词、代码和文件会发送到你运行的 bb 服务器，再从那里发送到你选择的 AI 提供商，不会发送给我们。 |  | `src/bb-0.51-01.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb 已保存配对，但 getbb.app 尚未返回你的账号。bb 会继续重试。 | plugin bb-account (profile\_unavailable) | `src/bb-0.51-08.json` |
 | bb sidebar grouped by machine, with threads running on two computers | 按机器分组的 bb 侧边栏，在两台电脑上运行对话 |  | `src/bb-0.51-01.json` |
@@ -1009,8 +1012,5 @@
 | Cold storage moves archived threads out of bb’s database into compressed files. | 冷存储会将已归档的对话从 bb 的数据库移到压缩文件中。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | 与智能体协作内联编辑 Markdown 文档。直接在对话中编辑，批准或拒绝智能体的提议，并撤销或重做更改。 | marketplace, plugin docs (description, manifest.description) | `src/bb-0.51-07.json` |
 | Collapse | 收起 | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.51-14.json` |
-| Collapse all files | 折叠所有文件 | plugin git (text) | `src/bb-0.51-01.json` |
-| Collapse background activity | 收起后台活动 |  | `src/bb-0.52-templates.json` |
-| Collapse background agents | 收起后台智能体 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

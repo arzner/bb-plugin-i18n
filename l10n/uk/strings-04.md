@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permanently delete a thread in cold storage | Остаточно видалити тред із холодного сховища | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
+| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | Остаточно видаляти файли після архівування, зокрема для вже архівованих тредів. Розмови й вивантажені вкладення зберігаються. Закріплені треди пропускаються. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Permanently, after this long in the archive. | Остаточно, після такого часу в архіві. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
+| Permission denied | Доступ заборонено | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission denied: | Доступ заборонено: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted | Надання доступу перервано | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted: | Надання доступу перервано: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted | Доступ надано | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted for this session | Доступ надано на цей сеанс |  | `core.json` |
+| Permission granted for this turn | Доступ надано на цей хід |  | `core.json` |
+| Permission granted: | Доступ надано: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission limit | Ліміт дозволів | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
+| Permission mode | Режим доступу | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
 | Permission request | Запит доступу | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission: Network access | Дозвіл: доступ до мережі |  | `core.json` |
 | Permissions | Дозволи | plugin tasks (text, label) | `src/bb-0.51-09.json` |
@@ -88,6 +101,7 @@
 | Plugin updated | Плагін оновлено | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin updates | Оновлення плагінів | SettingsView (label) | `src/bb-0.51-05.json` |
 | Plugins | Плагіни | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
+| Plugins options | Опції плагінів |  | `src/bb-0.52-templates.json` |
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | Плагіни виконуються як код із повною довірою й мають доступ до твого комп’ютера. Встановлюй лише з джерел, яким довіряєш. | plugin-ui (text) | `src/bb-0.51-05.json` |
 | Plugins that ship with bb. | Плагіни, що постачаються з bb. | marketplace (description) | `src/bb-0.51-09.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-05.json` |
@@ -707,6 +721,7 @@
 | Search this vault | Пошук у цьому сховищі | plugin docs (placeholder) | `src/bb-0.51-10.json` |
 | Search threads | Пошук тредів | CommandPaletteDialog, app-command-metadata, index +2 (aria-label, text, label) | `src/bb-0.51-06.json` |
 | Search threads in the quick palette. | Шукати треди в швидкій палітрі. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Search threads options | Опції пошуку тредів |  | `src/bb-0.52-templates.json` |
 | Search threads… | Пошук тредів… | ThreadInfoEntries, plugin theme-preview (placeholder) | `src/bb-0.51-06.json` |
 | Search title, project, or message… | Пошук за назвою, проєктом або повідомленням… | CommandPaletteDialog (placeholder) | `src/bb-0.51-06.json` |
 | Search titles | Пошук за назвами | plugin storage-retention (placeholder) | `src/bb-0.51-10.json` |
@@ -842,6 +857,8 @@
 | Setting up workspace... | Налаштування робочого простору... |  | `src/bb-0.51-06.json` |
 | Setting up... | Налаштування... | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | Налаштування | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
+| Settings (Ctrl + ,) | Налаштування (Ctrl + ,) |  | `src/bb-0.52-templates.json` |
+| Settings (⌘ ,) | Налаштування (⌘ ,) |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | Налаштування недоступні, поки в плагіні помилка. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | Налаштування недоступні, поки плагін несумісний. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | Налаштування недоступні, поки плагін відсутній. |  | `src/bb-0.52-templates.json` |
@@ -990,22 +1007,5 @@
 | Signed-in devices | Пристрої з виконаним входом | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
 | Signing in… | Вхід… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | Вихід… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Виконує вхід цього bb у твій обліковий запис getbb.app і зберігає облікові дані сервера для віддаленого доступу й хмарних сервісів. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
-| Size | Розмір | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Size preset | Пресет розміру | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
-| Skill | Навичка | index, plugin skills (text) | `src/bb-0.51-06.json` |
-| Skill creator skill | Навичка створення навичок | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Skill install did not finish | Встановлення навички не завершилося | index (text) | `src/bb-0.51-06.json` |
-| Skill name | Назва навички | plugin skills (label) | `src/bb-0.51-06.json` |
-| Skill not found. | Навичку не знайдено. | plugin skills (message) | `src/bb-0.51-06.json` |
-| Skill this plugin adds to your agents | Навичка, яку цей плагін додає твоїм агентам | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
-| Skills | Навички | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
-| Skip | Пропустити | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
-| Skip attachments and open task | Пропустити вкладення й відкрити завдання | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Skip this version | Пропустити цю версію | SettingsView (label) | `src/bb-0.51-06.json` |
-| Skipped | Пропущено | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
-| Skipped until a newer version | Пропущено до новішої версії | SettingsView (text) | `src/bb-0.51-06.json` |
-| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Робити знімок і зупиняти пісочницю, що простоює, через цей час. 0 — тримати її запущеною до 24-годинного ліміту пісочниць Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
-| Snapshotting the filesystem… | Створення знімка файлової системи… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

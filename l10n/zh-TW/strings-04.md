@@ -1,11 +1,24 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/zh-TW/, build: npm run dict -->
 
-# zh-TW review sheet: page 4 of 5
+# zh-TW review sheet: page 4 of 6
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| PDF viewer | PDF 檢視器 | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
+| Per-run agent concurrency | 每次執行的代理程式並行數 | plugin workflows (label) | `src/bb-0.51-11.json` |
+| Permanently delete a thread in cold storage | 永久刪除冷儲存中的對話 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
+| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | 封存後永久移除檔案，已封存的對話也包括在內。對話內容和上傳的附件會保留。已釘選的對話會被略過。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Permanently, after this long in the archive. | 在封存中達到此時長後永久刪除。 | plugin storage-retention (description) | `src/bb-0.51-09.json` |
+| Permission denied | 權限被拒絕 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission denied: | 權限被拒絕： | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted | 權限授予被中斷 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted: | 權限授予被中斷： | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted | 已授予權限 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted for this session | 已授予本次工作階段權限 |  | `core.json` |
+| Permission granted for this turn | 已授予本回合權限 |  | `core.json` |
+| Permission granted: | 已授予權限： | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission limit | 權限上限 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | 權限模式 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
 | Permission request | 權限請求 | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -90,6 +103,7 @@
 | Plugin updated | 外掛已更新 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin updates | 外掛更新 | SettingsView (label) | `src/bb-0.51-05.json` |
 | Plugins | 外掛 | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
+| Plugins options | 外掛選項 |  | `src/bb-0.52-templates.json` |
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | 外掛以完全受信任的程式碼執行，可以存取你的電腦。請只從你信任的來源安裝。 | plugin-ui (text) | `src/bb-0.51-05.json` |
 | Plugins that ship with bb. | bb 內建的外掛。 | marketplace (description) | `src/bb-0.51-09.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-05.json` |
@@ -709,6 +723,7 @@
 | Search this vault | 搜尋此保管庫 | plugin docs (placeholder) | `src/bb-0.51-10.json` |
 | Search threads | 搜尋對話 | CommandPaletteDialog, app-command-metadata, index +2 (aria-label, text, label) | `src/bb-0.51-06.json` |
 | Search threads in the quick palette. | 在快速面板中搜尋對話。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Search threads options | 對話搜尋選項 |  | `src/bb-0.52-templates.json` |
 | Search threads… | 搜尋對話… | ThreadInfoEntries, plugin theme-preview (placeholder) | `src/bb-0.51-06.json` |
 | Search title, project, or message… | 搜尋標題、專案或訊息… | CommandPaletteDialog (placeholder) | `src/bb-0.51-06.json` |
 | Search titles | 搜尋標題 | plugin storage-retention (placeholder) | `src/bb-0.51-10.json` |
@@ -845,6 +860,8 @@
 | Setting up workspace... | 正在設定工作區… |  | `src/bb-0.51-06.json` |
 | Setting up... | 正在設定… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | 設定 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
+| Settings (Ctrl + ,) | 設定（Ctrl + ,） |  | `src/bb-0.52-templates.json` |
+| Settings (⌘ ,) | 設定（⌘ ,） |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | 外掛發生錯誤期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | 外掛不相容期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | 外掛遺失期間無法使用設定。 |  | `src/bb-0.52-templates.json` |
@@ -989,22 +1006,5 @@
 | Signed in with an API key, but this provider offers no models for that kind of sign-in | 已透過 API 金鑰登入，但此提供者沒有適用於這種登入方式的模型 |  | `src/bb-0.52-04.json` |
 | Signed in · a tool needs more access | 已登入 · 某個工具需要更多權限 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in · renews by itself | 已登入 · 自動續期 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in, but this provider offers no models for that kind of sign-in | 已登入，但此提供者沒有適用於這種登入方式的模型 |  | `src/bb-0.52-04.json` |
-| Signed in. Remote access is starting… | 已登入，正在啟動遠端存取… | plugin connect (text) | `src/bb-0.52-04.json` |
-| Signed in. Turning on bb connect… | 已登入，正在開啟 bb connect… | plugin connect (text) | `src/bb-0.52-04.json` |
-| Signed-in devices | 已登入的裝置 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
-| Signing in… | 正在登入… | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Signing out… | 正在登出… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | 將此 bb 登入到你的 getbb.app 帳號，並保管其用於遠端存取和託管服務的伺服器認證資料。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
-| Size | 大小 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Size preset | 規格預設組合 | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
-| Skill | 技能 | index, plugin skills (text) | `src/bb-0.51-06.json` |
-| Skill creator skill | 技能建立器技能 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Skill install did not finish | 技能安裝未完成 | index (text) | `src/bb-0.51-06.json` |
-| Skill name | 技能名稱 | plugin skills (label) | `src/bb-0.51-06.json` |
-| Skill not found. | 找不到技能。 | plugin skills (message) | `src/bb-0.51-06.json` |
-| Skill this plugin adds to your agents | 此外掛為你的代理程式新增的技能 | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
-| Skills | 技能 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
-| Skip | 略過 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

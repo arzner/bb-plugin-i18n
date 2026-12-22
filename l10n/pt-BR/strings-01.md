@@ -1,6 +1,6 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/pt-BR/, build: npm run dict -->
 
-# pt-BR review sheet: page 1 of 5
+# pt-BR review sheet: page 1 of 6
 
 [Index](README.md) · [Page 2 →](strings-02.md)
 
@@ -27,6 +27,8 @@
 | 1 plugin isn’t running | 1 plugin não está em execução | ToolsView (text) | `src/bb-0.51-01.json` |
 | 1 second | 1 segundo | index (text) | `src/bb-0.51-01.json` |
 | 1 thread | 1 conversa | index, plugin-frontend, plugin bulk-reply (text) | `src/bb-0.51-01.json` |
+| 1 thread is running. Updating restarts bb and interrupts it. | 1 conversa em execução. A atualização reinicia o bb e a interrompe. |  | `src/bb-0.52-templates.json` |
+| 1 thread is running. Updating restarts bb, and it resumes after the update. | 1 conversa em execução. A atualização reinicia o bb, e ela é retomada depois da atualização. |  | `src/bb-0.52-templates.json` |
 | 1 unarchived thread on this machine: | 1 conversa não arquivada nesta máquina: | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | 1 update available | 1 atualização disponível | SidebarUpdatesBadge (text) | `src/bb-0.51-01.json` |
 | 1 warm worktree | 1 worktree pronto | plugin environment-git-worktree (text) | `src/bb-0.51-07.json` |
@@ -454,6 +456,7 @@
 | bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs, updates, or runs plugin code. | O bb lê catálogos de plugins destes marketplaces. Adicionar um valida e guarda em cache o catálogo; nunca instala, atualiza nem executa código de plugins. | SettingsView (text) | `src/bb-0.51-07.json` |
 | bb reads this worktree's changes once it is available. | O bb lê as alterações deste worktree assim que ele estiver disponível. | plugin git (text) | `src/bb-0.52-04.json` |
 | bb reads this worktree's changes once the machine is resumed. | O bb lê as alterações deste worktree assim que a máquina for retomada. | plugin git (text) | `src/bb-0.52-04.json` |
+| BB request timed out after 1 second. | A solicitação ao bb expirou após 1 segundo. |  | `src/bb-0.52-templates.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | O bb salvou o pareamento, mas o getbb.app ainda não retornou sua conta. O bb continua tentando. | plugin bb-account (profile\_unavailable) | `src/bb-0.51-10.json` |
 | bb update | Atualização do bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.51-07.json` |
 | bb will resume the thread shortly. | O bb vai retomar a conversa em instantes. |  | `src/bb-0.52-notices.json` |
@@ -844,6 +847,7 @@
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Lista de "owner/repo" separada por vírgulas para acompanhar além dos repositórios encontrados nos projetos do BB. | plugin github (description) | `src/bb-0.51-11.json` |
 | Command | Comando | index (text) | `src/bb-0.51-01.json` |
 | Command descriptions | Descrições dos comandos | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
+| Command exited after signal unknown | O comando terminou por um sinal desconhecido |  | `src/bb-0.52-templates.json` |
 | Command expired | Comando expirado | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Command expires in | O comando expira em | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Command finished without reporting success. | O comando terminou sem informar sucesso. | root-compose (text) | `src/bb-0.51-02.json` |
@@ -888,6 +892,8 @@
 | Completed | Concluída | plugin automations, plugin plugin-api-docs, plugin tasks (text, label) | `src/bb-0.51-08.json` |
 | Composer | Caixa de mensagem | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/bb-0.51-02.json` |
 | Composer and models | Caixa de mensagem e modelos | app-command-metadata (label) | `src/bb-0.51-02.json` |
+| Composer crashed | A caixa de mensagem travou |  | `src/bb-0.52-templates.json` |
+| Composer stopped working. | A caixa de mensagem parou de funcionar. |  | `src/bb-0.52-templates.json` |
 | Composer submission listener failed | Falha no listener de envio da caixa de mensagem | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Concurrency limit | Limite de concorrência | marketplace, plugin concurrency-limit, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Concurrent workflow runs across the plugin (1-32). | Execuções simultâneas de fluxos de trabalho em todo o plugin (1-32). | plugin workflows (description) | `src/bb-0.51-11.json` |
@@ -1011,11 +1017,5 @@
 | Could not make a pairing code. | Não foi possível criar um código de pareamento. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not open Plugin Guide | Não foi possível abrir o Plugin Guide | ToolsView (text) | `src/bb-0.51-02.json` |
 | Could not open this file | Não foi possível abrir este arquivo | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
-| Could not open this link. Try again or decline the request. | Não foi possível abrir este link. Tente de novo ou recuse o pedido. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
-| Could not reach the server. Check that it is running and try again. | Não foi possível acessar o servidor. Verifique se ele está rodando e tente de novo. | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
-| Could not reach this bb. Try again. | Não foi possível alcançar este bb. Tente de novo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Could not read image | Não foi possível ler a imagem | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not read the folder's branch | Não foi possível ler a branch da pasta | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
-| Could not refresh: | Não foi possível atualizar: | plugin workflows (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

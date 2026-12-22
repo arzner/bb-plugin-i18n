@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ownership change completed | 所有者の変更が完了しました |  | `src/bb-0.52-04.json` |
+| Ownership change failed | 所有者の変更に失敗しました |  | `src/bb-0.52-04.json` |
+| Page | ページ | plugin automations (text) | `src/bb-0.52-03.json` |
+| Page blocked | ページがブロックされました | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
+| Page unavailable | ページを利用できません | BrowserTabDeck (text) | `src/bb-0.51-04.json` |
+| Pair | ペアリング | plugin bb-account, plugin connect (text, submitLabel) | `src/bb-0.51-08.json` |
+| Pair your phone | スマートフォンをペアリング | plugin connect (text) | `src/bb-0.52-03.json` |
+| Pairing code | ペアリングコード | PairingScreen, SettingsView, plugin bb-account +1 (aria-label, text, label) | `src/bb-0.51-08.json` |
+| Palette | パレット | SettingsView, plugin-ui, plugin theme-preview +1 (aria-label, label, text +2) | `src/bb-0.51-04.json` |
+| Palettes change bb's colors, including syntax colors in diffs and file previews. Choose a built-in palette or create one from a prompt. | パレットは、差分やファイルプレビューのシンタックスカラーを含む bb の配色を変更します。組み込みのパレットを選ぶか、プロンプトから作成できます。 | SettingsView, plugin theme-preview (text) | `src/bb-0.51-04.json` |
+| Pane arrangement | ペインの配置 | workspace-route (aria-label) | `src/bb-0.51-04.json` |
+| Pane IDs must be unique | ペインの ID は重複できません | index (message) | `src/bb-0.51-04.json` |
+| Panel | パネル | thread-detail, workspace-route (label, text) | `src/bb-0.51-04.json` |
 | Panel tab | パネルタブ | ThreadSecondaryPanel (text) | `src/bb-0.51-04.json` |
 | Parent | 親 | ThreadInfoEntries, thread-detail (label, verb) | `src/bb-0.51-04.json` |
 | parent | 親スレッド<br>*only as the word of bb's markup "mention-relation"* | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) | `context.json` |
@@ -124,6 +137,7 @@
 | Plugin updated | プラグインを更新しました | PluginUpdateJobsHost (text) | `src/bb-0.51-04.json` |
 | Plugin updates | プラグインアップデート | SettingsView (label) | `src/bb-0.51-04.json` |
 | Plugins | プラグイン | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-04.json` |
+| Plugins options | プラグインのオプション |  | `src/bb-0.52-templates.json` |
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | プラグインは、コンピューターにアクセスできる完全に信頼されたコードとして実行されます。信頼できるソースからのみインストールしてください。 | plugin-ui (text) | `src/bb-0.51-04.json` |
 | Plugins that ship with bb. | bb に同梱のプラグイン。 | marketplace (description) | `src/bb-0.51-08.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-04.json` |
@@ -774,6 +788,7 @@
 | Search this vault | この保管庫を検索 | plugin docs (placeholder) | `src/bb-0.51-09.json` |
 | Search threads | スレッドを検索 | CommandPaletteDialog, app-command-metadata, index +2 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Search threads in the quick palette. | クイックパレットでスレッドを検索します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Search threads options | スレッド検索のオプション |  | `src/bb-0.52-templates.json` |
 | Search threads… | スレッドを検索… | ThreadInfoEntries, plugin theme-preview (placeholder) | `src/bb-0.51-05.json` |
 | Search title, project, or message… | タイトル、プロジェクト、メッセージを検索… | CommandPaletteDialog (placeholder) | `src/bb-0.51-05.json` |
 | Search titles | タイトルを検索 | plugin storage-retention (placeholder) | `src/bb-0.51-09.json` |
@@ -910,6 +925,8 @@
 | Setting up workspace... | ワークスペースをセットアップしています… |  | `src/bb-0.51-05.json` |
 | Setting up... | セットアップしています… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Settings | 設定 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-05.json` |
+| Settings (Ctrl + ,) | 設定（Ctrl + ,） |  | `src/bb-0.52-templates.json` |
+| Settings (⌘ ,) | 設定（⌘ ,） |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | プラグインでエラーが発生している間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | プラグインに互換性がない間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | プラグインが見つからない間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
@@ -990,22 +1007,5 @@
 | Show system notifications while bb is open in a browser. Each browser needs notification permission. | ブラウザーで bb を開いている間、システム通知を表示します。ブラウザーごとに通知の許可が必要です。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
 | Show system notifications while the bb desktop app is running. | bb のデスクトップアプリの実行中に、システム通知を表示します。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
 | Show terminal | ターミナルを表示 | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
-| Show the next question without submitting. | 送信せずに次の質問を表示します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Show the previous question on a card with several questions. | 複数の質問があるカードで前の質問を表示します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Show the pull request's status, Mark ready and merge above the composer. | 入力欄の上に、プルリクエストのステータス、「準備完了にする」、マージを表示します。 | plugin github-pr-status (description) | `src/bb-0.51-10.json` |
-| Show thread info panel | スレッド情報パネルを表示 |  | `core.json` |
-| Show value | 値を表示 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
-| Show whether Keep Awake is enabled and which hosts it uses | 「スリープ防止」が有効かどうかと、使用するホストを表示します | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
-| Show whether Tailscale Serve reaches this bb, and its address | Tailscale Serve がこの bb に届いているかと、そのアドレスを表示 | plugin tailscale (summary) | `src/bb-0.51-10.json` |
-| Show who can use a connection, or switch it on or off for one project or thread | 接続を使えるユーザーを表示するか、特定のプロジェクトまたはスレッドでオン/オフを切り替える | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Showing variables for | 表示中の変数： | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Shows a plugin picker in the message, with the directive text, until you pick a plugin. | プラグインを選ぶまで、メッセージ内にディレクティブのテキストとプラグインの選択肢を表示します。 | PluginChoiceSettings (description) | `src/bb-0.51-05.json` |
-| Shows information above the thread composer. | スレッドの入力欄の上に情報を表示します。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Shows the directive's source text. | ディレクティブのソーステキストを表示します。 | PluginChoiceSettings (description) | `src/bb-0.51-05.json` |
-| Side chat | サイドチャット | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.51-09.json` |
-| Sidebar | サイドバー | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.51-05.json` |
-| Sidebar footer | サイドバーフッター | SettingsView, thread-detail (label, title) | `src/bb-0.51-05.json` |
-| Sidebar footer actions moved into the More menu. | サイドバーのフッターの操作は「その他」メニューに移動しました。 | index (text) | `src/bb-0.51-05.json` |
-| Sidebar header plugin crashed | サイドバーのヘッダーのプラグインがクラッシュしました | index (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

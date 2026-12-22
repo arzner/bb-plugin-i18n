@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Worktrees | ワークツリー | plugin git (text, label, title) | `src/bb-0.52-02.json` |
+| Worktrees by project | プロジェクト別のワークツリー | plugin storage-retention (title) | `src/bb-0.51-09.json` |
+| Worktrees created outside BB | BB の外で作成されたワークツリー | plugin storage-retention (title) | `src/bb-0.51-09.json` |
+| Worktrees removed | ワークツリーを削除しました | plugin storage-retention (externalWorktrees) | `src/bb-0.51-09.json` |
+| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | 事前に準備されたワークツリーで、デフォルトブランチの新しいスレッドをすぐに開始できます。マシンごとに数を設定しない限り、各マシンはプロジェクトの数に従います。 | plugin environment-git-worktree (description) | `src/bb-0.51-09.json` |
+| Wrap lines | 行を折り返す | plugin git, thread-detail (text) | `src/bb-0.51-06.json` |
+| Write 1 path | 1件のパスに書き込みました | thread-detail (text) | `src/bb-0.51-06.json` |
+| Write a follow-up | フォローアップを入力 | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
+| Write a header as "Name: value", for example --header "X-Api-Key: abc". | ヘッダーは "Name: value" の形式で書いてください（例：--header "X-Api-Key: abc"）。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Write something … | 何か書いてください… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-09.json` |
+| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | 範囲を .bb-docs-state.json マニフェスト付きでローカルディレクトリに書き出します。通常のツールでファイルを編集してから、bb docs status と bb docs push を実行してください。 | plugin docs (description) | `src/bb-0.52-02.json` |
+| Writing file | ファイルに書き込み中 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Writing files | ファイルに書き込み中 | plugin provider-acp (pending) | `src/bb-0.51-10.json` |
+| Writing plan | プランを作成中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Writing visualization… | 可視化を作成しています… | plugin inline-vis (text) | `src/bb-0.51-09.json` |
+| Written when you use the Commit action. | 「コミット」操作を使ったときに書き込まれます。 | SettingsView (hint) | `src/bb-0.51-06.json` |
+| Wrote file | ファイルに書き込みました | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Wrote files | ファイルに書き込みました | plugin provider-acp (completed) | `src/bb-0.51-10.json` |
+| Wrote plan | プランを作成しました | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| xAI (Grok/X subscription) | xAI（Grok/X サブスクリプション） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | XHigh | 最高 | ModelReasoningMenu (text) | `src/bb-0.51-06.json` |
 | Yellow | 黄 | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-06.json` |
 | Yes | はい | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-06.json` |

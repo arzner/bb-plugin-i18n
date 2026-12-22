@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4922 |
+| translated | 4942 |
 | kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 540 |
+| templates | 594 |
 | hints with the name their place shows | 136 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not revoke that device. |
-| [2](strings-02.md) | Could not save the keys. | Insert |
-| [3](strings-03.md) | Inspect and change the sidebar thread li… | Permission mode |
-| [4](strings-04.md) | Permission request | Snapshotting the filesystem… |
-| [5](strings-05.md) | Some changes could not be saved. Your ed… | ⚡ agent |
+| [1](strings-01.md) | % left | Could not reach the server. Check that i… |
+| [2](strings-02.md) | Could not reach this bb. Try again. | Incompatible |
+| [3](strings-03.md) | Indigo | Per-run agent concurrency |
+| [4](strings-04.md) | Permanently delete a thread in cold stor… | Signing out… |
+| [5](strings-05.md) | Signs this bb in to your getbb.app accou… | ⚡ agent |
 
 ## Templates
 
@@ -631,6 +631,60 @@ examples of the numbers it is used for.
 | The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | Сервер перенесено з `{name}` на `{name2}`. Старі дані сервера залишилися на `{name}` і заблоковані, щоб bb не запустив із них сервер. Залиш їх як резервну копію або видали, коли новий сервер запрацює. Щоб видалити їх, машина `{name}` має бути в мережі. |
 | Plugin for `{name}` code blocks | Плагін для блоків коду `{name}` |
 | Plugin for .`{name}` files | Плагін для файлів .`{name}` |
+| Address and search bar (`{name}`) | Рядок адреси й пошуку (`{name}`) |
+| Find in page (`{name}`) | Знайти на сторінці (`{name}`) |
+| The browser could not reach `{name}`. Start the server, then reload. | Браузеру не вдалося під’єднатися до `{name}`. Запусти сервер і перезавантаж сторінку. |
+| Toggle sidebar (`{name}`) | Показати/приховати бічну панель (`{name}`) |
+| BB request timed out after `{n}` seconds. | **1, 21, 31:** Час очікування запиту до bb минув через `{n}` секунду.<br>**2, 3, 4:** Час очікування запиту до bb минув через `{n}` секунди.<br>**0, 5, 6, 0.5:** Час очікування запиту до bb минув через `{n}` секунд. |
+| BB request timed out after `{n}` ms. | Час очікування запиту до bb минув через `{n}` мс. |
+| Blocked by the "`{name}`" plugin: {message} | Заблоковано плагіном «`{name}`»: {message} |
+| {message} Disable that plugin to continue. | {message} Вимкни цей плагін, щоб продовжити. |
+| Deleted `{n}` unused cached plugin version.<br>Deleted `{n}` unused cached plugin versions. | Видалено невикористаних версій плагінів із кешу: `{n}`. |
+| Freed `{n}` B | Звільнено `{n}` Б |
+| Freed `{n}` KB | Звільнено `{n}` КБ |
+| Freed `{n}` MB | Звільнено `{n}` МБ |
+| Freed `{n}` GB | Звільнено `{n}` ГБ |
+| Failed to open target: HTTP `{n}` | Не вдалося відкрити застосунок: HTTP `{n}` |
+| Request failed with status `{n}` | Запит завершився помилкою, статус `{n}` |
+| The clipboard image request failed with `{n}` | Запит зображення для буфера обміну завершився помилкою `{n}` |
+| Name must be `{n}` characters or fewer. | **1, 21, 31:** Назва має бути не довшою за `{n}` символ.<br>**2, 3, 4:** Назва має бути не довшою за `{n}` символи.<br>**0, 5, 6, 0.5:** Назва має бути не довшою за `{n}` символів. |
+| `{name}` (`{n}`MB) is too large to upload over this connection | Файл `{name}` (`{n}` МБ) завеликий для завантаження через це з’єднання |
+| `{name}` is `{n}`MB, over the `{n2}`MB attachment limit | Файл `{name}` має `{n}` МБ — більше за ліміт вкладень у `{n2}` МБ |
+| Applies to `{n}` thread with a parent<br>Applies to `{n}` threads with a parent | **1, 21, 31:** Застосовується до `{n}` дочірнього треду<br>**2, 3, 4:** Застосовується до `{n}` дочірніх тредів<br>**0, 5, 6, 0.5:** Застосовується до `{n}` дочірніх тредів |
+| Updates once no thread has run for `{n}` minute<br>Updates once no thread has run for `{n}` minutes | **1, 21, 31:** Оновлення, коли жоден тред не виконуватиметься протягом `{n}` хвилини<br>**2, 3, 4:** Оновлення, коли жоден тред не виконуватиметься протягом `{n}` хвилин<br>**0, 5, 6, 0.5:** Оновлення, коли жоден тред не виконуватиметься протягом `{n}` хвилин |
+| Updates once no thread has run for `{n}` minute (`{n2}` running)<br>Updates once no thread has run for `{n}` minutes (`{n2}` running) | Оновлення, коли жоден тред не виконуватиметься протягом `{n}` хв (виконується: `{n2}`) |
+| `{n}` threads are running. Updating restarts bb and interrupts them. | **1, 21, 31:** Виконується `{n}` тред. Оновлення перезапустить bb і перерве їх.<br>**2, 3, 4:** Виконуються `{n}` треди. Оновлення перезапустить bb і перерве їх.<br>**0, 5, 6, 0.5:** Виконується `{n}` тредів. Оновлення перезапустить bb і перерве їх. |
+| `{n}` threads are running. Updating restarts bb, and they resume after the update. | **1, 21, 31:** Виконується `{n}` тред. Оновлення перезапустить bb, а треди продовжаться після оновлення.<br>**2, 3, 4:** Виконуються `{n}` треди. Оновлення перезапустить bb, а треди продовжаться після оновлення.<br>**0, 5, 6, 0.5:** Виконується `{n}` тредів. Оновлення перезапустить bb, а треди продовжаться після оновлення. |
+| `{name}` (`{name2}`) stopped working, so bb drew the {label} header instead. | «`{name}`» (`{name2}`) більше не працює, тому bb показав заголовок «{label}». |
+| `{name}` (`{name2}`) stopped working, so bb drew {label} instead. | «`{name}`» (`{name2}`) більше не працює, тому bb показав «{label}». |
+| The `{name}` plugin's thread list stopped working. | Список тредів плагіна `{name}` перестав працювати. |
+| The `{name}` plugin's thread list stopped working; showing {label} until you reload it. | Список тредів плагіна `{name}` перестав працювати; до перезавантаження показується «{label}». |
+| The `{name}` plugin's composer stopped working. | Поле введення плагіна `{name}` перестало працювати. |
+| The `{name}` plugin's composer stopped working; showing {label} until you reload it. | Поле введення плагіна `{name}` перестало працювати; до перезавантаження показується «{label}». |
+| Command exited with code `{n}` | Команда завершилася з кодом `{n}` |
+| Command exited after signal `{name}` | Команда завершилася за сигналом `{name}` |
+| Couldn't set up `{name}` on `{name2}`. | Не вдалося налаштувати `{name}` на `{name2}`. |
+| That folder no longer exists on `{name}`. | Цієї теки більше немає на `{name}`. |
+| Use an existing folder on `{name}` | Використати наявну теку на `{name}` |
+| `{name}` doesn't have this project yet. Pick how to get it there — this happens once. | На `{name}` ще немає цього проєкту. Вибери, як перенести його туди, — це робиться один раз. |
+| `{name}` doesn't have this project yet. Point at the project folder on `{name}` — this happens once. | На `{name}` ще немає цього проєкту. Вкажи теку проєкту на `{name}` — це робиться один раз. |
+| Show threads under `{name}` | Показати треди «`{name}`» |
+| Hide threads under `{name}` | Приховати треди «`{name}`» |
+| Needs update · daemon protocol `{n}` · server protocol 297 | Потрібне оновлення · протокол демона `{n}` · протокол сервера 297 |
+| `{name}` has no model to use yet | У `{name}` поки немає моделі для роботи |
+| `{name}` input control crashed. | Збій елемента введення `{name}`. |
+| `{name}` needs its plugin's control | Для `{name}` потрібен елемент керування його плагіна |
+| `{name}` needs its plugin's control. | Для `{name}` потрібен елемент керування його плагіна. |
+| Choose at least `{n}` options. | **1, 21, 31:** Вибери щонайменше `{n}` варіант.<br>**2, 3, 4:** Вибери щонайменше `{n}` варіанти.<br>**0, 5, 6, 0.5:** Вибери щонайменше `{n}` варіантів. |
+| Choose at most `{n}` options. | **1, 21, 31:** Вибери не більше ніж `{n}` варіант.<br>**2, 3, 4:** Вибери не більше ніж `{n}` варіанти.<br>**0, 5, 6, 0.5:** Вибери не більше ніж `{n}` варіантів. |
+| Enter at least `{n}` characters. | **1, 21, 31:** Введи щонайменше `{n}` символ.<br>**2, 3, 4:** Введи щонайменше `{n}` символи.<br>**0, 5, 6, 0.5:** Введи щонайменше `{n}` символів. |
+| Enter at most `{n}` characters. | **1, 21, 31:** Введи не більше ніж `{n}` символ.<br>**2, 3, 4:** Введи не більше ніж `{n}` символи.<br>**0, 5, 6, 0.5:** Введи не більше ніж `{n}` символів. |
+| Enter a value of at least `{n}`. | Введи значення не менше ніж `{n}`. |
+| Enter a value of at most `{n}`. | Введи значення не більше ніж `{n}`. |
+| Source: `{n}` selected | Джерело: вибрано `{n}` |
+| `{n}` updates available | **1, 21, 31:** Доступне `{n}` оновлення<br>**2, 3, 4:** Доступні `{n}` оновлення<br>**0, 5, 6, 0.5:** Доступно `{n}` оновлень |
+| Enter a value of at least -`{n}`. | Введи значення не менше ніж -`{n}`. |
+| Enter a value of at most -`{n}`. | Введи значення не більше ніж -`{n}`. |
 
 ## Hints with the name their place shows
 

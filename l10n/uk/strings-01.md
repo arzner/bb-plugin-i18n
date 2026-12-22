@@ -26,6 +26,8 @@
 | 1 plugin isn’t running | 1 плагін не запущено | ToolsView (text) | `src/bb-0.51-01.json` |
 | 1 second | 1 секунда | index (text) | `src/bb-0.51-01.json` |
 | 1 thread | 1 тред | index, plugin-frontend, plugin bulk-reply (text) | `src/bb-0.51-01.json` |
+| 1 thread is running. Updating restarts bb and interrupts it. | Виконується 1 тред. Оновлення перезапустить bb і перерве його. |  | `src/bb-0.52-templates.json` |
+| 1 thread is running. Updating restarts bb, and it resumes after the update. | Виконується 1 тред. Оновлення перезапустить bb, а тред продовжиться після оновлення. |  | `src/bb-0.52-templates.json` |
 | 1 unarchived thread on this machine: | 1 неархівований тред на цій машині: | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | 1 update available | Доступне 1 оновлення | SidebarUpdatesBadge (text) | `src/bb-0.51-01.json` |
 | 1 warm worktree | 1 готове робоче дерево | plugin environment-git-worktree (text) | `src/bb-0.51-07.json` |
@@ -452,6 +454,7 @@
 | bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs, updates, or runs plugin code. | bb читає каталоги плагінів із цих маркетплейсів. Додавання перевіряє й кешує каталог; воно ніколи не встановлює, не оновлює й не запускає код плагінів. | SettingsView (text) | `src/bb-0.51-07.json` |
 | bb reads this worktree's changes once it is available. | bb прочитає зміни цього робочого дерева, щойно воно стане доступним. | plugin git (text) | `src/bb-0.52-04.json` |
 | bb reads this worktree's changes once the machine is resumed. | bb прочитає зміни цього робочого дерева, щойно машину буде відновлено. | plugin git (text) | `src/bb-0.52-04.json` |
+| BB request timed out after 1 second. | Час очікування запиту до bb минув через 1 секунду. |  | `src/bb-0.52-templates.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb зберіг сполучення, але getbb.app ще не повернув твій обліковий запис. bb повторює спроби. | plugin bb-account (profile\_unavailable) | `src/bb-0.51-10.json` |
 | bb update | Оновлення bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.51-07.json` |
 | bb will resume the thread shortly. | bb незабаром відновить тред. |  | `src/bb-0.52-notices.json` |
@@ -842,6 +845,7 @@
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Список «owner/repo» через кому для відстеження на додачу до репозиторіїв, знайдених у проєктах BB. | plugin github (description) | `src/bb-0.51-11.json` |
 | Command | Команда | index (text) | `src/bb-0.51-01.json` |
 | Command descriptions | Описи команд | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
+| Command exited after signal unknown | Команда завершилася за невідомим сигналом |  | `src/bb-0.52-templates.json` |
 | Command expired | Термін дії команди минув | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Command expires in | Команда спливає через | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Command finished without reporting success. | Команда завершилася, не повідомивши про успіх. | root-compose (text) | `src/bb-0.51-02.json` |
@@ -886,6 +890,8 @@
 | Completed | Завершено | plugin automations, plugin plugin-api-docs, plugin tasks (text, label) | `src/bb-0.51-08.json` |
 | Composer | Поле введення | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/bb-0.51-02.json` |
 | Composer and models | Поле введення й моделі | app-command-metadata (label) | `src/bb-0.51-02.json` |
+| Composer crashed | Збій поля введення |  | `src/bb-0.52-templates.json` |
+| Composer stopped working. | Поле введення перестало працювати. |  | `src/bb-0.52-templates.json` |
 | Composer submission listener failed | Збій обробника надсилання в полі введення | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Concurrency limit | Ліміт паралельності | marketplace, plugin concurrency-limit, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Concurrent workflow runs across the plugin (1-32). | Кількість одночасних запусків робочих процесів у всьому плагіні (1–32). | plugin workflows (description) | `src/bb-0.51-11.json` |
@@ -1011,11 +1017,5 @@
 | Could not open this file | Не вдалося відкрити цей файл | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
 | Could not open this link. Try again or decline the request. | Не вдалося відкрити це посилання. Спробуй ще раз або відхили запит. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
 | Could not reach the server. Check that it is running and try again. | Не вдалося зв’язатися із сервером. Перевір, чи він працює, і спробуй ще раз. | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
-| Could not reach this bb. Try again. | Не вдалося зв’язатися з цим bb. Спробуй ще раз. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Could not read image | Не вдалося прочитати зображення | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not read the folder's branch | Не вдалося прочитати гілку теки | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
-| Could not refresh: | Не вдалося оновити: | plugin workflows (text) | `src/bb-0.51-08.json` |
-| Could not resume the machine. | Не вдалося відновити машину. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
-| Could not revoke that device. | Не вдалося відкликати цей пристрій. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

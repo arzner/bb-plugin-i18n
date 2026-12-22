@@ -1,6 +1,6 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/ko/, build: npm run dict -->
 
-# ko review sheet: page 1 of 5
+# ko review sheet: page 1 of 6
 
 [Index](README.md) · [Page 2 →](strings-02.md)
 
@@ -27,6 +27,8 @@
 | 1 plugin isn’t running | 플러그인 1개가 실행되고 있지 않습니다 | ToolsView (text) | `src/bb-0.51-01.json` |
 | 1 second | 1초 | index (text) | `src/bb-0.51-01.json` |
 | 1 thread | 스레드 1개 | index, plugin-frontend, plugin bulk-reply (text) | `src/bb-0.51-01.json` |
+| 1 thread is running. Updating restarts bb and interrupts it. | 스레드 1개가 실행 중입니다. 업데이트하면 bb가 다시 시작되고 스레드가 중단됩니다. |  | `src/bb-0.52-templates.json` |
+| 1 thread is running. Updating restarts bb, and it resumes after the update. | 스레드 1개가 실행 중입니다. 업데이트하면 bb가 다시 시작되고, 업데이트 후 스레드가 재개됩니다. |  | `src/bb-0.52-templates.json` |
 | 1 unarchived thread on this machine: | 이 머신에서 보관되지 않은 스레드 1개: | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | 1 update available | 업데이트 1개 사용 가능 | SidebarUpdatesBadge (text) | `src/bb-0.51-01.json` |
 | 1 warm worktree | 준비된 워크트리 1개 | plugin environment-git-worktree (text) | `src/bb-0.51-07.json` |
@@ -450,6 +452,7 @@
 | bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs, updates, or runs plugin code. | bb는 이 마켓플레이스에서 플러그인 카탈로그를 읽습니다. 마켓플레이스를 추가하면 카탈로그를 검증하고 캐시하지만, 플러그인 코드를 설치, 업데이트, 실행하지는 않습니다. | SettingsView (text) | `src/bb-0.51-07.json` |
 | bb reads this worktree's changes once it is available. | 이 워크트리를 사용할 수 있게 되면 bb가 변경 사항을 읽습니다. | plugin git (text) | `src/bb-0.52-04.json` |
 | bb reads this worktree's changes once the machine is resumed. | 머신이 재개되면 bb가 이 워크트리의 변경 사항을 읽습니다. | plugin git (text) | `src/bb-0.52-04.json` |
+| BB request timed out after 1 second. | bb 요청이 1초 후 시간 초과되었습니다. |  | `src/bb-0.52-templates.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb가 페어링을 저장했지만 getbb.app이 아직 계정을 반환하지 않았습니다. bb가 계속 다시 시도합니다. | plugin bb-account (profile\_unavailable) | `src/bb-0.51-10.json` |
 | bb update | bb 업데이트 | SidebarUpdatesBadge (aria-label) | `src/bb-0.51-07.json` |
 | bb will resume the thread shortly. | bb가 곧 스레드를 다시 시작합니다. |  | `src/bb-0.52-notices.json` |
@@ -840,6 +843,7 @@
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | BB 프로젝트에서 발견된 리포지토리 외에 추가로 추적할 쉼표로 구분된 "owner/repo" 목록입니다. | plugin github (description) | `src/bb-0.51-11.json` |
 | Command | 명령 | index (text) | `src/bb-0.51-01.json` |
 | Command descriptions | 명령 설명 | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
+| Command exited after signal unknown | 명령이 알 수 없는 신호로 종료되었습니다 |  | `src/bb-0.52-templates.json` |
 | Command expired | 명령 만료됨 | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Command expires in | 명령 만료까지 | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Command finished without reporting success. | 명령이 성공을 보고하지 않고 끝났습니다. | root-compose (text) | `src/bb-0.51-02.json` |
@@ -884,6 +888,8 @@
 | Completed | 완료됨 | plugin automations, plugin plugin-api-docs, plugin tasks (text, label) | `src/bb-0.51-08.json` |
 | Composer | 입력창 | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/bb-0.51-02.json` |
 | Composer and models | 입력창 및 모델 | app-command-metadata (label) | `src/bb-0.51-02.json` |
+| Composer crashed | 입력창이 충돌했습니다 |  | `src/bb-0.52-templates.json` |
+| Composer stopped working. | 입력창이 작동을 멈췄습니다. |  | `src/bb-0.52-templates.json` |
 | Composer submission listener failed | 입력창 제출 리스너 실패 | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Concurrency limit | 동시 실행 한도 | marketplace, plugin concurrency-limit, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Concurrent workflow runs across the plugin (1-32). | 플러그인 전체에서 동시에 실행되는 워크플로 수(1-32)입니다. | plugin workflows (description) | `src/bb-0.51-11.json` |
@@ -1007,11 +1013,5 @@
 | Could not make a pairing code. | 페어링 코드를 만들 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not open Plugin Guide | Plugin Guide를 열 수 없습니다 | ToolsView (text) | `src/bb-0.51-02.json` |
 | Could not open this file | 이 파일을 열 수 없습니다 | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
-| Could not open this link. Try again or decline the request. | 이 링크를 열 수 없습니다. 다시 시도하거나 요청을 거부하세요. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
-| Could not reach the server. Check that it is running and try again. | 서버에 연결할 수 없습니다. 서버가 실행 중인지 확인하고 다시 시도하세요. | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
-| Could not reach this bb. Try again. | 이 bb에 연결할 수 없습니다. 다시 시도하세요. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Could not read image | 이미지를 읽을 수 없습니다 | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not read the folder's branch | 폴더의 브랜치를 읽을 수 없습니다 | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
-| Could not refresh: | 새로 고칠 수 없음: | plugin workflows (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -1,11 +1,28 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/zh-TW/, build: npm run dict -->
 
-# zh-TW review sheet: page 5 of 5
+# zh-TW review sheet: page 5 of 6
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Signed in, but this provider offers no models for that kind of sign-in | 已登入，但此提供者沒有適用於這種登入方式的模型 |  | `src/bb-0.52-04.json` |
+| Signed in. Remote access is starting… | 已登入，正在啟動遠端存取… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed in. Turning on bb connect… | 已登入，正在開啟 bb connect… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed-in devices | 已登入的裝置 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
+| Signing in… | 正在登入… | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Signing out… | 正在登出… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | 將此 bb 登入到你的 getbb.app 帳號，並保管其用於遠端存取和託管服務的伺服器認證資料。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
+| Size | 大小 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Size preset | 規格預設組合 | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
+| Skill | 技能 | index, plugin skills (text) | `src/bb-0.51-06.json` |
+| Skill creator skill | 技能建立器技能 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
+| Skill install did not finish | 技能安裝未完成 | index (text) | `src/bb-0.51-06.json` |
+| Skill name | 技能名稱 | plugin skills (label) | `src/bb-0.51-06.json` |
+| Skill not found. | 找不到技能。 | plugin skills (message) | `src/bb-0.51-06.json` |
+| Skill this plugin adds to your agents | 此外掛為你的代理程式新增的技能 | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
+| Skills | 技能 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
+| Skip | 略過 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
 | Skip attachments and open task | 略過附件並開啟任務 | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Skip this version | 略過此版本 | SettingsView (label) | `src/bb-0.51-06.json` |
 | Skipped | 已略過 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
@@ -260,6 +277,7 @@
 | The browser cannot encode the clipboard image | 瀏覽器無法編碼剪貼簿中的圖片 | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | 瀏覽器無法載入此頁面。請嘗試重新載入或在外部開啟。 | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
 | The browser could not open the PDF viewer. | 瀏覽器無法開啟 PDF 檢視器。 | plugin pdf-preview (message) | `src/bb-0.51-10.json` |
+| The browser could not reach this local server. Start the server, then reload. | 瀏覽器無法連線到此本機伺服器。請啟動伺服器，然後重新載入。 |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | 無法讀取瀏覽器的 Cookie 資料庫。 | plugin-frontend (readFailed) | `src/bb-0.51-06.json` |
 | The changelog has no releases | 更新記錄中沒有任何版本 | SettingsView (text) | `src/bb-0.51-06.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | 工作副本將被刪除，包括被忽略的檔案。其分支會保留。此操作無法復原。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -500,6 +518,8 @@
 | Thread link copied | 對話連結已複製 | index (text) | `src/bb-0.51-07.json` |
 | Thread list | 對話清單 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | 無法載入對話清單。 | index (message) | `src/bb-0.51-07.json` |
+| Thread list crashed | 對話清單當掉 |  | `src/bb-0.52-templates.json` |
+| Thread list stopped working. | 對話清單已停止運作。 |  | `src/bb-0.52-templates.json` |
 | Thread Management | 對話管理 | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread name | 對話名稱 | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
 | Thread needs user input | 對話需要使用者輸入 | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |
@@ -988,7 +1008,5 @@
 | ← Issues | ← Issue | plugin github (text) | `src/bb-0.51-11.json` |
 | → compare side by side | → 並排比較 | ToolsView (text) | `src/bb-0.51-07.json` |
 | → fix thread opened | → 已開啟修正對話 | ToolsView (text) | `src/bb-0.51-07.json` |
-| → rendering first cut | → 正在渲染初剪 | ToolsView (text) | `src/bb-0.51-07.json` |
-| ⚡ agent | *kept in English on purpose* | plugin github (text) | `core.json` |
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

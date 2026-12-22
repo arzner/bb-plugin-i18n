@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show the next question without submitting. | Die nächste Frage anzeigen, ohne zu senden. | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Show the previous question on a card with several questions. | Die vorherige Frage einer Karte mit mehreren Fragen anzeigen. | app-command-metadata (text) | `src/bb-0.50-04.json` |
+| Show the pull request's status, Mark ready and merge above the composer. | Status des Pull Requests, „Als bereit markieren“ und Mergen über dem Eingabefeld anzeigen. | plugin github-pr-status (description) | `src/bb-0.50-35.json` |
+| Show the reviewer's work | Arbeit des Reviewers anzeigen |  | `src/bb-0.50-13.json` |
+| Show thread info panel | Thread-Info-Bereich anzeigen |  | `src/bb-0.50-13.json` |
+| Show unhandled provider events | Unbehandelte Anbieter-Ereignisse anzeigen |  | `src/bb-0.50-13.json` |
+| Show value | Wert anzeigen | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| Show whether Keep Awake is enabled and which hosts it uses | Anzeigen, ob „Wach halten“ aktiviert ist und welche Hosts es verwendet | plugin keep-awake (summary) | `src/plugin-names.json` |
+| Show whether Tailscale Serve reaches this bb, and its address | Anzeigen, ob Tailscale Serve dieses bb erreicht, und seine Adresse | plugin tailscale (summary) | `src/bb-0.51.json` |
+| Show which loaded skills are unused and costing context | Anzeigen, welche geladenen Skills ungenutzt sind und Kontext kosten |  | `src/bb-0.50-13.json` |
+| Show who can use a connection, or switch it on or off for one project or thread | Zeigen, wer eine Verbindung nutzen kann, oder sie für ein Projekt oder einen Thread an- oder ausschalten | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Showing cached catalog results because the latest search failed. | Zeige zwischengespeicherte Katalogergebnisse, weil die letzte Suche fehlgeschlagen ist. |  | `src/bb-0.50-13.json` |
+| Showing variables for | Variablen werden angezeigt für | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 | Shows a plugin picker in the message, with the directive text, until you pick a plugin. | Zeigt in der Nachricht eine Plugin-Auswahl mit dem Text der Direktive, bis du ein Plugin wählst. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
 | Shows information above the thread composer. | Zeigt Informationen über dem Eingabefeld des Threads. | ToolsView (text) | `src/bb-0.50-26.json` |
 | Shows the directive's source text. | Zeigt den Quelltext der Direktive. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
@@ -411,6 +424,7 @@
 | The browser cannot encode the clipboard image | Der Browser kann das Bild aus der Zwischenablage nicht kodieren | index (text) | `src/bb-0.50-04.json` |
 | The browser could not load this page. Try reloading or opening it externally. | Der Browser konnte diese Seite nicht laden. Lade sie neu oder öffne sie extern. | BrowserTabDeck (text) | `src/bb-0.50-01.json` |
 | The browser could not open the PDF viewer. | Der Browser konnte den PDF-Viewer nicht öffnen. | plugin pdf-preview (message) | `src/bb-0.50-31.json` |
+| The browser could not reach this local server. Start the server, then reload. | Der Browser konnte diesen lokalen Server nicht erreichen. Starte den Server und lade dann neu. |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | Die Cookie-Datenbank des Browsers konnte nicht gelesen werden. | plugin-frontend (readFailed) | `src/bb-0.50-22.json` |
 | The changelog has no releases | Der Changelog enthält keine Releases | SettingsView (text) | `src/bb-0.50-21.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | Der Checkout wird gelöscht, einschließlich ignorierter Dateien. Sein Branch bleibt erhalten. Das lässt sich nicht rückgängig machen. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
@@ -685,7 +699,9 @@
 | Thread link copied | Thread-Link kopiert | index (text) | `src/bb-0.50-04.json` |
 | Thread list | Thread-Liste | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.50-04.json` |
 | Thread list couldn't load. | Die Thread-Liste konnte nicht geladen werden. | index (message) | `src/bb-0.50-04.json` |
+| Thread list crashed | Thread-Liste ist abgestürzt |  | `src/bb-0.52-templates.json` |
 | Thread list plugin crashed | Plugin der Thread-Liste ist abgestürzt |  | `src/bb-0.50-04.json` |
+| Thread list stopped working. | Die Thread-Liste funktioniert nicht mehr. |  | `src/bb-0.52-templates.json` |
 | Thread Management | Thread-Verwaltung | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Thread name | Thread-Name | index, plugin thread-list, thread-detail (label) | `src/bb-0.50-05.json` |
 | Thread needs user input | Thread braucht eine Eingabe | plugin-frontend (waiting-for-input) | `src/bb-0.50-17.json` |
@@ -992,21 +1008,5 @@
 | Use an API key or header | API-Schlüssel oder Header verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Use bb away from this computer | Nutze bb auch abseits dieses Computers | OnboardingFirstRun (title) | `src/bb-0.50-04.json` |
 | Use bb from your phone | Nutze bb vom Handy aus |  | `src/bb-0.50-21.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese or Ukrainian: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch oder Ukrainisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian or Spanish: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch oder Spanisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish or Brazilian Portuguese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch, Spanisch oder brasilianischem Portugiesisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch, Spanisch, brasilianischem Portugiesisch oder Koreanisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
-| Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese, Korean or Traditional Chinese: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched. | bb auf Russisch, Deutsch, vereinfachtem Chinesisch, Japanisch, Ukrainisch, Spanisch, brasilianischem Portugiesisch, Koreanisch oder traditionellem Chinesisch: Menüs, Einstellungen, Dialoge und integrierte Plugins. Offline-Wörterbücher; Nachrichten, Code und deine Eingaben bleiben unverändert. |  | `core.json` |
-| Use branch name | Branch-Namen verwenden |  | `src/bb-0.50-14.json` |
-| Use Command, Control, or Alt with a key, or a function key | Verwende Command, Control oder Alt mit einer Taste oder eine Funktionstaste |  | `src/bb-0.50-04.json` |
-| Use Command, Control, or Alt with a key. | Verwende Command, Control oder Alt mit einer Taste. | SettingsView (text) | `src/bb-0.50-21.json` |
-| Use Enter to steer the current run and Command+Enter to queue a follow-up. | Mit Enter lenkst du den aktuellen Lauf, mit Command+Enter reihst du eine Nachfrage ein. |  | `src/bb-0.50-14.json` |
-| Use Escape to close the command palette. | Mit Escape schließt du die Befehlspalette. | PaletteInputBand (description) | `src/bb-0.50-04.json` |
-| Use Escape to return to commands. | Mit Escape kehrst du zu den Befehlen zurück. | ThreadSearchPaletteMode (text) | `src/bb-0.50-24.json` |
-| Use folder \& continue | Ordner verwenden \& weiter | root-compose (text) | `src/bb-0.50-19.json` |
-| Use my own OAuth app | Eigene OAuth-App verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use template | Vorlage verwenden | plugin automations (tooltipLabel) | `src/bb-0.50-28.json` |
-| Use Test to check this server. | Prüfe diesen Server mit „Testen“. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Use the collapsed sidebar list | Eingeklappte Liste der Seitenleiste verwenden |  | `src/bb-0.50-14.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

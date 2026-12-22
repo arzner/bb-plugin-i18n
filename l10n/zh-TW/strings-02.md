@@ -1,11 +1,17 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/zh-TW/, build: npm run dict -->
 
-# zh-TW review sheet: page 2 of 5
+# zh-TW review sheet: page 2 of 6
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not open this link. Try again or decline the request. | 無法開啟此連結。請重試或拒絕該請求。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
+| Could not reach the server. Check that it is running and try again. | 無法連線到伺服器。請確認伺服器正在執行，然後重試。 | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
+| Could not reach this bb. Try again. | 無法連線到此 bb。請再試一次。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Could not read image | 無法讀取圖片 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not read the folder's branch | 無法讀取資料夾的分支 | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
+| Could not refresh: | 重新整理失敗： | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Could not resume the machine. | 無法恢復機器。 | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not revoke that device. | 無法撤銷該裝置。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not save the keys. | 無法儲存金鑰。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -405,7 +411,11 @@
 | Enter a prompt or attach a file. | 請輸入提示詞或附加檔案。 | root-compose (text) | `src/bb-0.51-02.json` |
 | Enter a text value. | 請輸入文字值。 | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter a URL | 輸入 URL | BrowserTabDeck (placeholder) | `src/bb-0.51-02.json` |
+| Enter a valid date value. | 請輸入有效的日期。 |  | `src/bb-0.52-templates.json` |
+| Enter a valid date-time value. | 請輸入有效的日期和時間。 |  | `src/bb-0.52-templates.json` |
+| Enter a valid email value. | 請輸入有效的電子郵件地址。 |  | `src/bb-0.52-templates.json` |
 | Enter a valid HTTP or HTTPS URL without credentials | 請輸入不含認證資料的有效 HTTP 或 HTTPS URL | AddMachineDialog (text) | `src/bb-0.51-02.json` |
+| Enter a valid uri value. | 請輸入有效的 URI。 |  | `src/bb-0.52-templates.json` |
 | Enter a variable name. | 請輸入變數名稱。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | 請輸入整數。 | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter 新增追問，在代理程式停止後執行。Command+Enter（Windows 和 Linux 上為 Ctrl+Enter）引導目前執行。 | SettingsView (description) | `src/bb-0.51-02.json` |
@@ -1002,15 +1012,5 @@
 | Included plugins cannot be uninstalled. | 內含的外掛無法解除安裝。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Included with | 包含於 | plugin skills (prefix) | `src/bb-0.51-03.json` |
 | Included with BB | 隨 BB 提供 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Included with BB; disable this plugin instead. | 隨 BB 提供；請改為停用此外掛。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Incompatible | 不相容 | ToolsView (label) | `src/bb-0.51-03.json` |
-| Indigo | 靛藍 | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Info | 資訊 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
-| Inherited from | 繼承自 | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Inline code | 行內程式碼 | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Inline visualization page | 內嵌視覺化頁面 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
-| Inline visualizations | 內嵌視覺化 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML 檔案的內嵌視覺化會帶上其參照的圖片、樣式表、指令碼和媒體，因此透過 bb connect 使用 bb 時也能載入。檔案多或大的頁面需要更長時間才會顯示。 | SettingsView (description) | `src/bb-0.52-01.json` |
-| inline-vis code blocks | inline-vis 程式碼區塊 |  | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

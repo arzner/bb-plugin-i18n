@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show the next question without submitting. | 送信せずに次の質問を表示します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Show the previous question on a card with several questions. | 複数の質問があるカードで前の質問を表示します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Show the pull request's status, Mark ready and merge above the composer. | 入力欄の上に、プルリクエストのステータス、「準備完了にする」、マージを表示します。 | plugin github-pr-status (description) | `src/bb-0.51-10.json` |
+| Show thread info panel | スレッド情報パネルを表示 |  | `core.json` |
+| Show value | 値を表示 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| Show whether Keep Awake is enabled and which hosts it uses | 「スリープ防止」が有効かどうかと、使用するホストを表示します | plugin keep-awake (summary) | `src/bb-0.51-11.json` |
+| Show whether Tailscale Serve reaches this bb, and its address | Tailscale Serve がこの bb に届いているかと、そのアドレスを表示 | plugin tailscale (summary) | `src/bb-0.51-10.json` |
+| Show who can use a connection, or switch it on or off for one project or thread | 接続を使えるユーザーを表示するか、特定のプロジェクトまたはスレッドでオン/オフを切り替える | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Showing variables for | 表示中の変数： | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
+| Shows a plugin picker in the message, with the directive text, until you pick a plugin. | プラグインを選ぶまで、メッセージ内にディレクティブのテキストとプラグインの選択肢を表示します。 | PluginChoiceSettings (description) | `src/bb-0.51-05.json` |
+| Shows information above the thread composer. | スレッドの入力欄の上に情報を表示します。 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Shows the directive's source text. | ディレクティブのソーステキストを表示します。 | PluginChoiceSettings (description) | `src/bb-0.51-05.json` |
+| Side chat | サイドチャット | marketplace, plugin plugin-api-docs, plugin side-chat (displayName, firstParty, manifest.name +1) | `src/bb-0.51-09.json` |
+| Sidebar | サイドバー | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.51-05.json` |
+| Sidebar footer | サイドバーフッター | SettingsView, thread-detail (label, title) | `src/bb-0.51-05.json` |
+| Sidebar footer actions moved into the More menu. | サイドバーのフッターの操作は「その他」メニューに移動しました。 | index (text) | `src/bb-0.51-05.json` |
+| Sidebar header plugin crashed | サイドバーのヘッダーのプラグインがクラッシュしました | index (text) | `src/bb-0.51-05.json` |
 | Sidebar navigation | サイドバーナビゲーション | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-05.json` |
 | Sidebar navigation plugin crashed | サイドバーのナビゲーションのプラグインがクラッシュしました | index (text) | `src/bb-0.51-05.json` |
 | Sidebar pagination | サイドバーのページ分割 | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
@@ -321,6 +338,7 @@
 | The browser cannot encode the clipboard image | ブラウザーがクリップボードの画像をエンコードできません | index (text) | `src/bb-0.51-05.json` |
 | The browser could not load this page. Try reloading or opening it externally. | ブラウザーがこのページを読み込めませんでした。再読み込みするか、外部で開いてみてください。 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | The browser could not open the PDF viewer. | ブラウザーで PDF ビューアーを開けませんでした。 | plugin pdf-preview (message) | `src/bb-0.51-09.json` |
+| The browser could not reach this local server. Start the server, then reload. | ブラウザーがこのローカルサーバーに接続できませんでした。サーバーを起動してから再読み込みしてください。 |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | ブラウザーの Cookie データベースを読み取れませんでした。 | plugin-frontend (readFailed) | `src/bb-0.51-05.json` |
 | The changelog has no releases | 変更履歴にリリースがありません | SettingsView (text) | `src/bb-0.51-05.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | 作業コピーは、無視されたファイルも含めて削除されます。ブランチは残ります。この操作は元に戻せません。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -561,6 +579,8 @@
 | Thread link copied | スレッドのリンクをコピーしました | index (text) | `src/bb-0.51-06.json` |
 | Thread list | スレッド一覧 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-06.json` |
 | Thread list couldn't load. | スレッド一覧を読み込めませんでした。 | index (message) | `src/bb-0.51-06.json` |
+| Thread list crashed | スレッド一覧がクラッシュしました |  | `src/bb-0.52-templates.json` |
+| Thread list stopped working. | スレッド一覧が動作しなくなりました。 |  | `src/bb-0.52-templates.json` |
 | Thread Management | スレッドの管理 | marketplace (displayName) | `src/bb-0.51-09.json` |
 | Thread name | スレッド名 | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-06.json` |
 | Thread needs user input | ユーザーの入力が必要なスレッド | plugin-frontend (waiting-for-input) | `src/bb-0.51-06.json` |
@@ -988,25 +1008,5 @@
 | Worktree removal started. | ワークツリーの削除を開始しました。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Worktree removed | ワークツリーを削除しました | plugin storage-retention (completed, text) | `src/bb-0.51-09.json` |
 | Worktree settings | ワークツリーの設定 | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
-| Worktrees | ワークツリー | plugin git (text, label, title) | `src/bb-0.52-02.json` |
-| Worktrees by project | プロジェクト別のワークツリー | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Worktrees created outside BB | BB の外で作成されたワークツリー | plugin storage-retention (title) | `src/bb-0.51-09.json` |
-| Worktrees removed | ワークツリーを削除しました | plugin storage-retention (externalWorktrees) | `src/bb-0.51-09.json` |
-| Worktrees set up ahead of time, so new threads on the default branch start right away. Each machine keeps the project's count unless you set its own. | 事前に準備されたワークツリーで、デフォルトブランチの新しいスレッドをすぐに開始できます。マシンごとに数を設定しない限り、各マシンはプロジェクトの数に従います。 | plugin environment-git-worktree (description) | `src/bb-0.51-09.json` |
-| Wrap lines | 行を折り返す | plugin git, thread-detail (text) | `src/bb-0.51-06.json` |
-| Write 1 path | 1件のパスに書き込みました | thread-detail (text) | `src/bb-0.51-06.json` |
-| Write a follow-up | フォローアップを入力 | plugin bulk-reply (placeholder) | `src/bb-0.52-02.json` |
-| Write a header as "Name: value", for example --header "X-Api-Key: abc". | ヘッダーは "Name: value" の形式で書いてください（例：--header "X-Api-Key: abc"）。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
-| Write something … | 何か書いてください… | plugin composer, plugin docs, plugin tasks (placeholder) | `src/bb-0.51-09.json` |
-| Writes the scope into a local directory with a .bb-docs-state.json manifest. Edit the files with ordinary tools, then run bb docs status and bb docs push. | 範囲を .bb-docs-state.json マニフェスト付きでローカルディレクトリに書き出します。通常のツールでファイルを編集してから、bb docs status と bb docs push を実行してください。 | plugin docs (description) | `src/bb-0.52-02.json` |
-| Writing file | ファイルに書き込み中 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
-| Writing files | ファイルに書き込み中 | plugin provider-acp (pending) | `src/bb-0.51-10.json` |
-| Writing plan | プランを作成中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
-| Writing visualization… | 可視化を作成しています… | plugin inline-vis (text) | `src/bb-0.51-09.json` |
-| Written when you use the Commit action. | 「コミット」操作を使ったときに書き込まれます。 | SettingsView (hint) | `src/bb-0.51-06.json` |
-| Wrote file | ファイルに書き込みました | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Wrote files | ファイルに書き込みました | plugin provider-acp (completed) | `src/bb-0.51-10.json` |
-| Wrote plan | プランを作成しました | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
-| xAI (Grok/X subscription) | xAI（Grok/X サブスクリプション） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machine name or id (defaults to the server, or first online machine) | Имя или ID машины (по умолчанию сервер или первая машина в сети) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Machine operating system | Операционная система машины | AddMachineDialog (aria-label) | `src/bb-0.50.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Сохранение машины прерывает этот ход. Его результат не считается успешным. Продолжи в новом ходе, когда машина возобновит работу. |  | `src/bb-0.52-notices.json` |
+| Machine removal in progress | Машина удаляется | plugin-frontend (removing, text) | `src/bb-0.50.json` |
+| Machine removed | Машина удалена | plugin-frontend, plugin git (removed, text) | `src/bb-0.50.json` |
+| Machine setup cancelled | Настройка машины отменена | AddMachineDialog (text) | `src/bb-0.50.json` |
+| Machine setup closed | Настройка машины закрыта | AddMachineDialog (text) | `src/bb-0.50.json` |
+| Machine status | Статус машины | thread-detail (ariaLabel) | `src/bb-0.50.json` |
+| Machine storage | Хранилище машины | plugin storage-retention (text, title) | `src/bb-0.50-plugins.json` |
+| Machine suspension was interrupted; recovery will use the last persisted provider resource. | Приостановка машины была прервана; при восстановлении будет использован последний сохранённый ресурс провайдера. | server (statusMessage) | `src/bb-0.52-03.json` |
 | Machine tokens | Токены машины | plugin account-pool (label, title) | `src/bb-0.50-plugins.json` |
 | machine tunnels give up on a stalled handshake, such as after the computer sleeps mid-connect, and reconnect. bb connect next shows a bb page instead of frp's error page. | туннели машин прекращают зависшее рукопожатие — например, после сна компьютера в середине подключения — и переподключаются. bb connect next показывает страницу bb вместо страницы ошибки frp. |  | `src/wave5.json` |
 | Machine type | Тип машины | MachineSettingsView (title) | `src/bb-0.52-01.json` |
@@ -189,12 +199,15 @@
 | More footer actions | Ещё действия в подвале | index (aria-label, mobileTitle) | `src/wave5.json` |
 | More from this author | Ещё от этого автора | ToolsView (label) | `src/bb-0.50.json` |
 | More keys to copy with --apply | Дополнительные ключи для копирования с --apply | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | Опции других машин |  | `src/bb-0.52-templates.json` |
 | More menu | Меню «Ещё» | SidebarFooterCustomize (label) | `src/wave6.json` |
 | More menu items | Пункты меню «Ещё» | SidebarFooterCustomize (aria-label) | `src/wave6.json` |
 | More models | Больше моделей | ModelReasoningMenu (text) | `src/batch3.json` |
 | More pages | Больше страниц |  | `src/batch3.json` |
 | More plugin actions | Другие действия плагина | plugin-frontend (aria-label, mobileTitle) | `src/batch1.json` |
 | More plugins | Другие плагины | index (label) | `src/bb-0.50.json` |
+| More projects options | Опции других проектов |  | `src/bb-0.52-templates.json` |
+| More sections options | Опции других разделов |  | `src/bb-0.52-templates.json` |
 | More sidebar navigation | Ещё навигации боковой панели |  | `src/wave5.json` |
 | More terminal keys | Другие клавиши терминала | ThreadTerminalView (label) | `src/bb-0.50.json` |
 | More update options | Другие параметры обновления | SettingsView (triggerLabel) | `src/bb-0.50.json` |
@@ -1002,18 +1015,5 @@
 | Plugin marketplaces settings | Настройки маркетплейсов плагинов |  | `src/wave6.json` |
 | Plugin name | Название плагина |  | `src/batch2.json` |
 | Plugin not found | Плагин не найден |  | `src/wave2-10.json` |
-| Plugin not found. | Плагин не найден. | ToolsView (message) | `src/wave2-03.json` |
-| Plugin pages | Страницы плагинов | CommandPaletteBody (group) | `src/bb-0.50.json` |
-| Plugin publishing skill | Навык публикации плагинов | plugin bb-guide (label) | `src/bb-0.51.json` |
-| Plugin removal failed | Не удалось удалить плагин | ToolsView (text) | `src/bb-0.50.json` |
-| Plugin removed from bb | Плагин убран из bb | ToolsView (text) | `src/wave2-10.json` |
-| Plugin returned an unexpected createSideChat response. | Плагин вернул неожиданный ответ createSideChat. | plugin side-chat (text) | `src/bb-0.50-plugins.json` |
-| Plugin RPC request failed | Ошибка RPC-запроса плагина | plugin-frontend, plugin git (message) | `src/bb-0.50.json` |
-| Plugin safe mode is off | Безопасный режим плагинов выключен | index (text) | `src/bb-0.50.json` |
-| Plugin safe mode is on | Безопасный режим плагинов включён | index (text) | `src/bb-0.50.json` |
-| Plugin settings | Настройки плагинов | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.50.json` |
-| Plugin settings saved | Настройки плагина сохранены |  | `src/wave2-10.json` |
-| Plugin source | Источник плагина | ToolsView (aria-label) | `src/batch2.json` |
-| Plugin submission skill | Навык публикации плагинов |  | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

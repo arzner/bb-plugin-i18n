@@ -874,3 +874,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | screenshot, avatar | Screenshot, Avatar: „Screenshot 2 von 5“, „GitHub-Avatar von {name}“ |
 | authorization code | Autorisierungscode: „Autorisierungscode für {name}“ (bb's own „Claude-Autorisierungscode“ keeps its entry) |
 | log (a provider CLI's setup or update log) | Einrichtungsprotokoll, Update-Protokoll: „Update-Protokoll von {name} ansehen“ |
+
+## The composer, bb's toasts, the sidebar and plugin forms (#273, part 3)
+
+| English | de |
+|---|---|
+| crashed / stopped working | ist abgestürzt / funktioniert nicht mehr |
+| input control | Eingabe-Steuerelement |
+| a plugin form's checks | imperative with du: „Wähle mindestens 2 Optionen.“, „Gib höchstens 80 Zeichen ein.“ |
+| threads with a parent | Threads mit übergeordnetem Thread |
+| B, KB, MB, GB | as bb writes them, with a space after the number: „12 MB freigegeben“ |
+| exit code, signal | Code, Signal: „Befehl mit Code 127 beendet“ |

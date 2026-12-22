@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Виконує вхід цього bb у твій обліковий запис getbb.app і зберігає облікові дані сервера для віддаленого доступу й хмарних сервісів. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
+| Size | Розмір | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Size preset | Пресет розміру | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
+| Skill | Навичка | index, plugin skills (text) | `src/bb-0.51-06.json` |
+| Skill creator skill | Навичка створення навичок | plugin bb-guide (label) | `src/bb-0.51-11.json` |
+| Skill install did not finish | Встановлення навички не завершилося | index (text) | `src/bb-0.51-06.json` |
+| Skill name | Назва навички | plugin skills (label) | `src/bb-0.51-06.json` |
+| Skill not found. | Навичку не знайдено. | plugin skills (message) | `src/bb-0.51-06.json` |
+| Skill this plugin adds to your agents | Навичка, яку цей плагін додає твоїм агентам | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
+| Skills | Навички | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
+| Skip | Пропустити | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
+| Skip attachments and open task | Пропустити вкладення й відкрити завдання | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Skip this version | Пропустити цю версію | SettingsView (label) | `src/bb-0.51-06.json` |
+| Skipped | Пропущено | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
+| Skipped until a newer version | Пропущено до новішої версії | SettingsView (text) | `src/bb-0.51-06.json` |
+| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Робити знімок і зупиняти пісочницю, що простоює, через цей час. 0 — тримати її запущеною до 24-годинного ліміту пісочниць Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| Snapshotting the filesystem… | Створення знімка файлової системи… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
 | Some changes could not be saved. Your edits are retained; try saving again. | Деякі зміни не вдалося зберегти. Твої правки залишилися у формі; спробуй зберегти ще раз. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
 | Some plugins did not start | Деякі плагіни не запустилися | index (text) | `src/bb-0.51-06.json` |
 | Some terminal output was unavailable after reconnect | Частина виводу термінала була недоступна після повторного під’єднання | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
@@ -254,6 +271,7 @@
 | The browser cannot encode the clipboard image | Браузер не може закодувати зображення з буфера обміну | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | Браузер не зміг завантажити цю сторінку. Спробуй перезавантажити її або відкрити в зовнішній програмі. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
 | The browser could not open the PDF viewer. | Браузеру не вдалося відкрити переглядач PDF. | plugin pdf-preview (message) | `src/bb-0.51-10.json` |
+| The browser could not reach this local server. Start the server, then reload. | Браузеру не вдалося під’єднатися до цього локального сервера. Запусти сервер і перезавантаж сторінку. |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | Не вдалося прочитати базу cookie браузера. | plugin-frontend (readFailed) | `src/bb-0.51-06.json` |
 | The changelog has no releases | У журналі змін немає випусків | SettingsView (text) | `src/bb-0.51-06.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | Робочу копію буде видалено разом з ігнорованими файлами. Її гілка лишається. Цю дію не можна скасувати. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -493,6 +511,8 @@
 | Thread link copied | Посилання на тред скопійовано | index (text) | `src/bb-0.51-07.json` |
 | Thread list | Список тредів | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | Не вдалося завантажити список тредів. | index (message) | `src/bb-0.51-07.json` |
+| Thread list crashed | Збій списку тредів |  | `src/bb-0.52-templates.json` |
+| Thread list stopped working. | Список тредів перестав працювати. |  | `src/bb-0.52-templates.json` |
 | Thread Management | Керування тредами | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread name | Назва треду | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
 | Thread needs user input | Тред чекає на введення | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |

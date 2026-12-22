@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Server performance diagnostics | Диагностика производительности сервера | SettingsView, thread-detail (label, title) | `src/bb-0.50.json` |
+| Server profiles | Профили на сервере |  | `src/wave2-10.json` |
+| Server Switcher | Переключатель серверов |  | `src/wave6.json` |
+| Server switcher | Переключатель серверов | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51.json` |
+| Servers | Серверы | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/wave5.json` |
+| Service | Служба | ToolsView (text) | `src/batch4.json` |
+| Service URL | Адрес сервиса |  | `src/pi-gateways.json` |
+| Session cost | Стоимость сессии | thread-detail (text) | `src/bb-0.50.json` |
+| Session grant | Разрешение на сессию | thread-detail (text) | `src/wave2-07.json` |
+| Session grant: Network access | Разрешение на сессию: доступ к сети |  | `core.json` |
+| Session Mode: Build | Режим сессии: Сборка |  | `core.json` |
+| Session Mode: build | Режим сессии: build |  | `src/wave5.json` |
+| Session Mode: Bypass Permissions | Режим сессии: Обход разрешений |  | `src/wave6.json` |
 | Session Mode: Code | Режим сессии: Code |  | `src/wave5.json` |
 | Session Mode: Plan | Режим сессии: План |  | `core.json` |
 | Set a goal — keep working until the condition is met | Поставить цель — работать, пока условие не выполнено |  | `src/wave5.json` |
@@ -583,6 +596,7 @@
 | The browser cannot encode the clipboard image | Браузер не может закодировать изображение из буфера обмена | index (text) | `src/bb-0.50.json` |
 | The browser could not load this page. Try reloading or opening it externally. | Браузеру не удалось загрузить эту страницу. Попробуй перезагрузить её или открыть во внешнем браузере. | BrowserTabDeck (text) | `src/wave2-11.json` |
 | The browser could not open the PDF viewer. | Браузеру не удалось открыть просмотр PDF. | plugin pdf-preview (message) | `src/bb-0.50-plugins.json` |
+| The browser could not reach this local server. Start the server, then reload. | Браузеру не удалось подключиться к этому локальному серверу. Запусти сервер и перезагрузи страницу. |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | Не удалось прочитать базу cookies браузера. | plugin-frontend (readFailed) | `src/bb-0.50.json` |
 | The changelog has no releases | В журнале изменений нет выпусков | SettingsView (text) | `src/wave2-11.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | Рабочая копия удаляется вместе с игнорируемыми файлами. Её ветка сохраняется. Это нельзя отменить. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
@@ -858,7 +872,9 @@
 | Thread link copied | Ссылка на тред скопирована | index (text) | `src/wave5.json` |
 | Thread list | Список тредов | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.50.json` |
 | Thread list couldn't load. | Не удалось загрузить список тредов. | index (message) | `src/bb-0.50.json` |
+| Thread list crashed | Список тредов упал |  | `src/bb-0.52-templates.json` |
 | Thread list plugin crashed | Плагин списка тредов упал |  | `src/bb-0.50.json` |
+| Thread list stopped working. | Список тредов перестал работать. |  | `src/bb-0.52-templates.json` |
 | Thread Management | Управление тредами | marketplace (displayName) | `src/bb-0.50-plugins.json` |
 | Thread name | Название треда | index, plugin thread-list, thread-detail (label) | `src/wave2-01.json` |
 | Thread needs user input | Тред ждёт ввода | plugin-frontend (waiting-for-input) | `src/wave5.json` |
@@ -992,21 +1008,5 @@
 | turns merged PRs into concise customer-facing release notes with links and risk notes | превращает влитые PR в краткие примечания к релизу для пользователей со ссылками и описанием рисков | plugin skills (description) | `src/batch4.json` |
 | Two more inputs could reuse this. Noted it on LIN-482. | Ещё два поля ввода могли бы использовать это повторно. Отмечено в LIN-482. |  | `src/wave2-07.json` |
 | Type | Тип | MachineSettingsView, plugin skills (aria-label, label) | `src/batch2.json` |
-| Type a message before submitting it. | Введи сообщение перед отправкой. | thread-detail (text) | `src/bb-0.50.json` |
-| Type a message first, then choose Send later. | Сначала введи сообщение, затем выбери «Отправить позже». | plugin scheduled-send (description) | `src/bb-0.50-plugins.json` |
-| Type a message first, then save it as a draft. | Сначала введи сообщение, затем сохрани его как черновик. | plugin drafts (description) | `src/bb-0.50-plugins.json` |
-| Type a message first. | Сначала введи сообщение. | plugin-frontend, root-compose (text) | `src/bb-0.50.json` |
-| Type at least 2 characters | Введи хотя бы 2 символа | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
-| Type to search files. | Введи текст для поиска файлов. | NewTabPage (text) | `src/wave2-11.json` |
-| Type to search mentions | Введи текст для поиска упоминаний | plugin composer (text) | `src/batch4.json` |
-| Type to search threads. | Введи текст для поиска тредов. |  | `src/wave2-11.json` |
-| Type your own answer… | Введи свой ответ… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/batch4.json` |
-| typeof window === "undefined" ? null : window.localStorage.getItem(storageKey), ); const \[state, setState\] = useState | *same as English* |  | `src/wave2-12.json` |
-| Ultra | Ультра | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/wave6.json` |
-| Ultrafast | *same as English* | plugin provider-codex (label) | `src/bb-0.50-plugins.json` |
-| Ultrafast mode | Режим Ultrafast |  | `src/bb-0.52-templates.json` |
-| Unable to check for updates. You can still download the latest APK. | Не удалось проверить обновления. Последний APK всё равно можно скачать. |  | `src/bb-0.50.json` |
-| Unable to read clipboard. Use your keyboard’s Paste action. | Не удалось прочитать буфер обмена. Используй вставку с клавиатуры. | ThreadTerminalView (text) | `src/bb-0.50.json` |
-| Unarchive | Из архива | index, thread-detail, thread-unarchive-button (label, text) | `core.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

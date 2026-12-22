@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Type a message before submitting it. | Введи сообщение перед отправкой. | thread-detail (text) | `src/bb-0.50.json` |
+| Type a message first, then choose Send later. | Сначала введи сообщение, затем выбери «Отправить позже». | plugin scheduled-send (description) | `src/bb-0.50-plugins.json` |
+| Type a message first, then save it as a draft. | Сначала введи сообщение, затем сохрани его как черновик. | plugin drafts (description) | `src/bb-0.50-plugins.json` |
+| Type a message first. | Сначала введи сообщение. | plugin-frontend, root-compose (text) | `src/bb-0.50.json` |
+| Type at least 2 characters | Введи хотя бы 2 символа | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
+| Type to search files. | Введи текст для поиска файлов. | NewTabPage (text) | `src/wave2-11.json` |
+| Type to search mentions | Введи текст для поиска упоминаний | plugin composer (text) | `src/batch4.json` |
+| Type to search threads. | Введи текст для поиска тредов. |  | `src/wave2-11.json` |
+| Type your own answer… | Введи свой ответ… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/batch4.json` |
+| typeof window === "undefined" ? null : window.localStorage.getItem(storageKey), ); const \[state, setState\] = useState | *same as English* |  | `src/wave2-12.json` |
+| Ultra | Ультра | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/wave6.json` |
+| Ultrafast | *same as English* | plugin provider-codex (label) | `src/bb-0.50-plugins.json` |
+| Ultrafast mode | Режим Ultrafast |  | `src/bb-0.52-templates.json` |
+| Unable to check for updates. You can still download the latest APK. | Не удалось проверить обновления. Последний APK всё равно можно скачать. |  | `src/bb-0.50.json` |
+| Unable to read clipboard. Use your keyboard’s Paste action. | Не удалось прочитать буфер обмена. Используй вставку с клавиатуры. | ThreadTerminalView (text) | `src/bb-0.50.json` |
+| Unarchive | Из архива | index, thread-detail, thread-unarchive-button (label, text) | `core.json` |
 | Unarchive the parent thread first or choose another parent. | Сначала извлеки родительский тред из архива или выбери другого родителя. | index (body) | `src/wave2-04.json` |
 | Unarchive the thread first. | Сначала верни тред из архива. | index (body) | `src/wave2-02.json` |
 | Unarchive thread | Вернуть тред из архива | thread-unarchive-button (aria-label) | `core.json` |

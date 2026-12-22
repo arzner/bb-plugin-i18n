@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Method not allowed. | 不允许的方法。 | plugin mcp-gateway, plugin mcp (message) | `src/bb-0.51-09.json` |
+| Microphone | 麦克风 | MicrophonePreferences, SettingsView, plugin-frontend +1 (aria-label, text, title) | `src/bb-0.51-07.json` |
+| Microphone devices unavailable | 麦克风设备不可用 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Microphone disconnected during recording. Choose another microphone. | 录音期间麦克风断开连接。请选择其他麦克风。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Microphone disconnected. Switching to an available microphone… | 麦克风已断开，正在切换到可用的麦克风… | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Microphone is already in use | 麦克风已被占用 |  | `src/bb-0.51-03.json` |
+| Microphone is not providing audio. Check your microphone or choose another. | 麦克风没有输出声音。请检查麦克风或选择其他麦克风。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Microphone is unavailable or already in use | 麦克风不可用或已被占用 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Microphone permission denied | 麦克风权限被拒绝 | thread-and-compose (text) | `src/bb-0.51-08.json` |
+| Microphone warning: open voice preferences | 麦克风警告：打开语音偏好设置 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | Minor | 轻微 |  | `src/bb-0.51-03.json` |
 | Missed its run time. Edit to reschedule. | 错过了运行时间。编辑以重新安排。 | plugin automations (disabledReason, text) | `src/bb-0.51-03.json` |
 | Missing | 缺失 | ToolsView (label) | `src/bb-0.51-06.json` |
@@ -46,12 +56,15 @@
 | More footer actions | 更多页脚操作 | index (aria-label, mobileTitle) | `src/bb-0.51-06.json` |
 | More from this author | 该作者的更多插件 | ToolsView (label) | `src/bb-0.51-14.json` |
 | More keys to copy with --apply | 要通过 --apply 复制的更多密钥 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | 更多机器选项 |  | `src/bb-0.52-templates.json` |
 | More menu | “更多”菜单 | SidebarFooterCustomize (label) | `src/bb-0.51-13.json` |
 | More menu items | “更多”菜单项 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-13.json` |
 | More models | 更多模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | More pages | 更多页面 |  | `src/bb-0.51-03.json` |
 | More plugin actions | 更多插件操作 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
 | More plugins | 更多插件 | index (label) | `src/bb-0.51-06.json` |
+| More projects options | 更多项目选项 |  | `src/bb-0.52-templates.json` |
+| More sections options | 更多分区选项 |  | `src/bb-0.52-templates.json` |
 | More sidebar navigation | 更多侧边栏导航 |  | `src/bb-0.51-03.json` |
 | More terminal keys | 更多终端按键 | ThreadTerminalView (label) | `src/bb-0.51-14.json` |
 | More update options | 更多更新选项 | SettingsView (triggerLabel) | `src/bb-0.51-12.json` |
@@ -1000,18 +1013,5 @@
 | Provider usage (Pro) settings | 提供商用量（Pro）设置 |  | `src/bb-0.51-03.json` |
 | Provider usage could not be loaded. | 无法加载提供商用量。 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
 | Provider usage refresh failed | 刷新提供商用量失败 | plugin provider-usage (text) | `src/bb-0.51-10.json` |
-| Provider, model and reasoning | 提供商、模型和推理 | thread-and-compose (text) | `src/bb-0.51-08.json` |
-| Provider, model and reasoning (Ctrl + Shift + M) | 提供商、模型和推理（Ctrl + Shift + M） |  | `src/bb-0.51-03.json` |
-| Provider, model and reasoning (⇧ ⌘ M) | 提供商、模型和推理（⇧ ⌘ M） |  | `src/bb-0.51-03.json` |
-| Provider, model, and reasoning | 提供商、模型和推理 | plugin tasks (label) | `src/bb-0.51-11.json` |
-| Provider-independent durable memory for agents. We recommend disabling provider-native memory when using this plugin. | 与提供商无关的智能体持久记忆。使用此插件时，建议停用提供商自带的记忆功能。 | marketplace, plugin memory (description, manifest.description) | `src/bb-0.51-07.json` |
-| Providers | 提供商 | index, plugin theme-preview, thread-and-compose (aria-label, label) | `src/bb-0.51-12.json` |
-| Providers settings | 提供商设置 |  | `src/bb-0.51-03.json` |
-| Provisioned thread | 已初始化的对话 |  | `src/bb-0.51-03.json` |
-| Provisioning | 正在初始化 | plugin-frontend (compactLabel, label, text) | `src/bb-0.51-08.json` |
-| Provisioning thread | 正在初始化对话 |  | `src/bb-0.51-03.json` |
-| Provisioning thread failed | 对话初始化失败 |  | `src/bb-0.51-03.json` |
-| Provisioning thread interrupted | 对话初始化被中断 |  | `src/bb-0.51-03.json` |
-| Provisioning thread... | 正在初始化对话… |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

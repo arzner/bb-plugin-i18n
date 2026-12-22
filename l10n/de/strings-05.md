@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Project settings | Projekteinstellungen | index, plugin thread-list (aria-label, text) | `src/bb-0.50-05.json` |
+| Project source has no commits. Create an initial commit before creating a worktree | Die Projektquelle hat keine Commits. Erstelle einen ersten Commit, bevor du einen Worktree anlegst |  | `src/bb-0.50-11.json` |
+| Project source unavailable | Projektquelle nicht verfügbar |  | `src/bb-0.50-11.json` |
+| Project Sources | Projektquellen |  | `src/bb-0.50-11.json` |
+| Project worktree counts on this machine | Anzahl der Projekt-Worktrees auf diesem Rechner | plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| Project: Agent chooses | Projekt: Agent entscheidet |  | `core.json` |
+| Project: All projects | Projekt: Alle Projekte |  | `core.json` |
+| Project: Loading projects… | Projekt: Projekte werden geladen… |  | `core.json` |
+| Project: No project | Projekt: Kein Projekt |  | `src/bb-0.50-11.json` |
+| Project: Personal | Projekt: Persönlich |  | `core.json` |
+| Project: Work in a project | Projekt: In einem Projekt arbeiten |  | `core.json` |
+| Projects | Projekte | MachineSettingsView, OnboardingFirstRun, index +7 (aria-label, text, groupLabel +2) | `src/bb-0.50-15.json` |
+| Projects group tasks under a shared key prefix. | Projekte fassen Aufgaben unter einem gemeinsamen Schlüsselpräfix zusammen. | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Projects settings | Projekteinstellungen |  | `src/bb-0.50-11.json` |
 | Projects unavailable | Projekte nicht verfügbar |  | `src/bb-0.50-11.json` |
 | Projects, sections, and nested threads. | Projekte, Abschnitte und verschachtelte Threads. |  | `src/bb-0.50-11.json` |
@@ -994,18 +1007,5 @@
 | Show the chat count next to a project | Anzahl der Chats neben einem Projekt anzeigen |  | `src/bb-0.50-13.json` |
 | Show the git branch in a row | Git-Branch in einer Zeile anzeigen |  | `src/bb-0.50-13.json` |
 | Show the latest release notes as a compact preview on the Updates page. | Die neuesten Release Notes als kompakte Vorschau auf der Seite „Updates“ anzeigen. |  | `src/bb-0.50-13.json` |
-| Show the next question without submitting. | Die nächste Frage anzeigen, ohne zu senden. | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Show the previous question on a card with several questions. | Die vorherige Frage einer Karte mit mehreren Fragen anzeigen. | app-command-metadata (text) | `src/bb-0.50-04.json` |
-| Show the pull request's status, Mark ready and merge above the composer. | Status des Pull Requests, „Als bereit markieren“ und Mergen über dem Eingabefeld anzeigen. | plugin github-pr-status (description) | `src/bb-0.50-35.json` |
-| Show the reviewer's work | Arbeit des Reviewers anzeigen |  | `src/bb-0.50-13.json` |
-| Show thread info panel | Thread-Info-Bereich anzeigen |  | `src/bb-0.50-13.json` |
-| Show unhandled provider events | Unbehandelte Anbieter-Ereignisse anzeigen |  | `src/bb-0.50-13.json` |
-| Show value | Wert anzeigen | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
-| Show whether Keep Awake is enabled and which hosts it uses | Anzeigen, ob „Wach halten“ aktiviert ist und welche Hosts es verwendet | plugin keep-awake (summary) | `src/plugin-names.json` |
-| Show whether Tailscale Serve reaches this bb, and its address | Anzeigen, ob Tailscale Serve dieses bb erreicht, und seine Adresse | plugin tailscale (summary) | `src/bb-0.51.json` |
-| Show which loaded skills are unused and costing context | Anzeigen, welche geladenen Skills ungenutzt sind und Kontext kosten |  | `src/bb-0.50-13.json` |
-| Show who can use a connection, or switch it on or off for one project or thread | Zeigen, wer eine Verbindung nutzen kann, oder sie für ein Projekt oder einen Thread an- oder ausschalten | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Showing cached catalog results because the latest search failed. | Zeige zwischengespeicherte Katalogergebnisse, weil die letzte Suche fehlgeschlagen ist. |  | `src/bb-0.50-13.json` |
-| Showing variables for | Variablen werden angezeigt für | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

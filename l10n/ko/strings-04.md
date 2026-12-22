@@ -1,11 +1,24 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/ko/, build: npm run dict -->
 
-# ko review sheet: page 4 of 5
+# ko review sheet: page 4 of 6
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| PDF viewer | PDF 뷰어 | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
+| Per-run agent concurrency | 실행당 에이전트 동시 실행 수 | plugin workflows (label) | `src/bb-0.51-11.json` |
+| Permanently delete a thread in cold storage | 콜드 스토리지의 스레드를 영구 삭제 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
+| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | 보관 후 파일을 영구적으로 제거하며, 이미 보관된 스레드도 포함됩니다. 대화와 업로드한 첨부 파일은 유지됩니다. 고정된 스레드는 건너뜁니다. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Permanently, after this long in the archive. | 보관된 지 이 기간이 지나면 영구적으로. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
+| Permission denied | 권한 거부됨 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission denied: | 권한 거부됨: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted | 권한 부여 중단됨 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission grant interrupted: | 권한 부여 중단됨: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted | 권한 부여됨 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission granted for this session | 이번 세션 권한 부여됨 |  | `core.json` |
+| Permission granted for this turn | 이번 턴 권한 부여됨 |  | `core.json` |
+| Permission granted: | 권한 부여됨: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission limit | 권한 한도 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
 | Permission mode | 권한 모드 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
 | Permission request | 권한 요청 | thread-detail (text) | `src/bb-0.51-05.json` |
@@ -90,6 +103,7 @@
 | Plugin updated | 플러그인 업데이트됨 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin updates | 플러그인 업데이트 | SettingsView (label) | `src/bb-0.51-05.json` |
 | Plugins | 플러그인 | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
+| Plugins options | 플러그인 옵션 |  | `src/bb-0.52-templates.json` |
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | 플러그인은 컴퓨터에 접근할 수 있는 완전히 신뢰된 코드로 실행됩니다. 신뢰하는 소스에서만 설치하세요. | plugin-ui (text) | `src/bb-0.51-05.json` |
 | Plugins that ship with bb. | bb와 함께 제공되는 플러그인입니다. | marketplace (description) | `src/bb-0.51-09.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-05.json` |
@@ -709,6 +723,7 @@
 | Search this vault | 이 보관소 검색 | plugin docs (placeholder) | `src/bb-0.51-10.json` |
 | Search threads | 스레드 검색 | CommandPaletteDialog, app-command-metadata, index +2 (aria-label, text, label) | `src/bb-0.51-06.json` |
 | Search threads in the quick palette. | 빠른 팔레트에서 스레드를 검색합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Search threads options | 스레드 검색 옵션 |  | `src/bb-0.52-templates.json` |
 | Search threads… | 스레드 검색… | ThreadInfoEntries, plugin theme-preview (placeholder) | `src/bb-0.51-06.json` |
 | Search title, project, or message… | 제목, 프로젝트 또는 메시지 검색… | CommandPaletteDialog (placeholder) | `src/bb-0.51-06.json` |
 | Search titles | 제목 검색 | plugin storage-retention (placeholder) | `src/bb-0.51-10.json` |
@@ -845,6 +860,8 @@
 | Setting up workspace... | 작업 영역을 설정하는 중… |  | `src/bb-0.51-06.json` |
 | Setting up... | 설정하는 중… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | 설정 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
+| Settings (Ctrl + ,) | 설정(Ctrl + ,) |  | `src/bb-0.52-templates.json` |
+| Settings (⌘ ,) | 설정(⌘ ,) |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | 플러그인에 오류가 있는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | 플러그인이 호환되지 않는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | 플러그인이 없는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
@@ -989,22 +1006,5 @@
 | Signed in with an API key, but this provider offers no models for that kind of sign-in | API 키로 로그인됨, 하지만 이 공급자에는 이 로그인 방식으로 쓸 수 있는 모델이 없음 |  | `src/bb-0.52-04.json` |
 | Signed in · a tool needs more access | 로그인됨 · 도구에 추가 액세스 필요 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in · renews by itself | 로그인됨 · 자동 갱신 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in, but this provider offers no models for that kind of sign-in | 로그인됨, 하지만 이 공급자에는 이 로그인 방식으로 쓸 수 있는 모델이 없음 |  | `src/bb-0.52-04.json` |
-| Signed in. Remote access is starting… | 로그인했습니다. 원격 액세스를 시작하는 중… | plugin connect (text) | `src/bb-0.52-04.json` |
-| Signed in. Turning on bb connect… | 로그인했습니다. bb connect를 켜는 중… | plugin connect (text) | `src/bb-0.52-04.json` |
-| Signed-in devices | 로그인된 기기 | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
-| Signing in… | 로그인하는 중… | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Signing out… | 로그아웃하는 중… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
-| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | 이 bb를 getbb.app 계정에 로그인시키고 원격 액세스와 호스팅 서비스를 위한 서버 자격 증명을 보관합니다. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
-| Size | 크기 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Size preset | 크기 프리셋 | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
-| Skill | 스킬 | index, plugin skills (text) | `src/bb-0.51-06.json` |
-| Skill creator skill | 스킬 작성 스킬 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Skill install did not finish | 스킬 설치가 끝나지 않았습니다 | index (text) | `src/bb-0.51-06.json` |
-| Skill name | 스킬 이름 | plugin skills (label) | `src/bb-0.51-06.json` |
-| Skill not found. | 스킬을 찾을 수 없습니다. | plugin skills (message) | `src/bb-0.51-06.json` |
-| Skill this plugin adds to your agents | 이 플러그인이 에이전트에 추가하는 스킬 | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
-| Skills | 스킬 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
-| Skip | 건너뛰기 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

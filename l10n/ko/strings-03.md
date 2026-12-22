@@ -1,11 +1,21 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/ko/, build: npm run dict -->
 
-# ko review sheet: page 3 of 5
+# ko review sheet: page 3 of 6
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Included with BB; disable this plugin instead. | BB에 포함되어 있습니다. 대신 이 플러그인을 사용 안 함으로 설정하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incompatible | 호환되지 않음 | ToolsView (label) | `src/bb-0.51-03.json` |
+| Indigo | 남색 | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Info | 정보 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
+| Inherited from | 상속 위치: | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Inline code | 인라인 코드 | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Inline visualization page | 인라인 시각화 페이지 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
+| Inline visualizations | 인라인 시각화 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML 파일의 인라인 시각화는 참조하는 이미지, 스타일시트, 스크립트, 미디어를 함께 가져가므로 bb connect로 bb를 사용할 때도 불러옵니다. 파일이 많거나 큰 페이지는 표시되는 데 시간이 더 걸립니다. | SettingsView (description) | `src/bb-0.52-01.json` |
+| inline-vis code blocks | inline-vis 코드 블록 |  | `src/bb-0.51-12.json` |
 | Input device | 입력 장치 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 | Insert | 삽입 | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
 | Inspect and change the sidebar thread list's layout preferences | 사이드바 스레드 목록의 레이아웃 환경설정 확인 및 변경 | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
@@ -477,11 +487,14 @@
 | More footer actions | 추가 바닥글 작업 | index (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More from this author | 이 작성자의 다른 항목 | ToolsView (label) | `src/bb-0.51-04.json` |
 | More keys to copy with --apply | --apply로 복사할 추가 키 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | 추가 머신 옵션 |  | `src/bb-0.52-templates.json` |
 | More menu | 추가 메뉴 | SidebarFooterCustomize (label) | `src/bb-0.51-04.json` |
 | More menu items | 추가 메뉴 항목 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-04.json` |
 | More models | 모델 더 보기 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | More plugin actions | 추가 플러그인 작업 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More plugins | 플러그인 더 보기 | index (label) | `src/bb-0.51-04.json` |
+| More projects options | 추가 프로젝트 옵션 |  | `src/bb-0.52-templates.json` |
+| More sections options | 추가 섹션 옵션 |  | `src/bb-0.52-templates.json` |
 | More terminal keys | 추가 터미널 키 | ThreadTerminalView (label) | `src/bb-0.51-04.json` |
 | More update options | 추가 업데이트 옵션 | SettingsView (triggerLabel) | `src/bb-0.51-04.json` |
 | Most first | 많은 순 | ToolsView (desc) | `src/bb-0.51-04.json` |
@@ -1003,18 +1016,5 @@
 | Pausing | 일시 중지하는 중 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
 | Pay as you go | 종량제 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
 | PDF preview | PDF 미리 보기 | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
-| PDF viewer | PDF 뷰어 | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
-| Per-run agent concurrency | 실행당 에이전트 동시 실행 수 | plugin workflows (label) | `src/bb-0.51-11.json` |
-| Permanently delete a thread in cold storage | 콜드 스토리지의 스레드를 영구 삭제 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
-| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | 보관 후 파일을 영구적으로 제거하며, 이미 보관된 스레드도 포함됩니다. 대화와 업로드한 첨부 파일은 유지됩니다. 고정된 스레드는 건너뜁니다. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Permanently, after this long in the archive. | 보관된 지 이 기간이 지나면 영구적으로. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
-| Permission denied | 권한 거부됨 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission denied: | 권한 거부됨: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted | 권한 부여 중단됨 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted: | 권한 부여 중단됨: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted | 권한 부여됨 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted for this session | 이번 세션 권한 부여됨 |  | `core.json` |
-| Permission granted for this turn | 이번 턴 권한 부여됨 |  | `core.json` |
-| Permission granted: | 권한 부여됨: | thread-detail (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

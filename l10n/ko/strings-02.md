@@ -1,11 +1,17 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/ko/, build: npm run dict -->
 
-# ko review sheet: page 2 of 5
+# ko review sheet: page 2 of 6
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not open this link. Try again or decline the request. | 이 링크를 열 수 없습니다. 다시 시도하거나 요청을 거부하세요. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
+| Could not reach the server. Check that it is running and try again. | 서버에 연결할 수 없습니다. 서버가 실행 중인지 확인하고 다시 시도하세요. | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
+| Could not reach this bb. Try again. | 이 bb에 연결할 수 없습니다. 다시 시도하세요. | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Could not read image | 이미지를 읽을 수 없습니다 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not read the folder's branch | 폴더의 브랜치를 읽을 수 없습니다 | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
+| Could not refresh: | 새로 고칠 수 없음: | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Could not resume the machine. | 머신을 재개할 수 없습니다. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not revoke that device. | 해당 기기를 해지할 수 없습니다. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not save the keys. | 키를 저장할 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -405,7 +411,11 @@
 | Enter a prompt or attach a file. | 프롬프트를 입력하거나 파일을 첨부하세요. | root-compose (text) | `src/bb-0.51-02.json` |
 | Enter a text value. | 텍스트 값을 입력하세요. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter a URL | URL 입력 | BrowserTabDeck (placeholder) | `src/bb-0.51-02.json` |
+| Enter a valid date value. | 올바른 날짜를 입력하세요. |  | `src/bb-0.52-templates.json` |
+| Enter a valid date-time value. | 올바른 날짜와 시간을 입력하세요. |  | `src/bb-0.52-templates.json` |
+| Enter a valid email value. | 올바른 이메일 주소를 입력하세요. |  | `src/bb-0.52-templates.json` |
 | Enter a valid HTTP or HTTPS URL without credentials | 자격 증명이 없는 올바른 HTTP 또는 HTTPS URL을 입력하세요 | AddMachineDialog (text) | `src/bb-0.51-02.json` |
+| Enter a valid uri value. | 올바른 URI를 입력하세요. |  | `src/bb-0.52-templates.json` |
 | Enter a variable name. | 변수 이름을 입력하세요. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | 정수를 입력하세요. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter는 후속 메시지를 추가하며, 에이전트가 멈추면 실행됩니다. Command+Enter(Windows와 Linux에서는 Ctrl+Enter)는 실행 중인 턴에 끼어듭니다. | SettingsView (description) | `src/bb-0.51-02.json` |
@@ -1002,15 +1012,5 @@
 | Included plugins cannot be uninstalled. | 포함된 플러그인은 제거할 수 없습니다. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Included with | 포함 위치: | plugin skills (prefix) | `src/bb-0.51-03.json` |
 | Included with BB | BB에 포함됨 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Included with BB; disable this plugin instead. | BB에 포함되어 있습니다. 대신 이 플러그인을 사용 안 함으로 설정하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Incompatible | 호환되지 않음 | ToolsView (label) | `src/bb-0.51-03.json` |
-| Indigo | 남색 | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Info | 정보 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
-| Inherited from | 상속 위치: | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Inline code | 인라인 코드 | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Inline visualization page | 인라인 시각화 페이지 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
-| Inline visualizations | 인라인 시각화 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML 파일의 인라인 시각화는 참조하는 이미지, 스타일시트, 스크립트, 미디어를 함께 가져가므로 bb connect로 bb를 사용할 때도 불러옵니다. 파일이 많거나 큰 페이지는 표시되는 데 시간이 더 걸립니다. | SettingsView (description) | `src/bb-0.52-01.json` |
-| inline-vis code blocks | inline-vis 코드 블록 |  | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
