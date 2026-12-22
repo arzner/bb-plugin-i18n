@@ -29,7 +29,8 @@ The developer plugins (Plugin API docs, Theme Preview, Plugin API Tester)
 stay English in every language, on purpose (#160): they are for plugin
 authors, and most of their text is API documentation around code. A label
 they share with bb or another plugin ("Color", "Submit") is translated there
-too, by its exact entry; no template reads a label of theirs (#350:
+too, by its exact entry (also with bb's trailing punctuation after it,
+"Rename…"); no template, row or name hint reads a label of theirs (#350:
 "Running & reacting" is no "Running <tool>", "Close annotation" no tab's
 close button). bb names each plugin on the root of its pages and panels
 (`data-bb-plugin`).
@@ -543,8 +544,8 @@ is one of the entries for that place with exactly that name in place of
 | `card`: the button that folds a card's body (#353, plugin-frontend `m3`: the last button of a `section[role="region"]`, its `aria-controls` the region, the region named by its toggle) | "Collapse {name}" | the card's title in its toggle (a `span.truncate` of the toggle's own), as the toggle shows it; bb's own cards fold with their title lowercased or a count ("Collapse to-do list", "Collapse 3 workflows"), which is no such reading, and keep their entries |
 | `queued-sender`: the sender of a queued message, the `title` of `[data-queued-message-sender]` (#353) | "From {name}" | the thread that sent it as its mention shows it, as written; bb's own "Agent" (a span of its own, for an agent without a thread) in the language's words |
 | `answer-field`: the answer field of an agent's question (#353, the question card's `textarea`) | "{name} answer" | the question's short label, the agent's, as written; bb's own "Question 2" keeps "Question {n} answer" |
-| `host-notice`: the notice at the end of a thread's timeline while its machine is disconnected (#353, thread-detail `yG`: `div.px-2.mt-4.text-destructive`, a text) | "{name} disconnected" | the machine's name, read from the notice itself; bb's own "Host disconnected" keeps its exact entry |
-| `menu-item`: the whole label of a menu's item (`[role="menuitem"]`) or of a palette's option (`[role="option"]`) (#353, a text) | "Open in {name}", "Open with {name}", "Switch to {name}" | the app's, the viewer's or the server's name, read from the label itself; a label an exact entry knows keeps it ("Open with built-in preview"), and the same words anywhere else ("Switch to the main branch" as an agent's description of a command) are no such label |
+| `host-notice`: the notice at the end of a thread's timeline while its machine is disconnected (#353, thread-detail `yG`: `div.px-2.mt-4.text-destructive`, a text) | "{name} disconnected" | the machine's name, read from the notice itself, also where the whole notice reads like an entry of bb's (a machine named "Terminal"); bb's own "Host disconnected" for a thread without a machine keeps its exact entry |
+| `menu-item`: the whole label of a menu's item (`[role="menuitem"]`, "Open in …", "Open with …") or of the command palette's action (`[role="option"][data-palette-action-kind]`, "Switch to …") (#353, a text) | "Open in {name}", "Open with {name}", "Switch to {name}" | the app's, the viewer's or the server's name, read from the item's English; a label an exact entry knows keeps it ("Open with built-in preview"), and so does one a template of bb's own label reads that starts with the same words ("Open in editor ({name})"). The same words anywhere else (a thread's title in a plugin's picker of threads, "Switch to the main branch" as an agent's description of a command) are no such label. While the palette highlights a search, bb splits the label into pieces and it stays English |
 
 The name goes into the translation byte for byte: a thread titled "Notes
 section actions" or "Fix (unsubmitted draft)" keeps its whole title, also
@@ -1746,6 +1747,9 @@ lists the places):
   shows it), a card's fold button ("Collapse {name}", the card's title as
   its toggle shows it), a queued message's sender ("From {name}") and the
   answer field of an agent's question ("{name} answer", its short label).
+  A preview in the thread's outline that reads exactly like bb's own words
+  for a message without text ("Message", "Image attachment", "3
+  attachments") is taken for bb's and translated.
 - `"host-notice"` and `"menu-item"` (#353) are texts, the name read from
   the text itself: the timeline's notice of a disconnected machine
   ("{name} disconnected") and the whole label of a menu's item or a

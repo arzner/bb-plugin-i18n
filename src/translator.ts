@@ -749,9 +749,20 @@ const CARD_TITLE = ':scope > span[class~="truncate"]';
  */
 const HOST_NOTICE = 'div[class~="text-destructive"][class~="mt-4"][class~="px-2"]';
 const HOST_DISCONNECTED = " disconnected";
-/** An item of a menu or an option of a palette, and bb's words before an app's, a viewer's or a server's name in its label (#353). */
-const MENU_ITEM = '[role="menuitem"], [role="option"]';
-const MENU_ITEM_LEADS: readonly string[] = ["Open in ", "Open with ", "Switch to "];
+/** What bb writes in the notice for a thread without a machine: "Host disconnected", bb's own label. */
+const HOST_FALLBACK = "Host";
+/**
+ * bb's words before an app's, a viewer's or a server's name in a label
+ * (#353), each with where the label is the place's: a menu's item (a
+ * file's open menu, "Open in <app>", "Open with <viewer>"), the command
+ * palette's action (CommandPaletteBody `le`, "Switch to <server>"; a
+ * plugin's picker of threads, also a `role="option"`, is none).
+ */
+const MENU_ITEM_LEADS: readonly (readonly [string, string])[] = [
+  ["Open in ", '[role="menuitem"]'],
+  ["Open with ", '[role="menuitem"]'],
+  ["Switch to ", '[role="option"][data-palette-action-kind]'],
+];
 /**
  * The background work's card (bb 0.52 thread-detail `cZ`, #353): its single
  * row, its toggle and the row that holds it, a task's row in its list and a
@@ -765,6 +776,14 @@ const BACKGROUND_LIST_ROW = '#thread-background-commands-card-body div[class~="g
 const BACKGROUND_DETAILS = '#thread-background-commands-card-body div[class~="ml-5"][aria-label]';
 const BACKGROUND_STOP = 'span[class~="whitespace-nowrap"] > button[aria-label]';
 const BACKGROUND_DESCRIPTION = 'span[class~="truncate"][title], span[class~="flex-1"][title]';
+/**
+ * A message's preview in the thread's outline (ThreadOutline `C`), and what
+ * bb writes there itself for a message without text (`y`, `v`): bb's
+ * labels, translated as such; a message that reads exactly like one is
+ * taken for bb's.
+ */
+const OUTLINE_PREVIEW = '[data-thread-toc] li span[class~="line-clamp-2"]';
+const OUTLINE_PREVIEW_FALLBACK = /^(?:Message|Image attachment|File attachment|\d+ attachments)$/;
 /** The thread that sent a message, in the thread's outline (ThreadOutline `S`): its `title` "Thread: <title>". */
 const OUTLINE_SENDER = '[data-thread-toc] li span[title]:has(> span[class~="truncate"]:last-child)';
 /** bb's OptionDisplay and the composer's project button, whose hints may hold a person's project's name (`projectHintName`). */
@@ -2333,8 +2352,10 @@ export class Translator {
       !this.usageNote(node.parentElement) &&
       !this.lastUsedValue(node.parentElement) &&
       // A label of ours that bb moved into a developer plugin's surface is
-      // read there by exact entries only (#350).
-      !developerPlugin(node.parentElement)
+      // read there by exact entries only (#350); one that may be a label of
+      // a place around a name is read for where it is now (`namedText`).
+      !developerPlugin(node.parentElement) &&
+      !this.mayBeNamedText(english)
     ) {
       return;
     }
@@ -2680,7 +2701,7 @@ export class Translator {
    * `undefined`, so it goes the usual way (#191).
    */
   private nameHint(element: Element, attribute: string, english: string): string | null | undefined {
-    if (this.userLabel(element, element, english)) return undefined;
+    if (this.userLabel(element, element, english) || developerPlugin(element)) return undefined;
     if (element.matches(THREAD_LINK)) {
       const title = threadTitle(element);
       return title === null ? null : (this.nameHints?.translate("thread", english, title) ?? null);
@@ -3055,33 +3076,62 @@ export class Translator {
   /**
    * The translation of `english`, a text bb writes around a name in one
    * place (#353), by the place's name hints only, the name read from the
-   * text itself: the notice at the end of a thread's timeline while its
-   * machine is disconnected (`HOST_NOTICE`, place `host-notice`), and the
-   * whole label of a menu's item or a palette's option that names an app,
-   * a viewer or a server (`MENU_ITEM_LEADS`, place `menu-item`). `null`
-   * (English) where no entry gives it; `undefined` for any other text, one
-   * an exact entry knows ("Host disconnected", "Open with built-in
-   * preview"), and one the user's own entries translate as a whole.
+   * text itself (`namedTextPlace`): the notice at the end of a thread's
+   * timeline while its machine is disconnected (`host-notice`), and the
+   * whole label of a menu's item that opens something in an app or a
+   * viewer, or of the command palette's action that switches to a server
+   * (`menu-item`). `null` (English) where no entry gives it; `undefined`
+   * for any other text, and for one the user's own entries translate as a
+   * whole.
    */
   private namedText(node: Text, english: string): string | null | undefined {
     const parent = node.parentElement;
-    if (parent === null || this.nameHints === null || !this.nameHints.fits(english)) return undefined;
-    if (Object.hasOwn(this.dictionary, normalizeKey(english))) return undefined;
-    let place: NamePlace | null = null;
-    let name = "";
+    if (parent === null || this.nameHints === null || !this.nameHints.fits(english) || developerPlugin(parent)) return undefined;
+    const found = this.namedTextPlace(node, parent, english);
+    if (found === null || this.userLabel(node, parent, english)) return undefined;
+    return this.nameHints.translate(found.place, english, found.name);
+  }
+
+  /** Whether `english` has the words of a text place's label (`namedTextPlace`), whatever the place. */
+  private mayBeNamedText(english: string): boolean {
+    if (this.nameHints === null) return false;
+    if (!english.endsWith(HOST_DISCONNECTED) && !MENU_ITEM_LEADS.some(([word]) => english.startsWith(word))) return false;
+    return this.nameHints.fits(english);
+  }
+
+  /**
+   * Which place's name hints read the text `node` (`english` as bb wrote
+   * it) in `parent`, and the name it holds (`namedText`):
+   *
+   * - `host-notice`: the notice of a disconnected machine
+   *   (`HOST_NOTICE`), "<machine> disconnected"; the machine's name there
+   *   wins over any entry of the whole text (a machine named "Terminal" is
+   *   no "Terminal disconnected" of bb's), but bb's own "Host
+   *   disconnected" for a thread without a machine.
+   * - `menu-item`: the whole label of a menu's item after "Open in " or
+   *   "Open with " (an app's or a viewer's name), or of a command palette's
+   *   action after "Switch to " (a server's name), read from the item's
+   *   English. An exact entry of the label is bb's own wording there ("Open
+   *   with built-in preview"), and so is a template of a label of bb's
+   *   that begins with the same words ("Open in editor ({name})").
+   *
+   * `null` for any other text.
+   */
+  private namedTextPlace(node: Text, parent: Element, english: string): { readonly place: NamePlace; readonly name: string } | null {
     if (english.endsWith(HOST_DISCONNECTED) && parent.childNodes.length === 1 && parent.matches(HOST_NOTICE)) {
-      place = "host-notice";
-      name = english.slice(0, -HOST_DISCONNECTED.length);
-    } else {
-      const lead = MENU_ITEM_LEADS.find((word) => english.startsWith(word));
-      const item = lead === undefined ? null : parent.closest(MENU_ITEM);
-      if (lead !== undefined && item !== null && normalizeKey(item.textContent ?? "") === normalizeKey(english)) {
-        place = "menu-item";
-        name = english.slice(lead.length);
-      }
+      const name = english.slice(0, -HOST_DISCONNECTED.length);
+      return name.trim().length === 0 || name === HOST_FALLBACK ? null : { place: "host-notice", name };
     }
-    if (place === null || name.trim().length === 0 || this.userLabel(node, parent, english)) return undefined;
-    return this.nameHints.translate(place, english, name);
+    const lead = MENU_ITEM_LEADS.find(([word]) => english.startsWith(word));
+    if (lead === undefined) return null;
+    const item = parent.closest(lead[1]);
+    if (item === null || normalizeKey(this.englishTextOf(item, true)) !== normalizeKey(english)) return null;
+    const name = english.slice(lead[0].length);
+    if (name.trim().length === 0) return null;
+    const own = resolveValue(this.dictionary, english, this.templates);
+    if (own.via === "exact" || own.via === "context") return null;
+    if (own.via !== undefined && own.template?.split("|").some((spelling) => spelling.startsWith(lead[0]))) return null;
+    return { place: "menu-item", name };
   }
 
   /**
@@ -4242,7 +4292,8 @@ export class Translator {
    * may complete it.
    */
   private translateRow(node: Text, english: string): boolean {
-    if (this.rows === null) return false;
+    // A developer plugin's words are read by exact entries only (#350).
+    if (this.rows === null || developerPlugin(node.parentElement)) return false;
     if (!this.rowWord(english) || this.rowMisses.has(node)) return false;
     const { row, searched } = this.searchRow(node);
     if (row !== null) {
@@ -5013,6 +5064,7 @@ export class Translator {
    */
   private namedByBb(element: Element): boolean {
     if (element.matches(MENTION_MENU_SELECTOR)) return this.mentionSlotByBb(element);
+    if (element.matches(OUTLINE_PREVIEW)) return OUTLINE_PREVIEW_FALLBACK.test(this.englishTextOf(element, true));
     if (element.matches(PROJECT_CONTROL_LABEL_SELECTOR)) {
       const control = element.closest(PROJECT_CONTROL);
       return control !== null && control.closest(NEW_THREAD_FOOTER) === null && this.projectFilterByBb(control);

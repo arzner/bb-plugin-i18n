@@ -248,6 +248,51 @@ describe.each(REGISTRY)("names in their places and words kept on a thread's scre
     expectPlaced(byId("option").textContent, "menu-item", "Switch to studio-mac disconnected", "studio-mac disconnected");
   });
 
+  it("names a machine whose name reads like bb's label in its notice, and none in another plugin's picker", () => {
+    start(hostNotice("Terminal disconnected") + hostNotice("Provider stream disconnected").replace('id="notice"', 'id="notice-2"'));
+    expectPlaced(byId("notice").textContent, "host-notice", "Terminal disconnected", "Terminal");
+    expectPlaced(byId("notice-2").textContent, "host-notice", "Provider stream disconnected", "Provider stream");
+    // The Tasks plugin's picker of threads is a list of options too, its labels threads' titles.
+    restart(
+      `<div role="listbox"><div id="picked" role="option" aria-selected="false"><span class="truncate">Switch to the main branch</span></div></div>` +
+        openMenu(["Switch to staging"]),
+    );
+    expect(byId("picked").textContent).toBe("Switch to the main branch");
+    expect(byId("item-0").textContent).toBe("Switch to staging");
+  });
+
+  it("keeps a template of bb's own label that starts like the place's", () => {
+    start(openMenu(["Open in editor (⌘ E)"]));
+    expect(byId("item-0").textContent).toBe(translate("Open in editor (⌘ E)"));
+  });
+
+  it("reads a menu's label for where bb moves it", async () => {
+    const settle = async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      translator!.flush();
+    };
+    start(openMenu(["Open in README (empty)"]) + `<p id="loose">Open in README (empty)</p>` + openMenu(["Open in Zed"]).replace(/item-0/g, "other"));
+    const placed = hints.translate("menu-item", "Open in README (empty)", "README (empty)");
+    expect(byId("item-0").textContent).toBe(placed);
+    // Outside a menu the same words are no app's: read like any label.
+    const loose = translate("Open in README (empty)") ?? "Open in README (empty)";
+    expect(byId("loose").textContent).toBe(loose);
+    // bb moves the item's text into another item: still the app's name, whole.
+    const text = byId("item-0").firstChild!.nextSibling as Text;
+    byId("other").replaceChildren(text);
+    await settle();
+    expect(byId("other").textContent).toBe(placed);
+    // And a label read outside that bb moves into an item.
+    const outside = byId("loose").firstChild as Text;
+    byId("item-0").append(outside);
+    await settle();
+    expect(byId("item-0").textContent).toBe(placed);
+    // Back out of the menu it is an ordinary label again.
+    byId("loose").append(outside);
+    await settle();
+    expect(byId("loose").textContent).toBe(loose);
+  });
+
   it("reads none of these labels where the same words are no such place", () => {
     // An agent's description of a command, a person's note: no template reads them by shape.
     for (const english of [
@@ -281,6 +326,14 @@ describe.each(REGISTRY)("names in their places and words kept on a thread's scre
     restart(planCard(words));
     expect(byId("plan-prompt").textContent).toBe(words);
     expect(byId("plan-prompt").getAttribute("title")).toBe(words);
+  });
+
+  it("translates bb's own words in the outline's preview of a message without text", () => {
+    for (const fallback of ["Message", "Image attachment", "File attachment", "3 attachments"]) {
+      restart(outline(fallback, "Fix the login page"));
+      expect(byId("toc-preview").textContent, fallback).toBe(translate(fallback) ?? fallback);
+      expect(translate(fallback), fallback).not.toBeNull();
+    }
   });
 
   it.each(NAMES)("reads the outline's sender thread %j whole in its hint", (sender) => {
@@ -339,7 +392,9 @@ describe.each(REGISTRY)("names in their places and words kept on a thread's scre
     expect(translate("Ran tests")).not.toBeNull();
     start(
       `<div data-bb-plugin="plugin-api-docs"><h3 id="docs-title" title="Running &amp; reacting">Running &amp; reacting</h3>` +
-        `<button type="button" id="docs-close" title="Close annotation">x</button><span id="docs-ran">Ran tests</span><button type="button" id="docs-submit">Submit</button></div>` +
+        `<button type="button" id="docs-close" title="Close annotation">x</button><span id="docs-ran">Ran tests</span><button type="button" id="docs-submit">Submit</button>` +
+        `<div role="listbox"><div id="docs-option" role="option" data-palette-action-kind="terminal"><span class="truncate">Switch to staging</span></div></div>` +
+        `<p id="docs-row"><span>Searched</span> <span id="docs-query">for README</span></p></div>` +
         `<div data-bb-plugin="theme-preview"><button type="button" id="preview-close" aria-label="Close navigation preview">x</button>` +
         `<button type="button" id="preview-close-right" aria-label="Close right panel preview">x</button></div>` +
         `<p id="outside"><span id="moving" title="Ran tests">Ran tests</span></p>`,
@@ -349,6 +404,8 @@ describe.each(REGISTRY)("names in their places and words kept on a thread's scre
     expect(byId("docs-close").getAttribute("title")).toBe("Close annotation");
     expect(byId("docs-ran").textContent).toBe("Ran tests");
     expect(byId("docs-submit").textContent).toBe(dictionary.Submit);
+    expect(byId("docs-option").textContent).toBe("Switch to staging");
+    expect(byId("docs-query").textContent).toBe("for README");
     expect(byId("preview-close").getAttribute("aria-label")).toBe("Close navigation preview");
     expect(byId("preview-close-right").getAttribute("aria-label")).toBe("Close right panel preview");
     // A label translated outside that bb moves into a developer plugin's page is read there anew.

@@ -30,10 +30,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   <server>"). "Running <tool>" stays English: an agent's words in a
   timeline row of one piece read the same (#358). "Tomorrow <time>" is
   only ever part of bb's "Scheduled for Tomorrow <time>".
-- No template reads a developer plugin's own label (#350, #160): in the
-  pages and panels of Plugin API docs, Plugin API Tester and Theme Preview
-  only exact entries apply ("Running & reacting", "Close annotation" stay
-  English).
+- No template, row or name hint reads a developer plugin's own label (#350,
+  #160): in the pages and panels of Plugin API docs, Plugin API Tester and
+  Theme Preview only exact entries apply ("Running & reacting", "Close
+  annotation" stay English).
 
 ## 0.12.84 (bb 0.52.0)
 
