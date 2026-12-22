@@ -192,7 +192,8 @@ const composerCard = (name: string, body: { readonly progress: string } | { read
   workflowIcon +
   `<span class="flex min-w-0 flex-1 items-center gap-1.5 text-left">` +
   `<span id="wf-name" class="min-w-0 truncate font-medium text-foreground" title="${escape(name)}">${escape(name)}</span>` +
-  `<span id="wf-agents" class="shrink-0 text-2xs tabular-nums text-subtle-foreground">2/5 agents</span>` +
+  // The count of agents (`RX`) only with a progress: without one bb writes no span.
+  ("progress" in body ? `<span id="wf-agents" class="shrink-0 text-2xs tabular-nums text-subtle-foreground">2/5 agents</span>` : "") +
   `<span class="shrink-0 text-2xs tabular-nums text-subtle-foreground"><span>3m</span></span></span></button>` +
   `<section id="wf-body" role="region" aria-labelledby="wf-toggle" aria-hidden="false" class="grid overflow-hidden">` +
   `<div class="overflow-hidden bg-popover">` +
@@ -423,13 +424,18 @@ describe.each(REGISTRY)("a workflow's progress and its count of agents in %s (#3
       expect(byId("phase-3-count").textContent).toBe(bbLabel("not started"));
     });
 
-    it.each(WORDS)("keeps %j in the workflows plugin's card above the composer and its panel", (words) => {
-      // A phase named so before the last is the author's, even "Other work".
-      const groups = [...groupsWith(words), { title: "Integration", id: "phase-last", count: "0/1", agents: [] }];
-      start(pluginCard("release-checks", groups));
+    // A phase named so before the last is the author's, even "Other work".
+    const pluginGroups = (words: string): Group[] => [...groupsWith(words), { title: "Integration", id: "phase-last", count: "0/1", agents: [] }];
+
+    // One start per case: a case stays small under host load (#301).
+    it.each(WORDS)("keeps %j in the workflows plugin's card above the composer", (words) => {
+      start(pluginCard("release-checks", pluginGroups(words)));
       expectKept(words);
       expect(byId("phase-3-count").textContent).toBe(bbLabel("not started"));
-      start(pluginPanel(groups, words));
+    });
+
+    it.each(WORDS)("keeps %j in the workflows plugin's panel of a run", (words) => {
+      start(pluginPanel(pluginGroups(words), words));
       expectKept(words);
       expect(byId("run-error").textContent).toBe(words);
       expect(byId("panel-phases").textContent).toBe(bbLabel("Phases"));
@@ -437,8 +443,10 @@ describe.each(REGISTRY)("a workflow's progress and its count of agents in %s (#3
 
     it.each(WORDS)("keeps the run's summary %j where bb has no progress to show", (words) => {
       start(composerCard("release-checks", { summary: words }));
+      expect(document.getElementById("wf-agents")).toBeNull();
       expect(byId("wf-summary").textContent).toBe(words);
       expect(byId("wf-toggle").getAttribute("aria-label")).toBe(bbLabel("Workflow: release-checks"));
+      // A timeline row's details: small fixtures, one more start.
       start(timelineRow({ summary: words }));
       expect(byId("row-summary").textContent).toBe(words);
     });
@@ -449,35 +457,36 @@ describe.each(REGISTRY)("a workflow's progress and its count of agents in %s (#3
       expect(byId("agent-1").textContent).toBe("Running tests");
     });
 
-    it("translates the plugin's own \"Other work\", its last phase, and nothing of the kind in thread-detail's progress", () => {
-      const groups: Group[] = [
-        { title: "Build", id: "phase-1", count: "1/1", agents: [{ id: "agent-1", label: "Other work", state: "done" }] },
-        { title: "Other work", id: "phase-2", count: "0/1", agents: [{ id: "agent-2", label: "Other work", state: "running" }] },
-        // A call whose phase the run does not list: the agents of no phase, after it.
-        { title: null, agents: [{ id: "agent-3", label: "Other work", state: "queued" }] },
-      ];
-      for (const markup of [pluginCard("release-checks", groups), pluginPanel(groups)]) {
-        start(markup);
-        expect(byId("phase-2").textContent).toBe(bbLabel("Other work"));
-        for (const id of ["agent-1", "agent-2", "agent-3"]) expect(byId(id).textContent).toBe("Other work");
-      }
-      // The plugin adds its phase only for calls of no phase, so one without agents is the author's.
+    const otherWork: Group[] = [
+      { title: "Build", id: "phase-1", count: "1/1", agents: [{ id: "agent-1", label: "Other work", state: "done" }] },
+      { title: "Other work", id: "phase-2", count: "0/1", agents: [{ id: "agent-2", label: "Other work", state: "running" }] },
+      // A call whose phase the run does not list: the agents of no phase, after it.
+      { title: null, agents: [{ id: "agent-3", label: "Other work", state: "queued" }] },
+    ];
+
+    it.each(["card", "panel"] as const)("translates the plugin's own \"Other work\", its last phase with agents, in its %s", (place) => {
+      start(place === "card" ? pluginCard("release-checks", otherWork) : pluginPanel(otherWork));
+      expect(byId("phase-2").textContent).toBe(bbLabel("Other work"));
+      for (const id of ["agent-1", "agent-2", "agent-3"]) expect(byId(id).textContent).toBe("Other work");
+    });
+
+    it("keeps a last phase \"Other work\" without agents: the plugin adds its own only for calls of no phase", () => {
       start(pluginPanel([{ title: "Build", id: "phase-1", count: "1/1", agents: [{ id: "agent-1", label: "Build", state: "done" }] }, { title: "Other work", id: "phase-2", agents: [] }]));
-      expect(byId("phase-2").textContent).toBe("Other work");
-      // A provider's workflow: thread-detail's phases are all its author's.
-      start(composerCard("release-checks", { progress: progress(groups, true) }));
-      expect(byId("phase-2").textContent).toBe("Other work");
-      start(timelineRow({ progress: progress(groups, false) }));
       expect(byId("phase-2").textContent).toBe("Other work");
     });
 
-    it("gives the author's \"Other work\" its English back when bb adds a phase after it", async () => {
+    it.each(["card", "timeline"] as const)("keeps \"Other work\" in thread-detail's progress, a provider's workflow, in its %s", (place) => {
+      start(place === "card" ? composerCard("release-checks", { progress: progress(otherWork, true) }) : timelineRow({ progress: progress(otherWork, false) }));
+      expect(byId("phase-2").textContent).toBe("Other work");
+    });
+
+    it.each(["card", "panel"] as const)("gives the author's \"Other work\" its English back when bb adds a phase after it, in the plugin's %s", async (place) => {
       const groups: Group[] = [
         { title: "Build", id: "phase-1", count: "1/1", agents: [{ id: "agent-1", label: "Build", state: "done" }] },
         { title: "Other work", id: "phase-2", count: "0/1", agents: [{ id: "agent-2", label: "Clean up", state: "running" }] },
       ];
-      for (const markup of [pluginCard("release-checks", groups), pluginPanel(groups)]) {
-        const tr = start(markup);
+      {
+        const tr = start(place === "card" ? pluginCard("release-checks", groups) : pluginPanel(groups));
         // The last phase with agents reads as the plugin's.
         expect(byId("phase-2").textContent).toBe(bbLabel("Other work"));
         // The workflow starts a phase of its own after it (`phase("Review")`).
