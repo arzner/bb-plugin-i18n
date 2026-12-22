@@ -1,0 +1,42 @@
+[
+  {
+    "en": "Split left",
+    "ko": "왼쪽으로 분할"
+  },
+  {
+    "en": "Split right",
+    "ko": "오른쪽으로 분할"
+  },
+  {
+    "en": "Split top",
+    "ko": "위쪽으로 분할"
+  },
+  {
+    "en": "Split bottom",
+    "ko": "아래쪽으로 분할"
+  },
+  {
+    "en": "Machine is paused",
+    "ko": "머신이 일시 중지됨"
+  },
+  {
+    "en": "Machine is pausing…",
+    "ko": "머신 일시 중지 중…"
+  },
+  {
+    "en": "Machine is resuming…",
+    "ko": "머신 재개 중…"
+  },
+  {
+    "en": "Resume after bb restarted",
+    "ko": "bb 재시작 후 재개"
+  },
+  {
+    "en": "Default mode",
+    "ko": "기본 모드"
+  },
+  {
+    "en": "Ultrafast mode",
+    "ko": "Ultrafast 모드"
+  }
+]

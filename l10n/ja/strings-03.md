@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Install Tailscale on this server's machine to reach bb over your tailnet | tailnet 経由で bb に接続するには、このサーバーのマシンに Tailscale をインストールしてください | plugin tailscale (message) | `src/bb-0.51-10.json` |
 | Install the bb app on your phone: | スマートフォンに bb アプリをインストール： | plugin connect (text) | `src/bb-0.52-03.json` |
 | Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | bb の外で使うために bb CLI をインストールします。どのターミナルからでも bb を操作でき、Claude Code や Codex など bb 外のエージェントも同様です。bb 内のスレッドには最初から入っています。 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | \~/.agents/skills と \~/.claude/skills にインストールし、bb 外のエージェントも bb CLI を使えるようにします。 | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -290,6 +291,9 @@
 | Machine ids whose rows are collapsed. | 行が折りたたまれているマシンの ID。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Machine information | マシン情報 | MachineSettingsView (title) | `src/bb-0.51-03.json` |
 | Machine is no longer paired. | マシンのペアリングは解除されています。 | MachineSettingsView (text) | `src/bb-0.51-03.json` |
+| Machine is paused | マシンは一時停止中です |  | `src/bb-0.52-templates.json` |
+| Machine is pausing… | マシンを一時停止しています… |  | `src/bb-0.52-templates.json` |
+| Machine is resuming… | マシンを再開しています… |  | `src/bb-0.52-templates.json` |
 | Machine maintenance | マシンのメンテナンス | MachineSettingsView (aria-label) | `src/bb-0.51-03.json` |
 | Machine name | マシン名 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-03.json` |
 | Machine name or id (defaults to the server, or first online machine) | マシン名または ID（デフォルトはサーバー、または最初のオンラインのマシン） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1011,9 +1015,5 @@
 | Pinned threads are never archived, moved to cold storage or deleted. | ピン留めしたスレッドが、アーカイブ、コールドストレージへの移動、削除の対象になることはありません。 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Pinned threads, custom sections, projects, machines, and nested threads. | ピン留めしたスレッド、カスタムセクション、プロジェクト、マシン、入れ子のスレッド。 | plugin thread-list (description) | `src/bb-0.51-08.json` |
 | Plan | プラン | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-04.json` |
-| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | BB で作業を計画・追跡し、タスクをエージェントに任せ、タスクのコンテキストを作業スレッドと結び付けておきます。 | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-08.json` |
-| Plan Mode | プランモード | thread-and-compose (label) | `src/bb-0.51-04.json` |
-| Plan mode active | プランモード有効 | plugin-frontend (plan-mode) | `src/bb-0.51-04.json` |
-| Plan ready for review | プランのレビュー待ち | thread-detail (text) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

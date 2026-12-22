@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin removal failed | 플러그인 제거 실패 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin removed from bb | bb에서 플러그인 제거됨 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin returned an unexpected createSideChat response. | 플러그인이 예상하지 못한 createSideChat 응답을 반환했습니다. | plugin side-chat (text) | `src/bb-0.51-09.json` |
+| Plugin RPC request failed | 플러그인 RPC 요청 실패 | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
 | Plugin safe mode is off | 플러그인 안전 모드 꺼짐 | index (text) | `src/bb-0.51-05.json` |
 | Plugin safe mode is on | 플러그인 안전 모드 켜짐 | index (text) | `src/bb-0.51-05.json` |
 | Plugin settings | 플러그인 설정 | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
@@ -418,6 +422,7 @@
 | Result | 결과 | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Results pagination | 결과 페이지 탐색 | plugin automations (aria-label) | `src/bb-0.52-04.json` |
 | Resume | 재개 | MachineRenameDialog, plugin git, thread-detail (text, label) | `src/bb-0.51-05.json` |
+| Resume after bb restarted | bb 재시작 후 재개 |  | `src/bb-0.52-templates.json` |
 | Resume automation | 자동화 재개 | plugin automations (label) | `src/bb-0.52-04.json` |
 | Resume interrupted threads after a restart | 다시 시작 후 중단된 스레드 재개 | SettingsView (aria-label, label) | `src/bb-0.51-05.json` |
 | Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward. | 업데이트, 충돌, 다시 시작으로 중단된 스레드를 재개하고 무엇이 끊겼는지 에이전트에게 알립니다. 대기 중인 메시지는 그 후에 전송됩니다. | SettingsView (description) | `src/bb-0.51-05.json` |
@@ -953,8 +958,12 @@
 | Speed | 속도 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
 | Spend control | 지출 관리 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Split | 분할 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
+| Split bottom | 아래쪽으로 분할 |  | `src/bb-0.52-templates.json` |
+| Split left | 왼쪽으로 분할 |  | `src/bb-0.52-templates.json` |
+| Split right | 오른쪽으로 분할 |  | `src/bb-0.52-templates.json` |
 | Split sizes must match its child count | 분할 크기는 하위 항목 수와 일치해야 합니다 | index (message) | `src/bb-0.51-06.json` |
 | Split sizes must sum to 1 | 분할 크기의 합은 1이어야 합니다 | index (message) | `src/bb-0.51-06.json` |
+| Split top | 위쪽으로 분할 |  | `src/bb-0.52-templates.json` |
 | Splits for everyone | 모두를 위한 분할 화면 | SettingsView (headline) | `src/bb-0.51-06.json` |
 | Spread load | 부하 분산 | plugin account-pool (spread) | `src/bb-0.52-04.json` |
 | Squash merge | 스쿼시 병합 | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
@@ -997,15 +1006,5 @@
 | Starting terminal… | 터미널을 시작하는 중… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
 | Starting the new server | 새 서버를 시작하는 중 | server-move (text) | `src/bb-0.51-06.json` |
 | Starting the sign-in… | 로그인을 시작하는 중… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Starting thread... | 스레드를 시작하는 중… | root-compose, thread-detail (text) | `src/bb-0.51-06.json` |
-| Starting workflow | 워크플로 시작 중 | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
-| Starting... | 시작하는 중… | thread-detail (text) | `src/bb-0.51-06.json` |
-| Starting… | 시작하는 중… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-06.json` |
-| state — open, closed, merged | 상태 — open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
-| Status | 상태 | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
-| Status unavailable | 상태를 사용할 수 없음 | MachineSettingsView (text) | `src/bb-0.51-06.json` |
-| Stay until limit | 한도까지 유지 | plugin account-pool (stay) | `src/bb-0.52-04.json` |
-| Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb가 중지되거나 이 플러그인을 꺼도 켜진 상태로 유지됩니다. 제거하면 꺼집니다. | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Steer | 끼어들기 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Invalid custom theme name | 잘못된 사용자 지정 테마 이름 | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 잘못된 diff 비교 대상 | index (text) | `src/bb-0.51-03.json` |
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | 잘못된 문서 링크입니다. 보관소와 Markdown 또는 HTML 경로가 필요합니다. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | 잘못된 Git 브랜치 이름 | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
@@ -256,6 +257,9 @@
 | Machine ids whose rows are collapsed. | 행이 접혀 있는 머신 ID입니다. | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Machine information | 머신 정보 | MachineSettingsView (title) | `src/bb-0.51-04.json` |
 | Machine is no longer paired. | 머신이 더 이상 페어링되어 있지 않습니다. | MachineSettingsView (text) | `src/bb-0.51-04.json` |
+| Machine is paused | 머신이 일시 중지됨 |  | `src/bb-0.52-templates.json` |
+| Machine is pausing… | 머신 일시 중지 중… |  | `src/bb-0.52-templates.json` |
+| Machine is resuming… | 머신 재개 중… |  | `src/bb-0.52-templates.json` |
 | Machine maintenance | 머신 유지 관리 | MachineSettingsView (aria-label) | `src/bb-0.51-04.json` |
 | Machine name | 머신 이름 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | 머신 이름 또는 ID(기본값은 서버 또는 첫 번째 온라인 머신) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1011,9 +1015,5 @@
 | Plugin not found. | 플러그인을 찾을 수 없습니다. | ToolsView (message) | `src/bb-0.51-05.json` |
 | Plugin pages | 플러그인 페이지 | CommandPaletteBody (group) | `src/bb-0.51-05.json` |
 | Plugin publishing skill | 플러그인 게시 스킬 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Plugin removal failed | 플러그인 제거 실패 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin removed from bb | bb에서 플러그인 제거됨 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin returned an unexpected createSideChat response. | 플러그인이 예상하지 못한 createSideChat 응답을 반환했습니다. | plugin side-chat (text) | `src/bb-0.51-09.json` |
-| Plugin RPC request failed | 플러그인 RPC 요청 실패 | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

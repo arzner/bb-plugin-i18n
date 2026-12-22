@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Invalid diff target | Destino de diff inválido | index (text) | `src/bb-0.51-03.json` |
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | Link de Documentos inválido. Esperado um cofre e um caminho Markdown ou HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | Nome de branch Git inválido | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | Diretório superior inválido. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
@@ -256,6 +257,9 @@
 | Machine ids whose rows are collapsed. | IDs das máquinas cujas linhas estão recolhidas. | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Machine information | Informações da máquina | MachineSettingsView (title) | `src/bb-0.51-04.json` |
 | Machine is no longer paired. | A máquina não está mais pareada. | MachineSettingsView (text) | `src/bb-0.51-04.json` |
+| Machine is paused | A máquina está pausada |  | `src/bb-0.52-templates.json` |
+| Machine is pausing… | A máquina está sendo pausada… |  | `src/bb-0.52-templates.json` |
+| Machine is resuming… | A máquina está sendo retomada… |  | `src/bb-0.52-templates.json` |
 | Machine maintenance | Manutenção da máquina | MachineSettingsView (aria-label) | `src/bb-0.51-04.json` |
 | Machine name | Nome da máquina | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | Nome ou ID da máquina (por padrão, o servidor ou a primeira máquina online) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1011,9 +1015,5 @@
 | Plugin not found. | Plugin não encontrado. | ToolsView (message) | `src/bb-0.51-05.json` |
 | Plugin pages | Páginas de plugins | CommandPaletteBody (group) | `src/bb-0.51-05.json` |
 | Plugin publishing skill | Habilidade de publicação de plugins | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Plugin removal failed | Falha ao remover o plugin | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin removed from bb | Plugin removido do bb | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin returned an unexpected createSideChat response. | O plugin retornou uma resposta inesperada de createSideChat. | plugin side-chat (text) | `src/bb-0.51-09.json` |
-| Plugin RPC request failed | Falha na requisição RPC do plugin | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

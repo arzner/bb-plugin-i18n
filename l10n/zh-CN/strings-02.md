@@ -416,6 +416,7 @@
 | Default branch | 默认分支 | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Default is bundled and always first; several add a picker to the composer. | 默认预设为内置且始终排在第一位；有多个预设时会在输入框中添加选择器。 | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | Default machine | 默认机器 | plugin tasks (text) | `src/bb-0.51-11.json` |
+| Default mode | 默认模式 |  | `src/bb-0.52-templates.json` |
 | Default notifications | 默认通知 | plugin push-notifications (label) | `src/bb-0.51-10.json` |
 | Default shortcut | 默认快捷键 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Default shortcut for Close focused chat pane | “关闭当前聊天窗格”的默认快捷键 |  | `src/bb-0.51-02.json` |
@@ -1009,6 +1010,5 @@
 | Failed to update thread. | 无法更新对话。 | index (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to update Viewed. | 无法更新“已查看”。 | plugin git (text) | `src/bb-0.51-02.json` |
 | Failed to upload attachment. | 无法上传附件。 | index (errorMessage) | `src/bb-0.51-06.json` |
-| Failed tool: | 工具失败： | thread-detail (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

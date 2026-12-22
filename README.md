@@ -415,9 +415,11 @@ machine "Open workspace in QA" is "{name} thread limit", not "Open
 workspace in {name}"; "QA section actions" of a machine "QA section" is
 not the actions of a section "QA"). A name that is also one of the hint's
 own words stands there twice ("Collapse section section" of a section
-named "section"): where no template reads both places as the name, each
-place alone is tried, from the first, also places that overlap ("Collapse
-Collapse Collapse threads" of a thread titled "Collapse Collapse"). A
+named "section"): both places at once and each place alone are tried,
+also places that overlap ("Collapse Collapse Collapse threads" of a thread
+titled "Collapse Collapse"), and the reading whose template has the most
+words of its own wins, the first of equals: "Collapse {name} section",
+not "Collapse {label}" with the name and bb's word as one label (#273). A
 name on several lines is no template's `{name}`. A hint no template
 covers that way
 stays English there. The one entry for the whole hint that does apply is
@@ -1103,7 +1105,9 @@ not tell a number from a name, so the shape has no placeholder kind.
 `npm run strings` and `npm run dict` warn about a template that no
 language's template covers and `dict/source/templates-excluded.json` does
 not exclude. That file lists the templates without a template on purpose,
-in groups, each with its reason (errors of libraries, bb 0.52.0's
+in groups, each with its reason (errors of libraries and of bb's plugin
+SDK, CSS and URLs, labels translated by an exact entry for each value bb
+puts in the slot or by templates that spell that value out, bb 0.52.0's
 templates not looked at yet, #273).
 
 ```sh
@@ -1361,7 +1365,11 @@ placeholders:
   "K" or "M" ("1.2K installs", "3.4M stars", #245); templates that spell
   the suffix read them (`{n}K installs`, `{n}M stars`, one form each: a
   thousand or a million of anything takes the plural of many), the count
-  as bb wrote it.
+  as bb wrote it. A thread's tokens are read the same way: bb writes them
+  in Intl's compact notation, lowercased, on the prompt cache's card and
+  the send button ("Compact 48k tokens before sending", "Keep all 1m
+  tokens of history", #273), so each of those sentences has three
+  templates, `{n}` with its plural forms, `{n}k` and `{n}m` with one.
 - `{name}`, `{name2}`, … match a name: text on one line, starting and
   ending with a non-space, up to the 240 characters of a whole label. bb's
   names have no common bound (an MCP connection's name runs to 80
@@ -2674,6 +2682,15 @@ section.
   machine named "Open workspace in QA" its alert as «Открыть рабочую
   область в QA is offline», as a file named "pi update available" did
   with "{name} update available" before.
+  The plain templates of a thread's screen (#273) read any label of their
+  shape that has no entry of its own, also one a developer plugin keeps
+  English on purpose (#160): the Plugin API docs' "Running & reacting"
+  reads «Выполняется: & reacting» ("Running {name}", a provider's tool
+  while it runs), Theme Preview's "Close navigation preview" «Закрыть:
+  navigation preview» ("Close {label}", a panel tab's close button). A
+  queued message's send time on a later day keeps the date as the browser
+  writes it («Отправится Dec 5 в 17:30»), and a tab's label is translated
+  in its hints only where it is one of bb's labels ("Terminal").
   A file's name (#204) is still translated when it equals a key where bb
   0.52 shows it with nothing that tells a file apart: the label of a file
   preview's tab, with its hint, in the panel's compact strip of tabs

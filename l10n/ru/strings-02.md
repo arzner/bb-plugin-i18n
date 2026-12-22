@@ -484,6 +484,7 @@
 | Default branch | Ветка по умолчанию | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.50-plugins.json` |
 | Default is bundled and always first; several add a picker to the composer. | По умолчанию — встроенный и всегда первый; несколько добавляют выбор в поле ввода. | plugin environment-modal-sandbox (text) | `src/bb-0.50-plugins.json` |
 | Default machine | Машина по умолчанию | plugin tasks (text) | `src/bb-0.50-plugins.json` |
+| Default mode | Стандартный режим |  | `src/bb-0.52-templates.json` |
 | Default notifications | Уведомления по умолчанию | plugin push-notifications (label) | `src/bb-0.50-plugins.json` |
 | Default shortcut | Сочетание клавиш по умолчанию | SettingsView (text) | `src/wave2-08.json` |
 | Default shortcut for Close focused chat pane | Горячая клавиша по умолчанию для «Закрыть текущую область чата» |  | `src/wave2-05.json` |
@@ -1010,6 +1011,5 @@
 | Failed to load remote-access status: | Не удалось загрузить статус удалённого доступа: | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Failed to load subagent activity. | Не удалось загрузить активность субагента. | thread-detail (label) | `src/bb-0.50.json` |
 | Failed to load suggestions | Не удалось загрузить подсказки | plugin composer (text) | `src/wave2-08.json` |
-| Failed to load Tailscale status: | Не удалось загрузить статус Tailscale: | plugin tailscale (text) | `src/bb-0.51.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

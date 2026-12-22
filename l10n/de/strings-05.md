@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Public on the internet (Funnel is on) | Öffentlich im Internet (Funnel ist an) | plugin tailscale (title) | `src/bb-0.51.json` |
+| Published | Veröffentlicht | ToolsView (recently-added) | `src/bb-0.50-25.json` |
+| Pull request | Pull Request | plugin github-pr-status, plugin theme-preview (label, text, title) | `src/bb-0.50-31.json` |
+| Pull request actions | Aktionen für den Pull Request | plugin github-pr-status (aria-label) | `src/bb-0.50-30.json` |
 | Pull request was not merged | Pull Request wurde nicht gemergt | plugin github-pr-status (fallback) | `src/bb-0.50-31.json` |
 | Pull request was not updated | Pull Request wurde nicht aktualisiert | plugin github-pr-status (fallback) | `src/bb-0.50-31.json` |
 | Pull requests | Pull Requests | plugin github-pr-status, plugin github (text, label, mobileTitle +1) | `src/bb-0.50-31.json` |
@@ -398,6 +402,7 @@
 | Result | Ergebnis | plugin workflows (text) | `src/bb-0.50-35.json` |
 | Results pagination | Seitennavigation der Ergebnisse | plugin automations (aria-label) | `src/bb-0.50-28.json` |
 | Resume | Fortsetzen | MachineRenameDialog, plugin git, thread-detail (text, label) | `src/bb-0.50-15.json` |
+| Resume after bb restarted | Nach dem Neustart von bb fortsetzen |  | `src/bb-0.52-templates.json` |
 | Resume automation | Automatisierung fortsetzen | plugin automations (label) | `src/bb-0.50-28.json` |
 | Resume company logos | Firmenlogos fortsetzen |  | `src/bb-0.50-12.json` |
 | Resume interrupted threads after a restart | Unterbrochene Threads nach einem Neustart fortsetzen | SettingsView (aria-label, label) | `src/bb-0.50-21.json` |
@@ -1002,10 +1007,5 @@
 | Skill not found. | Skill nicht gefunden. | plugin skills (message) | `src/bb-0.50-26.json` |
 | Skills | *same as English* | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.50-21.json` |
 | Skills options | Skill-Optionen |  | `src/bb-0.50-13.json` |
-| Skip | Überspringen | SidebarUpdatesBadge (text) | `src/bb-0.51.json` |
-| Skip attachments and open task | Anhänge überspringen und Aufgabe öffnen | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Skip notifications for the thread you're viewing | Keine Benachrichtigungen für den Thread, den du gerade ansiehst |  | `src/bb-0.50-21.json` |
-| Skip this version | Diese Version überspringen | SettingsView (label) | `src/bb-0.50-21.json` |
-| Skipped | Übersprungen | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.50-19.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

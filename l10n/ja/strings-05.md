@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Source code, issues, and releases for the bb project. | bb プロジェクトのソースコード、Issue、リリース。 | SettingsView (description) | `src/bb-0.51-05.json` |
+| Source files in the file preview and plugin views. | ファイルプレビューとプラグインのビューに表示されるソースファイル。 | PluginChoiceSettings (description) | `src/bb-0.51-05.json` |
+| Source not found. Check the marketplace listing. | ソースが見つかりません。マーケットプレイスの掲載情報を確認してください。 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Source profile | 取り込み元のプロファイル | SettingsView (aria-label) | `src/bb-0.51-05.json` |
+| Source unavailable. Try again. | ソースを利用できません。もう一度お試しください。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Spawned agent | エージェントを起動しました | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
 | Spawning agent | エージェントを起動中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Spawns a new worktree | 新しいワークツリーを作成 | plugin tasks (aria-label, text) | `src/bb-0.51-09.json` |
@@ -14,8 +19,12 @@
 | Speed | 速度 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-05.json` |
 | Spend control | 支出の管理 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
 | Split | 分割 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-03.json` |
+| Split bottom | 下に分割 |  | `src/bb-0.52-templates.json` |
+| Split left | 左に分割 |  | `src/bb-0.52-templates.json` |
+| Split right | 右に分割 |  | `src/bb-0.52-templates.json` |
 | Split sizes must match its child count | 分割サイズの数は子の数と一致する必要があります | index (message) | `src/bb-0.51-05.json` |
 | Split sizes must sum to 1 | 分割サイズの合計は1である必要があります | index (message) | `src/bb-0.51-05.json` |
+| Split top | 上に分割 |  | `src/bb-0.52-templates.json` |
 | Splits for everyone | すべての人に分割表示を | SettingsView (headline) | `src/bb-0.51-05.json` |
 | Spread load | 負荷を分散 | plugin account-pool (spread) | `src/bb-0.52-03.json` |
 | Squash merge | スカッシュマージ | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
@@ -567,6 +576,7 @@
 | Type your own answer… | 自分の回答を入力… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/bb-0.51-06.json` |
 | Ultra | *kept in English on purpose* | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/bb-0.51-06.json` |
 | Ultrafast | *kept in English on purpose* | plugin provider-codex (label) | `src/bb-0.51-10.json` |
+| Ultrafast mode | Ultrafast モード |  | `src/bb-0.52-templates.json` |
 | Unable to check for updates. You can still download the latest APK. | アップデートを確認できません。最新の APK は引き続きダウンロードできます。 |  | `src/bb-0.51-06.json` |
 | Unable to read clipboard. Use your keyboard’s Paste action. | クリップボードを読み取れません。キーボードの貼り付け操作を使ってください。 | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
 | Unarchive | アーカイブ解除 | index, thread-detail, thread-unarchive-button (label, text) | `src/bb-0.51-06.json` |

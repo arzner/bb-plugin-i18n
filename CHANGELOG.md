@@ -3,6 +3,52 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.80 (bb 0.52.0)
+
+- Templates for the labels of a thread's screen that bb 0.52.0 builds
+  around a number or a name, in all nine languages (#273, tier 1, the
+  first part): the hints of a queued message's buttons ("Delete queued
+  message 2", "Steer queued message 2 when ready"), its sender and
+  attachments, the toast and the dialog of a send time ("Sending tomorrow
+  at 17:30", a row for "Sends" + "today at 17:30"), the prompt cache's
+  card and the send button with a thread's tokens ("Compact 48k tokens
+  before sending", "Keep all 950 tokens of history", the count as bb
+  writes it, with "k" or "m"), a plugin's form for an agent's request, the
+  workflows' and the background work's labels ("Stop background agent:
+  …", "Output of …"), the to-do card, the queue's status ("Scheduled for
+  Tomorrow 5:30 PM", "Held by … · …"), a long output's preview ("Preview
+  of 12,345 characters. …"), images and files in the timeline ("Copy path
+  for …", "Open … in editor"), the checkout's label ("main (empty)",
+  "detached 21332a9"), the composer's model menu, microphone and
+  attachments ("Turn on … to use this model", "Attachment only (3
+  files)"), the question card's answer field ("<label> answer"), the
+  thread search palette's filter and sort, the panel's tabs ("Close …",
+  "… tab actions") and a provider's tool while it runs ("Running …", next
+  to "Ran {name}"). Names, paths, times and counts stay as bb wrote them;
+  bb's own label in a slot that holds one is translated ("Terminal tab
+  actions").
+- Exact entries for the values bb puts in a slot: a dragged tab's drop
+  zones ("Split left", …), a paused cloud machine's card ("Machine is
+  paused", …), a turn retried after bb restarted ("Resume after bb
+  restarted") and the model menu's only service tier ("Default mode",
+  "Ultrafast mode").
+- `dict/source/templates-excluded.json`: 267 of bb 0.52.0's 549 tier 1
+  templates leave the group "Not looked at yet": 81 have a template now,
+  the others go to groups with their reason (an exact entry for each
+  value, templates that spell a helper's value out, the approval card's
+  data, text bb writes into the composer or the terminal, a thread's
+  fallback title, errors of bb's plugin SDK, of its own invariants and of
+  the panel layout library, CSS, URLs and ids). The other 282 (Settings,
+  Plugins, machines, the server's move, the first-run guide) are the next
+  part of #273.
+- A hint with a name a person gave ("Collapse section section" of a
+  section named "section") is read by the template with the most words of
+  its own among the readings of the name, not by the first that puts the
+  name back: a general "Collapse {label}" no longer takes it from
+  "Collapse {name} section".
+- Glossaries: the prompt cache, a thread's tokens, a queued message's
+  number, a send time, the drop zones of a tab.
+
 ## 0.12.79 (bb 0.52.0)
 
 - `npm run strings` reads the descriptions of bb's built-in commands from

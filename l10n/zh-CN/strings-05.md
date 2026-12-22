@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ran tool run\_command | 已运行工具 run\_command |  | `src/bb-0.51-04.json` |
+| Ran tool search\_web | 已运行工具 search\_web |  | `src/bb-0.51-04.json` |
+| Ran tool view\_file | 已运行工具 view\_file |  | `src/bb-0.51-04.json` |
+| Ran tool: | 已运行工具： | thread-detail (text) | `src/bb-0.52-01.json` |
 | Ran web search: | 已运行网页搜索： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Ran workflow: | 已运行工作流： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Rate limited | 已触发速率限制 | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
@@ -329,6 +333,7 @@
 | Result | 结果 | plugin workflows (text) | `src/bb-0.51-11.json` |
 | Results pagination | 结果分页 | plugin automations (aria-label) | `src/bb-0.51-04.json` |
 | Resume | 恢复 | MachineRenameDialog, plugin git, thread-detail (text, label) | `src/bb-0.51-07.json` |
+| Resume after bb restarted | bb 重启后继续 |  | `src/bb-0.52-templates.json` |
 | Resume automation | 恢复自动化 | plugin automations (label) | `src/bb-0.51-04.json` |
 | Resume company logos | 恢复公司 Logo 动画 |  | `src/bb-0.51-04.json` |
 | Resume interrupted threads after a restart | 重启后恢复被中断的对话 | SettingsView (aria-label, label) | `src/bb-0.51-12.json` |
@@ -981,9 +986,13 @@
 | Speed | 速度 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-07.json` |
 | Spend control | 支出控制 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
 | Split | 分栏 | plugin git, plugin theme-preview (text, label) | `src/bb-0.51-11.json` |
+| Split bottom | 向下拆分 |  | `src/bb-0.52-templates.json` |
 | Split diff view | 并排差异视图 |  | `src/bb-0.51-04.json` |
+| Split left | 向左拆分 |  | `src/bb-0.52-templates.json` |
+| Split right | 向右拆分 |  | `src/bb-0.52-templates.json` |
 | Split sizes must match its child count | 分屏尺寸数量必须与其子项数量一致 | index (message) | `src/bb-0.51-06.json` |
 | Split sizes must sum to 1 | 分屏尺寸之和必须为 1 | index (message) | `src/bb-0.51-06.json` |
+| Split top | 向上拆分 |  | `src/bb-0.52-templates.json` |
 | Splits for everyone | 人人可用的分屏 | SettingsView (headline) | `src/bb-0.51-13.json` |
 | Spread load | 分散负载 | plugin account-pool (spread) | `src/bb-0.52-04.json` |
 | Squash merge | Squash 合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
@@ -997,14 +1006,5 @@
 | Squash merging pull request | 正在 Squash 合并 Pull Request | plugin github-pr-status (squash) | `src/bb-0.51-09.json` |
 | Squash-merge check incomplete; counts may include already-merged commits. | Squash 合并检查不完整；计数可能包含已合并的提交。 | plugin git (text) | `src/bb-0.51-04.json` |
 | Stacked diff view | 堆叠差异视图 |  | `src/bb-0.51-04.json` |
-| Stale worktrees | 过时的工作树 | plugin automations (label) | `src/bb-0.51-04.json` |
-| Star | 收藏 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Star current draft | 收藏当前草稿 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Star draft | 收藏草稿 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Star on GitHub | 在 GitHub 上加星标 | plugin github-star (text) | `src/bb-0.51-09.json` |
-| Star prompt | 收藏提示词 | plugin prompt-library (aria-label, title) | `src/bb-0.51-09.json` |
-| Starred | 已收藏 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
-| Start | 开始 | plugin github (text) | `src/bb-0.51-09.json` |
-| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 在后台为环境的仓库获取 origin（没有 origin 时获取唯一的远程仓库），每个仓库每 30 秒最多一次。刷新后的分支通过 branches 提供。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin RPC request failed | Falló la solicitud RPC del plugin | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
+| Plugin safe mode is off | El modo seguro de plugins está desactivado | index (text) | `src/bb-0.51-05.json` |
+| Plugin safe mode is on | El modo seguro de plugins está activado | index (text) | `src/bb-0.51-05.json` |
+| Plugin settings | Ajustes del plugin | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
 | Plugin source | Origen del plugin | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 | Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Plugin que dibuja el campo de entrada del cuadro de mensaje: una clave de plugin como bb--composer/composer, o \_\_automatic\_\_ para el primer cuadro de mensaje de un plugin que hayas instalado y luego el plugin Composer incluido. Una clave de plugin cuyo plugin esté desactivado o desinstalado se comporta como \_\_automatic\_\_. Sin ningún plugin de cuadro de mensaje activado, no se muestra ningún cuadro de mensaje. | index (text) | `src/bb-0.51-05.json` |
 | Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | Plugin que muestra la lista de hilos de la barra lateral, o \_\_automatic\_\_ para el primer plugin de lista de hilos instalado distinto del incluido thread-list/thread-list, con este como alternativa. El valor heredado \_\_builtin\_\_ equivale a thread-list/thread-list. Una clave de plugin cuyo plugin esté desactivado o desinstalado se comporta como \_\_automatic\_\_. | index (text) | `src/bb-0.51-05.json` |
@@ -417,6 +421,7 @@
 | Result | Resultado | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Results pagination | Paginación de resultados | plugin automations (aria-label) | `src/bb-0.52-04.json` |
 | Resume | Reanudar | MachineRenameDialog, plugin git, thread-detail (text, label) | `src/bb-0.51-05.json` |
+| Resume after bb restarted | Reanudar tras el reinicio de bb |  | `src/bb-0.52-templates.json` |
 | Resume automation | Reanudar automatización | plugin automations (label) | `src/bb-0.52-04.json` |
 | Resume interrupted threads after a restart | Reanudar hilos interrumpidos tras un reinicio | SettingsView (aria-label, label) | `src/bb-0.51-05.json` |
 | Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward. | Reanuda los hilos interrumpidos por una actualización, un fallo o un reinicio, y cuenta al agente qué se cortó. Los mensajes en cola se envían después. | SettingsView (description) | `src/bb-0.51-05.json` |
@@ -949,8 +954,12 @@
 | Speed | Velocidad | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
 | Spend control | Control del gasto | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Split | Dividido | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
+| Split bottom | Dividir abajo |  | `src/bb-0.52-templates.json` |
+| Split left | Dividir a la izquierda |  | `src/bb-0.52-templates.json` |
+| Split right | Dividir a la derecha |  | `src/bb-0.52-templates.json` |
 | Split sizes must match its child count | Los tamaños de la división deben coincidir con su número de hijos | index (message) | `src/bb-0.51-06.json` |
 | Split sizes must sum to 1 | Los tamaños de la división deben sumar 1 | index (message) | `src/bb-0.51-06.json` |
+| Split top | Dividir arriba |  | `src/bb-0.52-templates.json` |
 | Splits for everyone | Divisiones para todos | SettingsView (headline) | `src/bb-0.51-06.json` |
 | Spread load | Repartir la carga | plugin account-pool (spread) | `src/bb-0.52-04.json` |
 | Squash merge | Fusión con squash | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
@@ -1001,14 +1010,5 @@
 | Status | Estado | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
 | Status unavailable | Estado no disponible | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 | Stay until limit | Hasta el límite | plugin account-pool (stay) | `src/bb-0.52-04.json` |
-| Stays on if bb stops or this plugin is turned off. Remove turns it off. | Sigue activo si bb se detiene o se desactiva este plugin. Quitar lo desactiva. | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Steer | Guiar | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
-| Steer current run (Enter) | Guiar la ejecución actual (Intro) |  | `core.json` |
-| Steer failed | No se pudo guiar | thread-detail (text) | `src/bb-0.51-06.json` |
-| Steer pending | Guía pendiente | thread-detail (text) | `src/bb-0.51-06.json` |
-| Steer when ready | Guiar cuando esté listo | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Steer when ready (Enter) | Guiar cuando esté listo (Intro) |  | `core.json` |
-| Stop | Detener | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
-| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | Detiene los agentes que llevan inactivos este tiempo para liberar memoria. Los hilos conservan su historial y siguen con tu próximo mensaje. Se comprueba cada 5 minutos. | SettingsView (description) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin removal failed | Falha ao remover o plugin | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin removed from bb | Plugin removido do bb | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin returned an unexpected createSideChat response. | O plugin retornou uma resposta inesperada de createSideChat. | plugin side-chat (text) | `src/bb-0.51-09.json` |
+| Plugin RPC request failed | Falha na requisição RPC do plugin | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
 | Plugin safe mode is off | O modo seguro de plugins está desativado | index (text) | `src/bb-0.51-05.json` |
 | Plugin safe mode is on | O modo seguro de plugins está ativado | index (text) | `src/bb-0.51-05.json` |
 | Plugin settings | Ajustes do plugin | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
@@ -418,6 +422,7 @@
 | Result | Resultado | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Results pagination | Paginação dos resultados | plugin automations (aria-label) | `src/bb-0.52-04.json` |
 | Resume | Retomar | MachineRenameDialog, plugin git, thread-detail (text, label) | `src/bb-0.51-05.json` |
+| Resume after bb restarted | Retomar depois que o bb reiniciou |  | `src/bb-0.52-templates.json` |
 | Resume automation | Retomar automação | plugin automations (label) | `src/bb-0.52-04.json` |
 | Resume interrupted threads after a restart | Retomar conversas interrompidas após reiniciar | SettingsView (aria-label, label) | `src/bb-0.51-05.json` |
 | Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward. | Retomar conversas interrompidas por uma atualização, falha ou reinício e dizer ao agente o que foi cortado. As mensagens na fila são enviadas depois. | SettingsView (description) | `src/bb-0.51-05.json` |
@@ -953,8 +958,12 @@
 | Speed | Velocidade | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
 | Spend control | Controle de gastos | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Split | Dividido | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
+| Split bottom | Dividir abaixo |  | `src/bb-0.52-templates.json` |
+| Split left | Dividir à esquerda |  | `src/bb-0.52-templates.json` |
+| Split right | Dividir à direita |  | `src/bb-0.52-templates.json` |
 | Split sizes must match its child count | Os tamanhos da divisão devem corresponder ao número de filhos | index (message) | `src/bb-0.51-06.json` |
 | Split sizes must sum to 1 | Os tamanhos da divisão devem somar 1 | index (message) | `src/bb-0.51-06.json` |
+| Split top | Dividir acima |  | `src/bb-0.52-templates.json` |
 | Splits for everyone | Divisões para todos | SettingsView (headline) | `src/bb-0.51-06.json` |
 | Spread load | Dividir carga | plugin account-pool (spread) | `src/bb-0.52-04.json` |
 | Squash merge | Mesclar com squash | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
@@ -997,15 +1006,5 @@
 | Starting terminal… | Iniciando terminal… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
 | Starting the new server | Iniciando o novo servidor | server-move (text) | `src/bb-0.51-06.json` |
 | Starting the sign-in… | Iniciando o login… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Starting thread... | Iniciando conversa... | root-compose, thread-detail (text) | `src/bb-0.51-06.json` |
-| Starting workflow | Iniciando fluxo de trabalho | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
-| Starting... | Iniciando... | thread-detail (text) | `src/bb-0.51-06.json` |
-| Starting… | Iniciando… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-06.json` |
-| state — open, closed, merged | status — open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
-| Status | *same as English* | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
-| Status unavailable | Status indisponível | MachineSettingsView (text) | `src/bb-0.51-06.json` |
-| Stay until limit | Até o limite | plugin account-pool (stay) | `src/bb-0.52-04.json` |
-| Stays on if bb stops or this plugin is turned off. Remove turns it off. | Continua ativo se o bb parar ou este plugin for desativado. Remover o desativa. | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Steer | Guiar | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

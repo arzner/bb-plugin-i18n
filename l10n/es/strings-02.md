@@ -146,6 +146,7 @@
 | Default branch | Rama predeterminada | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Default is bundled and always first; several add a picker to the composer. | El predeterminado viene incluido y siempre va primero; varios añaden un selector al cuadro de mensaje. | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | Default machine | Máquina por defecto | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Default mode | Modo por defecto |  | `src/bb-0.52-templates.json` |
 | Default notifications | Notificaciones por defecto | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Default shortcut | Atajo por defecto | SettingsView (text) | `src/bb-0.51-02.json` |
 | Default shortcut left unbound: also used by | Atajo por defecto sin asignar: también lo usa | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1011,6 +1012,5 @@
 | Invalid custom theme name | Nombre de tema personalizado no válido | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | Destino de diff no válido | index (text) | `src/bb-0.51-03.json` |
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | Enlace de Documentos no válido. Se esperaba una bóveda y una ruta Markdown o HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
-| Invalid git branch name | Nombre de rama de git no válido | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

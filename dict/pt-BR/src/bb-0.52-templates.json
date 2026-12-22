@@ -1,0 +1,42 @@
+[
+  {
+    "en": "Split left",
+    "pt-BR": "Dividir à esquerda"
+  },
+  {
+    "en": "Split right",
+    "pt-BR": "Dividir à direita"
+  },
+  {
+    "en": "Split top",
+    "pt-BR": "Dividir acima"
+  },
+  {
+    "en": "Split bottom",
+    "pt-BR": "Dividir abaixo"
+  },
+  {
+    "en": "Machine is paused",
+    "pt-BR": "A máquina está pausada"
+  },
+  {
+    "en": "Machine is pausing…",
+    "pt-BR": "A máquina está sendo pausada…"
+  },
+  {
+    "en": "Machine is resuming…",
+    "pt-BR": "A máquina está sendo retomada…"
+  },
+  {
+    "en": "Resume after bb restarted",
+    "pt-BR": "Retomar depois que o bb reiniciou"
+  },
+  {
+    "en": "Default mode",
+    "pt-BR": "Modo padrão"
+  },
+  {
+    "en": "Ultrafast mode",
+    "pt-BR": "Modo Ultrafast"
+  }
+]

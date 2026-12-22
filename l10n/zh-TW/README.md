@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4811 |
+| translated | 4821 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 271 |
+| templates | 398 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 96 |
+| sentences translated as one unit | 100 |
 | window titles | 40 |
 
 ## Strings
@@ -69,10 +69,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Couldn't load surrounding context. |
-| [2](strings-02.md) | Couldn't load tasks | Invalid custom theme name |
-| [3](strings-03.md) | Invalid diff target | Plugin RPC request failed |
-| [4](strings-04.md) | Plugin safe mode is off | Steer |
-| [5](strings-05.md) | Steer current run (Enter) | ⚡ agent |
+| [2](strings-02.md) | Couldn't load tasks | Interrupted workflow: |
+| [3](strings-03.md) | Invalid custom theme name | Plugin publishing skill |
+| [4](strings-04.md) | Plugin removal failed | Starting the sign-in… |
+| [5](strings-05.md) | Starting thread... | ⚡ agent |
 
 ## Templates
 
@@ -359,6 +359,133 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | No plugins match "`{name}`" with these filters. | 在這些篩選條件下沒有與「`{name}`」相符的外掛。 |
 | Delete "`{name}`" from its current location? This cannot be undone. | 要從目前位置刪除「`{name}`」嗎？此操作無法復原。 |
 | `{n}` plugins listed. Adding a marketplace installs nothing. | 已列出 `{n}` 個外掛。新增外掛市集不會安裝任何內容。 |
+| Change when queued message `{n}` sends | 變更已排入佇列的訊息 `{n}` 的傳送時間 |
+| Delete queued message `{n}` | 刪除已排入佇列的訊息 `{n}` |
+| Edit queued message `{n}` | 編輯已排入佇列的訊息 `{n}` |
+| Editing queued message `{n}` | 正在編輯已排入佇列的訊息 `{n}` |
+| Reorder queued message `{n}` | 調整已排入佇列的訊息 `{n}` 的順序 |
+| Send queued message `{n}` now | 立即傳送已排入佇列的訊息 `{n}` |
+| Steer queued message `{n}` when ready | 就緒時以已排入佇列的訊息 `{n}` 引導 |
+| Queued message `{n}` actions | 已排入佇列的訊息 `{n}` 的動作 |
+| From `{name}` | 來自 `{name}` |
+| `{n}` attachment<br>`{n}` attachments | `{n}` 個附件 |
+| Sending today at `{name}` | 將於今天 `{name}` 傳送 |
+| Sending tomorrow at `{name}` | 將於明天 `{name}` 傳送 |
+| Sending `{name}` at `{name2}` | 將於 `{name}` `{name2}` 傳送 |
+| Local time · `{name}` | 當地時間 · `{name}` |
+| Local time · `{name}` (`{name2}`) | 當地時間 · `{name}`（`{name2}`） |
+| Compact `{n}` tokens before sending | 傳送前壓縮 `{n}` 個 token |
+| Compact `{n}`k tokens before sending | 傳送前壓縮 `{n}`k token |
+| Compact `{n}`m tokens before sending | 傳送前壓縮 `{n}`m token |
+| Keep all `{n}` tokens of history | 保留完整歷史（`{n}` 個 token） |
+| Keep all `{n}`k tokens of history | 保留完整歷史（`{n}`k token） |
+| Keep all `{n}`m tokens of history | 保留完整歷史（`{n}`m token） |
+| Compact `{n}` | 壓縮 `{n}` |
+| Compact `{n}`k | 壓縮 `{n}`k |
+| Compact `{n}`m | 壓縮 `{n}`m |
+| Compact `{n}` tokens, then send (Enter) | 壓縮 `{n}` 個 token 後傳送（Enter） |
+| Compact `{n}`k tokens, then send (Enter) | 壓縮 `{n}`k token 後傳送（Enter） |
+| Compact `{n}`m tokens, then send (Enter) | 壓縮 `{n}`m token 後傳送（Enter） |
+| Send with all `{n}` tokens. | 連同全部 `{n}` 個 token 傳送。 |
+| Send with all `{n}`k tokens. | 連同全部 `{n}`k token 傳送。 |
+| Send with all `{n}`m tokens. | 連同全部 `{n}`m token 傳送。 |
+| Prompt cache expired: compacting `{n}` tokens before sending | 提示快取已過期：傳送前將壓縮 `{n}` 個 token |
+| Prompt cache expired: compacting `{n}`k tokens before sending | 提示快取已過期：傳送前將壓縮 `{n}`k token |
+| Prompt cache expired: compacting `{n}`m tokens before sending | 提示快取已過期：傳送前將壓縮 `{n}`m token |
+| Prompt cache expired: keeping all `{n}` tokens | 提示快取已過期：保留全部 `{n}` 個 token |
+| Prompt cache expired: keeping all `{n}`k tokens | 提示快取已過期：保留全部 `{n}`k token |
+| Prompt cache expired: keeping all `{n}`m tokens | 提示快取已過期：保留全部 `{n}`m token |
+| The next send keeps all `{n}` tokens. Click to compact first | 下次傳送將保留全部 `{n}` 個 token。按一下即可先壓縮 |
+| The next send keeps all `{n}`k tokens. Click to compact first | 下次傳送將保留全部 `{n}`k token。按一下即可先壓縮 |
+| The next send keeps all `{n}`m tokens. Click to compact first | 下次傳送將保留全部 `{n}`m token。按一下即可先壓縮 |
+| The prompt cache expired. The next send compacts `{n}` tokens first. Click to keep full history | 提示快取已過期。下次傳送會先壓縮 `{n}` 個 token。按一下即可保留完整歷史 |
+| The prompt cache expired. The next send compacts `{n}`k tokens first. Click to keep full history | 提示快取已過期。下次傳送會先壓縮 `{n}`k token。按一下即可保留完整歷史 |
+| The prompt cache expired. The next send compacts `{n}`m tokens first. Click to keep full history | 提示快取已過期。下次傳送會先壓縮 `{n}`m token。按一下即可保留完整歷史 |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}` tokens, which is slower and costs more. | 此對話閒置的時間超過提示快取的效期，因此你的下一則訊息會重新處理全部 `{n}` 個 token，速度較慢且費用較高。 |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}`k tokens, which is slower and costs more. | 此對話閒置的時間超過提示快取的效期，因此你的下一則訊息會重新處理全部 `{n}`k token，速度較慢且費用較高。 |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}`m tokens, which is slower and costs more. | 此對話閒置的時間超過提示快取的效期，因此你的下一則訊息會重新處理全部 `{n}`m token，速度較慢且費用較高。 |
+| Asked by the agent through `{name}` | 代理程式透過 `{name}` 提問 |
+| Requested by `{name}` | 由 `{name}` 請求 |
+| Loading the `{name}` form | 正在載入 `{name}` 表單 |
+| Waiting for `{name}` to load. | 正在等待 `{name}` 載入。 |
+| `{name}` didn't load. | `{name}` 未能載入。 |
+| Choose a plugin to show `{name}` | 選擇用來顯示 `{name}` 的外掛程式 |
+| Show `{name}` with | 顯示 `{name}` 時使用 |
+| Collapse workflow `{name}` | 收合工作流程「`{name}`」 |
+| Workflow: `{name}` | 工作流程：`{name}` |
+| Collapse `{n}` workflow<br>Collapse `{n}` workflows | 收合 `{n}` 個工作流程 |
+| `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | `{n}` 個工作流程正在執行。顯示全部 |
+| `{n}`/`{n2}` agents | `{n}`/`{n2}` 個代理程式 |
+| Background agent: `{name}` | 背景代理程式：`{name}` |
+| Background agent: `{name}` · Model `{name2}` | 背景代理程式：`{name}` · 模型 `{name2}` |
+| Background command: `{name}` | 背景命令：`{name}` |
+| Background script: `{name}` | 背景指令碼：`{name}` |
+| Stop background agent: `{name}` | 停止背景代理程式：`{name}` |
+| Stop background command: `{name}` | 停止背景命令：`{name}` |
+| Stop background script: `{name}` | 停止背景指令碼：`{name}` |
+| What `{name}` is doing | `{name}` 正在做什麼 |
+| Output of `{name}` | `{name}` 的輸出 |
+| Model: `{name}` | 模型：`{name}` |
+| To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | 待辦清單：已完成 `{n}`/`{n2}` 項 |
+| `{n}`/`{n2}` complete | 已完成 `{n}`/`{n2}` |
+| `{n}`/`{n2}` steps done | 已完成 `{n}`/`{n2}` 步 |
+| Retry failed turn from {label} | 重試 {label} 失敗的回合 |
+| Scheduled for {label} | 已排程於 {label} |
+| Scheduled for Tomorrow `{name}` | 已排程於明天 `{name}` |
+| Tomorrow `{name}` | 明天 `{name}` |
+| Held by `{name}` · {message} | 由 `{name}` 暫留 · {message} |
+| Waiting for `{name}` to be ready | 正在等待 `{name}` 就緒 |
+| Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | 已變更 `{n}` 個對話的負責人 |
+| Show `{n}` more line<br>Show `{n}` more lines | 再顯示 `{n}` 行 |
+| Preview of `{n}` character. The full output loads when this finishes.<br>Preview of `{n}` characters. The full output loads when this finishes. | 預覽 `{n}` 個字元。完成後將載入完整輸出。 |
+| Preview of `{n}` character. The full output exceeds the detail response limit.<br>Preview of `{n}` characters. The full output exceeds the detail response limit. | 預覽 `{n}` 個字元。完整輸出超出詳細回應的上限。 |
+| Preview of `{n}` character. The full output is no longer available because its retention period ended.<br>Preview of `{n}` characters. The full output is no longer available because its retention period ended. | 預覽 `{n}` 個字元。完整輸出的保留期已結束，無法再檢視。 |
+| Loading the full output (`{n}` character)…<br>Loading the full output (`{n}` characters)… | 正在載入完整輸出（`{n}` 個字元）… |
+| Failed to load the full output (`{n}` character).<br>Failed to load the full output (`{n}` characters). | 無法載入完整輸出（`{n}` 個字元）。 |
+| `{n}` character<br>`{n}` characters | `{n}` 個字元 |
+| Generated image: `{name}` | 已生成圖片：`{name}` |
+| Viewed image: `{name}` | 已檢視圖片：`{name}` |
+| Open image preview: `{name}` | 開啟圖片預覽：`{name}` |
+| Open `{name}` in full screen preview | 在全螢幕預覽中開啟 `{name}` |
+| Copy path for `{name}` | 複製 `{name}` 的路徑 |
+| Open `{name}` in editor | 在編輯器中開啟 `{name}` |
+| `{name}` has no changes to expand | `{name}` 沒有可展開的變更 |
+| `{name}` image preview | `{name}` 的圖片預覽 |
+| Open with `{name}` | 用 `{name}` 開啟 |
+| Open in `{name}` | 在 `{name}` 中開啟 |
+| Open in editor (`{name}`) | 在編輯器中開啟（`{name}`） |
+| detached `{name}` | 分離的 `{name}` |
+| `{name}` (empty) | `{name}`（空） |
+| Unknown checkout: {message} | 未知工作副本：{message} |
+| `{name}` disconnected | `{name}` 已中斷連線 |
+| Could not load models for `{name}`. | 無法載入 `{name}` 的模型。 |
+| `{name}` (current thread) | `{name}`（目前對話） |
+| Provider, model and reasoning (`{name}`) | 提供者、模型和推理（`{name}`） |
+| Turn on {label} to use this model | 開啟「{label}」以使用此模型 |
+| Turn off {label} to use this model | 關閉「{label}」以使用此模型 |
+| Not available with {label} set to {label2} | 「{label}」設為「{label2}」時無法使用 |
+| Microphone `{n}` | 麥克風 `{n}` |
+| Attachment only (`{n}` file)<br>Attachment only (`{n}` files) | 僅附件（`{n}` 個檔案） |
+| Attachment only (`{name}`) | 僅附件（`{name}`） |
+| Failed to attach: `{name}` | 無法附加：`{name}` |
+| Failed to attach `{name}`: {message} | 無法附加 `{name}`：{message} |
+| `{name}` answer | 回答：`{name}` |
+| Filter and sort: {label}, {label2} | 篩選和排序：{label}，{label2} |
+| Filter and sort: {label}, {label2}, ascending | 篩選和排序：{label}，{label2}，遞增 |
+| Filter and sort: {label}, {label2}, descending | 篩選和排序：{label}，{label2}，遞減 |
+| {label}, ascending. Sort descending | {label}，遞增。改為遞減排序 |
+| {label}, descending. Sort ascending | {label}，遞減。改為遞增排序 |
+| Use `{name}`+Enter to open in split. Use Escape to return to commands. | 按 `{name}`+Enter 在分割畫面中開啟。按 Escape 返回命令。 |
+| {label} (Esc) | {label}（Esc） |
+| Switch to `{name}` | 切換到 `{name}` |
+| Close {label} | 關閉{label} |
+| {label} tab actions | 「{label}」分頁的動作 |
+| `{name}` tab actions | 「`{name}`」分頁的動作 |
+| Collapse {label} | 收合{label} |
+| Thread details: {label} | 對話詳細資訊：{label} |
+| Thread: `{name}` | 對話：`{name}` |
+| `{n}`+ results | `{n}`+ 個結果 |
+| Running `{name}` | 正在執行 `{name}` |
 
 ## Hints with the name their place shows
 
@@ -626,6 +753,10 @@ Lines of the English column are spellings of the same sentence.
 | Hub │ accepting │ · │ \[…\] │ in flight · used by │ no machines | 中樞 │ 正在接受要求 │ · │ \[…\] │ 個要求處理中 · │ 沒有機器使用 | Account Pooler: the hub line before any machine uses the hub (bb writes "no machines" in the machines' place) (#330) |
 | Hub │ not accepting │ · │ \[…\] │ in flight · used by │ no machines | 中樞 │ 未接受要求 │ · │ \[…\] │ 個要求處理中 · │ 沒有機器使用 | Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330) |
 | Open the │ \[…\] │ sign-in page | 開啟 │ \[…\] │ 登入頁面 | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
+| Sends │ today at `{name}` | 將於 │ 今天 `{name}` 傳送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
+| Sends │ tomorrow at `{name}` | 將於 │ 明天 `{name}` 傳送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
+| Sends │ `{name}` at `{name2}` | 將於 │ `{name}` `{name2}` 傳送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
+| Always show │ \[…\] │ with | 一律在顯示 │ \[…\] │ 時使用 | a directive's plugin menu: the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

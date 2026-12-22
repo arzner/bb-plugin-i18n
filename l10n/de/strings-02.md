@@ -438,6 +438,7 @@
 | Default branch | Standard-Branch | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.50-30.json` |
 | Default is bundled and always first; several add a picker to the composer. | Der Standard ist integriert und steht immer an erster Stelle; mehrere fügen dem Eingabefeld eine Auswahl hinzu. | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
 | Default machine | Standard-Rechner | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Default mode | Standardmodus |  | `src/bb-0.52-templates.json` |
 | Default notifications | Standard-Benachrichtigungen | plugin push-notifications (label) | `src/bb-0.50-37.json` |
 | Default shortcut | Standard-Tastenkürzel | SettingsView (text) | `src/bb-0.50-20.json` |
 | Default shortcut for Close focused chat pane | Standard-Tastenkürzel für „Fokussierten Chatbereich schließen“ |  | `src/bb-0.50-07.json` |
@@ -1009,6 +1010,5 @@
 | Failed to send queued message | Nachricht aus der Warteschlange konnte nicht gesendet werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
 | Failed to send queued message. | Nachricht aus der Warteschlange konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to start git action | Git-Aktion konnte nicht gestartet werden | plugin git (text) | `src/bb-0.50-30.json` |
-| Failed to start terminal. | Terminal konnte nicht gestartet werden. | thread-and-compose (errorMessage, fallbackMessage) | `src/bb-0.50-22.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

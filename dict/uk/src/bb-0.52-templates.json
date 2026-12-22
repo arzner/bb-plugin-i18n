@@ -1,0 +1,42 @@
+[
+  {
+    "en": "Split left",
+    "uk": "Розділити: ліворуч"
+  },
+  {
+    "en": "Split right",
+    "uk": "Розділити: праворуч"
+  },
+  {
+    "en": "Split top",
+    "uk": "Розділити: зверху"
+  },
+  {
+    "en": "Split bottom",
+    "uk": "Розділити: знизу"
+  },
+  {
+    "en": "Machine is paused",
+    "uk": "Машину призупинено"
+  },
+  {
+    "en": "Machine is pausing…",
+    "uk": "Машина призупиняється…"
+  },
+  {
+    "en": "Machine is resuming…",
+    "uk": "Машина відновлює роботу…"
+  },
+  {
+    "en": "Resume after bb restarted",
+    "uk": "Продовжити після перезапуску bb"
+  },
+  {
+    "en": "Default mode",
+    "uk": "Типовий режим"
+  },
+  {
+    "en": "Ultrafast mode",
+    "uk": "Режим Ultrafast"
+  }
+]

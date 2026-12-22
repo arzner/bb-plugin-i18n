@@ -1,0 +1,42 @@
+[
+  {
+    "en": "Split left",
+    "zh-TW": "向左分割"
+  },
+  {
+    "en": "Split right",
+    "zh-TW": "向右分割"
+  },
+  {
+    "en": "Split top",
+    "zh-TW": "向上分割"
+  },
+  {
+    "en": "Split bottom",
+    "zh-TW": "向下分割"
+  },
+  {
+    "en": "Machine is paused",
+    "zh-TW": "機器已暫停"
+  },
+  {
+    "en": "Machine is pausing…",
+    "zh-TW": "機器正在暫停…"
+  },
+  {
+    "en": "Machine is resuming…",
+    "zh-TW": "機器正在繼續…"
+  },
+  {
+    "en": "Resume after bb restarted",
+    "zh-TW": "bb 重新啟動後繼續"
+  },
+  {
+    "en": "Default mode",
+    "zh-TW": "預設模式"
+  },
+  {
+    "en": "Ultrafast mode",
+    "zh-TW": "Ultrafast 模式"
+  }
+]

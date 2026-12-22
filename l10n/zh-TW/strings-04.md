@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin removal failed | 移除外掛失敗 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin removed from bb | 已從 bb 中移除外掛 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin returned an unexpected createSideChat response. | 外掛傳回了非預期的 createSideChat 回應。 | plugin side-chat (text) | `src/bb-0.51-09.json` |
+| Plugin RPC request failed | 外掛 RPC 請求失敗 | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
 | Plugin safe mode is off | 外掛安全模式已關閉 | index (text) | `src/bb-0.51-05.json` |
 | Plugin safe mode is on | 外掛安全模式已開啟 | index (text) | `src/bb-0.51-05.json` |
 | Plugin settings | 外掛設定 | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
@@ -418,6 +422,7 @@
 | Result | 結果 | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Results pagination | 結果分頁 | plugin automations (aria-label) | `src/bb-0.52-04.json` |
 | Resume | 繼續 | MachineRenameDialog, plugin git, thread-detail (text, label) | `src/bb-0.51-05.json` |
+| Resume after bb restarted | bb 重新啟動後繼續 |  | `src/bb-0.52-templates.json` |
 | Resume automation | 繼續自動化 | plugin automations (label) | `src/bb-0.52-04.json` |
 | Resume interrupted threads after a restart | 重新啟動後繼續被中斷的對話 | SettingsView (aria-label, label) | `src/bb-0.51-05.json` |
 | Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward. | 繼續因更新、當機或重新啟動而中斷的對話，並告訴代理程式哪些內容被打斷。之後再傳送已排入佇列的訊息。 | SettingsView (description) | `src/bb-0.51-05.json` |
@@ -953,8 +958,12 @@
 | Speed | 速度 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
 | Spend control | 支出控制 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 | Split | 分欄檢視 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
+| Split bottom | 向下分割 |  | `src/bb-0.52-templates.json` |
+| Split left | 向左分割 |  | `src/bb-0.52-templates.json` |
+| Split right | 向右分割 |  | `src/bb-0.52-templates.json` |
 | Split sizes must match its child count | 分割畫面尺寸數量必須與其子項數量一致 | index (message) | `src/bb-0.51-06.json` |
 | Split sizes must sum to 1 | 分割畫面尺寸之和必須為 1 | index (message) | `src/bb-0.51-06.json` |
+| Split top | 向上分割 |  | `src/bb-0.52-templates.json` |
 | Splits for everyone | 人人可用的分割畫面 | SettingsView (headline) | `src/bb-0.51-06.json` |
 | Spread load | 分散負載 | plugin account-pool (spread) | `src/bb-0.52-04.json` |
 | Squash merge | Squash 合併 | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
@@ -997,15 +1006,5 @@
 | Starting terminal… | 正在啟動終端機… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
 | Starting the new server | 正在啟動新伺服器 | server-move (text) | `src/bb-0.51-06.json` |
 | Starting the sign-in… | 正在開始登入… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Starting thread... | 正在啟動對話… | root-compose, thread-detail (text) | `src/bb-0.51-06.json` |
-| Starting workflow | 正在啟動工作流程 | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
-| Starting... | 正在啟動… | thread-detail (text) | `src/bb-0.51-06.json` |
-| Starting… | 正在啟動… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-06.json` |
-| state — open, closed, merged | 狀態 — open、closed、merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
-| Status | 狀態 | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
-| Status unavailable | 狀態無法使用 | MachineSettingsView (text) | `src/bb-0.51-06.json` |
-| Stay until limit | 用到限額為止 | plugin account-pool (stay) | `src/bb-0.52-04.json` |
-| Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb 停止或此外掛關閉後仍會保持開啟。按一下「移除」可將其關閉。 | plugin tailscale (text) | `src/bb-0.51-10.json` |
-| Steer | 引導 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

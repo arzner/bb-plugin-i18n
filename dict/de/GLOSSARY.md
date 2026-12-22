@@ -831,3 +831,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | Google AI Ultra plan (a model provider) | „Tarif Google AI Ultra“: the product's name kept as written, not coupled |
 | &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | „OpenAI (Abo für ChatGPT)“, „Kimi Code (Abo)“: „Abo“ as in „Mit einem Abo angemeldet“, the names as written and not coupled; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | „Nur Code-Modus“, „Code und direkt“, „Nur direkte Tools“ |
+
+## A thread's screen: queue, prompt cache, background work (#273)
+
+| English | de |
+|---|---|
+| prompt cache | Prompt-Cache: „Prompt-Cache abgelaufen: …“ |
+| &lt;n&gt; tokens of a thread's history, the count as bb writes it ("950", "12k", "1m") | „950 Tokens“, „12k Tokens“: after "k" or "m" the plural, one form |
+| queued message &lt;n&gt; | „Nachricht 2 in der Warteschlange“, „Nachricht 2 aus der Warteschlange löschen“ |
+| Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | „Wird heute um 17:30 gesendet“, „… am Dec 5 um …“ |
+| Split left, right, top, bottom (a dragged tab's drop zones, next to "Move left": „Nach links“) | „Links teilen“, „Rechts teilen“, „Oben teilen“, „Unten teilen“ |
+| Click to … (a tooltip's hint) | „Zum … klicken“, as „Zum Einklappen klicken“ |

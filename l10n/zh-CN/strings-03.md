@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed tool: | 工具失败： | thread-detail (text) | `src/bb-0.52-01.json` |
 | Failed turn | 失败的轮次 | thread-detail (ariaLabel) | `src/bb-0.52-01.json` |
 | Failed workflow: | 工作流失败： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Failed · try again | 失败 · 重试 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
@@ -807,6 +808,9 @@
 | Machine ids whose rows are collapsed. | 已折叠行的机器 ID。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Machine information | 机器信息 | MachineSettingsView (title) | `src/bb-0.51-07.json` |
 | Machine is no longer paired. | 机器已不再配对。 | MachineSettingsView (text) | `src/bb-0.51-07.json` |
+| Machine is paused | 机器已暂停 |  | `src/bb-0.52-templates.json` |
+| Machine is pausing… | 机器正在暂停… |  | `src/bb-0.52-templates.json` |
+| Machine is resuming… | 机器正在恢复… |  | `src/bb-0.52-templates.json` |
 | Machine maintenance | 机器维护 | MachineSettingsView (aria-label) | `src/bb-0.51-07.json` |
 | Machine name | 机器名称 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-07.json` |
 | Machine name or id (defaults to the server, or first online machine) | 机器名称或 ID（默认为服务器或第一台在线机器） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1007,9 +1011,5 @@
 | Move server here | 将服务器迁移到这里 | MachineRenameDialog, SettingsView (text, label) | `src/bb-0.51-07.json` |
 | Move steps | 迁移步骤 | ServerMoveOverlayController (aria-label) | `src/bb-0.51-12.json` |
 | Move the bb server to another machine from Settings → Machines, and export or import server data with bb server. | 在“设置 → 机器”中将 bb 服务器迁移到另一台机器，并使用 bb server 导出或导入服务器数据。 | SettingsView (description) | `src/bb-0.51-12.json` |
-| Move the server to | 将服务器迁移到 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| Move to project | 移到项目 | plugin tasks (aria-label, text) | `src/bb-0.51-11.json` |
-| Move to project… | 移到项目… | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
-| Move to section | 移到分区 | plugin thread-list (label, title) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

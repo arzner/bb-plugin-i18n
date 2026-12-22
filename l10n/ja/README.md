@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4872 |
+| translated | 4882 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 266 |
+| templates | 393 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 96 |
+| sentences translated as one unit | 100 |
 | window titles | 40 |
 
 ## Strings
@@ -69,10 +69,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Could not revoke that device. |
-| [2](strings-02.md) | Could not save the keys. | Install Tailscale on this server's machi… |
-| [3](strings-03.md) | Install the bb app on your phone: | Plan ready for review |
-| [4](strings-04.md) | Plan review | Source unavailable. Try again. |
-| [5](strings-05.md) | Spawned agent | ⚡ agent |
+| [2](strings-02.md) | Could not save the keys. | Install Tailscale on the machine running… |
+| [3](strings-03.md) | Install Tailscale on this server's machi… | Plan |
+| [4](strings-04.md) | Plan and track work in BB, delegate task… | Source code |
+| [5](strings-05.md) | Source code, issues, and releases for th… | ⚡ agent |
 
 ## Templates
 
@@ -354,6 +354,133 @@ of the same label. ja has no plural forms: a translation is a single line.
 | No plugins match "`{name}`" with these filters. | これらのフィルターで「`{name}`」に一致するプラグインはありません。 |
 | Delete "`{name}`" from its current location? This cannot be undone. | 「`{name}`」を現在の場所から削除しますか？この操作は取り消せません。 |
 | `{n}` plugins listed. Adding a marketplace installs nothing. | `{n}`件のプラグインが掲載されています。マーケットプレイスを追加しても何もインストールされません。 |
+| Change when queued message `{n}` sends | キュー内のメッセージ`{n}`の送信時刻を変更 |
+| Delete queued message `{n}` | キュー内のメッセージ`{n}`を削除 |
+| Edit queued message `{n}` | キュー内のメッセージ`{n}`を編集 |
+| Editing queued message `{n}` | キュー内のメッセージ`{n}`を編集中 |
+| Reorder queued message `{n}` | キュー内のメッセージ`{n}`を並べ替え |
+| Send queued message `{n}` now | キュー内のメッセージ`{n}`を今すぐ送信 |
+| Steer queued message `{n}` when ready | 準備ができたらキュー内のメッセージ`{n}`で割り込み |
+| Queued message `{n}` actions | キュー内のメッセージ`{n}`の操作 |
+| From `{name}` | 送信元：`{name}` |
+| `{n}` attachment<br>`{n}` attachments | `{n}`件の添付ファイル |
+| Sending today at `{name}` | 今日 `{name}` に送信します |
+| Sending tomorrow at `{name}` | 明日 `{name}` に送信します |
+| Sending `{name}` at `{name2}` | `{name}` `{name2}` に送信します |
+| Local time · `{name}` | ローカル時間 · `{name}` |
+| Local time · `{name}` (`{name2}`) | ローカル時間 · `{name}`（`{name2}`） |
+| Compact `{n}` tokens before sending | 送信前に`{n}`トークンを圧縮 |
+| Compact `{n}`k tokens before sending | 送信前に`{n}`kトークンを圧縮 |
+| Compact `{n}`m tokens before sending | 送信前に`{n}`mトークンを圧縮 |
+| Keep all `{n}` tokens of history | 履歴をすべて保持（`{n}`トークン） |
+| Keep all `{n}`k tokens of history | 履歴をすべて保持（`{n}`kトークン） |
+| Keep all `{n}`m tokens of history | 履歴をすべて保持（`{n}`mトークン） |
+| Compact `{n}` | `{n}`を圧縮 |
+| Compact `{n}`k | `{n}`kを圧縮 |
+| Compact `{n}`m | `{n}`mを圧縮 |
+| Compact `{n}` tokens, then send (Enter) | `{n}`トークンを圧縮してから送信（Enter） |
+| Compact `{n}`k tokens, then send (Enter) | `{n}`kトークンを圧縮してから送信（Enter） |
+| Compact `{n}`m tokens, then send (Enter) | `{n}`mトークンを圧縮してから送信（Enter） |
+| Send with all `{n}` tokens. | `{n}`トークンをすべて保持したまま送信します。 |
+| Send with all `{n}`k tokens. | `{n}`kトークンをすべて保持したまま送信します。 |
+| Send with all `{n}`m tokens. | `{n}`mトークンをすべて保持したまま送信します。 |
+| Prompt cache expired: compacting `{n}` tokens before sending | プロンプトキャッシュの期限切れ：送信前に`{n}`トークンを圧縮 |
+| Prompt cache expired: compacting `{n}`k tokens before sending | プロンプトキャッシュの期限切れ：送信前に`{n}`kトークンを圧縮 |
+| Prompt cache expired: compacting `{n}`m tokens before sending | プロンプトキャッシュの期限切れ：送信前に`{n}`mトークンを圧縮 |
+| Prompt cache expired: keeping all `{n}` tokens | プロンプトキャッシュの期限切れ：`{n}`トークンをすべて保持 |
+| Prompt cache expired: keeping all `{n}`k tokens | プロンプトキャッシュの期限切れ：`{n}`kトークンをすべて保持 |
+| Prompt cache expired: keeping all `{n}`m tokens | プロンプトキャッシュの期限切れ：`{n}`mトークンをすべて保持 |
+| The next send keeps all `{n}` tokens. Click to compact first | 次回の送信では`{n}`トークンをすべて保持します。クリックすると先に圧縮します |
+| The next send keeps all `{n}`k tokens. Click to compact first | 次回の送信では`{n}`kトークンをすべて保持します。クリックすると先に圧縮します |
+| The next send keeps all `{n}`m tokens. Click to compact first | 次回の送信では`{n}`mトークンをすべて保持します。クリックすると先に圧縮します |
+| The prompt cache expired. The next send compacts `{n}` tokens first. Click to keep full history | プロンプトキャッシュの期限が切れました。次回の送信では先に`{n}`トークンを圧縮します。クリックすると履歴をすべて保持します |
+| The prompt cache expired. The next send compacts `{n}`k tokens first. Click to keep full history | プロンプトキャッシュの期限が切れました。次回の送信では先に`{n}`kトークンを圧縮します。クリックすると履歴をすべて保持します |
+| The prompt cache expired. The next send compacts `{n}`m tokens first. Click to keep full history | プロンプトキャッシュの期限が切れました。次回の送信では先に`{n}`mトークンを圧縮します。クリックすると履歴をすべて保持します |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}` tokens, which is slower and costs more. | このスレッドはプロンプトキャッシュの有効期間を過ぎて待機していたため、次のメッセージでは`{n}`トークンすべてを再処理します。処理が遅くなり、コストも増えます。 |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}`k tokens, which is slower and costs more. | このスレッドはプロンプトキャッシュの有効期間を過ぎて待機していたため、次のメッセージでは`{n}`kトークンすべてを再処理します。処理が遅くなり、コストも増えます。 |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}`m tokens, which is slower and costs more. | このスレッドはプロンプトキャッシュの有効期間を過ぎて待機していたため、次のメッセージでは`{n}`mトークンすべてを再処理します。処理が遅くなり、コストも増えます。 |
+| Asked by the agent through `{name}` | エージェントが `{name}` を通じて質問しています |
+| Requested by `{name}` | `{name}` からのリクエスト |
+| Loading the `{name}` form | `{name}` のフォームを読み込み中 |
+| Waiting for `{name}` to load. | `{name}` の読み込みを待っています。 |
+| `{name}` didn't load. | `{name}` を読み込めませんでした。 |
+| Choose a plugin to show `{name}` | `{name}` を表示するプラグインを選択 |
+| Show `{name}` with | `{name}` の表示に使う |
+| Collapse workflow `{name}` | ワークフロー「`{name}`」を折りたたむ |
+| Workflow: `{name}` | ワークフロー：`{name}` |
+| Collapse `{n}` workflow<br>Collapse `{n}` workflows | `{n}`件のワークフローを折りたたむ |
+| `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | `{n}`件のワークフローを実行中。すべて表示 |
+| `{n}`/`{n2}` agents | エージェント `{n}`/`{n2}` |
+| Background agent: `{name}` | バックグラウンドエージェント：`{name}` |
+| Background agent: `{name}` · Model `{name2}` | バックグラウンドエージェント：`{name}` · モデル `{name2}` |
+| Background command: `{name}` | バックグラウンドコマンド：`{name}` |
+| Background script: `{name}` | バックグラウンドスクリプト：`{name}` |
+| Stop background agent: `{name}` | バックグラウンドエージェントを停止：`{name}` |
+| Stop background command: `{name}` | バックグラウンドコマンドを停止：`{name}` |
+| Stop background script: `{name}` | バックグラウンドスクリプトを停止：`{name}` |
+| What `{name}` is doing | `{name}` の実行内容 |
+| Output of `{name}` | `{name}` の出力 |
+| Model: `{name}` | モデル：`{name}` |
+| To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | ToDo リスト：`{n2}`件中`{n}`件完了 |
+| `{n}`/`{n2}` complete | `{n}`/`{n2}` 完了 |
+| `{n}`/`{n2}` steps done | `{n}`/`{n2}` ステップ完了 |
+| Retry failed turn from {label} | {label} に失敗したターンを再試行 |
+| Scheduled for {label} | {label} に予定 |
+| Scheduled for Tomorrow `{name}` | 明日 `{name}` に予定 |
+| Tomorrow `{name}` | 明日 `{name}` |
+| Held by `{name}` · {message} | `{name}` が保留中 · {message} |
+| Waiting for `{name}` to be ready | `{name}` の準備完了を待機中 |
+| Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | `{n}`件のスレッドの担当者が変わりました |
+| Show `{n}` more line<br>Show `{n}` more lines | あと`{n}`行を表示 |
+| Preview of `{n}` character. The full output loads when this finishes.<br>Preview of `{n}` characters. The full output loads when this finishes. | `{n}`文字のプレビューです。完了すると出力全体を読み込みます。 |
+| Preview of `{n}` character. The full output exceeds the detail response limit.<br>Preview of `{n}` characters. The full output exceeds the detail response limit. | `{n}`文字のプレビューです。出力全体が詳細レスポンスの上限を超えています。 |
+| Preview of `{n}` character. The full output is no longer available because its retention period ended.<br>Preview of `{n}` characters. The full output is no longer available because its retention period ended. | `{n}`文字のプレビューです。保存期間が終了したため、出力全体はもう利用できません。 |
+| Loading the full output (`{n}` character)…<br>Loading the full output (`{n}` characters)… | 出力全体を読み込み中（`{n}`文字）… |
+| Failed to load the full output (`{n}` character).<br>Failed to load the full output (`{n}` characters). | 出力全体を読み込めませんでした（`{n}`文字）。 |
+| `{n}` character<br>`{n}` characters | `{n}`文字 |
+| Generated image: `{name}` | 生成された画像：`{name}` |
+| Viewed image: `{name}` | 表示した画像：`{name}` |
+| Open image preview: `{name}` | 画像プレビューを開く：`{name}` |
+| Open `{name}` in full screen preview | `{name}` を全画面プレビューで開く |
+| Copy path for `{name}` | `{name}` のパスをコピー |
+| Open `{name}` in editor | `{name}` をエディターで開く |
+| `{name}` has no changes to expand | `{name}` に展開できる変更はありません |
+| `{name}` image preview | `{name}` の画像プレビュー |
+| Open with `{name}` | `{name}` で開く |
+| Open in `{name}` | `{name}` で開く |
+| Open in editor (`{name}`) | エディターで開く（`{name}`） |
+| detached `{name}` | 切り離された `{name}` |
+| `{name}` (empty) | `{name}`（空） |
+| Unknown checkout: {message} | 不明な作業コピー：{message} |
+| `{name}` disconnected | `{name}` が切断されました |
+| Could not load models for `{name}`. | `{name}` のモデルを読み込めませんでした。 |
+| `{name}` (current thread) | `{name}`（現在のスレッド） |
+| Provider, model and reasoning (`{name}`) | プロバイダー、モデル、推論（`{name}`） |
+| Turn on {label} to use this model | このモデルを使うには「{label}」をオンにしてください |
+| Turn off {label} to use this model | このモデルを使うには「{label}」をオフにしてください |
+| Not available with {label} set to {label2} | 「{label}」が「{label2}」のときは使用できません |
+| Microphone `{n}` | マイク `{n}` |
+| Attachment only (`{n}` file)<br>Attachment only (`{n}` files) | 添付ファイルのみ（`{n}`ファイル） |
+| Attachment only (`{name}`) | 添付ファイルのみ（`{name}`） |
+| Failed to attach: `{name}` | 添付できませんでした：`{name}` |
+| Failed to attach `{name}`: {message} | `{name}` を添付できませんでした：{message} |
+| `{name}` answer | 回答：`{name}` |
+| Filter and sort: {label}, {label2} | 絞り込みと並べ替え：{label}、{label2} |
+| Filter and sort: {label}, {label2}, ascending | 絞り込みと並べ替え：{label}、{label2}、昇順 |
+| Filter and sort: {label}, {label2}, descending | 絞り込みと並べ替え：{label}、{label2}、降順 |
+| {label}, ascending. Sort descending | {label}、昇順。降順に並べ替え |
+| {label}, descending. Sort ascending | {label}、降順。昇順に並べ替え |
+| Use `{name}`+Enter to open in split. Use Escape to return to commands. | `{name}`+Enter で分割して開きます。Escape でコマンドに戻ります。 |
+| {label} (Esc) | {label}（Esc） |
+| Switch to `{name}` | `{name}` に切り替え |
+| Close {label} | {label}を閉じる |
+| {label} tab actions | タブ「{label}」の操作 |
+| `{name}` tab actions | タブ「`{name}`」の操作 |
+| Collapse {label} | {label}を折りたたむ |
+| Thread details: {label} | スレッドの詳細：{label} |
+| Thread: `{name}` | スレッド：`{name}` |
+| `{n}`+ results | `{n}`件以上の結果 |
+| Running `{name}` | `{name}` を実行中 |
 
 ## Hints with the name their place shows
 
@@ -620,6 +747,10 @@ Lines of the English column are spellings of the same sentence.
 | Hub │ accepting │ · │ `{n}` │ in flight · used by │ no machines | ハブ │ 受付中 │ · │ `{n}`件処理中 │ · │ 使用マシンなし | Account Pooler: the hub line before any machine uses the hub (bb writes "no machines" in the machines' place) (#330) |
 | Hub │ not accepting │ · │ `{n}` │ in flight · used by │ no machines | ハブ │ 受付停止中 │ · │ `{n}`件処理中 │ · │ 使用マシンなし | Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330) |
 | Open the │ \[…\] │ sign-in page | ∅ │ \[…\] │ にサインイン | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
+| Sends │ today at `{name}` | 送信予定： │ 今日 `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
+| Sends │ tomorrow at `{name}` | 送信予定： │ 明日 `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
+| Sends │ `{name}` at `{name2}` | 送信予定： │ `{name}` `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
+| Always show │ \[…\] │ with | 常に │ \[…\] │ の表示に使う | a directive's plugin menu: the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

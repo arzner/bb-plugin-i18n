@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Invalid git branch name | Nombre de rama de git no válido | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | Directorio superior no válido. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | Directorio raíz no válido. | plugin-frontend (text) | `src/bb-0.51-03.json` |
 | Invalid source. Check the marketplace listing. | Origen no válido. Revisa la ficha del marketplace. | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -254,6 +255,9 @@
 | Machine ids whose rows are collapsed. | IDs de máquinas cuyas filas están contraídas. | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Machine information | Información de la máquina | MachineSettingsView (title) | `src/bb-0.51-04.json` |
 | Machine is no longer paired. | La máquina ya no está vinculada. | MachineSettingsView (text) | `src/bb-0.51-04.json` |
+| Machine is paused | La máquina está en pausa |  | `src/bb-0.52-templates.json` |
+| Machine is pausing… | La máquina se está pausando… |  | `src/bb-0.52-templates.json` |
+| Machine is resuming… | La máquina se está reanudando… |  | `src/bb-0.52-templates.json` |
 | Machine maintenance | Mantenimiento de la máquina | MachineSettingsView (aria-label) | `src/bb-0.51-04.json` |
 | Machine name | Nombre de la máquina | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | Nombre o ID de la máquina (por defecto, el servidor o la primera máquina en línea) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1011,9 +1015,5 @@
 | Plugin removal failed | No se pudo quitar el plugin | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin removed from bb | Plugin quitado de bb | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin returned an unexpected createSideChat response. | El plugin devolvió una respuesta inesperada de createSideChat. | plugin side-chat (text) | `src/bb-0.51-09.json` |
-| Plugin RPC request failed | Falló la solicitud RPC del plugin | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
-| Plugin safe mode is off | El modo seguro de plugins está desactivado | index (text) | `src/bb-0.51-05.json` |
-| Plugin safe mode is on | El modo seguro de plugins está activado | index (text) | `src/bb-0.51-05.json` |
-| Plugin settings | Ajustes del plugin | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

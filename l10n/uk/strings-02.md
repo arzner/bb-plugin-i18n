@@ -146,6 +146,7 @@
 | Default branch | Типова гілка | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Default is bundled and always first; several add a picker to the composer. | Типове поле вбудоване й завжди перше; кілька полів додають вибір у поле введення. | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | Default machine | Типова машина | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Default mode | Типовий режим |  | `src/bb-0.52-templates.json` |
 | Default notifications | Типові сповіщення | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Default shortcut | Типове сполучення клавіш | SettingsView (text) | `src/bb-0.51-02.json` |
 | Default shortcut left unbound: also used by | Типове сполучення не призначено: його вже використовує | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1011,6 +1012,5 @@
 | Interrupted workflow: | Робочий процес перервано: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | Неприпустима назва власної теми | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | Неприпустима ціль дифу | index (text) | `src/bb-0.51-03.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Неприпустиме посилання на документ. Очікувалися сховище й шлях Markdown або HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

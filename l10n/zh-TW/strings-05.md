@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Starting thread... | 正在啟動對話… | root-compose, thread-detail (text) | `src/bb-0.51-06.json` |
+| Starting workflow | 正在啟動工作流程 | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
+| Starting... | 正在啟動… | thread-detail (text) | `src/bb-0.51-06.json` |
+| Starting… | 正在啟動… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-06.json` |
+| state — open, closed, merged | 狀態 — open、closed、merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
+| Status | 狀態 | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
+| Status unavailable | 狀態無法使用 | MachineSettingsView (text) | `src/bb-0.51-06.json` |
+| Stay until limit | 用到限額為止 | plugin account-pool (stay) | `src/bb-0.52-04.json` |
+| Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb 停止或此外掛關閉後仍會保持開啟。按一下「移除」可將其關閉。 | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Steer | 引導 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
 | Steer current run (Enter) | 引導目前執行（Enter） |  | `core.json` |
 | Steer failed | 引導失敗 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Steer pending | 引導待處理 | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -505,6 +515,7 @@
 | Type your own answer… | 輸入你自己的答案… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/bb-0.51-07.json` |
 | Ultra | *kept in English on purpose* | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/bb-0.51-07.json` |
 | Ultrafast | *kept in English on purpose* | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Ultrafast mode | Ultrafast 模式 |  | `src/bb-0.52-templates.json` |
 | Unable to check for updates. You can still download the latest APK. | 無法檢查更新。你仍然可以下載最新的 APK。 |  | `src/bb-0.51-07.json` |
 | Unable to read clipboard. Use your keyboard’s Paste action. | 無法讀取剪貼簿。請使用鍵盤的貼上操作。 | ThreadTerminalView (text) | `src/bb-0.51-07.json` |
 | Unarchive | 取消封存 | index, thread-detail, thread-unarchive-button (label, text) | `src/bb-0.51-07.json` |

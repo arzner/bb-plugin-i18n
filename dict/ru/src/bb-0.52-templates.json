@@ -1,0 +1,42 @@
+[
+  {
+    "en": "Split left",
+    "ru": "Разделить: слева"
+  },
+  {
+    "en": "Split right",
+    "ru": "Разделить: справа"
+  },
+  {
+    "en": "Split top",
+    "ru": "Разделить: сверху"
+  },
+  {
+    "en": "Split bottom",
+    "ru": "Разделить: снизу"
+  },
+  {
+    "en": "Machine is paused",
+    "ru": "Машина приостановлена"
+  },
+  {
+    "en": "Machine is pausing…",
+    "ru": "Машина приостанавливается…"
+  },
+  {
+    "en": "Machine is resuming…",
+    "ru": "Машина возобновляет работу…"
+  },
+  {
+    "en": "Resume after bb restarted",
+    "ru": "Продолжить после перезапуска bb"
+  },
+  {
+    "en": "Default mode",
+    "ru": "Стандартный режим"
+  },
+  {
+    "en": "Ultrafast mode",
+    "ru": "Режим Ultrafast"
+  }
+]

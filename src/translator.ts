@@ -5421,8 +5421,12 @@ export class Translator {
    * limit" of a machine "Open workspace in QA" is "{name} thread limit",
    * not "Open workspace in {name}"). A name that is also one of the hint's
    * own words stands there more than once ("Collapse threads threads" of a
-   * thread titled "threads"): where no template reads every place as the
-   * name, each place alone is tried, from the first. A name on several lines
+   * thread titled "threads"): every place at once and each place alone are
+   * tried, and the reading whose template has the most words of its own
+   * wins, the first of equals, as the most specific template wins anywhere
+   * (patterns.ts): "Collapse {name} section" reads "Collapse section
+   * section" of a section named "section", not "Collapse {label}" with the
+   * name and bb's word as one label (#273). A name on several lines
    * is no template's `{name}` (patterns.ts), so none puts it back: the
    * stand-in would hide its line break. A hint that does not hold the name
    * as bb wrote it is matched as it reads.
@@ -5430,15 +5434,18 @@ export class Translator {
   private wholeNameTemplate(english: string, name: string): Resolution {
     if (LINE_BREAK.test(name)) return { key: normalizeKey(english), output: null };
     let first: Resolution | null = null;
+    let best: { readonly found: Resolution; readonly words: number } | null = null;
     if (!english.includes(NAME_STAND_IN)) {
       for (const standIn of wordReadings(english, name, NAME_STAND_IN)) {
         const found = resolveValue(NO_ENTRIES, standIn, this.templates, null);
         if (found.output !== null && found.output.includes(NAME_STAND_IN)) {
-          return { ...found, output: found.output.split(NAME_STAND_IN).join(name) };
+          const words = templateWords(found.template);
+          if (best === null || words > best.words) best = { found, words };
         }
         first ??= found;
       }
     }
+    if (best !== null) return { ...best.found, output: best.found.output!.split(NAME_STAND_IN).join(name) };
     if (first !== null) return { ...first, output: null };
     const found = resolveValue(NO_ENTRIES, english, this.templates, null);
     return found.output !== null && found.output.includes(name) ? found : { ...found, output: null };
@@ -7321,6 +7328,16 @@ function childCardKind(card: Element): ChildCardKind | null {
   if (card.matches(QUESTION_CARD_SELECTOR)) return "question";
   if (card.matches(PLAN_REVIEW_CARD_SELECTOR)) return "plan";
   return card.matches(APPROVAL_CARD_SELECTOR) ? approvalKind(card) : null;
+}
+
+/**
+ * How many characters of its own a template's English has, its longest
+ * spelling's without the placeholders (`wholeNameTemplate`): the more, the
+ * more specific, as patterns.ts orders templates. 0 without a template.
+ */
+function templateWords(template: string | undefined): number {
+  if (template === undefined) return 0;
+  return Math.max(...template.split("|").map((spelling) => spelling.replace(/\{[a-z][a-z0-9]*\}/g, "").length));
 }
 
 /**

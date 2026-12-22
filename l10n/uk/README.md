@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4803 |
+| translated | 4813 |
 | kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 270 |
+| templates | 397 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 26 |
-| sentences translated as one unit | 97 |
+| sentences translated as one unit | 101 |
 | window titles | 40 |
 
 ## Strings
@@ -70,10 +70,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Couldn't load the changelog. |
-| [2](strings-02.md) | Couldn't load the installed plugin. | Invalid Docs link. Expected a vault and… |
-| [3](strings-03.md) | Invalid git branch name | Plugin safe mode is on |
-| [4](strings-04.md) | Plugin settings | Stop |
-| [5](strings-05.md) | Stop agents that have been idle this lon… | ⚡ agent |
+| [2](strings-02.md) | Couldn't load the installed plugin. | Invalid diff target |
+| [3](strings-03.md) | Invalid Docs link. Expected a vault and… | Plugin removed from bb |
+| [4](strings-04.md) | Plugin returned an unexpected createSide… | Status unavailable |
+| [5](strings-05.md) | Stay until limit | ⚡ agent |
 
 ## Templates
 
@@ -361,6 +361,133 @@ examples of the numbers it is used for.
 | No plugins match "`{name}`" with these filters. | Немає плагінів, що відповідають «`{name}`» з цими фільтрами. |
 | Delete "`{name}`" from its current location? This cannot be undone. | Видалити «`{name}`» з поточного розташування? Цю дію не можна скасувати. |
 | `{n}` plugins listed. Adding a marketplace installs nothing. | Плагінів у каталозі: `{n}`. Додавання маркетплейсу нічого не встановлює. |
+| Change when queued message `{n}` sends | Змінити час надсилання повідомлення `{n}` у черзі |
+| Delete queued message `{n}` | Видалити повідомлення `{n}` з черги |
+| Edit queued message `{n}` | Редагувати повідомлення `{n}` у черзі |
+| Editing queued message `{n}` | Редагування повідомлення `{n}` у черзі |
+| Reorder queued message `{n}` | Перемістити повідомлення `{n}` у черзі |
+| Send queued message `{n}` now | Надіслати повідомлення `{n}` з черги зараз |
+| Steer queued message `{n}` when ready | Скерувати повідомлення `{n}` з черги, коли буде готово |
+| Queued message `{n}` actions | Дії з повідомленням `{n}` у черзі |
+| From `{name}` | Від: `{name}` |
+| `{n}` attachment<br>`{n}` attachments | **1, 21, 31:** `{n}` вкладення<br>**2, 3, 4:** `{n}` вкладення<br>**0, 5, 6, 0.5:** `{n}` вкладень |
+| Sending today at `{name}` | Надішлеться сьогодні о `{name}` |
+| Sending tomorrow at `{name}` | Надішлеться завтра о `{name}` |
+| Sending `{name}` at `{name2}` | Надішлеться `{name}` о `{name2}` |
+| Local time · `{name}` | Місцевий час · `{name}` |
+| Local time · `{name}` (`{name2}`) | Місцевий час · `{name}` (`{name2}`) |
+| Compact `{n}` tokens before sending | **1, 21, 31:** Стиснути `{n}` токен перед надсиланням<br>**2, 3, 4:** Стиснути `{n}` токени перед надсиланням<br>**0, 5, 6, 0.5:** Стиснути `{n}` токенів перед надсиланням |
+| Compact `{n}`k tokens before sending | Стиснути `{n}`k токенів перед надсиланням |
+| Compact `{n}`m tokens before sending | Стиснути `{n}`m токенів перед надсиланням |
+| Keep all `{n}` tokens of history | **1, 21, 31:** Зберегти всю історію (`{n}` токен)<br>**2, 3, 4:** Зберегти всю історію (`{n}` токени)<br>**0, 5, 6, 0.5:** Зберегти всю історію (`{n}` токенів) |
+| Keep all `{n}`k tokens of history | Зберегти всю історію (`{n}`k токенів) |
+| Keep all `{n}`m tokens of history | Зберегти всю історію (`{n}`m токенів) |
+| Compact `{n}` | Стиснути `{n}` |
+| Compact `{n}`k | Стиснути `{n}`k |
+| Compact `{n}`m | Стиснути `{n}`m |
+| Compact `{n}` tokens, then send (Enter) | **1, 21, 31:** Стиснути `{n}` токен, потім надіслати (Enter)<br>**2, 3, 4:** Стиснути `{n}` токени, потім надіслати (Enter)<br>**0, 5, 6, 0.5:** Стиснути `{n}` токенів, потім надіслати (Enter) |
+| Compact `{n}`k tokens, then send (Enter) | Стиснути `{n}`k токенів, потім надіслати (Enter) |
+| Compact `{n}`m tokens, then send (Enter) | Стиснути `{n}`m токенів, потім надіслати (Enter) |
+| Send with all `{n}` tokens. | **1, 21, 31:** Надіслати з усією історією (`{n}` токен).<br>**2, 3, 4:** Надіслати з усією історією (`{n}` токени).<br>**0, 5, 6, 0.5:** Надіслати з усією історією (`{n}` токенів). |
+| Send with all `{n}`k tokens. | Надіслати з усією історією (`{n}`k токенів). |
+| Send with all `{n}`m tokens. | Надіслати з усією історією (`{n}`m токенів). |
+| Prompt cache expired: compacting `{n}` tokens before sending | Кеш промпту сплив: перед надсиланням буде стиснуто токенів: `{n}` |
+| Prompt cache expired: compacting `{n}`k tokens before sending | Кеш промпту сплив: перед надсиланням буде стиснуто токенів: `{n}`k |
+| Prompt cache expired: compacting `{n}`m tokens before sending | Кеш промпту сплив: перед надсиланням буде стиснуто токенів: `{n}`m |
+| Prompt cache expired: keeping all `{n}` tokens | **1, 21, 31:** Кеш промпту сплив: уся історія зберігається (`{n}` токен)<br>**2, 3, 4:** Кеш промпту сплив: уся історія зберігається (`{n}` токени)<br>**0, 5, 6, 0.5:** Кеш промпту сплив: уся історія зберігається (`{n}` токенів) |
+| Prompt cache expired: keeping all `{n}`k tokens | Кеш промпту сплив: уся історія зберігається (`{n}`k токенів) |
+| Prompt cache expired: keeping all `{n}`m tokens | Кеш промпту сплив: уся історія зберігається (`{n}`m токенів) |
+| The next send keeps all `{n}` tokens. Click to compact first | **1, 21, 31:** Наступне надсилання збереже всю історію (`{n}` токен). Клацни, щоб спершу стиснути<br>**2, 3, 4:** Наступне надсилання збереже всю історію (`{n}` токени). Клацни, щоб спершу стиснути<br>**0, 5, 6, 0.5:** Наступне надсилання збереже всю історію (`{n}` токенів). Клацни, щоб спершу стиснути |
+| The next send keeps all `{n}`k tokens. Click to compact first | Наступне надсилання збереже всю історію (`{n}`k токенів). Клацни, щоб спершу стиснути |
+| The next send keeps all `{n}`m tokens. Click to compact first | Наступне надсилання збереже всю історію (`{n}`m токенів). Клацни, щоб спершу стиснути |
+| The prompt cache expired. The next send compacts `{n}` tokens first. Click to keep full history | **1, 21, 31:** Кеш промпту сплив. Наступне надсилання спершу стисне історію (`{n}` токен). Клацни, щоб зберегти всю історію<br>**2, 3, 4:** Кеш промпту сплив. Наступне надсилання спершу стисне історію (`{n}` токени). Клацни, щоб зберегти всю історію<br>**0, 5, 6, 0.5:** Кеш промпту сплив. Наступне надсилання спершу стисне історію (`{n}` токенів). Клацни, щоб зберегти всю історію |
+| The prompt cache expired. The next send compacts `{n}`k tokens first. Click to keep full history | Кеш промпту сплив. Наступне надсилання спершу стисне історію (`{n}`k токенів). Клацни, щоб зберегти всю історію |
+| The prompt cache expired. The next send compacts `{n}`m tokens first. Click to keep full history | Кеш промпту сплив. Наступне надсилання спершу стисне історію (`{n}`m токенів). Клацни, щоб зберегти всю історію |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}` tokens, which is slower and costs more. | **1, 21, 31:** Тред простоював довше, ніж живе кеш промпту, тому наступне повідомлення знову опрацює всю історію (`{n}` токен): це повільніше й дорожче.<br>**2, 3, 4:** Тред простоював довше, ніж живе кеш промпту, тому наступне повідомлення знову опрацює всю історію (`{n}` токени): це повільніше й дорожче.<br>**0, 5, 6, 0.5:** Тред простоював довше, ніж живе кеш промпту, тому наступне повідомлення знову опрацює всю історію (`{n}` токенів): це повільніше й дорожче. |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}`k tokens, which is slower and costs more. | Тред простоював довше, ніж живе кеш промпту, тому наступне повідомлення знову опрацює всю історію (`{n}`k токенів): це повільніше й дорожче. |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}`m tokens, which is slower and costs more. | Тред простоював довше, ніж живе кеш промпту, тому наступне повідомлення знову опрацює всю історію (`{n}`m токенів): це повільніше й дорожче. |
+| Asked by the agent through `{name}` | Агент питає через `{name}` |
+| Requested by `{name}` | Запитано: `{name}` |
+| Loading the `{name}` form | Завантаження форми `{name}` |
+| Waiting for `{name}` to load. | Очікування завантаження `{name}`. |
+| `{name}` didn't load. | `{name}` не завантажився. |
+| Choose a plugin to show `{name}` | Обери плагін для показу `{name}` |
+| Show `{name}` with | Показувати `{name}` за допомогою |
+| Collapse workflow `{name}` | Згорнути робочий процес «`{name}`» |
+| Workflow: `{name}` | Робочий процес: `{name}` |
+| Collapse `{n}` workflow<br>Collapse `{n}` workflows | Згорнути робочі процеси (`{n}`) |
+| `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | Виконуються робочі процеси: `{n}`. Показати всі |
+| `{n}`/`{n2}` agents | Агенти: `{n}`/`{n2}` |
+| Background agent: `{name}` | Фоновий агент: `{name}` |
+| Background agent: `{name}` · Model `{name2}` | Фоновий агент: `{name}` · Модель `{name2}` |
+| Background command: `{name}` | Фонова команда: `{name}` |
+| Background script: `{name}` | Фоновий скрипт: `{name}` |
+| Stop background agent: `{name}` | Зупинити фоновий агент: `{name}` |
+| Stop background command: `{name}` | Зупинити фонову команду: `{name}` |
+| Stop background script: `{name}` | Зупинити фоновий скрипт: `{name}` |
+| What `{name}` is doing | Що робить: `{name}` |
+| Output of `{name}` | Вивід: `{name}` |
+| Model: `{name}` | Модель: `{name}` |
+| To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | Список справ: виконано `{n}` з `{n2}` |
+| `{n}`/`{n2}` complete | Виконано: `{n}`/`{n2}` |
+| `{n}`/`{n2}` steps done | Виконано кроків: `{n}`/`{n2}` |
+| Retry failed turn from {label} | Повторити невдалий хід ({label}) |
+| Scheduled for {label} | Заплановано на {label} |
+| Scheduled for Tomorrow `{name}` | Заплановано на завтра, `{name}` |
+| Tomorrow `{name}` | Завтра `{name}` |
+| Held by `{name}` · {message} | Утримує `{name}` · {message} |
+| Waiting for `{name}` to be ready | Очікування готовності `{name}` |
+| Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | Власника змінено для тредів: `{n}` |
+| Show `{n}` more line<br>Show `{n}` more lines | **1, 21, 31:** Показати ще `{n}` рядок<br>**2, 3, 4:** Показати ще `{n}` рядки<br>**0, 5, 6, 0.5:** Показати ще `{n}` рядків |
+| Preview of `{n}` character. The full output loads when this finishes.<br>Preview of `{n}` characters. The full output loads when this finishes. | Превʼю: символів `{n}`. Повний вивід завантажиться, коли це завершиться. |
+| Preview of `{n}` character. The full output exceeds the detail response limit.<br>Preview of `{n}` characters. The full output exceeds the detail response limit. | Превʼю: символів `{n}`. Повний вивід перевищує ліміт відповіді з подробицями. |
+| Preview of `{n}` character. The full output is no longer available because its retention period ended.<br>Preview of `{n}` characters. The full output is no longer available because its retention period ended. | Превʼю: символів `{n}`. Повний вивід більше недоступний: строк його зберігання сплив. |
+| Loading the full output (`{n}` character)…<br>Loading the full output (`{n}` characters)… | Завантаження повного виводу (символів: `{n}`)… |
+| Failed to load the full output (`{n}` character).<br>Failed to load the full output (`{n}` characters). | Не вдалося завантажити повний вивід (символів: `{n}`). |
+| `{n}` character<br>`{n}` characters | **1, 21, 31:** `{n}` символ<br>**2, 3, 4:** `{n}` символи<br>**0, 5, 6, 0.5:** `{n}` символів |
+| Generated image: `{name}` | Згенероване зображення: `{name}` |
+| Viewed image: `{name}` | Переглянуте зображення: `{name}` |
+| Open image preview: `{name}` | Відкрити перегляд зображення: `{name}` |
+| Open `{name}` in full screen preview | Відкрити `{name}` у повноекранному перегляді |
+| Copy path for `{name}` | Копіювати шлях: `{name}` |
+| Open `{name}` in editor | Відкрити `{name}` у редакторі |
+| `{name}` has no changes to expand | У `{name}` немає змін для показу |
+| `{name}` image preview | Перегляд зображення `{name}` |
+| Open with `{name}` | Відкрити за допомогою `{name}` |
+| Open in `{name}` | Відкрити в `{name}` |
+| Open in editor (`{name}`) | Відкрити в редакторі (`{name}`) |
+| detached `{name}` | від’єднаний `{name}` |
+| `{name}` (empty) | `{name}` (порожня) |
+| Unknown checkout: {message} | Невідома робоча копія: {message} |
+| `{name}` disconnected | `{name}` від’єднано |
+| Could not load models for `{name}`. | Не вдалося завантажити моделі `{name}`. |
+| `{name}` (current thread) | `{name}` (поточний тред) |
+| Provider, model and reasoning (`{name}`) | Провайдер, модель і міркування (`{name}`) |
+| Turn on {label} to use this model | Увімкни «{label}», щоб використовувати цю модель |
+| Turn off {label} to use this model | Вимкни «{label}», щоб використовувати цю модель |
+| Not available with {label} set to {label2} | Недоступно, коли «{label}»: {label2} |
+| Microphone `{n}` | Мікрофон `{n}` |
+| Attachment only (`{n}` file)<br>Attachment only (`{n}` files) | **1, 21, 31:** Лише вкладення (`{n}` файл)<br>**2, 3, 4:** Лише вкладення (`{n}` файли)<br>**0, 5, 6, 0.5:** Лише вкладення (`{n}` файлів) |
+| Attachment only (`{name}`) | Лише вкладення (`{name}`) |
+| Failed to attach: `{name}` | Не вдалося вкласти: `{name}` |
+| Failed to attach `{name}`: {message} | Не вдалося вкласти `{name}`: {message} |
+| `{name}` answer | Відповідь: `{name}` |
+| Filter and sort: {label}, {label2} | Фільтр і сортування: {label}, {label2} |
+| Filter and sort: {label}, {label2}, ascending | Фільтр і сортування: {label}, {label2}, за зростанням |
+| Filter and sort: {label}, {label2}, descending | Фільтр і сортування: {label}, {label2}, за спаданням |
+| {label}, ascending. Sort descending | {label}, за зростанням. Сортувати за спаданням |
+| {label}, descending. Sort ascending | {label}, за спаданням. Сортувати за зростанням |
+| Use `{name}`+Enter to open in split. Use Escape to return to commands. | Натисни `{name}`+Enter, щоб відкрити поруч. Натисни Escape, щоб повернутися до команд. |
+| {label} (Esc) | {label} (Esc) |
+| Switch to `{name}` | Перемкнутися на `{name}` |
+| Close {label} | Закрити: {label} |
+| {label} tab actions | Дії з вкладкою «{label}» |
+| `{name}` tab actions | Дії з вкладкою «`{name}`» |
+| Collapse {label} | Згорнути: {label} |
+| Thread details: {label} | Подробиці треду: {label} |
+| Thread: `{name}` | Тред: `{name}` |
+| `{n}`+ results | Результатів: `{n}`+ |
+| Running `{name}` | Виконується: `{name}` |
 
 ## Hints with the name their place shows
 
@@ -647,6 +774,10 @@ Lines of the English column are spellings of the same sentence.
 | Hub │ accepting │ · │ \[…\] │ in flight · used by │ no machines | Хаб │ приймає запити │ · │ \[…\] │ в роботі · │ жодна машина не використовує | Account Pooler: the hub line before any machine uses the hub (bb writes "no machines" in the machines' place) (#330) |
 | Hub │ not accepting │ · │ \[…\] │ in flight · used by │ no machines | Хаб │ не приймає запити │ · │ \[…\] │ в роботі · │ жодна машина не використовує | Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330) |
 | Open the │ \[…\] │ sign-in page | Увійти в │ \[…\] │ ∅ | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
+| Sends │ today at `{name}` | Надішлеться │ сьогодні о `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
+| Sends │ tomorrow at `{name}` | Надішлеться │ завтра о `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
+| Sends │ `{name}` at `{name2}` | Надішлеться │ `{name}` о `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
+| Always show │ \[…\] │ with | Завжди показувати │ \[…\] │ за допомогою | a directive's plugin menu: the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Показывать собственные запросы подтверждения Claude Code в режиме Full Access: правила permissions.ask, хуки PreToolUse, отвечающие ask, и встроенные проверки безопасности Claude Code. Если выключено, одобряется каждый запрос, и треды без присмотра никогда не ждут. Применяется со следующего хода. | plugin provider-claude-code (description) | `src/bb-0.50-plugins.json` |
+| Show Commit button | Показывать кнопку коммита | plugin git (label) | `src/wave5.json` |
+| Show Commit in the thread header and actions menu. | Показывать «Коммит» в заголовке треда и меню действий. | plugin git (description) | `src/bb-0.50-plugins.json` |
+| Show current context usage | Показывать текущее использование контекста |  | `src/wave5.json` |
+| Show details | Показать подробности | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/pi-gateways.json` |
 | Show diagnostic events | Показывать диагностические события | SettingsView, thread-detail (text, title) | `src/wave5.json` |
 | Show diff | Показать дифф | plugin git (text) | `src/bb-0.52-02.json` |
 | Show diff panel | Показать панель диффа |  | `src/wave2-01.json` |
@@ -208,9 +213,13 @@
 | Speed | Скорость | ModelReasoningMenu (aria-label, text) | `src/bb-0.50.json` |
 | Spend control | Контроль расходов | plugin provider-codex (label) | `src/bb-0.50-plugins.json` |
 | Split | Раздельно | plugin git, plugin theme-preview (text, label) | `src/bb-0.50-plugins.json` |
+| Split bottom | Разделить: снизу |  | `src/bb-0.52-templates.json` |
 | Split diff view | Разделённый дифф |  | `src/batch2.json` |
+| Split left | Разделить: слева |  | `src/bb-0.52-templates.json` |
+| Split right | Разделить: справа |  | `src/bb-0.52-templates.json` |
 | Split sizes must match its child count | Размеры разделения должны соответствовать количеству дочерних элементов | index (message) | `src/wave2-07.json` |
 | Split sizes must sum to 1 | Сумма размеров разделения должна быть равна 1 | index (message) | `src/wave2-07.json` |
+| Split top | Разделить: сверху |  | `src/bb-0.52-templates.json` |
 | Splits for everyone | Разделение областей для каждого | SettingsView (headline) | `src/wave2-07.json` |
 | Spread load | Делить нагрузку | plugin account-pool (spread) | `src/bb-0.52-04.json` |
 | Squash merge | Слияние squash | plugin github-pr-status (label) | `src/batch1.json` |
@@ -891,6 +900,7 @@
 | typeof window === "undefined" ? null : window.localStorage.getItem(storageKey), ); const \[state, setState\] = useState | *same as English* |  | `src/wave2-12.json` |
 | Ultra | Ультра | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/wave6.json` |
 | Ultrafast | *same as English* | plugin provider-codex (label) | `src/bb-0.50-plugins.json` |
+| Ultrafast mode | Режим Ultrafast |  | `src/bb-0.52-templates.json` |
 | Unable to check for updates. You can still download the latest APK. | Не удалось проверить обновления. Последний APK всё равно можно скачать. |  | `src/bb-0.50.json` |
 | Unable to read clipboard. Use your keyboard’s Paste action. | Не удалось прочитать буфер обмена. Используй вставку с клавиатуры. | ThreadTerminalView (text) | `src/bb-0.50.json` |
 | Unarchive | Из архива | index, thread-detail, thread-unarchive-button (label, text) | `core.json` |
@@ -997,15 +1007,5 @@
 | Update the bb app | Обновить приложение bb | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
 | Update the BB desktop app to open application links. | Обнови приложение BB для ПК, чтобы открывать ссылки приложений. | index (text) | `src/bb-0.50.json` |
 | Update the BB mobile app to open application links. | Обнови мобильное приложение BB, чтобы открывать ссылки приложений. | index (text) | `src/bb-0.50.json` |
-| Update this app to reconnect | Обнови это приложение, чтобы переподключиться | SettingsView (text) | `src/batch4.json` |
-| Update to | Обновить до | ToolsView (text) | `src/bb-0.50.json` |
-| Update x.y.z | Обновить до x.y.z |  | `src/wave2-11.json` |
-| Updated | Обновлено | SettingsView, plugin github, plugin theme-preview (text) | `src/bb-0.50.json` |
-| Updated at | Дата изменения | ThreadSearchPaletteMode, plugin thread-list (label) | `src/batch4.json` |
-| Updated plan | План обновлён | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (completed, text) | `src/wave2-11.json` |
-| Updated task | Задача обновлена | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
-| Updated todos | Список дел обновлён | plugin provider-claude-code (completed) | `src/bb-0.50-plugins.json` |
-| Updates | Обновления | MachineSettingsView, SidebarUpdatesBadge, index (aria-label, label, mobileTitle) | `src/batch2.json` |
-| Updates settings | Настройки обновлений |  | `src/wave6.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

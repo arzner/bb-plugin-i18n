@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Previous question | Предыдущий вопрос | app-command-metadata, thread-detail (aria-label, text) | `src/wave5.json` |
+| Previous slide | Предыдущий слайд | ToolsView (text) | `src/batch3.json` |
+| Previous tab | Предыдущая вкладка | ThreadSecondaryPanel (aria-label) | `src/wave5.json` |
+| Previous task | Предыдущая задача | plugin tasks (aria-label) | `src/wave5.json` |
 | Previous thread | Предыдущий тред | app-command-metadata (text) | `src/wave2-03.json` |
 | price not listed\* | цена не указана\* |  | `src/pi-gateways.json` |
 | price unknown | цена неизвестна |  | `src/pi-gateways.json` |
@@ -534,6 +538,7 @@
 | Result | Результат | plugin workflows (text) | `src/bb-0.50-plugins.json` |
 | Results pagination | Постраничная навигация по результатам | plugin automations (aria-label) | `src/wave2-10.json` |
 | Resume | Возобновить | MachineRenameDialog, plugin git, thread-detail (text, label) | `src/bb-0.50.json` |
+| Resume after bb restarted | Продолжить после перезапуска bb |  | `src/bb-0.52-templates.json` |
 | Resume automation | Возобновить автоматизацию | plugin automations (label) | `src/bb-0.50-plugins.json` |
 | Resume company logos | Продолжить показ логотипов |  | `src/wave2-10.json` |
 | Resume interrupted threads after a restart | Возобновлять прерванные треды после перезапуска | SettingsView (aria-label, label) | `src/bb-0.50.json` |
@@ -1002,10 +1007,5 @@
 | Show as text | Показать как текст | PluginChoiceSettings (title) | `src/bb-0.51.json` |
 | Show changed files and the merge base above the composer. | Показывать изменённые файлы и базу слияния над полем ввода. | plugin git (description) | `src/bb-0.50-plugins.json` |
 | Show changes | Показать изменения |  | `src/wave2-10.json` |
-| Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Показывать собственные запросы подтверждения Claude Code в режиме Full Access: правила permissions.ask, хуки PreToolUse, отвечающие ask, и встроенные проверки безопасности Claude Code. Если выключено, одобряется каждый запрос, и треды без присмотра никогда не ждут. Применяется со следующего хода. | plugin provider-claude-code (description) | `src/bb-0.50-plugins.json` |
-| Show Commit button | Показывать кнопку коммита | plugin git (label) | `src/wave5.json` |
-| Show Commit in the thread header and actions menu. | Показывать «Коммит» в заголовке треда и меню действий. | plugin git (description) | `src/bb-0.50-plugins.json` |
-| Show current context usage | Показывать текущее использование контекста |  | `src/wave5.json` |
-| Show details | Показать подробности | OnboardingFirstRun, SettingsView, plugin connect +2 (text, expandLabel) | `src/pi-gateways.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

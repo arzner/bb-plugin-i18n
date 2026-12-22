@@ -181,6 +181,7 @@
 | Default branch | デフォルトブランチ | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.51-07.json` |
 | Default is bundled and always first; several add a picker to the composer. | デフォルトは同梱で常に先頭です。複数あると入力欄に選択肢が追加されます。 | plugin environment-modal-sandbox (text) | `src/bb-0.51-07.json` |
 | Default machine | デフォルトのマシン | plugin tasks (text) | `src/bb-0.51-07.json` |
+| Default mode | デフォルトモード |  | `src/bb-0.52-templates.json` |
 | Default notifications | デフォルトの通知 | plugin push-notifications (label) | `src/bb-0.51-09.json` |
 | Default shortcut | デフォルトのショートカット | SettingsView (text) | `src/bb-0.51-02.json` |
 | Default shortcut left unbound: also used by | デフォルトのショートカットは未割り当てです。次でも使用中： | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1010,6 +1011,5 @@
 | Install link copied | インストールリンクをコピーしました | plugin connect (successMessage) | `src/bb-0.52-03.json` |
 | Install Tailscale | Tailscale をインストール | plugin tailscale (title) | `src/bb-0.51-08.json` |
 | Install Tailscale on the machine running this bb server, then sign in. | この bb サーバーを実行しているマシンに Tailscale をインストールしてから、サインインしてください。 | plugin tailscale (body) | `src/bb-0.51-08.json` |
-| Install Tailscale on this server's machine to reach bb over your tailnet | tailnet 経由で bb に接続するには、このサーバーのマシンに Tailscale をインストールしてください | plugin tailscale (message) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

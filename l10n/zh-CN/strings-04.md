@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Move the server to | 将服务器迁移到 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Move to project | 移到项目 | plugin tasks (aria-label, text) | `src/bb-0.51-11.json` |
+| Move to project… | 移到项目… | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
+| Move to section | 移到分区 | plugin thread-list (label, title) | `src/bb-0.51-11.json` |
 | Move to top level | 移到顶层 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Move top | 移到顶部 | workspace-route (label) | `src/bb-0.51-15.json` |
 | Move your server — experimental. | 迁移你的服务器 — 实验性。 |  | `src/bb-0.51-03.json` |
@@ -1008,9 +1012,5 @@
 | Ran tool | 已运行工具 | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.51-09.json` |
 | Ran tool manage\_task | 已运行工具 manage\_task |  | `src/bb-0.51-04.json` |
 | Ran tool read\_file | 已运行工具 read\_file |  | `src/bb-0.51-04.json` |
-| Ran tool run\_command | 已运行工具 run\_command |  | `src/bb-0.51-04.json` |
-| Ran tool search\_web | 已运行工具 search\_web |  | `src/bb-0.51-04.json` |
-| Ran tool view\_file | 已运行工具 view\_file |  | `src/bb-0.51-04.json` |
-| Ran tool: | 已运行工具： | thread-detail (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -148,6 +148,7 @@
 | Default branch | 기본 브랜치 | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Default is bundled and always first; several add a picker to the composer. | 기본값은 포함되어 있으며 항상 맨 앞에 있습니다. 여러 개가 있으면 입력창에 선택기가 추가됩니다. | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | Default machine | 기본 머신 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Default mode | 기본 모드 |  | `src/bb-0.52-templates.json` |
 | Default notifications | 기본 알림 | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Default shortcut | 기본 바로 가기 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Default shortcut left unbound: also used by | 기본 바로 가기가 지정되지 않음. 다음에서도 사용: | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1011,6 +1012,5 @@
 | Interrupted while editing | 편집 중 중단됨 |  | `core.json` |
 | Interrupted while renaming | 이름 변경 중 중단됨 |  | `core.json` |
 | Interrupted workflow: | 워크플로 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
-| Invalid custom theme name | 잘못된 사용자 지정 테마 이름 | index (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

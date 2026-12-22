@@ -1,0 +1,42 @@
+[
+  {
+    "en": "Split left",
+    "ja": "左に分割"
+  },
+  {
+    "en": "Split right",
+    "ja": "右に分割"
+  },
+  {
+    "en": "Split top",
+    "ja": "上に分割"
+  },
+  {
+    "en": "Split bottom",
+    "ja": "下に分割"
+  },
+  {
+    "en": "Machine is paused",
+    "ja": "マシンは一時停止中です"
+  },
+  {
+    "en": "Machine is pausing…",
+    "ja": "マシンを一時停止しています…"
+  },
+  {
+    "en": "Machine is resuming…",
+    "ja": "マシンを再開しています…"
+  },
+  {
+    "en": "Resume after bb restarted",
+    "ja": "bb の再起動後に再開"
+  },
+  {
+    "en": "Default mode",
+    "ja": "デフォルトモード"
+  },
+  {
+    "en": "Ultrafast mode",
+    "ja": "Ultrafast モード"
+  }
+]

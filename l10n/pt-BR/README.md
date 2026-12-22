@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4759 |
+| translated | 4769 |
 | kept in English on purpose | 56 |
 | same as English | 48 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 269 |
+| templates | 396 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 25 |
-| sentences translated as one unit | 106 |
+| sentences translated as one unit | 110 |
 | window titles | 39 |
 
 ## Strings
@@ -70,10 +70,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Couldn't load surrounding context. |
-| [2](strings-02.md) | Couldn't load tasks | Invalid diff target |
-| [3](strings-03.md) | Invalid Docs link. Expected a vault and… | Plugin RPC request failed |
-| [4](strings-04.md) | Plugin safe mode is off | Steer |
-| [5](strings-05.md) | Steer current run (Enter) | ⚡ agent |
+| [2](strings-02.md) | Couldn't load tasks | Invalid custom theme name |
+| [3](strings-03.md) | Invalid diff target | Plugin publishing skill |
+| [4](strings-04.md) | Plugin removal failed | Starting the sign-in… |
+| [5](strings-05.md) | Starting thread... | ⚡ agent |
 
 ## Templates
 
@@ -360,6 +360,133 @@ examples of the numbers it is used for.
 | No plugins match "`{name}`" with these filters. | Nenhum plugin corresponde a “`{name}`” com estes filtros. |
 | Delete "`{name}`" from its current location? This cannot be undone. | Excluir “`{name}`” do local atual? Esta ação não pode ser desfeita. |
 | `{n}` plugins listed. Adding a marketplace installs nothing. | **0, 1:** `{n}` plugin listado. Adicionar um marketplace não instala nada.<br>**1000000, 2, 3, 4:** `{n}` plugins listados. Adicionar um marketplace não instala nada. |
+| Change when queued message `{n}` sends | Alterar o horário de envio da mensagem `{n}` na fila |
+| Delete queued message `{n}` | Excluir a mensagem `{n}` da fila |
+| Edit queued message `{n}` | Editar a mensagem `{n}` da fila |
+| Editing queued message `{n}` | Editando a mensagem `{n}` da fila |
+| Reorder queued message `{n}` | Reordenar a mensagem `{n}` da fila |
+| Send queued message `{n}` now | Enviar agora a mensagem `{n}` da fila |
+| Steer queued message `{n}` when ready | Guiar com a mensagem `{n}` da fila quando pronto |
+| Queued message `{n}` actions | Ações da mensagem `{n}` da fila |
+| From `{name}` | De `{name}` |
+| `{n}` attachment<br>`{n}` attachments | **0, 1:** `{n}` anexo<br>**1000000, 2, 3, 4:** `{n}` anexos |
+| Sending today at `{name}` | Será enviada hoje às `{name}` |
+| Sending tomorrow at `{name}` | Será enviada amanhã às `{name}` |
+| Sending `{name}` at `{name2}` | Será enviada em `{name}` às `{name2}` |
+| Local time · `{name}` | Horário local · `{name}` |
+| Local time · `{name}` (`{name2}`) | Horário local · `{name}` (`{name2}`) |
+| Compact `{n}` tokens before sending | **0, 1:** Compactar `{n}` token antes de enviar<br>**1000000, 2, 3, 4:** Compactar `{n}` tokens antes de enviar |
+| Compact `{n}`k tokens before sending | Compactar `{n}`k tokens antes de enviar |
+| Compact `{n}`m tokens before sending | Compactar `{n}`m tokens antes de enviar |
+| Keep all `{n}` tokens of history | **0, 1:** Manter o histórico completo (`{n}` token)<br>**1000000, 2, 3, 4:** Manter o histórico completo (`{n}` tokens) |
+| Keep all `{n}`k tokens of history | Manter o histórico completo (`{n}`k tokens) |
+| Keep all `{n}`m tokens of history | Manter o histórico completo (`{n}`m tokens) |
+| Compact `{n}` | Compactar `{n}` |
+| Compact `{n}`k | Compactar `{n}`k |
+| Compact `{n}`m | Compactar `{n}`m |
+| Compact `{n}` tokens, then send (Enter) | **0, 1:** Compactar `{n}` token e depois enviar (Enter)<br>**1000000, 2, 3, 4:** Compactar `{n}` tokens e depois enviar (Enter) |
+| Compact `{n}`k tokens, then send (Enter) | Compactar `{n}`k tokens e depois enviar (Enter) |
+| Compact `{n}`m tokens, then send (Enter) | Compactar `{n}`m tokens e depois enviar (Enter) |
+| Send with all `{n}` tokens. | **0, 1:** Enviar com `{n}` token.<br>**1000000, 2, 3, 4:** Enviar com todos os `{n}` tokens. |
+| Send with all `{n}`k tokens. | Enviar com todos os `{n}`k tokens. |
+| Send with all `{n}`m tokens. | Enviar com todos os `{n}`m tokens. |
+| Prompt cache expired: compacting `{n}` tokens before sending | **0, 1:** O cache do prompt expirou: `{n}` token será compactado antes do envio<br>**1000000, 2, 3, 4:** O cache do prompt expirou: `{n}` tokens serão compactados antes do envio |
+| Prompt cache expired: compacting `{n}`k tokens before sending | O cache do prompt expirou: `{n}`k tokens serão compactados antes do envio |
+| Prompt cache expired: compacting `{n}`m tokens before sending | O cache do prompt expirou: `{n}`m tokens serão compactados antes do envio |
+| Prompt cache expired: keeping all `{n}` tokens | **0, 1:** O cache do prompt expirou: `{n}` token será mantido<br>**1000000, 2, 3, 4:** O cache do prompt expirou: todos os `{n}` tokens serão mantidos |
+| Prompt cache expired: keeping all `{n}`k tokens | O cache do prompt expirou: todos os `{n}`k tokens serão mantidos |
+| Prompt cache expired: keeping all `{n}`m tokens | O cache do prompt expirou: todos os `{n}`m tokens serão mantidos |
+| The next send keeps all `{n}` tokens. Click to compact first | **0, 1:** O próximo envio mantém `{n}` token. Clique para compactar antes<br>**1000000, 2, 3, 4:** O próximo envio mantém todos os `{n}` tokens. Clique para compactar antes |
+| The next send keeps all `{n}`k tokens. Click to compact first | O próximo envio mantém todos os `{n}`k tokens. Clique para compactar antes |
+| The next send keeps all `{n}`m tokens. Click to compact first | O próximo envio mantém todos os `{n}`m tokens. Clique para compactar antes |
+| The prompt cache expired. The next send compacts `{n}` tokens first. Click to keep full history | **0, 1:** O cache do prompt expirou. O próximo envio compacta antes `{n}` token. Clique para manter o histórico completo<br>**1000000, 2, 3, 4:** O cache do prompt expirou. O próximo envio compacta antes `{n}` tokens. Clique para manter o histórico completo |
+| The prompt cache expired. The next send compacts `{n}`k tokens first. Click to keep full history | O cache do prompt expirou. O próximo envio compacta antes `{n}`k tokens. Clique para manter o histórico completo |
+| The prompt cache expired. The next send compacts `{n}`m tokens first. Click to keep full history | O cache do prompt expirou. O próximo envio compacta antes `{n}`m tokens. Clique para manter o histórico completo |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}` tokens, which is slower and costs more. | **0, 1:** Esta conversa ficou em repouso além do cache do prompt, então sua próxima mensagem vai reprocessar `{n}` token, o que é mais lento e custa mais.<br>**1000000, 2, 3, 4:** Esta conversa ficou em repouso além do cache do prompt, então sua próxima mensagem vai reprocessar todos os `{n}` tokens, o que é mais lento e custa mais. |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}`k tokens, which is slower and costs more. | Esta conversa ficou em repouso além do cache do prompt, então sua próxima mensagem vai reprocessar todos os `{n}`k tokens, o que é mais lento e custa mais. |
+| This thread sat idle past its prompt cache, so your next message re-processes all `{n}`m tokens, which is slower and costs more. | Esta conversa ficou em repouso além do cache do prompt, então sua próxima mensagem vai reprocessar todos os `{n}`m tokens, o que é mais lento e custa mais. |
+| Asked by the agent through `{name}` | Pergunta do agente por meio de `{name}` |
+| Requested by `{name}` | Solicitado por `{name}` |
+| Loading the `{name}` form | Carregando o formulário de `{name}` |
+| Waiting for `{name}` to load. | Aguardando `{name}` carregar. |
+| `{name}` didn't load. | `{name}` não carregou. |
+| Choose a plugin to show `{name}` | Escolha um plugin para mostrar `{name}` |
+| Show `{name}` with | Mostrar `{name}` com |
+| Collapse workflow `{name}` | Recolher o fluxo de trabalho “`{name}`” |
+| Workflow: `{name}` | Fluxo de trabalho: `{name}` |
+| Collapse `{n}` workflow<br>Collapse `{n}` workflows | **0, 1:** Recolher `{n}` fluxo de trabalho<br>**1000000, 2, 3, 4:** Recolher `{n}` fluxos de trabalho |
+| `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | **0, 1:** `{n}` fluxo de trabalho em execução. Mostrar todos<br>**1000000, 2, 3, 4:** `{n}` fluxos de trabalho em execução. Mostrar todos |
+| `{n}`/`{n2}` agents | `{n}`/`{n2}` agentes |
+| Background agent: `{name}` | Agente em segundo plano: `{name}` |
+| Background agent: `{name}` · Model `{name2}` | Agente em segundo plano: `{name}` · Modelo `{name2}` |
+| Background command: `{name}` | Comando em segundo plano: `{name}` |
+| Background script: `{name}` | Script em segundo plano: `{name}` |
+| Stop background agent: `{name}` | Parar o agente em segundo plano: `{name}` |
+| Stop background command: `{name}` | Parar o comando em segundo plano: `{name}` |
+| Stop background script: `{name}` | Parar o script em segundo plano: `{name}` |
+| What `{name}` is doing | O que `{name}` está fazendo |
+| Output of `{name}` | Saída de `{name}` |
+| Model: `{name}` | Modelo: `{name}` |
+| To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | **0, 1:** Lista de tarefas: `{n}` de `{n2}` item concluído<br>**1000000, 2, 3, 4:** Lista de tarefas: `{n}` de `{n2}` itens concluídos |
+| `{n}`/`{n2}` complete | `{n}`/`{n2}` concluídos |
+| `{n}`/`{n2}` steps done | `{n}`/`{n2}` etapas concluídas |
+| Retry failed turn from {label} | Tentar de novo o turno que falhou em {label} |
+| Scheduled for {label} | Agendado para {label} |
+| Scheduled for Tomorrow `{name}` | Agendado para amanhã, `{name}` |
+| Tomorrow `{name}` | Amanhã `{name}` |
+| Held by `{name}` · {message} | Retido por `{name}` · {message} |
+| Waiting for `{name}` to be ready | Aguardando `{name}` ficar pronto |
+| Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | **0, 1:** A responsabilidade de `{n}` conversa mudou<br>**1000000, 2, 3, 4:** A responsabilidade de `{n}` conversas mudou |
+| Show `{n}` more line<br>Show `{n}` more lines | **0, 1:** Mostrar mais `{n}` linha<br>**1000000, 2, 3, 4:** Mostrar mais `{n}` linhas |
+| Preview of `{n}` character. The full output loads when this finishes.<br>Preview of `{n}` characters. The full output loads when this finishes. | **0, 1:** Prévia de `{n}` caractere. A saída completa será carregada quando isto terminar.<br>**1000000, 2, 3, 4:** Prévia de `{n}` caracteres. A saída completa será carregada quando isto terminar. |
+| Preview of `{n}` character. The full output exceeds the detail response limit.<br>Preview of `{n}` characters. The full output exceeds the detail response limit. | **0, 1:** Prévia de `{n}` caractere. A saída completa excede o limite da resposta de detalhes.<br>**1000000, 2, 3, 4:** Prévia de `{n}` caracteres. A saída completa excede o limite da resposta de detalhes. |
+| Preview of `{n}` character. The full output is no longer available because its retention period ended.<br>Preview of `{n}` characters. The full output is no longer available because its retention period ended. | **0, 1:** Prévia de `{n}` caractere. A saída completa não está mais disponível porque o período de retenção terminou.<br>**1000000, 2, 3, 4:** Prévia de `{n}` caracteres. A saída completa não está mais disponível porque o período de retenção terminou. |
+| Loading the full output (`{n}` character)…<br>Loading the full output (`{n}` characters)… | **0, 1:** Carregando a saída completa (`{n}` caractere)…<br>**1000000, 2, 3, 4:** Carregando a saída completa (`{n}` caracteres)… |
+| Failed to load the full output (`{n}` character).<br>Failed to load the full output (`{n}` characters). | **0, 1:** Não foi possível carregar a saída completa (`{n}` caractere).<br>**1000000, 2, 3, 4:** Não foi possível carregar a saída completa (`{n}` caracteres). |
+| `{n}` character<br>`{n}` characters | **0, 1:** `{n}` caractere<br>**1000000, 2, 3, 4:** `{n}` caracteres |
+| Generated image: `{name}` | Imagem gerada: `{name}` |
+| Viewed image: `{name}` | Imagem vista: `{name}` |
+| Open image preview: `{name}` | Abrir a prévia da imagem: `{name}` |
+| Open `{name}` in full screen preview | Abrir `{name}` na prévia em tela cheia |
+| Copy path for `{name}` | Copiar o caminho de `{name}` |
+| Open `{name}` in editor | Abrir `{name}` no editor |
+| `{name}` has no changes to expand | `{name}` não tem alterações para expandir |
+| `{name}` image preview | Prévia da imagem `{name}` |
+| Open with `{name}` | Abrir com `{name}` |
+| Open in `{name}` | Abrir em `{name}` |
+| Open in editor (`{name}`) | Abrir no editor (`{name}`) |
+| detached `{name}` | `{name}` desanexado |
+| `{name}` (empty) | `{name}` (vazia) |
+| Unknown checkout: {message} | Cópia local desconhecida: {message} |
+| `{name}` disconnected | `{name}` desconectado |
+| Could not load models for `{name}`. | Não foi possível carregar os modelos de `{name}`. |
+| `{name}` (current thread) | `{name}` (conversa atual) |
+| Provider, model and reasoning (`{name}`) | Provedor, modelo e raciocínio (`{name}`) |
+| Turn on {label} to use this model | Ative “{label}” para usar este modelo |
+| Turn off {label} to use this model | Desative “{label}” para usar este modelo |
+| Not available with {label} set to {label2} | Indisponível com “{label}” definido como {label2} |
+| Microphone `{n}` | Microfone `{n}` |
+| Attachment only (`{n}` file)<br>Attachment only (`{n}` files) | **0, 1:** Só anexo (`{n}` arquivo)<br>**1000000, 2, 3, 4:** Só anexos (`{n}` arquivos) |
+| Attachment only (`{name}`) | Só anexo (`{name}`) |
+| Failed to attach: `{name}` | Não foi possível anexar: `{name}` |
+| Failed to attach `{name}`: {message} | Não foi possível anexar `{name}`: {message} |
+| `{name}` answer | Resposta: `{name}` |
+| Filter and sort: {label}, {label2} | Filtro e ordem: {label}, {label2} |
+| Filter and sort: {label}, {label2}, ascending | Filtro e ordem: {label}, {label2}, crescente |
+| Filter and sort: {label}, {label2}, descending | Filtro e ordem: {label}, {label2}, decrescente |
+| {label}, ascending. Sort descending | {label}, crescente. Ordenar de forma decrescente |
+| {label}, descending. Sort ascending | {label}, decrescente. Ordenar de forma crescente |
+| Use `{name}`+Enter to open in split. Use Escape to return to commands. | Use `{name}`+Enter para abrir em divisão. Use Escape para voltar aos comandos. |
+| {label} (Esc) | {label} (Esc) |
+| Switch to `{name}` | Mudar para `{name}` |
+| Close {label} | Fechar {label} |
+| {label} tab actions | Ações da aba “{label}” |
+| `{name}` tab actions | Ações da aba “`{name}`” |
+| Collapse {label} | Recolher {label} |
+| Thread details: {label} | Detalhes da conversa: {label} |
+| Thread: `{name}` | Conversa: `{name}` |
+| `{n}`+ results | `{n}`+ resultados |
+| Running `{name}` | Executando `{name}` |
 
 ## Hints with the name their place shows
 
@@ -654,6 +781,10 @@ Lines of the English column are spellings of the same sentence.
 | Hub │ accepting │ · │ \[…\] │ in flight · used by │ no machines | Hub │ aceita solicitações │ · │ \[…\] │ em andamento · │ nenhuma máquina o usa | Account Pooler: the hub line before any machine uses the hub (bb writes "no machines" in the machines' place) (#330) |
 | Hub │ not accepting │ · │ \[…\] │ in flight · used by │ no machines | Hub │ não aceita solicitações │ · │ \[…\] │ em andamento · │ nenhuma máquina o usa | Account Pooler: the hub line when the hub does not accept requests and no machine uses it (#330) |
 | Open the │ \[…\] │ sign-in page | Entrar em │ \[…\] │ ∅ | Settings → Plugins → bb harness, signing in to a model provider: the link button "Open the \<provider\> sign-in page", three text nodes and an icon; the provider's name stays as written (#324) |
+| Sends │ today at `{name}` | Será enviada │ hoje às `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
+| Sends │ tomorrow at `{name}` | Será enviada │ amanhã às `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
+| Sends │ `{name}` at `{name2}` | Será enviada │ em `{name}` às `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
+| Always show │ \[…\] │ with | Sempre mostrar │ \[…\] │ com | a directive's plugin menu: the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to load Tailscale status: | Не удалось загрузить статус Tailscale: | plugin tailscale (text) | `src/bb-0.51.json` |
 | Failed to load terminals. | Не удалось загрузить терминалы. | ThreadTerminalPanel (text) | `src/batch3.json` |
 | Failed to load the board: | Не удалось загрузить доску: | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Failed to load this file's diff. | Не удалось загрузить дифф этого файла. | plugin git (text) | `src/wave2-08.json` |
@@ -938,6 +939,9 @@
 | Machine ids whose rows are collapsed. | Свёрнутые строки машин (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Machine information | Информация о машине | MachineSettingsView (title) | `src/batch3.json` |
 | Machine is no longer paired. | Машина больше не сопряжена. | MachineSettingsView (text) | `src/batch3.json` |
+| Machine is paused | Машина приостановлена |  | `src/bb-0.52-templates.json` |
+| Machine is pausing… | Машина приостанавливается… |  | `src/bb-0.52-templates.json` |
+| Machine is resuming… | Машина возобновляет работу… |  | `src/bb-0.52-templates.json` |
 | Machine maintenance | Обслуживание машины | MachineSettingsView (aria-label) | `src/bb-0.50.json` |
 | Machine name | Имя машины | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/batch1.json` |
 | Machine name or id (defaults to the server, or first online machine) | Имя или ID машины (по умолчанию сервер или первая машина в сети) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1005,9 +1009,5 @@
 | Marketplace subdirectory | Подпапка маркетплейса | SettingsView (aria-label) | `src/bb-0.50.json` |
 | Marking pull request ready | Пометка пул-реквеста как готового | plugin github-pr-status (loading) | `src/wave2-09.json` |
 | Marking... | Отмечаю... | plugin github-pr-status (text) | `src/bb-0.50-plugins.json` |
-| Match case | Учитывать регистр | ThreadTerminalView (aria-label) | `src/bb-0.50.json` |
-| Math.abs(dx) \|\| chromeRect === null \|\| y | *kept in English on purpose* |  | `src/wave2-09.json` |
-| Math.abs(previous - nextMargin) | *kept in English on purpose* |  | `src/wave2-09.json` |
-| Max | Максимальное | plugin account-pool, plugin bb-harness, plugin provider-claude-code +3 (label, max) | `core.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

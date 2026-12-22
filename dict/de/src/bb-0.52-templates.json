@@ -1,0 +1,42 @@
+[
+  {
+    "en": "Split left",
+    "de": "Links teilen"
+  },
+  {
+    "en": "Split right",
+    "de": "Rechts teilen"
+  },
+  {
+    "en": "Split top",
+    "de": "Oben teilen"
+  },
+  {
+    "en": "Split bottom",
+    "de": "Unten teilen"
+  },
+  {
+    "en": "Machine is paused",
+    "de": "Rechner ist pausiert"
+  },
+  {
+    "en": "Machine is pausing…",
+    "de": "Rechner wird pausiert…"
+  },
+  {
+    "en": "Machine is resuming…",
+    "de": "Rechner wird fortgesetzt…"
+  },
+  {
+    "en": "Resume after bb restarted",
+    "de": "Nach dem Neustart von bb fortsetzen"
+  },
+  {
+    "en": "Default mode",
+    "de": "Standardmodus"
+  },
+  {
+    "en": "Ultrafast mode",
+    "de": "Ultrafast-Modus"
+  }
+]

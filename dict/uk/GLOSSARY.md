@@ -947,3 +947,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | Google AI Ultra plan (a model provider) | «План Google AI Ultra» |
 | &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | «OpenAI (підписка ChatGPT)», «Kimi Code (підписка)»: «підписка» as in «Вхід виконано з підпискою», the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | «Лише режим коду», «Код і напряму», «Лише напряму» |
+
+## A thread's screen: queue, prompt cache, background work (#273)
+
+| English | uk |
+|---|---|
+| prompt cache | кеш промпту: «Кеш промпту сплив: …» |
+| &lt;n&gt; tokens of a thread's history, the count as bb writes it ("950", "12k", "1m") | «950 токенів», «12k токенів»: after "k" or "m" the plural of many, one form; where agreement is awkward, the count in parentheses or after a colon |
+| queued message &lt;n&gt; | «повідомлення 2 у черзі», «Видалити повідомлення 2 з черги» |
+| Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | «Надішлеться сьогодні о 17:30», «… завтра о …» |
+| Split left, right, top, bottom (drop zones, next to "Move left": «Ліворуч») | «Розділити: ліворуч», «… праворуч», «… зверху», «… знизу» |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; | «Закрити: Термінал», «Згорнути: Список справ» |

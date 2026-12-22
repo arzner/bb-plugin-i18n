@@ -148,6 +148,7 @@
 | Default branch | Branch padrão | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Default is bundled and always first; several add a picker to the composer. | A padrão vem incluída e é sempre a primeira; várias adicionam um seletor à caixa de mensagem. | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | Default machine | Máquina padrão | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Default mode | Modo padrão |  | `src/bb-0.52-templates.json` |
 | Default notifications | Notificações padrão | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Default shortcut | Atalho padrão | SettingsView (text) | `src/bb-0.51-02.json` |
 | Default shortcut left unbound: also used by | Atalho padrão sem tecla: também usado por | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1011,6 +1012,5 @@
 | Interrupted while renaming | Interrompido ao renomear |  | `core.json` |
 | Interrupted workflow: | Fluxo de trabalho interrompido: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | Nome de tema personalizado inválido | index (text) | `src/bb-0.51-03.json` |
-| Invalid diff target | Destino de diff inválido | index (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
