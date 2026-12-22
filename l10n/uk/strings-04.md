@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin categories | Категорії плагінів | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 | Plugin commands | Команди плагінів | SettingsView (label) | `src/bb-0.51-05.json` |
 | Plugin details | Відомості про плагін | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-05.json` |
 | Plugin Development | Розробка плагінів | marketplace (displayName) | `src/bb-0.51-09.json` |
@@ -1006,6 +1007,5 @@
 | Start using bb | Почати роботу з bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
 | Start voice input | Почати голосове введення | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-06.json` |
 | Start voice input · Right-click for voice preferences | Почати голосове введення · Клацни правою кнопкою для налаштувань голосу | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| Start writing… | Почни писати… | plugin docs (placeholder) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

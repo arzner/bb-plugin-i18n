@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Provider usage (Pro) settings | Einstellungen von Provider usage (Pro) |  | `src/bb-0.50-11.json` |
 | Provider usage could not be loaded. | Die Nutzung des Anbieters konnte nicht geladen werden. | plugin provider-usage (text) | `src/bb-0.50-32.json` |
 | Provider usage refresh failed | Aktualisieren der Anbieternutzung fehlgeschlagen | plugin provider-usage (text) | `src/bb-0.50-32.json` |
 | Provider, model and reasoning | Anbieter, Modell und Denkaufwand | thread-and-compose (text) | `src/bb-0.50-17.json` |
@@ -1006,6 +1007,5 @@
 | Signed in with an API key, but this provider offers no models for that kind of sign-in | Mit einem API-Schlüssel angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
 | Signed in · a tool needs more access | Angemeldet · ein Tool braucht mehr Zugriff | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Signed in · renews by itself | Angemeldet · erneuert sich selbst | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in, but this provider offers no models for that kind of sign-in | Angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

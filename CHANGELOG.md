@@ -3,6 +3,26 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.88 (bb 0.52.0)
+
+- A workflow's progress keeps the words of the workflow's author and of
+  its agents as written (#364): each phase's title, each agent's label
+  (with its `title`) and a failed agent's error, the run's error, and the
+  run's summary where bb has no progress of it to show, in the card above
+  the composer, in a workflow's row in the timeline and in the workflows
+  plugin's card and panel of a run. A phase named "Settings" no longer
+  reads «Настройки». bb's words there stay translated: a phase's count,
+  now also "not started", an agent's time and metadata, and the plugin's
+  own "Other work", its last phase, for calls without a phase.
+- The workflows plugin's count of agents is translated in all nine
+  languages (#366): in its card, where bb writes it in four text nodes, as
+  thread-detail's card shows it ("Агенты: 2/5"), and in its panel of a
+  run, as one row with the time and "elapsed" or "total" ("Агенты: 2/5 ·
+  1m 34s с запуска").
+- The workflows plugin's hints "Workflow controls: <name>" and "Open
+  workflow <name> in side panel" are translated in all nine languages,
+  the name kept whole.
+
 ## 0.12.87 (bb 0.52.0)
 
 - More of a person's and an agent's own words stay as written where bb

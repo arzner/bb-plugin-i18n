@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Snapshotting the filesystem… | ファイルシステムのスナップショットを作成しています… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-05.json` |
 | Some changes could not be saved. Your edits are retained; try saving again. | 一部の変更を保存できませんでした。編集内容は残っています。もう一度保存してください。 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
 | Some plugins did not start | 一部のプラグインが起動しませんでした | index (text) | `src/bb-0.51-05.json` |
 | Some terminal output was unavailable after reconnect | 再接続後、ターミナルの出力の一部を取得できませんでした | ThreadTerminalView (text) | `src/bb-0.51-05.json` |

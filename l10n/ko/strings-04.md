@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin authoring skill | 플러그인 작성 스킬 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Plugin cache is already clean | 플러그인 캐시가 이미 정리되어 있습니다 | index (text) | `src/bb-0.51-05.json` |
 | Plugin categories | 플러그인 카테고리 | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 | Plugin commands | 플러그인 명령 | SettingsView (label) | `src/bb-0.51-05.json` |
@@ -1005,6 +1006,5 @@
 | Start from: | 시작 기준: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 주간 할당량이 가장 먼저 초기화되는 계정부터 시작하여 사라지기 전에 사용합니다. 초기화 시점을 알 수 없는 계정은 마지막입니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | 활성 대화가 가장 적은 계정부터 시작하고, 그다음은 남은 주간 할당량이 가장 많은 계정입니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Start side chat | 사이드 채팅 시작 | plugin side-chat (title) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

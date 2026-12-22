@@ -424,6 +424,8 @@
   { "en": "Show {name} with", "uk": "Показувати {name} за допомогою" },
   { "en": "Collapse workflow {name}", "uk": "Згорнути робочий процес «{name}»" },
   { "en": "Workflow: {name}", "uk": "Робочий процес: {name}" },
+  { "en": "Workflow controls: {name}", "uk": "Керування робочим процесом «{name}»" },
+  { "en": "Open workflow {name} in side panel", "uk": "Відкрити робочий процес «{name}» у бічній панелі" },
   { "en": "Collapse {n} workflow|Collapse {n} workflows", "uk": "Згорнути робочі процеси ({n})" },
   { "en": "{n} workflow running. Show all|{n} workflows running. Show all", "uk": "Виконуються робочі процеси: {n}. Показати всі" },
   { "en": "{n}/{n2} agents", "uk": "Агенти: {n}/{n2}" },

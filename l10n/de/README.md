@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6074 |
+| translated | 6075 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 387 |
+| templates | 389 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 105 |
+| sentences translated as one unit | 111 |
 | window titles | 37 |
 
 ## Strings
@@ -72,10 +72,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Collapse background activity |
 | [2](strings-02.md) | Collapse background agents | Failed to reorder project. |
 | [3](strings-03.md) | Failed to reorder queued message | Microphone is not providing audio. Check… |
-| [4](strings-04.md) | Microphone is unavailable or already in… | Provider usage (Pro) settings |
-| [5](strings-05.md) | Provider usage could not be loaded. | Signed in, but this provider offers no m… |
-| [6](strings-06.md) | Signed in. Remote access is starting… | Waiting for host to reconnect... |
-| [7](strings-07.md) | Waiting for it to connect… | 🧠 Extended |
+| [4](strings-04.md) | Microphone is unavailable or already in… | Provider usage (Pro) |
+| [5](strings-05.md) | Provider usage (Pro) settings | Signed in · renews by itself |
+| [6](strings-06.md) | Signed in, but this provider offers no m… | Waiting for environment |
+| [7](strings-07.md) | Waiting for host to reconnect... | 🧠 Extended |
 
 ## Templates
 
@@ -418,6 +418,8 @@ examples of the numbers it is used for.
 | Show `{name}` with | `{name}` anzeigen mit |
 | Collapse workflow `{name}` | Workflow „`{name}`“ einklappen |
 | Workflow: `{name}` | Workflow: `{name}` |
+| Workflow controls: `{name}` | Steuerung des Workflows „`{name}`“ |
+| Open workflow `{name}` in side panel | Workflow „`{name}`“ im Seitenbereich öffnen |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | **1:** `{n}` Workflow einklappen<br>**0, 2, 3:** `{n}` Workflows einklappen |
 | `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | **1:** `{n}` Workflow läuft. Alle anzeigen<br>**0, 2, 3:** `{n}` Workflows laufen. Alle anzeigen |
 | `{n}`/`{n2}` agents | **1:** `{n}`/`{n2}` Agent<br>**0, 2, 3:** `{n}`/`{n2}` Agents |
@@ -780,6 +782,12 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ tomorrow at `{name}` | Wird │ morgen um `{name}` gesendet | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | Wird │ am `{name}` um `{name2}` gesendet | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
 | Always show │ \[…\] │ with | Immer │ \[…\] │ anzeigen mit | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
+| `{n}` │ \[…\] │ `{n2}` │ agents | **1:** `{n}` │ \[…\] │ `{n2}` │ Agent<br>**0, 2, 3:** `{n}` │ \[…\] │ `{n2}` │ Agents | the workflows plugin's card of a run above the composer (\`Mt\`) and in a message (\`Er\`): the count of the run's agents as four text nodes, the finished ones, "/", all of them and " agents" (#366); thread-detail's card writes it as one text, read by the template "{n}/{n2} agents" |
+| `{n}`/`{n2}` agents · │ \[…\] │ elapsed | **1:** `{n}`/`{n2}` Agent · │ \[…\] │ vergangen<br>**0, 2, 3:** `{n}`/`{n2}` Agents · │ \[…\] │ vergangen | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
+| `{n}`/`{n2}` agents · │ \[…\] │ total | **1:** `{n}`/`{n2}` Agent · │ \[…\] │ insgesamt<br>**0, 2, 3:** `{n}`/`{n2}` Agents · │ \[…\] │ insgesamt | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
+| `{n}`/`{n2}` agents · │ Not started | **1:** `{n}`/`{n2}` Agent · │ Nicht gestartet<br>**0, 2, 3:** `{n}`/`{n2}` Agents · │ Nicht gestartet | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
+| \[…\] │ elapsed | \[…\] │ vergangen | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs and has no agents yet: the time (a fixed slot), a space and "elapsed" (#366) |
+| \[…\] │ total | \[…\] │ insgesamt | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once a run without agents is over: the run's whole time (a fixed slot), a space and "total" (#366) |
 
 ## Window titles
 

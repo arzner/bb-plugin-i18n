@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Split right | 向右拆分 |  | `src/bb-0.52-templates.json` |
 | Split sizes must match its child count | 分屏尺寸数量必须与其子项数量一致 | index (message) | `src/bb-0.51-06.json` |
 | Split sizes must sum to 1 | 分屏尺寸之和必须为 1 | index (message) | `src/bb-0.51-06.json` |
 | Split top | 向上拆分 |  | `src/bb-0.52-templates.json` |
@@ -1006,6 +1007,5 @@
 | Who can use it | 谁可以使用 | plugin mcp-gateway (aria-label, text, label) | `src/bb-0.52-02.json` |
 | Window and layout | 窗口与布局 | app-command-metadata (label) | `src/bb-0.51-07.json` |
 | Windows (via WSL), Linux \& remote machines | Windows（通过 WSL）、Linux 和远程机器 |  | `src/bb-0.51-05.json` |
-| Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo. | 不支持 Windows 网络路径。请将共享映射到驱动器号，并使用类似 C:\\Users\\me\\repo 的路径。 | index (text) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

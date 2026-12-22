@@ -333,6 +333,7 @@
 | Not signed in | 未登录 | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.51-08.json` |
 | Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | 尚未登录任何模型提供商，因此 bb harness 没有可用的模型。请在下方登录一个。 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | 未开始 | plugin workflows (text) | `src/bb-0.51-11.json` |
+| not started | 未开始 |  | `src/bb-0.52-templates.json` |
 | Not tested | 未测试 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Note (optional) | 备注（可选） |  | `src/bb-0.51-03.json` |
 | Notes | 笔记 | plugin docs (aria-label) | `src/bb-0.51-08.json` |
@@ -1011,6 +1012,5 @@
 | Rail | 侧轨 | plugin navigation (title) | `src/bb-0.51-09.json` |
 | Ran | 已运行 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Ran ... | 已运行 … |  | `src/bb-0.51-04.json` |
-| Ran 12 tests | 已运行 12 个测试 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Phone paired | スマートフォンをペアリングしました | plugin connect (text) | `src/bb-0.52-03.json` |
 | Pi provider | Pi プロバイダー | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Pick a different destination, or use the existing-folder option to point at what's already there. | 別の保存先を選ぶか、「既存のフォルダー」オプションで既存のフォルダーを指定してください。 | root-compose (text) | `src/bb-0.51-04.json` |
 | Pick a time in the future. | 未来の時刻を選んでください。 | plugin-frontend (text) | `src/bb-0.51-04.json` |
@@ -1005,6 +1006,5 @@
 | Skipped | スキップ済み | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-05.json` |
 | Skipped until a newer version | 新しいバージョンまでスキップ | SettingsView (text) | `src/bb-0.51-05.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | アイドル状態がこの時間続いたら、サンドボックスのスナップショットを作成して停止します。0 にすると、Modal のサンドボックスの上限である24時間まで実行し続けます。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-10.json` |
-| Snapshotting the filesystem… | ファイルシステムのスナップショットを作成しています… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

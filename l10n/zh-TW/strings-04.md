@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin authoring skill | 外掛編寫技能 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Plugin cache is already clean | 外掛快取已經是乾淨的 | index (text) | `src/bb-0.51-05.json` |
 | Plugin categories | 外掛類別 | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 | Plugin commands | 外掛命令 | SettingsView (label) | `src/bb-0.51-05.json` |
@@ -1005,6 +1006,5 @@
 | Start from: | 起點： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 從每週配額最快重設的帳號開始，讓配額在失效前用掉。重設時間不明的帳號排在最後。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | 從進行中對話最少的帳號開始，其次是每週配額剩餘最多的帳號。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Start side chat | 開始側邊對話 | plugin side-chat (title) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

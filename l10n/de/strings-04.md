@@ -380,6 +380,7 @@
 | Not signed in | Nicht angemeldet | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.50-17.json` |
 | Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | Noch bei keinem Modellanbieter angemeldet, daher hat bb harness kein Modell zur Verfügung. Melde dich unten bei einem an. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | Nicht gestartet | plugin workflows (text) | `src/bb-0.50-35.json` |
+| not started | nicht gestartet |  | `src/bb-0.52-templates.json` |
 | Not tested | Nicht getestet | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | Nicht verwendet in | plugin storage-retention (aria-label, text) | `src/bb-0.50-33.json` |
 | Note (optional) | Notiz (optional) |  | `src/bb-0.50-10.json` |
@@ -1012,6 +1013,5 @@
 | Provider unavailable | Anbieter nicht verfügbar | plugin provider-retry (reason) | `src/bb-0.50-37.json` |
 | Provider usage | Anbieter-Nutzung | marketplace, plugin plugin-api-docs, plugin provider-usage (aria-label, displayName, firstParty +2) | `src/bb-0.50-27.json` |
 | Provider usage (Pro) | Anbieter-Nutzung (Pro) |  | `src/bb-0.50-11.json` |
-| Provider usage (Pro) settings | Einstellungen von Provider usage (Pro) |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

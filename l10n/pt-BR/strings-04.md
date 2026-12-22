@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin authoring skill | Habilidade de criação de plugins | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Plugin cache is already clean | O cache de plugins já está limpo | index (text) | `src/bb-0.51-05.json` |
 | Plugin categories | Categorias de plugins | ToolsView (aria-label) | `src/bb-0.51-05.json` |
 | Plugin commands | Comandos de plugins | SettingsView (label) | `src/bb-0.51-05.json` |
@@ -1005,6 +1006,5 @@
 | Start from: | Começar de: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | Começar pela conta cuja cota semanal é redefinida primeiro, para que ela seja usada antes de se perder. Contas sem redefinição conhecida vão por último. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | Começar pela conta com menos conversas ativas e, depois, pela que tem mais cota semanal sobrando. | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Start side chat | Iniciar chat lateral | plugin side-chat (title) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

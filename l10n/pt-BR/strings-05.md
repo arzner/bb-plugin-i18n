@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Start side chat | Iniciar chat lateral | plugin side-chat (title) | `src/bb-0.51-10.json` |
 | Start terminal | Iniciar terminal | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
 | Start thread | Iniciar conversa | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
 | Start using bb | Começar a usar o bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |

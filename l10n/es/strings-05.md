@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Started | Iniciado | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Started background command | Comando en segundo plano iniciado | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Started workflow | Flujo de trabajo iniciado | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
 | Starting | Iniciando | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |

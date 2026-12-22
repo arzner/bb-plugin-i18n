@@ -422,6 +422,8 @@
   { "en": "Show {name} with", "ko": "{name} 표시에 사용" },
   { "en": "Collapse workflow {name}", "ko": "“{name}” 워크플로 접기" },
   { "en": "Workflow: {name}", "ko": "워크플로: {name}" },
+  { "en": "Workflow controls: {name}", "ko": "“{name}” 워크플로 컨트롤" },
+  { "en": "Open workflow {name} in side panel", "ko": "“{name}” 워크플로를 사이드 패널에서 열기" },
   { "en": "Collapse {n} workflow|Collapse {n} workflows", "ko": "워크플로 {n}개 접기" },
   { "en": "{n} workflow running. Show all|{n} workflows running. Show all", "ko": "워크플로 {n}개 실행 중. 모두 보기" },
   { "en": "{n}/{n2} agents", "ko": "에이전트 {n}/{n2}" },

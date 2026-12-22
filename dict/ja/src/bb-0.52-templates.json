@@ -74,5 +74,9 @@
   {
     "en": "Collapse background activity",
     "ja": "バックグラウンドのアクティビティを折りたたむ"
+  },
+  {
+    "en": "not started",
+    "ja": "未開始"
   }
 ]

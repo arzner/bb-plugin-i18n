@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo. | 不支持 Windows 网络路径。请将共享映射到驱动器号，并使用类似 C:\\Users\\me\\repo 的路径。 | index (text) | `src/bb-0.51-07.json` |
 | Wire up the tasks CLI | 接入 tasks CLI |  | `src/bb-0.51-05.json` |
 | Won't fix | 不予修复 |  | `src/bb-0.51-05.json` |
 | Work in a project | 在项目中工作 | root-compose (text) | `src/bb-0.51-08.json` |

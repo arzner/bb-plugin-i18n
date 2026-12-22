@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin commands | Comandos de plugins | SettingsView (label) | `src/bb-0.51-05.json` |
 | Plugin details | Detalles del plugin | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-05.json` |
 | Plugin Development | Desarrollo de plugins | marketplace (displayName) | `src/bb-0.51-09.json` |
 | Plugin dispatch hook failed | Falló el hook de despacho del plugin | index (title) | `src/bb-0.51-05.json` |
@@ -1008,6 +1009,5 @@
 | Start voice input | Iniciar entrada de voz | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-06.json` |
 | Start voice input · Right-click for voice preferences | Iniciar entrada de voz · Clic derecho para las preferencias de voz | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Start writing… | Empieza a escribir… | plugin docs (placeholder) | `src/bb-0.51-10.json` |
-| Started | Iniciado | plugin workflows (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

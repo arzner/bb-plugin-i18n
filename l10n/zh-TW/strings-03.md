@@ -714,6 +714,7 @@
 | Not signed in | 未登入 | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.51-04.json` |
 | Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | 尚未登入任何模型提供者，因此 bb harness 沒有可用的模型。請在下方登入一個。 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | 未開始 | plugin workflows (text) | `src/bb-0.51-09.json` |
+| not started | 未開始 |  | `src/bb-0.52-templates.json` |
 | Not tested | 未測試 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
 | Notes | 筆記 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
@@ -1015,6 +1016,5 @@
 | Plugin | 外掛 | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-05.json` |
 | Plugin action failed | 外掛操作失敗 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Plugin API Tester | 外掛 API 測試器 | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
-| Plugin authoring skill | 外掛編寫技能 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4833 |
+| translated | 4834 |
 | kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 388 |
+| templates | 390 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 26 |
-| sentences translated as one unit | 101 |
+| sentences translated as one unit | 107 |
 | window titles | 40 |
 
 ## Strings
@@ -71,9 +71,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Couldn't load agent |
 | [2](strings-02.md) | Couldn't load agents | Installs when bb restarts |
-| [3](strings-03.md) | Instructions | Plugin categories |
-| [4](strings-04.md) | Plugin commands | Start writing… |
-| [5](strings-05.md) | Started | ⚡ agent |
+| [3](strings-03.md) | Instructions | Plugin cache is already clean |
+| [4](strings-04.md) | Plugin categories | Start voice input · Right-click for voic… |
+| [5](strings-05.md) | Start writing… | ⚡ agent |
 
 ## Templates
 
@@ -417,6 +417,8 @@ examples of the numbers it is used for.
 | Show `{name}` with | Показувати `{name}` за допомогою |
 | Collapse workflow `{name}` | Згорнути робочий процес «`{name}`» |
 | Workflow: `{name}` | Робочий процес: `{name}` |
+| Workflow controls: `{name}` | Керування робочим процесом «`{name}`» |
+| Open workflow `{name}` in side panel | Відкрити робочий процес «`{name}`» у бічній панелі |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | Згорнути робочі процеси (`{n}`) |
 | `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | Виконуються робочі процеси: `{n}`. Показати всі |
 | `{n}`/`{n2}` agents | Агенти: `{n}`/`{n2}` |
@@ -778,6 +780,12 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ tomorrow at `{name}` | Надішлеться │ завтра о `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | Надішлеться │ `{name}` о `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
 | Always show │ \[…\] │ with | Завжди показувати │ \[…\] │ за допомогою | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
+| `{n}` │ \[…\] │ `{n2}` │ agents | Агенти: `{n}` │ \[…\] │ `{n2}` │ ∅ | the workflows plugin's card of a run above the composer (\`Mt\`) and in a message (\`Er\`): the count of the run's agents as four text nodes, the finished ones, "/", all of them and " agents" (#366); thread-detail's card writes it as one text, read by the template "{n}/{n2} agents" |
+| `{n}`/`{n2}` agents · │ \[…\] │ elapsed | Агенти: `{n}`/`{n2}` · │ \[…\] │ від запуску | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
+| `{n}`/`{n2}` agents · │ \[…\] │ total | Агенти: `{n}`/`{n2}` · │ \[…\] │ загалом | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
+| `{n}`/`{n2}` agents · │ Not started | Агенти: `{n}`/`{n2}` · │ Не почато | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
+| \[…\] │ elapsed | \[…\] │ від запуску | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs and has no agents yet: the time (a fixed slot), a space and "elapsed" (#366) |
+| \[…\] │ total | \[…\] │ загалом | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once a run without agents is over: the run's whole time (a fixed slot), a space and "total" (#366) |
 
 ## Window titles
 

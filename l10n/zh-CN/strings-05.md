@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ran 12 tests | 已运行 12 个测试 |  | `src/bb-0.51-04.json` |
 | Ran 48 tests | 已运行 48 个测试 |  | `src/bb-0.51-04.json` |
 | Ran advisor\_review | 已运行 advisor\_review |  | `src/bb-0.51-04.json` |
 | Ran an automation | 已运行一个自动化 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -1005,6 +1006,5 @@
 | Split bottom | 向下拆分 |  | `src/bb-0.52-templates.json` |
 | Split diff view | 并排差异视图 |  | `src/bb-0.51-04.json` |
 | Split left | 向左拆分 |  | `src/bb-0.52-templates.json` |
-| Split right | 向右拆分 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

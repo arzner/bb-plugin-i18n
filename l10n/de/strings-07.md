@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Waiting for host to reconnect... | Warte, bis sich der Host wieder verbindet… |  | `src/bb-0.50-14.json` |
 | Waiting for it to connect… | Warte auf Verbindung… | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Waiting for it to connect… this dialog closes itself. | Warte auf Verbindung… dieser Dialog schließt sich von selbst. |  | `src/bb-0.50-14.json` |
 | Waiting for it to connect… this page updates automatically. | Warte auf Verbindung… diese Seite aktualisiert sich automatisch. |  | `src/bb-0.50-14.json` |

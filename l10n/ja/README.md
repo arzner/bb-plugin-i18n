@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4902 |
+| translated | 4903 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 384 |
+| templates | 386 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 100 |
+| sentences translated as one unit | 106 |
 | window titles | 40 |
 
 ## Strings
@@ -70,9 +70,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Could not load the project's execution d… |
 | [2](strings-02.md) | Could not load vaults: | Inline visualizations |
-| [3](strings-03.md) | Inline visualizations of HTML files carr… | Phone paired |
-| [4](strings-04.md) | Pi provider | Snapshotting the filesystem… |
-| [5](strings-05.md) | Some changes could not be saved. Your ed… | ⚡ agent |
+| [3](strings-03.md) | Inline visualizations of HTML files carr… | Phases |
+| [4](strings-04.md) | Phone paired | Snapshot and stop an idle sandbox after… |
+| [5](strings-05.md) | Snapshotting the filesystem… | ⚡ agent |
 
 ## Templates
 
@@ -410,6 +410,8 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Show `{name}` with | `{name}` の表示に使う |
 | Collapse workflow `{name}` | ワークフロー「`{name}`」を折りたたむ |
 | Workflow: `{name}` | ワークフロー：`{name}` |
+| Workflow controls: `{name}` | ワークフロー「`{name}`」のコントロール |
+| Open workflow `{name}` in side panel | ワークフロー「`{name}`」をサイドパネルで開く |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | `{n}`件のワークフローを折りたたむ |
 | `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | `{n}`件のワークフローを実行中。すべて表示 |
 | `{n}`/`{n2}` agents | エージェント `{n}`/`{n2}` |
@@ -751,6 +753,12 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ tomorrow at `{name}` | 送信予定： │ 明日 `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | 送信予定： │ `{name}` `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
 | Always show │ \[…\] │ with | 常に │ \[…\] │ の表示に使う | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
+| `{n}` │ \[…\] │ `{n2}` │ agents | エージェント `{n}` │ \[…\] │ `{n2}` │ ∅ | the workflows plugin's card of a run above the composer (\`Mt\`) and in a message (\`Er\`): the count of the run's agents as four text nodes, the finished ones, "/", all of them and " agents" (#366); thread-detail's card writes it as one text, read by the template "{n}/{n2} agents" |
+| `{n}`/`{n2}` agents · │ \[…\] │ elapsed | エージェント `{n}`/`{n2}` · │ \[…\] │ 経過 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
+| `{n}`/`{n2}` agents · │ \[…\] │ total | エージェント `{n}`/`{n2}` · 合計 │ \[…\] │ ∅ | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
+| `{n}`/`{n2}` agents · │ Not started | エージェント `{n}`/`{n2}` · │ 未開始 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
+| \[…\] │ elapsed | \[…\] │ 経過 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs and has no agents yet: the time (a fixed slot), a space and "elapsed" (#366) |
+| \[…\] │ total | \[…\] │ （合計） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once a run without agents is over: the run's whole time (a fixed slot), a space and "total" (#366) |
 
 ## Window titles
 

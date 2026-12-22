@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Start writing… | Почни писати… | plugin docs (placeholder) | `src/bb-0.51-10.json` |
 | Started | Почато | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Started background command | Фонову команду запущено | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Started workflow | Робочий процес запущено | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |

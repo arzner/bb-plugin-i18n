@@ -714,6 +714,7 @@
 | Not signed in | 로그인 안 됨 | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.51-04.json` |
 | Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | 아직 어떤 모델 공급자에도 로그인하지 않아 bb harness가 사용할 모델이 없습니다. 아래에서 하나에 로그인하세요. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | 시작되지 않음 | plugin workflows (text) | `src/bb-0.51-09.json` |
+| not started | 시작되지 않음 |  | `src/bb-0.52-templates.json` |
 | Not tested | 테스트 안 함 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
 | Notes | 메모 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
@@ -1015,6 +1016,5 @@
 | Plugin | 플러그인 | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-05.json` |
 | Plugin action failed | 플러그인 작업 실패 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Plugin API Tester | 플러그인 API 테스터 | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
-| Plugin authoring skill | 플러그인 작성 스킬 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

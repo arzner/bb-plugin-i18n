@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Signed in, but this provider offers no models for that kind of sign-in | Angemeldet, aber dieser Anbieter bietet für diese Art der Anmeldung keine Modelle an |  | `src/bb-0.52-04.json` |
 | Signed in. Remote access is starting… | Angemeldet. Fernzugriff wird gestartet… | plugin connect (text) | `src/bb-0.50-29.json` |
 | Signed in. Turning on bb connect… | Angemeldet. bb connect wird eingeschaltet… | plugin connect (text) | `src/bb-0.50-29.json` |
 | Signed-in devices | Angemeldete Geräte | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
@@ -1006,6 +1007,5 @@
 | Waiting for approval to edit | Warte auf Freigabe zum Bearbeiten | thread-detail (text) | `src/bb-0.50-24.json` |
 | Waiting for completed turn | Warte auf abgeschlossene Runde |  | `src/bb-0.50-14.json` |
 | Waiting for environment | Warte auf Umgebung | thread-detail (text) | `src/bb-0.52-01.json` |
-| Waiting for host to reconnect... | Warte, bis sich der Host wieder verbindet… |  | `src/bb-0.50-14.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

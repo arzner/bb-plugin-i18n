@@ -74,5 +74,9 @@
   {
     "en": "Collapse background activity",
     "zh-CN": "收起后台活动"
+  },
+  {
+    "en": "not started",
+    "zh-CN": "未开始"
   }
 ]

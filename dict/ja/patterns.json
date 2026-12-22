@@ -417,6 +417,8 @@
   { "en": "Show {name} with", "ja": "{name} の表示に使う" },
   { "en": "Collapse workflow {name}", "ja": "ワークフロー「{name}」を折りたたむ" },
   { "en": "Workflow: {name}", "ja": "ワークフロー：{name}" },
+  { "en": "Workflow controls: {name}", "ja": "ワークフロー「{name}」のコントロール" },
+  { "en": "Open workflow {name} in side panel", "ja": "ワークフロー「{name}」をサイドパネルで開く" },
   { "en": "Collapse {n} workflow|Collapse {n} workflows", "ja": "{n}件のワークフローを折りたたむ" },
   { "en": "{n} workflow running. Show all|{n} workflows running. Show all", "ja": "{n}件のワークフローを実行中。すべて表示" },
   { "en": "{n}/{n2} agents", "ja": "エージェント {n}/{n2}" },

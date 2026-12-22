@@ -712,6 +712,7 @@
 | Not signed in | Sin sesión iniciada | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.51-04.json` |
 | Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | Aún no has iniciado sesión en ningún proveedor de modelos, así que bb harness no tiene ningún modelo que usar. Inicia sesión en uno abajo. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | Sin empezar | plugin workflows (text) | `src/bb-0.51-09.json` |
+| not started | sin empezar |  | `src/bb-0.52-templates.json` |
 | Not tested | Sin probar | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
 | Notes | Notas | plugin docs (aria-label) | `src/bb-0.51-09.json` |
@@ -1015,6 +1016,5 @@
 | Plugin authoring skill | Habilidad de creación de plugins | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Plugin cache is already clean | La caché de plugins ya está limpia | index (text) | `src/bb-0.51-05.json` |
 | Plugin categories | Categorías de plugins | ToolsView (aria-label) | `src/bb-0.51-05.json` |
-| Plugin commands | Comandos de plugins | SettingsView (label) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -312,8 +312,8 @@ describe.each(REGISTRY)("workflows, Codex's goal and plugins' question forms in 
       expect(byId("wf-group").getAttribute("aria-label")).toBe(aroundName((value) => `Workflow controls: ${value}`, name));
       expect(byId("wf-open").getAttribute("aria-label")).toBe(aroundName((value) => `Open workflow ${value} in side panel`, name));
       expect(byId("wf-fold").getAttribute("aria-label")).toBe(aroundName((value) => `Collapse workflow ${value}`, name));
-      // The plugin's count of agents in four texts is read by no entry yet, as before (#366).
-      expect(byId("wf-agents").textContent).toBe("2/5 agents");
+      // The plugin's count of agents in four texts, read as one row (#366).
+      expect(byId("wf-agents").textContent!.trim()).toBe(bbLabel("2/5 agents"));
     });
 
     it("translates the hints of a workflow's card in a language that has their templates", () => {

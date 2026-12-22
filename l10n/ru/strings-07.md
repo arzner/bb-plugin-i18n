@@ -6,6 +6,7 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Update completed without a job; this BB server predates background updates | Обновление завершилось без задания; этот сервер BB старше фоновых обновлений | index (text) | `src/bb-0.50-plugins.json` |
 | Update didn't finish | Обновление не завершено | SettingsView (text) | `src/wave2-11.json` |
 | Update failed | Обновление не удалось | ToolsView (aria-label, text, label) | `core.json` |
 | Update in terminal | Обновить в терминале | update-state (label) | `src/bb-0.50.json` |

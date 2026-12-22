@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4841 |
+| translated | 4842 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 389 |
+| templates | 391 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 100 |
+| sentences translated as one unit | 106 |
 | window titles | 40 |
 
 ## Strings
@@ -70,9 +70,9 @@ In alphabetical order of the English text.
 |---|---|---|
 | [1](strings-01.md) | % left | Couldn't dismiss the update result |
 | [2](strings-02.md) | Couldn't install. Check your connection… | Installs |
-| [3](strings-03.md) | Installs itself when you're idle | Plugin authoring skill |
-| [4](strings-04.md) | Plugin cache is already clean | Start side chat |
-| [5](strings-05.md) | Start terminal | ⚡ agent |
+| [3](strings-03.md) | Installs itself when you're idle | Plugin API Tester |
+| [4](strings-04.md) | Plugin authoring skill | Start on the account with the fewest act… |
+| [5](strings-05.md) | Start side chat | ⚡ agent |
 
 ## Templates
 
@@ -415,6 +415,8 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Show `{name}` with | 顯示 `{name}` 時使用 |
 | Collapse workflow `{name}` | 收合工作流程「`{name}`」 |
 | Workflow: `{name}` | 工作流程：`{name}` |
+| Workflow controls: `{name}` | 工作流程「`{name}`」的控制項 |
+| Open workflow `{name}` in side panel | 在側邊面板中開啟工作流程「`{name}`」 |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | 收合 `{n}` 個工作流程 |
 | `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | `{n}` 個工作流程正在執行。顯示全部 |
 | `{n}`/`{n2}` agents | `{n}`/`{n2}` 個代理程式 |
@@ -757,6 +759,12 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ tomorrow at `{name}` | 將於 │ 明天 `{name}` 傳送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | 將於 │ `{name}` `{name2}` 傳送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
 | Always show │ \[…\] │ with | 一律在顯示 │ \[…\] │ 時使用 | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
+| `{n}` │ \[…\] │ `{n2}` │ agents | `{n}` │ \[…\] │ `{n2}` │ 個代理程式 | the workflows plugin's card of a run above the composer (\`Mt\`) and in a message (\`Er\`): the count of the run's agents as four text nodes, the finished ones, "/", all of them and " agents" (#366); thread-detail's card writes it as one text, read by the template "{n}/{n2} agents" |
+| `{n}`/`{n2}` agents · │ \[…\] │ elapsed | `{n}`/`{n2}` 個代理程式 · 已執行 │ \[…\] │ ∅ | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
+| `{n}`/`{n2}` agents · │ \[…\] │ total | `{n}`/`{n2}` 個代理程式 · 共耗時 │ \[…\] │ ∅ | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
+| `{n}`/`{n2}` agents · │ Not started | `{n}`/`{n2}` 個代理程式 · │ 未開始 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
+| \[…\] │ elapsed | \[…\] │ （已執行） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs and has no agents yet: the time (a fixed slot), a space and "elapsed" (#366) |
+| \[…\] │ total | \[…\] │ （共耗時） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once a run without agents is over: the run's whole time (a fixed slot), a space and "total" (#366) |
 
 ## Window titles
 

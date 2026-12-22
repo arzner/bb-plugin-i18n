@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6114 |
+| translated | 6115 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 389 |
+| templates | 391 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 98 |
+| sentences translated as one unit | 104 |
 | window titles | 40 |
 
 ## Strings
@@ -71,10 +71,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Collapse thread is archived |
 | [2](strings-02.md) | Collapse Threads section | Failed to update appearance. |
 | [3](strings-03.md) | Failed to update environment. | More pages |
-| [4](strings-04.md) | More plugin actions | Ran 12 tests |
-| [5](strings-05.md) | Ran 48 tests | Split right |
-| [6](strings-06.md) | Split sizes must match its child count | Windows network paths are not supported.… |
-| [7](strings-07.md) | Wire up the tasks CLI | 🧠 Extended |
+| [4](strings-04.md) | More plugin actions | Ran ... |
+| [5](strings-05.md) | Ran 12 tests | Split left |
+| [6](strings-06.md) | Split right | Windows (via WSL), Linux \& remote machin… |
+| [7](strings-07.md) | Windows network paths are not supported.… | 🧠 Extended |
 
 ## Templates
 
@@ -417,6 +417,8 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Show `{name}` with | 显示 `{name}` 时使用 |
 | Collapse workflow `{name}` | 收起工作流“`{name}`” |
 | Workflow: `{name}` | 工作流：`{name}` |
+| Workflow controls: `{name}` | 工作流“`{name}`”的控制 |
+| Open workflow `{name}` in side panel | 在侧边面板中打开工作流“`{name}`” |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | 收起 `{n}` 个工作流 |
 | `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | `{n}` 个工作流正在运行。显示全部 |
 | `{n}`/`{n2}` agents | `{n}`/`{n2}` 个智能体 |
@@ -756,6 +758,12 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ tomorrow at `{name}` | 将于 │ 明天 `{name}` 发送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | 将于 │ `{name}` `{name2}` 发送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
 | Always show │ \[…\] │ with | 始终在显示 │ \[…\] │ 时使用 | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
+| `{n}` │ \[…\] │ `{n2}` │ agents | `{n}` │ \[…\] │ `{n2}` │ 个智能体 | the workflows plugin's card of a run above the composer (\`Mt\`) and in a message (\`Er\`): the count of the run's agents as four text nodes, the finished ones, "/", all of them and " agents" (#366); thread-detail's card writes it as one text, read by the template "{n}/{n2} agents" |
+| `{n}`/`{n2}` agents · │ \[…\] │ elapsed | `{n}`/`{n2}` 个智能体 · 已运行 │ \[…\] │ ∅ | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
+| `{n}`/`{n2}` agents · │ \[…\] │ total | `{n}`/`{n2}` 个智能体 · 共用时 │ \[…\] │ ∅ | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
+| `{n}`/`{n2}` agents · │ Not started | `{n}`/`{n2}` 个智能体 · │ 未开始 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
+| \[…\] │ elapsed | \[…\] │ （已运行） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs and has no agents yet: the time (a fixed slot), a space and "elapsed" (#366) |
+| \[…\] │ total | \[…\] │ （共用时） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once a run without agents is over: the run's whole time (a fixed slot), a space and "total" (#366) |
 
 ## Window titles
 

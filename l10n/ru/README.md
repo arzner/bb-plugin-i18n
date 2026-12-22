@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6180 |
+| translated | 6181 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 388 |
+| templates | 390 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 27 |
-| sentences translated as one unit | 103 |
+| sentences translated as one unit | 109 |
 | window titles | 40 |
 
 ## Strings
@@ -72,10 +72,10 @@ In alphabetical order of the English text.
 | [1](strings-01.md) | % left | Cloud |
 | [2](strings-02.md) | Cloud (detected) | Failed to load |
 | [3](strings-03.md) | Failed to load commands | Mark read |
-| [4](strings-04.md) | Mark read / unread | Presets pick the provider, model, and gu… |
-| [5](strings-05.md) | Press a non-modifier key. | shouldStartComposingFromLocationState(lo… |
-| [6](strings-06.md) | Show | Update completed without a job; this BB… |
-| [7](strings-07.md) | Update didn't finish | 🧠 Extended |
+| [4](strings-04.md) | Mark read / unread | Presets available when dispatching a tas… |
+| [5](strings-05.md) | Presets pick the provider, model, and gu… | Should fix |
+| [6](strings-06.md) | shouldStartComposingFromLocationState(lo… | Update check incomplete |
+| [7](strings-07.md) | Update completed without a job; this BB… | 🧠 Extended |
 
 ## Templates
 
@@ -419,6 +419,8 @@ examples of the numbers it is used for.
 | Show `{name}` with | Показывать `{name}` с помощью |
 | Collapse workflow `{name}` | Свернуть воркфлоу «`{name}`» |
 | Workflow: `{name}` | Воркфлоу: `{name}` |
+| Workflow controls: `{name}` | Управление воркфлоу «`{name}`» |
+| Open workflow `{name}` in side panel | Открыть воркфлоу «`{name}`» в боковой панели |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | Свернуть воркфлоу (`{n}`) |
 | `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | Выполняется воркфлоу: `{n}`. Показать все |
 | `{n}`/`{n2}` agents | Агенты: `{n}`/`{n2}` |
@@ -783,6 +785,12 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ tomorrow at `{name}` | Отправится │ завтра в `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | Отправится │ `{name}` в `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
 | Always show │ \[…\] │ with | Всегда показывать │ \[…\] │ с помощью | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
+| `{n}` │ \[…\] │ `{n2}` │ agents | Агенты: `{n}` │ \[…\] │ `{n2}` │ ∅ | the workflows plugin's card of a run above the composer (\`Mt\`) and in a message (\`Er\`): the count of the run's agents as four text nodes, the finished ones, "/", all of them and " agents" (#366); thread-detail's card writes it as one text, read by the template "{n}/{n2} agents" |
+| `{n}`/`{n2}` agents · │ \[…\] │ elapsed | Агенты: `{n}`/`{n2}` · │ \[…\] │ с запуска | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
+| `{n}`/`{n2}` agents · │ \[…\] │ total | Агенты: `{n}`/`{n2}` · │ \[…\] │ всего | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
+| `{n}`/`{n2}` agents · │ Not started | Агенты: `{n}`/`{n2}` · │ Не начато | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
+| \[…\] │ elapsed | \[…\] │ с запуска | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs and has no agents yet: the time (a fixed slot), a space and "elapsed" (#366) |
+| \[…\] │ total | \[…\] │ всего | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once a run without agents is over: the run's whole time (a fixed slot), a space and "total" (#366) |
 
 ## Window titles
 

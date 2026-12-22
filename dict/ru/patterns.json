@@ -424,6 +424,8 @@
   { "en": "Show {name} with", "ru": "Показывать {name} с помощью" },
   { "en": "Collapse workflow {name}", "ru": "Свернуть воркфлоу «{name}»" },
   { "en": "Workflow: {name}", "ru": "Воркфлоу: {name}" },
+  { "en": "Workflow controls: {name}", "ru": "Управление воркфлоу «{name}»" },
+  { "en": "Open workflow {name} in side panel", "ru": "Открыть воркфлоу «{name}» в боковой панели" },
   { "en": "Collapse {n} workflow|Collapse {n} workflows", "ru": "Свернуть воркфлоу ({n})" },
   { "en": "{n} workflow running. Show all|{n} workflows running. Show all", "ru": "Выполняется воркфлоу: {n}. Показать все" },
   { "en": "{n}/{n2} agents", "ru": "Агенты: {n}/{n2}" },

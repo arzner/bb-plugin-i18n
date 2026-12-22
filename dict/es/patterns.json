@@ -428,6 +428,8 @@
   { "en": "Show {name} with", "es": "Mostrar {name} con" },
   { "en": "Collapse workflow {name}", "es": "Contraer el flujo de trabajo «{name}»" },
   { "en": "Workflow: {name}", "es": "Flujo de trabajo: {name}" },
+  { "en": "Workflow controls: {name}", "es": "Controles del flujo de trabajo «{name}»" },
+  { "en": "Open workflow {name} in side panel", "es": "Abrir el flujo de trabajo «{name}» en el panel lateral" },
   { "en": "Collapse {n} workflow|Collapse {n} workflows", "es": "Contraer {n} flujo de trabajo|Contraer {n} flujos de trabajo" },
   { "en": "{n} workflow running. Show all|{n} workflows running. Show all", "es": "{n} flujo de trabajo en curso. Mostrar todos|{n} flujos de trabajo en curso. Mostrar todos" },
   { "en": "{n}/{n2} agents", "es": "{n}/{n2} agente|{n}/{n2} agentes" },
