@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Queue | 队列 | QueuedMessagesList, SettingsView, plugin composer +1 (text, label, queue) | `src/bb-0.51-12.json` |
+| Queue a message for when the host reconnects | 将消息排队，待主机重新连接后发送 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Queue a message to run after the stop | 将消息排队，在停止后运行 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Queue behind a running turn, or steer it into the running turn | 排在正在运行的轮次之后，或引导进正在运行的轮次 | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
+| Queue follow-up (Enter) | 排队追问（Enter） |  | `src/bb-0.51-03.json` |
+| Queue follow-up (Enter), Ctrl + Enter to steer | 排队追问（Enter），Ctrl + Enter 引导 |  | `src/bb-0.51-03.json` |
+| Queue follow-up (Enter), Ctrl+Enter to steer | 排队追问（Enter），Ctrl+Enter 引导 |  | `src/bb-0.51-03.json` |
+| Queue follow-up (Enter), ⌘ Enter to steer | 排队追问（Enter），⌘ Enter 引导 |  | `src/bb-0.51-03.json` |
+| Queue for after the stop | 排队到停止后 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Queue for after the stop (Enter) | 排队到停止后（Enter） | thread-detail (text) | `src/bb-0.51-13.json` |
+| Queue for when the host is back | 排队到主机恢复后 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Queued | 已排队 | ToolsView, plugin github-pr-status, plugin workflows (label, queued, text) | `src/bb-0.51-14.json` |
+| Queued message | 排队的消息 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Queued message failed to send | 排队消息发送失败 | plugin-frontend (queued-failed) | `src/bb-0.51-08.json` |
+| Queued message not found | 未找到排队消息 |  | `src/bb-0.51-04.json` |
+| Queued messages | 排队的消息 | QueuedMessagesList, thread-detail (ariaLabel) | `src/bb-0.51-12.json` |
+| Queued to merge | 已排队等待合并 | plugin github-pr-status (text) | `src/bb-0.51-09.json` |
+| Queued — goes to the agent with your next message | 已排队 — 会随你的下一条消息发送给智能体 |  | `src/bb-0.51-03.json` |
+| Quick open file | 快速打开文件 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Quick palette | 快捷面板 | CommandPaletteDialog, plugin plugin-api-docs (anchor, text) | `src/bb-0.51-06.json` |
 | Quieter updates and safer approvals | 更安静的更新和更安全的批准 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | Quit the browser first so its cookie database can be read. | 请先退出浏览器，以便读取其 Cookie 数据库。 | plugin-frontend (browserRunning) | `src/bb-0.51-08.json` |
 | Quota switch threshold | 配额切换阈值 | plugin account-pool (aria-label, label) | `src/bb-0.51-04.json` |
@@ -44,6 +64,7 @@
 | Re-pair | 重新配对 |  | `src/bb-0.51-04.json` |
 | Reach machines over several routes | 通过多条路由连接机器 |  | `src/bb-0.51-12.json` |
 | Reach this bb at its next address (beta) | 通过 next 地址访问此 bb（Beta） |  | `src/bb-0.51-04.json` |
+| Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve | 通过 Tailscale Serve 在 https://\<machine\>.\<tailnet\>.ts.net 私密访问此 bb | plugin tailscale (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | 通过 Tailscale Serve 在 https://\<machine\>.\<tailnet\>.ts.net 私密访问此 bb，一键完成设置。 | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51-07.json` |
 | Reachable on your tailnet | 可在你的 tailnet 中访问 | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Reaches a different bb server | 指向另一个 bb 服务器 | plugin tailscale (title) | `src/bb-0.51-11.json` |
@@ -51,6 +72,9 @@
 | Read | 已读取 | thread-detail, workspace-route (prefix, text) | `src/bb-0.51-13.json` |
 | Read 1 path | 已读取 1 个路径 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Read aloud | 朗读 |  | `src/bb-0.51-04.json` |
+| Read an environment's git status, changed files and diffs | 读取环境的 git 状态、已更改的文件和差异 | plugin git (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Read and maintain durable global and project memories | 读取和维护持久的全局与项目记忆 | plugin memory (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Read and update the custom instructions injected into agents | 读取和更新注入到智能体的自定义指令 | plugin custom-instructions (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Read applyPromo.ts | 已读取 applyPromo.ts |  | `src/bb-0.51-04.json` |
 | Read file | 已读取文件 | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-09.json` |
 | Read from | 读取自 |  | `src/bb-0.51-04.json` |
@@ -443,6 +467,7 @@
 | Run \`codex\` on the machine to sign in. | 在机器上运行 \`codex\` 登录。 |  | `src/bb-0.51-04.json` |
 | Run a thread in a fresh git worktree on an enrolled machine | 在已注册机器上的全新 Git 工作树中运行对话 | marketplace, plugin environment-git-worktree (description, manifest.description) | `src/bb-0.51-07.json` |
 | Run a thread in the project's own checkout on an enrolled machine, on the branch you choose | 在已注册机器上项目自身的工作副本中运行对话，使用你选择的分支 | marketplace, plugin environment-project-checkout (description, manifest.description) | `src/bb-0.51-07.json` |
+| Run and inspect durable BB workflows | 运行和查看持久的 BB 工作流 | plugin workflows (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Run Bash commands in Claude Code's sandbox in Accept Edits and Approve for me modes. Turn off to use Claude Code's own command approvals and sandbox settings instead. | 在“接受编辑”和“替我批准”模式下，在 Claude Code 的沙箱中运行 Bash 命令。关闭后将改用 Claude Code 自身的命令批准和沙箱设置。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
 | Run bb mcp-gateway import --help. | 运行 bb mcp-gateway import --help。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run bb threads in on-demand, isolated sandboxes | 在按需创建的隔离沙箱中运行 bb 对话 | marketplace, plugin environment-modal-sandbox (description, manifest.description) | `src/bb-0.51-07.json` |
@@ -589,6 +614,7 @@
 | Search parent threads | 搜索父对话 | ThreadInfoEntries (aria-label, label) | `src/bb-0.51-14.json` |
 | Search plugins | 搜索插件 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Search plugins... | 搜索插件… | ToolsView (searchPlaceholder) | `src/bb-0.51-14.json` |
+| Search previous prompts and manage starred prompts | 搜索以往的提示词并管理收藏的提示词 | plugin prompt-library (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Search previous prompts, star favorites, and insert them into the composer. | 搜索以往的提示词，收藏常用项，并将其插入输入框。 | marketplace, plugin prompt-library (description, manifest.description) | `src/bb-0.51-07.json` |
 | Search projects | 搜索项目 | root-compose (aria-label, label, placeholder) | `src/bb-0.51-08.json` |
 | Search prompts | 搜索提示词 | plugin prompt-library (aria-label, placeholder, title) | `src/bb-0.51-09.json` |
@@ -639,6 +665,7 @@
 | Section name cannot be empty. | 分区名称不能为空。 | plugin thread-list (emptyMessage) | `src/bb-0.51-11.json` |
 | Sections | 分区 | plugin-frontend, plugin thread-list (aria-label, text, groupLabel +1) | `src/bb-0.51-08.json` |
 | Secure connection | 安全连接 | BrowserTabDeck (aria-label) | `src/bb-0.51-05.json` |
+| Securely request credentials and write them to a dotenv file. | 安全地请求凭据并将其写入 dotenv 文件。 | plugin secrets (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Securely request credentials from a user and reconcile them into dotenv files. | 安全地向用户请求凭据，并同步到 dotenv 文件中。 | marketplace, plugin secrets (description, manifest.description) | `src/bb-0.51-07.json` |
 | Security | 安全 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Security Guidance | *same as English* |  | `src/bb-0.51-04.json` |
@@ -692,7 +719,7 @@
 | Send later | 稍后发送 | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-07.json` |
 | Send later… | 稍后发送… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 | Send now | 立即发送 | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
-| Send one message to several threads | 向多个对话发送同一条消息 | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
+| Send one message to several threads | 向多个对话发送同一条消息 | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
 | Send options | 发送选项 | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-08.json` |
 | Send push messages to your registered phones and tablets. | 向你已注册的手机和平板发送推送消息。 | plugin push-notifications (description) | `src/bb-0.51-10.json` |
 | Send test notification | 发送测试通知 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
@@ -936,6 +963,7 @@
 | Sign out of a connection's server and delete the stored token | 退出连接服务器的登录并删除已保存的令牌 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Sign out of your bb account? | 退出你的 bb 账号？ | plugin bb-account (text) | `src/bb-0.51-08.json` |
 | Sign this bb in to or out of its getbb.app account with bb account, and check which account remote access and hosted services use. | 使用 bb account 将此 bb 登录或退出其 getbb.app 账号，并查看远程访问和托管服务使用的是哪个账号。 |  | `src/bb-0.51-04.json` |
+| Sign this bb in to your getbb.app account | 将此 bb 登录到你的 getbb.app 账号 | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Sign-in | 登录 | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
 | Sign-in code | 登录代码 | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-08.json` |
 | Sign-in code copied | 登录代码已复制 | plugin account-pool (text) | `src/bb-0.51-04.json` |
@@ -965,6 +993,7 @@
 | Skill install did not finish | 技能安装未完成 | index (text) | `src/bb-0.51-06.json` |
 | Skill name | 技能名称 | plugin skills (label) | `src/bb-0.51-14.json` |
 | Skill not found. | 未找到技能。 | plugin skills (message) | `src/bb-0.51-14.json` |
+| Skill this plugin adds to your agents | 此插件为你的智能体添加的技能 | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
 | Skills | 技能 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-13.json` |
 | Skills options | 技能选项 |  | `src/bb-0.51-04.json` |
 | Skip | 跳过 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
@@ -977,34 +1006,5 @@
 | Snappier UI: | 更灵敏的界面： |  | `src/bb-0.51-04.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 沙箱空闲达到此时长后创建快照并停止。设为 0 则持续运行，直到达到 Modal 的 24 小时沙箱上限。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-09.json` |
 | Snapshotting the filesystem… | 正在为文件系统创建快照… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
-| Some changes could not be saved. Your edits are retained; try saving again. | 部分更改无法保存。你的编辑已保留，请再次尝试保存。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
-| Some plugins did not start | 部分插件未能启动 | index (text) | `src/bb-0.51-06.json` |
-| Some terminal output was unavailable after reconnect | 重新连接后，部分终端输出不可用 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
-| Some threads are limited by a parent thread | 部分对话受父对话限制 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Some ticked models are in no catalogue seen here. They will be saved by name only. | 部分已勾选的模型不在此处已知的任何目录中，将只按名称保存。 |  | `src/bb-0.51-04.json` |
-| Something went wrong. Please close this window and try again. | 出了点问题。请关闭此窗口后重试。 | index (message) | `src/bb-0.51-06.json` |
-| Something went wrong. Try again. | 出了点问题，请重试。 |  | `src/bb-0.51-04.json` |
-| Sonnet 7 day | Sonnet 7 天 | plugin account-pool (sonnet) | `src/bb-0.51-04.json` |
-| Soothing pastel — Latte light, Mocha dark | 舒缓的柔和色调 — Latte 浅色，Mocha 深色 | index (description) | `src/bb-0.51-06.json` |
-| Sort | 排序 | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-14.json` |
-| Sort by | 排序方式 | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-14.json` |
-| Sort field for the chronological organization. | 按时间顺序整理时使用的排序字段。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
-| Sort order for the chronological sidebar organization. | 侧边栏按时间整理时的排序方式。 | index (text) | `src/bb-0.51-06.json` |
-| Sort tasks | 排序任务 | plugin tasks (mobileTitle) | `src/bb-0.51-11.json` |
-| Sort: Automation name, ascending | 排序：自动化名称，升序 |  | `src/bb-0.51-04.json` |
-| Sort: Plugin name, ascending | 排序：插件名称，升序 |  | `src/bb-0.51-04.json` |
-| Source | 来源 | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-14.json` |
-| Source access denied. Check repository permissions. | 无权访问来源。请检查仓库权限。 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Source actions | 源操作 |  | `src/bb-0.51-04.json` |
-| Source checkout | 源工作副本 | SettingsView (text) | `src/bb-0.51-13.json` |
-| Source checkout could not be determined | 无法确定源工作副本 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
-| Source checkout path | 源工作副本路径 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Source code | 源代码 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-11.json` |
-| Source code, issues, and releases for the bb project. | bb 项目的源代码、Issue 和发布。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| Source files in the file preview and plugin views. | 文件预览和插件视图中的源文件。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
-| Source not found. Check the marketplace listing. | 未找到来源。请检查插件市场中的条目。 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Source profile | 源配置文件 | SettingsView (aria-label) | `src/bb-0.51-13.json` |
-| Source unavailable. Try again. | 来源不可用，请重试。 | ToolsView (text) | `src/bb-0.51-14.json` |
-| spawn a thread to fix the failing CI on main | 启动一个对话来修复 main 上失败的 CI |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

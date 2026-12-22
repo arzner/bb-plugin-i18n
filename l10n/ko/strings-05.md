@@ -6,6 +6,35 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Source checkout could not be determined | 소스 작업 사본을 확인할 수 없습니다 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
+| Source checkout path | 소스 작업 사본 경로 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Source code | 소스 코드 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
+| Source code, issues, and releases for the bb project. | bb 프로젝트의 소스 코드, 이슈, 릴리스입니다. | SettingsView (description) | `src/bb-0.51-06.json` |
+| Source files in the file preview and plugin views. | 파일 미리 보기와 플러그인 보기에 표시되는 소스 파일입니다. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
+| Source not found. Check the marketplace listing. | 소스를 찾을 수 없습니다. 마켓플레이스 등록 정보를 확인하세요. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source profile | 원본 프로필 | SettingsView (aria-label) | `src/bb-0.51-06.json` |
+| Source unavailable. Try again. | 소스를 사용할 수 없습니다. 다시 시도하세요. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Spawned agent | 에이전트 생성함 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Spawning agent | 에이전트 생성 중 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Spawns a new worktree | 새 워크트리 생성 | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
+| Speak to check your microphone. | 마이크를 확인하려면 말해 보세요. | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
+| Specific hosts | 특정 호스트 | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
+| Speed | 속도 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
+| Spend control | 지출 관리 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Split | 분할 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
+| Split bottom | 아래쪽으로 분할 |  | `src/bb-0.52-templates.json` |
+| Split left | 왼쪽으로 분할 |  | `src/bb-0.52-templates.json` |
+| Split right | 오른쪽으로 분할 |  | `src/bb-0.52-templates.json` |
+| Split sizes must match its child count | 분할 크기는 하위 항목 수와 일치해야 합니다 | index (message) | `src/bb-0.51-06.json` |
+| Split sizes must sum to 1 | 분할 크기의 합은 1이어야 합니다 | index (message) | `src/bb-0.51-06.json` |
+| Split top | 위쪽으로 분할 |  | `src/bb-0.52-templates.json` |
+| Splits for everyone | 모두를 위한 분할 화면 | SettingsView (headline) | `src/bb-0.51-06.json` |
+| Spread load | 부하 분산 | plugin account-pool (spread) | `src/bb-0.52-04.json` |
+| Squash merge | 스쿼시 병합 | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
+| Squash merging pull request | 풀 리퀘스트를 스쿼시 병합하는 중 | plugin github-pr-status (squash) | `src/bb-0.51-10.json` |
+| Squash-merge check incomplete; counts may include already-merged commits. | 스쿼시 병합 확인이 완료되지 않았습니다. 개수에 이미 병합된 커밋이 포함될 수 있습니다. | plugin git (text) | `src/bb-0.52-04.json` |
+| Stale worktrees | 오래된 워크트리 | plugin automations (label) | `src/bb-0.52-04.json` |
+| Star | 별표 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
 | Star current draft | 현재 임시 메시지에 별표 표시 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
 | Star draft | 임시 메시지에 별표 표시 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
 | Star on GitHub | GitHub에서 스타 누르기 | plugin github-star (text) | `src/bb-0.51-10.json` |
@@ -508,6 +537,7 @@
 | Top-level section order when the sidebar is organized by project. | 사이드바를 프로젝트별로 구성할 때 최상위 섹션의 순서입니다. | index (text) | `src/bb-0.51-07.json` |
 | Top-level section order when the sidebar is organized chronologically. | 사이드바를 시간순으로 구성할 때 최상위 섹션의 순서입니다. | index (text) | `src/bb-0.51-07.json` |
 | Total | 합계 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| total | 소요<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
 | Total run timeout | 전체 실행 시간 제한 | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Total run timeout (milliseconds) | 전체 실행 시간 제한(밀리초) | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | 추적하는 리포지토리는 연결된 프로젝트의 GitHub 원격과 extraRepos 설정에서 가져옵니다. | plugin github (description) | `src/bb-0.51-11.json` |

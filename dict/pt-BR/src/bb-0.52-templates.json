@@ -76,6 +76,10 @@
     "pt-BR": "Recolher a atividade em segundo plano"
   },
   {
+    "en": "not started",
+    "pt-BR": "não iniciado"
+  },
+  {
     "en": "Can't reach this computer. Make sure bb is running there, then retry.",
     "pt-BR": "Não foi possível acessar este computador. Verifique se o bb está rodando lá e tente de novo."
   },

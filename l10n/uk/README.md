@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4853 |
+| translated | 4882 |
 | kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 541 |
+| templates | 544 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 28 |
-| sentences translated as one unit | 101 |
+| context-dependent translations | 30 |
+| sentences translated as one unit | 105 |
 | window titles | 40 |
 
 ## Strings
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't determine the latest desktop re… |
-| [2](strings-02.md) | Couldn't dismiss the update result | Installed version unknown; newer release… |
-| [3](strings-03.md) | Installed version unknown; requires a ne… | Please try again |
-| [4](strings-04.md) | Please try again. | Start |
-| [5](strings-05.md) | Start a background fetch of origin, or o… | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't check for updates |
+| [2](strings-02.md) | Couldn't check npm for a newer release. | Install from source |
+| [3](strings-03.md) | Install link copied | Pick them. |
+| [4](strings-04.md) | Pin | Source not found. Check the marketplace… |
+| [5](strings-05.md) | Source profile | ⚡ agent |
 
 ## Templates
 
@@ -266,6 +266,7 @@ examples of the numbers it is used for.
 | Showing the first `{n}` rows. | Показано перші рядки (`{n}`). |
 | Showing the first `{n}` columns. | Показано перші стовпці (`{n}`). |
 | Showing the first `{n}` rows and `{n2}` columns. | Показано перші рядки (`{n}`) і стовпці (`{n2}`). |
+| Mentions with `{name}` | Згадки через `{name}` |
 | Show `{name}` panel | Показати панель «`{name}`» |
 | `{n}` processor<br>`{n}` processors | **1, 21, 31:** `{n}` процесор<br>**2, 3, 4:** `{n}` процесори<br>**0, 5, 6:** `{n}` процесорів<br>**0.5:** `{n}` процесора |
 | Auto (`{n}`) | Авто (`{n}`) |
@@ -417,6 +418,8 @@ examples of the numbers it is used for.
 | Show `{name}` with | Показувати `{name}` за допомогою |
 | Collapse workflow `{name}` | Згорнути робочий процес «`{name}`» |
 | Workflow: `{name}` | Робочий процес: `{name}` |
+| Workflow controls: `{name}` | Керування робочим процесом «`{name}`» |
+| Open workflow `{name}` in side panel | Відкрити робочий процес «`{name}`» у бічній панелі |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | Згорнути робочі процеси (`{n}`) |
 | `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | Виконуються робочі процеси: `{n}`. Показати всі |
 | `{n}`/`{n2}` agents | Агенти: `{n}`/`{n2}` |
@@ -820,6 +823,8 @@ else the string's own row applies.
 | Sign in again | next to "Refresh usage" | Увійти | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161) |
 | API key | inside an element with aria-label "Model providers" | Ключ | bb harness: the placeholder of a model provider's API key form (one row with Save and Cancel that does not wrap), in its list "Model providers"; the general entry does not fit the field on a 390 px phone (#336). Elsewhere "API key" (the Account Pooler's account kind, the plugin API docs) keeps the general entry |
 | API key | inside an element with aria-label "Signed in" | Ключ | bb harness: the placeholder of a model provider's API key form (one row with Save and Cancel that does not wrap), in its list "Signed in"; the general entry does not fit the field on a 390 px phone (#336). Elsewhere "API key" (the Account Pooler's account kind, the plugin API docs) keeps the general entry |
+| elapsed | as the word of bb's markup "workflow-run-time" | від запуску | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" |
+| total | as the word of bb's markup "workflow-run-time" | загалом | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 
 ## Sentences translated as one unit
 
@@ -933,6 +938,10 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ tomorrow at `{name}` | Надішлеться │ завтра о `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | Надішлеться │ `{name}` о `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
 | Always show │ \[…\] │ with | Завжди показувати │ \[…\] │ за допомогою | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
+| `{n}` │ \[…\] │ `{n2}` │ agents | Агенти: `{n}` │ \[…\] │ `{n2}` │ ∅ | the workflows plugin's card of a run above the composer (\`Mt\`) and in a message (\`Er\`): the count of the run's agents as four text nodes, the finished ones, "/", all of them and " agents" (#366); thread-detail's card writes it as one text, read by the template "{n}/{n2} agents" |
+| `{n}`/`{n2}` agents · │ \[…\] │ elapsed | Агенти: `{n}`/`{n2}` · │ \[…\] │ від запуску | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
+| `{n}`/`{n2}` agents · │ \[…\] │ total | Агенти: `{n}`/`{n2}` · │ \[…\] │ загалом | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
+| `{n}`/`{n2}` agents · │ Not started | Агенти: `{n}`/`{n2}` · │ Не почато | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
 
 ## Window titles
 

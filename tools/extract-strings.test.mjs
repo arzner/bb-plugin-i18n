@@ -6,9 +6,12 @@ import ts from "typescript";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import {
+  CAPABILITY_DETAIL,
+  CLI_COMMAND_SUMMARY,
   extract,
   extractTemplates,
   importsOf,
+  isPlaceLineText,
   isSvgPath,
   looksLikePhrase,
   isToolDescriptionText,
@@ -431,8 +434,41 @@ describe("extract", () => {
       'var j="AskUserQuestion",S=`Use this tool only when you are blocked.\n\nUsage notes:\n- Users can always select "Other"`;' +
         "function r(e){e.agents.registerTool({name:j,description:S,parameters:O})}",
     );
-    // bb's own server: only the lifecycle messages it writes into a machine's row
-    // and its built-in commands' descriptions.
+    // A plugin's CLI command (#363): the `summary` of the object with a
+    // `name` and `commands` that its server registers, wherever the object
+    // is built; a subcommand's summary is the CLI's help.
+    file(
+      "server/dist/builtin-plugins/workflows/dist/server.js",
+      [
+        'function bd(c){return c}function K8(c){return c}',
+        'function qa(x){x.cli.register(bd({name:"workflows",summary:"Run and inspect fixture workflows",description:"Workflows run in the background.",' +
+          'commands:{run:K8({summary:"Start a fixture workflow and return at once"}),' +
+          // A group of subcommands has `commands` too, but no `name`.
+          'labels:K8({summary:"Manage fixture labels",commands:{add:K8({summary:"Add a fixture label"})}})}}))}',
+        // A placeholder in an address, which the markup filter of other strings drops.
+        'function c1(e){e.cli.register(Is({name:"connect",summary:"Expose this bb at https://<handle>.example.app once signed in",root:r,commands:{}}))}',
+        // Built in a function of its own (git's), in a variable spread into the call (secrets').
+        'function Pt(s){return Wn({name:"git",summary:"Read a fixture environment\'s git status",commands:{status:Q({summary:"Show a fixture git status"})}})}',
+        'function re(e){let n=G({name:"secret",summary:"Request fixture credentials.",commands:{}});e.cli.register({...n,run:a})}',
+        // The name of a variable and a branch of the summary.
+        'function tl(e){e.cli.register(B({name:e.pluginId,summary:wide?"Wide fixture command summary":("Narrow fixture command summary"),commands:c}))}',
+        // Several lines, or past MAX_LENGTH: not read.
+        'function ml(e){e.cli.register(B({name:"lines",summary:"First fixture line\\nSecond fixture line",commands:c}))}',
+        `function lg(e){e.cli.register(B({name:"long",summary:${JSON.stringify(`Long fixture summary ${"x".repeat(MAX_LENGTH)}`)},commands:c}))}`,
+        // No `commands` (a memory's record) or no `name`: a plain summary.
+        'var rec={id:i,name:"fixture memory",summary:"Fixture record summary",kind:k};',
+        'var sub=K8({summary:"Fixture subcommand summary",options:o});',
+        // A template: by its shape, as the command's summary.
+        'function tp(e){e.cli.register(B({name:"tp",summary:`Manage ${n} fixture items`,commands:c}))}',
+      ].join("\n"),
+    );
+    // A host daemon registers no command: a plain summary there.
+    file(
+      "server/dist/builtin-plugins/workflows/dist/host.js",
+      'function h(e){e.cli.register(B({name:"host",summary:"Fixture host command summary",commands:c}))}',
+    );
+    // bb's own server: only the lifecycle messages it writes into a machine's row,
+    // its built-in commands' descriptions and its details of a plugin's capabilities.
     file(
       "server/dist/start-server.js",
       [
@@ -509,6 +545,20 @@ describe("extract", () => {
         "const label2 = { label: `Server ${x} label` };",
         'throw new ApiError(404, "host_not_found", "Host not found");',
         'const label = { label: "Server label", message: "Server message" };',
+        // A plugin's capabilities on its page (#363, `capabilitySummary`).
+        "function capabilitySummary(manifest, loadedPlugin) {",
+        "  const capabilities = [];",
+        '  for (const skillName of manifest.skillNames) capabilities.push({ kind: "skill", id: skillName, label: skillName, detail: "Skill this fixture adds to your agents" });',
+        "  for (const theme of manifest.themes) capabilities.push({ kind: \"theme\", id: theme.id, label: theme.name, detail: theme.description });",
+        "  for (const p of loadedPlugin.handle.mentionProviders) capabilities.push({ kind: \"thread-integration\", id: `mention:${p.id}`, label: p.label, detail: `Mentions fixture with ${p.triggers.join(\", \")}` });",
+        '  capabilities.push({ kind: "agent-tool", id: t, label: t, detail: wide ? "Wide capability detail" : "Narrow capability detail" });',
+        "  return capabilities;",
+        "}",
+        // Another kind, no id or label, no kind: the server's other details.
+        'const unavailable = { kind: "unavailable", detail: "Bundled fixture plugin is unavailable" };',
+        'const bare = { kind: "skill", detail: "Bare skill fixture detail" };',
+        'const check = { id: "port", severity: "error", title: "Port", detail: "Stop whatever uses that fixture port." };',
+        'const computedKind = { kind: k, id: "x", label: "x", detail: "Computed kind fixture detail" };',
       ].join("\n"),
     );
   });
@@ -694,6 +744,73 @@ describe("extract", () => {
     expect([...shapes.keys()].some((shape) => shape.startsWith("Ask the person to add a server."))).toBe(false);
     // Spelled out, a constant "{}" is no slot of a template.
     expect([...shapes.keys()].some((shape) => shape.startsWith("Pass {} for none") || shape.startsWith("Send {}"))).toBe(false);
+  });
+
+  it("reads the summary of a plugin's CLI command (#363)", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    const SUMMARY = [CLI_COMMAND_SUMMARY];
+    for (const text of [
+      "Run and inspect fixture workflows",
+      "Expose this bb at https://<handle>.example.app once signed in",
+      "Read a fixture environment's git status",
+      "Request fixture credentials.",
+      "Wide fixture command summary",
+      "Narrow fixture command summary",
+    ]) {
+      expect(byText.get(text), text).toEqual({ en: text, where: ["plugin:workflows/server"], as: SUMMARY });
+      expect(tierOf(byText.get(text)), text).toBe(3);
+    }
+    // A subcommand's, a record's and a host daemon's summary: a plain one.
+    for (const text of [
+      "Start a fixture workflow and return at once",
+      "Manage fixture labels",
+      "Add a fixture label",
+      "Show a fixture git status",
+      "Fixture record summary",
+      "Fixture subcommand summary",
+    ]) {
+      expect(byText.get(text)?.as, text).toEqual(["summary"]);
+    }
+    expect(byText.get("Fixture host command summary")).toEqual({ en: "Fixture host command summary", where: ["plugin:workflows/host"], as: ["summary"] });
+    // Several lines, or too long: not read at all.
+    expect([...byText.keys()].some((text) => text.startsWith("First fixture line") || text.startsWith("Long fixture summary"))).toBe(false);
+    // A template, by its shape.
+    const shapes = new Map(extractTemplates(dir).map((entry) => [entry.shape, entry]));
+    expect(shapes.get("Manage {} fixture items")).toEqual({ shape: "Manage {} fixture items", where: ["plugin:workflows/server"], as: SUMMARY });
+  });
+
+  it("reads bb's own details of a plugin's capabilities in its server (#363)", () => {
+    const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
+    const DETAIL = [CAPABILITY_DETAIL];
+    for (const text of ["Skill this fixture adds to your agents", "Wide capability detail", "Narrow capability detail"]) {
+      expect(byText.get(text), text).toEqual({ en: text, where: ["server"], as: DETAIL });
+      expect(tierOf(byText.get(text)), text).toBe(1);
+    }
+    for (const absent of [
+      "Bundled fixture plugin is unavailable",
+      "Bare skill fixture detail",
+      "Stop whatever uses that fixture port.",
+      "Computed kind fixture detail",
+    ]) {
+      expect(byText.has(absent), absent).toBe(false);
+    }
+    const shapes = new Map(extractTemplates(dir).map((entry) => [entry.shape, entry]));
+    expect(shapes.get("Mentions fixture with {}")).toEqual({ shape: "Mentions fixture with {}", where: ["server"], as: DETAIL });
+  });
+
+  it.each([
+    ["Run and inspect durable BB workflows", true],
+    ["Reach this bb privately at https://<machine>.<tailnet>.ts.net through Tailscale Serve", true],
+    ["a".repeat(MAX_LENGTH - 2) + "bc", true],
+    ["a".repeat(MAX_LENGTH) + "b", false],
+    ["Two\nlines", false],
+    ["Two\rlines", false],
+    ["Two\u2028lines", false],
+    ["Two\u2029paragraphs", false],
+    ["x", false],
+    ["#, @", false],
+  ])("isPlaceLineText(%j) is %j", (text, expected) => {
+    expect(isPlaceLineText(text)).toBe(expected);
   });
 
   it("skips class names, comparisons, templates, vendors and backend noise", () => {
@@ -934,7 +1051,7 @@ describe("extract", () => {
       "Spawn {} failed badly",
       "Orphan {} title", // a chunk no entry loads
       "Setting up {} on machine", // an environment's status, not a machine's
-      "Server {} label", // bb's server: lifecycle messages and built-in commands only
+      "Server {} label", // bb's server: lifecycle messages, built-in commands and capability details only
     ]) {
       expect(shapes, absent).not.toContain(absent);
     }

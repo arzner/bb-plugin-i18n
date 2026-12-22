@@ -76,6 +76,10 @@
     "es": "Contraer la actividad en segundo plano"
   },
   {
+    "en": "not started",
+    "es": "sin empezar"
+  },
+  {
     "en": "Can't reach this computer. Make sure bb is running there, then retry.",
     "es": "No se puede conectar con este equipo. Asegúrate de que bb se esté ejecutando allí y vuelve a intentarlo."
   },

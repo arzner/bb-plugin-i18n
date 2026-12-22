@@ -1027,6 +1027,7 @@ again." after the link "Get a new code" of a rejected pairing.
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | «Só modo código», «Código e direto», «Só direto» |
 | API key (the placeholder of bb harness's API key form, in its lists "Model providers" and "Signed in"; `context.json`, #336) | «Chave»: the general «Chave de API» (102 px) does not fit the field on a 390 px phone, which «Salvar» and «Cancelar» leave 86 px; the form's button «Usar uma chave de API» and its note name the key |
 | an agent tool's description (a plugin's page → Capabilities, #342) | written for the agent, translated as what the tool does: "you" (the agent) is «o agente», "the person" «o usuário», an instruction to the agent a statement of what the agent does; tool names, parameters (`query`, `names`, `secrets`), commands and placeholders (`<connection>__<tool>`) stay as written, and so do the words the agent writes or reads literally ("(Recommended)", "needs you to sign in") |
+| a CLI command's summary and bb's detail of a skill or a mention provider (a plugin's page → Capabilities, #363) | the summary as an action, an infinitive like the other commands' («Rodar e inspecionar fluxos de trabalho persistentes do BB»); a summary without a verb stays a noun phrase; the command (`bb workflows`), names and an address with its placeholders (`https://<handle>.getbb.app`) stay as written. A skill's row: «Habilidade que este plugin adiciona aos seus agentes»; a mention provider's: «Menções com @, #», the triggers as written
 | card (what bb shows the person to approve: a connection, a sign-in) | cartão; «cartão de login», «mostra a ele um cartão» |
 
 ## A thread's screen: queue, prompt cache, background work (#273)
@@ -1041,6 +1042,16 @@ again." after the link "Get a new code" of a rejected pairing.
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | «Fechar a aba “README.md”», «Recolher “Plano”» |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | «De Fix the login», «Resposta à pergunta “Database”» |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | «studio-mac desconectado», as bb's own «Host desconectado» |
+
+## A workflow's card and panel: progress, count of agents (#364, #366)
+
+| English | pt-BR |
+|---|---|
+| side panel ("Open workflow &lt;name&gt; in side panel", the workflows plugin's card) | painel lateral: «Abrir o fluxo de trabalho “release-checks” no painel lateral»; «Controles do fluxo de trabalho “release-checks”» for its controls |
+| &lt;n&gt;/&lt;total&gt; agents (the count of a run's agents; the plugin's card writes it in four texts, its panel with " · " before the time) | «2/5 agentes», «0/1 agente», as thread-detail's card; the panel «2/5 agentes · 1m 34s de execução» |
+| &lt;time&gt; elapsed / &lt;time&gt; total (a run's time in the plugin's panel, bb's "1m 34s" as written) | «1m 34s de execução» while it runs (no agreement with the time), «1m 34s no total» once it is over |
+| not started (a phase's count before its first agent) | «não iniciado», lowercase as bb writes it; bb's capitalized «Não iniciado» elsewhere |
+| a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase with agents, is «Outro trabalho» |
 
 ## Settings, the Plugins page, machines, the server's move (#273)
 

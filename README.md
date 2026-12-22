@@ -173,7 +173,7 @@ Matches are exact and only outside protected subtrees:
 | names you gave: a thread's title, a section's, a project's, a branch's or a machine's name | `.bb-thread-title` and the other places listed in [Names you gave](#names-you-gave) |
 | the window title of a thread, a project or a plugin's panel | the title is the thread's title, the project's or the panel's name; see [Window title](#window-title) |
 | an agent's question and options, a provider's reason for an approval | the question card and the approval card of a waiting thread, and the question forms of the plugins that ask the agent's questions (#359); see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) |
-| a background task's description, a script's call and notice; the thread's outline, the to-do list, the plan's steps and prompt, an answered question's history, a child's question (bb 0.52, #353); a workflow's name and description, Codex's goal (#359) | the background work's card, the cards above the composer, the thread's outline and the workflows plugin's panel; see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) |
+| a background task's description, a script's call and notice; the thread's outline, the to-do list, the plan's steps and prompt, an answered question's history, a child's question (bb 0.52, #353); a workflow's name and description, Codex's goal (#359); a workflow's phases, its agents' labels and errors, the run's error or summary (#364) | the background work's card, the cards above the composer, the thread's outline, a workflow's row in the timeline and the workflows plugin's panel; see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) |
 | the plan a provider names for an account ("Max", "Team") | its badge on Settings → Usage: `section[class~="@container/usage-settings"] section[aria-labelledby] > div:first-child > span:last-child` (`PROVIDER_PLAN_SELECTOR`), and beside the account in the sidebar's usage panel: `[data-provider-usage-header] ~ [role="tabpanel"] section[aria-label] > div:first-child > h3 + span` (`USAGE_PANEL_PLAN_SELECTOR`); and an account's plan in the Account Pooler ("Max", "Ultra", "Pro", #307), the first badge after the label (and the e-mail) in an account's row and the first badge of its details dialog: `span.rounded-sm` in the row's first line and in `[role="dialog"][data-bb-plugin="account-pool"] div.flex.items-center.gap-2` (`ACCOUNT_PLAN_SELECTOR`); bb's own "API key" and "OAuth" there, for an account without a plan, are labels |
 | a CSV file's cells in its preview (bb 0.52) | the text of a body cell (`tr[data-index] > td[title]`) and of a column's header (`th[scope="col"]` with a `title` that is not empty), bb's `span.block.max-w-full.truncate` there, a span no other place of bb's has (`CSV_CELL_SELECTOR`); the cell's `title` with it |
 
@@ -609,7 +609,8 @@ language:
 | the thread's outline, the to-do list, the plan, a question's history (bb 0.52, #353) | each message's preview in the outline and the title of the thread that sent one (read whole in its `title` "Thread: <title>"); a to-do item and a plan's step with its `title`, the plan's explanation; Plan mode's prompt with its `title`; an answered question as the agent asked it and the answer | "Agent messages", "Your messages", the to-do card's count, "No prompt text.", "No answer" | `[data-thread-toc] li span.line-clamp-2`, `#thread-todo-card-body li > span[title]`, `li[data-plan-step-status] > span[title]`, the `p` before `ul[data-testid="plan-steps-body"]`, the plan card's `p.whitespace-pre-wrap[title]`, `div.space-y-3.leading-snug` (`THREAD_WORDS_SELECTOR`) |
 | a child's question in the child threads card (bb 0.52, #353) | the prompt after the child's title in the card's toggle and in the child's row, text and `title` | bb's own prompts there ("User answer requested", "Plan ready for review", a running tool's label) | `span.items-baseline > span.whitespace-pre + span[title].flex-1` |
 | a plugin's question form (bb 0.52, #359: ask-user-question, Codex's question, a Pi extension's choice) | what the question card keeps (the plugins bring bb's own form: the question, the options, the tabs and their `title`, the short label in the answer field's hint); the request's title in its shell (the section's and the toggle's `aria-label`, the title in its header with its `title`): one question's short label or title as the agent wrote it, a Pi extension's title; a Pi extension's request that is no choice: its title, its message, its field's placeholder | what the question card translates; the plugin's own "{n} questions" for two or more questions (ask-user-question, Codex), while the form shows as many tabs or has not loaded yet (read again when it comes); Codex's own "Question {n}" on the n-th tab and in its answer field (ask-user-question's short label is the agent's header, also one that reads "Question 2"); "Hide details", "Requested by …", "Yes", "No"; beside the request in a parent's panel of its child, the request's title stays as the shell keeps it | `[data-testid="plugin-request-banner"] [data-question-form]` (`PLUGIN_QUESTION_FORM_SELECTOR`); the shell `section[data-testid="plugin-interaction-shell"]` of the three plugins' `data-request-kind`, its header's first button, a Pi request's `form > p` and its field (`QUESTION_REQUEST_WORDS_SELECTOR`) |
-| a workflow's card above the composer, the workflows plugin's panel of a run (bb 0.52, #359) | the workflow's name (or its description) in the card's toggle, with its `title`; the name and the description at the top of the plugin's panel, and the panel's tab the plugin titles with the name; the name where the card's hints hold it ("Workflow: <name>", "Collapse workflow <name>", "Workflow controls: <name>", "Open workflow <name> in side panel"), read whole | thread-detail's "2/5 agents" (the plugin's own card writes it in four texts, which stay English, #366), the time, "{n} workflows running. Show all", "Collapse {n} workflows", "Phases", "Run details", "Stop workflow"; "Workflow run", the plugin's title of a run's tab | the toggle's name after bb's `Workflow` icon, `[data-detail-scroll-area="workflow-panel"]`'s `h2` and `p`, the select button of a tab with the plugin's `Workflow` icon at a panel tab's size (`max-md:pointer-coarse:size-5`; the plugin's own page in a tab, "Workflows", has it at `size-3.5` and stays translated) (`WORKFLOW_NAME_SELECTOR`); a workflow's card in a message (`::workflow-preview`) is the message's |
+| a workflow's card above the composer, the workflows plugin's panel of a run (bb 0.52, #359) | the workflow's name (or its description) in the card's toggle, with its `title`; the name and the description at the top of the plugin's panel, and the panel's tab the plugin titles with the name; the name where the card's hints hold it ("Workflow: <name>", "Collapse workflow <name>", "Workflow controls: <name>", "Open workflow <name> in side panel"), read whole | "2/5 agents" (thread-detail's card writes it as one text; the plugin's own card in four texts, read as one [row](#sentences-split-into-pieces), #366), the time, "{n} workflows running. Show all", "Collapse {n} workflows", "Phases", "Run details", "Stop workflow"; "Workflow run", the plugin's title of a run's tab | the toggle's name after bb's `Workflow` icon, `[data-detail-scroll-area="workflow-panel"]`'s `h2` and `p`, the select button of a tab with the plugin's `Workflow` icon at a panel tab's size (`max-md:pointer-coarse:size-5`; the plugin's own page in a tab, "Workflows", has it at `size-3.5` and stays translated) (`WORKFLOW_NAME_SELECTOR`); a workflow's card in a message (`::workflow-preview`) is the message's |
+| a workflow's progress: its card above the composer, its row in the timeline, the workflows plugin's card and panel of a run (bb 0.52, #364) | each phase's title, each agent's label with its `title` and a failed agent's error after "— ", the run's error below the phases; the run's summary (or its error) where bb has no progress of it to show, in the card's body and the row's details | a phase's count ("2/5", "not started"), an agent's time and its line of metadata; the plugin's own "Other work", the phase it gathers a run's calls of no phase in, always its last and never without agents (a phase so named without agents or before another is the author's, read again when bb adds a phase after it; thread-detail's progress, a provider's workflow, has none of bb's); the plugin's panel's line under the name, its count of agents, the time and "elapsed" or "total" ("2/5 agents · 1m 34s elapsed", text nodes read as one [row](#sentences-split-into-pieces), the time a fixed slot, #366), and for a run without agents "elapsed" or "total" after the time by a [context entry](#context-dependent-translations) of that line (`markup: workflow-run-time`; a row of the time and the word alone would read any value before such a word, a GitHub login "@elapsed" too) | the column of the progress (thread-detail `HV`, the plugin's `se`) by its place and classes: in the content wrapper of thread-detail's `base` or `delegation` scroll area, or straight in the plugin's `base` area or under its panel's "Phases" (`div.-mx-2`), `flex-col` with `gap-1.5` where phases fold, `gap-1 py-1` where they do not; a phase's title is its `font-medium` span, an agent's label and error the `truncate` spans of its row, the run's error the `text-destructive/80` `div` after the groups; the summary the `div.px-2.py-1.text-muted-foreground` in the region of a card whose toggle holds bb's `Workflow` icon, or in a timeline row's `div.space-y-2` (`WORKFLOW_PROGRESS_WORDS_SELECTOR`) |
 | Codex's goal above the composer (bb 0.52, #359) | the goal's objective | "Goal", the goal's status, "Clear Goal", the time and tokens it used; "No goal objective." for a goal without one | the first `p.whitespace-pre-wrap` without a `title` in the card's body (`GOAL_OBJECTIVE_SELECTOR`) |
 
 The question, its options and its tabs are user content like
@@ -1113,8 +1114,9 @@ code into shared chunks (`dist/chunks/chunk-<hash>.js`); the tool reads every
 chunk that an entry (`app.js`, `server.js`, `host.js`) imports, statically or
 lazily, and files its strings under that entry (`plugin:git/app`), so a
 chunk's hash never shows up in the snapshot. Of bb's own server
-(`server/dist/start-server.js`) it reads a machine's lifecycle messages
-and its built-in commands (below), nothing else: the lifecycle messages
+(`server/dist/start-server.js`) it reads a machine's lifecycle messages,
+its built-in commands and its details of a plugin's capabilities (below),
+nothing else: the lifecycle messages
 are the `statusMessage` the server passes to `updateHost` or
 `insertHost` ("Saving the filesystem before terminating compute.", filed
 under `server`), also what a function of the server returns where its
@@ -1230,6 +1232,29 @@ say: what the tool does, with the agent named where the text says "you" and
 the tool's names, parameters and commands as written. The mcp plugin's
 `search`, `read` and `run` are tools of bb's own MCP server for an outside
 client (the MCP SDK's `server.registerTool`), which no page of bb lists.
+
+The same Capabilities list a plugin's command, "bb workflows", with the
+summary its server registers (`<x>.cli.register(<helper>({ name, summary,
+commands, … }))`), and bb's own detail of a skill ("Skill this plugin adds
+to your agents") and of a mention provider ("Mentions with @, #", built
+from the provider's triggers) (#363). The summary has a rule of its own
+(`as: cli.register.summary`): the `summary` of an object with a `name` and
+`commands`, the shape of every built-in plugin's command (29 in bb 0.52.0,
+also where the object is built apart from the call, as git's and secrets'
+are); a subcommand's object has no `name`, and its summary is the CLI's
+help, which bb shows nowhere (those stay in `dict/source/not-ui.json`). bb's
+details come from `capabilitySummary` of bb's server (`as:
+capabilitySummary.detail`): the `detail` of an object whose `kind` is a
+capability's kind written as a literal (`skill`, `theme`, `agent-tool`,
+`thread-integration`), with an `id` and a `label` beside it; the server's
+other details (a plugin update's outcome, the checks of a server move) name
+no such kind. Both are read as one line of up to 600 characters with two
+Latin letters, without the markup filter: connect's summary has
+`https://<handle>.getbb.app`, tailscale's `https://<machine>.<tailnet>.ts.net`.
+A test fails until every language translates every one of them, and
+"Mentions with {name}" is a template with the triggers as written. A
+theme's detail is the description of its plugin's manifest; no built-in
+plugin of bb 0.52.0 ships a theme.
 
 ### Strings seen at runtime
 
@@ -1945,6 +1970,14 @@ holds such entries, each with exactly one condition:
     («Активен», «Активний», «Activa», Portuguese «Ativa» like «usada» of
     the same row). German, Chinese, Japanese and Korean read the general
     word and have no entry.
+  - `workflow-run-time`: bb's word after a run's time on the line under
+    the run's name in the workflows plugin's panel of a run ("elapsed",
+    "total", #366, bb 0.52 workflows `Or`): the line's first span,
+    `[data-detail-scroll-area="workflow-panel"] > div.mt-2.tabular-nums >
+    span:first-child`, for a run without agents. With agents the count
+    comes first and the line is a [row](#sentences-split-into-pieces); a
+    row of the time and the word alone would read any value before such a
+    word (a GitHub login "@elapsed" before " on GitHub").
 
   The search suggestions under the plugin's filter show "open", "closed"
   and "merged" after the same dot, in a plain button, as the values the
@@ -2430,6 +2463,27 @@ the experiment is off. The other menus of these pages are left to the
 popover pass (#132). The key form's placeholder is measured like every
 placeholder (#336).
 
+Three more screens are plugin pages with their Capabilities (#363):
+`/plugins/workflows`, `/plugins/agent-annotations` and
+`/plugins/bb--mcp-gateway`, which the throwaway bb gets by turning on the
+Workflows and Agent Annotations plugins and the MCP connections experiment
+(`mcpGateway`; MCP connections registers its agent tools and its command only
+with it on). Between them they show every kind of row: agent tools with
+long descriptions, a command with its summary, a skill, a mention provider
+("Mentions with @"), app surfaces. bb opens a plugin's details in the
+secondary panel beside the plugin catalog, and in the phone layout as a
+shelf over it, a dialog; there the details are the screen (`screen` in
+`ROUTE_STEPS`, `PLUGIN_DETAILS`): only what is inside them counts, in both
+layouts, and the shelf is not taken for a dialog covering the screen (any
+other dialog still is). The catalog beside them is the screen of
+`/extensions/plugins`. Before scoring, the check waits for "Capabilities"
+(bb loads them about three seconds after the page) and opens every "Show
+full description". bb cuts two labels there by design, so they are not
+held to the English length (`UNCLIPPED_SELECTOR`, in every layout): a panel
+tab's title (the plugin's name over the shelf, whole in its tooltip) and the
+category link beside the publisher, which bb lets give way first (at 390 px
+it cuts "BB Official" too).
+
 The throwaway bb's directory (`bb-livecheck-XXXXXX` in the temp directory:
 its data, its log and the demo repository, some 60 MB) goes at the end of
 the run, also after a failure or a signal. First bb is stopped, together
@@ -2827,10 +2881,11 @@ section.
   label> answer", "<machine> disconnected", "Open in <app>", "Switch to
   <server>") are read in their places only (#353, name hints); a provider's
   tool while it runs, "Running <tool>", stays English: an agent's words in a
-  timeline row of one piece read the same (see below, #358). A workflow's
-  progress (its phases' titles, its agents' labels and errors in its card,
-  its panel and its timeline row) is still read like bb's labels where it
-  has their shape (#364). A queued message's send
+  timeline row of one piece read the same (see below, #358). In a
+  workflow's progress (#364), a phase its author named "Other work" reads
+  as the workflows plugin's own phase of calls without one while it is the
+  run's last phase with agents and the run has no such calls: the markup
+  tells the two apart in no other way. A queued message's send
   time on a later day keeps the date as the browser writes it
   («Отправится Dec 5 в 17:30»). A tab's label is no template's `{label}`
   in its hints, bb's own ("Terminal") included, since the panel's strip

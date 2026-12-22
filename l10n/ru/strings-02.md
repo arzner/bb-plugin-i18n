@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| CLOSED | ЗАКРЫТ | plugin github (closed) | `src/bb-0.50-plugins.json` |
+| Closed | Закрыт | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/wave2-08.json` |
+| Closed | Закрыта<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
+| closed | закрыт<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
+| closed | закрыта<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| Closed agent | Агент закрыт | plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
 | Closed Pull Request | Закрытый пул-реквест |  | `src/batch2.json` |
 | Closing agent | Закрывает агента | plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |
 | Cloud | Облако | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
@@ -140,11 +146,14 @@
 | Configuration | Конфигурация | SettingsView, ToolsView, plugin plugin-api-docs (anchor, text, label +1) | `src/batch1.json` |
 | Configuration warning | Предупреждение конфигурации |  | `src/wave2-08.json` |
 | Configure | Настроить | root-compose (text) | `src/bb-0.50.json` |
+| Configure global and per-host thread limits | Настраивать глобальный лимит тредов и лимиты хостов | plugin concurrency-limit (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configure how machines should connect to this bb server. | Настрой, как машины подключаются к этому серверу bb. | root-compose (text) | `src/bb-0.50.json` |
+| Configure idle-sleep prevention | Настраивать защиту от засыпания при простое | plugin keep-awake (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configure or diagnose Account Pooler accounts, authentication, quota routing, and failover through bb pool. | Настройка и диагностика аккаунтов Account Pooler, аутентификации, маршрутизации квот и переключения при сбоях через bb pool. |  | `src/wave6.json` |
 | Configure or troubleshoot ACP agent discovery, custom models, skills, and compaction in BB. | Настройка и диагностика обнаружения ACP-агентов, кастомных моделей, навыков и сжатия в BB. |  | `src/wave6.json` |
 | Configure or troubleshoot BB-specific Claude Code provider settings and session behavior. | Настройка и диагностика параметров провайдера Claude Code и поведения сессий в BB. |  | `src/wave6.json` |
 | Configure usage credits or request them from your admin when you hit a limit | Настрой кредиты расхода или запроси их у администратора при достижении лимита |  | `src/wave5.json` |
+| Configure, build and debug Modal images | Настраивать, собирать и отлаживать образы Modal | plugin environment-modal-sandbox (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configured folder unavailable. | Настроенная папка недоступна. | ToolsView (text) | `src/bb-0.50.json` |
 | Confirm | Подтвердить |  | `src/pi-gateways.json` |
 | Confirm cleanup | Подтвердить очистку | plugin storage-retention (aria-label) | `src/bb-0.50-plugins.json` |
@@ -158,7 +167,7 @@
 | Connect an MCP server once. Every agent in bb can use its tools. | Подключи MCP-сервер один раз. Его инструментами сможет пользоваться любой агент в bb. | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again. | Подключи MCP-сервер к bb один раз, и его инструменты станут доступны агентам. Подключениями управляет bb mcp-gateway; значения заголовков, например API-ключи, хранятся на этом сервере в зашифрованном виде и больше не показываются. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Connect another bb | Подключить другой bb |  | `src/wave2-02.json` |
-| Connect MCP servers to bb once and use them from every agent | Подключи MCP-серверы к bb один раз и используй их из любого агента | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Connect MCP servers to bb once and use them from every agent | Один раз подключить MCP-серверы к bb и использовать их из любого агента | plugin mcp-gateway (cli.register.summary) | `src/bb-0.52-02.json` |
 | Connect MCP servers to bb once and use them from every agent. | Подключи MCP-серверы к bb один раз и используй их из любого агента. | marketplace, plugin mcp-gateway (description, manifest.description) | `src/bb-0.52-01.json` |
 | Connect Tailscale | Подключить Tailscale | plugin tailscale (title) | `src/bb-0.51.json` |
 | Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access. | Подключи этот браузер к bb на этом устройстве, чтобы тот мог находить установленные редакторы. bb обращается к локальному хелперу только после того, как ты выберешь «Включить»; браузер может запросить доступ к локальной сети. | SettingsView (text) | `src/wave2-08.json` |
@@ -405,6 +414,7 @@
 | Create and change BB plugins and SDK extensions. | Создавай и меняй плагины BB и расширения SDK. | plugin bb-guide (description) | `src/bb-0.50-plugins.json` |
 | Create and edit Markdown documents across local and connected-host vaults. | Создаёт и правит документы Markdown в хранилищах на локальной и подключённых машинах. |  | `core.json` |
 | Create and improve BB skills. | Создавай и улучшай навыки BB. | plugin bb-guide (description) | `src/bb-0.50-plugins.json` |
+| Create and manage task-tracker projects, tasks, labels, and comments | Создавать проекты трекера задач, задачи, метки и комментарии и управлять ими | plugin tasks (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Create and manage the places where threads run. | Создавай места, где выполняются треды, и управляй ими. | index, marketplace (description) | `src/bb-0.50.json` |
 | Create and manage where threads run, locally or in the cloud. | Создавай места, где выполняются треды, локально или в облаке, и управляй ими. | index, marketplace (description) | `src/bb-0.50.json` |
 | Create folder | Создать папку | RemotePathBrowser, plugin docs (aria-label, text) | `src/batch1.json` |
@@ -675,6 +685,7 @@
 | Disconnecting forgets this bb's credential. | При отключении удаляются учётные данные этого bb. |  | `src/wave2-05.json` |
 | Disconnect… | Отвязать… |  | `src/wave2-08.json` |
 | Discord | *same as English* | SettingsView, thread-detail (label, title) | `src/wave2-05.json` |
+| Discover and safely sync Docs vaults | Находить хранилища плагина «Документация» и безопасно синхронизировать их | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Discover CLI commands contributed by installed BB plugins and their invocation paths. | Обнаружение команд CLI, добавленных установленными плагинами BB, и путей их вызова. |  | `src/wave6.json` |
 | Discover plugins for bb. Install one, or describe your own and build it from a prompt. | Находи плагины для bb. Установи готовый или опиши свой и собери его по промпту. | plugins-collection-copy (text) | `src/bb-0.50.json` |
 | Discoverable RPCs — experimental. | Обнаруживаемые RPC — экспериментально. |  | `src/wave6.json` |
@@ -783,6 +794,7 @@
 | Editing notebook | Изменяет блокнот | plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
 | Editing… | Изменение… | QueuedMessagesList (text) | `src/bb-0.50.json` |
 | Edits | Правки | thread-and-compose (text) | `core.json` |
+| elapsed | с запуска<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" | `context.json` |
 | Element type is invalid | Недопустимый тип элемента |  | `src/wave2-08.json` |
 | Elliott McNary | *kept in English on purpose* |  | `src/wave2-02.json` |
 | Email | Эл. почта | plugin account-pool (text) | `src/wave2-08.json` |
@@ -939,6 +951,7 @@
 | Exporting server data | Экспорт данных сервера | server-move (text) | `src/bb-0.50.json` |
 | Expose | Открыть доступ | plugin connect (text) | `src/bb-0.50-plugins.json` |
 | Expose a port | Открыть порт | plugin connect (text) | `src/wave2-05.json` |
+| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | Сделать этот bb доступным по адресу https://\<handle\>.getbb.app, когда он войдёт в твой аккаунт bb | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Express | *same as English* |  | `src/wave2-05.json` |
 | Extended | Расширенное |  | `src/wave6.json` |
 | extends ScrollOverflowSentinelRefs | *same as English* |  | `src/wave2-12.json` |
@@ -1002,14 +1015,5 @@
 | Failed to delete plugin | Не удалось удалить плагин |  | `src/wave2-08.json` |
 | Failed to delete queued message | Не удалось удалить сообщение из очереди | plugin-sdk-thread-members (fallbackMessage) | `src/wave2-08.json` |
 | Failed to delete queued message. | Не удалось удалить сообщение из очереди. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
-| Failed to delete skill. | Не удалось удалить навык. | plugin skills (text) | `src/wave2-08.json` |
-| Failed to delete thread. | Не удалось удалить тред. | index (errorMessage, text) | `src/wave2-08.json` |
-| Failed to delete threads. | Не удалось удалить треды. | index (text) | `src/bb-0.50.json` |
-| Failed to disable plugin | Не удалось отключить плагин |  | `src/bb-0.52-templates.json` |
-| Failed to edit | Не удалось изменить |  | `core.json` |
-| Failed to edit message | Не удалось изменить сообщение | index (text) | `src/wave2-08.json` |
-| Failed to edit queued message | Не удалось изменить сообщение в очереди | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50.json` |
-| Failed to edit the message | Не удалось изменить сообщение | thread-detail (fallbackMessage) | `src/wave2-08.json` |
-| Failed to edit the message. | Не удалось изменить сообщение. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

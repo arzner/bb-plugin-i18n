@@ -6,6 +6,33 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| setShouldAutoFocusNewTab(false), \[\], ); const \[browserAddressFocusRequest, setBrowserAddressFocusRequest\] = useState | *kept in English on purpose* |  | `src/wave2-07.json` |
+| setting to keep being asked about | настройку, чтобы по-прежнему спрашивать о |  | `src/wave5.json` |
+| Setting up | Настройка | plugin-frontend (text) | `src/bb-0.52-01.json` |
+| Setting up environment... | Настройка окружения… | thread-detail (text) | `src/bb-0.52-01.json` |
+| Setting up Tailscale Serve… | Настройка Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51.json` |
+| Setting up workspace... | Настройка рабочей области… |  | `src/wave2-10.json` |
+| Setting up... | Настройка… | thread-detail (text) | `src/wave2-10.json` |
+| Settings | Настройки | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `core.json` |
+| Settings (Ctrl + ,) | Настройки (Ctrl + ,) |  | `src/wave5.json` |
+| Settings (⌘ ,) | Настройки (⌘ ,) |  | `src/wave5.json` |
+| Settings are unavailable while the plugin is degraded. | Настройки недоступны, пока плагин работает с ограничениями. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is error. | Настройки недоступны, пока в плагине ошибка. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | Настройки недоступны, пока плагин несовместим. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | Настройки недоступны, пока плагин отсутствует. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is needs-configuration. | Настройки недоступны, пока плагин требует настройки. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | Настройки недоступны, пока плагин запускается. |  | `src/bb-0.52-templates.json` |
+| Settings search results | Результаты поиска по настройкам | SettingsSidebar (aria-label) | `src/bb-0.50.json` |
+| Settings… | Настройки… | thread-detail (text) | `src/bb-0.51.json` |
+| Setup guide | Руководство по настройке | SettingsView, thread-detail (text, label, title) | `src/batch4.json` |
+| Setup method | Способ настройки | root-compose (aria-label) | `src/batch2.json` |
+| Setup runs again in the warm worktree after its folders moved | Настройка снова запустится в готовом рабочем дереве после перемещения его папок | plugin environment-git-worktree (report.step) | `src/bb-0.52-03.json` |
+| Setup steps | Шаги настройки | OnboardingFirstRun (aria-label) | `src/bb-0.50.json` |
+| Shane Logsdon | *kept in English on purpose* |  | `src/wave2-04.json` |
+| Share anonymous usage data | Делиться анонимными данными об использовании | SettingsView, thread-detail (aria-label, label, title) | `src/wave5.json` |
+| Shared | Общий | plugin skills (label, text) | `src/bb-0.51.json` |
+| Shared diff and syntax-highlighting code loads only for plugins that use it. | Общий код диффов и подсветки синтаксиса загружается только для плагинов, которые его используют. |  | `src/wave5.json` |
+| Shared in-flight promise | Общий выполняющийся промис |  | `src/wave3.json` |
 | Shared ports | Общие порты | plugin connect (text) | `src/wave2-07.json` |
 | Shared ports on the next address | Общие порты на адресе next |  | `src/bb-0.50-plugins.json` |
 | Shared · project | Общий · проект | plugin skills (shared-project) | `src/bb-0.50.json` |
@@ -161,6 +188,7 @@
 | Sign out of a connection's server and delete the stored token | Выйти с сервера подключения и удалить сохранённый токен | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Sign out of your bb account? | Выйти из аккаунта bb? | plugin bb-account (text) | `src/bb-0.50-plugins.json` |
 | Sign this bb in to or out of its getbb.app account with bb account, and check which account remote access and hosted services use. | Вход или выход из аккаунта getbb.app через bb account, проверка аккаунта для удаленного доступа и сервисов. |  | `src/wave6.json` |
+| Sign this bb in to your getbb.app account | Выполнить вход этого bb в твой аккаунт getbb.app | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Sign-in | Вход | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
 | Sign-in code | Код входа | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.50-plugins.json` |
 | Sign-in code copied | Код входа скопирован | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
@@ -190,6 +218,7 @@
 | Skill install did not finish | Установка навыка не завершилась | index (text) | `src/bb-0.50.json` |
 | Skill name | Название навыка | plugin skills (label) | `src/batch4.json` |
 | Skill not found. | Навык не найден. | plugin skills (message) | `src/wave2-04.json` |
+| Skill this plugin adds to your agents | Навык, который этот плагин добавляет твоим агентам | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
 | Skills | Навыки | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `core.json` |
 | Skills options | Опции навыков |  | `src/wave6.json` |
 | Skip | Пропустить | SidebarUpdatesBadge (text) | `src/bb-0.51.json` |
@@ -879,6 +908,7 @@
 | Top-level section order when the sidebar is organized by project. | Порядок разделов верхнего уровня, когда боковая панель упорядочена по проектам. | index (text) | `src/bb-0.50.json` |
 | Top-level section order when the sidebar is organized chronologically. | Порядок разделов верхнего уровня, когда боковая панель упорядочена хронологически. | index (text) | `src/bb-0.50.json` |
 | Total | Всего | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| total | всего<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
 | Total run timeout | Общий тайм-аут запуска | plugin workflows (label) | `src/bb-0.50-plugins.json` |
 | Total run timeout (milliseconds) | Общий тайм-аут запуска (миллисекунды) | plugin workflows (label) | `src/bb-0.50-plugins.json` |
 | Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | Отслеживаемые репозитории берутся из GitHub-ремоутов привязанных проектов и настройки extraRepos. | plugin github (description) | `src/bb-0.50-plugins.json` |
@@ -978,34 +1008,5 @@
 | Uninstall Custom instructions | Удалить «Свои инструкции» |  | `src/wave2-04.json` |
 | Uninstall Dispatch | Удалить Dispatch |  | `src/wave2-04.json` |
 | Uninstall Handoff | Удалить Handoff |  | `src/wave2-04.json` |
-| Uninstall Headroom | Удалить Headroom |  | `src/wave2-04.json` |
-| Uninstall Inline visualizations | Удалить «Встроенные визуализации» |  | `src/wave2-04.json` |
-| Uninstall Keep Awake | Удалить «Не давать уснуть» |  | `src/wave2-04.json` |
-| Uninstall Lanes | Удалить Lanes |  | `src/wave2-07.json` |
-| Uninstall Memory | Удалить «Память» |  | `src/wave2-04.json` |
-| Uninstall Pi provider | Удалить «Провайдер Pi» |  | `src/wave2-04.json` |
-| Uninstall plugin? | Удалить плагин? | ToolsView (title) | `src/wave2-11.json` |
-| Uninstall Provider retry | Удалить «Повтор у провайдера» |  | `src/wave2-04.json` |
-| Uninstall Remote access | Удалить «Удалённый доступ» |  | `src/wave2-04.json` |
-| Uninstall Secrets | Удалить «Секреты» |  | `src/wave2-04.json` |
-| Uninstall Side chat | Удалить «Сайд-чат» |  | `src/wave2-04.json` |
-| Uninstall Tasks | Удалить «Задачи» |  | `src/wave2-04.json` |
-| Uninstall Workflows | Удалить «Воркфлоу» |  | `src/wave2-04.json` |
-| Unknown | Неизвестно | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/wave2-01.json` |
-| Unknown (detected) | Неизвестно (автоопределение) |  | `src/bb-0.52-02.json` |
-| Unknown checkout | Неизвестная рабочая копия | plugin environment-project-checkout (text) | `src/wave2-04.json` |
-| unknown checkout | неизвестное состояние | plugin git, thread-detail (label) | `src/wave2-07.json` |
-| Unknown error | Неизвестная ошибка | SettingsView (text) | `src/wave2-11.json` |
-| Unknown folder resolution failure | Неизвестная ошибка определения папки | plugin git (message) | `src/bb-0.52-02.json` |
-| Unknown machine | Неизвестная машина | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
-| Unknown project | Неизвестный проект | SettingsView, plugin storage-retention (text) | `src/wave2-11.json` |
-| unknown reason | неизвестная причина | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Unlimited | Без лимита | plugin concurrency-limit (placeholder) | `core.json` |
-| Unlink | Отвязать | plugin tasks (text, noneLabel) | `src/bb-0.50-plugins.json` |
-| Unpaid Services terms | Условия Unpaid Services | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Unpin | Открепить | index (label) | `core.json` |
-| Unpin thread context | Открепить контекст треда | thread-detail (text) | `src/bb-0.50.json` |
-| Unread | Непрочитанные |  | `core.json` |
-| Unread thread failed | Непрочитанный тред завершён ошибкой | plugin-frontend (unread-error) | `src/wave5.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

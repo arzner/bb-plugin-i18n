@@ -23,10 +23,15 @@
  * own, `<screen>-<name>`), picks each option once to check the trigger's
  * fixed width for clipped labels, picks the option selected before again and
  * reloads the page to see it back, and opens the API key form of bb
- * harness's first provider that takes a key (nothing is saved). On a bb given
- * with --base neither experiment is turned on, no pool token is minted and
- * no option is picked; its agent threads and dialogs (and the plugins they
- * enable) still run there unless --no-threads.
+ * harness's first provider that takes a key (nothing is saved). For the
+ * plugin pages of #363 it also turns on the MCP connections experiment and
+ * the Workflows and Agent Annotations plugins; there only a plugin's details
+ * are the screen (the catalog beside them is `/extensions/plugins`), in the
+ * phone layout too, where they open as a dialog, and every "Show full
+ * description" is opened first. On a bb given with --base no experiment is
+ * turned on, no pool token is minted and no option is picked; its agent
+ * threads and dialogs (and the plugins they enable) still run there unless
+ * --no-threads.
  *
  * With agent threads, after every screen of every language, it opens bb's
  * dialogs and menus in each language (tools/livecheck-dialogs.mjs): thread
@@ -153,7 +158,7 @@ import {
   menuItems,
   readSelect,
   spellingsOf,
-  PHONE_HEADER_SELECTOR,
+  unclippedIn,
   coveringOverlay,
   overlaysFor,
   PHONE_WIDTH,
@@ -1152,7 +1157,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
      */
     const record = async (name, justOpened = false, agent = [], scope = null) => {
       if (shots) await page.screenshot({ path: join(dir, `${name}${suffix}.png`) });
-      const overlay = await page.evaluate(coveringOverlay, overlaysFor(justOpened));
+      const overlay = await page.evaluate(coveringOverlay, overlaysFor(justOpened, scope));
       if (overlay) {
         problem(`${code} ${name}@${width}: ${overlay} covers the screen`);
         return false;
@@ -1161,7 +1166,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
         const marked = await page.evaluate(markAgentText, [agent, AGENT_TEXT_PLACES]);
         if (marked) log(`${code} ${name}@${width}: ${marked} text(s) of the agent not counted`);
       }
-      const scanned = await scan(page, phone ? PHONE_HEADER_SELECTOR : null, scope);
+      const scanned = await scan(page, unclippedIn(phone), scope);
       if (scope && !scanned.translated && !scanned.left.length) {
         problem(`${code} ${name}@${width}: no label in ${scope}`);
         return false;
@@ -1176,14 +1181,17 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
      * measured.
      */
     const clipsOf = async (name, scope) => {
-      const scanned = await scan(page, phone ? PHONE_HEADER_SELECTOR : null, scope);
+      const scanned = await scan(page, unclippedIn(phone), scope);
       if (!scanned.translated && !scanned.left.length) throw new Error(`no label to measure in ${scope}`);
       noteCut(target, shots ? `${name}${suffix}` : `${name}@${width}`, scanned);
       return scanned.clipped.length;
     };
     const steps = { code, width, record, clipsOf, change: Boolean(bb) };
-    /** `prepare`: what is done on the route after it settled, before it is scored. */
-    const visit = async (route, name, agent = [], prepare = null) => {
+    /**
+     * `prepare`: what is done on the route after it settled, before it is
+     * scored; `screen`: the part of the page that is its screen (ROUTE_STEPS).
+     */
+    const visit = async (route, name, agent = [], prepare = null, screen = null) => {
       try {
         await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
         if (!(await settle(page))) {
@@ -1192,7 +1200,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
           return false;
         }
         if (prepare) await prepare();
-        return await record(name, true, agent);
+        return await record(name, true, agent, screen);
       } catch (error) {
         problem(`${code} ${name}@${width}: ${String(error).split("\n")[0].slice(0, 120)}`);
         return false;
@@ -1200,15 +1208,20 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
     };
     for (const route of ROUTES) {
       const name = slug(route);
-      const { expand, shows = [], seeded = [], selects = [], panels = [] } = routeSteps(route) ?? {};
+      const { screen = null, expand, shows = [], seeded = [], selects = [], panels = [] } = routeSteps(route) ?? {};
       const where = `${code} ${name}@${width}`;
-      const prepare = expand
-        ? async () => {
-            await expandAll(page, expand, where);
-            await expectLabels(page, code, [...shows, ...(steps.change ? seeded : [])], where);
-          }
-        : null;
-      if (!(await visit(route, name, [], prepare))) continue;
+      const labels = [...shows, ...(steps.change ? seeded : [])];
+      const prepare =
+        expand || labels.length
+          ? async () => {
+              if (expand) await expandAll(page, expand, where);
+              await expectLabels(page, code, labels, where, screen);
+              // Without a section to open, what the labels waited for (a
+              // plugin's Capabilities) may have come after the screen settled.
+              if (!expand && !(await settle(page))) throw new Error("no translated label appeared");
+            }
+          : null;
+      if (!(await visit(route, name, [], prepare, screen))) continue;
       const reopen = async () => {
         await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 25000 });
         if (!(await settle(page))) throw new Error("no translated label appeared");
@@ -1339,11 +1352,16 @@ const spellings = (code, label) => spellingsOf(label, dictionaries[code], contex
 /** The first line of an error, for a problem of a step. */
 const stepFailure = (error) => String(error).split("\n")[0].slice(0, 120);
 
+/** How long `expandAll` waits for the first trigger. */
+const FIRST_TRIGGER_MS = 10000;
+
 /**
  * Opens every collapsed section whose trigger matches `selector`, one at a
  * time (opening one may re-render the others), and lets the translation of
  * what came in settle. Nothing to open is a problem: the screen would be
- * scored without the labels it is meant to show.
+ * scored without the labels it is meant to show. The first trigger may come
+ * after the screen settled (a plugin's Capabilities load on their own,
+ * about 3 s after the page, #363), so it is waited for longer than the next.
  */
 async function expandAll(page, selector, where) {
   let opened = 0;
@@ -1352,7 +1370,7 @@ async function expandAll(page, selector, where) {
       .locator(selector)
       .filter({ visible: true })
       .first()
-      .elementHandle({ timeout: 1000 })
+      .elementHandle({ timeout: opened ? 1000 : FIRST_TRIGGER_MS })
       .catch(() => null);
     if (!trigger) break;
     await trigger.click({ timeout: 5000 });
@@ -1376,16 +1394,19 @@ const MENU_ITEMS = menuItems(OPEN_MENUS);
 
 /**
  * After `expandAll`: every label of `labels` (bb's English) is on the page,
- * in any of its spellings, so the section showed what it is meant to and
- * not only a placeholder. A missing one is a problem.
+ * inside `screen` (a selector) where the route has one, in any of its
+ * spellings, so the section showed what it is meant to and not only a
+ * placeholder. A missing one is a problem. The first is waited for as long
+ * as `expandAll`'s first trigger: it may come after the screen settled.
  */
-async function expectLabels(page, code, labels, where) {
-  for (const label of labels) {
-    const found = await page
+async function expectLabels(page, code, labels, where, screen = null) {
+  const within = screen ? page.locator(screen) : page;
+  for (const [index, label] of labels.entries()) {
+    const found = await within
       .getByText(exactText(spellings(code, label)))
       .filter({ visible: true })
       .first()
-      .waitFor({ state: "visible", timeout: 5000 })
+      .waitFor({ state: "visible", timeout: index === 0 ? FIRST_TRIGGER_MS : 5000 })
       .then(() => true)
       .catch(() => false);
     if (!found) problem(`${where}: "${label}" is not shown`);

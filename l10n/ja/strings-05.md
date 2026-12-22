@@ -1,11 +1,39 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/ja/, build: npm run dict -->
 
-# ja review sheet: page 5 of 5
+# ja review sheet: page 5 of 6
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sign in to Tailscale | Tailscale にサインイン | plugin tailscale (title) | `src/bb-0.51-09.json` |
+| Sign in to Tailscale on the machine running this bb server. | この bb サーバーを実行しているマシンで Tailscale にサインインしてください。 | plugin tailscale (body) | `src/bb-0.51-09.json` |
+| Sign in to this bb | この bb にサインイン | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Sign in to your bb account | bb アカウントにサインイン | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
+| Sign in to your bb account to use bb connect | bb connect を使うには bb アカウントにサインインしてください |  | `src/bb-0.51-11.json` |
+| Sign in with browser (recommended) | ブラウザーでサインイン（推奨） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Sign in with device code (when signing in from another device) | デバイスコードでサインイン（別のデバイスからサインインする場合） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Sign out | サインアウト | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-09.json` |
+| Sign out of | サインアウト： | plugin bb-harness (text) | `src/bb-0.52-03.json` |
+| Sign out of a connection's server and delete the stored token | 接続先サーバーからサインアウトし、保存されたトークンを削除 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Sign out of your bb account? | bb アカウントからサインアウトしますか？ | plugin bb-account (text) | `src/bb-0.51-09.json` |
+| Sign this bb in to your getbb.app account | この bb を getbb.app のアカウントにサインイン | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Sign-in | サインイン | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
+| Sign-in code | サインインコード | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-09.json` |
+| Sign-in code copied | サインインコードをコピーしました | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Sign-in didn't finish · try again | サインインが完了しませんでした · 再試行 | OnboardingFirstRun (signInFailed) | `src/bb-0.51-05.json` |
+| Sign-in didn't finish. | サインインが完了しませんでした。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
+| Sign-in failed. Try again. | サインインに失敗しました。もう一度お試しください。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Signed in | サインイン済み | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
+| Signed in again to | 再サインインしました： | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Signed in with a subscription | サブスクリプションでサインイン済み | plugin bb-harness (text) | `src/bb-0.52-03.json` |
+| Signed in with an API key | API キーでサインイン済み | plugin bb-harness (text) | `src/bb-0.52-03.json` |
+| Signed in · a tool needs more access | サインイン済み · ツールに追加のアクセス権が必要 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in · renews by itself | サインイン済み · 自動で更新 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in. Remote access is starting… | サインインしました。リモートアクセスを開始しています… | plugin connect (text) | `src/bb-0.52-03.json` |
+| Signed in. Turning on bb connect… | サインインしました。bb connect をオンにしています… | plugin connect (text) | `src/bb-0.52-03.json` |
+| Signed-in devices | サインイン済みのデバイス | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
+| Signing in… | サインイン中… | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Signing out… | サインアウトしています… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-09.json` |
 | Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | この bb を getbb.app のアカウントにサインインさせ、リモートアクセスとホスト型サービス用のサーバー認証情報を保持します。 | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-09.json` |
 | Size | サイズ | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -15,6 +43,7 @@
 | Skill install did not finish | スキルのインストールが完了しませんでした | index (text) | `src/bb-0.51-05.json` |
 | Skill name | スキル名 | plugin skills (label) | `src/bb-0.51-05.json` |
 | Skill not found. | スキルが見つかりません。 | plugin skills (message) | `src/bb-0.51-05.json` |
+| Skill this plugin adds to your agents | このプラグインがエージェントに追加するスキル | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
 | Skills | スキル | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-05.json` |
 | Skip | スキップ | SidebarUpdatesBadge (text) | `src/bb-0.51-05.json` |
 | Skip attachments and open task | 添付ファイルをスキップしてタスクを開く | plugin tasks (text) | `src/bb-0.51-09.json` |
@@ -569,6 +598,7 @@
 | Top-level section order when the sidebar is organized by project. | サイドバーをプロジェクト別に整理するときの、最上位のセクションの順序。 | index (text) | `src/bb-0.51-06.json` |
 | Top-level section order when the sidebar is organized chronologically. | サイドバーを時系列で整理するときの、最上位のセクションの順序。 | index (text) | `src/bb-0.51-06.json` |
 | Total | 合計 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| total | （合計）<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
 | Total run timeout | 実行全体のタイムアウト | plugin workflows (label) | `src/bb-0.51-10.json` |
 | Total run timeout (milliseconds) | 合計実行タイムアウト（ミリ秒） | plugin workflows (label) | `src/bb-0.51-10.json` |
 | Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | 追跡するリポジトリは、関連付けたプロジェクトの GitHub リモートと extraRepos の設定から取得されます。 | plugin github (description) | `src/bb-0.51-10.json` |
@@ -978,8 +1008,5 @@
 | — use the tab's Open with menu to choose another viewer. | — 別のビューアーを選ぶには、タブの「アプリで開く」メニューを使ってください。 | plugin docs (errorHint) | `src/bb-0.51-09.json` |
 | ← Issues | ← Issue | plugin github (text) | `src/bb-0.51-09.json` |
 | → compare side by side | → 並べて比較 | ToolsView (text) | `src/bb-0.51-07.json` |
-| → fix thread opened | → 修正用のスレッドを開きました | ToolsView (text) | `src/bb-0.51-07.json` |
-| → rendering first cut | → 初稿をレンダリング中 | ToolsView (text) | `src/bb-0.51-07.json` |
-| ⚡ agent | *kept in English on purpose* | plugin github (text) | `core.json` |
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't check npm for a newer release. | No se pudo buscar una versión más reciente en npm. | SettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't check this agent | No se pudo comprobar este agente | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
+| Couldn't check this thread's pull request | No se pudo comprobar la pull request de este hilo | plugin tasks (title) | `src/bb-0.51-08.json` |
+| Couldn't copy upgrade command | No se pudo copiar el comando de actualización | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
+| Couldn't create that folder. | No se pudo crear esa carpeta. | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't determine the latest desktop release. | No se pudo determinar la última versión de escritorio. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't dismiss the update result | No se pudo descartar el resultado de la actualización | index (text) | `src/bb-0.51-02.json` |
 | Couldn't install. Check your connection and retry. | No se pudo instalar. Comprueba tu conexión y reintenta. | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Couldn't load agent | No se pudo cargar el agente | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
@@ -89,6 +95,7 @@
 | Create an isolated Git worktree for your changes. | Crea un worktree de Git aislado para tus cambios. | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Create and change BB plugins and SDK extensions. | Crea y cambia plugins de BB y extensiones del SDK. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Create and improve BB skills. | Crea y mejora habilidades de BB. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
+| Create and manage task-tracker projects, tasks, labels, and comments | Crear y gestionar proyectos, tareas, etiquetas y comentarios del gestor de tareas | plugin tasks (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Create and manage the places where threads run. | Crea y gestiona los lugares donde se ejecutan los hilos. | index, marketplace (description) | `src/bb-0.51-02.json` |
 | Create and manage where threads run, locally or in the cloud. | Crea y gestiona dónde se ejecutan los hilos, en local o en la nube. | index, marketplace (description) | `src/bb-0.51-02.json` |
 | Create folder | Crear carpeta | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-02.json` |
@@ -278,6 +285,7 @@
 | Discard your edits and load the latest saved file | Descarta tus ediciones y carga el último archivo guardado | plugin monaco-editor (title) | `src/bb-0.51-08.json` |
 | Disconnected | Desconectado | SettingsView (text) | `src/bb-0.51-02.json` |
 | Discord | *kept in English on purpose* | SettingsView, thread-detail (label, title) | `src/bb-0.51-02.json` |
+| Discover and safely sync Docs vaults | Descubrir y sincronizar de forma segura las bóvedas de «Documentos» | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Discover plugins for bb. Install one, or describe your own and build it from a prompt. | Descubre plugins para bb. Instala uno o describe el tuyo y créalo a partir de un prompt. | plugins-collection-copy (text) | `src/bb-0.51-02.json` |
 | Discovered from | Descubierto en | plugin skills (prefix) | `src/bb-0.51-02.json` |
 | Disk space: | *kept in English on purpose* | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -358,6 +366,7 @@
 | Editing notebook | Editando notebook | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Editing… | Editando… | QueuedMessagesList (text) | `src/bb-0.51-02.json` |
 | Edits | Ediciones | thread-and-compose (text) | `core.json` |
+| elapsed | de ejecución<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" | `context.json` |
 | Email | Correo | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Empty | Vacío | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Empty file. | Archivo vacío. | FilePreview (message) | `src/bb-0.51-02.json` |
@@ -478,6 +487,7 @@
 | Exporting server data | Exportando datos del servidor | server-move (text) | `src/bb-0.51-02.json` |
 | Expose | Exponer | plugin connect (text) | `src/bb-0.52-04.json` |
 | Expose a port | Exponer un puerto | plugin connect (text) | `src/bb-0.52-04.json` |
+| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | Hacer accesible este bb en https://\<handle\>.getbb.app una vez que inicie sesión en tu cuenta de bb | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Extensions Page and Plugin Marketplaces | Página de extensiones y marketplaces de plugins | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Extra High | Extra alto | plugin provider-claude-code, plugin provider-codex, plugin provider-pi +1 (label, xhigh) | `src/bb-0.51-02.json` |
 | Extra high | Muy alto | plugin bb-harness (label) | `src/bb-0.52-02.json` |
@@ -987,9 +997,13 @@
 | inline-vis code blocks | Bloques de código inline-vis |  | `src/bb-0.51-12.json` |
 | Input device | Dispositivo de entrada | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 | Insert | Insertar | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
+| Inspect and change the sidebar thread list's layout preferences | Ver y cambiar las preferencias de diseño de la lista de hilos de la barra lateral | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage an environment's GitHub pull request | Ver y gestionar la pull request de GitHub de un entorno | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage automations (scheduled agent/script runs) | Ver y gestionar automatizaciones (ejecuciones programadas de agentes o scripts) | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage BB through the CLI. | Inspecciona y gestiona BB desde la CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Inspecciona el almacenamiento de las máquinas y archiva, mueve al almacenamiento en frío o elimina automáticamente hilos antiguos. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
 | Inspect or control the computers bb runs on. | Inspecciona o controla los equipos en los que se ejecuta bb. | index, marketplace (description) | `src/bb-0.51-03.json` |
+| Inspect storage and manage thread retention (JSON output) | Inspeccionar el almacenamiento y gestionar la retención de hilos (salida JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Instalar | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
 | Install a compatible version. | Instala una versión compatible. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | Instalar habilidades de la CLI de bb | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -998,18 +1012,5 @@
 | Install from npm, a Git repository, or a local path. | Instala desde npm, un repositorio Git o una ruta local. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install from source | Instalar desde el código fuente | ToolsView (label) | `src/bb-0.51-03.json` |
 | Install link copied | Enlace de instalación copiado | plugin connect (successMessage) | `src/bb-0.52-04.json` |
-| Install Tailscale | Instalar Tailscale | plugin tailscale (title) | `src/bb-0.51-09.json` |
-| Install Tailscale on the machine running this bb server, then sign in. | Instala Tailscale en la máquina que ejecuta este servidor de bb e inicia sesión. | plugin tailscale (body) | `src/bb-0.51-09.json` |
-| Install Tailscale on this server's machine to reach bb over your tailnet | Instala Tailscale en la máquina de este servidor para llegar a bb por tu tailnet | plugin tailscale (message) | `src/bb-0.51-11.json` |
-| Install the bb app on your phone: | Instala la app de bb en tu teléfono: | plugin connect (text) | `src/bb-0.52-04.json` |
-| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | Instala la CLI de bb para usarla fuera de bb. Puedes controlar bb desde cualquier terminal, y también los agentes de fuera de bb, como Claude Code o Codex. Los hilos de bb ya la tienen. | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | Instálalas en \~/.agents/skills y \~/.claude/skills para que los agentes de fuera de bb puedan usar la CLI de bb. | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install this plugin, bundled with BB. | Instala este plugin, incluido con BB. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Installed | Instalado | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
-| Installed by | Instalado por | ToolsView (label) | `src/bb-0.52-01.json` |
-| Installed plugins | Plugins instalados | index (label) | `src/bb-0.51-03.json` |
-| Installed version unknown | Versión instalada desconocida | root-compose (text) | `src/bb-0.51-03.json` |
-| Installed version unknown; newer release available | Versión instalada desconocida; hay una versión más reciente |  | `src/bb-0.51-03.json` |
-| Installed version unknown; requires a newer version | Versión instalada desconocida; se requiere una versión más reciente |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

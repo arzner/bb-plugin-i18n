@@ -6,6 +6,35 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Source unavailable. Try again. | Origen no disponible. Inténtalo de nuevo. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Spawned agent | Agente creado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Spawning agent | Creando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Spawns a new worktree | Crea un worktree nuevo | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
+| Speak to check your microphone. | Habla para comprobar el micrófono. | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
+| Specific hosts | Hosts concretos | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
+| Speed | Velocidad | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
+| Spend control | Control del gasto | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Split | Dividido | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
+| Split bottom | Dividir abajo |  | `src/bb-0.52-templates.json` |
+| Split left | Dividir a la izquierda |  | `src/bb-0.52-templates.json` |
+| Split right | Dividir a la derecha |  | `src/bb-0.52-templates.json` |
+| Split sizes must match its child count | Los tamaños de la división deben coincidir con su número de hijos | index (message) | `src/bb-0.51-06.json` |
+| Split sizes must sum to 1 | Los tamaños de la división deben sumar 1 | index (message) | `src/bb-0.51-06.json` |
+| Split top | Dividir arriba |  | `src/bb-0.52-templates.json` |
+| Splits for everyone | Divisiones para todos | SettingsView (headline) | `src/bb-0.51-06.json` |
+| Spread load | Repartir la carga | plugin account-pool (spread) | `src/bb-0.52-04.json` |
+| Squash merge | Fusión con squash | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
+| Squash merging pull request | Fusionando la pull request con squash | plugin github-pr-status (squash) | `src/bb-0.51-10.json` |
+| Squash-merge check incomplete; counts may include already-merged commits. | La comprobación de squash merges está incompleta; los recuentos pueden incluir commits ya fusionados. | plugin git (text) | `src/bb-0.52-04.json` |
+| Stale worktrees | Worktrees obsoletos | plugin automations (label) | `src/bb-0.52-04.json` |
+| Star | Destacar | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star current draft | Destacar borrador actual | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star draft | Destacar borrador | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star on GitHub | Dar estrella en GitHub | plugin github-star (text) | `src/bb-0.51-10.json` |
+| Star prompt | Destacar prompt | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
+| Starred | Destacados | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Start | Empezar | plugin github (text) | `src/bb-0.51-10.json` |
+| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Inicia una obtención en segundo plano de origin, o del único remoto si no hay origin, para el repositorio de un entorno, como mucho una vez cada 30 segundos por repositorio. Las ramas actualizadas llegan por branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 | Start a task at your desk, then check on it from anywhere. Change these later in Settings. | Empieza una tarea en tu escritorio y consúltala desde cualquier lugar. Puedes cambiar esto luego en Ajustes. | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
 | Start a thread in the active project. | Inicia un hilo en el proyecto activo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Start again | Empezar de nuevo | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
@@ -500,6 +529,7 @@
 | Top-level section order when the sidebar is organized by project. | Orden de las secciones superiores cuando la barra lateral se organiza por proyecto. | index (text) | `src/bb-0.51-07.json` |
 | Top-level section order when the sidebar is organized chronologically. | Orden de las secciones superiores cuando la barra lateral se organiza cronológicamente. | index (text) | `src/bb-0.51-07.json` |
 | Total | *same as English* | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| total | en total<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
 | Total run timeout | Tiempo límite total de ejecución | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Total run timeout (milliseconds) | Tiempo límite total de ejecución (milisegundos) | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | Los repositorios seguidos salen de los remotos de GitHub de los proyectos vinculados más el ajuste extraRepos. | plugin github (description) | `src/bb-0.51-11.json` |

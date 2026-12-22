@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Install from npm, a Git repository, or a local path. | npm, Git 리포지토리 또는 로컬 경로에서 설치합니다. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install from source | 소스에서 설치 | ToolsView (label) | `src/bb-0.51-03.json` |
+| Install link copied | 설치 링크 복사됨 | plugin connect (successMessage) | `src/bb-0.52-04.json` |
+| Install Tailscale | Tailscale 설치 | plugin tailscale (title) | `src/bb-0.51-09.json` |
+| Install Tailscale on the machine running this bb server, then sign in. | 이 bb 서버를 실행하는 머신에 Tailscale을 설치한 다음 로그인하세요. | plugin tailscale (body) | `src/bb-0.51-09.json` |
+| Install Tailscale on this server's machine to reach bb over your tailnet | tailnet으로 bb에 접속하려면 이 서버 머신에 Tailscale을 설치하세요 | plugin tailscale (message) | `src/bb-0.51-11.json` |
+| Install the bb app on your phone: | 휴대폰에 bb 앱을 설치하세요: | plugin connect (text) | `src/bb-0.52-04.json` |
+| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | bb 밖에서 사용할 bb CLI를 설치합니다. 어떤 터미널에서든 bb를 제어할 수 있으며, Claude Code나 Codex처럼 bb 밖의 에이전트도 마찬가지입니다. bb의 스레드에는 이미 설치되어 있습니다. | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | bb 밖의 에이전트도 bb CLI를 쓸 수 있도록 \~/.agents/skills와 \~/.claude/skills에 설치합니다. | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install this plugin, bundled with BB. | BB에 포함된 이 플러그인을 설치합니다. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Installed | 설치됨 | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
+| Installed by | 설치한 주체 | ToolsView (label) | `src/bb-0.52-01.json` |
+| Installed plugins | 설치된 플러그인 | index (label) | `src/bb-0.51-03.json` |
 | Installed version unknown | 설치된 버전을 알 수 없음 | root-compose (text) | `src/bb-0.51-03.json` |
 | Installed version unknown; newer release available | 설치된 버전을 알 수 없음; 새 릴리스 있음 |  | `src/bb-0.51-03.json` |
 | Installed version unknown; requires a newer version | 설치된 버전을 알 수 없음; 더 새로운 버전 필요 |  | `src/bb-0.51-03.json` |
@@ -83,7 +96,7 @@
 | Keep using | 계속 사용 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover. | 현재 계정이 한도에 가까워지거나 실패할 때까지 계속 사용한 다음 목록의 다음 계정으로 넘어갑니다. 앞의 계정은 회복되어도 다시 사용하지 않습니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Keep waiting | 계속 기다리기 | ServerMoveOverlayController (text) | `src/bb-0.51-03.json` |
-| Keep warm worktrees ready for new threads | 새 스레드를 위해 준비된 워크트리 유지 | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
+| Keep warm worktrees ready for new threads | 새 스레드를 위해 준비된 워크트리 유지 | plugin environment-git-worktree (cli.register.summary) | `src/bb-0.51-11.json` |
 | Keeps selected macOS and Windows hosts awake while bb is running. | bb가 실행되는 동안 선택한 macOS 및 Windows 호스트가 절전 모드에 들어가지 않게 합니다. | marketplace, plugin keep-awake (description, manifest.description) | `src/bb-0.51-09.json` |
 | Kept because a program is still running in this folder | 이 폴더에서 아직 프로그램이 실행 중이어서 유지됨 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Kept because this machine’s BB can’t check for running programs yet; update BB on this machine | 이 머신의 BB가 아직 실행 중인 프로그램을 확인할 수 없어 유지됨. 이 머신의 BB를 업데이트하세요 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -127,6 +140,7 @@
 | Legacy HTTP+SSE is not supported. | 레거시 HTTP+SSE는 지원되지 않습니다. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Claude Code의 AskUserQuestion처럼 어떤 공급자든 사용자에게 객관식 질문을 할 수 있게 합니다. | marketplace, plugin ask-user-question (description, manifest.description) | `src/bb-0.51-09.json` |
 | Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions. | BB가 앱 내 브라우저와 연결된 머신의 브라우저를 제어하게 하고, 헤드리스 세션은 인라인으로 미리 봅니다. | marketplace, plugin browser-automation (description, manifest.description) | `src/bb-0.51-09.json` |
+| Let ChatGPT, Claude and other MCP clients control this bb | ChatGPT, Claude 및 기타 MCP 클라이언트가 이 bb를 제어하게 하기 | plugin mcp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Light | 라이트 | SettingsView, plugin theme-preview (label, light, text) | `src/bb-0.51-03.json` |
 | Limited by a parent thread | 상위 스레드에 의해 제한됨 | plugin push-notifications (text) | `src/bb-0.51-09.json` |
 | Limited by an ancestor thread | 조상 스레드에 의해 제한됨 | plugin push-notifications (text) | `src/bb-0.51-09.json` |
@@ -317,6 +331,10 @@
 | Make the selected BB guide skills available to agents. | 선택한 BB guide 스킬을 에이전트가 사용할 수 있게 합니다. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Making a code… | 코드를 만드는 중… | SettingsView (text) | `src/bb-0.52-01.json` |
 | Manage | 관리 | plugin mcp-gateway, plugin tasks (text) | `src/bb-0.51-09.json` |
+| Manage bb cloud AI for titles, commit messages, and voice input | 제목, 커밋 메시지, 음성 입력용 bb cloud AI 관리 | plugin bb-ai (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage Claude and Codex accounts and inspect the Account Pooler hub | Claude 및 Codex 계정 관리와 Account Pooler 허브 확인 | plugin account-pool (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage mobile, web, and desktop notifications | 모바일, 웹, 데스크톱 알림 관리 | plugin push-notifications (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage pending automatic provider retries | 대기 중인 공급자 자동 재시도 관리 | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | 프로젝트와 폴더 전반에서 예약된 bb 작업을 관리합니다. 자동화는 직접 프롬프트를 보내지 않아도 반복 또는 일회성 작업을 실행합니다. | plugin automations (description) | `src/bb-0.51-12.json` |
 | Managed in | 관리 위치: | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Manual | 수동 | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-04.json` |
@@ -722,6 +740,7 @@
 | Not signed in | 로그인 안 됨 | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.51-04.json` |
 | Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | 아직 어떤 모델 공급자에도 로그인하지 않아 bb harness가 사용할 모델이 없습니다. 아래에서 하나에 로그인하세요. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | 시작되지 않음 | plugin workflows (text) | `src/bb-0.51-09.json` |
+| not started | 시작되지 않음 |  | `src/bb-0.52-templates.json` |
 | Not tested | 테스트 안 함 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
 | Notes | 메모 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
@@ -984,6 +1003,7 @@
 | Permission request | 권한 요청 | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission: Network access | 권한: 네트워크 액세스 |  | `core.json` |
 | Permissions | 권한 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Persistent DevBrowser desktop and headless sessions | 지속되는 DevBrowser 데스크톱 및 헤드리스 세션 | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Personal | 개인 | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
 | Personal actions | ‘개인’ 섹션 작업 |  | `core.json` |
 | Personal folder | 개인 폴더 | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
@@ -996,25 +1016,5 @@
 | Pick a time in the future. | 미래 시간을 선택하세요. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | 1년 이내의 시간을 선택하세요. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
 | Pick an environment | 환경 선택 | root-compose (label) | `src/bb-0.51-05.json` |
-| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | 일정 플래그 하나와 실행 모드 하나를 정확히 선택하세요: 에이전트(--prompt) 또는 스크립트(--script 또는 --script-file). --provider와 --model을 생략하면 호출한 스레드, 프로젝트 또는 사용자/공급자 기본값을 이어받습니다. | plugin automations (description) | `src/bb-0.52-02.json` |
-| Pick them. | 직접 선택합니다. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
-| Pin | 고정 | index (label, title) | `src/bb-0.51-05.json` |
-| Pin or unpin the focused thread. | 포커스된 스레드를 고정하거나 고정 해제합니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Pin or unpin thread | 스레드 고정/고정 해제 | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Pin thread context | 스레드 컨텍스트 고정 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Pink | 분홍색 | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
-| Pinned | 고정됨 | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
-| Pinned actions | ‘고정됨’ 섹션 작업 |  | `core.json` |
-| Pinned memory | 고정된 메모리 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
-| Pinned threads are never archived, moved to cold storage or deleted. | 고정된 스레드는 보관되거나, 콜드 스토리지로 옮겨지거나, 삭제되지 않습니다. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Pinned threads, custom sections, projects, machines, and nested threads. | 고정된 스레드, 사용자 지정 섹션, 프로젝트, 머신, 중첩된 스레드입니다. | plugin thread-list (description) | `src/bb-0.51-09.json` |
-| Plan | 계획 | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
-| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | BB에서 작업을 계획하고 추적하며, 에이전트에게 작업을 맡기고, 작업 컨텍스트를 작업 스레드와 연결해 둡니다. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
-| Plan Mode | 계획 모드 | thread-and-compose (label) | `src/bb-0.51-05.json` |
-| Plan mode active | 계획 모드 활성 | plugin-frontend (plan-mode) | `src/bb-0.51-05.json` |
-| Plan ready for review | 계획 검토 준비됨 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Plan review | 계획 검토 | thread-detail (label) | `src/bb-0.51-05.json` |
-| Plan usage | 요금제 사용량 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| Plan, track, route, schedule, or automate work. | 작업을 계획, 추적, 라우팅, 예약하거나 자동화합니다. | index, marketplace (description) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

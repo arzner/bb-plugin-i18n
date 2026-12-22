@@ -6,6 +6,35 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Uninstall Headroom | Удалить Headroom |  | `src/wave2-04.json` |
+| Uninstall Inline visualizations | Удалить «Встроенные визуализации» |  | `src/wave2-04.json` |
+| Uninstall Keep Awake | Удалить «Не давать уснуть» |  | `src/wave2-04.json` |
+| Uninstall Lanes | Удалить Lanes |  | `src/wave2-07.json` |
+| Uninstall Memory | Удалить «Память» |  | `src/wave2-04.json` |
+| Uninstall Pi provider | Удалить «Провайдер Pi» |  | `src/wave2-04.json` |
+| Uninstall plugin? | Удалить плагин? | ToolsView (title) | `src/wave2-11.json` |
+| Uninstall Provider retry | Удалить «Повтор у провайдера» |  | `src/wave2-04.json` |
+| Uninstall Remote access | Удалить «Удалённый доступ» |  | `src/wave2-04.json` |
+| Uninstall Secrets | Удалить «Секреты» |  | `src/wave2-04.json` |
+| Uninstall Side chat | Удалить «Сайд-чат» |  | `src/wave2-04.json` |
+| Uninstall Tasks | Удалить «Задачи» |  | `src/wave2-04.json` |
+| Uninstall Workflows | Удалить «Воркфлоу» |  | `src/wave2-04.json` |
+| Unknown | Неизвестно | MachineSettingsView, plugin environment-project-checkout, plugin git (label, text) | `src/wave2-01.json` |
+| Unknown (detected) | Неизвестно (автоопределение) |  | `src/bb-0.52-02.json` |
+| Unknown checkout | Неизвестная рабочая копия | plugin environment-project-checkout (text) | `src/wave2-04.json` |
+| unknown checkout | неизвестное состояние | plugin git, thread-detail (label) | `src/wave2-07.json` |
+| Unknown error | Неизвестная ошибка | SettingsView (text) | `src/wave2-11.json` |
+| Unknown folder resolution failure | Неизвестная ошибка определения папки | plugin git (message) | `src/bb-0.52-02.json` |
+| Unknown machine | Неизвестная машина | plugin thread-list (label) | `src/bb-0.50-plugins.json` |
+| Unknown project | Неизвестный проект | SettingsView, plugin storage-retention (text) | `src/wave2-11.json` |
+| unknown reason | неизвестная причина | plugin connect (text) | `src/bb-0.50-plugins.json` |
+| Unlimited | Без лимита | plugin concurrency-limit (placeholder) | `core.json` |
+| Unlink | Отвязать | plugin tasks (text, noneLabel) | `src/bb-0.50-plugins.json` |
+| Unpaid Services terms | Условия Unpaid Services | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Unpin | Открепить | index (label) | `core.json` |
+| Unpin thread context | Открепить контекст треда | thread-detail (text) | `src/bb-0.50.json` |
+| Unread | Непрочитанные |  | `core.json` |
+| Unread thread failed | Непрочитанный тред завершён ошибкой | plugin-frontend (unread-error) | `src/wave5.json` |
 | Unread thread succeeded | Непрочитанный тред завершён успешно | plugin-frontend (unread-success) | `core.json` |
 | Unsaved changes | Несохранённые изменения | plugin environment-modal-sandbox, plugin monaco-editor (text) | `src/bb-0.50-plugins.json` |
 | Unstar | Убрать из избранного | plugin prompt-library (aria-label, title) | `src/bb-0.50-plugins.json` |

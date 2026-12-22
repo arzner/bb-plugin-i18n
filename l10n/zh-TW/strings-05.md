@@ -6,6 +6,35 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Source checkout could not be determined | 無法確定來源工作副本 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
+| Source checkout path | 來源工作副本路徑 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Source code | 原始碼 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
+| Source code, issues, and releases for the bb project. | bb 專案的原始碼、Issue 和版本。 | SettingsView (description) | `src/bb-0.51-06.json` |
+| Source files in the file preview and plugin views. | 檔案預覽和外掛檢視中的原始檔。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
+| Source not found. Check the marketplace listing. | 找不到來源。請檢查外掛市集中的項目。 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source profile | 來源設定檔 | SettingsView (aria-label) | `src/bb-0.51-06.json` |
+| Source unavailable. Try again. | 來源無法使用，請重試。 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Spawned agent | 已建立代理程式 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Spawning agent | 正在建立代理程式 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Spawns a new worktree | 建立一個新工作樹 | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
+| Speak to check your microphone. | 說話以檢查你的麥克風。 | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
+| Specific hosts | 指定主機 | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
+| Speed | 速度 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
+| Spend control | 支出控制 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Split | 分欄檢視 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
+| Split bottom | 向下分割 |  | `src/bb-0.52-templates.json` |
+| Split left | 向左分割 |  | `src/bb-0.52-templates.json` |
+| Split right | 向右分割 |  | `src/bb-0.52-templates.json` |
+| Split sizes must match its child count | 分割畫面尺寸數量必須與其子項數量一致 | index (message) | `src/bb-0.51-06.json` |
+| Split sizes must sum to 1 | 分割畫面尺寸之和必須為 1 | index (message) | `src/bb-0.51-06.json` |
+| Split top | 向上分割 |  | `src/bb-0.52-templates.json` |
+| Splits for everyone | 人人可用的分割畫面 | SettingsView (headline) | `src/bb-0.51-06.json` |
+| Spread load | 分散負載 | plugin account-pool (spread) | `src/bb-0.52-04.json` |
+| Squash merge | Squash 合併 | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
+| Squash merging pull request | 正在 Squash 合併 Pull Request | plugin github-pr-status (squash) | `src/bb-0.51-10.json` |
+| Squash-merge check incomplete; counts may include already-merged commits. | Squash 合併檢查未完成；計數可能包含已合併的提交。 | plugin git (text) | `src/bb-0.52-04.json` |
+| Stale worktrees | 過時的工作樹 | plugin automations (label) | `src/bb-0.52-04.json` |
+| Star | 收藏 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
 | Star current draft | 收藏目前草稿 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
 | Star draft | 收藏草稿 | plugin prompt-library (text) | `src/bb-0.51-10.json` |
 | Star on GitHub | 在 GitHub 上加星號 | plugin github-star (text) | `src/bb-0.51-10.json` |
@@ -508,6 +537,7 @@
 | Top-level section order when the sidebar is organized by project. | 側邊欄依專案整理時頂層區段的順序。 | index (text) | `src/bb-0.51-07.json` |
 | Top-level section order when the sidebar is organized chronologically. | 側邊欄依時間整理時頂層區段的順序。 | index (text) | `src/bb-0.51-07.json` |
 | Total | 總計 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| total | （共耗時）<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
 | Total run timeout | 執行總逾時 | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Total run timeout (milliseconds) | 執行總逾時（毫秒） | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | 追蹤的存放庫來自已關聯專案的 GitHub 遠端以及 extraRepos 設定。 | plugin github (description) | `src/bb-0.51-11.json` |

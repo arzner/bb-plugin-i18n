@@ -1049,6 +1049,7 @@ otherwise (#102).
 | &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | OpenAI（ChatGPT 訂閱）, Kimi Code（訂閱）: 訂閱 as in 已透過訂閱登入, full-width parentheses as in Claude（透過 Account Pooler）, the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | 僅程式碼模式、程式碼模式和直接呼叫、僅直接呼叫 |
 | an agent tool's description (a plugin's page → Capabilities, #342) | written for the agent, translated as what the tool does: "you" (the agent) is 代理程式, "the person" 使用者, an instruction to the agent a statement of what the agent does; tool names, parameters (`query`, `names`, `secrets`), commands and placeholders (`<connection>__<tool>`) stay as written, and so do the words the agent writes or reads literally ("(Recommended)", "needs you to sign in") |
+| a CLI command's summary and bb's detail of a skill or a mention provider (a plugin's page → Capabilities, #363) | the summary as a verb phrase without a subject, like the other commands' （執行和檢視持久的 BB 工作流程）; a summary without a verb stays a noun phrase; the command (`bb workflows`), names and an address with its placeholders (`https://<handle>.getbb.app`) stay as written. A skill's row: 此外掛為你的代理程式新增的技能; a mention provider's: 透過 @, # 提及, the triggers as written
 | card (what bb shows the person to approve: a connection, a sign-in) | 卡片；登入卡片，向使用者顯示一張卡片 |
 
 ## A thread's screen: queue, prompt cache, background work (#273)
@@ -1063,6 +1064,16 @@ otherwise (#102).
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353) | 關閉「README.md」分頁，收合「計畫」 |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | 來自 Fix the login，問題「Database」的回答 |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | studio-mac 已中斷連線 |
+
+## A workflow's card and panel: progress, count of agents (#364, #366)
+
+| English | zh-TW |
+|---|---|
+| side panel ("Open workflow &lt;name&gt; in side panel", the workflows plugin's card) | 側邊面板：在側邊面板中開啟工作流程「release-checks」；its controls 工作流程「release-checks」的控制項 |
+| &lt;n&gt;/&lt;total&gt; agents (the count of a run's agents; the plugin's card writes it in four texts, its panel with " · " before the time) | 2/5 個代理程式, as thread-detail's card; the panel 2/5 個代理程式 · 已執行 1m 34s |
+| &lt;time&gt; elapsed / &lt;time&gt; total (a run's time in the plugin's panel, bb's "1m 34s" as written) | 已執行 1m 34s while it runs, 共耗時 1m 34s once it is over; where the time comes first (no agent yet) the word follows in parentheses after bb's space: 1m 34s （已執行）, 1m 34s （共耗時） |
+| not started (a phase's count before its first agent) | 未開始 |
+| a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase with agents, is 其他工作 |
 
 ## Settings, the Plugins page, machines, the server's move (#273)
 

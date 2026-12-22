@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4922 |
+| translated | 4951 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 537 |
+| templates | 540 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 22 |
-| sentences translated as one unit | 100 |
+| context-dependent translations | 24 |
+| sentences translated as one unit | 104 |
 | window titles | 40 |
 
 ## Strings
@@ -68,11 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not load models. |
-| [2](strings-02.md) | Could not load phone pairing: | Included with BB |
-| [3](strings-03.md) | Included with BB; disable this plugin in… | Permission: Network access |
-| [4](strings-04.md) | Permissions | Signing in… |
-| [5](strings-05.md) | Signing out… | ⚡ agent |
+| [1](strings-01.md) | % left | Could not copy the document |
+| [2](strings-02.md) | Could not copy the link | In Review |
+| [3](strings-03.md) | Inbox | Pausing |
+| [4](strings-04.md) | Pay as you go | Sign in to link this bb to your getbb.ap… |
+| [5](strings-05.md) | Sign in to Tailscale | → compare side by side |
+| [6](strings-06.md) | → fix thread opened | ⚡ agent |
 
 ## Templates
 
@@ -259,6 +260,7 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Showing the first `{n}` rows. | 最初の`{n}`行を表示しています。 |
 | Showing the first `{n}` columns. | 最初の`{n}`列を表示しています。 |
 | Showing the first `{n}` rows and `{n2}` columns. | 最初の`{n}`行と`{n2}`列を表示しています。 |
+| Mentions with `{name}` | `{name}` でメンション |
 | Show `{name}` panel | 「`{name}`」パネルを表示 |
 | `{n}` processor<br>`{n}` processors | プロセッサー`{n}`個 |
 | Auto (`{n}`) | 自動（`{n}`） |
@@ -410,6 +412,8 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Show `{name}` with | `{name}` の表示に使う |
 | Collapse workflow `{name}` | ワークフロー「`{name}`」を折りたたむ |
 | Workflow: `{name}` | ワークフロー：`{name}` |
+| Workflow controls: `{name}` | ワークフロー「`{name}`」のコントロール |
+| Open workflow `{name}` in side panel | ワークフロー「`{name}`」をサイドパネルで開く |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | `{n}`件のワークフローを折りたたむ |
 | `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | `{n}`件のワークフローを実行中。すべて表示 |
 | `{n}`/`{n2}` agents | エージェント `{n}`/`{n2}` |
@@ -792,6 +796,8 @@ else the string's own row applies.
 | error | as the word of bb's markup "timeline-row-status" | エラー | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
 | interrupted | as the word of bb's markup "timeline-row-status" | 中断 | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 | parent | as the word of bb's markup "mention-relation" | 親スレッド | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
+| elapsed | as the word of bb's markup "workflow-run-time" | 経過 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" |
+| total | as the word of bb's markup "workflow-run-time" | （合計） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 
 ## Sentences translated as one unit
 
@@ -904,6 +910,10 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ tomorrow at `{name}` | 送信予定： │ 明日 `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | 送信予定： │ `{name}` `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
 | Always show │ \[…\] │ with | 常に │ \[…\] │ の表示に使う | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
+| `{n}` │ \[…\] │ `{n2}` │ agents | エージェント `{n}` │ \[…\] │ `{n2}` │ ∅ | the workflows plugin's card of a run above the composer (\`Mt\`) and in a message (\`Er\`): the count of the run's agents as four text nodes, the finished ones, "/", all of them and " agents" (#366); thread-detail's card writes it as one text, read by the template "{n}/{n2} agents" |
+| `{n}`/`{n2}` agents · │ \[…\] │ elapsed | エージェント `{n}`/`{n2}` · │ \[…\] │ 経過 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
+| `{n}`/`{n2}` agents · │ \[…\] │ total | エージェント `{n}`/`{n2}` · 合計 │ \[…\] │ ∅ | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
+| `{n}`/`{n2}` agents · │ Not started | エージェント `{n}`/`{n2}` · │ 未開始 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
 
 ## Window titles
 

@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.91 (bb 0.52.0)
+## 0.12.92 (bb 0.52.0)
 
 - Templates in all nine languages for the labels of Settings, the Plugins
   page, machines, the server's move and the first-run guide that bb 0.52.0
@@ -42,6 +42,71 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   next part.
 - Glossaries (cookies, the old server copy, version range, rolled back,
   screenshot, avatar, authorization code), README ("Known limitations").
+
+## 0.12.91 (bb 0.52.0)
+
+- A workflow's progress keeps the words of the workflow's author and of
+  its agents as written (#364): each phase's title, each agent's label
+  (with its `title`) and a failed agent's error, the run's error, and the
+  run's summary where bb has no progress of it to show, in the card above
+  the composer, in a workflow's row in the timeline and in the workflows
+  plugin's card and panel of a run. A phase named "Settings" no longer
+  reads «Настройки». bb's words there stay translated: a phase's count,
+  now also "not started", an agent's time and metadata, and the plugin's
+  own "Other work" for calls without a phase, its last phase with agents
+  (an author's phase of that name stays theirs while it has no agents or
+  another phase follows, also one the run starts later).
+- The workflows plugin's count of agents is translated in all nine
+  languages (#366): in its card, where bb writes it in four text nodes, as
+  thread-detail's card shows it ("Агенты: 2/5"), and in its panel of a
+  run, as one row with the time and "elapsed" or "total" ("Агенты: 2/5 ·
+  1m 34s с запуска"); for a run without agents, "elapsed" and "total"
+  after the time by a context entry of that line (`workflow-run-time`), so
+  no other value before such a word (a GitHub login "@elapsed") reads as
+  a run's time.
+- The workflows plugin's hints "Workflow controls: <name>" and "Open
+  workflow <name> in side panel" are translated in all nine languages,
+  the name kept whole.
+
+## 0.12.90 (bb 0.52.0)
+
+- The rest of a plugin's Capabilities is translated in all nine languages
+  (#363): the summary of each built-in plugin's command ("bb workflows":
+  "Run and inspect durable BB workflows"; 29 commands, 26 of them new,
+  24 taken out of `dict/source/not-ui.json`, where they were filed as CLI
+  help), bb's detail of a skill ("Skill this plugin adds to your agents")
+  and of a mention provider (the template "Mentions with {name}", the
+  triggers as written), and this plugin's own command summary. Commands,
+  names and addresses with placeholders (`https://<handle>.getbb.app`)
+  stay as written; a new glossary row in every language.
+- `npm run strings` reads a plugin's command summary by a rule of its own
+  (`as: cli.register.summary`: the `summary` of an object with a `name` and
+  `commands` in a plugin's server; a subcommand's summary is CLI help and
+  stays a plain `summary`) and bb's details of a plugin's capabilities in
+  bb's server (`as: capabilitySummary.detail`: the `detail` of an object
+  whose `kind` is a capability's kind, with an `id` and a `label`), both
+  one line of up to 600 characters without the markup filter. The bb
+  0.52.0 snapshot gains connect's and tailscale's summaries and the skill's
+  detail (7194 strings) and the template "Mentions with {}" (1449
+  templates); the other 27 summaries are filed under the new `as`. A
+  dictionary test requires every one in every language.
+- The live check opens three plugin pages, `/plugins/workflows`,
+  `/plugins/agent-annotations` and `/plugins/bb--mcp-gateway` (the throwaway
+  bb turns on Workflows, Agent Annotations and the `mcpGateway`
+  experiment), at every width. Only the plugin's details are scored
+  (`ROUTE_STEPS` `screen`): beside the catalog on a desktop, and in the
+  phone layout, where they open as a shelf, a dialog that is no longer
+  taken for one covering the screen. The check waits for the Capabilities
+  and opens every "Show full description" first; the labels it expects
+  there are looked for inside the details. Two labels of the details that
+  bb cuts by design, the panel tab's title and the category link, are not
+  held to the English length (`UNCLIPPED_SELECTOR`).
+- Account Pooler's description is shorter in ru, uk, es, pt-BR and ja, so
+  that on a desktop it fits the one line of its card under "More from this
+  author" on a plugin's page, as the English does (es and pt-BR now say
+  "pools", as their glossaries do).
+- The command summaries that were translated already follow the new
+  glossary row: MCP connections' is an infinitive in ru, uk, es and pt-BR.
 
 ## 0.12.89 (bb 0.52.0)
 

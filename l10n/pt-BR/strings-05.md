@@ -6,6 +6,35 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Source checkout could not be determined | Não foi possível determinar a cópia local de origem | plugin storage-retention (description) | `src/bb-0.51-10.json` |
+| Source checkout path | Caminho da cópia local de origem | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Source code | Código-fonte | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
+| Source code, issues, and releases for the bb project. | Código-fonte, issues e versões do projeto bb. | SettingsView (description) | `src/bb-0.51-06.json` |
+| Source files in the file preview and plugin views. | Arquivos-fonte na prévia de arquivos e nas visualizações de plugins. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
+| Source not found. Check the marketplace listing. | Origem não encontrada. Verifique a listagem no marketplace. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source profile | Perfil de origem | SettingsView (aria-label) | `src/bb-0.51-06.json` |
+| Source unavailable. Try again. | Origem indisponível. Tente de novo. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Spawned agent | Agente criado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Spawning agent | Criando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Spawns a new worktree | Cria um novo worktree | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
+| Speak to check your microphone. | Fale para testar seu microfone. | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
+| Specific hosts | Hosts específicos | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
+| Speed | Velocidade | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
+| Spend control | Controle de gastos | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Split | Dividido | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
+| Split bottom | Dividir abaixo |  | `src/bb-0.52-templates.json` |
+| Split left | Dividir à esquerda |  | `src/bb-0.52-templates.json` |
+| Split right | Dividir à direita |  | `src/bb-0.52-templates.json` |
+| Split sizes must match its child count | Os tamanhos da divisão devem corresponder ao número de filhos | index (message) | `src/bb-0.51-06.json` |
+| Split sizes must sum to 1 | Os tamanhos da divisão devem somar 1 | index (message) | `src/bb-0.51-06.json` |
+| Split top | Dividir acima |  | `src/bb-0.52-templates.json` |
+| Splits for everyone | Divisões para todos | SettingsView (headline) | `src/bb-0.51-06.json` |
+| Spread load | Dividir carga | plugin account-pool (spread) | `src/bb-0.52-04.json` |
+| Squash merge | Mesclar com squash | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
+| Squash merging pull request | Mesclando o pull request com squash | plugin github-pr-status (squash) | `src/bb-0.51-10.json` |
+| Squash-merge check incomplete; counts may include already-merged commits. | Verificação de squash merge incompleta; as contagens podem incluir commits já mesclados. | plugin git (text) | `src/bb-0.52-04.json` |
+| Stale worktrees | Worktrees obsoletos | plugin automations (label) | `src/bb-0.52-04.json` |
+| Star | Marcar com estrela | plugin prompt-library (text) | `src/bb-0.51-10.json` |
 | Star current draft | Marcar rascunho atual com estrela | plugin prompt-library (text) | `src/bb-0.51-10.json` |
 | Star draft | Marcar rascunho com estrela | plugin prompt-library (text) | `src/bb-0.51-10.json` |
 | Star on GitHub | Dar estrela no GitHub | plugin github-star (text) | `src/bb-0.51-10.json` |
@@ -508,6 +537,7 @@
 | Top-level section order when the sidebar is organized by project. | Ordem das seções de nível superior quando a barra lateral é organizada por projeto. | index (text) | `src/bb-0.51-07.json` |
 | Top-level section order when the sidebar is organized chronologically. | Ordem das seções de nível superior quando a barra lateral é organizada cronologicamente. | index (text) | `src/bb-0.51-07.json` |
 | Total | *same as English* | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| total | no total<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
 | Total run timeout | Tempo limite total da execução | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Total run timeout (milliseconds) | Tempo limite total da execução (milissegundos) | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | Os repositórios acompanhados vêm dos remotos do GitHub dos projetos vinculados mais o ajuste extraRepos. | plugin github (description) | `src/bb-0.51-11.json` |

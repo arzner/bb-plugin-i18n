@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't change automatic bb updates. | 無法變更 bb 自動更新設定。 | index (text) | `src/bb-0.51-02.json` |
+| Couldn't check for updates | 無法檢查更新 | SettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't check npm for a newer release. | 無法在 npm 上檢查較新的版本。 | SettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't check this agent | 無法檢查此代理程式 | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
+| Couldn't check this thread's pull request | 無法檢查此對話的 Pull Request | plugin tasks (title) | `src/bb-0.51-08.json` |
+| Couldn't copy upgrade command | 無法複製升級命令 | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
 | Couldn't create that folder. | 無法建立該資料夾。 | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't determine the latest desktop release. | 無法確定最新的桌面版本。 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't dismiss the update result | 無法關閉更新結果 | index (text) | `src/bb-0.51-02.json` |
@@ -91,6 +97,7 @@
 | Create an isolated Git worktree for your changes. | 為你的變更建立一個隔離的 Git 工作樹。 | plugin environment-git-worktree (description) | `src/bb-0.51-11.json` |
 | Create and change BB plugins and SDK extensions. | 建立和修改 BB 外掛及 SDK 擴充功能。 | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Create and improve BB skills. | 建立和改進 BB 技能。 | plugin bb-guide (description) | `src/bb-0.51-11.json` |
+| Create and manage task-tracker projects, tasks, labels, and comments | 建立和管理任務追蹤器的專案、任務、標籤和留言 | plugin tasks (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Create and manage the places where threads run. | 建立和管理對話執行的位置。 | index, marketplace (description) | `src/bb-0.51-02.json` |
 | Create and manage where threads run, locally or in the cloud. | 建立和管理對話的執行位置，本機或雲端。 | index, marketplace (description) | `src/bb-0.51-02.json` |
 | Create folder | 建立資料夾 | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-02.json` |
@@ -280,6 +287,7 @@
 | Discard your edits and load the latest saved file | 捨棄你的編輯並載入最近儲存的檔案 | plugin monaco-editor (title) | `src/bb-0.51-08.json` |
 | Disconnected | 已中斷連線 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Discord | *kept in English on purpose* | SettingsView, thread-detail (label, title) | `src/bb-0.51-02.json` |
+| Discover and safely sync Docs vaults | 探索並安全同步「文件」的保存庫 | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Discover plugins for bb. Install one, or describe your own and build it from a prompt. | 探索適用於 bb 的外掛。安裝一個，或描述你自己的外掛並透過提示詞建置它。 | plugins-collection-copy (text) | `src/bb-0.51-02.json` |
 | Discovered from | 發現自 | plugin skills (prefix) | `src/bb-0.51-02.json` |
 | Disk space: | 磁碟空間： | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -360,6 +368,7 @@
 | Editing notebook | 正在編輯筆記本 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Editing… | 正在編輯… | QueuedMessagesList (text) | `src/bb-0.51-02.json` |
 | Edits | 編輯 | thread-and-compose (text) | `core.json` |
+| elapsed | （已執行）<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" | `context.json` |
 | Email | 電子郵件 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Empty | 空 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Empty file. | 空檔案。 | FilePreview (message) | `src/bb-0.51-02.json` |
@@ -481,6 +490,7 @@
 | Exporting server data | 正在匯出伺服器資料 | server-move (text) | `src/bb-0.51-02.json` |
 | Expose | 公開 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Expose a port | 公開連接埠 | plugin connect (text) | `src/bb-0.52-04.json` |
+| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | 此 bb 登入你的 bb 帳號後，即可透過 https://\<handle\>.getbb.app 存取 | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Extensions Page and Plugin Marketplaces | 擴充功能頁面和外掛市集 | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Extra High | 極高 | plugin provider-claude-code, plugin provider-codex, plugin provider-pi +1 (label, xhigh) | `src/bb-0.51-02.json` |
 | Extra high | 超高 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
@@ -990,26 +1000,17 @@
 | inline-vis code blocks | inline-vis 程式碼區塊 |  | `src/bb-0.51-12.json` |
 | Input device | 輸入裝置 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
 | Insert | 插入 | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
+| Inspect and change the sidebar thread list's layout preferences | 檢視和變更側邊欄對話清單的版面配置偏好設定 | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage an environment's GitHub pull request | 檢視和管理環境的 GitHub Pull Request | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage automations (scheduled agent/script runs) | 檢視和管理自動化（排程的代理程式/指令碼執行） | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Inspect and manage BB through the CLI. | 透過 CLI 檢查和管理 BB。 | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | 檢查機器儲存空間，並自動封存舊對話、將其移至冷儲存或刪除。 | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
 | Inspect or control the computers bb runs on. | 檢視或控制執行 bb 的電腦。 | index, marketplace (description) | `src/bb-0.51-03.json` |
+| Inspect storage and manage thread retention (JSON output) | 檢查儲存空間並管理對話保留（JSON 輸出） | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | 安裝 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
 | Install a compatible version. | 請安裝相容的版本。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | 安裝 bb CLI 技能 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install date unavailable | 安裝日期無法使用 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install from | 安裝來源 | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install from npm, a Git repository, or a local path. | 從 npm、Git 存放庫或本機路徑安裝。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from source | 從來源安裝 | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install link copied | 已複製安裝連結 | plugin connect (successMessage) | `src/bb-0.52-04.json` |
-| Install Tailscale | 安裝 Tailscale | plugin tailscale (title) | `src/bb-0.51-09.json` |
-| Install Tailscale on the machine running this bb server, then sign in. | 在執行此 bb 伺服器的機器上安裝 Tailscale，然後登入。 | plugin tailscale (body) | `src/bb-0.51-09.json` |
-| Install Tailscale on this server's machine to reach bb over your tailnet | 在此伺服器所在的機器上安裝 Tailscale，即可透過 tailnet 連線到 bb | plugin tailscale (message) | `src/bb-0.51-11.json` |
-| Install the bb app on your phone: | 在手機上安裝 bb 應用程式： | plugin connect (text) | `src/bb-0.52-04.json` |
-| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | 安裝 bb CLI 以便在 bb 之外使用。你可以在任何終端機中控制 bb，bb 之外的代理程式（例如 Claude Code 或 Codex）也可以。bb 中的對話已內建它。 | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | 將它們安裝到 \~/.agents/skills 和 \~/.claude/skills，讓 bb 之外的代理程式也能使用 bb CLI。 | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install this plugin, bundled with BB. | 安裝這個隨 BB 附帶的外掛。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Installed | 已安裝 | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
-| Installed by | 安裝者 | ToolsView (label) | `src/bb-0.52-01.json` |
-| Installed plugins | 已安裝的外掛 | index (label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

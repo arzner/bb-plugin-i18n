@@ -6,6 +6,9 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Collapse Personal section | 收起“个人”分区 |  | `core.json` |
+| Collapse Pinned section | 收起“已置顶”分区 |  | `core.json` |
+| Collapse prompt box | 收起提示词框 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
 | Collapse provider usage | 收起提供商用量 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Collapse queued messages | 收起排队的消息 | QueuedMessagesList (label) | `src/bb-0.51-12.json` |
 | Collapse thread is archived | 收起“对话已归档” |  | `src/bb-0.52-templates.json` |
@@ -81,11 +84,14 @@
 | Configuration | 配置 | SettingsView, ToolsView, plugin plugin-api-docs (anchor, text, label +1) | `src/bb-0.51-12.json` |
 | Configuration warning | 配置警告 |  | `src/bb-0.51-01.json` |
 | Configure | 配置 | root-compose (text) | `src/bb-0.51-07.json` |
+| Configure global and per-host thread limits | 配置全局和每台主机的对话上限 | plugin concurrency-limit (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configure how machines should connect to this bb server. | 配置机器应如何连接到此 bb 服务器。 | root-compose (text) | `src/bb-0.51-07.json` |
+| Configure idle-sleep prevention | 配置防止空闲睡眠 | plugin keep-awake (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configure or diagnose Account Pooler accounts, authentication, quota routing, and failover through bb pool. | 通过 bb pool 配置或诊断 Account Pooler 的账号、身份验证、配额路由和故障转移。 |  | `src/bb-0.51-01.json` |
 | Configure or troubleshoot ACP agent discovery, custom models, skills, and compaction in BB. | 在 BB 中配置 ACP 智能体发现、自定义模型、技能和压缩，或排查相关问题。 |  | `src/bb-0.51-01.json` |
 | Configure or troubleshoot BB-specific Claude Code provider settings and session behavior. | 配置 BB 特有的 Claude Code 提供商设置和会话行为，或排查相关问题。 |  | `src/bb-0.51-01.json` |
 | Configure usage credits or request them from your admin when you hit a limit | 配置用量额度，或在达到限额时向管理员申请 |  | `src/bb-0.51-01.json` |
+| Configure, build and debug Modal images | 配置、构建和调试 Modal 镜像 | plugin environment-modal-sandbox (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configured folder unavailable. | 配置的文件夹不可用。 | ToolsView (text) | `src/bb-0.51-06.json` |
 | Confirm | 确认 |  | `src/bb-0.51-01.json` |
 | Confirm cleanup | 确认清理 | plugin storage-retention (aria-label) | `src/bb-0.51-10.json` |
@@ -99,7 +105,7 @@
 | Connect an MCP server once. Every agent in bb can use its tools. | 连接一次 MCP 服务器，bb 中的每个智能体都能使用它的工具。 | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again. | 只需将 MCP 服务器连接到 bb 一次，智能体即可使用它的工具。使用 bb mcp-gateway 管理连接；API 密钥等请求头的值会加密保存在此服务器上，且不再显示。 | SettingsView (description) | `src/bb-0.52-01.json` |
 | Connect another bb | 连接另一个 bb |  | `src/bb-0.51-01.json` |
-| Connect MCP servers to bb once and use them from every agent | 将 MCP 服务器连接到 bb 一次，即可在每个智能体中使用 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Connect MCP servers to bb once and use them from every agent | 将 MCP 服务器连接到 bb 一次，即可在每个智能体中使用 | plugin mcp-gateway (cli.register.summary) | `src/bb-0.52-02.json` |
 | Connect MCP servers to bb once and use them from every agent. | 将 MCP 服务器连接到 bb 一次，即可在每个智能体中使用。 | marketplace, plugin mcp-gateway (description, manifest.description) | `src/bb-0.52-01.json` |
 | Connect Tailscale | 连接 Tailscale | plugin tailscale (title) | `src/bb-0.51-11.json` |
 | Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access. | 将此浏览器连接到此设备上的 bb，以便发现已安装的编辑器。只有在你选择“启用”后，bb 才会联系本地辅助程序；浏览器可能会请求本地网络访问权限。 | SettingsView (text) | `src/bb-0.51-12.json` |
@@ -344,6 +350,7 @@
 | Create and change BB plugins and SDK extensions. | 创建和修改 BB 插件及 SDK 扩展。 | plugin bb-guide (description) | `src/bb-0.51-08.json` |
 | Create and edit Markdown documents across local and connected-host vaults. | 在本地和已连接主机的保管库中创建和编辑 Markdown 文档。 |  | `src/bb-0.51-02.json` |
 | Create and improve BB skills. | 创建和改进 BB 技能。 | plugin bb-guide (description) | `src/bb-0.51-08.json` |
+| Create and manage task-tracker projects, tasks, labels, and comments | 创建和管理任务跟踪器的项目、任务、标签和评论 | plugin tasks (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Create and manage the places where threads run. | 创建和管理对话运行的位置。 | index, marketplace (description) | `src/bb-0.51-06.json` |
 | Create and manage where threads run, locally or in the cloud. | 创建和管理对话的运行位置，本地或云端。 | index, marketplace (description) | `src/bb-0.51-06.json` |
 | Create folder | 创建文件夹 | RemotePathBrowser, plugin docs (aria-label, text) | `src/bb-0.51-12.json` |
@@ -603,6 +610,7 @@
 | Disconnected | 已断开连接 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Disconnecting forgets this bb's credential. | 断开连接会清除此 bb 的凭据。 |  | `src/bb-0.51-02.json` |
 | Disconnect… | 断开连接… |  | `src/bb-0.51-02.json` |
+| Discover and safely sync Docs vaults | 发现并安全同步“文档”的保管库 | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Discover CLI commands contributed by installed BB plugins and their invocation paths. | 发现已安装 BB 插件提供的 CLI 命令及其调用路径。 |  | `src/bb-0.51-02.json` |
 | Discover plugins for bb. Install one, or describe your own and build it from a prompt. | 发现适用于 bb 的插件。安装一个，或描述你自己的插件并通过提示词构建它。 | plugins-collection-copy (text) | `src/bb-0.51-14.json` |
 | Discoverable RPCs — experimental. | 可发现的 RPC — 实验性。 |  | `src/bb-0.51-02.json` |
@@ -705,6 +713,7 @@
 | Editing notebook | 正在编辑笔记本 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Editing… | 正在编辑… | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
 | Edits | 编辑 | thread-and-compose (text) | `core.json` |
+| elapsed | （已运行）<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" | `context.json` |
 | Element type is invalid | 元素类型无效 |  | `src/bb-0.51-02.json` |
 | Email | 电子邮件 | plugin account-pool (text) | `src/bb-0.51-02.json` |
 | Email address | 电子邮件地址 |  | `src/bb-0.51-02.json` |
@@ -856,6 +865,7 @@
 | Exporting server data | 正在导出服务器数据 | server-move (text) | `src/bb-0.51-06.json` |
 | Expose | 公开 | plugin connect (text) | `src/bb-0.51-02.json` |
 | Expose a port | 公开端口 | plugin connect (text) | `src/bb-0.51-02.json` |
+| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | 此 bb 登录你的 bb 账号后，即可通过 https://\<handle\>.getbb.app 访问 | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Extended | 扩展 |  | `src/bb-0.51-02.json` |
 | Extensions | 扩展 |  | `src/bb-0.51-02.json` |
 | Extensions Page and Plugin Marketplaces | 扩展页面和插件市场 | SettingsView (headline) | `src/bb-0.51-12.json` |
@@ -1001,14 +1011,5 @@
 | Failed to send message | 无法发送消息 | index, thread-detail (fallbackMessage, text) | `src/bb-0.51-06.json` |
 | Failed to send message. | 无法发送消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
 | Failed to send queued message | 无法发送排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
-| Failed to send queued message. | 无法发送排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to start git action | 无法启动 Git 操作 | plugin git (text) | `src/bb-0.51-02.json` |
-| Failed to start terminal. | 无法启动终端。 | thread-and-compose (errorMessage, fallbackMessage) | `src/bb-0.51-13.json` |
-| Failed to start voice recording | 无法开始语音录制 | thread-and-compose (text) | `src/bb-0.51-07.json` |
-| Failed to stop background task. | 无法停止后台任务。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to stop thread | 无法停止对话 | index (text) | `src/bb-0.51-06.json` |
-| Failed to stop thread. | 无法停止对话。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to submit answer | 无法提交回答 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
-| Failed to submit response | 无法提交回复 | index (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

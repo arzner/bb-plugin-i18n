@@ -6,6 +6,35 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Weekly | 每周 | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-09.json` |
+| Weekly limit | 每周限额 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
+| Weekly usage | 每周用量 |  | `core.json` |
+| What bb collects, what stays on your own machines, and what bb connect can see. | bb 收集哪些数据、哪些数据保留在你自己的机器上，以及 bb connect 能看到什么。 |  | `src/bb-0.51-05.json` |
+| What can bb do, and how can you (my agent) interact with it? Summarize bb's capabilities and how you'd use the bb CLI to work with threads and projects. | bb 能做什么？你（我的智能体）如何与它交互？请总结 bb 的功能，以及你会如何使用 bb CLI 处理对话和项目。 |  | `src/bb-0.51-05.json` |
+| What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | 侧边栏中“新建对话”、插件、技能和插件页面由谁绘制。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
+| What Enter does in the prompt box while the thread runs. | 对话运行时在输入框中按 Enter 的作用。 | SettingsView (description) | `src/bb-0.51-13.json` |
+| What is thread storage? | 什么是对话存储？ | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
+| What new threads in this project start with. bb remembers the last options you used here. | 此项目中新对话的初始设置。bb 会记住你在这里最后使用的选项。 | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |
+| What should change? | 需要改什么？ | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
+| What the relay can see. | 中继能看到什么。 |  | `src/bb-0.51-05.json` |
+| What we do not do | 我们不做的事 |  | `src/bb-0.51-05.json` |
+| What you can build with bb plugins | 你可以用 bb 插件构建什么 | ToolsView (ariaLabel) | `src/bb-0.51-14.json` |
+| What's new | 新功能 |  | `src/bb-0.51-05.json` |
+| What's new in bb | bb 新功能 | SettingsView (text) | `src/bb-0.51-13.json` |
+| When | 时间 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-12.json` |
+| When a machine's connection to the server drops for under 30 seconds, it picks up where it left off instead of reconnecting from scratch, so its terminals and running requests carry on. Applies from the next drop. | 当机器与服务器的连接中断不到 30 秒时，它会从中断处继续，而不是从头重新连接，因此其终端和正在进行的请求会继续运行。从下一次中断开始生效。 |  | `src/bb-0.51-05.json` |
+| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn a provider off to keep every step of its finished turns visible. | 轮次结束时，将其工作折叠为一行“Worked for”，并保持最终回答可见。对某个提供商关闭此项，可保持其已完成轮次的每个步骤都可见。 |  | `src/bb-0.51-05.json` |
+| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | 轮次结束后，将其工作折叠为一行“已工作”，并保持最终回答可见。关闭折叠可让已完成轮次的每一步都保持可见。 | SettingsView (text) | `src/bb-0.51-13.json` |
+| When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | 当空闲对话至少占用 100k 个 token 且其提示词缓存已过期时，输入框会在你下次发送前提议先压缩。适用于受支持的提供商（例如 Claude Code、Pi）。 | SettingsView (description) | `src/bb-0.51-13.json` |
+| When stuck | 卡住时 | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-14.json` |
+| When to send | 发送时间 | QueuedMessagesList, plugin scheduled-send (aria-label) | `src/bb-0.51-12.json` |
+| When you open a thread whose turn finished while you were away, place the NEW divider before the turn's final assistant message, or the error that ended it, instead of before its first tool call. The turn's work stays above the divider. | 打开一个在你离开期间已完成轮次的对话时，将“新”分隔线放在该轮次最终助手消息（或结束该轮次的错误）之前，而不是第一个工具调用之前。该轮次的工作内容保留在分隔线上方。 |  | `src/bb-0.51-05.json` |
+| When you sign in to bb connect, we store: | 当你登录 bb connect 时，我们会存储： |  | `src/bb-0.51-05.json` |
+| When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | 远程使用 BB 时，告诉智能体通过 Connect 共享服务器。适用于新的智能体会话。 | plugin connect (description) | `src/bb-0.51-08.json` |
+| Where agent threads spawn for repos that are not attached to a BB project. | 对于未关联到 BB 项目的仓库，智能体对话在何处启动。 | plugin github (description) | `src/bb-0.51-09.json` |
+| Where agents run | 智能体运行的位置 | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
+| Where the API key lives | API 密钥存放位置 |  | `src/bb-0.51-05.json` |
+| Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | 连接所在位置："global" 表示所有项目（默认），项目 ID 表示仅该项目。在对话中，"project" 指对话所属的项目，用户可以在卡片上更改 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where the connection exists: "global" for every project, or a project id for that project only | 连接所在位置："global" 表示所有项目，项目 ID 表示仅该项目 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Where the key should live from now on | 今后密钥应存放的位置 |  | `src/bb-0.51-05.json` |
 | Where this project lives on each machine, plus extra folders its threads there can also read and write. A machine needs a main folder before it can run threads for this project. Folder changes apply from each thread's next turn. | 此项目在每台机器上的位置，以及其对话在该机器上还可以读写的其他文件夹。机器需要先有主文件夹，才能为此项目运行对话。文件夹更改从每个对话的下一轮开始生效。 | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |

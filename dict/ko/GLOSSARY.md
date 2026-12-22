@@ -978,6 +978,7 @@ again." after the link "Get a new code" of a rejected pairing.
 | &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | OpenAI(ChatGPT 구독), Kimi Code(구독): 구독 as in 구독으로 로그인됨, parentheses as in Claude(Account Pooler 경유), the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | 코드 모드만, 코드 모드와 직접 호출, 직접 호출만 |
 | an agent tool's description (a plugin's page → Capabilities, #342) | written for the agent, translated as what the tool does: "you" (the agent) is 에이전트, "the person" 사용자, an instruction to the agent a statement of what the agent does; tool names, parameters (`query`, `names`, `secrets`), commands and placeholders (`<connection>__<tool>`) stay as written, and so do the words the agent writes or reads literally ("(Recommended)", "needs you to sign in") |
+| a CLI command's summary and bb's detail of a skill or a mention provider (a plugin's page → Capabilities, #363) | the summary as a noun phrase of the action, like the other commands' (지속되는 BB 워크플로 실행 및 확인); a sentence with a period ends in -ㅂ니다; the command (`bb workflows`), names and an address with its placeholders (`https://<handle>.getbb.app`) stay as written. A skill's row: 이 플러그인이 에이전트에 추가하는 스킬; a mention provider's: @, # 입력으로 멘션, the triggers as written and no particle after them (a trigger may be any of @ # $ ! ~)
 | card (what bb shows the person to approve: a connection, a sign-in) | 카드; 로그인 카드, 카드를 표시합니다 |
 
 ## A thread's screen: queue, prompt cache, background work (#273)
@@ -993,6 +994,16 @@ again." after the link "Get a new code" of a rejected pairing.
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353; rule 7: a name in “”) | “README.md” 탭 닫기, “계획” 접기 |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | 보낸 사람: Fix the login, “Database” 질문 답변 |
 | &lt;machine&gt; disconnected; Open in / Open with &lt;app&gt;; Switch to &lt;server&gt; (#353; rule 4: 에서 and 서버로 never change) | studio-mac 연결 끊김, VS Code에서 열기, studio-mac 서버로 전환 |
+
+## A workflow's card and panel: progress, count of agents (#364, #366)
+
+| English | ko |
+|---|---|
+| side panel ("Open workflow &lt;name&gt; in side panel", the workflows plugin's card) | 사이드 패널: “release-checks” 워크플로를 사이드 패널에서 열기; its controls “release-checks” 워크플로 컨트롤 |
+| &lt;n&gt;/&lt;total&gt; agents (the count of a run's agents; the plugin's card writes it in four texts, its panel with " · " before the time) | 에이전트 2/5, as thread-detail's card; the panel 에이전트 2/5 · 1m 34s 경과 |
+| &lt;time&gt; elapsed / &lt;time&gt; total (a run's time in the plugin's panel, bb's "1m 34s" as written) | 1m 34s 경과 while it runs, 1m 34s 소요 once it is over |
+| not started (a phase's count before its first agent) | 시작되지 않음 |
+| a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase with agents, is 기타 작업 |
 
 ## Settings, the Plugins page, machines, the server's move (#273)
 

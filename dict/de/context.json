@@ -136,5 +136,17 @@
     "de": "übergeordneter Thread",
     "markup": "mention-relation",
     "note": "a thread's relation badge in the composer's mention menu (`@`), the thread being the parent of the one being written, like \"child thread\", \"same parent\" (#302); the row's hint \"<title> · parent\" reads it so too. A timeline row's lone \"parent\" is no badge (rows.json)"
+  },
+  {
+    "en": "elapsed",
+    "de": "vergangen",
+    "markup": "workflow-run-time",
+    "note": "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents: bb's time (\"12s\"), a space and \"elapsed\" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login \"@elapsed\""
+  },
+  {
+    "en": "total",
+    "de": "insgesamt",
+    "markup": "workflow-run-time",
+    "note": "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents, once it is over: bb's time, a space and \"total\" (#366); with agents rows.json reads the line. The same word elsewhere stays as written"
   }
 ]

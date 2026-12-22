@@ -204,7 +204,7 @@
 {"en":"Activity","where":["plugin:tasks/app"],"as":["aria-label","children"]}
 {"en":"Activity ·","where":["plugin:github/app"],"as":["children"]}
 {"en":"Add","where":["AddMachineDialog","SettingsView","plugin:provider-acp/app"],"as":["children","text"]}
-{"en":"Add ACP agents from the official registry","where":["plugin:provider-acp/server"],"as":["summary"]}
+{"en":"Add ACP agents from the official registry","where":["plugin:provider-acp/server"],"as":["cli.register.summary"]}
 {"en":"Add API key","where":["plugin:account-pool/app"],"as":["children"]}
 {"en":"Add API key…","where":["plugin:account-pool/app"],"as":["children"]}
 {"en":"Add CLI smoke coverage","where":["plugin:tasks/server"],"as":["title"]}
@@ -697,7 +697,7 @@
 {"en":"Browse plugins","where":["ToolsView","index"],"as":["children","label"]}
 {"en":"Browse skills","where":["plugin:skills/app"],"as":["label"]}
 {"en":"Browse the bb plugin API as an annotated map of the product.","where":["marketplace","plugin:plugin-api-docs"],"as":["description","manifest.description"]}
-{"en":"Browse tracked GitHub repos, issues, and PRs","where":["plugin:github/server"],"as":["summary"]}
+{"en":"Browse tracked GitHub repos, issues, and PRs","where":["plugin:github/server"],"as":["cli.register.summary"]}
 {"en":"Browse, open, preview, or edit files and document vaults.","where":["index","marketplace"],"as":["description"]}
 {"en":"Browser","where":["app-command-metadata","index","plugin:plugin-api-docs/app","thread-and-compose"],"as":["children","label"]}
 {"en":"Browser Automation","where":["marketplace","plugin:browser-automation","plugin:plugin-api-docs/app"],"as":["displayName","firstParty","manifest.name"]}
@@ -1158,10 +1158,10 @@
 {"en":"Configuration","where":["SettingsView","ToolsView","plugin:plugin-api-docs/app"],"as":["anchor","children","label","title"]}
 {"en":"Configuration status","where":["plugin:plugin-api-docs/app","plugin:plugin-api-docs/server"],"as":["title"]}
 {"en":"Configure","where":["root-compose"],"as":["children"]}
-{"en":"Configure global and per-host thread limits","where":["plugin:concurrency-limit/server"],"as":["summary"]}
+{"en":"Configure global and per-host thread limits","where":["plugin:concurrency-limit/server"],"as":["cli.register.summary"]}
 {"en":"Configure how machines should connect to this bb server.","where":["root-compose"],"as":["text"]}
-{"en":"Configure idle-sleep prevention","where":["plugin:keep-awake/server"],"as":["summary"]}
-{"en":"Configure, build and debug Modal images","where":["plugin:environment-modal-sandbox/server"],"as":["summary"]}
+{"en":"Configure idle-sleep prevention","where":["plugin:keep-awake/server"],"as":["cli.register.summary"]}
+{"en":"Configure, build and debug Modal images","where":["plugin:environment-modal-sandbox/server"],"as":["cli.register.summary"]}
 {"en":"Configured folder unavailable.","where":["ToolsView"],"as":["text"]}
 {"en":"Configured upstream remote host does not match the origin GitHub host","where":["plugin:github-pr-status/host"],"as":["message"]}
 {"en":"Confirm CI is green","where":["plugin:tasks/server"],"as":["title"]}
@@ -1171,7 +1171,7 @@
 {"en":"Confirm writing sample data into this workspace","where":["plugin:tasks/server"],"as":["description"]}
 {"en":"Conflict","where":["plugin:git/app"],"as":["label"]}
 {"en":"Conflicts","where":["plugin:environment-project-checkout/app","plugin:github-pr-status/app"],"as":["label","text"]}
-{"en":"Connect MCP servers to bb once and use them from every agent","where":["plugin:mcp-gateway/server"],"as":["summary"]}
+{"en":"Connect MCP servers to bb once and use them from every agent","where":["plugin:mcp-gateway/server"],"as":["cli.register.summary"]}
 {"en":"Connect MCP servers to bb once and use them from every agent.","where":["marketplace","plugin:mcp-gateway"],"as":["description","manifest.description"]}
 {"en":"Connect Tailscale","where":["plugin:tailscale/app"],"as":["title"]}
 {"en":"Connect a coding agent","where":["OnboardingFirstRun"],"as":["title"]}
@@ -1430,7 +1430,7 @@
 {"en":"Create an isolated Git worktree for your changes.","where":["plugin:environment-git-worktree/server"],"as":["description"]}
 {"en":"Create and change BB plugins and SDK extensions.","where":["plugin:bb-guide/server"],"as":["description"]}
 {"en":"Create and improve BB skills.","where":["plugin:bb-guide/server"],"as":["description"]}
-{"en":"Create and manage task-tracker projects, tasks, labels, and comments","where":["plugin:tasks/server"],"as":["summary"]}
+{"en":"Create and manage task-tracker projects, tasks, labels, and comments","where":["plugin:tasks/server"],"as":["cli.register.summary"]}
 {"en":"Create and manage the places where threads run.","where":["index","marketplace"],"as":["description"]}
 {"en":"Create and manage where threads run, locally or in the cloud.","where":["index","marketplace"],"as":["description"]}
 {"en":"Create and own execution machines","where":["plugin:plugin-api-docs/app"],"as":["tagline"]}
@@ -1686,7 +1686,7 @@
 {"en":"Disconnect a remote app","where":["plugin:mcp/server"],"as":["summary"]}
 {"en":"Disconnected","where":["SettingsView"],"as":["text"]}
 {"en":"Discord","where":["SettingsView","thread-detail"],"as":["label","title"]}
-{"en":"Discover and safely sync Docs vaults","where":["plugin:docs/server"],"as":["summary"]}
+{"en":"Discover and safely sync Docs vaults","where":["plugin:docs/server"],"as":["cli.register.summary"]}
 {"en":"Discover plugins for bb. Install one, or describe your own and build it from a prompt.","where":["plugins-collection-copy"],"as":["text"]}
 {"en":"Discovered from","where":["plugin:skills/app"],"as":["prefix"]}
 {"en":"Disk space:","where":["plugin:storage-retention/app"],"as":["children"]}
@@ -2000,6 +2000,7 @@
 {"en":"Exporting server data","where":["server-move"],"as":["text"]}
 {"en":"Expose","where":["plugin:connect/app"],"as":["children"]}
 {"en":"Expose a port","where":["plugin:connect/app"],"as":["children"]}
+{"en":"Expose this bb at https://<handle>.getbb.app once it is signed in to your bb account","where":["plugin:connect/server"],"as":["cli.register.summary"]}
 {"en":"Expression contains invalid values: '","where":["plugin:automations/app"],"as":["text"]}
 {"en":"Expression has","where":["plugin:automations/app"],"as":["text"]}
 {"en":"Expression has only","where":["plugin:automations/app"],"as":["text"]}
@@ -2621,15 +2622,15 @@
 {"en":"Insert or rewrite text, @-mentions, and thread pills in one step","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Inserted content deeper than insertion position","where":["plugin:composer/app","plugin:docs/app","plugin:tasks/app"],"as":["text"]}
 {"en":"Inspect Modal compute and the last saved snapshot","where":["plugin:environment-modal-sandbox/server"],"as":["summary"]}
-{"en":"Inspect and change the sidebar thread list's layout preferences","where":["plugin:thread-list/server"],"as":["summary"]}
+{"en":"Inspect and change the sidebar thread list's layout preferences","where":["plugin:thread-list/server"],"as":["cli.register.summary"]}
 {"en":"Inspect and manage BB through the CLI.","where":["plugin:bb-guide/server"],"as":["description"]}
-{"en":"Inspect and manage an environment's GitHub pull request","where":["plugin:github-pr-status/server"],"as":["summary"]}
-{"en":"Inspect and manage automations (scheduled agent/script runs)","where":["plugin:automations/server"],"as":["summary"]}
+{"en":"Inspect and manage an environment's GitHub pull request","where":["plugin:github-pr-status/server"],"as":["cli.register.summary"]}
+{"en":"Inspect and manage automations (scheduled agent/script runs)","where":["plugin:automations/server"],"as":["cli.register.summary"]}
 {"en":"Inspect bb","where":["plugin:mcp/server"],"as":["title"]}
 {"en":"Inspect machine storage and automatically archive, move to cold storage, or delete old threads.","where":["marketplace","plugin:storage-retention"],"as":["description","manifest.description"]}
 {"en":"Inspect or control the computers bb runs on.","where":["index","marketplace"],"as":["description"]}
 {"en":"Inspect persistent named pages","where":["plugin:browser-automation/server"],"as":["summary"]}
-{"en":"Inspect storage and manage thread retention (JSON output)","where":["plugin:storage-retention/server"],"as":["summary"]}
+{"en":"Inspect storage and manage thread retention (JSON output)","where":["plugin:storage-retention/server"],"as":["cli.register.summary"]}
 {"en":"Install","where":["OnboardingFirstRun","SettingsView","ToolsView","index","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host","plugin:provider-pi/host","plugin:skills/app","root-compose"],"as":["children","label","text"]}
 {"en":"Install Tailscale","where":["plugin:tailscale/app"],"as":["title"]}
 {"en":"Install Tailscale on the machine running this bb server, then sign in.","where":["plugin:tailscale/app"],"as":["body"]}
@@ -2814,7 +2815,7 @@
 {"en":"Keep using","where":["ToolsView"],"as":["children"]}
 {"en":"Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover.","where":["plugin:account-pool/app"],"as":["text"]}
 {"en":"Keep waiting","where":["ServerMoveOverlayController"],"as":["children"]}
-{"en":"Keep warm worktrees ready for new threads","where":["plugin:environment-git-worktree/server"],"as":["summary"]}
+{"en":"Keep warm worktrees ready for new threads","where":["plugin:environment-git-worktree/server"],"as":["cli.register.summary"]}
 {"en":"Keeps selected macOS and Windows hosts awake while bb is running.","where":["marketplace","plugin:keep-awake"],"as":["description","manifest.description"]}
 {"en":"Kept because a program is still running in this folder","where":["plugin:storage-retention/app"],"as":["text"]}
 {"en":"Kept because this machine’s BB can’t check for running programs yet; update BB on this machine","where":["plugin:storage-retention/app"],"as":["text"]}
@@ -2873,7 +2874,7 @@
 {"en":"Legacy persisted user-visible system messages may be thread-scoped for general updates or turn-scoped for in-turn updates.","where":["workspace-route"],"as":["rationale"]}
 {"en":"Legacy persisted watchdog diagnostics are decoded for old timelines only; there is no current producer.","where":["workspace-route"],"as":["rationale"]}
 {"en":"Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions.","where":["marketplace","plugin:browser-automation"],"as":["description","manifest.description"]}
-{"en":"Let ChatGPT, Claude and other MCP clients control this bb","where":["plugin:mcp/server"],"as":["summary"]}
+{"en":"Let ChatGPT, Claude and other MCP clients control this bb","where":["plugin:mcp/server"],"as":["cli.register.summary"]}
 {"en":"Let a message go, queue it with a reason, or refuse it","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Let an agent write `::name` to place your component in its message","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Let an agent write a fenced ```ui block that your component renders live as the reply streams","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
@@ -3133,10 +3134,10 @@
 {"en":"Make the selected BB guide skills available to agents.","where":["plugin:bb-guide/server"],"as":["description"]}
 {"en":"Making a code…","where":["SettingsView"],"as":["children"]}
 {"en":"Manage","where":["plugin:mcp-gateway/app","plugin:tasks/app"],"as":["children"]}
-{"en":"Manage Claude and Codex accounts and inspect the Account Pooler hub","where":["plugin:account-pool/server"],"as":["summary"]}
-{"en":"Manage bb cloud AI for titles, commit messages, and voice input","where":["plugin:bb-ai/server"],"as":["summary"]}
-{"en":"Manage mobile, web, and desktop notifications","where":["plugin:push-notifications/server"],"as":["summary"]}
-{"en":"Manage pending automatic provider retries","where":["plugin:provider-retry/server"],"as":["summary"]}
+{"en":"Manage Claude and Codex accounts and inspect the Account Pooler hub","where":["plugin:account-pool/server"],"as":["cli.register.summary"]}
+{"en":"Manage bb cloud AI for titles, commit messages, and voice input","where":["plugin:bb-ai/server"],"as":["cli.register.summary"]}
+{"en":"Manage mobile, web, and desktop notifications","where":["plugin:push-notifications/server"],"as":["cli.register.summary"]}
+{"en":"Manage pending automatic provider retries","where":["plugin:provider-retry/server"],"as":["cli.register.summary"]}
 {"en":"Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting.","where":["plugin:automations/app"],"as":["description"]}
 {"en":"Managed in","where":["ProjectsSettingsSection"],"as":["children"]}
 {"en":"Manjaro","where":["index"],"as":["title"]}
@@ -3983,7 +3984,7 @@
 {"en":"Permission request","where":["thread-detail"],"as":["text"]}
 {"en":"Permission request denied","where":["plugin:provider-claude-code/host"],"as":["message"]}
 {"en":"Permissions","where":["plugin:tasks/app"],"as":["children","label"]}
-{"en":"Persistent DevBrowser desktop and headless sessions","where":["plugin:browser-automation/server"],"as":["summary"]}
+{"en":"Persistent DevBrowser desktop and headless sessions","where":["plugin:browser-automation/server"],"as":["cli.register.summary"]}
 {"en":"Personal","where":["plugin:automations/app","plugin:docs/app"],"as":["placeholder","text"]}
 {"en":"Personal folder","where":["marketplace","plugin:automations/app","plugin:environment-personal-workspace","plugin:plugin-api-docs/app"],"as":["displayName","firstParty","manifest.name","text"]}
 {"en":"Personalize how bb looks and feels.","where":["index","marketplace"],"as":["description"]}
@@ -4338,6 +4339,7 @@
 {"en":"Re-enter","where":["plugin:mcp-gateway/app"],"as":["children"]}
 {"en":"Re-prompt this existing thread instead of spawning one","where":["plugin:automations/server"],"as":["description"]}
 {"en":"Re-ran checkout suite","where":["plugin:plugin-api-docs/app"],"as":["children"]}
+{"en":"Reach this bb privately at https://<machine>.<tailnet>.ts.net through Tailscale Serve","where":["plugin:tailscale/server"],"as":["cli.register.summary"]}
 {"en":"Reach this bb privately at https://<machine>.<tailnet>.ts.net through Tailscale Serve, set up in one click.","where":["marketplace","plugin:tailscale"],"as":["description","manifest.description"]}
 {"en":"Reachable on your tailnet","where":["plugin:tailscale/app"],"as":["title"]}
 {"en":"Reaches a different bb server","where":["plugin:tailscale/app"],"as":["title"]}
@@ -4349,9 +4351,9 @@
 {"en":"Read 1 path","where":["thread-detail"],"as":["text"]}
 {"en":"Read a UTF-8 text file relative to the workdir.","where":["plugin:bb-harness/server"],"as":["description"]}
 {"en":"Read a file","where":["plugin:docs/server"],"as":["summary"]}
-{"en":"Read an environment's git status, changed files and diffs","where":["plugin:git/server"],"as":["summary"]}
-{"en":"Read and maintain durable global and project memories","where":["plugin:memory/server"],"as":["summary"]}
-{"en":"Read and update the custom instructions injected into agents","where":["plugin:custom-instructions/server"],"as":["summary"]}
+{"en":"Read an environment's git status, changed files and diffs","where":["plugin:git/server"],"as":["cli.register.summary"]}
+{"en":"Read and maintain durable global and project memories","where":["plugin:memory/server"],"as":["cli.register.summary"]}
+{"en":"Read and update the custom instructions injected into agents","where":["plugin:custom-instructions/server"],"as":["cli.register.summary"]}
 {"en":"Read and write picks through the synced UI preferences that Settings and the CLI use","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Read app-wide data once and derive each thread's entry from it","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Read cached machine usage; --rescan starts a background scan, rerun to see results","where":["plugin:storage-retention/server"],"as":["summary"]}
@@ -4778,7 +4780,7 @@
 {"en":"Run an action, or open a small panel above the footer","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Run an agent's sessions through a bridge your plugin ships to each machine. With this, a plugin can:","where":["plugin:plugin-api-docs/app","plugin:plugin-api-docs/server"],"as":["summary"]}
 {"en":"Run an automation now","where":["plugin:automations/server"],"as":["summary"]}
-{"en":"Run and inspect durable BB workflows","where":["plugin:workflows/server"],"as":["summary"]}
+{"en":"Run and inspect durable BB workflows","where":["plugin:workflows/server"],"as":["cli.register.summary"]}
 {"en":"Run any Agent Client Protocol agent through the bundled ACP bridge, with no bridge code","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Run bb mcp-gateway import --help.","where":["plugin:mcp-gateway/server"],"as":["hint"]}
 {"en":"Run bb threads in on-demand, isolated sandboxes","where":["marketplace","plugin:environment-modal-sandbox"],"as":["description","manifest.description"]}
@@ -4939,7 +4941,7 @@
 {"en":"Search parent threads","where":["ThreadInfoEntries"],"as":["aria-label","label"]}
 {"en":"Search plugins","where":["ToolsView"],"as":["text"]}
 {"en":"Search plugins...","where":["ToolsView"],"as":["searchPlaceholder"]}
-{"en":"Search previous prompts and manage starred prompts","where":["plugin:prompt-library/server"],"as":["summary"]}
+{"en":"Search previous prompts and manage starred prompts","where":["plugin:prompt-library/server"],"as":["cli.register.summary"]}
 {"en":"Search previous prompts, star favorites, and insert them into the composer.","where":["marketplace","plugin:prompt-library"],"as":["description","manifest.description"]}
 {"en":"Search projects","where":["root-compose"],"as":["aria-label","label","placeholder"]}
 {"en":"Search prompts","where":["plugin:prompt-library/app"],"as":["aria-label","placeholder","title"]}
@@ -4995,7 +4997,7 @@
 {"en":"Section name cannot be empty.","where":["plugin:thread-list/app"],"as":["emptyMessage"]}
 {"en":"Sections","where":["plugin-frontend","plugin:thread-list/app"],"as":["aria-label","children","groupLabel","label"]}
 {"en":"Secure connection","where":["BrowserTabDeck"],"as":["aria-label"]}
-{"en":"Securely request credentials and write them to a dotenv file.","where":["plugin:secrets/server"],"as":["summary"]}
+{"en":"Securely request credentials and write them to a dotenv file.","where":["plugin:secrets/server"],"as":["cli.register.summary"]}
 {"en":"Securely request credentials from a user and reconcile them into dotenv files.","where":["marketplace","plugin:secrets"],"as":["description","manifest.description"]}
 {"en":"Security","where":["marketplace"],"as":["displayName"]}
 {"en":"See the thread, project, machine, and prompt before the turn runs","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
@@ -5049,7 +5051,7 @@
 {"en":"Send later","where":["marketplace","plugin:plugin-api-docs/app","plugin:scheduled-send","plugin:scheduled-send/app"],"as":["children","displayName","firstParty","manifest.name"]}
 {"en":"Send later…","where":["plugin:scheduled-send/app"],"as":["label"]}
 {"en":"Send now","where":["QueuedMessagesList"],"as":["text"]}
-{"en":"Send one message to several threads","where":["plugin:bulk-reply/server"],"as":["summary"]}
+{"en":"Send one message to several threads","where":["plugin:bulk-reply/server"],"as":["cli.register.summary"]}
 {"en":"Send options","where":["plugin:composer/app"],"as":["aria-label","label","mobileTitle"]}
 {"en":"Send push messages to your registered phones and tablets.","where":["plugin:push-notifications/server"],"as":["description"]}
 {"en":"Send test notification","where":["plugin:push-notifications/app"],"as":["children"]}
@@ -5337,7 +5339,7 @@
 {"en":"Sign out of","where":["plugin:bb-harness/app"],"as":["children"]}
 {"en":"Sign out of a connection's server and delete the stored token","where":["plugin:mcp-gateway/server"],"as":["summary"]}
 {"en":"Sign out of your bb account?","where":["plugin:bb-account/app"],"as":["children"]}
-{"en":"Sign this bb in to your getbb.app account","where":["plugin:bb-account/server"],"as":["summary"]}
+{"en":"Sign this bb in to your getbb.app account","where":["plugin:bb-account/server"],"as":["cli.register.summary"]}
 {"en":"Sign-in","where":["SettingsView","plugin:mcp-gateway/app"],"as":["children","title"]}
 {"en":"Sign-in code","where":["plugin:bb-account/app","plugin:bb-harness/app","plugin:connect/app"],"as":["aria-label"]}
 {"en":"Sign-in code copied","where":["plugin:account-pool/app"],"as":["children"]}
@@ -5368,6 +5370,7 @@
 {"en":"Skill name","where":["plugin:skills/app"],"as":["label"]}
 {"en":"Skill not found.","where":["plugin:skills/app"],"as":["message"]}
 {"en":"Skill roots must not contain duplicates","where":["plugin:bb-harness/server","plugin:environment-git-worktree/host","plugin:environment-project-checkout/host","plugin:git/host","plugin:github-pr-status/host","plugin:mcp-gateway/server","plugin:provider-acp/host","plugin:provider-acp/server","plugin:provider-claude-code/host","plugin:provider-codex/host","plugin:provider-codex/server","plugin:provider-pi/host"],"as":["message"]}
+{"en":"Skill this plugin adds to your agents","where":["server"],"as":["capabilitySummary.detail"]}
 {"en":"Skills","where":["SettingsView","marketplace","plugin-frontend","plugin:composer/app","plugin:plugin-api-docs/app","plugin:skills","plugin:skills/app"],"as":["children","displayName","firstParty","label","manifest.name","skill","title"]}
 {"en":"Skip","where":["SidebarUpdatesBadge"],"as":["children"]}
 {"en":"Skip attachments and open task","where":["plugin:tasks/app"],"as":["children"]}

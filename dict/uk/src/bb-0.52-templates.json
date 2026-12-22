@@ -76,6 +76,10 @@
     "uk": "Згорнути фонову активність"
   },
   {
+    "en": "not started",
+    "uk": "не почато"
+  },
+  {
     "en": "Can't reach this computer. Make sure bb is running there, then retry.",
     "uk": "Немає зв’язку з цим комп’ютером. Переконайся, що там запущено bb, і повтори спробу."
   },

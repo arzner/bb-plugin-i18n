@@ -6,6 +6,24 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Message actions | Nachrichtenaktionen | plugin plugin-api-docs, thread-detail (aria-label, mobileTitle, title) | `src/bb-0.50-18.json` |
+| Message from | Nachricht von | thread-detail (text) | `src/bb-0.50-23.json` |
+| Message from Agent | Nachricht vom Agent |  | `src/bb-0.50-09.json` |
+| Message link copied | Nachrichtenlink kopiert | thread-detail (text) | `src/bb-0.50-23.json` |
+| Message metadata | Metadaten der Nachricht | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.50-18.json` |
+| Message not found | Nachricht nicht gefunden | thread-detail (text) | `src/bb-0.50-23.json` |
+| Message queue edge cases: | Randfälle der Nachrichten-Warteschlange: |  | `src/bb-0.50-09.json` |
+| Message this thread | Diesem Thread schreiben |  | `src/bb-0.50-09.json` |
+| Messaged agent | Nachricht an Agent gesendet | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-36.json` |
+| Messages | Nachrichten |  | `src/claude-code-context.json` |
+| Messages above send together | Die Nachrichten oben werden zusammen gesendet | QueuedMessagesList (aria-label, text) | `src/bb-0.50-19.json` |
+| messages queued after you press Stop are sent instead of held, a queued message can no longer jump ahead of one that's still sending, and messages and child-thread notices that arrive while a thread compacts wait instead of failing. | Nachrichten, die nach dem Drücken von „Stoppen“ in die Warteschlange kommen, werden gesendet statt zurückgehalten, eine Nachricht in der Warteschlange kann keine noch sendende mehr überholen, und Nachrichten und Hinweise von Unter-Threads, die während des Komprimierens eines Threads eintreffen, warten, statt fehlzuschlagen. |  | `src/bb-0.50-09.json` |
+| Messaging agent | Schreibt Agent | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.50-36.json` |
+| Meta (Muse subscription) | Meta (Abo für Muse) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| Meta device authorization expired. Please restart login. | Geräteautorisierung für Meta abgelaufen. Starte die Anmeldung neu. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Meta login was denied. | Anmeldung bei Meta wurde abgelehnt. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Metadata | Metadaten | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Metered fallback stored in the Account Pooler's protected secret directory. | Kostenpflichtiger Ersatz, gespeichert im geschützten Secret-Verzeichnis von Account Pooler. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Metered fallback, never routes first | Kostenpflichtiger Ersatz, wird nie zuerst verwendet | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Method not allowed. | Methode nicht erlaubt. | plugin mcp-gateway, plugin mcp (message) | `src/bb-0.50-35.json` |
 | Microphone | Mikrofon | MicrophonePreferences, SettingsView, plugin-frontend +1 (aria-label, text, title) | `src/bb-0.50-16.json` |
@@ -388,6 +406,7 @@
 | Not signed in | Nicht angemeldet | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.50-17.json` |
 | Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | Noch bei keinem Modellanbieter angemeldet, daher hat bb harness kein Modell zur Verfügung. Melde dich unten bei einem an. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | Nicht gestartet | plugin workflows (text) | `src/bb-0.50-35.json` |
+| not started | nicht gestartet |  | `src/bb-0.52-templates.json` |
 | Not tested | Nicht getestet | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | Nicht verwendet in | plugin storage-retention (aria-label, text) | `src/bb-0.50-33.json` |
 | Note (optional) | Notiz (optional) |  | `src/bb-0.50-10.json` |
@@ -761,6 +780,7 @@
 | Permission request | Berechtigungsanfrage | thread-detail (text) | `src/bb-0.50-23.json` |
 | Permission: Network access | Berechtigung: Netzwerkzugriff |  | `core.json` |
 | Permissions | Berechtigungen | plugin tasks (text, label) | `src/bb-0.50-34.json` |
+| Persistent DevBrowser desktop and headless sessions | Dauerhafte Desktop- und Headless-Sitzungen von DevBrowser | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Personal | Persönlich | plugin automations, plugin docs (placeholder, text) | `src/bb-0.50-28.json` |
 | Personal actions | Aktionen für Abschnitt „Persönlich“ |  | `core.json` |
 | Personal folder | Persönlicher Ordner | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
@@ -993,25 +1013,5 @@
 | Prototyping lab | Prototyping-Labor | thread-detail (title) | `src/bb-0.50-25.json` |
 | Provider | Anbieter | ProjectDetailSettingsView, index, plugin account-pool +19 (text, label) | `src/bb-0.50-18.json` |
 | Provider authorization failed | Autorisierung beim Anbieter fehlgeschlagen |  | `src/bb-0.50-11.json` |
-| Provider billing issue | Abrechnungsproblem beim Anbieter |  | `src/bb-0.50-11.json` |
-| Provider budget exceeded | Budget des Anbieters überschritten |  | `src/bb-0.50-11.json` |
-| Provider CLI install did not finish | Installation der Anbieter-CLI wurde nicht abgeschlossen | index, root-compose (text) | `src/bb-0.50-03.json` |
-| Provider CLIs | Anbieter-CLIs | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.50-15.json` |
-| Provider connection failed | Verbindung zum Anbieter fehlgeschlagen |  | `src/bb-0.50-11.json` |
-| Provider error | Fehler des Anbieters | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.50-36.json` |
-| Provider error (error) | Anbieterfehler (Fehler) |  | `src/bb-0.50-11.json` |
-| Provider failed after too many attempts | Anbieter nach zu vielen Versuchen fehlgeschlagen |  | `src/bb-0.50-11.json` |
-| Provider icon | Anbietersymbol |  | `src/bb-0.50-11.json` |
-| Provider icons | Anbietersymbole | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Provider id, for example claude-code or codex; defaults to the calling thread, project, or user default | Anbieter-ID, zum Beispiel claude-code oder codex; standardmäßig vom aufrufenden Thread, Projekt oder Nutzer | plugin automations (description) | `src/bb-0.52-02.json` |
-| Provider internal error | Interner Fehler des Anbieters |  | `src/bb-0.50-11.json` |
-| Provider logo | Anbieterlogo |  | `src/bb-0.50-11.json` |
-| Provider output token limit reached | Limit für Ausgabe-Tokens des Anbieters erreicht |  | `src/bb-0.50-11.json` |
-| Provider overloaded | Anbieter überlastet | plugin provider-retry (reason) | `src/bb-0.50-37.json` |
-| Provider plugin failed to load | Anbieter-Plugin konnte nicht geladen werden | thread-and-compose (text) | `src/bb-0.50-17.json` |
-| Provider policy blocked request | Richtlinie des Anbieters hat die Anfrage blockiert |  | `src/bb-0.50-11.json` |
-| Provider rate limit reached | Rate-Limit des Anbieters erreicht |  | `src/bb-0.50-11.json` |
-| Provider rate limit reached (error) | Rate-Limit des Anbieters erreicht (Fehler) |  | `src/bb-0.50-11.json` |
-| Provider rejected request | Anbieter hat die Anfrage abgelehnt |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

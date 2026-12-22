@@ -108,6 +108,7 @@
 | Add a prompt before running this automation. | Додай промпт, перш ніж запускати цю автоматизацію. | plugin automations (runDisabledReason) | `src/bb-0.52-04.json` |
 | Add a route | Додати маршрут | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add account | Додати обліковий запис | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Add ACP agents from the official registry | Додавати агентів ACP з офіційного реєстру | plugin provider-acp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Add address | Додати адресу | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add an account to | Додати обліковий запис до | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-04.json` |
 | Add an Anthropic API key | Додати API-ключ Anthropic | plugin account-pool (title) | `src/bb-0.52-04.json` |
@@ -435,6 +436,7 @@
 | BB development storage | Сховище розробки BB | plugin storage-retention (title) | `src/bb-0.51-08.json` |
 | bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it. | bb harness — функція для ранніх користувачів, і її вимкнено. Увімкни bb harness у «Налаштування → Експерименти», щоб увійти й користуватися ним. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | bb hit an error and stopped | bb натрапив на помилку й зупинився | index (text) | `src/bb-0.51-07.json` |
+| bb interface translation: dictionary state and untranslated strings | Переклад інтерфейсу bb: стан словників і неперекладені рядки |  | `core.json` |
 | BB is retrying the cleanup | BB повторює очищення | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | bb keeps the token; the agent never sees it. | Токен зберігає bb; агент його ніколи не бачить. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | bb kept running the version it had before. | bb продовжив працювати на попередній версії. | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
@@ -489,6 +491,7 @@
 | Browse skills | Каталог навичок | plugin skills (label) | `src/bb-0.51-01.json` |
 | Browse the bb plugin API as an annotated map of the product. | Переглядай API плагінів bb як анотовану мапу продукту. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-08.json` |
 | Browse to the project folder, or edit the path directly. | Вибери теку проєкту або зміни шлях вручну. |  | `src/bb-0.52-templates.json` |
+| Browse tracked GitHub repos, issues, and PRs | Переглядати відстежувані репозиторії, задачі й PR на GitHub | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Browse, open, preview, or edit files and document vaults. | Переглядай, відкривай, попередньо переглядай або редагуй файли та сховища документів. | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | Браузер | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
 | Browser annotations | Анотації браузера | plugin agent-annotations (label) | `src/bb-0.51-11.json` |
@@ -877,7 +880,10 @@
 | Configuration | Конфігурація | SettingsView, ToolsView, plugin plugin-api-docs (anchor, text, label +1) | `src/bb-0.51-02.json` |
 | Configuration warning | Попередження конфігурації |  | `src/bb-0.52-05.json` |
 | Configure | Налаштувати | root-compose (text) | `src/bb-0.51-02.json` |
+| Configure global and per-host thread limits | Налаштовувати глобальний ліміт тредів і ліміти хостів | plugin concurrency-limit (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configure how machines should connect to this bb server. | Налаштуй, як машини мають під’єднуватися до цього сервера bb. | root-compose (text) | `src/bb-0.51-02.json` |
+| Configure idle-sleep prevention | Налаштовувати захист від засинання під час простою | plugin keep-awake (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Configure, build and debug Modal images | Налаштовувати, збирати й налагоджувати образи Modal | plugin environment-modal-sandbox (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configured folder unavailable. | Налаштована тека недоступна. | ToolsView (text) | `src/bb-0.51-02.json` |
 | Confirm cleanup | Підтвердити очищення | plugin storage-retention (aria-label) | `src/bb-0.51-08.json` |
 | Confirm this code on | Підтверди цей код на | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
@@ -888,7 +894,7 @@
 | Connect a remote MCP server | Під’єднати віддалений MCP-сервер | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Connect an MCP server once. Every agent in bb can use its tools. | Під’єднай MCP-сервер один раз. Його інструментами зможе користуватися будь-який агент у bb. | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again. | Під’єднай MCP-сервер до bb один раз, і його інструменти стануть доступні агентам. Підключеннями керує bb mcp-gateway; значення заголовків, як-от API-ключі, зберігаються на цьому сервері в зашифрованому вигляді й більше не показуються. | SettingsView (description) | `src/bb-0.52-01.json` |
-| Connect MCP servers to bb once and use them from every agent | Під’єднай MCP-сервери до bb один раз і використовуй їх з будь-якого агента | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Connect MCP servers to bb once and use them from every agent | Один раз під’єднати MCP-сервери до bb і використовувати їх з будь-якого агента | plugin mcp-gateway (cli.register.summary) | `src/bb-0.52-02.json` |
 | Connect MCP servers to bb once and use them from every agent. | Під’єднай MCP-сервери до bb один раз і використовуй їх з будь-якого агента. | marketplace, plugin mcp-gateway (description, manifest.description) | `src/bb-0.52-01.json` |
 | Connect Tailscale | Під’єднати Tailscale | plugin tailscale (title) | `src/bb-0.51-08.json` |
 | Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access. | Під’єднай цей браузер до bb на цьому пристрої, щоб він міг знайти встановлені редактори. bb звертається до локального помічника лише після того, як ти вибереш «Увімкнути»; браузер може попросити доступ до локальної мережі. | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1011,11 +1017,5 @@
 | Couldn't cancel the scheduled bb update. | Не вдалося скасувати заплановане оновлення bb. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't change automatic bb updates. | Не вдалося змінити автоматичні оновлення bb. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't check for updates | Не вдалося перевірити оновлення | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't check npm for a newer release. | Не вдалося знайти новіший випуск у npm. | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't check this agent | Не вдалося перевірити цього агента | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
-| Couldn't check this thread's pull request | Не вдалося перевірити пул-реквест цього треду | plugin tasks (title) | `src/bb-0.51-08.json` |
-| Couldn't copy upgrade command | Не вдалося скопіювати команду оновлення | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
-| Couldn't create that folder. | Не вдалося створити цю теку. | RemotePathBrowser (fallbackMessage) | `src/bb-0.51-02.json` |
-| Couldn't determine the latest desktop release. | Не вдалося визначити останній випуск застосунку для ПК. | SettingsView (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

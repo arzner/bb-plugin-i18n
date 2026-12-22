@@ -76,6 +76,10 @@
     "ru": "Свернуть фоновую активность"
   },
   {
+    "en": "not started",
+    "ru": "не начато"
+  },
+  {
     "en": "Can't reach this computer. Make sure bb is running there, then retry.",
     "ru": "Нет связи с этим компьютером. Убедись, что там запущен bb, и повтори попытку."
   },

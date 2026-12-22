@@ -76,6 +76,10 @@
     "zh-CN": "收起后台活动"
   },
   {
+    "en": "not started",
+    "zh-CN": "未开始"
+  },
+  {
     "en": "Can't reach this computer. Make sure bb is running there, then retry.",
     "zh-CN": "无法连接到这台电脑。请确认 bb 正在那里运行，然后重试。"
   },

@@ -6,6 +6,24 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Modal Sandbox \[Experimental\] | Modal Sandbox \[实验性\] | marketplace, plugin environment-modal-sandbox, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
+| Modal sandbox options | Modal 沙箱选项 | plugin environment-modal-sandbox (aria-label) | `src/bb-0.51-09.json` |
+| Modal token id | Modal 令牌 ID | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
+| Modal token secret | Modal 令牌密钥 | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
+| Model | 模型 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks +1 (text, label) | `src/bb-0.51-07.json` |
+| Model fallback | 备用模型 | thread-detail (ariaLabel, text) | `src/bb-0.51-13.json` |
+| Model id the provider accepts; defaults to the calling thread, project, or provider default | 提供商接受的模型 ID；默认取自调用对话、项目或提供商默认值 | plugin automations (description) | `src/bb-0.52-02.json` |
+| Model lane headroom: Claude, Codex, OpenCode Go, and OpenRouter in one place. | 模型通道余量：Claude、Codex、OpenCode Go 和 OpenRouter 集中显示。 |  | `src/bb-0.51-03.json` |
+| Model providers | 模型提供商 | plugin bb-harness (title) | `src/bb-0.52-04.json` |
+| Model sign-ins | 模型登录 | plugin bb-harness (title) | `src/bb-0.52-01.json` |
+| Models | 模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
+| Modified | 已修改 | plugin git (label) | `src/bb-0.51-09.json` |
+| Monitored | 已监控 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Monitoring | 正在监控 | plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
+| Monthly | 每月 | plugin provider-acp (label) | `src/bb-0.51-09.json` |
+| Monthly usage | 每月用量 |  | `core.json` |
+| More | 更多 | index, plugin navigation, plugin thread-list (text, label, mobileTitle) | `src/bb-0.51-06.json` |
+| More actions | 更多操作 | plugin-frontend, plugin git, thread-detail (aria-label, text) | `src/bb-0.51-08.json` |
 | More agents, more models, redesigned Settings | 更多智能体、更多模型、重新设计的设置 | SettingsView (headline) | `src/bb-0.51-12.json` |
 | More footer actions | 更多页脚操作 | index (aria-label, mobileTitle) | `src/bb-0.51-06.json` |
 | More from this author | 该作者的更多插件 | ToolsView (label) | `src/bb-0.51-14.json` |
@@ -341,6 +359,7 @@
 | Not signed in | 未登录 | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.51-08.json` |
 | Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | 尚未登录任何模型提供商，因此 bb harness 没有可用的模型。请在下方登录一个。 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | 未开始 | plugin workflows (text) | `src/bb-0.51-11.json` |
+| not started | 未开始 |  | `src/bb-0.52-templates.json` |
 | Not tested | 未测试 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Note (optional) | 备注（可选） |  | `src/bb-0.51-03.json` |
 | Notes | 笔记 | plugin docs (aria-label) | `src/bb-0.51-08.json` |
@@ -696,6 +715,7 @@
 | Permission request | 权限请求 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Permission: Network access | 权限：网络访问 |  | `core.json` |
 | Permissions | 权限 | plugin tasks (text, label) | `src/bb-0.51-11.json` |
+| Persistent DevBrowser desktop and headless sessions | 持久的 DevBrowser 桌面和无头会话 | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Personal | 个人 | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-08.json` |
 | Personal actions | “个人”分区操作 |  | `core.json` |
 | Personal folder | 个人文件夹 | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
@@ -992,25 +1012,5 @@
 | Question for you | 有个问题问你 |  | `src/bb-0.51-03.json` |
 | Question timeout | 问题超时 | plugin ask-user-question (label) | `src/bb-0.51-08.json` |
 | Questions | 问题 | app-command-metadata (label) | `src/bb-0.51-06.json` |
-| Queue | 队列 | QueuedMessagesList, SettingsView, plugin composer +1 (text, label, queue) | `src/bb-0.51-12.json` |
-| Queue a message for when the host reconnects | 将消息排队，待主机重新连接后发送 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Queue a message to run after the stop | 将消息排队，在停止后运行 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Queue behind a running turn, or steer it into the running turn | 排在正在运行的轮次之后，或引导进正在运行的轮次 | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
-| Queue follow-up (Enter) | 排队追问（Enter） |  | `src/bb-0.51-03.json` |
-| Queue follow-up (Enter), Ctrl + Enter to steer | 排队追问（Enter），Ctrl + Enter 引导 |  | `src/bb-0.51-03.json` |
-| Queue follow-up (Enter), Ctrl+Enter to steer | 排队追问（Enter），Ctrl+Enter 引导 |  | `src/bb-0.51-03.json` |
-| Queue follow-up (Enter), ⌘ Enter to steer | 排队追问（Enter），⌘ Enter 引导 |  | `src/bb-0.51-03.json` |
-| Queue for after the stop | 排队到停止后 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Queue for after the stop (Enter) | 排队到停止后（Enter） | thread-detail (text) | `src/bb-0.51-13.json` |
-| Queue for when the host is back | 排队到主机恢复后 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Queued | 已排队 | ToolsView, plugin github-pr-status, plugin workflows (label, queued, text) | `src/bb-0.51-14.json` |
-| Queued message | 排队的消息 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Queued message failed to send | 排队消息发送失败 | plugin-frontend (queued-failed) | `src/bb-0.51-08.json` |
-| Queued message not found | 未找到排队消息 |  | `src/bb-0.51-04.json` |
-| Queued messages | 排队的消息 | QueuedMessagesList, thread-detail (ariaLabel) | `src/bb-0.51-12.json` |
-| Queued to merge | 已排队等待合并 | plugin github-pr-status (text) | `src/bb-0.51-09.json` |
-| Queued — goes to the agent with your next message | 已排队 — 会随你的下一条消息发送给智能体 |  | `src/bb-0.51-03.json` |
-| Quick open file | 快速打开文件 | app-command-metadata (text) | `src/bb-0.51-06.json` |
-| Quick palette | 快捷面板 | CommandPaletteDialog, plugin plugin-api-docs (anchor, text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

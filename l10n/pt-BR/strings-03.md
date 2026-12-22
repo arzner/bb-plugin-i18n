@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Install from source | Instalar da origem | ToolsView (label) | `src/bb-0.51-03.json` |
+| Install link copied | Link de instalação copiado | plugin connect (successMessage) | `src/bb-0.52-04.json` |
+| Install Tailscale | Instalar Tailscale | plugin tailscale (title) | `src/bb-0.51-09.json` |
+| Install Tailscale on the machine running this bb server, then sign in. | Instale o Tailscale na máquina que roda este servidor bb e entre. | plugin tailscale (body) | `src/bb-0.51-09.json` |
+| Install Tailscale on this server's machine to reach bb over your tailnet | Instale o Tailscale na máquina deste servidor para acessar o bb pela sua tailnet | plugin tailscale (message) | `src/bb-0.51-11.json` |
+| Install the bb app on your phone: | Instale o app bb no celular: | plugin connect (text) | `src/bb-0.52-04.json` |
+| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | Instale a CLI do bb para usar fora do bb. Você pode controlar o bb de qualquer terminal, e agentes fora do bb também, como Claude Code ou Codex. As conversas no bb já a têm. | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | Instale-as em \~/.agents/skills e \~/.claude/skills para que agentes fora do bb possam usar a CLI do bb. | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install this plugin, bundled with BB. | Instalar este plugin, incluído com o BB. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Installed | Instalado | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
+| Installed by | Instalado por | ToolsView (label) | `src/bb-0.52-01.json` |
+| Installed plugins | Plugins instalados | index (label) | `src/bb-0.51-03.json` |
+| Installed version unknown | Versão instalada desconhecida | root-compose (text) | `src/bb-0.51-03.json` |
 | Installed version unknown; newer release available | Versão instalada desconhecida; há uma versão mais nova |  | `src/bb-0.51-03.json` |
 | Installed version unknown; requires a newer version | Versão instalada desconhecida; requer uma versão mais nova |  | `src/bb-0.51-03.json` |
 | Installed: | Instalado: |  | `src/bb-0.51-03.json` |
@@ -82,7 +95,7 @@
 | Keep using | Continuar usando | ToolsView (text) | `src/bb-0.51-03.json` |
 | Keep using the current account until it nears a limit or fails, then move down the list. Earlier accounts aren't used again when they recover. | Continuar usando a conta atual até ela chegar perto de um limite ou falhar e depois descer na lista. As contas anteriores não voltam a ser usadas quando se recuperam. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Keep waiting | Continuar esperando | ServerMoveOverlayController (text) | `src/bb-0.51-03.json` |
-| Keep warm worktrees ready for new threads | Manter worktrees prontos para novas conversas | plugin environment-git-worktree (summary) | `src/bb-0.51-11.json` |
+| Keep warm worktrees ready for new threads | Manter worktrees prontos para novas conversas | plugin environment-git-worktree (cli.register.summary) | `src/bb-0.51-11.json` |
 | Keeps selected macOS and Windows hosts awake while bb is running. | Mantém os hosts macOS e Windows selecionados acordados enquanto o bb roda. | marketplace, plugin keep-awake (description, manifest.description) | `src/bb-0.51-09.json` |
 | Kept because a program is still running in this folder | Mantido porque um programa ainda está rodando nesta pasta | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Kept because this machine’s BB can’t check for running programs yet; update BB on this machine | Mantido porque o BB desta máquina ainda não consegue verificar programas em execução; atualize o BB nesta máquina | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -127,6 +140,7 @@
 | Legacy HTTP+SSE is not supported. | O HTTP+SSE legado não é compatível. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
 | Let any provider ask the user a multiple-choice question, the way Claude Code's AskUserQuestion does natively. | Deixe qualquer provedor fazer ao usuário uma pergunta de múltipla escolha, como o AskUserQuestion do Claude Code faz nativamente. | marketplace, plugin ask-user-question (description, manifest.description) | `src/bb-0.51-09.json` |
 | Let BB control the in-app browser and browsers on connected machines, with inline previews for headless sessions. | Deixe o BB controlar o navegador do app e os navegadores das máquinas conectadas, com prévias embutidas para sessões headless. | marketplace, plugin browser-automation (description, manifest.description) | `src/bb-0.51-09.json` |
+| Let ChatGPT, Claude and other MCP clients control this bb | Deixar o ChatGPT, o Claude e outros clientes MCP controlarem este bb | plugin mcp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Light | Claro | SettingsView, plugin theme-preview (label, light, text) | `src/bb-0.51-03.json` |
 | Limited by a parent thread | Limitado por uma conversa mãe | plugin push-notifications (text) | `src/bb-0.51-09.json` |
 | Limited by an ancestor thread | Limitado por uma conversa ancestral | plugin push-notifications (text) | `src/bb-0.51-09.json` |
@@ -317,6 +331,10 @@
 | Make the selected BB guide skills available to agents. | Disponibilizar aos agentes as habilidades do BB guide selecionadas. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Making a code… | Criando código… | SettingsView (text) | `src/bb-0.52-01.json` |
 | Manage | Gerenciar | plugin mcp-gateway, plugin tasks (text) | `src/bb-0.51-09.json` |
+| Manage bb cloud AI for titles, commit messages, and voice input | Gerenciar o bb cloud AI para títulos, mensagens de commit e entrada de voz | plugin bb-ai (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage Claude and Codex accounts and inspect the Account Pooler hub | Gerenciar contas do Claude e do Codex e ver o hub do Account Pooler | plugin account-pool (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage mobile, web, and desktop notifications | Gerenciar notificações no celular, na web e no desktop | plugin push-notifications (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage pending automatic provider retries | Gerenciar as novas tentativas automáticas pendentes do provedor | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Gerencie trabalho agendado do bb em projetos e pastas. As automações rodam tarefas recorrentes ou únicas sem prompt manual. | plugin automations (description) | `src/bb-0.51-12.json` |
 | Managed in | Gerenciado em | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
 | Manual | *same as English* | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.51-04.json` |
@@ -722,6 +740,7 @@
 | Not signed in | Sem login | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.51-04.json` |
 | Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | Ainda não há login em nenhum provedor de modelos, então o bb harness não tem modelo para usar. Entre em um deles abaixo. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | Não iniciado | plugin workflows (text) | `src/bb-0.51-09.json` |
+| not started | não iniciado |  | `src/bb-0.52-templates.json` |
 | Not tested | Não testado | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
 | Notes | Notas | plugin docs (aria-label) | `src/bb-0.51-09.json` |
@@ -984,6 +1003,7 @@
 | Permission request | Pedido de permissão | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission: Network access | Permissão: acesso à rede |  | `core.json` |
 | Permissions | Permissões | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Persistent DevBrowser desktop and headless sessions | Sessões persistentes do DevBrowser no desktop e headless | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Personal | Pessoal | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
 | Personal actions | Ações da seção “Pessoal” |  | `core.json` |
 | Personal folder | Pasta pessoal | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
@@ -996,25 +1016,5 @@
 | Pick a time in the future. | Escolha um horário no futuro. | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Pick a time within the next year. | Escolha um horário dentro do próximo ano. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
 | Pick an environment | Escolha um ambiente | root-compose (label) | `src/bb-0.51-05.json` |
-| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | Escolha exatamente uma opção de agendamento e um modo de execução: agente (--prompt) ou script (--script ou --script-file). Sem --provider e --model, valem os padrões da conversa que chama, do projeto ou do usuário/provedor. | plugin automations (description) | `src/bb-0.52-02.json` |
-| Pick them. | Escolha-os. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
-| Pin | Fixar | index (label, title) | `src/bb-0.51-05.json` |
-| Pin or unpin the focused thread. | Fixar ou desafixar a conversa em foco. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Pin or unpin thread | Fixar ou desafixar conversa | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Pin thread context | Fixar contexto da conversa | thread-detail (text) | `src/bb-0.51-05.json` |
-| Pink | Rosa | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
-| Pinned | Fixada | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
-| Pinned actions | Ações da seção “Fixada” |  | `core.json` |
-| Pinned memory | Memória fixada | plugin memory (aria-label) | `src/bb-0.51-09.json` |
-| Pinned threads are never archived, moved to cold storage or deleted. | Conversas fixadas nunca são arquivadas, movidas para o armazenamento frio nem excluídas. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Pinned threads, custom sections, projects, machines, and nested threads. | Conversas fixadas, seções personalizadas, projetos, máquinas e conversas aninhadas. | plugin thread-list (description) | `src/bb-0.51-09.json` |
-| Plan | Plano | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
-| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Planeje e acompanhe trabalho no BB, delegue tarefas a agentes e mantenha o contexto das tarefas ligado às conversas que as executam. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
-| Plan Mode | Modo plano | thread-and-compose (label) | `src/bb-0.51-05.json` |
-| Plan mode active | Modo plano ativo | plugin-frontend (plan-mode) | `src/bb-0.51-05.json` |
-| Plan ready for review | Plano pronto para revisão | thread-detail (text) | `src/bb-0.51-05.json` |
-| Plan review | Revisão do plano | thread-detail (label) | `src/bb-0.51-05.json` |
-| Plan usage | Uso do plano | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| Plan, track, route, schedule, or automate work. | Planejar, acompanhar, rotear, agendar ou automatizar trabalho. | index, marketplace (description) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

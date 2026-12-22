@@ -146,6 +146,7 @@
 | Add a route | Route hinzufügen | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Add a task management system | Aufgabenverwaltung hinzufügen |  | `src/bb-0.50-05.json` |
 | Add account | Konto hinzufügen | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Add ACP agents from the official registry | ACP-Agents aus der offiziellen Registry hinzufügen | plugin provider-acp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Add address | Adresse hinzufügen | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Add an account to | Konto hinzufügen für | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-04.json` |
 | Add an Anthropic API key | Anthropic-API-Schlüssel hinzufügen | plugin account-pool (title) | `src/bb-0.50-27.json` |
@@ -541,6 +542,7 @@
 | bb finds your tools: | bb findet deine Tools: |  | `src/bb-0.50-06.json` |
 | bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it. | bb harness ist eine Funktion für Early Adopters und ist ausgeschaltet. Schalte bb harness unter Einstellungen → Experimente ein, um dich anzumelden und es zu nutzen. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | bb hit an error and stopped | bb ist auf einen Fehler gestoßen und wurde angehalten | index (text) | `src/bb-0.50-02.json` |
+| bb interface translation: dictionary state and untranslated strings | Übersetzung der bb-Oberfläche: Stand der Wörterbücher und nicht übersetzte Texte |  | `core.json` |
 | bb is a developer tool. It is not directed at children under 13, and we do not knowingly collect their data. | bb ist ein Entwicklerwerkzeug. Es richtet sich nicht an Kinder unter 13 Jahren, und wir erheben wissentlich keine Daten von ihnen. |  | `src/bb-0.50-06.json` |
 | bb is free and open source (MIT) | bb ist kostenlos und Open Source (MIT) |  | `src/bb-0.50-06.json` |
 | BB is retrying the cleanup | BB versucht die Bereinigung erneut | plugin storage-retention (text) | `src/bb-0.50-32.json` |
@@ -611,6 +613,7 @@
 | Browse skills | Skills durchsuchen | plugin skills (label) | `src/bb-0.50-02.json` |
 | Browse the bb plugin API as an annotated map of the product. | Durchstöbere die Plugin-API von bb als kommentierte Karte des Produkts. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.50-27.json` |
 | Browse to the project folder, or edit the path directly. | Navigiere zum Projektordner oder bearbeite den Pfad direkt. |  | `src/bb-0.52-templates.json` |
+| Browse tracked GitHub repos, issues, and PRs | Verfolgte GitHub-Repositorys, -Issues und -PRs durchstöbern | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Browse, open, preview, or edit files and document vaults. | Dateien und Dokumentablagen durchsuchen, öffnen, anzeigen oder bearbeiten. | index, marketplace (description) | `src/bb-0.50-04.json` |
 | Browser | *same as English* | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.50-05.json` |
 | Browser annotations | Browser-Annotationen | plugin agent-annotations (label) | `src/bb-0.50-35.json` |
@@ -1009,8 +1012,5 @@
 | Codex user code | Codex-Nutzercode | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
 | Codex, Claude Code and Pi updates available | Updates für Codex, Claude Code und Pi verfügbar |  | `src/bb-0.50-07.json` |
 | Codex: Loading models... | Codex: Modelle werden geladen… |  | `src/bb-0.50-07.json` |
-| Cold storage | Kaltspeicher | plugin storage-retention (text, title) | `src/bb-0.51.json` |
-| Cold storage moves archived threads out of bb’s database into compressed files. | Der Kaltspeicher verschiebt archivierte Threads aus der Datenbank von bb in komprimierte Dateien. | plugin storage-retention (text) | `src/bb-0.51.json` |
-| Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | Bearbeite Markdown-Dokumente direkt im Text zusammen mit Agents. Bearbeite direkt in Threads, nimm Vorschläge eines Agents an oder lehne sie ab und mache Änderungen rückgängig oder wiederhole sie. | marketplace, plugin docs (description, manifest.description) | `src/bb-0.50-26.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

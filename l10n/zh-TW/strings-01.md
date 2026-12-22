@@ -109,6 +109,7 @@
 | Add a prompt before running this automation. | 執行此自動化前請先新增提示詞。 | plugin automations (runDisabledReason) | `src/bb-0.52-04.json` |
 | Add a route | 新增路由 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add account | 新增帳號 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Add ACP agents from the official registry | 從官方登錄庫新增 ACP 代理程式 | plugin provider-acp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Add address | 新增位址 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add an account to | 新增帳號至 | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-04.json` |
 | Add an Anthropic API key | 新增 Anthropic API 金鑰 | plugin account-pool (title) | `src/bb-0.52-04.json` |
@@ -433,6 +434,7 @@
 | BB development storage | BB 開發儲存空間 | plugin storage-retention (title) | `src/bb-0.51-08.json` |
 | bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it. | bb harness 是搶先體驗功能，目前已關閉。若要登入並使用，請在「設定 → 實驗功能」中開啟 bb harness。 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | bb hit an error and stopped | bb 遇到錯誤並已停止 | index (text) | `src/bb-0.51-07.json` |
+| bb interface translation: dictionary state and untranslated strings | bb 介面翻譯：字典狀態和未翻譯的字串 |  | `core.json` |
 | BB is retrying the cleanup | BB 正在重試清理 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | bb keeps the token; the agent never sees it. | 權杖由 bb 保管；代理程式永遠看不到它。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | bb kept running the version it had before. | bb 繼續執行之前的版本。 | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
@@ -487,6 +489,7 @@
 | Browse skills | 瀏覽技能 | plugin skills (label) | `src/bb-0.51-01.json` |
 | Browse the bb plugin API as an annotated map of the product. | 以帶註解的產品地圖形式瀏覽 bb 外掛 API。 | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-08.json` |
 | Browse to the project folder, or edit the path directly. | 瀏覽到專案資料夾，或直接編輯路徑。 |  | `src/bb-0.52-templates.json` |
+| Browse tracked GitHub repos, issues, and PRs | 瀏覽追蹤的 GitHub 存放庫、Issue 和 PR | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Browse, open, preview, or edit files and document vaults. | 瀏覽、開啟、預覽或編輯檔案和文件保管庫。 | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | 瀏覽器 | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
 | Browser annotations | 瀏覽器註解 | plugin agent-annotations (label) | `src/bb-0.51-11.json` |
@@ -875,7 +878,10 @@
 | Configuration | 設定 | SettingsView, ToolsView, plugin plugin-api-docs (anchor, text, label +1) | `src/bb-0.51-02.json` |
 | Configuration warning | 設定警告 |  | `src/bb-0.52-05.json` |
 | Configure | 設定 | root-compose (text) | `src/bb-0.51-02.json` |
+| Configure global and per-host thread limits | 設定全域和每部主機的對話上限 | plugin concurrency-limit (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configure how machines should connect to this bb server. | 設定機器應如何連線到此 bb 伺服器。 | root-compose (text) | `src/bb-0.51-02.json` |
+| Configure idle-sleep prevention | 設定防止閒置睡眠 | plugin keep-awake (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Configure, build and debug Modal images | 設定、建置和偵錯 Modal 映像 | plugin environment-modal-sandbox (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configured folder unavailable. | 設定的資料夾無法使用。 | ToolsView (text) | `src/bb-0.51-02.json` |
 | Confirm cleanup | 確認清理 | plugin storage-retention (aria-label) | `src/bb-0.51-08.json` |
 | Confirm this code on | 在以下位置確認此代碼： | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
@@ -886,7 +892,7 @@
 | Connect a remote MCP server | 連線遠端 MCP 伺服器 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Connect an MCP server once. Every agent in bb can use its tools. | 連線一次 MCP 伺服器，bb 中的每個代理程式都能使用它的工具。 | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again. | 只要將 MCP 伺服器連線到 bb 一次，代理程式就能使用它的工具。使用 bb mcp-gateway 管理連線；API 金鑰等標頭值會加密儲存在此伺服器上，且不會再顯示。 | SettingsView (description) | `src/bb-0.52-01.json` |
-| Connect MCP servers to bb once and use them from every agent | 將 MCP 伺服器連線到 bb 一次，即可在每個代理程式中使用 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Connect MCP servers to bb once and use them from every agent | 將 MCP 伺服器連線到 bb 一次，即可在每個代理程式中使用 | plugin mcp-gateway (cli.register.summary) | `src/bb-0.52-02.json` |
 | Connect MCP servers to bb once and use them from every agent. | 將 MCP 伺服器連線到 bb 一次，即可在每個代理程式中使用。 | marketplace, plugin mcp-gateway (description, manifest.description) | `src/bb-0.52-01.json` |
 | Connect Tailscale | 連接 Tailscale | plugin tailscale (title) | `src/bb-0.51-08.json` |
 | Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access. | 將此瀏覽器連線到此裝置上的 bb，以便發現已安裝的編輯器。只有在你選擇「啟用」後，bb 才會聯絡本機輔助程式；瀏覽器可能會請求本機網路存取權限。 | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1007,11 +1013,5 @@
 | Could not stop this turn. Try again. | 無法停止本回合，請重試。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Couldn't cancel the move. | 無法取消遷移。 | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't cancel the scheduled bb update. | 無法取消已排程的 bb 更新。 | index (text) | `src/bb-0.51-02.json` |
-| Couldn't change automatic bb updates. | 無法變更 bb 自動更新設定。 | index (text) | `src/bb-0.51-02.json` |
-| Couldn't check for updates | 無法檢查更新 | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't check npm for a newer release. | 無法在 npm 上檢查較新的版本。 | SettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't check this agent | 無法檢查此代理程式 | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
-| Couldn't check this thread's pull request | 無法檢查此對話的 Pull Request | plugin tasks (title) | `src/bb-0.51-08.json` |
-| Couldn't copy upgrade command | 無法複製升級命令 | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

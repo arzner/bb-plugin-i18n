@@ -857,6 +857,7 @@ again." after the link "Get a new code" of a rejected pairing.
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | «Только режим кода», «Код и напрямую», «Только напрямую» |
 | API key (the placeholder of bb harness's API key form, in its lists "Model providers" and "Signed in"; `context.json`, #336) | «Ключ»: the general «Ключ API» (73 px) does not fit the field on a 390 px phone, which «Сохранить» and «Отмена» leave 58 px; the form's button «Использовать ключ API» and its note («Ключ хранится…») name it |
 | an agent tool's description (a plugin's page → Capabilities, #342) | written for the agent, translated as what the tool does: "you" (the agent) is «агент», "the person" «пользователь», an instruction to the agent a statement of what the agent does; tool names, parameters (`query`, `names`, `secrets`), commands and placeholders (`<connection>__<tool>`) stay as written, and so do the words the agent writes or reads literally ("(Recommended)", "needs you to sign in") |
+| a CLI command's summary and bb's detail of a skill or a mention provider (a plugin's page → Capabilities, #363) | the summary as an action, an infinitive like the other commands' («Запускать и просматривать устойчивые воркфлоу BB»); a summary without a verb stays a noun phrase; the command (`bb workflows`), names and an address with its placeholders (`https://<handle>.getbb.app`) stay as written. A skill's row: «Навык, который этот плагин добавляет твоим агентам»; a mention provider's: «Упоминания через @, #», the triggers as written |
 | card (what bb shows the person to approve: a connection, a sign-in) | карточка; «карточка входа», «показывает ему карточку» |
 
 ## A thread's screen: queue, prompt cache, background work (#273)
@@ -872,6 +873,16 @@ again." after the link "Get a new code" of a rejected pairing.
 | Close &lt;tab&gt;, Collapse &lt;card&gt; (a panel tab's close button, a card's fold button, #353: the tab's label and the card's title as they show it) | «Закрыть вкладку «README.md»», «Свернуть «План»» |
 | From &lt;sender&gt;, &lt;short label&gt; answer (a queued message's sender; an agent's question's answer field, #353) | «Отправитель: Fix the login», «Ответ на вопрос «Database»»: the name as written, like bb's «Ответ на вопрос 2» |
 | &lt;machine&gt; disconnected (the timeline's notice, #353) | «Машина «studio-mac» отключена»; bb's own «Хост отключён» stays for a thread without a machine |
+
+## A workflow's card and panel: progress, count of agents (#364, #366)
+
+| English | ru |
+|---|---|
+| side panel ("Open workflow &lt;name&gt; in side panel", the workflows plugin's card) | боковая панель: «Открыть воркфлоу «release-checks» в боковой панели»; «Управление воркфлоу «release-checks»» for its controls |
+| &lt;n&gt;/&lt;total&gt; agents (the count of a run's agents; the plugin's card writes it in four texts, its panel with " · " before the time) | «Агенты: 2/5», as thread-detail's card; the panel «Агенты: 2/5 · 1m 34s с запуска» |
+| &lt;time&gt; elapsed / &lt;time&gt; total (a run's time in the plugin's panel, bb's "1m 34s" as written) | «1m 34s с запуска» while it runs, «1m 34s всего» once it is over: the word after the time, which comes first when no agent has started |
+| not started (a phase's count before its first agent) | «не начато», lowercase as bb writes it; bb's capitalized «Не начато» elsewhere |
+| a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase with agents, is «Другая работа» |
 
 ## Settings, the Plugins page, machines, the server's move (#273)
 

@@ -6,6 +6,35 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Source profile | Профіль-джерело | SettingsView (aria-label) | `src/bb-0.51-06.json` |
+| Source unavailable. Try again. | Джерело недоступне. Спробуй ще раз. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Spawned agent | Агента запущено | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Spawning agent | Запускає агента | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Spawns a new worktree | Створює нове робоче дерево | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
+| Speak to check your microphone. | Скажи щось, щоб перевірити мікрофон. | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
+| Specific hosts | Окремі хости | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
+| Speed | Швидкість | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
+| Spend control | Контроль витрат | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Split | Розділений | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
+| Split bottom | Розділити: знизу |  | `src/bb-0.52-templates.json` |
+| Split left | Розділити: ліворуч |  | `src/bb-0.52-templates.json` |
+| Split right | Розділити: праворуч |  | `src/bb-0.52-templates.json` |
+| Split sizes must match its child count | Розміри розділення мають відповідати кількості дочірніх елементів | index (message) | `src/bb-0.51-06.json` |
+| Split sizes must sum to 1 | Сума розмірів розділення має дорівнювати 1 | index (message) | `src/bb-0.51-06.json` |
+| Split top | Розділити: зверху |  | `src/bb-0.52-templates.json` |
+| Splits for everyone | Розділення для всіх | SettingsView (headline) | `src/bb-0.51-06.json` |
+| Spread load | Розподіляти | plugin account-pool (spread) | `src/bb-0.52-04.json` |
+| Squash merge | Злиття squash | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
+| Squash merging pull request | Злиття пул-реквесту через squash | plugin github-pr-status (squash) | `src/bb-0.51-10.json` |
+| Squash-merge check incomplete; counts may include already-merged commits. | Перевірку squash-злиттів не завершено; лічильники можуть містити вже злиті коміти. | plugin git (text) | `src/bb-0.52-04.json` |
+| Stale worktrees | Застарілі робочі дерева | plugin automations (label) | `src/bb-0.52-04.json` |
+| Star | Додати в обране | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star current draft | Додати поточну чернетку в обране | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star draft | Додати чернетку в обране | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Star on GitHub | Поставити зірку на GitHub | plugin github-star (text) | `src/bb-0.51-10.json` |
+| Star prompt | Додати промпт в обране | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
+| Starred | Обране | plugin prompt-library (text) | `src/bb-0.51-10.json` |
+| Start | Почати | plugin github (text) | `src/bb-0.51-10.json` |
 | Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Почати фонове отримання origin або єдиного віддаленого репозиторію, якщо origin немає, для репозиторію середовища, не частіше ніж раз на 30 секунд для кожного репозиторію. Оновлені гілки надходять через branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 | Start a task at your desk, then check on it from anywhere. Change these later in Settings. | Почни завдання за своїм столом, а потім перевіряй його звідусіль. Ці параметри можна змінити пізніше в налаштуваннях. | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
 | Start a thread in the active project. | Почати тред в активному проєкті. | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -501,6 +530,7 @@
 | Top-level section order when the sidebar is organized by project. | Порядок розділів верхнього рівня, коли бічну панель упорядковано за проєктами. | index (text) | `src/bb-0.51-07.json` |
 | Top-level section order when the sidebar is organized chronologically. | Порядок розділів верхнього рівня, коли бічну панель упорядковано хронологічно. | index (text) | `src/bb-0.51-07.json` |
 | Total | Усього | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| total | загалом<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
 | Total run timeout | Загальний тайм-аут запуску | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Total run timeout (milliseconds) | Загальний тайм-аут запуску (мілісекунди) | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | Відстежувані репозиторії беруться з віддалених GitHub прив’язаних проєктів і налаштування extraRepos. | plugin github (description) | `src/bb-0.51-11.json` |

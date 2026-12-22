@@ -153,6 +153,7 @@
 | Add a route | Добавить маршрут | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Add a task management system | Добавить систему управления задачами |  | `src/wave2-02.json` |
 | Add account | Добавить аккаунт | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
+| Add ACP agents from the official registry | Добавлять агентов ACP из официального реестра | plugin provider-acp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Add address | Добавить адрес | AddMachineDialog (text) | `src/bb-0.51.json` |
 | Add an account to | Добавить аккаунт для | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-04.json` |
 | Add an Anthropic API key | Добавить API-ключ Anthropic | plugin account-pool (title) | `src/bb-0.50-plugins.json` |
@@ -560,6 +561,7 @@
 | bb finds your tools: | bb находит твои инструменты: |  | `src/wave5.json` |
 | bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it. | bb harness — функция для ранних последователей, и сейчас она выключена. Чтобы войти и пользоваться им, включи bb harness в «Настройки» → «Эксперименты». | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | bb hit an error and stopped | bb столкнулся с ошибкой и остановился | index (text) | `src/batch4.json` |
+| bb interface translation: dictionary state and untranslated strings | Перевод интерфейса bb: состояние словарей и непереведённые строки |  | `core.json` |
 | bb is a developer tool. It is not directed at children under 13, and we do not knowingly collect their data. | bb — инструмент для разработчиков. Он не предназначен для детей младше 13 лет, и мы сознательно не собираем их данные. |  | `src/wave2-11.json` |
 | bb is free and open source (MIT) | bb бесплатен и имеет открытый исходный код (MIT) |  | `src/wave2-11.json` |
 | BB is retrying the cleanup | BB повторяет очистку | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
@@ -642,6 +644,7 @@
 | Browse skills | Каталог навыков | plugin skills (label) | `core.json` |
 | Browse the bb plugin API as an annotated map of the product. | Просматривай API плагинов bb как аннотированную карту продукта. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.50-plugins.json` |
 | Browse to the project folder, or edit the path directly. | Выбери папку проекта или измени путь вручную. |  | `src/bb-0.52-templates.json` |
+| Browse tracked GitHub repos, issues, and PRs | Просматривать отслеживаемые репозитории, задачи и PR на GitHub | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Browse, open, preview, or edit files and document vaults. | Просматривай, открывай, смотри и редактируй файлы и хранилища документов. | index, marketplace (description) | `src/bb-0.50.json` |
 | Browser | Браузер | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/wave2-01.json` |
 | Browser annotations | Аннотации браузера | plugin agent-annotations (label) | `src/bb-0.50-plugins.json` |
@@ -1010,11 +1013,5 @@
 | Close toast | Закрыть уведомление | plugin-frontend (text) | `src/bb-0.50.json` |
 | Close video preview | Закрыть превью видео | plugin-sdk-thread-members (text) | `src/bb-0.50.json` |
 | Close voice preferences | Закрыть настройки голоса | plugin-frontend (aria-label) | `src/bb-0.50.json` |
-| CLOSED | ЗАКРЫТ | plugin github (closed) | `src/bb-0.50-plugins.json` |
-| Closed | Закрыт | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/wave2-08.json` |
-| Closed | Закрыта<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
-| closed | закрыт<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
-| closed | закрыта<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
-| Closed agent | Агент закрыт | plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

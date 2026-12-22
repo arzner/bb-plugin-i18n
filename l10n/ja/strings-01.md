@@ -1,6 +1,6 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/ja/, build: npm run dict -->
 
-# ja review sheet: page 1 of 5
+# ja review sheet: page 1 of 6
 
 [Index](README.md) · [Page 2 →](strings-02.md)
 
@@ -109,6 +109,7 @@
 | Add a prompt before running this automation. | このオートメーションを実行する前にプロンプトを追加してください。 | plugin automations (runDisabledReason) | `src/bb-0.52-03.json` |
 | Add a route | ルートを追加 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add account | アカウントを追加 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Add ACP agents from the official registry | 公式レジストリから ACP エージェントを追加 | plugin provider-acp (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Add address | アドレスを追加 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Add an account to | アカウントの追加先 | plugin bb-harness (text, mobileTitle) | `src/bb-0.52-03.json` |
 | Add an Anthropic API key | Anthropic API キーを追加 | plugin account-pool (title) | `src/bb-0.52-03.json` |
@@ -433,6 +434,7 @@
 | BB development storage | BB の開発用ストレージ | plugin storage-retention (title) | `src/bb-0.51-07.json` |
 | bb harness is an early adopter feature and is turned off. Turn on bb harness under Settings, Experiments to sign in and use it. | bb harness はアーリーアダプター向けの機能で、オフになっています。サインインして使うには、「設定 → 試験運用機能」で bb harness をオンにしてください。 | plugin bb-harness (text) | `src/bb-0.52-03.json` |
 | bb hit an error and stopped | bb でエラーが発生し、停止しました | index (text) | `src/bb-0.51-07.json` |
+| bb interface translation: dictionary state and untranslated strings | bb のインターフェース翻訳：辞書の状態と未翻訳の文字列 |  | `core.json` |
 | BB is retrying the cleanup | BB がクリーンアップを再試行しています | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | bb keeps the token; the agent never sees it. | トークンは bb が保管し、エージェントには見えません。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | bb kept running the version it had before. | bb は以前のバージョンのまま動作を続けました。 | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
@@ -487,6 +489,7 @@
 | Browse skills | スキルを探す | plugin skills (label) | `src/bb-0.51-01.json` |
 | Browse the bb plugin API as an annotated map of the product. | bb のプラグイン API を、注釈付きのプロダクトマップとして参照します。 | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-07.json` |
 | Browse to the project folder, or edit the path directly. | プロジェクトフォルダーを参照するか、パスを直接編集してください。 |  | `src/bb-0.52-templates.json` |
+| Browse tracked GitHub repos, issues, and PRs | 追跡中の GitHub のリポジトリ、Issue、PR を参照 | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Browse, open, preview, or edit files and document vaults. | ファイルやドキュメントの保管庫を参照・表示・プレビュー・編集します。 | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | ブラウザー | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
 | Browser annotations | ブラウザーの注釈 | plugin agent-annotations (label) | `src/bb-0.51-09.json` |
@@ -908,7 +911,10 @@
 | Configuration | 設定 | SettingsView, ToolsView, plugin plugin-api-docs (anchor, text, label +1) | `src/bb-0.51-01.json` |
 | Configuration warning | 設定に関する警告 |  | `src/bb-0.52-04.json` |
 | Configure | 設定 | root-compose (text) | `src/bb-0.51-01.json` |
+| Configure global and per-host thread limits | 全体とホストごとのスレッド数の上限を設定 | plugin concurrency-limit (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configure how machines should connect to this bb server. | マシンがこの bb サーバーに接続する方法を設定します。 | root-compose (text) | `src/bb-0.51-01.json` |
+| Configure idle-sleep prevention | アイドルスリープの防止を設定 | plugin keep-awake (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Configure, build and debug Modal images | Modal のイメージを設定、ビルド、デバッグ | plugin environment-modal-sandbox (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Configured folder unavailable. | 設定されたフォルダーを利用できません。 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Confirm cleanup | クリーンアップを確認 | plugin storage-retention (aria-label) | `src/bb-0.51-07.json` |
 | Confirm this code on | 次のサイトでこのコードを確認： | plugin bb-account, plugin connect (text) | `src/bb-0.51-07.json` |
@@ -919,7 +925,7 @@
 | Connect a remote MCP server | リモートの MCP サーバーを接続 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Connect an MCP server once. Every agent in bb can use its tools. | MCP サーバーを一度接続すれば、bb のすべてのエージェントがそのツールを使えます。 | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again. | MCP サーバーを一度 bb に接続すると、そのツールをエージェントが使えるようになります。接続は bb mcp-gateway で管理します。API キーなどのヘッダーの値は、このサーバーに暗号化して保存され、再表示されません。 | SettingsView (description) | `src/bb-0.52-01.json` |
-| Connect MCP servers to bb once and use them from every agent | MCP サーバーを一度 bb に接続し、すべてのエージェントから使う | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Connect MCP servers to bb once and use them from every agent | MCP サーバーを一度 bb に接続し、すべてのエージェントから使う | plugin mcp-gateway (cli.register.summary) | `src/bb-0.52-02.json` |
 | Connect MCP servers to bb once and use them from every agent. | MCP サーバーを一度 bb に接続し、すべてのエージェントから使えます。 | marketplace, plugin mcp-gateway (description, manifest.description) | `src/bb-0.52-01.json` |
 | Connect Tailscale | Tailscale に接続 | plugin tailscale (title) | `src/bb-0.51-07.json` |
 | Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access. | このブラウザーをこのデバイス上の bb に接続し、インストール済みのエディターを検出できるようにします。bb がローカルのヘルパーに接続するのは「有効にする」を選んだ後だけです。ブラウザーがローカルネットワークへのアクセスを求める場合があります。 | SettingsView (text) | `src/bb-0.51-01.json` |
@@ -1007,11 +1013,5 @@
 | Could not check whether the checkout exists | 作業コピーが存在するか確認できませんでした | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Could not check which keys to re-enter. | 再入力が必要なキーを確認できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not copy the document | ドキュメントをコピーできませんでした | plugin docs (text) | `src/bb-0.51-07.json` |
-| Could not copy the link | リンクをコピーできませんでした | plugin github (text) | `src/bb-0.51-07.json` |
-| Could not derive a project name from that path. | そのパスからプロジェクト名を判別できませんでした。 | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
-| Could not list files | ファイルを一覧表示できませんでした | plugin monaco-editor (error) | `src/bb-0.51-07.json` |
-| Could not list the machines. | マシンを一覧表示できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not load machine variables. Try refreshing this page. | マシンの変数を読み込めませんでした。このページを再読み込みしてみてください。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
-| Could not load models. | モデルを読み込めませんでした。 | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

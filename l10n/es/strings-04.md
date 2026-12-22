@@ -6,6 +6,26 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pin or unpin the focused thread. | Fija o desfija el hilo enfocado. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin or unpin thread | Fijar o desfijar hilo | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin thread context | Fijar contexto del hilo | thread-detail (text) | `src/bb-0.51-05.json` |
+| Pink | Rosa | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
+| Pinned | Fijados | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
+| Pinned actions | Acciones de la sección «Fijados» |  | `core.json` |
+| Pinned memory | Recuerdo fijado | plugin memory (aria-label) | `src/bb-0.51-09.json` |
+| Pinned threads are never archived, moved to cold storage or deleted. | Los hilos fijados nunca se archivan, se mueven al almacenamiento en frío ni se eliminan. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Pinned threads, custom sections, projects, machines, and nested threads. | Hilos fijados, secciones personalizadas, proyectos, máquinas e hilos anidados. | plugin thread-list (description) | `src/bb-0.51-09.json` |
+| Plan | *same as English* | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-05.json` |
+| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | Planifica y sigue el trabajo en BB, delega tareas a agentes y mantén el contexto de las tareas conectado con los hilos que las ejecutan. | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-09.json` |
+| Plan Mode | Modo plan | thread-and-compose (label) | `src/bb-0.51-05.json` |
+| Plan mode active | Modo plan activo | plugin-frontend (plan-mode) | `src/bb-0.51-05.json` |
+| Plan ready for review | Plan listo para revisar | thread-detail (text) | `src/bb-0.51-05.json` |
+| Plan review | Revisión del plan | thread-detail (label) | `src/bb-0.51-05.json` |
+| Plan usage | Uso del plan | plugin provider-acp (label) | `src/bb-0.51-11.json` |
+| Plan, track, route, schedule, or automate work. | Planifica, sigue, enruta, programa o automatiza el trabajo. | index, marketplace (description) | `src/bb-0.51-05.json` |
+| Plans, mockups, and files you open will show up here. | Aquí aparecerán los planes, maquetas y archivos que abras. | NewTabPage (text) | `src/bb-0.51-05.json` |
+| Please try again | Inténtalo de nuevo | index (description) | `src/bb-0.51-05.json` |
+| Please try again. | Inténtalo de nuevo. | thread-and-compose (description) | `src/bb-0.51-05.json` |
 | Please try opening the link again. | Prueba a abrir el enlace de nuevo. | thread-detail (description) | `src/bb-0.51-05.json` |
 | Plugin | *same as English* | ToolsView, index, plugin bb-guide +1 (frameBadge, label, plugin +1) | `src/bb-0.51-05.json` |
 | Plugin action failed | Falló la acción del plugin | plugin-frontend (text) | `src/bb-0.51-05.json` |
@@ -233,12 +253,16 @@
 | Raw | Sin formato | FilePreview (text) | `src/bb-0.51-05.json` |
 | Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | Vuelve a comprobar ahora en GitHub la pull request del entorno, sea cual sea la antigüedad de la fila guardada, y termina cuando la fila esté al día. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-05.json` |
 | Reach machines over several routes | Llegar a las máquinas por varias rutas |  | `src/bb-0.51-05.json` |
+| Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve | Acceder a este bb de forma privada en https://\<machine\>.\<tailnet\>.ts.net mediante Tailscale Serve | plugin tailscale (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | Accede a este bb de forma privada en https://\<machine\>.\<tailnet\>.ts.net mediante Tailscale Serve, configurado con un clic. | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51-09.json` |
 | Reachable on your tailnet | Accesible en tu tailnet | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Reaches a different bb server | Lleva a otro servidor de bb | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Reactions coming soon | Reacciones próximamente | plugin tasks (title) | `src/bb-0.51-09.json` |
 | Read | Leído | thread-detail, workspace-route (prefix, text) | `src/bb-0.51-05.json` |
 | Read 1 path | Leída 1 ruta | thread-detail (text) | `src/bb-0.51-05.json` |
+| Read an environment's git status, changed files and diffs | Leer el estado de git, los archivos cambiados y los diffs de un entorno | plugin git (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Read and maintain durable global and project memories | Leer y mantener memorias duraderas globales y de proyecto | plugin memory (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Read and update the custom instructions injected into agents | Leer y actualizar las instrucciones propias que se inyectan a los agentes | plugin custom-instructions (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Read file | Archivo leído | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Read shell output | Salida del shell leída | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Read task | Tarea leída | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
@@ -508,7 +532,7 @@
 | Rotate | Rotar | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Routed through the Account Pooler hub | Enrutado por el hub de Account Pooler | plugin account-pool (reason) | `src/bb-0.51-11.json` |
 | Routes | Rutas | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Routes Claude and Codex API traffic across provider account pools. | Enruta el tráfico de la API de Claude y Codex entre grupos de cuentas de proveedores. | marketplace, plugin account-pool (description, manifest.description) | `src/bb-0.51-10.json` |
+| Routes Claude and Codex API traffic across provider account pools. | Enruta el tráfico de la API de Claude y Codex entre pools de cuentas. | marketplace, plugin account-pool (description, manifest.description) | `src/bb-0.51-10.json` |
 | Routes to add | Rutas que añadir | AddMachineDialog (aria-label) | `src/bb-0.51-05.json` |
 | Row actions | Acciones de la fila | plugin thread-list (aria-label) | `src/bb-0.51-10.json` |
 | Rows | Filas | plugin thread-list (aria-label, text) | `src/bb-0.51-10.json` |
@@ -518,6 +542,7 @@
 | Run \`codex\` on the machine to sign in. | Ejecuta \`codex\` en la máquina para iniciar sesión. |  | `src/bb-0.51-12.json` |
 | Run a thread in a fresh git worktree on an enrolled machine | Ejecuta un hilo en un worktree de git nuevo en una máquina registrada | marketplace, plugin environment-git-worktree (description, manifest.description) | `src/bb-0.51-10.json` |
 | Run a thread in the project's own checkout on an enrolled machine, on the branch you choose | Ejecuta un hilo en la propia copia de trabajo del proyecto en una máquina registrada, en la rama que elijas | marketplace, plugin environment-project-checkout (description, manifest.description) | `src/bb-0.51-10.json` |
+| Run and inspect durable BB workflows | Ejecutar e inspeccionar flujos de trabajo duraderos de BB | plugin workflows (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Run Bash commands in Claude Code's sandbox in Accept Edits and Approve for me modes. Turn off to use Claude Code's own command approvals and sandbox settings instead. | Ejecuta los comandos Bash en el sandbox de Claude Code en los modos Aceptar ediciones y Aprueba por mí. Desactívalo para usar en su lugar las aprobaciones de comandos y los ajustes de sandbox propios de Claude Code. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
 | Run bb mcp-gateway import --help. | Ejecuta bb mcp-gateway import --help. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run bb threads in on-demand, isolated sandboxes | Ejecuta hilos de bb en sandboxes aislados bajo demanda | marketplace, plugin environment-modal-sandbox (description, manifest.description) | `src/bb-0.51-10.json` |
@@ -644,6 +669,7 @@
 | Search parent threads | Buscar hilos padre | ThreadInfoEntries (aria-label, label) | `src/bb-0.51-05.json` |
 | Search plugins | Buscar plugins | ToolsView (text) | `src/bb-0.51-05.json` |
 | Search plugins... | Buscar plugins... | ToolsView (searchPlaceholder) | `src/bb-0.51-05.json` |
+| Search previous prompts and manage starred prompts | Buscar prompts anteriores y gestionar los destacados | plugin prompt-library (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Search previous prompts, star favorites, and insert them into the composer. | Busca prompts anteriores, marca favoritos e insértalos en el cuadro de mensaje. | marketplace, plugin prompt-library (description, manifest.description) | `src/bb-0.51-10.json` |
 | Search projects | Buscar proyectos | root-compose (aria-label, label, placeholder) | `src/bb-0.51-05.json` |
 | Search prompts | Buscar prompts | plugin prompt-library (aria-label, placeholder, title) | `src/bb-0.51-10.json` |
@@ -690,6 +716,7 @@
 | Section name cannot be empty. | El nombre de la sección no puede estar vacío. | plugin thread-list (emptyMessage) | `src/bb-0.51-10.json` |
 | Sections | Secciones | plugin-frontend, plugin thread-list (aria-label, text, groupLabel +1) | `src/bb-0.51-06.json` |
 | Secure connection | Conexión segura | BrowserTabDeck (aria-label) | `src/bb-0.51-06.json` |
+| Securely request credentials and write them to a dotenv file. | Solicitar credenciales de forma segura y escribirlas en un archivo dotenv. | plugin secrets (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Securely request credentials from a user and reconcile them into dotenv files. | Solicita credenciales a un usuario de forma segura y concílialas en archivos dotenv. | marketplace, plugin secrets (description, manifest.description) | `src/bb-0.51-10.json` |
 | Security | Seguridad | marketplace (displayName) | `src/bb-0.51-10.json` |
 | See what’s taking up space | Mira qué ocupa espacio | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -732,7 +759,7 @@
 | Send later | Enviar más tarde | marketplace, plugin plugin-api-docs, plugin scheduled-send (text, displayName, firstParty +1) | `src/bb-0.51-10.json` |
 | Send later… | Enviar más tarde… | plugin scheduled-send (label) | `src/bb-0.51-10.json` |
 | Send now | Enviar ahora | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Send one message to several threads | Enviar un mensaje a varios hilos | plugin bulk-reply (summary) | `src/bb-0.52-02.json` |
+| Send one message to several threads | Enviar un mensaje a varios hilos | plugin bulk-reply (cli.register.summary) | `src/bb-0.52-02.json` |
 | Send options | Opciones de envío | plugin composer (aria-label, label, mobileTitle) | `src/bb-0.51-10.json` |
 | Send push messages to your registered phones and tablets. | Envía mensajes push a tus teléfonos y tabletas registrados. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
 | Send test notification | Enviar notificación de prueba | plugin push-notifications (text) | `src/bb-0.51-10.json` |
@@ -922,6 +949,7 @@
 | Sign out of | Cerrar sesión en | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Sign out of a connection's server and delete the stored token | Cerrar sesión en el servidor de una conexión y eliminar el token guardado | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Sign out of your bb account? | ¿Cerrar sesión en tu cuenta de bb? | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Sign this bb in to your getbb.app account | Iniciar sesión de este bb en tu cuenta de getbb.app | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Sign-in | Inicio de sesión | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
 | Sign-in code | Código de inicio de sesión | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
 | Sign-in code copied | Código de inicio de sesión copiado | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -950,6 +978,7 @@
 | Skill install did not finish | La instalación de la habilidad no terminó | index (text) | `src/bb-0.51-06.json` |
 | Skill name | Nombre de la habilidad | plugin skills (label) | `src/bb-0.51-06.json` |
 | Skill not found. | Habilidad no encontrada. | plugin skills (message) | `src/bb-0.51-06.json` |
+| Skill this plugin adds to your agents | Habilidad que este plugin añade a tus agentes | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
 | Skills | Habilidades | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
 | Skip | Omitir | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
 | Skip attachments and open task | Omitir adjuntos y abrir tarea | plugin tasks (text) | `src/bb-0.51-10.json` |
@@ -980,34 +1009,5 @@
 | Source files in the file preview and plugin views. | Archivos fuente en la vista previa de archivos y en las vistas de plugins. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
 | Source not found. Check the marketplace listing. | Origen no encontrado. Revisa la ficha del marketplace. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source profile | Perfil de origen | SettingsView (aria-label) | `src/bb-0.51-06.json` |
-| Source unavailable. Try again. | Origen no disponible. Inténtalo de nuevo. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Spawned agent | Agente creado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
-| Spawning agent | Creando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
-| Spawns a new worktree | Crea un worktree nuevo | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
-| Speak to check your microphone. | Habla para comprobar el micrófono. | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
-| Specific hosts | Hosts concretos | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
-| Speed | Velocidad | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
-| Spend control | Control del gasto | plugin provider-codex (label) | `src/bb-0.51-11.json` |
-| Split | Dividido | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
-| Split bottom | Dividir abajo |  | `src/bb-0.52-templates.json` |
-| Split left | Dividir a la izquierda |  | `src/bb-0.52-templates.json` |
-| Split right | Dividir a la derecha |  | `src/bb-0.52-templates.json` |
-| Split sizes must match its child count | Los tamaños de la división deben coincidir con su número de hijos | index (message) | `src/bb-0.51-06.json` |
-| Split sizes must sum to 1 | Los tamaños de la división deben sumar 1 | index (message) | `src/bb-0.51-06.json` |
-| Split top | Dividir arriba |  | `src/bb-0.52-templates.json` |
-| Splits for everyone | Divisiones para todos | SettingsView (headline) | `src/bb-0.51-06.json` |
-| Spread load | Repartir la carga | plugin account-pool (spread) | `src/bb-0.52-04.json` |
-| Squash merge | Fusión con squash | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
-| Squash merging pull request | Fusionando la pull request con squash | plugin github-pr-status (squash) | `src/bb-0.51-10.json` |
-| Squash-merge check incomplete; counts may include already-merged commits. | La comprobación de squash merges está incompleta; los recuentos pueden incluir commits ya fusionados. | plugin git (text) | `src/bb-0.52-04.json` |
-| Stale worktrees | Worktrees obsoletos | plugin automations (label) | `src/bb-0.52-04.json` |
-| Star | Destacar | plugin prompt-library (text) | `src/bb-0.51-10.json` |
-| Star current draft | Destacar borrador actual | plugin prompt-library (text) | `src/bb-0.51-10.json` |
-| Star draft | Destacar borrador | plugin prompt-library (text) | `src/bb-0.51-10.json` |
-| Star on GitHub | Dar estrella en GitHub | plugin github-star (text) | `src/bb-0.51-10.json` |
-| Star prompt | Destacar prompt | plugin prompt-library (aria-label, title) | `src/bb-0.51-10.json` |
-| Starred | Destacados | plugin prompt-library (text) | `src/bb-0.51-10.json` |
-| Start | Empezar | plugin github (text) | `src/bb-0.51-10.json` |
-| Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | Inicia una obtención en segundo plano de origin, o del único remoto si no hay origin, para el repositorio de un entorno, como mucho una vez cada 30 segundos por repositorio. Las ramas actualizadas llegan por branches. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

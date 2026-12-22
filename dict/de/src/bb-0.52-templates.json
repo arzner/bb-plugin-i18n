@@ -76,6 +76,10 @@
     "de": "Hintergrundaktivität einklappen"
   },
   {
+    "en": "not started",
+    "de": "nicht gestartet"
+  },
+  {
     "en": "Can't reach this computer. Make sure bb is running there, then retry.",
     "de": "Dieser Computer ist nicht erreichbar. Prüfe, ob bb dort läuft, und versuche es erneut."
   },

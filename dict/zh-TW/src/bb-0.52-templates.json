@@ -76,6 +76,10 @@
     "zh-TW": "收合背景活動"
   },
   {
+    "en": "not started",
+    "zh-TW": "未開始"
+  },
+  {
     "en": "Can't reach this computer. Make sure bb is running there, then retry.",
     "zh-TW": "無法連線到這台電腦。請確認 bb 正在那裡執行，然後重試。"
   },

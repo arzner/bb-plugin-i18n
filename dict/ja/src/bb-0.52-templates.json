@@ -76,6 +76,10 @@
     "ja": "バックグラウンドのアクティビティを折りたたむ"
   },
   {
+    "en": "not started",
+    "ja": "未開始"
+  },
+  {
     "en": "Can't reach this computer. Make sure bb is running there, then retry.",
     "ja": "このコンピューターに接続できません。そこで bb が実行されていることを確認してから再試行してください。"
   },

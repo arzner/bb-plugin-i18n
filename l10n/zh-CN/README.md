@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6134 |
+| translated | 6163 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 542 |
+| templates | 545 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 22 |
-| sentences translated as one unit | 98 |
+| context-dependent translations | 24 |
+| sentences translated as one unit | 102 |
 | window titles | 40 |
 
 ## Strings
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collapse prompt box |
-| [2](strings-02.md) | Collapse provider usage | Failed to submit response |
-| [3](strings-03.md) | Failed to turn off plugin safe mode | More actions |
-| [4](strings-04.md) | More agents, more models, redesigned Set… | Quick palette |
-| [5](strings-05.md) | Quieter updates and safer approvals | spawn a thread to fix the failing CI on… |
-| [6](strings-06.md) | Spawned 1 worker | Where the connection exists: "global" fo… |
-| [7](strings-07.md) | Where the connection exists: "global" fo… | 🧠 Extended |
+| [1](strings-01.md) | % left | Collapse parent thread |
+| [2](strings-02.md) | Collapse Personal section | Failed to send queued message |
+| [3](strings-03.md) | Failed to send queued message. | Modal image ID |
+| [4](strings-04.md) | Modal Sandbox \[Experimental\] | Questions |
+| [5](strings-05.md) | Queue | Snapshotting the filesystem… |
+| [6](strings-06.md) | Some changes could not be saved. Your ed… | web search |
+| [7](strings-07.md) | Weekly | 🧠 Extended |
 
 ## Templates
 
@@ -266,6 +266,7 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Showing the first `{n}` rows. | 仅显示前 `{n}` 行。 |
 | Showing the first `{n}` columns. | 仅显示前 `{n}` 列。 |
 | Showing the first `{n}` rows and `{n2}` columns. | 仅显示前 `{n}` 行和前 `{n2}` 列。 |
+| Mentions with `{name}` | 通过 `{name}` 提及 |
 | Show `{name}` panel | 显示“`{name}`”面板 |
 | `{n}` processor<br>`{n}` processors | `{n}` 个处理器 |
 | Auto (`{n}`) | 自动（`{n}`） |
@@ -417,6 +418,8 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Show `{name}` with | 显示 `{name}` 时使用 |
 | Collapse workflow `{name}` | 收起工作流“`{name}`” |
 | Workflow: `{name}` | 工作流：`{name}` |
+| Workflow controls: `{name}` | 工作流“`{name}`”的控制 |
+| Open workflow `{name}` in side panel | 在侧边面板中打开工作流“`{name}`” |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | 收起 `{n}` 个工作流 |
 | `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | `{n}` 个工作流正在运行。显示全部 |
 | `{n}`/`{n2}` agents | `{n}`/`{n2}` 个智能体 |
@@ -799,6 +802,8 @@ else the string's own row applies.
 | error | as the word of bb's markup "timeline-row-status" | 错误 | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
 | interrupted | as the word of bb's markup "timeline-row-status" | 已中断 | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 | parent | as the word of bb's markup "mention-relation" | 父对话 | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
+| elapsed | as the word of bb's markup "workflow-run-time" | （已运行） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" |
+| total | as the word of bb's markup "workflow-run-time" | （共用时） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 
 ## Sentences translated as one unit
 
@@ -909,6 +914,10 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ tomorrow at `{name}` | 将于 │ 明天 `{name}` 发送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | 将于 │ `{name}` `{name2}` 发送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
 | Always show │ \[…\] │ with | 始终在显示 │ \[…\] │ 时使用 | a directive's plugin menu (a portal outside the message): the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
+| `{n}` │ \[…\] │ `{n2}` │ agents | `{n}` │ \[…\] │ `{n2}` │ 个智能体 | the workflows plugin's card of a run above the composer (\`Mt\`) and in a message (\`Er\`): the count of the run's agents as four text nodes, the finished ones, "/", all of them and " agents" (#366); thread-detail's card writes it as one text, read by the template "{n}/{n2} agents" |
+| `{n}`/`{n2}` agents · │ \[…\] │ elapsed | `{n}`/`{n2}` 个智能体 · 已运行 │ \[…\] │ ∅ | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
+| `{n}`/`{n2}` agents · │ \[…\] │ total | `{n}`/`{n2}` 个智能体 · 共用时 │ \[…\] │ ∅ | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
+| `{n}`/`{n2}` agents · │ Not started | `{n}`/`{n2}` 个智能体 · │ 未开始 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
 
 ## Window titles
 

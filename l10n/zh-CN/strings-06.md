@@ -6,6 +6,35 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Some changes could not be saved. Your edits are retained; try saving again. | 部分更改无法保存。你的编辑已保留，请再次尝试保存。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
+| Some plugins did not start | 部分插件未能启动 | index (text) | `src/bb-0.51-06.json` |
+| Some terminal output was unavailable after reconnect | 重新连接后，部分终端输出不可用 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
+| Some threads are limited by a parent thread | 部分对话受父对话限制 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Some ticked models are in no catalogue seen here. They will be saved by name only. | 部分已勾选的模型不在此处已知的任何目录中，将只按名称保存。 |  | `src/bb-0.51-04.json` |
+| Something went wrong. Please close this window and try again. | 出了点问题。请关闭此窗口后重试。 | index (message) | `src/bb-0.51-06.json` |
+| Something went wrong. Try again. | 出了点问题，请重试。 |  | `src/bb-0.51-04.json` |
+| Sonnet 7 day | Sonnet 7 天 | plugin account-pool (sonnet) | `src/bb-0.51-04.json` |
+| Soothing pastel — Latte light, Mocha dark | 舒缓的柔和色调 — Latte 浅色，Mocha 深色 | index (description) | `src/bb-0.51-06.json` |
+| Sort | 排序 | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-14.json` |
+| Sort by | 排序方式 | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-14.json` |
+| Sort field for the chronological organization. | 按时间顺序整理时使用的排序字段。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
+| Sort order for the chronological sidebar organization. | 侧边栏按时间整理时的排序方式。 | index (text) | `src/bb-0.51-06.json` |
+| Sort tasks | 排序任务 | plugin tasks (mobileTitle) | `src/bb-0.51-11.json` |
+| Sort: Automation name, ascending | 排序：自动化名称，升序 |  | `src/bb-0.51-04.json` |
+| Sort: Plugin name, ascending | 排序：插件名称，升序 |  | `src/bb-0.51-04.json` |
+| Source | 来源 | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-14.json` |
+| Source access denied. Check repository permissions. | 无权访问来源。请检查仓库权限。 | ToolsView (text) | `src/bb-0.51-14.json` |
+| Source actions | 源操作 |  | `src/bb-0.51-04.json` |
+| Source checkout | 源工作副本 | SettingsView (text) | `src/bb-0.51-13.json` |
+| Source checkout could not be determined | 无法确定源工作副本 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
+| Source checkout path | 源工作副本路径 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Source code | 源代码 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-11.json` |
+| Source code, issues, and releases for the bb project. | bb 项目的源代码、Issue 和发布。 | SettingsView (description) | `src/bb-0.51-13.json` |
+| Source files in the file preview and plugin views. | 文件预览和插件视图中的源文件。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
+| Source not found. Check the marketplace listing. | 未找到来源。请检查插件市场中的条目。 | ToolsView (text) | `src/bb-0.51-14.json` |
+| Source profile | 源配置文件 | SettingsView (aria-label) | `src/bb-0.51-13.json` |
+| Source unavailable. Try again. | 来源不可用，请重试。 | ToolsView (text) | `src/bb-0.51-14.json` |
+| spawn a thread to fix the failing CI on main | 启动一个对话来修复 main 上失败的 CI |  | `src/bb-0.51-04.json` |
 | Spawned 1 worker | 已启动 1 个工作者 |  | `src/bb-0.51-04.json` |
 | Spawned 2 workers | 已启动 2 个工作者 |  | `src/bb-0.51-04.json` |
 | Spawned a subagent: | 已启动子智能体： |  | `src/bb-0.51-04.json` |
@@ -621,6 +650,7 @@
 | Top-level section order when the sidebar is organized by project. | 侧边栏按项目整理时顶层分区的顺序。 | index (text) | `src/bb-0.51-07.json` |
 | Top-level section order when the sidebar is organized chronologically. | 侧边栏按时间整理时顶层分区的顺序。 | index (text) | `src/bb-0.51-07.json` |
 | Total | 总计 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| total | （共用时）<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
 | Total run timeout | 运行总超时 | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Total run timeout (milliseconds) | 运行总超时（毫秒） | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | 跟踪的仓库来自已关联项目的 GitHub 远程以及 extraRepos 设置。 | plugin github (description) | `src/bb-0.51-09.json` |
@@ -978,34 +1008,5 @@
 | Web Push Notify | *same as English* |  | `src/bb-0.51-05.json` |
 | Web Push Notify settings | Web Push Notify 设置 |  | `src/bb-0.51-05.json` |
 | web search | 网页搜索 |  | `core.json` |
-| Weekly | 每周 | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-09.json` |
-| Weekly limit | 每周限额 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
-| Weekly usage | 每周用量 |  | `core.json` |
-| What bb collects, what stays on your own machines, and what bb connect can see. | bb 收集哪些数据、哪些数据保留在你自己的机器上，以及 bb connect 能看到什么。 |  | `src/bb-0.51-05.json` |
-| What can bb do, and how can you (my agent) interact with it? Summarize bb's capabilities and how you'd use the bb CLI to work with threads and projects. | bb 能做什么？你（我的智能体）如何与它交互？请总结 bb 的功能，以及你会如何使用 bb CLI 处理对话和项目。 |  | `src/bb-0.51-05.json` |
-| What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | 侧边栏中“新建对话”、插件、技能和插件页面由谁绘制。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
-| What Enter does in the prompt box while the thread runs. | 对话运行时在输入框中按 Enter 的作用。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| What is thread storage? | 什么是对话存储？ | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
-| What new threads in this project start with. bb remembers the last options you used here. | 此项目中新对话的初始设置。bb 会记住你在这里最后使用的选项。 | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |
-| What should change? | 需要改什么？ | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
-| What the relay can see. | 中继能看到什么。 |  | `src/bb-0.51-05.json` |
-| What we do not do | 我们不做的事 |  | `src/bb-0.51-05.json` |
-| What you can build with bb plugins | 你可以用 bb 插件构建什么 | ToolsView (ariaLabel) | `src/bb-0.51-14.json` |
-| What's new | 新功能 |  | `src/bb-0.51-05.json` |
-| What's new in bb | bb 新功能 | SettingsView (text) | `src/bb-0.51-13.json` |
-| When | 时间 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-12.json` |
-| When a machine's connection to the server drops for under 30 seconds, it picks up where it left off instead of reconnecting from scratch, so its terminals and running requests carry on. Applies from the next drop. | 当机器与服务器的连接中断不到 30 秒时，它会从中断处继续，而不是从头重新连接，因此其终端和正在进行的请求会继续运行。从下一次中断开始生效。 |  | `src/bb-0.51-05.json` |
-| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn a provider off to keep every step of its finished turns visible. | 轮次结束时，将其工作折叠为一行“Worked for”，并保持最终回答可见。对某个提供商关闭此项，可保持其已完成轮次的每个步骤都可见。 |  | `src/bb-0.51-05.json` |
-| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | 轮次结束后，将其工作折叠为一行“已工作”，并保持最终回答可见。关闭折叠可让已完成轮次的每一步都保持可见。 | SettingsView (text) | `src/bb-0.51-13.json` |
-| When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | 当空闲对话至少占用 100k 个 token 且其提示词缓存已过期时，输入框会在你下次发送前提议先压缩。适用于受支持的提供商（例如 Claude Code、Pi）。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| When stuck | 卡住时 | ThreadInfoEntries, index (label, stuck) | `src/bb-0.51-14.json` |
-| When to send | 发送时间 | QueuedMessagesList, plugin scheduled-send (aria-label) | `src/bb-0.51-12.json` |
-| When you open a thread whose turn finished while you were away, place the NEW divider before the turn's final assistant message, or the error that ended it, instead of before its first tool call. The turn's work stays above the divider. | 打开一个在你离开期间已完成轮次的对话时，将“新”分隔线放在该轮次最终助手消息（或结束该轮次的错误）之前，而不是第一个工具调用之前。该轮次的工作内容保留在分隔线上方。 |  | `src/bb-0.51-05.json` |
-| When you sign in to bb connect, we store: | 当你登录 bb connect 时，我们会存储： |  | `src/bb-0.51-05.json` |
-| When you use BB remotely, tell agents to share servers through Connect. Applies to new agent sessions. | 远程使用 BB 时，告诉智能体通过 Connect 共享服务器。适用于新的智能体会话。 | plugin connect (description) | `src/bb-0.51-08.json` |
-| Where agent threads spawn for repos that are not attached to a BB project. | 对于未关联到 BB 项目的仓库，智能体对话在何处启动。 | plugin github (description) | `src/bb-0.51-09.json` |
-| Where agents run | 智能体运行的位置 | OnboardingFirstRun (label) | `src/bb-0.51-07.json` |
-| Where the API key lives | API 密钥存放位置 |  | `src/bb-0.51-05.json` |
-| Where the connection exists: "global" for every project (the default), or a project id for that project only. From a thread, "project" is the thread's project, and the person can change it on the card | 连接所在位置："global" 表示所有项目（默认），项目 ID 表示仅该项目。在对话中，"project" 指对话所属的项目，用户可以在卡片上更改 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

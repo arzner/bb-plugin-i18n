@@ -4,6 +4,10 @@
     "es": "Usa bb en ruso, alemán, chino simplificado, japonés, ucraniano, español, portugués de Brasil, coreano o chino tradicional: menús, ajustes, diálogos y plugins integrados. Diccionarios sin conexión; los mensajes, el código y lo que escribes no se tocan."
   },
   {
+    "en": "bb interface translation: dictionary state and untranslated strings",
+    "es": "Traducción de la interfaz de bb: estado de los diccionarios y cadenas sin traducir"
+  },
+  {
     "en": "Use bb in Russian, German, Simplified Chinese, Japanese, Ukrainian, Spanish, Brazilian Portuguese or Korean: menus, settings, dialogs and built-in plugins. Offline dictionaries; messages, code and what you type stay untouched.",
     "es": "Usa bb en ruso, alemán, chino simplificado, japonés, ucraniano, español, portugués de Brasil o coreano: menús, ajustes, diálogos y plugins integrados. Diccionarios sin conexión; los mensajes, el código y lo que escribes no se tocan."
   },

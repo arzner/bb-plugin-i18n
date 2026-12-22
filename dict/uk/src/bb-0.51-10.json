@@ -237,7 +237,7 @@
  },
  {
   "en": "Routes Claude and Codex API traffic across provider account pools.",
-  "uk": "Розподіляє API-трафік Claude і Codex між пулами облікових записів провайдерів."
+  "uk": "Розподіляє API-трафік Claude і Codex між пулами облікових записів."
  },
  {
   "en": "Row actions",

@@ -6,6 +6,24 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Make bb yours | Настрой bb под себя | OnboardingFirstRun (title) | `src/bb-0.50.json` |
+| Make default | Сделать основным | plugin bb-harness (text) | `src/batch3.json` |
+| Make prompt box larger | Увеличить поле ввода |  | `core.json` |
+| Make prompt box smaller | Уменьшить поле ввода |  | `core.json` |
+| Make sure no agent is still working in them. This can’t be undone. | Убедись, что в них не работает ни один агент. Это нельзя отменить. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Make the selected BB guide skills available to agents. | Сделать выбранные навыки BB guide доступными агентам. | plugin bb-guide (description) | `src/bb-0.50-plugins.json` |
+| makeAttachmentsConfig(), \[\]); const history = useMemo | *same as English* |  | `src/wave2-12.json` |
+| Making a code… | Создание кода… | SettingsView (text) | `src/bb-0.52-01.json` |
+| Manage | Управление | plugin mcp-gateway, plugin tasks (text) | `src/wave5.json` |
+| Manage bb and provider CLI updates across all machines. | Управление обновлениями bb и CLI провайдеров на всех машинах. |  | `src/wave5.json` |
+| Manage bb cloud AI for titles, commit messages, and voice input | Управлять bb cloud AI для названий, сообщений коммитов и голосового ввода | plugin bb-ai (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage Claude and Codex accounts and inspect the Account Pooler hub | Управлять аккаунтами Claude и Codex и просматривать хаб Account Pooler | plugin account-pool (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage machines in bb | Управление машинами в bb |  | `src/wave2-09.json` |
+| Manage mobile, web, and desktop notifications | Управлять уведомлениями на мобильном, в вебе и на ПК | plugin push-notifications (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage pending automatic provider retries | Управлять ожидающими автоматическими повторами у провайдера | plugin provider-retry (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Manage scheduled bb work across projects and folders. Automations run recurring or one-time tasks without manual prompting. | Управление запланированными задачами bb по проектам и папкам. Автоматизации выполняют регулярные или разовые задачи без ручного ввода промптов. | plugin automations (description) | `src/wave3.json` |
+| Managed in | Управляется в | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
+| Manual | Вручную | AddMachineDialog, plugin tasks (text, manual) | `src/bb-0.50-plugins.json` |
 | Manual compact buffer | Буфер ручного сжатия |  | `src/claude-code-context.json` |
 | Manual install | Ручная установка | plugin provider-acp (manual-install) | `src/bb-0.50-plugins.json` |
 | Manually | Вручную |  | `src/batch1.json` |
@@ -495,6 +513,7 @@
 | Not signed in | Вход не выполнен | plugin bb-harness, plugin mcp-gateway, thread-and-compose (description, text) | `src/bb-0.50.json` |
 | Not signed in to any model provider yet, so bb harness has no model to use. Sign in to one below. | Ни у одного провайдера моделей ещё не выполнен вход, поэтому у bb harness нет моделей. Выбери провайдера ниже и войди. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Not started | Не начато | plugin workflows (text) | `src/bb-0.50-plugins.json` |
+| not started | не начато |  | `src/bb-0.52-templates.json` |
 | Not tested | Не проверено | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Not used in | Не используется в | plugin storage-retention (aria-label, text) | `src/bb-0.50-plugins.json` |
 | Note (optional) | Заметка (необязательно) |  | `core.json` |
@@ -882,6 +901,7 @@
 | Permission: Network access | Разрешение: доступ к сети |  | `core.json` |
 | permissionModeRank(mode) | *same as English* |  | `src/wave2-12.json` |
 | Permissions | Разрешения | plugin tasks (text, label) | `src/bb-0.50-plugins.json` |
+| Persistent DevBrowser desktop and headless sessions | Постоянные сессии DevBrowser на ПК и в безголовом режиме | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Personal | Личное | plugin automations, plugin docs (placeholder, text) | `src/bb-0.50-plugins.json` |
 | Personal actions | Действия с разделом «Личное» |  | `core.json` |
 | Personal folder | Личная папка | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
@@ -995,25 +1015,5 @@
 | Point localhost links at this host. | Направляй localhost-ссылки на этот хост. |  | `src/wave2-02.json` |
 | Port | Порт | plugin connect (placeholder) | `src/bb-0.50-plugins.json` |
 | Port module to TS | Перевести модуль на TS |  | `src/wave2-10.json` |
-| Port must be an integer between 1 and 65535 | Порт должен быть целым числом от 1 до 65535 | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Port the settings panel | Перенести панель настроек |  | `src/wave2-06.json` |
-| Port to share | Порт для общего доступа | plugin connect (aria-label) | `src/bb-0.50-plugins.json` |
-| Post front matter is not closed | Front matter поста не закрыт |  | `src/wave2-10.json` |
-| Post must start with --- front matter | Пост должен начинаться с front matter --- |  | `src/wave2-10.json` |
-| Posting… | Публикация… | plugin github (text) | `src/bb-0.50-plugins.json` |
-| PR review | Ревью PR | plugin skills (label) | `src/batch3.json` |
-| PR unavailable | PR недоступен | plugin tasks (text) | `src/bb-0.50-plugins.json` |
-| Prefer accounts below this quota fraction. Accounts above it still serve while the provider accepts them. | Предпочитать аккаунты ниже этой доли квоты. Аккаунты выше неё продолжают обслуживать, пока провайдер их принимает. |  | `src/bb-0.50-plugins.json` |
-| Preferences and drafts | Настройки и черновики |  | `src/wave2-10.json` |
-| Preferred microphone (unavailable) | Предпочитаемый микрофон (недоступен) | MicrophonePreferences (label) | `src/bb-0.50.json` |
-| Preferred microphone is disconnected. Using another input until it reconnects. | Предпочитаемый микрофон отключён. Пока он не подключится, используется другой вход. | SettingsView (text) | `src/bb-0.50.json` |
-| Preferred microphone unavailable. Using another input until it returns. | Предпочитаемый микрофон недоступен. Пока он не вернётся, используется другой вход. | MicrophonePreferences (text) | `src/bb-0.50.json` |
-| Prefix | Префикс | plugin tasks (label) | `src/bb-0.50-plugins.json` |
-| Prefix must start a valid git branch name | Префикс должен быть началом допустимого имени git-ветки | index (message) | `src/bb-0.50.json` |
-| Prepare and submit a BB plugin to the Community marketplace when publication or a marketplace PR is requested. | Подготовка и отправка плагина BB в Community маркетплейс при публикации или создании PR. |  | `src/wave6.json` |
-| Prepare and submit a BB plugin to the Community marketplace. | Подготовь и опубликуй плагин BB в маркетплейсе Community. |  | `src/bb-0.50-plugins.json` |
-| Preparing a command… | Подготовка команды… | AddMachineDialog (text) | `src/bb-0.50.json` |
-| Preparing a reconnect command… | Подготовка команды переподключения… | MachineRenameDialog (text) | `src/bb-0.50.json` |
-| Preparing an enrollment command… | Подготовка команды подключения… | AddMachineDialog (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
