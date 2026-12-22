@@ -759,8 +759,6 @@
 | Pick them. | Wähle sie aus. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Pick up skills added or changed on disk during this session | Skills übernehmen, die während dieser Sitzung auf der Festplatte hinzugefügt oder geändert wurden |  | `src/bb-0.50-11.json` |
 | Pick your address | Wähle deine Adresse |  | `src/bb-0.50-11.json` |
-| Pierre Dark Tritanopia | *same as English* | themes (pierre-dark-tritanopia) | `src/bb-0.50-11.json` |
-| Pierre Light Tritanopia | *same as English* | themes (pierre-light-tritanopia) | `src/bb-0.50-11.json` |
 | Pin | Anheften | index (label, title) | `src/bb-0.50-03.json` |
 | Pin or unpin the focused thread. | Den fokussierten Thread anheften oder lösen. | app-command-metadata (text) | `src/bb-0.50-03.json` |
 | Pin or unpin thread | Thread anheften oder lösen | app-command-metadata (text) | `src/bb-0.50-03.json` |
@@ -1012,5 +1010,7 @@
 | Published | Veröffentlicht | ToolsView (recently-added) | `src/bb-0.50-25.json` |
 | Pull request | Pull Request | plugin github-pr-status, plugin theme-preview (label, text, title) | `src/bb-0.50-31.json` |
 | Pull request actions | Aktionen für den Pull Request | plugin github-pr-status (aria-label) | `src/bb-0.50-30.json` |
+| Pull request was not merged | Pull Request wurde nicht gemergt | plugin github-pr-status (fallback) | `src/bb-0.50-31.json` |
+| Pull request was not updated | Pull Request wurde nicht aktualisiert | plugin github-pr-status (fallback) | `src/bb-0.50-31.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

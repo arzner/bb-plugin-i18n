@@ -2045,7 +2045,6 @@
 {"en":"Failed subagent:","where":["thread-detail"],"as":["text"]}
 {"en":"Failed to add folder.","where":["ProjectsSettingsSection"],"as":["errorMessage"]}
 {"en":"Failed to add local source.","where":["index"],"as":["errorMessage"]}
-{"en":"Failed to apply the code theme to the Pierre worker pool","where":["pierre-worker-pool"],"as":["text"]}
 {"en":"Failed to archive environment threads","where":["index"],"as":["fallbackMessage"]}
 {"en":"Failed to archive some threads","where":["index"],"as":["fallbackMessage"]}
 {"en":"Failed to archive thread","where":["index"],"as":["text"]}
@@ -4026,8 +4025,6 @@
 {"en":"Pick them.","where":["plugin:mcp-gateway/app"],"as":["detail"]}
 {"en":"Pick up groceries","where":["plugin:tasks/server"],"as":["title"]}
 {"en":"Picked up draggable item","where":["plugin:account-pool/app","plugin:thread-list/app"],"as":["text"]}
-{"en":"Pierre Dark Tritanopia","where":["themes"],"as":["pierre-dark-tritanopia"]}
-{"en":"Pierre Light Tritanopia","where":["themes"],"as":["pierre-light-tritanopia"]}
 {"en":"Pin","where":["index"],"as":["label","title"]}
 {"en":"Pin itself on install, and leave a pick the user made alone","where":["plugin:plugin-api-docs/app"],"as":["bullets"]}
 {"en":"Pin or unpin the focused thread.","where":["app-command-metadata"],"as":["text"]}

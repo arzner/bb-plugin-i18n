@@ -6,23 +6,25 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 ## 0.12.82 (bb 0.52.0)
 
 - `npm run strings` no longer takes the errors of the syntax highlighters
-  and of the diff library's worker pool for bb's strings (#274). Their
-  chunks of the app bundle (Shiki's `core`, `shiki`, `tokensToHtml` and
-  `themes`, its regular expression engines `engine-javascript` and
-  `engine-oniguruma`, Highlights' `highlights`, @pierre/diffs'
-  `pierre-worker-pool`) are read only for the three strings of bb's among
-  them that the dictionaries translate: "Failed to apply the code theme to
-  the Pierre worker pool" and the code themes' names "Pierre Dark
-  Tritanopia" and "Pierre Light Tritanopia". The bb 0.52.0 snapshot loses
-  100 strings and 95 templates (−100, templates −95); 98 of those strings
-  were open in tier 1 of every language's `--todo` ("Atomic group cannot
-  have flags", "AbBGyYzZ", …), which is down to 72 in ru, 75 in de, 94 in
-  zh-CN and 66 in the other six languages. Their group of
-  `dict/source/templates-excluded.json` goes with them. The command warns,
-  and a test fails, when one of the three is no longer in its chunk. No
-  translation changes; the collection of untranslated strings no longer
-  keeps these errors, and a `{label}` at the start of a template no longer
-  takes one of them for a label of bb's.
+  and of the diff library's worker pool for bb's strings (#274). It skips
+  their chunks of the app bundle like other vendor code: Shiki's `core`,
+  `shiki`, `tokensToHtml` and `themes`, its regular expression engines
+  `engine-javascript` and `engine-oniguruma`, Highlights' `highlights` and
+  @pierre/diffs' `pierre-worker-pool`. Nothing in them reaches bb 0.52's
+  screens. That includes the code themes' display names, which no screen
+  lists ("Pierre Dark Tritanopia"), and bb's own "Failed to apply the code
+  theme to the Pierre worker pool", which goes to `console.error`. The bb
+  0.52.0 snapshot loses 103 strings and 95 templates (−103, templates
+  −95). Tier 1 of `--todo` loses 98 entries in ru, de and zh-CN and 100 in
+  the other six languages: 72 in ru, 75 in de, 94 in zh-CN, 64 in ja, uk,
+  es, pt-BR, ko and zh-TW. The group of these templates in
+  `dict/source/templates-excluded.json` goes with them.
+- ru, de and zh-CN drop their entries for "Pierre Dark Tritanopia" and
+  "Pierre Light Tritanopia", which only ru translated. The entries for
+  "Failed to apply the code theme to the Pierre worker pool" stay, as for
+  any string bb no longer has. The collection of untranslated strings no
+  longer keeps these errors. A `{label}` at the start of a template no
+  longer takes one of them for a label of bb's.
 
 ## 0.12.81 (bb 0.52.0)
 

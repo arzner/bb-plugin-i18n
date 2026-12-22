@@ -882,8 +882,6 @@
 | Pick them. | Выбери их. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Pick up skills added or changed on disk during this session | Подхватывать навыки, добавленные или изменённые на диске во время этой сессии |  | `src/wave5.json` |
 | Pick your address | Выбери свой адрес |  | `src/wave2-10.json` |
-| Pierre Dark Tritanopia | Pierre Тёмная (тританопия) | themes (pierre-dark-tritanopia) | `src/wave6.json` |
-| Pierre Light Tritanopia | Pierre Светлая (тританопия) | themes (pierre-light-tritanopia) | `src/wave6.json` |
 | Pin | Закрепить | index (label, title) | `core.json` |
 | Pin or unpin the focused thread. | Закрепить или открепить выбранный тред. | app-command-metadata (text) | `src/wave5.json` |
 | Pin or unpin thread | Закрепить или открепить тред | app-command-metadata (text) | `src/wave5.json` |
@@ -1015,5 +1013,7 @@
 | Previous slide | Предыдущий слайд | ToolsView (text) | `src/batch3.json` |
 | Previous tab | Предыдущая вкладка | ThreadSecondaryPanel (aria-label) | `src/wave5.json` |
 | Previous task | Предыдущая задача | plugin tasks (aria-label) | `src/wave5.json` |
+| Previous thread | Предыдущий тред | app-command-metadata (text) | `src/wave2-03.json` |
+| price not listed\* | цена не указана\* |  | `src/pi-gateways.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

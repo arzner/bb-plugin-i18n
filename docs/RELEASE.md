@@ -76,14 +76,11 @@ holds bb 0.52.0's templates that nobody had looked at when the list began
 
 The chunks of the syntax highlighters and of the diff library's worker
 pool (`LIBRARY_CHUNK` in `tools/extract-strings.mjs`: Shiki, its regular
-expression engines, Highlights, @pierre/diffs' worker pool) are read only
-for the few strings of bb's among the libraries' errors
-(`BB_TEXT_IN_LIBRARY_CHUNKS`, #274). The command warns, and a test of
-`tools/extract-strings.test.mjs` fails, when one of those is no longer in
-its chunk: find the new wording or the chunk's new name in bb's bundle and
-update the list. Errors of such a library that show up among the tier 1
-strings or templates under a new chunk's name mean another chunk for
-`LIBRARY_CHUNK`; bb's own strings in it go into the list.
+expression engines, Highlights, @pierre/diffs' worker pool) are skipped
+like other vendor code (#274). When such a library's errors show up among
+the tier 1 strings or templates under a chunk's new name, add the name to
+`LIBRARY_CHUNK`. If bb ever shows a label from one of these chunks (a
+code theme's name in a picker), read that chunk again instead.
 
 `PLUGIN_CAPTIONS` in `src/plugin-names.ts` lists bb's titles that stand next
 to a plugin's name (the install and update notices, the banner of plugins

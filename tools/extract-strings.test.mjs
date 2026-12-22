@@ -1,24 +1,21 @@
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 
 import ts from "typescript";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import {
-  BB_TEXT_IN_LIBRARY_CHUNKS,
   extract,
   extractTemplates,
   importsOf,
-  libraryChunkReport,
   looksLikePhrase,
   looksLikeText,
   main,
   MAX_LENGTH,
   templateOf,
 } from "./extract-strings.mjs";
-import { readJsonl, tierOf } from "./snapshot.mjs";
+import { tierOf } from "./snapshot.mjs";
 
 describe("looksLikeText", () => {
   it.each([
@@ -176,7 +173,7 @@ describe("extract", () => {
       "export const m={label:`Mermaid label`};",
     );
     // The syntax highlighters' chunks (bb 0.52.0, #274): the libraries'
-    // errors and names, and among them a few strings of bb's.
+    // errors and names, and bb's own console error, none of them on screen.
     file(
       "app/dist/assets/engine-javascript-C4Jk_eU2.js",
       'export const r=()=>{throw Error(`Atomic group cannot have flags`)};export const f=x=>{throw Error(`Invalid flag "${x}"`)};export const u={label:`Uppercase`};',
@@ -187,7 +184,7 @@ describe("extract", () => {
     );
     file(
       "app/dist/assets/themes-C4k_u07F.js",
-      'var h={"pierre-dark":`Pierre Dark`,"pierre-dark-tritanopia":`Pierre Dark Tritanopia`,"pierre-light-tritanopia":`Pierre  Light\nTritanopia`};' +
+      'var h={"pierre-dark":`Pierre Dark`,"pierre-dark-tritanopia":`Pierre Dark Tritanopia`};' +
         'function n(t){throw Error(`Theme collection already contains theme "${t.name}"`)}',
     );
     file(
@@ -199,6 +196,14 @@ describe("extract", () => {
       ].join("\n"),
     );
     file("app/dist/assets/highlights-CbKOiZZz.js", "export const h={message:`Expected CSS palette`};");
+    file(
+      "app/dist/assets/shiki-BgFdntj_.js",
+      'export const g=l=>{throw Error(`Grammar for language "${l}" not loaded`)};export const t={title:`A theme or themes option is required`};',
+    );
+    file(
+      "app/dist/assets/tokensToHtml-DVFSmuPo.js",
+      "export const d=()=>{throw Error(`Highlighter is disposed`)};export const i=t=>{throw Error(`Cannot assign to read only array index '${t}'`)};",
+    );
     file("app/dist/assets/engine-oniguruma-D--T0LcV.js", "throw Error(`Must invoke loadWasm first.`);");
     // A chunk of bb's whose name only starts like one of them.
     file("app/dist/assets/core-settings-AbCd1234.js", "export const c={label:`Core settings label`,title:`Bold`};");
@@ -514,38 +519,34 @@ describe("extract", () => {
     }
   });
 
-  it("reads the syntax highlighters' chunks for bb's own strings only (#274)", () => {
+  it("skips the syntax highlighters' chunks (#274)", () => {
     const byText = new Map(extract(dir).map((entry) => [entry.en, entry]));
-    // bb's strings, where and as what they are in their chunk; a kept
-    // string of one chunk is not read from another (`core`).
-    expect(byText.get("Failed to apply the code theme to the Pierre worker pool")).toEqual({
-      en: "Failed to apply the code theme to the Pierre worker pool",
-      where: ["pierre-worker-pool"],
-      as: ["text"],
-    });
-    expect(byText.get("Pierre Dark Tritanopia")).toEqual({ en: "Pierre Dark Tritanopia", where: ["themes"], as: ["pierre-dark-tritanopia"] });
-    // Whitespace collapsed, as everywhere.
-    expect(byText.get("Pierre Light Tritanopia")).toEqual({ en: "Pierre Light Tritanopia", where: ["themes"], as: ["pierre-light-tritanopia"] });
-    // The libraries' errors and names, in text and in text properties alike.
+    // The libraries' errors and names, in text and in text properties
+    // alike, and bb's own console error in the worker pool's chunk.
     for (const absent of [
       "Atomic group cannot have flags",
       "Uppercase",
       "Strikethrough",
       "Pierre Dark",
+      "Pierre Dark Tritanopia",
+      "Failed to apply the code theme to the Pierre worker pool",
       "Worker error:",
       "Worker slot failures",
       "Expected CSS palette",
       "Must invoke loadWasm first.",
+      "A theme or themes option is required",
+      "Highlighter is disposed",
     ]) {
       expect(byText.has(absent), absent).toBe(false);
     }
-    // A string bb has elsewhere too keeps that place only; a chunk whose
-    // name only starts like a library's is bb's.
+    // A string bb has elsewhere too keeps that place; a chunk whose name
+    // only starts like a library's is bb's.
     expect(byText.get("Bold")).toEqual({ en: "Bold", where: ["core-settings"], as: ["title"] });
     expect(byText.get("Core settings label")?.where).toEqual(["core-settings"]);
     // No template of theirs.
-    const libraries = new Set(["core", "engine-javascript", "engine-oniguruma", "highlights", "pierre-worker-pool", "themes"]);
-    expect(extractTemplates(dir).filter((entry) => entry.where.some((where) => libraries.has(where)))).toEqual([]);
+    const libraries = new Set(["core", "engine-javascript", "engine-oniguruma", "highlights", "pierre-worker-pool", "shiki", "themes", "tokensToHtml"]);
+    const where = [...extract(dir), ...extractTemplates(dir)].flatMap((entry) => entry.where);
+    expect(where.filter((name) => libraries.has(name))).toEqual([]);
   });
 
   it("reads the chunks a plugin's entries reach, under the entry's name", () => {
@@ -811,8 +812,6 @@ describe("extract", () => {
       expect(lines).toContain(
         "warning: 1 excluded template is not in bb 9.9.9; remove it from dict/source/templates-excluded.json:",
       );
-      // Each of bb's strings in the syntax highlighters' chunks is in its chunk.
-      expect(lines.filter((line) => line.includes("BB_TEXT_IN_LIBRARY_CHUNKS"))).toEqual([]);
     });
 
     it("compares a first run with nothing and warns all the same", () => {
@@ -823,68 +822,6 @@ describe("extract", () => {
       expect(lines.some((line) => line.startsWith("since snapshot") || line.startsWith("templates since"))).toBe(false);
       expect(lines.some((line) => line.startsWith("warning: ") && line.includes("no template in any language"))).toBe(true);
     });
-
-    it("warns when bb reworded one of its strings in a syntax highlighter's chunk (#274)", () => {
-      const app = mkdtempSync(join(tmpdir(), "extract-strings-app-"));
-      try {
-        const asset = (name, body) => {
-          mkdirSync(join(app, "app/dist/assets"), { recursive: true });
-          writeFileSync(join(app, "app/dist/assets", name), body);
-        };
-        writeFileSync(join(app, "package.json"), JSON.stringify({ name: "bb-app", version: "9.9.10" }));
-        mkdirSync(join(app, "server/dist/builtin-plugins"), { recursive: true });
-        asset("pierre-worker-pool-BhifcMOl.js", "console.error(`Failed to apply the code theme to the worker pool`,e);");
-        asset("themes-C4k_u07F.js", 'var h={"pierre-dark-tritanopia":`Pierre Dark Tritanopia`,"pierre-light-tritanopia":`Pierre Light Tritanopia`};');
-        const lines = [];
-        main(["--bb-app", app], { root: repo, log: (line) => lines.push(line) });
-        expect(lines).toContain(
-          "warning: 1 of bb's strings in the syntax highlighters' chunks is not in its chunk any more; " +
-            "look for the new text or chunk in bb's bundle and update BB_TEXT_IN_LIBRARY_CHUNKS (tools/extract-strings.mjs):",
-        );
-        expect(lines).toContain('  "Failed to apply the code theme to the Pierre worker pool"  (pierre-worker-pool)');
-        // The new wording went with the libraries' errors: the warning is all that tells.
-        expect(extract(app).map((entry) => entry.en)).toEqual(["Pierre Dark Tritanopia", "Pierre Light Tritanopia"]);
-      } finally {
-        rmSync(app, { recursive: true, force: true });
-      }
-    });
-  });
-});
-
-describe("libraryChunkReport", () => {
-  const kept = new Map([
-    ["themes", new Set(["Theme A", "Theme B"])],
-    ["pool", new Set(["Pool message"])],
-  ]);
-
-  it("says nothing while each string is in its chunk, also when bb has it elsewhere too", () => {
-    const strings = [
-      { en: "Pool message", where: ["pool"] },
-      { en: "Theme A", where: ["themes"] },
-      { en: "Theme B", where: ["index", "themes"] },
-    ];
-    expect(libraryChunkReport(strings, kept)).toEqual([]);
-  });
-
-  it("lists each string that is gone or only elsewhere now", () => {
-    const strings = [
-      { en: "Pool message", where: ["pool"] },
-      { en: "Theme A", where: ["index"] },
-    ];
-    expect(libraryChunkReport(strings, kept)).toEqual([
-      "warning: 2 of bb's strings in the syntax highlighters' chunks are not in their chunks any more; " +
-        "look for the new text or chunk in bb's bundle and update BB_TEXT_IN_LIBRARY_CHUNKS (tools/extract-strings.mjs):",
-      '  "Theme A"  (themes)',
-      '  "Theme B"  (themes)',
-    ]);
-  });
-
-  it("finds each of bb's strings in its chunk in the committed snapshot", () => {
-    // When it fails after a new bb: find the new wording or chunk in bb's
-    // bundle and update BB_TEXT_IN_LIBRARY_CHUNKS (docs/RELEASE.md).
-    const strings = readJsonl(join(dirname(fileURLToPath(import.meta.url)), "..", "dict", "source", "bb-app.jsonl"));
-    expect(BB_TEXT_IN_LIBRARY_CHUNKS.size).toBeGreaterThan(0);
-    expect(libraryChunkReport(strings)).toEqual([]);
   });
 });
 

@@ -693,8 +693,6 @@
 | Pick them. | 请选择项目。 | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Pick up skills added or changed on disk during this session | 载入本次会话期间在磁盘上新增或修改的技能 |  | `src/bb-0.51-03.json` |
 | Pick your address | 选择你的地址 |  | `src/bb-0.51-03.json` |
-| Pierre Dark Tritanopia | *same as English* | themes (pierre-dark-tritanopia) | `src/bb-0.51-03.json` |
-| Pierre Light Tritanopia | *same as English* | themes (pierre-light-tritanopia) | `src/bb-0.51-03.json` |
 | Pin | 置顶 | index (label, title) | `src/bb-0.51-06.json` |
 | Pin or unpin the focused thread. | 置顶或取消置顶当前聚焦的对话。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Pin or unpin thread | 置顶或取消置顶对话 | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -1012,5 +1010,7 @@
 | Ran tool search\_web | 已运行工具 search\_web |  | `src/bb-0.51-04.json` |
 | Ran tool view\_file | 已运行工具 view\_file |  | `src/bb-0.51-04.json` |
 | Ran tool: | 已运行工具： | thread-detail (text) | `src/bb-0.52-01.json` |
+| Ran web search: | 已运行网页搜索： | thread-detail (text) | `src/bb-0.51-13.json` |
+| Ran workflow: | 已运行工作流： | thread-detail (text) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

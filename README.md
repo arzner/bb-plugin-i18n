@@ -1131,11 +1131,10 @@ library errors). Those are simply left untranslated. The chunks of the
 syntax highlighters and of the diff library's worker pool in the app bundle
 (Shiki's `core`, `shiki`, `tokensToHtml` and `themes`, its regular
 expression engines, Highlights, @pierre/diffs' `pierre-worker-pool`:
-`LIBRARY_CHUNK`) hold the libraries' errors and names, so the tool reads
-only the few strings of bb's among them (`BB_TEXT_IN_LIBRARY_CHUNKS`: bb's
-message when a code theme does not reach the worker pool, and the names of
-two code themes, #274) and none of their templates. It warns, and a test
-fails, when one of those strings is no longer in its chunk.
+`LIBRARY_CHUNK`) are skipped like other vendor code: their literals are the
+libraries' errors and names, and nothing in them reaches bb 0.52's screens
+(the code themes' display names, bb's own `console.error` in the worker
+pool's chunk, #274).
 
 A plugin's server reaches the interface only through a few properties
 (`label`, `description`, `title`, `message`, …), and the labels of a
