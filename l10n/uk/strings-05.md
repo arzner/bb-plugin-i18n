@@ -27,7 +27,7 @@
 | Stops at the first thread that fails, so the threads before it have the message and the rest do not. | Зупиняється на першому треді з помилкою: треди до нього отримують повідомлення, решта — ні. | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
 | Storage | Сховище | index, plugin plugin-api-docs (text, title) | `src/bb-0.51-06.json` |
 | Storage \& retention | Сховище й зберігання | plugin storage-retention (title) | `src/bb-0.51-10.json` |
-| Storage \& retention \[Experimental\] | Сховище й зберігання \[Експериментально\] | marketplace, plugin plugin-api-docs, plugin storage-retention (displayName, firstParty, manifest.name) | `src/bb-0.51-10.json` |
+| Storage \& retention \[Experimental\] | Сховище й зберігання \[Експеримент\] | marketplace, plugin plugin-api-docs, plugin storage-retention (displayName, firstParty, manifest.name) | `src/bb-0.51-10.json` |
 | Storage breakdown | Структура сховища | plugin storage-retention (aria-label) | `src/bb-0.51-10.json` |
 | Storage by category | Сховище за категоріями | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Storage scan completed | Сканування сховища завершено | plugin storage-retention (text) | `src/bb-0.51-10.json` |

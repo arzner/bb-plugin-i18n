@@ -899,7 +899,7 @@
 | Expected pull request merge action response. | Ожидался ответ на действие слияния пул-реквеста. |  | `src/wave2-08.json` |
 | Expected pull request ready action response. | Ожидался ответ на действие готовности пул-реквеста. |  | `src/wave2-08.json` |
 | Expected squash merge action response. | Ожидался ответ на действие squash-слияния. |  | `src/wave2-08.json` |
-| Experimental | Экспериментальный | plugin-display-name (label) | `src/wave5.json` |
+| Experimental | Эксперимент | plugin-display-name (label) | `src/wave5.json` |
 | Experiments | Эксперименты | index (label) | `src/batch1.json` |
 | Expired automation; edit to reschedule | Просроченная автоматизация; измени, чтобы перепланировать | plugin automations (label) | `src/bb-0.50-plugins.json` |
 | Expired — edit to reschedule | Просрочено — измени, чтобы перепланировать | plugin automations (text) | `src/bb-0.50-plugins.json` |

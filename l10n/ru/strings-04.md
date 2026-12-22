@@ -95,7 +95,7 @@
 | Mock CLI Traffic | Подменять трафик CLI |  | `core.json` |
 | Modal app name | Имя приложения Modal | plugin environment-modal-sandbox (label) | `src/bb-0.50-plugins.json` |
 | Modal image ID | ID образа Modal | plugin environment-modal-sandbox (text, label) | `src/bb-0.50-plugins.json` |
-| Modal Sandbox \[Experimental\] | Modal Sandbox \[Экспериментально\] | marketplace, plugin environment-modal-sandbox, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `core.json` |
+| Modal Sandbox \[Experimental\] | Modal Sandbox \[Эксперимент\] | marketplace, plugin environment-modal-sandbox, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `core.json` |
 | Modal sandbox options | Параметры песочницы Modal | plugin environment-modal-sandbox (aria-label) | `src/bb-0.50-plugins.json` |
 | Modal token id | ID токена Modal | plugin environment-modal-sandbox (label) | `src/bb-0.50-plugins.json` |
 | Modal token secret | Секрет токена Modal | plugin environment-modal-sandbox (label) | `src/bb-0.50-plugins.json` |

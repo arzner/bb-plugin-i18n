@@ -27,11 +27,135 @@ export const DEFAULT_ROUTES = Object.freeze([
   "/settings/plugins/i18n",
   "/settings/plugins/memory",
   "/settings/plugins/tasks",
+  // Experiments (EXPERIMENTS below): on only in the check's own throwaway bb.
+  "/settings/plugins/account-pool",
+  "/settings/plugins/bb--harness",
   "/extensions/plugins",
   "/extensions/plugins?view=installed",
   "/extensions/skills",
   "/automations",
 ]);
+
+/**
+ * What tools/livecheck.mjs turns on in its throwaway bb before the screens,
+ * so that the settings of bb's experiments are there to check (#328); on a
+ * bb given with --base none of it is turned on and no pool token is minted.
+ * `experiments`: keys of `bb settings experiment <key> true` (Settings →
+ * Experiments); `plugins`: built-in plugins bb ships switched off
+ * (`bb plugin enable <id>`).
+ */
+export const EXPERIMENTS = Object.freeze({
+  experiments: Object.freeze(["bbHarness"]),
+  plugins: Object.freeze(["account-pool"]),
+});
+
+/**
+ * What tools/livecheck.mjs does on a route besides scoring it as it loads
+ * (#328), in every layout. Labels are bb's English; the check looks for
+ * them in the language's words too, as the plugin writes them.
+ *
+ * - `expand`: collapsed sections opened before the route is scored (a
+ *   selector of their triggers), so their labels count with the screen.
+ * - `shows`: labels that must be on the screen once it is expanded, so an
+ *   empty section is a problem and not a pass; `seeded`: the same for what
+ *   the check's own throwaway bb was given in setup (not on a bb given with
+ *   --base).
+ * - `selects`: single-select menus, each found by its trigger's
+ *   `aria-label`. The open menu is scored as a screen of its own,
+ *   `<screen>-<name>`, with only what is in the menu. On the check's own
+ *   throwaway bb each option is then picked once and the trigger, a fixed
+ *   width that cuts its label with an ellipsis, is checked for clipped
+ *   labels with every option (`<screen>-<name>-<n>`, not scored); the option
+ *   selected before is picked again in the end, and the check reloads the
+ *   route to see it is back. On a bb given with --base no option is picked:
+ *   there the menu is only opened.
+ * - `panels`: an inline panel opened by a button with the label `open`,
+ *   scored as a screen of its own (`<screen>-<name>`, only `panel`) and
+ *   closed again with its button `close`; nothing is saved.
+ *
+ * Every other menu, tooltip and toast is the popover pass of #132.
+ */
+export const ROUTE_STEPS = Object.freeze({
+  "/settings/plugins/account-pool": Object.freeze({
+    // "Advanced": the quota switch threshold and the machine tokens.
+    expand: '[data-bb-plugin="account-pool"] button[aria-expanded="false"]:not([aria-haspopup])',
+    shows: Object.freeze(["Quota switch threshold"]),
+    // The machine token tools/livecheck.mjs mints in setup: its row.
+    seeded: Object.freeze(["Rotate"]),
+    selects: Object.freeze([Object.freeze({ label: "Account selection", name: "selection" })]),
+  }),
+  "/settings/plugins/bb--harness": Object.freeze({
+    selects: Object.freeze([Object.freeze({ label: "How the agent calls tools", name: "tools" })]),
+    // The API key form of the first provider that takes a key (the button
+    // opens the first in the list that has one); a subscription sign-in
+    // would start a real sign-in with the provider, so it is not opened.
+    panels: Object.freeze([
+      Object.freeze({
+        open: "Use an API key",
+        within: '[data-bb-plugin="bb--harness"]',
+        panel: '[data-bb-plugin="bb--harness"] form',
+        close: "Cancel",
+        name: "key",
+      }),
+    ]),
+  }),
+});
+
+/**
+ * An open single-select menu: a Radix menu at desktop widths, and in the
+ * phone layout the drawer bb opens instead (`data-persistent-drawer-content`;
+ * the sidebar drawer bb keeps mounted is no such drawer). Both hold the
+ * options as `[role="menuitem"]`.
+ */
+export const OPEN_MENUS = Object.freeze([
+  '[role="menu"][data-state="open"]',
+  '[role="dialog"][data-persistent-drawer-content][data-state="open"]',
+]);
+
+/** The options of an open menu of `menus` (OPEN_MENUS), as one selector. */
+export const menuItems = (menus) => menus.map((menu) => `${menu} [role="menuitem"]`).join(", ");
+
+/** The steps of a route (ROUTE_STEPS), or null when it is only scored. */
+export const routeSteps = (route) => ROUTE_STEPS[route] ?? null;
+
+/** A value inside a double-quoted CSS attribute selector. */
+export const cssString = (value) => value.replace(/["\\]/g, "\\$&");
+
+/**
+ * Every spelling of bb's English `label` in a language, as the plugin may
+ * have written it: the dictionary's translation, a context entry's
+ * (`context`: [English, translation] pairs), and the English itself (an
+ * untranslated label, or a language without the entry). No repeats.
+ */
+export function spellingsOf(label, dictionary, context = []) {
+  const texts = [dictionary[label], ...context.filter(([en]) => en === label).map(([, text]) => text), label];
+  return [...new Set(texts.filter(Boolean))];
+}
+
+/** A regex for Playwright's `hasText`: the whole text is one of `texts`, give or take spaces around it. */
+export function exactText(texts) {
+  const escaped = texts.map((text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return new RegExp(`^\\s*(?:${escaped.join("|")})\\s*$`);
+}
+
+/**
+ * In the page (also passed to `page.evaluate` as is): the label the trigger
+ * (`trigger`, a selector) shows and the title of every option (`items`, a
+ * selector or null), each the first text inside it, with its spaces
+ * squeezed: an option's title comes before its description. `current` is
+ * null without a trigger. Uses nothing outside its arguments.
+ */
+export function readSelect([trigger, items], root = document) {
+  const view = root.defaultView;
+  const first = (element) => {
+    const walker = root.createTreeWalker(element, view.NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) if (node.data.trim()) return node.data.replace(/\s+/g, " ").trim();
+    return "";
+  };
+  const shown = root.querySelector(trigger);
+  return { current: shown ? first(shown) : null, titles: items ? [...root.querySelectorAll(items)].map(first) : [] };
+}
 
 /**
  * Layouts every language is checked in. "full": coverage, screenshots, thread

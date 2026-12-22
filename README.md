@@ -2273,6 +2273,33 @@ own that CI never sees. It never touches the bb you work in. `--base <url>` uses
 running test bb instead, `--no-threads` skips the agent threads and the
 dialogs. See the header of `tools/livecheck.mjs` for all options.
 
+Two of its screens are the settings of experiments, Settings → Plugins →
+Account Pooler and → bb harness (#328): the throwaway bb turns on the bb
+harness experiment and the Account Pooler plugin, and gives its machine an
+Account Pooler token, before any screen (`EXPERIMENTS` in
+`tools/livecheck-screens.mjs`). On those pages the check opens Account
+Pooler's "Advanced" section and expects the switch threshold and the token's
+row there, opens the account selection and bb harness's "How the agent calls
+tools" menus (each scored as a screen of its own, `<screen>-<name>`), picks
+every option once so that the select's fixed width is checked with each
+label, then picks the option selected before again and reloads the page to
+see that bb kept it, and opens the API key form of bb harness's first model
+provider that takes a key, without saving anything (`ROUTE_STEPS`). On a bb
+given with `--base` neither experiment is turned on, no pool token is minted
+and no option is picked (the experiments must be on there already; its agent
+threads and dialogs, and the plugins they enable, still run unless
+`--no-threads`). Visible: the account selection, the switch
+threshold, the machine token ("issued … · never used"), the empty pool with
+its sign-in buttons, and bb harness's configuration and model providers, not
+signed in. Not visible: pool accounts (they need a real login, and every
+Claude Code thread of the run would go through them), a signed-in model
+provider of bb harness (a stored key would make bb harness an AI service for
+thread titles and commit messages), a subscription sign-in (it would start
+one with the provider), and the early-adopter note, which bb shows only while
+the experiment is off. The other menus of these pages are left to the
+popover pass (#132), and the placeholders of the key form, like every
+placeholder, are not measured for clipping (#336).
+
 `npm run livecheck:docker` runs the same check in a container
 ([docker/livecheck/Dockerfile](docker/livecheck/Dockerfile): Node 24, Google
 Chrome, the CJK font CI installs, and bb-app of the snapshot's version, one
