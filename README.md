@@ -3032,12 +3032,12 @@ section.
   template would read the list's "Open QA-2: Follow up on GH-1 in Tasks"
   of a task so titled. The cards that a message shows for a task or a
   document are message content and are not read. A task's title in the
-  list and on the board, a board card's labels and a pull request's title
-  in GitHub PR Status's list stay as written (`TASK_TITLE_SELECTOR`), so a
-  title "3 agents" or "2 failing" is no count there; but where bb writes a
-  single label's or a single agent preset's name in the place of a count
-  (the task list's "2 labels", the board's "3 agents"), a name that reads
-  like such a count ("2 labels") is translated as one. A preset's environment reads bb's fallback
+  list and on the board, a label's name in both and on the new task
+  dialog's label button, and a pull request's title in GitHub PR Status's
+  list and badge tooltip stay as written (`TASK_TITLE_SELECTOR`), so a
+  title "3 agents" or "2 failing" is no count there; but where a board
+  card shows the one working agent's preset by its name in the place of
+  bb's "3 agents", a preset named like such a count is translated as one. A preset's environment reads bb's fallback
   "default" in the language's words ("Worktree · main · default"), also
   where a branch or a machine is named "default". A Docs toast whose name
   and message could split two ways ("Could not delete Plan: Q4.md:

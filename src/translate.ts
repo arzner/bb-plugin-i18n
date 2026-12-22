@@ -1639,17 +1639,27 @@ export const STORAGE_THREAD_TITLE_SELECTOR = [
  * Status apps show beside bb's counts (bb 0.52, #273 tier 2 part 2): a
  * task's title in a row of the task list (`[data-task-key]`, the row's
  * span that spans two columns) and on a board card (its `line-clamp-2`
- * line), a label's name on a board card (its chips in the card's last
- * line), and a pull request's title in GitHub PR Status's list (`Pe`,
- * `[data-pull-request-line]`, the line's truncated span). A title reads
- * like a count as often as like a label ("3 agents", "2 running", "2
- * failing"). Part of `USER_CONTENT_SELECTOR`.
+ * line); a label's name on a board card (its chips in the card's last
+ * line), in a row of the list (`PB`: a `max-w-32` chip, the name in its
+ * `truncate` span; the "+2" after them holds the hidden names in its
+ * `title`) and on the label button of the new task dialog where one label
+ * is chosen (one colour dot before the name; with more, the dots and bb's
+ * "3 labels"); and a pull request's title in GitHub PR Status's list
+ * (`Pe`, `[data-pull-request-line]`, the line's truncated span) and in its
+ * badge's tooltip (`Gs`: "#12 <title>" in a `truncate` line, the states
+ * and the checks' counts in the line after it). A title reads like a count
+ * as often as like a label ("3 agents", "2 running", "2 failing"). Part of
+ * `USER_CONTENT_SELECTOR`.
  */
 export const TASK_TITLE_SELECTOR = [
   '[data-task-key] > span[class~="col-span-2"]',
   '[data-task-key] > div[class~="line-clamp-2"]',
   '[data-task-key] > div[class~="flex-wrap"] > span[class~="rounded-md"]',
+  '[data-task-key] span[class~="max-w-32"] > span[class~="truncate"]',
+  '[data-task-key] span[class~="tabular-nums"][title]',
+  'button:has(> span[class~="gap-0.5"] > span[class~="size-2"][class~="rounded-full"]:only-child)',
   '[data-pull-request-line] > span[class~="truncate"]',
+  'div[class~="truncate"]:has(+ div[class~="text-primary-foreground/75"])',
 ].join(",");
 
 /**

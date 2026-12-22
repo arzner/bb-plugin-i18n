@@ -30,9 +30,10 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   priority menus ("Set priority, currently High"), the board's "New
   <status> task", the pickers' "Choose status…", the GitHub plugin's
   empty lists ("No issues match this filter.").
-- A task's title in the Tasks plugin's list and board, a board card's
-  labels and a pull request's title in GitHub PR Status's list stay as
-  written (`TASK_TITLE_SELECTOR`): a title "3 agents" is no count there.
+- A task's title in the Tasks plugin's list and board, a label's name
+  there and on the new task dialog's label button, and a pull request's
+  title in GitHub PR Status's list and badge tooltip stay as written
+  (`TASK_TITLE_SELECTOR`): a title "3 agents" is no count there.
 - The Tasks plugin's statuses read the same in a column, its add button
   and the status menu: Russian and Ukrainian "Todo" is «К выполнению»,
   «До виконання» (it was the plugin's name, «Задачи», «Завдання»), the

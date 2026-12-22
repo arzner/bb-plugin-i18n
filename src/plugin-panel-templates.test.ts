@@ -357,27 +357,48 @@ describe("labels of the Docs, Tasks, Git, GitHub, GitHub PR Status and composer 
     });
 
     it(`${locale}: keeps a task's, a label's and a pull request's title that reads like a count as written (review round 2)`, () => {
+      const chip = "inline-flex items-center gap-1 text-xs";
       document.body.innerHTML =
-        // The task list's row (`[data-task-key]`): the title, then the row's count of agents.
+        // The task list's row (`[data-task-key]`): the title; `DB`'s "Active" with the count of agents in its hint;
+        // the labels (`PB`), the hidden ones in the hint of "+1".
         `<div data-task-key="QA-1"><button type="button" aria-label="Open QA-1: 3 agents"></button>` +
+        `<span title="QA-1" class="col-start-2 row-start-2 min-w-0 truncate text-subtle-foreground text-xs tabular-nums">QA-1</span>` +
         `<span id="rowTitle" class="col-start-2 col-span-2 row-start-1 min-w-0 truncate text-sm @md:flex-1">3 agents</span>` +
-        `<span class="col-start-3 row-start-2 flex"><span id="rowAgents">3 agents</span></span></div>` +
-        // A board card (`NR`): the title, a label chip, and the card's count of working agents.
-        `<div data-task-key="QA-2"><div class="flex items-center gap-1.5"><span class="tabular-nums">QA-2</span><span id="cardAgents">2 agents working</span></div>` +
+        `<span class="col-start-3 row-start-2 flex min-w-0 items-center gap-1.5">` +
+        `<span id="rowActive" title="2 agents working" class="${chip}"><span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-success"></span>Active</span>` +
+        `<span class="flex items-center gap-1.5"><span class="${chip} max-w-32"><span aria-hidden="true" class="size-1.5 shrink-0 rounded-full"></span><span id="rowLabel" class="truncate">2 failing</span></span>` +
+        `<span id="rowHidden" title="3 agents" class="${chip} tabular-nums">+<!-- -->1</span></span></span></div>` +
+        // A board card (`NR`): `VB`'s count of working agents, the title, a label chip.
+        `<div data-task-key="QA-2"><div class="flex items-center gap-1.5 text-2xs text-muted-foreground"><span class="tabular-nums">QA-2</span>` +
+        `<span class="flex min-w-0 items-center gap-1 font-medium text-success"><span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-success"></span><span id="cardAgents" class="truncate">3 agents</span></span></div>` +
         `<div id="cardTitle" class="mt-1 line-clamp-2 text-sm leading-snug font-medium">2 running</div>` +
         `<div class="mt-1.5 flex flex-wrap items-center gap-1.5"><span id="cardLabel" class="flex items-center gap-1 rounded-md border border-border px-1.5 text-2xs text-muted-foreground"><span aria-hidden="true" class="size-1.5 rounded-full"></span>2 failing</span></div></div>` +
-        // GitHub PR Status's line (`Pe`): the number, the title, and a badge's count elsewhere.
+        // The new task dialog's label button: one label's name after one dot, or the dots and bb's count.
+        `<button id="oneLabel" type="button" class="h-7 border-input font-normal"><span class="flex items-center gap-0.5"><span aria-hidden="true" class="size-2 rounded-full"></span></span>2 labels</button>` +
+        `<button id="twoLabels" type="button" class="h-7 border-input font-normal"><span class="flex items-center gap-0.5"><span aria-hidden="true" class="size-2 rounded-full"></span><span aria-hidden="true" class="size-2 rounded-full"></span></span>2 labels</button>` +
+        // GitHub PR Status's line (`Pe`) and its badge's tooltip (`Gs`): the title, then the states and the checks.
         `<span data-pull-request-line="12"><span class="shrink-0 font-mono tabular-nums">#12</span><span id="prTitle" class="min-w-0 truncate text-muted-foreground">3 agents</span></span>` +
+        `<div role="tooltip"><div id="tipTitle" class="truncate">#<!-- -->12<!-- --> <!-- -->3 agents</div><div id="tipChecks" class="text-primary-foreground/75">Open<!-- --> · 3 passed, 1 failed</div></div>` +
         `<span id="badge" data-pull-request-status="">2 failing</span>`;
       translator = new Translator({ dictionary: dictionaryFor(locale), templates, rows: rowsFor(locale), root: document.body, editorPlaceholders: [] });
       translator.start();
       const text = (id: string) => document.getElementById(id)!.textContent!;
+      const hint = (id: string) => document.getElementById(id)!.getAttribute("title");
       expect(text("rowTitle")).toBe("3 agents");
+      expect(text("rowLabel")).toBe("2 failing");
+      expect(hint("rowHidden")).toBe("3 agents");
       expect(text("cardTitle")).toBe("2 running");
       expect(text("cardLabel")).toBe("2 failing");
+      expect(text("oneLabel")).toBe("2 labels");
       expect(text("prTitle")).toBe("3 agents");
-      expect(text("rowAgents")).toBe(translate("3 agents"));
-      expect(text("cardAgents")).toBe(translate("2 agents working"));
+      expect(text("tipTitle")).toBe("#12 3 agents");
+      // bb's own counts beside them are translated.
+      expect(hint("rowActive")).toBe(translate("2 agents working"));
+      expect(text("rowActive")).toBe(dictionary.Active ?? "Active");
+      expect(text("cardAgents")).toBe(translate("3 agents"));
+      expect(text("twoLabels")).toBe(translate("2 labels"));
+      // The states before the checks are #404's ("Open" alone reads as the verb there).
+      expect(text("tipChecks").endsWith(translate("· 3 passed, 1 failed")!)).toBe(true);
       expect(text("badge")).toBe(translate("2 failing"));
     });
 
