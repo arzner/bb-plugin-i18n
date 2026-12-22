@@ -976,3 +976,16 @@ again." after the link "Get a new code" of a rejected pairing.
 | &lt;time&gt; elapsed / &lt;time&gt; total (a run's time in the plugin's panel, bb's "1m 34s" as written) | «1m 34s від запуску» while it runs, «1m 34s загалом» once it is over: the word after the time, which comes first when no agent has started |
 | not started (a phase's count before its first agent) | «не почато», lowercase as bb writes it; bb's capitalized «Не почато» elsewhere |
 | a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase with agents, is «Інша робота» |
+
+## Settings, the Plugins page, machines, the server's move (#273)
+
+| English | uk |
+|---|---|
+| cookies (the BB browser's import, with a count) | cookie, Latin and invariable: «Імпортовано cookie з Chrome: 12», «Пропущено: 3» |
+| old server copy | стара копія сервера |
+| switch over (the server's move) | перемикатися на: «Усі машини й застосунки перемикаються на {name}.» |
+| version range | діапазон версій |
+| rolled back | відкочено: «Оновлення до 1.2.0 не вдалося, його відкочено.» |
+| screenshot, avatar | знімок екрана, аватар |
+| authorization code | код авторизації |
+| log (a provider CLI's setup or update log) | журнал налаштування, журнал оновлення (as «Копіювати журнал оновлення») |

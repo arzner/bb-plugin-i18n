@@ -6,6 +6,25 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| User answer requested | Antwort des Nutzers angefordert | thread-detail (text) | `src/bb-0.50-23.json` |
+| User commands | Benutzerbefehle | plugin-frontend (user-command) | `src/bb-0.50-17.json` |
+| User decided | Vom Nutzer entschieden |  | `src/bb-0.50-14.json` |
+| User messages | Nachrichten des Nutzers |  | `src/bb-0.50-14.json` |
+| using a terminal? | lieber im Terminal? |  | `src/bb-0.50-14.json` |
+| Using the parent Account Pooler | Übergeordneter Account Pooler wird verwendet | plugin account-pool (label) | `src/bb-0.50-27.json` |
+| Utilities | Hilfsmittel | marketplace (displayName) | `src/bb-0.50-26.json` |
+| Value | Wert | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.50-18.json` |
+| Value copied | Wert kopiert | plugin git, thread-detail (successMessage) | `src/bb-0.50-18.json` |
+| Variable | *same as English* |  | `src/bb-0.50-14.json` |
+| Variable name already exists. | Der Variablenname existiert bereits. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
+| Vault | *same as English* | plugin docs (aria-label) | `src/bb-0.50-29.json` |
+| Vault host | Vault-Host | plugin docs (aria-label) | `src/bb-0.50-29.json` |
+| Verifying the debounce once more. | Debounce wird noch einmal geprüft. |  | `src/bb-0.50-14.json` |
+| Version | *same as English* | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.50-22.json` |
+| Video | *same as English* | ToolsView, thread-detail (label, text) | `src/bb-0.50-26.json` |
+| Video editor | Videoeditor | thread-detail (title) | `src/bb-0.50-26.json` |
+| View all | Alle anzeigen | ToolsView (text) | `src/bb-0.50-26.json` |
+| View details | Details ansehen | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.50-22.json` |
 | View details for grilling | Details zu grilling anzeigen |  | `src/bb-0.50-14.json` |
 | View details for handoff | Details zu handoff anzeigen |  | `src/bb-0.50-14.json` |
 | View details for implement | Details zu implement anzeigen |  | `src/bb-0.50-14.json` |

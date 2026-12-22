@@ -6,6 +6,25 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Uncommitted | Незакоммиченные | plugin git, plugin plugin-api-docs (anchor, label, uncommitted) | `src/wave5.json` |
+| Uncommitted changes | Незакоммиченные изменения | plugin git (label) | `src/wave2-01.json` |
+| Uncommitted files | Незакоммиченные файлы | plugin git (label) | `src/wave5.json` |
+| Understand or control token, context-window, and provider-quota use. | Разбирайся в расходе токенов, контекстного окна и квот провайдеров и управляй им. | index, marketplace (description) | `src/bb-0.50.json` |
+| Understand, inspect, build, or debug bb and its plugin surfaces. | Изучай, исследуй, создавай и отлаживай bb и его точки расширения для плагинов. | index, marketplace (description) | `src/bb-0.50.json` |
+| Undo | Отменить | index, plugin docs, plugin monaco-editor (text, label) | `src/batch4.json` |
+| Unexpected cleanup result | Неожиданный результат очистки | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Unexpected status payload. | Неожиданный ответ о статусе. | plugin connect, plugin tailscale (text) | `src/bb-0.50-plugins.json` |
+| Unidentified sources | Нераспознанные источники | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
+| Unified | Единый | plugin git (text) | `src/bb-0.50-plugins.json` |
+| Unified and split diffs from the bb code theme. | Единые и раздельные диффы из темы кода bb. | PluginChoiceSettings (description) | `src/wave2-11.json` |
+| Uninstall | Удалить | ToolsView (text) | `src/bb-0.50.json` |
+| Uninstall ACP providers | Удалить «Провайдеры ACP» |  | `src/wave2-04.json` |
+| Uninstall Advisor | Удалить Advisor |  | `src/wave2-04.json` |
+| Uninstall Agent Proxy | Удалить Agent Proxy |  | `src/wave2-04.json` |
+| Uninstall Ask User Question | Удалить «Вопрос пользователю» |  | `src/wave2-04.json` |
+| Uninstall Automations | Удалить «Автоматизации» |  | `src/wave2-04.json` |
+| Uninstall Claude Code provider | Удалить «Провайдер Claude Code» |  | `src/wave2-04.json` |
+| Uninstall Codex provider | Удалить «Провайдер Codex» |  | `src/wave2-04.json` |
 | Uninstall Custom instructions | Удалить «Свои инструкции» |  | `src/wave2-04.json` |
 | Uninstall Dispatch | Удалить Dispatch |  | `src/wave2-04.json` |
 | Uninstall Handoff | Удалить Handoff |  | `src/wave2-04.json` |

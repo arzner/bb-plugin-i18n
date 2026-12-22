@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not change provider availability. | プロバイダーの利用可否を変更できませんでした。 | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
+| Could not change whether bb requires sign-in. | bb でサインインを必須にするかどうかを変更できませんでした。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
+| Could not check installed browsers. | インストール済みのブラウザーを確認できませんでした。 | SettingsView (message) | `src/bb-0.51-02.json` |
+| Could not check whether the checkout exists | 作業コピーが存在するか確認できませんでした | plugin storage-retention (text) | `src/bb-0.51-07.json` |
 | Could not check which keys to re-enter. | 再入力が必要なキーを確認できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not copy the document | ドキュメントをコピーできませんでした | plugin docs (text) | `src/bb-0.51-07.json` |
 | Could not copy the link | リンクをコピーできませんでした | plugin github (text) | `src/bb-0.51-07.json` |
@@ -432,6 +436,9 @@
 | Enter a variable name. | 変数名を入力してください。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | 整数を入力してください。 | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter でフォローアップを追加し、エージェントが停止した後に実行します。Command+Enter（Windows と Linux では Ctrl+Enter）で実行中のターンに割り込みます。 | SettingsView (description) | `src/bb-0.51-02.json` |
+| Enter an absolute path to the project folder. | プロジェクトフォルダーへの絶対パスを入力してください。 |  | `src/bb-0.52-templates.json` |
+| Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo. | プロジェクトフォルダーへの Windows の絶対パスを入力してください（例：C:\\Users\\me\\repo）。 |  | `src/bb-0.52-templates.json` |
+| Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/... | プロジェクトフォルダーへの WSL の絶対パスを入力してください（例：/home/me/repo、/mnt/c/...） |  | `src/bb-0.52-templates.json` |
 | Enter Anthropic API key | Anthropic の API キーを入力 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare account ID | Cloudflare のアカウント ID を入力 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare AI Gateway ID | Cloudflare AI Gateway の ID を入力 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -582,11 +589,13 @@
 | Failed to delete skill. | スキルを削除できませんでした。 | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | スレッドを削除できませんでした。 | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | スレッドを削除できませんでした。 | index (text) | `src/bb-0.51-02.json` |
+| Failed to disable plugin | プラグインを無効にできませんでした |  | `src/bb-0.52-templates.json` |
 | Failed to edit | 編集に失敗しました |  | `core.json` |
 | Failed to edit message | メッセージを編集できませんでした | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | キュー内のメッセージを編集できませんでした | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | メッセージを編集できませんでした | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message. | メッセージを編集できませんでした。 | thread-and-compose (errorMessage) | `src/bb-0.51-02.json` |
+| Failed to enable plugin | プラグインを有効にできませんでした |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | プランモードを終了できませんでした。 | thread-detail (failureMessage) | `src/bb-0.51-02.json` |
 | Failed to fetch | 取得できませんでした |  | `src/bb-0.52-04.json` |
 | Failed to fork thread. | スレッドをフォークできませんでした。 | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
@@ -1002,15 +1011,5 @@
 | In 10 minutes | 10分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 2 hours | 2時間後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 | In 30 minutes | 30分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 5 minutes | 5分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In another project | 別のプロジェクト | plugin thread-list (text) | `src/bb-0.51-08.json` |
-| In context | コンテキスト内 | thread-detail (text) | `src/bb-0.51-03.json` |
-| In Progress | 進行中 | plugin tasks (in\_progress) | `src/bb-0.51-08.json` |
-| In progress | 進行中 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
-| in repository | リポジトリ内<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
-| In Review | レビュー中 | plugin tasks (in\_review) | `src/bb-0.51-08.json` |
-| Inbox | 受信トレイ | ToolsView (text) | `src/bb-0.51-03.json` |
-| Incident debug | インシデントのデバッグ | plugin skills (label) | `src/bb-0.51-03.json` |
-| Include a project directory | プロジェクトのディレクトリを含める | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

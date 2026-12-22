@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to merge pull request | Pull Request konnte nicht gemergt werden | plugin github-pr-status (failure) | `src/bb-0.50-30.json` |
+| Failed to move thread. | Thread konnte nicht verschoben werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Failed to move threads. | Threads konnten nicht verschoben werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
+| Failed to open file externally | Datei konnte nicht extern geöffnet werden | AppFileExternalNavigationDispatcher (text) | `src/bb-0.50-01.json` |
+| Failed to open file locally | Datei konnte nicht lokal geöffnet werden | plugin-frontend, thread-detail (text) | `src/bb-0.50-17.json` |
+| Failed to open terminal | Terminal konnte nicht geöffnet werden | index (text) | `src/bb-0.50-02.json` |
+| Failed to pin thread. | Thread konnte nicht angeheftet werden. | index (fallbackMessage, text) | `src/bb-0.50-02.json` |
+| Failed to pin threads. | Threads konnten nicht angeheftet werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
+| Failed to queue message | Nachricht konnte nicht in die Warteschlange gestellt werden | index, thread-detail (text) | `src/bb-0.50-05.json` |
 | Failed to queue message. | Nachricht konnte nicht in die Warteschlange gestellt werden. |  | `src/bb-0.50-08.json` |
 | Failed to regenerate title. | Titel konnte nicht neu erzeugt werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to reload plugin | Plugin konnte nicht neu geladen werden | ToolsView (text) | `src/bb-0.50-25.json` |
@@ -1000,15 +1009,5 @@
 | Merge pull request | Pull Request mergen | plugin github-pr-status (mobileTitle) | `src/bb-0.50-30.json` |
 | Merge the environment's pull request with the given method. | Den Pull Request der Umgebung mit der angegebenen Methode mergen. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50-17.json` |
 | Mergeability unknown | Mergebarkeit unbekannt |  | `src/bb-0.50-09.json` |
-| Mergeable | Mergebar |  | `src/bb-0.50-09.json` |
-| MERGED | GEMERGT | plugin github (merged) | `src/bb-0.50-31.json` |
-| Merged | Gemergt | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.50-31.json` |
-| merged | gemergt<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
-| Merged Pull Request | Gemergter Pull Request |  | `src/bb-0.50-09.json` |
-| Merging pull request | Pull Request wird gemergt | plugin github-pr-status (merge) | `src/bb-0.50-30.json` |
-| Mermaid diagram | Mermaid-Diagramm | thread-detail (aria-label, text) | `src/bb-0.50-23.json` |
-| Message | Nachricht | ThreadOutline (text) | `src/bb-0.50-23.json` |
-| Message actions | Nachrichtenaktionen | plugin plugin-api-docs, thread-detail (aria-label, mobileTitle, title) | `src/bb-0.50-18.json` |
-| Message from | Nachricht von | thread-detail (text) | `src/bb-0.50-23.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

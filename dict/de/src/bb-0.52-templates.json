@@ -78,5 +78,81 @@
   {
     "en": "not started",
     "de": "nicht gestartet"
+  },
+  {
+    "en": "Can't reach this computer. Make sure bb is running there, then retry.",
+    "de": "Dieser Computer ist nicht erreichbar. Prüfe, ob bb dort läuft, und versuche es erneut."
+  },
+  {
+    "en": "Retrying the update on the requested machine",
+    "de": "Update auf dem angeforderten Rechner wird wiederholt"
+  },
+  {
+    "en": "Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history.",
+    "de": "Führe diesen Befehl auf dem Rechner aus, um ihn wieder online zu bringen. Seine Projekte, Umgebungen und sein Verlauf bleiben erhalten."
+  },
+  {
+    "en": "Browse to the project folder, or edit the path directly.",
+    "de": "Navigiere zum Projektordner oder bearbeite den Pfad direkt."
+  },
+  {
+    "en": "Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/...",
+    "de": "Gib einen absoluten WSL-Pfad zum Projektordner ein, etwa /home/me/repo oder /mnt/c/..."
+  },
+  {
+    "en": "Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo.",
+    "de": "Gib einen absoluten Windows-Pfad zum Projektordner ein, etwa C:\\Users\\me\\repo."
+  },
+  {
+    "en": "Enter an absolute path to the project folder.",
+    "de": "Gib einen absoluten Pfad zum Projektordner ein."
+  },
+  {
+    "en": "This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings > Machines.",
+    "de": "Dieser Computer ist dein bb-Server. Füge Laptops oder Cloud-Rechner hinzu, die sich mit ihm verbinden und Agents ausführen. Rechner verwaltest du jederzeit unter Einstellungen > Rechner."
+  },
+  {
+    "en": "Test thread titles",
+    "de": "Thread-Titel testen"
+  },
+  {
+    "en": "Test commit messages",
+    "de": "Commit-Nachrichten testen"
+  },
+  {
+    "en": "Failed to enable plugin",
+    "de": "Plugin konnte nicht aktiviert werden"
+  },
+  {
+    "en": "Failed to disable plugin",
+    "de": "Plugin konnte nicht deaktiviert werden"
+  },
+  {
+    "en": "Project name cannot be empty.",
+    "de": "Der Projektname darf nicht leer sein."
+  },
+  {
+    "en": "ASAP",
+    "de": "So bald wie möglich"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is starting.",
+    "de": "Einstellungen sind nicht verfügbar, solange das Plugin startet."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is error.",
+    "de": "Einstellungen sind nicht verfügbar, solange das Plugin einen Fehler hat."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is incompatible.",
+    "de": "Einstellungen sind nicht verfügbar, solange das Plugin inkompatibel ist."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is missing.",
+    "de": "Einstellungen sind nicht verfügbar, solange das Plugin fehlt."
+  },
+  {
+    "en": ".markdown, .md, .mdx files",
+    "de": "Dateien .markdown, .md, .mdx"
   }
 ]

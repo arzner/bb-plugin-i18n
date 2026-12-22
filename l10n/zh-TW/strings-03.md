@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Inspect storage and manage thread retention (JSON output) | 檢查儲存空間並管理對話保留（JSON 輸出） | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Install | 安裝 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
+| Install a compatible version. | 請安裝相容的版本。 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install bb CLI skills | 安裝 bb CLI 技能 | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install date unavailable | 安裝日期無法使用 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install from | 安裝來源 | ToolsView (label) | `src/bb-0.51-03.json` |
+| Install from npm, a Git repository, or a local path. | 從 npm、Git 存放庫或本機路徑安裝。 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install from source | 從來源安裝 | ToolsView (label) | `src/bb-0.51-03.json` |
+| Install link copied | 已複製安裝連結 | plugin connect (successMessage) | `src/bb-0.52-04.json` |
 | Install Tailscale | 安裝 Tailscale | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Install Tailscale on the machine running this bb server, then sign in. | 在執行此 bb 伺服器的機器上安裝 Tailscale，然後登入。 | plugin tailscale (body) | `src/bb-0.51-09.json` |
 | Install Tailscale on this server's machine to reach bb over your tailnet | 在此伺服器所在的機器上安裝 Tailscale，即可透過 tailnet 連線到 bb | plugin tailscale (message) | `src/bb-0.51-11.json` |
@@ -1007,14 +1016,5 @@
 | Personal actions | 「個人」區段操作 |  | `core.json` |
 | Personal folder | 個人資料夾 | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
 | Personal workspace | 個人工作區 |  | `src/bb-0.51-09.json` |
-| Personalize how bb looks and feels. | 個人化 bb 的外觀和操作體驗。 | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Phases | 階段 | plugin workflows (text) | `src/bb-0.51-09.json` |
-| Phone paired | 手機已配對 | plugin connect (text) | `src/bb-0.52-04.json` |
-| Pi provider | Pi 提供者 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Pi run failed | Pi 執行失敗 |  | `src/bb-0.52-notices.json` |
-| Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 執行意外中斷；未嘗試自動繼續 |  | `src/bb-0.52-notices.json` |
-| Pick a different destination, or use the existing-folder option to point at what's already there. | 請選擇其他目標，或使用「已有資料夾」選項指向已存在的內容。 | root-compose (text) | `src/bb-0.51-05.json` |
-| Pick a time in the future. | 請選擇未來的時間。 | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Pick a time within the next year. | 請選擇一年以內的時間。 | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

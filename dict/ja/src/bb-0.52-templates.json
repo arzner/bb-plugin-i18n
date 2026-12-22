@@ -78,5 +78,81 @@
   {
     "en": "not started",
     "ja": "未開始"
+  },
+  {
+    "en": "Can't reach this computer. Make sure bb is running there, then retry.",
+    "ja": "このコンピューターに接続できません。そこで bb が実行されていることを確認してから再試行してください。"
+  },
+  {
+    "en": "Retrying the update on the requested machine",
+    "ja": "指定したマシンでアップデートを再試行しています"
+  },
+  {
+    "en": "Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history.",
+    "ja": "マシンでこのコマンドを実行すると、再びオンラインになります。マシンのプロジェクト、環境、履歴は保持されます。"
+  },
+  {
+    "en": "Browse to the project folder, or edit the path directly.",
+    "ja": "プロジェクトフォルダーを参照するか、パスを直接編集してください。"
+  },
+  {
+    "en": "Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/...",
+    "ja": "プロジェクトフォルダーへの WSL の絶対パスを入力してください（例：/home/me/repo、/mnt/c/...）"
+  },
+  {
+    "en": "Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo.",
+    "ja": "プロジェクトフォルダーへの Windows の絶対パスを入力してください（例：C:\\Users\\me\\repo）。"
+  },
+  {
+    "en": "Enter an absolute path to the project folder.",
+    "ja": "プロジェクトフォルダーへの絶対パスを入力してください。"
+  },
+  {
+    "en": "This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings > Machines.",
+    "ja": "このコンピューターが bb サーバーです。ノートPCやクラウドマシンを追加すると、このサーバーに接続してエージェントを実行します。マシンは「設定 > マシン」でいつでも管理できます。"
+  },
+  {
+    "en": "Test thread titles",
+    "ja": "スレッドタイトルをテスト"
+  },
+  {
+    "en": "Test commit messages",
+    "ja": "コミットメッセージをテスト"
+  },
+  {
+    "en": "Failed to enable plugin",
+    "ja": "プラグインを有効にできませんでした"
+  },
+  {
+    "en": "Failed to disable plugin",
+    "ja": "プラグインを無効にできませんでした"
+  },
+  {
+    "en": "Project name cannot be empty.",
+    "ja": "プロジェクト名は空にできません。"
+  },
+  {
+    "en": "ASAP",
+    "ja": "すぐに"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is starting.",
+    "ja": "プラグインの起動中は設定を使用できません。"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is error.",
+    "ja": "プラグインでエラーが発生している間は設定を使用できません。"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is incompatible.",
+    "ja": "プラグインに互換性がない間は設定を使用できません。"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is missing.",
+    "ja": "プラグインが見つからない間は設定を使用できません。"
+  },
+  {
+    "en": ".markdown, .md, .mdx files",
+    "ja": ".markdown, .md, .mdx ファイル"
   }
 ]

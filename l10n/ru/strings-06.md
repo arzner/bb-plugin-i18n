@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Set up by bb | Настроено bb | plugin tailscale (text) | `src/bb-0.51.json` |
+| Set up machine access | Настроить доступ машины | AddMachineDialog, ToolsView, root-compose (text) | `src/bb-0.50.json` |
+| Set up outside bb, so bb won't remove it | Настроено вне bb, поэтому bb не будет это убирать | plugin tailscale (text) | `src/bb-0.51.json` |
+| Set up remote access | Настроить удалённый доступ |  | `src/batch4.json` |
+| Set up remote access first, then come back here to get a pairing command that works from anywhere. | Сначала настрой удалённый доступ, затем вернись сюда за командой сопряжения, которая работает откуда угодно. |  | `src/wave2-10.json` |
+| Set up Tailscale Serve for bb in Settings → Tailscale, or run bb tailscale setup | Настрой Tailscale Serve для bb в «Настройки» → «Tailscale» или выполни bb tailscale setup | plugin tailscale (message) | `src/bb-0.51.json` |
+| Set up Tailscale Serve for this bb (port 443, or bb's own port when 443 is taken) | Настроить Tailscale Serve для этого bb (порт 443 или собственный порт bb, если 443 занят) | plugin tailscale (summary) | `src/bb-0.51.json` |
+| Set up, but not answering yet | Настроено, но пока не отвечает | plugin tailscale (title) | `src/bb-0.51.json` |
+| Set which project folders get worktrees in a machine's warm worktrees | Задать, для каких папок проекта создаются рабочие деревья среди готовых рабочих деревьев машины | plugin environment-git-worktree (summary) | `src/bb-0.51.json` |
+| Sets the machine's icon and whether it warns when offline. bb detects it from the hardware. | Задаёт значок машины и предупреждение, когда она не в сети. bb определяет тип по оборудованию. | MachineSettingsView (description) | `src/bb-0.52-01.json` |
+| setShouldAutoFocusNewTab(false), \[\], ); const \[browserAddressFocusRequest, setBrowserAddressFocusRequest\] = useState | *kept in English on purpose* |  | `src/wave2-07.json` |
+| setting to keep being asked about | настройку, чтобы по-прежнему спрашивать о |  | `src/wave5.json` |
 | Setting up | Настройка | plugin-frontend (text) | `src/bb-0.52-01.json` |
 | Setting up environment... | Настройка окружения… | thread-detail (text) | `src/bb-0.52-01.json` |
 | Setting up Tailscale Serve… | Настройка Tailscale Serve… | plugin tailscale (text) | `src/bb-0.51.json` |
@@ -14,6 +26,10 @@
 | Settings | Настройки | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `core.json` |
 | Settings (Ctrl + ,) | Настройки (Ctrl + ,) |  | `src/wave5.json` |
 | Settings (⌘ ,) | Настройки (⌘ ,) |  | `src/wave5.json` |
+| Settings are unavailable while the plugin is error. | Настройки недоступны, пока в плагине ошибка. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | Настройки недоступны, пока плагин несовместим. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | Настройки недоступны, пока плагин отсутствует. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | Настройки недоступны, пока плагин запускается. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Результаты поиска по настройкам | SettingsSidebar (aria-label) | `src/bb-0.50.json` |
 | Settings… | Настройки… | thread-detail (text) | `src/bb-0.51.json` |
 | Setup guide | Руководство по настройке | SettingsView, thread-detail (text, label, title) | `src/batch4.json` |
@@ -492,6 +508,8 @@
 | Terminals unavailable. | Терминалы недоступны. |  | `src/wave2-11.json` |
 | Test | Проверить | SettingsView, plugin mcp-gateway (text) | `src/pi-gateways.json` |
 | Test \& add | Проверить и добавить |  | `src/pi-gateways.json` |
+| Test commit messages | Проверить сообщения коммитов |  | `src/bb-0.52-templates.json` |
+| Test thread titles | Проверить названия тредов |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | MCP-подключение проверено | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight устанавливает новые версии приложения bb. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | Проверка MCP-подключения | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -702,6 +720,7 @@
 | This composer is not ready yet. | Это поле ввода ещё не готово. | thread-and-compose (text) | `src/bb-0.50.json` |
 | This composer isn't on screen. | Этого поля ввода нет на экране. | plugin-frontend (text) | `src/bb-0.50.json` |
 | This computer | Этот компьютер | OnboardingFirstRun (text) | `src/bb-0.50.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Этот компьютер — твой сервер bb. Добавляй ноутбуки или облачные машины, которые подключаются к нему и запускают агентов. Управлять машинами можно в любой момент в «Настройки \> Машины». |  | `src/bb-0.52-templates.json` |
 | This connection method is not installed. Choose another method above. | Этот способ подключения не установлен. Выбери другой способ выше. |  | `src/bb-0.50.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Это удалит файл секрета аккаунта. Треды вернутся к входу машины, если других аккаунтов в пуле нет. | plugin account-pool (text) | `src/bb-0.50-plugins.json` |
 | This desktop app | Это приложение для ПК | plugin push-notifications (text) | `src/bb-0.50-plugins.json` |
@@ -989,24 +1008,5 @@
 | Unavailable thread | Недоступный тред | index, root-compose (label, text) | `src/bb-0.50.json` |
 | Unavailable while offline | Недоступно в автономном режиме | MachineSettingsView (text) | `src/batch4.json` |
 | Unavailable — machine removed | Недоступно — машина удалена | plugin-frontend (text) | `src/bb-0.50.json` |
-| Uncommitted | Незакоммиченные | plugin git, plugin plugin-api-docs (anchor, label, uncommitted) | `src/wave5.json` |
-| Uncommitted changes | Незакоммиченные изменения | plugin git (label) | `src/wave2-01.json` |
-| Uncommitted files | Незакоммиченные файлы | plugin git (label) | `src/wave5.json` |
-| Understand or control token, context-window, and provider-quota use. | Разбирайся в расходе токенов, контекстного окна и квот провайдеров и управляй им. | index, marketplace (description) | `src/bb-0.50.json` |
-| Understand, inspect, build, or debug bb and its plugin surfaces. | Изучай, исследуй, создавай и отлаживай bb и его точки расширения для плагинов. | index, marketplace (description) | `src/bb-0.50.json` |
-| Undo | Отменить | index, plugin docs, plugin monaco-editor (text, label) | `src/batch4.json` |
-| Unexpected cleanup result | Неожиданный результат очистки | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Unexpected status payload. | Неожиданный ответ о статусе. | plugin connect, plugin tailscale (text) | `src/bb-0.50-plugins.json` |
-| Unidentified sources | Нераспознанные источники | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
-| Unified | Единый | plugin git (text) | `src/bb-0.50-plugins.json` |
-| Unified and split diffs from the bb code theme. | Единые и раздельные диффы из темы кода bb. | PluginChoiceSettings (description) | `src/wave2-11.json` |
-| Uninstall | Удалить | ToolsView (text) | `src/bb-0.50.json` |
-| Uninstall ACP providers | Удалить «Провайдеры ACP» |  | `src/wave2-04.json` |
-| Uninstall Advisor | Удалить Advisor |  | `src/wave2-04.json` |
-| Uninstall Agent Proxy | Удалить Agent Proxy |  | `src/wave2-04.json` |
-| Uninstall Ask User Question | Удалить «Вопрос пользователю» |  | `src/wave2-04.json` |
-| Uninstall Automations | Удалить «Автоматизации» |  | `src/wave2-04.json` |
-| Uninstall Claude Code provider | Удалить «Провайдер Claude Code» |  | `src/wave2-04.json` |
-| Uninstall Codex provider | Удалить «Провайдер Codex» |  | `src/wave2-04.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

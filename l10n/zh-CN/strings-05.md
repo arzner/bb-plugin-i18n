@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Put the numbers your team actually checks on the bb homepage. | 把团队真正关注的数据放到 bb 主页上。 | thread-detail (hook) | `src/bb-0.51-14.json` |
+| Put your agents to work. | 让你的智能体开始工作。 |  | `src/bb-0.51-03.json` |
+| QA override for Anthropic traffic. | Anthropic 流量的 QA 覆盖设置。 |  | `src/bb-0.51-03.json` |
+| QA override for ChatGPT Codex traffic. | ChatGPT Codex 流量的 QA 覆盖设置。 |  | `src/bb-0.51-03.json` |
+| QR code to pair the bb mobile app | 用于配对 bb 移动应用的二维码 | plugin connect (alt) | `src/bb-0.51-03.json` |
+| QR code to sign another device in | 用于登录另一台设备的二维码 | SettingsView (alt) | `src/bb-0.52-01.json` |
+| Question | 问题 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Question for you | 有个问题问你 |  | `src/bb-0.51-03.json` |
+| Question timeout | 问题超时 | plugin ask-user-question (label) | `src/bb-0.51-08.json` |
+| Questions | 问题 | app-command-metadata (label) | `src/bb-0.51-06.json` |
 | Queue | 队列 | QueuedMessagesList, SettingsView, plugin composer +1 (text, label, queue) | `src/bb-0.51-12.json` |
 | Queue a message for when the host reconnects | 将消息排队，待主机重新连接后发送 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Queue a message to run after the stop | 将消息排队，在停止后运行 | thread-detail (text) | `src/bb-0.51-13.json` |
@@ -408,6 +418,7 @@
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | 重试下面的上传、删除文件以跳过它，或全部跳过并打开任务。 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Retry turns after transient provider errors and when subscription limits reset. | 在提供商出现暂时性错误后以及订阅限额重置时重试轮次。 | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.51-07.json` |
 | Retry update | 重试更新 | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/bb-0.51-07.json` |
+| Retrying the update on the requested machine | 正在所请求的机器上重试更新 |  | `src/bb-0.52-templates.json` |
 | Retrying update… | 正在重试更新… | MachineRenameDialog (label) | `src/bb-0.51-07.json` |
 | Retrying… | 正在重试… | MachineSettingsView, SettingsView, plugin-frontend +1 (text) | `src/bb-0.51-07.json` |
 | Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app. | 从设置、插件、技能或带有自己侧边栏的插件页面返回应用。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
@@ -486,6 +497,7 @@
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | 从对话中运行该命令，或通过 --header 或 --bearer-stdin 传入值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | 使用 --help 运行该命令以查看可接受的值。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the enrollment command shown below | 运行下方显示的注册命令 | server (report.step) | `src/bb-0.52-03.json` |
+| Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | 在机器上运行此命令，使其重新上线。机器的项目、环境和历史记录会保留。 |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | 在要添加的机器上运行此命令。它会安装 bb 并使该机器保持与此服务器的连接。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | 运行中 | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-14.json` |
 | Running advisor\_review | 正在运行 advisor\_review |  | `src/bb-0.51-04.json` |
@@ -792,6 +804,10 @@
 | Settings | 设置 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-05.json` |
 | Settings (Ctrl + ,) | 设置（Ctrl + ,） |  | `src/bb-0.51-04.json` |
 | Settings (⌘ ,) | 设置（⌘ ,） |  | `src/bb-0.51-04.json` |
+| Settings are unavailable while the plugin is error. | 插件出错期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | 插件不兼容期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | 插件缺失期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | 插件启动期间无法使用设置。 |  | `src/bb-0.52-templates.json` |
 | Settings search results | 设置搜索结果 | SettingsSidebar (aria-label) | `src/bb-0.51-12.json` |
 | Settings… | 设置… | thread-detail (text) | `src/bb-0.51-13.json` |
 | Setup guide | 设置指南 | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-12.json` |
@@ -990,21 +1006,5 @@
 | Skills options | 技能选项 |  | `src/bb-0.51-04.json` |
 | Skip | 跳过 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
 | Skip attachments and open task | 跳过附件并打开任务 | plugin tasks (text) | `src/bb-0.51-11.json` |
-| Skip notifications for the thread you're viewing | 正在查看的对话不发送通知 |  | `src/bb-0.51-04.json` |
-| Skip this version | 跳过此版本 | SettingsView (label) | `src/bb-0.51-13.json` |
-| Skipped | 已跳过 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-12.json` |
-| Skipped until a newer version | 已跳过，直到有更新的版本 | SettingsView (text) | `src/bb-0.51-13.json` |
-| Smart skill index compaction — usage-ranked, budget-capped skill lists. | 智能技能索引压缩 — 按使用频率排序、受预算限制的技能列表。 |  | `src/bb-0.51-04.json` |
-| Snappier UI: | 更灵敏的界面： |  | `src/bb-0.51-04.json` |
-| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 沙箱空闲达到此时长后创建快照并停止。设为 0 则持续运行，直到达到 Modal 的 24 小时沙箱上限。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-09.json` |
-| Snapshotting the filesystem… | 正在为文件系统创建快照… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
-| Some changes could not be saved. Your edits are retained; try saving again. | 部分更改无法保存。你的编辑已保留，请再次尝试保存。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
-| Some plugins did not start | 部分插件未能启动 | index (text) | `src/bb-0.51-06.json` |
-| Some terminal output was unavailable after reconnect | 重新连接后，部分终端输出不可用 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
-| Some threads are limited by a parent thread | 部分对话受父对话限制 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Some ticked models are in no catalogue seen here. They will be saved by name only. | 部分已勾选的模型不在此处已知的任何目录中，将只按名称保存。 |  | `src/bb-0.51-04.json` |
-| Something went wrong. Please close this window and try again. | 出了点问题。请关闭此窗口后重试。 | index (message) | `src/bb-0.51-06.json` |
-| Something went wrong. Try again. | 出了点问题，请重试。 |  | `src/bb-0.51-04.json` |
-| Sonnet 7 day | Sonnet 7 天 | plugin account-pool (sonnet) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

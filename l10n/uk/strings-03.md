@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Install a compatible version. | Встанови сумісну версію. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install bb CLI skills | Встановити навички bb CLI | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install date unavailable | Дата встановлення недоступна | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install from | Встановити з | ToolsView (label) | `src/bb-0.51-03.json` |
+| Install from npm, a Git repository, or a local path. | Встановлюй з npm, Git-репозиторію або локального шляху. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install from source | Встановити з вихідного коду | ToolsView (label) | `src/bb-0.51-03.json` |
+| Install link copied | Посилання на встановлення скопійовано | plugin connect (successMessage) | `src/bb-0.52-04.json` |
+| Install Tailscale | Встановити Tailscale | plugin tailscale (title) | `src/bb-0.51-09.json` |
+| Install Tailscale on the machine running this bb server, then sign in. | Встанови Tailscale на машині, де працює цей сервер bb, а потім увійди. | plugin tailscale (body) | `src/bb-0.51-09.json` |
 | Install Tailscale on this server's machine to reach bb over your tailnet | Встанови Tailscale на машині цього сервера, щоб дістатися до bb через tailnet | plugin tailscale (message) | `src/bb-0.51-11.json` |
 | Install the bb app on your phone: | Встанови застосунок bb на телефон: | plugin connect (text) | `src/bb-0.52-04.json` |
 | Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | Встанови bb CLI, щоб користуватися ним поза bb. Ти зможеш керувати bb з будь-якого термінала, як і агенти поза bb, наприклад Claude Code чи Codex. Треди в bb уже мають його. | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -1007,14 +1016,5 @@
 | Personal workspace | Особистий робочий простір |  | `src/bb-0.51-09.json` |
 | Personalize how bb looks and feels. | Налаштовуй вигляд і відчуття від bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | Фази | plugin workflows (text) | `src/bb-0.51-09.json` |
-| Phone paired | Телефон сполучено | plugin connect (text) | `src/bb-0.52-04.json` |
-| Pi provider | Провайдер Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Pi run failed | Запуск Pi не вдався |  | `src/bb-0.52-notices.json` |
-| Pi run interrupted unexpectedly; no automatic resume was attempted | Запуск Pi несподівано перервано; автоматичне відновлення не виконувалося |  | `src/bb-0.52-notices.json` |
-| Pick a different destination, or use the existing-folder option to point at what's already there. | Вибери інше місце призначення або скористайся варіантом наявної теки, щоб указати на те, що там уже є. | root-compose (text) | `src/bb-0.51-05.json` |
-| Pick a time in the future. | Вибери час у майбутньому. | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Pick a time within the next year. | Вибери час у межах наступного року. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
-| Pick an environment | Вибери середовище | root-compose (label) | `src/bb-0.51-05.json` |
-| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | Вибери рівно один прапорець розкладу й один режим виконання: агент (--prompt) або скрипт (--script чи --script-file). Без --provider і --model успадковуються значення треду, що викликає, проєкту або користувача й провайдера. | plugin automations (description) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

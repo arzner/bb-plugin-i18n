@@ -6,6 +6,25 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Waiting for you to approve it. You can approve from any device. | 正在等待你批准，你可以在任意设备上批准。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
+| Waiting for you to authorize… expires in | 正在等待你授权… 剩余有效期 | plugin account-pool (text) | `src/bb-0.51-05.json` |
+| Waiting for your reply | 等待你的回复 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Waiting… | 正在等待… | OnboardingFirstRun (busyLabel) | `src/bb-0.51-07.json` |
+| Walk through agent detection and adding projects again. | 重新进行智能体检测和项目添加。 |  | `src/bb-0.51-05.json` |
+| Walk through connecting an agent, adding projects, plugins, and devices again. | 重新走一遍连接智能体、添加项目、插件和设备的流程。 | SettingsView (description) | `src/bb-0.51-13.json` |
+| warm | 已就绪 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
+| Warm retro earth tones | 温暖的复古大地色调 | index (description) | `src/bb-0.51-07.json` |
+| Warm worktrees | 预热工作树 | plugin environment-git-worktree (label, title) | `src/bb-0.51-08.json` |
+| Warm worktrees, multi-folder projects, and new agents | 预热工作树、多文件夹项目和新的智能体 | SettingsView (headline) | `src/bb-0.51-13.json` |
+| Warn when offline | 离线时提醒 | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
+| Warning | 警告 |  | `src/bb-0.52-notices.json` |
+| Warnings | 警告 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
+| was interrupted | 已中断 |  | `core.json` |
+| We do not read, store, or train on your prompts, your code, or your agent conversations. | 我们不会读取、存储你的提示词、代码或智能体对话，也不会用它们训练模型。 |  | `src/bb-0.51-05.json` |
+| We do not sell your data. | 我们不会出售你的数据。 |  | `src/bb-0.51-05.json` |
+| We do not share it with advertisers. | 我们不会与广告商共享这些数据。 |  | `src/bb-0.51-05.json` |
+| We will update this page when the product changes, and we will move the date at the top. bb is open source, so you can also read the history of this page in the repository. | 产品变化时我们会更新此页面，并修改顶部的日期。bb 是开源的，你也可以在仓库中查看此页面的历史记录。 |  | `src/bb-0.51-05.json` |
+| We'll show the next bb release here. | 下一个 bb 版本将显示在这里。 |  | `src/bb-0.51-05.json` |
 | Web | 网页 | SettingsView (label) | `src/bb-0.51-13.json` |
 | Web notifications | 网页通知 | plugin push-notifications (label) | `src/bb-0.51-10.json` |
 | Web Push Notify | *same as English* |  | `src/bb-0.51-05.json` |

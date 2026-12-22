@@ -30,6 +30,7 @@
 | . The old "Show Git changes and Commit button" setting is now | . Старая настройка «Show Git changes and Commit button» теперь |  | `src/wave5.json` |
 | . The old members keep working, and the plugin build warns with the replacement. | . Старые члены продолжают работать, а сборка плагина предупреждает о замене. |  | `src/wave5.json` |
 | .markdown files | файлы .markdown |  | `core.json` |
+| .markdown, .md, .mdx files | Файлы .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .md files | файлы .md |  | `core.json` |
 | .mdx files | файлы .mdx |  | `core.json` |
 | .not.toThrow(); | *kept in English on purpose* |  | `src/wave2-07.json` |
@@ -406,6 +407,7 @@
 | Arrow right | Стрелка вправо | ThreadTerminalView (label) | `src/bb-0.50.json` |
 | Arrow up | Стрелка вверх | ThreadTerminalView (label) | `src/bb-0.50.json` |
 | as they happen, and editing a note's heading no longer renames its file. | по мере появления, а правка заголовка заметки больше не переименовывает её файл. |  | `src/wave5.json` |
+| ASAP | Как можно скорее |  | `src/bb-0.52-templates.json` |
 | Ask a follow-up | Задать уточняющий вопрос | thread-detail (text) | `src/wave3.json` |
 | Ask anything. | Спроси о чём угодно. | root-compose (text) | `core.json` |
 | Ask anything. @ to mention files or folders | Спроси о чем угодно. Введи @ для упоминания файлов или папок |  | `src/wave2-07.json` |
@@ -645,6 +647,7 @@
 | Browse plugins | Каталог плагинов | ToolsView, index (text, label) | `core.json` |
 | Browse skills | Каталог навыков | plugin skills (label) | `core.json` |
 | Browse the bb plugin API as an annotated map of the product. | Просматривай API плагинов bb как аннотированную карту продукта. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.50-plugins.json` |
+| Browse to the project folder, or edit the path directly. | Выбери папку проекта или измени путь вручную. |  | `src/bb-0.52-templates.json` |
 | Browse tracked GitHub repos, issues, and PRs | Просматривать отслеживаемые репозитории, задачи и PR на GitHub | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Browse, open, preview, or edit files and document vaults. | Просматривай, открывай, смотри и редактируй файлы и хранилища документов. | index, marketplace (description) | `src/bb-0.50.json` |
 | Browser | Браузер | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/wave2-01.json` |
@@ -702,6 +705,7 @@
 | Can't open this mic. Choose another. | Не удаётся открыть этот микрофон. Выбери другой. | MicrophonePreferences (text) | `src/bb-0.50.json` |
 | Can't reach | Нет связи | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Can't reach the gate | Нет связи со шлюзом |  | `src/bb-0.50-plugins.json` |
+| Can't reach this computer. Make sure bb is running there, then retry. | Нет связи с этим компьютером. Убедись, что там запущен bb, и повтори попытку. |  | `src/bb-0.52-templates.json` |
 | Can't reach this tab | Не удаётся открыть эту вкладку | BrowserTabDeck (title) | `src/bb-0.50.json` |
 | Cancel | Отмена | AddMachineDialog, ApplicationUrlDialogView, MachineRenameDialog +34 (text, label, tooltip) | `core.json` |
 | Cancel fork | Отменить форк |  | `src/batch1.json` |
@@ -1009,9 +1013,5 @@
 | Close tabs to the right | Закрыть вкладки справа | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
 | Close terminal find | Закрыть поиск в терминале | ThreadTerminalView (aria-label) | `src/bb-0.50.json` |
 | Close the active panel tab or terminal. | Закрыть активную вкладку панели или терминал. | app-command-metadata (text) | `src/wave2-02.json` |
-| Close the focused chat pane when more than one is open. | Закрыть область чата в фокусе, если открыто больше одной. | app-command-metadata (text) | `src/wave2-02.json` |
-| Close toast | Закрыть уведомление | plugin-frontend (text) | `src/bb-0.50.json` |
-| Close video preview | Закрыть превью видео | plugin-sdk-thread-members (text) | `src/bb-0.50.json` |
-| Close voice preferences | Закрыть настройки голоса | plugin-frontend (aria-label) | `src/bb-0.50.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

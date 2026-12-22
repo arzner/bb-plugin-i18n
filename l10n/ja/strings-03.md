@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| In 5 minutes | 5分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
+| In another project | 別のプロジェクト | plugin thread-list (text) | `src/bb-0.51-08.json` |
+| In context | コンテキスト内 | thread-detail (text) | `src/bb-0.51-03.json` |
+| In Progress | 進行中 | plugin tasks (in\_progress) | `src/bb-0.51-08.json` |
+| In progress | 進行中 | ServerMoveOverlayController, ToolsView, update-state (label) | `src/bb-0.51-03.json` |
+| in repository | リポジトリ内<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier repo: under the filter (#235) | `context.json` |
+| In Review | レビュー中 | plugin tasks (in\_review) | `src/bb-0.51-08.json` |
+| Inbox | 受信トレイ | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incident debug | インシデントのデバッグ | plugin skills (label) | `src/bb-0.51-03.json` |
+| Include a project directory | プロジェクトのディレクトリを含める | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Include hosts added in the future. Only macOS and Windows hosts are supported. | 今後追加されるホストも含めます。macOS と Windows のホストのみに対応しています。 | plugin keep-awake (description) | `src/bb-0.51-08.json` |
 | Included | 同梱 | plugin skills (label) | `src/bb-0.51-03.json` |
 | Included in plugin | プラグインに同梱 | plugin skills (text) | `src/bb-0.51-03.json` |
@@ -1006,14 +1016,5 @@
 | Paste | 貼り付け | ThreadTerminalView (text, label) | `src/bb-0.51-04.json` |
 | Paste code#state here | ここに code#state を貼り付け | plugin account-pool (placeholder) | `src/bb-0.52-03.json` |
 | Paste the address the browser ended on | ブラウザーが最後に表示したアドレスを貼り付け | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Paste the code | コードを貼り付け | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code Anthropic shows after you sign in: | サインイン後に Anthropic が表示するコードを貼り付けてください： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code here | ここにコードを貼り付け | AddMachineDialog (placeholder) | `src/bb-0.51-04.json` |
-| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | .env ファイルの内容を貼り付けます。同じ名前の既存の変数は置き換えられます。セクションを保存するまでは何も保存されません。 | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
-| Paste the key; bb sends it as Bearer | キーを貼り付けてください。bb は Bearer として送信します | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Pause automation | オートメーションを一時停止 | plugin automations (label) | `src/bb-0.52-03.json` |
-| Paused | 一時停止中 | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-04.json` |
-| Pausing | 一時停止しています | plugin-frontend, plugin git (text) | `src/bb-0.51-04.json` |
-| Pay as you go | 従量課金 | plugin provider-acp (label) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

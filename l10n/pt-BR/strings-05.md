@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sort | Ordenar | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
+| Sort by | Ordenar por | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
+| Sort field for the chronological organization. | Campo de ordenação da organização cronológica. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Sort order for the chronological sidebar organization. | Ordem da organização cronológica da barra lateral. | index (text) | `src/bb-0.51-06.json` |
+| Sort tasks | Ordenar tarefas | plugin tasks (mobileTitle) | `src/bb-0.51-10.json` |
+| Source | Origem | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
+| Source access denied. Check repository permissions. | Acesso à origem negado. Verifique as permissões do repositório. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source checkout | Cópia local do código-fonte | SettingsView (text) | `src/bb-0.51-06.json` |
+| Source checkout could not be determined | Não foi possível determinar a cópia local de origem | plugin storage-retention (description) | `src/bb-0.51-10.json` |
+| Source checkout path | Caminho da cópia local de origem | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Source code | Código-fonte | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
+| Source code, issues, and releases for the bb project. | Código-fonte, issues e versões do projeto bb. | SettingsView (description) | `src/bb-0.51-06.json` |
+| Source files in the file preview and plugin views. | Arquivos-fonte na prévia de arquivos e nas visualizações de plugins. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
+| Source not found. Check the marketplace listing. | Origem não encontrada. Verifique a listagem no marketplace. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source profile | Perfil de origem | SettingsView (aria-label) | `src/bb-0.51-06.json` |
+| Source unavailable. Try again. | Origem indisponível. Tente de novo. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Spawned agent | Agente criado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Spawning agent | Criando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Spawns a new worktree | Cria um novo worktree | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
@@ -185,6 +201,8 @@
 | Terminal received an invalid server message | O terminal recebeu uma mensagem inválida do servidor | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
 | Terminals | Terminais | SettingsView (title) | `src/bb-0.51-06.json` |
 | Test | Testar | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
+| Test commit messages | Testar as mensagens de commit |  | `src/bb-0.52-templates.json` |
+| Test thread titles | Testar os títulos das conversas |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | Testou uma conexão MCP | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | O TestFlight instala novas versões do app do bb. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | Testando uma conexão MCP | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -358,6 +376,7 @@
 | This composer is not ready yet. | Esta caixa de mensagem ainda não está pronta. | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | Esta caixa de mensagem não está na tela. | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | Este computador | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Este computador é o seu servidor do bb. Adicione notebooks ou máquinas na nuvem que se conectam a ele e rodam agentes. Gerencie as máquinas quando quiser em Ajustes \> Máquinas. |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Isto exclui o arquivo de segredo da conta. As conversas voltam ao login da máquina quando nenhuma outra conta do pool está disponível. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | This desktop app | Este app para desktop | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | This device | Este dispositivo | SettingsSidebar, SettingsView (text, label) | `src/bb-0.51-06.json` |

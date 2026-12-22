@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not scan this machine. | 無法掃描這台機器。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not send this response. Try again or stop the turn. | 無法傳送此回覆。請重試或停止本回合。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
+| Could not start the download. | 無法開始下載。 | plugin-frontend (description) | `src/bb-0.51-02.json` |
+| Could not stop this turn. Try again. | 無法停止本回合，請重試。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Couldn't cancel the move. | 無法取消遷移。 | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't cancel the scheduled bb update. | 無法取消已排程的 bb 更新。 | index (text) | `src/bb-0.51-02.json` |
 | Couldn't change automatic bb updates. | 無法變更 bb 自動更新設定。 | index (text) | `src/bb-0.51-02.json` |
@@ -399,6 +403,9 @@
 | Enter a variable name. | 請輸入變數名稱。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | 請輸入整數。 | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter 新增追問，在代理程式停止後執行。Command+Enter（Windows 和 Linux 上為 Ctrl+Enter）引導目前執行。 | SettingsView (description) | `src/bb-0.51-02.json` |
+| Enter an absolute path to the project folder. | 輸入專案資料夾的絕對路徑。 |  | `src/bb-0.52-templates.json` |
+| Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo. | 輸入專案資料夾的 Windows 絕對路徑，例如 C:\\Users\\me\\repo。 |  | `src/bb-0.52-templates.json` |
+| Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/... | 輸入專案資料夾的 WSL 絕對路徑，例如 /home/me/repo 或 /mnt/c/... |  | `src/bb-0.52-templates.json` |
 | Enter Anthropic API key | 輸入 Anthropic API 金鑰 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare account ID | 輸入 Cloudflare 帳號 ID | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare AI Gateway ID | 輸入 Cloudflare AI Gateway ID | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -549,11 +556,13 @@
 | Failed to delete skill. | 無法刪除技能。 | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | 無法刪除對話。 | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | 無法刪除對話。 | index (text) | `src/bb-0.51-02.json` |
+| Failed to disable plugin | 停用外掛失敗 |  | `src/bb-0.52-templates.json` |
 | Failed to edit | 編輯失敗 |  | `core.json` |
 | Failed to edit message | 無法編輯訊息 | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | 無法編輯已排入佇列的訊息 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | 無法編輯訊息 | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to edit the message. | 無法編輯訊息。 | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
+| Failed to enable plugin | 啟用外掛失敗 |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | 無法結束計畫模式。 | thread-detail (failureMessage) | `src/bb-0.51-03.json` |
 | Failed to fetch | 無法取得 |  | `src/bb-0.52-05.json` |
 | Failed to fork thread. | 無法分叉對話。 | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
@@ -1003,14 +1012,5 @@
 | Inspect and manage BB through the CLI. | 透過 CLI 檢查和管理 BB。 | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | 檢查機器儲存空間，並自動封存舊對話、將其移至冷儲存或刪除。 | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
 | Inspect or control the computers bb runs on. | 檢視或控制執行 bb 的電腦。 | index, marketplace (description) | `src/bb-0.51-03.json` |
-| Inspect storage and manage thread retention (JSON output) | 檢查儲存空間並管理對話保留（JSON 輸出） | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Install | 安裝 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
-| Install a compatible version. | 請安裝相容的版本。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install bb CLI skills | 安裝 bb CLI 技能 | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install date unavailable | 安裝日期無法使用 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from | 安裝來源 | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install from npm, a Git repository, or a local path. | 從 npm、Git 存放庫或本機路徑安裝。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from source | 從來源安裝 | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install link copied | 已複製安裝連結 | plugin connect (successMessage) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

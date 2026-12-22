@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sidebar footer actions moved into the More menu. | Die Aktionen der Fußzeile der Seitenleiste sind jetzt im Menü „Mehr“. | index (text) | `src/bb-0.50-04.json` |
+| Sidebar header plugin crashed | Plugin der Kopfzeile der Seitenleiste ist abgestürzt | index (text) | `src/bb-0.50-04.json` |
+| Sidebar navigation | Navigation der Seitenleiste | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.50-21.json` |
+| Sidebar navigation plugin crashed | Navigations-Plugin der Seitenleiste ist abgestürzt | index (text) | `src/bb-0.50-04.json` |
+| Sidebar pagination | Seitenweise Seitenleiste | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
+| Sidebar pane IDs must be unique | IDs der Seitenleisten-Bereiche müssen eindeutig sein | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
+| Sidebar plugin crashed | Plugin der Seitenleiste ist abgestürzt |  | `src/bb-0.50-13.json` |
+| Sidebar split sizes must be normalized | Die Größen der Seitenleisten-Aufteilung müssen normalisiert sein | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
+| Sidebar tab group keys must match their IDs | Schlüssel der Tab-Gruppen in der Seitenleiste müssen ihren IDs entsprechen | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
+| Sidebar tab groups must map one-to-one to panes | Tab-Gruppen der Seitenleiste müssen eins zu eins den Bereichen zugeordnet sein | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
+| Sidebar thread list | Thread-Liste der Seitenleiste | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.50-21.json` |
+| Sign in | Anmelden | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.50-16.json` |
+| Sign in again | Erneut anmelden | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.50-27.json` |
+| Sign in again from the app | Melde dich in der App erneut an | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Sign in again… | Erneut anmelden… | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Sign in another device | Anderes Gerät anmelden | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
 | Sign in at claude.ai, then paste the code from the final page. | Melde dich bei claude.ai an und füge dann den Code von der letzten Seite ein. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | Sign in other browsers, phones and computers to this bb. | Andere Browser, Handys und Computer bei diesem bb anmelden. | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
 | Sign in to | Anmelden bei | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.50-16.json` |
@@ -320,6 +336,8 @@
 | Terminals unavailable. | Terminals nicht verfügbar. |  | `src/bb-0.50-14.json` |
 | Test | Testen | SettingsView, plugin mcp-gateway (text) | `src/bb-0.50-21.json` |
 | Test \& add | Testen \& hinzufügen |  | `src/bb-0.50-14.json` |
+| Test commit messages | Commit-Nachrichten testen |  | `src/bb-0.52-templates.json` |
+| Test thread titles | Thread-Titel testen |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | MCP-Verbindung getestet | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight installiert neue Versionen der bb-App. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | Teste MCP-Verbindung | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -530,6 +548,7 @@
 | This composer is not ready yet. | Dieses Eingabefeld ist noch nicht bereit. | thread-and-compose (text) | `src/bb-0.50-17.json` |
 | This composer isn't on screen. | Dieses Eingabefeld ist nicht auf dem Bildschirm. | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | This computer | Dieser Computer | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Dieser Computer ist dein bb-Server. Füge Laptops oder Cloud-Rechner hinzu, die sich mit ihm verbinden und Agents ausführen. Rechner verwaltest du jederzeit unter Einstellungen \> Rechner. |  | `src/bb-0.52-templates.json` |
 | This connection method is not installed. Choose another method above. | Diese Verbindungsart ist nicht installiert. Wähle oben eine andere. |  | `src/bb-0.50-01.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Dadurch wird die Secret-Datei des Kontos gelöscht. Threads greifen auf die Anmeldung ihres Rechners zurück, wenn kein anderes Konto im Pool verfügbar ist. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | This desktop app | Diese Desktop-App | plugin push-notifications (text) | `src/bb-0.50-32.json` |
@@ -989,24 +1008,5 @@
 | Used for prompt voice input. | Wird für die Spracheingabe von Prompts verwendet. | SettingsView (text) | `src/bb-0.50-21.json` |
 | used just now | gerade eben verwendet |  | `core.json` |
 | User | Nutzer | plugin skills, thread-detail (text) | `src/bb-0.50-26.json` |
-| User answer requested | Antwort des Nutzers angefordert | thread-detail (text) | `src/bb-0.50-23.json` |
-| User commands | Benutzerbefehle | plugin-frontend (user-command) | `src/bb-0.50-17.json` |
-| User decided | Vom Nutzer entschieden |  | `src/bb-0.50-14.json` |
-| User messages | Nachrichten des Nutzers |  | `src/bb-0.50-14.json` |
-| using a terminal? | lieber im Terminal? |  | `src/bb-0.50-14.json` |
-| Using the parent Account Pooler | Übergeordneter Account Pooler wird verwendet | plugin account-pool (label) | `src/bb-0.50-27.json` |
-| Utilities | Hilfsmittel | marketplace (displayName) | `src/bb-0.50-26.json` |
-| Value | Wert | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.50-18.json` |
-| Value copied | Wert kopiert | plugin git, thread-detail (successMessage) | `src/bb-0.50-18.json` |
-| Variable | *same as English* |  | `src/bb-0.50-14.json` |
-| Variable name already exists. | Der Variablenname existiert bereits. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
-| Vault | *same as English* | plugin docs (aria-label) | `src/bb-0.50-29.json` |
-| Vault host | Vault-Host | plugin docs (aria-label) | `src/bb-0.50-29.json` |
-| Verifying the debounce once more. | Debounce wird noch einmal geprüft. |  | `src/bb-0.50-14.json` |
-| Version | *same as English* | SettingsView, ToolsView, plugin plugin-api-docs (text, label) | `src/bb-0.50-22.json` |
-| Video | *same as English* | ToolsView, thread-detail (label, text) | `src/bb-0.50-26.json` |
-| Video editor | Videoeditor | thread-detail (title) | `src/bb-0.50-26.json` |
-| View all | Alle anzeigen | ToolsView (text) | `src/bb-0.50-26.json` |
-| View details | Details ansehen | PluginNotificationDescription, SettingsView, ToolsView +1 (text, openTooltip) | `src/bb-0.50-22.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -16,6 +16,7 @@
 | (offline) | (sin conexión) | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (no disponible) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (tú) | plugin github (text) | `src/bb-0.51-07.json` |
+| .markdown, .md, .mdx files | Archivos .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .pdf files | Archivos .pdf |  | `src/bb-0.51-12.json` |
 | 1 attachment | 1 adjunto | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
 | 1 day | 1 día | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -303,6 +304,7 @@
 | Arrow left | Flecha izquierda | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow right | Flecha derecha | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow up | Flecha arriba | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
+| ASAP | Lo antes posible |  | `src/bb-0.52-templates.json` |
 | Ask a follow-up | Haz una pregunta de seguimiento | thread-detail (text) | `src/bb-0.51-01.json` |
 | Ask anything. | Pregunta lo que quieras. | root-compose (text) | `src/bb-0.51-01.json` |
 | Ask anything. @ to mention files or folders | Pregunta lo que quieras. @ para mencionar archivos o carpetas |  | `core.json` |
@@ -492,6 +494,7 @@
 | Browse plugins | Explorar plugins | ToolsView, index (text, label) | `src/bb-0.51-01.json` |
 | Browse skills | Explorar habilidades | plugin skills (label) | `src/bb-0.51-01.json` |
 | Browse the bb plugin API as an annotated map of the product. | Explora la API de plugins de bb como un mapa anotado del producto. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-08.json` |
+| Browse to the project folder, or edit the path directly. | Busca la carpeta del proyecto o edita la ruta directamente. |  | `src/bb-0.52-templates.json` |
 | Browse tracked GitHub repos, issues, and PRs | Explorar los repositorios, incidencias y PR de GitHub que sigues | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Browse, open, preview, or edit files and document vaults. | Explora, abre, previsualiza o edita archivos y bóvedas de documentos. | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | Navegador | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
@@ -533,6 +536,7 @@
 | Can replace the thread composer; configured in Appearance. | Puede reemplazar el cuadro de mensaje del hilo; se configura en Apariencia. | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can't open this mic. Choose another. | No se puede abrir este micrófono. Elige otro. | MicrophonePreferences (text) | `src/bb-0.51-01.json` |
 | Can't reach | Sin conexión | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Can't reach this computer. Make sure bb is running there, then retry. | No se puede conectar con este equipo. Asegúrate de que bb se esté ejecutando allí y vuelve a intentarlo. |  | `src/bb-0.52-templates.json` |
 | Can't reach this tab | No se puede acceder a esta pestaña | BrowserTabDeck (title) | `src/bb-0.51-01.json` |
 | Cancel | Cancelar | AddMachineDialog, ApplicationUrlDialogView, MachineRenameDialog +34 (text, label, tooltip) | `src/bb-0.51-01.json` |
 | Cancel move | Cancelar traslado | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -1013,9 +1017,5 @@
 | Could not save — unsaved changes | No se pudo guardar: hay cambios sin guardar | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
 | Could not scan this machine. | No se pudo escanear esta máquina. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | No se pudo enviar esta respuesta. Inténtalo de nuevo o detén el turno. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
-| Could not start the download. | No se pudo iniciar la descarga. | plugin-frontend (description) | `src/bb-0.51-02.json` |
-| Could not stop this turn. Try again. | No se pudo detener este turno. Inténtalo de nuevo. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
-| Couldn't cancel the move. | No se pudo cancelar el traslado. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
-| Couldn't cancel the scheduled bb update. | No se pudo cancelar la actualización programada de bb. | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

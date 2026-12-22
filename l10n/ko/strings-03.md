@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Inspect storage and manage thread retention (JSON output) | 저장 공간 확인 및 스레드 보존 관리(JSON 출력) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Install | 설치 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
+| Install a compatible version. | 호환되는 버전을 설치하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install bb CLI skills | bb CLI 스킬 설치 | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install date unavailable | 설치 날짜를 알 수 없음 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install from | 설치 위치: | ToolsView (label) | `src/bb-0.51-03.json` |
+| Install from npm, a Git repository, or a local path. | npm, Git 리포지토리 또는 로컬 경로에서 설치합니다. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Install from source | 소스에서 설치 | ToolsView (label) | `src/bb-0.51-03.json` |
+| Install link copied | 설치 링크 복사됨 | plugin connect (successMessage) | `src/bb-0.52-04.json` |
 | Install Tailscale | Tailscale 설치 | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Install Tailscale on the machine running this bb server, then sign in. | 이 bb 서버를 실행하는 머신에 Tailscale을 설치한 다음 로그인하세요. | plugin tailscale (body) | `src/bb-0.51-09.json` |
 | Install Tailscale on this server's machine to reach bb over your tailnet | tailnet으로 bb에 접속하려면 이 서버 머신에 Tailscale을 설치하세요 | plugin tailscale (message) | `src/bb-0.51-11.json` |
@@ -1007,14 +1016,5 @@
 | Personal actions | ‘개인’ 섹션 작업 |  | `core.json` |
 | Personal folder | 개인 폴더 | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
 | Personal workspace | 개인 작업 영역 |  | `src/bb-0.51-09.json` |
-| Personalize how bb looks and feels. | bb의 모양과 느낌을 내 취향에 맞춥니다. | index, marketplace (description) | `src/bb-0.51-05.json` |
-| Phases | 단계 | plugin workflows (text) | `src/bb-0.51-09.json` |
-| Phone paired | 휴대폰 페어링됨 | plugin connect (text) | `src/bb-0.52-04.json` |
-| Pi provider | Pi 공급자 | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Pi run failed | Pi 실행 실패 |  | `src/bb-0.52-notices.json` |
-| Pi run interrupted unexpectedly; no automatic resume was attempted | Pi 실행이 예기치 않게 중단됨. 자동 재개를 시도하지 않음 |  | `src/bb-0.52-notices.json` |
-| Pick a different destination, or use the existing-folder option to point at what's already there. | 다른 대상을 고르거나 기존 폴더 옵션으로 이미 있는 폴더를 지정하세요. | root-compose (text) | `src/bb-0.51-05.json` |
-| Pick a time in the future. | 미래 시간을 선택하세요. | plugin-frontend (text) | `src/bb-0.51-05.json` |
-| Pick a time within the next year. | 1년 이내의 시간을 선택하세요. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -29,6 +29,7 @@
 | . The old "Show Git changes and Commit button" setting is now | . Die alte Einstellung „Show Git changes and Commit button“ ist jetzt |  | `src/bb-0.50-05.json` |
 | . The old members keep working, and the plugin build warns with the replacement. | . Die alten Member funktionieren weiter, und der Plugin-Build warnt mit dem Ersatz. |  | `src/bb-0.50-05.json` |
 | .markdown files | .markdown-Dateien |  | `src/bb-0.50-05.json` |
+| .markdown, .md, .mdx files | Dateien .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .md files | .md-Dateien |  | `src/bb-0.50-05.json` |
 | .mdx files | .mdx-Dateien |  | `src/bb-0.50-05.json` |
 | .pdf files | .pdf-Dateien |  | `src/bb-0.50-05.json` |
@@ -388,6 +389,7 @@
 | Arrow right | Pfeil nach rechts | ThreadTerminalView (label) | `src/bb-0.50-24.json` |
 | Arrow up | Pfeil nach oben | ThreadTerminalView (label) | `src/bb-0.50-24.json` |
 | as they happen, and editing a note's heading no longer renames its file. | sobald sie entstehen, und das Bearbeiten der Überschrift einer Notiz benennt ihre Datei nicht mehr um. |  | `src/bb-0.50-06.json` |
+| ASAP | So bald wie möglich |  | `src/bb-0.52-templates.json` |
 | Ask a follow-up | Nachfrage stellen | thread-detail (text) | `src/bb-0.50-22.json` |
 | Ask anything. | Frag irgendwas. | root-compose (text) | `src/bb-0.50-16.json` |
 | Ask anything. @ to mention files or folders | Frag irgendwas. @, um Dateien oder Ordner zu erwähnen |  | `src/bb-0.50-06.json` |
@@ -614,6 +616,7 @@
 | Browse plugins | Plugins durchstöbern | ToolsView, index (text, label) | `src/bb-0.50-26.json` |
 | Browse skills | Skills durchsuchen | plugin skills (label) | `src/bb-0.50-02.json` |
 | Browse the bb plugin API as an annotated map of the product. | Durchstöbere die Plugin-API von bb als kommentierte Karte des Produkts. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.50-27.json` |
+| Browse to the project folder, or edit the path directly. | Navigiere zum Projektordner oder bearbeite den Pfad direkt. |  | `src/bb-0.52-templates.json` |
 | Browse tracked GitHub repos, issues, and PRs | Verfolgte GitHub-Repositorys, -Issues und -PRs durchstöbern | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Browse, open, preview, or edit files and document vaults. | Dateien und Dokumentablagen durchsuchen, öffnen, anzeigen oder bearbeiten. | index, marketplace (description) | `src/bb-0.50-04.json` |
 | Browser | *same as English* | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.50-05.json` |
@@ -665,6 +668,7 @@
 | Can't open this mic. Choose another. | Dieses Mikrofon lässt sich nicht öffnen. Wähle ein anderes. | MicrophonePreferences (text) | `src/bb-0.50-15.json` |
 | Can't reach | Nicht erreichbar | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Can't reach the gate | Das Gate ist nicht erreichbar |  | `src/bb-0.50-28.json` |
+| Can't reach this computer. Make sure bb is running there, then retry. | Dieser Computer ist nicht erreichbar. Prüfe, ob bb dort läuft, und versuche es erneut. |  | `src/bb-0.52-templates.json` |
 | Can't reach this tab | Dieser Tab ist nicht erreichbar | BrowserTabDeck (title) | `src/bb-0.50-01.json` |
 | Cancel | Abbrechen | AddMachineDialog, ApplicationUrlDialogView, MachineRenameDialog +34 (text, label, tooltip) | `src/bb-0.50-01.json` |
 | Cancel fork | Forken abbrechen |  | `src/bb-0.50-06.json` |
@@ -1008,9 +1012,5 @@
 | Codex threads route through these ChatGPT accounts. | Codex-Threads laufen über diese ChatGPT-Konten. | plugin account-pool (description) | `src/bb-0.50-27.json` |
 | Codex token exchange returned an invalid response. Start again. | Der Codex-Token-Austausch hat eine ungültige Antwort zurückgegeben. Beginne neu. | plugin account-pool (message) | `src/bb-0.50-35.json` |
 | Codex update available | Codex-Update verfügbar |  | `src/bb-0.50-07.json` |
-| Codex upstream base URL | Upstream-Basis-URL für Codex |  | `src/bb-0.50-27.json` |
-| Codex user code | Codex-Nutzercode | plugin account-pool (aria-label) | `src/bb-0.50-27.json` |
-| Codex, Claude Code and Pi updates available | Updates für Codex, Claude Code und Pi verfügbar |  | `src/bb-0.50-07.json` |
-| Codex: Loading models... | Codex: Modelle werden geladen… |  | `src/bb-0.50-07.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

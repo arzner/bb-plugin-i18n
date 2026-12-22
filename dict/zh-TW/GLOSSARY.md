@@ -1076,3 +1076,16 @@ otherwise (#102).
 | &lt;time&gt; elapsed / &lt;time&gt; total (a run's time in the plugin's panel, bb's "1m 34s" as written) | 已執行 1m 34s while it runs, 共耗時 1m 34s once it is over; where the time comes first (no agent yet) the word follows in parentheses after bb's space: 1m 34s （已執行）, 1m 34s （共耗時） |
 | not started (a phase's count before its first agent) | 未開始 |
 | a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase with agents, is 其他工作 |
+
+## Settings, the Plugins page, machines, the server's move (#273)
+
+| English | zh-TW |
+|---|---|
+| cookies (the BB browser's import, with a count) | Cookie，量詞「個」：「匯入 {n} 個 Cookie」、「已略過 {n} 個」 |
+| old server copy | 舊伺服器副本 |
+| switch over / take over (the server's move) | 切換到、接手：「所有機器和應用程式正在切換到 {name}。」 |
+| version range | 版本範圍 |
+| rolled back | 已復原：「更新到 1.2.0 失敗，已復原。」 |
+| screenshot, avatar | 螢幕截圖、大頭貼 |
+| authorization code | 授權碼 |
+| log (a provider CLI's setup or update log) | 設定記錄、更新記錄 |

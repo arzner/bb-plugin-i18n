@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sign in at claude.ai, then paste the code from the final page. | claude.ai でサインインし、最後のページに表示されたコードを貼り付けてください。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Sign in other browsers, phones and computers to this bb. | 他のブラウザー、スマートフォン、コンピューターをこの bb にサインインさせます。 | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
+| Sign in to | サインイン先： | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.51-05.json` |
+| Sign in to bb Connect again… | bb Connect に再度サインイン… | index (unauthorized) | `src/bb-0.51-05.json` |
+| Sign in to bb Connect… | bb Connect にサインイン… | index (no-credential) | `src/bb-0.51-05.json` |
+| Sign in to Claude | Claude にサインイン | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Sign in to Codex | Codex にサインイン | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | サインインして、この bb を getbb.app のアカウントに関連付けます。リモートアクセスや、タイトルとコミットメッセージの生成などのホスト型サービスで使われます。 | plugin bb-account (text) | `src/bb-0.51-09.json` |
+| Sign in to Tailscale | Tailscale にサインイン | plugin tailscale (title) | `src/bb-0.51-09.json` |
+| Sign in to Tailscale on the machine running this bb server. | この bb サーバーを実行しているマシンで Tailscale にサインインしてください。 | plugin tailscale (body) | `src/bb-0.51-09.json` |
+| Sign in to this bb | この bb にサインイン | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Sign in to your bb account | bb アカウントにサインイン | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
+| Sign in to your bb account to use bb connect | bb connect を使うには bb アカウントにサインインしてください |  | `src/bb-0.51-11.json` |
+| Sign in with browser (recommended) | ブラウザーでサインイン（推奨） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Sign in with device code (when signing in from another device) | デバイスコードでサインイン（別のデバイスからサインインする場合） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Sign out | サインアウト | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-09.json` |
 | Sign out of | サインアウト： | plugin bb-harness (text) | `src/bb-0.52-03.json` |
 | Sign out of a connection's server and delete the stored token | 接続先サーバーからサインアウトし、保存されたトークンを削除 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Sign out of your bb account? | bb アカウントからサインアウトしますか？ | plugin bb-account (text) | `src/bb-0.51-09.json` |
@@ -246,6 +262,8 @@
 | Terminal received an invalid server message | ターミナルが無効なサーバーメッセージを受信しました | ThreadTerminalView (text) | `src/bb-0.51-05.json` |
 | Terminals | ターミナル | SettingsView (title) | `src/bb-0.51-05.json` |
 | Test | テスト | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
+| Test commit messages | コミットメッセージをテスト |  | `src/bb-0.52-templates.json` |
+| Test thread titles | スレッドタイトルをテスト |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | MCP 接続をテストしました | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight が bb アプリの新しいバージョンをインストールします。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | MCP 接続をテスト中 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -419,6 +437,7 @@
 | This composer is not ready yet. | この入力欄はまだ準備ができていません。 | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | この入力欄は画面に表示されていません。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | このコンピューター | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | このコンピューターが bb サーバーです。ノートPCやクラウドマシンを追加すると、このサーバーに接続してエージェントを実行します。マシンは「設定 \> マシン」でいつでも管理できます。 |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | アカウントのシークレットファイルを削除します。プール内にほかに使えるアカウントがない場合、スレッドはマシンのログインに戻ります。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | This desktop app | このデスクトップアプリ | plugin push-notifications (text) | `src/bb-0.51-09.json` |
 | This device | このデバイス | SettingsSidebar, SettingsView (text, label) | `src/bb-0.51-06.json` |
@@ -989,24 +1008,5 @@
 | Your enabled plugins are running again. | 有効にしたプラグインが再び実行されています。 | index (description) | `src/bb-0.51-06.json` |
 | Your message edit is in the composer | メッセージの編集内容は入力欄にあります | thread-detail (text) | `src/bb-0.51-06.json` |
 | Your messages | 自分のメッセージ | ThreadOutline (label) | `src/bb-0.51-06.json` |
-| Your phone reaches bb over the same routes as your machines. | スマートフォンは、マシンと同じルートで bb に接続します。 | AddMachineDialog (text) | `src/bb-0.51-06.json` |
-| Your provider subscription usage. | プロバイダーのサブスクリプションの使用量。 | plugin provider-usage (text) | `src/bb-0.51-09.json` |
-| Your queued message edit is in the composer | キュー内のメッセージの編集内容は入力欄にあります | thread-detail (text) | `src/bb-0.51-06.json` |
-| Your threads, settings and plugin data move to | スレッド、設定、プラグインのデータの移行先： | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
-| You’re running a newer build than the latest published release | 最新の公開リリースより新しいビルドを実行しています |  | `src/bb-0.51-06.json` |
-| You’re up to date | 最新の状態です |  | `src/bb-0.51-06.json` |
-| Zoom | ズーム | DesktopZoomToolbar (aria-label) | `src/bb-0.51-06.json` |
-| Zoom in | ズームイン | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-06.json` |
-| Zoom out | ズームアウト | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-06.json` |
-| · attached | · 関連付け済み | plugin tasks (text) | `src/bb-0.51-09.json` |
-| · forwards to | · 転送先： | plugin tailscale (text) | `src/bb-0.51-09.json` |
-| · locked | · ロック済み | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
-| · provisioning failed | · プロビジョニングに失敗 | ThreadInfoEntries (text) | `src/bb-0.51-07.json` |
-| · prunable | · 削除可能 | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
-| · refreshing… | · 更新中… | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| — bb keeps retrying, and remote access starts once it does. | — bb は再試行を続け、成功するとリモートアクセスを開始します。 | plugin connect (tail) | `src/bb-0.52-03.json` |
-| — check which account this bb uses under bb account. | — この bb が使っているアカウントを bb account で確認してください。 | plugin connect (tail) | `src/bb-0.52-03.json` |
-| — check your connection, then try again. | — 接続を確認してから、もう一度お試しください。 | plugin connect (tail) | `src/bb-0.52-03.json` |
-| — each code works once. | — コードはそれぞれ1回だけ使えます。 | plugin connect (tail) | `src/bb-0.52-03.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

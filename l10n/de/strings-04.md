@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Mergeable | Mergebar |  | `src/bb-0.50-09.json` |
+| MERGED | GEMERGT | plugin github (merged) | `src/bb-0.50-31.json` |
+| Merged | Gemergt | plugin github-pr-status, plugin tasks, plugin theme-preview (text, label) | `src/bb-0.50-31.json` |
+| merged | gemergt<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:merged stays as bb wrote it | `context.json` |
+| Merged Pull Request | Gemergter Pull Request |  | `src/bb-0.50-09.json` |
+| Merging pull request | Pull Request wird gemergt | plugin github-pr-status (merge) | `src/bb-0.50-30.json` |
+| Mermaid diagram | Mermaid-Diagramm | thread-detail (aria-label, text) | `src/bb-0.50-23.json` |
+| Message | Nachricht | ThreadOutline (text) | `src/bb-0.50-23.json` |
+| Message actions | Nachrichtenaktionen | plugin plugin-api-docs, thread-detail (aria-label, mobileTitle, title) | `src/bb-0.50-18.json` |
+| Message from | Nachricht von | thread-detail (text) | `src/bb-0.50-23.json` |
 | Message from Agent | Nachricht vom Agent |  | `src/bb-0.50-09.json` |
 | Message link copied | Nachrichtenlink kopiert | thread-detail (text) | `src/bb-0.50-23.json` |
 | Message metadata | Metadaten der Nachricht | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.50-18.json` |
@@ -975,6 +985,7 @@
 | Project ids whose rows are collapsed. | IDs der Projekte, deren Zeilen eingeklappt sind. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Project information | Projektinformationen | ProjectDetailSettingsView (title) | `src/bb-0.50-18.json` |
 | Project name | Projektname | plugin thread-list (label) | `src/bb-0.50-35.json` |
+| Project name cannot be empty. | Der Projektname darf nicht leer sein. |  | `src/bb-0.52-templates.json` |
 | Project name: | Projektname: | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
 | Project path | Projektpfad | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.50-18.json` |
 | Project path must be an absolute path. | Der Projektpfad muss ein absoluter Pfad sein. | index (text) | `src/bb-0.50-03.json` |
@@ -1003,15 +1014,5 @@
 | Prompt mode | Prompt-Modus |  | `src/bb-0.50-11.json` |
 | Prompt preview | Prompt-Vorschau | plugin prompt-library (aria-label) | `src/bb-0.50-31.json` |
 | Prompt required | Prompt erforderlich | plugin automations (text) | `src/bb-0.50-28.json` |
-| Prompt title | Prompt-Titel | plugin prompt-library (aria-label) | `src/bb-0.50-31.json` |
-| Prompts | *same as English* | plugin prompt-library (aria-label) | `src/bb-0.50-31.json` |
-| Prompts… | *same as English* | plugin prompt-library (label) | `src/bb-0.50-31.json` |
-| Properties | Eigenschaften | plugin tasks (text) | `src/bb-0.50-34.json` |
-| Proposed deletion | Vorgeschlagene Löschung | plugin docs (text) | `src/bb-0.50-29.json` |
-| Protect credentials or prevent unsafe code. | Zugangsdaten schützen oder unsicheren Code verhindern. | index, marketplace (description) | `src/bb-0.50-04.json` |
-| Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older | Protokollgeneration: auto prüft den Server, modern ist 2026-07-28, legacy ist 2025-11-25 und älter | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
-| Prototyping lab | Prototyping-Labor | thread-detail (title) | `src/bb-0.50-25.json` |
-| Provider | Anbieter | ProjectDetailSettingsView, index, plugin account-pool +19 (text, label) | `src/bb-0.50-18.json` |
-| Provider authorization failed | Autorisierung beim Anbieter fehlgeschlagen |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

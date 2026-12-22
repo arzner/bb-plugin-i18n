@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sort | 정렬 | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
+| Sort by | 정렬 기준 | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
+| Sort field for the chronological organization. | 시간순 구성의 정렬 기준 필드입니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
+| Sort order for the chronological sidebar organization. | 시간순 사이드바 구성의 정렬 순서입니다. | index (text) | `src/bb-0.51-06.json` |
+| Sort tasks | 작업 정렬 | plugin tasks (mobileTitle) | `src/bb-0.51-10.json` |
+| Source | 소스 | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
+| Source access denied. Check repository permissions. | 소스 액세스가 거부되었습니다. 리포지토리 권한을 확인하세요. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source checkout | 소스 작업 사본 | SettingsView (text) | `src/bb-0.51-06.json` |
+| Source checkout could not be determined | 소스 작업 사본을 확인할 수 없습니다 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
+| Source checkout path | 소스 작업 사본 경로 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Source code | 소스 코드 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
+| Source code, issues, and releases for the bb project. | bb 프로젝트의 소스 코드, 이슈, 릴리스입니다. | SettingsView (description) | `src/bb-0.51-06.json` |
+| Source files in the file preview and plugin views. | 파일 미리 보기와 플러그인 보기에 표시되는 소스 파일입니다. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
+| Source not found. Check the marketplace listing. | 소스를 찾을 수 없습니다. 마켓플레이스 등록 정보를 확인하세요. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source profile | 원본 프로필 | SettingsView (aria-label) | `src/bb-0.51-06.json` |
+| Source unavailable. Try again. | 소스를 사용할 수 없습니다. 다시 시도하세요. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Spawned agent | 에이전트 생성함 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
 | Spawning agent | 에이전트 생성 중 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Spawns a new worktree | 새 워크트리 생성 | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
@@ -185,6 +201,8 @@
 | Terminal received an invalid server message | 터미널이 잘못된 서버 메시지를 받았습니다 | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
 | Terminals | 터미널 | SettingsView (title) | `src/bb-0.51-06.json` |
 | Test | 테스트 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
+| Test commit messages | 커밋 메시지 테스트 |  | `src/bb-0.52-templates.json` |
+| Test thread titles | 스레드 제목 테스트 |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | MCP 연결 테스트함 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight가 bb 앱의 새 버전을 설치합니다. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | MCP 연결 테스트 중 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -358,6 +376,7 @@
 | This composer is not ready yet. | 이 입력창은 아직 준비되지 않았습니다. | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | 이 입력창이 화면에 없습니다. | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | 이 컴퓨터 | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | 이 컴퓨터가 bb 서버입니다. 노트북이나 클라우드 머신을 추가하면 이 서버에 연결해 에이전트를 실행합니다. 머신은 언제든지 설정 \> 머신에서 관리할 수 있습니다. |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | 계정의 시크릿 파일을 삭제합니다. 풀에 사용할 수 있는 다른 계정이 없으면 스레드는 머신 로그인으로 돌아갑니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | This desktop app | 이 데스크톱 앱 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | This device | 이 기기 | SettingsSidebar, SettingsView (text, label) | `src/bb-0.51-06.json` |

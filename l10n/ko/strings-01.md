@@ -16,6 +16,7 @@
 | (offline) | (오프라인) | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (사용할 수 없음) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (나) | plugin github (text) | `src/bb-0.51-07.json` |
+| .markdown, .md, .mdx files | .markdown, .md, .mdx 파일 |  | `src/bb-0.52-templates.json` |
 | .pdf files | .pdf 파일 |  | `src/bb-0.51-12.json` |
 | 1 attachment | 첨부 파일 1개 | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
 | 1 day | 1일 | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -302,6 +303,7 @@
 | Arrow left | 왼쪽 화살표 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow right | 오른쪽 화살표 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow up | 위쪽 화살표 | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
+| ASAP | 가능한 한 빨리 |  | `src/bb-0.52-templates.json` |
 | Ask a follow-up | 후속 질문하기 | thread-detail (text) | `src/bb-0.51-01.json` |
 | Ask anything. | 무엇이든 물어보세요. | root-compose (text) | `src/bb-0.51-01.json` |
 | Ask anything. @ to mention files or folders | 무엇이든 물어보세요. @로 파일이나 폴더 멘션 |  | `core.json` |
@@ -490,6 +492,7 @@
 | Browse plugins | 플러그인 찾아보기 | ToolsView, index (text, label) | `src/bb-0.51-01.json` |
 | Browse skills | 스킬 찾아보기 | plugin skills (label) | `src/bb-0.51-01.json` |
 | Browse the bb plugin API as an annotated map of the product. | bb 플러그인 API를 주석이 달린 제품 지도로 살펴봅니다. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-08.json` |
+| Browse to the project folder, or edit the path directly. | 프로젝트 폴더를 찾아보거나 경로를 직접 수정하세요. |  | `src/bb-0.52-templates.json` |
 | Browse tracked GitHub repos, issues, and PRs | 추적 중인 GitHub 리포지토리, 이슈, PR 찾아보기 | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Browse, open, preview, or edit files and document vaults. | 파일과 문서 보관소를 찾아보고, 열고, 미리 보고, 편집합니다. | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | 브라우저 | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
@@ -531,6 +534,7 @@
 | Can replace the thread composer; configured in Appearance. | 스레드 입력창을 대체할 수 있습니다. 모양에서 설정합니다. | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can't open this mic. Choose another. | 이 마이크를 열 수 없습니다. 다른 마이크를 선택하세요. | MicrophonePreferences (text) | `src/bb-0.51-01.json` |
 | Can't reach | 연결할 수 없음 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Can't reach this computer. Make sure bb is running there, then retry. | 이 컴퓨터에 연결할 수 없습니다. 그곳에서 bb가 실행 중인지 확인한 다음 다시 시도하세요. |  | `src/bb-0.52-templates.json` |
 | Can't reach this tab | 이 탭에 연결할 수 없음 | BrowserTabDeck (title) | `src/bb-0.51-01.json` |
 | Cancel | 취소 | AddMachineDialog, ApplicationUrlDialogView, MachineRenameDialog +34 (text, label, tooltip) | `src/bb-0.51-01.json` |
 | Cancel move | 이전 취소 | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -1009,9 +1013,5 @@
 | Could not save the name. Try again. | 이름을 저장할 수 없습니다. 다시 시도하세요. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
 | Could not save this setting | 이 설정을 저장할 수 없습니다 | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not save — unsaved changes | 저장할 수 없음 — 저장하지 않은 변경 사항 | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
-| Could not scan this machine. | 이 머신을 스캔할 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not send this response. Try again or stop the turn. | 이 응답을 보낼 수 없습니다. 다시 시도하거나 턴을 중지하세요. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
-| Could not start the download. | 다운로드를 시작할 수 없습니다. | plugin-frontend (description) | `src/bb-0.51-02.json` |
-| Could not stop this turn. Try again. | 이 턴을 중지할 수 없습니다. 다시 시도하세요. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

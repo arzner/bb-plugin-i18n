@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4895 |
+| translated | 4914 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 392 |
+| templates | 541 |
 | hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not stop this turn. Try again. |
-| [2](strings-02.md) | Couldn't cancel the move. | Install link copied |
-| [3](strings-03.md) | Install Tailscale | Pick a time within the next year. |
-| [4](strings-04.md) | Pick an environment | Source unavailable. Try again. |
-| [5](strings-05.md) | Spawned agent | ⚡ agent |
+| [1](strings-01.md) | % left | Could not save — unsaved changes |
+| [2](strings-02.md) | Could not scan this machine. | Inspect or control the computers bb runs… |
+| [3](strings-03.md) | Inspect storage and manage thread retent… | Personal workspace |
+| [4](strings-04.md) | Personalize how bb looks and feels. | Soothing pastel — Latte light, Mocha dar… |
+| [5](strings-05.md) | Sort | ⚡ agent |
 
 ## Templates
 
@@ -480,6 +480,155 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Thread details: `{name}` | 스레드 세부 정보: `{name}` |
 | Thread: `{name}` | 스레드: `{name}` |
 | `{n}`+ results | 결과 `{n}`개 이상 |
+| A compatible update to `{name}` is still available. Retry when you’re ready. | `{name}` 버전의 호환 업데이트를 계속 사용할 수 있습니다. 준비되면 다시 시도하세요. |
+| Abandon only if `{name}` isn't running the server. If it already took over, two servers will run with the same data. | `{name}`에서 서버가 실행되고 있지 않을 때만 이전을 중단하세요. 이미 그쪽으로 넘어갔다면 서버 두 개가 같은 데이터로 실행됩니다. |
+| Actions for `{n}` threads | 스레드 `{n}`개 작업 |
+| All `{n}` machines are offline. | 머신 `{n}`대가 모두 오프라인입니다. |
+| Allow Full Disk Access for `{name}` | `{name}`에 전체 디스크 접근 권한 허용 |
+| Already installed for use outside bb at `{name}`, by npm. | bb 밖에서 사용할 수 있도록 npm으로 이미 설치됨: `{name}` |
+| Also listed in `{name}` | 다른 마켓플레이스에도 등록됨: `{name}` |
+| Also published in `{name}` | 다른 마켓플레이스에도 게시됨: `{name}` |
+| Another bb at `{name}` comes first on your PATH. Remove it to install this one. | PATH에서 다른 bb가 먼저 발견됩니다: `{name}`. 이 bb를 설치하려면 그 bb를 제거하세요. |
+| Another plugin with the ID “`{name}`” is installed from `{name2}`. Remove it to install this one. | ID가 “`{name}`”인 다른 플러그인이 설치되어 있습니다(출처: `{name2}`). 이 플러그인을 설치하려면 그 플러그인을 제거하세요. |
+| Browse {label} plugins | “{label}” 카테고리 플러그인 둘러보기 |
+| Browse to the project folder on `{name}`, or edit the path directly. | `{name}`의 프로젝트 폴더를 찾아보거나 경로를 직접 수정하세요. |
+| Can't import from `{name}` | `{name}`에서 가져올 수 없음 |
+| Can't reach `{name}`. Make sure bb is running there, then retry. | `{name}`에 연결할 수 없습니다. 그곳에서 bb가 실행 중인지 확인한 다음 다시 시도하세요. |
+| Cancel signing in to `{name}` | `{name}` 로그인 취소 |
+| Category: {label} | 카테고리: {label} |
+| Changelog for bb `{name}` | bb `{name}` 변경 로그 |
+| Check `{name}`'s CLIs again | `{name}`의 CLI 다시 확인 |
+| Chooses `{name}` (from bb). | `{name}` 선택(bb 제공). |
+| Chooses `{name}` (`{name2}`). | `{name}` 선택(`{name2}`). |
+| Chooses `{name}`. | `{name}` 선택. |
+| Cleanup retried for `{name}` | `{name}`에서 정리를 다시 시도함 |
+| Collapse finished `{name}` turns | 완료된 `{name}` 턴 접기 |
+| Copy plugin path: `{name}` | 플러그인 경로 복사: `{name}` |
+| Could not read `{name}`'s cookies. | `{name}`의 쿠키를 읽을 수 없습니다. |
+| Couldn't change the permission limit for `{name}`. | `{name}`의 권한 한도를 변경할 수 없습니다. |
+| Couldn't change the settings for `{name}`. | `{name}`의 설정을 변경할 수 없습니다. |
+| Couldn't check `{name}`. | `{name}` 머신을 확인할 수 없습니다. |
+| Couldn't confirm the switch to `{name}` | `{name}` 머신으로의 전환을 확인할 수 없음 |
+| Couldn't delete the old server copy on `{name}`. | `{name}`에서 이전 서버 사본을 삭제할 수 없습니다. |
+| Couldn't move the server to `{name}` | `{name}`에 서버를 이전할 수 없음 |
+| Couldn't remove `{name}`. | `{name}` 머신을 제거할 수 없습니다. |
+| Default shortcut for {label} | “{label}” 기본 바로 가기 |
+| Default shortcuts for {label} | “{label}” 기본 바로 가기 |
+| Deleted the old server copy on `{name}` | `{name}`에서 이전 서버 사본을 삭제함 |
+| Deleting `{name}` removes the project and every thread in it, including archived ones. Checkouts stay on disk. | “`{name}`” 프로젝트를 삭제하면 프로젝트와 보관된 스레드를 포함한 모든 스레드가 제거됩니다. 작업 사본은 디스크에 남습니다. |
+| Disabling `{name}` failed | `{name}` 비활성화 실패 |
+| Enabling `{name}` failed | `{name}` 활성화 실패 |
+| Enter an absolute WSL path on `{name}` to the project folder, such as /home/me/repo or /mnt/c/... | `{name}`의 프로젝트 폴더에 대한 WSL 절대 경로를 입력하세요(예: /home/me/repo 또는 /mnt/c/...). |
+| Enter an absolute Windows path on `{name}` to the project folder, such as C:\\Users\\me\\repo. | `{name}`의 프로젝트 폴더에 대한 Windows 절대 경로를 입력하세요(예: C:\\Users\\me\\repo). |
+| Enter an absolute path on `{name}` to the project folder. | `{name}`의 프로젝트 폴더에 대한 절대 경로를 입력하세요. |
+| Every machine and app is switching over to `{name}`. The move can't be cancelled now. | 모든 머신과 앱이 `{name}` 서버로 전환하는 중입니다. 이제 이전을 취소할 수 없습니다. |
+| Every thread in `{name}` on `{name2}` can read and write this folder. Pick a folder outside the project's checkout. | `{name2}`에 있는 “`{name}`” 프로젝트의 모든 스레드가 이 폴더를 읽고 쓸 수 있습니다. 프로젝트 작업 사본 밖의 폴더를 선택하세요. |
+| Failed to update `{name}`. | `{name}` 업데이트 실패. |
+| Files named `{name}` | 파일 이름 `{name}` |
+| Filter plugins by category: {label} | 카테고리별 플러그인 필터: {label} |
+| From the `{name}` plugin. | `{name}` 플러그인 제공. |
+| Global value for `{name}` | `{name}` 전역 값 |
+| Global variable `{name}` | 전역 변수 `{name}` |
+| If `{name}` isn't running the server, abandon the move to keep the server here. If this server stops, run bb server unlock on this computer. | `{name}`에서 서버가 실행되고 있지 않으면 이전을 중단해 서버를 여기에 유지하세요. 이 서버가 멈추면 이 컴퓨터에서 bb server unlock을 실행하세요. |
+| Import `{n}` cookie<br>Import `{n}` cookies | 쿠키 `{n}`개 가져오기 |
+| Imported `{n}` cookie from `{name}`<br>Imported `{n}` cookies from `{name}` | `{name}`에서 쿠키 `{n}`개를 가져옴 |
+| Install this `{name}` plugin from its listed npm package. | `{name}`에 등록된 npm 패키지로 이 플러그인을 설치합니다. |
+| Install this `{name}` plugin from its listed source repository. | `{name}`에 등록된 소스 리포지토리로 이 플러그인을 설치합니다. |
+| Installed at `{name}`, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb. | `{name}`에 설치되었지만 그 폴더가 PATH에 없습니다. bb 밖에서 bb를 사용하려면 그 폴더를 PATH에 추가하세요. |
+| Installed at `{name}`. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. | `{name}`에 설치되었습니다. 어떤 터미널에서든 bb를 제어할 수 있으며, Claude Code나 Codex처럼 bb 밖의 에이전트도 마찬가지입니다. |
+| Installed the bb CLI skills on `{name}` | `{name}`에 bb CLI 스킬을 설치함 |
+| It isn’t compatible with this bb. `{name}` remains installed. | 이 bb와 호환되지 않습니다. `{name}` 버전이 설치된 상태로 유지됩니다. |
+| Kept as direct installs: `{name}` | 직접 설치로 유지됨: `{name}` |
+| Last refresh failed: {message} | 마지막 새로 고침 실패: {message} |
+| Line `{n}`: expected NAME=value. | `{n}`번째 줄: NAME=value 형식이어야 합니다. |
+| Line `{n}`: unexpected text after closing quote. | `{n}`번째 줄: 닫는 따옴표 뒤에 예상치 못한 텍스트가 있습니다. |
+| Line `{n}`: unterminated " quote. | `{n}`번째 줄: " 따옴표가 닫히지 않았습니다. |
+| Line `{n}`: unterminated ' quote. | `{n}`번째 줄: ' 따옴표가 닫히지 않았습니다. |
+| Marketplace to install `{name}` from | `{name}` 설치에 사용할 마켓플레이스 |
+| Moving server to `{name}` | `{name}`에 서버 이전 중 |
+| Needs version `{name}` or newer | `{name}` 이상 버전이 필요함 |
+| No cookies were imported from `{name}` | `{name}`에서 가져온 쿠키가 없습니다 |
+| No old server copy was left on `{name}` | `{name}`에 남아 있는 이전 서버 사본이 없습니다 |
+| Nothing to update across `{n}` plugins. | 플러그인 `{n}`개 모두 업데이트할 항목이 없습니다. |
+| Plugin for {label} | “{label}” 플러그인 |
+| Remove "`{name}`" and all of its threads? This cannot be undone. | “`{name}`” 및 해당 스레드를 모두 제거할까요? 이 작업은 되돌릴 수 없습니다. |
+| Remove "`{name}`" from bb and delete its settings, secrets, stored files, and schedules? Its source files stay on disk. To move it to another directory, install the new path instead; that keeps its settings. | bb에서 “`{name}`” 플러그인을 제거하고 설정, 시크릿, 저장된 파일, 일정을 삭제할까요? 소스 파일은 디스크에 남습니다. 다른 디렉터리로 옮기려면 대신 새 경로를 설치하세요. 그러면 설정이 유지됩니다. |
+| Remove "`{name}`" from this project? This cannot be undone. | 이 프로젝트에서 “`{name}`” 항목을 제거할까요? 이 작업은 되돌릴 수 없습니다. |
+| Remove `{name}` approval | `{name}` 승인 제거 |
+| Retry failed updates on `{name}` | `{name}`에서 실패한 업데이트 다시 시도 |
+| Retry on `{name}` now | 지금 `{name}`에서 다시 시도 |
+| Retry update to `{name}` | `{name}` 버전으로 업데이트 다시 시도 |
+| Retry `{name}` update to `{name2}` | `{name}` 업데이트를 `{name2}` 버전으로 다시 시도 |
+| Retrying the update on `{name}` | `{name}`에서 업데이트를 다시 시도하는 중 |
+| Retrying the update on `{n}` machines | 머신 `{n}`대에서 업데이트를 다시 시도하는 중 |
+| Review the update of `{name}` to `{name2}` | `{name}` 업데이트(`{name2}` 버전) 검토 |
+| Revokes `{name}`'s access to this server. {label} | 이 서버에 대한 `{name}` 머신의 접근 권한을 취소합니다. {label} |
+| Run this command on `{name}` to bring it back online. It keeps the machine's projects, environments and history. | `{name}`에서 이 명령을 실행해 머신을 다시 온라인 상태로 만드세요. 머신의 프로젝트, 환경, 기록은 유지됩니다. |
+| Screenshot `{n}` of `{n2}` | 스크린샷 `{n}`/`{n2}` |
+| Server moved to `{name}` | `{name}`에 서버를 이전함 |
+| The bb machine on this computer added a bb at `{name}` that can run an older bb. Install replaces it with this one. | 이 컴퓨터의 bb 머신이 이전 bb를 실행할 수 있는 bb를 추가했습니다: `{name}`. 설치하면 이 bb로 바뀝니다. |
+| The marketplace now lists `{name}`. It may include breaking changes, so bb won’t install it until you review it. | 이제 마켓플레이스에 등록된 범위: `{name}`. 호환성을 깨는 변경이 있을 수 있으므로 검토하기 전까지 bb가 설치하지 않습니다. |
+| The marketplace now lists `{name}`. Review it to change the range and update. | 이제 마켓플레이스에 등록된 범위: `{name}`. 범위를 변경하고 업데이트하려면 검토하세요. |
+| The new machine will connect to the bb server on `{name}`. Keep that computer on so the new machine can keep working. | 새 머신은 `{name}`의 bb 서버에 연결됩니다. 새 머신이 계속 작동할 수 있도록 그 컴퓨터를 켜 두세요. |
+| The server keeps running here. If `{name}` took over anyway, stop the server there. | 서버는 여기에서 계속 실행됩니다. 그래도 `{name}`에서 서버가 시작되었다면 그쪽 서버를 중지하세요. |
+| The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. | 서버가 `{name}`에서 `{name2}` 머신으로 이전되었습니다. 이전 서버 데이터는 `{name}`에 남아 있으며, bb가 그 데이터로 서버를 시작하지 않도록 잠겨 있습니다. 백업으로 보관하거나 새 서버가 작동하면 삭제하세요. |
+| The server on `{name}` is starting. This page opens `{name2}` as soon as it answers. | `{name}`에서 서버가 시작되는 중입니다. 응답하는 즉시 이 페이지에서 `{name2}` 주소를 엽니다. |
+| The server on `{name}` is starting. This page reconnects as soon as it answers. | `{name}`에서 서버가 시작되는 중입니다. 응답하는 즉시 이 페이지가 다시 연결됩니다. |
+| The server restarted before the move to `{name}` finished, so nothing switched over. | `{name}` 머신으로의 이전이 끝나기 전에 서버가 다시 시작되어 아무것도 전환되지 않았습니다. |
+| This computer, `{name}`, is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | 이 컴퓨터(`{name}`)가 bb 서버입니다. 노트북이나 클라우드 머신을 추가하면 이 서버에 연결해 에이전트를 실행합니다. 머신은 언제든지 설정 \> 머신에서 관리할 수 있습니다. |
+| Uninstall "`{name}`" and delete its managed files, settings, secrets, stored files, and schedules? | “`{name}`” 플러그인을 제거하고 관리되는 파일, 설정, 시크릿, 저장된 파일, 일정을 삭제할까요? |
+| Update all `{n}` CLI tool<br>Update all `{n}` CLI tools | CLI 도구 `{n}`개 모두 업데이트 |
+| Update retry requested for `{name}` | `{name}` 업데이트 재시도를 요청함 |
+| Update to `{name}` failed and was rolled back. | `{name}` 버전으로 업데이트하지 못해 롤백했습니다. |
+| Updating bb on `{name}` | `{name}`에서 bb 업데이트 중 |
+| Updating `{n}` of `{n2}` | `{n2}`개 중 `{n}`개 업데이트 중 |
+| Value for variable `{n}` | 변수 `{n}` 값 |
+| Variable name `{n}` | 변수 이름 `{n}` |
+| View `{name}` update log | `{name}` 업데이트 로그 보기 |
+| You, from `{name}` | 나, `{name}`에서 |
+| bb couldn’t activate `{name}` and restored `{name2}`. | bb가 `{name}` 버전을 활성화하지 못해 `{name2}` 버전을 복원했습니다. |
+| bb `{name}` has no changelog in the app. | bb `{name}` 버전은 앱에 변경 로그가 없습니다. |
+| {label} Nothing is ready, so bb falls back. | {label} 준비된 서비스가 없어 bb가 대체 방법을 사용합니다. |
+| {label} Test failed: {message} | {label} 테스트 실패: {message} |
+| {label} The `{name}` plugin is not loaded. | {label} `{name}` 플러그인이 로드되지 않았습니다. |
+| {label} Using `{name}`. | {label} `{name}` 사용 중. |
+| {label} Using `{name}`. Test failed: {message} | {label} `{name}` 사용 중. 테스트 실패: {message} |
+| {message}. The last catalog bb validated is still in use. | {message}. bb가 마지막으로 검증한 카탈로그를 계속 사용합니다. |
+| `{n}` minutes | `{n}`분 |
+| `{n}` new commit on main<br>`{n}` new commits on main | main의 새 커밋 `{n}`개 |
+| `{n}` of `{n2}` machines | 머신 `{n2}`대 중 `{n}`대 |
+| `{n}` other machines have nothing to update | 다른 머신 `{n}`대는 업데이트할 항목이 없습니다 |
+| `{n}` skipped | `{n}`개 건너뜀 |
+| `{n}` skipped (`{name}`) | `{n}`개 건너뜀(`{name}`) |
+| `{n}` skipped (`{name}` and `{name2}`) | `{n}`개 건너뜀(`{name}`, `{name2}`) |
+| `{n}` skipped (`{name}` and `{n2}` more) | `{n}`개 건너뜀(`{name}` 외 `{n2}`개) |
+| `{n}` unarchived threads on this machine: | 이 머신의 보관되지 않은 스레드 `{n}`개: |
+| `{n}` variable found.<br>`{n}` variables found. | 변수 `{n}`개를 찾았습니다. |
+| `{name}` (from bb) | `{name}`(bb 제공) |
+| `{name}` (listed by the marketplace) | `{name}`(마켓플레이스 등록) |
+| `{name}` (tags `{name2}`vX.Y.Z) | `{name}`(태그 `{name2}`vX.Y.Z) |
+| `{name}` authorization code | `{name}` 인증 코드 |
+| `{name}` didn't confirm that it took over, so this server stays up but read-only. bb keeps checking and finishes the move as soon as `{name}` answers. | `{name}` 머신이 서버를 넘겨받았는지 확인하지 못해 이 서버는 계속 실행되지만 읽기 전용입니다. bb가 계속 확인하며 `{name}` 머신이 응답하는 즉시 이전을 마칩니다. |
+| `{name}` is available outside the version range `{name2}` this plugin follows. | `{name}` 버전을 이 플러그인이 따르는 버전 범위 `{name2}` 밖에서 사용할 수 있습니다. |
+| `{name}` is switching over to the new server. This page opens it as soon as it's ready. | `{name}` 머신이 새 서버로 전환하는 중입니다. 준비되는 즉시 이 페이지에서 엽니다. |
+| `{name}` isn’t compatible with this bb | `{name}` 버전은 이 bb와 호환되지 않음 |
+| `{name}` isn’t compatible with this bb. | `{name}` 버전은 이 bb와 호환되지 않습니다. |
+| `{name}` screenshot `{n}` | `{name}` 스크린샷 `{n}` |
+| `{name}` setup log copied | `{name}` 설정 로그를 복사함 |
+| `{name}` · `{n}` cookie imported<br>`{name}` · `{n}` cookies imported | `{name}` · 쿠키 `{n}`개 가져옴 |
+| `{name}` — Previous version and data restored. | `{name}` — 이전 버전과 데이터를 복원했습니다. |
+| `{name}` — already installed | `{name}` — 이미 설치됨 |
+| `{name}`'s GitHub avatar | `{name}`의 GitHub 아바타 |
+| `{name}`'s avatar | `{name}`의 아바타 |
+| `{name}`, automatically | `{name}`, 자동 |
+| · subdirectory `{name}` | · 하위 디렉터리 `{name}` |
+| {label} Test: “`{name}`” from `{name2}` in `{n}` ms. | {label} 테스트: `{name2}`에서 “`{name}`”, `{n}`ms. |
+| {label} Using `{name}`. Test: “`{name2}`” from `{name3}` in `{n}` ms. | {label} `{name}` 사용 중. 테스트: `{name3}`에서 “`{name2}`”, `{n}`ms. |
+| {label} Nothing is ready, so bb falls back. Test failed: {message} | {label} 준비된 서비스가 없어 bb가 대체 방법을 사용합니다. 테스트 실패: {message} |
+| {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} `{name}` 플러그인이 로드되지 않았습니다. 테스트 실패: {message} |
+| The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | 서버가 `{name}`에서 `{name2}` 머신으로 이전되었습니다. 이전 서버 데이터는 `{name}`에 남아 있으며, bb가 그 데이터로 서버를 시작하지 않도록 잠겨 있습니다. 백업으로 보관하거나 새 서버가 작동하면 삭제하세요. 삭제하려면 `{name}` 머신이 온라인이어야 합니다. |
+| Plugin for `{name}` code blocks | `{name}` 코드 블록 플러그인 |
+| Plugin for .`{name}` files | .`{name}` 파일 플러그인 |
 
 ## Hints with the name their place shows
 

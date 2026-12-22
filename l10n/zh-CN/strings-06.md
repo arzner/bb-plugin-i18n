@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Skip notifications for the thread you're viewing | 正在查看的对话不发送通知 |  | `src/bb-0.51-04.json` |
+| Skip this version | 跳过此版本 | SettingsView (label) | `src/bb-0.51-13.json` |
+| Skipped | 已跳过 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-12.json` |
+| Skipped until a newer version | 已跳过，直到有更新的版本 | SettingsView (text) | `src/bb-0.51-13.json` |
+| Smart skill index compaction — usage-ranked, budget-capped skill lists. | 智能技能索引压缩 — 按使用频率排序、受预算限制的技能列表。 |  | `src/bb-0.51-04.json` |
+| Snappier UI: | 更灵敏的界面： |  | `src/bb-0.51-04.json` |
+| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 沙箱空闲达到此时长后创建快照并停止。设为 0 则持续运行，直到达到 Modal 的 24 小时沙箱上限。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-09.json` |
+| Snapshotting the filesystem… | 正在为文件系统创建快照… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Some changes could not be saved. Your edits are retained; try saving again. | 部分更改无法保存。你的编辑已保留，请再次尝试保存。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
+| Some plugins did not start | 部分插件未能启动 | index (text) | `src/bb-0.51-06.json` |
+| Some terminal output was unavailable after reconnect | 重新连接后，部分终端输出不可用 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
+| Some threads are limited by a parent thread | 部分对话受父对话限制 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Some ticked models are in no catalogue seen here. They will be saved by name only. | 部分已勾选的模型不在此处已知的任何目录中，将只按名称保存。 |  | `src/bb-0.51-04.json` |
+| Something went wrong. Please close this window and try again. | 出了点问题。请关闭此窗口后重试。 | index (message) | `src/bb-0.51-06.json` |
+| Something went wrong. Try again. | 出了点问题，请重试。 |  | `src/bb-0.51-04.json` |
+| Sonnet 7 day | Sonnet 7 天 | plugin account-pool (sonnet) | `src/bb-0.51-04.json` |
 | Soothing pastel — Latte light, Mocha dark | 舒缓的柔和色调 — Latte 浅色，Mocha 深色 | index (description) | `src/bb-0.51-06.json` |
 | Sort | 排序 | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-14.json` |
 | Sort by | 排序方式 | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-14.json` |
@@ -243,6 +259,8 @@
 | Terminals unavailable. | 终端不可用。 |  | `src/bb-0.51-04.json` |
 | Test | 测试 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-13.json` |
 | Test \& add | 测试并添加 |  | `src/bb-0.51-04.json` |
+| Test commit messages | 测试提交信息 |  | `src/bb-0.52-templates.json` |
+| Test thread titles | 测试对话标题 |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | 已测试 MCP 连接 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight 会安装 bb 应用的新版本。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | 正在测试 MCP 连接 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -451,6 +469,7 @@
 | This composer is not ready yet. | 此输入框尚未就绪。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | This composer isn't on screen. | 此输入框不在屏幕上。 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | This computer | 此计算机 | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | 这台电脑是你的 bb 服务器。添加连接到它并运行智能体的笔记本电脑或云端机器。可随时在“设置 \> 机器”中管理机器。 |  | `src/bb-0.52-templates.json` |
 | This connection method is not installed. Choose another method above. | 此连接方式未安装，请在上方选择其他方式。 |  | `src/bb-0.51-05.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | 这会删除该账号的机密文件。当池中没有其他可用账号时，对话将回退到其机器的登录。 | plugin account-pool (text) | `src/bb-0.51-05.json` |
 | This desktop app | 此桌面应用 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
@@ -989,24 +1008,5 @@
 | Waiting for this computer to connect… | 正在等待此计算机连接… | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
 | Waiting for turn to start | 正在等待轮次开始 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Waiting for workspace | 正在等待工作区 |  | `src/bb-0.51-13.json` |
-| Waiting for you to approve it. You can approve from any device. | 正在等待你批准，你可以在任意设备上批准。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
-| Waiting for you to authorize… expires in | 正在等待你授权… 剩余有效期 | plugin account-pool (text) | `src/bb-0.51-05.json` |
-| Waiting for your reply | 等待你的回复 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting… | 正在等待… | OnboardingFirstRun (busyLabel) | `src/bb-0.51-07.json` |
-| Walk through agent detection and adding projects again. | 重新进行智能体检测和项目添加。 |  | `src/bb-0.51-05.json` |
-| Walk through connecting an agent, adding projects, plugins, and devices again. | 重新走一遍连接智能体、添加项目、插件和设备的流程。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| warm | 已就绪 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
-| Warm retro earth tones | 温暖的复古大地色调 | index (description) | `src/bb-0.51-07.json` |
-| Warm worktrees | 预热工作树 | plugin environment-git-worktree (label, title) | `src/bb-0.51-08.json` |
-| Warm worktrees, multi-folder projects, and new agents | 预热工作树、多文件夹项目和新的智能体 | SettingsView (headline) | `src/bb-0.51-13.json` |
-| Warn when offline | 离线时提醒 | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |
-| Warning | 警告 |  | `src/bb-0.52-notices.json` |
-| Warnings | 警告 | plugin mcp-gateway (aria-label) | `src/bb-0.52-02.json` |
-| was interrupted | 已中断 |  | `core.json` |
-| We do not read, store, or train on your prompts, your code, or your agent conversations. | 我们不会读取、存储你的提示词、代码或智能体对话，也不会用它们训练模型。 |  | `src/bb-0.51-05.json` |
-| We do not sell your data. | 我们不会出售你的数据。 |  | `src/bb-0.51-05.json` |
-| We do not share it with advertisers. | 我们不会与广告商共享这些数据。 |  | `src/bb-0.51-05.json` |
-| We will update this page when the product changes, and we will move the date at the top. bb is open source, so you can also read the history of this page in the repository. | 产品变化时我们会更新此页面，并修改顶部的日期。bb 是开源的，你也可以在仓库中查看此页面的历史记录。 |  | `src/bb-0.51-05.json` |
-| We'll show the next bb release here. | 下一个 bb 版本将显示在这里。 |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

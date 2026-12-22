@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not scan this machine. | 이 머신을 스캔할 수 없습니다. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not send this response. Try again or stop the turn. | 이 응답을 보낼 수 없습니다. 다시 시도하거나 턴을 중지하세요. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
+| Could not start the download. | 다운로드를 시작할 수 없습니다. | plugin-frontend (description) | `src/bb-0.51-02.json` |
+| Could not stop this turn. Try again. | 이 턴을 중지할 수 없습니다. 다시 시도하세요. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 | Couldn't cancel the move. | 이전을 취소할 수 없습니다. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
 | Couldn't cancel the scheduled bb update. | 예약된 bb 업데이트를 취소할 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't change automatic bb updates. | bb 자동 업데이트 설정을 변경할 수 없습니다. | index (text) | `src/bb-0.51-02.json` |
@@ -399,6 +403,9 @@
 | Enter a variable name. | 변수 이름을 입력하세요. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | 정수를 입력하세요. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter는 후속 메시지를 추가하며, 에이전트가 멈추면 실행됩니다. Command+Enter(Windows와 Linux에서는 Ctrl+Enter)는 실행 중인 턴에 끼어듭니다. | SettingsView (description) | `src/bb-0.51-02.json` |
+| Enter an absolute path to the project folder. | 프로젝트 폴더에 대한 절대 경로를 입력하세요. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo. | 프로젝트 폴더에 대한 Windows 절대 경로를 입력하세요(예: C:\\Users\\me\\repo). |  | `src/bb-0.52-templates.json` |
+| Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/... | 프로젝트 폴더에 대한 WSL 절대 경로를 입력하세요(예: /home/me/repo 또는 /mnt/c/...). |  | `src/bb-0.52-templates.json` |
 | Enter Anthropic API key | Anthropic API 키 입력 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare account ID | Cloudflare 계정 ID 입력 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare AI Gateway ID | Cloudflare AI Gateway ID 입력 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -549,11 +556,13 @@
 | Failed to delete skill. | 스킬을 삭제하지 못했습니다. | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | 스레드를 삭제하지 못했습니다. | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | 스레드를 삭제하지 못했습니다. | index (text) | `src/bb-0.51-02.json` |
+| Failed to disable plugin | 플러그인 비활성화 실패 |  | `src/bb-0.52-templates.json` |
 | Failed to edit | 편집 실패 |  | `core.json` |
 | Failed to edit message | 메시지를 편집하지 못했습니다 | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | 대기 중인 메시지를 편집하지 못했습니다 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | 메시지를 편집하지 못했습니다 | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to edit the message. | 메시지를 편집하지 못했습니다. | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
+| Failed to enable plugin | 플러그인 활성화 실패 |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | 계획 모드를 종료하지 못했습니다. | thread-detail (failureMessage) | `src/bb-0.51-03.json` |
 | Failed to fetch | 가져오지 못함 |  | `src/bb-0.52-04.json` |
 | Failed to fork thread. | 스레드를 포크하지 못했습니다. | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
@@ -1003,14 +1012,5 @@
 | Inspect and manage BB through the CLI. | CLI로 BB를 살펴보고 관리합니다. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
 | Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | 머신 저장 공간을 살펴보고, 오래된 스레드를 자동으로 보관하거나 콜드 스토리지로 옮기거나 삭제합니다. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
 | Inspect or control the computers bb runs on. | bb가 실행되는 컴퓨터를 살펴보거나 제어합니다. | index, marketplace (description) | `src/bb-0.51-03.json` |
-| Inspect storage and manage thread retention (JSON output) | 저장 공간 확인 및 스레드 보존 관리(JSON 출력) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Install | 설치 | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
-| Install a compatible version. | 호환되는 버전을 설치하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install bb CLI skills | bb CLI 스킬 설치 | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install date unavailable | 설치 날짜를 알 수 없음 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from | 설치 위치: | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install from npm, a Git repository, or a local path. | npm, Git 리포지토리 또는 로컬 경로에서 설치합니다. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from source | 소스에서 설치 | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install link copied | 설치 링크 복사됨 | plugin connect (successMessage) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

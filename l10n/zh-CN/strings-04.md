@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Mobile apps | 移动应用 | index (label) | `src/bb-0.51-12.json` |
+| Mobile bb preview: a prompt asks for a task management system, and the agent builds it as a plugin | 移动版 bb 预览：一条提示词要求创建任务管理系统，智能体将其构建为插件 |  | `src/bb-0.51-03.json` |
+| Mobile notifications | 移动端通知 | plugin push-notifications (label) | `src/bb-0.51-10.json` |
+| Mobile pairing code | 移动设备配对码 | plugin connect (aria-label, label) | `src/bb-0.51-03.json` |
+| Mock CLI Traffic | 模拟 CLI 流量 |  | `src/bb-0.51-03.json` |
+| Modal app name | Modal 应用名称 | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
+| Modal image ID | Modal 镜像 ID | plugin environment-modal-sandbox (text, label) | `src/bb-0.51-09.json` |
+| Modal Sandbox \[Experimental\] | Modal Sandbox \[实验性\] | marketplace, plugin environment-modal-sandbox, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
+| Modal sandbox options | Modal 沙箱选项 | plugin environment-modal-sandbox (aria-label) | `src/bb-0.51-09.json` |
 | Modal token id | Modal 令牌 ID | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
 | Modal token secret | Modal 令牌密钥 | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
 | Model | 模型 | ModelReasoningMenu, ProjectDetailSettingsView, plugin tasks +1 (text, label) | `src/bb-0.51-07.json` |
@@ -907,6 +916,7 @@
 | Project ids whose rows are collapsed. | 已折叠行的项目 ID。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Project information | 项目信息 | ProjectDetailSettingsView (title) | `src/bb-0.51-11.json` |
 | Project name | 项目名称 | plugin thread-list (label) | `src/bb-0.51-11.json` |
+| Project name cannot be empty. | 项目名称不能为空。 |  | `src/bb-0.52-templates.json` |
 | Project name: | 项目名称： | ProjectPathDialog (text) | `src/bb-0.51-11.json` |
 | Project path | 项目路径 | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.51-11.json` |
 | Project path must be an absolute path. | 项目路径必须是绝对路径。 | index (text) | `src/bb-0.51-06.json` |
@@ -1002,15 +1012,5 @@
 | Push to your phone via ntfy.sh when a thread needs your attention. | 当对话需要你关注时，通过 ntfy.sh 推送到你的手机。 |  | `src/bb-0.51-03.json` |
 | Pushed the guard and a follow-up. Re-running the suite. | 已推送防护代码和一个追问，正在重新运行测试套件。 |  | `src/bb-0.51-03.json` |
 | Pushed timeline updates | 推送的时间线更新 |  | `src/bb-0.51-03.json` |
-| Put the numbers your team actually checks on the bb homepage. | 把团队真正关注的数据放到 bb 主页上。 | thread-detail (hook) | `src/bb-0.51-14.json` |
-| Put your agents to work. | 让你的智能体开始工作。 |  | `src/bb-0.51-03.json` |
-| QA override for Anthropic traffic. | Anthropic 流量的 QA 覆盖设置。 |  | `src/bb-0.51-03.json` |
-| QA override for ChatGPT Codex traffic. | ChatGPT Codex 流量的 QA 覆盖设置。 |  | `src/bb-0.51-03.json` |
-| QR code to pair the bb mobile app | 用于配对 bb 移动应用的二维码 | plugin connect (alt) | `src/bb-0.51-03.json` |
-| QR code to sign another device in | 用于登录另一台设备的二维码 | SettingsView (alt) | `src/bb-0.52-01.json` |
-| Question | 问题 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Question for you | 有个问题问你 |  | `src/bb-0.51-03.json` |
-| Question timeout | 问题超时 | plugin ask-user-question (label) | `src/bb-0.51-08.json` |
-| Questions | 问题 | app-command-metadata (label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

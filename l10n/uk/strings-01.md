@@ -16,6 +16,7 @@
 | (offline) | (не в мережі) | ThreadInfoEntries, plugin mcp-gateway (text) | `src/bb-0.51-01.json` |
 | (unavailable) | (недоступно) | plugin tasks (text) | `src/bb-0.51-07.json` |
 | (you) | (ти) | plugin github (text) | `src/bb-0.51-07.json` |
+| .markdown, .md, .mdx files | Файли .markdown, .md, .mdx |  | `src/bb-0.52-templates.json` |
 | .pdf files | файли .pdf |  | `src/bb-0.51-12.json` |
 | 1 attachment | 1 вкладення | QueuedMessagesList (aria-label) | `src/bb-0.51-01.json` |
 | 1 day | 1 день | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -303,6 +304,7 @@
 | Arrow left | Стрілка вліво | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow right | Стрілка вправо | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
 | Arrow up | Стрілка вгору | ThreadTerminalView (label) | `src/bb-0.51-01.json` |
+| ASAP | Якнайшвидше |  | `src/bb-0.52-templates.json` |
 | Ask a follow-up | Поставити уточнення | thread-detail (text) | `src/bb-0.51-01.json` |
 | Ask anything. | Питай що завгодно. | root-compose (text) | `src/bb-0.51-01.json` |
 | Ask anything. @ to mention files or folders | Питай що завгодно. @ — щоб згадати файли чи теки |  | `core.json` |
@@ -492,6 +494,7 @@
 | Browse plugins | Каталог плагінів | ToolsView, index (text, label) | `src/bb-0.51-01.json` |
 | Browse skills | Каталог навичок | plugin skills (label) | `src/bb-0.51-01.json` |
 | Browse the bb plugin API as an annotated map of the product. | Переглядай API плагінів bb як анотовану мапу продукту. | marketplace, plugin plugin-api-docs (description, manifest.description) | `src/bb-0.51-08.json` |
+| Browse to the project folder, or edit the path directly. | Вибери теку проєкту або зміни шлях вручну. |  | `src/bb-0.52-templates.json` |
 | Browse tracked GitHub repos, issues, and PRs | Переглядати відстежувані репозиторії, задачі й PR на GitHub | plugin github (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Browse, open, preview, or edit files and document vaults. | Переглядай, відкривай, попередньо переглядай або редагуй файли та сховища документів. | index, marketplace (description) | `src/bb-0.51-01.json` |
 | Browser | Браузер | app-command-metadata, index, plugin plugin-api-docs +1 (text, label) | `src/bb-0.51-01.json` |
@@ -533,6 +536,7 @@
 | Can replace the thread composer; configured in Appearance. | Може замінити поле введення треду; налаштовується у «Вигляді». | ToolsView (text) | `src/bb-0.51-01.json` |
 | Can't open this mic. Choose another. | Не вдається відкрити цей мікрофон. Вибери інший. | MicrophonePreferences (text) | `src/bb-0.51-01.json` |
 | Can't reach | Немає зв’язку | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Can't reach this computer. Make sure bb is running there, then retry. | Немає зв’язку з цим комп’ютером. Переконайся, що там запущено bb, і повтори спробу. |  | `src/bb-0.52-templates.json` |
 | Can't reach this tab | Не вдається відкрити цю вкладку | BrowserTabDeck (title) | `src/bb-0.51-01.json` |
 | Cancel | Скасувати | AddMachineDialog, ApplicationUrlDialogView, MachineRenameDialog +34 (text, label, tooltip) | `src/bb-0.51-01.json` |
 | Cancel move | Скасувати перенесення | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -1013,9 +1017,5 @@
 | Could not save — unsaved changes | Не вдалося зберегти — є незбережені зміни | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
 | Could not scan this machine. | Не вдалося просканувати цю машину. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not send this response. Try again or stop the turn. | Не вдалося надіслати цю відповідь. Спробуй ще раз або зупини хід. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
-| Could not start the download. | Не вдалося почати завантаження. | plugin-frontend (description) | `src/bb-0.51-02.json` |
-| Could not stop this turn. Try again. | Не вдалося зупинити цей хід. Спробуй ще раз. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
-| Couldn't cancel the move. | Не вдалося скасувати перенесення. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
-| Couldn't cancel the scheduled bb update. | Не вдалося скасувати заплановане оновлення bb. | index (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

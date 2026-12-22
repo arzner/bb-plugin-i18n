@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pi provider | Proveedor Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
+| Pi run failed | Falló la ejecución de Pi |  | `src/bb-0.52-notices.json` |
+| Pi run interrupted unexpectedly; no automatic resume was attempted | La ejecución de Pi se interrumpió inesperadamente; no se intentó reanudarla automáticamente |  | `src/bb-0.52-notices.json` |
+| Pick a different destination, or use the existing-folder option to point at what's already there. | Elige otro destino o usa la opción de carpeta existente para apuntar a lo que ya hay. | root-compose (text) | `src/bb-0.51-05.json` |
+| Pick a time in the future. | Elige una hora futura. | plugin-frontend (text) | `src/bb-0.51-05.json` |
+| Pick a time within the next year. | Elige una hora dentro del próximo año. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
+| Pick an environment | Elige un entorno | root-compose (label) | `src/bb-0.51-05.json` |
+| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | Elige exactamente una opción de programación y un modo de ejecución: agente (--prompt) o script (--script o --script-file). Si se omiten --provider y --model, se heredan los valores por defecto del hilo que llama, del proyecto o del usuario o proveedor. | plugin automations (description) | `src/bb-0.52-02.json` |
+| Pick them. | Elígelos. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Pin | Fijar | index (label, title) | `src/bb-0.51-05.json` |
 | Pin or unpin the focused thread. | Fija o desfija el hilo enfocado. | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Pin or unpin thread | Fijar o desfijar hilo | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -132,6 +141,7 @@
 | Project ids whose rows are collapsed. | IDs de proyectos cuyas filas están contraídas. | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Project information | Información del proyecto | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 | Project name | Nombre del proyecto | plugin thread-list (label) | `src/bb-0.51-09.json` |
+| Project name cannot be empty. | El nombre del proyecto no puede estar vacío. |  | `src/bb-0.52-templates.json` |
 | Project name: | Nombre del proyecto: | ProjectPathDialog (text) | `src/bb-0.51-05.json` |
 | Project path | Ruta del proyecto | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.51-05.json` |
 | Project path must be an absolute path. | La ruta del proyecto debe ser absoluta. | index (text) | `src/bb-0.51-05.json` |
@@ -495,6 +505,7 @@
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | Reintenta las subidas de abajo, quita un archivo para omitirlo u omítelas todas y abre la tarea. | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Retry turns after transient provider errors and when subscription limits reset. | Reintenta turnos tras errores transitorios del proveedor y cuando se restablecen los límites de la suscripción. | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.51-10.json` |
 | Retry update | Reintentar actualización | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/bb-0.51-05.json` |
+| Retrying the update on the requested machine | Reintentando la actualización en la máquina solicitada |  | `src/bb-0.52-templates.json` |
 | Retrying update… | Reintentando la actualización… | MachineRenameDialog (label) | `src/bb-0.51-05.json` |
 | Retrying… | Reintentando… | MachineSettingsView, SettingsView, plugin-frontend +1 (text) | `src/bb-0.51-05.json` |
 | Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app. | Vuelve a la app desde Ajustes, Plugins, Habilidades o la página de un plugin con barra lateral propia. | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -558,6 +569,7 @@
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | Ejecuta el comando desde un hilo o pasa el valor con --header o --bearer-stdin. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | Ejecuta el comando con --help para ver los valores aceptados. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the enrollment command shown below | Ejecuta el comando de registro que aparece abajo | server (report.step) | `src/bb-0.52-03.json` |
+| Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | Ejecuta este comando en la máquina para que vuelva a estar en línea. Conserva los proyectos, entornos e historial de la máquina. |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | Ejecuta este comando en la máquina que quieres añadir. Instala bb y mantiene la máquina conectada a este servidor. | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | En curso | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | Ejecutando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -818,6 +830,10 @@
 | Setting up workspace... | Preparando el espacio de trabajo... |  | `src/bb-0.51-06.json` |
 | Setting up... | Preparando... | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | Ajustes | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
+| Settings are unavailable while the plugin is error. | Los ajustes no están disponibles mientras el plugin tiene un error. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | Los ajustes no están disponibles mientras el plugin es incompatible. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | Los ajustes no están disponibles mientras falta el plugin. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | Los ajustes no están disponibles mientras el plugin se inicia. |  | `src/bb-0.52-templates.json` |
 | Settings search results | Resultados de búsqueda en ajustes | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
 | Settings… | Ajustes… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Setup guide | Guía de configuración | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
@@ -993,21 +1009,5 @@
 | Sort tasks | Ordenar tareas | plugin tasks (mobileTitle) | `src/bb-0.51-10.json` |
 | Source | Origen | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
 | Source access denied. Check repository permissions. | Acceso al origen denegado. Revisa los permisos del repositorio. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Source checkout | Copia del código fuente | SettingsView (text) | `src/bb-0.51-06.json` |
-| Source checkout could not be determined | No se pudo determinar la copia del código fuente | plugin storage-retention (description) | `src/bb-0.51-10.json` |
-| Source checkout path | Ruta de la copia del código fuente | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Source code | Código fuente | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
-| Source code, issues, and releases for the bb project. | Código fuente, incidencias y versiones del proyecto bb. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Source files in the file preview and plugin views. | Archivos fuente en la vista previa de archivos y en las vistas de plugins. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| Source not found. Check the marketplace listing. | Origen no encontrado. Revisa la ficha del marketplace. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Source profile | Perfil de origen | SettingsView (aria-label) | `src/bb-0.51-06.json` |
-| Source unavailable. Try again. | Origen no disponible. Inténtalo de nuevo. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Spawned agent | Agente creado | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
-| Spawning agent | Creando agente | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
-| Spawns a new worktree | Crea un worktree nuevo | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
-| Speak to check your microphone. | Habla para comprobar el micrófono. | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
-| Specific hosts | Hosts concretos | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
-| Speed | Velocidad | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
-| Spend control | Control del gasto | plugin provider-codex (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

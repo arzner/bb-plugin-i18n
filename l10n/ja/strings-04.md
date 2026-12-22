@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Paste the code | コードを貼り付け | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Paste the code Anthropic shows after you sign in: | サインイン後に Anthropic が表示するコードを貼り付けてください： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Paste the code here | ここにコードを貼り付け | AddMachineDialog (placeholder) | `src/bb-0.51-04.json` |
+| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | .env ファイルの内容を貼り付けます。同じ名前の既存の変数は置き換えられます。セクションを保存するまでは何も保存されません。 | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
+| Paste the key; bb sends it as Bearer | キーを貼り付けてください。bb は Bearer として送信します | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Pause automation | オートメーションを一時停止 | plugin automations (label) | `src/bb-0.52-03.json` |
+| Paused | 一時停止中 | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-04.json` |
+| Pausing | 一時停止しています | plugin-frontend, plugin git (text) | `src/bb-0.51-04.json` |
+| Pay as you go | 従量課金 | plugin provider-acp (label) | `src/bb-0.51-10.json` |
 | PDF preview | PDF プレビュー | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 | PDF viewer | PDF ビューアー | plugin pdf-preview (title) | `src/bb-0.51-08.json` |
 | Per-run agent concurrency | 実行あたりのエージェント同時実行数 | plugin workflows (label) | `src/bb-0.51-10.json` |
@@ -168,6 +177,7 @@
 | Project ids whose rows are collapsed. | 行が折りたたまれているプロジェクトの ID。 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Project information | プロジェクト情報 | ProjectDetailSettingsView (title) | `src/bb-0.51-04.json` |
 | Project name | プロジェクト名 | plugin thread-list (label) | `src/bb-0.51-08.json` |
+| Project name cannot be empty. | プロジェクト名は空にできません。 |  | `src/bb-0.52-templates.json` |
 | Project name: | プロジェクト名： | ProjectPathDialog (text) | `src/bb-0.51-04.json` |
 | Project path | プロジェクトのパス | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.51-04.json` |
 | Project path must be an absolute path. | プロジェクトのパスは絶対パスにしてください。 | index (text) | `src/bb-0.51-04.json` |
@@ -560,6 +570,7 @@
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | 下のアップロードを再試行するか、ファイルを削除してスキップするか、すべてスキップしてタスクを開いてください。 | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Retry turns after transient provider errors and when subscription limits reset. | プロバイダーの一時的なエラーの後や、サブスクリプションの上限がリセットされたときにターンを再試行します。 | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.51-09.json` |
 | Retry update | アップデートを再試行 | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/bb-0.51-05.json` |
+| Retrying the update on the requested machine | 指定したマシンでアップデートを再試行しています |  | `src/bb-0.52-templates.json` |
 | Retrying update… | アップデートを再試行しています… | MachineRenameDialog (label) | `src/bb-0.51-05.json` |
 | Retrying… | 再試行しています… | MachineSettingsView, SettingsView, plugin-frontend +1 (text) | `src/bb-0.51-05.json` |
 | Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app. | 設定、プラグイン、スキル、または独自のサイドバーを持つプラグインページからアプリに戻ります。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -623,6 +634,7 @@
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | スレッドからコマンドを実行するか、--header または --bearer-stdin で値を渡してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | 使用できる値は --help を付けてコマンドを実行して確認してください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the enrollment command shown below | 下に表示された登録コマンドを実行してください | server (report.step) | `src/bb-0.52-05.json` |
+| Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | マシンでこのコマンドを実行すると、再びオンラインになります。マシンのプロジェクト、環境、履歴は保持されます。 |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | 追加するマシンでこのコマンドを実行してください。bb がインストールされ、マシンはこのサーバーに接続されたままになります。 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | 実行中 | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | エージェント実行中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
@@ -884,6 +896,10 @@
 | Setting up workspace... | ワークスペースをセットアップしています… |  | `src/bb-0.51-05.json` |
 | Setting up... | セットアップしています… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Settings | 設定 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-05.json` |
+| Settings are unavailable while the plugin is error. | プラグインでエラーが発生している間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | プラグインに互換性がない間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | プラグインが見つからない間は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | プラグインの起動中は設定を使用できません。 |  | `src/bb-0.52-templates.json` |
 | Settings search results | 設定の検索結果 | SettingsSidebar (aria-label) | `src/bb-0.51-05.json` |
 | Settings… | 設定… | thread-detail (text) | `src/bb-0.51-05.json` |
 | Setup guide | セットアップガイド | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-05.json` |
@@ -990,21 +1006,5 @@
 | Sign in again from the app | アプリからもう一度サインインしてください | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in again… | 再度サインイン… | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Sign in another device | 他のデバイスをサインイン | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
-| Sign in at claude.ai, then paste the code from the final page. | claude.ai でサインインし、最後のページに表示されたコードを貼り付けてください。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Sign in other browsers, phones and computers to this bb. | 他のブラウザー、スマートフォン、コンピューターをこの bb にサインインさせます。 | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
-| Sign in to | サインイン先： | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.51-05.json` |
-| Sign in to bb Connect again… | bb Connect に再度サインイン… | index (unauthorized) | `src/bb-0.51-05.json` |
-| Sign in to bb Connect… | bb Connect にサインイン… | index (no-credential) | `src/bb-0.51-05.json` |
-| Sign in to Claude | Claude にサインイン | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Sign in to Codex | Codex にサインイン | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | サインインして、この bb を getbb.app のアカウントに関連付けます。リモートアクセスや、タイトルとコミットメッセージの生成などのホスト型サービスで使われます。 | plugin bb-account (text) | `src/bb-0.51-09.json` |
-| Sign in to Tailscale | Tailscale にサインイン | plugin tailscale (title) | `src/bb-0.51-09.json` |
-| Sign in to Tailscale on the machine running this bb server. | この bb サーバーを実行しているマシンで Tailscale にサインインしてください。 | plugin tailscale (body) | `src/bb-0.51-09.json` |
-| Sign in to this bb | この bb にサインイン | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in to your bb account | bb アカウントにサインイン | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
-| Sign in to your bb account to use bb connect | bb connect を使うには bb アカウントにサインインしてください |  | `src/bb-0.51-11.json` |
-| Sign in with browser (recommended) | ブラウザーでサインイン（推奨） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign in with device code (when signing in from another device) | デバイスコードでサインイン（別のデバイスからサインインする場合） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign out | サインアウト | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

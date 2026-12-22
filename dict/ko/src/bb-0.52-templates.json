@@ -78,5 +78,81 @@
   {
     "en": "not started",
     "ko": "시작되지 않음"
+  },
+  {
+    "en": "Can't reach this computer. Make sure bb is running there, then retry.",
+    "ko": "이 컴퓨터에 연결할 수 없습니다. 그곳에서 bb가 실행 중인지 확인한 다음 다시 시도하세요."
+  },
+  {
+    "en": "Retrying the update on the requested machine",
+    "ko": "요청한 머신에서 업데이트를 다시 시도하는 중"
+  },
+  {
+    "en": "Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history.",
+    "ko": "머신에서 이 명령을 실행해 다시 온라인 상태로 만드세요. 머신의 프로젝트, 환경, 기록은 유지됩니다."
+  },
+  {
+    "en": "Browse to the project folder, or edit the path directly.",
+    "ko": "프로젝트 폴더를 찾아보거나 경로를 직접 수정하세요."
+  },
+  {
+    "en": "Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/...",
+    "ko": "프로젝트 폴더에 대한 WSL 절대 경로를 입력하세요(예: /home/me/repo 또는 /mnt/c/...)."
+  },
+  {
+    "en": "Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo.",
+    "ko": "프로젝트 폴더에 대한 Windows 절대 경로를 입력하세요(예: C:\\Users\\me\\repo)."
+  },
+  {
+    "en": "Enter an absolute path to the project folder.",
+    "ko": "프로젝트 폴더에 대한 절대 경로를 입력하세요."
+  },
+  {
+    "en": "This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings > Machines.",
+    "ko": "이 컴퓨터가 bb 서버입니다. 노트북이나 클라우드 머신을 추가하면 이 서버에 연결해 에이전트를 실행합니다. 머신은 언제든지 설정 > 머신에서 관리할 수 있습니다."
+  },
+  {
+    "en": "Test thread titles",
+    "ko": "스레드 제목 테스트"
+  },
+  {
+    "en": "Test commit messages",
+    "ko": "커밋 메시지 테스트"
+  },
+  {
+    "en": "Failed to enable plugin",
+    "ko": "플러그인 활성화 실패"
+  },
+  {
+    "en": "Failed to disable plugin",
+    "ko": "플러그인 비활성화 실패"
+  },
+  {
+    "en": "Project name cannot be empty.",
+    "ko": "프로젝트 이름은 비워 둘 수 없습니다."
+  },
+  {
+    "en": "ASAP",
+    "ko": "가능한 한 빨리"
+  },
+  {
+    "en": "Settings are unavailable while the plugin is starting.",
+    "ko": "플러그인이 시작되는 동안에는 설정을 사용할 수 없습니다."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is error.",
+    "ko": "플러그인에 오류가 있는 동안에는 설정을 사용할 수 없습니다."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is incompatible.",
+    "ko": "플러그인이 호환되지 않는 동안에는 설정을 사용할 수 없습니다."
+  },
+  {
+    "en": "Settings are unavailable while the plugin is missing.",
+    "ko": "플러그인이 없는 동안에는 설정을 사용할 수 없습니다."
+  },
+  {
+    "en": ".markdown, .md, .mdx files",
+    "ko": ".markdown, .md, .mdx 파일"
   }
 ]

@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4895 |
+| translated | 4914 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 392 |
+| templates | 541 |
 | hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not stop this turn. Try again. |
-| [2](strings-02.md) | Couldn't cancel the move. | Install link copied |
-| [3](strings-03.md) | Install Tailscale | Pick a time within the next year. |
-| [4](strings-04.md) | Pick an environment | Source unavailable. Try again. |
-| [5](strings-05.md) | Spawned agent | ⚡ agent |
+| [1](strings-01.md) | % left | Could not save — unsaved changes |
+| [2](strings-02.md) | Could not scan this machine. | Inspect or control the computers bb runs… |
+| [3](strings-03.md) | Inspect storage and manage thread retent… | Personal workspace |
+| [4](strings-04.md) | Personalize how bb looks and feels. | Soothing pastel — Latte light, Mocha dar… |
+| [5](strings-05.md) | Sort | ⚡ agent |
 
 ## Templates
 
@@ -480,6 +480,155 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Thread details: `{name}` | 對話詳細資訊：`{name}` |
 | Thread: `{name}` | 對話：`{name}` |
 | `{n}`+ results | `{n}`+ 個結果 |
+| A compatible update to `{name}` is still available. Retry when you’re ready. | 到 `{name}` 的相容更新仍可使用。準備好後再重試。 |
+| Abandon only if `{name}` isn't running the server. If it already took over, two servers will run with the same data. | 僅當 `{name}` 上沒有執行伺服器時才放棄遷移。如果遷移已在那裡完成，將有兩個伺服器使用同一份資料執行。 |
+| Actions for `{n}` threads | `{n}` 個對話的操作 |
+| All `{n}` machines are offline. | 全部 `{n}` 台機器都已離線。 |
+| Allow Full Disk Access for `{name}` | 允許 `{name}` 使用完整磁碟取用權限 |
+| Already installed for use outside bb at `{name}`, by npm. | 已透過 npm 安裝在 `{name}`，可在 bb 之外使用。 |
+| Also listed in `{name}` | 也在 `{name}` 中上架 |
+| Also published in `{name}` | 也已發佈到 `{name}` |
+| Another bb at `{name}` comes first on your PATH. Remove it to install this one. | `{name}` 中的另一個 bb 在 PATH 中排在前面。移除它才能安裝這個。 |
+| Another plugin with the ID “`{name}`” is installed from `{name2}`. Remove it to install this one. | ID 為「`{name}`」的另一個外掛已從 `{name2}` 安裝。移除它才能安裝這個。 |
+| Browse {label} plugins | 瀏覽「{label}」類別的外掛 |
+| Browse to the project folder on `{name}`, or edit the path directly. | 瀏覽到 `{name}` 上的專案資料夾，或直接編輯路徑。 |
+| Can't import from `{name}` | 無法從 `{name}` 匯入 |
+| Can't reach `{name}`. Make sure bb is running there, then retry. | 無法連線到 `{name}`。請確認 bb 正在那裡執行，然後重試。 |
+| Cancel signing in to `{name}` | 取消登入 `{name}` |
+| Category: {label} | 類別：{label} |
+| Changelog for bb `{name}` | bb `{name}` 的更新記錄 |
+| Check `{name}`'s CLIs again | 重新檢查 `{name}` 上的 CLI |
+| Chooses `{name}` (from bb). | 選擇 `{name}`（來自 bb）。 |
+| Chooses `{name}` (`{name2}`). | 選擇 `{name}`（`{name2}`）。 |
+| Chooses `{name}`. | 選擇 `{name}`。 |
+| Cleanup retried for `{name}` | 已重試 `{name}` 的清理 |
+| Collapse finished `{name}` turns | 收合 `{name}` 已完成的回合 |
+| Copy plugin path: `{name}` | 複製外掛路徑：`{name}` |
+| Could not read `{name}`'s cookies. | 無法讀取 `{name}` 的 Cookie。 |
+| Couldn't change the permission limit for `{name}`. | 無法變更 `{name}` 的權限上限。 |
+| Couldn't change the settings for `{name}`. | 無法變更 `{name}` 的設定。 |
+| Couldn't check `{name}`. | 無法檢查 `{name}`。 |
+| Couldn't confirm the switch to `{name}` | 無法確認已切換到 `{name}` |
+| Couldn't delete the old server copy on `{name}`. | 無法刪除 `{name}` 上的舊伺服器副本。 |
+| Couldn't move the server to `{name}` | 無法將伺服器遷移到 `{name}` |
+| Couldn't remove `{name}`. | 無法移除 `{name}`。 |
+| Default shortcut for {label} | 「{label}」的預設快速鍵 |
+| Default shortcuts for {label} | 「{label}」的預設快速鍵 |
+| Deleted the old server copy on `{name}` | 已刪除 `{name}` 上的舊伺服器副本 |
+| Deleting `{name}` removes the project and every thread in it, including archived ones. Checkouts stay on disk. | 刪除「`{name}`」會移除該專案及其中的所有對話，包括已封存的對話。工作副本會保留在磁碟上。 |
+| Disabling `{name}` failed | 停用 `{name}` 失敗 |
+| Enabling `{name}` failed | 啟用 `{name}` 失敗 |
+| Enter an absolute WSL path on `{name}` to the project folder, such as /home/me/repo or /mnt/c/... | 輸入 `{name}` 上專案資料夾的 WSL 絕對路徑，例如 /home/me/repo 或 /mnt/c/... |
+| Enter an absolute Windows path on `{name}` to the project folder, such as C:\\Users\\me\\repo. | 輸入 `{name}` 上專案資料夾的 Windows 絕對路徑，例如 C:\\Users\\me\\repo。 |
+| Enter an absolute path on `{name}` to the project folder. | 輸入 `{name}` 上專案資料夾的絕對路徑。 |
+| Every machine and app is switching over to `{name}`. The move can't be cancelled now. | 所有機器和應用程式正在切換到 `{name}`。現在已無法取消遷移。 |
+| Every thread in `{name}` on `{name2}` can read and write this folder. Pick a folder outside the project's checkout. | `{name2}` 上「`{name}`」中的每個對話都可以讀寫此資料夾。請選擇專案工作副本之外的資料夾。 |
+| Failed to update `{name}`. | 無法更新 `{name}`。 |
+| Files named `{name}` | 名為 `{name}` 的檔案 |
+| Filter plugins by category: {label} | 依類別篩選外掛：{label} |
+| From the `{name}` plugin. | 來自 `{name}` 外掛。 |
+| Global value for `{name}` | `{name}` 的全域值 |
+| Global variable `{name}` | 全域變數 `{name}` |
+| If `{name}` isn't running the server, abandon the move to keep the server here. If this server stops, run bb server unlock on this computer. | 如果 `{name}` 上沒有執行伺服器，請放棄遷移，將伺服器保留在這裡。如果此伺服器停止，請在這台電腦上執行 bb server unlock。 |
+| Import `{n}` cookie<br>Import `{n}` cookies | 匯入 `{n}` 個 Cookie |
+| Imported `{n}` cookie from `{name}`<br>Imported `{n}` cookies from `{name}` | 已從 `{name}` 匯入 `{n}` 個 Cookie |
+| Install this `{name}` plugin from its listed npm package. | 從 `{name}` 上架的 npm 套件安裝此外掛。 |
+| Install this `{name}` plugin from its listed source repository. | 從 `{name}` 上架的原始碼存放庫安裝此外掛。 |
+| Installed at `{name}`, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb. | 已安裝在 `{name}`，但其資料夾不在你的 PATH 中。請將該資料夾加入 PATH，以便在 bb 之外使用 bb。 |
+| Installed at `{name}`. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. | 已安裝在 `{name}`。你可以在任何終端機中控制 bb，bb 之外的代理程式（例如 Claude Code 或 Codex）也可以。 |
+| Installed the bb CLI skills on `{name}` | 已在 `{name}` 上安裝 bb CLI 技能 |
+| It isn’t compatible with this bb. `{name}` remains installed. | 它與此 bb 不相容。`{name}` 仍維持安裝。 |
+| Kept as direct installs: `{name}` | 保留為直接安裝：`{name}` |
+| Last refresh failed: {message} | 上次重新整理失敗：{message} |
+| Line `{n}`: expected NAME=value. | 第 `{n}` 行：應為 NAME=value。 |
+| Line `{n}`: unexpected text after closing quote. | 第 `{n}` 行：右引號後有多餘的文字。 |
+| Line `{n}`: unterminated " quote. | 第 `{n}` 行：" 引號未閉合。 |
+| Line `{n}`: unterminated ' quote. | 第 `{n}` 行：' 引號未閉合。 |
+| Marketplace to install `{name}` from | 用於安裝 `{name}` 的外掛市集 |
+| Moving server to `{name}` | 正在將伺服器遷移到 `{name}` |
+| Needs version `{name}` or newer | 需要 `{name}` 或更新版本 |
+| No cookies were imported from `{name}` | 未從 `{name}` 匯入任何 Cookie |
+| No old server copy was left on `{name}` | `{name}` 上沒有留下舊伺服器副本 |
+| Nothing to update across `{n}` plugins. | 全部 `{n}` 個外掛都無需更新。 |
+| Plugin for {label} | 「{label}」的外掛 |
+| Remove "`{name}`" and all of its threads? This cannot be undone. | 要移除「`{name}`」及其所有對話嗎？此操作無法復原。 |
+| Remove "`{name}`" from bb and delete its settings, secrets, stored files, and schedules? Its source files stay on disk. To move it to another directory, install the new path instead; that keeps its settings. | 要從 bb 中移除「`{name}`」並刪除其設定、機密、儲存的檔案和排程嗎？其原始檔案會保留在磁碟上。若要將它移到另一個目錄，請改為安裝新路徑，這樣可以保留其設定。 |
+| Remove "`{name}`" from this project? This cannot be undone. | 要從此專案中移除「`{name}`」嗎？此操作無法復原。 |
+| Remove `{name}` approval | 移除 `{name}` 的核准 |
+| Retry failed updates on `{name}` | 重試 `{name}` 上失敗的更新 |
+| Retry on `{name}` now | 立即在 `{name}` 上重試 |
+| Retry update to `{name}` | 重試更新到 `{name}` |
+| Retry `{name}` update to `{name2}` | 重試將 `{name}` 更新到 `{name2}` |
+| Retrying the update on `{name}` | 正在 `{name}` 上重試更新 |
+| Retrying the update on `{n}` machines | 正在 `{n}` 台機器上重試更新 |
+| Review the update of `{name}` to `{name2}` | 檢視將 `{name}` 更新到 `{name2}` |
+| Revokes `{name}`'s access to this server. {label} | 撤銷 `{name}` 對此伺服器的存取權限。{label} |
+| Run this command on `{name}` to bring it back online. It keeps the machine's projects, environments and history. | 在 `{name}` 上執行此指令，使其重新上線。機器的專案、環境和歷史記錄會保留。 |
+| Screenshot `{n}` of `{n2}` | 螢幕截圖 `{n}`/`{n2}` |
+| Server moved to `{name}` | 伺服器已遷移到 `{name}` |
+| The bb machine on this computer added a bb at `{name}` that can run an older bb. Install replaces it with this one. | 這台電腦上的 bb 機器在 `{name}` 新增了一個可以執行舊版 bb 的 bb。安裝會將其取代為這個。 |
+| The marketplace now lists `{name}`. It may include breaking changes, so bb won’t install it until you review it. | 外掛市集現在列出 `{name}`。它可能包含不相容的變更，因此在你審閱之前 bb 不會安裝它。 |
+| The marketplace now lists `{name}`. Review it to change the range and update. | 外掛市集現在列出 `{name}`。審閱後即可變更範圍並更新。 |
+| The new machine will connect to the bb server on `{name}`. Keep that computer on so the new machine can keep working. | 新機器將連線到 `{name}` 上的 bb 伺服器。請保持那台電腦開機，以便新機器能繼續運作。 |
+| The server keeps running here. If `{name}` took over anyway, stop the server there. | 伺服器繼續在這裡執行。如果伺服器仍在 `{name}` 上啟動了，請在那裡停止它。 |
+| The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. | 伺服器已從 `{name}` 遷移到 `{name2}`。舊的伺服器資料仍在 `{name}` 上，並已鎖定，以免 bb 用它啟動伺服器。可以保留它作為備份，或在新伺服器正常運作後刪除它。 |
+| The server on `{name}` is starting. This page opens `{name2}` as soon as it answers. | `{name}` 上的伺服器正在啟動。它一回應，此頁面就會開啟 `{name2}`。 |
+| The server on `{name}` is starting. This page reconnects as soon as it answers. | `{name}` 上的伺服器正在啟動。它一回應，此頁面就會重新連線。 |
+| The server restarted before the move to `{name}` finished, so nothing switched over. | 遷移到 `{name}` 完成之前伺服器已重新啟動，因此沒有進行任何切換。 |
+| This computer, `{name}`, is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | 這台電腦（`{name}`）是你的 bb 伺服器。新增連線到它並執行代理程式的筆電或雲端機器。可隨時在「設定 \> 機器」中管理機器。 |
+| Uninstall "`{name}`" and delete its managed files, settings, secrets, stored files, and schedules? | 要解除安裝「`{name}`」並刪除其受管理的檔案、設定、機密、儲存的檔案和排程嗎？ |
+| Update all `{n}` CLI tool<br>Update all `{n}` CLI tools | 更新全部 `{n}` 個 CLI 工具 |
+| Update retry requested for `{name}` | 已要求重試更新 `{name}` |
+| Update to `{name}` failed and was rolled back. | 更新到 `{name}` 失敗，已復原。 |
+| Updating bb on `{name}` | 正在更新 `{name}` 上的 bb |
+| Updating `{n}` of `{n2}` | 正在更新第 `{n}` 個，共 `{n2}` 個 |
+| Value for variable `{n}` | 變數 `{n}` 的值 |
+| Variable name `{n}` | 變數名稱 `{n}` |
+| View `{name}` update log | 檢視 `{name}` 的更新記錄 |
+| You, from `{name}` | 你，來自 `{name}` |
+| bb couldn’t activate `{name}` and restored `{name2}`. | bb 無法啟用 `{name}`，已還原 `{name2}`。 |
+| bb `{name}` has no changelog in the app. | bb `{name}` 在應用程式內沒有更新記錄。 |
+| {label} Nothing is ready, so bb falls back. | {label} 沒有可用的服務，因此 bb 使用備用方案。 |
+| {label} Test failed: {message} | {label} 測試失敗：{message} |
+| {label} The `{name}` plugin is not loaded. | {label} 未載入 `{name}` 外掛。 |
+| {label} Using `{name}`. | {label} 正在使用 `{name}`。 |
+| {label} Using `{name}`. Test failed: {message} | {label} 正在使用 `{name}`。測試失敗：{message} |
+| {message}. The last catalog bb validated is still in use. | {message}。仍在使用 bb 上次驗證的目錄。 |
+| `{n}` minutes | `{n}` 分鐘 |
+| `{n}` new commit on main<br>`{n}` new commits on main | main 上有 `{n}` 個新提交 |
+| `{n}` of `{n2}` machines | `{n}` 台機器（共 `{n2}` 台） |
+| `{n}` other machines have nothing to update | 其他 `{n}` 台機器無需更新 |
+| `{n}` skipped | 已略過 `{n}` 個 |
+| `{n}` skipped (`{name}`) | 已略過 `{n}` 個（`{name}`） |
+| `{n}` skipped (`{name}` and `{name2}`) | 已略過 `{n}` 個（`{name}` 和 `{name2}`） |
+| `{n}` skipped (`{name}` and `{n2}` more) | 已略過 `{n}` 個（`{name}` 及其他 `{n2}` 個） |
+| `{n}` unarchived threads on this machine: | 這台機器上未封存的對話（`{n}` 個）： |
+| `{n}` variable found.<br>`{n}` variables found. | 找到 `{n}` 個變數。 |
+| `{name}` (from bb) | `{name}`（來自 bb） |
+| `{name}` (listed by the marketplace) | `{name}`（外掛市集所列） |
+| `{name}` (tags `{name2}`vX.Y.Z) | `{name}`（標籤 `{name2}`vX.Y.Z） |
+| `{name}` authorization code | `{name}` 授權碼 |
+| `{name}` didn't confirm that it took over, so this server stays up but read-only. bb keeps checking and finishes the move as soon as `{name}` answers. | `{name}` 未確認已接手，因此此伺服器保持執行但為唯讀。bb 會繼續檢查，並在 `{name}` 回應後立即完成遷移。 |
+| `{name}` is available outside the version range `{name2}` this plugin follows. | `{name}` 可用，但不在此外掛遵循的版本範圍 `{name2}` 內。 |
+| `{name}` is switching over to the new server. This page opens it as soon as it's ready. | `{name}` 正在切換到新伺服器。準備就緒後，此頁面會立即開啟它。 |
+| `{name}` isn’t compatible with this bb | `{name}` 與此 bb 不相容 |
+| `{name}` isn’t compatible with this bb. | `{name}` 與此 bb 不相容。 |
+| `{name}` screenshot `{n}` | `{name}` 螢幕截圖 `{n}` |
+| `{name}` setup log copied | 已複製 `{name}` 設定記錄 |
+| `{name}` · `{n}` cookie imported<br>`{name}` · `{n}` cookies imported | `{name}` · 已匯入 `{n}` 個 Cookie |
+| `{name}` — Previous version and data restored. | `{name}` — 已還原先前的版本和資料。 |
+| `{name}` — already installed | `{name}` — 已安裝 |
+| `{name}`'s GitHub avatar | `{name}` 的 GitHub 大頭貼 |
+| `{name}`'s avatar | `{name}` 的大頭貼 |
+| `{name}`, automatically | `{name}`，自動 |
+| · subdirectory `{name}` | · 子目錄 `{name}` |
+| {label} Test: “`{name}`” from `{name2}` in `{n}` ms. | {label} 測試：來自 `{name2}` 的「`{name}`」，耗時 `{n}` ms。 |
+| {label} Using `{name}`. Test: “`{name2}`” from `{name3}` in `{n}` ms. | {label} 正在使用 `{name}`。測試：來自 `{name3}` 的「`{name2}`」，耗時 `{n}` ms。 |
+| {label} Nothing is ready, so bb falls back. Test failed: {message} | {label} 沒有可用的服務，因此 bb 使用備用方案。測試失敗：{message} |
+| {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} 未載入 `{name}` 外掛。測試失敗：{message} |
+| The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | 伺服器已從 `{name}` 遷移到 `{name2}`。舊的伺服器資料仍在 `{name}` 上，並已鎖定，以免 bb 用它啟動伺服器。可以保留它作為備份，或在新伺服器正常運作後刪除它。要刪除它，`{name}` 必須在線上。 |
+| Plugin for `{name}` code blocks | `{name}` 程式碼區塊的外掛 |
+| Plugin for .`{name}` files | .`{name}` 檔案的外掛 |
 
 ## Hints with the name their place shows
 

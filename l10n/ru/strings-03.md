@@ -6,13 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to create thread | Не удалось создать тред | index, thread-detail (fallbackMessage, text) | `src/wave2-08.json` |
+| Failed to create thread. | Не удалось создать тред. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
+| Failed to delete | Не удалось удалить |  | `core.json` |
+| Failed to delete plugin | Не удалось удалить плагин |  | `src/wave2-08.json` |
+| Failed to delete queued message | Не удалось удалить сообщение из очереди | plugin-sdk-thread-members (fallbackMessage) | `src/wave2-08.json` |
+| Failed to delete queued message. | Не удалось удалить сообщение из очереди. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
+| Failed to delete skill. | Не удалось удалить навык. | plugin skills (text) | `src/wave2-08.json` |
 | Failed to delete thread. | Не удалось удалить тред. | index (errorMessage, text) | `src/wave2-08.json` |
 | Failed to delete threads. | Не удалось удалить треды. | index (text) | `src/bb-0.50.json` |
+| Failed to disable plugin | Не удалось отключить плагин |  | `src/bb-0.52-templates.json` |
 | Failed to edit | Не удалось изменить |  | `core.json` |
 | Failed to edit message | Не удалось изменить сообщение | index (text) | `src/wave2-08.json` |
 | Failed to edit queued message | Не удалось изменить сообщение в очереди | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50.json` |
 | Failed to edit the message | Не удалось изменить сообщение | thread-detail (fallbackMessage) | `src/wave2-08.json` |
 | Failed to edit the message. | Не удалось изменить сообщение. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
+| Failed to enable plugin | Не удалось включить плагин |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | Не удалось выйти из режима плана. | thread-detail (failureMessage) | `src/wave2-08.json` |
 | Failed to fetch | Не удалось загрузить |  | `src/wave5.json` |
 | Failed to fork thread. | Не удалось форкнуть тред. | thread-detail (fallbackMessage) | `src/bb-0.50.json` |
@@ -1000,14 +1009,5 @@
 | Machine: No machines | Машина: Нет машин |  | `core.json` |
 | Machines | Машины | ProjectDetailSettingsView, index, plugin theme-preview +2 (heading, label) | `core.json` |
 | Machines and apps use this address to reach the server on | Машины и приложения используют этот адрес, чтобы достучаться до сервера на | MachineRenameDialog (text) | `src/bb-0.50.json` |
-| Machines and configuration | Машины и конфигурация |  | `src/wave6.json` |
-| Machines cannot reach this bb yet | Машины пока не могут достучаться до этого bb | root-compose (text, title) | `src/bb-0.50.json` |
-| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers, moving to the next when it stops working. Lets you add a Local network route. Applies when each machine next connects. | Машины узнают все маршруты из «Настройки» → «Машины» (например, bb connect, Tailscale, локальная сеть или свой адрес) и подключаются по первому отвечающему в твоём порядке, переходя к следующему, когда он перестаёт работать. Позволяет добавить маршрут через локальную сеть. Применяется при следующем подключении каждой машины. |  | `src/bb-0.51.json` |
-| Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in. | Машины узнают все маршруты из «Настройки» → «Машины» (например, bb connect, Tailscale, локальная сеть или свой адрес) и подключаются по первому отвечающему в твоём порядке. Добавляет «Настройки» → «Устройства», где можно выполнить вход в других браузерах, на телефонах и компьютерах и сделать вход обязательным, что нужно маршруту через локальную сеть. Выключение этого параметра выключает и «Требовать вход». | SettingsView (description) | `src/bb-0.52-01.json` |
-| Machines offline | Машины не в сети | sidebar-update-preferences (text) | `src/bb-0.50.json` |
-| macOS or Linux | macOS или Linux | AddMachineDialog (label) | `src/bb-0.50.json` |
-| Main | Основное | plugin-frontend (aria-label) | `src/bb-0.50.json` |
-| Make bb yours | Настрой bb под себя | OnboardingFirstRun (title) | `src/bb-0.50.json` |
-| Make default | Сделать основным | plugin bb-harness (text) | `src/batch3.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

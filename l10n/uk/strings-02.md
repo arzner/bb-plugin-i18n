@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not start the download. | Не вдалося почати завантаження. | plugin-frontend (description) | `src/bb-0.51-02.json` |
+| Could not stop this turn. Try again. | Не вдалося зупинити цей хід. Спробуй ще раз. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
+| Couldn't cancel the move. | Не вдалося скасувати перенесення. | ServerMoveOverlayController (fallbackMessage) | `src/bb-0.51-02.json` |
+| Couldn't cancel the scheduled bb update. | Не вдалося скасувати заплановане оновлення bb. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't change automatic bb updates. | Не вдалося змінити автоматичні оновлення bb. | index (text) | `src/bb-0.51-02.json` |
 | Couldn't check for updates | Не вдалося перевірити оновлення | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check npm for a newer release. | Не вдалося знайти новіший випуск у npm. | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -397,6 +401,9 @@
 | Enter a variable name. | Введи назву змінної. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | Введи ціле число. | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter додає уточнення. Воно виконається, коли агент зупиниться. Command+Enter (Ctrl+Enter у Windows і Linux) скеровує поточний хід. | SettingsView (description) | `src/bb-0.51-02.json` |
+| Enter an absolute path to the project folder. | Введи абсолютний шлях до теки проєкту. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo. | Введи абсолютний шлях Windows до теки проєкту, наприклад C:\\Users\\me\\repo. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/... | Введи абсолютний шлях WSL до теки проєкту, наприклад /home/me/repo або /mnt/c/... |  | `src/bb-0.52-templates.json` |
 | Enter Anthropic API key | Введи API-ключ Anthropic | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare account ID | Введи ID облікового запису Cloudflare | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare AI Gateway ID | Введи ID Cloudflare AI Gateway | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -547,11 +554,13 @@
 | Failed to delete skill. | Не вдалося видалити навичку. | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | Не вдалося видалити тред. | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | Не вдалося видалити треди. | index (text) | `src/bb-0.51-02.json` |
+| Failed to disable plugin | Не вдалося вимкнути плагін |  | `src/bb-0.52-templates.json` |
 | Failed to edit | Не вдалося відредагувати |  | `core.json` |
 | Failed to edit message | Не вдалося відредагувати повідомлення | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | Не вдалося відредагувати повідомлення в черзі | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | Не вдалося відредагувати повідомлення | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to edit the message. | Не вдалося відредагувати повідомлення. | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
+| Failed to enable plugin | Не вдалося ввімкнути плагін |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | Не вдалося вийти з режиму плану. | thread-detail (failureMessage) | `src/bb-0.51-03.json` |
 | Failed to fetch | Не вдалося завантажити |  | `src/bb-0.52-05.json` |
 | Failed to fork thread. | Не вдалося форкнути тред. | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
@@ -1003,14 +1012,5 @@
 | Inspect or control the computers bb runs on. | Переглядай комп’ютери, на яких працює bb, і керуй ними. | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Inspect storage and manage thread retention (JSON output) | Переглядати сховище й керувати зберіганням тредів (виведення в JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Встановити | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
-| Install a compatible version. | Встанови сумісну версію. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install bb CLI skills | Встановити навички bb CLI | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install date unavailable | Дата встановлення недоступна | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from | Встановити з | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install from npm, a Git repository, or a local path. | Встановлюй з npm, Git-репозиторію або локального шляху. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from source | Встановити з вихідного коду | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install link copied | Посилання на встановлення скопійовано | plugin connect (successMessage) | `src/bb-0.52-04.json` |
-| Install Tailscale | Встановити Tailscale | plugin tailscale (title) | `src/bb-0.51-09.json` |
-| Install Tailscale on the machine running this bb server, then sign in. | Встанови Tailscale на машині, де працює цей сервер bb, а потім увійди. | plugin tailscale (body) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
