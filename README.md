@@ -2722,12 +2722,17 @@ section.
   "From <sender>", "Open in <app>", "Switch to <server>", "<short label>
   answer", #273): bb shows a person's and an agent's own words unprotected
   in a few places (a queued message's `title`, the queue while it loads, a
-  background task's description), and a plain template would translate a
-  sentence there that starts the same way (#353). A queued message's send
+  background task's description and last notice), and a plain template
+  would translate a sentence there that starts the same way (#353); the
+  templates that are in, like main's ("Ran {name}"), still read such a
+  sentence where it has their shape ("The preview didn't load."). A queued message's send
   time on a later day keeps the date as the browser writes it
-  («Отправится Dec 5 в 17:30»), and a tab's label stays as written in its
-  hints, bb's own ("Terminal") too: the panel's strip does not tell a file
-  named "Settings" from a tab of bb's. bb's status of a queued message (its
+  («Отправится Dec 5 в 17:30»). A tab's label is no template's `{label}`
+  in its hints, bb's own ("Terminal") included, since the panel's strip
+  does not tell a file named "Settings" from a tab of bb's; but the close
+  button's hint "Close <tab>" is read like any label, so a file named
+  like the end of another template ("README (empty)") gets that
+  template's words (#353). bb's status of a queued message (its
   time, a retry after bb restarted) is translated above the queue but
   stays English in the message's own row, whose text is protected (#352).
   A file's name (#204) is still translated when it equals a key where bb
