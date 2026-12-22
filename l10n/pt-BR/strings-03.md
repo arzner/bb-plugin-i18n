@@ -732,7 +732,7 @@
 | not resolved | não resolvido | ToolsView (label) | `src/bb-0.51-07.json` |
 | not running | não está rodando | ToolsView (text) | `src/bb-0.51-07.json` |
 | Not scheduled | Sem agendamento | plugin automations (text) | `src/bb-0.52-04.json` |
-| Not sent · a newer message was sent after it | Não enviada · uma mensagem mais nova foi enviada depois dela | thread-detail (text) | `src/bb-0.51-04.json` |
+| Not sent · a newer message was sent after it | Não enviada · uma mensagem mais nova já foi enviada | thread-detail (text) | `src/bb-0.51-04.json` |
 | Not set up | Não configurado | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Not set up for this project | Não configurado para este projeto | root-compose (text) | `src/bb-0.51-04.json` |
 | Not set up on any machine | Não configurado em nenhuma máquina | ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |

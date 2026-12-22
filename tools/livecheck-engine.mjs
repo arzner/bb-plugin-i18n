@@ -4,7 +4,9 @@
  * have no imports, transpiled from TypeScript as they are. The page runs
  * them to tell what the plugin writes for a work summary of several
  * concepts (`summaryMatcher` of tools/livecheck-screens.mjs), so the check
- * reads a summary as the plugin does instead of re-deriving it.
+ * reads a summary as the plugin does instead of re-deriving it. So it runs
+ * src/queued-status.ts, without imports too, to tell bb's status in a
+ * queued message's protected row (#352).
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -31,8 +33,25 @@ function transpile(root, file) {
  * itself, so `pageScript` can inline it in the page.
  */
 export function engineSource(root) {
-  // `exports` as a parameter: the module's "use strict" stays the first
-  // statement of its function, its directive.
-  const scoped = (file) => `((exports) => {\n${transpile(root, file)}\nreturn exports;\n})({})`;
-  return `function () {\nreturn { patterns: ${scoped("patterns.ts")}, rows: ${scoped("rows.ts")} };\n}`;
+  return `function () {\nreturn { patterns: ${scoped(root, "patterns.ts")}, rows: ${scoped(root, "rows.ts")} };\n}`;
+}
+
+/**
+ * The source of an expression whose value is the exports of
+ * src/queued-status.ts of the checkout at `root` (`queuedArea`): where in
+ * a queued message's protected row the plugin translates bb's status
+ * (#352). `pageScript` inlines it, so the check scores and measures those
+ * texts as the plugin reads them.
+ */
+export function queuedSource(root) {
+  return scoped(root, "queued-status.ts");
+}
+
+/**
+ * A module of src/ in a scope of its own, an expression of its exports.
+ * `exports` as a parameter: the module's "use strict" stays the first
+ * statement of its function, its directive.
+ */
+function scoped(root, file) {
+  return `((exports) => {\n${transpile(root, file)}\nreturn exports;\n})({})`;
 }

@@ -2629,7 +2629,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Not linked": "Не пов’язано",
   "Not now": "Не зараз",
   "Not scheduled": "Не заплановано",
-  "Not sent · a newer message was sent after it": "Не надіслано · після нього надіслали новіше повідомлення",
+  "Not sent · a newer message was sent after it": "Не надіслано · уже надіслано новіше повідомлення",
   "Not set up": "Не налаштовано",
   "Not set up for this project": "Не налаштовано для цього проєкту",
   "Not set up on any machine": "Не налаштовано на жодній машині",

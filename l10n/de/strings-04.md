@@ -394,7 +394,7 @@
 | Not reviewed | Nicht geprüft |  | `src/bb-0.50-10.json` |
 | not running | läuft nicht | ToolsView (text) | `src/bb-0.50-25.json` |
 | Not scheduled | Nicht geplant | plugin automations (text) | `src/bb-0.50-28.json` |
-| Not sent · a newer message was sent after it | Nicht gesendet · danach wurde eine neuere Nachricht gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
+| Not sent · a newer message was sent after it | Nicht gesendet · eine neuere Nachricht wurde gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
 | Not set up | Nicht eingerichtet | plugin tailscale (title) | `src/bb-0.51.json` |
 | Not set up for this project | Für dieses Projekt nicht eingerichtet | root-compose (text) | `src/bb-0.50-17.json` |
 | Not set up on any machine | Auf keinem Rechner eingerichtet | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |

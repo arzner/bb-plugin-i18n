@@ -11,8 +11,12 @@
 import { afterEach, describe, expect, it } from "vitest";
 
 import { contextFor, dictionaryFor, nameHintsFor, patternsFor, REGISTRY, rowsFor } from "./engine.js";
-import { inProtectedArea, queuedStatus, translateValue } from "./translate.js";
+import { QUEUED_ROW, queuedArea, queuedStatus } from "./queued-status.js";
+import { PROTECTED_BESIDES_QUEUED_ROW, PROTECTED_SELECTOR, translateValue } from "./translate.js";
 import { Translator } from "./translator.js";
+
+/** Whether the translator leaves a text right inside `element` as written for its protected area. */
+const inProtectedArea = (element: Element) => queuedArea(element, PROTECTED_BESIDES_QUEUED_ROW);
 
 let translator: Translator | null = null;
 afterEach(() => {
@@ -87,11 +91,14 @@ const messageCell = (id: string, message: string) =>
 const retryCell = (id: string, sentence: string) =>
   `<div class="min-w-0 flex-1 overflow-hidden text-foreground"><span id="${id}" class="block min-w-0 truncate !text-sm !leading-5" title="${escape(sentence)}">${escape(sentence)}</span></div>`;
 
-/** The row of the `index`-th queued message (`Ut`): its cell, then the line under it (`data-queued-message-metadata`). */
-function queuedRow(index: number, cell: string, metadata = "") {
+/**
+ * The row of the `index`-th queued message (`Ut`): its cell, then the line
+ * under it (`data-queued-message-metadata`); `attributes` more on the row.
+ */
+function queuedRow(index: number, cell: string, metadata = "", attributes = "") {
   const n = index + 1;
   return (
-    `<li data-queued-message-row="" data-queued-message-id="qm_${n}" class="group/dispatch-row relative border-b border-border/35 px-2.5 py-0.5 last:border-b-0">` +
+    `<li data-queued-message-row="" data-queued-message-id="qm_${n}"${attributes} class="group/dispatch-row relative border-b border-border/35 px-2.5 py-0.5 last:border-b-0">` +
     `<div class="flex items-center gap-1.5">` +
     `<button type="button" id="reorder-${n}" class="-ml-2 flex h-7 w-5 shrink-0 touch-none items-center justify-center rounded-md px-0.5 text-muted-foreground" aria-label="Reorder queued message ${n}"><svg data-icon="DragDropVertical" aria-hidden="true"></svg></button>` +
     `<div class="min-w-0 flex-1 py-1${metadata ? " py-1.5" : ""}"><div class="flex min-w-0 items-center gap-1">${cell}</div>` +
@@ -162,6 +169,28 @@ describe.each(REGISTRY)("bb's status of a queued message in its row in %s (#352)
     expect(byId("hold-key").textContent).toContain("Tasks");
   });
 
+  it("keeps a plugin's reason with bb's separator and words in it whole", () => {
+    const status = "Held by Loop · ssh exited 1 · Retry";
+    start(header(wait("in-header", status, { icon: null })) + `<ul>${queuedRow(0, messageCell("cell", "Deploy"), wait("in-row", status, { icon: null }))}</ul>`);
+    expect(byId("in-row").textContent).toBe(translate(status));
+    expect(byId("in-row").textContent).toBe(byId("in-header").textContent);
+    expect(byId("in-row").textContent).toContain("Loop");
+    expect(byId("in-row").textContent).toContain("ssh exited 1 · Retry");
+  });
+
+  it("reads a plugin's hold whose icon is bb's retry icon", () => {
+    // A plugin's icon may be any of bb's: a retry is told by its row's cell.
+    const status = "Held by Tasks · Waiting for a reviewer";
+    start(`<ul>${queuedRow(0, messageCell("cell", "Deploy"), wait("hold", status, { icon: "RotateCcw" }))}</ul>`);
+    expect(byId("hold").textContent).toBe(translate(status));
+  });
+
+  it("reads a retry's wait bb superseded, which holds no failed turn's reason", () => {
+    const status = "Not sent · a newer message was sent after it";
+    start(`<ul>${queuedRow(0, retryCell("retry", "Resume after bb restarted"), wait("superseded", status, { icon: "AlertCircle" }))}</ul>`);
+    expect(byId("superseded").textContent).toBe(translate(status));
+  });
+
   it.each(["Waiting for your reply", "Open README.md in editor", "Scheduled for Tomorrow 5:30 PM"])(
     "keeps a failed turn's reason %j in the row",
     (reason) => {
@@ -226,6 +255,26 @@ describe.each(REGISTRY)("bb's status of a queued message in its row in %s (#352)
     expect(byId("processing").textContent).toBe("Sending…");
   });
 
+  it.each(["data-bb-i18n-skip", "data-bb-ru-skip"])("keeps the status where %s is on the row itself, also as bb changes it", async (marker) => {
+    start(
+      `<ul>${queuedRow(0, messageCell("cell", "Deploy"), wait("status", "Scheduled"), ` ${marker}=""`)}` +
+        `${queuedRow(1, retryCell("retry", "Resume after bb restarted"), "", ` ${marker}=""`)}` +
+        `${queuedRow(2, messageCell("cell-3", "Deploy"), processing("processing", "Sending…"))}</ul>`,
+    );
+    expect(byId("retry").textContent).toBe("Resume after bb restarted");
+    expect(byId("status").textContent).toBe("Scheduled");
+    expect(byId("processing").textContent).toBe(translate("Sending…"));
+    byId("status").firstChild!.textContent = "Waiting for environment";
+    byId("retry").firstChild!.textContent = "Retry failed turn from Dec 5 5:30 PM";
+    await flushed();
+    expect(byId("status").textContent).toBe("Waiting for environment");
+    expect(byId("retry").textContent).toBe("Retry failed turn from Dec 5 5:30 PM");
+    // A status of ours that bb moves into the skipped row gets its English back.
+    byId("status").replaceChildren(byId("processing").firstChild!);
+    await flushed();
+    expect(byId("status").textContent).toBe("Sending…");
+  });
+
   it("reads a status bb changes in place, and gives the English back when translation stops", async () => {
     start(`<ul>${queuedRow(0, messageCell("cell", "Deploy"), wait("status", "Waiting for environment", { icon: "Folder" }))}</ul>`);
     const status = byId("status");
@@ -250,6 +299,51 @@ describe.each(REGISTRY)("bb's status of a queued message in its row in %s (#352)
     expect(status.textContent).toBe("Waiting for your reply");
   });
 
+  it.each(["with its icon", "alone"])(
+    "gives the English back where the wait turns into a failed turn's with the same text, and reads it again back (the attribute %s)",
+    async (how) => {
+      // React keeps the text node of an unchanged status and changes only
+      // the wait's attribute, class and icon (`Pt`); the attribute alone
+      // tells the two waits apart.
+      const status = "Waiting for your reply";
+      start(`<ul>${queuedRow(0, messageCell("cell", "Deploy"), wait("status", status, { icon: "CircleQuestion" }))}</ul>`);
+      const text = byId("status");
+      const icon = text.previousElementSibling!;
+      expect(text.textContent).toBe(translate(status));
+      text.parentElement!.setAttribute("data-queued-message-failed", "");
+      if (how === "with its icon") icon.setAttribute("data-icon", "AlertCircle");
+      await flushed();
+      expect(text.textContent).toBe(status);
+      text.parentElement!.removeAttribute("data-queued-message-failed");
+      if (how === "with its icon") icon.setAttribute("data-icon", "CircleQuestion");
+      await flushed();
+      expect(text.textContent).toBe(translate(status));
+    },
+  );
+
+  it.each(["in place", "by another element"])(
+    "reads a retry's wait again where bb changes its icon %s",
+    async (how) => {
+      // Not what bb renders (a retry's status changes with its icon), but
+      // what tells the two waits apart: the icon before the same text.
+      const status = "Not sent · a newer message was sent after it";
+      start(`<ul>${queuedRow(0, retryCell("retry", "Resume after bb restarted"), wait("status", status, { icon: "AlertCircle" }))}</ul>`);
+      const text = byId("status");
+      expect(text.textContent).toBe(translate(status));
+      const swap = (name: string) => {
+        const old = text.previousElementSibling!;
+        if (how === "in place") old.setAttribute("data-icon", name);
+        else old.replaceWith(document.createRange().createContextualFragment(icon(name)));
+      };
+      swap("RotateCcw");
+      await flushed();
+      expect(text.textContent).toBe(status);
+      swap("AlertCircle");
+      await flushed();
+      expect(text.textContent).toBe(translate(status));
+    },
+  );
+
   it("gives the English back to a status of ours that bb moves into the message's cell", async () => {
     start(`<ul>${queuedRow(0, messageCell("cell", "Deploy"), processing("processing", "Sending…"))}</ul>`);
     const label = byId("processing");
@@ -261,7 +355,15 @@ describe.each(REGISTRY)("bb's status of a queued message in its row in %s (#352)
   });
 });
 
-describe("queuedStatus and inProtectedArea (#352)", () => {
+describe("queuedStatus and queuedArea (#352)", () => {
+  it("leaves out of the other protected areas the row, and only it", () => {
+    const areas = PROTECTED_SELECTOR.split(",");
+    const others = PROTECTED_BESIDES_QUEUED_ROW.split(",");
+    expect(areas).toContain(QUEUED_ROW);
+    expect(others).not.toContain(QUEUED_ROW);
+    expect(others).toEqual(areas.filter((area) => area !== QUEUED_ROW));
+  });
+
   const element = (markup: string, id: string) => {
     document.body.innerHTML = markup;
     return document.getElementById(id)!;
@@ -272,7 +374,11 @@ describe("queuedStatus and inProtectedArea (#352)", () => {
     for (const [markup, id, status] of [
       [row(wait("s", "Scheduled")), "s", true],
       [row(wait("s", "Waiting for your reply", { failed: true })), "s", false],
-      [row(wait("s", "attempt 1", { icon: "RotateCcw" })), "s", false],
+      [row(wait("s", "attempt 1", { icon: "RotateCcw" }), retryCell("r", "Resume after bb restarted")), "s", false],
+      [row(wait("s", "attempt 1", { icon: null }), retryCell("r", "Resume after bb restarted")), "s", false],
+      [row(wait("s", "Not sent · a newer message was sent after it", { icon: "AlertCircle" }), retryCell("r", "Resume after bb restarted")), "s", true],
+      // A plugin's hold with bb's retry icon as the plugin's own.
+      [row(wait("s", "Held by Tasks · Waiting for a reviewer", { icon: "RotateCcw" })), "s", true],
       [row(wait("s", "Scheduled", { countdown: "in 5m" })), "s-countdown", false],
       [row(processing("p", "Sending…")), "p", true],
       [row("", retryCell("r", "Resume after bb restarted")), "r", true],
@@ -290,9 +396,16 @@ describe("queuedStatus and inProtectedArea (#352)", () => {
     expect(inProtectedArea(text)).toBe(true);
   });
 
-  it("keeps a status protected where an area around the row protects it", () => {
-    const target = element(`<div data-bb-i18n-skip=""><ul>${queuedRow(0, messageCell("cell", "Deploy"), wait("s", "Scheduled"))}</ul></div>`, "s");
-    expect(queuedStatus(target)).toBe(true);
-    expect(inProtectedArea(target)).toBe(true);
+  it("keeps a status protected where another protection holds it: around the row, on it, in it", () => {
+    for (const markup of [
+      `<div data-bb-i18n-skip=""><ul>${queuedRow(0, messageCell("cell", "Deploy"), wait("s", "Scheduled"))}</ul></div>`,
+      `<ul>${queuedRow(0, messageCell("cell", "Deploy"), wait("s", "Scheduled"), ' data-bb-i18n-skip=""')}</ul>`,
+      `<ul>${queuedRow(0, messageCell("cell", "Deploy"), wait("s", "Scheduled"), ' data-bb-ru-skip=""')}</ul>`,
+      `<ul>${queuedRow(0, messageCell("cell", "Deploy"), `<div data-bb-i18n-skip="">${wait("s", "Scheduled")}</div>`)}</ul>`,
+    ]) {
+      const target = element(markup, "s");
+      expect(queuedStatus(target), markup).toBe(true);
+      expect(inProtectedArea(target), markup).toBe(true);
+    }
   });
 });

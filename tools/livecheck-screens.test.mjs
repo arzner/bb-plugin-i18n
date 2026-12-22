@@ -5,13 +5,14 @@ import { runInNewContext } from "node:vm";
 import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
 
-import { TRAILING_PUNCTUATION, translateValue } from "../src/translate.ts";
+import { PROTECTED_BESIDES_QUEUED_ROW, TRAILING_PUNCTUATION, translateValue } from "../src/translate.ts";
+import { queuedArea } from "../src/queued-status.ts";
 import { DATA_LINE_LABELS } from "../src/approval-card.ts";
 import { CONTEXT, DICTIONARIES, PATTERNS, ROWS } from "../src/dictionaries/index.ts";
 import { dictionaryFor, patternsFor, rowsFor } from "../src/engine.ts";
 import * as patternsModule from "../src/patterns.ts";
 import * as rowsModule from "../src/rows.ts";
-import { engineSource } from "./livecheck-engine.mjs";
+import { engineSource, queuedSource } from "./livecheck-engine.mjs";
 import {
   APPROVAL_DATA_LABELS,
   DEFAULT_ROUTES,
@@ -246,7 +247,13 @@ describe("clipSize (#382)", () => {
 
   it("gives a label a line clamp cuts its heights too: its widths are the same", () => {
     // A skills.sh description two lines high whose German needs three.
-    expect(clipSize(box({ scrollHeight: 60 }), isClipped)).toEqual({ width: 461, needed: 461, height: 40, neededHeight: 60 });
+    expect(clipSize(box({ scrollHeight: 60 }), isClipped)).toEqual({
+      width: 461,
+      needed: 461,
+      height: 40,
+      neededHeight: 60,
+      widthCut: false,
+    });
     expect(clipSize(box({ scrollHeight: 41 }), isClipped)).toEqual({ width: 461, needed: 461 });
   });
 
@@ -256,6 +263,18 @@ describe("clipSize (#382)", () => {
       needed: 80,
       height: 40,
       neededHeight: 60,
+      widthCut: true,
+    });
+  });
+
+  it("tells a label its height cuts that scrolls sideways from one cut both ways", () => {
+    // overflow-x: auto shows the rest of a wide text; only its height cuts it.
+    expect(clipSize(box({ clientWidth: 82, scrollWidth: 88, clientHeight: 20, scrollHeight: 40, overflowX: "auto" }), isClipped)).toEqual({
+      width: 82,
+      needed: 88,
+      height: 20,
+      neededHeight: 40,
+      widthCut: false,
     });
   });
 });
@@ -520,6 +539,54 @@ describe("engineSource (#280)", () => {
     // A strict function's caller cannot be read.
     expect(() => engine.patterns.compilePatterns.caller).toThrow(/strict mode/);
     expect(() => engine.rows.compileRows.caller).toThrow(/strict mode/);
+  });
+});
+
+describe("queuedSource and the page's protected areas (#352)", () => {
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const wait = (id, status, { failed = false, icon = "TimeSchedule" } = {}) =>
+    `<span data-queued-message-wait=""${failed ? ' data-queued-message-failed=""' : ""}><svg data-icon="${icon}"></svg>` +
+    `<span id="${id}" class="min-w-0 truncate">${status}</span><span id="${id}-countdown" class="shrink-0 tabular-nums">· in 5m</span></span>`;
+  const cell = (id, text) => `<div id="${id}" class="min-w-0 flex-1 overflow-hidden text-foreground" title="${text}"><span class="truncate">${text}</span></div>`;
+  const retry = (id, text) => `<div class="min-w-0 flex-1 overflow-hidden text-foreground"><span id="${id}" class="truncate" title="${text}">${text}</span></div>`;
+  const row = (inner, attributes = "") => `<li data-queued-message-row=""${attributes}>${inner}</li>`;
+  const markup =
+    `<header>${wait("header-wait", "Geplant")}</header><ul>` +
+    row(cell("cell", "Deploy") + wait("wait", "Geplant") + `<span id="from" class="shrink-0">From</span>`) +
+    row(cell("cell-2", "Deploy") + wait("failed", "ssh exited 1", { failed: true, icon: "AlertCircle" })) +
+    row(retry("retry", "Fortsetzen") + wait("retry-wait", "attempt 1", { icon: "RotateCcw" })) +
+    row(retry("retry-2", "Fortsetzen") + wait("superseded", "Nicht gesendet", { icon: "AlertCircle" })) +
+    row(cell("cell-3", "Deploy") + wait("skipped", "Geplant"), ' data-bb-i18n-skip=""') +
+    row(cell("cell-4", "Deploy") + `<div data-queued-message-processing=""><span id="sending" class="min-w-0 truncate">Wird gesendet…</span></div>`) +
+    `</ul><pre id="code">npm test</pre><p id="label">Einstellungen</p>`;
+
+  it("tells a protected area in the page as the plugin does", () => {
+    const { window } = new JSDOM(`<!doctype html><body>${markup}</body>`);
+    const { document, MutationObserver } = window;
+    const protection = { source: queuedSource(root), others: PROTECTED_BESIDES_QUEUED_ROW };
+    const script = pageScript({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: [], protection });
+    runInNewContext(script, { window, document, MutationObserver, WeakMap });
+    const elements = [...document.body.querySelectorAll("*")];
+    expect(elements.length).toBeGreaterThan(30);
+    for (const element of elements) {
+      expect(window.__i18nProtected(element), element.outerHTML).toBe(queuedArea(element, PROTECTED_BESIDES_QUEUED_ROW));
+    }
+    const at = (id) => window.__i18nProtected(document.getElementById(id));
+    // bb's status in a row is scored and measured, the rest of the row not.
+    expect(["wait", "sending", "retry", "superseded", "header-wait", "label"].map(at)).toEqual([false, false, false, false, false, false]);
+    expect(["cell", "wait-countdown", "from", "failed", "retry-wait", "skipped", "code"].map(at)).toEqual([true, true, true, true, true, true, true]);
+  });
+
+  it("is none without the plugin's module", () => {
+    const window = {};
+    runInNewContext(pageScript({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources: [] }), { window, WeakMap });
+    expect(window.__i18nProtected).toBeNull();
+  });
+
+  it("is a module without imports, as the page needs", () => {
+    expect(queuedSource(root)).not.toMatch(/\brequire\(/);
+    const queued = runInNewContext(queuedSource(root), {});
+    expect(Object.keys(queued)).toEqual(expect.arrayContaining(["queuedArea", "queuedStatus", "QUEUED_STATUS_SELECTOR"]));
   });
 });
 
@@ -1221,6 +1288,7 @@ describe("pageScript", () => {
       needed: 50,
       height: 20,
       neededHeight: 40,
+      widthCut: false,
     });
     expect(window.__i18nTranslation("Settings", "Einstellungen")).toBe(false);
     expect(typeof window.__i18nOriginals.get).toBe("function");

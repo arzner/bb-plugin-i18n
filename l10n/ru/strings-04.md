@@ -501,7 +501,7 @@
 | Not reviewed | Не проверено |  | `core.json` |
 | not running | не запущен | ToolsView (text) | `src/batch4.json` |
 | Not scheduled | Не запланировано | plugin automations (text) | `src/bb-0.50-plugins.json` |
-| Not sent · a newer message was sent after it | Не отправлено · после него было отправлено более новое сообщение | thread-detail (text) | `src/bb-0.50.json` |
+| Not sent · a newer message was sent after it | Не отправлено · уже отправлено новое сообщение | thread-detail (text) | `src/bb-0.50.json` |
 | Not set up | Не настроено | plugin tailscale (title) | `src/bb-0.51.json` |
 | Not set up for this project | Не настроено для этого проекта | root-compose (text) | `src/batch3.json` |
 | Not set up on any machine | Не настроен ни на одной машине | ProjectsSettingsSection (text) | `src/bb-0.50.json` |

@@ -51,6 +51,7 @@ import {
 import { BB_TOOL_DONE_LABELS } from "./dictionaries/bb-strings.js";
 import { NAME_SENTENCE_PIECES, sentenceNames } from "./name-sentences.js";
 import { joinRowStatus, joinSummaryStatus, splitSummaryStatus } from "./summary-status.js";
+import { QUEUED_WAIT, queuedArea } from "./queued-status.js";
 import {
   ACCOUNT_DIALOG_SELECTOR,
   ACCOUNT_PLAN_FALLBACKS,
@@ -124,6 +125,7 @@ import {
   QUESTION_REQUEST_WORDS_SELECTOR,
   QUESTION_SHELL_SELECTOR,
   QUESTION_TAB_LABEL_SELECTOR,
+  PROTECTED_BESIDES_QUEUED_ROW,
   REASONING_TITLE_SELECTOR,
   TERMINAL_HOST_FALLBACKS,
   TERMINAL_HOST_SELECTOR,
@@ -158,7 +160,6 @@ import {
   WORKFLOW_TAB_BUTTON_SELECTOR,
   WORKFLOW_TOGGLE_SELECTOR,
   WORKFLOW_UNPHASED_TITLE,
-  inProtectedArea,
   normalizeKey,
   questionTabFallback,
   pathComponentLabel,
@@ -168,6 +169,15 @@ import {
   type Resolution,
   type TemplateMatcher,
 } from "./translate.js";
+
+/**
+ * Whether a text right inside `element` is in a protected area
+ * (`PROTECTED_SELECTOR`): bb's status of a queued message in its row is
+ * not (`queuedArea`, #352), unless another protection holds it too.
+ */
+function inProtectedArea(element: Element): boolean {
+  return queuedArea(element, PROTECTED_BESIDES_QUEUED_ROW);
+}
 
 export interface TranslatorStats {
   /** How many text nodes hold translated text right now. */
@@ -1695,12 +1705,15 @@ export class Translator {
       // (`projectHintName`).
       // `href`, `role`: an element turns into a control or no longer is
       // one, which rows keep to (`keepsToControls`, #164).
+      // `data-queued-message-failed`: a queued message's wait turns into a
+      // failed turn's or back, its status maybe the same text (#352).
       attributeFilter: [
         ...TRANSLATABLE_ATTRIBUTES,
         "aria-describedby",
         "aria-labelledby",
         "aria-expanded",
         "data-icon",
+        "data-queued-message-failed",
         "href",
         "role",
       ],
@@ -1799,6 +1812,7 @@ export class Translator {
           const control = target.closest(PROJECT_CONTROL);
           if (control !== null) this.queue.add(control);
           else if (!this.queueIconRow(target)) this.queueMentionRow(target);
+          this.queueQueuedWait(target.parentElement);
           continue;
         }
         // A link got or lost its address, an element a control's role: the
@@ -1884,7 +1898,10 @@ export class Translator {
         this.queueUsagePanel(record.target);
         // A piece replaced, added or removed: the rows around are read
         // again, and so are the row words that wait there.
-        if (record.target.nodeType === Node.ELEMENT_NODE) this.touch(record.target as Element, true);
+        if (record.target.nodeType === Node.ELEMENT_NODE) {
+          this.touch(record.target as Element, true);
+          this.queueQueuedWait(record.target as Element);
+        }
       }
     }
     if (places !== null) this.queueNamedPlaces(places);
@@ -5765,6 +5782,15 @@ export class Translator {
     if (!title.matches(TIMELINE_TITLE_SELECTOR)) return false;
     this.queue.add(title);
     return true;
+  }
+
+  /**
+   * A queued message's wait in its row whose icon bb changed (in place or
+   * by another element): its status is read again, as the icon tells a
+   * retry's wait from a superseded one (`queuedStatus`, #352).
+   */
+  private queueQueuedWait(element: Element | null): void {
+    if (element?.matches(QUEUED_WAIT) === true) this.queue.add(element);
   }
 
   private queueMentionRow(node: Node): void {

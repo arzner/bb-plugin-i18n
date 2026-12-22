@@ -45,9 +45,10 @@ export const PLUGIN_OVERVIEW_SELECTOR = "[data-plugin-overview]";
  * the same way: it is the listing's own prose, not a label of bb's.
  *
  * A queued message's row is protected for the message it holds; bb's status
- * of the message in it is translated all the same (`inProtectedArea`, #352).
+ * of the message in it is translated all the same (`queuedArea` of
+ * queued-status.ts, with `PROTECTED_BESIDES_QUEUED_ROW`, #352).
  */
-export const PROTECTED_SELECTOR = [
+const PROTECTED_AREAS = [
   "[data-markdown-preview]",
   "[data-message-column]",
   PLUGIN_OVERVIEW_SELECTOR,
@@ -75,7 +76,8 @@ export const PROTECTED_SELECTOR = [
   '[contenteditable]:not([contenteditable="false"])',
   ".cm-editor",
   ".monaco-editor",
-].join(",");
+];
+export const PROTECTED_SELECTOR = PROTECTED_AREAS.join(",");
 
 /**
  * The name in the header of a machine's group in the sidebar organized by
@@ -1562,67 +1564,12 @@ export const QUEUED_MESSAGE_SELECTOR = [
   'section > header + div[aria-busy="true"][class~="overflow-hidden"] > div[class~="px-3.5"] > span.truncate:only-child',
 ].join(",");
 
-/** The row of a queued message (QueuedMessagesList `Ut`), a protected area (`PROTECTED_SELECTOR`). */
-const QUEUED_ROW = "[data-queued-message-row]";
-
 /**
- * bb's status of a queued message in the message's own row (#352), bb 0.52
- * QueuedMessagesList. The row is protected (`PROTECTED_SELECTOR`), but
- * these elements hold only bb's words, the same ones the queue's header
- * translates:
- *
- * - the wait (`Pt`, `[data-queued-message-wait]`), its status in its
- *   `truncate` span (thread-detail `MZ`): "Scheduled for Tomorrow 17:30",
- *   "Waiting for <machine> to be ready", "Held by <plugin> · <reason>",
- *   "Waiting for your reply"; a machine's or a plugin's name as written,
- *   the plugin's reason as a `{message}` reads (as written, unless it is
- *   one of bb's messages), as in the header. Not a failed turn's wait (`data-queued-message-failed`: the
- *   status is the failure's reason, a provider's error) nor a retry's (the
- *   `RotateCcw` icon before it, `queuedStatus`: the failed turn's reason
- *   comes first, bb's words after it, #390); the countdown after the
- *   status ("· in 5m") is not either (#390);
- * - the cell of a retry (`At`): bb's sentence ("Resume after bb
- *   restarted", "Retry failed turn from <time>") in a span with its
- *   `title`, the cell without one (a message's cell has a `title`,
- *   `QUEUED_MESSAGE_SELECTOR`, and its text no span with one);
- * - the label while bb sends, edits or deletes the message (`Ht`,
- *   `[data-queued-message-processing]`): "Sending…", "Editing…",
- *   "Deleting…".
- *
- * Only the text right inside these elements. The rest of the row stays
- * protected: the message, a system notice, the sender's line (#389).
+ * Every protected area but a queued message's row (`QUEUED_ROW` of
+ * queued-status.ts): what protects bb's status in a row too (`queuedArea`,
+ * #352).
  */
-export const QUEUED_STATUS_SELECTOR = [
-  `${QUEUED_ROW} [data-queued-message-wait]:not([data-queued-message-failed]) > span[class~="truncate"]`,
-  `${QUEUED_ROW} div[class~="overflow-hidden"][class~="text-foreground"]:not([title]) > span[title]:only-child`,
-  `${QUEUED_ROW} [data-queued-message-processing] > span[class~="truncate"]`,
-].join(", ");
-
-/** The icon of a retry's wait (thread-detail `AZ`). */
-const QUEUED_RETRY_ICON = '[data-icon="RotateCcw"]';
-
-/**
- * Whether a text right inside `element` is bb's status of a queued message
- * in its row (`QUEUED_STATUS_SELECTOR`), and not a retry's wait, whose
- * status starts with the failed turn's reason.
- */
-export function queuedStatus(element: Element): boolean {
-  if (!element.matches(QUEUED_STATUS_SELECTOR)) return false;
-  return element.previousElementSibling?.matches(QUEUED_RETRY_ICON) !== true;
-}
-
-/**
- * Whether a text right inside `element` is in a protected area
- * (`PROTECTED_SELECTOR`): bb's status of a queued message in its row is
- * not (`queuedStatus`, #352), unless an area around the row protects it
- * too (a `data-bb-i18n-skip`).
- */
-export function inProtectedArea(element: Element): boolean {
-  const area = element.closest(PROTECTED_SELECTOR);
-  if (area === null) return false;
-  if (!area.matches(QUEUED_ROW) || !queuedStatus(element)) return true;
-  return area.parentElement?.closest(PROTECTED_SELECTOR) != null;
-}
+export const PROTECTED_BESIDES_QUEUED_ROW = PROTECTED_AREAS.filter((area) => area !== "[data-queued-message-row]").join(",");
 
 /** The background work's card (thread-detail `cZ`): its toggle and its list, by bb's ids. */
 const BACKGROUND_CARD_TOGGLE = "#thread-background-commands-card-toggle";

@@ -493,15 +493,21 @@ describe("renderMarkdown", () => {
   it("says a clipped label's heights where its height cuts it (#382)", () => {
     const clipped = [
       { text: "Einstellungen", screen: "settings", width: 40, needed: 80 },
-      { text: "Den Nutzer unerbittlich ausfragen.", screen: "extensions_skills", width: 461, needed: 461, height: 40, neededHeight: 60 },
-      { text: "Ordner", screen: "home", width: 20, needed: 30, height: 16, neededHeight: 32 },
+      { text: "Den Nutzer unerbittlich ausfragen.", screen: "extensions_skills", width: 461, needed: 461, height: 40, neededHeight: 60, widthCut: false },
+      { text: "Ordner", screen: "home", width: 20, needed: 30, height: 16, neededHeight: 32, widthCut: true },
+      // Wider than its box, which scrolls sideways: only its height cuts it.
+      { text: "Pfad", screen: "home", width: 82, needed: 88, height: 20, neededHeight: 40, widthCut: false },
+      // A report of an older run, without `widthCut`.
+      { text: "Alt", screen: "home", width: 20, needed: 30, height: 16, neededHeight: 32 },
     ];
     const text = renderMarkdown(mergeReports([one("de", {}, { clipped }), one("ru")], ["de", "ru"]));
     expect(text).toContain(
       "### de: clipped labels\n\n" +
         '- "Einstellungen" on settings (40px, needs 80px)\n' +
         '- "Den Nutzer unerbittlich ausfragen." on extensions_skills (40px high, needs 60px)\n' +
-        '- "Ordner" on home (20px, needs 30px; 16px high, needs 32px)\n',
+        '- "Ordner" on home (20px, needs 30px; 16px high, needs 32px)\n' +
+        '- "Pfad" on home (20px high, needs 40px)\n' +
+        '- "Alt" on home (20px, needs 30px; 16px high, needs 32px)\n',
     );
   });
 

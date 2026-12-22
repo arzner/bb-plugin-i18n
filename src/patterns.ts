@@ -514,8 +514,25 @@ const LABEL_CEILING = 240;
 export const LINE_BREAK = /[\n\r\u2028\u2029]/;
 /** What a `{name}` may not start or end with (CompileOptions.nameEdges). */
 const NAME_EDGE = { "any-space": String.raw`\S`, "ascii-space": String.raw`[^\t\n\f\r ]` } as const;
-const nameSource = (length: number, edge: string) =>
-  String.raw`(${edge}(?:[^\n]{0,${Math.max(0, length - 2)}}${edge})?)`;
+/**
+ * A `{name}`'s or a `{label}`'s source. A lazy one takes the shortest text
+ * that lets the template match: a slot right before a `{message}` (only bb's
+ * words between them), so the message, a server's free text that may hold
+ * bb's separators, keeps all of its words ("Held by Loop · ssh exited 1 ·
+ * Retry" is "Loop" held for "ssh exited 1 · Retry").
+ */
+const nameSource = (length: number, edge: string, lazy = false) => {
+  const fewest = lazy ? "?" : "";
+  return String.raw`(${edge}(?:[^\n]{0,${Math.max(0, length - 2)}}${fewest}${edge})?${fewest})`;
+};
+
+/** The slot sources of a template: a name's, a label's and their lazy ones. */
+interface SlotSources {
+  readonly name: string;
+  readonly label: string;
+  readonly lazyName: string;
+  readonly lazyLabel: string;
+}
 
 export interface CompileOptions {
   /**
@@ -609,8 +626,7 @@ function compileAlternative(
   template: string,
   en: string,
   forms: readonly string[],
-  nameSlot: string,
-  labelSlot: string,
+  sources: SlotSources,
   requireWords: boolean,
   groupedNumber: string,
 ): CompiledPattern {
@@ -631,7 +647,8 @@ function compileAlternative(
     if (literal.trim().length > anchor.trim().length) anchor = literal;
   };
 
-  for (const match of en.matchAll(PLACEHOLDER)) {
+  const placeholders = [...en.matchAll(PLACEHOLDER)];
+  for (const [index, match] of placeholders.entries()) {
     const name = match[1]!;
     const kind = slotKind(name);
     if (kind === null) {
@@ -661,8 +678,18 @@ function compileAlternative(
       continue;
     }
     // A `{message}` and a `{list}` read like a `{label}`: one line of up to
-    // 240 characters; a list's items decide whether it matches.
-    const words = kind === "label" || kind === "message" || kind === "list" ? labelSlot : nameSlot;
+    // 240 characters; a list's items decide whether it matches. A slot right
+    // before a `{message}` leaves it the rest (nameSource).
+    const next = placeholders[index + 1]?.[1];
+    const lazy = next !== undefined && slotKind(next) === "message";
+    const wide = kind === "label" || kind === "message" || kind === "list";
+    const words = wide
+      ? lazy
+        ? sources.lazyLabel
+        : sources.label
+      : lazy
+        ? sources.lazyName
+        : sources.name;
     source += kind === "number" ? NUMBER_SOURCE : words;
     groupedSource += kind === "number" ? groupedNumber : words;
     slots.push(name);
@@ -749,8 +776,13 @@ export function compilePatterns(
 ): PatternMatcher {
   const separator = splitLabels ? LABEL_SEPARATOR : null;
   const piecesOf = (value: string): string[] => (separator === null ? [value] : value.split(separator));
-  const nameSlot = nameSource(maxNameLength, NAME_EDGE[nameEdges]);
-  const labelSlot = nameSource(LABEL_CEILING, NAME_EDGE[nameEdges]);
+  const edge = NAME_EDGE[nameEdges];
+  const sources: SlotSources = {
+    name: nameSource(maxNameLength, edge),
+    label: nameSource(LABEL_CEILING, edge),
+    lazyName: nameSource(maxNameLength, edge, true),
+    lazyLabel: nameSource(LABEL_CEILING, edge, true),
+  };
   const categories = pluralCategories(locale);
   const rules = new Intl.PluralRules(locale);
   const groups = numberGroups(groupsWithDots(numberLocale));
@@ -774,7 +806,7 @@ export function compilePatterns(
       if ([...placeholdersOf(alternative)].sort().join(",") !== reference) {
         throw new Error(`"${entry.en}": alternatives differ in placeholders`);
       }
-      const pattern = compileAlternative(entry.en, alternative, forms, nameSlot, labelSlot, requireWords, groupedNumber);
+      const pattern = compileAlternative(entry.en, alternative, forms, sources, requireWords, groupedNumber);
       if (forms.length > 1 && pattern.pluralSlot === null) {
         throw new Error(`"${entry.en}": plural forms need a number placeholder`);
       }

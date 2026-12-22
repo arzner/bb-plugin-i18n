@@ -191,9 +191,11 @@ export function shapeErrors(report) {
         data.english.every((item) => isText(item?.text) && item.count > 0 && Array.isArray(item.screens)),
       at("english is not a list of strings with counts"),
     );
-    // A label's widths, and its heights where its height cuts it (#382).
+    // A label's widths, and its heights where its height cuts it, with
+    // whether its width does too (#382).
     const tall = (item) =>
-      (item.height === undefined && item.neededHeight === undefined) || (isCount(item.height) && isCount(item.neededHeight));
+      (item.height === undefined && item.neededHeight === undefined && item.widthCut === undefined) ||
+      (isCount(item.height) && isCount(item.neededHeight) && typeof item.widthCut === "boolean");
     check(
       Array.isArray(data?.clipped) &&
         data.clipped.every(

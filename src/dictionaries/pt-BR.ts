@@ -2600,7 +2600,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Not linked": "Não vinculado",
   "Not now": "Agora não",
   "Not scheduled": "Sem agendamento",
-  "Not sent · a newer message was sent after it": "Não enviada · uma mensagem mais nova foi enviada depois dela",
+  "Not sent · a newer message was sent after it": "Não enviada · uma mensagem mais nova já foi enviada",
   "Not set up": "Não configurado",
   "Not set up for this project": "Não configurado para este projeto",
   "Not set up on any machine": "Não configurado em nenhuma máquina",

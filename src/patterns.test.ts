@@ -293,6 +293,38 @@ describe("templates with messages", () => {
     expect(MESSAGES.translate(`Machine resume failed: ${"x".repeat(217)}`)).not.toBeNull();
     expect(MESSAGES.translate(`Machine resume failed: ${"x".repeat(241)}`)).toBeNull();
   });
+
+  // A name or a label right before a message takes the shortest text, so a
+  // message with bb's words between the two in it stays whole (#392).
+  const BEFORE = compilePatterns(
+    "ru",
+    [
+      { en: "Held by {name} · {message}", text: "Удерживает {name} · {message}" },
+      { en: "Failed to attach {name}: {message}", text: "Не удалось прикрепить {name}: {message}" },
+      { en: "{label} Test failed: {message}", text: "{label} Проверка не пройдена: {message}" },
+      { en: "Needs recovery: {message} Run cleanup {name} --recover.", text: "Нужно восстановление: {message} Запустите cleanup {name} --recover." },
+    ],
+    { labels: new Set(["Ready.", "Retry"]) },
+  );
+  const held = (key: string) => BEFORE.match(key, translateLabel)?.text;
+
+  it("leave a message after a name all of its words (#392)", () => {
+    expect(held("Held by Loop · ssh exited 1 · Retry")).toBe("Удерживает Loop · ssh exited 1 · Retry");
+    expect(held("Held by Loop · Retry")).toBe("Удерживает Loop · Повторить");
+    expect(held("Failed to attach notes.txt: File too large: 20 MB")).toBe(
+      "Не удалось прикрепить notes.txt: File too large: 20 MB",
+    );
+  });
+
+  it("leave a message after a label all of its words (#392)", () => {
+    expect(held("Ready. Test failed: timeout Test failed: 3")).toBe("Ready. Проверка не пройдена: timeout Test failed: 3");
+  });
+
+  it("keep a greedy name after a message", () => {
+    expect(held("Needs recovery: lost Run cleanup a Run cleanup b --recover.")).toBe(
+      "Нужно восстановление: lost Run cleanup a Запустите cleanup b --recover.",
+    );
+  });
 });
 
 describe("templates with labels", () => {

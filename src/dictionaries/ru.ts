@@ -3264,7 +3264,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Not now": "Не сейчас",
   "Not reviewed": "Не проверено",
   "Not scheduled": "Не запланировано",
-  "Not sent · a newer message was sent after it": "Не отправлено · после него было отправлено более новое сообщение",
+  "Not sent · a newer message was sent after it": "Не отправлено · уже отправлено новое сообщение",
   "Not set up": "Не настроено",
   "Not set up for this project": "Не настроено для этого проекта",
   "Not set up on any machine": "Не настроен ни на одной машине",

@@ -197,7 +197,7 @@
  },
  {
   "en": "Not sent · a newer message was sent after it",
-  "de": "Nicht gesendet · danach wurde eine neuere Nachricht gesendet"
+  "de": "Nicht gesendet · eine neuere Nachricht wurde gesendet"
  },
  {
   "en": "Open Mermaid diagram",
@@ -413,7 +413,7 @@
  },
  {
   "en": "Sending after bb restarts to update",
-  "de": "Wird gesendet, nachdem bb für das Update neu gestartet ist"
+  "de": "Wird nach dem Update-Neustart von bb gesendet"
  },
  {
   "en": "Sending when the thread stops",

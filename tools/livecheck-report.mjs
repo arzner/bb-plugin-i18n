@@ -140,9 +140,9 @@ const threadEntry = ({ id, provider, title, state }) => ({ id, provider, title, 
  * `compact` result (the phone layout, `phoneWidth` wide) adds the section
  * `compact: { width, locales }`, which tools/livecheck-gate.mjs reports as
  * `<code>@<width>`. Every layout lists its clipped labels (`clipped`:
- * `{ text, screen }` with `width` and `needed`, and `height` and
- * `neededHeight` where the label's height cuts it, livecheck-screens.mjs
- * `clipSize`) and, apart from them, its clipped placeholders
+ * `{ text, screen }` with `width` and `needed`, and `height`,
+ * `neededHeight` and `widthCut` where the label's height cuts it,
+ * livecheck-screens.mjs `clipSize`) and, apart from them, its clipped placeholders
  * (`clippedPlaceholders`, #336:
  * `{ text, english, screen }` with `width` and `needed` of an input or of
  * a textarea's line that does not wrap, or `rows` and `lines` of a
@@ -207,11 +207,12 @@ const share = (data) => coverage(data.translatedNodes, data.englishNodes);
  * height (a line clamp, #382), its height; both where it is wider than its
  * box too.
  */
-function clipRoom({ width, needed, height, neededHeight }) {
+function clipRoom({ width, needed, height, neededHeight, widthCut }) {
   const wide = `${width}px, needs ${needed}px`;
   if (neededHeight === undefined) return wide;
   const tall = `${height}px high, needs ${neededHeight}px`;
-  return needed > width + 1 ? `${wide}; ${tall}` : tall;
+  // A report of an older run has no `widthCut`: the widths tell.
+  return (widthCut ?? needed > width + 1) ? `${wide}; ${tall}` : tall;
 }
 
 /** report.md (the summary for a pull request) from report.json. */
