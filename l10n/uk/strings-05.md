@@ -6,6 +6,25 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Starting terminal… | Запуск термінала… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
+| Starting the new server | Запуск нового сервера | server-move (text) | `src/bb-0.51-06.json` |
+| Starting the sign-in… | Початок входу… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Starting thread... | Запуск треду... | root-compose, thread-detail (text) | `src/bb-0.51-06.json` |
+| Starting workflow | Запускає робочий процес | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
+| Starting... | Запуск... | thread-detail (text) | `src/bb-0.51-06.json` |
+| Starting… | Запуск… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-06.json` |
+| state — open, closed, merged | статус — open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
+| Status | Статус | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
+| Status unavailable | Статус недоступний | MachineSettingsView (text) | `src/bb-0.51-06.json` |
+| Stay until limit | До ліміту | plugin account-pool (stay) | `src/bb-0.52-04.json` |
+| Stays on if bb stops or this plugin is turned off. Remove turns it off. | Лишається ввімкненим, якщо bb зупиниться або цей плагін вимкнуть. «Прибрати» вимикає його. | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Steer | Скерувати | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
+| Steer current run (Enter) | Скерувати поточний хід (Enter) |  | `core.json` |
+| Steer failed | Не вдалося скерувати | thread-detail (text) | `src/bb-0.51-06.json` |
+| Steer pending | Скерування очікує | thread-detail (text) | `src/bb-0.51-06.json` |
+| Steer when ready | Скерувати, коли буде готово | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Steer when ready (Enter) | Скерувати, коли буде готово (Enter) |  | `core.json` |
+| Stop | Зупинити | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
 | Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | Зупиняти агентів, що простоюють стільки часу, щоб звільнити пам’ять. Треди зберігають історію й продовжують з твого наступного повідомлення. Перевіряється кожні 5 хвилин. | SettingsView (description) | `src/bb-0.51-06.json` |
 | Stop all and move | Зупинити все й перенести | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
 | Stop and add text | Зупинити й додати текст | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |
@@ -498,6 +517,7 @@
 | Type your own answer… | Введи власну відповідь… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/bb-0.51-07.json` |
 | Ultra | *kept in English on purpose* | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/bb-0.51-07.json` |
 | Ultrafast | *kept in English on purpose* | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Ultrafast mode | Режим Ultrafast |  | `src/bb-0.52-templates.json` |
 | Unable to check for updates. You can still download the latest APK. | Не вдалося перевірити оновлення. Останній APK все одно можна завантажити. |  | `src/bb-0.51-07.json` |
 | Unable to read clipboard. Use your keyboard’s Paste action. | Не вдалося прочитати буфер обміну. Скористайся вставленням з клавіатури. | ThreadTerminalView (text) | `src/bb-0.51-07.json` |
 | Unarchive | Розархівувати | index, thread-detail, thread-unarchive-button (label, text) | `src/bb-0.51-07.json` |

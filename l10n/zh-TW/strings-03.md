@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Interrupted image generation | 圖片生成被中斷 | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted subagent: | 子代理程式被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted tool: | 工具已中斷： | thread-detail (text) | `src/bb-0.52-01.json` |
+| Interrupted web search: | 網頁搜尋被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted while creating | 建立時被中斷 |  | `core.json` |
+| Interrupted while deleting | 刪除時被中斷 |  | `core.json` |
+| Interrupted while editing | 編輯時被中斷 |  | `core.json` |
+| Interrupted while renaming | 重新命名時被中斷 |  | `core.json` |
+| Interrupted workflow: | 工作流程被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
+| Invalid custom theme name | 自訂主題名稱無效 | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 差異目標無效 | index (text) | `src/bb-0.51-03.json` |
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無效的 Docs 連結。應包含保管庫以及 Markdown 或 HTML 路徑。 | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | Git 分支名稱無效 | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
@@ -256,6 +266,9 @@
 | Machine ids whose rows are collapsed. | 已摺疊列的機器 ID。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Machine information | 機器資訊 | MachineSettingsView (title) | `src/bb-0.51-04.json` |
 | Machine is no longer paired. | 機器已不再配對。 | MachineSettingsView (text) | `src/bb-0.51-04.json` |
+| Machine is paused | 機器已暫停 |  | `src/bb-0.52-templates.json` |
+| Machine is pausing… | 機器正在暫停… |  | `src/bb-0.52-templates.json` |
+| Machine is resuming… | 機器正在繼續… |  | `src/bb-0.52-templates.json` |
 | Machine maintenance | 機器維護 | MachineSettingsView (aria-label) | `src/bb-0.51-04.json` |
 | Machine name | 機器名稱 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | 機器名稱或 ID（預設為伺服器或第一台線上機器） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1002,18 +1015,5 @@
 | Plugin examples | 外掛範例 | ToolsView (tablistLabel) | `src/bb-0.51-05.json` |
 | Plugin files are missing. | 外掛檔案遺失。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin Guide is unavailable in the catalog. | 目錄中沒有「外掛指南」。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin install cancelled | 外掛安裝已取消 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installation failed | 外掛安裝失敗 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installation queued | 外掛安裝已排入佇列 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installed | 外掛已安裝 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin is up to date | 外掛已是最新 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin marketplaces | 外掛市集 | index (label) | `src/bb-0.51-05.json` |
-| Plugin not found. | 找不到外掛。 | ToolsView (message) | `src/bb-0.51-05.json` |
-| Plugin pages | 外掛頁面 | CommandPaletteBody (group) | `src/bb-0.51-05.json` |
-| Plugin publishing skill | 外掛發布技能 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Plugin removal failed | 移除外掛失敗 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin removed from bb | 已從 bb 中移除外掛 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin returned an unexpected createSideChat response. | 外掛傳回了非預期的 createSideChat 回應。 | plugin side-chat (text) | `src/bb-0.51-09.json` |
-| Plugin RPC request failed | 外掛 RPC 請求失敗 | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

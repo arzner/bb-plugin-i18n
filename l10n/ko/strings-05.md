@@ -6,6 +6,25 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Starting | 시작하는 중 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
+| Starting background command | 백그라운드 명령 시작 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Starting enrolled machine | 등록된 머신을 시작하는 중 | server (report.step) | `src/bb-0.52-03.json` |
+| Starting sign in… | 로그인을 시작하는 중… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
+| Starting sign-in… | 로그인을 시작하는 중… | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Starting terminal | 터미널 시작하는 중 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
+| Starting terminal… | 터미널을 시작하는 중… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
+| Starting the new server | 새 서버를 시작하는 중 | server-move (text) | `src/bb-0.51-06.json` |
+| Starting the sign-in… | 로그인을 시작하는 중… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Starting thread... | 스레드를 시작하는 중… | root-compose, thread-detail (text) | `src/bb-0.51-06.json` |
+| Starting workflow | 워크플로 시작 중 | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
+| Starting... | 시작하는 중… | thread-detail (text) | `src/bb-0.51-06.json` |
+| Starting… | 시작하는 중… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-06.json` |
+| state — open, closed, merged | 상태 — open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
+| Status | 상태 | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
+| Status unavailable | 상태를 사용할 수 없음 | MachineSettingsView (text) | `src/bb-0.51-06.json` |
+| Stay until limit | 한도까지 유지 | plugin account-pool (stay) | `src/bb-0.52-04.json` |
+| Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb가 중지되거나 이 플러그인을 꺼도 켜진 상태로 유지됩니다. 제거하면 꺼집니다. | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Steer | 끼어들기 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
 | Steer current run (Enter) | 실행 중인 턴에 끼어들기(Enter) |  | `core.json` |
 | Steer failed | 끼어들기 실패 | thread-detail (text) | `src/bb-0.51-06.json` |
 | Steer pending | 끼어들기 대기 중 | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -505,6 +524,7 @@
 | Type your own answer… | 직접 답변 입력… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/bb-0.51-07.json` |
 | Ultra | *kept in English on purpose* | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/bb-0.51-07.json` |
 | Ultrafast | *kept in English on purpose* | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Ultrafast mode | Ultrafast 모드 |  | `src/bb-0.52-templates.json` |
 | Unable to check for updates. You can still download the latest APK. | 업데이트를 확인할 수 없습니다. 최신 APK는 계속 다운로드할 수 있습니다. |  | `src/bb-0.51-07.json` |
 | Unable to read clipboard. Use your keyboard’s Paste action. | 클립보드를 읽을 수 없습니다. 키보드의 붙여넣기 기능을 사용하세요. | ThreadTerminalView (text) | `src/bb-0.51-07.json` |
 | Unarchive | 보관 해제 | index, thread-detail, thread-unarchive-button (label, text) | `src/bb-0.51-07.json` |

@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Interrupted tool: | Інструмент перервано: | thread-detail (text) | `src/bb-0.52-01.json` |
+| Interrupted web search: | Перерваний вебпошук: | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted while creating | Перервано під час створення |  | `core.json` |
+| Interrupted while deleting | Перервано під час видалення |  | `core.json` |
+| Interrupted while editing | Перервано під час редагування |  | `core.json` |
+| Interrupted while renaming | Перервано під час перейменування |  | `core.json` |
+| Interrupted workflow: | Робочий процес перервано: | thread-detail (text) | `src/bb-0.51-03.json` |
+| Invalid custom theme name | Неприпустима назва власної теми | index (text) | `src/bb-0.51-03.json` |
+| Invalid diff target | Неприпустима ціль дифу | index (text) | `src/bb-0.51-03.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Неприпустиме посилання на документ. Очікувалися сховище й шлях Markdown або HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | Неприпустима назва гілки git | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | Неприпустима батьківська тека. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | Неприпустима коренева тека. | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -255,6 +265,9 @@
 | Machine ids whose rows are collapsed. | ID машин, рядки яких згорнуто. | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Machine information | Відомості про машину | MachineSettingsView (title) | `src/bb-0.51-04.json` |
 | Machine is no longer paired. | Машину більше не сполучено. | MachineSettingsView (text) | `src/bb-0.51-04.json` |
+| Machine is paused | Машину призупинено |  | `src/bb-0.52-templates.json` |
+| Machine is pausing… | Машина призупиняється… |  | `src/bb-0.52-templates.json` |
+| Machine is resuming… | Машина відновлює роботу… |  | `src/bb-0.52-templates.json` |
 | Machine maintenance | Обслуговування машини | MachineSettingsView (aria-label) | `src/bb-0.51-04.json` |
 | Machine name | Назва машини | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | Назва або ID машини (типово сервер або перша машина в мережі) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
@@ -1002,18 +1015,5 @@
 | Plugin Guide is unavailable in the catalog. | Plugin Guide недоступний у каталозі. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin install cancelled | Встановлення плагіна скасовано | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin installation failed | Не вдалося встановити плагін | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installation queued | Встановлення плагіна в черзі | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installed | Плагін встановлено | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin is up to date | Плагін має останню версію | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin marketplaces | Маркетплейси плагінів | index (label) | `src/bb-0.51-05.json` |
-| Plugin not found. | Плагін не знайдено. | ToolsView (message) | `src/bb-0.51-05.json` |
-| Plugin pages | Сторінки плагінів | CommandPaletteBody (group) | `src/bb-0.51-05.json` |
-| Plugin publishing skill | Навичка публікації плагінів | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Plugin removal failed | Не вдалося видалити плагін | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin removed from bb | Плагін прибрано з bb | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin returned an unexpected createSideChat response. | Плагін повернув неочікувану відповідь createSideChat. | plugin side-chat (text) | `src/bb-0.51-09.json` |
-| Plugin RPC request failed | Помилка RPC-запиту плагіна | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
-| Plugin safe mode is off | Безпечний режим плагінів вимкнено | index (text) | `src/bb-0.51-05.json` |
-| Plugin safe mode is on | Безпечний режим плагінів увімкнено | index (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -1,0 +1,78 @@
+[
+  {
+    "en": "Split left",
+    "de": "Links teilen"
+  },
+  {
+    "en": "Split right",
+    "de": "Rechts teilen"
+  },
+  {
+    "en": "Split top",
+    "de": "Oben teilen"
+  },
+  {
+    "en": "Split bottom",
+    "de": "Unten teilen"
+  },
+  {
+    "en": "Machine is paused",
+    "de": "Rechner ist pausiert"
+  },
+  {
+    "en": "Machine is pausing…",
+    "de": "Rechner wird pausiert…"
+  },
+  {
+    "en": "Machine is resuming…",
+    "de": "Rechner wird fortgesetzt…"
+  },
+  {
+    "en": "Resume after bb restarted",
+    "de": "Nach dem Neustart von bb fortsetzen"
+  },
+  {
+    "en": "Default mode",
+    "de": "Standardmodus"
+  },
+  {
+    "en": "Ultrafast mode",
+    "de": "Ultrafast-Modus"
+  },
+  {
+    "en": "Collapse thread is archived",
+    "de": "Einklappen: Thread ist archiviert"
+  },
+  {
+    "en": "Collapse environment unavailable",
+    "de": "Einklappen: Umgebung nicht verfügbar"
+  },
+  {
+    "en": "Collapse machine removed",
+    "de": "Einklappen: Rechner entfernt"
+  },
+  {
+    "en": "Collapse machine removal in progress",
+    "de": "Einklappen: Rechner wird entfernt"
+  },
+  {
+    "en": "Collapse machine cleanup failed",
+    "de": "Einklappen: Aufräumen des Rechners fehlgeschlagen"
+  },
+  {
+    "en": "Collapse background agents",
+    "de": "Hintergrund-Agents einklappen"
+  },
+  {
+    "en": "Collapse background commands",
+    "de": "Hintergrundbefehle einklappen"
+  },
+  {
+    "en": "Collapse background scripts",
+    "de": "Hintergrundskripte einklappen"
+  },
+  {
+    "en": "Collapse background activity",
+    "de": "Hintergrundaktivität einklappen"
+  }
+]

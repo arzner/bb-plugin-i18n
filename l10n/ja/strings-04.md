@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pin or unpin thread | スレッドのピン留めを切り替え | app-command-metadata (text) | `src/bb-0.51-04.json` |
+| Pin thread context | スレッドのコンテキストをピン留め | thread-detail (text) | `src/bb-0.51-04.json` |
+| Pink | ピンク | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-04.json` |
+| Pinned | ピン留め | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-08.json` |
+| Pinned actions | 「ピン留め」セクションの操作 |  | `core.json` |
+| Pinned memory | ピン留めしたメモリ | plugin memory (aria-label) | `src/bb-0.51-08.json` |
+| Pinned threads are never archived, moved to cold storage or deleted. | ピン留めしたスレッドが、アーカイブ、コールドストレージへの移動、削除の対象になることはありません。 | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Pinned threads, custom sections, projects, machines, and nested threads. | ピン留めしたスレッド、カスタムセクション、プロジェクト、マシン、入れ子のスレッド。 | plugin thread-list (description) | `src/bb-0.51-08.json` |
+| Plan | プラン | plugin composer, thread-and-compose, thread-detail (compactLabel, label, title) | `src/bb-0.51-04.json` |
+| Plan and track work in BB, delegate tasks to agents, and keep task context connected to worker threads. | BB で作業を計画・追跡し、タスクをエージェントに任せ、タスクのコンテキストを作業スレッドと結び付けておきます。 | marketplace, plugin tasks (description, manifest.description) | `src/bb-0.51-08.json` |
+| Plan Mode | プランモード | thread-and-compose (label) | `src/bb-0.51-04.json` |
+| Plan mode active | プランモード有効 | plugin-frontend (plan-mode) | `src/bb-0.51-04.json` |
+| Plan ready for review | プランのレビュー待ち | thread-detail (text) | `src/bb-0.51-04.json` |
 | Plan review | プランのレビュー | thread-detail (label) | `src/bb-0.51-04.json` |
 | Plan usage | プランの使用量 | plugin provider-acp (label) | `src/bb-0.51-10.json` |
 | Plan, track, route, schedule, or automate work. | 作業を計画・追跡・振り分け・スケジュール・自動化します。 | index, marketplace (description) | `src/bb-0.51-04.json` |
@@ -482,6 +495,7 @@
 | Result | 結果 | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Results pagination | 結果のページ送り | plugin automations (aria-label) | `src/bb-0.52-03.json` |
 | Resume | 再開 | MachineRenameDialog, plugin git, thread-detail (text, label) | `src/bb-0.51-05.json` |
+| Resume after bb restarted | bb の再起動後に再開 |  | `src/bb-0.52-templates.json` |
 | Resume automation | オートメーションを再開 | plugin automations (label) | `src/bb-0.52-03.json` |
 | Resume interrupted threads after a restart | 再起動後に中断されたスレッドを再開 | SettingsView (aria-label, label) | `src/bb-0.51-05.json` |
 | Resume threads interrupted by an update, crash or restart, and tell the agent what was cut off. Queued messages send afterward. | アップデート・クラッシュ・再起動で中断されたスレッドを再開し、中断内容をエージェントに伝えます。キュー内のメッセージはその後に送信されます。 | SettingsView (description) | `src/bb-0.51-05.json` |
@@ -992,19 +1006,5 @@
 | Soothing pastel — Latte light, Mocha dark | やさしいパステル — ライトは Latte、ダークは Mocha | index (description) | `src/bb-0.51-05.json` |
 | Sort | 並べ替え | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-05.json` |
 | Sort by | 並べ替え | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-05.json` |
-| Sort field for the chronological organization. | 時系列で整理するときの並べ替えの項目。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
-| Sort order for the chronological sidebar organization. | サイドバーを時系列で整理するときの並び順。 | index (text) | `src/bb-0.51-05.json` |
-| Sort tasks | タスクを並べ替え | plugin tasks (mobileTitle) | `src/bb-0.51-09.json` |
-| Source | ソース | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-05.json` |
-| Source access denied. Check repository permissions. | ソースへのアクセスが拒否されました。リポジトリの権限を確認してください。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Source checkout | ソースの作業コピー | SettingsView (text) | `src/bb-0.51-05.json` |
-| Source checkout could not be determined | ソースの作業コピーを特定できませんでした | plugin storage-retention (description) | `src/bb-0.51-09.json` |
-| Source checkout path | ソースの作業コピーのパス | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Source code | ソースコード | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-05.json` |
-| Source code, issues, and releases for the bb project. | bb プロジェクトのソースコード、Issue、リリース。 | SettingsView (description) | `src/bb-0.51-05.json` |
-| Source files in the file preview and plugin views. | ファイルプレビューとプラグインのビューに表示されるソースファイル。 | PluginChoiceSettings (description) | `src/bb-0.51-05.json` |
-| Source not found. Check the marketplace listing. | ソースが見つかりません。マーケットプレイスの掲載情報を確認してください。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Source profile | 取り込み元のプロファイル | SettingsView (aria-label) | `src/bb-0.51-05.json` |
-| Source unavailable. Try again. | ソースを利用できません。もう一度お試しください。 | ToolsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

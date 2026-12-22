@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load folders. | 폴더를 불러올 수 없습니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't load more from skills.sh. | skills.sh에서 더 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load plugin. | 플러그인을 불러올 수 없습니다. | ToolsView (message) | `src/bb-0.51-02.json` |
+| Couldn't load plugins. | 플러그인을 불러올 수 없습니다. | ToolsView (message) | `src/bb-0.51-02.json` |
+| Couldn't load projects. | 프로젝트를 불러올 수 없습니다. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
+| Couldn't load skill. | 스킬을 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load skills. | 스킬을 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load skills.sh. | skills.sh를 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load surrounding context. | 주변 컨텍스트를 불러올 수 없습니다. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 | Couldn't load tasks | 작업을 불러올 수 없음 | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't load the changelog. | 변경 로그를 불러올 수 없습니다. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load the installed plugin. | 설치된 플러그인을 불러올 수 없습니다. | ToolsView (message) | `src/bb-0.51-02.json` |
@@ -148,6 +157,7 @@
 | Default branch | 기본 브랜치 | plugin environment-git-worktree, plugin environment-project-checkout (text) | `src/bb-0.51-08.json` |
 | Default is bundled and always first; several add a picker to the composer. | 기본값은 포함되어 있으며 항상 맨 앞에 있습니다. 여러 개가 있으면 입력창에 선택기가 추가됩니다. | plugin environment-modal-sandbox (text) | `src/bb-0.51-08.json` |
 | Default machine | 기본 머신 | plugin tasks (text) | `src/bb-0.51-08.json` |
+| Default mode | 기본 모드 |  | `src/bb-0.52-templates.json` |
 | Default notifications | 기본 알림 | plugin push-notifications (label) | `src/bb-0.51-11.json` |
 | Default shortcut | 기본 바로 가기 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Default shortcut left unbound: also used by | 기본 바로 가기가 지정되지 않음. 다음에서도 사용: | SettingsView (text) | `src/bb-0.51-02.json` |
@@ -1002,15 +1012,5 @@
 | Interrupt (Control C) | 중단(Control C) | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
 | interrupted | 중단<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
 | Interrupted fetch: | 가져오기 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted image generation | 이미지 생성 중단됨 | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted subagent: | 하위 에이전트 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted tool: | 도구 중단됨: | thread-detail (text) | `src/bb-0.52-01.json` |
-| Interrupted web search: | 웹 검색 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted while creating | 생성 중 중단됨 |  | `core.json` |
-| Interrupted while deleting | 삭제 중 중단됨 |  | `core.json` |
-| Interrupted while editing | 편집 중 중단됨 |  | `core.json` |
-| Interrupted while renaming | 이름 변경 중 중단됨 |  | `core.json` |
-| Interrupted workflow: | 워크플로 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
-| Invalid custom theme name | 잘못된 사용자 지정 테마 이름 | index (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -1,0 +1,78 @@
+[
+  {
+    "en": "Split left",
+    "ru": "Разделить: слева"
+  },
+  {
+    "en": "Split right",
+    "ru": "Разделить: справа"
+  },
+  {
+    "en": "Split top",
+    "ru": "Разделить: сверху"
+  },
+  {
+    "en": "Split bottom",
+    "ru": "Разделить: снизу"
+  },
+  {
+    "en": "Machine is paused",
+    "ru": "Машина приостановлена"
+  },
+  {
+    "en": "Machine is pausing…",
+    "ru": "Машина приостанавливается…"
+  },
+  {
+    "en": "Machine is resuming…",
+    "ru": "Машина возобновляет работу…"
+  },
+  {
+    "en": "Resume after bb restarted",
+    "ru": "Продолжить после перезапуска bb"
+  },
+  {
+    "en": "Default mode",
+    "ru": "Стандартный режим"
+  },
+  {
+    "en": "Ultrafast mode",
+    "ru": "Режим Ultrafast"
+  },
+  {
+    "en": "Collapse thread is archived",
+    "ru": "Свернуть: тред в архиве"
+  },
+  {
+    "en": "Collapse environment unavailable",
+    "ru": "Свернуть: окружение недоступно"
+  },
+  {
+    "en": "Collapse machine removed",
+    "ru": "Свернуть: машина удалена"
+  },
+  {
+    "en": "Collapse machine removal in progress",
+    "ru": "Свернуть: машина удаляется"
+  },
+  {
+    "en": "Collapse machine cleanup failed",
+    "ru": "Свернуть: не удалось очистить машину"
+  },
+  {
+    "en": "Collapse background agents",
+    "ru": "Свернуть фоновые агенты"
+  },
+  {
+    "en": "Collapse background commands",
+    "ru": "Свернуть фоновые команды"
+  },
+  {
+    "en": "Collapse background scripts",
+    "ru": "Свернуть фоновые скрипты"
+  },
+  {
+    "en": "Collapse background activity",
+    "ru": "Свернуть фоновую активность"
+  }
+]

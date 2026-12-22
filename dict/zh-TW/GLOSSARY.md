@@ -1048,3 +1048,13 @@ otherwise (#102).
 | Google AI Ultra plan (a model provider) | Google AI Ultra 方案 |
 | &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | OpenAI（ChatGPT 訂閱）, Kimi Code（訂閱）: 訂閱 as in 已透過訂閱登入, full-width parentheses as in Claude（透過 Account Pooler）, the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | 僅程式碼模式、程式碼模式和直接呼叫、僅直接呼叫 |
+
+## A thread's screen: queue, prompt cache, background work (#273)
+
+| English | zh-TW |
+|---|---|
+| prompt cache | 提示快取：「提示快取已過期：……」 |
+| &lt;n&gt; tokens, the count as bb writes it ("950", "12k", "1m") | 「950 個 token」; after "k" or "m" no counter: 「12k token」 |
+| queued message &lt;n&gt; | 已排入佇列的訊息 2：「刪除已排入佇列的訊息 2」 |
+| Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | 「將於今天 17:30 傳送」、「將於 Dec 5 …… 傳送」 |
+| Split left, right, top, bottom (drop zones, next to "Move left": 移到左側) | 向左分割、向右分割、向上分割、向下分割 |

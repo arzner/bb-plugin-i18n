@@ -1006,11 +1006,11 @@
 | Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | Bearbeite Markdown-Dokumente direkt im Text zusammen mit Agents. Bearbeite direkt in Threads, nimm Vorschläge eines Agents an oder lehne sie ab und mache Änderungen rückgängig oder wiederhole sie. | marketplace, plugin docs (description, manifest.description) | `src/bb-0.50-26.json` |
 | Collapse | Einklappen | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.50-24.json` |
 | Collapse all files | Alle Dateien einklappen | plugin git (text) | `src/bb-0.50-30.json` |
+| Collapse background activity | Hintergrundaktivität einklappen |  | `src/bb-0.52-templates.json` |
+| Collapse background agents | Hintergrund-Agents einklappen |  | `src/bb-0.52-templates.json` |
+| Collapse background commands | Hintergrundbefehle einklappen |  | `src/bb-0.52-templates.json` |
+| Collapse background scripts | Hintergrundskripte einklappen |  | `src/bb-0.52-templates.json` |
 | Collapse changed files | Geänderte Dateien einklappen | plugin git (collapseLabel) | `src/bb-0.50-30.json` |
-| Collapse finished turns | Abgeschlossene Runden einklappen | SettingsView (text) | `src/bb-0.50-20.json` |
-| Collapse machine status | Rechnerstatus einklappen | thread-detail (collapseLabel) | `src/bb-0.50-22.json` |
-| Collapse parent thread | Übergeordneten Thread einklappen | thread-detail (collapseLabel) | `src/bb-0.50-22.json` |
-| Collapse Personal section | Abschnitt „Persönlich“ einklappen |  | `core.json` |
-| Collapse Pinned section | Abschnitt „Angeheftet“ einklappen |  | `core.json` |
+| Collapse environment unavailable | Einklappen: Umgebung nicht verfügbar |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

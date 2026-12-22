@@ -791,8 +791,16 @@
 | Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | 에이전트와 함께 Markdown 문서를 그 자리에서 편집합니다. 스레드 안에서 직접 편집하고, 에이전트의 제안을 승인하거나 거부하고, 변경을 실행 취소하거나 다시 실행할 수 있습니다. | marketplace, plugin docs (description, manifest.description) | `src/bb-0.51-08.json` |
 | Collapse | 접기 | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.51-01.json` |
 | Collapse all files | 모든 파일 접기 | plugin git (text) | `src/bb-0.52-04.json` |
+| Collapse background activity | 백그라운드 활동 접기 |  | `src/bb-0.52-templates.json` |
+| Collapse background agents | 백그라운드 에이전트 접기 |  | `src/bb-0.52-templates.json` |
+| Collapse background commands | 백그라운드 명령 접기 |  | `src/bb-0.52-templates.json` |
+| Collapse background scripts | 백그라운드 스크립트 접기 |  | `src/bb-0.52-templates.json` |
 | Collapse changed files | 변경된 파일 접기 | plugin git (collapseLabel) | `src/bb-0.51-08.json` |
+| Collapse environment unavailable | ‘환경을 사용할 수 없음’ 접기 |  | `src/bb-0.52-templates.json` |
 | Collapse finished turns | 완료된 턴 접기 | SettingsView (text) | `src/bb-0.51-01.json` |
+| Collapse machine cleanup failed | ‘머신 정리 실패’ 접기 |  | `src/bb-0.52-templates.json` |
+| Collapse machine removal in progress | ‘머신 제거 진행 중’ 접기 |  | `src/bb-0.52-templates.json` |
+| Collapse machine removed | ‘머신 제거됨’ 접기 |  | `src/bb-0.52-templates.json` |
 | Collapse machine status | 머신 상태 접기 | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collapse parent thread | 상위 스레드 접기 | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collapse Personal section | ‘개인’ 섹션 접기 |  | `core.json` |
@@ -800,6 +808,7 @@
 | Collapse prompt box | 프롬프트 입력란 접기 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
 | Collapse provider usage | 공급자 사용량 접기 | plugin provider-usage (aria-label) | `src/bb-0.51-08.json` |
 | Collapse queued messages | 대기 중인 메시지 접기 | QueuedMessagesList (label) | `src/bb-0.51-01.json` |
+| Collapse thread is archived | ‘보관된 스레드’ 접기 |  | `src/bb-0.52-templates.json` |
 | Collapse Threads section | ‘스레드’ 섹션 접기 |  | `core.json` |
 | Collapse to-do list | 할 일 목록 접기 | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | 서버가 --perf-diagnostics로 시작된 동안 CPU 프로필과 자세한 성능 로그를 수집합니다. 끄면 수집이 중지되며 저장된 프로필은 남습니다. | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1004,14 +1013,5 @@
 | Couldn't load agents | 에이전트를 불러올 수 없음 | OnboardingFirstRun (text) | `src/bb-0.51-02.json` |
 | Couldn't load automations. | 자동화를 불러올 수 없습니다. | plugin automations (message) | `src/bb-0.52-04.json` |
 | Couldn't load bb connect: | bb connect를 불러오지 못함: | plugin connect (text) | `src/bb-0.52-04.json` |
-| Couldn't load folders. | 폴더를 불러올 수 없습니다. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
-| Couldn't load more from skills.sh. | skills.sh에서 더 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load plugin. | 플러그인을 불러올 수 없습니다. | ToolsView (message) | `src/bb-0.51-02.json` |
-| Couldn't load plugins. | 플러그인을 불러올 수 없습니다. | ToolsView (message) | `src/bb-0.51-02.json` |
-| Couldn't load projects. | 프로젝트를 불러올 수 없습니다. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
-| Couldn't load skill. | 스킬을 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load skills. | 스킬을 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load skills.sh. | skills.sh를 불러올 수 없습니다. | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load surrounding context. | 주변 컨텍스트를 불러올 수 없습니다. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

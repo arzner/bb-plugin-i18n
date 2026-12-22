@@ -791,8 +791,16 @@
 | Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | Редагуй документи Markdown разом з агентами просто в тексті. Редагуй прямо в тредах, схвалюй чи відхиляй пропозиції агента, скасовуй і повторюй зміни. | marketplace, plugin docs (description, manifest.description) | `src/bb-0.51-08.json` |
 | Collapse | Згорнути | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.51-01.json` |
 | Collapse all files | Згорнути всі файли | plugin git (text) | `src/bb-0.52-04.json` |
+| Collapse background activity | Згорнути фонову активність |  | `src/bb-0.52-templates.json` |
+| Collapse background agents | Згорнути фонові агенти |  | `src/bb-0.52-templates.json` |
+| Collapse background commands | Згорнути фонові команди |  | `src/bb-0.52-templates.json` |
+| Collapse background scripts | Згорнути фонові скрипти |  | `src/bb-0.52-templates.json` |
 | Collapse changed files | Згорнути змінені файли | plugin git (collapseLabel) | `src/bb-0.51-08.json` |
+| Collapse environment unavailable | Згорнути: середовище недоступне |  | `src/bb-0.52-templates.json` |
 | Collapse finished turns | Згортати завершені ходи | SettingsView (text) | `src/bb-0.51-01.json` |
+| Collapse machine cleanup failed | Згорнути: не вдалося очистити машину |  | `src/bb-0.52-templates.json` |
+| Collapse machine removal in progress | Згорнути: машина видаляється |  | `src/bb-0.52-templates.json` |
+| Collapse machine removed | Згорнути: машину видалено |  | `src/bb-0.52-templates.json` |
 | Collapse machine status | Згорнути статус машини | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collapse parent thread | Згорнути батьківський тред | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collapse Personal section | Згорнути розділ «Особисте» |  | `core.json` |
@@ -800,6 +808,7 @@
 | Collapse prompt box | Згорнути поле промпту | plugin composer (aria-label) | `src/bb-0.51-08.json` |
 | Collapse provider usage | Згорнути використання провайдера | plugin provider-usage (aria-label) | `src/bb-0.51-08.json` |
 | Collapse queued messages | Згорнути повідомлення в черзі | QueuedMessagesList (label) | `src/bb-0.51-01.json` |
+| Collapse thread is archived | Згорнути: тред в архіві |  | `src/bb-0.52-templates.json` |
 | Collapse Threads section | Згорнути розділ «Треди» |  | `core.json` |
 | Collapse to-do list | Згорнути список завдань | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | Збирати профілі CPU й докладні журнали продуктивності, поки сервер запущено з --perf-diagnostics. Вимкнення зупиняє збирання; збережені профілі лишаються. | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1006,14 +1015,5 @@
 | Couldn't load bb connect: | Не вдалося завантажити bb connect: | plugin connect (text) | `src/bb-0.52-04.json` |
 | Couldn't load folders. | Не вдалося завантажити теки. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load more from skills.sh. | Не вдалося завантажити більше зі skills.sh. | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load plugin. | Не вдалося завантажити плагін. | ToolsView (message) | `src/bb-0.51-02.json` |
-| Couldn't load plugins. | Не вдалося завантажити плагіни. | ToolsView (message) | `src/bb-0.51-02.json` |
-| Couldn't load projects. | Не вдалося завантажити проєкти. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
-| Couldn't load skill. | Не вдалося завантажити навичку. | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load skills. | Не вдалося завантажити навички. | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load skills.sh. | Не вдалося завантажити skills.sh. | plugin skills (message) | `src/bb-0.51-02.json` |
-| Couldn't load surrounding context. | Не вдалося завантажити навколишній контекст. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
-| Couldn't load tasks | Не вдалося завантажити завдання | plugin tasks (title) | `src/bb-0.51-08.json` |
-| Couldn't load the changelog. | Не вдалося завантажити журнал змін. | SettingsView (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

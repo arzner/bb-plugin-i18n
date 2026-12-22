@@ -6,6 +6,25 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Starting | Iniciando | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
+| Starting background command | Iniciando comando em segundo plano | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Starting enrolled machine | Iniciando a máquina registrada | server (report.step) | `src/bb-0.52-03.json` |
+| Starting sign in… | Iniciando o login… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
+| Starting sign-in… | Iniciando o login… | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Starting terminal | Iniciando terminal | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
+| Starting terminal… | Iniciando terminal… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
+| Starting the new server | Iniciando o novo servidor | server-move (text) | `src/bb-0.51-06.json` |
+| Starting the sign-in… | Iniciando o login… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Starting thread... | Iniciando conversa... | root-compose, thread-detail (text) | `src/bb-0.51-06.json` |
+| Starting workflow | Iniciando fluxo de trabalho | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
+| Starting... | Iniciando... | thread-detail (text) | `src/bb-0.51-06.json` |
+| Starting… | Iniciando… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-06.json` |
+| state — open, closed, merged | status — open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
+| Status | *same as English* | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
+| Status unavailable | Status indisponível | MachineSettingsView (text) | `src/bb-0.51-06.json` |
+| Stay until limit | Até o limite | plugin account-pool (stay) | `src/bb-0.52-04.json` |
+| Stays on if bb stops or this plugin is turned off. Remove turns it off. | Continua ativo se o bb parar ou este plugin for desativado. Remover o desativa. | plugin tailscale (text) | `src/bb-0.51-10.json` |
+| Steer | Guiar | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
 | Steer current run (Enter) | Guiar a execução atual (Enter) |  | `core.json` |
 | Steer failed | Falha ao guiar | thread-detail (text) | `src/bb-0.51-06.json` |
 | Steer pending | Guia pendente | thread-detail (text) | `src/bb-0.51-06.json` |
@@ -505,6 +524,7 @@
 | Type your own answer… | Digite sua própria resposta… | plugin ask-user-question, plugin provider-codex, plugin provider-pi +1 (placeholder) | `src/bb-0.51-07.json` |
 | Ultra | *kept in English on purpose* | plugin account-pool, plugin provider-codex, thread-and-compose (label, ultra) | `src/bb-0.51-07.json` |
 | Ultrafast | *kept in English on purpose* | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Ultrafast mode | Modo Ultrafast |  | `src/bb-0.52-templates.json` |
 | Unable to check for updates. You can still download the latest APK. | Não foi possível procurar atualizações. Você ainda pode baixar o APK mais recente. |  | `src/bb-0.51-07.json` |
 | Unable to read clipboard. Use your keyboard’s Paste action. | Não foi possível ler a área de transferência. Use a ação Colar do teclado. | ThreadTerminalView (text) | `src/bb-0.51-07.json` |
 | Unarchive | Desarquivar | index, thread-detail, thread-unarchive-button (label, text) | `src/bb-0.51-07.json` |
