@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Installs itself when you're idle | 사용하지 않을 때 스스로 설치됨 | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
+| Installs when bb restarts | bb를 다시 시작하면 설치됨 | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
+| Instructions | 지침 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
+| Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
+| Interface | 인터페이스 | SettingsView (title) | `src/bb-0.51-03.json` |
+| Interrupt (Control C) | 중단(Control C) | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
+| interrupted | 중단<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
+| Interrupted fetch: | 가져오기 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted image generation | 이미지 생성 중단됨 | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted subagent: | 하위 에이전트 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted tool: | 도구 중단됨: | thread-detail (text) | `src/bb-0.52-01.json` |
@@ -128,6 +137,7 @@
 | List the connections of this project, each on or off there | 이 프로젝트의 연결과 각 연결의 켜짐/꺼짐 나열 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the connections of this thread, each on or off there | 이 스레드의 연결과 각 연결의 켜짐/꺼짐 나열 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the header names still missing from an imported connection (no scan) | 가져온 연결에 아직 없는 헤더 이름 나열(스캔 없음) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| List the MCP servers connected to bb (its MCP connections) that this thread can see: short name, name, address and whether each is on for this thread. | 이 스레드에서 볼 수 있는, bb에 연결된 MCP 서버(bb의 MCP 연결)를 나열합니다. 짧은 이름, 이름, 주소, 그리고 각 연결이 이 스레드에서 켜져 있는지 표시합니다. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | List the MCP servers connected to bb, or which are on in one project or thread | bb에 연결된 MCP 서버 또는 한 프로젝트나 스레드에서 켜진 서버 나열 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | List the threads after this thread ID, the last one of the previous page | 이전 페이지의 마지막 스레드인 이 스레드 ID 이후의 스레드 나열 | plugin storage-retention (description) | `src/bb-0.51-11.json` |
 | List the tools agents can call | 에이전트가 호출할 수 있는 도구 나열 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
@@ -1006,14 +1016,5 @@
 | Plugin action failed | 플러그인 작업 실패 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Plugin API Tester | 플러그인 API 테스터 | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
 | Plugin authoring skill | 플러그인 작성 스킬 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Plugin cache is already clean | 플러그인 캐시가 이미 정리되어 있습니다 | index (text) | `src/bb-0.51-05.json` |
-| Plugin categories | 플러그인 카테고리 | ToolsView (aria-label) | `src/bb-0.51-05.json` |
-| Plugin commands | 플러그인 명령 | SettingsView (label) | `src/bb-0.51-05.json` |
-| Plugin details | 플러그인 세부 정보 | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-05.json` |
-| Plugin Development | 플러그인 개발 | marketplace (displayName) | `src/bb-0.51-09.json` |
-| Plugin dispatch hook failed | 플러그인 디스패치 후크 실패 | index (title) | `src/bb-0.51-05.json` |
-| Plugin examples | 플러그인 예시 | ToolsView (tablistLabel) | `src/bb-0.51-05.json` |
-| Plugin files are missing. | 플러그인 파일이 없습니다. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin Guide is unavailable in the catalog. | 카탈로그에서 Plugin Guide를 사용할 수 없습니다. | ToolsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Start terminal | 터미널 시작 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
+| Start thread | 스레드 시작 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
+| Start using bb | bb 사용 시작 | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
+| Start voice input | 음성 입력 시작 | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-06.json` |
+| Start voice input · Right-click for voice preferences | 음성 입력 시작 · 음성 설정은 마우스 오른쪽 단추 클릭 | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Start writing… | 작성 시작… | plugin docs (placeholder) | `src/bb-0.51-10.json` |
+| Started | 시작됨 | plugin workflows (text) | `src/bb-0.51-10.json` |
+| Started background command | 백그라운드 명령 시작함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Started workflow | 워크플로 시작함 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
 | Starting | 시작하는 중 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
 | Starting background command | 백그라운드 명령 시작 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Starting enrolled machine | 등록된 머신을 시작하는 중 | server (report.step) | `src/bb-0.52-03.json` |
@@ -675,6 +684,8 @@
 | Use this bb from any device, anywhere — powered by getbb.app. | 어떤 기기에서든 어디서나 이 bb를 사용하세요 — getbb.app 제공. | plugin connect (description) | `src/bb-0.51-10.json` |
 | Use this destination | 이 대상 사용 | root-compose (aria-label) | `src/bb-0.51-07.json` |
 | Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | 이 서버의 비공개 tailnet 주소(Tailscale Serve)를 사용합니다. 머신이 같은 tailnet에 있어야 합니다. | plugin tailscale (description) | `src/bb-0.51-11.json` |
+| Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select "Other" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional \`preview\` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect). | 에이전트는 사용자가 정말로 내려야 하는 결정에서 막혔을 때만 이 도구를 사용합니다. 즉 요청, 코드, 합리적인 기본값으로는 해결할 수 없는 결정입니다. 사용 참고 사항: - 사용자는 언제든 "기타"를 선택해 직접 답을 입력할 수 있습니다 - multiSelect: true를 사용하면 한 질문에 여러 답을 선택할 수 있습니다 - 에이전트가 특정 옵션을 추천하면 그 옵션을 목록 맨 앞에 두고 레이블 끝에 "(Recommended)"를 붙입니다. 사용자의 답에 따라 에이전트의 다음 행동이 달라지는 결정에 쓰며, 일반적인 기본값이 있는 선택이나 에이전트가 코드베이스에서 직접 확인할 수 있는 사실에는 쓰지 않습니다. 그런 경우 에이전트는 명백한 옵션을 골라 응답에서 언급하고 진행합니다. 미리 보기 기능: 사용자가 시각적으로 비교해야 하는 구체적인 결과물을 보여 줄 때는 옵션의 선택적 \`preview\` 필드를 사용합니다. - UI 레이아웃이나 컴포넌트의 ASCII 목업 - 서로 다른 구현을 보여 주는 코드 스니펫 - 다이어그램 변형 - 구성 예시. 미리 보기 내용은 고정폭 상자 안에 Markdown으로 렌더링됩니다. 줄바꿈이 있는 여러 줄 텍스트를 지원합니다. 미리 보기는 옵션을 선택하면 그 아래에 나타납니다. 레이블과 설명으로 충분한 단순한 선호 질문에는 미리 보기를 사용하지 않습니다. 참고: 미리 보기는 단일 선택 질문에서만 지원됩니다(multiSelect 제외). | plugin ask-user-question (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | 요청된 구조화 형식으로 에이전트의 최종 응답을 반환합니다. 에이전트는 구조화된 출력을 제공하기 위해 응답 끝에 {"value": ...}로 이 도구를 반드시 정확히 한 번 호출해야 합니다. | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 대문자, 숫자, 밑줄을 사용하고 문자나 밑줄로 시작하세요. | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
 | Use your own OAuth app in Settings | 설정에서 자체 OAuth 앱을 사용하세요 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used for prompt voice input. | 프롬프트 음성 입력에 사용됩니다. | SettingsView (text) | `src/bb-0.51-07.json` |

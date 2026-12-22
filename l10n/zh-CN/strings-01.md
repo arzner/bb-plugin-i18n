@@ -387,6 +387,9 @@
 | Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server. | 如果退出桌面应用会使这台电脑 bb 服务器上的智能体停止工作，先询问。仅在此窗口使用该服务器时显示。 | SettingsView (description) | `src/bb-0.51-12.json` |
 | Ask for a follow-up. @ to mention files, folders, sections, or threads | 继续追问。输入 @ 可提及文件、文件夹、分区或对话 | thread-detail (text) | `src/bb-0.51-13.json` |
 | Ask for changes | 请求修改 | plugin docs (label) | `src/bb-0.51-08.json` |
+| Ask the person to connect a remote MCP server to bb. bb shows them a card with exactly what will be added; nothing is added until they approve. By default it is for every thread in every project; the card lets the person narrow it to this project or this thread before approving. If the server needs an API key, declare it in secrets and the person types it into a masked form; if it uses OAuth, declare nothing: the person signs in after approving. The result arrives later as a message: do not call again while waiting. | 请用户将远程 MCP 服务器连接到 bb。bb 会向用户显示一张卡片，准确列出将要添加的内容；在用户批准之前不会添加任何内容。默认情况下，该连接适用于所有项目中的所有对话；用户可以在批准前通过卡片将其限定到此项目或此对话。如果服务器需要 API 密钥，智能体会在 secrets 中声明，用户在遮蔽输入的表单中键入；如果服务器使用 OAuth，则无需声明：用户在批准后登录。结果稍后以消息形式送达：等待期间智能体不会再次调用。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Ask the person to remove one of bb's MCP connections, with its stored keys and sign-in. bb shows them a card; nothing is removed unless they approve, and the result arrives later as a message. | 请用户删除 bb 的一个 MCP 连接及其存储的密钥和登录信息。bb 会向用户显示一张卡片；未经用户批准不会删除任何内容，结果稍后以消息形式送达。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Ask the person to sign in to an MCP connection that needs an OAuth sign-in (a call failed with "needs you to sign in"). bb shows them a sign-in card in this thread; the result (signed in, or declined) arrives later as a message. | 请用户登录需要 OAuth 登录的 MCP 连接（某次调用因“needs you to sign in”失败）。bb 会在此对话中向用户显示登录卡片；结果（已登录或已拒绝）稍后以消息形式送达。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Ask User Question | 向用户提问 | marketplace, plugin ask-user-question, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Ask which skill or flow fits your situation. A router over the skills in this repo. | 询问哪个技能或流程适合你的情况。这是本仓库技能的导航。 |  | `src/bb-0.51-01.json` |
 | Asked | 已提问 | plugin ask-user-question, thread-detail (completed, text) | `src/bb-0.51-08.json` |
@@ -632,6 +635,7 @@
 | Cache the result for a few seconds, then refetch. | 将结果缓存几秒钟，然后重新获取。 |  | `src/bb-0.51-01.json` |
 | Calendar | 日历 | plugin automations (text) | `src/bb-0.51-01.json` |
 | Call a tool by the name \`bb mcp-gateway tools\` shows | 按 \`bb mcp-gateway tools\` 显示的名称调用工具 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Call a tool of one of bb's MCP connections by its full name (\<connection\>\_\_\<tool\>, as bb\_mcp\_search\_tools returns it). If the server asks the user a question, bb shows it to the user and the result arrives later as a message. | 按完整名称（\<connection\>\_\_\<tool\>，即 bb\_mcp\_search\_tools 返回的形式）调用 bb 的某个 MCP 连接的工具。如果服务器向用户提问，bb 会将问题显示给用户，结果稍后以消息形式送达。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Called an MCP tool | 已调用 MCP 工具 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Calling an MCP tool | 正在调用 MCP 工具 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
 | Calm, configurable sounds for AI turns and attention events. | 为 AI 轮次和需要关注的事件提供平和、可配置的提示音。 |  | `src/bb-0.51-01.json` |
@@ -668,7 +672,7 @@
 | Change a connection | 更改连接 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | 更改克隆位置 | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | 更改文件夹 | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.51-11.json` |
-| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | 修改 bb 的一个 MCP 连接。为此对话关闭（enabledForThread: false）、为此项目关闭以及关闭工具会立即生效。任何扩大访问权限的操作（开启、重新开启某个工具、新地址、新密钥、扩展到所有项目）都会以卡片形式展示给用户，只有在用户批准后才会执行；结果稍后以消息形式送达。 | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | 修改 bb 的一个 MCP 连接。为此对话关闭（enabledForThread: false）、为此项目关闭以及关闭工具会立即生效。任何扩大访问权限的操作（开启、重新开启某个工具、新地址、新密钥、扩展到所有项目）都会以卡片形式展示给用户，只有在用户批准后才会执行；结果稍后以消息形式送达。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Change routes | 更改路由 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Change send time | 更改发送时间 | QueuedMessagesList (text) | `src/bb-0.51-12.json` |
 | Change status | 更改状态 | plugin tasks (mobileTitle) | `src/bb-0.51-11.json` |
@@ -705,6 +709,7 @@
 | Check for updates | 检查更新 |  | `src/bb-0.51-01.json` |
 | Check microphone access | 检查麦克风权限 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Check that a connection's server answers | 检查连接的服务器是否响应 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Check that bb can reach one MCP connection, and report the server's name, protocol version and tool count, or the error. | 检查 bb 能否连通某个 MCP 连接，并报告服务器名称、协议版本和工具数量，或报告错误。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Check that the destination app is installed. | 请检查目标应用是否已安装。 | index (description) | `src/bb-0.51-05.json` |
 | Check the path, then reload. | 检查路径，然后重新加载。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Checked for blockers | 已检查阻塞项 |  | `src/bb-0.51-01.json` |
@@ -1007,10 +1012,5 @@
 | Collapse provider usage | 收起提供商用量 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Collapse queued messages | 收起排队的消息 | QueuedMessagesList (label) | `src/bb-0.51-12.json` |
 | Collapse thread is archived | 收起“对话已归档” |  | `src/bb-0.52-templates.json` |
-| Collapse Threads section | 收起“对话”分区 |  | `core.json` |
-| Collapse to-do list | 收起待办清单 | thread-detail (collapseLabel) | `src/bb-0.51-13.json` |
-| Collapsed thread list | 已折叠的对话列表 |  | `src/bb-0.51-01.json` |
-| Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | 在服务器以 --perf-diagnostics 启动期间收集 CPU 性能分析和详细的性能日志。关闭后停止收集；已保存的分析会保留。 | SettingsView (description) | `src/bb-0.51-12.json` |
-| Collect untranslated strings | 收集未翻译的字符串 |  | `src/bb-0.51-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

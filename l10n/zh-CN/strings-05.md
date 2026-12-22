@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ran 48 tests | 已运行 48 个测试 |  | `src/bb-0.51-04.json` |
+| Ran advisor\_review | 已运行 advisor\_review |  | `src/bb-0.51-04.json` |
+| Ran an automation | 已运行一个自动化 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Ran background agent: | 已运行后台智能体： | thread-detail (text) | `src/bb-0.51-13.json` |
+| Ran background command: | 已运行后台命令： | thread-detail (text) | `src/bb-0.51-13.json` |
+| Ran command | 已运行命令 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-09.json` |
+| Ran headroom\_status | 已运行 headroom\_status |  | `src/bb-0.51-04.json` |
+| Ran JavaScript | 已运行 JavaScript | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| Ran progressive\_skill\_used | 已运行 progressive\_skill\_used |  | `src/bb-0.51-04.json` |
 | Ran script | 已运行脚本 | plugin bb-harness (completed) | `src/bb-0.52-02.json` |
 | Ran security\_scan | 已运行 security\_scan |  | `src/bb-0.51-04.json` |
 | Ran skill | 已运行技能 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
@@ -997,14 +1006,5 @@
 | Split diff view | 并排差异视图 |  | `src/bb-0.51-04.json` |
 | Split left | 向左拆分 |  | `src/bb-0.52-templates.json` |
 | Split right | 向右拆分 |  | `src/bb-0.52-templates.json` |
-| Split sizes must match its child count | 分屏尺寸数量必须与其子项数量一致 | index (message) | `src/bb-0.51-06.json` |
-| Split sizes must sum to 1 | 分屏尺寸之和必须为 1 | index (message) | `src/bb-0.51-06.json` |
-| Split top | 向上拆分 |  | `src/bb-0.52-templates.json` |
-| Splits for everyone | 人人可用的分屏 | SettingsView (headline) | `src/bb-0.51-13.json` |
-| Spread load | 分散负载 | plugin account-pool (spread) | `src/bb-0.52-04.json` |
-| Squash merge | Squash 合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
-| Squash merge completed | Squash 合并已完成 |  | `src/bb-0.51-04.json` |
-| Squash merge failed | Squash 合并失败 |  | `src/bb-0.51-04.json` |
-| Squash merge queued | Squash 合并已排队 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

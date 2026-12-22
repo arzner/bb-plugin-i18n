@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Split sizes must match its child count | 分屏尺寸数量必须与其子项数量一致 | index (message) | `src/bb-0.51-06.json` |
+| Split sizes must sum to 1 | 分屏尺寸之和必须为 1 | index (message) | `src/bb-0.51-06.json` |
+| Split top | 向上拆分 |  | `src/bb-0.52-templates.json` |
+| Splits for everyone | 人人可用的分屏 | SettingsView (headline) | `src/bb-0.51-13.json` |
+| Spread load | 分散负载 | plugin account-pool (spread) | `src/bb-0.52-04.json` |
+| Squash merge | Squash 合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
+| Squash merge completed | Squash 合并已完成 |  | `src/bb-0.51-04.json` |
+| Squash merge failed | Squash 合并失败 |  | `src/bb-0.51-04.json` |
+| Squash merge queued | Squash 合并已排队 |  | `src/bb-0.51-04.json` |
 | Squash merge requires a local target branch. | Squash 合并需要本地目标分支。 |  | `src/bb-0.51-04.json` |
 | Squash merge requires an existing local target branch. | Squash 合并需要已存在的本地目标分支。 |  | `src/bb-0.51-04.json` |
 | Squash merge this branch into the selected merge base. | 将此分支 Squash 合并到所选的合并基准。 |  | `src/bb-0.51-04.json` |
@@ -833,6 +842,8 @@
 | Use this bb from any device, anywhere — powered by getbb.app. | 在任何地方、任何设备上使用此 bb — 由 getbb.app 提供支持。 | plugin connect (description) | `src/bb-0.51-08.json` |
 | Use this destination | 使用此目标 | root-compose (aria-label) | `src/bb-0.51-12.json` |
 | Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | 使用此服务器的私有 tailnet 地址（Tailscale Serve）。各机器必须在同一个 tailnet 中。 | plugin tailscale (description) | `src/bb-0.51-11.json` |
+| Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select "Other" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional \`preview\` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect). | 仅当智能体卡在一个确实应由用户做出的决定上时才使用此工具：即无法从请求、代码或合理的默认值中得出的决定。使用说明： - 用户始终可以选择“其他”来输入自定义文本 - 使用 multiSelect: true 可允许一个问题选择多个答案 - 如果智能体推荐某个选项，会将其放在列表第一位，并在其标签末尾加上“(Recommended)”。此工具用于用户的回答会改变智能体下一步行动的决定，而不是有惯常默认值的选择，或智能体可以自己在代码库中核实的事实。在这些情况下，智能体会选择显而易见的选项，在回复中提及，然后继续。预览功能：在展示需要用户直观比较的具体内容时，可使用选项的可选 \`preview\` 字段： - UI 布局或组件的 ASCII 草图 - 展示不同实现的代码片段 - 图表的不同变体 - 配置示例。预览内容以 Markdown 形式渲染在等宽框中。支持带换行的多行文本。选项被选中后，预览会显示在其下方。对于标签和描述足以说明的简单偏好问题，不使用预览。注意：预览仅支持单选问题（不支持 multiSelect）。 | plugin ask-user-question (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | 以请求的结构化格式返回智能体的最终回复。智能体必须在回复末尾使用 {"value": ...} 调用此工具恰好一次，以提供结构化输出。 | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 使用大写字母、数字和下划线，并以字母或下划线开头。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work. | 使用你自己的域名或共享网络中的地址。你的设备必须能够访问此地址；localhost 无法使用。 |  | `src/bb-0.51-05.json` |
 | Use your own OAuth app in Settings | 在设置中使用你自己的 OAuth 应用 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
@@ -996,16 +1007,5 @@
 | Window and layout | 窗口与布局 | app-command-metadata (label) | `src/bb-0.51-07.json` |
 | Windows (via WSL), Linux \& remote machines | Windows（通过 WSL）、Linux 和远程机器 |  | `src/bb-0.51-05.json` |
 | Windows network paths are not supported. Map the share to a drive letter and use a path like C:\\Users\\me\\repo. | 不支持 Windows 网络路径。请将共享映射到驱动器号，并使用类似 C:\\Users\\me\\repo 的路径。 | index (text) | `src/bb-0.51-07.json` |
-| Wire up the tasks CLI | 接入 tasks CLI |  | `src/bb-0.51-05.json` |
-| Won't fix | 不予修复 |  | `src/bb-0.51-05.json` |
-| Work in a project | 在项目中工作 | root-compose (text) | `src/bb-0.51-08.json` |
-| Work in a project checkout on this machine. | 在此机器上的项目工作副本中工作。 | plugin environment-project-checkout (description) | `src/bb-0.51-09.json` |
-| Work in checkout | 在工作副本中工作 |  | `src/bb-0.51-05.json` |
-| Work in: | 工作位置： | plugin environment-git-worktree (label, mobileTitle) | `src/bb-0.51-08.json` |
-| Work locally | 本地工作 |  | `src/bb-0.51-05.json` |
-| Work on host | 在主机上工作 |  | `src/bb-0.51-05.json` |
-| Work remotely | 远程工作 |  | `src/bb-0.51-05.json` |
-| Work with repositories, builds, changes, pull requests, issues, and reviews. | 处理仓库、构建、更改、Pull Request、Issue 和审阅。 | index, marketplace (description) | `src/bb-0.51-07.json` |
-| Work with shells and command-line programs inside bb. | 在 bb 中使用 shell 和命令行程序。 | index, marketplace (description) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

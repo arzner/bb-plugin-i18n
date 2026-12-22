@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Installs itself when you're idle | 在你閒置時自動安裝 | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
+| Installs when bb restarts | 在 bb 重新啟動時安裝 | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
+| Instructions | 指令 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
+| Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
+| Interface | 介面 | SettingsView (title) | `src/bb-0.51-03.json` |
+| Interrupt (Control C) | 中斷（Control C） | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
+| interrupted | 已中斷<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
+| Interrupted fetch: | 取得被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted image generation | 圖片生成被中斷 | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted subagent: | 子代理程式被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted tool: | 工具已中斷： | thread-detail (text) | `src/bb-0.52-01.json` |
@@ -128,6 +137,7 @@
 | List the connections of this project, each on or off there | 列出此專案的連線，以及各自在此是否開啟 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the connections of this thread, each on or off there | 列出此對話的連線，以及各自在此是否開啟 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the header names still missing from an imported connection (no scan) | 列出匯入的連線仍缺少的標頭名稱（不掃描） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| List the MCP servers connected to bb (its MCP connections) that this thread can see: short name, name, address and whether each is on for this thread. | 列出此對話可見的、已連線到 bb 的 MCP 伺服器（即 bb 的 MCP 連線）：簡短名稱、名稱、位址，以及每個連線是否已為此對話開啟。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | List the MCP servers connected to bb, or which are on in one project or thread | 列出已連線到 bb 的 MCP 伺服器，或在某個專案或對話中開啟的伺服器 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | List the threads after this thread ID, the last one of the previous page | 列出此對話 ID（上一頁的最後一個）之後的對話 | plugin storage-retention (description) | `src/bb-0.51-11.json` |
 | List the tools agents can call | 列出代理程式可以呼叫的工具 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
@@ -1006,14 +1016,5 @@
 | Plugin action failed | 外掛操作失敗 | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Plugin API Tester | 外掛 API 測試器 | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
 | Plugin authoring skill | 外掛編寫技能 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Plugin cache is already clean | 外掛快取已經是乾淨的 | index (text) | `src/bb-0.51-05.json` |
-| Plugin categories | 外掛類別 | ToolsView (aria-label) | `src/bb-0.51-05.json` |
-| Plugin commands | 外掛命令 | SettingsView (label) | `src/bb-0.51-05.json` |
-| Plugin details | 外掛詳細資訊 | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-05.json` |
-| Plugin Development | 外掛開發 | marketplace (displayName) | `src/bb-0.51-09.json` |
-| Plugin dispatch hook failed | 外掛分派 hook 失敗 | index (title) | `src/bb-0.51-05.json` |
-| Plugin examples | 外掛範例 | ToolsView (tablistLabel) | `src/bb-0.51-05.json` |
-| Plugin files are missing. | 外掛檔案遺失。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin Guide is unavailable in the catalog. | 目錄中沒有「外掛指南」。 | ToolsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Start terminal | 啟動終端機 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
+| Start thread | 開始對話 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
+| Start using bb | 開始使用 bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
+| Start voice input | 開始語音輸入 | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-06.json` |
+| Start voice input · Right-click for voice preferences | 開始語音輸入 · 按右鍵開啟語音偏好設定 | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Start writing… | 開始寫作… | plugin docs (placeholder) | `src/bb-0.51-10.json` |
+| Started | 已開始 | plugin workflows (text) | `src/bb-0.51-10.json` |
+| Started background command | 已啟動背景命令 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
+| Started workflow | 已啟動工作流程 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
 | Starting | 正在啟動 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
 | Starting background command | 正在啟動背景命令 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Starting enrolled machine | 正在啟動已註冊的機器 | server (report.step) | `src/bb-0.52-03.json` |
@@ -675,6 +684,8 @@
 | Use this bb from any device, anywhere — powered by getbb.app. | 在任何地方、任何裝置上使用此 bb — 由 getbb.app 提供支援。 | plugin connect (description) | `src/bb-0.51-10.json` |
 | Use this destination | 使用此目標 | root-compose (aria-label) | `src/bb-0.51-07.json` |
 | Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | 使用此伺服器的私有 tailnet 位址（Tailscale Serve）。各機器必須在同一個 tailnet 中。 | plugin tailscale (description) | `src/bb-0.51-11.json` |
+| Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select "Other" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional \`preview\` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect). | 僅當代理程式卡在一個確實應由使用者做出的決定上時才使用此工具：即無法從要求、程式碼或合理的預設值中得出的決定。使用說明： - 使用者隨時可以選擇「其他」來輸入自訂文字 - 使用 multiSelect: true 可讓一個問題選擇多個答案 - 如果代理程式推薦某個選項，會將其放在清單第一位，並在其標籤結尾加上「(Recommended)」。此工具用於使用者的回答會改變代理程式下一步行動的決定，而不是有慣常預設值的選擇，或代理程式可以自行在程式碼庫中確認的事實。在這些情況下，代理程式會選擇顯而易見的選項，在回應中提及，然後繼續。預覽功能：在呈現需要使用者以視覺方式比較的具體內容時，可使用選項的選用 \`preview\` 欄位： - UI 版面配置或元件的 ASCII 草圖 - 展示不同實作的程式碼片段 - 圖表的不同變化 - 設定範例。預覽內容會以 Markdown 形式在等寬方塊中呈現。支援含換行的多行文字。選項被選取後，預覽會顯示在其下方。對於標籤和描述就足以說明的簡單偏好問題，不使用預覽。注意：預覽僅支援單選問題（不支援 multiSelect）。 | plugin ask-user-question (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | 以要求的結構化格式傳回代理程式的最終回應。代理程式必須在回應結尾以 {"value": ...} 呼叫此工具恰好一次，以提供結構化輸出。 | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 使用大寫字母、數字和底線，並以字母或底線開頭。 | ProjectsSettingsSection (text) | `src/bb-0.51-07.json` |
 | Use your own OAuth app in Settings | 在設定中使用你自己的 OAuth 應用程式 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used for prompt voice input. | 用於提示詞的語音輸入。 | SettingsView (text) | `src/bb-0.51-07.json` |

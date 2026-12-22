@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin details | Detalles del plugin | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-05.json` |
+| Plugin Development | Desarrollo de plugins | marketplace (displayName) | `src/bb-0.51-09.json` |
+| Plugin dispatch hook failed | Falló el hook de despacho del plugin | index (title) | `src/bb-0.51-05.json` |
+| Plugin examples | Ejemplos de plugins | ToolsView (tablistLabel) | `src/bb-0.51-05.json` |
+| Plugin files are missing. | Faltan archivos del plugin. | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin Guide is unavailable in the catalog. | Plugin Guide no está disponible en el catálogo. | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin install cancelled | Instalación del plugin cancelada | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin installation failed | Falló la instalación del plugin | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin installation queued | Instalación del plugin en cola | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin installed | Plugin instalado | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin is up to date | El plugin está actualizado | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin marketplaces | Marketplaces de plugins | index (label) | `src/bb-0.51-05.json` |
@@ -1000,14 +1009,5 @@
 | Start voice input · Right-click for voice preferences | Iniciar entrada de voz · Clic derecho para las preferencias de voz | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | Start writing… | Empieza a escribir… | plugin docs (placeholder) | `src/bb-0.51-10.json` |
 | Started | Iniciado | plugin workflows (text) | `src/bb-0.51-10.json` |
-| Started background command | Comando en segundo plano iniciado | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Started workflow | Flujo de trabajo iniciado | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
-| Starting | Iniciando | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
-| Starting background command | Iniciando comando en segundo plano | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Starting enrolled machine | Iniciando la máquina registrada | server (report.step) | `src/bb-0.52-03.json` |
-| Starting sign in… | Iniciando el inicio de sesión… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
-| Starting sign-in… | Iniciando sesión… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Starting terminal | Iniciando terminal | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
-| Starting terminal… | Iniciando terminal… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

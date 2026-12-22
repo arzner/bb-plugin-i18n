@@ -2232,6 +2232,40 @@ describe("the descriptions of bb's built-in commands in the composer's commands 
   });
 });
 
+describe("the descriptions of a plugin's agent tools under Capabilities on its page (#342)", () => {
+  // A plugin's server registers its agent tools with `agents.registerTool`
+  // (`agentToolDescription` of tools/extract-strings.mjs); bb 0.52 lists
+  // them on the plugin's page, each with its description.
+  const descriptions = SNAPSHOT.filter(({ as }) => as.includes("registerTool.description")).map(({ en }) => en);
+
+  it("translates every one of bb's snapshot in every language", () => {
+    // A bb release that adds or rewords one fails here until every
+    // language has it.
+    expect(descriptions).toEqual(
+      expect.arrayContaining([
+        "List the MCP servers connected to bb (its MCP connections) that this thread can see: short name, name, address and whether each is on for this thread.",
+        'Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output.',
+      ]),
+    );
+    for (const prefix of ["Ask the person to connect a remote MCP server to bb.", "Execute a workflow script", "Use this tool only when you are blocked"]) {
+      expect(descriptions.some((description) => description.startsWith(prefix)), prefix).toBe(true);
+    }
+    for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+      expect(descriptions.filter((description) => dictionary[description] === undefined), locale).toEqual([]);
+    }
+  });
+
+  it("translates ask-user-question's description with its line breaks", () => {
+    // bb renders the description as one text node, line breaks and all.
+    const ask = descriptions.find((description) => description.startsWith("Use this tool only when you are blocked"))!;
+    const raw = ask.replace("Usage notes: ", "Usage notes:\n").replace(/ - /g, "\n- ").replace(" Preview feature:", "\n\nPreview feature:");
+    expect(raw).not.toBe(ask);
+    for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
+      expect(translateValue(dictionary, raw), locale).toBe(dictionary[ask]);
+    }
+  });
+});
+
 describe("the Provider CLIs badge \"2 to fix\" in Settings → Machines → a machine (#168)", () => {
   // bb 0.52.0 renders the count and " to fix" as two text nodes of one badge;
   // " to fix" stays English on its own (dict/exclude.json), so only a row

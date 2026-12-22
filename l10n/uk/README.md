@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4822 |
+| translated | 4833 |
 | kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't load more from skills.sh. |
-| [2](strings-02.md) | Couldn't load plugin. | Interrupted subagent: |
-| [3](strings-03.md) | Interrupted tool: | Plugin installation failed |
-| [4](strings-04.md) | Plugin installation queued | Starting terminal |
-| [5](strings-05.md) | Starting terminal… | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't load agent |
+| [2](strings-02.md) | Couldn't load agents | Installs when bb restarts |
+| [3](strings-03.md) | Instructions | Plugin categories |
+| [4](strings-04.md) | Plugin commands | Start writing… |
+| [5](strings-05.md) | Started | ⚡ agent |
 
 ## Templates
 

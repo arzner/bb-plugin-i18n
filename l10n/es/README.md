@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4778 |
+| translated | 4789 |
 | kept in English on purpose | 58 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't load more from skills.sh. |
-| [2](strings-02.md) | Couldn't load plugin. | Interrupted tool: |
-| [3](strings-03.md) | Interrupted web search: | Plugin installation queued |
-| [4](strings-04.md) | Plugin installed | Starting terminal… |
-| [5](strings-05.md) | Starting the new server | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't load agent |
+| [2](strings-02.md) | Couldn't load agents | Instructions |
+| [3](strings-03.md) | IntelliJ IDEA | Plugin commands |
+| [4](strings-04.md) | Plugin details | Started |
+| [5](strings-05.md) | Started background command | ⚡ agent |
 
 ## Templates
 
