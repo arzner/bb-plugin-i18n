@@ -553,7 +553,9 @@ export function placeholderBox(element) {
  * Otherwise what was measured of the translation, rounded: for an input
  * the width of the placeholder's box and the width the placeholder needs
  * on its one line (`width`, `needed`, in px); for a textarea the lines its
- * content box holds and the lines the placeholder takes (`rows`, `lines`).
+ * content box holds and the lines the placeholder takes (`rows`, `lines`),
+ * or, where it does not wrap and only a line is too wide, `width` and
+ * `needed` of its widest line.
  *
  * An input's text is measured with the placeholder's font (`::placeholder`,
  * else the field's) on a canvas, so nothing in the page changes; one pixel
@@ -625,13 +627,23 @@ export function clippedPlaceholder(element, box, english = null, englishBox = nu
     }
     return lines * lineHeight;
   };
-  const needed = box.placeholderHeight ?? wrapped(text, box.width);
-  if (needed <= box.height + 1) return null;
+  // A textarea that does not wrap (`wrap="off"`, `white-space: pre`) has a
+  // line per line break, as wide as it is.
+  const wraps =
+    !/^(pre|nowrap)$/.test(own.whiteSpace) && own.textWrapMode !== "nowrap" && element.getAttribute("wrap") !== "off";
+  const widest = (value) => Math.max(...value.split("\n").map((line) => width(line, style)));
+  const tall = (value, room, chrome) => chrome ?? (wraps ? wrapped(value, room.width) : value.split("\n").length * lineHeight);
+  const wide = (value, room) => !wraps && widest(value) > room.width + 1;
+  const needed = tall(text, box, box.placeholderHeight);
+  const over = needed > box.height + 1;
+  if (!over && !wide(text, box)) return null;
   if (englishText !== null) {
     const room = englishBox ?? box;
-    const englishNeeded = englishBox?.placeholderHeight ?? wrapped(englishText, room.width);
-    if (englishNeeded > room.height + 1) return null;
+    if (tall(englishText, room, englishBox?.placeholderHeight ?? null) > room.height + 1 || wide(englishText, room)) {
+      return null;
+    }
   }
+  if (!over) return { width: Math.round(box.width), needed: Math.ceil(widest(text)) };
   const rows = Math.max(1, Math.floor((box.height + 1) / lineHeight));
   return { rows, lines: Math.max(rows + 1, Math.round(needed / lineHeight)) };
 }
@@ -642,67 +654,184 @@ export function clippedPlaceholder(element, box, english = null, englishBox = nu
  * translated button beside a field takes the room its English placeholder
  * had, so the clipped-placeholder check measures the English there (#336).
  *
- * Each field's block, the nearest ancestor whose width does not come from
- * its content (a block-level box that is no flex or grid item, in the
- * flow; at most six up, never the body), is copied with bb's English in
- * every text the plugin translated (`textOriginal(node)`, else undefined)
- * and in every placeholder of `fields` (a selector) it translated
- * (`placeholderOriginal(field)`). The copy is laid out in the block's
- * place while the block is hidden by its `style`, which the plugin does
- * not observe, measured and taken away in one synchronous step. No node of
- * the page changes: the plugin sees a copy come and go, never a write over
- * one of its translations, which it would take for bb's and forget.
+ * Each field's block is copied with bb's English in every text the plugin
+ * translated (`textOriginal(node)`, else undefined) and in every
+ * placeholder of `fields` (a selector) it translated
+ * (`placeholderOriginal(field)`). The block holds every translation the
+ * field's width depends on: from the field's parent up, a box as wide as
+ * its parent (a block-level box in the flow of a block container) depends
+ * on nothing beside it; a flex or grid item, a table cell or an inline box
+ * depends on what else is in its parent, an absolutely positioned, floated,
+ * inline-block or `fit-content` box on what is in itself, and the block
+ * grows to the parent or the box where that holds a translation. Never the
+ * body or a box Chrome lays out apart (an open modal dialog, a popover):
+ * where the block would have to be one, or the block has an element of a
+ * custom element definition (copying it would run its code), the field is
+ * left out.
+ *
+ * The copy is laid out in the block's place while the block is hidden by
+ * its `style` attribute (which the plugin does not observe; focus and
+ * scrolling stay), measured and taken away in one synchronous step. No
+ * text or translated attribute of the page changes: the plugin sees a copy
+ * come and go, never a write over one of its translations, which it would
+ * take for bb's and forget. The copy keeps the page's state out of the
+ * page: its radio buttons get names of their own (in the page's groups
+ * they would uncheck the page's), its fields the values and selections of
+ * the page's, no `autofocus`, and a frame, an embedded object, a video or
+ * an audio player in it becomes an empty box of its size (nothing loads).
+ * A form's named fields cover its DOM methods (`<input name="remove">`),
+ * so the prototypes' are called. Uses nothing outside its arguments.
  */
 export function englishLayoutBoxes(list, { textOriginal, placeholderOriginal, boxOf, fields }) {
   const document = list[0]?.ownerDocument;
   const boxes = new Map();
   if (!document) return boxes;
   const view = document.defaultView;
-  const blockOf = (field) => {
-    let block = field.parentElement;
-    for (let up = 0; up < 6 && block && block.parentElement && block.parentElement !== document.body; up += 1) {
-      const style = view.getComputedStyle(block);
-      const parent = view.getComputedStyle(block.parentElement).display;
-      const sized =
-        ["block", "flex", "grid", "flow-root", "list-item", "table"].includes(style.display) &&
-        !/flex|grid/.test(parent) &&
-        !["absolute", "fixed"].includes(style.position) &&
-        ["none", ""].includes(style.float);
-      if (sized) break;
-      block = block.parentElement;
+  const method = (prototype, name) => {
+    const own = Object.getOwnPropertyDescriptor(prototype, name);
+    if (!own) return null;
+    return own.get ? (node) => own.get.call(node) : (node, ...args) => own.value.apply(node, args);
+  };
+  const parentOf = method(view.Node.prototype, "parentElement");
+  const childrenOf = method(view.Element.prototype, "children");
+  const cloneOf = method(view.Node.prototype, "cloneNode");
+  const attributeOf = method(view.Element.prototype, "getAttribute");
+  const setAttribute = method(view.Element.prototype, "setAttribute");
+  const removeAttribute = method(view.Element.prototype, "removeAttribute");
+  const insertAfter = method(view.Element.prototype, "after");
+  const remove = method(view.Element.prototype, "remove");
+  const matches = method(view.Element.prototype, "matches");
+  const styleMap = method(view.Element.prototype, "computedStyleMap");
+  const { SHOW_ELEMENT, SHOW_TEXT, FILTER_ACCEPT, FILTER_REJECT } = view.NodeFilter;
+  const is = (node, selector) => {
+    try {
+      return matches(node, selector);
+    } catch {
+      // A selector this browser does not know (jsdom: `:popover-open`).
+      return false;
     }
-    return block && block !== document.body && block !== document.documentElement ? block : null;
+  };
+  const edge = (node) => !node || node === document.body || node === document.documentElement;
+  const apart = (node) => is(node, ":modal") || is(node, ":popover-open");
+  // What else the width of `node` depends on: "self" (what is in it),
+  // "siblings" (what else is in its parent) or nothing (its parent's width).
+  const dependsOn = (node, parent) => {
+    const style = view.getComputedStyle(node);
+    // jsdom leaves some properties empty: the initial values.
+    if (["absolute", "fixed"].includes(style.position)) return "self";
+    const container = view.getComputedStyle(parent).display;
+    if (!["block", "flow-root", "list-item", "inline-block", "table-cell", "table-caption"].includes(container)) {
+      return "siblings";
+    }
+    const floats = (box) => !["none", ""].includes(box.float);
+    if (floats(style)) return "self";
+    if (/^inline-|^table$/.test(style.display)) return "self";
+    if (!["block", "flow-root", "list-item", "flex", "grid"].includes(style.display)) return "siblings";
+    const map = styleMap?.(node);
+    if (map && ["width", "min-width", "max-width"].some((name) => /content/.test(String(map.get(name))))) return "self";
+    // A box with a formatting context of its own keeps clear of floats.
+    const own = !["visible", "clip", ""].includes(style.overflowX) || style.display === "flow-root";
+    if (own && [...childrenOf(parent)].some((other) => other !== node && floats(view.getComputedStyle(other)))) {
+      return "siblings";
+    }
+    return null;
+  };
+  // Whether `root` holds a translation outside `skip`.
+  const translatedOutside = (root, skip) => {
+    const walker = document.createTreeWalker(root, SHOW_ELEMENT | SHOW_TEXT, {
+      acceptNode: (node) => (node === skip ? FILTER_REJECT : FILTER_ACCEPT),
+    });
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (node.nodeType === 3 ? textOriginal(node) !== undefined : is(node, fields) && placeholderOriginal(node) !== undefined) {
+        return true;
+      }
+    }
+    return false;
+  };
+  const blockOf = (field) => {
+    let block = parentOf(field);
+    if (edge(block)) return null;
+    // Holds no translation outside the block.
+    let clean = block;
+    for (let node = block; ; ) {
+      if (apart(node)) return node === block || translatedOutside(node, clean) ? null : block;
+      const parent = parentOf(node);
+      if (!parent) return null;
+      const on = dependsOn(node, parent);
+      const region = on === "self" ? node : on === "siblings" ? parent : null;
+      if (region && region !== clean) {
+        if (translatedOutside(region, clean)) {
+          if (edge(region)) return null;
+          block = region;
+        }
+        clean = region;
+      }
+      if (edge(parent)) return block;
+      node = parent;
+    }
+  };
+  const runsCode = (block) => {
+    const walker = document.createTreeWalker(block, SHOW_ELEMENT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (node.localName.includes("-") && view.customElements?.get(node.localName)) return true;
+    }
+    return false;
   };
   const blocks = new Map();
   for (const field of list) {
     const block = blockOf(field);
-    if (block) blocks.set(block, [...(blocks.get(block) ?? []), field]);
+    if (block && !runsCode(block)) blocks.set(block, [...(blocks.get(block) ?? []), field]);
   }
+  const EMBEDDED = ["iframe", "frame", "object", "embed", "video", "audio"];
   for (const [block, measured] of blocks) {
-    const copy = block.cloneNode(true);
+    const copy = cloneOf(block, true);
     const twins = new Map();
-    const kinds = view.NodeFilter.SHOW_ELEMENT | view.NodeFilter.SHOW_TEXT;
-    const nodes = document.createTreeWalker(block, kinds);
-    const copies = document.createTreeWalker(copy, kinds);
+    const embedded = [];
+    const nodes = document.createTreeWalker(block, SHOW_ELEMENT | SHOW_TEXT);
+    const copies = document.createTreeWalker(copy, SHOW_ELEMENT | SHOW_TEXT);
     for (let node = nodes.nextNode(), twin = copies.nextNode(); node && twin; node = nodes.nextNode(), twin = copies.nextNode()) {
       if (node.nodeType === 3) {
         const original = textOriginal(node);
         if (original !== undefined) twin.data = original;
-      } else if (node.matches(fields)) {
+        continue;
+      }
+      if (is(node, fields)) {
         const original = placeholderOriginal(node);
-        if (original !== undefined) twin.setAttribute("placeholder", original);
+        if (original !== undefined) setAttribute(twin, "placeholder", original);
         if (measured.includes(node)) twins.set(node, twin);
       }
+      if (node.localName === "input" && ["radio", "checkbox"].includes(node.type)) twin.checked = node.checked;
+      else if ((node.localName === "input" && node.type !== "file") || node.localName === "textarea") twin.value = node.value;
+      else if (node.localName === "option") twin.selected = node.selected;
+      if (node.localName === "input" && node.type === "radio" && attributeOf(node, "name")) {
+        setAttribute(twin, "name", `${attributeOf(node, "name")} (i18n live check copy)`);
+      }
+      removeAttribute(twin, "autofocus");
+      if (EMBEDDED.includes(node.localName)) embedded.push([node, twin]);
     }
-    const style = block.getAttribute("style");
+    for (const [node, twin] of embedded) {
+      const style = view.getComputedStyle(node);
+      const stand = document.createElement("span");
+      const display = style.display === "inline" ? "inline-block" : style.display;
+      stand.setAttribute(
+        "style",
+        `display:${display};box-sizing:border-box;width:${node.offsetWidth}px;height:${node.offsetHeight}px;` +
+          `margin:${style.margin};flex:none;vertical-align:${style.verticalAlign}`,
+      );
+      twin.replaceWith(stand);
+    }
+    const style = attributeOf(block, "style");
     try {
-      block.style.setProperty("display", "none", "important");
-      block.after(copy);
+      setAttribute(block, "style", `${style ? `${style};` : ""}display:none !important`);
+      insertAfter(block, copy);
       for (const [field, twin] of twins) boxes.set(field, boxOf(twin));
     } finally {
-      copy.remove();
-      if (style === null) block.removeAttribute("style");
-      else block.setAttribute("style", style);
+      try {
+        remove(copy);
+      } finally {
+        if (style === null) removeAttribute(block, "style");
+        else setAttribute(block, "style", style);
+      }
     }
   }
   return boxes;

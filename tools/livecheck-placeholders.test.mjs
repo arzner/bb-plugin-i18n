@@ -111,27 +111,178 @@ describe("englishLayoutBoxes (#336)", () => {
     expect(byId("save").textContent).toBe("Cancelar");
   });
 
-  it("measures the block whose width does not come from its content, and never the body", () => {
-    document.body.innerHTML =
-      `<section id="outer"><div id="flex" style="display: flex"><span id="inline" style="display: inline-flex">` +
-      `<input id="nested" placeholder="x"></span><button>Save</button></div></section><input id="loose" placeholder="y">`;
+  /**
+   * The id of the block `englishLayoutBoxes` copies for each of `ids`, with
+   * the texts of `translated` (id → English) as the plugin's translations.
+   */
+  const copied = (ids, translated = {}) => {
+    const englishOf = new Map(Object.entries(translated).map(([id, english]) => [byId(id).firstChild, english]));
     const blocks = [];
+    const boxes = englishLayoutBoxes(
+      ids.map((id) => byId(id)),
+      {
+        textOriginal: (node) => englishOf.get(node),
+        placeholderOriginal: () => undefined,
+        boxOf: (twin) => {
+          // The copy follows the block it stands in for, which is hidden.
+          let copy = twin;
+          while (copy.previousElementSibling?.style.display !== "none") copy = copy.parentElement;
+          blocks.push(copy.previousElementSibling.id);
+          return { width: 1, height: 1, placeholderHeight: null };
+        },
+        fields: PLACEHOLDER_FIELDS,
+      },
+    );
+    return { blocks, measured: [...boxes.keys()].map(({ id }) => id) };
+  };
+
+  it("copies the field's parent where nothing beside it is translated", () => {
+    document.body.innerHTML =
+      `<main><div id="flex" style="display: flex"><div id="wrapper" style="flex: 1"><div id="inner">` +
+      `<input id="field" placeholder="x"></div></div><button id="button">Save</button></div></main>`;
+    expect(copied(["field"])).toEqual({ blocks: ["inner"], measured: ["field"] });
+  });
+
+  it("grows the block to a flex row whose translated button takes the room of a flex item above the field", () => {
+    // bb's English "Save" beside the field's wrapper, translated "Speichern":
+    // the wrapper is as wide as the row leaves it, so the row is copied.
+    document.body.innerHTML =
+      `<main><div id="flex" style="display: flex"><div id="wrapper" style="flex: 1"><div id="inner">` +
+      `<input id="field" placeholder="x"></div></div><button id="button">Speichern</button></div></main>`;
+    expect(copied(["field"], { button: "Save" })).toEqual({ blocks: ["flex"], measured: ["field"] });
+    // Through a grid, a box without one of its own and a table cell as well.
+    document.body.innerHTML =
+      `<main><div id="grid" style="display: grid"><div id="cell"><div id="inner"><input id="field" placeholder="x"></div></div>` +
+      `<span id="button">Speichern</span></div></main>`;
+    expect(copied(["field"], { button: "Save" }).blocks).toEqual(["grid"]);
+    // A box without one of its own: its children are the flex row's items.
+    document.body.innerHTML =
+      `<main><div id="row" style="display: flex"><div id="contents" style="display: contents"><div id="cell">` +
+      `<div id="inner"><input id="field" placeholder="x"></div></div></div><span id="button">Speichern</span></div></main>`;
+    expect(copied(["field"], { button: "Save" }).blocks).toEqual(["row"]);
+    document.body.innerHTML =
+      `<main><div id="row" style="display: flex"><div id="contents" style="display: contents"><div id="cell">` +
+      `<div id="inner"><input id="field" placeholder="x"></div></div><span id="button">Speichern</span></div></div></main>`;
+    expect(copied(["field"], { button: "Save" }).blocks).toEqual(["contents"]);
+    // A table's columns are as wide as all of its rows need.
+    const table = (head) =>
+      `<main><table id="table">${head}<tbody id="body"><tr id="row"><td id="cell"><div id="inner"><input id="field" placeholder="x"></div></td>` +
+      `<td id="button">Speichern</td></tr></tbody></table></main>`;
+    document.body.innerHTML = table("");
+    expect(copied(["field"], { button: "Save" }).blocks).toEqual(["row"]);
+    document.body.innerHTML = table(`<thead><tr><th id="head">Schlüssel</th><th>x</th></tr></thead>`);
+    expect(copied(["field"], { button: "Save", head: "Key" }).blocks).toEqual(["table"]);
+  });
+
+  it("grows the block to a box sized by what is in it, and never to the body", () => {
+    document.body.innerHTML =
+      `<main><div id="pop" style="position: absolute"><span id="title">Speichern</span><div id="inner">` +
+      `<input id="field" placeholder="x"></div></div></main>`;
+    expect(copied(["field"], { title: "Save" }).blocks).toEqual(["pop"]);
+    // A field right in the body, or one whose block would have to be the
+    // body (a flex body with a translated side), has no copy.
+    document.body.innerHTML = `<input id="loose" placeholder="y">`;
+    expect(copied(["loose"])).toEqual({ blocks: [], measured: [] });
+    document.body.innerHTML = `<div id="side">Speichern</div><div id="pane"><input id="field" placeholder="x"></div>`;
+    document.body.style.display = "flex";
+    try {
+      expect(copied(["field"], { side: "Save" })).toEqual({ blocks: [], measured: [] });
+      expect(copied(["field"])).toEqual({ blocks: ["pane"], measured: ["field"] });
+    } finally {
+      document.body.removeAttribute("style");
+    }
+    expect(englishLayoutBoxes([], { textOriginal: () => undefined, placeholderOriginal: () => undefined, boxOf: () => null, fields: PLACEHOLDER_FIELDS }).size).toBe(0);
+  });
+
+  it("keeps the page's state out of the copy and puts it back, even on a form whose fields cover its methods", () => {
+    document.body.innerHTML =
+      `<main><form id="form"><input type="radio" name="choice" value="a"><input id="b" type="radio" name="choice" value="b" checked>` +
+      `<input type="checkbox" id="check" checked><input id="typed" value=""><textarea id="text"></textarea>` +
+      `<select id="select"><option>a</option><option>bbbbbbbbbbbbbbbb</option></select>` +
+      `<iframe id="frame" src="about:blank" style="width: 120px"></iframe><video id="video"></video>` +
+      `<input id="field" placeholder="x" autofocus></form><form id="styled" style="color: red"><input id="other" placeholder="y"></form></main>`;
+    const form = byId("form");
+    // A form's named fields cover its DOM methods in a browser
+    // ([LegacyOverrideBuiltIns]); jsdom does not, so they are put on it
+    // (not those jsdom's own computed style reads: `getAttribute`, `matches`).
+    for (const name of ["remove", "after", "cloneNode", "setAttribute", "removeAttribute", "parentElement", "children", "style"]) {
+      const named = document.createElement("input");
+      named.name = name;
+      form.append(named);
+      Object.defineProperty(form, name, { value: named, configurable: true });
+    }
+    byId("typed").value = "typed";
+    byId("text").value = "written";
+    byId("select").selectedIndex = 1;
+    byId("check").checked = false;
+    const state = () => ({
+      choice: new FormData(form).get("choice"),
+      b: byId("b").checked,
+      check: byId("check").checked,
+      typed: byId("typed").value,
+      text: byId("text").value,
+      select: byId("select").selectedIndex,
+      forms: document.querySelectorAll("form").length,
+      styles: [form, byId("styled")].map((element) => Element.prototype.getAttribute.call(element, "style")),
+    });
+    const before = state();
+    expect(before).toMatchObject({ choice: "b", b: true, check: false, typed: "typed", text: "written", select: 1, forms: 2, styles: [null, "color: red"] });
+    const seen = [];
     const options = {
       textOriginal: () => undefined,
       placeholderOriginal: () => undefined,
       boxOf: (twin) => {
-        blocks.push(twin.closest("#flex, #outer, body > *")?.id ?? twin.parentElement.localName);
+        const copy = twin.form ?? twin.parentElement;
+        seen.push({
+          page: state().choice,
+          names: [...copy.querySelectorAll('input[type="radio"]')].map((radio) => radio.name),
+          checked: [...copy.querySelectorAll('input[type="radio"]')].map((radio) => radio.checked),
+          check: copy.querySelector("#check")?.checked,
+          typed: copy.querySelector("#typed")?.value,
+          text: copy.querySelector("#text")?.value,
+          select: copy.querySelector("#select")?.selectedIndex,
+          autofocus: twin.hasAttribute("autofocus"),
+          embedded: copy.querySelectorAll("iframe, video").length,
+          stands: [...copy.querySelectorAll("span")].map((span) => span.style.width),
+        });
         return { width: 1, height: 1, placeholderHeight: null };
       },
       fields: PLACEHOLDER_FIELDS,
     };
-    // The span is an inline box and a flex item; its flex row is a block of
-    // its own in the section.
-    const boxes = englishLayoutBoxes([byId("nested"), byId("loose")], options);
-    expect(blocks).toEqual(["flex"]);
-    expect([...boxes.keys()].map(({ id }) => id)).toEqual(["nested"]);
-    expect(englishLayoutBoxes([], options).size).toBe(0);
-    expect(document.querySelectorAll("#flex")).toHaveLength(1);
+    expect([...englishLayoutBoxes([byId("field"), byId("other")], options).keys()].map(({ id }) => id)).toEqual(["field", "other"]);
+    expect(seen[0]).toMatchObject({
+      page: "b",
+      checked: [false, true],
+      check: false,
+      typed: "typed",
+      text: "written",
+      select: 1,
+      autofocus: false,
+      embedded: 0,
+    });
+    expect(seen[0].names.every((name) => name !== "choice")).toBe(true);
+    expect(seen[0].stands).toHaveLength(2);
+    expect(state()).toEqual(before);
+    // The block is shown again and the copy gone when the measuring throws.
+    expect(() => englishLayoutBoxes([byId("other")], { ...options, boxOf: () => { throw new Error("measuring"); } })).toThrow("measuring");
+    expect(state()).toEqual(before);
+  });
+
+  it("leaves a block with an element of a custom element definition alone", () => {
+    let made = 0;
+    customElements.define(
+      "i18n-widget",
+      class extends HTMLElement {
+        constructor() {
+          super();
+          made += 1;
+        }
+      },
+    );
+    document.body.innerHTML = `<main><div id="block"><i18n-widget></i18n-widget><input id="field" placeholder="x"></div></main>`;
+    expect(made).toBe(1);
+    expect(copied(["field"])).toEqual({ blocks: [], measured: [] });
+    expect(made).toBe(1);
   });
 
   it("gives bb's English to every translated placeholder of the copy, also the fields that fit", async () => {

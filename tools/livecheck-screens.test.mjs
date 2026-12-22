@@ -652,6 +652,29 @@ describe("clippedPlaceholder (#336)", () => {
     expect(clippedPlaceholder(textarea("Antwort\nund mehr"), rows(1), "Answer", null, measure)).toEqual({ rows: 1, lines: 2 });
   });
 
+  it("measures the widest line of a textarea that does not wrap", () => {
+    // 90px rows of 20px; "Schreib deine Antwort" is 21 characters (168px) on one line.
+    for (const html of [
+      '<textarea wrap="off" placeholder="Schreib deine Antwort" style="line-height: 20px"></textarea>',
+      '<textarea placeholder="Schreib deine Antwort" style="line-height: 20px; white-space: pre"></textarea>',
+      '<textarea placeholder="Schreib deine Antwort" style="line-height: 20px; white-space: nowrap"></textarea>',
+    ]) {
+      const element = field(html);
+      // Chrome's placeholder box: one line, as tall as the row.
+      expect(clippedPlaceholder(element, box(90, 20, 20), "Your answer", null, measure), html).toEqual({ width: 90, needed: 168 });
+      // The English (88px) fits the width; in bb's English layout too.
+      expect(clippedPlaceholder(element, box(90, 20, 20), "Your answer", box(100, 20, 20), measure)).toEqual({ width: 90, needed: 168 });
+      // It is too wide there too: bb's own.
+      expect(clippedPlaceholder(element, box(90, 20, 20), "Your own answer", null, measure)).toBeNull();
+      // Wide enough, the line fits; a second line needs a second row.
+      expect(clippedPlaceholder(element, box(170, 20, 20), "Your answer", null, measure)).toBeNull();
+    }
+    const lines = field('<textarea wrap="off" placeholder="Zeile eins\nZeile zwei" style="line-height: 20px"></textarea>');
+    lines.setAttribute("placeholder", "Zeile eins\nZeile zwei");
+    expect(clippedPlaceholder(lines, box(200, 20), "Line", null, measure)).toEqual({ rows: 1, lines: 2 });
+    expect(clippedPlaceholder(lines, box(200, 40), "Line", null, measure)).toBeNull();
+  });
+
   it("takes 1.2 times the font size for a normal line height", () => {
     const element = field('<textarea placeholder="Zwei Zeilen" style="font-size: 10px"></textarea>');
     // 12px lines: 12px hold one row, 24px two.

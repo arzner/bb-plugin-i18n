@@ -1026,7 +1026,9 @@ function scan(page, unclipped = null, scope = null) {
     const cut = [];
     for (const root of roots) {
       for (const field of [...(root.matches(fields) ? [root] : []), ...root.querySelectorAll(fields)]) {
-        if (!field.matches(":placeholder-shown") || !shown(field) || field.offsetWidth < 4) continue;
+        // Rendered, by the same test with a scope and without: a fixed field
+        // has no `offsetParent`.
+        if (!field.matches(":placeholder-shown") || !field.getClientRects().length || field.offsetWidth < 4) continue;
         if (!field.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
         // A hint is protected as the plugin protects hints: an input's own
         // text is protected, its placeholder is not.
@@ -1040,7 +1042,8 @@ function scan(page, unclipped = null, scope = null) {
       }
     }
     // A cut one is measured again in bb's English layout, on a copy of its
-    // block: no node of the page changes (`englishLayoutBoxes`).
+    // block: no text of the page changes (`englishLayoutBoxes`). One the
+    // copy cannot stand in for keeps its own box.
     const englishBoxes = cut.length
       ? window.__i18nEnglishBoxes(
           cut.map(({ field }) => field),
