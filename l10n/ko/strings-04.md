@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Paste code#state here | 여기에 code#state 붙여넣기 | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
+| Paste the address the browser ended on | 브라우저가 마지막으로 도착한 주소 붙여넣기 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Paste the code | 코드 붙여넣기 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Paste the code Anthropic shows after you sign in: | 로그인 후 Anthropic이 표시하는 코드를 붙여넣으세요: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Paste the code here | 여기에 코드 붙여넣기 | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
+| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | .env 파일의 내용을 붙여넣으세요. 이름이 같은 기존 변수는 대체되며, 섹션을 저장하기 전까지는 아무것도 저장되지 않습니다. | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
+| Paste the key; bb sends it as Bearer | 키를 붙여넣으세요. bb가 Bearer로 보냅니다 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Pause automation | 자동화 일시 중지 | plugin automations (label) | `src/bb-0.52-04.json` |
+| Paused | 일시 중지됨 | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-05.json` |
+| Pausing | 일시 중지하는 중 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
+| Pay as you go | 종량제 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
+| PDF preview | PDF 미리 보기 | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 | PDF viewer | PDF 뷰어 | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
 | Per-run agent concurrency | 실행당 에이전트 동시 실행 수 | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Permanently delete a thread in cold storage | 콜드 스토리지의 스레드를 영구 삭제 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
@@ -391,6 +403,10 @@
 | Remove | 제거 | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
 | Remove a connection and its stored headers | 연결과 저장된 헤더 제거 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Remove all | 모두 제거 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Remove all archived threads | 보관된 스레드 모두 제거 |  | `src/bb-0.52-templates.json` |
+| Remove all linked threads | 연결된 스레드 모두 제거 |  | `src/bb-0.52-templates.json` |
+| Remove all other instances | 기타 인스턴스 모두 제거 |  | `src/bb-0.52-templates.json` |
+| Remove all unidentified sources | 확인되지 않은 소스 모두 제거 |  | `src/bb-0.52-templates.json` |
 | Remove anyway | 그래도 제거 | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
 | Remove attachment? | 첨부 파일을 제거하시겠습니까? | plugin tasks (title) | `src/bb-0.51-10.json` |
 | Remove attachments over the 25 MB limit before creating the task. | 작업을 만들기 전에 25 MB 한도를 넘는 첨부 파일을 제거하세요. | plugin tasks (text) | `src/bb-0.51-10.json` |
@@ -652,6 +668,7 @@
 | Scan | 검사 | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan again | 다시 검색 | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
 | Scan all | 모두 검사 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| scan failed | 검사 실패 |  | `src/bb-0.52-templates.json` |
 | Scan failed: | 검사 실패: | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan machine | 머신 검사 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan or enter a code. | 코드를 스캔하거나 입력하세요. | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -660,9 +677,11 @@
 | Scan this with the bb mobile app, or enter the code by hand. | bb 모바일 앱으로 스캔하거나 코드를 직접 입력하세요. | plugin connect (text) | `src/bb-0.52-04.json` |
 | Scan with your phone's camera. | 휴대폰 카메라로 스캔하세요. | plugin connect (text) | `src/bb-0.52-04.json` |
 | Scanned | 검사함 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| scanned just now | 방금 검사함 |  | `src/bb-0.52-templates.json` |
 | Scanning in the background. Large directories may take a few minutes. | 백그라운드에서 검사하는 중입니다. 큰 디렉터리는 몇 분 걸릴 수 있습니다. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scanning this machine | 이 머신을 검사하는 중 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scanning… | 검사하는 중… | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| scanning… | 검사하는 중… |  | `src/bb-0.52-templates.json` |
 | Schedule | 일정 | plugin automations (iconLabel) | `src/bb-0.52-04.json` |
 | Schedule recurring and one-shot agent or script work. | 반복 또는 일회성 에이전트나 스크립트 작업을 예약합니다. | marketplace, plugin automations (description, manifest.description) | `src/bb-0.51-10.json` |
 | Schedule send | 예약 전송 | plugin scheduled-send (text) | `src/bb-0.51-10.json` |
@@ -766,7 +785,11 @@
 | Select a project… | 프로젝트 선택… | ToolsView (text) | `src/bb-0.51-06.json` |
 | Select a provider. | 공급자를 선택하세요. | root-compose (message) | `src/bb-0.51-06.json` |
 | Select all | 모두 선택 | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| Select all archived threads | 보관된 스레드 모두 선택 |  | `src/bb-0.52-templates.json` |
+| Select all linked threads | 연결된 스레드 모두 선택 |  | `src/bb-0.52-templates.json` |
+| Select all other instances | 기타 인스턴스 모두 선택 |  | `src/bb-0.52-templates.json` |
 | Select all projects | 모든 프로젝트 선택 | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| Select all unidentified sources | 확인되지 않은 소스 모두 선택 |  | `src/bb-0.52-templates.json` |
 | Select an environment. | 환경을 선택하세요. | root-compose (text) | `src/bb-0.51-06.json` |
 | Select Anthropic login method: | Anthropic 로그인 방법 선택: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Select branch | 브랜치 선택 | PluginBranchPicker, plugin git (text) | `src/bb-0.51-06.json` |
@@ -983,28 +1006,5 @@
 | Sign in to Tailscale | Tailscale에 로그인 | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Sign in to Tailscale on the machine running this bb server. | 이 bb 서버를 실행하는 머신에서 Tailscale에 로그인하세요. | plugin tailscale (body) | `src/bb-0.51-10.json` |
 | Sign in to this bb | 이 bb에 로그인 | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in to your bb account | bb 계정에 로그인 | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
-| Sign in to your bb account to use bb connect | bb connect를 사용하려면 bb 계정에 로그인하세요 |  | `src/bb-0.51-12.json` |
-| Sign in with browser (recommended) | 브라우저로 로그인(권장) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign in with device code (when signing in from another device) | 기기 코드로 로그인(다른 기기에서 로그인할 때) | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign out | 로그아웃 | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-10.json` |
-| Sign out of | 로그아웃: | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Sign out of a connection's server and delete the stored token | 연결된 서버에서 로그아웃하고 저장된 토큰 삭제 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Sign out of your bb account? | bb 계정에서 로그아웃하시겠습니까? | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Sign this bb in to your getbb.app account | 이 bb를 getbb.app 계정에 로그인 | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Sign-in | 로그인 | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
-| Sign-in code | 로그인 코드 | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
-| Sign-in code copied | 로그인 코드 복사됨 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign-in didn't finish · try again | 로그인이 끝나지 않았습니다 · 다시 시도하세요 | OnboardingFirstRun (signInFailed) | `src/bb-0.51-06.json` |
-| Sign-in didn't finish. | 로그인이 끝나지 않았습니다. | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
-| Sign-in failed. Try again. | 로그인하지 못했습니다. 다시 시도하세요. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Signed in | 로그인됨 | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
-| Signed in again to | 다시 로그인함: | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Signed in with a subscription | 구독으로 로그인됨 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with a subscription, but this provider offers no models for that kind of sign-in | 구독으로 로그인됨, 하지만 이 공급자에는 이 로그인 방식으로 쓸 수 있는 모델이 없음 |  | `src/bb-0.52-04.json` |
-| Signed in with an API key | API 키로 로그인됨 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with an API key, but this provider offers no models for that kind of sign-in | API 키로 로그인됨, 하지만 이 공급자에는 이 로그인 방식으로 쓸 수 있는 모델이 없음 |  | `src/bb-0.52-04.json` |
-| Signed in · a tool needs more access | 로그인됨 · 도구에 추가 액세스 필요 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in · renews by itself | 로그인됨 · 자동 갱신 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

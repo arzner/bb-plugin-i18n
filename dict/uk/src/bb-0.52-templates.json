@@ -234,5 +234,105 @@
   {
     "en": "Settings (Ctrl + ,)",
     "uk": "Налаштування (Ctrl + ,)"
+  },
+  {
+    "en": "Last used just now",
+    "uk": "Востаннє використано щойно"
+  },
+  {
+    "en": "Last moved just now",
+    "uk": "Останнє перенесення: щойно"
+  },
+  {
+    "en": "scanned just now",
+    "uk": "проскановано щойно"
+  },
+  {
+    "en": "Offline · last seen just now",
+    "uk": "Не в мережі · була в мережі щойно"
+  },
+  {
+    "en": "Active threads",
+    "uk": "Активні треди"
+  },
+  {
+    "en": "Source checkout path copied",
+    "uk": "Шлях до робочої копії вихідного коду скопійовано"
+  },
+  {
+    "en": "Dev data path copied",
+    "uk": "Шлях до даних розробки скопійовано"
+  },
+  {
+    "en": "Could not copy source checkout path",
+    "uk": "Не вдалося скопіювати шлях до робочої копії вихідного коду"
+  },
+  {
+    "en": "Could not copy dev data path",
+    "uk": "Не вдалося скопіювати шлях до даних розробки"
+  },
+  {
+    "en": "Select all archived threads",
+    "uk": "Вибрати всі архівовані треди"
+  },
+  {
+    "en": "Select all linked threads",
+    "uk": "Вибрати всі пов’язані треди"
+  },
+  {
+    "en": "Select all other instances",
+    "uk": "Вибрати всі інші екземпляри"
+  },
+  {
+    "en": "Select all unidentified sources",
+    "uk": "Вибрати всі нерозпізнані джерела"
+  },
+  {
+    "en": "Remove all archived threads",
+    "uk": "Видалити всі архівовані треди"
+  },
+  {
+    "en": "Remove all linked threads",
+    "uk": "Видалити всі пов’язані треди"
+  },
+  {
+    "en": "Remove all other instances",
+    "uk": "Видалити всі інші екземпляри"
+  },
+  {
+    "en": "Remove all unidentified sources",
+    "uk": "Видалити всі нерозпізнані джерела"
+  },
+  {
+    "en": "No files of 10 MB or more in archived threads.",
+    "uk": "В архівованих тредах немає файлів від 10 МБ."
+  },
+  {
+    "en": "Delete thread from cold storage permanently",
+    "uk": "Видалити тред з холодного сховища назавжди"
+  },
+  {
+    "en": "Delete their databases, logs, and thread files. Source checkouts are kept. This can’t be undone.",
+    "uk": "Видалити їхні бази даних, журнали й файли тредів. Робочі копії вихідного коду збережуться. Це не можна скасувати."
+  },
+  {
+    "en": "It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "uk": "У ній є незакомічені зміни, їх буде втрачено під час видалення. Гілки збережуться. Це не можна скасувати."
+  },
+  {
+    "en": "They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "uk": "У всіх є незакомічені зміни, їх буде втрачено під час видалення. Їхні гілки збережуться. Це не можна скасувати."
+  },
+  {
+    "en": "scanning…",
+    "uk": "сканування…"
+  },
+  {
+    "en": "scan failed",
+    "uk": "сканування не вдалося"
+  },
+  {
+    "en": "not scanned",
+    "uk": "не проскановано"
   }
 ]

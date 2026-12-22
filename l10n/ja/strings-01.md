@@ -97,6 +97,7 @@
 | actions\[\].component | *kept in English on purpose* | index (composerCustomizations) | `src/bb-0.51-06.json` |
 | Active | アクティブ | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.51-01.json` |
 | Active child threads | アクティブな子スレッド | thread-detail (text) | `src/bb-0.51-01.json` |
+| Active threads | アクティブなスレッド |  | `src/bb-0.52-templates.json` |
 | Active workflows | アクティブなワークフロー | plugin workflows (aria-label) | `src/bb-0.51-07.json` |
 | Activity | アクティビティ | plugin tasks (aria-label, text) | `src/bb-0.51-07.json` |
 | Add | 追加 | AddMachineDialog, SettingsView, plugin provider-acp (text) | `src/bb-0.51-01.json` |
@@ -1012,6 +1013,5 @@
 | Copy marketplace link | マーケットプレイスのリンクをコピー | ToolsView (label) | `src/bb-0.51-02.json` |
 | Copy Mermaid source | Mermaid ソースをコピー | thread-detail (label) | `src/bb-0.51-02.json` |
 | Copy message | メッセージをコピー | thread-detail (label, title) | `src/bb-0.51-02.json` |
-| Copy notification | 通知をコピー | NotificationCenterPanel (aria-label) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

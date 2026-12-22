@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6210 |
+| translated | 6236 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 595 |
+| templates | 708 |
 | hints with the name their place shows | 136 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
-| sentences translated as one unit | 102 |
+| sentences translated as one unit | 109 |
 | window titles | 40 |
 
 ## Strings
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collapse background activity |
-| [2](strings-02.md) | Collapse background agents | Failed to remove section. |
-| [3](strings-03.md) | Failed to remove source. | Microphone disconnected during recording… |
-| [4](strings-04.md) | Microphone disconnected. Switching to an… | Provider-independent durable memory for… |
-| [5](strings-05.md) | Providers | Signed in · a tool needs more access |
-| [6](strings-06.md) | Signed in · renews by itself | Waiting |
-| [7](strings-07.md) | Waiting for | 🧠 Extended |
+| [1](strings-01.md) | % left | Collapse all files |
+| [2](strings-02.md) | Collapse background activity | Failed to queue message |
+| [3](strings-03.md) | Failed to queue message. | Meta (Muse subscription) |
+| [4](strings-04.md) | Meta device authorization expired. Pleas… | Provider stopped sending progress while… |
+| [5](strings-05.md) | Provider stream disconnected | Sign in to this bb |
+| [6](strings-06.md) | Sign in to your bb account | view on GitHub ↗ |
+| [7](strings-07.md) | View on X | 🧠 Extended |
 
 ## Templates
 
@@ -685,6 +685,119 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | `{n}` updates available | `{n}` 个可用更新 |
 | Enter a value of at least -`{n}`. | 请输入不小于 -`{n}` 的值。 |
 | Enter a value of at most -`{n}`. | 请输入不大于 -`{n}` 的值。 |
+| Last used `{n}`m ago | 上次使用：`{n}` 分钟前 |
+| Last used `{n}`h ago | 上次使用：`{n}` 小时前 |
+| Last used `{n}`d ago | 上次使用：`{n}` 天前 |
+| Last moved `{n}`m ago | 上次移动：`{n}` 分钟前 |
+| Last moved `{n}`h ago | 上次移动：`{n}` 小时前 |
+| Last moved `{n}`d ago | 上次移动：`{n}` 天前 |
+| Last moved `{n}`m ago · `{n2}` moving | 上次移动：`{n}` 分钟前 · 正在移动 `{n2}` 个 |
+| Last moved `{n}`h ago · `{n2}` moving | 上次移动：`{n}` 小时前 · 正在移动 `{n2}` 个 |
+| Last moved `{n}`d ago · `{n2}` moving | 上次移动：`{n}` 天前 · 正在移动 `{n2}` 个 |
+| scanned `{n}`m ago | `{n}` 分钟前已扫描 |
+| scanned `{n}`h ago | `{n}` 小时前已扫描 |
+| scanned `{n}`d ago | `{n}` 天前已扫描 |
+| Offline · last seen `{n}`m ago | 离线 · 上次在线：`{n}` 分钟前 |
+| Offline · last seen `{n}`h ago | 离线 · 上次在线：`{n}` 小时前 |
+| Offline · last seen `{n}`d ago | 离线 · 上次在线：`{n}` 天前 |
+| Last moved just now · `{n}` moving | 上次移动：刚刚 · 正在移动 `{n}` 个 |
+| `{n}` KB | `{n}` KB |
+| `{n}` MB | `{n}` MB |
+| `{n}` GB | `{n}` GB |
+| `{n}` TB | `{n}` TB |
+| `{n}` B free | 可用 `{n}` B |
+| `{n}` KB free | 可用 `{n}` KB |
+| `{n}` MB free | 可用 `{n}` MB |
+| `{n}` GB free | 可用 `{n}` GB |
+| `{n}` TB free | 可用 `{n}` TB |
+| `{n}` B freed | 已释放 `{n}` B |
+| `{n}` KB freed | 已释放 `{n}` KB |
+| `{n}` MB freed | 已释放 `{n}` MB |
+| `{n}` GB freed | 已释放 `{n}` GB |
+| `{n}` TB freed | 已释放 `{n}` TB |
+| `{n}` B in `{n2}` thread<br>`{n}` B in `{n2}` threads | `{n2}` 个对话共 `{n}` B |
+| `{n}` KB in `{n2}` thread<br>`{n}` KB in `{n2}` threads | `{n2}` 个对话共 `{n}` KB |
+| `{n}` MB in `{n2}` thread<br>`{n}` MB in `{n2}` threads | `{n2}` 个对话共 `{n}` MB |
+| `{n}` GB in `{n2}` thread<br>`{n}` GB in `{n2}` threads | `{n2}` 个对话共 `{n}` GB |
+| `{n}` TB in `{n2}` thread<br>`{n}` TB in `{n2}` threads | `{n2}` 个对话共 `{n}` TB |
+| `{n}` B in `{n2}` dev instance<br>`{n}` B in `{n2}` dev instances | `{n2}` 个开发实例共 `{n}` B |
+| `{n}` KB in `{n2}` dev instance<br>`{n}` KB in `{n2}` dev instances | `{n2}` 个开发实例共 `{n}` KB |
+| `{n}` MB in `{n2}` dev instance<br>`{n}` MB in `{n2}` dev instances | `{n2}` 个开发实例共 `{n}` MB |
+| `{n}` GB in `{n2}` dev instance<br>`{n}` GB in `{n2}` dev instances | `{n2}` 个开发实例共 `{n}` GB |
+| `{n}` TB in `{n2}` dev instance<br>`{n}` TB in `{n2}` dev instances | `{n2}` 个开发实例共 `{n}` TB |
+| Moved `{n}`m ago · `{n2}` B | `{n}` 分钟前移动 · `{n2}` B |
+| Moved `{n}`h ago · `{n2}` B | `{n}` 小时前移动 · `{n2}` B |
+| Moved `{n}`d ago · `{n2}` B | `{n}` 天前移动 · `{n2}` B |
+| Moved just now · `{n}` B | 刚刚移动 · `{n}` B |
+| `{n}` thread · `{n2}` B<br>`{n}` threads · `{n2}` B | `{n}` 个对话 · `{n2}` B |
+| `{n}` match · `{n2}` B<br>`{n}` matches · `{n2}` B | `{n}` 个匹配 · `{n2}` B |
+| Moved `{n}`m ago · `{n2}` KB | `{n}` 分钟前移动 · `{n2}` KB |
+| Moved `{n}`h ago · `{n2}` KB | `{n}` 小时前移动 · `{n2}` KB |
+| Moved `{n}`d ago · `{n2}` KB | `{n}` 天前移动 · `{n2}` KB |
+| Moved just now · `{n}` KB | 刚刚移动 · `{n}` KB |
+| `{n}` thread · `{n2}` KB<br>`{n}` threads · `{n2}` KB | `{n}` 个对话 · `{n2}` KB |
+| `{n}` match · `{n2}` KB<br>`{n}` matches · `{n2}` KB | `{n}` 个匹配 · `{n2}` KB |
+| Moved `{n}`m ago · `{n2}` MB | `{n}` 分钟前移动 · `{n2}` MB |
+| Moved `{n}`h ago · `{n2}` MB | `{n}` 小时前移动 · `{n2}` MB |
+| Moved `{n}`d ago · `{n2}` MB | `{n}` 天前移动 · `{n2}` MB |
+| Moved just now · `{n}` MB | 刚刚移动 · `{n}` MB |
+| `{n}` thread · `{n2}` MB<br>`{n}` threads · `{n2}` MB | `{n}` 个对话 · `{n2}` MB |
+| `{n}` match · `{n2}` MB<br>`{n}` matches · `{n2}` MB | `{n}` 个匹配 · `{n2}` MB |
+| Moved `{n}`m ago · `{n2}` GB | `{n}` 分钟前移动 · `{n2}` GB |
+| Moved `{n}`h ago · `{n2}` GB | `{n}` 小时前移动 · `{n2}` GB |
+| Moved `{n}`d ago · `{n2}` GB | `{n}` 天前移动 · `{n2}` GB |
+| Moved just now · `{n}` GB | 刚刚移动 · `{n}` GB |
+| `{n}` thread · `{n2}` GB<br>`{n}` threads · `{n2}` GB | `{n}` 个对话 · `{n2}` GB |
+| `{n}` match · `{n2}` GB<br>`{n}` matches · `{n2}` GB | `{n}` 个匹配 · `{n2}` GB |
+| Moved `{n}`m ago · `{n2}` TB | `{n}` 分钟前移动 · `{n2}` TB |
+| Moved `{n}`h ago · `{n2}` TB | `{n}` 小时前移动 · `{n2}` TB |
+| Moved `{n}`d ago · `{n2}` TB | `{n}` 天前移动 · `{n2}` TB |
+| Moved just now · `{n}` TB | 刚刚移动 · `{n}` TB |
+| `{n}` thread · `{n2}` TB<br>`{n}` threads · `{n2}` TB | `{n}` 个对话 · `{n2}` TB |
+| `{n}` match · `{n2}` TB<br>`{n}` matches · `{n2}` TB | `{n}` 个匹配 · `{n2}` TB |
+| `{n}` day<br>`{n}` days | `{n}` 天 |
+| `{n}` week<br>`{n}` weeks | `{n}` 周 |
+| `{n}` year<br>`{n}` years | `{n}` 年 |
+| `{n}` worktree<br>`{n}` worktrees | `{n}` 个工作树 |
+| `{n}` instance<br>`{n}` instances | `{n}` 个实例 |
+| `{n}` development instance<br>`{n}` development instances | `{n}` 个开发实例 |
+| `{n}` uncommitted change<br>`{n}` uncommitted changes | `{n}` 处未提交的更改 |
+| `{n}` commit on no branch<br>`{n}` commits on no branch | `{n}` 个不在任何分支上的提交 |
+| `{n}` uncommitted change · `{n2}` commit on no branch<br>`{n}` uncommitted change · `{n2}` commits on no branch<br>`{n}` uncommitted changes · `{n2}` commit on no branch<br>`{n}` uncommitted changes · `{n2}` commits on no branch | `{n}` 处未提交的更改 · `{n2}` 个不在任何分支上的提交 |
+| Remove `{n}` checkout<br>Remove `{n}` checkouts | 删除 `{n}` 个工作副本 |
+| Remove `{n}` worktree<br>Remove `{n}` worktrees | 删除 `{n}` 个工作树 |
+| Remove all `{n}` | 全部删除（`{n}` 个） |
+| Keep the `{n}` with changes | 保留有更改的 `{n}` 个 |
+| `{n}` storage action completed<br>`{n}` storage actions completed | 已完成 `{n}` 项存储操作 |
+| `{n}` instance deleted<br>`{n}` instances deleted | 已删除 `{n}` 个实例 |
+| `{n}` instance removed · {label} freed<br>`{n}` instances removed · {label} freed | 已删除 `{n}` 个实例 · 已释放 {label} |
+| Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted | 上次检查：{label} · 归档 `{n}` 个 · 移至冷存储 `{n2}` 个 · 删除 `{n3}` 个 |
+| Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted · `{n4}` failed | 上次检查：{label} · 归档 `{n}` 个 · 移至冷存储 `{n2}` 个 · 删除 `{n3}` 个 · 失败 `{n4}` 个 |
+| Nothing moved yet · `{n}` moving | 尚未移动任何内容 · 正在移动 `{n}` 个 |
+| Can’t be cleared: its `{name}` checkout belongs to an environment that is being kept open. Delete that environment first. | 无法清除：工作副本 `{name}` 属于一个保持打开的环境。请先删除该环境。 |
+| Can’t be cleared: its `{name}` checkout is still used by “`{name2}`”. Archive or move that work first. | 无法清除：工作副本 `{name}` 仍被“`{name2}`”使用。请先归档或移走该工作。 |
+| Can’t be cleared: its `{name}` checkout is still used by “`{name2}`” and `{n}` other thread. Archive or move that work first.<br>Can’t be cleared: its `{name}` checkout is still used by “`{name2}`” and `{n}` other threads. Archive or move that work first. | 无法清除：工作副本 `{name}` 仍被“`{name2}`”和另外 `{n}` 个对话使用。请先归档或移走该工作。 |
+| Clear stored files of any size from `{n}` archived thread. Pinned and running threads are skipped. Conversations and uploaded attachments are kept.<br>Clear stored files of any size from `{n}` archived threads. Pinned and running threads are skipped. Conversations and uploaded attachments are kept. | 清除 `{n}` 个已归档对话中任意大小的已存储文件。已置顶和正在运行的对话会被跳过。对话内容和已上传的附件会保留。 |
+| Delete files of 10 MB or more from `{n}` archived thread. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone.<br>Delete files of 10 MB or more from `{n}` archived threads. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone. | 从 `{n}` 个已归档对话中删除 10 MB 及以上的文件。较小的文件和对话记录会保留。已置顶的对话会被跳过。此操作无法撤销。 |
+| Delete their databases, logs, and thread files. Source checkouts are kept. `{n}` dev server running at the last scan is stopped first. This can’t be undone.<br>Delete their databases, logs, and thread files. Source checkouts are kept. `{n}` dev servers running at the last scan are stopped first. This can’t be undone. | 删除它们的数据库、日志和对话文件。源工作副本会保留。上次扫描时正在运行的 `{n}` 个开发服务器会先停止。此操作无法撤销。 |
+| Delete `{name}` from cold storage permanently | 从冷存储中永久删除“`{name}`” |
+| Delete `{n}` large file ({label})?<br>Delete `{n}` large files ({label})? | 删除 `{n}` 个大文件（{label}）？ |
+| Delete {label} of stored files from `{n}` archived thread on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone.<br>Delete {label} of stored files from `{n}` archived threads on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone. | 从此机器上的 `{n}` 个已归档对话中删除 {label} 已存储文件。对话内容和已上传的附件会保留。已置顶和正在运行的对话会被跳过。此操作无法撤销。 |
+| Free up {label} from archived threads | 从已归档对话中释放 {label} |
+| Kept because it has `{n}` uncommitted change<br>Kept because it has `{n}` uncommitted changes | 已保留，因为它有 `{n}` 处未提交的更改 |
+| No threads in cold storage match “`{name}`”. | 冷存储中没有与“`{name}`”匹配的对话。 |
+| Remove `{n}` leftover checkout ({label})?<br>Remove `{n}` leftover checkouts ({label})? | 删除 `{n}` 个遗留的工作副本（{label}）？ |
+| Remove `{n}` development instance ({label})?<br>Remove `{n}` development instances ({label})? | 删除 `{n}` 个开发实例（{label}）？ |
+| Remove {label} of orphaned storage? | 删除 {label} 孤立存储？ |
+| Remove `{n}` worktree ({label})?<br>Remove `{n}` worktrees ({label})? | 删除 `{n}` 个工作树（{label}）？ |
+| Remove `{n}` worktree not used in {label} ({label2})?<br>Remove `{n}` worktrees not used in {label} ({label2})? | 删除 {label}内未使用的 `{n}` 个工作树（{label2}）？ |
+| Remove “`{name}`” anyway ({label})? | 仍然删除“`{name}`”（{label}）？ |
+| Stop and remove “`{name}`” ({label})? | 停止并删除“`{name}`”（{label}）？ |
+| `{n}` development instance in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal.<br>`{n}` development instances in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal. | \~/.bb-dev 中源工作副本已不存在的 `{n}` 个开发实例。仍从中运行的服务器会在删除前停止。 |
+| `{n}` file of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` file of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept. | `{n2}` 个已归档对话中有 `{n}` 个 10 MB 及以上的文件。较小的文件和对话记录会保留。 |
+| `{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected. | `{n2}` 个已归档对话的存储中有 `{n}` 个 10 MB 及以上的文件。删除它们会保留报告等较小的文件，对话记录不受影响。 |
+| `{n}` of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.<br>`{n}` of them have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | 其中 `{n}` 个有未提交的更改，删除后会丢失。它们的分支会保留。此操作无法撤销。 |
+| · `{n}` with uncommitted changes | · 有未提交更改：`{n}` 个 |
 
 ## Hints with the name their place shows
 
@@ -1010,6 +1123,13 @@ Lines of the English column are spellings of the same sentence.
 | `{n}`/`{n2}` agents · │ \[…\] │ elapsed | `{n}`/`{n2}` 个智能体 · 已运行 │ \[…\] │ ∅ | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
 | `{n}`/`{n2}` agents · │ \[…\] │ total | `{n}`/`{n2}` 个智能体 · 共用时 │ \[…\] │ ∅ | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
 | `{n}`/`{n2}` agents · │ Not started | `{n}`/`{n2}` 个智能体 · │ 未开始 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
+| `{n}` worktree │ found<br>`{n}` worktrees │ found | 找到的工作树：`{n}` 个 │ ∅ | Storage \& retention: the summary of a machine's worktrees created outside BB (\`Xi\`): the count with its noun and " found" as two text nodes (#273) |
+| `{n}` instance │ selected · │ \[…\]<br>`{n}` instances │ selected · │ \[…\] | 已选择 `{n}` 个实例 │ · │ \[…\] | Storage \& retention: the BB development storage list's selection (\`nl\`): the count with its noun, " selected ·", a space and the size (a fixed slot, as bb writes it) as text nodes of one paragraph (#273) |
+| After │ `{n}` day<br>After │ `{n}` days | ∅ │ `{n}` 天后 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 day", "30 days") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` week<br>After │ `{n}` weeks | ∅ │ `{n}` 周后 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 week", "30 weeks") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` year<br>After │ `{n}` years | ∅ │ `{n}` 年后 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
+| `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | 等待删除的工作副本：`{n}` 个 │ ∅ | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
+| Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | 还关联了其他对话： │ `{n}` 个 | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
 
 ## Window titles
 

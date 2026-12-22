@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6276 |
+| translated | 6301 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 594 |
+| templates | 707 |
 | hints with the name their place shows | 136 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 31 |
-| sentences translated as one unit | 107 |
+| sentences translated as one unit | 114 |
 | window titles | 40 |
 
 ## Strings
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close panel tab |
-| [2](strings-02.md) | Close popup | Failed to copy |
-| [3](strings-03.md) | Failed to copy branch name | Machine removal in progress |
-| [4](strings-04.md) | Machine removed | Plugin removed from bb |
-| [5](strings-05.md) | Plugin returned an unexpected createSide… | Servers |
-| [6](strings-06.md) | Service | Type to search threads. |
-| [7](strings-07.md) | Type your own answer… | 🧠 Extended |
+| [1](strings-01.md) | % left | Close pane |
+| [2](strings-02.md) | Close panel tab | Failed to change when the queued message… |
+| [3](strings-03.md) | Failed to check thread state | Machine is no longer paired. |
+| [4](strings-04.md) | Machine is paused | Plugin installation queued |
+| [5](strings-05.md) | Plugin installed | Sends |
+| [6](strings-06.md) | Sent | Turn failed |
+| [7](strings-07.md) | Turn finished — reply needed | 🧠 Extended |
 
 ## Templates
 
@@ -687,6 +687,119 @@ examples of the numbers it is used for.
 | `{n}` updates available | **1, 21, 31:** Доступно `{n}` обновление<br>**2, 3, 4:** Доступно `{n}` обновления<br>**0, 5, 6, 0.5:** Доступно `{n}` обновлений |
 | Enter a value of at least -`{n}`. | Введи значение не меньше -`{n}`. |
 | Enter a value of at most -`{n}`. | Введи значение не больше -`{n}`. |
+| Last used `{n}`m ago | Последнее использование: `{n}` мин назад |
+| Last used `{n}`h ago | Последнее использование: `{n}` ч назад |
+| Last used `{n}`d ago | Последнее использование: `{n}` дн. назад |
+| Last moved `{n}`m ago | Последний перенос: `{n}` мин назад |
+| Last moved `{n}`h ago | Последний перенос: `{n}` ч назад |
+| Last moved `{n}`d ago | Последний перенос: `{n}` дн. назад |
+| Last moved `{n}`m ago · `{n2}` moving | Последний перенос: `{n}` мин назад · переносится: `{n2}` |
+| Last moved `{n}`h ago · `{n2}` moving | Последний перенос: `{n}` ч назад · переносится: `{n2}` |
+| Last moved `{n}`d ago · `{n2}` moving | Последний перенос: `{n}` дн. назад · переносится: `{n2}` |
+| scanned `{n}`m ago | просканировано `{n}` мин назад |
+| scanned `{n}`h ago | просканировано `{n}` ч назад |
+| scanned `{n}`d ago | просканировано `{n}` дн. назад |
+| Offline · last seen `{n}`m ago | Не в сети · была в сети `{n}` мин назад |
+| Offline · last seen `{n}`h ago | Не в сети · была в сети `{n}` ч назад |
+| Offline · last seen `{n}`d ago | Не в сети · была в сети `{n}` дн. назад |
+| Last moved just now · `{n}` moving | Последний перенос: только что · переносится: `{n}` |
+| `{n}` KB | `{n}` КБ |
+| `{n}` MB | `{n}` МБ |
+| `{n}` GB | `{n}` ГБ |
+| `{n}` TB | `{n}` ТБ |
+| `{n}` B free | Свободно `{n}` Б |
+| `{n}` KB free | Свободно `{n}` КБ |
+| `{n}` MB free | Свободно `{n}` МБ |
+| `{n}` GB free | Свободно `{n}` ГБ |
+| `{n}` TB free | Свободно `{n}` ТБ |
+| `{n}` B freed | Освобождено `{n}` Б |
+| `{n}` KB freed | Освобождено `{n}` КБ |
+| `{n}` MB freed | Освобождено `{n}` МБ |
+| `{n}` GB freed | Освобождено `{n}` ГБ |
+| `{n}` TB freed | Освобождено `{n}` ТБ |
+| `{n}` B in `{n2}` thread<br>`{n}` B in `{n2}` threads | **1, 21, 31:** `{n}` Б в `{n2}` треде<br>**2, 3, 4:** `{n}` Б в `{n2}` тредах<br>**0, 5, 6, 0.5:** `{n}` Б в `{n2}` тредах |
+| `{n}` KB in `{n2}` thread<br>`{n}` KB in `{n2}` threads | **1, 21, 31:** `{n}` КБ в `{n2}` треде<br>**2, 3, 4:** `{n}` КБ в `{n2}` тредах<br>**0, 5, 6, 0.5:** `{n}` КБ в `{n2}` тредах |
+| `{n}` MB in `{n2}` thread<br>`{n}` MB in `{n2}` threads | **1, 21, 31:** `{n}` МБ в `{n2}` треде<br>**2, 3, 4:** `{n}` МБ в `{n2}` тредах<br>**0, 5, 6, 0.5:** `{n}` МБ в `{n2}` тредах |
+| `{n}` GB in `{n2}` thread<br>`{n}` GB in `{n2}` threads | **1, 21, 31:** `{n}` ГБ в `{n2}` треде<br>**2, 3, 4:** `{n}` ГБ в `{n2}` тредах<br>**0, 5, 6, 0.5:** `{n}` ГБ в `{n2}` тредах |
+| `{n}` TB in `{n2}` thread<br>`{n}` TB in `{n2}` threads | **1, 21, 31:** `{n}` ТБ в `{n2}` треде<br>**2, 3, 4:** `{n}` ТБ в `{n2}` тредах<br>**0, 5, 6, 0.5:** `{n}` ТБ в `{n2}` тредах |
+| `{n}` B in `{n2}` dev instance<br>`{n}` B in `{n2}` dev instances | **1, 21, 31:** `{n}` Б в `{n2}` экземпляре разработки<br>**2, 3, 4:** `{n}` Б в `{n2}` экземплярах разработки<br>**0, 5, 6, 0.5:** `{n}` Б в `{n2}` экземплярах разработки |
+| `{n}` KB in `{n2}` dev instance<br>`{n}` KB in `{n2}` dev instances | **1, 21, 31:** `{n}` КБ в `{n2}` экземпляре разработки<br>**2, 3, 4:** `{n}` КБ в `{n2}` экземплярах разработки<br>**0, 5, 6, 0.5:** `{n}` КБ в `{n2}` экземплярах разработки |
+| `{n}` MB in `{n2}` dev instance<br>`{n}` MB in `{n2}` dev instances | **1, 21, 31:** `{n}` МБ в `{n2}` экземпляре разработки<br>**2, 3, 4:** `{n}` МБ в `{n2}` экземплярах разработки<br>**0, 5, 6, 0.5:** `{n}` МБ в `{n2}` экземплярах разработки |
+| `{n}` GB in `{n2}` dev instance<br>`{n}` GB in `{n2}` dev instances | **1, 21, 31:** `{n}` ГБ в `{n2}` экземпляре разработки<br>**2, 3, 4:** `{n}` ГБ в `{n2}` экземплярах разработки<br>**0, 5, 6, 0.5:** `{n}` ГБ в `{n2}` экземплярах разработки |
+| `{n}` TB in `{n2}` dev instance<br>`{n}` TB in `{n2}` dev instances | **1, 21, 31:** `{n}` ТБ в `{n2}` экземпляре разработки<br>**2, 3, 4:** `{n}` ТБ в `{n2}` экземплярах разработки<br>**0, 5, 6, 0.5:** `{n}` ТБ в `{n2}` экземплярах разработки |
+| Moved `{n}`m ago · `{n2}` B | Перенесён `{n}` мин назад · `{n2}` Б |
+| Moved `{n}`h ago · `{n2}` B | Перенесён `{n}` ч назад · `{n2}` Б |
+| Moved `{n}`d ago · `{n2}` B | Перенесён `{n}` дн. назад · `{n2}` Б |
+| Moved just now · `{n}` B | Перенесён только что · `{n}` Б |
+| `{n}` thread · `{n2}` B<br>`{n}` threads · `{n2}` B | Тредов: `{n}` · `{n2}` Б |
+| `{n}` match · `{n2}` B<br>`{n}` matches · `{n2}` B | Совпадений: `{n}` · `{n2}` Б |
+| Moved `{n}`m ago · `{n2}` KB | Перенесён `{n}` мин назад · `{n2}` КБ |
+| Moved `{n}`h ago · `{n2}` KB | Перенесён `{n}` ч назад · `{n2}` КБ |
+| Moved `{n}`d ago · `{n2}` KB | Перенесён `{n}` дн. назад · `{n2}` КБ |
+| Moved just now · `{n}` KB | Перенесён только что · `{n}` КБ |
+| `{n}` thread · `{n2}` KB<br>`{n}` threads · `{n2}` KB | Тредов: `{n}` · `{n2}` КБ |
+| `{n}` match · `{n2}` KB<br>`{n}` matches · `{n2}` KB | Совпадений: `{n}` · `{n2}` КБ |
+| Moved `{n}`m ago · `{n2}` MB | Перенесён `{n}` мин назад · `{n2}` МБ |
+| Moved `{n}`h ago · `{n2}` MB | Перенесён `{n}` ч назад · `{n2}` МБ |
+| Moved `{n}`d ago · `{n2}` MB | Перенесён `{n}` дн. назад · `{n2}` МБ |
+| Moved just now · `{n}` MB | Перенесён только что · `{n}` МБ |
+| `{n}` thread · `{n2}` MB<br>`{n}` threads · `{n2}` MB | Тредов: `{n}` · `{n2}` МБ |
+| `{n}` match · `{n2}` MB<br>`{n}` matches · `{n2}` MB | Совпадений: `{n}` · `{n2}` МБ |
+| Moved `{n}`m ago · `{n2}` GB | Перенесён `{n}` мин назад · `{n2}` ГБ |
+| Moved `{n}`h ago · `{n2}` GB | Перенесён `{n}` ч назад · `{n2}` ГБ |
+| Moved `{n}`d ago · `{n2}` GB | Перенесён `{n}` дн. назад · `{n2}` ГБ |
+| Moved just now · `{n}` GB | Перенесён только что · `{n}` ГБ |
+| `{n}` thread · `{n2}` GB<br>`{n}` threads · `{n2}` GB | Тредов: `{n}` · `{n2}` ГБ |
+| `{n}` match · `{n2}` GB<br>`{n}` matches · `{n2}` GB | Совпадений: `{n}` · `{n2}` ГБ |
+| Moved `{n}`m ago · `{n2}` TB | Перенесён `{n}` мин назад · `{n2}` ТБ |
+| Moved `{n}`h ago · `{n2}` TB | Перенесён `{n}` ч назад · `{n2}` ТБ |
+| Moved `{n}`d ago · `{n2}` TB | Перенесён `{n}` дн. назад · `{n2}` ТБ |
+| Moved just now · `{n}` TB | Перенесён только что · `{n}` ТБ |
+| `{n}` thread · `{n2}` TB<br>`{n}` threads · `{n2}` TB | Тредов: `{n}` · `{n2}` ТБ |
+| `{n}` match · `{n2}` TB<br>`{n}` matches · `{n2}` TB | Совпадений: `{n}` · `{n2}` ТБ |
+| `{n}` day<br>`{n}` days | **1, 21, 31:** `{n}` день<br>**2, 3, 4:** `{n}` дня<br>**0, 5, 6, 0.5:** `{n}` дней |
+| `{n}` week<br>`{n}` weeks | **1, 21, 31:** `{n}` неделя<br>**2, 3, 4:** `{n}` недели<br>**0, 5, 6, 0.5:** `{n}` недель |
+| `{n}` year<br>`{n}` years | **1, 21, 31:** `{n}` год<br>**2, 3, 4:** `{n}` года<br>**0, 5, 6, 0.5:** `{n}` лет |
+| `{n}` worktree<br>`{n}` worktrees | **1, 21, 31:** `{n}` рабочее дерево<br>**2, 3, 4:** `{n}` рабочих дерева<br>**0, 5, 6, 0.5:** `{n}` рабочих деревьев |
+| `{n}` instance<br>`{n}` instances | **1, 21, 31:** `{n}` экземпляр<br>**2, 3, 4:** `{n}` экземпляра<br>**0, 5, 6, 0.5:** `{n}` экземпляров |
+| `{n}` development instance<br>`{n}` development instances | **1, 21, 31:** `{n}` экземпляр разработки<br>**2, 3, 4:** `{n}` экземпляра разработки<br>**0, 5, 6, 0.5:** `{n}` экземпляров разработки |
+| `{n}` uncommitted change<br>`{n}` uncommitted changes | **1, 21, 31:** `{n}` незакоммиченное изменение<br>**2, 3, 4:** `{n}` незакоммиченных изменения<br>**0, 5, 6, 0.5:** `{n}` незакоммиченных изменений |
+| `{n}` commit on no branch<br>`{n}` commits on no branch | **1, 21, 31:** `{n}` коммит вне веток<br>**2, 3, 4:** `{n}` коммита вне веток<br>**0, 5, 6, 0.5:** `{n}` коммитов вне веток |
+| `{n}` uncommitted change · `{n2}` commit on no branch<br>`{n}` uncommitted change · `{n2}` commits on no branch<br>`{n}` uncommitted changes · `{n2}` commit on no branch<br>`{n}` uncommitted changes · `{n2}` commits on no branch | Незакоммиченных изменений: `{n}` · коммитов вне веток: `{n2}` |
+| Remove `{n}` checkout<br>Remove `{n}` checkouts | **1, 21, 31:** Удалить `{n}` рабочую копию<br>**2, 3, 4:** Удалить `{n}` рабочие копии<br>**0, 5, 6, 0.5:** Удалить `{n}` рабочих копий |
+| Remove `{n}` worktree<br>Remove `{n}` worktrees | **1, 21, 31:** Удалить `{n}` рабочее дерево<br>**2, 3, 4:** Удалить `{n}` рабочих дерева<br>**0, 5, 6, 0.5:** Удалить `{n}` рабочих деревьев |
+| Remove all `{n}` | Удалить все (`{n}`) |
+| Keep the `{n}` with changes | Оставить с изменениями (`{n}`) |
+| `{n}` storage action completed<br>`{n}` storage actions completed | Выполнено действий с хранилищем: `{n}` |
+| `{n}` instance deleted<br>`{n}` instances deleted | Удалено экземпляров: `{n}` |
+| `{n}` instance removed · {label} freed<br>`{n}` instances removed · {label} freed | Удалено экземпляров: `{n}` · освобождено {label} |
+| Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted | Последняя проверка: {label} · в архив: `{n}` · в холодное хранилище: `{n2}` · удалено: `{n3}` |
+| Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted · `{n4}` failed | Последняя проверка: {label} · в архив: `{n}` · в холодное хранилище: `{n2}` · удалено: `{n3}` · с ошибкой: `{n4}` |
+| Nothing moved yet · `{n}` moving | Пока ничего не перенесено · переносится: `{n}` |
+| Can’t be cleared: its `{name}` checkout belongs to an environment that is being kept open. Delete that environment first. | Нельзя очистить: рабочая копия `{name}` принадлежит окружению, которое остаётся открытым. Сначала удали это окружение. |
+| Can’t be cleared: its `{name}` checkout is still used by “`{name2}`”. Archive or move that work first. | Нельзя очистить: рабочую копию `{name}` ещё использует «`{name2}`». Сначала перенеси эту работу в архив или в другое место. |
+| Can’t be cleared: its `{name}` checkout is still used by “`{name2}`” and `{n}` other thread. Archive or move that work first.<br>Can’t be cleared: its `{name}` checkout is still used by “`{name2}`” and `{n}` other threads. Archive or move that work first. | **1, 21, 31:** Нельзя очистить: рабочую копию `{name}` ещё используют «`{name2}`» и ещё `{n}` тред. Сначала перенеси эту работу в архив или в другое место.<br>**2, 3, 4:** Нельзя очистить: рабочую копию `{name}` ещё используют «`{name2}`» и ещё `{n}` треда. Сначала перенеси эту работу в архив или в другое место.<br>**0, 5, 6, 0.5:** Нельзя очистить: рабочую копию `{name}` ещё используют «`{name2}`» и ещё `{n}` тредов. Сначала перенеси эту работу в архив или в другое место. |
+| Clear stored files of any size from `{n}` archived thread. Pinned and running threads are skipped. Conversations and uploaded attachments are kept.<br>Clear stored files of any size from `{n}` archived threads. Pinned and running threads are skipped. Conversations and uploaded attachments are kept. | Очистить сохранённые файлы любого размера в тредах из архива (`{n}`). Закреплённые и выполняющиеся треды пропускаются. Переписка и загруженные вложения сохраняются. |
+| Delete files of 10 MB or more from `{n}` archived thread. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone.<br>Delete files of 10 MB or more from `{n}` archived threads. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone. | Удалить файлы размером от 10 МБ в тредах из архива (`{n}`). Файлы меньше и история переписки сохранятся. Закреплённые треды пропускаются. Это нельзя отменить. |
+| Delete their databases, logs, and thread files. Source checkouts are kept. `{n}` dev server running at the last scan is stopped first. This can’t be undone.<br>Delete their databases, logs, and thread files. Source checkouts are kept. `{n}` dev servers running at the last scan are stopped first. This can’t be undone. | Удалить их базы данных, журналы и файлы тредов. Рабочие копии исходников сохранятся. Серверы разработки, работавшие при последнем сканировании, сначала будут остановлены (`{n}`). Это нельзя отменить. |
+| Delete `{name}` from cold storage permanently | Удалить «`{name}`» из холодного хранилища навсегда |
+| Delete `{n}` large file ({label})?<br>Delete `{n}` large files ({label})? | Удалить большие файлы (`{n}`, {label})? |
+| Delete {label} of stored files from `{n}` archived thread on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone.<br>Delete {label} of stored files from `{n}` archived threads on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone. | Удалить {label} сохранённых файлов в тредах из архива (`{n}`) на этой машине. Переписка и загруженные вложения сохранятся. Закреплённые и выполняющиеся треды пропускаются. Это нельзя отменить. |
+| Free up {label} from archived threads | Освободить {label} в тредах из архива |
+| Kept because it has `{n}` uncommitted change<br>Kept because it has `{n}` uncommitted changes | Сохранено, потому что в нём есть незакоммиченные изменения (`{n}`) |
+| No threads in cold storage match “`{name}`”. | В холодном хранилище нет тредов по запросу «`{name}`». |
+| Remove `{n}` leftover checkout ({label})?<br>Remove `{n}` leftover checkouts ({label})? | Удалить оставшиеся рабочие копии (`{n}`, {label})? |
+| Remove `{n}` development instance ({label})?<br>Remove `{n}` development instances ({label})? | Удалить экземпляры разработки (`{n}`, {label})? |
+| Remove {label} of orphaned storage? | Удалить {label} осиротевших данных? |
+| Remove `{n}` worktree ({label})?<br>Remove `{n}` worktrees ({label})? | Удалить рабочие деревья (`{n}`, {label})? |
+| Remove `{n}` worktree not used in {label} ({label2})?<br>Remove `{n}` worktrees not used in {label} ({label2})? | Удалить рабочие деревья, не использовавшиеся дольше срока «{label}» (`{n}`, {label2})? |
+| Remove “`{name}`” anyway ({label})? | Всё равно удалить «`{name}`» ({label})? |
+| Stop and remove “`{name}`” ({label})? | Остановить и удалить «`{name}`» ({label})? |
+| `{n}` development instance in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal.<br>`{n}` development instances in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal. | Экземпляры разработки в \~/.bb-dev, чьей рабочей копии исходников больше нет: `{n}`. Серверы, которые ещё работают из них, останавливаются перед удалением. |
+| `{n}` file of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` file of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept. | Файлов от 10 МБ: `{n}`, тредов из архива: `{n2}`. Файлы меньше и история переписки сохраняются. |
+| `{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected. | Файлов от 10 МБ в хранилище тредов из архива: `{n}` (тредов: `{n2}`). При удалении файлы меньше, например отчёты, сохранятся, а история переписки не затрагивается. |
+| `{n}` of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.<br>`{n}` of them have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | В некоторых из них есть незакоммиченные изменения (`{n}`), они будут потеряны при удалении. Их ветки сохранятся. Это нельзя отменить. |
+| · `{n}` with uncommitted changes | · с незакоммиченными изменениями: `{n}` |
 
 ## Hints with the name their place shows
 
@@ -1039,6 +1152,13 @@ Lines of the English column are spellings of the same sentence.
 | `{n}`/`{n2}` agents · │ \[…\] │ elapsed | Агенты: `{n}`/`{n2}` · │ \[…\] │ с запуска | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
 | `{n}`/`{n2}` agents · │ \[…\] │ total | Агенты: `{n}`/`{n2}` · │ \[…\] │ всего | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
 | `{n}`/`{n2}` agents · │ Not started | Агенты: `{n}`/`{n2}` · │ Не начато | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
+| `{n}` worktree │ found<br>`{n}` worktrees │ found | Найдено рабочих деревьев: `{n}` │ ∅ | Storage \& retention: the summary of a machine's worktrees created outside BB (\`Xi\`): the count with its noun and " found" as two text nodes (#273) |
+| `{n}` instance │ selected · │ \[…\]<br>`{n}` instances │ selected · │ \[…\] | Выбрано экземпляров: `{n}` │ · │ \[…\] | Storage \& retention: the BB development storage list's selection (\`nl\`): the count with its noun, " selected ·", a space and the size (a fixed slot, as bb writes it) as text nodes of one paragraph (#273) |
+| After │ `{n}` day<br>After │ `{n}` days | **1, 21, 31:** Через │ `{n}` день<br>**2, 3, 4:** Через │ `{n}` дня<br>**0, 5, 6, 0.5:** Через │ `{n}` дней | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 day", "30 days") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` week<br>After │ `{n}` weeks | **1, 21, 31:** Через │ `{n}` неделю<br>**2, 3, 4:** Через │ `{n}` недели<br>**0, 5, 6, 0.5:** Через │ `{n}` недель | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 week", "30 weeks") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` year<br>After │ `{n}` years | **1, 21, 31:** Через │ `{n}` год<br>**2, 3, 4:** Через │ `{n}` года<br>**0, 5, 6, 0.5:** Через │ `{n}` лет | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
+| `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | Рабочие копии, ожидающие удаления: `{n}` │ ∅ | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
+| Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | Также связан с другими тредами: │ `{n}` | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
 
 ## Window titles
 

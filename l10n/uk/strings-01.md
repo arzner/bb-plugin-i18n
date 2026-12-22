@@ -1,6 +1,6 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/uk/, build: npm run dict -->
 
-# uk review sheet: page 1 of 5
+# uk review sheet: page 1 of 6
 
 [Index](README.md) · [Page 2 →](strings-02.md)
 
@@ -96,6 +96,7 @@
 | Active | Активні | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.51-01.json` |
 | Active | Активний<br>*only as the word of bb's markup "account-active"* | the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account; bb's general "Active" («Активні») names several things in bb's lists and filters (threads, automations, tasks) | `context.json` |
 | Active child threads | Активні дочірні треди | thread-detail (text) | `src/bb-0.51-01.json` |
+| Active threads | Активні треди |  | `src/bb-0.52-templates.json` |
 | Active workflows | Активні робочі процеси | plugin workflows (aria-label) | `src/bb-0.51-08.json` |
 | Activity | Активність | plugin tasks (aria-label, text) | `src/bb-0.51-08.json` |
 | Add | Додати | AddMachineDialog, SettingsView, plugin provider-acp (text) | `src/bb-0.51-01.json` |
@@ -999,6 +1000,8 @@
 | Could not check installed browsers. | Не вдалося перевірити встановлені браузери. | SettingsView (message) | `src/bb-0.51-02.json` |
 | Could not check whether the checkout exists | Не вдалося перевірити, чи існує робоча копія | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | Не вдалося перевірити, які ключі треба ввести знову. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not copy dev data path | Не вдалося скопіювати шлях до даних розробки |  | `src/bb-0.52-templates.json` |
+| Could not copy source checkout path | Не вдалося скопіювати шлях до робочої копії вихідного коду |  | `src/bb-0.52-templates.json` |
 | Could not copy the document | Не вдалося скопіювати документ | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not copy the link | Не вдалося скопіювати посилання | plugin github (text) | `src/bb-0.51-08.json` |
 | Could not derive a project name from that path. | Не вдалося визначити назву проєкту з цього шляху. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
@@ -1014,8 +1017,5 @@
 | Could not load. | Не вдалося завантажити. | index (text) | `src/bb-0.51-02.json` |
 | Could not make a pairing code. | Не вдалося створити код сполучення. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not open Plugin Guide | Не вдалося відкрити Plugin Guide | ToolsView (text) | `src/bb-0.51-02.json` |
-| Could not open this file | Не вдалося відкрити цей файл | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
-| Could not open this link. Try again or decline the request. | Не вдалося відкрити це посилання. Спробуй ще раз або відхили запит. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
-| Could not reach the server. Check that it is running and try again. | Не вдалося зв’язатися із сервером. Перевір, чи він працює, і спробуй ще раз. | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

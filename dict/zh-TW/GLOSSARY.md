@@ -1102,3 +1102,17 @@ otherwise (#102).
 | threads with a parent | 有父對話的對話 |
 | B, KB, MB, GB | as bb writes them, a space after the number: 「已釋放 12 MB」 |
 | exit code, signal | 結束代碼、訊號 |
+
+## Storage & retention (#273, tier 2, part 1)
+
+| English | zh-TW |
+|---|---|
+| B, KB, MB, GB, TB (the plugin's sizes) | as bb writes them, a space after the number: 「可用 40 GB」 |
+| a relative time after a label | after a full-width colon: 「上次使用：5 分鐘前」; before the verb: 「1 天前移動」 |
+| development instance, dev instance | 開發執行個體 |
+| dev server | 開發伺服器 |
+| leftover checkout | 遺留的工作副本 |
+| orphaned storage | 孤立儲存 |
+| uncommitted change, commit on no branch | 未提交的變更、不在任何分支上的提交 |
+| storage action | 儲存操作 |
+| a retention policy's option "After 1 week" | 1 週後 (a row) |

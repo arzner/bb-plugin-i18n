@@ -1,11 +1,17 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/es/, build: npm run dict -->
 
-# es review sheet: page 3 of 5
+# es review sheet: page 3 of 6
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Included plugins cannot be uninstalled. | Los plugins incluidos no se pueden desinstalar. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with | Incluido con | plugin skills (prefix) | `src/bb-0.51-03.json` |
+| Included with BB | Incluido con BB | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with BB; disable this plugin instead. | Incluido con BB; desactiva este plugin en su lugar. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incompatible | *same as English* | ToolsView (label) | `src/bb-0.51-03.json` |
+| Indigo | Índigo | plugin tasks (label) | `src/bb-0.51-09.json` |
 | Info | *same as English* | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
 | Inherited from | Heredado de | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
 | Inline code | Código en línea | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -79,6 +85,7 @@
 | issued just now | emitido hace un momento |  | `core.json` |
 | Issues | Incidencias | plugin github (text) | `src/bb-0.51-09.json` |
 | It did not come back to bb | No volvió a bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Tiene cambios sin commit, que se pierden al quitarla. Sus ramas se conservan. No se puede deshacer. |  | `src/bb-0.52-templates.json` |
 | It is locked, which usually means a tool or agent still relies on it. | Está bloqueado, lo que suele significar que una herramienta o un agente aún depende de él. | plugin storage-retention (locked) | `src/bb-0.51-09.json` |
 | It is no longer a worktree of this repository | Ya no es un worktree de este repositorio | plugin storage-retention (notWorktree) | `src/bb-0.51-09.json` |
 | It may have been removed by an edit or hidden by a context clear. | Puede que se eliminara con una edición o se ocultara al limpiar el contexto. | thread-detail (description) | `src/bb-0.51-03.json` |
@@ -141,9 +148,11 @@
 | Large files in archived threads | Archivos grandes en hilos archivados | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Large-file cleanup started in the background. | La limpieza de archivos grandes empezó en segundo plano. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Last active | Última actividad | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
+| Last moved just now | Último movimiento: hace un momento |  | `src/bb-0.52-templates.json` |
 | last seen Yesterday | última conexión ayer |  | `core.json` |
 | Last update failed | La última actualización falló | SettingsView (reason) | `src/bb-0.51-03.json` |
 | Last used | Último uso | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Last used just now | Último uso: hace un momento |  | `src/bb-0.52-templates.json` |
 | Later version | Versión posterior | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | No se puede notificar al último agente que respondió | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Latest unknown | Última versión desconocida | update-state (label) | `src/bb-0.51-03.json` |
@@ -639,6 +648,7 @@
 | No files match filter | Ningún archivo coincide con el filtro | plugin git (collapseAllDisabledReason) | `src/bb-0.52-04.json` |
 | No files match search. | Ningún archivo coincide con la búsqueda. | ThreadInfoEntries (message) | `src/bb-0.51-04.json` |
 | No files match your search. | Ningún archivo coincide con tu búsqueda. | NewTabPage (message) | `src/bb-0.51-04.json` |
+| No files of 10 MB or more in archived threads. | No hay archivos de 10 MB o más en los hilos archivados. |  | `src/bb-0.52-templates.json` |
 | No folder | Sin carpeta | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No folders yet — create one from the New project dialog. | Aún no hay carpetas: crea una desde el diálogo Nuevo proyecto. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No git remote | Sin remoto de git | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
@@ -759,6 +769,7 @@
 | Not now | Ahora no | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
 | not resolved | sin resolver | ToolsView (label) | `src/bb-0.51-07.json` |
 | not running | no está en ejecución | ToolsView (text) | `src/bb-0.51-07.json` |
+| not scanned | sin analizar |  | `src/bb-0.52-templates.json` |
 | Not scheduled | Sin programar | plugin automations (text) | `src/bb-0.52-04.json` |
 | Not sent · a newer message was sent after it | No enviado · se envió un mensaje más reciente después | thread-detail (text) | `src/bb-0.51-04.json` |
 | Not set up | Sin configurar | plugin tailscale (title) | `src/bb-0.51-09.json` |
@@ -771,7 +782,7 @@
 | Not started | Sin empezar | plugin workflows (text) | `src/bb-0.51-09.json` |
 | not started | sin empezar |  | `src/bb-0.52-templates.json` |
 | Not tested | Sin probar | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
+| Not used in | Sin usar: | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
 | Notes | Notas | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Notes sidebar actions | Acciones de la barra lateral de notas | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Nothing bb ships is ready right now. | Ahora mismo no hay nada listo de lo que incluye bb. | SettingsView (description) | `src/bb-0.51-04.json` |
@@ -803,6 +814,7 @@
 | Official | Oficial | SettingsView (text) | `src/bb-0.51-04.json` |
 | Offline | Sin conexión | ProjectDetailSettingsView, ProjectPathDialog, SettingsView +8 (text, disabledReason, label +1) | `src/bb-0.51-04.json` |
 | offline | sin conexión |  | `src/bb-0.52-05.json` |
+| Offline · last seen just now | Sin conexión · última conexión hace un momento |  | `src/bb-0.52-templates.json` |
 | Old | Antes | TimelineFileDiffBlock, plugin git (caption) | `src/bb-0.51-04.json` |
 | Old server copy | Copia antigua del servidor | MachineSettingsView (title) | `src/bb-0.51-04.json` |
 | Oldest first | Más antiguos primero | ToolsView (asc) | `src/bb-0.51-04.json` |
@@ -1004,17 +1016,5 @@
 | Paste code#state here | Pega aquí code#state | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
 | Paste the address the browser ended on | Pega la dirección en la que terminó el navegador | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Paste the code | Pega el código | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code Anthropic shows after you sign in: | Pega el código que muestra Anthropic después de iniciar sesión: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code here | Pega el código aquí | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
-| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | Pega el contenido de un archivo .env. Las variables existentes con el mismo nombre se sustituyen; no se guarda nada hasta que guardes la sección. | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Paste the key; bb sends it as Bearer | Pega la clave; bb la envía como Bearer | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Pause automation | Pausar automatización | plugin automations (label) | `src/bb-0.52-04.json` |
-| Paused | En pausa | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-05.json` |
-| Pausing | Pausando | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
-| Pay as you go | Pago por uso | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| PDF preview | Vista previa de PDF | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
-| PDF viewer | Visor de PDF | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
-| Per-run agent concurrency | Concurrencia de agentes por ejecución | plugin workflows (label) | `src/bb-0.51-11.json` |
-| Permanently delete a thread in cold storage | Elimina para siempre un hilo del almacenamiento en frío | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

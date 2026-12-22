@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Include hosts added in the future. Only macOS and Windows hosts are supported. | 包括未來新增的主機。僅支援 macOS 和 Windows 主機。 | plugin keep-awake (description) | `src/bb-0.51-09.json` |
+| Included | 已包含 | plugin skills (label) | `src/bb-0.51-03.json` |
+| Included in plugin | 包含在外掛中 | plugin skills (text) | `src/bb-0.51-03.json` |
+| Included plugins cannot be uninstalled. | 內含的外掛無法解除安裝。 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with | 包含於 | plugin skills (prefix) | `src/bb-0.51-03.json` |
+| Included with BB | 隨 BB 提供 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Included with BB; disable this plugin instead. | 隨 BB 提供；請改為停用此外掛。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Incompatible | 不相容 | ToolsView (label) | `src/bb-0.51-03.json` |
 | Indigo | 靛藍 | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -82,6 +88,7 @@
 | issued just now | 剛剛簽發 |  | `core.json` |
 | Issues | Issue | plugin github (text) | `src/bb-0.51-09.json` |
 | It did not come back to bb | 未返回 bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | 它有未提交的變更，移除後會遺失。分支會保留。此操作無法復原。 |  | `src/bb-0.52-templates.json` |
 | It is locked, which usually means a tool or agent still relies on it. | 它已被鎖定，通常表示仍有工具或代理程式依賴它。 | plugin storage-retention (locked) | `src/bb-0.51-09.json` |
 | It is no longer a worktree of this repository | 它已不再是此存放庫的工作樹 | plugin storage-retention (notWorktree) | `src/bb-0.51-09.json` |
 | It may have been removed by an edit or hidden by a context clear. | 它可能已被編輯移除，或因清空上下文而被隱藏。 | thread-detail (description) | `src/bb-0.51-03.json` |
@@ -144,8 +151,10 @@
 | Large files in archived threads | 已封存對話中的大檔案 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Large-file cleanup started in the background. | 已在背景開始清理大檔案。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Last active | 上次活動 | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
+| Last moved just now | 上次移動：剛剛 |  | `src/bb-0.52-templates.json` |
 | Last update failed | 上次更新失敗 | SettingsView (reason) | `src/bb-0.51-03.json` |
 | Last used | 上次使用 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Last used just now | 上次使用：剛剛 |  | `src/bb-0.52-templates.json` |
 | Later version | 後續版本 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | 無法通知最近回覆的代理程式 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Latest unknown | 最新版本未知 | update-state (label) | `src/bb-0.51-03.json` |
@@ -641,6 +650,7 @@
 | No files match filter | 沒有符合篩選條件的檔案 | plugin git (collapseAllDisabledReason) | `src/bb-0.52-04.json` |
 | No files match search. | 沒有符合搜尋的檔案。 | ThreadInfoEntries (message) | `src/bb-0.51-04.json` |
 | No files match your search. | 沒有符合搜尋條件的檔案。 | NewTabPage (message) | `src/bb-0.51-04.json` |
+| No files of 10 MB or more in archived threads. | 已封存對話中沒有 10 MB 以上的檔案。 |  | `src/bb-0.52-templates.json` |
 | No folder | 無資料夾 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No folders yet — create one from the New project dialog. | 還沒有資料夾——請在「新增專案」對話方塊中建立。 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No git remote | 無 Git 遠端存放庫 | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
@@ -761,6 +771,7 @@
 | Not now | 稍後再說 | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
 | not resolved | 未解析 | ToolsView (label) | `src/bb-0.51-07.json` |
 | not running | 未執行 | ToolsView (text) | `src/bb-0.51-07.json` |
+| not scanned | 未掃描 |  | `src/bb-0.52-templates.json` |
 | Not scheduled | 未排程 | plugin automations (text) | `src/bb-0.52-04.json` |
 | Not sent · a newer message was sent after it | 未傳送 · 之後已傳送了較新的訊息 | thread-detail (text) | `src/bb-0.51-04.json` |
 | Not set up | 未設定 | plugin tailscale (title) | `src/bb-0.51-09.json` |
@@ -773,7 +784,7 @@
 | Not started | 未開始 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | not started | 未開始 |  | `src/bb-0.52-templates.json` |
 | Not tested | 未測試 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
+| Not used in | 未使用時長： | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
 | Notes | 筆記 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Notes sidebar actions | 筆記側邊欄操作 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Nothing bb ships is ready right now. | bb 內建的服務目前都未就緒。 | SettingsView (description) | `src/bb-0.51-04.json` |
@@ -805,6 +816,7 @@
 | Official | 官方 | SettingsView (text) | `src/bb-0.51-04.json` |
 | Offline | 離線 | ProjectDetailSettingsView, ProjectPathDialog, SettingsView +8 (text, disabledReason, label +1) | `src/bb-0.51-04.json` |
 | offline | 離線 |  | `src/bb-0.52-05.json` |
+| Offline · last seen just now | 離線 · 上次上線：剛剛 |  | `src/bb-0.52-templates.json` |
 | Old | 舊 | TimelineFileDiffBlock, plugin git (caption) | `src/bb-0.51-04.json` |
 | Old server copy | 舊伺服器副本 | MachineSettingsView (title) | `src/bb-0.51-04.json` |
 | Oldest first | 最早的在前 | ToolsView (asc) | `src/bb-0.51-04.json` |
@@ -1004,17 +1016,5 @@
 | Pass --origin with the address you open bb at. | 用 --origin 傳入你開啟 bb 的位址。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Passing | 通過 | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
 | Paste | 貼上 | ThreadTerminalView (text, label) | `src/bb-0.51-05.json` |
-| Paste code#state here | 在此貼上 code#state | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
-| Paste the address the browser ended on | 貼上瀏覽器最後停留的位址 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Paste the code | 貼上代碼 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code Anthropic shows after you sign in: | 貼上 Anthropic 在你登入後顯示的代碼： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code here | 在此貼上代碼 | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
-| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | 貼上 .env 檔案的內容。同名的現有變數會被取代；儲存此區段之前不會儲存任何內容。 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Paste the key; bb sends it as Bearer | 貼上金鑰；bb 會以 Bearer 方式傳送 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Pause automation | 暫停自動化 | plugin automations (label) | `src/bb-0.52-04.json` |
-| Paused | 已暫停 | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-05.json` |
-| Pausing | 正在暫停 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
-| Pay as you go | 依用量付費 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| PDF preview | PDF 預覽 | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

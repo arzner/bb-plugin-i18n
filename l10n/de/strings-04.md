@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| MCP in | *same as English* | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| MCP server | MCP-Server | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.50-27.json` |
+| MCP server · tool call approval | MCP-Server · Freigabe eines Tool-Aufrufs | plugin provider-codex (detail) | `src/bb-0.50-32.json` |
+| MCP server, bb CLI install, and Settings search | MCP-Server, Installation der bb CLI und Suche in den Einstellungen | SettingsView (headline) | `src/bb-0.50-20.json` |
+| MCP tools | MCP-Tools |  | `src/claude-code-context.json` |
+| Med | Mittel | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
+| Medium | Mittel | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `src/bb-0.50-17.json` |
+| Memory | Erinnerungen | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.50-27.json` |
+| Memory \& Context | Erinnerungen \& Kontext | marketplace (displayName) | `src/bb-0.50-26.json` |
 | Memory (MiB) | Arbeitsspeicher (MiB) | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
 | Memory details | Details der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
 | Memory files | Erinnerungsdateien |  | `src/bb-0.50-09.json` |
@@ -283,6 +292,7 @@
 | No files match filter | Keine Dateien passen zum Filter | plugin git (collapseAllDisabledReason) | `src/bb-0.50-30.json` |
 | No files match search. | Keine Dateien passen zur Suche. | ThreadInfoEntries (message) | `src/bb-0.50-23.json` |
 | No files match your search. | Keine Dateien passen zu deiner Suche. | NewTabPage (message) | `src/bb-0.50-16.json` |
+| No files of 10 MB or more in archived threads. | Keine Dateien ab 10 MB in archivierten Threads. |  | `src/bb-0.52-templates.json` |
 | No files yet. | Noch keine Dateien. |  | `src/bb-0.50-10.json` |
 | No folder | Kein Ordner | plugin tasks (text) | `src/bb-0.50-34.json` |
 | No folders yet — create one from the New project dialog. | Noch keine Ordner – erstelle einen im Dialog „Neues Projekt“. | plugin tasks (text) | `src/bb-0.50-34.json` |
@@ -424,6 +434,7 @@
 | not resolved | nicht aufgelöst | ToolsView (label) | `src/bb-0.50-25.json` |
 | Not reviewed | Nicht geprüft |  | `src/bb-0.50-10.json` |
 | not running | läuft nicht | ToolsView (text) | `src/bb-0.50-25.json` |
+| not scanned | nicht gescannt |  | `src/bb-0.52-templates.json` |
 | Not scheduled | Nicht geplant | plugin automations (text) | `src/bb-0.50-28.json` |
 | Not sent · a newer message was sent after it | Nicht gesendet · eine neuere Nachricht wurde gesendet | thread-detail (text) | `src/bb-0.50-23.json` |
 | Not set up | Nicht eingerichtet | plugin tailscale (title) | `src/bb-0.51.json` |
@@ -436,7 +447,7 @@
 | Not started | Nicht gestartet | plugin workflows (text) | `src/bb-0.50-35.json` |
 | not started | nicht gestartet |  | `src/bb-0.52-templates.json` |
 | Not tested | Nicht getestet | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Not used in | Nicht verwendet in | plugin storage-retention (aria-label, text) | `src/bb-0.50-33.json` |
+| Not used in | Nicht verwendet: | plugin storage-retention (aria-label, text) | `src/bb-0.50-33.json` |
 | Note (optional) | Notiz (optional) |  | `src/bb-0.50-10.json` |
 | Notes | Notizen | plugin docs (aria-label) | `src/bb-0.50-29.json` |
 | Notes on building the IDE that builds itself. | Notizen über den Bau der IDE, die sich selbst baut. |  | `src/bb-0.50-10.json` |
@@ -479,6 +490,7 @@
 | Official | Offiziell | SettingsView (text) | `src/bb-0.50-20.json` |
 | Offline | *same as English* | ProjectDetailSettingsView, ProjectPathDialog, SettingsView +8 (text, disabledReason, label +1) | `src/bb-0.50-15.json` |
 | offline | *same as English* |  | `src/bb-0.50-10.json` |
+| Offline · last seen just now | Offline · zuletzt online gerade eben |  | `src/bb-0.52-templates.json` |
 | Old | Alt | TimelineFileDiffBlock, plugin git (caption) | `src/bb-0.50-24.json` |
 | Old server copy | Alte Serverkopie | MachineSettingsView (title) | `src/bb-0.50-15.json` |
 | Oldest first | Älteste zuerst | ToolsView (asc) | `src/bb-0.50-25.json` |
@@ -1002,17 +1014,5 @@
 | Project ID | Projekt-ID | ProjectDetailSettingsView (label) | `src/bb-0.50-18.json` |
 | Project id, as \`bb project list\` prints it | Projekt-ID, wie \`bb project list\` sie ausgibt | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
 | Project ids whose rows are collapsed. | IDs der Projekte, deren Zeilen eingeklappt sind. | plugin thread-list (text) | `src/bb-0.50-35.json` |
-| Project information | Projektinformationen | ProjectDetailSettingsView (title) | `src/bb-0.50-18.json` |
-| Project name | Projektname | plugin thread-list (label) | `src/bb-0.50-35.json` |
-| Project name cannot be empty. | Der Projektname darf nicht leer sein. |  | `src/bb-0.52-templates.json` |
-| Project name: | Projektname: | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
-| Project path | Projektpfad | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.50-18.json` |
-| Project path must be an absolute path. | Der Projektpfad muss ein absoluter Pfad sein. | index (text) | `src/bb-0.50-03.json` |
-| Project path must point to a project directory, not the filesystem root. | Der Projektpfad muss auf ein Projektverzeichnis zeigen, nicht auf das Wurzelverzeichnis des Dateisystems. | index (text) | `src/bb-0.50-03.json` |
-| Project settings | Projekteinstellungen | index, plugin thread-list (aria-label, text) | `src/bb-0.50-05.json` |
-| Project source has no commits. Create an initial commit before creating a worktree | Die Projektquelle hat keine Commits. Erstelle einen ersten Commit, bevor du einen Worktree anlegst |  | `src/bb-0.50-11.json` |
-| Project source unavailable | Projektquelle nicht verfügbar |  | `src/bb-0.50-11.json` |
-| Project Sources | Projektquellen |  | `src/bb-0.50-11.json` |
-| Project worktree counts on this machine | Anzahl der Projekt-Worktrees auf diesem Rechner | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

@@ -138,6 +138,7 @@
 | Active | Активен<br>*only as the word of bb's markup "account-active"* | the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account; bb's general "Active" («Активные») names several things in bb's lists and filters (threads, automations, tasks) | `context.json` |
 | Active child thread: | Активный дочерний тред: |  | `src/wave2-01.json` |
 | Active child threads | Активные дочерние треды | thread-detail (text) | `src/bb-0.50.json` |
+| Active threads | Активные треды |  | `src/bb-0.52-templates.json` |
 | Active workflows | Активные воркфлоу | plugin workflows (aria-label) | `src/bb-0.50-plugins.json` |
 | Activity | Активность | plugin tasks (aria-label, text) | `src/bb-0.50-plugins.json` |
 | Adaptive | Адаптивный |  | `src/wave6.json` |
@@ -1012,6 +1013,5 @@
 | Close issue | Закрыть задачу | plugin github (text) | `src/bb-0.50-plugins.json` |
 | Close other tabs | Закрыть другие вкладки | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
 | Close pane | Закрыть область | thread-detail, workspace-route (aria-label) | `core.json` |
-| Close panel tab | Закрыть вкладку панели | app-command-metadata (text) | `src/wave2-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

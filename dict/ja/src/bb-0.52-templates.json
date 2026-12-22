@@ -234,5 +234,105 @@
   {
     "en": "Settings (Ctrl + ,)",
     "ja": "設定（Ctrl + ,）"
+  },
+  {
+    "en": "Last used just now",
+    "ja": "最終使用：たった今"
+  },
+  {
+    "en": "Last moved just now",
+    "ja": "最終移動：たった今"
+  },
+  {
+    "en": "scanned just now",
+    "ja": "たった今スキャン済み"
+  },
+  {
+    "en": "Offline · last seen just now",
+    "ja": "オフライン · 最終オンライン：たった今"
+  },
+  {
+    "en": "Active threads",
+    "ja": "アクティブなスレッド"
+  },
+  {
+    "en": "Source checkout path copied",
+    "ja": "ソースの作業コピーのパスをコピーしました"
+  },
+  {
+    "en": "Dev data path copied",
+    "ja": "開発データのパスをコピーしました"
+  },
+  {
+    "en": "Could not copy source checkout path",
+    "ja": "ソースの作業コピーのパスをコピーできませんでした"
+  },
+  {
+    "en": "Could not copy dev data path",
+    "ja": "開発データのパスをコピーできませんでした"
+  },
+  {
+    "en": "Select all archived threads",
+    "ja": "アーカイブ済みスレッドをすべて選択"
+  },
+  {
+    "en": "Select all linked threads",
+    "ja": "関連するスレッドをすべて選択"
+  },
+  {
+    "en": "Select all other instances",
+    "ja": "その他のインスタンスをすべて選択"
+  },
+  {
+    "en": "Select all unidentified sources",
+    "ja": "特定できないソースをすべて選択"
+  },
+  {
+    "en": "Remove all archived threads",
+    "ja": "アーカイブ済みスレッドをすべて削除"
+  },
+  {
+    "en": "Remove all linked threads",
+    "ja": "関連するスレッドをすべて削除"
+  },
+  {
+    "en": "Remove all other instances",
+    "ja": "その他のインスタンスをすべて削除"
+  },
+  {
+    "en": "Remove all unidentified sources",
+    "ja": "特定できないソースをすべて削除"
+  },
+  {
+    "en": "No files of 10 MB or more in archived threads.",
+    "ja": "アーカイブ済みスレッドに10 MB以上のファイルはありません。"
+  },
+  {
+    "en": "Delete thread from cold storage permanently",
+    "ja": "スレッドをコールドストレージから完全に削除"
+  },
+  {
+    "en": "Delete their databases, logs, and thread files. Source checkouts are kept. This can’t be undone.",
+    "ja": "データベース、ログ、スレッドファイルを削除します。ソースの作業コピーは残ります。この操作は元に戻せません。"
+  },
+  {
+    "en": "It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "ja": "未コミットの変更があり、削除すると失われます。ブランチは残ります。この操作は元に戻せません。"
+  },
+  {
+    "en": "They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "ja": "すべてに未コミットの変更があり、削除すると失われます。ブランチは残ります。この操作は元に戻せません。"
+  },
+  {
+    "en": "scanning…",
+    "ja": "スキャンしています…"
+  },
+  {
+    "en": "scan failed",
+    "ja": "スキャンに失敗しました"
+  },
+  {
+    "en": "not scanned",
+    "ja": "未スキャン"
   }
 ]

@@ -6,6 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Paste code#state here | 在此貼上 code#state | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
+| Paste the address the browser ended on | 貼上瀏覽器最後停留的位址 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Paste the code | 貼上代碼 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Paste the code Anthropic shows after you sign in: | 貼上 Anthropic 在你登入後顯示的代碼： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| Paste the code here | 在此貼上代碼 | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
+| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | 貼上 .env 檔案的內容。同名的現有變數會被取代；儲存此區段之前不會儲存任何內容。 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
+| Paste the key; bb sends it as Bearer | 貼上金鑰；bb 會以 Bearer 方式傳送 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Pause automation | 暫停自動化 | plugin automations (label) | `src/bb-0.52-04.json` |
+| Paused | 已暫停 | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-05.json` |
+| Pausing | 正在暫停 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
+| Pay as you go | 依用量付費 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
+| PDF preview | PDF 預覽 | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
 | PDF viewer | PDF 檢視器 | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
 | Per-run agent concurrency | 每次執行的代理程式並行數 | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Permanently delete a thread in cold storage | 永久刪除冷儲存中的對話 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
@@ -391,6 +403,10 @@
 | Remove | 移除 | MachineRenameDialog, SettingsView, index +7 (text, confirmLabel) | `src/bb-0.51-05.json` |
 | Remove a connection and its stored headers | 移除連線及其已儲存的標頭 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Remove all | 全部移除 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Remove all archived threads | 移除所有已封存的對話 |  | `src/bb-0.52-templates.json` |
+| Remove all linked threads | 移除所有關聯的對話 |  | `src/bb-0.52-templates.json` |
+| Remove all other instances | 移除所有其他執行個體 |  | `src/bb-0.52-templates.json` |
+| Remove all unidentified sources | 移除所有無法識別的來源 |  | `src/bb-0.52-templates.json` |
 | Remove anyway | 仍然移除 | MachineRenameDialog, plugin storage-retention (action, text) | `src/bb-0.51-05.json` |
 | Remove attachment? | 移除附件？ | plugin tasks (title) | `src/bb-0.51-10.json` |
 | Remove attachments over the 25 MB limit before creating the task. | 建立任務前，請移除超過 25 MB 限制的附件。 | plugin tasks (text) | `src/bb-0.51-10.json` |
@@ -652,6 +668,7 @@
 | Scan | 掃描 | plugin mcp-gateway, plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan again | 重新掃描 | OnboardingFirstRun (text) | `src/bb-0.51-05.json` |
 | Scan all | 全部掃描 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| scan failed | 掃描失敗 |  | `src/bb-0.52-templates.json` |
 | Scan failed: | 掃描失敗： | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan machine | 掃描機器 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scan or enter a code. | 掃描或輸入代碼。 | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -660,9 +677,11 @@
 | Scan this with the bb mobile app, or enter the code by hand. | 使用 bb 行動應用程式掃描，或手動輸入代碼。 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Scan with your phone's camera. | 使用手機相機掃描。 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Scanned | 已掃描 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| scanned just now | 剛剛已掃描 |  | `src/bb-0.52-templates.json` |
 | Scanning in the background. Large directories may take a few minutes. | 正在背景掃描。較大的目錄可能需要幾分鐘。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scanning this machine | 正在掃描這台機器 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Scanning… | 正在掃描… | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| scanning… | 正在掃描… |  | `src/bb-0.52-templates.json` |
 | Schedule | 排程 | plugin automations (iconLabel) | `src/bb-0.52-04.json` |
 | Schedule recurring and one-shot agent or script work. | 排程週期性和一次性的代理程式或指令碼工作。 | marketplace, plugin automations (description, manifest.description) | `src/bb-0.51-10.json` |
 | Schedule send | 排程傳送 | plugin scheduled-send (text) | `src/bb-0.51-10.json` |
@@ -766,7 +785,11 @@
 | Select a project… | 選擇專案… | ToolsView (text) | `src/bb-0.51-06.json` |
 | Select a provider. | 請選擇提供者。 | root-compose (message) | `src/bb-0.51-06.json` |
 | Select all | 全選 | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| Select all archived threads | 選取所有已封存的對話 |  | `src/bb-0.52-templates.json` |
+| Select all linked threads | 選取所有關聯的對話 |  | `src/bb-0.52-templates.json` |
+| Select all other instances | 選取所有其他執行個體 |  | `src/bb-0.52-templates.json` |
 | Select all projects | 選擇所有專案 | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| Select all unidentified sources | 選取所有無法識別的來源 |  | `src/bb-0.52-templates.json` |
 | Select an environment. | 請選擇環境。 | root-compose (text) | `src/bb-0.51-06.json` |
 | Select Anthropic login method: | 選擇 Anthropic 登入方式： | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Select branch | 選擇分支 | PluginBranchPicker, plugin git (text) | `src/bb-0.51-06.json` |
@@ -983,28 +1006,5 @@
 | Sign in to Tailscale | 登入 Tailscale | plugin tailscale (title) | `src/bb-0.51-10.json` |
 | Sign in to Tailscale on the machine running this bb server. | 在執行此 bb 伺服器的機器上登入 Tailscale。 | plugin tailscale (body) | `src/bb-0.51-10.json` |
 | Sign in to this bb | 登入此 bb | PairingScreen (text) | `src/bb-0.52-01.json` |
-| Sign in to your bb account | 登入你的 bb 帳號 | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
-| Sign in to your bb account to use bb connect | 登入你的 bb 帳號以使用 bb connect |  | `src/bb-0.51-12.json` |
-| Sign in with browser (recommended) | 使用瀏覽器登入（建議） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign in with device code (when signing in from another device) | 使用裝置代碼登入（從另一台裝置登入時） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
-| Sign out | 登出 | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-10.json` |
-| Sign out of | 登出 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Sign out of a connection's server and delete the stored token | 登出連線的伺服器並刪除已儲存的權杖 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
-| Sign out of your bb account? | 登出你的 bb 帳號？ | plugin bb-account (text) | `src/bb-0.51-10.json` |
-| Sign this bb in to your getbb.app account | 將此 bb 登入到你的 getbb.app 帳號 | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Sign-in | 登入 | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
-| Sign-in code | 登入代碼 | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
-| Sign-in code copied | 已複製登入代碼 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Sign-in didn't finish · try again | 登入未完成 · 重試 | OnboardingFirstRun (signInFailed) | `src/bb-0.51-06.json` |
-| Sign-in didn't finish. | 登入未完成。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
-| Sign-in failed. Try again. | 登入失敗。請再試一次。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Signed in | 已登入 | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
-| Signed in again to | 已重新登入 | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Signed in with a subscription | 已透過訂閱登入 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with a subscription, but this provider offers no models for that kind of sign-in | 已透過訂閱登入，但此提供者沒有適用於這種登入方式的模型 |  | `src/bb-0.52-04.json` |
-| Signed in with an API key | 已透過 API 金鑰登入 | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Signed in with an API key, but this provider offers no models for that kind of sign-in | 已透過 API 金鑰登入，但此提供者沒有適用於這種登入方式的模型 |  | `src/bb-0.52-04.json` |
-| Signed in · a tool needs more access | 已登入 · 某個工具需要更多權限 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
-| Signed in · renews by itself | 已登入 · 自動續期 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

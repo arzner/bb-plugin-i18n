@@ -6,6 +6,29 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sent | Отправлено | thread-detail (text) | `src/bb-0.50.json` |
+| Sent a BB system message | Отправлено системное сообщение BB | thread-detail (text) | `src/wave2-10.json` |
+| Sent an agent message | Отправлено сообщение агента | thread-detail (text) | `src/wave2-10.json` |
+| Sent attachments | Отправленные вложения | thread-detail (text) | `src/batch4.json` |
+| Sent to Agent | Отправлено агенту |  | `src/wave5.json` |
+| Sent to main thread | Отправлено в основной тред | plugin side-chat (text) | `src/bb-0.50-plugins.json` |
+| Sent to the agent just now | Отправлено агенту только что |  | `src/wave5.json` |
+| Sentry triage is re-running tests; LIN-482 is verifying. | Триаж Sentry перезапускает тесты; LIN-482 выполняет проверку. |  | `src/wave3.json` |
+| Serve ports are in use | Порты Serve заняты | plugin tailscale (title) | `src/bb-0.51.json` |
+| Server | Сервер | MachineSettingsView, SettingsView, index (text, server) | `src/wave5.json` |
+| Server (detected) | Сервер (автоопределение) |  | `src/bb-0.52-02.json` |
+| Server address | Адрес сервера | AddMachineDialog, plugin mcp-gateway (aria-label, text) | `src/bb-0.50.json` |
+| Server machine | Машина сервера | plugin docs (text) | `src/bb-0.50-plugins.json` |
+| Server move | Перенос сервера | SettingsView, thread-detail (label, title) | `src/wave5.json` |
+| Server move abandoned | Перенос сервера прерван | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
+| Server move cancelled | Перенос сервера отменён | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
+| Server move stopped | Перенос сервера остановлен | ServerMoveOverlayController (text) | `src/bb-0.50.json` |
+| Server not reachable | Сервер недоступен | BrowserTabDeck (text) | `src/wave2-07.json` |
+| Server performance diagnostics | Диагностика производительности сервера | SettingsView, thread-detail (label, title) | `src/bb-0.50.json` |
+| Server profiles | Профили на сервере |  | `src/wave2-10.json` |
+| Server Switcher | Переключатель серверов |  | `src/wave6.json` |
+| Server switcher | Переключатель серверов | marketplace, plugin plugin-api-docs, plugin server-switcher (displayName, firstParty, manifest.name) | `src/bb-0.51.json` |
+| Servers | Серверы | CommandPaletteBody, plugin server-switcher (aria-label, group, label) | `src/wave5.json` |
 | Service | Служба | ToolsView (text) | `src/batch4.json` |
 | Service URL | Адрес сервиса |  | `src/pi-gateways.json` |
 | Session cost | Стоимость сессии | thread-detail (text) | `src/bb-0.50.json` |
@@ -284,6 +307,7 @@
 | Source checkout | Рабочая копия исходников | SettingsView (text) | `src/bb-0.50.json` |
 | Source checkout could not be determined | Не удалось определить рабочую копию исходников | plugin storage-retention (description) | `src/bb-0.50-plugins.json` |
 | Source checkout path | Путь к рабочей копии исходников | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Source checkout path copied | Путь к рабочей копии исходников скопирован |  | `src/bb-0.52-templates.json` |
 | Source code | Исходный код | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/batch4.json` |
 | Source code, issues, and releases for the bb project. | Исходный код, ишью и релизы проекта bb. | SettingsView (description) | `src/wave2-07.json` |
 | Source files in the file preview and plugin views. | Исходные файлы в предпросмотре файлов и представлениях плагинов. | PluginChoiceSettings (description) | `src/bb-0.51.json` |
@@ -714,6 +738,7 @@
 | There is no new message to schedule or attach data to. | Нет нового сообщения, для которого можно запланировать отправку или прикрепить данные. | thread-detail (text) | `src/bb-0.50.json` |
 | There is nothing to send right now. | Сейчас нечего отправлять. | thread-detail (text) | `src/bb-0.50.json` |
 | These are on for early adopters. Turn on | Включены для ранних последователей. Включи |  | `src/wave5.json` |
+| They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Во всех есть незакоммиченные изменения, они будут потеряны при удалении. Их ветки сохранятся. Это нельзя отменить. |  | `src/bb-0.52-templates.json` |
 | Thinking | Думает | plugin provider-acp, plugin provider-codex (pending) | `src/wave5.json` |
 | Thinking... | Думаю… |  | `src/wave2-07.json` |
 | Thinking… | Думает… | thread-detail (text) | `src/wave5.json` |
@@ -983,30 +1008,5 @@
 | Turn bb into … | Преврати bb в… |  | `src/wave2-07.json` |
 | Turn didn't start · sends on the next turn | Ход не начался · уйдёт со следующим | thread-detail (text) | `src/bb-0.50.json` |
 | Turn failed | Ход завершился с ошибкой | thread-detail (text) | `src/bb-0.52-01.json` |
-| Turn finished — reply needed | Ход завершён — нужен ответ |  | `core.json` |
-| Turn is not steerable | Этот ход нельзя направить |  | `src/wave2-11.json` |
-| Turn off | Выключить | OnboardingFirstRun, plugin connect (text) | `src/bb-0.50.json` |
-| Turn off plugin safe mode | Выключить безопасный режим плагинов | app-command-metadata (text) | `src/wave5.json` |
-| Turn off remote access? | Выключить удалённый доступ? | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Turn on | Включи | OnboardingFirstRun, plugin connect (text) | `src/wave5.json` |
-| Turn on HTTPS certificates | Включи HTTPS-сертификаты | plugin tailscale (title) | `src/bb-0.51.json` |
-| Turn on MagicDNS | Включи MagicDNS | plugin tailscale (title) | `src/bb-0.51.json` |
-| Turn on plugin safe mode | Включить безопасный режим плагинов | app-command-metadata (text) | `src/wave5.json` |
-| Turn on Require sign-in before you open bb to other devices through the Local network route, Tailscale or a proxy. This computer never has to sign in. | Включи «Требовать вход», прежде чем открывать bb другим устройствам через маршрут локальной сети, Tailscale или прокси. Этому компьютеру входить не нужно никогда. | SettingsView (text) | `src/bb-0.52-01.json` |
-| Turn this off if your agent CLIs are updated outside bb. This page still lists their updates. | Выключи, если CLI агентов обновляются вне bb. Эта страница всё равно показывает их обновления. | SettingsView (description) | `src/bb-0.51.json` |
-| Turn this off to use the default service tier for all new turns, including those from queued messages and automations. | Отключи, чтобы использовать сервисный уровень по умолчанию для всех новых ходов, включая ходы из очереди сообщений и автоматизаций. | SettingsView (description) | `src/wave5.json` |
-| Turning off keeps this bb signed in to your bb account. | После выключения этот bb остаётся в аккаунте bb. | plugin connect (note) | `src/bb-0.50-plugins.json` |
-| Turning off… | Выключение… | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| turns merged PRs into concise customer-facing release notes with links and risk notes | превращает влитые PR в краткие примечания к релизу для пользователей со ссылками и описанием рисков | plugin skills (description) | `src/batch4.json` |
-| Two more inputs could reuse this. Noted it on LIN-482. | Ещё два поля ввода могли бы использовать это повторно. Отмечено в LIN-482. |  | `src/wave2-07.json` |
-| Type | Тип | MachineSettingsView, plugin skills (aria-label, label) | `src/batch2.json` |
-| Type a message before submitting it. | Введи сообщение перед отправкой. | thread-detail (text) | `src/bb-0.50.json` |
-| Type a message first, then choose Send later. | Сначала введи сообщение, затем выбери «Отправить позже». | plugin scheduled-send (description) | `src/bb-0.50-plugins.json` |
-| Type a message first, then save it as a draft. | Сначала введи сообщение, затем сохрани его как черновик. | plugin drafts (description) | `src/bb-0.50-plugins.json` |
-| Type a message first. | Сначала введи сообщение. | plugin-frontend, root-compose (text) | `src/bb-0.50.json` |
-| Type at least 2 characters | Введи хотя бы 2 символа | ThreadSearchPaletteMode (text) | `src/bb-0.50.json` |
-| Type to search files. | Введи текст для поиска файлов. | NewTabPage (text) | `src/wave2-11.json` |
-| Type to search mentions | Введи текст для поиска упоминаний | plugin composer (text) | `src/batch4.json` |
-| Type to search threads. | Введи текст для поиска тредов. |  | `src/wave2-11.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to queue message. | 无法将消息加入队列。 |  | `src/bb-0.51-02.json` |
+| Failed to regenerate title. | 无法重新生成标题。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
+| Failed to reload plugin | 无法重新加载插件 | ToolsView (text) | `src/bb-0.51-14.json` |
+| Failed to remove folder. | 无法移除文件夹。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to remove project. | 无法移除项目。 | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.51-06.json` |
+| Failed to remove section. | 删除分区失败。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Failed to remove source. | 无法移除源。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
 | Failed to rename | 重命名失败 |  | `core.json` |
 | Failed to rename section. | 无法重命名分区。 |  | `src/bb-0.51-02.json` |
@@ -589,6 +595,7 @@
 | issued just now | 刚刚签发 |  | `core.json` |
 | Issues | Issue | plugin github (text) | `src/bb-0.51-09.json` |
 | It did not come back to bb | 未返回 bb | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | 它有未提交的更改，删除后会丢失。分支会保留。此操作无法撤销。 |  | `src/bb-0.52-templates.json` |
 | It is locked, which usually means a tool or agent still relies on it. | 它已被锁定，通常表示仍有工具或智能体依赖它。 | plugin storage-retention (locked) | `src/bb-0.51-10.json` |
 | It is no longer a worktree of this repository | 它已不再是此仓库的工作树 | plugin storage-retention (notWorktree) | `src/bb-0.51-10.json` |
 | It may have been removed by an edit or hidden by a context clear. | 它可能已被编辑删除，或因清空上下文而被隐藏。 | thread-detail (description) | `src/bb-0.51-13.json` |
@@ -664,8 +671,10 @@
 | Large files in archived threads | 已归档对话中的大文件 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
 | Large-file cleanup started in the background. | 已在后台开始清理大文件。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Last active | 上次活动 | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| Last moved just now | 上次移动：刚刚 |  | `src/bb-0.52-templates.json` |
 | Last update failed | 上次更新失败 | SettingsView (reason) | `src/bb-0.51-12.json` |
 | Last used | 上次使用 | plugin account-pool (text) | `src/bb-0.51-02.json` |
+| Last used just now | 上次使用：刚刚 |  | `src/bb-0.52-templates.json` |
 | Later version | 后续版本 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | 无法通知最近回复的智能体 | plugin tasks (text) | `src/bb-0.51-11.json` |
 | Latest unknown | 最新版本未知 | update-state (label) | `src/bb-0.51-14.json` |
@@ -1001,14 +1010,5 @@
 | Messages above send together | 以上消息将一起发送 | QueuedMessagesList (aria-label, text) | `src/bb-0.51-12.json` |
 | Messaging agent | 正在向智能体发送消息 | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Meta (Muse subscription) | Meta（Muse 订阅） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
-| Meta device authorization expired. Please restart login. | Meta 设备授权已过期。请重新登录。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Meta login was denied. | Meta 登录被拒绝。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Metadata | 元数据 | plugin thread-list (text) | `src/bb-0.51-11.json` |
-| Metered fallback stored in the Account Pooler's protected secret directory. | 存储在 Account Pooler 受保护机密目录中的按量计费备用项。 | plugin account-pool (text) | `src/bb-0.51-03.json` |
-| Metered fallback, never routes first | 按量计费备用项，绝不优先路由 | plugin account-pool (text) | `src/bb-0.51-03.json` |
-| Method not allowed. | 不允许的方法。 | plugin mcp-gateway, plugin mcp (message) | `src/bb-0.51-09.json` |
-| Microphone | 麦克风 | MicrophonePreferences, SettingsView, plugin-frontend +1 (aria-label, text, title) | `src/bb-0.51-07.json` |
-| Microphone devices unavailable | 麦克风设备不可用 | thread-and-compose (text) | `src/bb-0.51-08.json` |
-| Microphone disconnected during recording. Choose another microphone. | 录音期间麦克风断开连接。请选择其他麦克风。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
