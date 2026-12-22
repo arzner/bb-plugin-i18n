@@ -1010,6 +1010,23 @@ describe.each(REGISTRY)("the follow-ups of #358 in %s", (locale) => {
       expect(byId("plain").textContent).toBe(translateValue(dictionary, "Model vendor/foo is not available", templates) ?? "Model vendor/foo is not available");
     });
 
+    it("does not walk a code block again when bb adds a text to it", async () => {
+      start(`<div data-markdown-preview=""><pre id="code"><code>${"<span>x</span>".repeat(50)}</code></pre></div>`);
+      const roots: Node[] = [];
+      const create = document.createTreeWalker.bind(document);
+      document.createTreeWalker = ((root: Node, ...rest: Parameters<typeof create> extends [Node, ...infer R] ? R : never) => {
+        roots.push(root);
+        return create(root, ...rest);
+      }) as typeof document.createTreeWalker;
+      try {
+        byId("code").append("y");
+        await settle();
+      } finally {
+        document.createTreeWalker = create;
+      }
+      expect(roots).not.toContain(byId("code"));
+    });
+
     it("keeps the detail of another row protected", () => {
       const detail = "Please retry the thread to continue.";
       start(

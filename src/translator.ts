@@ -2009,7 +2009,9 @@ export class Translator {
         this.queueChildToggle(record.target);
         // A text added to or removed from an error's body: its text is read
         // whole again (#385, `errorDetail`).
-        if (record.target.nodeType === Node.ELEMENT_NODE && (record.target as Element).tagName === "PRE") this.queue.add(record.target);
+        if (record.target.nodeType === Node.ELEMENT_NODE && (record.target as Element).tagName === "PRE" && this.errorDetail(record.target as Element)) {
+          this.queue.add(record.target);
+        }
         this.queueUsagePanel(record.target);
         // A piece replaced, added or removed: the rows around are read
         // again, and so are the row words that wait there.
