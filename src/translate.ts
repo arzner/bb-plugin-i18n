@@ -13,6 +13,23 @@
 export const PLUGIN_UI_ATTRIBUTE = "data-bb-i18n-ui";
 
 /**
+ * A plugin's overview on its page (`/plugins/<id>`, "Plugin details", bb
+ * 0.52 ToolsView `no` under bb's heading "Overview"): the `overview`
+ * Markdown of the plugin's listing (a built-in plugin's in bb's
+ * `builtin-plugins/marketplace.json`, any other plugin's in its
+ * marketplace's listing), rendered by react-markdown into headings,
+ * paragraphs, lists, bold runs, links and inline code. It is the author's
+ * prose, English as the listing writes it, and bb's strings do not carry
+ * it: a paragraph is split into a text node per run ("A ", "Workflow run",
+ * " panel that lists…"), so an exact key that matches one run would swap a
+ * word of bb's into an English sentence (#368). So the whole overview is
+ * protected, text and hints, like a message body. The plugin's
+ * description above it (`p[data-plugin-summary]`, a built-in plugin's in
+ * every dictionary) and bb's heading "Overview" stay translated.
+ */
+export const PLUGIN_OVERVIEW_SELECTOR = "[data-plugin-overview]";
+
+/**
  * Subtrees inside which nothing is ever translated.
  *
  * This is conversation content, not interface labels: swapping text there would
@@ -23,10 +40,14 @@ export const PLUGIN_UI_ATTRIBUTE = "data-bb-i18n-ui";
  * kept: `data-markdown-preview` renders both the user bubble and the agent's
  * markdown in 0.39, and `data-message-column` appeared in the newer timeline.
  * An extra selector is harmless; a missing one is a hole in the protection.
+ *
+ * A plugin's overview on its page (`PLUGIN_OVERVIEW_SELECTOR`) is protected
+ * the same way: it is the listing's own prose, not a label of bb's.
  */
 export const PROTECTED_SELECTOR = [
   "[data-markdown-preview]",
   "[data-message-column]",
+  PLUGIN_OVERVIEW_SELECTOR,
   "[data-timeline-file-diff]",
   "[data-queued-message-row]",
   "[data-prompt-mention]",
@@ -1942,6 +1963,7 @@ export const EDITOR_INSIDE_SELECTOR = ".ProseMirror *,.tiptap *";
 export const ATTRIBUTE_PROTECTED_SELECTOR = [
   "[data-markdown-preview]",
   "[data-message-column]",
+  PLUGIN_OVERVIEW_SELECTOR,
   "[data-timeline-file-diff]",
   "[data-prompt-mention]",
   "[data-bb-i18n-skip]",
