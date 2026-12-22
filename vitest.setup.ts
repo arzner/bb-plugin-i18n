@@ -7,9 +7,10 @@
  * not turn between them: a file whose synchronous tests run for over 60 s in a
  * row (some do under host load) ends the run with `Timeout calling
  * "onTaskUpdate"`, though every test passed. Awaiting one `setImmediate`
- * before each test bounds that stretch by the longest single test. A file's
- * collection (its `describe` bodies, synchronous too) needs no turn: the
- * worker waits for no answer then.
+ * before each test breaks up such runs: what is left without a turn is one
+ * test with the hooks around it (a long synchronous `beforeAll` still
+ * counts). A file's collection (its `describe` bodies, synchronous too) runs
+ * before the task updates start.
  */
 import { beforeEach } from "vitest";
 
