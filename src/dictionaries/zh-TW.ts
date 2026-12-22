@@ -5378,6 +5378,8 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Open with {name}", text: "用 {name} 開啟", place: "menu-item" },
   { en: "Switch to {name}", text: "切換到 {name}", place: "menu-item" },
   { en: "{name} disconnected", text: "{name} 已中斷連線", place: "host-notice" },
+  { en: "Running {name}", text: "正在執行 {name}", place: "tool-row" },
+  { en: "Ran {name}", text: "已執行 {name}", place: "tool-row" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [

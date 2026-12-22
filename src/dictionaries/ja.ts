@@ -5434,6 +5434,8 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Open with {name}", text: "{name} で開く", place: "menu-item" },
   { en: "Switch to {name}", text: "{name} に切り替え", place: "menu-item" },
   { en: "{name} disconnected", text: "{name} が切断されました", place: "host-notice" },
+  { en: "Running {name}", text: "{name} を実行中", place: "tool-row" },
+  { en: "Ran {name}", text: "{name} を実行しました", place: "tool-row" },
 ];
 
 export const usageWindow: readonly UsageWindowEntry[] = [
