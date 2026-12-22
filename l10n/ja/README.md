@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 593 |
+| templates | 590 |
 | hints with the name their place shows | 96 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
@@ -649,8 +649,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Updates once no thread has run for `{n}` minute (`{n2}` running)<br>Updates once no thread has run for `{n}` minutes (`{n2}` running) | `{n}`分間どのスレッドも実行されなかったら更新（`{n2}`件実行中） |
 | `{n}` threads are running. Updating restarts bb and interrupts them. | `{n}`件のスレッドが実行中です。アップデートすると bb が再起動し、スレッドは中断されます。 |
 | `{n}` threads are running. Updating restarts bb, and they resume after the update. | `{n}`件のスレッドが実行中です。アップデートすると bb が再起動し、アップデート後にスレッドは再開されます。 |
-| `{name}` (+`{n}` commit)<br>`{name}` (+`{n}` commits) | `{name}`（+`{n}`件のコミット） |
-| `{name}` (`{name2}`) stopped working. | `{name}`（`{name2}`）が動作しなくなりました。 |
 | `{name}` (`{name2}`) stopped working, so bb drew the {label} header instead. | `{name}`（`{name2}`）が動作しなくなったため、bb は代わりに「{label}」のヘッダーを表示しました。 |
 | `{name}` (`{name2}`) stopped working, so bb drew {label} instead. | `{name}`（`{name2}`）が動作しなくなったため、bb は代わりに「{label}」を表示しました。 |
 | The `{name}` plugin's thread list stopped working. | プラグイン `{name}` のスレッド一覧が動作しなくなりました。 |
@@ -667,7 +665,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Show threads under `{name}` | 「`{name}`」のスレッドを表示 |
 | Hide threads under `{name}` | 「`{name}`」のスレッドを非表示 |
 | Needs update · daemon protocol `{n}` · server protocol 297 | アップデートが必要 · デーモンのプロトコル `{n}` · サーバーのプロトコル 297 |
-| `{name}` (build `{n}`) | `{name}`（ビルド `{n}`） |
 | `{name}` has no model to use yet | `{name}` にはまだ使用できるモデルがありません |
 | `{name}` input control crashed. | `{name}` の入力コントロールがクラッシュしました。 |
 | `{name}` needs its plugin's control | `{name}` にはプラグインのコントロールが必要です |

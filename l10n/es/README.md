@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 601 |
+| templates | 598 |
 | hints with the name their place shows | 96 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -644,10 +644,10 @@ examples of the numbers it is used for.
 | Blocked by the "`{name}`" plugin: {message} | Bloqueado por el plugin «`{name}`»: {message} |
 | {message} Disable that plugin to continue. | {message} Desactiva ese plugin para continuar. |
 | Deleted `{n}` unused cached plugin version.<br>Deleted `{n}` unused cached plugin versions. | **1:** Se eliminó `{n}` versión de plugin en caché sin usar.<br>**1000000, 0, 2, 3:** Se eliminaron `{n}` versiones de plugins en caché sin usar. |
-| Freed `{n}` B | `{n}` B liberados |
-| Freed `{n}` KB | `{n}` KB liberados |
-| Freed `{n}` MB | `{n}` MB liberados |
-| Freed `{n}` GB | `{n}` GB liberados |
+| Freed `{n}` B | **1:** `{n}` B liberado<br>**1000000, 0, 2, 3:** `{n}` B liberados |
+| Freed `{n}` KB | **1:** `{n}` KB liberado<br>**1000000, 0, 2, 3:** `{n}` KB liberados |
+| Freed `{n}` MB | **1:** `{n}` MB liberado<br>**1000000, 0, 2, 3:** `{n}` MB liberados |
+| Freed `{n}` GB | **1:** `{n}` GB liberado<br>**1000000, 0, 2, 3:** `{n}` GB liberados |
 | Failed to open target: HTTP `{n}` | No se pudo abrir la aplicación: HTTP `{n}` |
 | Request failed with status `{n}` | La solicitud falló con el estado `{n}` |
 | The clipboard image request failed with `{n}` | La solicitud de la imagen del portapapeles falló con `{n}` |
@@ -659,8 +659,6 @@ examples of the numbers it is used for.
 | Updates once no thread has run for `{n}` minute (`{n2}` running)<br>Updates once no thread has run for `{n}` minutes (`{n2}` running) | Se actualiza cuando ningún hilo se haya ejecutado durante `{n}` min (`{n2}` en curso) |
 | `{n}` threads are running. Updating restarts bb and interrupts them. | **1:** Hay `{n}` hilo en curso. La actualización reinicia bb y lo interrumpe.<br>**1000000, 0, 2, 3:** Hay `{n}` hilos en curso. La actualización reinicia bb y los interrumpe. |
 | `{n}` threads are running. Updating restarts bb, and they resume after the update. | **1:** Hay `{n}` hilo en curso. La actualización reinicia bb y el hilo se reanuda después.<br>**1000000, 0, 2, 3:** Hay `{n}` hilos en curso. La actualización reinicia bb y los hilos se reanudan después. |
-| `{name}` (+`{n}` commit)<br>`{name}` (+`{n}` commits) | **1:** `{name}` (+`{n}` commit)<br>**1000000, 0, 2, 3:** `{name}` (+`{n}` commits) |
-| `{name}` (`{name2}`) stopped working. | `{name}` (`{name2}`) dejó de funcionar. |
 | `{name}` (`{name2}`) stopped working, so bb drew the {label} header instead. | `{name}` (`{name2}`) dejó de funcionar, así que bb mostró en su lugar la cabecera «{label}». |
 | `{name}` (`{name2}`) stopped working, so bb drew {label} instead. | `{name}` (`{name2}`) dejó de funcionar, así que bb mostró «{label}» en su lugar. |
 | The `{name}` plugin's thread list stopped working. | La lista de hilos del plugin `{name}` dejó de funcionar. |
@@ -677,7 +675,6 @@ examples of the numbers it is used for.
 | Show threads under `{name}` | Mostrar los hilos de «`{name}`» |
 | Hide threads under `{name}` | Ocultar los hilos de «`{name}`» |
 | Needs update · daemon protocol `{n}` · server protocol 297 | Requiere actualización · protocolo del daemon `{n}` · protocolo del servidor 297 |
-| `{name}` (build `{n}`) | `{name}` (compilación `{n}`) |
 | `{name}` has no model to use yet | `{name}` aún no tiene ningún modelo que usar |
 | `{name}` input control crashed. | Falló el control de entrada de `{name}`. |
 | `{name}` needs its plugin's control | `{name}` necesita el control de su plugin |

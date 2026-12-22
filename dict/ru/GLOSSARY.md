@@ -902,7 +902,7 @@ again." after the link "Get a new code" of a rejected pairing.
 
 | English | ru |
 |---|---|
-| crashed (a toast's title) / stopped working (its description) | упал (as «Плагин навигации боковой панели упал»), перестал работать; a slot's free name in «…» with «больше не работает», which needs no gender: "«Team header» (acme-header) больше не работает." |
+| crashed (a toast's title) / stopped working (its description) | упал (as «Плагин навигации боковой панели упал»), перестал работать; a slot's free name in «…» with «больше не работает», which needs no gender: "«Team header» (acme-header) больше не работает, поэтому bb показал «Навигация»." |
 | input control (a plugin's control in the composer) | элемент ввода: «Сбой элемента ввода {name}.» |
 | a plugin form's checks (Choose at least …, Enter at most …) | imperative on ты, the count in its plural form after «хотя бы», «не больше» (genitive): «Выбери не больше 1 варианта.» |
 | threads with a parent | дочерние треды: «Применяется к 3 дочерним тредам» |

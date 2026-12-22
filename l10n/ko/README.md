@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 598 |
+| templates | 595 |
 | hints with the name their place shows | 96 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -653,8 +653,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Updates once no thread has run for `{n}` minute (`{n2}` running)<br>Updates once no thread has run for `{n}` minutes (`{n2}` running) | `{n}`분 동안 실행된 스레드가 없으면 업데이트(`{n2}`개 실행 중) |
 | `{n}` threads are running. Updating restarts bb and interrupts them. | 스레드 `{n}`개가 실행 중입니다. 업데이트하면 bb가 다시 시작되고 스레드가 중단됩니다. |
 | `{n}` threads are running. Updating restarts bb, and they resume after the update. | 스레드 `{n}`개가 실행 중입니다. 업데이트하면 bb가 다시 시작되고, 업데이트 후 스레드가 재개됩니다. |
-| `{name}` (+`{n}` commit)<br>`{name}` (+`{n}` commits) | `{name}`(+커밋 `{n}`개) |
-| `{name}` (`{name2}`) stopped working. | `{name}`(`{name2}`)이(가) 작동을 멈췄습니다. |
 | `{name}` (`{name2}`) stopped working, so bb drew the {label} header instead. | `{name}`(`{name2}`)이(가) 작동을 멈춰 bb가 대신 “{label}” 헤더를 표시했습니다. |
 | `{name}` (`{name2}`) stopped working, so bb drew {label} instead. | `{name}`(`{name2}`)이(가) 작동을 멈춰 bb가 대신 “{label}”을(를) 표시했습니다. |
 | The `{name}` plugin's thread list stopped working. | `{name}` 플러그인의 스레드 목록이 작동을 멈췄습니다. |
@@ -671,7 +669,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Show threads under `{name}` | “`{name}`” 스레드 표시 |
 | Hide threads under `{name}` | “`{name}`” 스레드 숨기기 |
 | Needs update · daemon protocol `{n}` · server protocol 297 | 업데이트 필요 · 데몬 프로토콜 `{n}` · 서버 프로토콜 297 |
-| `{name}` (build `{n}`) | `{name}`(빌드 `{n}`) |
 | `{name}` has no model to use yet | `{name}`에서 아직 사용할 수 있는 모델이 없습니다 |
 | `{name}` input control crashed. | `{name}` 입력 컨트롤이 충돌했습니다. |
 | `{name}` needs its plugin's control | `{name}`에는 해당 플러그인의 컨트롤이 필요합니다 |

@@ -41,8 +41,6 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
   ["Updates once no thread has run for {n} minute ({n2} running)|Updates once no thread has run for {n} minutes ({n2} running)", "Updates once no thread has run for 5 minutes (2 running)", ["5", "2"]],
   ["{n} threads are running. Updating restarts bb and interrupts them.", "3 threads are running. Updating restarts bb and interrupts them.", ["3"]],
   ["{n} threads are running. Updating restarts bb, and they resume after the update.", "3 threads are running. Updating restarts bb, and they resume after the update.", ["3"]],
-  ["{name} (+{n} commit)|{name} (+{n} commits)", "a1b2c3d (+4 commits)", ["a1b2c3d", "4"]],
-  ["{name} ({name2}) stopped working.", "Team header (acme-header) stopped working.", ["Team header", "acme-header"]],
   ["{name} ({name2}) stopped working, so bb drew the {label} header instead.", "Team header (acme-header) stopped working, so bb drew the default header instead.", ["Team header", "acme-header"]],
   ["{name} ({name2}) stopped working, so bb drew {label} instead.", "Team nav (acme-nav) stopped working, so bb drew Navigation instead.", ["Team nav", "acme-nav"]],
   ["The {name} plugin's thread list stopped working.", "The acme-threads plugin's thread list stopped working.", ["acme-threads"]],
@@ -59,7 +57,6 @@ const LABELS: readonly (readonly [template: string, english: string, keep: reado
   ["Show threads under {name}", "Show threads under Fix the login bug", ["Fix the login bug"]],
   ["Hide threads under {name}", "Hide threads under Fix the login bug", ["Fix the login bug"]],
   ["Needs update · daemon protocol {n} · server protocol 297", "Needs update · daemon protocol 290 · server protocol 297", ["290", "297"]],
-  ["{name} (build {n})", "1.8.0 (build 412)", ["1.8.0", "412"]],
   ["{name} has no model to use yet", "Hermes Agent has no model to use yet", ["Hermes Agent"]],
   ["{name} input control crashed.", "Modal Sandbox input control crashed.", ["Modal Sandbox"]],
   ["{name} needs its plugin's control", "Modal Sandbox needs its plugin's control", ["Modal Sandbox"]],
@@ -98,14 +95,18 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
   es: {
     "Deleted 1 unused cached plugin version.": "Se eliminó 1 versión de plugin en caché sin usar.",
     "Source: 2 selected": "Origen: 2 seleccionados",
+    "Freed 1 B": "1 B liberado",
+    "Freed 1.0 KB": "1.0 KB liberado",
   },
   "pt-BR": {
     "Applies to 1 thread with a parent": "Aplica-se a 1 conversa com mãe",
     "Choose at most 4 options.": "Escolha no máximo 4 opções.",
+    "Freed 1 B": "1 B liberado",
+    "Freed 12 MB": "12 MB liberados",
   },
   ja: {
     "Name must be 200 characters or fewer.": "名前は200文字以内にしてください。",
-    "a1b2c3d (+4 commits)": "a1b2c3d（+4件のコミット）",
+    "Freed 12 MB": "12 MB を解放しました",
   },
   ko: {
     "3 updates available": "업데이트 3개 사용 가능",
@@ -179,6 +180,10 @@ const LEFT_OUT: readonly string[] = [
   "Docker (not installed)",
   "Update to Node 22 failed",
   "Settings (local overrides)",
+  // Review round 2: a name in parentheses before bb's words reads an agent's too.
+  "VS Code (Insiders) stopped working.",
+  "Test Android (build 42)",
+  "Review release (+3 commits)",
 ];
 
 let translator: Translator | null = null;
@@ -202,8 +207,6 @@ describe("labels of the composer, toasts, sidebar and plugin forms (#273, part 3
       for (const [template, english, keep] of LABELS) {
         const match = templates.match(english);
         expect(match?.template, english).toBe(template);
-        // A translation that reads as bb's English (a version's "build" in Brazilian Portuguese) leaves the label as it is.
-        if (match!.text === english) continue;
         const translated = translate(english);
         expect(translated, english).not.toBeNull();
         expect(translated, english).not.toBe(english);
@@ -264,6 +267,7 @@ describe("labels of the composer, toasts, sidebar and plugin forms (#273, part 3
       // A project's chip keeps its own template: no "(not installed)" or "{label}: {n} selected" reads it.
       expect(templates.match("Project: SDK (not installed)")?.template).toBe("Project: {name}");
       expect(templates.match("Project: 2 selected")?.template).toBe("Project: {name}");
+      expect(templates.match("Project: SDK (+1 commit)")?.template).toBe("Project: {name}");
     });
 
     it(`${locale}: leaves an agent's one-piece timeline row of such a shape as written, text and hint (#358)`, () => {

@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 597 |
+| templates | 594 |
 | hints with the name their place shows | 96 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -655,8 +655,6 @@ examples of the numbers it is used for.
 | Updates once no thread has run for `{n}` minute (`{n2}` running)<br>Updates once no thread has run for `{n}` minutes (`{n2}` running) | Оновлення, коли жоден тред не виконуватиметься протягом `{n}` хв (виконується: `{n2}`) |
 | `{n}` threads are running. Updating restarts bb and interrupts them. | **1, 21, 31:** Виконується `{n}` тред. Оновлення перезапустить bb і перерве їх.<br>**2, 3, 4:** Виконуються `{n}` треди. Оновлення перезапустить bb і перерве їх.<br>**0, 5, 6, 0.5:** Виконується `{n}` тредів. Оновлення перезапустить bb і перерве їх. |
 | `{n}` threads are running. Updating restarts bb, and they resume after the update. | **1, 21, 31:** Виконується `{n}` тред. Оновлення перезапустить bb, а треди продовжаться після оновлення.<br>**2, 3, 4:** Виконуються `{n}` треди. Оновлення перезапустить bb, а треди продовжаться після оновлення.<br>**0, 5, 6, 0.5:** Виконується `{n}` тредів. Оновлення перезапустить bb, а треди продовжаться після оновлення. |
-| `{name}` (+`{n}` commit)<br>`{name}` (+`{n}` commits) | **1, 21, 31:** `{name}` (+`{n}` коміт)<br>**2, 3, 4:** `{name}` (+`{n}` коміти)<br>**0, 5, 6, 0.5:** `{name}` (+`{n}` комітів) |
-| `{name}` (`{name2}`) stopped working. | «`{name}`» (`{name2}`) більше не працює. |
 | `{name}` (`{name2}`) stopped working, so bb drew the {label} header instead. | «`{name}`» (`{name2}`) більше не працює, тому bb показав заголовок «{label}». |
 | `{name}` (`{name2}`) stopped working, so bb drew {label} instead. | «`{name}`» (`{name2}`) більше не працює, тому bb показав «{label}». |
 | The `{name}` plugin's thread list stopped working. | Список тредів плагіна `{name}` перестав працювати. |
@@ -673,7 +671,6 @@ examples of the numbers it is used for.
 | Show threads under `{name}` | Показати треди «`{name}`» |
 | Hide threads under `{name}` | Приховати треди «`{name}`» |
 | Needs update · daemon protocol `{n}` · server protocol 297 | Потрібне оновлення · протокол демона `{n}` · протокол сервера 297 |
-| `{name}` (build `{n}`) | `{name}` (збірка `{n}`) |
 | `{name}` has no model to use yet | У `{name}` поки немає моделі для роботи |
 | `{name}` input control crashed. | Збій елемента введення `{name}`. |
 | `{name}` needs its plugin's control | Для `{name}` потрібен елемент керування його плагіна |

@@ -2941,7 +2941,9 @@ section.
   "<plugin> stopped working.", "Couldn't save <file>", "<provider>
   install failed" and its log's title, "Update to <version> failed",
   "<provider> needs configuration", "<plugin> is not running", "Set up on
-  <machine>…", "<id> (not installed)", "Search: <query>" and the settings
+  <machine>…", "<id> (not installed)", "<title> (<plugin>) stopped
+  working.", "<commit> (+3 commits)", "<version> (build 42)", "Search:
+  <query>" and the settings
   button's shortcut ("Settings (<keys>)"; bb's own "Settings (⌘ ,)" and
   "Settings (Ctrl + ,)" are translated, and so are bb's own "Composer
   crashed", "Thread list crashed", "Composer stopped working." and "Thread
@@ -2952,7 +2954,11 @@ section.
   "Failed to attach <file>: ", which a `{message}` reads only where it is
   one of bb's exact messages: that part stays English ("Не удалось вложить
   report.pdf: report.pdf is 40.2MB, over the 35MB attachment limit"); the
-  same error on its own is translated.
+  same error on its own is translated. Where a label holds two names with
+  bb's word between them, the first takes as much as the label allows:
+  "Couldn't set up atlas on Linux on ARM." reads the project "atlas on
+  Linux" on the machine "ARM", which a language that puts the machine
+  first shows the other way round.
 - The [words of an agent or its provider](#words-of-an-agent-or-its-provider)
   are kept in the cards and in the places bb 0.52 repeats them that are
   listed there. A timeline row of one piece has no lead to tell it by

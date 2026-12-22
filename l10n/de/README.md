@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 596 |
+| templates | 593 |
 | hints with the name their place shows | 96 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -656,8 +656,6 @@ examples of the numbers it is used for.
 | Updates once no thread has run for `{n}` minute (`{n2}` running)<br>Updates once no thread has run for `{n}` minutes (`{n2}` running) | **1:** Update, sobald `{n}` Min. lang kein Thread gelaufen ist (`{n2}` läuft)<br>**0, 2, 3:** Update, sobald `{n}` Min. lang kein Thread gelaufen ist (`{n2}` laufen) |
 | `{n}` threads are running. Updating restarts bb and interrupts them. | **1:** `{n}` Thread läuft. Das Update startet bb neu und unterbricht ihn.<br>**0, 2, 3:** `{n}` Threads laufen. Das Update startet bb neu und unterbricht sie. |
 | `{n}` threads are running. Updating restarts bb, and they resume after the update. | **1:** `{n}` Thread läuft. Das Update startet bb neu, danach läuft er weiter.<br>**0, 2, 3:** `{n}` Threads laufen. Das Update startet bb neu, danach laufen sie weiter. |
-| `{name}` (+`{n}` commit)<br>`{name}` (+`{n}` commits) | **1:** `{name}` (+`{n}` Commit)<br>**0, 2, 3:** `{name}` (+`{n}` Commits) |
-| `{name}` (`{name2}`) stopped working. | `{name}` (`{name2}`) funktioniert nicht mehr. |
 | `{name}` (`{name2}`) stopped working, so bb drew the {label} header instead. | `{name}` (`{name2}`) funktioniert nicht mehr, daher hat bb stattdessen die Kopfzeile „{label}“ angezeigt. |
 | `{name}` (`{name2}`) stopped working, so bb drew {label} instead. | `{name}` (`{name2}`) funktioniert nicht mehr, daher hat bb stattdessen „{label}“ angezeigt. |
 | The `{name}` plugin's thread list stopped working. | Die Thread-Liste des Plugins `{name}` funktioniert nicht mehr. |
@@ -674,7 +672,6 @@ examples of the numbers it is used for.
 | Show threads under `{name}` | Threads von „`{name}`“ einblenden |
 | Hide threads under `{name}` | Threads von „`{name}`“ ausblenden |
 | Needs update · daemon protocol `{n}` · server protocol 297 | Update nötig · Daemon-Protokoll `{n}` · Server-Protokoll 297 |
-| `{name}` (build `{n}`) | `{name}` (Build `{n}`) |
 | `{name}` has no model to use yet | `{name}` hat noch kein Modell, das verwendet werden kann |
 | `{name}` input control crashed. | Das Eingabe-Steuerelement von `{name}` ist abgestürzt. |
 | `{name}` needs its plugin's control | `{name}` braucht das Steuerelement seines Plugins |

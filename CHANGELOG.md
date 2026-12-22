@@ -17,7 +17,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   or resumes, a sidebar plugin, a plugin's thread list or composer that
   stopped working, a provider CLI's exit code or signal, a project's set-up
   on a machine, the home screen's fold button of a thread's children, the
-  machine picker's protocol notice, the mobile app's build, the composer's
+  machine picker's protocol notice, the composer's
   notices of a provider without a model or a plugin's input control, a
   plugin form's checks (counts of options and characters, a number's
   bounds, also below zero), the Plugins page's source filter and the
@@ -32,11 +32,12 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   own composer and thread list that crashed or stopped working, and the
   fallbacks "this local server" and an unknown signal.
 - templates-excluded.json: tier 1 is done. The last 81 tier 1 shapes leave
-  "Not looked at yet" (43 covered now, 38 in groups with their reason:
+  "Not looked at yet" (40 covered now, 41 in groups with their reason:
   a helper's value per template, an exact entry per value, an SDK error,
-  a hint in a message, the archived screens' window title). 21 labels that
+  a hint in a message, the archived screens' window title). 24 labels that
   wrap a free value in a few common words ("Configure <provider>",
-  "<plugin> crashed", "<provider> install failed", "Search: <query>",
+  "<plugin> crashed", "<provider> install failed", "<commit> (+3
+  commits)", "Search: <query>",
   "Settings (<keys>)") stay English in the #375 group. "Not looked at
   yet" keeps tiers 2 to 4 (684 shapes).
 - Glossaries, README ("Known limitations").

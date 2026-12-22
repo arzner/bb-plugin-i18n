@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 598 |
+| templates | 595 |
 | hints with the name their place shows | 96 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -653,8 +653,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Updates once no thread has run for `{n}` minute (`{n2}` running)<br>Updates once no thread has run for `{n}` minutes (`{n2}` running) | 在 `{n}` 分鐘內沒有對話執行後更新（`{n2}` 個執行中） |
 | `{n}` threads are running. Updating restarts bb and interrupts them. | 有 `{n}` 個對話正在執行。更新會重新啟動 bb 並中斷它們。 |
 | `{n}` threads are running. Updating restarts bb, and they resume after the update. | 有 `{n}` 個對話正在執行。更新會重新啟動 bb，更新後它們會繼續執行。 |
-| `{name}` (+`{n}` commit)<br>`{name}` (+`{n}` commits) | `{name}`（+`{n}` 個提交） |
-| `{name}` (`{name2}`) stopped working. | `{name}`（`{name2}`）已停止運作。 |
 | `{name}` (`{name2}`) stopped working, so bb drew the {label} header instead. | `{name}`（`{name2}`）已停止運作，因此 bb 改為顯示「{label}」標題。 |
 | `{name}` (`{name2}`) stopped working, so bb drew {label} instead. | `{name}`（`{name2}`）已停止運作，因此 bb 改為顯示「{label}」。 |
 | The `{name}` plugin's thread list stopped working. | 外掛 `{name}` 的對話清單已停止運作。 |
@@ -671,7 +669,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Show threads under `{name}` | 顯示「`{name}`」的對話 |
 | Hide threads under `{name}` | 隱藏「`{name}`」的對話 |
 | Needs update · daemon protocol `{n}` · server protocol 297 | 需要更新 · 常駐程式協定 `{n}` · 伺服器協定 297 |
-| `{name}` (build `{n}`) | `{name}`（組建 `{n}`） |
 | `{name}` has no model to use yet | `{name}` 還沒有可用的模型 |
 | `{name}` input control crashed. | `{name}` 的輸入控制項當掉了。 |
 | `{name}` needs its plugin's control | `{name}` 需要其外掛的控制項 |

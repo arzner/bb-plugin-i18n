@@ -480,7 +480,7 @@
 | Thread link copied | Link da conversa copiado | index (text) | `src/bb-0.51-07.json` |
 | Thread list | Lista de conversas | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | Não foi possível carregar a lista de conversas. | index (message) | `src/bb-0.51-07.json` |
-| Thread list crashed | La lista de conversas travou |  | `src/bb-0.52-templates.json` |
+| Thread list crashed | A lista de conversas travou |  | `src/bb-0.52-templates.json` |
 | Thread list stopped working. | A lista de conversas parou de funcionar. |  | `src/bb-0.52-templates.json` |
 | Thread Management | Gestão de conversas | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread name | Nome da conversa | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
