@@ -1184,6 +1184,31 @@ A literal is read up to 600 characters (bb harness's description of idle
 compaction is 437, #338), and one with a format specifier (`%s`, `%d`, a
 `%o` not followed by a letter) is code.
 
+The description of an agent tool that a plugin's server registers
+(`agents.registerTool({ name, description, … })`) has a rule of its own
+(`as: registerTool.description`, #342): written for the agent, it is shown
+to the person too, since a plugin's page lists its agent tools under
+Capabilities, each with its description ("Show full description" past 180
+characters). It is read as the literal, as a template whose every slot names
+a string constant of the bundle, spelled out as for bb's server
+(mcp-gateway's `bb_mcp_add_connection` and `bb_mcp_import_connections`
+share a sentence that way; a literal `{}` in the text stays text), or as
+the name of such a constant (ask-user-question's; also the shorthand
+`{ description }`); a name the bundle binds
+or assigns again anywhere (a parameter, a class, a loop's variable, `++`)
+is no constant. A host daemon has no `agents.registerTool`, so only a
+plugin's server is read so. The description is read up to 1400 characters
+(`MAX_TOOL_DESCRIPTION_LENGTH`; ask-user-question's is 1328) and without the
+markup and paragraph filters of other strings: `<connection>__<tool>`, `{"value": ...}` and a list in
+Markdown are part of such a text. Only that rule reads past 600 characters,
+so nothing else comes in with it. A test fails until every language
+translates every one of them (12 in bb 0.52.0: mcp-gateway's nine,
+workflows' two, ask-user-question's `AskUserQuestion`), as the glossaries
+say: what the tool does, with the agent named where the text says "you" and
+the tool's names, parameters and commands as written. The mcp plugin's
+`search`, `read` and `run` are tools of bb's own MCP server for an outside
+client (the MCP SDK's `server.registerTool`), which no page of bb lists.
+
 ### Strings seen at runtime
 
 The plugin can collect strings its dictionary does not know, per language.

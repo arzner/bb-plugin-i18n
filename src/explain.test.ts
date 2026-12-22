@@ -380,7 +380,10 @@ describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) =
   });
 
   it("names the hint of a folder's path longer than any key", () => {
-    const path = `/srv/${"deep/".repeat(400)}extra`;
+    // Past twice the longest key, where the lookup gives up on a text
+    // (ask-user-question's agent tool description is some 1300 characters, #342).
+    const longest = Math.max(...Object.keys(DICTIONARIES[locale]).map((key) => key.length));
+    const path = `/srv/${"deep/".repeat(Math.ceil((2 * longest) / 5))}extra`;
     const result = explain(locale, `${path} actions`);
     expect(result.reason).toBe("too-long");
     expect(result.nameHints?.find((found) => found.place === "folder")).toEqual({

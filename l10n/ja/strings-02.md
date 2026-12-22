@@ -6,6 +6,11 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not load vaults: | 保管庫を読み込めませんでした： | plugin docs (text) | `src/bb-0.51-07.json` |
+| Could not load worktrees. Select Existing worktree to retry. | ワークツリーを読み込めませんでした。再試行するには「既存のワークツリー」を選んでください。 | plugin environment-git-worktree (text) | `src/bb-0.51-07.json` |
+| Could not load. | 読み込めませんでした。 | index (text) | `src/bb-0.51-02.json` |
+| Could not make a pairing code. | ペアリングコードを作成できませんでした。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
+| Could not open Plugin Guide | プラグインガイドを開けませんでした | ToolsView (text) | `src/bb-0.51-02.json` |
 | Could not open this file | このファイルを開けませんでした | plugin monaco-editor (message) | `src/bb-0.51-07.json` |
 | Could not open this link. Try again or decline the request. | このリンクを開けませんでした。もう一度試すか、リクエストを拒否してください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-07.json` |
 | Could not reach the server. Check that it is running and try again. | サーバーに接続できませんでした。サーバーが実行中か確認してから、もう一度お試しください。 | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
@@ -465,6 +470,7 @@
 | Examples | 例 | plugin automations, plugin skills, resource-list +1 (label, mobileTitle) | `src/bb-0.51-02.json` |
 | Exchanging authorization code for an API key... | 認可コードを API キーと交換中… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Exchanging authorization code for tokens... | 認可コードをトークンと交換中… | plugin bb-harness (message) | `src/bb-0.52-02.json` |
+| ``Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.`` | ``複数のサブエージェントを決定的にオーケストレーションするワークフロースクリプトを実行します。ワークフローはバックグラウンドで動作し、このツールは実行 ID と `previewDirective` をすぐに返します。呼び出しが成功すると、エージェントはそのディレクティブを独立した行にちょうど1回出力し（コードブロックには入れません）、BB がチャットに進行状況をライブ表示します。完了通知は呼び出し元のスレッドに送られます。簡潔な要約は `bb workflows status <run-id>` で確認できます。詳しい履歴は、`bb workflows history <run-id> --cursor <call-index> --limit <1-100>` の上限付き JSONL ページを選択したマシン上のファイルにリダイレクトし（ホストのないスレッドには `$BB_THREAD_STORAGE` がありません）、通常のファイルシステムツールでそのファイルを確認します。`` | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Execution environment | 実行環境 | plugin tasks (aria-label, label) | `src/bb-0.51-07.json` |
 | Execution settings changed; the Claude session was rebuilt to apply them. | 実行設定が変更されたため、反映のために Claude のセッションを作り直しました。 | plugin provider-claude-code (reason) | `src/bb-0.51-10.json` |
 | Exercise and inspect bb plugin API surfaces during development. | 開発中に bb のプラグイン API の各表示領域を試し、調べます。 | marketplace, plugin plugin-api-tester (description, manifest.description) | `src/bb-0.51-07.json` |
@@ -728,6 +734,8 @@
 | Find in page | ページ内を検索 | BrowserTabDeck, app-command-metadata (aria-label, placeholder, text) | `src/bb-0.51-03.json` |
 | Find in terminal | ターミナル内を検索 | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.51-03.json` |
 | Find in window | ウィンドウ内を検索 | app-command-metadata (text) | `src/bb-0.51-03.json` |
+| Find the MCP servers other agents (Claude Code, Codex, OpenCode, Gemini, .mcp.json) have configured on a machine. A thread without an environment must pass machine (and optionally projectPath). or ask the person to import some into bb. Without names it only lists what it found. With names bb shows the person one card listing exactly those servers and imports them if they approve; the result then arrives later as a message. By default it is for every thread in every project; the card lets the person narrow it to this project or this thread before approving. Values the configs reference (keys) are entered by the person, never copied by you. | 他のエージェント（Claude Code、Codex、OpenCode、Gemini、.mcp.json）がマシンに設定した MCP サーバーを探すか、その一部を bb にインポートするようユーザーに依頼します。環境のないスレッドは machine（必要に応じて projectPath も）を渡す必要があります。names がなければ、見つかったものを一覧表示するだけです。names があれば、bb はそのサーバーだけを並べた1枚のカードをユーザーに表示し、承認されればインポートします。結果はその後メッセージとして届きます。デフォルトではすべてのプロジェクトのすべてのスレッドが対象で、ユーザーは承認前にカードでこのプロジェクトまたはこのスレッドに絞り込めます。設定が参照する値（キー）はユーザーが入力し、エージェントがコピーすることはありません。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Find tools offered by bb's MCP connections. Returns each tool's full name, description and input schema. Leave query out to list every tool. Call a tool you found with bb\_mcp\_call\_tool. | bb の MCP 接続が提供するツールを検索します。各ツールの完全な名前、説明、入力スキーマを返します。query を省略するとすべてのツールを一覧表示します。見つけたツールは bb\_mcp\_call\_tool で呼び出します。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Find, identify, organize, or archive threads. | スレッドを検索・識別・整理・アーカイブします。 | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Finding files | ファイルを検索中 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-10.json` |
 | Finish | 完了 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -1003,13 +1011,5 @@
 | Inline code | インラインコード | plugin tasks (label) | `src/bb-0.51-08.json` |
 | Inline visualization page | インライン可視化のページ | plugin inline-vis (title) | `src/bb-0.51-08.json` |
 | Inline visualizations | インライン可視化 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
-| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML ファイルのインライン可視化は、参照する画像、スタイルシート、スクリプト、メディアを一緒に運ぶため、bb connect 経由で bb を使うときも読み込まれます。ファイルが多いか大きいページは表示に時間がかかります。 | SettingsView (description) | `src/bb-0.52-01.json` |
-| inline-vis code blocks | inline-vis コードブロック |  | `src/bb-0.51-11.json` |
-| Input device | 入力デバイス | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
-| Insert | 挿入 | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-08.json` |
-| Inspect and manage BB through the CLI. | CLI で BB を確認・管理します。 | plugin bb-guide (description) | `src/bb-0.51-10.json` |
-| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | マシンのストレージを確認し、古いスレッドを自動でアーカイブ、コールドストレージに移動、または削除します。 | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-08.json` |
-| Inspect or control the computers bb runs on. | bb が動作しているコンピューターを確認・操作します。 | index, marketplace (description) | `src/bb-0.51-03.json` |
-| Install | インストール | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

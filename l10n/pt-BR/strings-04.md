@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin cache is already clean | O cache de plugins já está limpo | index (text) | `src/bb-0.51-05.json` |
+| Plugin categories | Categorias de plugins | ToolsView (aria-label) | `src/bb-0.51-05.json` |
+| Plugin commands | Comandos de plugins | SettingsView (label) | `src/bb-0.51-05.json` |
+| Plugin details | Detalhes do plugin | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-05.json` |
+| Plugin Development | Desenvolvimento de plugins | marketplace (displayName) | `src/bb-0.51-09.json` |
+| Plugin dispatch hook failed | Falha no hook de despacho do plugin | index (title) | `src/bb-0.51-05.json` |
+| Plugin examples | Exemplos de plugins | ToolsView (tablistLabel) | `src/bb-0.51-05.json` |
+| Plugin files are missing. | Os arquivos do plugin estão faltando. | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin Guide is unavailable in the catalog. | O Plugin Guide não está disponível no catálogo. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin install cancelled | Instalação do plugin cancelada | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin installation failed | Falha na instalação do plugin | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin installation queued | Instalação do plugin na fila | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
@@ -997,14 +1006,5 @@
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | Começar pela conta cuja cota semanal é redefinida primeiro, para que ela seja usada antes de se perder. Contas sem redefinição conhecida vão por último. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | Começar pela conta com menos conversas ativas e, depois, pela que tem mais cota semanal sobrando. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Start side chat | Iniciar chat lateral | plugin side-chat (title) | `src/bb-0.51-10.json` |
-| Start terminal | Iniciar terminal | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
-| Start thread | Iniciar conversa | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
-| Start using bb | Começar a usar o bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
-| Start voice input | Iniciar entrada de voz | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-06.json` |
-| Start voice input · Right-click for voice preferences | Iniciar entrada de voz · Botão direito para preferências de voz | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| Start writing… | Comece a escrever… | plugin docs (placeholder) | `src/bb-0.51-10.json` |
-| Started | Iniciado | plugin workflows (text) | `src/bb-0.51-10.json` |
-| Started background command | Comando em segundo plano iniciado | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Started workflow | Fluxo de trabalho iniciado | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

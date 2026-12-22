@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6063 |
+| translated | 6074 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collapse environment unavailable |
-| [2](strings-02.md) | Collapse finished turns | Failed to restore archived threads |
-| [3](strings-03.md) | Failed to restore environment. | Mixed |
-| [4](strings-04.md) | Mobile | Providers settings |
-| [5](strings-05.md) | Provisioned thread | Size preset |
-| [6](strings-06.md) | Skill | Waiting for this computer to connect… |
-| [7](strings-07.md) | Waiting for turn to start | 🧠 Extended |
+| [1](strings-01.md) | % left | Collapse background activity |
+| [2](strings-02.md) | Collapse background agents | Failed to reorder project. |
+| [3](strings-03.md) | Failed to reorder queued message | Microphone is not providing audio. Check… |
+| [4](strings-04.md) | Microphone is unavailable or already in… | Provider usage (Pro) settings |
+| [5](strings-05.md) | Provider usage could not be loaded. | Signed in, but this provider offers no m… |
+| [6](strings-06.md) | Signed in. Remote access is starting… | Waiting for host to reconnect... |
+| [7](strings-07.md) | Waiting for it to connect… | 🧠 Extended |
 
 ## Templates
 

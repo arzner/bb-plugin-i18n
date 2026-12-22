@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Some changes could not be saved. Your edits are retained; try saving again. | 一部の変更を保存できませんでした。編集内容は残っています。もう一度保存してください。 | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
+| Some plugins did not start | 一部のプラグインが起動しませんでした | index (text) | `src/bb-0.51-05.json` |
+| Some terminal output was unavailable after reconnect | 再接続後、ターミナルの出力の一部を取得できませんでした | ThreadTerminalView (text) | `src/bb-0.51-05.json` |
+| Some threads are limited by a parent thread | 一部のスレッドは親スレッドによって制限されています | plugin push-notifications (text) | `src/bb-0.51-09.json` |
+| Something went wrong. Please close this window and try again. | 問題が発生しました。このウィンドウを閉じて、もう一度お試しください。 | index (message) | `src/bb-0.51-05.json` |
+| Sonnet 7 day | Sonnet 7日間 | plugin account-pool (sonnet) | `src/bb-0.52-03.json` |
+| Soothing pastel — Latte light, Mocha dark | やさしいパステル — ライトは Latte、ダークは Mocha | index (description) | `src/bb-0.51-05.json` |
+| Sort | 並べ替え | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-05.json` |
+| Sort by | 並べ替え | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-05.json` |
 | Sort field for the chronological organization. | 時系列で整理するときの並べ替えの項目。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Sort order for the chronological sidebar organization. | サイドバーを時系列で整理するときの並び順。 | index (text) | `src/bb-0.51-05.json` |
 | Sort tasks | タスクを並べ替え | plugin tasks (mobileTitle) | `src/bb-0.51-09.json` |
@@ -736,6 +745,8 @@
 | Use this bb from any device, anywhere — powered by getbb.app. | どのデバイスからでも、どこからでもこの bb を使えます — getbb.app によるサービスです。 | plugin connect (description) | `src/bb-0.51-09.json` |
 | Use this destination | この保存先を使う | root-compose (aria-label) | `src/bb-0.51-06.json` |
 | Use this server's private tailnet address (Tailscale Serve). Machines must be on the same tailnet. | このサーバーのプライベートな tailnet アドレス（Tailscale Serve）を使います。マシンは同じ tailnet 上にある必要があります。 | plugin tailscale (description) | `src/bb-0.51-10.json` |
+| Use this tool only when you are blocked on a decision that is genuinely the user's to make: one you cannot resolve from the request, the code, or sensible defaults. Usage notes: - Users will always be able to select "Other" to provide custom text input - Use multiSelect: true to allow multiple answers to be selected for a question - If you recommend a specific option, make that the first option in the list and add "(Recommended)" at the end of the label Reserve this for decisions where the user's answer changes what you do next — not for choices with a conventional default or facts you can verify in the codebase yourself. In those cases pick the obvious option, mention it in your response, and proceed. Preview feature: Use the optional \`preview\` field on options when presenting concrete artifacts that users need to visually compare: - ASCII mockups of UI layouts or components - Code snippets showing different implementations - Diagram variations - Configuration examples Preview content is rendered as markdown in a monospace box. Multi-line text with newlines is supported. The preview is revealed beneath an option once it is selected. Do not use previews for simple preference questions where labels and descriptions suffice. Note: previews are only supported for single-select questions (not multiSelect). | このツールは、本当にユーザーが下すべき判断でエージェントが行き詰まったときにだけ使います。つまり、依頼内容、コード、妥当なデフォルトのいずれからも決められない判断です。使い方のメモ： - ユーザーはいつでも「その他」を選んで自由に入力できます - multiSelect: true を指定すると、1つの質問で複数の回答を選べます - 特定の選択肢を勧める場合、エージェントはそれをリストの先頭に置き、ラベルの末尾に「(Recommended)」を付けます。これは、ユーザーの回答によってエージェントの次の行動が変わる判断のためのもので、一般的なデフォルトがある選択や、エージェントが自分でコードベースを確認できる事実のためのものではありません。そうした場合、エージェントは妥当な選択肢を選び、応答でそれに触れて先に進みます。プレビュー機能：ユーザーが見比べる必要がある具体的な成果物を示すときは、選択肢の省略可能な \`preview\` フィールドを使います： - UI のレイアウトやコンポーネントの ASCII モックアップ - 異なる実装を示すコードスニペット - 図のバリエーション - 設定の例。プレビューの内容は等幅のボックス内に Markdown として描画されます。改行を含む複数行のテキストに対応しています。プレビューは選択肢が選ばれるとその下に表示されます。ラベルと説明で十分な単純な好みの質問にはプレビューを使いません。注意：プレビューは単一選択の質問でのみ使えます（multiSelect では使えません）。 | plugin ask-user-question (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | 要求された構造化形式でエージェントの最終的な応答を返します。エージェントは応答の最後に {"value": ...} を指定してこのツールを必ずちょうど1回呼び出し、構造化された出力を渡します。 | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Use uppercase letters, numbers, and underscores; start with a letter or underscore. | 英大文字、数字、アンダースコアを使い、英字かアンダースコアで始めてください。 | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
 | Use your own OAuth app in Settings | 設定で独自の OAuth アプリを使ってください | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Used for prompt voice input. | プロンプトの音声入力に使います。 | SettingsView (text) | `src/bb-0.51-06.json` |

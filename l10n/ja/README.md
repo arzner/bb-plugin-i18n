@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4891 |
+| translated | 4902 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not open Plugin Guide |
-| [2](strings-02.md) | Could not open this file | Install |
-| [3](strings-03.md) | Install a compatible version. | Pin or unpin the focused thread. |
-| [4](strings-04.md) | Pin or unpin thread | Sort by |
-| [5](strings-05.md) | Sort field for the chronological organiz… | ⚡ agent |
+| [1](strings-01.md) | % left | Could not load the project's execution d… |
+| [2](strings-02.md) | Could not load vaults: | Inline visualizations |
+| [3](strings-03.md) | Inline visualizations of HTML files carr… | Phone paired |
+| [4](strings-04.md) | Pi provider | Snapshotting the filesystem… |
+| [5](strings-05.md) | Some changes could not be saved. Your ed… | ⚡ agent |
 
 ## Templates
 

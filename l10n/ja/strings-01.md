@@ -309,6 +309,9 @@
 | Ask first when quitting the desktop app would stop agents working on this computer's bb server. Shown only while this window uses that server. | デスクトップアプリを終了すると、このコンピューターの bb サーバーで作業中のエージェントが停止する場合は、終了前に確認します。このウィンドウがそのサーバーを使っている間だけ表示されます。 | SettingsView (description) | `src/bb-0.51-01.json` |
 | Ask for a follow-up. @ to mention files, folders, sections, or threads | フォローアップを入力。@ でファイル、フォルダー、セクション、スレッドをメンション | thread-detail (text) | `src/bb-0.51-01.json` |
 | Ask for changes | 変更を依頼 | plugin docs (label) | `src/bb-0.51-07.json` |
+| Ask the person to connect a remote MCP server to bb. bb shows them a card with exactly what will be added; nothing is added until they approve. By default it is for every thread in every project; the card lets the person narrow it to this project or this thread before approving. If the server needs an API key, declare it in secrets and the person types it into a masked form; if it uses OAuth, declare nothing: the person signs in after approving. The result arrives later as a message: do not call again while waiting. | リモートの MCP サーバーを bb に接続するようユーザーに依頼します。bb は追加される内容を正確に示すカードを表示し、承認されるまで何も追加されません。デフォルトではすべてのプロジェクトのすべてのスレッドが対象で、ユーザーは承認前にカードでこのプロジェクトまたはこのスレッドに絞り込めます。サーバーに API キーが必要な場合は、エージェントが secrets で宣言し、ユーザーがマスクされたフォームに入力します。OAuth を使う場合は何も宣言せず、ユーザーが承認後にサインインします。結果は後でメッセージとして届くため、待っている間エージェントは再度呼び出しません。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Ask the person to remove one of bb's MCP connections, with its stored keys and sign-in. bb shows them a card; nothing is removed unless they approve, and the result arrives later as a message. | bb の MCP 接続を1つ、保存済みのキーとサインインごと削除するようユーザーに依頼します。bb はカードを表示し、承認されない限り何も削除されません。結果は後でメッセージとして届きます。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Ask the person to sign in to an MCP connection that needs an OAuth sign-in (a call failed with "needs you to sign in"). bb shows them a sign-in card in this thread; the result (signed in, or declined) arrives later as a message. | OAuth サインインが必要な MCP 接続へのサインインをユーザーに依頼します（呼び出しが「needs you to sign in」で失敗した場合）。bb はこのスレッドにサインインカードを表示し、結果（サインイン済み、または拒否）は後でメッセージとして届きます。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Ask User Question | ユーザーへの質問 | marketplace, plugin ask-user-question, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
 | Asked | 質問済み | plugin ask-user-question, thread-detail (completed, text) | `src/bb-0.51-01.json` |
 | Asked a question | 質問しました | plugin ask-user-question, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.51-09.json` |
@@ -513,6 +516,7 @@
 | Cache hits | キャッシュヒット | plugin workflows (text) | `src/bb-0.51-07.json` |
 | Calendar | カレンダー | plugin automations (text) | `src/bb-0.52-03.json` |
 | Call a tool by the name \`bb mcp-gateway tools\` shows | \`bb mcp-gateway tools\` に表示される名前でツールを呼び出す | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Call a tool of one of bb's MCP connections by its full name (\<connection\>\_\_\<tool\>, as bb\_mcp\_search\_tools returns it). If the server asks the user a question, bb shows it to the user and the result arrives later as a message. | bb の MCP 接続のツールを完全な名前（\<connection\>\_\_\<tool\>、bb\_mcp\_search\_tools が返す形式）で呼び出します。サーバーがユーザーに質問した場合、bb がそれをユーザーに表示し、結果は後でメッセージとして届きます。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Called an MCP tool | MCP ツールを呼び出しました | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | Calling an MCP tool | MCP ツールを呼び出し中 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
 | Calm, configurable sounds for AI turns and attention events. | AI のターンや対応が必要なイベントを、落ち着いた設定可能なサウンドで知らせます。 |  | `src/bb-0.51-11.json` |
@@ -543,7 +547,7 @@
 | Change a connection | 接続を変更 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | クローン先を変更 | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | フォルダーを変更 | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.51-01.json` |
-| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | bb の MCP 接続を1つ変更します。このスレッドでのオフ（enabledForThread: false）、このプロジェクトでのオフ、ツールのオフはすぐに反映されます。アクセスを広げる変更（オンにする、ツールを再びオンにする、新しいアドレス、新しいキー、すべてのプロジェクトへの適用）はカードとしてユーザーに表示され、承認された場合にのみ実行されます。結果は後でメッセージとして届きます。 | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | bb の MCP 接続を1つ変更します。このスレッドでのオフ（enabledForThread: false）、このプロジェクトでのオフ、ツールのオフはすぐに反映されます。アクセスを広げる変更（オンにする、ツールを再びオンにする、新しいアドレス、新しいキー、すべてのプロジェクトへの適用）はカードとしてユーザーに表示され、承認された場合にのみ実行されます。結果は後でメッセージとして届きます。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Change routes | ルートを変更 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Change send time | 送信時刻を変更 | QueuedMessagesList (text) | `src/bb-0.51-01.json` |
 | Change status | ステータスを変更 | plugin tasks (mobileTitle) | `src/bb-0.51-07.json` |
@@ -576,6 +580,7 @@
 | Check for desktop releases | デスクトップ版のリリースを確認 | SettingsView (actionLabel) | `src/bb-0.51-01.json` |
 | Check microphone access | マイクへのアクセスを確認 | SettingsView (text) | `src/bb-0.51-01.json` |
 | Check that a connection's server answers | 接続先のサーバーが応答するか確認 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Check that bb can reach one MCP connection, and report the server's name, protocol version and tool count, or the error. | bb が1つの MCP 接続に到達できるかを確認し、サーバーの名前、プロトコルのバージョン、ツールの数、またはエラーを報告します。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Check that the destination app is installed. | 開く先のアプリがインストールされていることを確認してください。 | index (description) | `src/bb-0.51-01.json` |
 | Check the path, then reload. | パスを確認してから再読み込みしてください。 | ToolsView (text) | `src/bb-0.51-01.json` |
 | Checking | 確認中 | MachineRenameDialog, plugin environment-project-checkout (text, label) | `src/bb-0.51-01.json` |
@@ -1008,10 +1013,5 @@
 | Could not load phone pairing: | スマートフォンのペアリングを読み込めませんでした： | plugin connect (text) | `src/bb-0.52-03.json` |
 | Could not load plugin settings. | プラグイン設定を読み込めませんでした。 | ToolsView (text) | `src/bb-0.51-02.json` |
 | Could not load the project's execution defaults. | プロジェクトの実行時のデフォルトを読み込めませんでした。 | root-compose (message) | `src/bb-0.51-02.json` |
-| Could not load vaults: | 保管庫を読み込めませんでした： | plugin docs (text) | `src/bb-0.51-07.json` |
-| Could not load worktrees. Select Existing worktree to retry. | ワークツリーを読み込めませんでした。再試行するには「既存のワークツリー」を選んでください。 | plugin environment-git-worktree (text) | `src/bb-0.51-07.json` |
-| Could not load. | 読み込めませんでした。 | index (text) | `src/bb-0.51-02.json` |
-| Could not make a pairing code. | ペアリングコードを作成できませんでした。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
-| Could not open Plugin Guide | プラグインガイドを開けませんでした | ToolsView (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

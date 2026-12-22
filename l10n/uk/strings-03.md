@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Instructions | Інструкції | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
+| Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
+| Interface | Інтерфейс | SettingsView (title) | `src/bb-0.51-03.json` |
+| Interrupt (Control C) | Перервати (Control C) | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
+| interrupted | перервано<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
+| Interrupted fetch: | Перерване отримання: | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted image generation | Генерацію зображення перервано | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted subagent: | Субагента перервано: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted tool: | Інструмент перервано: | thread-detail (text) | `src/bb-0.52-01.json` |
 | Interrupted web search: | Перерваний вебпошук: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted while creating | Перервано під час створення |  | `core.json` |
@@ -127,6 +136,7 @@
 | List the connections of this project, each on or off there | Показати підключення цього проєкту й чи ввімкнено кожне в ньому | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the connections of this thread, each on or off there | Показати підключення цього треду й чи ввімкнено кожне в ньому | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the header names still missing from an imported connection (no scan) | Показати назви заголовків, яких ще бракує імпортованому підключенню (без сканування) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| List the MCP servers connected to bb (its MCP connections) that this thread can see: short name, name, address and whether each is on for this thread. | Показує MCP-сервери, підключені до bb (його MCP-підключення), які бачить цей тред: коротку назву, назву, адресу та чи ввімкнено кожен для цього треду. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | List the MCP servers connected to bb, or which are on in one project or thread | Показати MCP-сервери, під’єднані до bb, або які з них увімкнено в одному проєкті чи треді | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | List the threads after this thread ID, the last one of the previous page | Перелічити треди після цього ID треду — останнього на попередній сторінці | plugin storage-retention (description) | `src/bb-0.51-11.json` |
 | List the tools agents can call | Показати інструменти, які можуть викликати агенти | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
@@ -1006,14 +1016,5 @@
 | Plugin authoring skill | Навичка створення плагінів | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Plugin cache is already clean | Кеш плагінів уже чистий | index (text) | `src/bb-0.51-05.json` |
 | Plugin categories | Категорії плагінів | ToolsView (aria-label) | `src/bb-0.51-05.json` |
-| Plugin commands | Команди плагінів | SettingsView (label) | `src/bb-0.51-05.json` |
-| Plugin details | Відомості про плагін | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-05.json` |
-| Plugin Development | Розробка плагінів | marketplace (displayName) | `src/bb-0.51-09.json` |
-| Plugin dispatch hook failed | Збій хука dispatch плагіна | index (title) | `src/bb-0.51-05.json` |
-| Plugin examples | Приклади плагінів | ToolsView (tablistLabel) | `src/bb-0.51-05.json` |
-| Plugin files are missing. | Файли плагіна відсутні. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin Guide is unavailable in the catalog. | Plugin Guide недоступний у каталозі. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin install cancelled | Встановлення плагіна скасовано | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installation failed | Не вдалося встановити плагін | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

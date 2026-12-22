@@ -50,7 +50,7 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4778 |
+| translated | 4789 |
 | kept in English on purpose | 56 |
 | same as English | 48 |
 | not used: sentence fragment | 0 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't load bb connect: |
-| [2](strings-02.md) | Couldn't load folders. | Interrupted image generation |
-| [3](strings-03.md) | Interrupted subagent: | Plugin Guide is unavailable in the catal… |
-| [4](strings-04.md) | Plugin install cancelled | Started workflow |
-| [5](strings-05.md) | Starting | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't dismiss the update result |
+| [2](strings-02.md) | Couldn't install. Check your connection… | Installs itself when you're idle |
+| [3](strings-03.md) | Installs when bb restarts | Plugin authoring skill |
+| [4](strings-04.md) | Plugin cache is already clean | Start side chat |
+| [5](strings-05.md) | Start terminal | ⚡ agent |
 
 ## Templates
 

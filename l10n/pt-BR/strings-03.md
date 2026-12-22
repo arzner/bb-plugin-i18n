@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Installs when bb restarts | Instala quando o bb reiniciar | SidebarUpdatesBadge (text) | `src/bb-0.51-03.json` |
+| Instructions | Instruções | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| IntelliJ IDEA | *kept in English on purpose* | thread-detail (intellij-idea) | `src/bb-0.51-03.json` |
+| Inter, sans-serif | *kept in English on purpose* | thread-detail (fontFamily) | `src/bb-0.51-03.json` |
+| Interface | *same as English* | SettingsView (title) | `src/bb-0.51-03.json` |
+| Interrupt (Control C) | Interromper (Control C) | ThreadTerminalView (label) | `src/bb-0.51-03.json` |
+| interrupted | interrompido<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
+| Interrupted fetch: | Obtenção interrompida: | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted image generation | Geração de imagem interrompida | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted subagent: | Subagente interrompido: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted tool: | Ferramenta interrompida: | thread-detail (text) | `src/bb-0.52-01.json` |
 | Interrupted web search: | Busca na web interrompida: | thread-detail (text) | `src/bb-0.51-03.json` |
@@ -128,6 +137,7 @@
 | List the connections of this project, each on or off there | Listar as conexões deste projeto, cada uma ativada ou desativada nele | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the connections of this thread, each on or off there | Listar as conexões desta conversa, cada uma ativada ou desativada nela | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the header names still missing from an imported connection (no scan) | Listar os nomes de cabeçalho que ainda faltam em uma conexão importada (sem escanear) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| List the MCP servers connected to bb (its MCP connections) that this thread can see: short name, name, address and whether each is on for this thread. | Lista os servidores MCP conectados ao bb (as conexões MCP dele) que esta conversa pode ver: nome curto, nome, endereço e se cada um está ativado para esta conversa. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | List the MCP servers connected to bb, or which are on in one project or thread | Listar os servidores MCP conectados ao bb, ou quais estão ativados em um projeto ou conversa | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | List the threads after this thread ID, the last one of the previous page | Listar as conversas depois deste ID de conversa, o último da página anterior | plugin storage-retention (description) | `src/bb-0.51-11.json` |
 | List the tools agents can call | Listar as ferramentas que os agentes podem chamar | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
@@ -1006,14 +1016,5 @@
 | Plugin action failed | Falha na ação do plugin | plugin-frontend (text) | `src/bb-0.51-05.json` |
 | Plugin API Tester | Testador da API de plugins | marketplace, plugin plugin-api-tester (displayName, manifest.name, title) | `src/bb-0.51-11.json` |
 | Plugin authoring skill | Habilidade de criação de plugins | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Plugin cache is already clean | O cache de plugins já está limpo | index (text) | `src/bb-0.51-05.json` |
-| Plugin categories | Categorias de plugins | ToolsView (aria-label) | `src/bb-0.51-05.json` |
-| Plugin commands | Comandos de plugins | SettingsView (label) | `src/bb-0.51-05.json` |
-| Plugin details | Detalhes do plugin | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-05.json` |
-| Plugin Development | Desenvolvimento de plugins | marketplace (displayName) | `src/bb-0.51-09.json` |
-| Plugin dispatch hook failed | Falha no hook de despacho do plugin | index (title) | `src/bb-0.51-05.json` |
-| Plugin examples | Exemplos de plugins | ToolsView (tablistLabel) | `src/bb-0.51-05.json` |
-| Plugin files are missing. | Os arquivos do plugin estão faltando. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin Guide is unavailable in the catalog. | O Plugin Guide não está disponível no catálogo. | ToolsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

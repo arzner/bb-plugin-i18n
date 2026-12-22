@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to update environment. | 无法更新环境。 |  | `src/bb-0.51-02.json` |
+| Failed to update experiments. | 无法更新实验功能。 | SettingsView (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to update general settings. | 无法更新常规设置。 | sortable-settings-rows (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to update keyboard shortcuts. | 无法更新键盘快捷键。 | SettingsView (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to update local source. | 无法更新本地源。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
+| Failed to update merge base | 无法更新合并基准 | index, plugin git (text) | `src/bb-0.51-06.json` |
 | Failed to update merge base branch | 无法更新合并基准分支 | plugin git (text) | `src/bb-0.51-02.json` |
 | Failed to update notifications | 无法更新通知 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | Failed to update project. | 无法更新项目。 | index (errorMessage) | `src/bb-0.51-06.json` |
@@ -85,6 +91,8 @@
 | Find in terminal | 在终端中查找 | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.51-14.json` |
 | Find in window | 在窗口中查找 | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Find repos touched in the last 30 days | 查找过去 30 天内改动过的仓库 |  | `src/bb-0.51-02.json` |
+| Find the MCP servers other agents (Claude Code, Codex, OpenCode, Gemini, .mcp.json) have configured on a machine. A thread without an environment must pass machine (and optionally projectPath). or ask the person to import some into bb. Without names it only lists what it found. With names bb shows the person one card listing exactly those servers and imports them if they approve; the result then arrives later as a message. By default it is for every thread in every project; the card lets the person narrow it to this project or this thread before approving. Values the configs reference (keys) are entered by the person, never copied by you. | 查找其他智能体（Claude Code、Codex、OpenCode、Gemini、.mcp.json）在某台机器上配置的 MCP 服务器，或请用户将其中一些导入 bb。没有环境的对话必须传入 machine（可选再传入 projectPath）。不带 names 时只列出找到的内容。带 names 时，bb 会向用户显示一张卡片，准确列出这些服务器，并在用户批准后导入；结果随后以消息形式送达。默认情况下，这些连接适用于所有项目中的所有对话；用户可以在批准前通过卡片将其限定到此项目或此对话。配置中引用的值（密钥）由用户输入，智能体从不复制。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Find tools offered by bb's MCP connections. Returns each tool's full name, description and input schema. Leave query out to list every tool. Call a tool you found with bb\_mcp\_call\_tool. | 查找 bb 的 MCP 连接提供的工具。返回每个工具的完整名称、描述和输入架构。省略 query 即可列出所有工具。找到的工具通过 bb\_mcp\_call\_tool 调用。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Find, identify, organize, or archive threads. | 查找、识别、整理或归档对话。 | index, marketplace (description) | `src/bb-0.51-06.json` |
 | Finding files | 正在查找文件 | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.51-09.json` |
 | Finish | 完成 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -656,6 +664,7 @@
 | List the connections of this project, each on or off there | 列出此项目的连接，以及各自在此是否开启 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the connections of this thread, each on or off there | 列出此对话的连接，以及各自在此是否开启 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the header names still missing from an imported connection (no scan) | 列出导入的连接仍缺少的请求头名称（不扫描） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| List the MCP servers connected to bb (its MCP connections) that this thread can see: short name, name, address and whether each is on for this thread. | 列出此对话可见的、已连接到 bb 的 MCP 服务器（即 bb 的 MCP 连接）：短名称、名称、地址，以及每个连接是否已为此对话开启。 | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | List the MCP servers connected to bb, or which are on in one project or thread | 列出已连接到 bb 的 MCP 服务器，或在某个项目或对话中开启的服务器 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | List the threads after this thread ID, the last one of the previous page | 列出此对话 ID（上一页的最后一个）之后的对话 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | List the tools agents can call | 列出智能体可以调用的工具 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
@@ -1002,14 +1011,5 @@
 | More menu items | “更多”菜单项 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-13.json` |
 | More models | 更多模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | More pages | 更多页面 |  | `src/bb-0.51-03.json` |
-| More plugin actions | 更多插件操作 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
-| More plugins | 更多插件 | index (label) | `src/bb-0.51-06.json` |
-| More sidebar navigation | 更多侧边栏导航 |  | `src/bb-0.51-03.json` |
-| More terminal keys | 更多终端按键 | ThreadTerminalView (label) | `src/bb-0.51-14.json` |
-| More update options | 更多更新选项 | SettingsView (triggerLabel) | `src/bb-0.51-12.json` |
-| Most first | 最多的在前 | ToolsView (desc) | `src/bb-0.51-14.json` |
-| Mount only nearby rows in long timelines and expanded timeline details. | 在长时间线和展开的时间线详情中只挂载附近的行。 |  | `src/bb-0.51-03.json` |
-| Move | 移动 | workspace-route (text) | `src/bb-0.51-15.json` |
-| Move a session between agents and machines, in both directions — hand off a bb thread to another provider (and optionally another enrolled machine, carrying uncommitted work), or adopt an outside Claude Code / Codex / Gemini CLI / OpenCode session, local or remote, as a bb thread. | 在智能体和机器之间双向迁移会话 — 将 bb 对话交接给其他提供商（也可以交接到另一台已注册的机器，并带上未提交的工作），或将外部的 Claude Code / Codex / Gemini CLI / OpenCode 会话（本地或远程）接管为 bb 对话。 |  | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

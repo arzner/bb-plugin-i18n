@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin cache is already clean | 外掛快取已經是乾淨的 | index (text) | `src/bb-0.51-05.json` |
+| Plugin categories | 外掛類別 | ToolsView (aria-label) | `src/bb-0.51-05.json` |
+| Plugin commands | 外掛命令 | SettingsView (label) | `src/bb-0.51-05.json` |
+| Plugin details | 外掛詳細資訊 | ToolsView, plugin plugin-api-docs (text, drawerLabel) | `src/bb-0.51-05.json` |
+| Plugin Development | 外掛開發 | marketplace (displayName) | `src/bb-0.51-09.json` |
+| Plugin dispatch hook failed | 外掛分派 hook 失敗 | index (title) | `src/bb-0.51-05.json` |
+| Plugin examples | 外掛範例 | ToolsView (tablistLabel) | `src/bb-0.51-05.json` |
+| Plugin files are missing. | 外掛檔案遺失。 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin Guide is unavailable in the catalog. | 目錄中沒有「外掛指南」。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin install cancelled | 外掛安裝已取消 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin installation failed | 外掛安裝失敗 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin installation queued | 外掛安裝已排入佇列 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
@@ -997,14 +1006,5 @@
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 從每週配額最快重設的帳號開始，讓配額在失效前用掉。重設時間不明的帳號排在最後。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Start on the account with the fewest active conversations, then the one with the most weekly quota to spare. | 從進行中對話最少的帳號開始，其次是每週配額剩餘最多的帳號。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Start side chat | 開始側邊對話 | plugin side-chat (title) | `src/bb-0.51-10.json` |
-| Start terminal | 啟動終端機 | NewTabPage, plugin plugin-api-docs (text, label) | `src/bb-0.51-06.json` |
-| Start thread | 開始對話 | plugin-sdk-thread-members (text) | `src/bb-0.52-01.json` |
-| Start using bb | 開始使用 bb | OnboardingFirstRun (primaryLabel) | `src/bb-0.51-06.json` |
-| Start voice input | 開始語音輸入 | plugin-sdk-thread-members, plugin composer (aria-label) | `src/bb-0.51-06.json` |
-| Start voice input · Right-click for voice preferences | 開始語音輸入 · 按右鍵開啟語音偏好設定 | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| Start writing… | 開始寫作… | plugin docs (placeholder) | `src/bb-0.51-10.json` |
-| Started | 已開始 | plugin workflows (text) | `src/bb-0.51-10.json` |
-| Started background command | 已啟動背景命令 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
-| Started workflow | 已啟動工作流程 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

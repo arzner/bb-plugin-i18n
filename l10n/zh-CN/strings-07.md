@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Wire up the tasks CLI | 接入 tasks CLI |  | `src/bb-0.51-05.json` |
+| Won't fix | 不予修复 |  | `src/bb-0.51-05.json` |
+| Work in a project | 在项目中工作 | root-compose (text) | `src/bb-0.51-08.json` |
+| Work in a project checkout on this machine. | 在此机器上的项目工作副本中工作。 | plugin environment-project-checkout (description) | `src/bb-0.51-09.json` |
+| Work in checkout | 在工作副本中工作 |  | `src/bb-0.51-05.json` |
+| Work in: | 工作位置： | plugin environment-git-worktree (label, mobileTitle) | `src/bb-0.51-08.json` |
+| Work locally | 本地工作 |  | `src/bb-0.51-05.json` |
+| Work on host | 在主机上工作 |  | `src/bb-0.51-05.json` |
+| Work remotely | 远程工作 |  | `src/bb-0.51-05.json` |
+| Work with repositories, builds, changes, pull requests, issues, and reviews. | 处理仓库、构建、更改、Pull Request、Issue 和审阅。 | index, marketplace (description) | `src/bb-0.51-07.json` |
+| Work with shells and command-line programs inside bb. | 在 bb 中使用 shell 和命令行程序。 | index, marketplace (description) | `src/bb-0.51-07.json` |
 | Work › Q3 | 工作 › Q3 |  | `src/bb-0.51-05.json` |
 | Work, Personal… | 工作、个人… | plugin bb-harness (placeholder) | `src/bb-0.52-04.json` |
 | Worked | 已工作 | thread-detail (text, verb) | `src/bb-0.51-13.json` |

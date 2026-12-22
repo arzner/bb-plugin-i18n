@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to load commands | Не удалось загрузить команды | plugin composer (text) | `src/wave2-08.json` |
+| Failed to load connect next status: | Не удалось загрузить статус connect next: |  | `src/bb-0.50-plugins.json` |
+| Failed to load details. | Не удалось загрузить подробности. | thread-detail (label) | `src/bb-0.50.json` |
+| Failed to load diff | Не удалось загрузить дифф | index (text) | `src/wave2-03.json` |
+| Failed to load file | Не удалось загрузить файл | FilePreview (text) | `src/wave2-08.json` |
+| Failed to load file diff | Не удалось загрузить дифф файла | plugin git (text) | `src/wave2-08.json` |
 | Failed to load git diff | Не удалось загрузить Git-дифф | plugin git (text) | `src/batch3.json` |
 | Failed to load HTML preview. | Не удалось загрузить HTML-предпросмотр. | FilePreview (message) | `src/wave2-08.json` |
 | Failed to load message | Не удалось загрузить сообщение | thread-detail (text) | `src/bb-0.50.json` |
@@ -172,6 +178,8 @@
 | Find in terminal | Найти в терминале | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/wave5.json` |
 | Find in window | Найти в окне | app-command-metadata (text) | `src/wave5.json` |
 | Find repos touched in the last 30 days | Найти репозитории, изменённые за последние 30 дней |  | `src/wave2-05.json` |
+| Find the MCP servers other agents (Claude Code, Codex, OpenCode, Gemini, .mcp.json) have configured on a machine. A thread without an environment must pass machine (and optionally projectPath). or ask the person to import some into bb. Without names it only lists what it found. With names bb shows the person one card listing exactly those servers and imports them if they approve; the result then arrives later as a message. By default it is for every thread in every project; the card lets the person narrow it to this project or this thread before approving. Values the configs reference (keys) are entered by the person, never copied by you. | Находит MCP-серверы, которые другие агенты (Claude Code, Codex, OpenCode, Gemini, .mcp.json) настроили на машине, или просит пользователя импортировать часть из них в bb. Тред без окружения должен передать machine (и при необходимости projectPath). Без names только выводит найденное. С names bb показывает пользователю одну карточку ровно с этими серверами и импортирует их, если он одобрит; результат затем придёт позже сообщением. По умолчанию подключения действуют для всех тредов во всех проектах; в карточке пользователь может до одобрения сузить их до этого проекта или этого треда. Значения, на которые ссылаются конфигурации (ключи), вводит пользователь; агент их никогда не копирует. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Find tools offered by bb's MCP connections. Returns each tool's full name, description and input schema. Leave query out to list every tool. Call a tool you found with bb\_mcp\_call\_tool. | Ищет инструменты, которые предлагают MCP-подключения bb. Для каждого инструмента возвращает полное имя, описание и схему входных данных. Без query выводит все инструменты. Найденный инструмент вызывается через bb\_mcp\_call\_tool. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Find, identify, organize, or archive threads. | Находи, распознавай, упорядочивай и архивируй треды. | index, marketplace (description) | `src/bb-0.50.json` |
 | Finding files | Ищет файлы | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.50-plugins.json` |
 | Finish | Завершить | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -784,6 +792,7 @@
 | List the connections of this project, each on or off there | Показать подключения этого проекта и включено ли каждое в нём | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the connections of this thread, each on or off there | Показать подключения этого треда и включено ли каждое в нём | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the header names still missing from an imported connection (no scan) | Показать имена заголовков, которых ещё не хватает импортированному подключению (без сканирования) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| List the MCP servers connected to bb (its MCP connections) that this thread can see: short name, name, address and whether each is on for this thread. | Выводит MCP-серверы, подключённые к bb (его MCP-подключения), которые видит этот тред: короткое имя, имя, адрес и включён ли каждый для этого треда. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | List the MCP servers connected to bb, or which are on in one project or thread | Показать MCP-серверы, подключённые к bb, или какие из них включены в одном проекте или треде | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | List the threads after this thread ID, the last one of the previous page | Показать треды после этого ID треда — последнего на предыдущей странице | plugin storage-retention (description) | `src/bb-0.51.json` |
 | List the tools agents can call | Показать инструменты, которые могут вызывать агенты | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
@@ -1000,14 +1009,5 @@
 | Mark a file Viewed at a revision returned by files. | Отметить файл как просмотренный на ревизии, которую вернул files. | plugin git, thread-detail (experimental\_description) | `src/bb-0.50.json` |
 | Mark as unread | Отметить непрочитанным |  | `src/wave5.json` |
 | Mark read | Пометить прочитанным | index (label) | `src/wave2-09.json` |
-| Mark read / unread | Отметить прочитанным / непрочитанным | index (title) | `src/bb-0.50.json` |
-| Mark read and Pin can be bound to keyboard shortcuts. | Действия «Отметить прочитанным» и «Закрепить» можно назначить на горячие клавиши. |  | `src/wave5.json` |
-| Mark ready | Пометить готовым | plugin github-pr-status (text) | `src/wave2-09.json` |
-| Mark ready for review | Отметить готовым к ревью | plugin github-pr-status (text, textValue) | `src/bb-0.50-plugins.json` |
-| Mark the environment's draft pull request ready for review. | Отметить черновой пул-реквест окружения как готовый к ревью. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.50.json` |
-| Mark the focused thread read or unread. | Отметить выбранный тред прочитанным или непрочитанным. | app-command-metadata (text) | `src/wave5.json` |
-| Mark thread read or unread | Отметить тред прочитанным или непрочитанным | app-command-metadata (text) | `src/wave5.json` |
-| Mark unread | Пометить непрочитанным | index (label) | `src/wave2-09.json` |
-| Markdown formatting in prompt box | Форматирование Markdown в поле ввода |  | `src/wave2-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

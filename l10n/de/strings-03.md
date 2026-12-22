@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to reorder queued message | Nachricht in der Warteschlange konnte nicht verschoben werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to reorder queued message. | Nachricht in der Warteschlange konnte nicht verschoben werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to resolve pending interaction | Ausstehende Interaktion konnte nicht aufgelöst werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
+| Failed to resolve pending interaction. | Ausstehende Interaktion konnte nicht aufgelöst werden. | thread-detail (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to resolve plan review | Plan-Review konnte nicht abgeschlossen werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
+| Failed to restore archived threads | Archivierte Threads konnten nicht wiederhergestellt werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
 | Failed to restore environment. | Umgebung konnte nicht wiederhergestellt werden. | index (errorMessage) | `src/bb-0.52-01.json` |
 | Failed to restore workspace. | Arbeitsbereich konnte nicht wiederhergestellt werden. |  | `src/bb-0.50-02.json` |
 | Failed to retry the turn. | Runde konnte nicht wiederholt werden. | thread-and-compose (errorMessage) | `src/bb-0.52-01.json` |
@@ -116,6 +122,8 @@
 | Find in terminal | Im Terminal suchen | ThreadTerminalView, app-command-metadata (aria-label, text) | `src/bb-0.50-24.json` |
 | Find in window | Im Fenster suchen | app-command-metadata (text) | `src/bb-0.50-02.json` |
 | Find repos touched in the last 30 days | Repos finden, die in den letzten 30 Tagen bearbeitet wurden |  | `src/bb-0.50-08.json` |
+| Find the MCP servers other agents (Claude Code, Codex, OpenCode, Gemini, .mcp.json) have configured on a machine. A thread without an environment must pass machine (and optionally projectPath). or ask the person to import some into bb. Without names it only lists what it found. With names bb shows the person one card listing exactly those servers and imports them if they approve; the result then arrives later as a message. By default it is for every thread in every project; the card lets the person narrow it to this project or this thread before approving. Values the configs reference (keys) are entered by the person, never copied by you. | Findet die MCP-Server, die andere Agents (Claude Code, Codex, OpenCode, Gemini, .mcp.json) auf einem Rechner eingerichtet haben, oder bittet den Nutzer, einige davon in bb zu importieren. Ein Thread ohne Umgebung muss machine (und optional projectPath) übergeben. Ohne names listet es nur auf, was es gefunden hat. Mit names zeigt bb dem Nutzer eine Karte mit genau diesen Servern und importiert sie, wenn er sie freigibt; das Ergebnis kommt dann später als Nachricht. Standardmäßig gelten die Verbindungen für jeden Thread in jedem Projekt; auf der Karte kann der Nutzer sie vor der Freigabe auf dieses Projekt oder diesen Thread einschränken. Werte, auf die die Konfigurationen verweisen (Schlüssel), gibt der Nutzer ein; der Agent kopiert sie nie. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Find tools offered by bb's MCP connections. Returns each tool's full name, description and input schema. Leave query out to list every tool. Call a tool you found with bb\_mcp\_call\_tool. | Sucht Tools, die die MCP-Verbindungen von bb anbieten. Liefert für jedes Tool den vollständigen Namen, die Beschreibung und das Eingabeschema. Ohne query werden alle Tools aufgelistet. Ein gefundenes Tool wird mit bb\_mcp\_call\_tool aufgerufen. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | Find, identify, organize, or archive threads. | Threads finden, erkennen, ordnen oder archivieren. | index, marketplace (description) | `src/bb-0.50-04.json` |
 | Finding files | Sucht Dateien | plugin provider-acp, plugin provider-claude-code (pending) | `src/bb-0.50-36.json` |
 | Finish | Abschließen | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -696,6 +704,7 @@
 | List the connections of this project, each on or off there | Die Verbindungen dieses Projekts auflisten, jeweils an oder aus | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the connections of this thread, each on or off there | Die Verbindungen dieses Threads auflisten, jeweils an oder aus | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | List the header names still missing from an imported connection (no scan) | Header-Namen auflisten, die einer importierten Verbindung noch fehlen (ohne Scan) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| List the MCP servers connected to bb (its MCP connections) that this thread can see: short name, name, address and whether each is on for this thread. | Listet die mit bb verbundenen MCP-Server (seine MCP-Verbindungen), die dieser Thread sehen kann: Kurzname, Name, Adresse und ob jeder für diesen Thread eingeschaltet ist. | plugin mcp-gateway (registerTool.description) | `src/bb-0.52-extractor.json` |
 | List the MCP servers connected to bb, or which are on in one project or thread | Die mit bb verbundenen MCP-Server auflisten oder welche in einem Projekt oder Thread an sind | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | List the threads after this thread ID, the last one of the previous page | Threads nach dieser Thread-ID auflisten, der letzten der vorigen Seite | plugin storage-retention (description) | `src/bb-0.51.json` |
 | List the tools agents can call | Die Tools auflisten, die Agents aufrufen können | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
@@ -1001,15 +1010,5 @@
 | Microphone disconnected. Switching to an available microphone… | Mikrofon getrennt. Wechsel zu einem verfügbaren Mikrofon… | thread-and-compose (text) | `src/bb-0.50-16.json` |
 | Microphone is already in use | Das Mikrofon wird bereits verwendet |  | `src/bb-0.50-09.json` |
 | Microphone is not providing audio. Check your microphone or choose another. | Das Mikrofon liefert keinen Ton. Prüfe dein Mikrofon oder wähle ein anderes. | thread-and-compose (text) | `src/bb-0.50-16.json` |
-| Microphone is unavailable or already in use | Das Mikrofon ist nicht verfügbar oder wird bereits verwendet | thread-and-compose (text) | `src/bb-0.50-16.json` |
-| Microphone permission denied | Mikrofonzugriff verweigert | thread-and-compose (text) | `src/bb-0.50-16.json` |
-| Microphone warning: open voice preferences | Mikrofonwarnung: Spracheinstellungen öffnen | plugin-frontend (text) | `src/bb-0.50-16.json` |
-| Minor | Kleinigkeit |  | `src/bb-0.50-09.json` |
-| Missed its run time. Edit to reschedule. | Ausführungszeit verpasst. Bearbeite sie, um sie neu zu planen. | plugin automations (disabledReason, text) | `src/bb-0.50-28.json` |
-| Missing | Fehlt | ToolsView (label) | `src/bb-0.50-03.json` |
-| Missing from models.json | Fehlt in models.json |  | `src/bb-0.50-09.json` |
-| Missing from models.json. | Fehlt in models.json. |  | `src/bb-0.50-10.json` |
-| missing — assignee, label | fehlt – assignee, label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
-| Mixed | Gemischt | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.50-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
