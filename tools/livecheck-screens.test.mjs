@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 
 import { JSDOM } from "jsdom";
@@ -457,7 +458,7 @@ describe("list slots of the shipped dictionaries (#122)", () => {
 const { compilePatterns, workSummaryRules } = patternsModule;
 /** The engine as the page has it: src/patterns.ts and src/rows.ts (tools/livecheck-engine.mjs). */
 const ENGINE = { patterns: patternsModule, rows: rowsModule };
-const ENGINE_SOURCE = engineSource(new URL("..", import.meta.url).pathname);
+const ENGINE_SOURCE = engineSource(fileURLToPath(new URL("..", import.meta.url)));
 
 describe("engineSource (#280)", () => {
   it("is the plugin's engine, runnable in the page", () => {
@@ -474,6 +475,13 @@ describe("engineSource (#280)", () => {
     const inPage = engine.patterns.compilePatterns("de", templates, { workSummaries: true });
     expect(inPage.match(english)?.text).toBe("Erkundet: 2 Dateien; ausgeführt: 1 Befehl");
     expect(inPage.match(english)?.text).toBe(compilePatterns("de", templates, { workSummaries: true }).match(english)?.text);
+  });
+
+  it("keeps the modules strict, as they are", () => {
+    const engine = runInNewContext(`(${ENGINE_SOURCE})()`, {});
+    // A strict function's caller cannot be read.
+    expect(() => engine.patterns.compilePatterns.caller).toThrow(/strict mode/);
+    expect(() => engine.rows.compileRows.caller).toThrow(/strict mode/);
   });
 });
 
@@ -614,6 +622,33 @@ describe("summarySources and summaryMatcher (#280)", () => {
     ]) {
       expect(isTranslation(english, translation), translation).toBe(false);
     }
+  });
+
+  it("lets an exact entry of a summary's English win over the templates, as the plugin does (#376 review)", () => {
+    const english = "Editing 4 files, deleting 1 file";
+    const entry = "Bearbeitet 4 Dateien, löscht 1 Datei";
+    const templates = [
+      { en: "Editing {n} file|Editing {n} files", text: "Wird bearbeitet: {n} Datei|Wird bearbeitet: {n} Dateien" },
+      { en: "Deleting {n} file|Deleting {n} files", text: "Wird gelöscht: {n} Datei|Wird gelöscht: {n} Dateien" },
+    ];
+    const byTemplates = compilePatterns("de", templates, { workSummaries: true }).match(english)?.text;
+    expect(byTemplates).toBe("Wird bearbeitet: 4 Dateien; wird gelöscht: 1 Datei");
+    const withEntry = translationMatcher({
+      entries: [[english, entry]],
+      punctuation: TRAILING_PUNCTUATION.source,
+      templatePairs: templatePairSources(templates),
+      summary: summaryMatcher(ENGINE, { locale: "de", templates, exact: [english] }),
+    });
+    expect(withEntry(english, entry)).toBe(true);
+    expect(withEntry(english, byTemplates)).toBe(false);
+    // Without the entry the templates' summary is the plugin's.
+    expect(summaryMatcher(ENGINE, { locale: "de", templates })(english, byTemplates)).toBe(true);
+  });
+
+  it("counts any plural form as translated: coverage, not the pairing, tells wrong forms (#376 review)", () => {
+    expect(isTranslated("Erkundet: 2 Datei; bearbeitet: 3 Datei")).toBe(true);
+    expect(isTranslation("Explored 2 files, edited 3 files", "Erkundet: 2 Datei; bearbeitet: 3 Datei")).toBe(false);
+    expect(isTranslation("Explored 2 files, edited 3 files", "Erkundet: 2 Dateien; bearbeitet: 3 Dateien")).toBe(true);
   });
 
   it("leaves every text that is no summary to the templates", () => {
@@ -771,6 +806,15 @@ describe("summaries of the shipped dictionaries (#280)", () => {
       ]) {
         expect(isTranslation(english, step(other)), step(other)).toBe(false);
         expect(isTranslation(restOf(english), restPiece(other)), restPiece(other)).toBe(false);
+      }
+    });
+
+    it("takes an exact entry of a summary's English, not the templates' summary instead (#376 review)", () => {
+      for (const [english, entry] of Object.entries(DICTIONARIES[locale])) {
+        if (!entry || !templates.isLongSummary(english)) continue;
+        expect(isTranslation(english, entry), english).toBe(true);
+        const byTemplates = templates.match(english)?.text;
+        if (byTemplates && byTemplates !== entry) expect(isTranslation(english, byTemplates), byTemplates).toBe(false);
       }
     });
 

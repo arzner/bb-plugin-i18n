@@ -24,10 +24,13 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   `tools/livecheck-engine.mjs` inlines `src/patterns.ts` and `src/rows.ts`
   in the checked page (transpiled by TypeScript), and `summaryMatcher`
   takes only what they write for that English, as one node or as the rest
-  after a row's verb, so another noun, a wrong plural form or a list's
-  numbers swapped do not count. No other template reads a summary.
-  `pageInputs` builds a language's page script inputs for the live check
-  and its tests alike.
+  after a row's verb (an exact entry of that English wins, as in the
+  plugin), so another noun, a wrong plural form or a list's numbers
+  swapped are no translation of it, and no template's pair stands in for
+  the engine there. Coverage, as for every template, tells a translated
+  summary from English only: "Erkundet: 2 Datei; …" counts as
+  translated. `pageInputs` builds a language's page script inputs for
+  the live check and its tests alike.
 
 ## 0.12.91 (bb 0.52.0)
 

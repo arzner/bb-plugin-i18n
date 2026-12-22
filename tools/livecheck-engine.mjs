@@ -31,6 +31,8 @@ function transpile(root, file) {
  * itself, so `pageScript` can inline it in the page.
  */
 export function engineSource(root) {
-  const scoped = (file) => `(() => {\nconst exports = {};\n${transpile(root, file)}\nreturn exports;\n})()`;
+  // `exports` as a parameter: the module's "use strict" stays the first
+  // statement of its function, its directive.
+  const scoped = (file) => `((exports) => {\n${transpile(root, file)}\nreturn exports;\n})({})`;
   return `function () {\nreturn { patterns: ${scoped("patterns.ts")}, rows: ${scoped("rows.ts")} };\n}`;
 }

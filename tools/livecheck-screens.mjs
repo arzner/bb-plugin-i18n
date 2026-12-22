@@ -554,9 +554,12 @@ const DIGITS = String.raw`\d+`;
  *
  * Returns the regex sources of the translated summary as one node and as
  * such a rest, anchored, for `translatedMatcher`: a text that reads as one
- * counts as translated. None for a language without such templates.
- * Whether a summary translates the English it replaced is the engine's
- * to say (`summaryMatcher`).
+ * counts as translated. Like every template's regex (`templateSources`)
+ * they take any plural form with any count ("2 Datei"): coverage tells a
+ * translation from English, not a right one from a wrong one. None for a
+ * language without such templates. Whether a summary translates the
+ * English it replaced is the engine's to say (`summaryMatcher`), and only
+ * that check rejects a wrong form.
  */
 export function summarySources({ patterns, rows = [], dictionary = {}, rules }) {
   const bbLists = listSources(patterns, { keep: (spelling) => rules.rest.test(sampleOf(spelling)), number: DIGITS });
@@ -624,18 +627,23 @@ export function summarySources({ patterns, rows = [], dictionary = {}, rules }) 
  * inlines them in the page), `locale` the language, `templates` and `rows`
  * its entries (src/dictionaries/<lang>.ts `patterns`, `rows`), `labels`
  * the exact entries a summary's concept without a count reads ("Updating
- * plan"). Compiled as the translator compiles them (engine.ts), they read
- * bb's English as the plugin reads it: a summary is a translation of its
- * English only where it is what the plugin writes there, as one node or
- * as a group header's rest, by the templates or by the row of the
- * header's first concept, whatever bb's verb before it.
+ * plan"), `exact` the keys of the dictionary's exact entries that may be
+ * one (with ", "). Compiled as the translator compiles them (engine.ts),
+ * they read bb's English as the plugin reads it: a summary is a
+ * translation of its English only where it is what the plugin writes
+ * there, as one node or as a group header's rest, by the templates or by
+ * the row of the header's first concept, whatever bb's verb before it.
+ * Where an exact entry has the English, the templates do not read it as
+ * one node (translate.ts: the exact key wins); the entry is
+ * `translationMatcher`'s, a row still reads it.
  *
  * Returns `(before, after)`: null where the plugin reads `before` as no
  * work summary, else whether `after` is the translation. Uses nothing
  * outside its arguments.
  */
-export function summaryMatcher(engine, { locale, templates, rows = [], labels = {} }) {
+export function summaryMatcher(engine, { locale, templates, rows = [], labels = {}, exact = [] }) {
   const translateLabel = (label) => labels[label] ?? null;
+  const entries = new Set(exact);
   const matcher = engine.patterns.compilePatterns(locale, templates, { workSummaries: true });
   const rowRules = engine.rows.compileRows(locale, rows, {
     list: (value) => matcher.translateList(value),
@@ -660,7 +668,7 @@ export function summaryMatcher(engine, { locale, templates, rows = [], labels = 
   const translationsOf = (before) => {
     if (!matcher.isLongSummary(before)) return null;
     const texts = new Set();
-    const one = matcher.match(before, translateLabel)?.text;
+    const one = entries.has(before) ? null : matcher.match(before, translateLabel)?.text;
     if (one) texts.add(one);
     for (const words of rowRules === null ? [] : leads.values()) {
       const pieces = [...words, before].map((text) => ({ text, locked: false }));
@@ -726,9 +734,10 @@ export function templatePairSources(patterns, lists = listSources(patterns)) {
  * entries included (a key may appear more than once). A dictionary
  * entry; an entry plus its trailing mark, kept or carried over full-width
  * after Chinese; or both sides of one template with the same numbers.
- * A work summary of several concepts is read by `summary` (a
- * `summaryMatcher`) alone: the plugin's own engine says what it writes
- * there, and no other template stands in for it.
+ * With `summary` (a `summaryMatcher`), bb's English that the engine reads
+ * as a work summary of several concepts pairs only by it: the plugin's own
+ * engine says what it writes there, and no template's pair stands in for
+ * it. Without it such English goes to the template pairs like any other.
  */
 export function translationMatcher({ entries, punctuation, templatePairs, summary = null }) {
   // One English key may have several translations: the exact entry and its
@@ -1377,8 +1386,9 @@ export function isClipped({ clientWidth, scrollWidth, clientHeight, scrollHeight
  * for `summaryMatcher`: `engine`, the source of the plugin's engine
  * (tools/livecheck-engine.mjs `engineSource`), with what it reads,
  * `locale` among them). `punctuation` is the source of
- * TRAILING_PUNCTUATION (src/translate.ts). Without `engine` no summary is
- * read as a translation of its English.
+ * TRAILING_PUNCTUATION (src/translate.ts). Without `engine`,
+ * summary-specific pairing is disabled: a summary pairs with its English
+ * only where a template's pair reads both ("Ran {name}").
  */
 export function pageInputs({ dictionary, context = [], patterns = [], rows = [], punctuation, rules, locale, engine = null }) {
   // Translations of dict/<lang>/context.json count as translations too; an
@@ -1394,8 +1404,10 @@ export function pageInputs({ dictionary, context = [], patterns = [], rows = [],
   // A work summary of several concepts, translated concept by concept and
   // joined as the language joins them: one node, or a group header's rest.
   const summaries = summarySources({ patterns, rows, dictionary, rules });
-  // bb's English of it is read by the plugin's own engine.
+  // bb's English of it is read by the plugin's own engine, where no exact
+  // entry has it.
   const countless = dictionary[rules.countless];
+  const exact = Object.keys(dictionary).filter((key) => key.includes(", ") && dictionary[key]);
   return {
     list: [...new Set([...Object.values(dictionary), ...contextEntries.map(([, text]) => text)])].filter(Boolean),
     punctuation,
@@ -1405,7 +1417,7 @@ export function pageInputs({ dictionary, context = [], patterns = [], rows = [],
     summary:
       engine === null
         ? null
-        : { engine, locale, templates: patterns, rows, labels: countless ? { [rules.countless]: countless } : {} },
+        : { engine, locale, templates: patterns, rows, labels: countless ? { [rules.countless]: countless } : {}, exact },
   };
 }
 
@@ -1418,7 +1430,13 @@ export function pageInputs({ dictionary, context = [], patterns = [], rows = [],
  * `window.__i18nClippedPlaceholder` from the functions above.
  */
 export function pageScript({ list, punctuation, sources, entries = [], templatePairs = [], summary = null }) {
-  const reads = summary && { locale: summary.locale, templates: summary.templates, rows: summary.rows, labels: summary.labels };
+  const reads = summary && {
+    locale: summary.locale,
+    templates: summary.templates,
+    rows: summary.rows,
+    labels: summary.labels,
+    exact: summary.exact,
+  };
   return [
     `window.__i18nTranslated = (${translatedMatcher})(${JSON.stringify({ list, punctuation, sources })});`,
     `window.__i18nEnglish = (${countsAsEnglish});`,
