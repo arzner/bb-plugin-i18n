@@ -1797,7 +1797,7 @@ export class Translator {
           const target = record.target as Element;
           const control = target.closest(PROJECT_CONTROL);
           if (control !== null) this.queue.add(control);
-          else this.queueMentionRow(target);
+          else if (!this.queueIconRow(target)) this.queueMentionRow(target);
           continue;
         }
         // A link got or lost its address, an element a control's role: the
@@ -2318,6 +2318,7 @@ export class Translator {
     this.rereadChildPrompt(element);
     this.rereadQuestionShell(element);
     this.rereadWorkflowPhases(element);
+    this.queueIconRow(element);
 
     const walker = element.ownerDocument.createTreeWalker(
       element,
@@ -2470,6 +2471,9 @@ export class Translator {
       // read there by exact entries only (#350); one that may be a label of
       // a place around a name is read for where it is now (`namedText`).
       !developerPlugin(node.parentElement) &&
+      // So is one bb moved into a timeline row of one piece with a leading
+      // icon, read by exact entries only there (#358).
+      !iconRowPiece(node.parentElement) &&
       !this.mayBeNamedText(english)
     ) {
       return;
@@ -2684,7 +2688,10 @@ export class Translator {
         !element.matches(MENTION_ROW) &&
         this.usageHinted.get(element)?.has(attribute) !== true &&
         !this.inUsageWindow(element, attribute) &&
-        !developerPlugin(element)
+        !developerPlugin(element) &&
+        // A timeline row of one piece with a leading icon reads its `title`
+        // as its piece (#358): moved into one, the hint is read again.
+        !(attribute === "title" && iconRowTitle(element))
       ) {
         continue;
       }
@@ -3291,9 +3298,9 @@ export class Translator {
     const name = english.slice(lead.length);
     if (name.trim().length === 0) return null;
     if (resolveValue(this.dictionary, english, null, this.contextAt(piece.firstChild ?? piece, piece)).via !== undefined) return null;
-    if (onlyPiece(row, piece)) return row.matches(TOOL_ROW_TITLE_SELECTOR) ? name : null;
-    const pieces = rowPieces(row).map((each) => (each === piece ? english : this.pieceEnglish(each)));
-    return isAgentRowPiece(pieces, 1) ? name : null;
+    // A second piece, told from bb's decorations by its markup, is the
+    // provider's title (also one that reads "3s").
+    return onlyPiece(row, piece) ? (row.matches(TOOL_ROW_TITLE_SELECTOR) ? name : null) : name;
   }
 
   /**
@@ -5500,6 +5507,10 @@ export class Translator {
     const index = pieces.indexOf(element);
     if (index < 1 || pieces[0]!.matches(ROW_LINK)) return false;
     if (element.matches(ROW_FILE_PIECE)) return true;
+    // After a lead built from a tool's name, the piece is the provider's
+    // title, told from bb's decorations by its markup: also one that reads
+    // like bb's duration ("3s", #358).
+    if (index === 1 && !element.matches(ROW_DECORATION) && isValueToolLead(this.pieceEnglish(pieces[0]!))) return true;
     return isAgentRowPiece(
       pieces.map((piece) => (piece === element ? english : this.pieceEnglish(piece))),
       index,
@@ -5738,6 +5749,21 @@ export class Translator {
    * #312). A group holds at most a few dozen rows; the queue takes each
    * once a flush.
    */
+  /**
+   * When `element` is the leading icon of a timeline row (#358) that bb
+   * added or turned into another: the row's title is read again, its piece
+   * and its `title`, as the icon tells what the piece is (a reasoning's
+   * heading, a row of an agent's work read by exact entries only, a tool's
+   * label). Whether it did.
+   */
+  private queueIconRow(element: Element): boolean {
+    const title = element.nextElementSibling;
+    if (title === null || !element.hasAttribute("data-icon-root") || !title.hasAttribute("title")) return false;
+    if (!title.matches(TIMELINE_TITLE_SELECTOR)) return false;
+    this.queue.add(title);
+    return true;
+  }
+
   private queueMentionRow(node: Node): void {
     const element = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
     const row = element?.closest(MENTION_GROUP) ?? element?.closest(MENTION_ROW) ?? null;
@@ -6412,6 +6438,13 @@ export class Translator {
   private agentRow(row: Element): boolean {
     if (row.firstElementChild?.matches(ROW_LINK) === true) return false;
     if (row.matches(REASONING_TITLE_SELECTOR)) return this.headingRow(row, "row");
+    // A lead built from a tool's name before a piece of the provider's, told
+    // from bb's decorations by its markup (#358).
+    const first = row.firstElementChild;
+    const second = first?.nextElementSibling ?? null;
+    if (first !== null && second !== null && !second.matches(ROW_DECORATION) && isValueToolLead(this.pieceEnglish(first))) {
+      return true;
+    }
     const pieces = rowPieces(row);
     if (pieces.some((piece, index) => index > 0 && piece.matches(ROW_FILE_PIECE))) return true;
     return rowHoldsAgentWords(pieces.map((piece) => this.pieceEnglish(piece)));

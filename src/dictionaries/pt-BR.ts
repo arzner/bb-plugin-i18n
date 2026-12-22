@@ -5324,7 +5324,7 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Open with {name}", text: "Abrir com {name}", place: "menu-item" },
   { en: "Switch to {name}", text: "Mudar para {name}", place: "menu-item" },
   { en: "{name} disconnected", text: "{name} desconectado", place: "host-notice" },
-  { en: "Running {name}", text: "Em execução: {name}", place: "tool-row" },
+  { en: "Running {name}", text: "Executando {name}", place: "tool-row" },
   { en: "Ran {name}", text: "Executado: {name}", place: "tool-row" },
 ];
 

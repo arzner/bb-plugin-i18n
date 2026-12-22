@@ -5369,7 +5369,7 @@ export const nameHints: readonly NameHintEntry[] = [
   { en: "Open with {name}", text: "Відкрити за допомогою {name}", place: "menu-item" },
   { en: "Switch to {name}", text: "Перемкнутися на {name}", place: "menu-item" },
   { en: "{name} disconnected", text: "Машину «{name}» від’єднано", place: "host-notice" },
-  { en: "Running {name}", text: "Виконується: {name}", place: "tool-row" },
+  { en: "Running {name}", text: "Запуск: {name}", place: "tool-row" },
   { en: "Ran {name}", text: "Виконано: {name}", place: "tool-row" },
 ];
 

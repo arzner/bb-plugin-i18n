@@ -591,7 +591,7 @@ in its place, never for another label of the same shape.
 | Open with `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Открыть с помощью `{name}` |
 | Switch to `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Переключиться на `{name}` |
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | Машина «`{name}`» отключена |
-| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | Выполняется: `{name}` |
+| Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | Запуск: `{name}` |
 | Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline (the tool's name) | Выполнено: `{name}` |
 
 ## The sidebar's usage panel

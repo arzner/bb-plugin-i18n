@@ -18,7 +18,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 - A provider's labels of a tool built from the tool's name are read in
   the tool's row only, by the name hints of a new place, `tool-row`:
   "Ran <tool>" as before and now "Running <tool>" too, in all nine
-  languages («Выполняется: mcp__notes»). The title a provider gives the
+  languages («Запуск: mcp__notes»). The title a provider gives the
   call after such a label, and the path after bb harness's "Read on
   <machine>", stay as written, with the row's `title`.
 

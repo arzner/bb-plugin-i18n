@@ -242,6 +242,38 @@ describe.each(REGISTRY)("timeline rows of one piece in %s (#358)", (locale) => {
       expect(titleOf("c")).toBe(joinSummaryStatus(bbWord("Settings"), "3s"));
     });
 
+    it("gives back a translation of ours that bb moves into the row, in the text and the title", async () => {
+      // Outside a timeline row a template reads the description; bb then
+      // moves the row's content into a row (a re-render that keeps the nodes).
+      const description = "Waiting for PostgreSQL to be ready";
+      const outside = translateValue(dictionary, description, templates);
+      expect(outside, description).not.toBeNull();
+      start(
+        `<div id="target" data-timeline-row-id="c-row" class="relative"></div>` +
+          `<div id="outside">${row("c", description).replace(' data-timeline-row-id="c-row"', "")}</div>`,
+      );
+      expect(byId("c").textContent).toBe(outside);
+      expect(titleOf("c")).toBe(outside);
+      byId("target").append(byId("outside").firstElementChild!.firstElementChild!);
+      await settle();
+      expect(byId("c").textContent).toBe(description);
+      expect(titleOf("c")).toBe(description);
+    });
+
+    it("reads the row again when bb turns its icon into another", async () => {
+      start(row("t", "Running mcp__notes", { first: { shimmer: true } }));
+      expect(byId("t").textContent).toBe("Running mcp__notes");
+      const icon = byId("t-title").previousElementSibling!;
+      icon.setAttribute("data-icon", "Toolbox");
+      await settle();
+      expect(byId("t").textContent).toBe(toolLabel("Running mcp__notes", "mcp__notes"));
+      expect(titleOf("t")).toBe(toolLabel("Running mcp__notes", "mcp__notes"));
+      icon.setAttribute("data-icon", "Terminal");
+      await settle();
+      expect(byId("t").textContent).toBe("Running mcp__notes");
+      expect(titleOf("t")).toBe("Running mcp__notes");
+    });
+
     it("keeps a description that reads like a tool's label in a command's row (its icon `Terminal`)", () => {
       start(row("c", "Running tests") + row("ran", "Ran mcp__notes"));
       expect(byId("c").textContent).toBe("Running tests");
@@ -315,6 +347,19 @@ describe.each(REGISTRY)("timeline rows of one piece in %s (#358)", (locale) => {
         expect(titleOf("running")).toBe(`Running mcp__notes ${title}`);
       },
     );
+
+    it("tells the provider's title from bb's duration by its markup, also one that reads like a duration", () => {
+      start(
+        row("t", "Ran mcp__notes", { icon: "Toolbox", first: { truncate: false }, more: [["3s"]] }) +
+          row("m", "Running mcp__notes", { icon: "Toolbox", first: { shimmer: true, truncate: false }, more: [["1m"]] }),
+      );
+      expect(byId("t").textContent).toBe(toolLabel("Ran mcp__notes", "mcp__notes"));
+      expect(byId("t-1").textContent).toBe("3s");
+      expect(titleOf("t")).toBe("Ran mcp__notes 3s");
+      expect(byId("m").textContent).toBe(toolLabel("Running mcp__notes", "mcp__notes"));
+      expect(byId("m-1").textContent).toBe("1m");
+      expect(titleOf("m")).toBe("Running mcp__notes 1m");
+    });
 
     it("keeps the path after bb harness's label of a file read on a machine", () => {
       start(row("h", "Read on Studio", { icon: "FileText", first: { truncate: false }, more: [["Settings", { em: true }]] }));

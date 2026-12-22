@@ -498,6 +498,6 @@
   { "en": "Open with {name}", "ru": "Открыть с помощью {name}", "place": "menu-item" },
   { "en": "Switch to {name}", "ru": "Переключиться на {name}", "place": "menu-item" },
   { "en": "{name} disconnected", "ru": "Машина «{name}» отключена", "place": "host-notice" },
-  { "en": "Running {name}", "ru": "Выполняется: {name}", "place": "tool-row" },
+  { "en": "Running {name}", "ru": "Запуск: {name}", "place": "tool-row" },
   { "en": "Ran {name}", "ru": "Выполнено: {name}", "place": "tool-row" }
 ]
