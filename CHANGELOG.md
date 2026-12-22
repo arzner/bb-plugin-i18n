@@ -21,11 +21,13 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   (`agentToolDescription`, `as: registerTool.description`): the
   `description` of `agents.registerTool({ … })` in a plugin's server, as a
   literal, as a template whose every slot names a string constant of the
-  bundle (spelled out, `stringConstants`, now shared with bb's server's
-  lifecycle messages; a name that a minified bundle also binds to a class or
-  a function expression is no constant), or as the name of such a constant,
-  up to 1400 characters (`MAX_TOOL_DESCRIPTION_LENGTH`) and without the
-  markup and paragraph filters. Nothing else changes: the bb 0.52.0
+  bundle (spelled out slot by slot, so a literal "{}" stays text;
+  `stringConstants`, now shared with bb's server's lifecycle messages: a
+  name that a minified bundle also binds to a class or a function
+  expression, or that a loop or `++`/`--` assigns, is no constant), or as
+  the name of such a constant, up to 1400 characters
+  (`MAX_TOOL_DESCRIPTION_LENGTH`) and without the markup and paragraph
+  filters; a host daemon's bundle is not read so. Nothing else changes: the bb 0.52.0
   snapshot gains the 6 descriptions it did not have (7191 strings), the 6
   it had are filed under the new `as`, and the templates of
   `bb_mcp_add_connection` and `bb_mcp_import_connections` leave the

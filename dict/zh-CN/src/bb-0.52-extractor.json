@@ -51,7 +51,7 @@
  },
  {
   "en": "Ask the person to sign in to an MCP connection that needs an OAuth sign-in (a call failed with \"needs you to sign in\"). bb shows them a sign-in card in this thread; the result (signed in, or declined) arrives later as a message.",
-  "zh-CN": "请用户登录需要 OAuth 登录的 MCP 连接（某次调用因 \"needs you to sign in\" 失败）。bb 会在此对话中向用户显示登录卡片；结果（已登录或已拒绝）稍后以消息形式送达。",
+  "zh-CN": "请用户登录需要 OAuth 登录的 MCP 连接（某次调用因“needs you to sign in”失败）。bb 会在此对话中向用户显示登录卡片；结果（已登录或已拒绝）稍后以消息形式送达。",
   "context": "plugin:mcp-gateway/server · registerTool.description (the agent tool bb_mcp_sign_in, shown under Capabilities on the plugin's page, #342)"
  },
  {
@@ -81,7 +81,7 @@
  },
  {
   "en": "Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.",
-  "zh-CN": "执行一个以确定性方式编排多个子智能体的工作流脚本。工作流在后台运行——此工具会立即返回运行 ID 和 `previewDirective`。调用成功后，智能体会将该指令块单独成行输出恰好一次（不放在代码块中），让 BB 在聊天中实时显示进度。完成通知会发送到发起工作流的对话。`bb workflows status <run-id>` 提供简要摘要。如需详细历史，将 `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` 的一页有限的 JSONL 重定向到所选机器上的文件（没有机器的对话没有 `$BB_THREAD_STORAGE`），然后用常规文件系统工具查看该文件。",
+  "zh-CN": "执行一个以确定性方式编排多个子智能体的工作流脚本。工作流在后台运行——此工具会立即返回运行 ID 和 `previewDirective`。调用成功后，智能体会将该指令块单独成行输出恰好一次（不放在代码块中），让 BB 在聊天中实时显示进度。完成通知会发送到发起工作流的对话。`bb workflows status <run-id>` 提供简要摘要。如需详细历史，将 `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` 的一页有限的 JSONL 重定向到所选机器上的文件（没有主机的对话没有 `$BB_THREAD_STORAGE`），然后用常规文件系统工具查看该文件。",
   "context": "plugin:workflows/server · registerTool.description (the agent tool bb_workflow_run, shown under Capabilities on the plugin's page, #342)"
  },
  {

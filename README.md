@@ -1174,10 +1174,13 @@ Capabilities, each with its description ("Show full description" past 180
 characters). It is read as the literal, as a template whose every slot names
 a string constant of the bundle, spelled out as for bb's server
 (mcp-gateway's `bb_mcp_add_connection` and `bb_mcp_import_connections`
-share a sentence that way), or as the name of such a constant
-(ask-user-question's), up to 1400 characters (`MAX_TOOL_DESCRIPTION_LENGTH`;
-ask-user-question's is 1328) and without the markup and paragraph filters of
-other strings: `<connection>__<tool>`, `{"value": ...}` and a list in
+share a sentence that way; a literal `{}` in the text stays text), or as
+the name of such a constant (ask-user-question's); a name the bundle binds
+or assigns again anywhere (a parameter, a class, a loop's variable, `++`)
+is no constant. A host daemon has no `agents.registerTool`, so only a
+plugin's server is read so. The description is read up to 1400 characters
+(`MAX_TOOL_DESCRIPTION_LENGTH`; ask-user-question's is 1328) and without the
+markup and paragraph filters of other strings: `<connection>__<tool>`, `{"value": ...}` and a list in
 Markdown are part of such a text. Only that rule reads past 600 characters,
 so nothing else comes in with it. A test fails until every language
 translates every one of them (12 in bb 0.52.0: mcp-gateway's nine,

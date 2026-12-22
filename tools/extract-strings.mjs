@@ -720,7 +720,8 @@ export const AGENT_TOOL_DESCRIPTION = "registerTool.description";
  * - a name of one of `constants` (ask-user-question's `description: S`).
  *
  * A template with any other slot is a template (`templateOf`), read as
- * before. The MCP SDK's `server.registerTool(name, { description })` of the
+ * before. Only a plugin's server is read so (`extractFrom`): the SDK gives
+ * `agents.registerTool` to the server, not to a host daemon. The MCP SDK's `server.registerTool(name, { description })` of the
  * mcp plugin registers a tool of bb's own MCP server for an outside agent,
  * which no plugin page lists: its callee is no `agents.registerTool`.
  */
@@ -737,8 +738,14 @@ export function agentToolDescription(node, constants) {
     return null;
   if (ts.isStringLiteralLike(node)) return node.text;
   if (ts.isIdentifier(node)) return constants?.get(node.text) ?? null;
-  const template = templateOf(node, constants);
-  return template === null || template.shape.includes(SLOT) ? null : template.raw;
+  // Spelled out slot by slot: a literal "{}" in the text (an example of
+  // JSON) or a constant's value is text, not a slot.
+  let text = node.head.text;
+  for (const span of node.templateSpans) {
+    if (!ts.isIdentifier(span.expression) || !constants?.has(span.expression.text)) return null;
+    text += constants.get(span.expression.text) + span.literal.text;
+  }
+  return text;
 }
 
 /**
@@ -833,30 +840,36 @@ export function serverLifecycle(file) {
 export function stringConstants(file) {
   const declared = new Map();
   const constants = new Map();
+  // A name assigned after its declaration is no constant: the target of
+  // `=`, `+=`, …, also inside a destructuring target (`({ prefix: PREFIX }
+  // = config)`), of a loop that declares nothing (`for (d of list)`, `for
+  // ([d] in object)`) and of `++` or `--`.
+  const assigned = (target) => {
+    if (ts.isIdentifier(target)) declared.set(target.text, (declared.get(target.text) ?? 0) + 1);
+    else if (ts.isParenthesizedExpression(target)) assigned(target.expression);
+    else if (ts.isArrayLiteralExpression(target)) target.elements.forEach(assigned);
+    else if (ts.isSpreadElement(target) || ts.isSpreadAssignment(target)) assigned(target.expression);
+    else if (ts.isObjectLiteralExpression(target))
+      for (const property of target.properties) {
+        if (ts.isPropertyAssignment(property)) assigned(property.initializer);
+        else if (ts.isShorthandPropertyAssignment(property)) assigned(property.name);
+        else if (ts.isSpreadAssignment(property)) assigned(property.expression);
+      }
+    else if (ts.isBinaryExpression(target) && target.operatorToken.kind === ts.SyntaxKind.EqualsToken)
+      assigned(target.left);
+  };
+  const STEPS = [ts.SyntaxKind.PlusPlusToken, ts.SyntaxKind.MinusMinusToken];
   const visit = (node) => {
-    // A name assigned after its declaration (`=`, `+=`, …, also inside a
-    // destructuring target, `({ prefix: PREFIX } = config)`) is no constant.
     if (
       ts.isBinaryExpression(node) &&
       node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
       node.operatorToken.kind <= ts.SyntaxKind.LastAssignment
-    ) {
-      const assigned = (target) => {
-        if (ts.isIdentifier(target)) declared.set(target.text, (declared.get(target.text) ?? 0) + 1);
-        else if (ts.isParenthesizedExpression(target)) assigned(target.expression);
-        else if (ts.isArrayLiteralExpression(target)) target.elements.forEach(assigned);
-        else if (ts.isSpreadElement(target) || ts.isSpreadAssignment(target)) assigned(target.expression);
-        else if (ts.isObjectLiteralExpression(target))
-          for (const property of target.properties) {
-            if (ts.isPropertyAssignment(property)) assigned(property.initializer);
-            else if (ts.isShorthandPropertyAssignment(property)) assigned(property.name);
-            else if (ts.isSpreadAssignment(property)) assigned(property.expression);
-          }
-        else if (ts.isBinaryExpression(target) && target.operatorToken.kind === ts.SyntaxKind.EqualsToken)
-          assigned(target.left);
-      };
+    )
       assigned(node.left);
-    }
+    else if ((ts.isForOfStatement(node) || ts.isForInStatement(node)) && !ts.isVariableDeclarationList(node.initializer))
+      assigned(node.initializer);
+    else if ((ts.isPrefixUnaryExpression(node) || ts.isPostfixUnaryExpression(node)) && STEPS.includes(node.operator))
+      assigned(node.operand);
     if (
       (ts.isVariableDeclaration(node) ||
         ts.isParameter(node) ||
@@ -1029,14 +1042,17 @@ function extractFrom(bundle, found, templates) {
   // template in dict/<lang>/patterns.json (the Links hint of #79, "Delete 3
   // threads?"), and the list of shapes shows what a release added (#198).
   const lifecycle = kind === "server" ? serverLifecycle(file) : null;
-  // A plugin backend's string constants, read for its agent tools'
-  // descriptions only: its other templates keep their slots.
-  const constants = kind === "backend" ? stringConstants(file) : null;
+  // A plugin's server (its entry and the chunks it imports) registers its
+  // agent tools; a host daemon or a worker has no `agents.registerTool`.
+  // The server's string constants are read for those descriptions only:
+  // its other templates keep their slots.
+  const pluginServer = kind === "backend" && bundle.where.endsWith("/server");
+  const constants = pluginServer ? stringConstants(file) : null;
   const visit = (node) => {
     // An agent tool's description, filed as `registerTool.description`
     // (#342), not under the property's name: a test requires it in every
     // language.
-    const tool = kind === "backend" ? agentToolDescription(node, constants) : null;
+    const tool = pluginServer ? agentToolDescription(node, constants) : null;
     if (tool !== null) {
       if (isToolDescriptionText(tool)) record(found, tool, bundle.where, AGENT_TOOL_DESCRIPTION);
       ts.forEachChild(node, visit);

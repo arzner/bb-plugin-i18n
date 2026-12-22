@@ -51,7 +51,7 @@
  },
  {
   "en": "Ask the person to sign in to an MCP connection that needs an OAuth sign-in (a call failed with \"needs you to sign in\"). bb shows them a sign-in card in this thread; the result (signed in, or declined) arrives later as a message.",
-  "zh-TW": "請使用者登入需要 OAuth 登入的 MCP 連線（某次呼叫因 \"needs you to sign in\" 而失敗）。bb 會在此對話中向使用者顯示登入卡片；結果（已登入或已拒絕）稍後會以訊息送達。",
+  "zh-TW": "請使用者登入需要 OAuth 登入的 MCP 連線（某次呼叫因「needs you to sign in」而失敗）。bb 會在此對話中向使用者顯示登入卡片；結果（已登入或已拒絕）稍後會以訊息送達。",
   "context": "plugin:mcp-gateway/server · registerTool.description (the agent tool bb_mcp_sign_in, shown under Capabilities on the plugin's page, #342)"
  },
  {
@@ -81,7 +81,7 @@
  },
  {
   "en": "Execute a workflow script that orchestrates multiple subagents deterministically. Workflows run in the background — this tool returns immediately with a run ID and a `previewDirective`. After a successful call, emit that directive exactly once on its own line (not in a code fence) so BB renders live progress in chat. A completion notification is sent to the origin thread. Use `bb workflows status <run-id>` for a compact summary. For detailed history, redirect a bounded JSONL page from `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` into a file on a selected machine (hostless threads have no `$BB_THREAD_STORAGE`), then inspect the file with normal filesystem tools.",
-  "zh-TW": "執行一個以確定性方式協調多個子代理程式的工作流程指令碼。工作流程在背景執行——此工具會立即傳回執行 ID 和 `previewDirective`。呼叫成功後，代理程式會將該指令區塊單獨成行輸出恰好一次（不放在程式碼區塊中），讓 BB 在聊天中即時顯示進度。完成通知會傳送到發起工作流程的對話。`bb workflows status <run-id>` 提供簡要摘要。如需詳細歷程記錄，將 `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` 的一頁有上限的 JSONL 重新導向到所選機器上的檔案（沒有機器的對話沒有 `$BB_THREAD_STORAGE`），然後用一般的檔案系統工具檢視該檔案。",
+  "zh-TW": "執行一個以確定性方式協調多個子代理程式的工作流程指令碼。工作流程在背景執行——此工具會立即傳回執行 ID 和 `previewDirective`。呼叫成功後，代理程式會將該指令區塊單獨成行輸出恰好一次（不放在程式碼區塊中），讓 BB 在聊天中即時顯示進度。完成通知會傳送到發起工作流程的對話。`bb workflows status <run-id>` 提供簡要摘要。如需詳細歷程記錄，將 `bb workflows history <run-id> --cursor <call-index> --limit <1-100>` 的一頁有上限的 JSONL 重新導向到所選機器上的檔案（沒有主機的對話沒有 `$BB_THREAD_STORAGE`），然後用一般的檔案系統工具檢視該檔案。",
   "context": "plugin:workflows/server · registerTool.description (the agent tool bb_workflow_run, shown under Capabilities on the plugin's page, #342)"
  },
  {

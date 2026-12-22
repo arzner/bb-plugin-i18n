@@ -154,10 +154,10 @@ describe("importsOf", () => {
   });
 });
 
-/** bb harness's description of "Compact a resting thread above this many tokens" (bb 0.52.0). */
 /** An agent tool's description of exactly `length` characters, with a placeholder (#342). */
 const TOOL_TEXT = (length) => "Call <connection>__<tool> by its full name. ".repeat(40).slice(0, length - 1) + ".";
 
+/** bb harness's description of "Compact a resting thread above this many tokens" (bb 0.52.0). */
 const IDLE_COMPACTION =
   "A thread whose last request was at least this large is summarized about ten minutes after its last answer, " +
   "while the provider still has it in its cache, so that its next message starts from a small context. Only with " +
@@ -383,7 +383,17 @@ describe("extract", () => {
         'var vy="Reassigned sentence.";vy="Other sentence.";',
         'var vz="Class sentence.";function k(){class vz{}return vz}',
         'var vf="Function sentence.";var g=function vf(){};',
+        'var vq="OK",vb="{}";',
+        'var vd="Looped sentence.";var ve="Destructured loop sentence.";var vi="Counted sentence.";',
         "function register(e){",
+        // A literal "{}" in the text, or a constant's value, is text, not a slot.
+        "e.agents.registerTool({name:`bb_x_json`,description:`Send {} then ${vq}.`});",
+        "e.agents.registerTool({name:`bb_x_brace`,description:`Pass ${vb} for none.`});",
+        "e.agents.registerTool({name:`bb_x_mixed`,description:`Send {} with ${vq} and ${n}.`});",
+        // A name a loop or `++` assigns again is no constant.
+        'for(vd of list)e.agents.registerTool({name:"bb_x_loop",description:vd});',
+        "for([ve] in table);e.agents.registerTool({name:`bb_x_in`,description:`Before ${ve} after.`});",
+        'vi++;e.agents.registerTool({name:"bb_x_count",description:vi});',
         "e.agents.registerTool({name:`bb_x_add`,description:`Ask the person to add a server. ${vw} The result arrives later as a message.`,parameters:p});",
         'e.agents.registerTool({name:"bb_x_call",description:"Call a tool by its full name (<connection>__<tool>)."});',
         "e.agents.registerTool({name:`bb_x_result`,description:'Return your response with {\"value\": ...} once.'});",
@@ -405,6 +415,12 @@ describe("extract", () => {
         't.registerTool("run",{title:"Control bb",description:"Run a JavaScript snippet on the bb server."});',
         "}",
       ].join("\n"),
+    );
+    // A host daemon has no `agents.registerTool`: a plain description there.
+    file(
+      "server/dist/builtin-plugins/mcp-gateway/dist/host.js",
+      'var vh="Host constant.";e.agents.registerTool({name:"bb_x_host",description:"Host tool description."});' +
+        "e.agents.registerTool({name:`bb_x_host_json`,description:`Host sends {} then ${vh}.`});",
     );
     file(
       "server/dist/builtin-plugins/ask-user-question/dist/server.js",
@@ -625,6 +641,8 @@ describe("extract", () => {
       "Wide tool description.",
       "Narrow tool description.",
       "Bare agents tool description.",
+      "Send {} then OK.",
+      "Pass {} for none.",
       TOOL_TEXT(MAX_TOOL_DESCRIPTION_LENGTH),
     ]) {
       expect(byText.get(text), text).toEqual({ en: text, where: ["plugin:mcp-gateway/server"], as: TOOL });
@@ -634,10 +652,22 @@ describe("extract", () => {
     const ask = 'Use this tool only when you are blocked. Usage notes: - Users can always select "Other"';
     expect(byText.get(ask)).toEqual({ en: ask, where: ["plugin:ask-user-question/server"], as: TOOL });
     expect(byText.has(TOOL_TEXT(MAX_TOOL_DESCRIPTION_LENGTH + 1))).toBe(false);
-    // The constant itself is no description; a name that is no constant reads nothing.
-    for (const absent of ["By default it is for every thread in every project.", "Shadowed sentence.", "Class sentence.", "Function sentence."]) {
+    // The constant itself is no description; a name that is no constant
+    // (bound again, or assigned by a loop or `++`) reads nothing.
+    for (const absent of [
+      "By default it is for every thread in every project.",
+      "Shadowed sentence.",
+      "Class sentence.",
+      "Function sentence.",
+      "Looped sentence.",
+      "Counted sentence.",
+      "Host sends {} then Host constant.",
+    ]) {
       expect(byText.has(absent), absent).toBe(false);
     }
+    expect([...byText.keys()].some((text) => text.startsWith("Send {} with"))).toBe(false);
+    // A host daemon's description is a plain one, read by the filters of other strings.
+    expect(byText.get("Host tool description.")).toEqual({ en: "Host tool description.", where: ["plugin:mcp-gateway/host"], as: ["description"] });
     // Another argument, another registry, the MCP SDK's tool: a plain description.
     for (const text of ["Second argument description.", "Other registry description.", "Run a JavaScript snippet on the bb server."]) {
       expect(byText.get(text)?.as, text).toEqual(["description"]);
@@ -651,10 +681,13 @@ describe("extract", () => {
       "Before it. {} After it.",
       "Before a class. {} After a class.",
       "Before a function. {} After a function.",
+      "Before {} after.",
     ]) {
       expect(shapes.get(shape), shape).toEqual({ shape, where: ["plugin:mcp-gateway/server"], as: ["description"] });
     }
     expect([...shapes.keys()].some((shape) => shape.startsWith("Ask the person to add a server."))).toBe(false);
+    // Spelled out, a constant "{}" is no slot of a template.
+    expect([...shapes.keys()].some((shape) => shape.startsWith("Pass {} for none") || shape.startsWith("Send {}"))).toBe(false);
   });
 
   it("skips class names, comparisons, templates, vendors and backend noise", () => {
@@ -899,8 +932,11 @@ describe("extract", () => {
     ]) {
       expect(shapes, absent).not.toContain(absent);
     }
-    // Never among the strings, never a string among them.
-    const strings = extract(dir).map((entry) => entry.en);
+    // Never among the strings, never a string among them. An agent tool's
+    // description may hold a literal "{}" (#342): it is spelled out, no slot.
+    const strings = extract(dir)
+      .filter((entry) => !entry.as.includes("registerTool.description"))
+      .map((entry) => entry.en);
     expect(strings.filter((text) => text.includes("{}") || /processors|ready/.test(text))).toEqual([]);
     expect(shapes.every((shape) => shape.includes("{}"))).toBe(true);
     expect(shapes).toEqual([...shapes].sort());
