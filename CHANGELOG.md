@@ -32,12 +32,16 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   (`ROUTE_STEPS` `screen`): beside the catalog on a desktop, and in the
   phone layout, where they open as a shelf, a dialog that is no longer
   taken for one covering the screen. The check waits for the Capabilities
-  and opens every "Show full description" first. A panel tab's title and
-  the category link in a plugin's details, which bb cuts by design, are
-  not held to the English length (`UNCLIPPED_SELECTOR`).
+  and opens every "Show full description" first; the labels it expects
+  there are looked for inside the details. Two labels of the details that
+  bb cuts by design, the panel tab's title and the category link, are not
+  held to the English length (`UNCLIPPED_SELECTOR`).
 - Account Pooler's description is shorter in ru, uk, es, pt-BR and ja, so
-  that it fits the one line of its card under "More from this author" on
-  a plugin's page (es and pt-BR now say "pools", as their glossaries do).
+  that on a desktop it fits the one line of its card under "More from this
+  author" on a plugin's page, as the English does (es and pt-BR now say
+  "pools", as their glossaries do).
+- The command summaries that were translated already follow the new
+  glossary row: MCP connections' is an infinitive in ru, uk, es and pt-BR.
 
 ## 0.12.87 (bb 0.52.0)
 

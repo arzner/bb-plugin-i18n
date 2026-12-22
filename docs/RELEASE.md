@@ -716,9 +716,10 @@ drawer and a thread's long-press menu). Both follow the same rules:
 - **Clipped labels**: shorten the translation and run the check again. A
   label counts as clipped only where its English text would have fitted. The
   page header of the phone layout is not checked for clipping: bb cuts its
-  breadcrumb with an ellipsis by design. Nor, in any layout, are a panel
-  tab's title (whole in its tooltip) and the category link in a plugin's
-  details, which bb lets give way first (`UNCLIPPED_SELECTOR`, #363).
+  breadcrumb with an ellipsis by design. Nor, in any layout, are two labels
+  of a plugin's details: its panel tab's title (whole in its tooltip) and
+  its category link, which bb lets give way first (`UNCLIPPED_SELECTOR`,
+  #363).
 - **English strings left**: translate what is a whole interface string in the
   snapshot. A label with a number or a name ("2 files") gets a template
   (`patterns.json`), a sentence bb splits into several text nodes a row

@@ -31,7 +31,7 @@
  },
  {
   "en": "Discover and safely sync Docs vaults",
-  "es": "Descubrir y sincronizar de forma segura las bóvedas de Documentos",
+  "es": "Descubrir y sincronizar de forma segura las bóvedas de «Documentos»",
   "context": "plugin:docs/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
  },
  {

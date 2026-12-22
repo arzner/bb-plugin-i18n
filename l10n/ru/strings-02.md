@@ -161,7 +161,7 @@
 | Connect an MCP server once. Every agent in bb can use its tools. | Подключи MCP-сервер один раз. Его инструментами сможет пользоваться любой агент в bb. | plugin mcp-gateway (description) | `src/bb-0.52-01.json` |
 | Connect an MCP server to bb once and its tools are there for agents. Manage connections with bb mcp-gateway; header values such as API keys are stored encrypted on this server and are never shown again. | Подключи MCP-сервер к bb один раз, и его инструменты станут доступны агентам. Подключениями управляет bb mcp-gateway; значения заголовков, например API-ключи, хранятся на этом сервере в зашифрованном виде и больше не показываются. | SettingsView (description) | `src/bb-0.52-01.json` |
 | Connect another bb | Подключить другой bb |  | `src/wave2-02.json` |
-| Connect MCP servers to bb once and use them from every agent | Подключи MCP-серверы к bb один раз и используй их из любого агента | plugin mcp-gateway (cli.register.summary) | `src/bb-0.52-02.json` |
+| Connect MCP servers to bb once and use them from every agent | Подключать MCP-серверы к bb один раз и использовать их из любого агента | plugin mcp-gateway (cli.register.summary) | `src/bb-0.52-02.json` |
 | Connect MCP servers to bb once and use them from every agent. | Подключи MCP-серверы к bb один раз и используй их из любого агента. | marketplace, plugin mcp-gateway (description, manifest.description) | `src/bb-0.52-01.json` |
 | Connect Tailscale | Подключить Tailscale | plugin tailscale (title) | `src/bb-0.51.json` |
 | Connect this browser to bb on this device so it can discover installed editors. bb only contacts the local helper after you choose Enable; your browser may ask for local network access. | Подключи этот браузер к bb на этом устройстве, чтобы тот мог находить установленные редакторы. bb обращается к локальному хелперу только после того, как ты выберешь «Включить»; браузер может запросить доступ к локальной сети. | SettingsView (text) | `src/wave2-08.json` |
@@ -679,7 +679,7 @@
 | Disconnecting forgets this bb's credential. | При отключении удаляются учётные данные этого bb. |  | `src/wave2-05.json` |
 | Disconnect… | Отвязать… |  | `src/wave2-08.json` |
 | Discord | *same as English* | SettingsView, thread-detail (label, title) | `src/wave2-05.json` |
-| Discover and safely sync Docs vaults | Находить хранилища документации и безопасно синхронизировать их | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Discover and safely sync Docs vaults | Находить хранилища плагина «Документация» и безопасно синхронизировать их | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Discover CLI commands contributed by installed BB plugins and their invocation paths. | Обнаружение команд CLI, добавленных установленными плагинами BB, и путей их вызова. |  | `src/wave6.json` |
 | Discover plugins for bb. Install one, or describe your own and build it from a prompt. | Находи плагины для bb. Установи готовый или опиши свой и собери его по промпту. | plugins-collection-copy (text) | `src/bb-0.50.json` |
 | Discoverable RPCs — experimental. | Обнаруживаемые RPC — экспериментально. |  | `src/wave6.json` |

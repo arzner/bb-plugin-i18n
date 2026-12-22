@@ -804,6 +804,9 @@ describe("extract", () => {
     ["a".repeat(MAX_LENGTH - 2) + "bc", true],
     ["a".repeat(MAX_LENGTH) + "b", false],
     ["Two\nlines", false],
+    ["Two\rlines", false],
+    ["Two\u2028lines", false],
+    ["Two\u2029paragraphs", false],
     ["x", false],
     ["#, @", false],
   ])("isPlaceLineText(%j) is %j", (text, expected) => {
@@ -1048,7 +1051,7 @@ describe("extract", () => {
       "Spawn {} failed badly",
       "Orphan {} title", // a chunk no entry loads
       "Setting up {} on machine", // an environment's status, not a machine's
-      "Server {} label", // bb's server: lifecycle messages and built-in commands only
+      "Server {} label", // bb's server: lifecycle messages, built-in commands and capability details only
     ]) {
       expect(shapes, absent).not.toContain(absent);
     }

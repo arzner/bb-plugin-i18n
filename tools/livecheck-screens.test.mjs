@@ -717,19 +717,32 @@ describe("PLUGIN_DETAILS and FULL_DESCRIPTION (#363)", () => {
 });
 
 describe("UNCLIPPED_SELECTOR (#363)", () => {
-  it("leaves a panel tab's title and a plugin's category link to bb's ellipsis, nothing else", () => {
-    const { document } = new JSDOM(`<!doctype html><body>
-      <div data-tab-pill=""><span id="tab" class="truncate" title="Fluxos de trabalho">Fluxos de trabalho</span></div>
-      <span class="flex min-w-0 items-center gap-2"><span id="publisher" class="min-w-0 truncate">BB Official</span>
-        <span class="flex min-w-0 shrink-[100] items-center gap-1">
-          <a id="category" href="/extensions/plugins?shelf=category%3Atasks-and-workflows" class="min-w-0 truncate">Aufgaben &amp; Workflows</a></span></span>
-      <a id="other" href="/extensions/plugins?shelf=new">Neu</a>
+  // A plugin's details in either layout, and the catalog beside them.
+  const page = (root) =>
+    new JSDOM(`<!doctype html><body>
+      <main>
+        <div data-tab-pill=""><span id="catalog-tab" class="truncate" title="Plugins">Plugins</span></div>
+        <a id="view-all" href="/extensions/plugins?shelf=category%3Atasks-and-workflows">Alle anzeigen</a>
+      </main>
+      ${root}
+        <div data-tab-pill=""><button id="close" aria-label="Schließen"></button><span id="tab" class="truncate" title="Fluxos de trabalho">Fluxos de trabalho</span></div>
+        <span class="flex min-w-0 items-center gap-2"><span id="publisher" class="min-w-0 truncate">BB Official</span>
+          <span class="flex min-w-0 shrink-[100] items-center gap-1">
+            <a id="category" href="/extensions/plugins?shelf=category%3Atasks-and-workflows" class="min-w-0 truncate">Aufgaben &amp; Workflows</a></span></span>
+        <a id="other" href="/extensions/plugins?shelf=new">Neu</a>
+      </div>
       <div data-testid="app-page-header-content-row"><span id="crumb">Plugins</span></div>
-    </body>`).window;
-    const off = (selector) => ["tab", "category", "publisher", "other", "crumb"].filter((id) => document.getElementById(id).closest(selector));
-    expect(off(UNCLIPPED_SELECTOR)).toEqual(["tab", "category"]);
-    expect(off(unclippedIn(false))).toEqual(["tab", "category"]);
-    expect(off(unclippedIn(true))).toEqual(["tab", "category", "crumb"]);
+    </body>`).window.document;
+  const ids = ["catalog-tab", "view-all", "close", "tab", "category", "publisher", "other", "crumb"];
+
+  it("leaves the details' tab title and category link to bb's ellipsis, nothing else", () => {
+    for (const root of ['<div id="thread-detail-secondary-panel">', '<div role="dialog" data-testid="secondary-panel-shelf">']) {
+      const document = page(root);
+      const off = (selector) => ids.filter((id) => document.getElementById(id).closest(selector));
+      expect(off(UNCLIPPED_SELECTOR)).toEqual(["tab", "category"]);
+      expect(off(unclippedIn(false))).toEqual(["tab", "category"]);
+      expect(off(unclippedIn(true))).toEqual(["tab", "category", "crumb"]);
+    }
     expect(unclippedIn(true)).toContain(PHONE_HEADER_SELECTOR);
   });
 });

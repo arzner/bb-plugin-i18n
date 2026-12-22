@@ -245,7 +245,7 @@
  },
  {
   "en": "Connect MCP servers to bb once and use them from every agent",
-  "ru": "Подключи MCP-серверы к bb один раз и используй их из любого агента"
+  "ru": "Подключать MCP-серверы к bb один раз и использовать их из любого агента"
  },
  {
   "en": "Connect a remote MCP server",

@@ -31,7 +31,7 @@
  },
  {
   "en": "Discover and safely sync Docs vaults",
-  "uk": "Знаходити сховища документів і безпечно синхронізувати їх",
+  "uk": "Знаходити сховища плагіна «Документи» й безпечно синхронізувати їх",
   "context": "plugin:docs/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
  },
  {
@@ -91,7 +91,7 @@
  },
  {
   "en": "Reach this bb privately at https://<machine>.<tailnet>.ts.net through Tailscale Serve",
-  "uk": "Приватний доступ до цього bb за адресою https://<machine>.<tailnet>.ts.net через Tailscale Serve",
+  "uk": "Приватно відкривати цей bb за адресою https://<machine>.<tailnet>.ts.net через Tailscale Serve",
   "context": "plugin:tailscale/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
  },
  {

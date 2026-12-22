@@ -282,7 +282,7 @@
 | Discard your edits and load the latest saved file | Descarta tus ediciones y carga el último archivo guardado | plugin monaco-editor (title) | `src/bb-0.51-08.json` |
 | Disconnected | Desconectado | SettingsView (text) | `src/bb-0.51-02.json` |
 | Discord | *kept in English on purpose* | SettingsView, thread-detail (label, title) | `src/bb-0.51-02.json` |
-| Discover and safely sync Docs vaults | Descubrir y sincronizar de forma segura las bóvedas de Documentos | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Discover and safely sync Docs vaults | Descubrir y sincronizar de forma segura las bóvedas de «Documentos» | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Discover plugins for bb. Install one, or describe your own and build it from a prompt. | Descubre plugins para bb. Instala uno o describe el tuyo y créalo a partir de un prompt. | plugins-collection-copy (text) | `src/bb-0.51-02.json` |
 | Discovered from | Descubierto en | plugin skills (prefix) | `src/bb-0.51-02.json` |
 | Disk space: | *kept in English on purpose* | plugin storage-retention (text) | `src/bb-0.51-08.json` |

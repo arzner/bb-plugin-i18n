@@ -252,7 +252,7 @@
 | Re-pair | Повторить сопряжение |  | `src/wave2-06.json` |
 | Reach machines over several routes | Связь с машинами по нескольким маршрутам |  | `src/bb-0.51.json` |
 | Reach this bb at its next address (beta) | Доступ к этому bb по адресу next (бета) |  | `src/bb-0.50-plugins.json` |
-| Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve | Приватный доступ к этому bb по адресу https://\<machine\>.\<tailnet\>.ts.net через Tailscale Serve | plugin tailscale (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve | Приватно открывать этот bb по адресу https://\<machine\>.\<tailnet\>.ts.net через Tailscale Serve | plugin tailscale (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | Приватный доступ к этому bb по адресу https://\<machine\>.\<tailnet\>.ts.net через Tailscale Serve, настройка в один клик. | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51.json` |
 | Reachable on your tailnet | Доступен в твоём tailnet | plugin tailscale (title) | `src/bb-0.51.json` |
 | Reaches a different bb server | Ведёт на другой сервер bb | plugin tailscale (title) | `src/bb-0.51.json` |

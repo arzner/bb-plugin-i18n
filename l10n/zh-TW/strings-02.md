@@ -284,7 +284,7 @@
 | Discard your edits and load the latest saved file | 捨棄你的編輯並載入最近儲存的檔案 | plugin monaco-editor (title) | `src/bb-0.51-08.json` |
 | Disconnected | 已中斷連線 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Discord | *kept in English on purpose* | SettingsView, thread-detail (label, title) | `src/bb-0.51-02.json` |
-| Discover and safely sync Docs vaults | 探索並安全同步文件保管庫 | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Discover and safely sync Docs vaults | 探索並安全同步「文件」的保存庫 | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Discover plugins for bb. Install one, or describe your own and build it from a prompt. | 探索適用於 bb 的外掛。安裝一個，或描述你自己的外掛並透過提示詞建置它。 | plugins-collection-copy (text) | `src/bb-0.51-02.json` |
 | Discovered from | 發現自 | plugin skills (prefix) | `src/bb-0.51-02.json` |
 | Disk space: | 磁碟空間： | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -483,7 +483,7 @@
 | Exporting server data | 正在匯出伺服器資料 | server-move (text) | `src/bb-0.51-02.json` |
 | Expose | 公開 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Expose a port | 公開連接埠 | plugin connect (text) | `src/bb-0.52-04.json` |
-| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | 此 bb 登入你的 bb 帳號後，透過 https://\<handle\>.getbb.app 公開存取 | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | 此 bb 登入你的 bb 帳號後，即可透過 https://\<handle\>.getbb.app 存取 | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Extensions Page and Plugin Marketplaces | 擴充功能頁面和外掛市集 | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Extra High | 極高 | plugin provider-claude-code, plugin provider-codex, plugin provider-pi +1 (label, xhigh) | `src/bb-0.51-02.json` |
 | Extra high | 超高 | plugin bb-harness (label) | `src/bb-0.52-02.json` |

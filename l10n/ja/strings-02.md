@@ -317,7 +317,7 @@
 | Discard your edits and load the latest saved file | 編集内容を破棄して、最後に保存されたファイルを読み込む | plugin monaco-editor (title) | `src/bb-0.51-07.json` |
 | Disconnected | 切断 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Discord | *kept in English on purpose* | SettingsView, thread-detail (label, title) | `src/bb-0.51-02.json` |
-| Discover and safely sync Docs vaults | ドキュメントの保管庫を検出し、安全に同期 | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Discover and safely sync Docs vaults | 「ドキュメント」の保管庫を検出し、安全に同期 | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Discover plugins for bb. Install one, or describe your own and build it from a prompt. | bb のプラグインを探しましょう。インストールするか、作りたいプラグインを説明してプロンプトから作成できます。 | plugins-collection-copy (text) | `src/bb-0.51-02.json` |
 | Discovered from | 検出元： | plugin skills (prefix) | `src/bb-0.51-02.json` |
 | Disk space: | *kept in English on purpose* | plugin storage-retention (text) | `src/bb-0.51-07.json` |
@@ -516,7 +516,7 @@
 | Exporting server data | サーバーのデータをエクスポートしています | server-move (text) | `src/bb-0.51-02.json` |
 | Expose | 公開 | plugin connect (text) | `src/bb-0.52-03.json` |
 | Expose a port | ポートを公開 | plugin connect (text) | `src/bb-0.52-03.json` |
-| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | この bb が bb アカウントにサインインしたら、https://\<handle\>.getbb.app で公開 | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | この bb が bb アカウントにサインインしたら、https://\<handle\>.getbb.app で接続できるようにする | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Extensions Page and Plugin Marketplaces | 拡張機能ページとプラグインマーケットプレイス | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Extra High | 最高 | plugin provider-claude-code, plugin provider-codex, plugin provider-pi +1 (label, xhigh) | `src/bb-0.51-02.json` |
 | Extra high | 非常に高い | plugin bb-harness (label) | `src/bb-0.52-02.json` |

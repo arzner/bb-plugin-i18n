@@ -94,8 +94,9 @@ export const FULL_DESCRIPTION = inside(PLUGIN_DETAILS, 'button[aria-expanded="fa
  *   screen without a label is a problem.
  * - `expand`: collapsed sections opened before the route is scored (a
  *   selector of their triggers), so their labels count with the screen.
- * - `shows`: labels that must be on the screen once it settled and is
- *   expanded, so an empty section is a problem and not a pass; `seeded`:
+ * - `shows`: labels that must be on the screen (inside `screen`, where the
+ *   route has one) once it settled and is expanded, so an empty section is
+ *   a problem and not a pass; `seeded`:
  *   the same for what the check's own throwaway bb was given in setup (not
  *   on a bb given with --base).
  * - `selects`: single-select menus, each found by its trigger's
@@ -147,7 +148,8 @@ export const ROUTE_STEPS = Object.freeze({
   }),
   "/plugins/agent-annotations": Object.freeze({
     screen: PLUGIN_DETAILS,
-    shows: Object.freeze(["Capabilities", "Skill this plugin adds to your agents"]),
+    // The mention provider's row: its label, beside "Mentions with @".
+    shows: Object.freeze(["Capabilities", "Skill this plugin adds to your agents", "Browser annotations"]),
   }),
   "/plugins/bb--mcp-gateway": Object.freeze({
     screen: PLUGIN_DETAILS,
@@ -243,18 +245,26 @@ export const PHONE_WIDTH = LAYOUTS.find((layout) => layout.kind === "phone").vie
 export const PHONE_HEADER_SELECTOR = '[data-testid="app-page-header-content-row"]';
 
 /**
- * Labels that bb cuts with an ellipsis by design in every layout, so that a
- * translation there is not held to the English length either (#363):
+ * Labels of a plugin's details (`PLUGIN_DETAILS`) that bb cuts with an
+ * ellipsis by design in every layout, so that a translation there is not
+ * held to the English length either (#363):
  *
- * - a panel tab's title (`[data-tab-pill]`, the plugin's name over its
- *   details in the phone layout's shelf), `truncate`, its whole name in the
- *   tab's `title`;
- * - the category link beside the publisher in a plugin's details
- *   ("Tasks & Workflows", a link to the catalog's shelf of the category),
- *   which bb lets give way first (`shrink-[100]`): at 390 px it cuts the
- *   English publisher "BB Official" too.
+ * - the title of the panel's tab (`[data-tab-pill]`, the plugin's name over
+ *   the phone layout's shelf), `truncate`, its whole name in its `title`;
+ * - the category link beside the publisher ("Tasks & Workflows", a link to
+ *   the catalog's shelf of the category), which bb lets give way first
+ *   (`shrink-[100]`): at 390 px it cuts the English publisher "BB Official"
+ *   too.
+ *
+ * Only inside `PLUGIN_DETAILS` (the secondary panel, which also holds a
+ * thread's panels, whose tab titles bb cuts alike): the catalog's "View
+ * all" of a category links to the same shelf and is held to the English
+ * length as before.
  */
-export const UNCLIPPED_SELECTOR = '[data-tab-pill], a[href*="shelf=category"]';
+export const UNCLIPPED_SELECTOR = [
+  inside(PLUGIN_DETAILS, "[data-tab-pill] .truncate"),
+  inside(PLUGIN_DETAILS, 'a[href*="shelf=category"]'),
+].join(", ");
 
 /** What a layout does not check for clipped labels. */
 export const unclippedIn = (phone) => (phone ? `${PHONE_HEADER_SELECTOR}, ${UNCLIPPED_SELECTOR}` : UNCLIPPED_SELECTOR);

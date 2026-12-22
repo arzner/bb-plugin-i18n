@@ -284,7 +284,7 @@
 | Discard your edits and load the latest saved file | 편집 내용을 버리고 마지막으로 저장된 파일 불러오기 | plugin monaco-editor (title) | `src/bb-0.51-08.json` |
 | Disconnected | 연결 끊김 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Discord | *kept in English on purpose* | SettingsView, thread-detail (label, title) | `src/bb-0.51-02.json` |
-| Discover and safely sync Docs vaults | 문서 보관소 찾기 및 안전하게 동기화 | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Discover and safely sync Docs vaults | ‘문서’ 보관소 찾기 및 안전하게 동기화 | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Discover plugins for bb. Install one, or describe your own and build it from a prompt. | bb용 플러그인을 찾아보세요. 설치하거나, 원하는 플러그인을 설명해 프롬프트로 만들 수 있습니다. | plugins-collection-copy (text) | `src/bb-0.51-02.json` |
 | Discovered from | 발견 위치: | plugin skills (prefix) | `src/bb-0.51-02.json` |
 | Disk space: | 디스크 공간: | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -483,7 +483,7 @@
 | Exporting server data | 서버 데이터 내보내는 중 | server-move (text) | `src/bb-0.51-02.json` |
 | Expose | 공개 | plugin connect (text) | `src/bb-0.52-04.json` |
 | Expose a port | 포트 공개 | plugin connect (text) | `src/bb-0.52-04.json` |
-| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | 이 bb가 bb 계정에 로그인하면 https://\<handle\>.getbb.app으로 공개 | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | 이 bb가 bb 계정에 로그인하면 https://\<handle\>.getbb.app으로 접속할 수 있게 하기 | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Extensions Page and Plugin Marketplaces | 확장 페이지와 플러그인 마켓플레이스 | SettingsView (headline) | `src/bb-0.51-02.json` |
 | Extra High | 매우 높음 | plugin provider-claude-code, plugin provider-codex, plugin provider-pi +1 (label, xhigh) | `src/bb-0.51-02.json` |
 | Extra high | 매우 높음 | plugin bb-harness (label) | `src/bb-0.52-02.json` |

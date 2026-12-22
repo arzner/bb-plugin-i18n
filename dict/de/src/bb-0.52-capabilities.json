@@ -31,7 +31,7 @@
  },
  {
   "en": "Discover and safely sync Docs vaults",
-  "de": "Vaults der Dokumentation finden und sicher synchronisieren",
+  "de": "Vaults von „Dokumentation“ finden und sicher synchronisieren",
   "context": "plugin:docs/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
  },
  {

@@ -244,7 +244,7 @@
 | Raw | Без форматування | FilePreview (text) | `src/bb-0.51-05.json` |
 | Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | Перевірити пул-реквест середовища на GitHub зараз, незалежно від віку збереженого рядка, і завершити, щойно рядок стане актуальним. | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-05.json` |
 | Reach machines over several routes | Зв’язок із машинами кількома маршрутами |  | `src/bb-0.51-05.json` |
-| Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve | Приватний доступ до цього bb за адресою https://\<machine\>.\<tailnet\>.ts.net через Tailscale Serve | plugin tailscale (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve | Приватно відкривати цей bb за адресою https://\<machine\>.\<tailnet\>.ts.net через Tailscale Serve | plugin tailscale (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | Звертайся до цього bb приватно за адресою https://\<machine\>.\<tailnet\>.ts.net через Tailscale Serve, налаштування в один клік. | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51-09.json` |
 | Reachable on your tailnet | Доступний у твоєму tailnet | plugin tailscale (title) | `src/bb-0.51-09.json` |
 | Reaches a different bb server | Веде на інший сервер bb | plugin tailscale (title) | `src/bb-0.51-09.json` |

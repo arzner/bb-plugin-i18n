@@ -1094,7 +1094,7 @@ async function checkLocale(browser, code, threads, menuThread, agentWords) {
         expand || labels.length
           ? async () => {
               if (expand) await expandAll(page, expand, where);
-              await expectLabels(page, code, labels, where);
+              await expectLabels(page, code, labels, where, screen);
               // Without a section to open, what the labels waited for (a
               // plugin's Capabilities) may have come after the screen settled.
               if (!expand && !(await settle(page))) throw new Error("no translated label appeared");
@@ -1273,16 +1273,19 @@ const MENU_ITEMS = menuItems(OPEN_MENUS);
 
 /**
  * After `expandAll`: every label of `labels` (bb's English) is on the page,
- * in any of its spellings, so the section showed what it is meant to and
- * not only a placeholder. A missing one is a problem.
+ * inside `screen` (a selector) where the route has one, in any of its
+ * spellings, so the section showed what it is meant to and not only a
+ * placeholder. A missing one is a problem. The first is waited for as long
+ * as `expandAll`'s first trigger: it may come after the screen settled.
  */
-async function expectLabels(page, code, labels, where) {
-  for (const label of labels) {
-    const found = await page
+async function expectLabels(page, code, labels, where, screen = null) {
+  const within = screen ? page.locator(screen) : page;
+  for (const [index, label] of labels.entries()) {
+    const found = await within
       .getByText(exactText(spellings(code, label)))
       .filter({ visible: true })
       .first()
-      .waitFor({ state: "visible", timeout: 5000 })
+      .waitFor({ state: "visible", timeout: index === 0 ? FIRST_TRIGGER_MS : 5000 })
       .then(() => true)
       .catch(() => false);
     if (!found) problem(`${where}: "${label}" is not shown`);

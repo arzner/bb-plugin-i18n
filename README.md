@@ -1091,8 +1091,9 @@ code into shared chunks (`dist/chunks/chunk-<hash>.js`); the tool reads every
 chunk that an entry (`app.js`, `server.js`, `host.js`) imports, statically or
 lazily, and files its strings under that entry (`plugin:git/app`), so a
 chunk's hash never shows up in the snapshot. Of bb's own server
-(`server/dist/start-server.js`) it reads a machine's lifecycle messages
-and its built-in commands (below), nothing else: the lifecycle messages
+(`server/dist/start-server.js`) it reads a machine's lifecycle messages,
+its built-in commands and its details of a plugin's capabilities (below),
+nothing else: the lifecycle messages
 are the `statusMessage` the server passes to `updateHost` or
 `insertHost` ("Saving the filesystem before terminating compute.", filed
 under `server`), also what a function of the server returns where its

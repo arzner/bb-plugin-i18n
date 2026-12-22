@@ -31,7 +31,7 @@
  },
  {
   "en": "Discover and safely sync Docs vaults",
-  "pt-BR": "Descobrir e sincronizar com segurança os cofres de Documentos",
+  "pt-BR": "Descobrir e sincronizar com segurança os cofres de “Documentos”",
   "context": "plugin:docs/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
  },
  {

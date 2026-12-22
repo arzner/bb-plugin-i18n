@@ -31,12 +31,12 @@
  },
  {
   "en": "Discover and safely sync Docs vaults",
-  "ja": "ドキュメントの保管庫を検出し、安全に同期",
+  "ja": "「ドキュメント」の保管庫を検出し、安全に同期",
   "context": "plugin:docs/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
  },
  {
   "en": "Expose this bb at https://<handle>.getbb.app once it is signed in to your bb account",
-  "ja": "この bb が bb アカウントにサインインしたら、https://<handle>.getbb.app で公開",
+  "ja": "この bb が bb アカウントにサインインしたら、https://<handle>.getbb.app で接続できるようにする",
   "context": "plugin:connect/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
  },
  {

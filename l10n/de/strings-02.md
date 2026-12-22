@@ -633,7 +633,7 @@
 | Disconnecting forgets this bb's credential. | Beim Trennen werden die Zugangsdaten dieses bb vergessen. |  | `src/bb-0.50-08.json` |
 | Disconnect… | Trennen… |  | `src/bb-0.50-08.json` |
 | Discord | *kept in English on purpose* | SettingsView, thread-detail (label, title) | `src/bb-0.51.json` |
-| Discover and safely sync Docs vaults | Vaults der Dokumentation finden und sicher synchronisieren | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Discover and safely sync Docs vaults | Vaults von „Dokumentation“ finden und sicher synchronisieren | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Discover CLI commands contributed by installed BB plugins and their invocation paths. | CLI-Befehle installierter BB-Plugins und ihre Aufrufpfade finden. |  | `src/bb-0.50-08.json` |
 | Discover plugins for bb. Install one, or describe your own and build it from a prompt. | Entdecke Plugins für bb. Installiere eines oder beschreibe dein eigenes und baue es aus einem Prompt. | plugins-collection-copy (text) | `src/bb-0.50-25.json` |
 | Discoverable RPCs — experimental. | Auffindbare RPCs – experimentell. |  | `src/bb-0.50-08.json` |

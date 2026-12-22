@@ -1523,7 +1523,7 @@ const dictionary: Readonly<Record<string, string>> = {
   "Disconnecting forgets this bb's credential.": "Beim Trennen werden die Zugangsdaten dieses bb vergessen.",
   "Disconnect…": "Trennen…",
   "Discover CLI commands contributed by installed BB plugins and their invocation paths.": "CLI-Befehle installierter BB-Plugins und ihre Aufrufpfade finden.",
-  "Discover and safely sync Docs vaults": "Vaults der Dokumentation finden und sicher synchronisieren",
+  "Discover and safely sync Docs vaults": "Vaults von „Dokumentation“ finden und sicher synchronisieren",
   "Discover plugins for bb. Install one, or describe your own and build it from a prompt.": "Entdecke Plugins für bb. Installiere eines oder beschreibe dein eigenes und baue es aus einem Prompt.",
   "Discoverable RPCs — experimental.": "Auffindbare RPCs – experimentell.",
   "Discovered from": "Gefunden über",

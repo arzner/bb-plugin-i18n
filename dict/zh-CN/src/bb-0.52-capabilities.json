@@ -31,12 +31,12 @@
  },
  {
   "en": "Discover and safely sync Docs vaults",
-  "zh-CN": "发现并安全同步文档保管库",
+  "zh-CN": "发现并安全同步“文档”的保管库",
   "context": "plugin:docs/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
  },
  {
   "en": "Expose this bb at https://<handle>.getbb.app once it is signed in to your bb account",
-  "zh-CN": "此 bb 登录你的 bb 账号后，通过 https://<handle>.getbb.app 公开访问它",
+  "zh-CN": "此 bb 登录你的 bb 账号后，即可通过 https://<handle>.getbb.app 访问",
   "context": "plugin:connect/server · cli.register.summary (the command's row under Capabilities on the plugin's page, #363)"
  },
  {

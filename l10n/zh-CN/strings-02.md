@@ -607,7 +607,7 @@
 | Disconnected | 已断开连接 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Disconnecting forgets this bb's credential. | 断开连接会清除此 bb 的凭据。 |  | `src/bb-0.51-02.json` |
 | Disconnect… | 断开连接… |  | `src/bb-0.51-02.json` |
-| Discover and safely sync Docs vaults | 发现并安全同步文档保管库 | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Discover and safely sync Docs vaults | 发现并安全同步“文档”的保管库 | plugin docs (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Discover CLI commands contributed by installed BB plugins and their invocation paths. | 发现已安装 BB 插件提供的 CLI 命令及其调用路径。 |  | `src/bb-0.51-02.json` |
 | Discover plugins for bb. Install one, or describe your own and build it from a prompt. | 发现适用于 bb 的插件。安装一个，或描述你自己的插件并通过提示词构建它。 | plugins-collection-copy (text) | `src/bb-0.51-14.json` |
 | Discoverable RPCs — experimental. | 可发现的 RPC — 实验性。 |  | `src/bb-0.51-02.json` |
@@ -858,7 +858,7 @@
 | Exporting server data | 正在导出服务器数据 | server-move (text) | `src/bb-0.51-06.json` |
 | Expose | 公开 | plugin connect (text) | `src/bb-0.51-02.json` |
 | Expose a port | 公开端口 | plugin connect (text) | `src/bb-0.51-02.json` |
-| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | 此 bb 登录你的 bb 账号后，通过 https://\<handle\>.getbb.app 公开访问它 | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Expose this bb at https://\<handle\>.getbb.app once it is signed in to your bb account | 此 bb 登录你的 bb 账号后，即可通过 https://\<handle\>.getbb.app 访问 | plugin connect (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Extended | 扩展 |  | `src/bb-0.51-02.json` |
 | Extensions | 扩展 |  | `src/bb-0.51-02.json` |
 | Extensions Page and Plugin Marketplaces | 扩展页面和插件市场 | SettingsView (headline) | `src/bb-0.51-12.json` |

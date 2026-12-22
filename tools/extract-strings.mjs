@@ -788,7 +788,8 @@ export function isCliCommandSummary(node) {
 
 /**
  * Whether a CLI command's summary (`isCliCommandSummary`) or bb's detail of
- * a capability (`isCapabilityDetail`) is read: one line of up to
+ * a capability (`isCapabilityDetail`) is read: one line (no line feed,
+ * carriage return or Unicode line or paragraph separator) of up to
  * `MAX_LENGTH` characters, with two Latin letters. None of the other
  * filters of `looksLikeText` applies: the place is exact, and a summary may
  * name a placeholder in an address (connect's "Expose this bb at
@@ -796,7 +797,7 @@ export function isCliCommandSummary(node) {
  * "https://<machine>.<tailnet>.ts.net"), which the markup filter drops.
  */
 export function isPlaceLineText(raw) {
-  return raw.length >= 2 && raw.length <= MAX_LENGTH && !raw.includes("\n") && /[A-Za-z]{2}/.test(raw);
+  return raw.length >= 2 && raw.length <= MAX_LENGTH && !/[\n\r\u2028\u2029]/.test(raw) && /[A-Za-z]{2}/.test(raw);
 }
 
 /** What bb's detail of a capability is recorded as (`isCapabilityDetail`). */
