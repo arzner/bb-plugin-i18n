@@ -50,6 +50,7 @@ const AREAS: readonly [string, string][] = [
   ["data-bb-ru-skip", `<div data-bb-ru-skip=""></div>`],
   ["a message body (bb 0.39)", `<div data-markdown-preview=""></div>`],
   ["a message column", `<div data-message-column=""></div>`],
+  ["a plugin's overview on its page (bb 0.52)", `<div data-plugin-overview=""></div>`],
   ["a diff", `<div data-timeline-file-diff=""></div>`],
   ["a queued message", `<div data-queued-message-row=""></div>`],
   ["a mention", `<span data-prompt-mention=""></span>`],

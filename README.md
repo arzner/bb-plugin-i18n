@@ -162,6 +162,7 @@ Matches are exact and only outside protected subtrees:
 | Area | DOM anchor |
 |---|---|
 | message bodies, yours and the agent's | `[data-markdown-preview]`, `[data-message-column]` |
+| a plugin's overview on its page: the listing's Markdown under bb's heading "Overview" (bb 0.52, #368) | `[data-plugin-overview]`; see [A plugin's overview](#a-plugins-overview) |
 | diffs in the timeline | `[data-timeline-file-diff]` |
 | queued messages | `[data-queued-message-row]`; the `title` of a message's cell in its row and the queue's rows while its list loads, see [Words of an agent or its provider](#words-of-an-agent-or-its-provider) (#353) |
 | code and command output | `pre`, `code`, `kbd`, `samp` |
@@ -650,6 +651,22 @@ label (a command's folder) stays as it is. An exact entry for a whole line
 of a known label comes first, so [your own entry](#your-own-translations)
 that keeps a line English holds there too. A line that bb moves out of the
 card is translated like any label again.
+
+### A plugin's overview
+
+A plugin's page (`…/plugins/<id>`, "Plugin details") shows the plugin's
+description, then bb's heading "Overview" and the `overview` of its
+listing: Markdown that bb renders with headings, lists, bold runs, links
+and inline code (a built-in plugin's from bb's own catalog, any other
+plugin's from its marketplace). It is the author's prose, English as the
+listing writes it, and it stays so in every language, as a whole. bb's
+strings do not carry it, and exact keys cannot translate it: bb renders a
+paragraph as a text node per run ("A ", "Workflow run", " panel that
+lists…"), so a run that happens to be a key or a template of bb's, a menu
+item in bold, a setting's name, the ", and " between two commands, would
+be swapped into an English sentence ("A **Запуск воркфлоу** panel"). The
+description above it and the heading are translated, and the [live
+check](docs/RELEASE.md) does not count the overview.
 
 ### Third-party plugin names
 
