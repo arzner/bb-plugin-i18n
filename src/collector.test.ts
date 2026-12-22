@@ -84,16 +84,33 @@ describe.each(REGISTRY)("collection of untranslated strings, %s", (locale) => {
   });
 
   it("keeps no dictionary key outside bb's snapshot as it is: some hold a name", () => {
-    // Keys of some languages, captured with a project's, a branch's and a machine's name.
+    // Keys some languages once had, captured with a project's, a branch's
+    // and a machine's name (#125, #165): each is a template of bb's.
     for (const [raw, template] of [
       ["Project: BB", "Project: {name}"],
       ["Copy branch name: master", "Copy branch name: {name}"],
       ["Even with master", "Even with {name}"],
+      ["Even with main", "Even with {name}"],
       ["Current: master", "Current: {name}"],
       ["Dubai-PC is offline", "{name} is offline"],
     ]) {
       const translated = Object.hasOwn(DICTIONARIES[locale], raw) || patternsFor(locale).match(raw) !== null;
       expect(collector.normalize(raw), raw).toBe(translated ? null : template);
+    }
+  });
+
+  it("translates the labels around a branch's or a machine's name, so none is collected (#165)", () => {
+    for (const raw of [
+      "Copy branch name: master",
+      "Current: feature/login",
+      "Even with main",
+      "2 ahead of main",
+      "Dubai-PC is offline",
+      "Dubai-PC is offline.",
+    ]) {
+      expect(Object.hasOwn(DICTIONARIES[locale], raw), raw).toBe(false);
+      expect(patternsFor(locale).match(raw), raw).not.toBeNull();
+      expect(collector.normalize(raw), raw).toBeNull();
     }
   });
 
@@ -127,7 +144,8 @@ describe.each(REGISTRY)("collection of untranslated strings, %s", (locale) => {
 
   it("keeps a template stored earlier, unless the language translates it by now", () => {
     for (const template of NAME_TEMPLATES) {
-      const sample = template.replace("{name}", "acme-prod-7");
+      // A count too: "{n} ahead of {name}" reads "3 ahead of acme-prod-7".
+      const sample = template.replace("{name}", "acme-prod-7").replace(/\{n\d*\}/g, "3");
       const expected = patternsFor(locale).match(sample) === null ? template : null;
       expect(collector.normalize(template), template).toBe(expected);
     }

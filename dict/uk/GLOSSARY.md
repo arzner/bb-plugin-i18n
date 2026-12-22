@@ -900,7 +900,7 @@ shared chunks.
 | expose (a port, a dev server) | відкрити доступ: «Відкрити доступ до порту»; «Спільні порти» |
 | run (an automation's run) / Run now | запуск / Запустити зараз |
 | schedule (an automation's) | розклад: «Власний розклад», «Не заплановано» |
-| Ahead / Behind (a branch against its merge base) | Попереду / Позаду |
+| Ahead / Behind (a branch against its merge base); even with | Попереду / Позаду; in the Git status row of the thread details «Попереду main на 2», «Позаду main на 1», «Попереду main на 2, позаду на 1», «На рівні з main» |
 | Untracked (a file) | Не відстежується |
 | Committed / committed changes | Закомічено / закомічені зміни |
 | Unified / Split (the diff view) | Об’єднаний / Розділений |
@@ -937,7 +937,7 @@ line about the machine limit, whose link "Revoke a device you no longer use"
 has an empty value (a row cannot cross a link, #164), and the tail " and try
 again." after the link "Get a new code" of a rejected pairing.
 
-## First-run steps, a machine's token, bb harness (#318, #320, #335)
+## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | uk |
 |---|---|
@@ -945,4 +945,5 @@ again." after the link "Get a new code" of a rejected pairing.
 | Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | «Замінити токен машини «studio-mac»», the name as written |
 | &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | «Claude через Account Pooler»: both names kept as written |
 | Google AI Ultra plan (a model provider) | «План Google AI Ultra» |
+| &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | «OpenAI (підписка ChatGPT)», «Kimi Code (підписка)»: «підписка» as in «Вхід виконано з підпискою», the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | «Лише режим коду», «Код і напряму», «Лише напряму» |

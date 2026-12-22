@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Invalid diff target | 잘못된 diff 비교 대상 | index (text) | `src/bb-0.51-03.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 잘못된 문서 링크입니다. 보관소와 Markdown 또는 HTML 경로가 필요합니다. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | 잘못된 Git 브랜치 이름 | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | 잘못된 상위 디렉터리입니다. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | 잘못된 루트 디렉터리입니다. | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -61,6 +63,7 @@
 | Key to re-enter | 다시 입력할 키 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Keyboard | 키보드 | index, plugin theme-preview (label) | `src/bb-0.51-03.json` |
 | Keyboard shortcuts | 바로 가기 키 |  | `src/bb-0.51-03.json` |
+| Kimi Code (subscription) | Kimi Code(구독) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Kimi Code device authorization expired. Please restart login. | Kimi Code 기기 인증이 만료되었습니다. 로그인을 다시 시작하세요. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kimi Code login was denied. | Kimi Code 로그인이 거부되었습니다. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kind | 종류 | plugin account-pool, plugin memory (text) | `src/bb-0.51-09.json` |
@@ -360,6 +363,7 @@
 | Messages | 메시지 |  | `src/claude-code-context.json` |
 | Messages above send together | 위 메시지는 함께 전송됩니다 | QueuedMessagesList (aria-label, text) | `src/bb-0.51-04.json` |
 | Messaging agent | 에이전트에게 메시지 보내는 중 | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Meta (Muse subscription) | Meta(Muse 구독) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Meta device authorization expired. Please restart login. | Meta 기기 인증이 만료되었습니다. 로그인을 다시 시작하세요. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Meta login was denied. | Meta 로그인이 거부되었습니다. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Metadata | 메타데이터 | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -850,6 +854,8 @@
 | Open with built-in preview | 기본 제공 미리 보기로 열기 | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | 작업 영역 열기 |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | 준비된 워크트리 같은 워크트리 설정 열기 | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI(ChatGPT 구독) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI가 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI가 이 계정의 사용량 확인에 속도 제한을 걸고 있습니다. 마지막 업데이트를 표시합니다. |  | `core.json` |
 | opened by | 작성자<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
@@ -1009,11 +1015,5 @@
 | Plugin removed from bb | bb에서 플러그인 제거됨 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin returned an unexpected createSideChat response. | 플러그인이 예상하지 못한 createSideChat 응답을 반환했습니다. | plugin side-chat (text) | `src/bb-0.51-09.json` |
 | Plugin RPC request failed | 플러그인 RPC 요청 실패 | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
-| Plugin safe mode is off | 플러그인 안전 모드 꺼짐 | index (text) | `src/bb-0.51-05.json` |
-| Plugin safe mode is on | 플러그인 안전 모드 켜짐 | index (text) | `src/bb-0.51-05.json` |
-| Plugin settings | 플러그인 설정 | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
-| Plugin source | 플러그인 소스 | ToolsView (aria-label) | `src/bb-0.51-05.json` |
-| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | 입력창의 입력 상자를 그리는 플러그인: bb--composer/composer 같은 플러그인 키, 또는 설치한 플러그인의 첫 입력창을 쓰고 없으면 포함된 Composer 플러그인을 쓰는 \_\_automatic\_\_입니다. 플러그인이 사용 안 함이거나 제거된 플러그인 키는 \_\_automatic\_\_처럼 동작합니다. 사용 중인 입력창 플러그인이 없으면 입력창이 표시되지 않습니다. | index (text) | `src/bb-0.51-05.json` |
-| Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | 사이드바 스레드 목록을 렌더링하는 플러그인, 또는 포함된 thread-list/thread-list 이외에 처음 설치된 스레드 목록 플러그인을 쓰고 없으면 포함된 플러그인으로 돌아가는 \_\_automatic\_\_입니다. 이전 값 \_\_builtin\_\_은 thread-list/thread-list로 처리됩니다. 플러그인이 사용 안 함이거나 제거된 플러그인 키는 \_\_automatic\_\_처럼 동작합니다. | index (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load the installed plugin. | Не вдалося завантажити встановлений плагін. | ToolsView (message) | `src/bb-0.51-02.json` |
+| Couldn't load this project. | Не вдалося завантажити цей проєкт. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load this task | Не вдалося завантажити це завдання | plugin tasks (text) | `src/bb-0.51-08.json` |
 | Couldn't load thread defaults. | Не вдалося завантажити типові параметри тредів. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't open application link | Не вдалося відкрити посилання застосунку | index (text) | `src/bb-0.51-02.json` |
@@ -408,7 +410,6 @@
 | Error details | Подробиці помилки | index (text) | `src/bb-0.51-02.json` |
 | Error event | Подія помилки |  | `src/bb-0.52-05.json` |
 | Estimated context | Приблизний контекст | thread-detail (text) | `src/bb-0.51-02.json` |
-| Even with main | На рівні з main |  | `src/bb-0.51-11.json` |
 | Every agent, in every project. | Будь-який агент у будь-якому проєкті. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Every finished turn, failure, and blocker | Кожен завершений хід, збій і блокування | ThreadInfoEntries (description) | `src/bb-0.51-02.json` |
 | Every linked thread is archived | Усі пов’язані треди в архіві | plugin storage-retention (description) | `src/bb-0.51-08.json` |
@@ -804,6 +805,7 @@
 | GitHub | *kept in English on purpose* | marketplace, plugin github (displayName, manifest.name) | `src/bb-0.51-09.json` |
 | GitHub CLI not authenticated | GitHub CLI не автентифіковано | plugin github (text) | `src/bb-0.51-09.json` |
 | GitHub CLI unavailable — retrying | GitHub CLI недоступний — повторна спроба | plugin github (text) | `src/bb-0.51-09.json` |
+| GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | GitHub Enterprise URL/domain (blank for github.com) | URL або домен GitHub Enterprise (порожньо для github.com) | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | GitHub issues | Задачі GitHub | plugin github (label) | `src/bb-0.51-11.json` |
 | GitHub PR Status | Статус PR на GitHub | marketplace, plugin github-pr-status, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
@@ -833,7 +835,7 @@
 | Goal paused | Ціль призупинено | plugin provider-codex (paused) | `src/bb-0.51-09.json` |
 | Goal usage limited | Ціль обмежено лімітом використання | plugin provider-codex (usageLimited) | `src/bb-0.51-09.json` |
 | Good to know | Варто знати | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
-| Google AI Ultra plan | План Google AI Ultra |  | `src/bb-0.52-harness.json` |
+| Google AI Ultra plan | План Google AI Ultra | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | Доступ через Google Play на розгляді. Поки що повертайся сюди за оновленнями. | SettingsView (text) | `src/bb-0.51-03.json` |
 | Grant access… | Надати доступ… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
 | Gray | Сірий | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -1010,7 +1012,5 @@
 | Invalid custom theme name | Неприпустима назва власної теми | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | Неприпустима ціль дифу | index (text) | `src/bb-0.51-03.json` |
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | Неприпустиме посилання на документ. Очікувалися сховище й шлях Markdown або HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
-| Invalid git branch name | Неприпустима назва гілки git | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
-| Invalid parent directory. | Неприпустима батьківська тека. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

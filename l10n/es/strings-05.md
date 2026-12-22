@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Stop all and move | Detener todo y trasladar | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| Stop and add text | Detener y añadir texto | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |
+| Stop and add to draft | Detener y añadir al borrador | plugin-frontend (text) | `src/bb-0.51-06.json` |
+| Stop and remove | Detener y quitar | plugin storage-retention (action) | `src/bb-0.51-10.json` |
+| Stop annotating | Dejar de anotar | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
+| Stop editing queued message | Dejar de editar el mensaje en cola | QueuedMessagesList (cancelLabel) | `src/bb-0.51-06.json` |
 | Stop editing sent message | Dejar de editar el mensaje enviado | thread-detail (cancelLabel) | `src/bb-0.51-06.json` |
 | Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | Detiene todos los plugins que instalaste, conservando el ajuste de activación de cada uno. Los plugins incluidos con bb siguen funcionando. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Stop loading | Detener carga | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
@@ -209,6 +215,7 @@
 | The server’s GitHub login will be used after saving. | Tras guardar se usará el inicio de sesión de GitHub del servidor. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
 | The sign-in did not finish | El inicio de sesión no terminó | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | The sign-in ended. Sign in again. | La sesión terminó. Vuelve a iniciar sesión. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| The skills go in \~/.agents/skills and \~/.claude/skills on the selected machine, replacing any copy already there. | Las habilidades van a \~/.agents/skills y \~/.claude/skills en la máquina seleccionada, y sustituyen cualquier copia existente. |  | `src/bb-0.52-names.json` |
 | The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb. | Las habilidades de este host de bb: las tuyas, las de tus proveedores y las incluidas con plugins. Funcionan con todos los agentes que usas en bb. | plugin skills (text) | `src/bb-0.51-06.json` |
 | The source does not include SKILL.md content. | El origen no incluye el contenido de SKILL.md. | plugin skills (message) | `src/bb-0.51-06.json` |
 | The standard bb look | El aspecto estándar de bb | index (description) | `src/bb-0.51-06.json` |
@@ -810,6 +817,7 @@
 | Wrote file | Archivo escrito | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Wrote files | Archivos escritos | plugin provider-acp (completed) | `src/bb-0.51-11.json` |
 | Wrote plan | Plan escrito | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| xAI (Grok/X subscription) | xAI (suscripción a Grok/X) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | XHigh | Extra alto | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Yellow | Amarillo | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-07.json` |
 | Yes | Sí | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-07.json` |

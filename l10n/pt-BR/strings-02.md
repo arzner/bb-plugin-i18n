@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load tasks | Não foi possível carregar as tarefas | plugin tasks (title) | `src/bb-0.51-08.json` |
+| Couldn't load the changelog. | Não foi possível carregar as novidades. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load the installed plugin. | Não foi possível carregar o plugin instalado. | ToolsView (message) | `src/bb-0.51-02.json` |
 | Couldn't load this project. | Não foi possível carregar este projeto. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load this task | Não foi possível carregar esta tarefa | plugin tasks (text) | `src/bb-0.51-08.json` |
@@ -409,7 +411,6 @@
 | Error details | Detalhes do erro | index (text) | `src/bb-0.51-02.json` |
 | Error event | Evento de erro |  | `src/bb-0.52-04.json` |
 | Estimated context | Contexto estimado | thread-detail (text) | `src/bb-0.51-02.json` |
-| Even with main | Em dia com a main |  | `src/bb-0.51-11.json` |
 | Every agent, in every project. | Qualquer agente, em qualquer projeto. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Every finished turn, failure, and blocker | Cada turno concluído, falha e bloqueio | ThreadInfoEntries (description) | `src/bb-0.51-02.json` |
 | Every linked thread is archived | Todas as conversas vinculadas estão arquivadas | plugin storage-retention (description) | `src/bb-0.51-08.json` |
@@ -805,6 +806,7 @@
 | GitHub | *kept in English on purpose* | marketplace, plugin github (displayName, manifest.name) | `src/bb-0.51-09.json` |
 | GitHub CLI not authenticated | GitHub CLI sem autenticação | plugin github (text) | `src/bb-0.51-09.json` |
 | GitHub CLI unavailable — retrying | GitHub CLI indisponível — tentando de novo | plugin github (text) | `src/bb-0.51-09.json` |
+| GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | GitHub Enterprise URL/domain (blank for github.com) | URL/domínio do GitHub Enterprise (vazio para github.com) | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | GitHub issues | Issues do GitHub | plugin github (label) | `src/bb-0.51-11.json` |
 | GitHub PR Status | Status de PR no GitHub | marketplace, plugin github-pr-status, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
@@ -834,7 +836,7 @@
 | Goal paused | Objetivo pausado | plugin provider-codex (paused) | `src/bb-0.51-09.json` |
 | Goal usage limited | Objetivo limitado pelo uso | plugin provider-codex (usageLimited) | `src/bb-0.51-09.json` |
 | Good to know | Bom saber | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
-| Google AI Ultra plan | Plano Google AI Ultra |  | `src/bb-0.52-harness.json` |
+| Google AI Ultra plan | Plano Google AI Ultra | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | O acesso pelo Google Play está em análise. Por enquanto, volte aqui para atualizar. | SettingsView (text) | `src/bb-0.51-03.json` |
 | Grant access… | Conceder acesso… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
 | Gray | Cinza | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -1010,7 +1012,5 @@
 | Interrupted workflow: | Fluxo de trabalho interrompido: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | Nome de tema personalizado inválido | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | Destino de diff inválido | index (text) | `src/bb-0.51-03.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Link de Documentos inválido. Esperado um cofre e um caminho Markdown ou HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
-| Invalid git branch name | Nome de branch Git inválido | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

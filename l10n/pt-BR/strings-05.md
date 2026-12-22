@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Steer current run (Enter) | Guiar a execução atual (Enter) |  | `core.json` |
+| Steer failed | Falha ao guiar | thread-detail (text) | `src/bb-0.51-06.json` |
+| Steer pending | Guia pendente | thread-detail (text) | `src/bb-0.51-06.json` |
+| Steer when ready | Guiar quando pronto | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
+| Steer when ready (Enter) | Guiar quando pronto (Enter) |  | `core.json` |
+| Stop | Parar | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
 | Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | Parar agentes ociosos por esse tempo para liberar memória. As conversas mantêm o histórico e retomam na sua próxima mensagem. Verificado a cada 5 minutos. | SettingsView (description) | `src/bb-0.51-06.json` |
 | Stop all and move | Parar tudo e mudar | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
 | Stop and add text | Parar e adicionar texto | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |
@@ -217,6 +223,7 @@
 | The sign-in did not finish | O login não terminou | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | The sign-in did not finish. | O login não terminou. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | The sign-in ended. Sign in again. | O login terminou. Entre de novo. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| The skills go in \~/.agents/skills and \~/.claude/skills on the selected machine, replacing any copy already there. | As habilidades vão para \~/.agents/skills e \~/.claude/skills na máquina selecionada, substituindo qualquer cópia já existente. |  | `src/bb-0.52-names.json` |
 | The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb. | As habilidades neste host do bb — suas, dos seus provedores e as incluídas em plugins. Funcionam com todos os agentes que você usa no bb. | plugin skills (text) | `src/bb-0.51-06.json` |
 | The source does not include SKILL.md content. | A origem não inclui conteúdo de SKILL.md. | plugin skills (message) | `src/bb-0.51-06.json` |
 | The standard bb look | O visual padrão do bb | index (description) | `src/bb-0.51-06.json` |
@@ -818,6 +825,7 @@
 | Wrote file | Arquivo gravado | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Wrote files | Arquivos gravados | plugin provider-acp (completed) | `src/bb-0.51-11.json` |
 | Wrote plan | Plano escrito | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| xAI (Grok/X subscription) | xAI (assinatura do Grok/X) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | XHigh | Muito alto | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | Yellow | Amarelo | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-07.json` |
 | Yes | Sim | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-07.json` |

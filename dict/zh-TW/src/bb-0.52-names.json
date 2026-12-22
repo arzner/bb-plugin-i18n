@@ -1,0 +1,6 @@
+[
+  {
+    "en": "The skills go in ~/.agents/skills and ~/.claude/skills on the selected machine, replacing any copy already there.",
+    "zh-TW": "技能會安裝到所選機器上的 ~/.agents/skills 和 ~/.claude/skills 中，並取代已有的副本。"
+  }
+]

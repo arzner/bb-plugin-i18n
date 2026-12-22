@@ -68,7 +68,7 @@
 | A star on GitHub helps bb grow. | 在 GitHub 上點個星號，幫助 bb 成長。 | plugin github-star (text) | `src/bb-0.51-08.json` |
 | A thread cannot be its own parent. | 對話不能成為自己的父對話。 | index (body) | `src/bb-0.51-01.json` |
 | A thread to send to; repeat for each thread | 要傳送到的對話；每個對話重複一次 | plugin bulk-reply (description) | `src/bb-0.52-02.json` |
-| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | 最後一次要求至少達到此大小的對話，會在最後一次回覆約十分鐘後、提供者仍快取它時被摘要，讓下一則訊息從較小的上下文開始。僅適用於快取保留時間夠長的模型。對於視窗較小的模型，此大小最多為視窗的 70%。0 表示關閉；其他不受影響。變更從對話的下一則回覆開始生效。 |  | `src/bb-0.52-harness.json` |
+| A thread whose last request was at least this large is summarized about ten minutes after its last answer, while the provider still has it in its cache, so that its next message starts from a small context. Only with a model whose cache is kept long enough for that. On a model with a smaller window the size is at most 70% of the window. 0 turns this off; nothing else changes with it. A change applies from the next answer of a thread. | 最後一次要求至少達到此大小的對話，會在最後一次回覆約十分鐘後、提供者仍快取它時被摘要，讓下一則訊息從較小的上下文開始。僅適用於快取保留時間夠長的模型。對於視窗較小的模型，此大小最多為視窗的 70%。0 表示關閉；其他不受影響。變更從對話的下一則回覆開始生效。 | plugin bb-harness (description) | `src/bb-0.52-harness.json` |
 | A tool that is off is hidden from every agent. | 已關閉的工具對所有代理程式隱藏。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Abandon move | 放棄遷移 | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
 | Abandon move… | 放棄遷移… | ServerMoveOverlayController (text) | `src/bb-0.51-01.json` |
@@ -82,7 +82,7 @@
 | Accept | 接受 | plugin docs, plugin mcp-gateway, plugin provider-acp +2 (text, label) | `src/bb-0.51-08.json` |
 | Accept Edits | 接受編輯 | plugin tasks, thread-and-compose (accept-edits, label) | `src/bb-0.51-01.json` |
 | Account id | 帳號 ID | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Account Pooler | *kept in English on purpose* | plugin account-pool (label) | `src/bb-0.51-11.json` |
+| Account Pooler | *kept in English on purpose* | plugin account-pool, plugin bb-harness (label, name) | `src/bb-0.51-11.json` |
 | Account Pooler \[Experimental\] | Account Pooler \[實驗性\] | marketplace, plugin account-pool, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Account Pooler, push notifications, and a new plugin catalog | Account Pooler、推播通知和全新外掛目錄 | SettingsView (headline) | `src/bb-0.51-01.json` |
 | Account priority | 帳號優先順序 | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
@@ -258,6 +258,7 @@
 | Another sign-in or a sign-out replaced this one. | 另一次登入或登出已取代了這次登入。 | plugin connect (lead) | `src/bb-0.52-04.json` |
 | Another sign-in or a sign-out replaced this one. Check the account above. | 另一次登入或登出已取代了本次登入。請檢視上方的帳號。 | plugin bb-account (superseded) | `src/bb-0.51-08.json` |
 | Answered | 已回答 | plugin provider-codex, thread-detail (text, title) | `src/bb-0.51-01.json` |
+| Anthropic (Claude Pro/Max) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Anthropic API key | Anthropic API 金鑰 | plugin account-pool (aria-label) | `src/bb-0.52-04.json` |
 | Anthropic is rate-limiting usage checks for this account. | Anthropic 正在對此帳號的用量檢查進行速率限制。 |  | `core.json` |
 | Anthropic is rate-limiting usage checks for this account. Showing last update. | Anthropic 正在對此帳號的用量檢查進行速率限制，顯示上次更新的資料。 |  | `core.json` |
@@ -542,6 +543,7 @@
 | Change a connection | 變更連線 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
 | Change clone destination | 變更 clone 位置 | root-compose (aria-label) | `src/bb-0.52-01.json` |
 | Change folder | 變更資料夾 | ProjectDetailSettingsView, ProjectPathDialog (label, text) | `src/bb-0.51-01.json` |
+| Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message. | 修改 bb 的一個 MCP 連線。為此對話關閉（enabledForThread: false）、為此專案關閉以及關閉工具會立即生效。任何擴大存取權限的操作（開啟、重新開啟某個工具、新位址、新金鑰、擴展到所有專案）都會以卡片形式顯示給使用者，只有在使用者核准後才會執行；結果稍後會以訊息送達。 | plugin mcp-gateway (description) | `src/bb-0.52-extractor.json` |
 | Change routes | 變更路由 | AddMachineDialog (text) | `src/bb-0.51-01.json` |
 | Change send time | 變更傳送時間 | QueuedMessagesList (text) | `src/bb-0.51-01.json` |
 | Change status | 變更狀態 | plugin tasks (mobileTitle) | `src/bb-0.51-08.json` |
@@ -567,7 +569,7 @@
 | Changing the AI service failed | 變更 AI 服務失敗 | SettingsView (text) | `src/bb-0.51-01.json` |
 | Channel settings apply to this bb server. Each browser needs permission. Click a notification to open its thread. | 頻道設定適用於此 bb 伺服器。每個瀏覽器都需要授權。點選通知即可開啟對應對話。 | plugin push-notifications (text) | `src/bb-0.51-08.json` |
 | Chat with other bb users and follow development on GitHub. | 與其他 bb 使用者交流，並在 GitHub 上關注開發進展。 |  | `src/bb-0.51-01.json` |
-| ChatGPT through Account Pooler | ChatGPT（透過 Account Pooler） |  | `src/bb-0.52-harness.json` |
+| ChatGPT through Account Pooler | ChatGPT（透過 Account Pooler） | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Check | 檢查 | AddMachineDialog, NotificationCenterPanel, OnboardingFirstRun +4 (buttonLabel, completed, text) | `src/bb-0.51-01.json` |
 | Check address | 檢查位址 | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | Check again | 重新檢查 | MachineRenameDialog, plugin tailscale (aria-label, text) | `src/bb-0.51-01.json` |
@@ -692,7 +694,7 @@
 | Claude Code writable folders changed | Claude Code 可寫資料夾已變更 | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude in Chrome | *kept in English on purpose* | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude session failed to initialize | Claude 工作階段初始化失敗 | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
-| Claude through Account Pooler | Claude（透過 Account Pooler） |  | `src/bb-0.52-harness.json` |
+| Claude through Account Pooler | Claude（透過 Account Pooler） | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Clean up | 清理 | plugin storage-retention (action, title) | `src/bb-0.51-08.json` |
 | Clean up plugin cache | 清理外掛快取 | app-command-metadata (text) | `src/bb-0.51-01.json` |
 | Cleanup failed | 清理失敗 | SettingsView, plugin-frontend, plugin git (text) | `src/bb-0.51-01.json` |
@@ -835,7 +837,7 @@
 | Community | 社群 | SettingsView (title) | `src/bb-0.51-02.json` |
 | Compact a resting thread above this many tokens | 閒置對話超過此 token 數時壓縮 | plugin bb-harness (label) | `src/bb-0.52-02.json` |
 | Compact before resuming expired sessions | 繼續已過期的工作階段前先壓縮 | SettingsView (label) | `src/bb-0.51-02.json` |
-| Compact context | 壓縮上下文 |  | `src/bb-0.52-03.json` |
+| Compact context | 壓縮上下文 | server (description) | `src/bb-0.52-03.json` |
 | Compact first | 先壓縮 | thread-detail (label) | `src/bb-0.51-02.json` |
 | Compacted context | 已壓縮上下文 | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (completed) | `src/bb-0.51-11.json` |
 | Compacting context | 正在壓縮上下文 | plugin bb-harness, plugin provider-acp, plugin provider-claude-code +1 (pending) | `src/bb-0.51-11.json` |
@@ -1011,7 +1013,5 @@
 | Couldn't load skills. | 無法載入技能。 | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load skills.sh. | 無法載入 skills.sh。 | plugin skills (message) | `src/bb-0.51-02.json` |
 | Couldn't load surrounding context. | 無法載入周圍的上下文。 | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
-| Couldn't load tasks | 無法載入任務 | plugin tasks (title) | `src/bb-0.51-08.json` |
-| Couldn't load the changelog. | 無法載入更新記錄。 | SettingsView (text) | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

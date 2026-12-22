@@ -1,0 +1,42 @@
+[
+ {
+  "en": "Anthropic (Claude Pro/Max)",
+  "de": "",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "GitHub Copilot",
+  "de": "",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "OpenAI (ChatGPT Plus/Pro)",
+  "de": "",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "Kimi Code (subscription)",
+  "de": "Kimi Code (Abo)",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "Meta (Muse subscription)",
+  "de": "Meta (Abo für Muse)",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "OpenAI (ChatGPT subscription)",
+  "de": "OpenAI (Abo für ChatGPT)",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "xAI (Grok/X subscription)",
+  "de": "xAI (Abo für Grok/X)",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message.",
+  "de": "Ändert eine der MCP-Verbindungen von bb. Für diesen Thread ausschalten (enabledForThread: false), für dieses Projekt ausschalten und Tools ausschalten geschieht sofort. Alles, was mehr Zugriff gibt (einschalten, ein Tool wieder einschalten, eine neue Adresse, neue Schlüssel, auf alle Projekte ausweiten), wird dem Nutzer als Karte gezeigt und geschieht nur, wenn er es freigibt; das Ergebnis kommt später als Nachricht.",
+  "context": "plugin:mcp-gateway/server · description (the agent tool bb_mcp_update_connection, shown under Capabilities on the plugin's page, #338)"
+ }
+]

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load tasks | 無法載入任務 | plugin tasks (title) | `src/bb-0.51-08.json` |
+| Couldn't load the changelog. | 無法載入更新記錄。 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load the installed plugin. | 無法載入已安裝的外掛。 | ToolsView (message) | `src/bb-0.51-02.json` |
 | Couldn't load this project. | 無法載入此專案。 | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load this task | 無法載入此任務 | plugin tasks (text) | `src/bb-0.51-08.json` |
@@ -410,7 +412,6 @@
 | Error details | 錯誤詳細資訊 | index (text) | `src/bb-0.51-02.json` |
 | Error event | 錯誤事件 |  | `src/bb-0.52-05.json` |
 | Estimated context | 估計上下文 | thread-detail (text) | `src/bb-0.51-02.json` |
-| Even with main | 與 main 一致 |  | `src/bb-0.51-11.json` |
 | Every agent, in every project. | 每個專案中的每個代理程式。 | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Every finished turn, failure, and blocker | 每個已完成的回合、失敗和受阻情況 | ThreadInfoEntries (description) | `src/bb-0.51-02.json` |
 | Every linked thread is archived | 所有關聯的對話都已封存 | plugin storage-retention (description) | `src/bb-0.51-08.json` |
@@ -806,6 +807,7 @@
 | GitHub | *kept in English on purpose* | marketplace, plugin github (displayName, manifest.name) | `src/bb-0.51-09.json` |
 | GitHub CLI not authenticated | GitHub CLI 未認證 | plugin github (text) | `src/bb-0.51-09.json` |
 | GitHub CLI unavailable — retrying | GitHub CLI 無法使用 — 正在重試 | plugin github (text) | `src/bb-0.51-09.json` |
+| GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | GitHub Enterprise URL/domain (blank for github.com) | GitHub Enterprise URL/網域（github.com 留空） | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | GitHub issues | GitHub Issue | plugin github (label) | `src/bb-0.51-11.json` |
 | GitHub PR Status | GitHub PR 狀態 | marketplace, plugin github-pr-status, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
@@ -835,7 +837,7 @@
 | Goal paused | 目標已暫停 | plugin provider-codex (paused) | `src/bb-0.51-09.json` |
 | Goal usage limited | 目標受用量限制 | plugin provider-codex (usageLimited) | `src/bb-0.51-09.json` |
 | Good to know | 須知 | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
-| Google AI Ultra plan | Google AI Ultra 方案 |  | `src/bb-0.52-harness.json` |
+| Google AI Ultra plan | Google AI Ultra 方案 | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | Google Play 管道仍在審核中。在此之前，請回到這裡取得更新。 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Grant access… | 授予存取權限… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
 | Gray | 灰色 | plugin tasks (label) | `src/bb-0.51-09.json` |
@@ -1010,7 +1012,5 @@
 | Interrupted while renaming | 重新命名時被中斷 |  | `core.json` |
 | Interrupted workflow: | 工作流程被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | 自訂主題名稱無效 | index (text) | `src/bb-0.51-03.json` |
-| Invalid diff target | 差異目標無效 | index (text) | `src/bb-0.51-03.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無效的 Docs 連結。應包含保管庫以及 Markdown 或 HTML 路徑。 | plugin docs (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

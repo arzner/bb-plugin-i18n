@@ -1,0 +1,42 @@
+[
+ {
+  "en": "Anthropic (Claude Pro/Max)",
+  "ko": "",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "GitHub Copilot",
+  "ko": "",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "OpenAI (ChatGPT Plus/Pro)",
+  "ko": "",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "Kimi Code (subscription)",
+  "ko": "Kimi Code(구독)",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "Meta (Muse subscription)",
+  "ko": "Meta(Muse 구독)",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "OpenAI (ChatGPT subscription)",
+  "ko": "OpenAI(ChatGPT 구독)",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "xAI (Grok/X subscription)",
+  "ko": "xAI(Grok/X 구독)",
+  "context": "plugin:bb-harness/server · name (a model provider's sign-in with a subscription, #338)"
+ },
+ {
+  "en": "Change one of bb's MCP connections. Switching it off for this thread (enabledForThread: false), switching it off for this project, and switching tools off happen at once. Anything that gives more access (switching it on, turning a tool back on, a new address, new keys, moving it to every project) is shown to the person as a card and happens only if they approve; that result arrives later as a message.",
+  "ko": "bb의 MCP 연결 하나를 변경합니다. 이 스레드에서 끄기(enabledForThread: false), 이 프로젝트에서 끄기, 도구 끄기는 바로 적용됩니다. 접근 권한을 넓히는 변경(켜기, 도구 다시 켜기, 새 주소, 새 키, 모든 프로젝트로 확장)은 사용자에게 카드로 표시되며 승인한 경우에만 적용됩니다. 결과는 나중에 메시지로 전달됩니다.",
+  "context": "plugin:mcp-gateway/server · description (the agent tool bb_mcp_update_connection, shown under Capabilities on the plugin's page, #338)"
+ }
+]

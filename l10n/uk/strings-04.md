@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin settings | Налаштування плагінів | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
+| Plugin source | Джерело плагіна | ToolsView (aria-label) | `src/bb-0.51-05.json` |
+| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Плагін, що малює поле введення: ключ плагіна на кшталт bb--composer/composer або \_\_automatic\_\_ для першого поля введення зі встановленого тобою плагіна, а потім вбудованого плагіна Composer. Ключ вимкненого або видаленого плагіна поводиться як \_\_automatic\_\_. Якщо не ввімкнено жодного плагіна поля введення, поле введення не показується. | index (text) | `src/bb-0.51-05.json` |
+| Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | Плагін, що відображає список тредів на бічній панелі, або \_\_automatic\_\_ для першого встановленого плагіна списку тредів, окрім вбудованого thread-list/thread-list, з поверненням до нього. Застаріле \_\_builtin\_\_ відповідає thread-list/thread-list. Ключ вимкненого або видаленого плагіна поводиться як \_\_automatic\_\_. | index (text) | `src/bb-0.51-05.json` |
+| Plugin uninstall failed | Не вдалося видалити плагін | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin uninstalled | Плагін видалено | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin update failed | Не вдалося оновити плагін | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
 | Plugin update queued | Оновлення плагіна в черзі | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin updated | Плагін оновлено | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
@@ -962,7 +968,7 @@
 | Start a thread in the active project. | Почати тред в активному проєкті. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Start again | Почати знову | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Запускати Claude Code з інструментами браузера Claude in Chrome. Потрібні розширення Chrome і вхід у claude.ai на хості. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Start fresh context in this thread | Почати свіжий контекст у треді |  | `src/bb-0.52-03.json` |
+| Start fresh context in this thread | Почати свіжий контекст у треді | server (description) | `src/bb-0.52-03.json` |
 | Start from an example | Почати з прикладу | ToolsView (text) | `src/bb-0.51-06.json` |
 | Start from: | Почати з: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | Починати з облікового запису, чия тижнева квота скидається найраніше, щоб її використали, поки вона не згоріла. Облікові записи з невідомим часом скидання йдуть останніми. | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -1002,11 +1008,5 @@
 | Steer when ready | Скерувати, коли буде готово | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Steer when ready (Enter) | Скерувати, коли буде готово (Enter) |  | `core.json` |
 | Stop | Зупинити | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
-| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | Зупиняти агентів, що простоюють стільки часу, щоб звільнити пам’ять. Треди зберігають історію й продовжують з твого наступного повідомлення. Перевіряється кожні 5 хвилин. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Stop all and move | Зупинити все й перенести | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
-| Stop and add text | Зупинити й додати текст | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |
-| Stop and add to draft | Зупинити й додати в чернетку | plugin-frontend (text) | `src/bb-0.51-06.json` |
-| Stop and remove | Зупинити й видалити | plugin storage-retention (action) | `src/bb-0.51-10.json` |
-| Stop annotating | Припинити анотування | plugin agent-annotations (text) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

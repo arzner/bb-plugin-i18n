@@ -6,9 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to send queued message. | Nachricht aus der Warteschlange konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to start git action | Git-Aktion konnte nicht gestartet werden | plugin git (text) | `src/bb-0.50-30.json` |
-| Failed to start terminal. | Terminal konnte nicht gestartet werden. | thread-and-compose (errorMessage, fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to start voice recording | Sprachaufnahme konnte nicht gestartet werden | thread-and-compose (text) | `src/bb-0.50-16.json` |
 | Failed to stop background task. | Hintergrundaufgabe konnte nicht gestoppt werden. | thread-and-compose (errorMessage) | `src/bb-0.51.json` |
 | Failed to stop thread | Thread konnte nicht gestoppt werden | index (text) | `src/bb-0.50-02.json` |
@@ -278,6 +275,7 @@
 | GitHub | *kept in English on purpose* | marketplace, plugin github (displayName, manifest.name) | `src/bb-0.51.json` |
 | GitHub CLI not authenticated | GitHub CLI nicht authentifiziert | plugin github (text) | `src/bb-0.50-31.json` |
 | GitHub CLI unavailable — retrying | GitHub CLI nicht verfügbar – neuer Versuch | plugin github (text) | `src/bb-0.50-31.json` |
+| GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | GitHub Enterprise URL/domain (blank for github.com) | GitHub-Enterprise-URL/-Domain (leer für github.com) | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | GitHub issues | GitHub-Issues | plugin github (label) | `src/bb-0.50-35.json` |
 | GitHub PR Status | GitHub-PR-Status | marketplace, plugin github-pr-status, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/plugin-names.json` |
@@ -310,7 +308,7 @@
 | Goal paused | Ziel pausiert | plugin provider-codex (paused) | `src/bb-0.50-32.json` |
 | Goal usage limited | Ziel durch Nutzungslimit eingeschränkt | plugin provider-codex (usageLimited) | `src/bb-0.50-32.json` |
 | Good to know | Gut zu wissen | MachineRenameDialog (heading) | `src/bb-0.50-15.json` |
-| Google AI Ultra plan | Tarif Google AI Ultra |  | `src/bb-0.52-harness.json` |
+| Google AI Ultra plan | Tarif Google AI Ultra | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | Der Zugang über Google Play wird noch geprüft. Schau bis dahin hier nach Updates. | SettingsView (text) | `src/bb-0.50-20.json` |
 | Grant access… | Zugriff gewähren… | SettingsView (actionLabel) | `src/bb-0.50-20.json` |
 | Grant Claude agent access to your Design projects | Dem Claude-Agent Zugriff auf deine Design-Projekte geben |  | `src/bb-0.50-09.json` |
@@ -626,6 +624,7 @@
 | key written in models.json | Schlüssel steht in models.json |  | `src/bb-0.50-09.json` |
 | Keyboard | Tastatur | index, plugin theme-preview (label) | `src/bb-0.50-18.json` |
 | Keyboard shortcuts | Tastenkürzel |  | `src/bb-0.50-20.json` |
+| Kimi Code (subscription) | Kimi Code (Abo) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Kimi Code device authorization expired. Please restart login. | Geräteautorisierung für Kimi Code abgelaufen. Starte die Anmeldung neu. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kimi Code login was denied. | Anmeldung bei Kimi Code wurde abgelehnt. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kind | Art | plugin account-pool, plugin memory (text) | `src/bb-0.50-27.json` |
@@ -976,6 +975,7 @@
 | Messages above send together | Die Nachrichten oben werden zusammen gesendet | QueuedMessagesList (aria-label, text) | `src/bb-0.50-19.json` |
 | messages queued after you press Stop are sent instead of held, a queued message can no longer jump ahead of one that's still sending, and messages and child-thread notices that arrive while a thread compacts wait instead of failing. | Nachrichten, die nach dem Drücken von „Stoppen“ in die Warteschlange kommen, werden gesendet statt zurückgehalten, eine Nachricht in der Warteschlange kann keine noch sendende mehr überholen, und Nachrichten und Hinweise von Unter-Threads, die während des Komprimierens eines Threads eintreffen, warten, statt fehlzuschlagen. |  | `src/bb-0.50-09.json` |
 | Messaging agent | Schreibt Agent | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.50-36.json` |
+| Meta (Muse subscription) | Meta (Abo für Muse) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Meta device authorization expired. Please restart login. | Geräteautorisierung für Meta abgelaufen. Starte die Anmeldung neu. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Meta login was denied. | Anmeldung bei Meta wurde abgelehnt. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Metadata | Metadaten | plugin thread-list (text) | `src/bb-0.50-35.json` |

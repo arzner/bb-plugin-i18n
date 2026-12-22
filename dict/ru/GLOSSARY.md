@@ -107,6 +107,7 @@ across the whole interface.
 | merge (verb) | влить |
 | merge base | база слияния |
 | Merge base (the label) | База: one key names the composer's chip and the thread-details row with the branch a checkout is compared against; «База слияния» is clipped in the thread-details label column (#156); «База ветки» read as "the base of branch main" next to the branch name. Sentences keep «база слияния» |
+| ahead / behind / even with (a branch against its merge base: the Git status row of the thread details, "2 ahead of main") | Впереди / Позади (the bare labels too) / На уровне: «Впереди main на 2», «Позади main на 1», «Впереди main на 2, позади на 1», «На уровне main»; the branch's name never declined |
 | diff | дифф |
 | pull request | пул-реквест |
 | fork (verb) | форкнуть |
@@ -844,7 +845,7 @@ line about the machine limit, whose link "Revoke a device you no longer use"
 has an empty value (a row cannot cross a link, #164), and the tail " and try
 again." after the link "Get a new code" of a rejected pairing.
 
-## First-run steps, a machine's token, bb harness (#318, #320, #335)
+## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | ru |
 |---|---|
@@ -852,4 +853,5 @@ again." after the link "Get a new code" of a rejected pairing.
 | Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | «Сменить токен машины «studio-mac»», the name as written |
 | &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | «Claude через Account Pooler»: both names kept as written |
 | Google AI Ultra plan (a model provider) | «Тариф Google AI Ultra», as in the sentence about its terms |
+| &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | «OpenAI (подписка ChatGPT)», «Kimi Code (подписка)»: «подписка» as in «Вход по подписке», the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | «Только режим кода», «Код и напрямую», «Только напрямую» |

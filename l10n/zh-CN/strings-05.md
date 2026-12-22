@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ran web search: | 已运行网页搜索： | thread-detail (text) | `src/bb-0.51-13.json` |
+| Ran workflow: | 已运行工作流： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Rate limited | 已触发速率限制 | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
 | Raw | 原始 | FilePreview (text) | `src/bb-0.51-05.json` |
 | Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | 立即在 GitHub 上重新检查环境的 Pull Request（无论已保存记录有多旧），记录更新后完成。 | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-08.json` |
@@ -1004,7 +1006,5 @@
 | Starred | 已收藏 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Start | 开始 | plugin github (text) | `src/bb-0.51-09.json` |
 | Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 在后台为环境的仓库获取 origin（没有 origin 时获取唯一的远程仓库），每个仓库每 30 秒最多一次。刷新后的分支通过 branches 提供。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-13.json` |
-| Start a corrective turn now, or it will be shared with the agent on your next message. | 立即开始一个纠正轮次，否则它会随你的下一条消息一起发送给智能体。 |  | `src/bb-0.51-04.json` |
-| Start a new conversation | 开始新对话 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

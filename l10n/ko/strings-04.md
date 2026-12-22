@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin safe mode is off | 플러그인 안전 모드 꺼짐 | index (text) | `src/bb-0.51-05.json` |
+| Plugin safe mode is on | 플러그인 안전 모드 켜짐 | index (text) | `src/bb-0.51-05.json` |
+| Plugin settings | 플러그인 설정 | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
+| Plugin source | 플러그인 소스 | ToolsView (aria-label) | `src/bb-0.51-05.json` |
+| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | 입력창의 입력 상자를 그리는 플러그인: bb--composer/composer 같은 플러그인 키, 또는 설치한 플러그인의 첫 입력창을 쓰고 없으면 포함된 Composer 플러그인을 쓰는 \_\_automatic\_\_입니다. 플러그인이 사용 안 함이거나 제거된 플러그인 키는 \_\_automatic\_\_처럼 동작합니다. 사용 중인 입력창 플러그인이 없으면 입력창이 표시되지 않습니다. | index (text) | `src/bb-0.51-05.json` |
+| Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | 사이드바 스레드 목록을 렌더링하는 플러그인, 또는 포함된 thread-list/thread-list 이외에 처음 설치된 스레드 목록 플러그인을 쓰고 없으면 포함된 플러그인으로 돌아가는 \_\_automatic\_\_입니다. 이전 값 \_\_builtin\_\_은 thread-list/thread-list로 처리됩니다. 플러그인이 사용 안 함이거나 제거된 플러그인 키는 \_\_automatic\_\_처럼 동작합니다. | index (text) | `src/bb-0.51-05.json` |
 | Plugin uninstall failed | 플러그인 제거 실패 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin uninstalled | 플러그인 제거됨 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin update failed | 플러그인 업데이트 실패 | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
@@ -967,7 +973,7 @@
 | Start a thread in the active project. | 활성 프로젝트에서 스레드를 시작합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Start again | 처음부터 다시 | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude in Chrome 브라우저 도구와 함께 Claude Code를 시작합니다. 호스트에 Chrome 확장 프로그램과 claude.ai 로그인이 필요합니다. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Start fresh context in this thread | 이 스레드에서 새 컨텍스트 시작 |  | `src/bb-0.52-04.json` |
+| Start fresh context in this thread | 이 스레드에서 새 컨텍스트 시작 | server (description) | `src/bb-0.52-03.json` |
 | Start from an example | 예시로 시작 | ToolsView (text) | `src/bb-0.51-06.json` |
 | Start from: | 시작 기준: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 주간 할당량이 가장 먼저 초기화되는 계정부터 시작하여 사라지기 전에 사용합니다. 초기화 시점을 알 수 없는 계정은 마지막입니다. | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -1001,11 +1007,5 @@
 | Stay until limit | 한도까지 유지 | plugin account-pool (stay) | `src/bb-0.52-04.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | bb가 중지되거나 이 플러그인을 꺼도 켜진 상태로 유지됩니다. 제거하면 꺼집니다. | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Steer | 끼어들기 | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
-| Steer current run (Enter) | 실행 중인 턴에 끼어들기(Enter) |  | `core.json` |
-| Steer failed | 끼어들기 실패 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Steer pending | 끼어들기 대기 중 | thread-detail (text) | `src/bb-0.51-06.json` |
-| Steer when ready | 준비되면 끼어들기 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Steer when ready (Enter) | 준비되면 끼어들기(Enter) |  | `core.json` |
-| Stop | 중지 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

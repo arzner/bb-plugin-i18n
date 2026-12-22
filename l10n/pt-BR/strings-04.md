@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin safe mode is off | O modo seguro de plugins está desativado | index (text) | `src/bb-0.51-05.json` |
+| Plugin safe mode is on | O modo seguro de plugins está ativado | index (text) | `src/bb-0.51-05.json` |
+| Plugin settings | Ajustes do plugin | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
+| Plugin source | Origem do plugin | ToolsView (aria-label) | `src/bb-0.51-05.json` |
+| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Plugin que desenha o campo da caixa de mensagem: uma chave de plugin como bb--composer/composer, ou \_\_automatic\_\_ para a primeira caixa de mensagem de um plugin que você instalou e, depois, o plugin Composer incluído. Uma chave de plugin cujo plugin está desativado ou desinstalado se comporta como \_\_automatic\_\_. Sem nenhum plugin de caixa de mensagem ativado, nenhuma caixa de mensagem é mostrada. | index (text) | `src/bb-0.51-05.json` |
+| Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | Plugin que renderiza a lista de conversas da barra lateral, ou \_\_automatic\_\_ para o primeiro plugin de lista de conversas instalado que não seja o thread-list/thread-list incluído, usando este como alternativa. O antigo \_\_builtin\_\_ resolve para thread-list/thread-list. Uma chave de plugin cujo plugin está desativado ou desinstalado se comporta como \_\_automatic\_\_. | index (text) | `src/bb-0.51-05.json` |
 | Plugin uninstall failed | Falha ao desinstalar o plugin | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin uninstalled | Plugin desinstalado | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin update failed | Falha ao atualizar o plugin | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
@@ -967,7 +973,7 @@
 | Start a thread in the active project. | Iniciar uma conversa no projeto ativo. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Start again | Começar de novo | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Iniciar o Claude Code com as ferramentas de navegador do Claude in Chrome. Precisa da extensão do Chrome e de login no claude.ai no host. | plugin provider-claude-code (description) | `src/bb-0.51-11.json` |
-| Start fresh context in this thread | Iniciar novo contexto nesta conversa |  | `src/bb-0.52-04.json` |
+| Start fresh context in this thread | Iniciar novo contexto nesta conversa | server (description) | `src/bb-0.52-03.json` |
 | Start from an example | Começar por um exemplo | ToolsView (text) | `src/bb-0.51-06.json` |
 | Start from: | Começar de: | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-10.json` |
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | Começar pela conta cuja cota semanal é redefinida primeiro, para que ela seja usada antes de se perder. Contas sem redefinição conhecida vão por último. | plugin account-pool (text) | `src/bb-0.52-04.json` |
@@ -1001,11 +1007,5 @@
 | Stay until limit | Até o limite | plugin account-pool (stay) | `src/bb-0.52-04.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | Continua ativo se o bb parar ou este plugin for desativado. Remover o desativa. | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Steer | Guiar | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
-| Steer current run (Enter) | Guiar a execução atual (Enter) |  | `core.json` |
-| Steer failed | Falha ao guiar | thread-detail (text) | `src/bb-0.51-06.json` |
-| Steer pending | Guia pendente | thread-detail (text) | `src/bb-0.51-06.json` |
-| Steer when ready | Guiar quando pronto | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
-| Steer when ready (Enter) | Guiar quando pronto (Enter) |  | `core.json` |
-| Stop | Parar | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

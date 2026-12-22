@@ -30,6 +30,76 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   right ones. docs/RELEASE.md writes the reports into the worktree, not
   into `$WORK`.
 
+## 0.12.79 (bb 0.52.0)
+
+- `npm run strings` reads the descriptions of bb's built-in commands from
+  bb's server (#326): the `description` of an object with `source:
+  "command"` and `origin: "builtin"` (`BUILT_IN_PROVIDER_COMMANDS`), so
+  /clear's "Start fresh context in this thread" and /compact's "Compact
+  context" are in the bb 0.52.0 snapshot (`server`, `description`) and a
+  test fails until every language translates them. All nine languages
+  already did (#323); Brazilian Portuguese and Korean kept them twice,
+  now once.
+- `npm run strings` reads literals of up to 600 characters (was 400), and
+  a `%o`, `%s`, `%d`, … followed by a letter no longer counts as a format
+  specifier (#338). It reads a model provider's display name in two shapes
+  only: the `name` of an object with `isSubscription` and of an entry of a
+  list that names its `api` and no `provider` (bb harness's pooled
+  providers). The bb 0.52.0 snapshot gains 23 strings and 4 templates
+  (+23 −0, templates +4 −0); the 2 command descriptions, bb harness's
+  description of idle compaction and its providers "Claude through
+  Account Pooler", "ChatGPT through Account Pooler" and "Google AI Ultra
+  plan" were translated already and are no runtime strings any more. The
+  Plugin API docs' reference text it adds stays English like the rest of
+  the developer plugins (tier 4, #339), with no entry.
+- bb harness's sign-ins with a subscription, in all nine languages:
+  "OpenAI (ChatGPT subscription)", "Kimi Code (subscription)", "Meta (Muse
+  subscription)" and "xAI (Grok/X subscription)" («OpenAI (подписка
+  ChatGPT)», „Kimi Code (Abo)“); "Anthropic (Claude Pro/Max)", "OpenAI
+  (ChatGPT Plus/Pro)" and "GitHub Copilot" stay as written. bb harness's server
+  gives its settings page these names as the labels of a provider's sign-in
+  methods, which bb 0.52.0's page does not show yet.
+- The description of mcp-gateway's agent tool `bb_mcp_update_connection`
+  (404 characters), which a plugin's page shows under Capabilities, is
+  translated in all nine languages. The other agent tools' descriptions
+  there stay English for now (#342).
+- What the new rules add that is no label to translate is in
+  `dict/source/not-ui.json`: a CLI command's description, a preference's
+  description, bb harness's tracing docs, two SVG paths, bb harness's test
+  stand-in sign-ins, and ask-user-question's message to the agent about a
+  question with one option (it may show in a failed tool call's output,
+  which the plugin never translates). The 4 templates, all longer than the
+  240 characters a template is matched against, are excluded with their
+  reasons (`dict/source/templates-excluded.json`).
+- Glossaries: a provider's sign-in with a subscription, in every language.
+
+## 0.12.78 (bb 0.52.0)
+
+- bb's labels around a branch's or a machine's name are templates in all
+  nine languages, the name kept as written (#165): the branch's tooltip
+  under the composer and in the Info panel ("Copy branch name: <branch>",
+  "Detached HEAD: <sha>", "Empty branch: <branch>"), the branch picker's
+  hint ("Current: <branch>", "Checkout branch: <branch>", "Create a new
+  branch from <branch>"), the Info panel's Git status ("Even with
+  <branch>", "2 ahead of <branch>", "1 behind <branch>", "2 ahead, 1
+  behind <branch>") and the Commit changes dialog's ("2 ahead, 1 behind
+  relative to <branch>"; its helper's forms without a base, "2 ahead",
+  "1 behind", as well), the
+  sidebar's machine alert ("<machine> is offline", "<machine> cleanup
+  failed", the name quoted like the sidebar's other hints), Settings → Updates with one machine
+  ("<machine> is offline.") and the description of the dialog that
+  installs bb's CLI skills on one machine (with an exact entry for its
+  fallback "the selected machine").
+- The keys captured with a branch's name in them are gone: "Copy branch
+  name: master", "Current: master", "Current (main)" (bb renders that
+  label in pieces), "Even with main" and "Even with master" (ru, de,
+  zh-CN; "Even with main" in all nine). bb's "Host is offline" keeps its
+  exact entry.
+- Glossaries: ahead / behind / even with, a branch against its merge base.
+- `templates-excluded.json`: the branch picker's "Current ({})",
+  "Checkout: {}" and "New branch from: {}" move to a group of their own,
+  labels bb renders in pieces, the prefix translated like any label.
+
 ## 0.12.77 (bb 0.52.0)
 
 - The live check opens the settings of two experiments, Settings →
@@ -69,6 +139,7 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   translated there as before, and "On this page" stays in all nine
   languages: without it the template "On {name}" would give Theme Preview
   a half-English heading.
+
 
 ## 0.12.75 (bb 0.52.0)
 

@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Install the bb app on your phone: | スマートフォンに bb アプリをインストール： | plugin connect (text) | `src/bb-0.52-03.json` |
+| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | bb の外で使うために bb CLI をインストールします。どのターミナルからでも bb を操作でき、Claude Code や Codex など bb 外のエージェントも同様です。bb 内のスレッドには最初から入っています。 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | \~/.agents/skills と \~/.claude/skills にインストールし、bb 外のエージェントも bb CLI を使えるようにします。 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install this plugin, bundled with BB. | BB に同梱されているこのプラグインをインストールします。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Installed | インストール済み | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
@@ -95,6 +97,7 @@
 | Key to re-enter | 再入力するキー | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Keyboard | キーボード | index, plugin theme-preview (label) | `src/bb-0.51-03.json` |
 | Keyboard shortcuts | キーボードショートカット |  | `src/bb-0.51-03.json` |
+| Kimi Code (subscription) | Kimi Code（サブスクリプション） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Kimi Code device authorization expired. Please restart login. | Kimi Code のデバイス認可が期限切れになりました。ログインをやり直してください。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kimi Code login was denied. | Kimi Code へのログインが拒否されました。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kind | 種類 | plugin account-pool, plugin memory (text) | `src/bb-0.51-08.json` |
@@ -394,6 +397,7 @@
 | Messages | メッセージ |  | `src/claude-code-context.json` |
 | Messages above send together | 上記のメッセージはまとめて送信されます | QueuedMessagesList (aria-label, text) | `src/bb-0.51-03.json` |
 | Messaging agent | エージェントにメッセージを送信中 | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Meta (Muse subscription) | Meta（Muse サブスクリプション） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Meta device authorization expired. Please restart login. | Meta のデバイス認可が期限切れになりました。ログインをやり直してください。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Meta login was denied. | Meta へのログインが拒否されました。 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Metadata | メタデータ | plugin thread-list (text) | `src/bb-0.51-08.json` |
@@ -883,6 +887,8 @@
 | Open with built-in preview | 組み込みプレビューで開く | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | ワークスペースを開く |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | 準備済みワークツリーなど、ワークツリーの設定を開く | plugin environment-git-worktree (title) | `src/bb-0.51-08.json` |
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI（ChatGPT サブスクリプション） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI がこのアカウントの使用量チェックをレート制限しています。 |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI がこのアカウントの使用量チェックをレート制限しています。前回の更新内容を表示しています。 |  | `core.json` |
 | opened by | 作成者<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
@@ -1009,11 +1015,5 @@
 | Plan Mode | プランモード | thread-and-compose (label) | `src/bb-0.51-04.json` |
 | Plan mode active | プランモード有効 | plugin-frontend (plan-mode) | `src/bb-0.51-04.json` |
 | Plan ready for review | プランのレビュー待ち | thread-detail (text) | `src/bb-0.51-04.json` |
-| Plan review | プランのレビュー | thread-detail (label) | `src/bb-0.51-04.json` |
-| Plan usage | プランの使用量 | plugin provider-acp (label) | `src/bb-0.51-10.json` |
-| Plan, track, route, schedule, or automate work. | 作業を計画・追跡・振り分け・スケジュール・自動化します。 | index, marketplace (description) | `src/bb-0.51-04.json` |
-| Plans, mockups, and files you open will show up here. | 開いたプラン、モックアップ、ファイルがここに表示されます。 | NewTabPage (text) | `src/bb-0.51-04.json` |
-| Please try again | もう一度お試しください | index (description) | `src/bb-0.51-04.json` |
-| Please try again. | もう一度お試しください。 | thread-and-compose (description) | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Spawned agent | エージェントを起動しました | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| Spawning agent | エージェントを起動中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
+| Spawns a new worktree | 新しいワークツリーを作成 | plugin tasks (aria-label, text) | `src/bb-0.51-09.json` |
+| Speak to check your microphone. | 話してマイクを確認してください。 | MicrophonePreferences (text) | `src/bb-0.51-05.json` |
+| Specific hosts | 特定のホスト | plugin keep-awake (aria-label, text) | `src/bb-0.51-09.json` |
+| Speed | 速度 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-05.json` |
 | Spend control | 支出の管理 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
 | Split | 分割 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-03.json` |
 | Split sizes must match its child count | 分割サイズの数は子の数と一致する必要があります | index (message) | `src/bb-0.51-05.json` |
@@ -28,7 +34,7 @@
 | Start a thread in the active project. | 現在のプロジェクトでスレッドを開始します。 | app-command-metadata (text) | `src/bb-0.51-05.json` |
 | Start again | 最初からやり直す | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | Claude in Chrome のブラウザーツール付きで Claude Code を起動します。ホストに Chrome 拡張機能と claude.ai へのログインが必要です。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
-| Start fresh context in this thread | 新しいコンテキストを開始 |  | `src/bb-0.52-04.json` |
+| Start fresh context in this thread | 新しいコンテキストを開始 | server (description) | `src/bb-0.52-04.json` |
 | Start from an example | 例から始める | ToolsView (text) | `src/bb-0.51-05.json` |
 | Start from: | 起点： | plugin environment-project-checkout (label, mobileTitle) | `src/bb-0.51-09.json` |
 | Start on the account whose weekly quota resets soonest, so it gets used before it's lost. Accounts with no known reset go last. | 週間クォータのリセットが最も早いアカウントから始め、失効する前に使い切ります。リセット時刻が不明なアカウントは最後になります。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
@@ -279,6 +285,7 @@
 | The sign-in did not finish | サインインが完了しませんでした | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | The sign-in did not finish. | サインインが完了しませんでした。 | plugin bb-harness (text) | `src/bb-0.52-03.json` |
 | The sign-in ended. Sign in again. | サインインが終了しました。もう一度サインインしてください。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| The skills go in \~/.agents/skills and \~/.claude/skills on the selected machine, replacing any copy already there. | スキルは選択したマシンの \~/.agents/skills と \~/.claude/skills に配置され、既存のコピーは置き換えられます。 |  | `src/bb-0.52-names.json` |
 | The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb. | この bb ホスト上のスキルです。自分のスキル、プロバイダーのスキル、プラグインに同梱のスキルがあり、bb で使うすべてのエージェントで動作します。 | plugin skills (text) | `src/bb-0.51-06.json` |
 | The source does not include SKILL.md content. | ソースに SKILL.md の内容が含まれていません。 | plugin skills (message) | `src/bb-0.51-06.json` |
 | The standard bb look | 標準の bb の外観 | index (description) | `src/bb-0.51-06.json` |
@@ -880,6 +887,7 @@
 | Wrote file | ファイルに書き込みました | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
 | Wrote files | ファイルに書き込みました | plugin provider-acp (completed) | `src/bb-0.51-10.json` |
 | Wrote plan | プランを作成しました | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| xAI (Grok/X subscription) | xAI（Grok/X サブスクリプション） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | XHigh | 最高 | ModelReasoningMenu (text) | `src/bb-0.51-06.json` |
 | Yellow | 黄 | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-06.json` |
 | Yes | はい | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-06.json` |

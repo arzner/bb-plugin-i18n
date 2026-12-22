@@ -130,9 +130,9 @@
     "shapes": [
       "Exhausted{}",
       "Held{}"
-      ]
-    },
-    {
+    ]
+  },
+  {
     "why": "Translated by name hints of the place `skill` and rows that spell out the value of one of the skills plugin's helpers in a slot (`Cn`: \"<plugin> plugin, read by <providers>\" or \"<plugin> (<provider> plugin)\", #245): the badge's hint \"{name} is included with {name2} plugin, read by {label}\", \"{name} is included with {name2} ({label} plugin)\" and the rows of its tooltip \"Included with\" + \"{name} plugin.\", \"Included with\" + \"{name} plugin, read by {name2}.\"; a template's words stand where bb's shape has a slot, so the shape check cannot see it.",
     "shapes": [
       "{} ({} plugin)",
@@ -151,6 +151,23 @@
     "why": "Translated by an exact entry per value bb's helper puts in the slot (bb-harness `yr`: \"Signed in with an API key\", \"Signed in with a subscription\" or \"Signed in\", #161): \"Signed in with an API key, but this provider offers no models for that kind of sign-in\" and the two others; the same sign-in with a count of models is a template per value (\"Signed in with an API key, {n} model|… {n} models\"), whose shape \"{}, {} {}\" the extractor does not keep.",
     "shapes": [
       "{}, but this provider offers no models for that kind of sign-in"
+    ]
+  },
+  {
+    "why": "Rendered in pieces, never as one text (environment-project-checkout `q` through `jr`, #165): the branch picker's button and its \"Start from\" option show the prefix in a span of its own (\"Current\" and \" (\" as two text nodes, \"Checkout:\", \"New branch from:\"), translated like any label, and the branch's name in another (a name that equals a key is still translated there, README \"Known limitations\"). The same states as a whole sentence are the `title` hints \"Current: {name}\", \"Checkout branch: {name}\" and \"Create a new branch from {name}\", which are templates.",
+    "shapes": [
+      "Checkout: {}",
+      "Current ({})",
+      "New branch from: {}"
+    ]
+  },
+  {
+    "why": "Longer than the 240 characters a template is matched against at all (`MAX_STRING_LENGTH` of src/translate.ts), in the snapshot since the extractor reads literals of up to 600 (#338): the descriptions of bb harness's own tools for its agent (`read`, skills), which no screen of bb shows; the Claude Code provider's diagnostic of a managed-settings file whose `wslInheritsWindowsSettings` cannot be read, whose plain-string siblings are in dict/source/not-ui.json; and the description of mcp-gateway's agent tool `bb_mcp_import_connections`, which the plugin's page shows under Capabilities: its slot is a string constant of the bundle, so the text is fixed (646 characters spelled out) and wants an exact entry, not a template (#342).",
+    "shapes": [
+      "\"wslInheritsWindowsSettings\" in {} holds a value that cannot be read (it takes true or false) and no Windows administrator policy is deployed beside it (HKLM or {}), so whether WSL inherits Windows policy is unknown: no Windows or managed-file policy is in effect (/etc/claude-code is not read beneath it), and unless server-managed settings supply the policy — they apply regardless — sign-in and policy enforcement fail closed until the flag is fixed.",
+      "Find the MCP servers other agents (Claude Code, Codex, OpenCode, Gemini, .mcp.json) have configured on a machine. A thread without an environment must pass machine (and optionally projectPath). or ask the person to import some into bb. Without names it only lists what it found. With names bb shows the person one card listing exactly those servers and imports them if they approve; the result then arrives later as a message. {} Values the configs reference (keys) are entered by the person, never copied by you.",
+      "List skills, or read one. A skill is a set of instructions for one kind of task: read it before doing that task. With no arguments it lists every skill with its source and where its files are: a machine and a path, or \"{}\" when its files are on no machine you can reach, in which case only its text can be read, here. With name it returns the text of that skill (its {}) and the names of its other files; with name and file it returns that file. A project's own skills live in {} of its checkout: pass machine and directory (the checkout's path there) to include them.",
+      "Read a file on a machine. A text file gives its text. A picture (PNG, JPEG, GIF or WebP, told by its bytes) is shown to you as an image, made smaller on the machine to what you can see, with a note on how it was changed; in a script it is shown after the script's output, at most {} a script, and the script gets the note as `content` and the file's type, size and whether it was shown as `picture`, never its bytes."
     ]
   },
   {
@@ -291,8 +308,6 @@
       "Check {}'s CLIs again",
       "Checking {}…",
       "Checkout blocked by an in-progress {}",
-      "Checkout branch: {}",
-      "Checkout: {}",
       "Checks {}",
       "Choose a plugin to show {}",
       "Choose answer {}",
@@ -333,7 +348,6 @@
       "Conflicts with {}",
       "Connected to Modal ({})",
       "Continue from {}",
-      "Copy branch name: {}",
       "Copy path for {}",
       "Copy plugin path: {}",
       "Copy share URL for port {}",
@@ -363,10 +377,7 @@
       "Couldn't save {}",
       "Couldn't send to {}",
       "Couldn't set up {} on {}.",
-      "Create a new branch from {}",
       "Ctrl-{}",
-      "Current ({})",
-      "Current: {}",
       "Currently using {}.",
       "Currently {}",
       "Cwd: {}",
@@ -391,7 +402,6 @@
       "Deleted {} unused cached plugin version{}.",
       "Deleting {} removes the project and every thread in it, including archived ones. Checkouts stay on disk.",
       "Detach {}",
-      "Detached HEAD: {}",
       "Device flow failed: {}{}",
       "Dotenv file contains duplicate assignments for {}.",
       "Drag handle element not found for id \"{}\"",
@@ -409,7 +419,6 @@
       "Edit the bb skill {} (ID {}) at",
       "Editing queued message {}",
       "Embedded HTML: {}",
-      "Empty branch: {}",
       "Enter a valid {} value.",
       "Enter a value of at least {}.",
       "Enter a value of at most {}.",
@@ -422,7 +431,6 @@
       "Environment not found: {}",
       "Error reading localStorage key “{}”:",
       "Error setting localStorage key “{}”:",
-      "Even with {}",
       "Every entry of \"{}\" was invalid; enforcing an empty allowlist ({}) until it is fixed.",
       "Every machine and app is switching over to {}. The move can't be cancelled now.",
       "Every thread in {} on {} can read and write this folder. Pick a folder outside the project's checkout.",
@@ -618,7 +626,6 @@
       "Name shown for the device, at most {} characters",
       "Needs update · daemon protocol {} · server protocol 297",
       "Needs version {} or newer",
-      "New branch from: {}",
       "New {} account",
       "New {} task",
       "Next {}",
@@ -879,7 +886,6 @@
       "The server restarted before the move to {} finished, so nothing switched over.",
       "The sign-in has run out. Sign in again to use {}.",
       "The sign-ins could not be read: {}",
-      "The skills go in ~/.agents/skills and ~/.claude/skills on {}, replacing any copy already there.",
       "The {} plugin is not loaded.",
       "The {} plugin's composer stopped working.",
       "The {} plugin's composer stopped working; showing {} until you reload it.",
@@ -1099,11 +1105,6 @@
       "{} account",
       "{} agents",
       "{} agents working",
-      "{} ahead",
-      "{} ahead of {}",
-      "{} ahead, {} behind",
-      "{} ahead, {} behind relative to {}",
-      "{} ahead, {} behind {}",
       "{} and {}",
       "{} and {} more",
       "{} annotation: {}",
@@ -1114,8 +1115,6 @@
       "{} authorization URL",
       "{} authorization code",
       "{} automation",
-      "{} behind",
-      "{} behind {}",
       "{} cannot be a SharedArrayBuffer.",
       "{} cannot be a resizable ArrayBuffer.",
       "{} cannot be a resizable SharedArrayBuffer.",
@@ -1123,7 +1122,6 @@
       "{} cannot be a view on a shared array buffer.",
       "{} characters",
       "{} checkouts couldn’t be removed. First error: {}",
-      "{} cleanup failed",
       "{} code blocks",
       "{} columns",
       "{} completed",
@@ -1178,8 +1176,6 @@
       "{} is not an accepted type. Expected one of {}.",
       "{} is not at the commit the remote reported",
       "{} is not iterable.",
-      "{} is offline",
-      "{} is offline.",
       "{} is paused",
       "{} is switching over to the new server. This page opens it as soon as it's ready.",
       "{} is {}",

@@ -147,6 +147,7 @@ Git terms follow the Chinese edition of Pro Git and the Chinese VS Code;
 | branch | 分支 |
 | merge (noun and verb) | 合并 |
 | merge base | 合并基准 |
+| ahead / behind / even with (a branch against its merge base: the Git status row of the thread details, "2 ahead of main") | 领先 / 落后 / 同步: 领先 main 2 个提交, 落后 main 1 个提交, 领先 main 2 个、落后 1 个提交, 与 main 同步 (the count takes 个提交, once when there are two) |
 | diff | 差异 |
 | pull request | Pull Request (short: PR) |
 | fork | 分叉 |
@@ -831,7 +832,7 @@ bb's other spaces at the edges of its text nodes stay too, like the one after a
 full-width colon above
 ("中心节点 正在接受请求", "每个新代码只能使用一次。 你可以…").
 
-## First-run steps, a machine's token, bb harness (#318, #320, #335)
+## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | zh-CN |
 |---|---|
@@ -839,4 +840,5 @@ full-width colon above
 | Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | 轮换机器“studio-mac”的令牌, the name as written |
 | &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | Claude（通过 Account Pooler）: the product first, both names kept as written |
 | Google AI Ultra plan (a model provider) | Google AI Ultra 套餐 |
+| &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | OpenAI（ChatGPT 订阅）, Kimi Code（订阅）: 订阅 as in 已通过订阅登录, full-width parentheses as in Claude（通过 Account Pooler）, the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | 仅代码模式、代码模式和直接调用、仅直接调用 |

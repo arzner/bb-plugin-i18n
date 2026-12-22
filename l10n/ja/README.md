@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4867 |
-| kept in English on purpose | 49 |
+| translated | 4872 |
+| kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 248 |
+| templates | 266 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not save the name. Try again. |
-| [2](strings-02.md) | Could not save this setting | Install the bb CLI for use outside bb. Y… |
-| [3](strings-03.md) | Install them into \~/.agents/skills and \~… | Please try again. |
-| [4](strings-04.md) | Please try opening the link again. | Speed |
-| [5](strings-05.md) | Spend control | ⚡ agent |
+| [1](strings-01.md) | % left | Could not revoke that device. |
+| [2](strings-02.md) | Could not save the keys. | Install Tailscale on this server's machi… |
+| [3](strings-03.md) | Install the bb app on your phone: | Plan ready for review |
+| [4](strings-04.md) | Plan review | Source unavailable. Try again. |
+| [5](strings-05.md) | Spawned agent | ⚡ agent |
 
 ## Templates
 
@@ -183,6 +183,24 @@ of the same label. ja has no plural forms: a translation is a single line.
 | GitHub pull requests: `{name}` | GitHub のプルリクエスト：`{name}` |
 | Environment: `{name}` | 環境：`{name}` |
 | Nothing to update on `{name}`. | `{name}` には更新がありません。 |
+| Copy branch name: `{name}` | ブランチ名をコピー：`{name}` |
+| Detached HEAD: `{name}` | 切り離された HEAD：`{name}` |
+| Empty branch: `{name}` | 空のブランチ：`{name}` |
+| Current: `{name}` | 現在：`{name}` |
+| Checkout branch: `{name}` | ブランチをチェックアウト：`{name}` |
+| Create a new branch from `{name}` | `{name}` から新しいブランチを作成 |
+| Even with `{name}` | `{name}` と同期済み |
+| `{n}` ahead of `{name}` | `{name}` より `{n}`件先行 |
+| `{n}` behind `{name}` | `{name}` より `{n}`件遅れ |
+| `{n}` ahead, `{n2}` behind `{name}` | `{name}` より `{n}`件先行、`{n2}`件遅れ |
+| `{n}` ahead, `{n2}` behind relative to `{name}` | `{name}` より `{n}`件先行、`{n2}`件遅れ |
+| `{n}` ahead | `{n}`件先行 |
+| `{n}` behind | `{n}`件遅れ |
+| `{n}` ahead, `{n2}` behind | `{n}`件先行、`{n2}`件遅れ |
+| `{name}` is offline | マシン「`{name}`」はオフラインです |
+| `{name}` cleanup failed | マシン「`{name}`」のクリーンアップに失敗しました |
+| `{name}` is offline. | `{name}` はオフラインです。 |
+| The skills go in \~/.agents/skills and \~/.claude/skills on `{name}`, replacing any copy already there. | スキルは `{name}` の \~/.agents/skills と \~/.claude/skills に配置され、既存のコピーは置き換えられます。 |
 | Nothing to update on all `{n}` machines. | `{n}` 台すべてのマシンに更新がありません。 |
 | `{name}` thread limit | `{name}` のスレッド上限 |
 | Create a worktree from `{name}` | `{name}` からワークツリーを作成 |

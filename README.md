@@ -357,6 +357,22 @@ header bb writes for a column the file leaves unnamed ("Column 3", its
 word of bb's: the label a person gave it, its e-mail, or the provider's
 name, a product's name that every glossary keeps as written, so it is
 kept whichever of the three it is.
+bb's labels that hold a branch's or a machine's name in one text are
+[templates](#templates-with-numbers-and-names), the name as written
+(#165): the branch's tooltip under the composer and in the Info panel
+("Copy branch name: main", "Detached HEAD: <sha>", "Empty branch: main"),
+the branch picker's hint ("Current: main", "Checkout branch: main",
+"Create a new branch from main"), the Info panel's Git status ("Even with
+main", "2 ahead of main", "1 behind main", "2 ahead, 1 behind main") and
+the Commit changes dialog's ("2 ahead, 1 behind relative to main"; bb's
+helper there also has forms without a base, "2 ahead", which the dialog
+does not show in bb 0.52), the
+sidebar's machine alert ("Studio is offline", "Studio cleanup failed"),
+Settings → Updates with one machine ("Studio is offline.") and the dialog
+that installs bb's CLI skills on one machine. The branch picker's button
+shows "Current" and " (", "Checkout:" or "New branch from:" in a span of
+its own before the name, translated like any label (the name there is still translated
+when it equals a key, see [Known limitations](#known-limitations)).
 Where bb 0.51 shows a name without such a marker, the name is still
 translated when it equals a key (see [Known limitations](#known-limitations)).
 
@@ -1055,15 +1071,22 @@ code into shared chunks (`dist/chunks/chunk-<hash>.js`); the tool reads every
 chunk that an entry (`app.js`, `server.js`, `host.js`) imports, statically or
 lazily, and files its strings under that entry (`plugin:git/app`), so a
 chunk's hash never shows up in the snapshot. Of bb's own server
-(`server/dist/start-server.js`) it reads only a machine's lifecycle
-messages, the `statusMessage` the server passes to `updateHost` or
+(`server/dist/start-server.js`) it reads a machine's lifecycle messages
+and its built-in commands (below), nothing else: the lifecycle messages
+are the `statusMessage` the server passes to `updateHost` or
 `insertHost` ("Saving the filesystem before terminating compute.", filed
 under `server`), also what a function of the server returns where its
 result is that `statusMessage` (`needsRecoveryMessage`, #268), a string
 constant its template names spelled out ("Needs recovery: {}" of
 `` `${NEEDS_RECOVERY_PREFIX} ${sentence}` ``); the interface shows them in
 the machine's status line, its notice and its entry among the issues in
-Settings (#174). The steps a
+Settings (#174). It also reads the descriptions of bb's built-in commands
+of the composer's commands menu, the `description` of an object with
+`source: "command"` and `origin: "builtin"`, the literal or a branch of it
+(`BUILT_IN_PROVIDER_COMMANDS`:
+"Start fresh context in this thread" of /clear, "Compact context" of
+/compact, filed under `server` as `description`, #326); a test fails until
+every language translates them. The steps a
 provider reports, `report.step("Snapshotting the filesystem…")`, are read
 from every bundle (`as: report.step`): a machine provider's step is a
 machine's lifecycle message, an environment provider's a step of a thread's
@@ -1110,10 +1133,21 @@ A plugin's server reaches the interface only through a few properties
 (`label`, `description`, `title`, `message`, …), and the labels of a
 settings select's options, keyed by the option's value
 (`experimental_optionLabels: { "code-only": "Code mode only" }`, recorded
-as `experimental_optionLabels`, #335). Strings over 400 characters and a provider's display
-name (`name`) are not read: such strings that reach the screen are runtime
-strings of the dictionaries (bb harness's description of idle compaction,
-its pooled model providers "Claude through Account Pooler").
+as `experimental_optionLabels`, #335). Its `name` is mostly an identifier
+or a model's name, so a model provider's display name is read in two
+shapes only (`as: name`, #338): the `name` of an object with
+`isSubscription`, a provider's sign-in with a subscription ("Kimi Code
+(subscription)": the label of a sign-in method, which bb 0.52's settings
+page does not show yet; "Google AI Ultra plan" is the provider's own name
+too), and of an entry of a list that
+names its `api` with a string and no `provider`, bb harness's pooled
+providers ("Claude through Account Pooler"; a model's definition names its
+`provider`). bb harness's other providers ("Anthropic", "OpenAI") are
+product names and are not read.
+
+A literal is read up to 600 characters (bb harness's description of idle
+compaction is 437, #338), and one with a format specifier (`%s`, `%d`, a
+`%o` not followed by a letter) is code.
 
 ### Strings seen at runtime
 
@@ -1163,8 +1197,9 @@ GitHub issue. The collection keeps only what is bb's (`src/collector.ts`):
   "Signed in as jane@example.com" is "Signed in as {name}". The shapes are
   bb's: `NAME_TEMPLATES` and the templates of every language's
   `patterns.json`. The dictionaries' keys do not count as bb's strings:
-  some were captured with a name in them ("Even with master" is stored as
-  "Even with {name}").
+  some were captured with a name in them (#125, #165), so a key outside
+  the snapshot is kept only as the template it is of, and not at all once
+  the language has that template.
 - **Dropped:** everything else. A thread title, a section, project or
   branch name, an e-mail address ("Codex jane@example.com"), text in
   another language and the plugin's own toasts are none of bb's strings.
@@ -2656,12 +2691,18 @@ section.
   0.52 renders it with nothing that tells a machine apart (#185): a cloud
   machine (its provider's logo) under a thread's composer when no project
   is shown before it; the row there holds only optional chips in a
-  container without a marker. The machine of the dialog that installs bb's
-  CLI skills, when there is only one, is named in bb's sentence "The
-  skills go in … on <name>, replacing any copy already there.", which no
-  language translates yet (#165). A sentence of bb's that
-  holds a machine's name in one string ("Nothing to update on Server.",
-  "Server is offline.") keeps the name only through a template.
+  container without a marker. A sentence of bb's that
+  holds a machine's or a branch's name in one string ("Nothing to update
+  on Server.", "Server is offline.", "Even with main", #165) keeps the
+  name only through a template, and only while no other template reads
+  the label: the template with the longer words wins, so a name made of
+  bb's words around another template's slot is read by that one. A file
+  named "DB cleanup failed" shows its upload status as the machine alert
+  «Машина «Uploading DB»: очистка не удалась» (not «Загрузка DB cleanup
+  failed»), a
+  machine named "Open workspace in QA" its alert as «Открыть рабочую
+  область в QA is offline», as a file named "pi update available" did
+  with "{name} update available" before.
   A file's name (#204) is still translated when it equals a key where bb
   0.52 shows it with nothing that tells a file apart: the label of a file
   preview's tab, with its hint, in the panel's compact strip of tabs

@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6151 |
-| kept in English on purpose | 87 |
+| translated | 6152 |
+| kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 252 |
+| templates | 270 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Code expires in |
-| [2](strings-02.md) | Code mode and direct tools | Failed to load remote-access status: |
-| [3](strings-03.md) | Failed to load subagent activity. | Math.abs(previous - nextMargin) |
-| [4](strings-04.md) | Max | price not listed\* |
-| [5](strings-05.md) | price unknown | Show diff |
-| [6](strings-06.md) | Show diff panel | Updating |
-| [7](strings-07.md) | Updating bb | 🧠 Extended |
+| [1](strings-01.md) | % left | Code expired |
+| [2](strings-02.md) | Code expired, start again. | Failed to load Tailscale status: |
+| [3](strings-03.md) | Failed to load terminals. | Max |
+| [4](strings-04.md) | Max effort plus automatic task delegatio… | Previous task |
+| [5](strings-05.md) | Previous thread | Show details |
+| [6](strings-06.md) | Show diagnostic events | Updates settings |
+| [7](strings-07.md) | Updates skipped from the sidebar update… | 🧠 Extended |
 
 ## Templates
 
@@ -188,6 +188,24 @@ examples of the numbers it is used for.
 | GitHub pull requests: `{name}` | Пул-реквесты GitHub: `{name}` |
 | Environment: `{name}` | Окружение: `{name}` |
 | Nothing to update on `{name}`. | Нечего обновлять на `{name}`. |
+| Copy branch name: `{name}` | Копировать имя ветки: `{name}` |
+| Detached HEAD: `{name}` | Отсоединённый HEAD: `{name}` |
+| Empty branch: `{name}` | Пустая ветка: `{name}` |
+| Current: `{name}` | Текущая: `{name}` |
+| Checkout branch: `{name}` | Переключиться на ветку `{name}` |
+| Create a new branch from `{name}` | Создать новую ветку от `{name}` |
+| Even with `{name}` | На уровне `{name}` |
+| `{n}` ahead of `{name}` | Впереди `{name}` на `{n}` |
+| `{n}` behind `{name}` | Позади `{name}` на `{n}` |
+| `{n}` ahead, `{n2}` behind `{name}` | Впереди `{name}` на `{n}`, позади на `{n2}` |
+| `{n}` ahead, `{n2}` behind relative to `{name}` | Впереди `{name}` на `{n}`, позади на `{n2}` |
+| `{n}` ahead | Впереди на `{n}` |
+| `{n}` behind | Позади на `{n}` |
+| `{n}` ahead, `{n2}` behind | Впереди на `{n}`, позади на `{n2}` |
+| `{name}` is offline | Машина «`{name}`» не в сети |
+| `{name}` cleanup failed | Машина «`{name}`»: очистка не удалась |
+| `{name}` is offline. | `{name}` не в сети. |
+| The skills go in \~/.agents/skills and \~/.claude/skills on `{name}`, replacing any copy already there. | Навыки появятся в \~/.agents/skills и \~/.claude/skills на `{name}`, заменив уже имеющиеся копии. |
 | Nothing to update on all `{n}` machines. | Нечего обновлять на всех машинах (`{n}`). |
 | `{name}` thread limit | Лимит тредов на `{name}` |
 | Create a worktree from `{name}` | Создать рабочее дерево из `{name}` |

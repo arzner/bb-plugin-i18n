@@ -1,0 +1,6 @@
+[
+  {
+    "en": "The skills go in ~/.agents/skills and ~/.claude/skills on the selected machine, replacing any copy already there.",
+    "ko": "스킬은 선택한 머신의 ~/.agents/skills와 ~/.claude/skills에 설치되며, 이미 있는 사본은 대체됩니다."
+  }
+]

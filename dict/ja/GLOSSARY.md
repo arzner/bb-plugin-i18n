@@ -168,7 +168,7 @@ Japanese VS Code. "PR" stays as it is.
 | Git status (the row label of the thread details) | Git 状態: Git ステータス is clipped to Git ステータ… in the thread-details label column (#116); sentences keep Git ステータス (Git ステータスを取得できません) |
 | staged / unstaged | ステージ済み / 未ステージ |
 | untracked | 未追跡 |
-| ahead / behind (a branch against its base) | 先行 / 遅れ |
+| ahead / behind / even with (a branch against its base; the Git status row of the thread details, "2 ahead of main") | 先行 / 遅れ / 同期済み: main より 2件先行, main より 1件遅れ, main より 2件先行、1件遅れ, main と同期済み (件 counts the commits; コミット would run the narrow row long) |
 | unified / split (diff layout) | 統合 / 分割 |
 | whitespace (in a diff) | 空白 |
 | remote | リモート |
@@ -916,7 +916,7 @@ bb's other spaces at the edges of its text nodes stay too, like the one after a
 full-width colon above
 ("ハブ 受付中", "…1回だけ使えます。 スマートフォンの…").
 
-## First-run steps, a machine's token, bb harness (#318, #320, #335)
+## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | ja |
 |---|---|
@@ -924,4 +924,5 @@ full-width colon above
 | Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | マシン「studio-mac」のトークンをローテーション, the name as written |
 | &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | Claude（Account Pooler 経由）: the product first, both names kept as written |
 | Google AI Ultra plan (a model provider) | Google AI Ultra プラン |
+| &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | OpenAI（ChatGPT サブスクリプション）, Kimi Code（サブスクリプション）: サブスクリプション as in サブスクリプションでサインイン済み, full-width parentheses as in Claude（Account Pooler 経由）, the names as written; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | コードモードのみ、コードと直接呼び出し、直接呼び出しのみ |

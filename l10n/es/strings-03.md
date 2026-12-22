@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Invalid parent directory. | Directorio superior no válido. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
+| Invalid root directory. | Directorio raíz no válido. | plugin-frontend (text) | `src/bb-0.51-03.json` |
 | Invalid source. Check the marketplace listing. | Origen no válido. Revisa la ficha del marketplace. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Invalid task link. Expected a task key like TSK-4. | Enlace de tarea no válido. Se esperaba una clave de tarea como TSK-4. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Invalid voice recording | Grabación de voz no válida | thread-and-compose (text) | `src/bb-0.52-01.json` |
@@ -58,6 +60,7 @@
 | Key to re-enter | Clave que volver a introducir | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Keyboard | Teclado | index, plugin theme-preview (label) | `src/bb-0.51-03.json` |
 | Keyboard shortcuts | Atajos de teclado |  | `src/bb-0.51-03.json` |
+| Kimi Code (subscription) | Kimi Code (suscripción) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Kimi Code device authorization expired. Please restart login. | La autorización del dispositivo de Kimi Code caducó. Vuelve a iniciar sesión. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kimi Code login was denied. | Se rechazó el inicio de sesión en Kimi Code. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kind | Tipo | plugin account-pool, plugin memory (text) | `src/bb-0.51-09.json` |
@@ -358,6 +361,7 @@
 | Messages | Mensajes |  | `src/claude-code-context.json` |
 | Messages above send together | Los mensajes de arriba se envían juntos | QueuedMessagesList (aria-label, text) | `src/bb-0.51-04.json` |
 | Messaging agent | Enviando mensaje al agente | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Meta (Muse subscription) | Meta (suscripción a Muse) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Meta device authorization expired. Please restart login. | La autorización del dispositivo de Meta caducó. Vuelve a iniciar sesión. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Meta login was denied. | Se rechazó el inicio de sesión en Meta. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Metadata | Metadatos | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -847,6 +851,8 @@
 | Open with built-in preview | Abrir con la vista previa integrada | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | Abrir espacio de trabajo |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | Abrir ajustes de worktrees, como los worktrees listos | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI (suscripción a ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI is rate-limiting usage checks for this account. | OpenAI está limitando la frecuencia de las comprobaciones de uso de esta cuenta. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | OpenAI está limitando la frecuencia de las comprobaciones de uso de esta cuenta. Se muestra la última actualización. |  | `core.json` |
 | opened by | abierta por<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
@@ -1009,11 +1015,5 @@
 | Plugin safe mode is off | El modo seguro de plugins está desactivado | index (text) | `src/bb-0.51-05.json` |
 | Plugin safe mode is on | El modo seguro de plugins está activado | index (text) | `src/bb-0.51-05.json` |
 | Plugin settings | Ajustes del plugin | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
-| Plugin source | Origen del plugin | ToolsView (aria-label) | `src/bb-0.51-05.json` |
-| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Plugin que dibuja el campo de entrada del cuadro de mensaje: una clave de plugin como bb--composer/composer, o \_\_automatic\_\_ para el primer cuadro de mensaje de un plugin que hayas instalado y luego el plugin Composer incluido. Una clave de plugin cuyo plugin esté desactivado o desinstalado se comporta como \_\_automatic\_\_. Sin ningún plugin de cuadro de mensaje activado, no se muestra ningún cuadro de mensaje. | index (text) | `src/bb-0.51-05.json` |
-| Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | Plugin que muestra la lista de hilos de la barra lateral, o \_\_automatic\_\_ para el primer plugin de lista de hilos instalado distinto del incluido thread-list/thread-list, con este como alternativa. El valor heredado \_\_builtin\_\_ equivale a thread-list/thread-list. Una clave de plugin cuyo plugin esté desactivado o desinstalado se comporta como \_\_automatic\_\_. | index (text) | `src/bb-0.51-05.json` |
-| Plugin uninstall failed | No se pudo desinstalar el plugin | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin uninstalled | Plugin desinstalado | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin update failed | No se pudo actualizar el plugin | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

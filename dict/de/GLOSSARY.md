@@ -129,6 +129,7 @@ teams.
 | merge (noun) | Merge |
 | merge (verb) | mergen |
 | merge base | Merge-Basis |
+| ahead / behind / even with (a branch against its merge base: the Git status row of the thread details, "2 ahead of main") | vor / hinter / gleichauf mit: „2 vor main“, „1 hinter main“, „2 vor, 1 hinter main“, „Gleichauf mit main“; the bare labels "Ahead", "Behind" are „Voraus“, „Zurück“ |
 | diff | Diff |
 | pull request | Pull Request |
 | fork (verb) | forken |
@@ -820,7 +821,7 @@ line about the machine limit, whose link "Revoke a device you no longer use"
 has an empty value (a row cannot cross a link, #164), and the tail " and try
 again." after the link "Get a new code" of a rejected pairing.
 
-## First-run steps, a machine's token, bb harness (#318, #320, #335)
+## First-run steps, a machine's token, bb harness (#318, #320, #335, #338)
 
 | English | de |
 |---|---|
@@ -828,4 +829,5 @@ again." after the link "Get a new code" of a rejected pairing.
 | Rotate the token for &lt;machine&gt; (the Account Pooler's Machine tokens, #320) | „Token für Rechner „studio-mac“ rotieren“, the name as written |
 | &lt;product&gt; through Account Pooler (bb harness's pooled model providers, #335) | „Claude über Account Pooler“: both names kept as written |
 | Google AI Ultra plan (a model provider) | „Tarif Google AI Ultra“: the product's name kept as written, not coupled |
+| &lt;provider&gt; (&lt;plan&gt; subscription), &lt;product&gt; (subscription) (a model provider's sign-in with a subscription, bb harness, #338) | „OpenAI (Abo für ChatGPT)“, „Kimi Code (Abo)“: „Abo“ as in „Mit einem Abo angemeldet“, the names as written and not coupled; a sign-in of product names only (Anthropic (Claude Pro/Max), OpenAI (ChatGPT Plus/Pro), GitHub Copilot) stays as written |
 | tool modes: Code mode only, Code mode and direct tools, Direct tools only (a select of 176 px; worded like the setting's description) | „Nur Code-Modus“, „Code und direkt“, „Nur direkte Tools“ |

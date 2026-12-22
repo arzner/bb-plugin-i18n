@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not save the keys. | キーを保存できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not save the name. Try again. | 名前を保存できませんでした。もう一度お試しください。 | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
 | Could not save this setting | この設定を保存できませんでした | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not save — unsaved changes | 保存できませんでした — 未保存の変更があります | plugin monaco-editor (text) | `src/bb-0.51-07.json` |
 | Could not scan this machine. | このマシンをスキャンできませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
@@ -443,7 +445,6 @@
 | Error details | エラーの詳細 | index (text) | `src/bb-0.51-02.json` |
 | Error event | エラーイベント |  | `src/bb-0.52-04.json` |
 | Estimated context | 推定コンテキスト | thread-detail (text) | `src/bb-0.51-02.json` |
-| Even with main | main と同期済み |  | `src/bb-0.51-11.json` |
 | Every agent, in every project. | すべてのプロジェクトのすべてのエージェント。 | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Every finished turn, failure, and blocker | 完了したターン、失敗、ブロッカーのすべて | ThreadInfoEntries (description) | `src/bb-0.51-02.json` |
 | Every linked thread is archived | 関連するすべてのスレッドがアーカイブ済み | plugin storage-retention (description) | `src/bb-0.51-07.json` |
@@ -839,6 +840,7 @@
 | GitHub | *kept in English on purpose* | marketplace, plugin github (displayName, manifest.name) | `src/bb-0.51-08.json` |
 | GitHub CLI not authenticated | GitHub CLI が認証されていません | plugin github (text) | `src/bb-0.51-08.json` |
 | GitHub CLI unavailable — retrying | GitHub CLI を利用できません — 再試行しています | plugin github (text) | `src/bb-0.51-08.json` |
+| GitHub Copilot | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | GitHub Enterprise URL/domain (blank for github.com) | GitHub Enterprise の URL/ドメイン（github.com の場合は空欄） | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | GitHub issues | GitHub の Issue | plugin github (label) | `src/bb-0.51-10.json` |
 | GitHub PR Status | GitHub PR ステータス | marketplace, plugin github-pr-status, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
@@ -868,7 +870,7 @@
 | Goal paused | 目標は一時停止中です | plugin provider-codex (paused) | `src/bb-0.51-08.json` |
 | Goal usage limited | 目標が使用量の上限に達しました | plugin provider-codex (usageLimited) | `src/bb-0.51-08.json` |
 | Good to know | 知っておくこと | MachineRenameDialog (heading) | `src/bb-0.51-03.json` |
-| Google AI Ultra plan | Google AI Ultra プラン |  | `src/bb-0.52-harness.json` |
+| Google AI Ultra plan | Google AI Ultra プラン | plugin bb-harness (name) | `src/bb-0.52-harness.json` |
 | Google Play access is under review. For now, return here for updates. | Google Play での公開は審査中です。当面は、アップデートをここから入手してください。 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Grant access… | アクセスを許可… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
 | Gray | グレー | plugin tasks (label) | `src/bb-0.51-08.json` |
@@ -1009,7 +1011,5 @@
 | Install Tailscale | Tailscale をインストール | plugin tailscale (title) | `src/bb-0.51-08.json` |
 | Install Tailscale on the machine running this bb server, then sign in. | この bb サーバーを実行しているマシンに Tailscale をインストールしてから、サインインしてください。 | plugin tailscale (body) | `src/bb-0.51-08.json` |
 | Install Tailscale on this server's machine to reach bb over your tailnet | tailnet 経由で bb に接続するには、このサーバーのマシンに Tailscale をインストールしてください | plugin tailscale (message) | `src/bb-0.51-10.json` |
-| Install the bb app on your phone: | スマートフォンに bb アプリをインストール： | plugin connect (text) | `src/bb-0.52-03.json` |
-| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | bb の外で使うために bb CLI をインストールします。どのターミナルからでも bb を操作でき、Claude Code や Codex など bb 外のエージェントも同様です。bb 内のスレッドには最初から入っています。 | SettingsView (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

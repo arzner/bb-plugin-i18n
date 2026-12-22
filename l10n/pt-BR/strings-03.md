@@ -6,6 +6,8 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Link de Documentos inválido. Esperado um cofre e um caminho Markdown ou HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
+| Invalid git branch name | Nome de branch Git inválido | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | Diretório superior inválido. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | Diretório raiz inválido. | plugin-frontend (text) | `src/bb-0.51-03.json` |
 | Invalid source. Check the marketplace listing. | Origem inválida. Verifique a listagem no marketplace. | ToolsView (text) | `src/bb-0.51-03.json` |
@@ -60,6 +62,7 @@
 | Key to re-enter | Chave a digitar de novo | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Keyboard | Teclado | index, plugin theme-preview (label) | `src/bb-0.51-03.json` |
 | Keyboard shortcuts | Atalhos de teclado |  | `src/bb-0.51-03.json` |
+| Kimi Code (subscription) | Kimi Code (assinatura) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Kimi Code device authorization expired. Please restart login. | A autorização do dispositivo do Kimi Code expirou. Comece o login de novo. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kimi Code login was denied. | O login no Kimi Code foi negado. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Kind | Tipo | plugin account-pool, plugin memory (text) | `src/bb-0.51-09.json` |
@@ -360,6 +363,7 @@
 | Messages | Mensagens |  | `src/claude-code-context.json` |
 | Messages above send together | As mensagens acima são enviadas juntas | QueuedMessagesList (aria-label, text) | `src/bb-0.51-04.json` |
 | Messaging agent | Enviando mensagem ao agente | plugin provider-claude-code, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Meta (Muse subscription) | Meta (assinatura do Muse) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | Meta device authorization expired. Please restart login. | A autorização do dispositivo da Meta expirou. Comece o login de novo. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Meta login was denied. | O login na Meta foi negado. | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Metadata | Metadados | plugin thread-list (text) | `src/bb-0.51-09.json` |
@@ -850,6 +854,8 @@
 | Open with built-in preview | Abrir com a prévia integrada | thread-detail (label) | `src/bb-0.51-04.json` |
 | Open Workspace | Abrir espaço de trabalho |  | `src/bb-0.51-04.json` |
 | Open worktree settings, such as warm worktrees | Abrir os ajustes de worktree, como os worktrees prontos | plugin environment-git-worktree (title) | `src/bb-0.51-09.json` |
+| OpenAI (ChatGPT Plus/Pro) | *kept in English on purpose* | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
+| OpenAI (ChatGPT subscription) | OpenAI (assinatura do ChatGPT) | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
 | OpenAI is rate-limiting usage checks for this account. | A OpenAI está limitando a frequência das verificações de uso desta conta. |  | `core.json` |
 | OpenAI is rate-limiting usage checks for this account. Showing last update. | A OpenAI está limitando a frequência das verificações de uso desta conta. Mostrando a última atualização. |  | `core.json` |
 | opened by | autor<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier author: under the filter (#235) | `context.json` |
@@ -1009,11 +1015,5 @@
 | Plugin removed from bb | Plugin removido do bb | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin returned an unexpected createSideChat response. | O plugin retornou uma resposta inesperada de createSideChat. | plugin side-chat (text) | `src/bb-0.51-09.json` |
 | Plugin RPC request failed | Falha na requisição RPC do plugin | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
-| Plugin safe mode is off | O modo seguro de plugins está desativado | index (text) | `src/bb-0.51-05.json` |
-| Plugin safe mode is on | O modo seguro de plugins está ativado | index (text) | `src/bb-0.51-05.json` |
-| Plugin settings | Ajustes do plugin | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.51-05.json` |
-| Plugin source | Origem do plugin | ToolsView (aria-label) | `src/bb-0.51-05.json` |
-| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Plugin que desenha o campo da caixa de mensagem: uma chave de plugin como bb--composer/composer, ou \_\_automatic\_\_ para a primeira caixa de mensagem de um plugin que você instalou e, depois, o plugin Composer incluído. Uma chave de plugin cujo plugin está desativado ou desinstalado se comporta como \_\_automatic\_\_. Sem nenhum plugin de caixa de mensagem ativado, nenhuma caixa de mensagem é mostrada. | index (text) | `src/bb-0.51-05.json` |
-| Plugin that renders the sidebar thread list, or \_\_automatic\_\_ for the first installed thread list plugin other than the bundled thread-list/thread-list, falling back to it. Legacy \_\_builtin\_\_ resolves to thread-list/thread-list. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. | Plugin que renderiza a lista de conversas da barra lateral, ou \_\_automatic\_\_ para o primeiro plugin de lista de conversas instalado que não seja o thread-list/thread-list incluído, usando este como alternativa. O antigo \_\_builtin\_\_ resolve para thread-list/thread-list. Uma chave de plugin cujo plugin está desativado ou desinstalado se comporta como \_\_automatic\_\_. | index (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
