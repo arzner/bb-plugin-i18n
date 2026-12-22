@@ -910,9 +910,10 @@ async function settle(page) {
  * shows one (`placeholders`, #336), by the same rule: a cut one counts when
  * bb's English placeholder fits the field in bb's English layout (the
  * buttons beside a field take its room): on its twin in a copy of the
- * page's part around it with bb's English, laid out beside it for one
- * synchronous step, so nothing of the page changes, or, where the copy has
- * no twin of the field, in the field itself (`placeholderBox`,
+ * page's part around it with bb's English, laid out in a second body for
+ * one synchronous step (an approximation; the page's body does not
+ * change), or, where the copy has no twin of the field, in the field
+ * itself (`placeholderBox`,
  * `clippedPlaceholder` and `inEnglishLayout` of
  * tools/livecheck-screens.mjs). They are reported apart from the clipped
  * labels, and the CI gate does not count them yet.
@@ -1026,12 +1027,27 @@ function scan(page, unclipped = null, scope = null) {
       return record && record.written === field.getAttribute("placeholder") ? record.original : undefined;
     };
     const cut = [];
+    // A scope may be a form, whose named fields cover its DOM members
+    // (`<input name="matches">`): the prototypes' are called.
+    const fieldsIn = (root) => [
+      ...(Element.prototype.matches.call(root, fields) ? [root] : []),
+      ...Element.prototype.querySelectorAll.call(root, fields),
+    ];
+    // Out of the window in a fixed box: a closed drawer moved off screen.
+    const offScreen = (field) => {
+      const box = field.getBoundingClientRect();
+      if (box.right > 0 && box.bottom > 0 && box.left < innerWidth && box.top < innerHeight) return false;
+      for (let node = field; node; node = node.parentElement) if (getComputedStyle(node).position === "fixed") return true;
+      return false;
+    };
     for (const root of roots) {
-      for (const field of [...(root.matches(fields) ? [root] : []), ...root.querySelectorAll(fields)]) {
+      for (const field of fieldsIn(root)) {
         // Rendered, by the same test with a scope and without: a fixed field
         // has no `offsetParent`.
         if (!field.matches(":placeholder-shown") || !field.getClientRects().length || field.offsetWidth < 4) continue;
         if (!field.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+        // Put away by bb (the phone's closed drawers), as `coveringOverlay` has it.
+        if (field.closest('[inert], [aria-hidden="true"], [data-state="closed"]') || offScreen(field)) continue;
         // A hint is protected as the plugin protects hints: an input's own
         // text is protected, its placeholder is not.
         if (field.closest(hintProtected) || field.closest(userContentSelector) || translationOff(field)) continue;
@@ -1044,8 +1060,8 @@ function scan(page, unclipped = null, scope = null) {
       }
     }
     // A cut one counts where bb's English placeholder fits its twin in a
-    // copy of the page in bb's English layout (`inEnglishLayout`: nothing
-    // of the page changes), else, without a twin, where it fits the field.
+    // copy of the page in bb's English layout (`inEnglishLayout`, in a
+    // second body), else, without a twin, where it fits the field.
     const fitsInEnglish = cut.length
       ? window.__i18nInEnglish(
           cut.map(({ field }) => field),

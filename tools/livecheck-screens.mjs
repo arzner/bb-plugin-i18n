@@ -597,21 +597,28 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
     if (englishText !== null && !fits(englishText)) return null;
     return { width: Math.round(box.width), needed: Math.ceil(width(text, style)) };
   }
-  const lineHeight = px(own.lineHeight) || 1.2 * px(style.fontSize);
   const property = (name) => pseudo?.[name] || own[name] || "";
+  const lineHeight = px(property("lineHeight")) || 1.2 * px(style.fontSize);
+  // A word wider than the box breaks only where the style lets it.
+  const breaks = /break-word|anywhere/.test(property("overflowWrap")) || /break-all/.test(property("wordBreak"));
   const space = property("whiteSpace");
   const wraps = (property("textWrapMode") || (/^(pre|nowrap)$/.test(space) ? "nowrap" : "wrap")) !== "nowrap";
   const collapse =
     property("whiteSpaceCollapse") ||
     (/^(normal|nowrap)$/.test(space) ? "collapse" : space === "pre-line" ? "preserve-breaks" : "preserve");
+  // CSS white space (not a no-break space); a tab as wide as `tab-size` spaces.
+  const tab = " ".repeat(Number.parseInt(property("tabSize"), 10) || 8);
   const laid = (value) =>
     collapse === "collapse"
-      ? value.replace(/\s+/g, " ")
+      ? value.replace(/[ \t\n\r\f]+/g, " ")
       : collapse === "preserve-breaks"
-        ? value.replace(/[^\S\n]+/g, " ")
-        : value;
+        ? value.replace(/[ \t\r\f]+/g, " ")
+        : value.replace(/\t/g, tab);
+  // Whether the last `wrapped` left a word sticking out of the box.
+  let overflows = false;
   // The lines `value` takes in `room` px, as the canvas wraps them.
   const wrapped = (value, room) => {
+    overflows = false;
     // Chrome lays text out in 1/64 px.
     const fits = (line) => width(line, style) <= room + 1 / 64;
     let lines = 0;
@@ -625,8 +632,14 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
           continue;
         }
         if (line) lines += 1;
-        // On a line of its own, broken where it does not fit; the next word
-        // goes on after its last piece.
+        // On a line of its own, broken where it does not fit (between
+        // Chinese or Japanese characters always); the next word goes on
+        // after its last piece. Unbroken, it sticks out of the box.
+        if (!breaks && !/[\u3000-\u9fff\uac00-\ud7af\uf900-\ufaff]/.test(word)) {
+          if (!fits(word.trimEnd())) overflows = true;
+          line = word;
+          continue;
+        }
         let piece = "";
         for (const char of word.trimEnd()) {
           if (piece && !fits(piece + char)) {
@@ -641,9 +654,15 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
     }
     return lines * lineHeight;
   };
-  const widest = (value) => Math.max(...laid(value).split("\n").map((line) => width(line, style)));
+  // The widest line, or where it wraps, the widest unbroken word.
+  const widest = (value) =>
+    Math.max(...laid(value).split(wraps ? /[ \t\n\r\f]+/ : "\n").map((line) => width(line, style)));
   const tall = (value, chrome) => chrome ?? (wraps ? wrapped(laid(value), box.width) : laid(value).split("\n").length * lineHeight);
-  const wide = (value) => !wraps && widest(value) > box.width + 1;
+  const wide = (value) => {
+    if (!wraps) return widest(value) > box.width + 1;
+    wrapped(laid(value), box.width);
+    return overflows && widest(value) > box.width + 1;
+  };
   const needed = tall(text, box.placeholderHeight);
   const over = needed > box.height + 1;
   if (!over && !wide(text)) return null;
@@ -655,61 +674,83 @@ export function clippedPlaceholder(element, box, english = null, measure = null)
 
 /**
  * In the page: `measure(twin)` of each of `fields` (`list`), on its twin in
- * a copy of the page in bb's English layout, as a Map; a field without a
- * twin is left out. A translated button beside a field takes the room its
- * English placeholder had, so the clipped-placeholder check measures the
- * English there (#336), with the twin's own font (a container query may
- * size it otherwise).
+ * a copy of the page around it in bb's English layout, as a Map; a field
+ * without a twin is left out. A translated button beside a field takes the
+ * room its English placeholder had, so the clipped-placeholder check
+ * measures the English there (#336), with the twin's own font (a container
+ * query may size it otherwise).
  *
- * The copy is of the field's root, its ancestor right in the body, or in
- * the box of the top layer it is in (an open modal dialog, a popover),
- * which Chrome lays out apart. It is made in a document of its own (where
- * nothing loads and no custom element runs), with bb's English in every
- * text the plugin translated (`textOriginal(node)`, else undefined) and in
- * every placeholder of `fields` (a selector) it translated
- * (`placeholderOriginal(field)`), and laid out beside the root, taken out
- * of the flow at the root's width (a root out of the flow already keeps its
- * place), measured and taken away in one synchronous step. So everything
- * the field's width depends on is English but for the root's own width and
- * what is around it: rules that match the root by its place among its
- * siblings (`:first-child`) do not match the copy.
+ * The copy is of the field's root, its ancestor right in the body, made in
+ * a document of its own (where nothing loads and no custom element
+ * upgrades), with bb's English in every text the plugin translated
+ * (`textOriginal(node)`, else undefined) and in every placeholder of
+ * `fields` (a selector) it translated (`placeholderOriginal(field)`). It is
+ * laid out in a second `<body>` after the page's, with the body's
+ * attributes (so rules for the body and its children hold), at the root's
+ * width where the body lays its children out side by side, measured and
+ * taken away in one synchronous step. The plugin and bb watch the page's
+ * body, which does not change: no text, attribute or style of it, no
+ * sibling that would change which rules match (`:last-child`), so no box
+ * of the page changes and no scroll position moves.
  *
- * Nothing of the page changes: no text, attribute or style, so the plugin
- * forgets none of its translations (it sees a copy come and go), and no
- * box shrinks, so no scroll position moves. The copy keeps the page's
- * state out of the page: its radio buttons get names of their own (in the
- * page's groups they would uncheck the page's), its fields the values,
- * checks and selections of the page's (a clone loses a selection), no
- * `autofocus`, no stylesheet links, and an image, a frame, an embedded
- * object, a video, an audio player, a custom element (defined, or a
- * built-in it customizes) and an element with a shadow root become empty
- * boxes of their size, so nothing loads and no code runs; a field in one
- * of these, or a root that is one, has no twin. A form's named fields
- * cover its DOM members (`<input name="localName">`), so the prototypes'
- * are read. Uses nothing outside its arguments.
+ * The English layout is an approximation: translated attributes other
+ * than placeholders (`aria-label`, `title`, shown by CSS `attr()`) stay
+ * translated, rules that match the root by its place among its siblings
+ * do not match the copy, and a field in an open modal dialog, a popover or
+ * a fullscreen element (the top layer, laid out apart) has no twin.
+ *
+ * The copy keeps the page's state and code out of the page: its radio
+ * buttons get names of their own (in the page's groups they would uncheck
+ * the page's), its fields the values, checks and selections of the page's
+ * where the clone differs (a clone loses a selection), no `form`
+ * attribute, no `autofocus`, no inline event handlers (`on…`), no
+ * stylesheet links, no `<style>` with an `@import`, no external SVG
+ * references, no `<meta http-equiv>` or `<base>`, and an image, a frame, an
+ * embedded object, a video, an audio player, a custom element (an element
+ * whose prototype is not its tag's: defined, or a built-in it customizes)
+ * and an element with an open shadow root become empty boxes of their
+ * size; a field in one of these, or a root that is one, has no twin. What
+ * still can: a rule with a `url()` that matches the copy but not the page,
+ * a closed shadow root of a plain element (it is not seen), `id`s twice
+ * for the moment. All is read from the prototypes (a form's named fields
+ * cover its DOM members, `<input name="localName">`), the twins are
+ * paired before any is changed. Uses nothing outside its arguments.
  */
 export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measure, fields }) {
   const document = list[0]?.ownerDocument;
   const results = new Map();
-  if (!document) return results;
+  if (!document?.body) return results;
   const view = document.defaultView;
-  const method = (prototype, name) => {
+  const member = (prototype, name) => {
     const own = Object.getOwnPropertyDescriptor(prototype, name);
     return own.get ? (node) => own.get.call(node) : (node, ...args) => own.value.apply(node, args);
   };
-  const parentOf = method(view.Node.prototype, "parentElement");
-  const contains = method(view.Node.prototype, "contains");
-  const localNameOf = method(view.Element.prototype, "localName");
-  const shadowOf = method(view.Element.prototype, "shadowRoot");
-  const attributeOf = method(view.Element.prototype, "getAttribute");
-  const setAttribute = method(view.Element.prototype, "setAttribute");
-  const removeAttribute = method(view.Element.prototype, "removeAttribute");
-  const insertAfter = method(view.Element.prototype, "after");
-  const remove = method(view.Element.prototype, "remove");
-  const replaceWith = method(view.Element.prototype, "replaceWith");
-  const matches = method(view.Element.prototype, "matches");
-  const rectOf = method(view.Element.prototype, "getBoundingClientRect");
-  const offsetWidthOf = method(view.HTMLElement.prototype, "offsetWidth");
+  const { Node, Element, HTMLElement, HTMLInputElement, HTMLTextAreaElement, HTMLSelectElement, HTMLOptionElement } = view;
+  const parentOf = member(Node.prototype, "parentElement");
+  const contains = member(Node.prototype, "contains");
+  const textOf = member(Node.prototype, "textContent");
+  const localNameOf = member(Element.prototype, "localName");
+  const namespaceOf = member(Element.prototype, "namespaceURI");
+  const attributesOf = member(Element.prototype, "getAttributeNames");
+  const attributeOf = member(Element.prototype, "getAttribute");
+  const setAttribute = member(Element.prototype, "setAttribute");
+  const removeAttribute = member(Element.prototype, "removeAttribute");
+  const append = member(Element.prototype, "append");
+  const remove = member(Element.prototype, "remove");
+  const replaceWith = member(Element.prototype, "replaceWith");
+  const matches = member(Element.prototype, "matches");
+  const shadowOf = member(Element.prototype, "shadowRoot");
+  const rectOf = member(Element.prototype, "getBoundingClientRect");
+  const offsetWidthOf = member(HTMLElement.prototype, "offsetWidth");
+  const offsetHeightOf = member(HTMLElement.prototype, "offsetHeight");
+  const typeOf = member(HTMLInputElement.prototype, "type");
+  const inputValueOf = member(HTMLInputElement.prototype, "value");
+  const checkedOf = member(HTMLInputElement.prototype, "checked");
+  const textareaValueOf = member(HTMLTextAreaElement.prototype, "value");
+  const multipleOf = member(HTMLSelectElement.prototype, "multiple");
+  const selectedIndexOf = member(HTMLSelectElement.prototype, "selectedIndex");
+  const optionsOf = member(HTMLSelectElement.prototype, "options");
+  const selectedOf = member(HTMLOptionElement.prototype, "selected");
   const { SHOW_ELEMENT, SHOW_TEXT } = view.NodeFilter;
   const is = (node, selector) => {
     try {
@@ -719,45 +760,71 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
       return false;
     }
   };
-  const apart = (node) => is(node, ":modal") || is(node, ":popover-open");
+  const apart = (node) => is(node, ":modal") || is(node, ":popover-open") || is(node, ":fullscreen");
   const rootOf = (field) => {
     let node = field;
     for (let parent = parentOf(node); parent; node = parent, parent = parentOf(node)) {
-      if (parent === document.body || parent === document.documentElement || apart(parent)) {
-        return parent === document.documentElement ? null : node;
-      }
+      if (apart(parent)) return null;
+      if (parent === document.body) return node;
     }
     return null;
   };
-  // Code of its own a copy would run, or a shadow root it would not have.
+  const inert = document.implementation.createHTMLDocument("");
+  const prototypes = new Map();
+  // Code of its own a copy would run, or a shadow root it would not show.
   const coded = (node) => {
     const name = localNameOf(node);
-    const customized = attributeOf(node, "is");
-    const defined = (value) => Boolean(value && value.includes("-") && view.customElements?.get(value));
-    return defined(name) || defined(customized) || Boolean(shadowOf(node));
+    const namespace = namespaceOf(node);
+    const key = `${namespace} ${name}`;
+    if (!prototypes.has(key)) prototypes.set(key, Object.getPrototypeOf(inert.createElementNS(namespace, name)));
+    return Object.getPrototypeOf(node) !== prototypes.get(key) || shadowOf(node) !== null;
   };
-  const LOADS = ["img", "video", "audio", "iframe", "frame", "object", "embed"];
+  const LOADS = ["img", "video", "audio", "iframe", "frame", "object", "embed", "fencedframe", "portal"];
+  const SVG = "http://www.w3.org/2000/svg";
   const KEPT = [
     "display", "position", "top", "right", "bottom", "left", "float", "clear", "vertical-align",
     "margin-top", "margin-right", "margin-bottom", "margin-left", "align-self", "justify-self", "order",
-    "grid-row-start", "grid-row-end", "grid-column-start", "grid-column-end",
+    "flex-grow", "flex-shrink", "flex-basis", "grid-row-start", "grid-row-end", "grid-column-start", "grid-column-end",
   ];
+  const sizeOf = (node) =>
+    node instanceof HTMLElement
+      ? { width: offsetWidthOf(node), height: offsetHeightOf(node) }
+      : { width: rectOf(node).width, height: rectOf(node).height };
   const roots = new Map();
   for (const field of list) {
     const root = rootOf(field);
     if (root && !coded(root)) roots.set(root, [...(roots.get(root) ?? []), field]);
   }
-  const inert = document.implementation.createHTMLDocument("");
   const token = Math.random().toString(36).slice(2);
+  const sideBySide = !["block", "flow-root", "list-item"].includes(view.getComputedStyle(document.body).display);
   for (const [root, measured] of roots) {
     const copy = inert.importNode(root, true);
+    // Paired before anything changes: a change may add nodes (a select's
+    // <selectedcontent>).
+    const pairs = [[root, copy]];
+    const nodes = document.createTreeWalker(root, SHOW_ELEMENT | SHOW_TEXT);
+    const copies = inert.createTreeWalker(copy, SHOW_ELEMENT | SHOW_TEXT);
+    let paired = true;
+    for (let node = nodes.nextNode(), twin = copies.nextNode(); node || twin; node = nodes.nextNode(), twin = copies.nextNode()) {
+      if (!node || !twin || node.nodeType !== twin.nodeType) {
+        paired = false;
+        break;
+      }
+      pairs.push([node, twin]);
+    }
+    if (!paired) continue;
     const twins = new Map();
     const stands = [];
-    const prepare = (node, twin) => {
+    for (const [node, twin] of pairs) {
       if (node.nodeType === 3) {
         const original = textOriginal(node);
         if (original !== undefined) twin.data = original;
-        return;
+        continue;
+      }
+      // Nothing of an element with code of its own is read.
+      if (coded(node)) {
+        stands.push([node, twin]);
+        continue;
       }
       const name = localNameOf(node);
       if (is(node, fields)) {
@@ -765,62 +832,79 @@ export function inEnglishLayout(list, { textOriginal, placeholderOriginal, measu
         if (original !== undefined) setAttribute(twin, "placeholder", original);
         if (measured.includes(node)) twins.set(node, twin);
       }
-      if (name === "input" && node.type !== "file") {
-        if (twin.value !== node.value) twin.value = node.value;
-        if (twin.checked !== node.checked) twin.checked = node.checked;
-        if (node.type === "radio" && attributeOf(node, "name")) setAttribute(twin, "name", `${attributeOf(node, "name")} ${token}`);
-      } else if (name === "textarea" && twin.value !== node.value) {
-        twin.value = node.value;
+      for (const attribute of attributesOf(twin)) {
+        if (/^on/i.test(attribute) || attribute === "autofocus" || attribute === "form") removeAttribute(twin, attribute);
+      }
+      if (name === "input") {
+        const type = typeOf(node);
+        if (type !== "file" && twin.value !== inputValueOf(node)) twin.value = inputValueOf(node);
+        if (twin.checked !== checkedOf(node)) twin.checked = checkedOf(node);
+        if (type === "radio" && attributeOf(node, "name")) setAttribute(twin, "name", `${attributeOf(node, "name")} ${token}`);
+        if (type === "image") stands.push([node, twin]);
+      } else if (name === "textarea") {
+        if (twin.value !== textareaValueOf(node)) twin.value = textareaValueOf(node);
       } else if (name === "select") {
-        if (node.multiple) [...node.options].forEach((option, index) => (twin.options[index].selected = option.selected));
-        else twin.selectedIndex = node.selectedIndex;
+        if (multipleOf(node)) {
+          [...optionsOf(node)].forEach((option, index) => {
+            const other = twin.options[index];
+            if (other && other.selected !== selectedOf(option)) other.selected = selectedOf(option);
+          });
+        } else if (twin.selectedIndex !== selectedIndexOf(node)) {
+          twin.selectedIndex = selectedIndexOf(node);
+        }
       } else if (name === "link") {
         removeAttribute(twin, "href");
+        removeAttribute(twin, "imagesrcset");
+      } else if (name === "style" && /@import/i.test(textOf(node))) {
+        twin.textContent = "";
+      } else if (name === "meta") {
+        removeAttribute(twin, "http-equiv");
+      } else if (name === "base") {
+        removeAttribute(twin, "href");
+      } else if (namespaceOf(node) === SVG) {
+        for (const attribute of ["href", "xlink:href"]) {
+          if (attributeOf(twin, attribute) !== null && !attributeOf(twin, attribute).startsWith("#")) removeAttribute(twin, attribute);
+        }
       }
-      if (attributeOf(twin, "autofocus") !== null) removeAttribute(twin, "autofocus");
-      if (LOADS.includes(name) || (name === "input" && node.type === "image") || coded(node)) stands.push([node, twin]);
-    };
-    prepare(root, copy);
-    const nodes = document.createTreeWalker(root, SHOW_ELEMENT | SHOW_TEXT);
-    const copies = inert.createTreeWalker(copy, SHOW_ELEMENT | SHOW_TEXT);
-    for (let node = nodes.nextNode(), twin = copies.nextNode(); node && twin; node = nodes.nextNode(), twin = copies.nextNode()) {
-      prepare(node, twin);
+      if (LOADS.includes(name)) stands.push([node, twin]);
     }
-    // Replaced after the walk, which keeps the two trees side by side.
+    // Empty boxes of the size of what loads or runs code.
     for (const [node, twin] of stands) {
       if (twin === copy) continue;
       const style = view.getComputedStyle(node);
-      const { width, height } = rectOf(node);
+      const { width, height } = sizeOf(node);
       const stand = inert.createElement("span");
       const kept = KEPT.map((property) => `${property}:${style.getPropertyValue(property)}`).join(";");
       setAttribute(
         stand,
         "style",
         `${kept};${style.display === "inline" ? "display:inline-block;" : ""}box-sizing:border-box;` +
-          `width:${width}px;height:${height}px;flex:none`,
+          `width:${width}px;height:${height}px`,
       );
       replaceWith(twin, stand);
     }
     if (stands.some(([, twin]) => twin === copy)) continue;
     const style = view.getComputedStyle(root);
-    if (!["absolute", "fixed"].includes(style.position)) {
-      // Its layout width: a transform scales the rectangle.
-      const width = style.transform === "none" || !(root instanceof view.HTMLElement) ? rectOf(root).width : offsetWidthOf(root);
+    if (sideBySide && !["absolute", "fixed"].includes(style.position) && style.display !== "contents") {
       const own = attributeOf(copy, "style");
+      const width = style.transform === "none" ? rectOf(root).width : sizeOf(root).width;
       setAttribute(
         copy,
         "style",
-        `${own ? `${own};` : ""}position:absolute !important;left:0 !important;top:0 !important;` +
-          `width:${width}px !important;min-width:0 !important;max-width:none !important;` +
-          `box-sizing:border-box !important;margin:0 !important` +
-          (style.display === "contents" ? ";display:block !important" : ""),
+        `${own ? `${own};` : ""}width:${width}px !important;min-width:0 !important;max-width:none !important;` +
+          "box-sizing:border-box !important;flex:none !important",
       );
     }
+    // A second body after the page's, with its attributes; `document.body`
+    // stays the page's.
+    const body = inert.importNode(document.body, false);
+    for (const attribute of attributesOf(body)) if (/^on/i.test(attribute)) removeAttribute(body, attribute);
+    append(body, copy);
     try {
-      insertAfter(root, copy);
+      append(document.documentElement, body);
       for (const [field, twin] of twins) if (contains(copy, twin)) results.set(field, measure(twin));
     } finally {
-      remove(copy);
+      remove(body);
     }
   }
   return results;

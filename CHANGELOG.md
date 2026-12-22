@@ -12,18 +12,21 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   line of one that does not wrap), measured with the placeholder's font on
   a canvas, and bb's English placeholder fits the field in bb's English
   layout: translated buttons beside a field take its room, so the field's
-  root (its ancestor right in the body or in an open dialog's or popover's
-  box) is copied with bb's English in it, laid out beside the root at its
-  width for one synchronous step, and the English is measured on the
-  field's twin there, with the twin's own font. Nothing of the page
-  changes: the plugin forgets none of its translations, no scroll position
-  moves, radio groups, values and selections stay; in the copy nothing
-  loads and no custom element runs (images, frames, media and custom
-  elements are empty boxes of their size). Where the copy has no twin of a
-  field (in a custom element), the English is measured in the field itself.
-  They are reported apart from the clipped labels: report.json has
-  `clippedPlaceholders` per layout, report.md a column and a list of their
-  own, and the CI gate notes the rows with some without failing.
+  root (its ancestor right in the body) is copied with bb's English in its
+  texts and placeholders into a second `<body>` after the page's for one
+  synchronous step, and the English is measured on the field's twin there,
+  with the twin's own font. The page's body, which the plugin and bb
+  watch, does not change, so the plugin forgets none of its translations
+  and no scroll position moves; the copy leaves out what would load or run
+  (images, frames, media, custom elements and shadow hosts are empty boxes
+  of their size; event handler attributes, stylesheet links and `@import`s
+  go). The English layout is an approximation (translated `aria-label`s
+  and `title`s stay); a field in the top layer (a modal dialog, a
+  popover) or in a custom element has no twin and is measured in its own
+  box. Fields in bb's closed drawers (`inert`, off screen) are not
+  measured. They are reported apart from the clipped labels: report.json
+  has `clippedPlaceholders` per layout, report.md a column and a list of
+  their own, and the CI gate notes the rows with some without failing.
   `node tools/livecheck-gate.mjs --fail-on-placeholders` makes them fail
   like clipped labels; CI does not pass it yet.
 - bb harness's API key form (Settings → Plugins → bb harness, "Use an API

@@ -611,8 +611,9 @@ describe("clippedPlaceholder (#336)", () => {
     expect(shown).toEqual(["КЛЮЧ", "KEY"]);
   });
 
-  /** A textarea with lines of 20px. */
-  const textarea = (placeholder) => field(`<textarea placeholder="${placeholder}" style="line-height: 20px"></textarea>`);
+  /** A textarea with lines of 20px, as Chrome styles one (`overflow-wrap: break-word`). */
+  const textarea = (placeholder, style = "") =>
+    field(`<textarea placeholder="${placeholder}" style="line-height: 20px; overflow-wrap: break-word; ${style}"></textarea>`);
 
   it("takes a textarea's lines from Chrome's box of its placeholder", () => {
     const element = textarea("Escribe tu propia respuesta…");
@@ -684,6 +685,35 @@ describe("clippedPlaceholder (#336)", () => {
     // "Zeile eins Zeile zwei": 21 characters, 168px.
     expect(clippedPlaceholder(lines("nowrap"), box(200, 20), "Line", measure)).toBeNull();
     expect(clippedPlaceholder(lines("nowrap"), box(150, 20), "Line", measure)).toEqual({ width: 150, needed: 168 });
+  });
+
+  it("lets a word stick out where it may not break, and takes the placeholder's line height", () => {
+    // "Schlüssel" (72px) in 40px with `overflow-wrap: normal`: one line, too wide.
+    const normal = textarea("Schlüssel", "overflow-wrap: normal");
+    expect(clippedPlaceholder(normal, box(40, 20, 20), "Key", measure)).toEqual({ width: 40, needed: 72 });
+    // The English wraps to two lines in the one row, or sticks out too: bb's own.
+    expect(clippedPlaceholder(normal, box(40, 20, 20), "Keys and", measure)).toBeNull();
+    expect(clippedPlaceholder(normal, box(40, 20, 20), "Longword", measure)).toBeNull();
+    // `word-break: break-all` breaks it as `overflow-wrap: break-word` does.
+    expect(clippedPlaceholder(textarea("Schlüssel", "overflow-wrap: normal; word-break: break-all"), box(40, 20), "Key", measure)).toEqual({ rows: 1, lines: 2 });
+    // Lines of 30px in the placeholder of a field with lines of 20px: 90px are 3 lines.
+    const tall = field('<textarea placeholder="x" style="line-height: 20px"></textarea>', {
+      pseudo: { fontSize: "16px", lineHeight: "30px", textTransform: "none" },
+    });
+    expect(clippedPlaceholder(tall, box(80, 30, 90), null, measure)).toEqual({ rows: 1, lines: 3 });
+  });
+
+  it("keeps a no-break space where it collapses white space, and gives a kept tab its tab-size", () => {
+    const element = (space, placeholder) => {
+      const textarea = field(`<textarea style="line-height: 20px; white-space: ${space}; tab-size: 4"></textarea>`);
+      textarea.setAttribute("placeholder", placeholder);
+      return textarea;
+    };
+    // "a\u00a0\u00a0b" stays 4 characters (32px); "a  b" collapses to 3 (24px).
+    expect(clippedPlaceholder(element("nowrap", "a\u00a0\u00a0b"), box(30, 20, 20), null, measure)).toEqual({ width: 30, needed: 32 });
+    expect(clippedPlaceholder(element("nowrap", "a  b"), box(30, 20, 20), null, measure)).toBeNull();
+    // "a\tb": a tab of 4 spaces, 6 characters (48px).
+    expect(clippedPlaceholder(element("pre", "a\tb"), box(40, 20, 20), null, measure)).toEqual({ width: 40, needed: 48 });
   });
 
   it("takes 1.2 times the font size for a normal line height", () => {

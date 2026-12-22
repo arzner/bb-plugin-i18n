@@ -83,13 +83,13 @@ describe("inEnglishLayout (#336)", () => {
       },
       measure: (twin) => {
         // While it is measured: the copy of the root (<main>) with bb's
-        // English, beside the page's, out of the flow; the page as it was.
+        // English in a second body after the page's; the page as it was.
         const copy = twin.closest("body > *");
         seen.push({
           copy: copy.querySelector("#row").textContent,
           placeholder: twin.getAttribute("placeholder"),
-          after: copy.previousElementSibling?.localName,
-          style: copy.getAttribute("style"),
+          body: copy.parentElement !== document.body && copy.parentElement.previousElementSibling === document.body,
+          bodies: document.documentElement.querySelectorAll(":scope > body").length,
           page: byId("row").textContent,
           twin: twin !== byId("key") && twin.ownerDocument === document,
         });
@@ -97,22 +97,14 @@ describe("inEnglishLayout (#336)", () => {
       },
       fields: PLACEHOLDER_FIELDS,
     });
-    expect(seen).toEqual([
-      {
-        copy: "AllSaveCancel",
-        placeholder: "API key",
-        after: "main",
-        style: expect.stringMatching(/^position:absolute !important;.*width:\d+(\.\d+)?px !important/),
-        page: "TodoGuardarCancelar",
-        twin: true,
-      },
-    ]);
+    expect(seen).toEqual([{ copy: "AllSaveCancel", placeholder: "API key", body: true, bodies: 2, page: "TodoGuardarCancelar", twin: true }]);
     expect(results).toEqual(new Map([[byId("key"), "measured"]]));
 
     await settle();
     // Nothing of the page changed, and the plugin still knows its
     // translations: "Todo" is no English for it ("Pendiente").
     expect(page()).toEqual(before);
+    expect(document.documentElement.querySelectorAll(":scope > body")).toHaveLength(1);
     expect(document.body.children).toHaveLength(1);
     expect(translator.stats()).toEqual(stats);
     expect(placeholders.get(byId("key"))).toEqual({ original: "API key", written: "Clave" });
@@ -122,7 +114,7 @@ describe("inEnglishLayout (#336)", () => {
     expect(byId("save").textContent).toBe("Cancelar");
   });
 
-  /** What `measure` sees of each twin: the id of its copy's root, and the copy's style. */
+  /** What `measure` sees of each twin: its copy's root, the root's id and style, and the second body's attributes. */
   const copies = (ids, options = {}) => {
     const seen = [];
     const results = inEnglishLayout(
@@ -132,7 +124,13 @@ describe("inEnglishLayout (#336)", () => {
         placeholderOriginal: () => undefined,
         measure: (twin) => {
           const copy = twin.closest("body > *");
-          seen.push({ root: copy.id, original: copy !== byId(copy.id), style: copy.getAttribute("style") });
+          const body = copy.parentElement;
+          seen.push({
+            copy,
+            root: copy.id,
+            style: copy.getAttribute("style"),
+            body: Object.fromEntries(body.getAttributeNames().map((name) => [name, body.getAttribute(name)])),
+          });
           return twin.id;
         },
         fields: PLACEHOLDER_FIELDS,
@@ -142,24 +140,53 @@ describe("inEnglishLayout (#336)", () => {
     return { seen, measured: [...results.keys()].map(({ id }) => id) };
   };
 
-  it("copies a field's root once for all of its fields, a field right in the body too", () => {
+  it("copies a field's root once for all of its fields, a field right in the body too, into a body like the page's", () => {
     document.body.innerHTML =
       `<div id="app"><div style="display: flex"><div><input id="a" placeholder="x"></div><button>Speichern</button></div>` +
       `<input id="b" placeholder="y"></div><div id="portal" style="position: fixed; left: 4px"><input id="c" placeholder="z"></div>` +
       `<input id="loose" placeholder="w">`;
-    const { seen, measured } = copies(["a", "b", "c", "loose"]);
-    expect(measured).toEqual(["a", "b", "c", "loose"]);
-    expect(seen.map(({ root, original }) => [root, original])).toEqual([
-      ["app", true],
-      ["app", true],
-      ["portal", true],
-      ["loose", true],
-    ]);
-    // Out of the flow at the root's width; one out of the flow keeps its place.
-    expect(seen[0].style).toMatch(/^position:absolute !important;left:0 !important;top:0 !important;width:/);
-    expect(seen[2].style).toBe("position: fixed; left: 4px");
-    expect(document.body.children).toHaveLength(3);
+    document.body.setAttribute("class", "dark antialiased");
+    document.body.setAttribute("onload", "window.loaded = true");
+    try {
+      const { seen, measured } = copies(["a", "b", "c", "loose"]);
+      expect(measured).toEqual(["a", "b", "c", "loose"]);
+      expect(seen.map(({ root }) => root)).toEqual(["app", "app", "portal", "loose"]);
+      // One copy for both fields of a root, none of them the page's.
+      expect(seen[0].copy).toBe(seen[1].copy);
+      expect(seen.every(({ copy }) => copy !== byId(copy.id))).toBe(true);
+      expect(new Set(seen.map(({ copy }) => copy)).size).toBe(3);
+      // The body's attributes, but no event handler; the roots as they are.
+      expect(seen[0].body).toEqual({ class: "dark antialiased" });
+      expect(seen.map(({ style }) => style)).toEqual([null, null, "position: fixed; left: 4px", null]);
+      expect(document.documentElement.querySelectorAll(":scope > body")).toHaveLength(1);
+      expect(document.body.children).toHaveLength(3);
+    } finally {
+      document.body.removeAttribute("class");
+      document.body.removeAttribute("onload");
+    }
+    // A body that lays its children out side by side: the root keeps its width.
+    document.body.innerHTML = `<aside>Seite</aside><main id="main"><input id="field" placeholder="x"></main>`;
+    document.body.style.display = "flex";
+    try {
+      expect(copies(["field"]).seen[0].style).toMatch(/^width:\d+(\.\d+)?px !important;min-width:0 !important;.*flex:none !important$/);
+    } finally {
+      document.body.removeAttribute("style");
+    }
     expect(inEnglishLayout([], { textOriginal: () => undefined, placeholderOriginal: () => undefined, measure: () => null, fields: PLACEHOLDER_FIELDS }).size).toBe(0);
+  });
+
+  it("is the function the page gets, without this module", () => {
+    document.body.innerHTML = `<main><div><input id="field" placeholder="Clave"><button id="button">Guardar</button></div></main>`;
+    // In the page's global scope, as `pageScript` inlines it.
+    const inPage = (0, eval)(`(${inEnglishLayout})`);
+    const seen = [];
+    inPage([byId("field")], {
+      textOriginal: (node) => (node === byId("button").firstChild ? "Save" : undefined),
+      placeholderOriginal: (field) => (field === byId("field") ? "API key" : undefined),
+      measure: (twin) => seen.push([twin.getAttribute("placeholder"), twin.nextElementSibling.textContent]),
+      fields: PLACEHOLDER_FIELDS,
+    });
+    expect(seen).toEqual([["API key", "Save"]]);
   });
 
   it("gives bb's English to every translated text and placeholder of the copy, also the fields that fit", () => {
@@ -198,7 +225,12 @@ describe("inEnglishLayout (#336)", () => {
       `<img id="image" src="https://example.invalid/a.png" style="width: 20px"><iframe src="https://example.invalid/"></iframe>` +
       `<video src="https://example.invalid/a.mp4"></video><audio controls src="https://example.invalid/a.ogg"></audio>` +
       `<object data="https://example.invalid/a.pdf"></object><embed src="https://example.invalid/a.swf">` +
-      `<input type="image" src="https://example.invalid/b.png"><link rel="stylesheet" href="https://example.invalid/a.css"></main>`;
+      `<input type="image" src="https://example.invalid/b.png"><link rel="stylesheet" href="https://example.invalid/a.css">` +
+      `<style id="import">@import url("https://example.invalid/b.css");</style><style id="plain">.x { color: red }</style>` +
+      `<svg><use id="external" href="https://example.invalid/i.svg#a"></use><use id="local" href="#a"></use></svg>` +
+      `<meta id="refresh" http-equiv="refresh" content="0"><base id="base" href="https://example.invalid/">` +
+      `<details id="details" open ontoggle="window.toggled = true"><summary>s</summary></details>` +
+      `<input id="outside" form="elsewhere" onfocus="window.focused = true"></main><form id="elsewhere"></form>`;
     const form = byId("form");
     // A form's named fields cover its DOM members in a browser
     // ([LegacyOverrideBuiltIns]); jsdom does not, so they are put on it
@@ -248,6 +280,12 @@ describe("inEnglishLayout (#336)", () => {
           autofocus: twin.hasAttribute("autofocus"),
           loading: copy.querySelectorAll("img, iframe, video, audio, object, embed, input[type=image], link[href]").length,
           stands: [...copy.querySelectorAll(":scope > span")].map((span) => span.style.width),
+          styles: ["#import", "#plain"].map((id) => copy.querySelector(id).textContent),
+          uses: ["#external", "#local"].map((id) => copy.querySelector(id).getAttribute("href")),
+          meta: copy.querySelector("#refresh").hasAttribute("http-equiv"),
+          base: copy.querySelector("#base").hasAttribute("href"),
+          handlers: ["#details", "#outside"].map((id) => copy.querySelector(id).getAttributeNames().filter((name) => name.startsWith("on"))),
+          form: copy.querySelector("#outside").hasAttribute("form"),
         });
         return true;
       },
@@ -264,6 +302,12 @@ describe("inEnglishLayout (#336)", () => {
       multiple: [true, false, true],
       autofocus: false,
       loading: 0,
+      styles: ["", ".x { color: red }"],
+      uses: [null, "#a"],
+      meta: false,
+      base: false,
+      handlers: [[], []],
+      form: false,
     });
     expect(seen[0].page).toEqual({ ...before, html: expect.any(String) });
     expect(seen[0].names).toHaveLength(2);
@@ -308,8 +352,12 @@ describe("inEnglishLayout (#336)", () => {
       `<div id="host"></div><input id="field" placeholder="x"><i18n-widget><input id="inside" placeholder="y"></i18n-widget></main>` +
       `<i18n-root id="root"><input id="rooted" placeholder="z"></i18n-root>`;
     byId("host").attachShadow({ mode: "open" }).innerHTML = "<b>shadow</b>";
+    // A customized built-in made by script has no `is` attribute.
+    const scripted = document.createElement("button", { is: "i18n-button" });
+    expect(scripted.hasAttribute("is")).toBe(false);
+    byId("main").append(scripted);
     const made0 = made;
-    expect(made0).toBe(4);
+    expect(made0).toBe(5);
     const kinds = [];
     const { measured } = copies(["field", "inside", "rooted"], {
       measure: (twin) => {
@@ -320,7 +368,7 @@ describe("inEnglishLayout (#336)", () => {
     });
     // Only the field outside them; they are empty boxes in its copy.
     expect(measured).toEqual(["field"]);
-    expect(kinds).toEqual([["span", "span", "span", "input", "span"]]);
+    expect(kinds).toEqual([["span", "span", "span", "input", "span", "span"]]);
     expect(made).toBe(made0);
   });
 });

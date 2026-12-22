@@ -2306,9 +2306,9 @@ text would have fitted, with screenshots. The translated placeholders of
 empty inputs and textareas are measured too, with the placeholder's font
 against the room Chrome gives it (an input's width, a textarea's lines),
 counted only where bb's English placeholder fits the field's twin in a copy
-of the page's part around it in bb's English (or, where the copy has no
-twin of the field, the field itself), and listed apart as clipped
-placeholders (#336). It looks at desktop widths and at
+of the page's part around it in bb's English (an approximation of bb's
+English layout; where the copy has no twin of the field, the field
+itself), and listed apart as clipped placeholders (#336). It looks at desktop widths and at
 the compact phone layout of the bb mobile apps (390×844, with the drawer and a
 thread's long-press menu open); the phone numbers are reported apart as
 `<language>@390`. With agent threads it then opens bb's dialogs and menus
