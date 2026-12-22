@@ -957,4 +957,4 @@ again." after the link "Get a new code" of a rejected pairing.
 | queued message &lt;n&gt; | «повідомлення 2 у черзі», «Видалити повідомлення 2 з черги» |
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | «Надішлеться сьогодні о 17:30», «… завтра о …» |
 | Split left, right, top, bottom (drop zones, next to "Move left": «Ліворуч») | «Розділити: ліворуч», «… праворуч», «… зверху», «… знизу» |
-| Close &lt;tab&gt;, Collapse &lt;card&gt; | «Закрити: Термінал», «Згорнути: Список справ» |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; (a tab's label or a card's title, possibly a file's name) | «Закрити: Terminal», «Згорнути: …»: after a colon, as written; bb's own cards have exact entries («Згорнути фонові агенти») |

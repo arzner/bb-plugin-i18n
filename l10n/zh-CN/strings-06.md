@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Squash merge failed | Squash 合并失败 |  | `src/bb-0.51-04.json` |
+| Squash merge queued | Squash 合并已排队 |  | `src/bb-0.51-04.json` |
+| Squash merge requires a local target branch. | Squash 合并需要本地目标分支。 |  | `src/bb-0.51-04.json` |
+| Squash merge requires an existing local target branch. | Squash 合并需要已存在的本地目标分支。 |  | `src/bb-0.51-04.json` |
+| Squash merge this branch into the selected merge base. | 将此分支 Squash 合并到所选的合并基准。 |  | `src/bb-0.51-04.json` |
+| Squash merging | 正在 Squash 合并 |  | `src/bb-0.51-04.json` |
+| Squash merging pull request | 正在 Squash 合并 Pull Request | plugin github-pr-status (squash) | `src/bb-0.51-09.json` |
+| Squash-merge check incomplete; counts may include already-merged commits. | Squash 合并检查不完整；计数可能包含已合并的提交。 | plugin git (text) | `src/bb-0.51-04.json` |
+| Stacked diff view | 堆叠差异视图 |  | `src/bb-0.51-04.json` |
 | Stale worktrees | 过时的工作树 | plugin automations (label) | `src/bb-0.51-04.json` |
 | Star | 收藏 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
 | Star current draft | 收藏当前草稿 | plugin prompt-library (text) | `src/bb-0.51-09.json` |
@@ -998,14 +1007,5 @@
 | Work locally | 本地工作 |  | `src/bb-0.51-05.json` |
 | Work on host | 在主机上工作 |  | `src/bb-0.51-05.json` |
 | Work remotely | 远程工作 |  | `src/bb-0.51-05.json` |
-| Work with repositories, builds, changes, pull requests, issues, and reviews. | 处理仓库、构建、更改、Pull Request、Issue 和审阅。 | index, marketplace (description) | `src/bb-0.51-07.json` |
-| Work with shells and command-line programs inside bb. | 在 bb 中使用 shell 和命令行程序。 | index, marketplace (description) | `src/bb-0.51-07.json` |
-| Work › Q3 | 工作 › Q3 |  | `src/bb-0.51-05.json` |
-| Work, Personal… | 工作、个人… | plugin bb-harness (placeholder) | `src/bb-0.52-04.json` |
-| Worked | 已工作 | thread-detail (text, verb) | `src/bb-0.51-13.json` |
-| Worked for | 已工作 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Worked for (8m 14s) | 已工作（8m 14s） |  | `src/bb-0.51-05.json` |
-| Worked for … | 已工作 … |  | `src/bb-0.51-05.json` |
-| Worked for... | 已工作… |  | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

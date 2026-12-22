@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin install cancelled | 플러그인 설치 취소됨 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin installation failed | 플러그인 설치 실패 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin installation queued | 플러그인 설치가 대기열에 추가됨 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin installed | 플러그인 설치됨 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin is up to date | 플러그인이 최신 상태입니다 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin marketplaces | 플러그인 마켓플레이스 | index (label) | `src/bb-0.51-05.json` |
+| Plugin not found. | 플러그인을 찾을 수 없습니다. | ToolsView (message) | `src/bb-0.51-05.json` |
+| Plugin pages | 플러그인 페이지 | CommandPaletteBody (group) | `src/bb-0.51-05.json` |
+| Plugin publishing skill | 플러그인 게시 스킬 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Plugin removal failed | 플러그인 제거 실패 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin removed from bb | bb에서 플러그인 제거됨 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin returned an unexpected createSideChat response. | 플러그인이 예상하지 못한 createSideChat 응답을 반환했습니다. | plugin side-chat (text) | `src/bb-0.51-09.json` |
@@ -997,14 +1006,5 @@
 | Started | 시작됨 | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Started background command | 백그라운드 명령 시작함 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Started workflow | 워크플로 시작함 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
-| Starting | 시작하는 중 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
-| Starting background command | 백그라운드 명령 시작 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Starting enrolled machine | 등록된 머신을 시작하는 중 | server (report.step) | `src/bb-0.52-03.json` |
-| Starting sign in… | 로그인을 시작하는 중… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
-| Starting sign-in… | 로그인을 시작하는 중… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Starting terminal | 터미널 시작하는 중 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
-| Starting terminal… | 터미널을 시작하는 중… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
-| Starting the new server | 새 서버를 시작하는 중 | server-move (text) | `src/bb-0.51-06.json` |
-| Starting the sign-in… | 로그인을 시작하는 중… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

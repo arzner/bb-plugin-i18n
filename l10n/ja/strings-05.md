@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sort field for the chronological organization. | 時系列で整理するときの並べ替えの項目。 | plugin thread-list (text) | `src/bb-0.51-09.json` |
+| Sort order for the chronological sidebar organization. | サイドバーを時系列で整理するときの並び順。 | index (text) | `src/bb-0.51-05.json` |
+| Sort tasks | タスクを並べ替え | plugin tasks (mobileTitle) | `src/bb-0.51-09.json` |
+| Source | ソース | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-05.json` |
+| Source access denied. Check repository permissions. | ソースへのアクセスが拒否されました。リポジトリの権限を確認してください。 | ToolsView (text) | `src/bb-0.51-05.json` |
+| Source checkout | ソースの作業コピー | SettingsView (text) | `src/bb-0.51-05.json` |
+| Source checkout could not be determined | ソースの作業コピーを特定できませんでした | plugin storage-retention (description) | `src/bb-0.51-09.json` |
+| Source checkout path | ソースの作業コピーのパス | plugin storage-retention (text) | `src/bb-0.51-09.json` |
+| Source code | ソースコード | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-05.json` |
 | Source code, issues, and releases for the bb project. | bb プロジェクトのソースコード、Issue、リリース。 | SettingsView (description) | `src/bb-0.51-05.json` |
 | Source files in the file preview and plugin views. | ファイルプレビューとプラグインのビューに表示されるソースファイル。 | PluginChoiceSettings (description) | `src/bb-0.51-05.json` |
 | Source not found. Check the marketplace listing. | ソースが見つかりません。マーケットプレイスの掲載情報を確認してください。 | ToolsView (text) | `src/bb-0.51-05.json` |

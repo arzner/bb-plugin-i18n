@@ -824,8 +824,16 @@
 | Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | エージェントと協力して Markdown のドキュメントをその場で編集します。スレッド内で直接編集し、エージェントの提案を承認・却下し、変更を元に戻す・やり直すことができます。 | marketplace, plugin docs (description, manifest.description) | `src/bb-0.51-07.json` |
 | Collapse | 折りたたむ | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.51-01.json` |
 | Collapse all files | すべてのファイルを折りたたむ | plugin git (text) | `src/bb-0.52-03.json` |
+| Collapse background activity | バックグラウンドのアクティビティを折りたたむ |  | `src/bb-0.52-templates.json` |
+| Collapse background agents | バックグラウンドエージェントを折りたたむ |  | `src/bb-0.52-templates.json` |
+| Collapse background commands | バックグラウンドコマンドを折りたたむ |  | `src/bb-0.52-templates.json` |
+| Collapse background scripts | バックグラウンドスクリプトを折りたたむ |  | `src/bb-0.52-templates.json` |
 | Collapse changed files | 変更されたファイルを折りたたむ | plugin git (collapseLabel) | `src/bb-0.51-07.json` |
+| Collapse environment unavailable | 「環境を利用できません」を折りたたむ |  | `src/bb-0.52-templates.json` |
 | Collapse finished turns | 完了したターンを折りたたむ | SettingsView (text) | `src/bb-0.51-01.json` |
+| Collapse machine cleanup failed | 「マシンのクリーンアップに失敗しました」を折りたたむ |  | `src/bb-0.52-templates.json` |
+| Collapse machine removal in progress | 「マシンを削除しています」を折りたたむ |  | `src/bb-0.52-templates.json` |
+| Collapse machine removed | 「マシンを削除しました」を折りたたむ |  | `src/bb-0.52-templates.json` |
 | Collapse machine status | マシンのステータスを折りたたむ | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collapse parent thread | 親スレッドを折りたたむ | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collapse Personal section | 「個人」セクションを折りたたむ |  | `core.json` |
@@ -833,6 +841,7 @@
 | Collapse prompt box | プロンプト入力欄を折りたたむ | plugin composer (aria-label) | `src/bb-0.51-07.json` |
 | Collapse provider usage | プロバイダーの使用量を折りたたむ | plugin provider-usage (aria-label) | `src/bb-0.51-07.json` |
 | Collapse queued messages | キュー内のメッセージを折りたたむ | QueuedMessagesList (label) | `src/bb-0.51-01.json` |
+| Collapse thread is archived | 「スレッドはアーカイブ済み」を折りたたむ |  | `src/bb-0.52-templates.json` |
 | Collapse Threads section | 「スレッド」セクションを折りたたむ |  | `core.json` |
 | Collapse to-do list | ToDo リストを折りたたむ | thread-detail (collapseLabel) | `src/bb-0.51-01.json` |
 | Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | サーバーが --perf-diagnostics 付きで起動されている間、CPU プロファイルと詳細なパフォーマンスログを収集します。オフにすると収集は停止しますが、保存済みのプロファイルは残ります。 | SettingsView (description) | `src/bb-0.51-01.json` |
@@ -1004,14 +1013,5 @@
 | Could not load. | 読み込めませんでした。 | index (text) | `src/bb-0.51-02.json` |
 | Could not make a pairing code. | ペアリングコードを作成できませんでした。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not open Plugin Guide | プラグインガイドを開けませんでした | ToolsView (text) | `src/bb-0.51-02.json` |
-| Could not open this file | このファイルを開けませんでした | plugin monaco-editor (message) | `src/bb-0.51-07.json` |
-| Could not open this link. Try again or decline the request. | このリンクを開けませんでした。もう一度試すか、リクエストを拒否してください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-07.json` |
-| Could not reach the server. Check that it is running and try again. | サーバーに接続できませんでした。サーバーが実行中か確認してから、もう一度お試しください。 | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
-| Could not reach this bb. Try again. | この bb に接続できませんでした。もう一度お試しください。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Could not read image | 画像を読み取れませんでした | plugin docs (text) | `src/bb-0.51-07.json` |
-| Could not read the folder's branch | フォルダーのブランチを読み取れませんでした | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
-| Could not refresh: | 更新できませんでした： | plugin workflows (text) | `src/bb-0.51-07.json` |
-| Could not resume the machine. | マシンを再開できませんでした。 | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
-| Could not revoke that device. | そのデバイスを取り消せませんでした。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

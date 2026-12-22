@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Interrupted image generation | 圖片生成被中斷 | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted subagent: | 子代理程式被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted tool: | 工具已中斷： | thread-detail (text) | `src/bb-0.52-01.json` |
+| Interrupted web search: | 網頁搜尋被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted while creating | 建立時被中斷 |  | `core.json` |
+| Interrupted while deleting | 刪除時被中斷 |  | `core.json` |
+| Interrupted while editing | 編輯時被中斷 |  | `core.json` |
+| Interrupted while renaming | 重新命名時被中斷 |  | `core.json` |
+| Interrupted workflow: | 工作流程被中斷： | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | 自訂主題名稱無效 | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 差異目標無效 | index (text) | `src/bb-0.51-03.json` |
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | 無效的 Docs 連結。應包含保管庫以及 Markdown 或 HTML 路徑。 | plugin docs (text) | `src/bb-0.51-09.json` |
@@ -1006,14 +1015,5 @@
 | Plugin examples | 外掛範例 | ToolsView (tablistLabel) | `src/bb-0.51-05.json` |
 | Plugin files are missing. | 外掛檔案遺失。 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin Guide is unavailable in the catalog. | 目錄中沒有「外掛指南」。 | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin install cancelled | 外掛安裝已取消 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installation failed | 外掛安裝失敗 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installation queued | 外掛安裝已排入佇列 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installed | 外掛已安裝 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin is up to date | 外掛已是最新 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin marketplaces | 外掛市集 | index (label) | `src/bb-0.51-05.json` |
-| Plugin not found. | 找不到外掛。 | ToolsView (message) | `src/bb-0.51-05.json` |
-| Plugin pages | 外掛頁面 | CommandPaletteBody (group) | `src/bb-0.51-05.json` |
-| Plugin publishing skill | 外掛發布技能 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

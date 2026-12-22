@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4821 |
+| translated | 4830 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 398 |
+| templates | 395 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 100 |
+| sentences translated as one unit | 99 |
 | window titles | 40 |
 
 ## Strings
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't load surrounding context. |
-| [2](strings-02.md) | Couldn't load tasks | Interrupted workflow: |
-| [3](strings-03.md) | Invalid custom theme name | Plugin publishing skill |
-| [4](strings-04.md) | Plugin removal failed | Starting the sign-in… |
-| [5](strings-05.md) | Starting thread... | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't load bb connect: |
+| [2](strings-02.md) | Couldn't load folders. | Interrupted fetch: |
+| [3](strings-03.md) | Interrupted image generation | Plugin Guide is unavailable in the catal… |
+| [4](strings-04.md) | Plugin install cancelled | Started workflow |
+| [5](strings-05.md) | Starting | ⚡ agent |
 
 ## Templates
 
@@ -409,8 +409,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Loading the `{name}` form | `{name}` 양식 불러오는 중 |
 | Waiting for `{name}` to load. | `{name}` 플러그인을 불러오기를 기다리는 중입니다. |
 | `{name}` didn't load. | `{name}` 플러그인을 불러오지 못했습니다. |
-| Choose a plugin to show `{name}` | `{name}` 표시에 사용할 플러그인 선택 |
-| Show `{name}` with | `{name}` 표시에 사용 |
 | Collapse workflow `{name}` | “`{name}`” 워크플로 접기 |
 | Workflow: `{name}` | 워크플로: `{name}` |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | 워크플로 `{n}`개 접기 |
@@ -424,7 +422,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Stop background command: `{name}` | 백그라운드 명령 중지: `{name}` |
 | Stop background script: `{name}` | 백그라운드 스크립트 중지: `{name}` |
 | What `{name}` is doing | `{name}` 진행 상황 |
-| Output of `{name}` | `{name}` 출력 |
 | Model: `{name}` | 모델: `{name}` |
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | 할 일 목록: `{n2}`개 중 `{n}`개 완료 |
 | `{n}`/`{n2}` complete | `{n}`/`{n2}` 완료 |
@@ -470,6 +467,7 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Failed to attach: `{name}` | 첨부하지 못함: `{name}` |
 | Failed to attach `{name}`: {message} | 첨부하지 못함(`{name}`): {message} |
 | `{name}` answer | 답변: `{name}` |
+| Question `{n}` answer | 질문 `{n}` 답변 |
 | Filter and sort: {label}, {label2} | 필터 및 정렬: {label}, {label2} |
 | Filter and sort: {label}, {label2}, ascending | 필터 및 정렬: {label}, {label2}, 오름차순 |
 | Filter and sort: {label}, {label2}, descending | 필터 및 정렬: {label}, {label2}, 내림차순 |
@@ -478,11 +476,10 @@ of the same label. ko has no plural forms: a translation is a single line.
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | `{name}`+Enter로 분할 창에서 엽니다. Esc로 명령으로 돌아갑니다. |
 | {label} (Esc) | {label}(Esc) |
 | Switch to `{name}` | `{name}` 서버로 전환 |
-| Close {label} | {label} 닫기 |
-| {label} tab actions | “{label}” 탭 작업 |
+| Close `{name}` | `{name}` 닫기 |
 | `{name}` tab actions | “`{name}`” 탭 작업 |
-| Collapse {label} | {label} 접기 |
-| Thread details: {label} | 스레드 세부 정보: {label} |
+| Collapse `{name}` | `{name}` 접기 |
+| Thread details: `{name}` | 스레드 세부 정보: `{name}` |
 | Thread: `{name}` | 스레드: `{name}` |
 | `{n}`+ results | 결과 `{n}`개 이상 |
 | Running `{name}` | `{name}` 실행 중 |
@@ -756,7 +753,6 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ today at `{name}` | 보낼 시간: │ 오늘 `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ tomorrow at `{name}` | 보낼 시간: │ 내일 `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | 보낼 시간: │ `{name}` `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
-| Always show │ \[…\] │ with | 항상 │ \[…\] │ 표시에 사용 | a directive's plugin menu: the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Starting | Iniciando | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
+| Starting background command | Iniciando comando em segundo plano | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Starting enrolled machine | Iniciando a máquina registrada | server (report.step) | `src/bb-0.52-03.json` |
+| Starting sign in… | Iniciando o login… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
+| Starting sign-in… | Iniciando o login… | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Starting terminal | Iniciando terminal | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
+| Starting terminal… | Iniciando terminal… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
+| Starting the new server | Iniciando o novo servidor | server-move (text) | `src/bb-0.51-06.json` |
+| Starting the sign-in… | Iniciando o login… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Starting thread... | Iniciando conversa... | root-compose, thread-detail (text) | `src/bb-0.51-06.json` |
 | Starting workflow | Iniciando fluxo de trabalho | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
 | Starting... | Iniciando... | thread-detail (text) | `src/bb-0.51-06.json` |

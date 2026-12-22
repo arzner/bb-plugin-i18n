@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin install cancelled | 外掛安裝已取消 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin installation failed | 外掛安裝失敗 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin installation queued | 外掛安裝已排入佇列 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin installed | 外掛已安裝 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin is up to date | 外掛已是最新 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin marketplaces | 外掛市集 | index (label) | `src/bb-0.51-05.json` |
+| Plugin not found. | 找不到外掛。 | ToolsView (message) | `src/bb-0.51-05.json` |
+| Plugin pages | 外掛頁面 | CommandPaletteBody (group) | `src/bb-0.51-05.json` |
+| Plugin publishing skill | 外掛發布技能 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Plugin removal failed | 移除外掛失敗 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin removed from bb | 已從 bb 中移除外掛 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin returned an unexpected createSideChat response. | 外掛傳回了非預期的 createSideChat 回應。 | plugin side-chat (text) | `src/bb-0.51-09.json` |
@@ -997,14 +1006,5 @@
 | Started | 已開始 | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Started background command | 已啟動背景命令 | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Started workflow | 已啟動工作流程 | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
-| Starting | 正在啟動 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
-| Starting background command | 正在啟動背景命令 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Starting enrolled machine | 正在啟動已註冊的機器 | server (report.step) | `src/bb-0.52-03.json` |
-| Starting sign in… | 正在開始登入… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
-| Starting sign-in… | 正在開始登入… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Starting terminal | 正在啟動終端機 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
-| Starting terminal… | 正在啟動終端機… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
-| Starting the new server | 正在啟動新伺服器 | server-move (text) | `src/bb-0.51-06.json` |
-| Starting the sign-in… | 正在開始登入… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

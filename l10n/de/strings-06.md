@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Size | Größe | plugin storage-retention (text) | `src/bb-0.50-33.json` |
+| Size preset | Größenvoreinstellung | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
+| Skill | *same as English* | index, plugin skills (text) | `src/bb-0.50-04.json` |
+| Skill creator skill | Skill zum Erstellen von Skills | plugin bb-guide (label) | `src/bb-0.50-35.json` |
+| Skill install did not finish | Skill-Installation wurde nicht abgeschlossen | index (text) | `src/bb-0.50-04.json` |
+| Skill name | Name des Skills | plugin skills (label) | `src/bb-0.50-26.json` |
+| Skill not found. | Skill nicht gefunden. | plugin skills (message) | `src/bb-0.50-26.json` |
+| Skills | *same as English* | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.50-21.json` |
+| Skills options | Skill-Optionen |  | `src/bb-0.50-13.json` |
 | Skip | Überspringen | SidebarUpdatesBadge (text) | `src/bb-0.51.json` |
 | Skip attachments and open task | Anhänge überspringen und Aufgabe öffnen | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Skip notifications for the thread you're viewing | Keine Benachrichtigungen für den Thread, den du gerade ansiehst |  | `src/bb-0.50-21.json` |
@@ -998,14 +1007,5 @@
 | Waiting for reconnection | Warte auf erneute Verbindung |  | `src/bb-0.50-14.json` |
 | Waiting for the machine to connect… | Warte, bis sich der Rechner verbindet… | AddMachineDialog (text) | `src/bb-0.50-01.json` |
 | Waiting for the machine to reconnect… | Warte, bis sich der Rechner wieder verbindet… | MachineRenameDialog (text) | `src/bb-0.50-15.json` |
-| Waiting for the sign-in to finish… | Warte auf den Abschluss der Anmeldung… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Waiting for this computer to connect… | Warte, bis sich dieser Computer verbindet… | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
-| Waiting for turn to start | Warte auf Start der Runde | thread-detail (text) | `src/bb-0.50-24.json` |
-| Waiting for workspace | Warte auf Arbeitsbereich |  | `src/bb-0.50-24.json` |
-| Waiting for you to approve it. You can approve from any device. | Warte auf deine Bestätigung. Du kannst sie auf jedem Gerät bestätigen. | plugin bb-account, plugin connect (text) | `src/bb-0.50-28.json` |
-| Waiting for you to authorize… expires in | Warte auf deine Autorisierung… läuft ab in | plugin account-pool (text) | `src/bb-0.50-27.json` |
-| Waiting for your reply | Wartet auf deine Antwort | thread-detail (text) | `src/bb-0.50-24.json` |
-| Waiting… | Warte… | OnboardingFirstRun (busyLabel) | `src/bb-0.50-16.json` |
-| Walk through agent detection and adding projects again. | Agent-Erkennung und das Hinzufügen von Projekten noch einmal durchlaufen. |  | `src/bb-0.50-14.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

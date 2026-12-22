@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to restore environment. | Umgebung konnte nicht wiederhergestellt werden. | index (errorMessage) | `src/bb-0.52-01.json` |
+| Failed to restore workspace. | Arbeitsbereich konnte nicht wiederhergestellt werden. |  | `src/bb-0.50-02.json` |
+| Failed to retry the turn. | Runde konnte nicht wiederholt werden. | thread-and-compose (errorMessage) | `src/bb-0.52-01.json` |
+| Failed to run environment action. | Umgebungsaktion konnte nicht ausgeführt werden. |  | `src/bb-0.50-08.json` |
+| Failed to send message | Nachricht konnte nicht gesendet werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to send message. | Nachricht konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to send queued message | Nachricht aus der Warteschlange konnte nicht gesendet werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to send queued message. | Nachricht aus der Warteschlange konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to start git action | Git-Aktion konnte nicht gestartet werden | plugin git (text) | `src/bb-0.50-30.json` |
 | Failed to start terminal. | Terminal konnte nicht gestartet werden. | thread-and-compose (errorMessage, fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to start voice recording | Sprachaufnahme konnte nicht gestartet werden | thread-and-compose (text) | `src/bb-0.50-16.json` |
 | Failed to stop background task. | Hintergrundaufgabe konnte nicht gestoppt werden. | thread-and-compose (errorMessage) | `src/bb-0.51.json` |
@@ -1002,14 +1011,5 @@
 | Missing from models.json. | Fehlt in models.json. |  | `src/bb-0.50-10.json` |
 | missing — assignee, label | fehlt – assignee, label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
 | Mixed | Gemischt | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.50-05.json` |
-| Mobile | Mobil | index (label) | `src/bb-0.50-19.json` |
-| Mobile app | Mobile App |  | `src/bb-0.50-10.json` |
-| Mobile app downloads | Downloads der mobilen App | SettingsView (aria-label) | `src/bb-0.50-20.json` |
-| Mobile apps | Mobile Apps | index (label) | `src/bb-0.50-21.json` |
-| Mobile bb preview: a prompt asks for a task management system, and the agent builds it as a plugin | Mobile bb-Vorschau: Ein Prompt verlangt nach einer Aufgabenverwaltung, und der Agent baut sie als Plugin |  | `src/bb-0.50-10.json` |
-| Mobile notifications | Mobile Benachrichtigungen | plugin push-notifications (label) | `src/bb-0.50-37.json` |
-| Mobile pairing code | Kopplungscode für das Mobilgerät | plugin connect (aria-label, label) | `src/bb-0.50-29.json` |
-| Mock CLI Traffic | CLI-Verkehr simulieren |  | `src/bb-0.50-10.json` |
-| Modal app name | Name der Modal-App | plugin environment-modal-sandbox (label) | `src/bb-0.50-35.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

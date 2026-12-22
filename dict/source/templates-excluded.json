@@ -171,7 +171,7 @@
     ]
   },
   {
-    "why": "Translated by an exact entry for each value bb puts in the slot (#273): the numbered commands of Settings → Keyboard (app-command-metadata: \"Choose answer 1\" to \"9\", \"Focus chat pane 1\" to \"8\", \"Open thread 1\" to \"9\", and their descriptions), the timeline's lead of a file change that failed or was interrupted (thread-detail `sf`, `of`: \"Failed to create\", \"Interrupted while editing\"), a permission granted for this turn or this session, with and without its colon, the drop zones of a dragged tab or chat (ThreadSecondaryPanel, index `vC`, `yC`: \"Split left\", \"Move top\"), the card of a paused cloud machine (thread-detail `bX`: \"Machine is paused\", \"Machine is resuming…\"), a turn retried after bb restarted (thread-detail `jZ`: \"Resume after bb restarted\") and the model menu's only service tier (ModelReasoningMenu: \"Fast mode\", \"Ultrafast mode\", \"Default mode\").",
+    "why": "Translated by an exact entry for each value bb puts in the slot (#273): the numbered commands of Settings → Keyboard (app-command-metadata: \"Choose answer 1\" to \"9\", \"Focus chat pane 1\" to \"8\", \"Open thread 1\" to \"9\", and their descriptions), the timeline's lead of a file change that failed or was interrupted (thread-detail `sf`, `of`: \"Failed to create\", \"Interrupted while editing\"), a permission granted for this turn or this session, with and without its colon, the drop zones of a dragged tab or chat (ThreadSecondaryPanel, index `vC`, `yC`: \"Split left\", \"Move top\"), the card of a paused cloud machine (thread-detail `bX`: \"Machine is paused\", \"Machine is resuming…\"), a turn retried after bb restarted (thread-detail `jZ`: \"Resume after bb restarted\") and the model menu's only service tier (ModelReasoningMenu: \"Fast mode\", \"Ultrafast mode\", \"Default mode\", the tiers bb's providers name; a tier another provider names otherwise, \"Priority mode\", stays English).",
     "shapes": [
       "Choose answer {}",
       "Choose visible answer {} when bb asks a question.",
@@ -419,6 +419,14 @@
       "{}](streamdown:incomplete-link)",
       "{}px 0",
       "{}{}host-tailwind={}&css-scope=plugin-attribute-v1"
+    ]
+  },
+  {
+    "why": "Hints on elements inside a part of the page the plugin never translates (README \"What is never translated\"), so no template of them is ever read (#273): the `aria-label` of a background script's output, a `pre` (thread-detail `$X`: \"Output of build.sh\"), and the plugin menu of a Markdown directive in a message (thread-detail `dO`, in `[data-markdown-preview]`: \"Choose a plugin to show ::chart\", \"Always show\" + the directive + \"with\").",
+    "shapes": [
+      "Choose a plugin to show {}",
+      "Output of {}",
+      "Show {} with"
     ]
   },
   {

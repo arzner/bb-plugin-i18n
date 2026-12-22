@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Update now | Обновить сейчас | SettingsView (label) | `src/bb-0.50.json` |
+| Update or reinstall bb. | Обнови или переустанови bb. | ToolsView (text) | `src/bb-0.50.json` |
+| Update outside the version range | Обновление вне диапазона версий | ToolsView (aria-label) | `src/bb-0.50.json` |
+| Update preferences | Настройки обновлений | SettingsView (title) | `src/bb-0.51.json` |
+| Update project path | Обновить путь к проекту | ProjectPathDialog (text) | `src/wave2-11.json` |
+| Update retry failed | Не удалось повторить обновление | SettingsView (text) | `src/wave2-11.json` |
+| Update the bb app | Обновить приложение bb | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
+| Update the BB desktop app to open application links. | Обнови приложение BB для ПК, чтобы открывать ссылки приложений. | index (text) | `src/bb-0.50.json` |
+| Update the BB mobile app to open application links. | Обнови мобильное приложение BB, чтобы открывать ссылки приложений. | index (text) | `src/bb-0.50.json` |
 | Update this app to reconnect | Обнови это приложение, чтобы переподключиться | SettingsView (text) | `src/batch4.json` |
 | Update to | Обновить до | ToolsView (text) | `src/bb-0.50.json` |
 | Update x.y.z | Обновить до x.y.z |  | `src/wave2-11.json` |

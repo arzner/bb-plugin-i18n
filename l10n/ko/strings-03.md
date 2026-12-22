@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Interrupted image generation | 이미지 생성 중단됨 | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted subagent: | 하위 에이전트 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted tool: | 도구 중단됨: | thread-detail (text) | `src/bb-0.52-01.json` |
+| Interrupted web search: | 웹 검색 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted while creating | 생성 중 중단됨 |  | `core.json` |
+| Interrupted while deleting | 삭제 중 중단됨 |  | `core.json` |
+| Interrupted while editing | 편집 중 중단됨 |  | `core.json` |
+| Interrupted while renaming | 이름 변경 중 중단됨 |  | `core.json` |
+| Interrupted workflow: | 워크플로 중단됨: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Invalid custom theme name | 잘못된 사용자 지정 테마 이름 | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 잘못된 diff 비교 대상 | index (text) | `src/bb-0.51-03.json` |
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | 잘못된 문서 링크입니다. 보관소와 Markdown 또는 HTML 경로가 필요합니다. | plugin docs (text) | `src/bb-0.51-09.json` |
@@ -1006,14 +1015,5 @@
 | Plugin examples | 플러그인 예시 | ToolsView (tablistLabel) | `src/bb-0.51-05.json` |
 | Plugin files are missing. | 플러그인 파일이 없습니다. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin Guide is unavailable in the catalog. | 카탈로그에서 Plugin Guide를 사용할 수 없습니다. | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin install cancelled | 플러그인 설치 취소됨 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installation failed | 플러그인 설치 실패 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installation queued | 플러그인 설치가 대기열에 추가됨 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installed | 플러그인 설치됨 | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin is up to date | 플러그인이 최신 상태입니다 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin marketplaces | 플러그인 마켓플레이스 | index (label) | `src/bb-0.51-05.json` |
-| Plugin not found. | 플러그인을 찾을 수 없습니다. | ToolsView (message) | `src/bb-0.51-05.json` |
-| Plugin pages | 플러그인 페이지 | CommandPaletteBody (group) | `src/bb-0.51-05.json` |
-| Plugin publishing skill | 플러그인 게시 스킬 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

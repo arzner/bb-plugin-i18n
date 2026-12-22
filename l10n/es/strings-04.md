@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin installed | Plugin instalado | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin is up to date | El plugin está actualizado | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin marketplaces | Marketplaces de plugins | index (label) | `src/bb-0.51-05.json` |
+| Plugin not found. | Plugin no encontrado. | ToolsView (message) | `src/bb-0.51-05.json` |
+| Plugin pages | Páginas de plugins | CommandPaletteBody (group) | `src/bb-0.51-05.json` |
+| Plugin publishing skill | Habilidad de publicación de plugins | plugin bb-guide (label) | `src/bb-0.51-11.json` |
+| Plugin removal failed | No se pudo quitar el plugin | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin removed from bb | Plugin quitado de bb | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin returned an unexpected createSideChat response. | El plugin devolvió una respuesta inesperada de createSideChat. | plugin side-chat (text) | `src/bb-0.51-09.json` |
 | Plugin RPC request failed | Falló la solicitud RPC del plugin | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
 | Plugin safe mode is off | El modo seguro de plugins está desactivado | index (text) | `src/bb-0.51-05.json` |
 | Plugin safe mode is on | El modo seguro de plugins está activado | index (text) | `src/bb-0.51-05.json` |
@@ -1000,15 +1009,5 @@
 | Starting sign-in… | Iniciando sesión… | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Starting terminal | Iniciando terminal | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
 | Starting terminal… | Iniciando terminal… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
-| Starting the new server | Iniciando el nuevo servidor | server-move (text) | `src/bb-0.51-06.json` |
-| Starting the sign-in… | Iniciando sesión… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Starting thread... | Iniciando hilo... | root-compose, thread-detail (text) | `src/bb-0.51-06.json` |
-| Starting workflow | Iniciando flujo de trabajo | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
-| Starting... | Iniciando... | thread-detail (text) | `src/bb-0.51-06.json` |
-| Starting… | Iniciando… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-06.json` |
-| state — open, closed, merged | estado — open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
-| Status | Estado | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
-| Status unavailable | Estado no disponible | MachineSettingsView (text) | `src/bb-0.51-06.json` |
-| Stay until limit | Hasta el límite | plugin account-pool (stay) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

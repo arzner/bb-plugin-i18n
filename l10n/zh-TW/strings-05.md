@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Starting | 正在啟動 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
+| Starting background command | 正在啟動背景命令 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Starting enrolled machine | 正在啟動已註冊的機器 | server (report.step) | `src/bb-0.52-03.json` |
+| Starting sign in… | 正在開始登入… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
+| Starting sign-in… | 正在開始登入… | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Starting terminal | 正在啟動終端機 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
+| Starting terminal… | 正在啟動終端機… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
+| Starting the new server | 正在啟動新伺服器 | server-move (text) | `src/bb-0.51-06.json` |
+| Starting the sign-in… | 正在開始登入… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Starting thread... | 正在啟動對話… | root-compose, thread-detail (text) | `src/bb-0.51-06.json` |
 | Starting workflow | 正在啟動工作流程 | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
 | Starting... | 正在啟動… | thread-detail (text) | `src/bb-0.51-06.json` |

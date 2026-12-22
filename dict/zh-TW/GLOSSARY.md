@@ -1058,4 +1058,4 @@ otherwise (#102).
 | queued message &lt;n&gt; | 已排入佇列的訊息 2：「刪除已排入佇列的訊息 2」 |
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | 「將於今天 17:30 傳送」、「將於 Dec 5 …… 傳送」 |
 | Split left, right, top, bottom (drop zones, next to "Move left": 移到左側) | 向左分割、向右分割、向上分割、向下分割 |
-| Close &lt;tab&gt;, Collapse &lt;card&gt; | 「關閉終端機」、「收合待辦清單」: no space before bb's translated label |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; (a tab's label or a card's title, possibly a file's name) | 「關閉 src/app.ts」、「收合 …」: as written, a space before it; bb's own cards have exact entries（「收合背景代理程式」） |

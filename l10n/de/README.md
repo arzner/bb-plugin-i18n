@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6054 |
+| translated | 6063 |
 | kept in English on purpose | 30 |
 | same as English | 131 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 396 |
+| templates | 393 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 105 |
+| sentences translated as one unit | 104 |
 | window titles | 37 |
 
 ## Strings
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collapse Pinned section |
-| [2](strings-02.md) | Collapse prompt box | Failed to start git action |
-| [3](strings-03.md) | Failed to start terminal. | Modal app name |
-| [4](strings-04.md) | Modal image ID | Proxied |
-| [5](strings-05.md) | Public on the internet (Funnel is on) | Skills options |
-| [6](strings-06.md) | Skip | Walk through agent detection and adding… |
-| [7](strings-07.md) | Walk through connecting an agent, adding… | 🧠 Extended |
+| [1](strings-01.md) | % left | Collapse environment unavailable |
+| [2](strings-02.md) | Collapse finished turns | Failed to restore archived threads |
+| [3](strings-03.md) | Failed to restore environment. | Mixed |
+| [4](strings-04.md) | Mobile | Provider-independent durable memory for… |
+| [5](strings-05.md) | Providers | Singleton context-management group has n… |
+| [6](strings-06.md) | Size | Waiting for the machine to reconnect… |
+| [7](strings-07.md) | Waiting for the sign-in to finish… | 🧠 Extended |
 
 ## Templates
 
@@ -412,13 +412,11 @@ examples of the numbers it is used for.
 | Loading the `{name}` form | Formular von `{name}` wird geladen |
 | Waiting for `{name}` to load. | Warte, bis `{name}` geladen ist. |
 | `{name}` didn't load. | `{name}` wurde nicht geladen. |
-| Choose a plugin to show `{name}` | Plugin zum Anzeigen von `{name}` wählen |
-| Show `{name}` with | `{name}` anzeigen mit |
 | Collapse workflow `{name}` | Workflow „`{name}`“ einklappen |
 | Workflow: `{name}` | Workflow: `{name}` |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | **1:** `{n}` Workflow einklappen<br>**0, 2, 3:** `{n}` Workflows einklappen |
 | `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | **1:** `{n}` Workflow läuft. Alle anzeigen<br>**0, 2, 3:** `{n}` Workflows laufen. Alle anzeigen |
-| `{n}`/`{n2}` agents | `{n}`/`{n2}` Agents |
+| `{n}`/`{n2}` agents | **1:** `{n}`/`{n2}` Agent<br>**0, 2, 3:** `{n}`/`{n2}` Agents |
 | Background agent: `{name}` | Hintergrund-Agent: `{name}` |
 | Background agent: `{name}` · Model `{name2}` | Hintergrund-Agent: `{name}` · Modell `{name2}` |
 | Background command: `{name}` | Hintergrundbefehl: `{name}` |
@@ -427,11 +425,10 @@ examples of the numbers it is used for.
 | Stop background command: `{name}` | Hintergrundbefehl stoppen: `{name}` |
 | Stop background script: `{name}` | Hintergrundskript stoppen: `{name}` |
 | What `{name}` is doing | Was `{name}` gerade tut |
-| Output of `{name}` | Ausgabe von `{name}` |
 | Model: `{name}` | Modell: `{name}` |
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | **1:** To-do-Liste: `{n}` von `{n2}` Punkt erledigt<br>**0, 2, 3:** To-do-Liste: `{n}` von `{n2}` Punkten erledigt |
 | `{n}`/`{n2}` complete | `{n}`/`{n2}` erledigt |
-| `{n}`/`{n2}` steps done | `{n}`/`{n2}` Schritte erledigt |
+| `{n}`/`{n2}` steps done | **1:** `{n}`/`{n2}` Schritt erledigt<br>**0, 2, 3:** `{n}`/`{n2}` Schritte erledigt |
 | Retry failed turn from {label} | Fehlgeschlagene Runde von {label} wiederholen |
 | Scheduled for {label} | Geplant für {label} |
 | Scheduled for Tomorrow `{name}` | Geplant für morgen, `{name}` |
@@ -473,6 +470,7 @@ examples of the numbers it is used for.
 | Failed to attach: `{name}` | Anhängen fehlgeschlagen: `{name}` |
 | Failed to attach `{name}`: {message} | `{name}` konnte nicht angehängt werden: {message} |
 | `{name}` answer | Antwort: `{name}` |
+| Question `{n}` answer | Antwort auf Frage `{n}` |
 | Filter and sort: {label}, {label2} | Filter und Sortierung: {label}, {label2} |
 | Filter and sort: {label}, {label2}, ascending | Filter und Sortierung: {label}, {label2}, aufsteigend |
 | Filter and sort: {label}, {label2}, descending | Filter und Sortierung: {label}, {label2}, absteigend |
@@ -481,11 +479,10 @@ examples of the numbers it is used for.
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | `{name}`+Enter öffnet in geteilter Ansicht. Escape kehrt zu den Befehlen zurück. |
 | {label} (Esc) | {label} (Esc) |
 | Switch to `{name}` | Zu `{name}` wechseln |
-| Close {label} | {label} schließen |
-| {label} tab actions | Aktionen für Tab „{label}“ |
+| Close `{name}` | `{name}` schließen |
 | `{name}` tab actions | Aktionen für Tab „`{name}`“ |
-| Collapse {label} | {label} einklappen |
-| Thread details: {label} | Thread-Details: {label} |
+| Collapse `{name}` | `{name}` einklappen |
+| Thread details: `{name}` | Thread-Details: `{name}` |
 | Thread: `{name}` | Thread: `{name}` |
 | `{n}`+ results | `{n}`+ Ergebnisse |
 | Running `{name}` | Läuft: `{name}` |
@@ -779,7 +776,6 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ today at `{name}` | Wird │ heute um `{name}` gesendet | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ tomorrow at `{name}` | Wird │ morgen um `{name}` gesendet | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | Wird │ am `{name}` um `{name2}` gesendet | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
-| Always show │ \[…\] │ with | Immer │ \[…\] │ anzeigen mit | a directive's plugin menu: the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

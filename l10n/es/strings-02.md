@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load plugin. | No se pudo cargar el plugin. | ToolsView (message) | `src/bb-0.51-02.json` |
+| Couldn't load plugins. | No se pudieron cargar los plugins. | ToolsView (message) | `src/bb-0.51-02.json` |
+| Couldn't load projects. | No se pudieron cargar los proyectos. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
+| Couldn't load skill. | No se pudo cargar la habilidad. | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load skills. | No se pudieron cargar las habilidades. | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load skills.sh. | No se pudo cargar skills.sh. | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load surrounding context. | No se pudo cargar el contexto circundante. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
+| Couldn't load tasks | No se pudieron cargar las tareas | plugin tasks (title) | `src/bb-0.51-08.json` |
+| Couldn't load the changelog. | No se pudieron cargar las novedades. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load the installed plugin. | No se pudo cargar el plugin instalado. | ToolsView (message) | `src/bb-0.51-02.json` |
 | Couldn't load this project. | No se pudo cargar este proyecto. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load this task | No se pudo cargar esta tarea | plugin tasks (text) | `src/bb-0.51-08.json` |
@@ -1003,14 +1012,5 @@
 | Interrupted image generation | Generación de imagen interrumpida | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted subagent: | Subagente interrumpido: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted tool: | Herramienta interrumpida: | thread-detail (text) | `src/bb-0.52-01.json` |
-| Interrupted web search: | Búsqueda web interrumpida: | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted while creating | Interrumpido al crear |  | `core.json` |
-| Interrupted while deleting | Interrumpido al eliminar |  | `core.json` |
-| Interrupted while editing | Interrumpido al editar |  | `core.json` |
-| Interrupted while renaming | Interrumpido al renombrar |  | `core.json` |
-| Interrupted workflow: | Flujo de trabajo interrumpido: | thread-detail (text) | `src/bb-0.51-03.json` |
-| Invalid custom theme name | Nombre de tema personalizado no válido | index (text) | `src/bb-0.51-03.json` |
-| Invalid diff target | Destino de diff no válido | index (text) | `src/bb-0.51-03.json` |
-| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Enlace de Documentos no válido. Se esperaba una bóveda y una ruta Markdown o HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

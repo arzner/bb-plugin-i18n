@@ -852,4 +852,4 @@ full-width colon above
 | queued message &lt;n&gt; | 排队消息 2：“删除排队消息 2” |
 | Sends / Sending today at, tomorrow at, &lt;date&gt; at &lt;time&gt; | “将于今天 17:30 发送”、“将于明天 ……”、“将于 Dec 5 …… 发送” |
 | Split left, right, top, bottom (drop zones, next to "Move left": 移到左侧) | 向左拆分、向右拆分、向上拆分、向下拆分 |
-| Close &lt;tab&gt;, Collapse &lt;card&gt; | “关闭终端”、“收起待办清单”: no space before bb's translated label |
+| Close &lt;tab&gt;, Collapse &lt;card&gt; (a tab's label or a card's title, possibly a file's name) | “关闭 src/app.ts”、“收起 …”: as written, a space before it; bb's own cards have exact entries（“收起后台智能体”） |

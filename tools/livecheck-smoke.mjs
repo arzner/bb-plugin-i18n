@@ -20,6 +20,11 @@
  *                window size, and one for the phone's drawer, exit code 1;
  *                no covered page is scored.
  *
+ * No scenario may leave a temp directory of the check behind
+ * (tools/livecheck-cleanup.mjs). Before `screen` the smoke plants the
+ * directories of LEFTOVERS next to it; its run must sweep the two that may
+ * go and leave the four that may not.
+ *
  * Usage:
  *   node tools/livecheck-smoke.mjs [--locale de] [--bb-version <v>]
  *                                  [--out <dir>] [--rebuild]
@@ -38,12 +43,14 @@
  * part of `npm test`: it downloads the image's parts and bb-app.
  */
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, utimesSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
+import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
+import { STALE_MS, WORK_PREFIX, madeBy, removeDir, writeMarker } from "./livecheck-cleanup.mjs";
 import { SMOKE_SCRIPT, buildImage, plan, requireDocker, runContainer } from "./livecheck-docker.mjs";
 import { LAYOUTS, PHONE_WIDTH, slug } from "./livecheck-screens.mjs";
 
@@ -73,6 +80,48 @@ export const COVERED = {
   "/guide": "the first-run guide (Projects) covers the screen",
   "/dialog": "a dialog (Smoke notice) covers the screen",
 };
+
+/**
+ * Directories the smoke plants in the temp directory before `screen`, as
+ * earlier runs leave them, and whether that run's sweep removes them.
+ * `age`: how long ago they last changed; `marker`: a MARKER whose run is
+ * gone, its bb at ANSWERING_PORT (something answers) or SILENT_PORT
+ * (nothing does); `busy`: a process has the directory in its arguments;
+ * `foreign`: someone else's files under a name of the check (no marker, not
+ * the shape of a run's directory). The others hold what a run's holds.
+ */
+export const LEFTOVERS = {
+  stale: { age: 2 * STALE_MS, removed: true },
+  gone: { age: 2 * STALE_MS, marker: "silent", removed: true },
+  fresh: { age: STALE_MS / 24, removed: false },
+  busy: { age: 2 * STALE_MS, busy: true, removed: false },
+  answering: { age: 2 * STALE_MS, marker: "answering", removed: false },
+  foreign: { age: 2 * STALE_MS, foreign: true, removed: false },
+};
+export const ANSWERING_PORT = 39892;
+export const SILENT_PORT = 39893;
+/** A pid no process has: above the kernel's limit (2^22). */
+export const GONE_PID = 2 ** 30;
+
+/**
+ * What is wrong with the temp directory after a scenario: `left` lists its
+ * directories of the check, `before` those that were there before the
+ * scenario, `planted` the paths of LEFTOVERS by name (empty for a scenario
+ * without them).
+ */
+export function cleanupErrors({ left, before = [], planted = {} }) {
+  const errors = [];
+  for (const [name, path] of Object.entries(planted)) {
+    const removed = !left.includes(path);
+    if (removed !== LEFTOVERS[name].removed) {
+      errors.push(`the planted leftover "${name}" was ${removed ? "removed" : "not removed"}: ${path}`);
+    }
+  }
+  const known = new Set([...before, ...Object.values(planted)]);
+  const behind = left.filter((path) => !known.has(path));
+  if (behind.length) errors.push(`the check left ${behind.join(", ")} behind`);
+  return errors;
+}
 
 const escapeHtml = (text) =>
   text.replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
@@ -341,6 +390,68 @@ function listen(server, port) {
 
 const close = (server) => new Promise((resolve) => server.close(() => resolve()));
 
+/** The check's temp directories in this container's temp directory. */
+function workDirs() {
+  const root = tmpdir();
+  return readdirSync(root)
+    .filter((name) => madeBy(WORK_PREFIX, name))
+    .map((name) => join(root, name));
+}
+
+/**
+ * Plants LEFTOVERS: each a directory with a log and a data directory (the
+ * foreign one a file of its own), last changed `age` ago. Resolves with
+ * their paths by name and a function that takes them away again with the
+ * process and server that keep two of them.
+ */
+async function plantLeftovers() {
+  const planted = {};
+  const helpers = [];
+  const remove = async () => {
+    for (const helper of helpers) await helper();
+    for (const dir of Object.values(planted)) removeDir(dir);
+  };
+  try {
+    const answering = createServer((_, response) => response.end("a kept bb"));
+    await listen(answering, ANSWERING_PORT);
+    helpers.push(() => close(answering));
+    for (const [name, { age, marker, busy, foreign }] of Object.entries(LEFTOVERS)) {
+      const dir = mkdtempSync(join(tmpdir(), WORK_PREFIX));
+      planted[name] = dir;
+      if (foreign) {
+        writeFileSync(join(dir, "notes.txt"), "not the live check's\n");
+      } else {
+        mkdirSync(join(dir, "data"));
+        writeFileSync(join(dir, "bb.log"), `a leftover of the smoke (${name})\n`);
+      }
+      if (marker) {
+        const port = marker === "answering" ? ANSWERING_PORT : SILENT_PORT;
+        const base = `http://127.0.0.1:${port}`;
+        if (!writeMarker(dir, { pid: GONE_PID, bbPid: GONE_PID, base, started: "2000-01-01T00:00:00.000Z" })) {
+          throw new Error(`the marker of the planted leftover "${name}" (${dir}) cannot be written`);
+        }
+      }
+      if (busy) {
+        const child = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)", dir], { stdio: "ignore" });
+        // A spawn that fails (EAGAIN) fails the planting, through the catch below.
+        await new Promise((resolve, reject) => {
+          child.once("spawn", resolve);
+          child.once("error", reject);
+        });
+        helpers.push(() => child.kill("SIGKILL"));
+      }
+      // The entries first: writing them changes the directory's own time.
+      const time = new Date(Date.now() - age);
+      for (const entry of readdirSync(dir)) utimesSync(join(dir, entry), time, time);
+      utimesSync(dir, time, time);
+    }
+  } catch (error) {
+    await remove();
+    throw error;
+  }
+  return { planted, remove };
+}
+
 async function inContainer(values) {
   const { locale } = values;
   // A new directory per run: nothing that is already in --out is touched.
@@ -392,8 +503,14 @@ async function inContainer(values) {
     {
       name: "screen",
       async run() {
-        const run = await runCheck(out, "screen", [...common, SCREEN], 600000);
-        return { run, errors: screenErrors(run, { locale, bbApp }) };
+        const { planted, remove } = await plantLeftovers();
+        try {
+          const run = await runCheck(out, "screen", [...common, SCREEN], 600000);
+          // `left` before the planted directories go again.
+          return { run, errors: screenErrors(run, { locale, bbApp }), planted, left: workDirs() };
+        } finally {
+          await remove();
+        }
       },
     },
   ];
@@ -402,8 +519,12 @@ async function inContainer(values) {
   for (const scenario of scenarios) {
     log(`${scenario.name}: running`);
     let result;
+    const before = workDirs();
     try {
       result = await scenario.run();
+      // What the check left in the temp directory, and what its sweep did
+      // with the planted leftovers (they are gone again now).
+      result.errors.push(...cleanupErrors({ left: result.left ?? workDirs(), before, planted: result.planted }));
     } catch (error) {
       result = { errors: [`the smoke itself failed: ${error?.stack ?? error}`] };
     }
@@ -449,7 +570,7 @@ async function onHost(values) {
     process.exit(2);
   }
   requireDocker();
-  const image = buildImage(planned);
+  const image = await buildImage(planned);
   if (!image) process.exit(2);
   const inside = { ...planned, args: [...planned.args, "--in-container"] };
   process.exit(await runContainer(inside, image, { script: SMOKE_SCRIPT }));

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load plugin. | Не вдалося завантажити плагін. | ToolsView (message) | `src/bb-0.51-02.json` |
+| Couldn't load plugins. | Не вдалося завантажити плагіни. | ToolsView (message) | `src/bb-0.51-02.json` |
+| Couldn't load projects. | Не вдалося завантажити проєкти. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
+| Couldn't load skill. | Не вдалося завантажити навичку. | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load skills. | Не вдалося завантажити навички. | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load skills.sh. | Не вдалося завантажити skills.sh. | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load surrounding context. | Не вдалося завантажити навколишній контекст. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
+| Couldn't load tasks | Не вдалося завантажити завдання | plugin tasks (title) | `src/bb-0.51-08.json` |
+| Couldn't load the changelog. | Не вдалося завантажити журнал змін. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load the installed plugin. | Не вдалося завантажити встановлений плагін. | ToolsView (message) | `src/bb-0.51-02.json` |
 | Couldn't load this project. | Не вдалося завантажити цей проєкт. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load this task | Не вдалося завантажити це завдання | plugin tasks (text) | `src/bb-0.51-08.json` |
@@ -1003,14 +1012,5 @@
 | Interrupted fetch: | Перерване отримання: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted image generation | Генерацію зображення перервано | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted subagent: | Субагента перервано: | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted tool: | Інструмент перервано: | thread-detail (text) | `src/bb-0.52-01.json` |
-| Interrupted web search: | Перерваний вебпошук: | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted while creating | Перервано під час створення |  | `core.json` |
-| Interrupted while deleting | Перервано під час видалення |  | `core.json` |
-| Interrupted while editing | Перервано під час редагування |  | `core.json` |
-| Interrupted while renaming | Перервано під час перейменування |  | `core.json` |
-| Interrupted workflow: | Робочий процес перервано: | thread-detail (text) | `src/bb-0.51-03.json` |
-| Invalid custom theme name | Неприпустима назва власної теми | index (text) | `src/bb-0.51-03.json` |
-| Invalid diff target | Неприпустима ціль дифу | index (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Interrupted tool: | Інструмент перервано: | thread-detail (text) | `src/bb-0.52-01.json` |
+| Interrupted web search: | Перерваний вебпошук: | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted while creating | Перервано під час створення |  | `core.json` |
+| Interrupted while deleting | Перервано під час видалення |  | `core.json` |
+| Interrupted while editing | Перервано під час редагування |  | `core.json` |
+| Interrupted while renaming | Перервано під час перейменування |  | `core.json` |
+| Interrupted workflow: | Робочий процес перервано: | thread-detail (text) | `src/bb-0.51-03.json` |
+| Invalid custom theme name | Неприпустима назва власної теми | index (text) | `src/bb-0.51-03.json` |
+| Invalid diff target | Неприпустима ціль дифу | index (text) | `src/bb-0.51-03.json` |
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | Неприпустиме посилання на документ. Очікувалися сховище й шлях Markdown або HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | Неприпустима назва гілки git | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | Неприпустима батьківська тека. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
@@ -1006,14 +1015,5 @@
 | Plugin Guide is unavailable in the catalog. | Plugin Guide недоступний у каталозі. | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin install cancelled | Встановлення плагіна скасовано | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin installation failed | Не вдалося встановити плагін | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installation queued | Встановлення плагіна в черзі | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installed | Плагін встановлено | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin is up to date | Плагін має останню версію | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin marketplaces | Маркетплейси плагінів | index (label) | `src/bb-0.51-05.json` |
-| Plugin not found. | Плагін не знайдено. | ToolsView (message) | `src/bb-0.51-05.json` |
-| Plugin pages | Сторінки плагінів | CommandPaletteBody (group) | `src/bb-0.51-05.json` |
-| Plugin publishing skill | Навичка публікації плагінів | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Plugin removal failed | Не вдалося видалити плагін | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin removed from bb | Плагін прибрано з bb | ToolsView (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4821 |
+| translated | 4830 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 398 |
+| templates | 395 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
-| sentences translated as one unit | 100 |
+| sentences translated as one unit | 99 |
 | window titles | 40 |
 
 ## Strings
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't load surrounding context. |
-| [2](strings-02.md) | Couldn't load tasks | Interrupted workflow: |
-| [3](strings-03.md) | Invalid custom theme name | Plugin publishing skill |
-| [4](strings-04.md) | Plugin removal failed | Starting the sign-in… |
-| [5](strings-05.md) | Starting thread... | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't load bb connect: |
+| [2](strings-02.md) | Couldn't load folders. | Interrupted fetch: |
+| [3](strings-03.md) | Interrupted image generation | Plugin Guide is unavailable in the catal… |
+| [4](strings-04.md) | Plugin install cancelled | Started workflow |
+| [5](strings-05.md) | Starting | ⚡ agent |
 
 ## Templates
 
@@ -409,8 +409,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Loading the `{name}` form | 正在載入 `{name}` 表單 |
 | Waiting for `{name}` to load. | 正在等待 `{name}` 載入。 |
 | `{name}` didn't load. | `{name}` 未能載入。 |
-| Choose a plugin to show `{name}` | 選擇用來顯示 `{name}` 的外掛程式 |
-| Show `{name}` with | 顯示 `{name}` 時使用 |
 | Collapse workflow `{name}` | 收合工作流程「`{name}`」 |
 | Workflow: `{name}` | 工作流程：`{name}` |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | 收合 `{n}` 個工作流程 |
@@ -424,7 +422,6 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Stop background command: `{name}` | 停止背景命令：`{name}` |
 | Stop background script: `{name}` | 停止背景指令碼：`{name}` |
 | What `{name}` is doing | `{name}` 正在做什麼 |
-| Output of `{name}` | `{name}` 的輸出 |
 | Model: `{name}` | 模型：`{name}` |
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | 待辦清單：已完成 `{n}`/`{n2}` 項 |
 | `{n}`/`{n2}` complete | 已完成 `{n}`/`{n2}` |
@@ -470,6 +467,7 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Failed to attach: `{name}` | 無法附加：`{name}` |
 | Failed to attach `{name}`: {message} | 無法附加 `{name}`：{message} |
 | `{name}` answer | 回答：`{name}` |
+| Question `{n}` answer | 問題 `{n}` 的回答 |
 | Filter and sort: {label}, {label2} | 篩選和排序：{label}，{label2} |
 | Filter and sort: {label}, {label2}, ascending | 篩選和排序：{label}，{label2}，遞增 |
 | Filter and sort: {label}, {label2}, descending | 篩選和排序：{label}，{label2}，遞減 |
@@ -478,11 +476,10 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | 按 `{name}`+Enter 在分割畫面中開啟。按 Escape 返回命令。 |
 | {label} (Esc) | {label}（Esc） |
 | Switch to `{name}` | 切換到 `{name}` |
-| Close {label} | 關閉{label} |
-| {label} tab actions | 「{label}」分頁的動作 |
+| Close `{name}` | 關閉 `{name}` |
 | `{name}` tab actions | 「`{name}`」分頁的動作 |
-| Collapse {label} | 收合{label} |
-| Thread details: {label} | 對話詳細資訊：{label} |
+| Collapse `{name}` | 收合 `{name}` |
+| Thread details: `{name}` | 對話詳細資訊：`{name}` |
 | Thread: `{name}` | 對話：`{name}` |
 | `{n}`+ results | `{n}`+ 個結果 |
 | Running `{name}` | 正在執行 `{name}` |
@@ -756,7 +753,6 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ today at `{name}` | 將於 │ 今天 `{name}` 傳送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ tomorrow at `{name}` | 將於 │ 明天 `{name}` 傳送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | 將於 │ `{name}` `{name2}` 傳送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
-| Always show │ \[…\] │ with | 一律在顯示 │ \[…\] │ 時使用 | a directive's plugin menu: the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

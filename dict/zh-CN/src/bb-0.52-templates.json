@@ -38,5 +38,41 @@
   {
     "en": "Ultrafast mode",
     "zh-CN": "Ultrafast 模式"
+  },
+  {
+    "en": "Collapse thread is archived",
+    "zh-CN": "收起“对话已归档”"
+  },
+  {
+    "en": "Collapse environment unavailable",
+    "zh-CN": "收起“环境不可用”"
+  },
+  {
+    "en": "Collapse machine removed",
+    "zh-CN": "收起“机器已移除”"
+  },
+  {
+    "en": "Collapse machine removal in progress",
+    "zh-CN": "收起“正在移除机器”"
+  },
+  {
+    "en": "Collapse machine cleanup failed",
+    "zh-CN": "收起“机器清理失败”"
+  },
+  {
+    "en": "Collapse background agents",
+    "zh-CN": "收起后台智能体"
+  },
+  {
+    "en": "Collapse background commands",
+    "zh-CN": "收起后台命令"
+  },
+  {
+    "en": "Collapse background scripts",
+    "zh-CN": "收起后台脚本"
+  },
+  {
+    "en": "Collapse background activity",
+    "zh-CN": "收起后台活动"
   }
 ]

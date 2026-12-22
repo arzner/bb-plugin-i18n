@@ -38,5 +38,41 @@
   {
     "en": "Ultrafast mode",
     "uk": "Режим Ultrafast"
+  },
+  {
+    "en": "Collapse thread is archived",
+    "uk": "Згорнути: тред в архіві"
+  },
+  {
+    "en": "Collapse environment unavailable",
+    "uk": "Згорнути: середовище недоступне"
+  },
+  {
+    "en": "Collapse machine removed",
+    "uk": "Згорнути: машину видалено"
+  },
+  {
+    "en": "Collapse machine removal in progress",
+    "uk": "Згорнути: машина видаляється"
+  },
+  {
+    "en": "Collapse machine cleanup failed",
+    "uk": "Згорнути: не вдалося очистити машину"
+  },
+  {
+    "en": "Collapse background agents",
+    "uk": "Згорнути фонові агенти"
+  },
+  {
+    "en": "Collapse background commands",
+    "uk": "Згорнути фонові команди"
+  },
+  {
+    "en": "Collapse background scripts",
+    "uk": "Згорнути фонові скрипти"
+  },
+  {
+    "en": "Collapse background activity",
+    "uk": "Згорнути фонову активність"
   }
 ]

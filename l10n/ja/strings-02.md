@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not open this file | このファイルを開けませんでした | plugin monaco-editor (message) | `src/bb-0.51-07.json` |
+| Could not open this link. Try again or decline the request. | このリンクを開けませんでした。もう一度試すか、リクエストを拒否してください。 | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-07.json` |
+| Could not reach the server. Check that it is running and try again. | サーバーに接続できませんでした。サーバーが実行中か確認してから、もう一度お試しください。 | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
+| Could not reach this bb. Try again. | この bb に接続できませんでした。もう一度お試しください。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Could not read image | 画像を読み取れませんでした | plugin docs (text) | `src/bb-0.51-07.json` |
+| Could not read the folder's branch | フォルダーのブランチを読み取れませんでした | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
+| Could not refresh: | 更新できませんでした： | plugin workflows (text) | `src/bb-0.51-07.json` |
+| Could not resume the machine. | マシンを再開できませんでした。 | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not revoke that device. | そのデバイスを取り消せませんでした。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not save the keys. | キーを保存できませんでした。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not save the name. Try again. | 名前を保存できませんでした。もう一度お試しください。 | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
 | Could not save this setting | この設定を保存できませんでした | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
@@ -1002,14 +1011,5 @@
 | Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | マシンのストレージを確認し、古いスレッドを自動でアーカイブ、コールドストレージに移動、または削除します。 | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-08.json` |
 | Inspect or control the computers bb runs on. | bb が動作しているコンピューターを確認・操作します。 | index, marketplace (description) | `src/bb-0.51-03.json` |
 | Install | インストール | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
-| Install a compatible version. | 互換性のあるバージョンをインストールしてください。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install bb CLI skills | bb CLI スキルをインストール | SettingsView (text) | `src/bb-0.51-03.json` |
-| Install date unavailable | インストール日は不明です | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from | インストール元： | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install from npm, a Git repository, or a local path. | npm、Git リポジトリ、またはローカルパスからインストールします。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from source | ソースからインストール | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install link copied | インストールリンクをコピーしました | plugin connect (successMessage) | `src/bb-0.52-03.json` |
-| Install Tailscale | Tailscale をインストール | plugin tailscale (title) | `src/bb-0.51-08.json` |
-| Install Tailscale on the machine running this bb server, then sign in. | この bb サーバーを実行しているマシンに Tailscale をインストールしてから、サインインしてください。 | plugin tailscale (body) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4813 |
+| translated | 4822 |
 | kept in English on purpose | 53 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 397 |
+| templates | 394 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 26 |
-| sentences translated as one unit | 101 |
+| sentences translated as one unit | 100 |
 | window titles | 40 |
 
 ## Strings
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't load the changelog. |
-| [2](strings-02.md) | Couldn't load the installed plugin. | Invalid diff target |
-| [3](strings-03.md) | Invalid Docs link. Expected a vault and… | Plugin removed from bb |
-| [4](strings-04.md) | Plugin returned an unexpected createSide… | Status unavailable |
-| [5](strings-05.md) | Stay until limit | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't load more from skills.sh. |
+| [2](strings-02.md) | Couldn't load plugin. | Interrupted subagent: |
+| [3](strings-03.md) | Interrupted tool: | Plugin installation failed |
+| [4](strings-04.md) | Plugin installation queued | Starting terminal |
+| [5](strings-05.md) | Starting terminal… | ⚡ agent |
 
 ## Templates
 
@@ -411,8 +411,6 @@ examples of the numbers it is used for.
 | Loading the `{name}` form | Завантаження форми `{name}` |
 | Waiting for `{name}` to load. | Очікування завантаження `{name}`. |
 | `{name}` didn't load. | `{name}` не завантажився. |
-| Choose a plugin to show `{name}` | Обери плагін для показу `{name}` |
-| Show `{name}` with | Показувати `{name}` за допомогою |
 | Collapse workflow `{name}` | Згорнути робочий процес «`{name}`» |
 | Workflow: `{name}` | Робочий процес: `{name}` |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | Згорнути робочі процеси (`{n}`) |
@@ -426,7 +424,6 @@ examples of the numbers it is used for.
 | Stop background command: `{name}` | Зупинити фонову команду: `{name}` |
 | Stop background script: `{name}` | Зупинити фоновий скрипт: `{name}` |
 | What `{name}` is doing | Що робить: `{name}` |
-| Output of `{name}` | Вивід: `{name}` |
 | Model: `{name}` | Модель: `{name}` |
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | Список справ: виконано `{n}` з `{n2}` |
 | `{n}`/`{n2}` complete | Виконано: `{n}`/`{n2}` |
@@ -472,6 +469,7 @@ examples of the numbers it is used for.
 | Failed to attach: `{name}` | Не вдалося вкласти: `{name}` |
 | Failed to attach `{name}`: {message} | Не вдалося вкласти `{name}`: {message} |
 | `{name}` answer | Відповідь: `{name}` |
+| Question `{n}` answer | Відповідь на запитання `{n}` |
 | Filter and sort: {label}, {label2} | Фільтр і сортування: {label}, {label2} |
 | Filter and sort: {label}, {label2}, ascending | Фільтр і сортування: {label}, {label2}, за зростанням |
 | Filter and sort: {label}, {label2}, descending | Фільтр і сортування: {label}, {label2}, за спаданням |
@@ -480,11 +478,10 @@ examples of the numbers it is used for.
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | Натисни `{name}`+Enter, щоб відкрити поруч. Натисни Escape, щоб повернутися до команд. |
 | {label} (Esc) | {label} (Esc) |
 | Switch to `{name}` | Перемкнутися на `{name}` |
-| Close {label} | Закрити: {label} |
-| {label} tab actions | Дії з вкладкою «{label}» |
+| Close `{name}` | Закрити: `{name}` |
 | `{name}` tab actions | Дії з вкладкою «`{name}`» |
-| Collapse {label} | Згорнути: {label} |
-| Thread details: {label} | Подробиці треду: {label} |
+| Collapse `{name}` | Згорнути: `{name}` |
+| Thread details: `{name}` | Подробиці треду: `{name}` |
 | Thread: `{name}` | Тред: `{name}` |
 | `{n}`+ results | Результатів: `{n}`+ |
 | Running `{name}` | Виконується: `{name}` |
@@ -777,7 +774,6 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ today at `{name}` | Надішлеться │ сьогодні о `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ tomorrow at `{name}` | Надішлеться │ завтра о `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | Надішлеться │ `{name}` о `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
-| Always show │ \[…\] │ with | Завжди показувати │ \[…\] │ за допомогою | a directive's plugin menu: the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

@@ -5425,8 +5425,8 @@ export class Translator {
    * tried, and the reading whose template has the most words of its own
    * wins, the first of equals, as the most specific template wins anywhere
    * (patterns.ts): "Collapse {name} section" reads "Collapse section
-   * section" of a section named "section", not "Collapse {label}" with the
-   * name and bb's word as one label (#273). A name on several lines
+   * section" of a section named "section", not "Collapse {name}" with the
+   * name and bb's word as one name (#273). A name on several lines
    * is no template's `{name}` (patterns.ts), so none puts it back: the
    * stand-in would hide its line break. A hint that does not hold the name
    * as bb wrote it is matched as it reads.

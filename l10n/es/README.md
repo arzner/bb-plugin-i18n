@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4769 |
+| translated | 4778 |
 | kept in English on purpose | 58 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 401 |
+| templates | 398 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 28 |
-| sentences translated as one unit | 114 |
+| sentences translated as one unit | 113 |
 | window titles | 39 |
 
 ## Strings
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Couldn't load the changelog. |
-| [2](strings-02.md) | Couldn't load the installed plugin. | Invalid Docs link. Expected a vault and… |
-| [3](strings-03.md) | Invalid git branch name | Plugin returned an unexpected createSide… |
-| [4](strings-04.md) | Plugin RPC request failed | Stay until limit |
-| [5](strings-05.md) | Stays on if bb stops or this plugin is t… | ⚡ agent |
+| [1](strings-01.md) | % left | Couldn't load more from skills.sh. |
+| [2](strings-02.md) | Couldn't load plugin. | Interrupted tool: |
+| [3](strings-03.md) | Interrupted web search: | Plugin installation queued |
+| [4](strings-04.md) | Plugin installed | Starting terminal… |
+| [5](strings-05.md) | Starting the new server | ⚡ agent |
 
 ## Templates
 
@@ -415,13 +415,11 @@ examples of the numbers it is used for.
 | Loading the `{name}` form | Cargando el formulario de `{name}` |
 | Waiting for `{name}` to load. | Esperando a que cargue `{name}`. |
 | `{name}` didn't load. | `{name}` no se cargó. |
-| Choose a plugin to show `{name}` | Elige un plugin para mostrar `{name}` |
-| Show `{name}` with | Mostrar `{name}` con |
 | Collapse workflow `{name}` | Contraer el flujo de trabajo «`{name}`» |
 | Workflow: `{name}` | Flujo de trabajo: `{name}` |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | **1:** Contraer `{n}` flujo de trabajo<br>**1000000, 0, 2, 3:** Contraer `{n}` flujos de trabajo |
 | `{n}` workflow running. Show all<br>`{n}` workflows running. Show all | **1:** `{n}` flujo de trabajo en curso. Mostrar todos<br>**1000000, 0, 2, 3:** `{n}` flujos de trabajo en curso. Mostrar todos |
-| `{n}`/`{n2}` agents | `{n}`/`{n2}` agentes |
+| `{n}`/`{n2}` agents | **1:** `{n}`/`{n2}` agente<br>**1000000, 0, 2, 3:** `{n}`/`{n2}` agentes |
 | Background agent: `{name}` | Agente en segundo plano: `{name}` |
 | Background agent: `{name}` · Model `{name2}` | Agente en segundo plano: `{name}` · Modelo `{name2}` |
 | Background command: `{name}` | Comando en segundo plano: `{name}` |
@@ -430,11 +428,10 @@ examples of the numbers it is used for.
 | Stop background command: `{name}` | Detener el comando en segundo plano: `{name}` |
 | Stop background script: `{name}` | Detener el script en segundo plano: `{name}` |
 | What `{name}` is doing | Qué está haciendo `{name}` |
-| Output of `{name}` | Salida de `{name}` |
 | Model: `{name}` | Modelo: `{name}` |
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | **1:** Lista de tareas: `{n}` de `{n2}` elemento completado<br>**1000000, 0, 2, 3:** Lista de tareas: `{n}` de `{n2}` elementos completados |
-| `{n}`/`{n2}` complete | `{n}`/`{n2}` completados |
-| `{n}`/`{n2}` steps done | `{n}`/`{n2}` pasos hechos |
+| `{n}`/`{n2}` complete | **1:** `{n}`/`{n2}` completado<br>**1000000, 0, 2, 3:** `{n}`/`{n2}` completados |
+| `{n}`/`{n2}` steps done | **1:** `{n}`/`{n2}` paso hecho<br>**1000000, 0, 2, 3:** `{n}`/`{n2}` pasos hechos |
 | Retry failed turn from {label} | Reintentar el turno fallido de {label} |
 | Scheduled for {label} | Programado para {label} |
 | Scheduled for Tomorrow `{name}` | Programado para mañana, `{name}` |
@@ -476,6 +473,7 @@ examples of the numbers it is used for.
 | Failed to attach: `{name}` | No se pudo adjuntar: `{name}` |
 | Failed to attach `{name}`: {message} | No se pudo adjuntar `{name}`: {message} |
 | `{name}` answer | Respuesta: `{name}` |
+| Question `{n}` answer | Respuesta a la pregunta `{n}` |
 | Filter and sort: {label}, {label2} | Filtro y orden: {label}, {label2} |
 | Filter and sort: {label}, {label2}, ascending | Filtro y orden: {label}, {label2}, ascendente |
 | Filter and sort: {label}, {label2}, descending | Filtro y orden: {label}, {label2}, descendente |
@@ -484,11 +482,10 @@ examples of the numbers it is used for.
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | Usa `{name}`+Intro para abrir en división. Usa Escape para volver a los comandos. |
 | {label} (Esc) | {label} (Esc) |
 | Switch to `{name}` | Cambiar a `{name}` |
-| Close {label} | Cerrar {label} |
-| {label} tab actions | Acciones de la pestaña «{label}» |
+| Close `{name}` | Cerrar `{name}` |
 | `{name}` tab actions | Acciones de la pestaña «`{name}`» |
-| Collapse {label} | Contraer {label} |
-| Thread details: {label} | Detalles del hilo: {label} |
+| Collapse `{name}` | Contraer `{name}` |
+| Thread details: `{name}` | Detalles del hilo: `{name}` |
 | Thread: `{name}` | Hilo: `{name}` |
 | `{n}`+ results | `{n}`+ resultados |
 | Running `{name}` | Ejecutando `{name}` |
@@ -796,7 +793,6 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ today at `{name}` | Se enviará │ hoy a las `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ tomorrow at `{name}` | Se enviará │ mañana a las `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | Se enviará │ el `{name}` a las `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
-| Always show │ \[…\] │ with | Mostrar siempre │ \[…\] │ con | a directive's plugin menu: the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

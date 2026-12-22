@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Move an archived thread to cold storage: write it to a file and remove it from bb's database | 将已归档的对话移入冷存储：写入文件并从 bb 的数据库中删除 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
+| Move archived threads to cold storage | 将已归档的对话移入冷存储 | plugin storage-retention (coldStoreAfterDays, label) | `src/bb-0.51-10.json` |
+| Move bottom | 移到底部 | workspace-route (label) | `src/bb-0.51-15.json` |
+| Move left | 移到左侧 | workspace-route (label) | `src/bb-0.51-15.json` |
+| Move pane | 移动窗格 | workspace-route (aria-label) | `src/bb-0.51-15.json` |
+| Move right | 移到右侧 | workspace-route (label) | `src/bb-0.51-15.json` |
+| Move server here | 将服务器迁移到这里 | MachineRenameDialog, SettingsView (text, label) | `src/bb-0.51-07.json` |
+| Move steps | 迁移步骤 | ServerMoveOverlayController (aria-label) | `src/bb-0.51-12.json` |
+| Move the bb server to another machine from Settings → Machines, and export or import server data with bb server. | 在“设置 → 机器”中将 bb 服务器迁移到另一台机器，并使用 bb server 导出或导入服务器数据。 | SettingsView (description) | `src/bb-0.51-12.json` |
 | Move the server to | 将服务器迁移到 | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
 | Move to project | 移到项目 | plugin tasks (aria-label, text) | `src/bb-0.51-11.json` |
 | Move to project… | 移到项目… | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
@@ -1003,14 +1012,5 @@
 | Ran background command: | 已运行后台命令： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Ran command | 已运行命令 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.51-09.json` |
 | Ran headroom\_status | 已运行 headroom\_status |  | `src/bb-0.51-04.json` |
-| Ran JavaScript | 已运行 JavaScript | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
-| Ran progressive\_skill\_used | 已运行 progressive\_skill\_used |  | `src/bb-0.51-04.json` |
-| Ran script | 已运行脚本 | plugin bb-harness (completed) | `src/bb-0.52-02.json` |
-| Ran security\_scan | 已运行 security\_scan |  | `src/bb-0.51-04.json` |
-| Ran skill | 已运行技能 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Ran subagent: | 已运行子智能体： | thread-detail (text) | `src/bb-0.51-13.json` |
-| Ran tool | 已运行工具 | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.51-09.json` |
-| Ran tool manage\_task | 已运行工具 manage\_task |  | `src/bb-0.51-04.json` |
-| Ran tool read\_file | 已运行工具 read\_file |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

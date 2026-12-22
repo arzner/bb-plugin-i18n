@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Starting the new server | Iniciando el nuevo servidor | server-move (text) | `src/bb-0.51-06.json` |
+| Starting the sign-in… | Iniciando sesión… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Starting thread... | Iniciando hilo... | root-compose, thread-detail (text) | `src/bb-0.51-06.json` |
+| Starting workflow | Iniciando flujo de trabajo | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
+| Starting... | Iniciando... | thread-detail (text) | `src/bb-0.51-06.json` |
+| Starting… | Iniciando… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-06.json` |
+| state — open, closed, merged | estado — open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
+| Status | Estado | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
+| Status unavailable | Estado no disponible | MachineSettingsView (text) | `src/bb-0.51-06.json` |
+| Stay until limit | Hasta el límite | plugin account-pool (stay) | `src/bb-0.52-04.json` |
 | Stays on if bb stops or this plugin is turned off. Remove turns it off. | Sigue activo si bb se detiene o se desactiva este plugin. Quitar lo desactiva. | plugin tailscale (text) | `src/bb-0.51-10.json` |
 | Steer | Guiar | SettingsView, plugin composer, thread-detail (label, steer, text) | `src/bb-0.51-06.json` |
 | Steer current run (Enter) | Guiar la ejecución actual (Intro) |  | `core.json` |

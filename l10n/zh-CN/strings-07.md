@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Work with repositories, builds, changes, pull requests, issues, and reviews. | 处理仓库、构建、更改、Pull Request、Issue 和审阅。 | index, marketplace (description) | `src/bb-0.51-07.json` |
+| Work with shells and command-line programs inside bb. | 在 bb 中使用 shell 和命令行程序。 | index, marketplace (description) | `src/bb-0.51-07.json` |
+| Work › Q3 | 工作 › Q3 |  | `src/bb-0.51-05.json` |
+| Work, Personal… | 工作、个人… | plugin bb-harness (placeholder) | `src/bb-0.52-04.json` |
+| Worked | 已工作 | thread-detail (text, verb) | `src/bb-0.51-13.json` |
+| Worked for | 已工作 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Worked for (8m 14s) | 已工作（8m 14s） |  | `src/bb-0.51-05.json` |
+| Worked for … | 已工作 … |  | `src/bb-0.51-05.json` |
+| Worked for... | 已工作… |  | `src/bb-0.51-05.json` |
 | Worker thread | 工作对话 |  | `src/bb-0.51-05.json` |
 | Workflow | 工作流 | plugin-frontend, plugin-ui, plugin workflows +1 (aria-label, ariaLabel, tasks-and-workflows +1) | `src/bb-0.51-08.json` |
 | Workflow file inside the origin folder; relative paths resolve from the CLI working directory | 源文件夹中的工作流文件；相对路径从 CLI 的工作目录解析 | plugin workflows (description) | `src/bb-0.52-02.json` |

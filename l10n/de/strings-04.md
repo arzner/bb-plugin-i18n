@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Mobile | Mobil | index (label) | `src/bb-0.50-19.json` |
+| Mobile app | Mobile App |  | `src/bb-0.50-10.json` |
+| Mobile app downloads | Downloads der mobilen App | SettingsView (aria-label) | `src/bb-0.50-20.json` |
+| Mobile apps | Mobile Apps | index (label) | `src/bb-0.50-21.json` |
+| Mobile bb preview: a prompt asks for a task management system, and the agent builds it as a plugin | Mobile bb-Vorschau: Ein Prompt verlangt nach einer Aufgabenverwaltung, und der Agent baut sie als Plugin |  | `src/bb-0.50-10.json` |
+| Mobile notifications | Mobile Benachrichtigungen | plugin push-notifications (label) | `src/bb-0.50-37.json` |
+| Mobile pairing code | Kopplungscode für das Mobilgerät | plugin connect (aria-label, label) | `src/bb-0.50-29.json` |
+| Mock CLI Traffic | CLI-Verkehr simulieren |  | `src/bb-0.50-10.json` |
+| Modal app name | Name der Modal-App | plugin environment-modal-sandbox (label) | `src/bb-0.50-35.json` |
 | Modal image ID | Modal-Image-ID | plugin environment-modal-sandbox (text, label) | `src/bb-0.50-30.json` |
 | Modal Sandbox \[Experimental\] | Modal Sandbox \[Experimentell\] | marketplace, plugin environment-modal-sandbox, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/plugin-names.json` |
 | Modal sandbox options | Optionen der Modal-Sandbox | plugin environment-modal-sandbox (aria-label) | `src/bb-0.50-30.json` |
@@ -1003,14 +1012,5 @@
 | Provider, model and reasoning (⇧ ⌘ M) | Anbieter, Modell und Denkaufwand (⇧ ⌘ M) |  | `src/bb-0.50-11.json` |
 | Provider, model, and reasoning | Anbieter, Modell und Denkaufwand | plugin tasks (label) | `src/bb-0.50-34.json` |
 | Provider-independent durable memory for agents. We recommend disabling provider-native memory when using this plugin. | Anbieterunabhängige dauerhafte Erinnerungen für Agents. Wir empfehlen, die anbietereigene Erinnerungsfunktion zu deaktivieren, wenn du dieses Plugin verwendest. | marketplace, plugin memory (description, manifest.description) | `src/bb-0.50-27.json` |
-| Providers | Anbieter | index, plugin theme-preview, thread-and-compose (aria-label, label) | `src/bb-0.50-22.json` |
-| Providers settings | Anbieter-Einstellungen |  | `src/bb-0.50-11.json` |
-| Provisioned thread | Bereitgestellter Thread |  | `src/bb-0.50-11.json` |
-| Provisioning | Bereitstellung | plugin-frontend (compactLabel, label, text) | `src/bb-0.50-17.json` |
-| Provisioning thread | Thread wird bereitgestellt |  | `src/bb-0.50-11.json` |
-| Provisioning thread failed | Bereitstellung des Threads fehlgeschlagen |  | `src/bb-0.50-11.json` |
-| Provisioning thread interrupted | Bereitstellung des Threads unterbrochen |  | `src/bb-0.50-11.json` |
-| Provisioning thread... | Thread wird bereitgestellt… |  | `src/bb-0.50-11.json` |
-| Proxied | Über Proxy | plugin account-pool (label) | `src/bb-0.50-35.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

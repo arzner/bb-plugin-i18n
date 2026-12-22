@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Providers | Anbieter | index, plugin theme-preview, thread-and-compose (aria-label, label) | `src/bb-0.50-22.json` |
+| Providers settings | Anbieter-Einstellungen |  | `src/bb-0.50-11.json` |
+| Provisioned thread | Bereitgestellter Thread |  | `src/bb-0.50-11.json` |
+| Provisioning | Bereitstellung | plugin-frontend (compactLabel, label, text) | `src/bb-0.50-17.json` |
+| Provisioning thread | Thread wird bereitgestellt |  | `src/bb-0.50-11.json` |
+| Provisioning thread failed | Bereitstellung des Threads fehlgeschlagen |  | `src/bb-0.50-11.json` |
+| Provisioning thread interrupted | Bereitstellung des Threads unterbrochen |  | `src/bb-0.50-11.json` |
+| Provisioning thread... | Thread wird bereitgestellt… |  | `src/bb-0.50-11.json` |
+| Proxied | Über Proxy | plugin account-pool (label) | `src/bb-0.50-35.json` |
 | Public on the internet (Funnel is on) | Öffentlich im Internet (Funnel ist an) | plugin tailscale (title) | `src/bb-0.51.json` |
 | Published | Veröffentlicht | ToolsView (recently-added) | `src/bb-0.50-25.json` |
 | Pull request | Pull Request | plugin github-pr-status, plugin theme-preview (label, text, title) | `src/bb-0.50-31.json` |
@@ -998,14 +1007,5 @@
 | Signing out… | Wird abgemeldet… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.50-28.json` |
 | Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Meldet dieses bb bei deinem getbb.app-Konto an und verwahrt seine Server-Zugangsdaten für Fernzugriff und gehostete Dienste. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.50-26.json` |
 | Singleton context-management group has no message | Die Singleton-Gruppe der Kontextverwaltung hat keine Nachricht |  | `src/bb-0.50-13.json` |
-| Size | Größe | plugin storage-retention (text) | `src/bb-0.50-33.json` |
-| Size preset | Größenvoreinstellung | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
-| Skill | *same as English* | index, plugin skills (text) | `src/bb-0.50-04.json` |
-| Skill creator skill | Skill zum Erstellen von Skills | plugin bb-guide (label) | `src/bb-0.50-35.json` |
-| Skill install did not finish | Skill-Installation wurde nicht abgeschlossen | index (text) | `src/bb-0.50-04.json` |
-| Skill name | Name des Skills | plugin skills (label) | `src/bb-0.50-26.json` |
-| Skill not found. | Skill nicht gefunden. | plugin skills (message) | `src/bb-0.50-26.json` |
-| Skills | *same as English* | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.50-21.json` |
-| Skills options | Skill-Optionen |  | `src/bb-0.50-13.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

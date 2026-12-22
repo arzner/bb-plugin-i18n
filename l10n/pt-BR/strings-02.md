@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't load folders. | Não foi possível carregar as pastas. | ProjectDetailSettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't load more from skills.sh. | Não foi possível carregar mais do skills.sh. | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load plugin. | Não foi possível carregar o plugin. | ToolsView (message) | `src/bb-0.51-02.json` |
+| Couldn't load plugins. | Não foi possível carregar os plugins. | ToolsView (message) | `src/bb-0.51-02.json` |
+| Couldn't load projects. | Não foi possível carregar os projetos. | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
+| Couldn't load skill. | Não foi possível carregar a habilidade. | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load skills. | Não foi possível carregar as habilidades. | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load skills.sh. | Não foi possível carregar o skills.sh. | plugin skills (message) | `src/bb-0.51-02.json` |
+| Couldn't load surrounding context. | Não foi possível carregar o contexto ao redor. | TimelineFileDiffBlock, plugin git (text) | `src/bb-0.51-02.json` |
 | Couldn't load tasks | Não foi possível carregar as tarefas | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't load the changelog. | Não foi possível carregar as novidades. | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't load the installed plugin. | Não foi possível carregar o plugin instalado. | ToolsView (message) | `src/bb-0.51-02.json` |
@@ -1003,14 +1012,5 @@
 | interrupted | interrompido<br>*only as the word of bb's markup "timeline-row-status"* | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written | `context.json` |
 | Interrupted fetch: | Obtenção interrompida: | thread-detail (text) | `src/bb-0.51-03.json` |
 | Interrupted image generation | Geração de imagem interrompida | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted subagent: | Subagente interrompido: | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted tool: | Ferramenta interrompida: | thread-detail (text) | `src/bb-0.52-01.json` |
-| Interrupted web search: | Busca na web interrompida: | thread-detail (text) | `src/bb-0.51-03.json` |
-| Interrupted while creating | Interrompido ao criar |  | `core.json` |
-| Interrupted while deleting | Interrompido ao excluir |  | `core.json` |
-| Interrupted while editing | Interrompido ao editar |  | `core.json` |
-| Interrupted while renaming | Interrompido ao renomear |  | `core.json` |
-| Interrupted workflow: | Fluxo de trabalho interrompido: | thread-detail (text) | `src/bb-0.51-03.json` |
-| Invalid custom theme name | Nome de tema personalizado inválido | index (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

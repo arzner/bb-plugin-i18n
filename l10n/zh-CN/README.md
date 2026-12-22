@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6094 |
+| translated | 6103 |
 | kept in English on purpose | 5 |
 | same as English | 30 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 398 |
+| templates | 395 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 98 |
+| sentences translated as one unit | 97 |
 | window titles | 40 |
 
 ## Strings
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Command finished without reporting succe… |
-| [2](strings-02.md) | Command Line | Failed to upload attachment. |
-| [3](strings-03.md) | Failed tool: | Move the bb server to another machine fr… |
-| [4](strings-04.md) | Move the server to | Ran tool read\_file |
-| [5](strings-05.md) | Ran tool run\_command | Stacked diff view |
-| [6](strings-06.md) | Stale worktrees | Worked for... |
-| [7](strings-07.md) | Worker thread | 🧠 Extended |
+| [1](strings-01.md) | % left | Collect untranslated strings |
+| [2](strings-02.md) | collects logs, recent deploys, and faili… | Failed to update merge base |
+| [3](strings-03.md) | Failed to update merge base branch | Move a session between agents and machin… |
+| [4](strings-04.md) | Move an archived thread to cold storage:… | Ran headroom\_status |
+| [5](strings-05.md) | Ran JavaScript | Squash merge completed |
+| [6](strings-06.md) | Squash merge failed | Work remotely |
+| [7](strings-07.md) | Work with repositories, builds, changes,… | 🧠 Extended |
 
 ## Templates
 
@@ -411,8 +411,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Loading the `{name}` form | 正在加载 `{name}` 表单 |
 | Waiting for `{name}` to load. | 正在等待 `{name}` 加载。 |
 | `{name}` didn't load. | `{name}` 未能加载。 |
-| Choose a plugin to show `{name}` | 选择用于显示 `{name}` 的插件 |
-| Show `{name}` with | 显示 `{name}` 时使用 |
 | Collapse workflow `{name}` | 收起工作流“`{name}`” |
 | Workflow: `{name}` | 工作流：`{name}` |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | 收起 `{n}` 个工作流 |
@@ -426,7 +424,6 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Stop background command: `{name}` | 停止后台命令：`{name}` |
 | Stop background script: `{name}` | 停止后台脚本：`{name}` |
 | What `{name}` is doing | `{name}` 正在做什么 |
-| Output of `{name}` | `{name}` 的输出 |
 | Model: `{name}` | 模型：`{name}` |
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | 待办清单：已完成 `{n}`/`{n2}` 项 |
 | `{n}`/`{n2}` complete | 已完成 `{n}`/`{n2}` |
@@ -472,6 +469,7 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Failed to attach: `{name}` | 无法附加：`{name}` |
 | Failed to attach `{name}`: {message} | 无法附加 `{name}`：{message} |
 | `{name}` answer | 回答：`{name}` |
+| Question `{n}` answer | 问题 `{n}` 的回答 |
 | Filter and sort: {label}, {label2} | 筛选和排序：{label}，{label2} |
 | Filter and sort: {label}, {label2}, ascending | 筛选和排序：{label}，{label2}，升序 |
 | Filter and sort: {label}, {label2}, descending | 筛选和排序：{label}，{label2}，降序 |
@@ -480,11 +478,10 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | 按 `{name}`+Enter 在分屏中打开。按 Escape 返回命令。 |
 | {label} (Esc) | {label}（Esc） |
 | Switch to `{name}` | 切换到 `{name}` |
-| Close {label} | 关闭{label} |
-| {label} tab actions | “{label}”标签页的操作 |
+| Close `{name}` | 关闭 `{name}` |
 | `{name}` tab actions | “`{name}`”标签页的操作 |
-| Collapse {label} | 收起{label} |
-| Thread details: {label} | 对话详情：{label} |
+| Collapse `{name}` | 收起 `{name}` |
+| Thread details: `{name}` | 对话详情：`{name}` |
 | Thread: `{name}` | 对话：`{name}` |
 | `{n}`+ results | `{n}`+ 个结果 |
 | Running `{name}` | 正在运行 `{name}` |
@@ -755,7 +752,6 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ today at `{name}` | 将于 │ 今天 `{name}` 发送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ tomorrow at `{name}` | 将于 │ 明天 `{name}` 发送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | 将于 │ `{name}` `{name2}` 发送 | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
-| Always show │ \[…\] │ with | 始终在显示 │ \[…\] │ 时使用 | a directive's plugin menu: the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

@@ -39,8 +39,16 @@
 | Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | Работай с агентами над Markdown-документами прямо в тексте. Редактируй прямо в тредах, принимай или отклоняй предложения агента, отменяй и повторяй изменения. | marketplace, plugin docs (description, manifest.description) | `src/bb-0.50-plugins.json` |
 | Collapse | Свернуть | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.50.json` |
 | Collapse all files | Свернуть все файлы | plugin git (text) | `src/wave2-08.json` |
+| Collapse background activity | Свернуть фоновую активность |  | `src/bb-0.52-templates.json` |
+| Collapse background agents | Свернуть фоновые агенты |  | `src/bb-0.52-templates.json` |
+| Collapse background commands | Свернуть фоновые команды |  | `src/bb-0.52-templates.json` |
+| Collapse background scripts | Свернуть фоновые скрипты |  | `src/bb-0.52-templates.json` |
 | Collapse changed files | Свернуть изменённые файлы | plugin git (collapseLabel) | `src/wave5.json` |
+| Collapse environment unavailable | Свернуть: окружение недоступно |  | `src/bb-0.52-templates.json` |
 | Collapse finished turns | Сворачивать завершённые ходы | SettingsView (text) | `src/wave5.json` |
+| Collapse machine cleanup failed | Свернуть: не удалось очистить машину |  | `src/bb-0.52-templates.json` |
+| Collapse machine removal in progress | Свернуть: машина удаляется |  | `src/bb-0.52-templates.json` |
+| Collapse machine removed | Свернуть: машина удалена |  | `src/bb-0.52-templates.json` |
 | Collapse machine status | Свернуть статус машины | thread-detail (collapseLabel) | `src/bb-0.50.json` |
 | Collapse parent thread | Свернуть родительский тред | thread-detail (collapseLabel) | `src/bb-0.50.json` |
 | Collapse Personal section | Свернуть раздел «Личное» |  | `core.json` |
@@ -48,6 +56,7 @@
 | Collapse prompt box | Свернуть поле ввода | plugin composer (aria-label) | `src/batch1.json` |
 | Collapse provider usage | Свернуть расход провайдера | plugin provider-usage (aria-label) | `src/wave5.json` |
 | Collapse queued messages | Свернуть сообщения в очереди | QueuedMessagesList (label) | `src/wave2-01.json` |
+| Collapse thread is archived | Свернуть: тред в архиве |  | `src/bb-0.52-templates.json` |
 | Collapse Threads section | Свернуть раздел «Треды» |  | `core.json` |
 | Collapse to-do list | Свернуть список задач | thread-detail (collapseLabel) | `src/bb-0.50.json` |
 | Collapsed thread list | Свёрнутый список тредов |  | `src/wave5.json` |
@@ -1002,14 +1011,5 @@
 | Failed to load diff | Не удалось загрузить дифф | index (text) | `src/wave2-03.json` |
 | Failed to load file | Не удалось загрузить файл | FilePreview (text) | `src/wave2-08.json` |
 | Failed to load file diff | Не удалось загрузить дифф файла | plugin git (text) | `src/wave2-08.json` |
-| Failed to load git diff | Не удалось загрузить Git-дифф | plugin git (text) | `src/batch3.json` |
-| Failed to load HTML preview. | Не удалось загрузить HTML-предпросмотр. | FilePreview (message) | `src/wave2-08.json` |
-| Failed to load message | Не удалось загрузить сообщение | thread-detail (text) | `src/bb-0.50.json` |
-| Failed to load models | Не удалось загрузить модели | thread-and-compose (text) | `src/wave2-05.json` |
-| Failed to load PDF: | Не удалось загрузить PDF: | plugin pdf-preview (text) | `src/bb-0.50-plugins.json` |
-| Failed to load projects. | Не удалось загрузить проекты. | root-compose (text) | `src/batch3.json` |
-| Failed to load remote-access status: | Не удалось загрузить статус удалённого доступа: | plugin connect (text) | `src/bb-0.50-plugins.json` |
-| Failed to load subagent activity. | Не удалось загрузить активность субагента. | thread-detail (label) | `src/bb-0.50.json` |
-| Failed to load suggestions | Не удалось загрузить подсказки | plugin composer (text) | `src/wave2-08.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

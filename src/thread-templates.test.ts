@@ -71,8 +71,6 @@ const LABELS: readonly Label[] = [
   { english: "Loading the Tasks form", keep: ["Tasks"], words: ["Loading the", "Tasks form"] },
   { english: "Waiting for Tasks to load.", keep: ["Tasks"], words: ["Waiting for", "to load"] },
   { english: "Tasks didn't load.", keep: ["Tasks"], words: ["didn't load"] },
-  { english: "Choose a plugin to show ::chart", keep: ["::chart"], words: ["Choose a plugin"] },
-  { english: "Show ::chart with", keep: ["::chart"], words: ["Show", " with"] },
   // Workflows and background work (`zX`, `RX`, `tZ`, `iZ`, `$X`).
   { english: "Collapse workflow Release 0.12", keep: ["Release 0.12"], words: ["Collapse workflow"] },
   { english: "Workflow: Release 0.12", keep: ["Release 0.12"], words: [] },
@@ -87,7 +85,6 @@ const LABELS: readonly Label[] = [
   { english: "Stop background command: npm run dev", keep: ["npm run dev"], words: ["Stop", "background"] },
   { english: "Stop background script: build.sh", keep: ["build.sh"], words: ["Stop", "background"] },
   { english: "What Explore the repo is doing", keep: ["Explore the repo"], words: ["What", "is doing"] },
-  { english: "Output of npm run dev", keep: ["npm run dev"], words: ["Output of"] },
   { english: "Model: sonnet", keep: ["sonnet"], words: ["Model:"] },
   { english: "Running mcp__tasks__create", keep: ["mcp__tasks__create"], words: ["Running"] },
   // The to-do card and the plan's row (`jX`, `xp`).
@@ -162,7 +159,7 @@ const LABELS: readonly Label[] = [
   // The panel's tabs and the thread outline (ThreadSecondaryPanel, ThreadOutline, the thread details' row).
   { english: `Close ${FILE}`, keep: [FILE], words: ["Close"] },
   { english: `${FILE} tab actions`, keep: [FILE], words: ["tab actions"] },
-  { english: "Terminal tab actions", keep: [], words: ["tab actions"] },
+  { english: "Terminal tab actions", keep: ["Terminal"], words: ["tab actions"] },
   { english: `Thread: ${NAME}`, keep: [NAME], words: [] },
 ];
 
@@ -179,8 +176,10 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "Show 22 more lines": "Показать ещё 22 строки",
     "Scheduled for Tomorrow 5:30 PM": "Запланировано на завтра, 5:30 PM",
     "Sending tomorrow at 17:30": "Отправится завтра в 17:30",
-    "Terminal tab actions": "Действия с вкладкой «Терминал»",
-    "Close Terminal": "Закрыть: Терминал",
+    "Terminal tab actions": "Действия с вкладкой «Terminal»",
+    "Close Terminal": "Закрыть: Terminal",
+    "Question 2 answer": "Ответ на вопрос 2",
+    "Collapse machine cleanup failed": "Свернуть: не удалось очистить машину",
     "Retry failed turn from Dec 5 5:30 PM": "Повторить неудавшийся ход (Dec 5 5:30 PM)",
     "Release answer": "Ответ: Release",
     "studio-mac disconnected": "Машина «studio-mac» отключена",
@@ -190,6 +189,8 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "Compact 1 tokens before sending": "1 Token vor dem Senden komprimieren",
     "Compact 12k tokens before sending": "12k Tokens vor dem Senden komprimieren",
     "Show 1 more lines": "1 weitere Zeile anzeigen",
+    "1/1 agents": "1/1 Agent",
+    "1/1 steps done": "1/1 Schritt erledigt",
     "Sending Dec 5 at 5:30 PM": "Wird am Dec 5 um 5:30 PM gesendet",
     "Open in VS Code": "In VS Code öffnen",
     "Updated at, descending. Sort ascending": "Aktualisiert am, absteigend. Aufsteigend sortieren",
@@ -216,10 +217,12 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "Compact 1 tokens, then send (Enter)": "Compactar 1 token y luego enviar (Intro)",
     "Sending today at 5:30 PM": "Se enviará hoy a las 5:30 PM",
     "Attachment only (3 files)": "Solo adjuntos (3 archivos)",
+    "1/1 complete": "1/1 completado",
   },
   "pt-BR": {
     "Ownership changed for 3 threads": "A responsabilidade de 3 conversas mudou",
     "feature/login (empty)": "feature/login (vazia)",
+    "1/1 steps done": "1/1 etapa concluída",
   },
   ko: {
     "Steer queued message 2 when ready": "준비되면 대기 중인 2번 메시지로 끼어들기",
@@ -315,6 +318,8 @@ describe("labels of a thread's screen around a number or a name (#273)", () => {
       }
       // A work summary's count is read by its own template, not as a tool's name.
       expect(templates.match("Running 2 commands")?.template).toBe("Running {n} command|Running {n} commands");
+      // bb's work summary writes its counts with plain digits (thread-detail `Qu`), read as counts.
+      expect(templates.match("Running 1234 commands")?.template).toBe("Running {n} command|Running {n} commands");
     });
 
     it(`${locale}: keeps a name that reads like a label or a template as written`, () => {
@@ -330,18 +335,56 @@ describe("labels of a thread's screen around a number or a name (#273)", () => {
       }
     });
 
-    it(`${locale}: translates bb's own label in a slot that holds one, and keeps any other text`, () => {
-      // The tab's label is bb's ("Terminal") or a file's name; the sort's field is bb's.
-      // German and Spanish keep "Terminal", a word that reads the same.
-      const terminal = translate("Terminal") ?? "Terminal";
-      expect(translate("Terminal tab actions")).toContain(terminal);
-      expect(translate("Close Terminal")).toContain(terminal);
-      expect(translate(`Close ${FILE}`)).toContain(FILE);
+    it(`${locale}: keeps a tab's label, a branch's name and a card's title as written, also one that reads like bb's`, () => {
+      // A file named "Settings" in the panel's tabs, a branch "Release" in the thread details (#349 review).
+      for (const [english, name] of [
+        ["Close Settings", "Settings"],
+        ["Settings tab actions", "Settings"],
+        ["Thread details: Release", "Release"],
+        ["Collapse Running tests", "Running tests"],
+        ["Close Running tests", "Running tests"],
+      ] as const) {
+        const translated = translate(english) ?? english;
+        expect(translated, english).toContain(name);
+        expect(translated, english).not.toContain(translate(name) ?? `\u0000`);
+      }
+      // The sort's field is one of bb's labels and is translated in the slot.
       expect(translate("Updated at, descending. Sort ascending")).toContain(translate("Updated at")!);
-      // A label of no bb string at the start is no `{label}`: the name's own template reads it.
-      expect(templates.match(`${FILE} tab actions`)?.template).toBe("{name} tab actions");
-      expect(templates.match("Terminal tab actions")?.template).toBe("{label} tab actions");
       expect(templates.match("Zebra stripes, descending. Sort ascending")).toBeNull();
+    });
+
+    it(`${locale}: folds bb's cards by an exact entry, never by a template around a lowercased label`, () => {
+      // thread-detail `jY` and the background work's card write `Collapse ${label.toLowerCase()}`.
+      for (const english of [
+        "Collapse thread is archived",
+        "Collapse environment unavailable",
+        "Collapse machine removed",
+        "Collapse machine removal in progress",
+        "Collapse machine cleanup failed",
+        "Collapse background agents",
+        "Collapse background commands",
+        "Collapse background scripts",
+        "Collapse background activity",
+      ]) {
+        expect(Object.hasOwn(dictionary, english), english).toBe(true);
+        expect(translate(english), english).toBe(dictionary[english]);
+      }
+    });
+
+    it(`${locale}: reads bb's own "Question {n}" in the answer field's hint, and an agent's label whole`, () => {
+      expect(templates.match("Question 2 answer")?.template).toBe("Question {n} answer");
+      const field = (labels: readonly string[], at: number, id: string) =>
+        `<section data-testid="user-question-banner"><div data-question-tabs="">` +
+        labels.map((label, index) => `<div><button type="button" aria-pressed="${index === at}"><span>${label}</span></button></div>`).join("") +
+        `</div><fieldset><textarea id="${id}" aria-label="${labels[at]} answer"></textarea></fieldset></section>`;
+      document.body.innerHTML = field(["Settings", "Question 2"], 1, "second") + field(["Question 2"], 0, "first");
+      translator = new Translator({ dictionary: dictionaryFor(locale), templates, root: document.body, editorPlaceholders: [] });
+      translator.start();
+      expect(document.getElementById("second")!.getAttribute("aria-label")).toBe(translate("Question 2 answer"));
+      // On the first question "Question 2" is the agent's short label: kept whole.
+      const first = document.getElementById("first")!.getAttribute("aria-label")!;
+      expect(first).toContain("Question 2");
+      expect(first).toBe(templates.translate("Question 2 answer".replace("Question 2", "\uE000"))!.replace("\uE000", "Question 2"));
     });
 
     it(`${locale}: has an exact entry for each value bb puts in the slots it excludes`, () => {

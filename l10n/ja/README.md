@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4882 |
+| translated | 4891 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 393 |
+| templates | 390 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 22 |
-| sentences translated as one unit | 100 |
+| sentences translated as one unit | 99 |
 | window titles | 40 |
 
 ## Strings
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not revoke that device. |
-| [2](strings-02.md) | Could not save the keys. | Install Tailscale on the machine running… |
-| [3](strings-03.md) | Install Tailscale on this server's machi… | Plan |
-| [4](strings-04.md) | Plan and track work in BB, delegate task… | Source code |
-| [5](strings-05.md) | Source code, issues, and releases for th… | ⚡ agent |
+| [1](strings-01.md) | % left | Could not open Plugin Guide |
+| [2](strings-02.md) | Could not open this file | Install |
+| [3](strings-03.md) | Install a compatible version. | Pin or unpin the focused thread. |
+| [4](strings-04.md) | Pin or unpin thread | Sort by |
+| [5](strings-05.md) | Sort field for the chronological organiz… | ⚡ agent |
 
 ## Templates
 
@@ -404,8 +404,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Loading the `{name}` form | `{name}` のフォームを読み込み中 |
 | Waiting for `{name}` to load. | `{name}` の読み込みを待っています。 |
 | `{name}` didn't load. | `{name}` を読み込めませんでした。 |
-| Choose a plugin to show `{name}` | `{name}` を表示するプラグインを選択 |
-| Show `{name}` with | `{name}` の表示に使う |
 | Collapse workflow `{name}` | ワークフロー「`{name}`」を折りたたむ |
 | Workflow: `{name}` | ワークフロー：`{name}` |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | `{n}`件のワークフローを折りたたむ |
@@ -419,7 +417,6 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Stop background command: `{name}` | バックグラウンドコマンドを停止：`{name}` |
 | Stop background script: `{name}` | バックグラウンドスクリプトを停止：`{name}` |
 | What `{name}` is doing | `{name}` の実行内容 |
-| Output of `{name}` | `{name}` の出力 |
 | Model: `{name}` | モデル：`{name}` |
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | ToDo リスト：`{n2}`件中`{n}`件完了 |
 | `{n}`/`{n2}` complete | `{n}`/`{n2}` 完了 |
@@ -465,6 +462,7 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Failed to attach: `{name}` | 添付できませんでした：`{name}` |
 | Failed to attach `{name}`: {message} | `{name}` を添付できませんでした：{message} |
 | `{name}` answer | 回答：`{name}` |
+| Question `{n}` answer | 質問 `{n}` への回答 |
 | Filter and sort: {label}, {label2} | 絞り込みと並べ替え：{label}、{label2} |
 | Filter and sort: {label}, {label2}, ascending | 絞り込みと並べ替え：{label}、{label2}、昇順 |
 | Filter and sort: {label}, {label2}, descending | 絞り込みと並べ替え：{label}、{label2}、降順 |
@@ -473,11 +471,10 @@ of the same label. ja has no plural forms: a translation is a single line.
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | `{name}`+Enter で分割して開きます。Escape でコマンドに戻ります。 |
 | {label} (Esc) | {label}（Esc） |
 | Switch to `{name}` | `{name}` に切り替え |
-| Close {label} | {label}を閉じる |
-| {label} tab actions | タブ「{label}」の操作 |
+| Close `{name}` | `{name}` を閉じる |
 | `{name}` tab actions | タブ「`{name}`」の操作 |
-| Collapse {label} | {label}を折りたたむ |
-| Thread details: {label} | スレッドの詳細：{label} |
+| Collapse `{name}` | `{name}` を折りたたむ |
+| Thread details: `{name}` | スレッドの詳細：`{name}` |
 | Thread: `{name}` | スレッド：`{name}` |
 | `{n}`+ results | `{n}`件以上の結果 |
 | Running `{name}` | `{name}` を実行中 |
@@ -750,7 +747,6 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ today at `{name}` | 送信予定： │ 今日 `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ tomorrow at `{name}` | 送信予定： │ 明日 `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | 送信予定： │ `{name}` `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
-| Always show │ \[…\] │ with | 常に │ \[…\] │ の表示に使う | a directive's plugin menu: the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

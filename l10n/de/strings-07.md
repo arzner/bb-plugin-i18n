@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Waiting for the sign-in to finish… | Warte auf den Abschluss der Anmeldung… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Waiting for this computer to connect… | Warte, bis sich dieser Computer verbindet… | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| Waiting for turn to start | Warte auf Start der Runde | thread-detail (text) | `src/bb-0.50-24.json` |
+| Waiting for workspace | Warte auf Arbeitsbereich |  | `src/bb-0.50-24.json` |
+| Waiting for you to approve it. You can approve from any device. | Warte auf deine Bestätigung. Du kannst sie auf jedem Gerät bestätigen. | plugin bb-account, plugin connect (text) | `src/bb-0.50-28.json` |
+| Waiting for you to authorize… expires in | Warte auf deine Autorisierung… läuft ab in | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Waiting for your reply | Wartet auf deine Antwort | thread-detail (text) | `src/bb-0.50-24.json` |
+| Waiting… | Warte… | OnboardingFirstRun (busyLabel) | `src/bb-0.50-16.json` |
+| Walk through agent detection and adding projects again. | Agent-Erkennung und das Hinzufügen von Projekten noch einmal durchlaufen. |  | `src/bb-0.50-14.json` |
 | Walk through connecting an agent, adding projects, plugins, and devices again. | Das Verbinden eines Agents und das Hinzufügen von Projekten, Plugins und Geräten noch einmal durchlaufen. | SettingsView (description) | `src/bb-0.50-21.json` |
 | warm | bereit | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
 | Warm retro earth tones | Warme Retro-Erdtöne | index (description) | `src/bb-0.50-04.json` |

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Interrupted web search: | Búsqueda web interrumpida: | thread-detail (text) | `src/bb-0.51-03.json` |
+| Interrupted while creating | Interrumpido al crear |  | `core.json` |
+| Interrupted while deleting | Interrumpido al eliminar |  | `core.json` |
+| Interrupted while editing | Interrumpido al editar |  | `core.json` |
+| Interrupted while renaming | Interrumpido al renombrar |  | `core.json` |
+| Interrupted workflow: | Flujo de trabajo interrumpido: | thread-detail (text) | `src/bb-0.51-03.json` |
+| Invalid custom theme name | Nombre de tema personalizado no válido | index (text) | `src/bb-0.51-03.json` |
+| Invalid diff target | Destino de diff no válido | index (text) | `src/bb-0.51-03.json` |
+| Invalid Docs link. Expected a vault and a Markdown or HTML path. | Enlace de Documentos no válido. Se esperaba una bóveda y una ruta Markdown o HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | Nombre de rama de git no válido | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 | Invalid parent directory. | Directorio superior no válido. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 | Invalid root directory. | Directorio raíz no válido. | plugin-frontend (text) | `src/bb-0.51-03.json` |
@@ -1006,14 +1015,5 @@
 | Plugin install cancelled | Instalación del plugin cancelada | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin installation failed | Falló la instalación del plugin | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin installation queued | Instalación del plugin en cola | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin installed | Plugin instalado | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin is up to date | El plugin está actualizado | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
-| Plugin marketplaces | Marketplaces de plugins | index (label) | `src/bb-0.51-05.json` |
-| Plugin not found. | Plugin no encontrado. | ToolsView (message) | `src/bb-0.51-05.json` |
-| Plugin pages | Páginas de plugins | CommandPaletteBody (group) | `src/bb-0.51-05.json` |
-| Plugin publishing skill | Habilidad de publicación de plugins | plugin bb-guide (label) | `src/bb-0.51-11.json` |
-| Plugin removal failed | No se pudo quitar el plugin | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin removed from bb | Plugin quitado de bb | ToolsView (text) | `src/bb-0.51-05.json` |
-| Plugin returned an unexpected createSideChat response. | El plugin devolvió una respuesta inesperada de createSideChat. | plugin side-chat (text) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,9 +6,18 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Collapse finished turns | Abgeschlossene Runden einklappen | SettingsView (text) | `src/bb-0.50-20.json` |
+| Collapse machine cleanup failed | Einklappen: Aufräumen des Rechners fehlgeschlagen |  | `src/bb-0.52-templates.json` |
+| Collapse machine removal in progress | Einklappen: Rechner wird entfernt |  | `src/bb-0.52-templates.json` |
+| Collapse machine removed | Einklappen: Rechner entfernt |  | `src/bb-0.52-templates.json` |
+| Collapse machine status | Rechnerstatus einklappen | thread-detail (collapseLabel) | `src/bb-0.50-22.json` |
+| Collapse parent thread | Übergeordneten Thread einklappen | thread-detail (collapseLabel) | `src/bb-0.50-22.json` |
+| Collapse Personal section | Abschnitt „Persönlich“ einklappen |  | `core.json` |
+| Collapse Pinned section | Abschnitt „Angeheftet“ einklappen |  | `core.json` |
 | Collapse prompt box | Prompt-Feld einklappen | plugin composer (aria-label) | `src/bb-0.50-28.json` |
 | Collapse provider usage | Nutzung des Anbieters einklappen | plugin provider-usage (aria-label) | `src/bb-0.50-32.json` |
 | Collapse queued messages | Nachrichten in der Warteschlange einklappen | QueuedMessagesList (label) | `src/bb-0.50-19.json` |
+| Collapse thread is archived | Einklappen: Thread ist archiviert |  | `src/bb-0.52-templates.json` |
 | Collapse Threads section | Abschnitt „Threads“ einklappen |  | `core.json` |
 | Collapse to-do list | To-do-Liste einklappen | thread-detail (collapseLabel) | `src/bb-0.50-22.json` |
 | Collapsed thread list | Eingeklappte Thread-Liste |  | `src/bb-0.50-07.json` |
@@ -1001,14 +1010,5 @@
 | Failed to resolve pending interaction. | Ausstehende Interaktion konnte nicht aufgelöst werden. | thread-detail (errorMessage) | `src/bb-0.50-22.json` |
 | Failed to resolve plan review | Plan-Review konnte nicht abgeschlossen werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to restore archived threads | Archivierte Threads konnten nicht wiederhergestellt werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
-| Failed to restore environment. | Umgebung konnte nicht wiederhergestellt werden. | index (errorMessage) | `src/bb-0.52-01.json` |
-| Failed to restore workspace. | Arbeitsbereich konnte nicht wiederhergestellt werden. |  | `src/bb-0.50-02.json` |
-| Failed to retry the turn. | Runde konnte nicht wiederholt werden. | thread-and-compose (errorMessage) | `src/bb-0.52-01.json` |
-| Failed to run environment action. | Umgebungsaktion konnte nicht ausgeführt werden. |  | `src/bb-0.50-08.json` |
-| Failed to send message | Nachricht konnte nicht gesendet werden | index, thread-detail (fallbackMessage, text) | `src/bb-0.50-05.json` |
-| Failed to send message. | Nachricht konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to send queued message | Nachricht aus der Warteschlange konnte nicht gesendet werden | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.50-05.json` |
-| Failed to send queued message. | Nachricht aus der Warteschlange konnte nicht gesendet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
-| Failed to start git action | Git-Aktion konnte nicht gestartet werden | plugin git (text) | `src/bb-0.50-30.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

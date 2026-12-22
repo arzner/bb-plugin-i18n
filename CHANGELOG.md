@@ -3,7 +3,7 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
-## 0.12.80 (bb 0.52.0)
+## 0.12.81 (bb 0.52.0)
 
 - Templates for the labels of a thread's screen that bb 0.52.0 builds
   around a number or a name, in all nine languages (#273, tier 1, the
@@ -15,28 +15,33 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   before sending", "Keep all 950 tokens of history", the count as bb
   writes it, with "k" or "m"), a plugin's form for an agent's request, the
   workflows' and the background work's labels ("Stop background agent:
-  …", "Output of …"), the to-do card, the queue's status ("Scheduled for
+  …", "What … is doing"), the to-do card, the queue's status ("Scheduled for
   Tomorrow 5:30 PM", "Held by … · …"), a long output's preview ("Preview
   of 12,345 characters. …"), images and files in the timeline ("Copy path
   for …", "Open … in editor"), the checkout's label ("main (empty)",
   "detached 21332a9"), the composer's model menu, microphone and
   attachments ("Turn on … to use this model", "Attachment only (3
-  files)"), the question card's answer field ("<label> answer"), the
+  files)"), the question card's answer field ("<label> answer", bb's own
+  "Question 2 answer"), the
   thread search palette's filter and sort, the panel's tabs ("Close …",
   "… tab actions") and a provider's tool while it runs ("Running …", next
-  to "Ran {name}"). Names, paths, times and counts stay as bb wrote them;
-  bb's own label in a slot that holds one is translated ("Terminal tab
-  actions").
+  to "Ran {name}"). Names, paths, times and counts stay as bb wrote them,
+  and so do a tab's label and a card's title, which may be a file's or a
+  branch's name; bb's own label in a slot that holds only bb's is
+  translated (the palette's sort field). bb's status of a queued message
+  stays English inside the message's row, whose text is protected (#352).
 - Exact entries for the values bb puts in a slot: a dragged tab's drop
   zones ("Split left", …), a paused cloud machine's card ("Machine is
   paused", …), a turn retried after bb restarted ("Resume after bb
-  restarted") and the model menu's only service tier ("Default mode",
-  "Ultrafast mode").
+  restarted"), the model menu's only service tier ("Default mode",
+  "Ultrafast mode") and bb's cards that fold with their label lowercased
+  ("Collapse machine cleanup failed", "Collapse background agents", …).
 - `dict/source/templates-excluded.json`: 267 of bb 0.52.0's 549 tier 1
-  templates leave the group "Not looked at yet": 81 have a template now,
+  templates leave the group "Not looked at yet": 78 have a template now,
   the others go to groups with their reason (an exact entry for each
   value, templates that spell a helper's value out, the approval card's
-  data, text bb writes into the composer or the terminal, a thread's
+  data, hints inside a command's output or a message's Markdown, text bb
+  writes into the composer or the terminal, a thread's
   fallback title, errors of bb's plugin SDK, of its own invariants and of
   the panel layout library, CSS, URLs and ids). The other 282 (Settings,
   Plugins, machines, the server's move, the first-run guide) are the next
@@ -44,10 +49,37 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 - A hint with a name a person gave ("Collapse section section" of a
   section named "section") is read by the template with the most words of
   its own among the readings of the name, not by the first that puts the
-  name back: a general "Collapse {label}" no longer takes it from
+  name back: a general "Collapse {name}" no longer takes it from
   "Collapse {name} section".
 - Glossaries: the prompt cache, a thread's tokens, a queued message's
   number, a send time, the drop zones of a tab.
+
+## 0.12.80 (bb 0.52.0)
+
+- Live check: throwaway bb directories no longer pile up in the temp
+  directory (#200). A run removes its `bb-livecheck-XXXXXX` directory at
+  the end, also after a failure, a report it could not write or a signal
+  during the stop. Before that it stops bb's whole process group and what
+  is left of the run's own processes: bb's workers and agents, which run in
+  sessions of their own, are found by the run's mark in their environment
+  and by bb's process tree, and nothing else is signalled. The directory
+  stays, with the reason in the log, while another process uses it or bb
+  does not stop. `--keep` keeps it and prints quoted commands to stop the
+  bb and remove it. Playwright's own signal handlers no longer end the run
+  before its cleanup, and a signal during the report still stops a kept
+  bb. Every run first sweeps what killed or kept runs left: a directory the
+  live check made (its marker, or only the entries the check puts there),
+  unchanged for a day, that no process uses, whose run is gone (pids with
+  their start times) and whose bb no longer answers, checked again right
+  before it goes (`tools/livecheck-cleanup.mjs`); what cannot be read or
+  told stays. With `--base` the demo repository of the agent threads now
+  gets a marked directory of the run's own that a later sweep removes, not
+  an anonymous one that stayed forever, and goes at once when the run fails
+  before it asks for the project. The image build of `livecheck:docker` and of the
+  smoke sweeps its scratch directories the same way. The smoke checks that
+  no run leaves a directory behind and that the sweep removes and keeps the
+  right ones. docs/RELEASE.md writes the reports into the worktree, not
+  into `$WORK`.
 
 ## 0.12.79 (bb 0.52.0)
 

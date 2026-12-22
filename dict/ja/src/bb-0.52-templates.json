@@ -38,5 +38,41 @@
   {
     "en": "Ultrafast mode",
     "ja": "Ultrafast モード"
+  },
+  {
+    "en": "Collapse thread is archived",
+    "ja": "「スレッドはアーカイブ済み」を折りたたむ"
+  },
+  {
+    "en": "Collapse environment unavailable",
+    "ja": "「環境を利用できません」を折りたたむ"
+  },
+  {
+    "en": "Collapse machine removed",
+    "ja": "「マシンを削除しました」を折りたたむ"
+  },
+  {
+    "en": "Collapse machine removal in progress",
+    "ja": "「マシンを削除しています」を折りたたむ"
+  },
+  {
+    "en": "Collapse machine cleanup failed",
+    "ja": "「マシンのクリーンアップに失敗しました」を折りたたむ"
+  },
+  {
+    "en": "Collapse background agents",
+    "ja": "バックグラウンドエージェントを折りたたむ"
+  },
+  {
+    "en": "Collapse background commands",
+    "ja": "バックグラウンドコマンドを折りたたむ"
+  },
+  {
+    "en": "Collapse background scripts",
+    "ja": "バックグラウンドスクリプトを折りたたむ"
+  },
+  {
+    "en": "Collapse background activity",
+    "ja": "バックグラウンドのアクティビティを折りたたむ"
   }
 ]

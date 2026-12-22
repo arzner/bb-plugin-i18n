@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin install cancelled | Instalação do plugin cancelada | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin installation failed | Falha na instalação do plugin | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin installation queued | Instalação do plugin na fila | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin installed | Plugin instalado | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin is up to date | O plugin está atualizado | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin marketplaces | Marketplaces de plugins | index (label) | `src/bb-0.51-05.json` |
+| Plugin not found. | Plugin não encontrado. | ToolsView (message) | `src/bb-0.51-05.json` |
+| Plugin pages | Páginas de plugins | CommandPaletteBody (group) | `src/bb-0.51-05.json` |
+| Plugin publishing skill | Habilidade de publicação de plugins | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Plugin removal failed | Falha ao remover o plugin | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin removed from bb | Plugin removido do bb | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin returned an unexpected createSideChat response. | O plugin retornou uma resposta inesperada de createSideChat. | plugin side-chat (text) | `src/bb-0.51-09.json` |
@@ -997,14 +1006,5 @@
 | Started | Iniciado | plugin workflows (text) | `src/bb-0.51-10.json` |
 | Started background command | Comando em segundo plano iniciado | plugin provider-claude-code (completed) | `src/bb-0.51-11.json` |
 | Started workflow | Fluxo de trabalho iniciado | plugin provider-claude-code, plugin workflows (completed) | `src/bb-0.51-11.json` |
-| Starting | Iniciando | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
-| Starting background command | Iniciando comando em segundo plano | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
-| Starting enrolled machine | Iniciando a máquina registrada | server (report.step) | `src/bb-0.52-03.json` |
-| Starting sign in… | Iniciando o login… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
-| Starting sign-in… | Iniciando o login… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| Starting terminal | Iniciando terminal | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
-| Starting terminal… | Iniciando terminal… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
-| Starting the new server | Iniciando o novo servidor | server-move (text) | `src/bb-0.51-06.json` |
-| Starting the sign-in… | Iniciando o login… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

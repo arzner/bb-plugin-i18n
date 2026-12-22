@@ -38,5 +38,41 @@
   {
     "en": "Ultrafast mode",
     "zh-TW": "Ultrafast 模式"
+  },
+  {
+    "en": "Collapse thread is archived",
+    "zh-TW": "收合「對話已封存」"
+  },
+  {
+    "en": "Collapse environment unavailable",
+    "zh-TW": "收合「環境無法使用」"
+  },
+  {
+    "en": "Collapse machine removed",
+    "zh-TW": "收合「機器已移除」"
+  },
+  {
+    "en": "Collapse machine removal in progress",
+    "zh-TW": "收合「正在移除機器」"
+  },
+  {
+    "en": "Collapse machine cleanup failed",
+    "zh-TW": "收合「機器清理失敗」"
+  },
+  {
+    "en": "Collapse background agents",
+    "zh-TW": "收合背景代理程式"
+  },
+  {
+    "en": "Collapse background commands",
+    "zh-TW": "收合背景命令"
+  },
+  {
+    "en": "Collapse background scripts",
+    "zh-TW": "收合背景指令碼"
+  },
+  {
+    "en": "Collapse background activity",
+    "zh-TW": "收合背景活動"
   }
 ]

@@ -37,11 +37,13 @@
  * sandbox.
  */
 import { execFileSync, spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync } from "node:fs";
 import { networkInterfaces, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+
+import { BUILD_PREFIX, removeDir, startOf, sweep, writeMarker } from "./livecheck-cleanup.mjs";
 
 export const IMAGE = "bb-plugin-i18n-livecheck";
 
@@ -183,10 +185,16 @@ export function requireDocker() {
   }
 }
 
-/** Builds the image of `planned` and returns its ID; null when the build failed. */
-export function buildImage(planned) {
+/**
+ * Builds the image of `planned` and resolves with its ID; null when the build
+ * failed. Its scratch directory goes afterwards; first, the ones of builds
+ * that were killed (tools/livecheck-cleanup.mjs).
+ */
+export async function buildImage(planned) {
+  await sweep({ prefix: BUILD_PREFIX, log });
   log(`image ${planned.tag}${planned.rebuild ? " (rebuilt from scratch)" : ""}`);
-  const scratch = mkdtempSync(join(tmpdir(), "livecheck-docker-"));
+  const scratch = mkdtempSync(join(tmpdir(), BUILD_PREFIX));
+  writeMarker(scratch, { pid: process.pid, pidStart: startOf(process.pid), started: new Date().toISOString() });
   try {
     const iidfile = join(scratch, "image-id");
     docker([
@@ -203,7 +211,11 @@ export function buildImage(planned) {
     fail(`building ${planned.tag} failed; see the output above`);
     return null;
   } finally {
-    rmSync(scratch, { recursive: true, force: true });
+    try {
+      removeDir(scratch);
+    } catch (error) {
+      log(`${scratch} not removed (${error?.code ?? error}); a later build removes it`);
+    }
   }
 }
 
@@ -253,7 +265,7 @@ async function main() {
     return;
   }
   requireDocker();
-  const image = buildImage(planned);
+  const image = await buildImage(planned);
   if (!image) {
     process.exitCode = 2;
     return;

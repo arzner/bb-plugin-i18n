@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Starting | 시작하는 중 | ToolsView, plugin tasks (label) | `src/bb-0.51-06.json` |
+| Starting background command | 백그라운드 명령 시작 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
+| Starting enrolled machine | 등록된 머신을 시작하는 중 | server (report.step) | `src/bb-0.52-03.json` |
+| Starting sign in… | 로그인을 시작하는 중… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
+| Starting sign-in… | 로그인을 시작하는 중… | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Starting terminal | 터미널 시작하는 중 | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
+| Starting terminal… | 터미널을 시작하는 중… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
+| Starting the new server | 새 서버를 시작하는 중 | server-move (text) | `src/bb-0.51-06.json` |
+| Starting the sign-in… | 로그인을 시작하는 중… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | Starting thread... | 스레드를 시작하는 중… | root-compose, thread-detail (text) | `src/bb-0.51-06.json` |
 | Starting workflow | 워크플로 시작 중 | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
 | Starting... | 시작하는 중… | thread-detail (text) | `src/bb-0.51-06.json` |

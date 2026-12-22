@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6162 |
+| translated | 6171 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 397 |
+| templates | 394 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 27 |
-| sentences translated as one unit | 103 |
+| sentences translated as one unit | 102 |
 | window titles | 40 |
 
 ## Strings
@@ -70,12 +70,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Code expired |
-| [2](strings-02.md) | Code expired, start again. | Failed to load suggestions |
-| [3](strings-03.md) | Failed to load Tailscale status: | Marking... |
-| [4](strings-04.md) | Match case | Previous panel tab |
-| [5](strings-05.md) | Previous question | Show changes |
-| [6](strings-06.md) | Show Claude Code's own approval prompts… | Update the BB mobile app to open applica… |
-| [7](strings-07.md) | Update this app to reconnect | 🧠 Extended |
+| [2](strings-02.md) | Code expired, start again. | Failed to load file diff |
+| [3](strings-03.md) | Failed to load git diff | Markdown formatting in prompt box |
+| [4](strings-04.md) | Markdown view mode | Prevent idle sleep |
+| [5](strings-05.md) | Preview | Show a warning in the sidebar while this… |
+| [6](strings-06.md) | Show a warning in the sidebar while this… | Update needs attention |
+| [7](strings-07.md) | Update now | 🧠 Extended |
 
 ## Templates
 
@@ -413,8 +413,6 @@ examples of the numbers it is used for.
 | Loading the `{name}` form | Загрузка формы `{name}` |
 | Waiting for `{name}` to load. | Ожидание загрузки `{name}`. |
 | `{name}` didn't load. | `{name}` не загрузился. |
-| Choose a plugin to show `{name}` | Выбери плагин для показа `{name}` |
-| Show `{name}` with | Показывать `{name}` с помощью |
 | Collapse workflow `{name}` | Свернуть воркфлоу «`{name}`» |
 | Workflow: `{name}` | Воркфлоу: `{name}` |
 | Collapse `{n}` workflow<br>Collapse `{n}` workflows | Свернуть воркфлоу (`{n}`) |
@@ -428,7 +426,6 @@ examples of the numbers it is used for.
 | Stop background command: `{name}` | Остановить фоновую команду: `{name}` |
 | Stop background script: `{name}` | Остановить фоновый скрипт: `{name}` |
 | What `{name}` is doing | Что делает: `{name}` |
-| Output of `{name}` | Вывод: `{name}` |
 | Model: `{name}` | Модель: `{name}` |
 | To-do list: `{n}` of `{n2}` item complete<br>To-do list: `{n}` of `{n2}` items complete | Список дел: выполнено `{n}` из `{n2}` |
 | `{n}`/`{n2}` complete | Выполнено: `{n}`/`{n2}` |
@@ -474,6 +471,7 @@ examples of the numbers it is used for.
 | Failed to attach: `{name}` | Не удалось вложить: `{name}` |
 | Failed to attach `{name}`: {message} | Не удалось вложить `{name}`: {message} |
 | `{name}` answer | Ответ: `{name}` |
+| Question `{n}` answer | Ответ на вопрос `{n}` |
 | Filter and sort: {label}, {label2} | Фильтр и сортировка: {label}, {label2} |
 | Filter and sort: {label}, {label2}, ascending | Фильтр и сортировка: {label}, {label2}, по возрастанию |
 | Filter and sort: {label}, {label2}, descending | Фильтр и сортировка: {label}, {label2}, по убыванию |
@@ -482,11 +480,10 @@ examples of the numbers it is used for.
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | Нажми `{name}`+Enter, чтобы открыть рядом. Нажми Escape, чтобы вернуться к командам. |
 | {label} (Esc) | {label} (Esc) |
 | Switch to `{name}` | Переключиться на `{name}` |
-| Close {label} | Закрыть: {label} |
-| {label} tab actions | Действия с вкладкой «{label}» |
+| Close `{name}` | Закрыть: `{name}` |
 | `{name}` tab actions | Действия с вкладкой «`{name}`» |
-| Collapse {label} | Свернуть: {label} |
-| Thread details: {label} | Сведения о треде: {label} |
+| Collapse `{name}` | Свернуть: `{name}` |
+| Thread details: `{name}` | Сведения о треде: `{name}` |
 | Thread: `{name}` | Тред: `{name}` |
 | `{n}`+ results | Результатов: `{n}`+ |
 | Running `{name}` | Выполняется: `{name}` |
@@ -782,7 +779,6 @@ Lines of the English column are spellings of the same sentence.
 | Sends │ today at `{name}` | Отправится │ сегодня в `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ tomorrow at `{name}` | Отправится │ завтра в `{name}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format |
 | Sends │ `{name}` at `{name2}` | Отправится │ `{name}` в `{name2}` | send time dialog: the time a queued message sends, two text nodes (QueuedMessagesList \`Je\`), the time in the browser's format; a later day's date, as the browser writes it |
-| Always show │ \[…\] │ with | Всегда показывать │ \[…\] │ с помощью | a directive's plugin menu: the heading over the plugins that can show it, the directive's name between bb's words (thread-detail \`dO\`) |
 
 ## Window titles
 

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Ran JavaScript | 已运行 JavaScript | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
+| Ran progressive\_skill\_used | 已运行 progressive\_skill\_used |  | `src/bb-0.51-04.json` |
+| Ran script | 已运行脚本 | plugin bb-harness (completed) | `src/bb-0.52-02.json` |
+| Ran security\_scan | 已运行 security\_scan |  | `src/bb-0.51-04.json` |
+| Ran skill | 已运行技能 | plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
+| Ran subagent: | 已运行子智能体： | thread-detail (text) | `src/bb-0.51-13.json` |
+| Ran tool | 已运行工具 | plugin provider-acp, thread-detail (completed, text) | `src/bb-0.51-09.json` |
+| Ran tool manage\_task | 已运行工具 manage\_task |  | `src/bb-0.51-04.json` |
+| Ran tool read\_file | 已运行工具 read\_file |  | `src/bb-0.51-04.json` |
 | Ran tool run\_command | 已运行工具 run\_command |  | `src/bb-0.51-04.json` |
 | Ran tool search\_web | 已运行工具 search\_web |  | `src/bb-0.51-04.json` |
 | Ran tool view\_file | 已运行工具 view\_file |  | `src/bb-0.51-04.json` |
@@ -997,14 +1006,5 @@
 | Spread load | 分散负载 | plugin account-pool (spread) | `src/bb-0.52-04.json` |
 | Squash merge | Squash 合并 | plugin github-pr-status (label) | `src/bb-0.51-09.json` |
 | Squash merge completed | Squash 合并已完成 |  | `src/bb-0.51-04.json` |
-| Squash merge failed | Squash 合并失败 |  | `src/bb-0.51-04.json` |
-| Squash merge queued | Squash 合并已排队 |  | `src/bb-0.51-04.json` |
-| Squash merge requires a local target branch. | Squash 合并需要本地目标分支。 |  | `src/bb-0.51-04.json` |
-| Squash merge requires an existing local target branch. | Squash 合并需要已存在的本地目标分支。 |  | `src/bb-0.51-04.json` |
-| Squash merge this branch into the selected merge base. | 将此分支 Squash 合并到所选的合并基准。 |  | `src/bb-0.51-04.json` |
-| Squash merging | 正在 Squash 合并 |  | `src/bb-0.51-04.json` |
-| Squash merging pull request | 正在 Squash 合并 Pull Request | plugin github-pr-status (squash) | `src/bb-0.51-09.json` |
-| Squash-merge check incomplete; counts may include already-merged commits. | Squash 合并检查不完整；计数可能包含已合并的提交。 | plugin git (text) | `src/bb-0.51-04.json` |
-| Stacked diff view | 堆叠差异视图 |  | `src/bb-0.51-04.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Plugin installation queued | Встановлення плагіна в черзі | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin installed | Плагін встановлено | PluginInstallJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin is up to date | Плагін має останню версію | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
+| Plugin marketplaces | Маркетплейси плагінів | index (label) | `src/bb-0.51-05.json` |
+| Plugin not found. | Плагін не знайдено. | ToolsView (message) | `src/bb-0.51-05.json` |
+| Plugin pages | Сторінки плагінів | CommandPaletteBody (group) | `src/bb-0.51-05.json` |
+| Plugin publishing skill | Навичка публікації плагінів | plugin bb-guide (label) | `src/bb-0.51-11.json` |
+| Plugin removal failed | Не вдалося видалити плагін | ToolsView (text) | `src/bb-0.51-05.json` |
+| Plugin removed from bb | Плагін прибрано з bb | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin returned an unexpected createSideChat response. | Плагін повернув неочікувану відповідь createSideChat. | plugin side-chat (text) | `src/bb-0.51-09.json` |
 | Plugin RPC request failed | Помилка RPC-запиту плагіна | plugin-frontend, plugin git (message) | `src/bb-0.51-05.json` |
 | Plugin safe mode is off | Безпечний режим плагінів вимкнено | index (text) | `src/bb-0.51-05.json` |
@@ -998,15 +1007,5 @@
 | Starting sign in… | Початок входу… | OnboardingFirstRun (startingSignIn) | `src/bb-0.51-06.json` |
 | Starting sign-in… | Початок входу… | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Starting terminal | Запуск термінала | ThreadTerminalPanel (aria-label) | `src/bb-0.51-06.json` |
-| Starting terminal… | Запуск термінала… | ThreadTerminalPanel (text) | `src/bb-0.51-06.json` |
-| Starting the new server | Запуск нового сервера | server-move (text) | `src/bb-0.51-06.json` |
-| Starting the sign-in… | Початок входу… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Starting thread... | Запуск треду... | root-compose, thread-detail (text) | `src/bb-0.51-06.json` |
-| Starting workflow | Запускає робочий процес | plugin provider-claude-code, plugin workflows (pending) | `src/bb-0.51-11.json` |
-| Starting... | Запуск... | thread-detail (text) | `src/bb-0.51-06.json` |
-| Starting… | Запуск… | MachineRenameDialog, plugin github (text) | `src/bb-0.51-06.json` |
-| state — open, closed, merged | статус — open, closed, merged<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier is: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
-| Status | Статус | ToolsView, plugin automations, plugin github +3 (text, label, title) | `src/bb-0.51-06.json` |
-| Status unavailable | Статус недоступний | MachineSettingsView (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

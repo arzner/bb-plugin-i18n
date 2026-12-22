@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Show a warning in the sidebar while this machine is offline. Default for servers: on. | Показывать предупреждение в боковой панели, пока эта машина не в сети. По умолчанию для серверов: включено. |  | `src/bb-0.52-02.json` |
+| Show again | Показать снова |  | `src/wave2-07.json` |
+| Show all | Показать все | SettingsView, plugin mcp-gateway (text) | `src/wave5.json` |
+| Show all machines | Показать все машины | ProjectDetailSettingsView, SettingsView (text) | `src/bb-0.50.json` |
+| Show all notifications | Показать все уведомления | app-command-metadata (text) | `src/wave5.json` |
+| Show an environment's git status | Показать статус Git окружения | plugin git (summary) | `src/bb-0.52-02.json` |
+| Show as text | Показать как текст | PluginChoiceSettings (title) | `src/bb-0.51.json` |
+| Show changed files and the merge base above the composer. | Показывать изменённые файлы и базу слияния над полем ввода. | plugin git (description) | `src/bb-0.50-plugins.json` |
+| Show changes | Показать изменения |  | `src/wave2-10.json` |
 | Show Claude Code's own approval prompts in Full Access: permissions.ask rules, PreToolUse hooks that answer ask, and Claude Code's built-in safety checks. Off approves every request, so unattended threads never wait. Applies on the next turn. | Показывать собственные запросы подтверждения Claude Code в режиме Full Access: правила permissions.ask, хуки PreToolUse, отвечающие ask, и встроенные проверки безопасности Claude Code. Если выключено, одобряется каждый запрос, и треды без присмотра никогда не ждут. Применяется со следующего хода. | plugin provider-claude-code (description) | `src/bb-0.50-plugins.json` |
 | Show Commit button | Показывать кнопку коммита | plugin git (label) | `src/wave5.json` |
 | Show Commit in the thread header and actions menu. | Показывать «Коммит» в заголовке треда и меню действий. | plugin git (description) | `src/bb-0.50-plugins.json` |
@@ -998,14 +1007,5 @@
 | Update log copied | Журнал обновления скопирован | AppUpdateHostViews (successMessage) | `src/bb-0.50.json` |
 | Update needed | Нужно обновление | OnboardingFirstRun (updateNeeded) | `src/bb-0.50.json` |
 | Update needs attention | Обновление требует внимания | ToolsView (aria-label) | `src/batch2.json` |
-| Update now | Обновить сейчас | SettingsView (label) | `src/bb-0.50.json` |
-| Update or reinstall bb. | Обнови или переустанови bb. | ToolsView (text) | `src/bb-0.50.json` |
-| Update outside the version range | Обновление вне диапазона версий | ToolsView (aria-label) | `src/bb-0.50.json` |
-| Update preferences | Настройки обновлений | SettingsView (title) | `src/bb-0.51.json` |
-| Update project path | Обновить путь к проекту | ProjectPathDialog (text) | `src/wave2-11.json` |
-| Update retry failed | Не удалось повторить обновление | SettingsView (text) | `src/wave2-11.json` |
-| Update the bb app | Обновить приложение bb | SidebarUpdatesBadge, root-compose (text, title) | `src/bb-0.52-01.json` |
-| Update the BB desktop app to open application links. | Обнови приложение BB для ПК, чтобы открывать ссылки приложений. | index (text) | `src/bb-0.50.json` |
-| Update the BB mobile app to open application links. | Обнови мобильное приложение BB, чтобы открывать ссылки приложений. | index (text) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

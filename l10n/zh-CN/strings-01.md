@@ -989,8 +989,16 @@
 | Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | 与智能体协作内联编辑 Markdown 文档。直接在对话中编辑，批准或拒绝智能体的提议，并撤销或重做更改。 | marketplace, plugin docs (description, manifest.description) | `src/bb-0.51-07.json` |
 | Collapse | 收起 | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.51-14.json` |
 | Collapse all files | 折叠所有文件 | plugin git (text) | `src/bb-0.51-01.json` |
+| Collapse background activity | 收起后台活动 |  | `src/bb-0.52-templates.json` |
+| Collapse background agents | 收起后台智能体 |  | `src/bb-0.52-templates.json` |
+| Collapse background commands | 收起后台命令 |  | `src/bb-0.52-templates.json` |
+| Collapse background scripts | 收起后台脚本 |  | `src/bb-0.52-templates.json` |
 | Collapse changed files | 折叠已更改的文件 | plugin git (collapseLabel) | `src/bb-0.51-09.json` |
+| Collapse environment unavailable | 收起“环境不可用” |  | `src/bb-0.52-templates.json` |
 | Collapse finished turns | 折叠已完成的轮次 | SettingsView (text) | `src/bb-0.51-12.json` |
+| Collapse machine cleanup failed | 收起“机器清理失败” |  | `src/bb-0.52-templates.json` |
+| Collapse machine removal in progress | 收起“正在移除机器” |  | `src/bb-0.52-templates.json` |
+| Collapse machine removed | 收起“机器已移除” |  | `src/bb-0.52-templates.json` |
 | Collapse machine status | 收起机器状态 | thread-detail (collapseLabel) | `src/bb-0.51-13.json` |
 | Collapse parent thread | 收起父对话 | thread-detail (collapseLabel) | `src/bb-0.51-13.json` |
 | Collapse Personal section | 收起“个人”分区 |  | `core.json` |
@@ -998,19 +1006,11 @@
 | Collapse prompt box | 收起提示词框 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
 | Collapse provider usage | 收起提供商用量 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Collapse queued messages | 收起排队的消息 | QueuedMessagesList (label) | `src/bb-0.51-12.json` |
+| Collapse thread is archived | 收起“对话已归档” |  | `src/bb-0.52-templates.json` |
 | Collapse Threads section | 收起“对话”分区 |  | `core.json` |
 | Collapse to-do list | 收起待办清单 | thread-detail (collapseLabel) | `src/bb-0.51-13.json` |
 | Collapsed thread list | 已折叠的对话列表 |  | `src/bb-0.51-01.json` |
 | Collect CPU profiles and detailed performance logs while the server was launched with --perf-diagnostics. Turning this off stops collection; saved profiles remain. | 在服务器以 --perf-diagnostics 启动期间收集 CPU 性能分析和详细的性能日志。关闭后停止收集；已保存的分析会保留。 | SettingsView (description) | `src/bb-0.51-12.json` |
 | Collect untranslated strings | 收集未翻译的字符串 |  | `src/bb-0.51-01.json` |
-| collects logs, recent deploys, and failing checks before proposing the smallest fix | 先收集日志、最近的部署和失败的检查，再提出最小的修复方案 | plugin skills (description) | `src/bb-0.51-14.json` |
-| Color | 颜色 | plugin tasks, plugin theme-preview (aria-label, label, title) | `src/bb-0.51-11.json` |
-| comma, separated | work, test | plugin memory (placeholder) | `src/bb-0.51-09.json` |
-| Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | 以逗号分隔的“owner/repo”列表，作为从 BB 项目中发现的仓库之外的额外跟踪仓库。 | plugin github (description) | `src/bb-0.51-09.json` |
-| Command | 命令 | index (text) | `src/bb-0.51-06.json` |
-| Command descriptions | 命令描述 | plugin provider-claude-code (label) | `src/bb-0.51-10.json` |
-| Command expired | 命令已过期 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Command expires in | 命令过期时间 | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Command finished without reporting success. | 命令已结束，但未报告成功。 | root-compose (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

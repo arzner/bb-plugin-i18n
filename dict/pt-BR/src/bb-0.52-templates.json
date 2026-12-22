@@ -38,5 +38,41 @@
   {
     "en": "Ultrafast mode",
     "pt-BR": "Modo Ultrafast"
+  },
+  {
+    "en": "Collapse thread is archived",
+    "pt-BR": "Recolher: a conversa está arquivada"
+  },
+  {
+    "en": "Collapse environment unavailable",
+    "pt-BR": "Recolher: ambiente indisponível"
+  },
+  {
+    "en": "Collapse machine removed",
+    "pt-BR": "Recolher: máquina removida"
+  },
+  {
+    "en": "Collapse machine removal in progress",
+    "pt-BR": "Recolher: remoção da máquina em andamento"
+  },
+  {
+    "en": "Collapse machine cleanup failed",
+    "pt-BR": "Recolher: falha na limpeza da máquina"
+  },
+  {
+    "en": "Collapse background agents",
+    "pt-BR": "Recolher os agentes em segundo plano"
+  },
+  {
+    "en": "Collapse background commands",
+    "pt-BR": "Recolher os comandos em segundo plano"
+  },
+  {
+    "en": "Collapse background scripts",
+    "pt-BR": "Recolher os scripts em segundo plano"
+  },
+  {
+    "en": "Collapse background activity",
+    "pt-BR": "Recolher a atividade em segundo plano"
   }
 ]
