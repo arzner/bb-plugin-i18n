@@ -380,23 +380,27 @@ function summaryJoinOf(locale: string): SummaryJoin {
  * live check reads to count the joined text as a translation of its
  * English (tools/livecheck-screens.mjs `summarySources`, #280).
  *
+ * - `next`: where a later concept starts (`NEXT_CONCEPT`), the split;
  * - `head`: the English of a summary's first concept (`SUMMARY_HEAD`),
  *   which a template of counts translates, or `countless`;
  * - `rest`: the English of the rest of a group's header after its verb
  *   (`SUMMARY_REST`), which a template of counts or a row's last slot
  *   translates;
- * - `concept`: the English of a later concept as bb lowercased it
- *   (`SUMMARY_CONCEPT`), which a template of counts reads with bb's
- *   capital again, or `countless`;
+ * - `concept`: the English of a later concept after a `head`, as bb
+ *   lowercased it (`SUMMARY_CONCEPT`), which a template of counts reads
+ *   with bb's capital again, or `countless`; `restConcept` the same after
+ *   a `rest`, bb's own verbs and counts only (`BB_CONCEPT`);
  * - `countless`: bb's one concept without a count, "Updating plan", which
  *   its exact entry translates;
  * - `separator` and `lowercase`: what the language writes before each
  *   later concept's translation, and that translation as it stands there.
  */
 export interface WorkSummaryRules {
+  readonly next: RegExp;
   readonly head: RegExp;
   readonly rest: RegExp;
   readonly concept: RegExp;
+  readonly restConcept: RegExp;
   readonly countless: string;
   readonly separator: string;
   lowercase(text: string): string;
@@ -405,9 +409,11 @@ export interface WorkSummaryRules {
 export function workSummaryRules(locale: string): WorkSummaryRules {
   const join = summaryJoinOf(locale);
   return {
+    next: NEXT_CONCEPT,
     head: SUMMARY_HEAD,
     rest: SUMMARY_REST,
     concept: SUMMARY_CONCEPT,
+    restConcept: BB_CONCEPT,
     countless: COUNTLESS_CONCEPT,
     separator: join.separator,
     lowercase: (text: string): string => {

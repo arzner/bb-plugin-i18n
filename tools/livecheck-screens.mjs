@@ -361,16 +361,19 @@ const COUNT_ITEM = /^\{n\d*\} [^{}]*$/;
  */
 const ENDS_IN_CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]$/u;
 
+/** What a template's `{n}` reads: a count as bb writes it, grouped or with a decimal part. */
+const ANY_NUMBER = String.raw`[\d.,]+`;
+
 /**
  * The regex source of a `{list}` whose items read one of `forms`, each
  * joined to the next as the plugin joins it: with 、 after an item that
  * ends in Han or kana, with ", " after any other (all of bb's English
- * ones). Matches nothing without forms.
+ * ones). Matches nothing without forms. `number` stands for an item's `{n}`.
  */
-function listSource(forms) {
+function listSource(forms, number = ANY_NUMBER) {
   if (forms.length === 0) return "(?!)";
   const unique = [...new Set(forms)];
-  const any = (list) => `(?:${list.map((form) => formSource(form, "(?!)")).join("|")})`;
+  const any = (list) => `(?:${list.map((form) => formSource(form, "(?!)", number)).join("|")})`;
   const wide = unique.filter((form) => ENDS_IN_CJK.test(form));
   const narrow = unique.filter((form) => !ENDS_IN_CJK.test(form));
   const joined = [...(wide.length > 0 ? [`${any(wide)}、`] : []), ...(narrow.length > 0 ? [`${any(narrow)}, `] : [])];
@@ -381,31 +384,38 @@ function listSource(forms) {
  * The regex sources of a `{list}` from the count templates among `patterns`
  * (a language's patterns.json, as src/patterns.ts takes them): `en` reads
  * the English spellings bb joins with ", ", `text` the translated forms,
- * joined as the plugin joins them.
+ * joined as the plugin joins them. `keep` picks the count templates by an
+ * English spelling ("{n} file"), `number` is the source of their `{n}`.
  */
-export function listSources(patterns) {
+export function listSources(patterns, { keep = () => true, number = ANY_NUMBER } = {}) {
   const english = [];
   const translated = [];
   for (const { en, text } of patterns) {
-    const items = (en ?? "").split("|").map((spelling) => spelling.trim()).filter((spelling) => COUNT_ITEM.test(spelling));
+    const items = (en ?? "")
+      .split("|")
+      .map((spelling) => spelling.trim())
+      .filter((spelling) => COUNT_ITEM.test(spelling) && keep(spelling));
     if (items.length === 0) continue;
     english.push(...items);
     translated.push(...text.split("|").map((form) => form.trim()));
   }
-  return { en: listSource(english), text: listSource(translated) };
+  return { en: listSource(english, number), text: listSource(translated, number) };
 }
 
 /** Text as regex source that matches it literally. */
 const escapeSource = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-/** One form of a template as regex source, unanchored; `list` stands for a `{list}`. */
-function formSource(form, list) {
+/**
+ * One form of a template as regex source, unanchored; `list` stands for a
+ * `{list}`, `number` for an `{n}`.
+ */
+function formSource(form, list, number = ANY_NUMBER) {
   return form
     .trim()
     .split(/(\{[a-z][a-z0-9]*\})/)
     .map((part) =>
       /^\{n\d*\}$/.test(part)
-        ? String.raw`[\d.,]+`
+        ? number
         : // A {name} takes up to the 240 characters of a label (src/patterns.ts).
           /^\{name\d*\}$/.test(part)
           ? String.raw`\S(?:.{0,238}\S)?`
@@ -511,82 +521,115 @@ const sampleOf = (spelling) => spelling.replace(/\{n\d*\}/g, "1").replace(/\{lis
 /** bb's casing of a later concept of a work summary (thread-detail `gd`): its first character lowercased. */
 const lowerFirst = (text) => `${text.charAt(0).toLowerCase()}${text.slice(1)}`;
 
+/** A count in a work summary: plain digits (src/patterns.ts `SUMMARY_COUNT`). */
+const DIGITS = String.raw`\d+`;
+
 /**
- * The regex sources of a work summary of several concepts (#263) as the
- * plugin writes it (#280). bb joins one summary per concept with ", ",
- * each after the first lowercased ("Explored 3 files, 1 search, edited 2
- * files, ran 1 command"); the plugin translates each concept by a template
- * of counts and joins the translations as the language does («Исследовано:
- * 3 файла, 1 поиск; изменено: 2 файла; выполнено: 1 команда»). No template
- * has that form, so without these the check counts such a text neither as
- * translated nor as English, and the clipped-label check has no English to
- * put back.
+ * A work summary of several concepts (#263) as the plugin writes it (#280).
+ * bb joins one summary per concept with ", ", each after the first
+ * lowercased ("Explored 3 files, 1 search, edited 2 files, ran 1
+ * command"); the plugin translates each concept by a template of counts
+ * and joins the translations as the language does («Исследовано: 3 файла,
+ * 1 поиск; изменено: 2 файла; выполнено: 1 команда»). No template has
+ * that form: without this the check missed such a text, counted it as
+ * English where the translation holds Latin words ("Erkundet: 3 Dateien;
+ * ausgeführt: 1 Tool"), or let another template read it by chance ("Ran
+ * {name}"), and the clipped-label check could lack its English.
  *
  * `rules` is `workSummaryRules(locale)` of src/patterns.ts, the engine's
- * own: its shapes of a summary's parts tell which entry reads which part
- * (each spelling with a count in its slots, `sampleOf`), its separator and
- * casing join them. A template of counts (slots `{n}` and `{list}` only)
- * reads the first concept, and a later one with bb's capital again;
- * "Updating plan", without a count, its exact entry in `dictionary`. The
- * rest of a group's header after bb's verb ("Explored" + "3 files, 1
- * search, edited 2 files") starts with what a template of counts ("{n}
- * file", a lone `{list}`) or the last slot of a row of `rows` reads ("plan
- * {n} times" after "Updated", rows.ts `takesTail`); its later concepts
- * follow as in the whole summary.
+ * own: where it splits a summary, its shapes of the parts, which tell
+ * which entry may read which part (each spelling with a count in its
+ * slots, `sampleOf`), and its separator and casing. A template of counts
+ * (slots `{n}` and `{list}` only) reads a summary's first concept, and a
+ * later one with bb's capital again (a spelling with a capital); "Updating
+ * plan", without a count, its exact entry in `dictionary`. The rest of a
+ * group's header after bb's verb ("Explored" + "3 files, 1 search, edited
+ * 2 files") starts with what a template of counts ("{n} file", a lone
+ * `{list}`) or the last slot of a row of `rows` reads ("plan {n} times"
+ * after "Updated", rows.ts `takesTail`); its later concepts must have bb's
+ * verbs. A `{list}` holds bb's counts ("1 file", never "1 project") in a
+ * first part and after a rest, any count template's in a later concept
+ * after a first concept, as the engine's shapes take them; every count is
+ * plain digits.
  *
  * Returns `sources`, the translated summary as one node and as such a
- * rest, anchored, for `translatedMatcher`, and `pairs`, each with its
- * English, for `translationMatcher` (both as `templateSources` and
- * `templatePairSources` give them); none for a language without such
- * templates. `lists` as `templatePairSources` takes them.
+ * rest, anchored, for `translatedMatcher`, and `summaries` for
+ * `translationMatcher`: the engine's split and shapes as regex sources,
+ * `separator`, and per part (`heads`, `rests`, `concepts` after a head,
+ * `restConcepts` after a rest) one [English, translated] pair of regex
+ * sources per entry, so each part of bb's English is read by an entry
+ * whose English reads it. None (`[]`, `null`) for a language without
+ * such templates.
  */
-export function summarySources({ patterns, rows = [], dictionary = {}, rules, lists = listSources(patterns) }) {
-  const parts = { head: { en: [], text: [] }, rest: { en: [], text: [] }, concept: { en: [], text: [] } };
-  const add = (part, spellings, forms) => {
-    parts[part].en.push(...spellings.map((spelling) => formSource(spelling, lists.en)));
-    parts[part].text.push(...forms.map((form) => formSource(form, lists.text)));
+export function summarySources({ patterns, rows = [], dictionary = {}, rules }) {
+  const bbLists = listSources(patterns, { keep: (spelling) => rules.rest.test(sampleOf(spelling)), number: DIGITS });
+  const anyLists = listSources(patterns, { number: DIGITS });
+  const parts = { heads: [], rests: [], concepts: [], restConcepts: [] };
+  const anyOf = (sources) => [...new Set(sources)].map((source) => `(?:${source})`).join("|");
+  /** One entry's spellings and forms that read a part, as one [English, translated] pair. */
+  const add = (part, spellings, forms, lists) => {
+    if (spellings.length === 0 || forms.length === 0) return;
+    parts[part].push([
+      anyOf(spellings.map((spelling) => formSource(spelling, lists.en, DIGITS))),
+      anyOf(forms.map((form) => formSource(form, lists.text, DIGITS))),
+    ]);
   };
   for (const { en, text } of patterns) {
     const spellings = en.split("|").map((spelling) => spelling.trim()).filter(countsOnly);
     if (spellings.length === 0) continue;
     const forms = text.split("|").map((form) => form.trim());
-    const heads = spellings.filter((spelling) => rules.head.test(sampleOf(spelling)));
-    if (heads.length > 0) add("head", heads, forms);
-    const rests = spellings.filter((spelling) => rules.rest.test(sampleOf(spelling)));
-    if (rests.length > 0) add("rest", rests, forms);
-    const concepts = spellings.map(lowerFirst).filter((spelling) => rules.concept.test(sampleOf(spelling)));
-    if (concepts.length > 0) add("concept", concepts, forms.map((form) => rules.lowercase(form)));
+    add("heads", spellings.filter((spelling) => rules.head.test(sampleOf(spelling))), forms, bbLists);
+    add("rests", spellings.filter((spelling) => rules.rest.test(sampleOf(spelling))), forms, bbLists);
+    // The plugin reads a later concept with bb's capital again.
+    const later = spellings.filter((spelling) => /^[A-Z]/.test(spelling)).map(lowerFirst);
+    const lowered = forms.map((form) => rules.lowercase(form));
+    add("concepts", later.filter((spelling) => rules.concept.test(sampleOf(spelling))), lowered, anyLists);
+    add("restConcepts", later.filter((spelling) => rules.restConcept.test(sampleOf(spelling))), lowered, bbLists);
   }
   for (const { en, text } of rows) {
+    const spellings = [];
+    const forms = [];
     for (const spelling of en.split("|")) {
       const slots = slotsOf(spelling);
       const last = slots.length - 1;
       const slot = slots[last];
       if (slot?.kind !== "NODE" || !countsOnly(slot.text) || !rules.rest.test(sampleOf(slot.text))) continue;
-      const forms = text
-        .split("|")
-        .map((form) => slotsOf(form)[last])
-        .filter((translated) => translated?.kind === "NODE");
-      add("rest", [slot.text], forms.map((translated) => translated.text));
+      spellings.push(slot.text);
+      for (const form of text.split("|")) {
+        const translated = slotsOf(form)[last];
+        if (translated?.kind === "NODE") forms.push(translated.text);
+      }
     }
+    add("rests", spellings, forms, bbLists);
   }
   const countless = dictionary[rules.countless];
   if (countless && countless !== rules.countless) {
-    add("head", [rules.countless], [countless]);
-    add("concept", [lowerFirst(rules.countless)], [rules.lowercase(countless)]);
+    add("heads", [rules.countless], [countless], bbLists);
+    add("concepts", [lowerFirst(rules.countless)], [rules.lowercase(countless)], anyLists);
+    add("restConcepts", [lowerFirst(rules.countless)], [rules.lowercase(countless)], bbLists);
   }
-  const anyOf = (sources) => `(?:${[...new Set(sources)].join("|")})`;
-  const later = (side, separator) => `(?:${escapeSource(separator)}${anyOf(parts.concept[side])})+`;
   const sources = [];
-  const pairs = [];
-  if (parts.concept.text.length === 0) return { sources, pairs };
-  for (const first of [parts.head, parts.rest]) {
-    if (first.text.length === 0) continue;
-    const translated = `^${anyOf(first.text)}${later("text", rules.separator)}$`;
-    sources.push(translated);
-    pairs.push([`^${anyOf(first.en)}${later("en", ", ")}$`, translated]);
+  for (const [firsts, laters] of [
+    [parts.heads, parts.concepts],
+    [parts.rests, parts.restConcepts],
+  ]) {
+    if (firsts.length === 0 || laters.length === 0) continue;
+    const translated = (pairs) => pairs.map(([, text]) => `(?:${text})`).join("|");
+    sources.push(`^(?:${translated(firsts)})(?:${escapeSource(rules.separator)}(?:${translated(laters)}))+$`);
   }
-  return { sources, pairs };
+  if (sources.length === 0) return { sources, summaries: null };
+  return {
+    sources,
+    summaries: {
+      next: rules.next.source,
+      head: rules.head.source,
+      rest: rules.rest.source,
+      concept: rules.concept.source,
+      restConcept: rules.restConcept.source,
+      separator: rules.separator,
+      ...parts,
+    },
+  };
 }
 
 /**
@@ -631,10 +674,14 @@ export function templatePairSources(patterns, lists = listSources(patterns)) {
  * `entries` are the dictionary's [English, translation] pairs, context
  * entries included (a key may appear more than once). A dictionary
  * entry; an entry plus its trailing mark, kept or carried over full-width
- * after Chinese; or both sides of one template with the same numbers,
- * a work summary's concepts joined (`summarySources`) among them.
+ * after Chinese; or both sides of one template with the same numbers.
+ * A work summary of several concepts (`summaries` of `summarySources`) is
+ * read as the plugin reads it, part by part or not at all: split where the
+ * engine splits it, each part translated by an entry whose English reads
+ * that part, with that part's numbers, joined with the language's
+ * separator.
  */
-export function translationMatcher({ entries, punctuation, templatePairs }) {
+export function translationMatcher({ entries, punctuation, templatePairs, summaries = null }) {
   // One English key may have several translations: the exact entry and its
   // context entries (dict/<lang>/context.json).
   const dictionary = new Map();
@@ -649,11 +696,48 @@ export function translationMatcher({ entries, punctuation, templatePairs }) {
   // The same numbers, in any order: a translation may put the folder
   // before the query ("src/v2 内の「TODO42」").
   const numbers = (text) => (text.match(/\d+(?:[.,]\d+)*/g) ?? []).sort().join(" ");
+  const pairsOf = (part) => (summaries?.[part] ?? []).map(([en, text]) => [new RegExp(`^(?:${en})$`), text]);
+  const summary = summaries && {
+    next: new RegExp(summaries.next),
+    head: new RegExp(summaries.head),
+    rest: new RegExp(summaries.rest),
+    concept: new RegExp(summaries.concept),
+    restConcept: new RegExp(summaries.restConcept),
+    separator: summaries.separator.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+    heads: pairsOf("heads"),
+    rests: pairsOf("rests"),
+    concepts: pairsOf("concepts"),
+    restConcepts: pairsOf("restConcepts"),
+  };
+  // bb's English split as the engine splits a summary (src/patterns.ts
+  // `splitSummary`): a first concept and later ones of its shape, or the
+  // rest of a group's header and later concepts of bb's verbs; null for
+  // any other text.
+  const summaryOf = (before) => {
+    if (!summary || !before.includes(", ")) return null;
+    const [first, ...later] = before.split(summary.next);
+    if (later.length === 0) return null;
+    const head = summary.head.test(first);
+    if (!head && !summary.rest.test(first)) return null;
+    if (!later.every((part) => (head ? summary.concept : summary.restConcept).test(part))) return null;
+    return { parts: [first, ...later], firsts: head ? summary.heads : summary.rests, laters: head ? summary.concepts : summary.restConcepts };
+  };
+  const isSummaryTranslation = ({ parts, firsts, laters }, after) => {
+    const groups = parts.map((part, index) =>
+      (index === 0 ? firsts : laters).filter(([en]) => en.test(part)).map(([, text]) => `(?:${text})`),
+    );
+    if (groups.some((group) => group.length === 0)) return false;
+    const found = new RegExp(`^${groups.map((group) => `(${group.join("|")})`).join(summary.separator)}$`).exec(after);
+    return found !== null && parts.every((part, index) => numbers(part) === numbers(found[index + 1]));
+  };
   return (before, after) => {
     if (dictionary.get(before)?.includes(after)) return true;
     const match = rule.exec(before);
     const bases = (match && dictionary.get(match[1])) || [];
     if (bases.some((base) => after === base + match[2] || after === base + wide[match[2]])) return true;
+    // A summary is read so or not at all: no other template reads it.
+    const parts = summaryOf(before);
+    if (parts !== null) return isSummaryTranslation(parts, after);
     return (
       numbers(before) === numbers(after) &&
       pairs.some(([en, text]) => en.test(before) && text.test(after))
@@ -1267,18 +1351,53 @@ export function isClipped({ clientWidth, scrollWidth, clientHeight, scrollHeight
 }
 
 /**
+ * What `pageScript` takes for one language, from its dictionary module
+ * (src/dictionaries/<lang>.ts: `dictionary`, its default export, and
+ * `context`, `patterns`, `rows`): the dictionary values and pairs, context
+ * entries included where they translate; the template regexes of its
+ * templates, row slots (`rowSlotEntries`) and approval card lines
+ * (`approvalLineEntries`), a `{list}` with its count templates
+ * (`listSources`); and its work summaries (`summarySources`, with
+ * `rules`, `workSummaryRules(locale)` of src/patterns.ts). `punctuation`
+ * is the source of TRAILING_PUNCTUATION (src/translate.ts).
+ */
+export function pageInputs({ dictionary, context = [], patterns = [], rows = [], punctuation, rules }) {
+  // Translations of dict/<lang>/context.json count as translations too; an
+  // entry that keeps its label English in one place does not, or that label
+  // would count as translated everywhere.
+  const contextEntries = context.filter(({ en, text }) => text !== en).map(({ en, text }) => [en, text]);
+  // A piece of a row (dict/<lang>/rows.json) reads one slot of its entry.
+  const slots = rowSlotEntries(rows);
+  // A detail line of the approval card keeps a value of any length.
+  const lines = approvalLineEntries(patterns);
+  // A {list} takes the counts of the language's templates, as the plugin does.
+  const lists = listSources(patterns);
+  // A work summary of several concepts, translated concept by concept and
+  // joined as the language joins them: one node, or a group header's rest.
+  const summaries = summarySources({ patterns, rows, dictionary, rules });
+  return {
+    list: [...new Set([...Object.values(dictionary), ...contextEntries.map(([, text]) => text)])].filter(Boolean),
+    punctuation,
+    sources: [...templateSources([...patterns, ...slots, ...lines], lists.text), ...summaries.sources],
+    entries: [...Object.entries(dictionary), ...contextEntries].filter(([english, text]) => text && text !== english),
+    templatePairs: templatePairSources([...patterns, ...slots, ...lines], lists),
+    summaries: summaries.summaries,
+  };
+}
+
+/**
  * The init script of every checked page: `window.__i18nTranslated`,
  * `window.__i18nEnglish`, `window.__i18nClipped`, `window.__i18nTranslation`,
  * `window.__i18nOriginals`, `window.__i18nPlaceholderOriginals`,
  * `window.__i18nPlaceholderBox`, `window.__i18nInEnglish` and
  * `window.__i18nClippedPlaceholder` from the functions above.
  */
-export function pageScript({ list, punctuation, sources, entries = [], templatePairs = [] }) {
+export function pageScript({ list, punctuation, sources, entries = [], templatePairs = [], summaries = null }) {
   return [
     `window.__i18nTranslated = (${translatedMatcher})(${JSON.stringify({ list, punctuation, sources })});`,
     `window.__i18nEnglish = (${countsAsEnglish});`,
     `window.__i18nClipped = (${isClipped});`,
-    `window.__i18nTranslation = (${translationMatcher})(${JSON.stringify({ entries, punctuation, templatePairs })});`,
+    `window.__i18nTranslation = (${translationMatcher})(${JSON.stringify({ entries, punctuation, templatePairs, summaries })});`,
     `window.__i18nOriginals = (${recordOriginals})(window.__i18nTranslation);`,
     `window.__i18nPlaceholderOriginals = (${recordOriginals})(window.__i18nTranslation, "placeholder");`,
     `window.__i18nPlaceholderBox = (${placeholderBox});`,

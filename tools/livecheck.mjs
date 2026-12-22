@@ -168,12 +168,7 @@ import {
   screenRoutes,
   cssString,
   slug,
-  approvalLineEntries,
-  listSources,
-  rowSlotEntries,
-  summarySources,
-  templatePairSources,
-  templateSources,
+  pageInputs,
 } from "./livecheck-screens.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -217,28 +212,22 @@ const locales = selectLocales(values.locale, registryLocales());
 
 const dictionaries = {};
 const contextEntries = {};
-const templates = {};
-const templatePairs = {};
+/** What each language's page script takes (`pageInputs`). */
+const inputs = {};
 for (const code of locales) {
   const { default: dictionary, patterns = [], context = [], rows = [] } = await import(
     pathToFileURL(join(root, "src", "dictionaries", `${code}.ts`)).href
   );
   dictionaries[code] = dictionary;
-  // Translations of dict/<lang>/context.json count as translations too; an
-  // entry that keeps its label English in one place does not, or that label
-  // would count as translated everywhere.
   contextEntries[code] = context.filter(({ en, text }) => text !== en).map(({ en, text }) => [en, text]);
-  // A piece of a row (dict/<lang>/rows.json) reads one slot of its entry.
-  const slots = rowSlotEntries(rows);
-  // A detail line of the approval card keeps a value of any length.
-  const lines = approvalLineEntries(patterns);
-  // A {list} takes the counts of the language's templates, as the plugin does.
-  const lists = listSources(patterns);
-  // A work summary of several concepts, translated concept by concept and
-  // joined as the language joins them: one node, or a group header's rest.
-  const summaries = summarySources({ patterns, rows, dictionary, rules: workSummaryRules(code), lists });
-  templates[code] = [...templateSources([...patterns, ...slots, ...lines], lists.text), ...summaries.sources];
-  templatePairs[code] = [...templatePairSources([...patterns, ...slots, ...lines], lists), ...summaries.pairs];
+  inputs[code] = pageInputs({
+    dictionary,
+    context,
+    patterns,
+    rows,
+    punctuation: TRAILING_PUNCTUATION.source,
+    rules: workSummaryRules(code),
+  });
 }
 
 const bbVersion =
@@ -865,19 +854,7 @@ async function createThreads() {
 /** Sets the language and gives the page what it needs to tell translated text. */
 async function prepareContext(context, code) {
   await context.addInitScript((value) => localStorage.setItem("bb-plugin-i18n:language", value), code);
-  await context.addInitScript({
-    content: pageScript({
-      list: [
-        ...new Set([...Object.values(dictionaries[code]), ...contextEntries[code].map(([, text]) => text)]),
-      ].filter(Boolean),
-      punctuation: TRAILING_PUNCTUATION.source,
-      sources: templates[code],
-      entries: [...Object.entries(dictionaries[code]), ...contextEntries[code]].filter(
-        ([english, text]) => text && text !== english,
-      ),
-      templatePairs: templatePairs[code],
-    }),
-  });
+  await context.addInitScript({ content: pageScript(inputs[code]) });
 }
 
 /** Waits until the translated node count stops changing; false if it never starts. */

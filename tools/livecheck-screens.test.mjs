@@ -8,7 +8,7 @@ import { TRAILING_PUNCTUATION, translateValue } from "../src/translate.ts";
 import { DATA_LINE_LABELS } from "../src/approval-card.ts";
 import { PATTERNS, ROWS } from "../src/dictionaries/index.ts";
 import { dictionaryFor, patternsFor, rowsFor } from "../src/engine.ts";
-import { workSummaryRules } from "../src/patterns.ts";
+import { compilePatterns, workSummaryRules } from "../src/patterns.ts";
 import {
   APPROVAL_DATA_LABELS,
   DEFAULT_ROUTES,
@@ -38,6 +38,7 @@ import {
   coveringOverlay,
   isClipped,
   overlaysFor,
+  pageInputs,
   pageScript,
   recordOriginals,
   listSources,
@@ -455,14 +456,21 @@ describe("summarySources (#280)", () => {
     { en: "{n} file|{n} files", text: "{n} Datei|{n} Dateien" },
     { en: "{n} search|{n} searches", text: "{n} Suche|{n} Suchen" },
     { en: "{n} command|{n} commands", text: "{n} Befehl|{n} Befehle" },
+    { en: "{n} image|{n} images", text: "{n} Bild|{n} Bilder" },
+    { en: "{n} project|{n} projects", text: "{n} Projekt|{n} Projekte" },
     { en: "{list}", text: "{list}" },
     { en: "Explored {list}", text: "Erkundet: {list}" },
+    { en: "Exploring {list}", text: "Wird erkundet: {list}" },
     { en: "Edited {n} file|Edited {n} files", text: "Bearbeitet: {n} Datei|Bearbeitet: {n} Dateien" },
     { en: "Ran {n} command|Ran {n} commands", text: "Ausgeführt: {n} Befehl|Ausgeführt: {n} Befehle" },
+    { en: "Running {n} command|Running {n} commands", text: "Läuft: {n} Befehl|Läuft: {n} Befehle" },
+    { en: "Viewed {n} image|Viewed {n} images", text: "Angesehen: {n} Bild|Angesehen: {n} Bilder" },
     { en: "Updated plan {n} time|Updated plan {n} times", text: "Plan {n}-mal aktualisiert" },
-    // No part of a summary: a name, and an approval group's header (bb's `Sd`).
+    // No part of a summary: a name, an approval group's header (bb's `Sd`)
+    // after a rest, a spelling the plugin never reads with bb's capital again.
     { en: "Ran {name}", text: "Ausgeführt: {name}" },
     { en: "Denied {list}", text: "Abgelehnt: {list}" },
+    { en: "used {n} min ago", text: "verwendet vor {n} Min." },
   ];
   const rows = [
     {
@@ -474,9 +482,18 @@ describe("summarySources (#280)", () => {
     { en: "__BB_NODE_A__Ran __BB_NODE_B__{n} command in {name}", text: "__BB_NODE_A__Ausgeführt: __BB_NODE_B__{n} Befehl in {name}" },
   ];
   const dictionary = { "Updating plan": "Plan wird aktualisiert" };
-  const { sources, pairs } = summarySources({ patterns, rows, dictionary, rules: workSummaryRules("de") });
+  const { sources, summaries } = summarySources({ patterns, rows, dictionary, rules: workSummaryRules("de") });
   const isTranslated = translatedMatcher({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources });
-  const isTranslation = translationMatcher({ entries: [], punctuation: TRAILING_PUNCTUATION.source, templatePairs: pairs });
+  // With every template's pair too, "Ran {name}" among them, as the page has them.
+  const isTranslation = translationMatcher({
+    entries: [],
+    punctuation: TRAILING_PUNCTUATION.source,
+    templatePairs: templatePairSources(patterns),
+    summaries,
+  });
+  /** The engine on the same templates: what the plugin writes for a summary, or null. */
+  const engine = compilePatterns("de", patterns, { workSummaries: true });
+  const plugin = (english) => engine.match(english, (label) => dictionary[label] ?? null)?.text ?? null;
 
   it("counts a summary of several concepts as one node and as a group header's rest as translated", () => {
     expect(isTranslated("Erkundet: 3 Dateien, 1 Suche; bearbeitet: 2 Dateien; ausgeführt: 1 Befehl")).toBe(true);
@@ -507,16 +524,51 @@ describe("summarySources (#280)", () => {
     expect(isTranslated("2 Befehl in src; erkundet: 1 Datei")).toBe(false);
   });
 
-  it("pairs a summary with its English for the clipping check, with the same numbers", () => {
-    expect(isTranslation("Explored 3 files, 1 search, edited 2 files, ran 1 command", "Erkundet: 3 Dateien, 1 Suche; bearbeitet: 2 Dateien; ausgeführt: 1 Befehl")).toBe(true);
-    expect(isTranslation("3 files, 1 search, edited 2 files", "3 Dateien, 1 Suche; bearbeitet: 2 Dateien")).toBe(true);
+  it("takes only what the engine writes: bb's verbs after a rest, bb's counts, digits (#376 review)", () => {
+    for (const [english, translation] of [
+      // After a rest only bb's verbs go on (`BB_CONCEPT`).
+      ["1 file, denied 2 commands", "1 Datei; abgelehnt: 2 Befehle"],
+      // A later concept is read with bb's capital again: "Used" has no template.
+      ["Explored 1 file, used 2 min ago", "Erkundet: 1 Datei; verwendet vor 2 Min."],
+      // A first part counts what bb counts (`BB_COUNT`).
+      ["1 project, running 2 commands", "1 Projekt; läuft: 2 Befehle"],
+      ["Explored 1 project, ran 2 commands", "Erkundet: 1 Projekt; ausgeführt: 2 Befehle"],
+    ]) {
+      expect(plugin(english), english).toBeNull();
+      expect(isTranslated(translation), translation).toBe(false);
+      expect(isTranslation(english, translation), translation).toBe(false);
+    }
+    // A summary's counts are digits.
+    expect(isTranslated("Erkundet: 3,5 Dateien; ausgeführt: 1 Befehl")).toBe(false);
+  });
+
+  it("pairs a summary with its English part by part, each with its own numbers", () => {
+    for (const english of [
+      "Explored 3 files, 1 search, edited 2 files, ran 1 command",
+      "3 files, 1 search, edited 2 files",
+      "Ran 1 command, updating plan",
+      "Updating plan, exploring 1 file",
+      "Exploring 1 file, running 1 command, updating plan",
+    ]) {
+      expect(isTranslation(english, plugin(english)), english).toBe(true);
+    }
+    // A row's slot reads a rest's first part ("Updated" + "plan 2 times").
     expect(isTranslation("plan 2 times, ran 1 command", "2-mal aktualisiert; ausgeführt: 1 Befehl")).toBe(true);
-    expect(isTranslation("Running 1 command, updating plan", "Ausgeführt: 1 Befehl; Plan wird aktualisiert")).toBe(false);
-    expect(isTranslation("Ran 1 command, updating plan", "Ausgeführt: 1 Befehl; Plan wird aktualisiert")).toBe(true);
-    expect(isTranslation("Explored 3 files, edited 2 files", "Erkundet: 3 Dateien; bearbeitet: 3 Dateien")).toBe(false);
-    // A whole summary is no group header's rest, nor the other way round.
-    expect(isTranslation("Explored 3 files, edited 2 files", "3 Dateien; bearbeitet: 2 Dateien")).toBe(false);
-    expect(isTranslation("3 files, edited 2 files", "Erkundet: 3 Dateien; bearbeitet: 2 Dateien")).toBe(false);
+    for (const [english, translation] of [
+      // Another summary with the same numbers (#376 review).
+      ["Explored 3 files, edited 2 files", "Ausgeführt: 3 Befehle; angesehen: 2 Bilder"],
+      ["Explored 3 files, edited 2 files", "Erkundet: 2 Dateien; bearbeitet: 3 Dateien"],
+      ["Exploring 1 file, running 1 command, updating plan", "Wird erkundet: 1 Datei; läuft: 1 Befehl"],
+      ["3 files, edited 2 files", "3 Befehle; angesehen: 2 Bilder"],
+      ["Running 1 command, updating plan", "Ausgeführt: 1 Befehl; Plan wird aktualisiert"],
+      // A summary is read so or not at all: "Ran {name}" does not read it.
+      ["Ran 2 commands, explored 1 file", "Ausgeführt: 2 Befehle; bearbeitet: 1 Datei"],
+      // A whole summary is no group header's rest, nor the other way round.
+      ["Explored 3 files, edited 2 files", "3 Dateien; bearbeitet: 2 Dateien"],
+      ["3 files, edited 2 files", "Erkundet: 3 Dateien; bearbeitet: 2 Dateien"],
+    ]) {
+      expect(isTranslation(english, translation), translation).toBe(false);
+    }
   });
 
   it("joins as the language joins: Japanese concepts with 、, as the items of a list", () => {
@@ -534,27 +586,40 @@ describe("summarySources (#280)", () => {
     expect(translated("探索しました：3個のファイル、1回の検索、編集しました：2個のファイル")).toBe(true);
     expect(translated("3個のファイル、1回の検索、編集しました：2個のファイル")).toBe(true);
     expect(translated("探索しました：3個のファイル、1回の検索; 編集しました：2個のファイル")).toBe(false);
+    const translation = translationMatcher({ entries: [], punctuation: TRAILING_PUNCTUATION.source, templatePairs: [], summaries: ja.summaries });
+    const english = "Explored 3 files, 1 search, edited 2 files";
+    expect(translation(english, "探索しました：3個のファイル、1回の検索、編集しました：2個のファイル")).toBe(true);
+    expect(translation(english, "探索しました：2個のファイル、1回の検索、編集しました：3個のファイル")).toBe(false);
   });
 
   it("gives nothing for a language without templates of counts", () => {
-    expect(summarySources({ patterns: [], rules: workSummaryRules("de") })).toEqual({ sources: [], pairs: [] });
+    expect(summarySources({ patterns: [], rules: workSummaryRules("de") })).toEqual({ sources: [], summaries: null });
   });
 
-  it("lets the page record a summary's English for the clipping check", async () => {
-    const { window } = new JSDOM('<!doctype html><body><span id="step">Explored 3 files, 1 search, edited 2 files</span><span id="rest">2 commands, explored 1 file</span></body>');
-    const { document, MutationObserver } = window;
-    runInNewContext(
-      pageScript({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources, entries: [], templatePairs: pairs }),
-      { window, document, MutationObserver, WeakMap },
+  it("lets the page record a summary's English for the clipping check, and only its own", async () => {
+    const { window } = new JSDOM(
+      '<!doctype html><body><span id="step">Explored 3 files, 1 search, edited 2 files</span><span id="rest">2 commands, explored 1 file</span></body>',
     );
+    const { document, MutationObserver } = window;
+    runInNewContext(pageScript({ list: [], punctuation: TRAILING_PUNCTUATION.source, sources, summaries }), {
+      window,
+      document,
+      MutationObserver,
+      WeakMap,
+    });
+    const delivered = () => new Promise((resolve) => setTimeout(resolve, 0));
     const step = document.getElementById("step").firstChild;
     const rest = document.getElementById("rest").firstChild;
     step.data = "Erkundet: 3 Dateien, 1 Suche; bearbeitet: 2 Dateien";
     rest.data = "2 Befehle; erkundet: 1 Datei";
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await delivered();
     expect(window.__i18nTranslated(step.data)).toBe(true);
     expect(window.__i18nOriginals.get(step)).toEqual({ original: "Explored 3 files, 1 search, edited 2 files", written: step.data });
     expect(window.__i18nOriginals.get(rest)).toEqual({ original: "2 commands, explored 1 file", written: rest.data });
+    // Another summary's translation with the same numbers is not this English's.
+    step.data = "Erkundet: 3 Dateien, 1 Suche; angesehen: 2 Bilder";
+    await delivered();
+    expect(window.__i18nOriginals.get(step)).toBeUndefined();
   });
 });
 
@@ -579,41 +644,63 @@ describe("summarySources of the shipped dictionaries (#280)", () => {
   ];
   const squeeze = (text) => text.replace(/\s+/g, " ").trim();
 
-  it.each(Object.keys(PATTERNS))("counts what the plugin writes for a summary as a translation of its English in %s", (locale) => {
-    // As tools/livecheck.mjs builds the page's matchers.
-    const patterns = PATTERNS[locale];
+  describe.each(Object.keys(PATTERNS))("in %s", (locale) => {
+    // What tools/livecheck.mjs gives the page.
     const dictionary = dictionaryFor(locale);
-    const slots = rowSlotEntries(ROWS[locale]);
-    const lists = listSources(patterns);
-    const summaries = summarySources({ patterns, rows: ROWS[locale], dictionary, rules: workSummaryRules(locale), lists });
-    const isTranslated = translatedMatcher({
-      list: [],
+    const inputs = pageInputs({
+      dictionary,
+      patterns: PATTERNS[locale],
+      rows: ROWS[locale],
       punctuation: TRAILING_PUNCTUATION.source,
-      sources: [...templateSources([...patterns, ...slots], lists.text), ...summaries.sources],
+      rules: workSummaryRules(locale),
     });
-    const isTranslation = translationMatcher({
-      entries: [],
-      punctuation: TRAILING_PUNCTUATION.source,
-      templatePairs: [...templatePairSources([...patterns, ...slots], lists), ...summaries.pairs],
-    });
+    const isTranslated = translatedMatcher(inputs);
+    const isTranslation = translationMatcher(inputs);
     const templates = patternsFor(locale);
     const rows = rowsFor(locale);
-    for (const summary of SUMMARIES) {
-      // A closed step's header: one text node.
-      const step = translateValue(dictionary, summary, templates);
-      expect(step, summary).not.toBeNull();
-      expect(isTranslated(step), step).toBe(true);
-      expect(isTranslation(summary, step), step).toBe(true);
-      // A group's header: bb's verb and the rest (`Fd`), by the first concept's row or as a label.
-      const verb = summary.slice(0, summary.indexOf(" "));
-      const rest = summary.slice(verb.length + 1);
-      const row = rows?.match([{ text: verb, locked: false }, { text: rest, locked: false }], 0) ?? null;
-      const piece = row === null ? translateValue(dictionary, rest, templates) : squeeze(row.texts[1]);
-      expect(piece, rest).not.toBeNull();
-      expect(piece, rest).not.toBe(rest);
-      expect(isTranslated(piece), piece).toBe(true);
-      expect(isTranslation(rest, piece), piece).toBe(true);
-    }
+    /** What the plugin writes: a closed step's summary, and a group header's rest (`Fd`, by the first concept's row or as a label). */
+    const step = (summary) => translateValue(dictionary, summary, templates);
+    const restOf = (summary) => summary.slice(summary.indexOf(" ") + 1);
+    const restPiece = (summary) => {
+      const rest = restOf(summary);
+      const row = rows?.match([{ text: summary.slice(0, summary.indexOf(" ")), locked: false }, { text: rest, locked: false }], 0) ?? null;
+      return row === null ? translateValue(dictionary, rest, templates) : squeeze(row.texts[1]);
+    };
+
+    it("counts what the plugin writes for a summary as a translation of its English", () => {
+      for (const summary of SUMMARIES) {
+        const one = step(summary);
+        expect(one, summary).not.toBeNull();
+        expect(isTranslated(one), one).toBe(true);
+        expect(isTranslation(summary, one), one).toBe(true);
+        const piece = restPiece(summary);
+        expect(piece, summary).not.toBeNull();
+        expect(piece, summary).not.toBe(restOf(summary));
+        expect(isTranslated(piece), piece).toBe(true);
+        expect(isTranslation(restOf(summary), piece), piece).toBe(true);
+      }
+    });
+
+    it("takes no other summary's translation with the same numbers for it (#376 review)", () => {
+      for (const [english, other] of [
+        ["Explored 3 files, edited 2 files", "Ran 3 commands, viewed 2 images"],
+        ["Explored 3 files, edited 2 files", "Explored 2 files, edited 3 files"],
+        ["Exploring 1 file, running 1 command, updating plan", "Exploring 1 file, running 1 command"],
+        ["Ran 2 commands, explored 1 file", "Ran 2 commands, edited 1 file"],
+      ]) {
+        expect(isTranslation(english, step(other)), step(other)).toBe(false);
+        expect(isTranslation(restOf(english), restPiece(other)), restPiece(other)).toBe(false);
+      }
+    });
+
+    it("is what the page script installs", () => {
+      const window = {};
+      runInNewContext(pageScript(inputs), { window, WeakMap });
+      const summary = SUMMARIES[0];
+      expect(window.__i18nTranslated(step(summary))).toBe(true);
+      expect(window.__i18nTranslation(summary, step(summary))).toBe(true);
+      expect(window.__i18nTranslation(summary, step("Explored 3 files, 1 search, edited 1 file, ran 2 commands"))).toBe(false);
+    });
   });
 });
 

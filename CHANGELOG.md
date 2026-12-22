@@ -5,19 +5,24 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
 
 ## 0.12.92 (bb 0.52.0)
 
-- The live check counts a work summary of several concepts (#263) as a
-  translation of its English and checks it for clipped labels (#280):
-  «Исследовано: 3 файла, 1 поиск; изменено: 2 файла; выполнено: 1
-  команда», a closed step's header, and the rest of a group's header
-  after bb's verb («2 команды; исследовано: 1 файл»). Before, such a
-  summary counted neither as translated nor as English (in Japanese, one
-  with web research, «…1件の Web ページ…», as English left), and the
-  clipped-label check had no English to put back. `summarySources` in
-  `tools/livecheck-screens.mjs` builds the two regexes from the
-  language's templates of counts, its rows and the entry of "Updating
-  plan", with the matcher's own shapes of a summary's parts, separator
-  and casing (`workSummaryRules`, now exported by `src/patterns.ts` and
-  read by the matcher too; no change in what it translates).
+- The live check reads a work summary of several concepts (#263) as the
+  plugin writes it (#280): a closed step's header («Исследовано: 3 файла, 1
+  поиск; изменено: 2 файла; выполнено: 1 команда») and the rest of a
+  group's header after bb's verb («2 команды; исследовано: 1 файл») count
+  as translated and as a translation of their English, so the
+  clipped-label check measures them against the English. Before, such a
+  summary was missed, counted as English left where its translation holds
+  Latin letters (every German, Spanish and Portuguese one; Japanese web
+  research, «…1件の Web ページ…»), or read by another template by chance
+  ("Ran {name}"). `summarySources` in `tools/livecheck-screens.mjs` builds
+  the regexes from the language's templates of counts, its rows and the
+  entry of "Updating plan", with the matcher's own split, shapes,
+  separator and casing (`workSummaryRules`, now exported by
+  `src/patterns.ts` and read by the matcher too; what it translates does
+  not change). `translationMatcher` reads bb's English part by part, each
+  part by an entry whose English reads it and with that part's numbers,
+  and no other template reads a summary. `pageInputs` builds a language's
+  page script inputs for the live check and its tests alike.
 
 ## 0.12.91 (bb 0.52.0)
 

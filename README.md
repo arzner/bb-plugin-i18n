@@ -1685,8 +1685,10 @@ The [live check](docs/RELEASE.md) counts such a summary, as one node and as
 a group header's rest, as a translation of its English and checks it for
 clipped labels (#280): `summarySources` in `tools/livecheck-screens.mjs`
 builds its regexes from the language's templates of counts and rows with
-the matcher's own shapes of a summary's parts and its way of joining them
-(`workSummaryRules` in `src/patterns.ts`).
+the matcher's own split, shapes of a summary's parts and way of joining
+them (`workSummaryRules` in `src/patterns.ts`), and reads bb's English
+part by part, each part by an entry whose English reads it, with that
+part's numbers.
 
 Use `{name}` sparingly: "On {name}" also turns any unknown "On …" label into
 "Auf …". Prefer a number slot or a longer literal context when there is a
