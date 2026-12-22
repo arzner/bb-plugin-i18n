@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 389 |
-| hints with the name their place shows | 93 |
+| templates | 388 |
+| hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 27 |
@@ -478,7 +478,6 @@ examples of the numbers it is used for.
 | {label}, descending. Sort ascending | {label}, по убыванию. Сортировать по возрастанию |
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | Нажми `{name}`+Enter, чтобы открыть рядом. Нажми Escape, чтобы вернуться к командам. |
 | {label} (Esc) | {label} (Esc) |
-| `{name}` tab actions | Действия с вкладкой «`{name}`» |
 | Thread details: `{name}` | Сведения о треде: `{name}` |
 | Thread: `{name}` | Тред: `{name}` |
 | `{n}`+ results | Результатов: `{n}`+ |
@@ -580,6 +579,7 @@ in its place, never for another label of the same shape.
 | Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | Выключить плагин «`{name}`» |
 | Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Маркетплейс «`{name}`» добавлен |
 | Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | Убрать маркетплейс «`{name}`»? |
+| `{name}` tab actions | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | Действия с вкладкой «`{name}`» |
 | Close `{name}` | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | Закрыть вкладку «`{name}`» |
 | Collapse `{name}` | the button that folds a card's body (the card's title as its toggle shows it) | Свернуть «`{name}`» |
 | From `{name}` | the sender of a queued message, its hint (the thread that sent it, or bb's "Agent") | Отправитель: `{name}` |

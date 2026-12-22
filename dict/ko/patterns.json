@@ -481,7 +481,7 @@
   { "en": "{label}, descending. Sort ascending", "ko": "{label}, 내림차순. 오름차순으로 정렬" },
   { "en": "Use {name}+Enter to open in split. Use Escape to return to commands.", "ko": "{name}+Enter로 분할 창에서 엽니다. Esc로 명령으로 돌아갑니다." },
   { "en": "{label} (Esc)", "ko": "{label}(Esc)" },
-  { "en": "{name} tab actions", "ko": "“{name}” 탭 작업" },
+  { "en": "{name} tab actions", "ko": "“{name}” 탭 작업", "place": "panel-tab" },
   { "en": "Thread details: {name}", "ko": "스레드 세부 정보: {name}" },
   { "en": "Thread: {name}", "ko": "스레드: {name}" },
   { "en": "{n}+ results", "ko": "결과 {n}개 이상" },

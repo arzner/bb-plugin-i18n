@@ -529,11 +529,30 @@ export const PLAN_REVIEW_CARD_SELECTOR = 'section[data-testid="plan-review-banne
 export const PLAN_REVIEW_TITLE = "Ready to code?";
 
 /**
- * The label of a question's tab in the question card (an agent that asks
- * several questions at once): the short label the agent gave the question,
- * or bb's own "Question 2" when it gave none (`questionTabFallback`).
+ * A plugin's form of an agent's question (#359, bb 0.52 thread-detail `jJ`
+ * in its shell, `section[data-testid="plugin-interaction-shell"]` inside
+ * bb's `plugin-request-banner`): ask-user-question's, Codex's question
+ * (provider-codex `async-question`) and a Pi extension's choice
+ * (provider-pi `extension-ui`, a select). Each plugin brings bb's own
+ * question form (`[data-question-form]`): its tabs, its fieldset, its
+ * options and its answer field are those of bb's question card.
  */
-export const QUESTION_TAB_LABEL_SELECTOR = `${QUESTION_CARD_SELECTOR} [data-question-tabs] button > span`;
+export const PLUGIN_QUESTION_FORM_SELECTOR = '[data-testid="plugin-request-banner"] [data-question-form]';
+
+/** The forms whose questions and options are the agent's: bb's question card and a plugin's form. */
+export const QUESTION_FORM_SELECTOR = `${QUESTION_CARD_SELECTOR},${PLUGIN_QUESTION_FORM_SELECTOR}`;
+
+/** `selector` inside each form of `QUESTION_FORM_SELECTOR`, as one selector list. */
+export const inQuestionForms = (selector: string): string =>
+  [QUESTION_CARD_SELECTOR, PLUGIN_QUESTION_FORM_SELECTOR].map((form) => `${form} ${selector}`).join(",");
+
+/**
+ * The label of a question's tab in the question card or a plugin's form
+ * (an agent that asks several questions at once): the short label the agent
+ * gave the question, or bb's own "Question 2" when it gave none
+ * (`questionTabFallback`; Codex's form labels every question so).
+ */
+export const QUESTION_TAB_LABEL_SELECTOR = inQuestionForms("[data-question-tabs] button > span");
 
 /**
  * What bb writes as the short label of the question at `position` (1 for
@@ -546,10 +565,12 @@ export const questionTabFallback = (position: number): string => `Question ${pos
 
 /**
  * Elements that hold what an agent wrote into the card of its question (bb
- * 0.52). The agent writes in whatever language it likes, and an option that
- * reads like a label ("Red", "Yes", "Cancel") is its answer to offer, not
- * bb's label. Part of `USER_CONTENT_SELECTOR`. The question as the card
- * shows it is bb's MarkdownPreview, protected as a message
+ * 0.52), and into a plugin's form of its question (#359,
+ * `PLUGIN_QUESTION_FORM_SELECTOR`). The agent writes in whatever language
+ * it likes, and an option that reads like a label ("Red", "Yes", "Cancel")
+ * is its answer to offer, not bb's label. Part of `USER_CONTENT_SELECTOR`.
+ * The question as the card or the form shows it is bb's MarkdownPreview
+ * (a plugin's, the SDK's `Markdown`), protected as a message
  * (`[data-markdown-preview]`); the `title` of a question's tab, the
  * question again, is kept by the translator (`AGENT_TITLE_SELECTOR`). The
  * card's own labels ("Question", "Optional", "Other…", "Submit answer",
@@ -557,11 +578,11 @@ export const questionTabFallback = (position: number): string => `Question ${pos
  */
 export const AGENT_CONTENT_SELECTOR = [
   // The question for screen readers: a visually hidden legend.
-  `${QUESTION_CARD_SELECTOR} fieldset > legend`,
+  inQuestionForms("fieldset > legend"),
   // An option the agent offers: its label, its description (with the
   // description's `title` in the compact card) and its shortcut digit.
   // bb's own "Other…" has the same markup without the `div` around it.
-  `${QUESTION_CARD_SELECTOR} fieldset > div > div > button[aria-pressed]`,
+  inQuestionForms("fieldset > div > div > button[aria-pressed]"),
   QUESTION_TAB_LABEL_SELECTOR,
   // The headline of a tool call an agent asks to run (the approval card of
   // an ACP agent's tool call): what the tool is to do, as the provider
@@ -573,7 +594,7 @@ export const AGENT_CONTENT_SELECTOR = [
  * Elements whose `title` is a question as the agent wrote it, while they
  * hold a label that may be bb's: a question's tab (`QUESTION_TAB_LABEL_SELECTOR`).
  */
-export const AGENT_TITLE_SELECTOR = `${QUESTION_CARD_SELECTOR} [data-question-tabs] button`;
+export const AGENT_TITLE_SELECTOR = inQuestionForms("[data-question-tabs] button");
 
 /**
  * The title of the approval card: in the compact card (a child thread's
@@ -787,11 +808,24 @@ export function pathComponentLabel(text: string, path: string): string | null {
 export const FILE_PATH_TITLE_SELECTOR = 'button[id^="file-search-result-host-"], button[id^="file-search-result-recent-"]';
 
 /**
+ * Where a child thread's card sits in the panel around it: bb's own card in
+ * a box, or a plugin's request in bb's wrapper of its own inside the box
+ * (`plugin-request-banner`, #359).
+ */
+const CHILD_CARD_PATHS = [
+  'div > section[data-presentation="inline"]',
+  'div > div[data-testid="plugin-request-banner"] > section[data-presentation="inline"]',
+];
+
+/**
  * Around a child thread's card that a parent thread shows in line (bb 0.52
  * thread-detail `_Y`): the line "<child's title>: <prompt>" (and the
- * arrows between several), then the card.
+ * arrows between several), then the card (`CHILD_CARD_PATHS`).
  */
-export const CHILD_PANEL_SELECTOR = 'div:has(> div > section[data-presentation="inline"])';
+export const CHILD_PANEL_SELECTOR = CHILD_CARD_PATHS.map((path) => `div:has(> ${path})`).join(",");
+
+/** The card in that panel, from the panel. */
+export const CHILD_CARD_IN_PANEL = CHILD_CARD_PATHS.map((path) => `:scope > ${path}`).join(",");
 
 /**
  * The child thread's title in that line: a plain link to the child, not
@@ -820,7 +854,7 @@ export const FOLDER_ROW_NAME_SELECTOR =
  * its provider wrote it, or bb's own words for a card without one
  * (agent-words.ts).
  */
-export const CHILD_PROMPT_SELECTOR = `${CHILD_PANEL_SELECTOR} > div:first-child > p > a + span:last-child`;
+export const CHILD_PROMPT_SELECTOR = CHILD_CARD_PATHS.map((path) => `div:has(> ${path}) > div:first-child > p > a + span:last-child`).join(",");
 
 /**
  * The plan of a provider's account on Settings → Usage (bb 0.52's
@@ -1478,6 +1512,112 @@ export const THREAD_WORDS_SELECTOR = [
 ].join(",");
 
 /**
+ * The toggle of a workflow's card above the composer (bb 0.52 thread-detail
+ * `BX`, `VX`; the workflows plugin's banner `Pr`, `kr`): bb's `Workflow`
+ * icon first, then the workflow's name, the count of its agents and its
+ * time (`zX`, `Mt`). Its `aria-label` is "Workflow: <name>" (one card) or
+ * "<n> workflows running. Show all" (the stack).
+ */
+export const WORKFLOW_TOGGLE_SELECTOR = [
+  'button:has(> span [data-icon="Workflow"])',
+  'button:has(> span[data-icon="Workflow"])',
+].join(",");
+
+/**
+ * The workflows plugin's tab of a run in a thread's panel (bb 0.52
+ * thread-and-compose `Ch`, a `plugin-panel` tab titled with the run's name):
+ * its select button, the label in it with its `title`, and in the compact
+ * strip the button's `aria-label`, the label too. Told by the tab's icon,
+ * the plugin's `Workflow` in a panel tab's size (`max-md:pointer-coarse:size-5`);
+ * the plugin's own page in a tab (`plugin-detail`, "Workflows") has the
+ * same icon at `size-3.5` only, and its label is bb's.
+ */
+const WORKFLOW_TAB_SELECTOR =
+  '[data-tab-pill] > button:has(> span > span[data-icon="Workflow"][class~="max-md:pointer-coarse:size-5"])';
+
+/**
+ * A workflow's name and description where bb shows them outside a message
+ * (#359), bb 0.52, as the agent or a person gave them:
+ *
+ * - The name (or, without one, the description) in the toggle of its card
+ *   above the composer (`WORKFLOW_TOGGLE_SELECTOR`), with its `title`;
+ *   bb's "2/5 agents" and the time beside it stay labels.
+ * - The workflows plugin's panel of a run (`Or`, `[data-detail-scroll-area=
+ *   "workflow-panel"]`): the name in its heading and the description below
+ *   it; bb's "Phases", "Run details", "Agent calls", "Stop workflow" stay
+ *   labels. And the panel's tab, which the plugin titles with the run's
+ *   name (`WORKFLOW_TAB_SELECTOR`): its label, `title` and `aria-label`;
+ *   bb's "Workflow run", the plugin's title of a tab without the run's
+ *   name, is a label there (translator.ts `namedByBb`).
+ *
+ * The hints that hold the name ("Workflow: <name>", "Collapse workflow
+ * <name>", "Workflow controls: <name>", "Open workflow <name> in side
+ * panel") keep it whole (translator.ts `hintName`). A workflow's card in a
+ * message (`::workflow-preview`) is a message's. Part of
+ * `USER_CONTENT_SELECTOR`.
+ */
+export const WORKFLOW_NAME_SELECTOR = [
+  ...WORKFLOW_TOGGLE_SELECTOR.split(",").map((toggle) => `${toggle} > span[class~="flex-1"] > span[title]:first-child`),
+  '[data-detail-scroll-area="workflow-panel"] > div:first-child > div[class~="flex-1"] > h2',
+  '[data-detail-scroll-area="workflow-panel"] > div:first-child > div[class~="flex-1"] > p',
+  WORKFLOW_TAB_SELECTOR,
+].join(",");
+
+/** What bb writes for a Codex goal without an objective (`GOAL_OBJECTIVE_SELECTOR`): bb's label. */
+export const GOAL_OBJECTIVE_FALLBACK = "No goal objective.";
+
+/**
+ * Codex's goal above the composer (#359, bb 0.52 provider-codex `Gi` in
+ * plugin-frontend's card `n6`): the goal's objective as it was written,
+ * first in the card's body, or bb's "No goal objective."
+ * (`GOAL_OBJECTIVE_FALLBACK`, a label there). bb's "Goal", the goal's
+ * status, the dismiss button and the time and tokens it used stay labels.
+ * Plan mode's prompt has the same markup with a `title`
+ * (`THREAD_WORDS_SELECTOR`). Part of `USER_CONTENT_SELECTOR`.
+ */
+export const GOAL_OBJECTIVE_SELECTOR =
+  'section[role="region"] div[class~="space-y-2"][class~="pb-2.5"] > p[class~="whitespace-pre-wrap"]:first-child:not([title])';
+
+/**
+ * The plugins whose request is an agent's question (#359), by bb's
+ * `data-request-kind` ("<plugin>/<renderer>") on its `plugin-request-banner`:
+ * ask-user-question's, Codex's question, a Pi extension's request.
+ */
+const QUESTION_REQUESTS = ["ask-user-question/ask-user-question", "provider-codex/async-question", "provider-pi/extension-ui"].map(
+  (kind) => `[data-testid="plugin-request-banner"][data-request-kind="${kind}"]`,
+);
+
+/**
+ * The shell of such a request (bb 0.52 thread-detail `Uq`): its
+ * `aria-label` is the request's title, the question's short label or
+ * title as the agent wrote it, or the plugin's own "<n> questions", or the
+ * title a Pi extension gave its request (translator.ts `questionShellByBb`).
+ */
+export const QUESTION_SHELL_SELECTOR = QUESTION_REQUESTS.map((request) => `${request} > section[data-testid="plugin-interaction-shell"]`).join(",");
+
+/**
+ * The words of a plugin's request for an agent's question outside its
+ * form (#359), bb 0.52:
+ *
+ * - The title in the header of its shell (`QUESTION_SHELL_SELECTOR`): the
+ *   toggle, its `aria-label` the title, and the title in a span inside,
+ *   with its `title`. bb's own "<n> questions" there is a label
+ *   (translator.ts `questionShellByBb`); the button beside it ("Show
+ *   details") is bb's.
+ * - A Pi extension's request that is no choice (`provider-pi` `po`: a
+ *   confirmation, a line or a text to type): its title and message, and
+ *   the placeholder of its field. bb's "Yes", "No", "Cancel", "Submit" stay
+ *   labels.
+ *
+ * Part of `USER_CONTENT_SELECTOR`.
+ */
+export const QUESTION_REQUEST_WORDS_SELECTOR = [
+  ...QUESTION_SHELL_SELECTOR.split(",").map((shell) => `${shell} > div:first-child > button:first-child`),
+  '[data-request-kind="provider-pi/extension-ui"] form > p',
+  '[data-request-kind="provider-pi/extension-ui"] form > :is(input, textarea)',
+].join(",");
+
+/**
  * Elements that hold a name a person gave (or bb cloud wrote for them): a
  * thread's title, a section's, a project's, a branch's or a machine's name
  * (`MACHINE_NAME_SELECTOR`), a file's (`FILE_NAME_SELECTOR`); a commit's
@@ -1487,6 +1627,9 @@ export const THREAD_WORDS_SELECTOR = [
  * a background task's words where bb shows them outside a protected area
  * (`QUEUED_MESSAGE_SELECTOR`, `BACKGROUND_TASK_SELECTOR`), and in a thread's
  * outline, to-do list, plan and question history (`THREAD_WORDS_SELECTOR`);
+ * a workflow's name and description (`WORKFLOW_NAME_SELECTOR`), Codex's
+ * goal (`GOAL_OBJECTIVE_SELECTOR`), the title of a plugin's question and a
+ * Pi extension's words (`QUESTION_REQUEST_WORDS_SELECTOR`);
  * and the plan and the account a
  * provider names (`PROVIDER_PLAN_SELECTOR`, `USAGE_PANEL_PLAN_SELECTOR`,
  * `ACCOUNT_PLAN_SELECTOR`, `ACCOUNT_NAME_SELECTOR`). Such a name or answer
@@ -1621,6 +1764,11 @@ export const USER_CONTENT_SELECTOR = [
   // The thread's outline, the to-do list, the plan's steps and prompt, a
   // question's history (#353).
   THREAD_WORDS_SELECTOR,
+  // A workflow's name and description, Codex's goal, the title of a
+  // plugin's question and a Pi extension's words (#359).
+  WORKFLOW_NAME_SELECTOR,
+  GOAL_OBJECTIVE_SELECTOR,
+  QUESTION_REQUEST_WORDS_SELECTOR,
 ].join(",");
 
 /**

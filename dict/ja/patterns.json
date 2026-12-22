@@ -476,7 +476,7 @@
   { "en": "{label}, descending. Sort ascending", "ja": "{label}、降順。昇順に並べ替え" },
   { "en": "Use {name}+Enter to open in split. Use Escape to return to commands.", "ja": "{name}+Enter で分割して開きます。Escape でコマンドに戻ります。" },
   { "en": "{label} (Esc)", "ja": "{label}（Esc）" },
-  { "en": "{name} tab actions", "ja": "タブ「{name}」の操作" },
+  { "en": "{name} tab actions", "ja": "タブ「{name}」の操作", "place": "panel-tab" },
   { "en": "Thread details: {name}", "ja": "スレッドの詳細：{name}" },
   { "en": "Thread: {name}", "ja": "スレッド：{name}" },
   { "en": "{n}+ results", "ja": "{n}件以上の結果" },

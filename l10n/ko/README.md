@@ -55,8 +55,8 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 390 |
-| hints with the name their place shows | 93 |
+| templates | 389 |
+| hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
 | sentences translated as one unit | 100 |
@@ -474,7 +474,6 @@ of the same label. ko has no plural forms: a translation is a single line.
 | {label}, descending. Sort ascending | {label}, 내림차순. 오름차순으로 정렬 |
 | Use `{name}`+Enter to open in split. Use Escape to return to commands. | `{name}`+Enter로 분할 창에서 엽니다. Esc로 명령으로 돌아갑니다. |
 | {label} (Esc) | {label}(Esc) |
-| `{name}` tab actions | “`{name}`” 탭 작업 |
 | Thread details: `{name}` | 스레드 세부 정보: `{name}` |
 | Thread: `{name}` | 스레드: `{name}` |
 | `{n}`+ results | 결과 `{n}`개 이상 |
@@ -576,6 +575,7 @@ in its place, never for another label of the same shape.
 | Turn off `{name}` | the header of a plugin's page and of its settings, its card in the catalog (its install button too; an installed plugin's switch by its id) and in the first-run guide, its row among an author's plugins and in the banner of plugins that are not running | “`{name}`” 플러그인 끄기 |
 | Added `{name}` | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | “`{name}`” 마켓플레이스를 추가했습니다 |
 | Remove `{name}`? | a plugin marketplace's row in Settings → Plugin marketplaces, the toast after one is added and the dialog that removes one (its display name) | “`{name}`” 마켓플레이스를 제거하시겠습니까? |
+| `{name}` tab actions | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | “`{name}`” 탭 작업 |
 | Close `{name}` | the close button of a tab in a thread's panel (the tab's label as the tab shows it) | “`{name}`” 탭 닫기 |
 | Collapse `{name}` | the button that folds a card's body (the card's title as its toggle shows it) | “`{name}`” 접기 |
 | From `{name}` | the sender of a queued message, its hint (the thread that sent it, or bb's "Agent") | 보낸 사람: `{name}` |

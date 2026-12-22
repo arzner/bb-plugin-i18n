@@ -54,6 +54,7 @@ import {
   APPROVAL_TOOL_SELECTOR,
   ARCHIVED_GROUP_NAME_SELECTOR,
   ATTRIBUTE_PROTECTED_SELECTOR,
+  CHILD_CARD_IN_PANEL,
   CHILD_PANEL_SELECTOR,
   CHILD_PROMPT_SELECTOR,
   COMMIT_SELECTOR,
@@ -66,6 +67,9 @@ import {
   GITHUB_LOGIN_TEXT_SELECTOR,
   GITHUB_REPO_TEXT_SELECTOR,
   GITHUB_REPOSITORY,
+  GOAL_OBJECTIVE_FALLBACK,
+  GOAL_OBJECTIVE_SELECTOR,
+  inQuestionForms,
   MACHINE_CHECKBOX_NAME,
   MACHINE_CHECKBOX_SELECTOR,
   MACHINE_CUSTOMIZE_NAME_SELECTOR,
@@ -102,6 +106,9 @@ import {
   MAX_STRING_LENGTH,
   SHORT_SHA,
   QUESTION_CARD_SELECTOR,
+  QUESTION_FORM_SELECTOR,
+  QUESTION_REQUEST_WORDS_SELECTOR,
+  QUESTION_SHELL_SELECTOR,
   QUESTION_TAB_LABEL_SELECTOR,
   TERMINAL_HOST_FALLBACKS,
   TERMINAL_HOST_SELECTOR,
@@ -130,6 +137,8 @@ import {
   USAGE_WINDOW_LEFT_SELECTOR,
   USAGE_WINDOW_NAME_SELECTOR,
   USER_CONTENT_SELECTOR,
+  WORKFLOW_NAME_SELECTOR,
+  WORKFLOW_TOGGLE_SELECTOR,
   normalizeKey,
   questionTabFallback,
   pathComponentLabel,
@@ -712,8 +721,8 @@ const ACCOUNT_LAST_USED = "Last used";
  * ends the time, whatever the machine's name holds.
  */
 const ACCOUNT_LAST_USED_TIME = /^(?:just now|\d+ min ago|\d+h ago|\d+d ago)(?= · )/;
-/** The answer field of the question card: its `aria-label` is "<short label> answer". */
-const ANSWER_FIELD = `${QUESTION_CARD_SELECTOR} textarea`;
+/** The answer field of the question card or a plugin's question form (#359): its `aria-label` is "<short label> answer". */
+const ANSWER_FIELD = inQuestionForms("textarea");
 /** After the short label in the answer field's `aria-label`. */
 const ANSWER_SUFFIX = " answer";
 /**
@@ -724,6 +733,27 @@ const ANSWER_SUFFIX = " answer";
  */
 const PANEL_TAB_CLOSE = "[data-tab-pill] > button[data-tab-pill-close]";
 const PANEL_TAB_LABEL = ':scope > button:not([data-tab-pill-close]) > span:is([class~="truncate"], [class~="sr-only"])';
+/**
+ * A panel tab's context menu (bb 0.52 ThreadSecondaryPanel `vt`, #359), a
+ * portal of its own, its `aria-label` "<label> tab actions"; the tab it is
+ * for is the one whose trigger it opened from (`data-state="open"` around
+ * the tab).
+ */
+const TAB_ACTIONS_MENU = '[role="menu"]';
+const TAB_ACTIONS_SUFFIX = " tab actions";
+const OPEN_TAB_TRIGGER = '[data-state="open"] > [data-tab-pill]';
+/** A panel tab's select button. */
+const PANEL_TAB_SELECT = "[data-tab-pill] > button:not([data-tab-pill-close])";
+/** What ask-user-question and Codex title a request of several questions with (`questionShellByBb`). */
+const SEVERAL_QUESTIONS = /^(\d+) questions$/;
+/** A Pi extension's request (provider-pi), whose title is the extension's. */
+const PI_EXTENSION_REQUEST = "provider-pi/extension-ui";
+/** A plugin's question form (`PLUGIN_QUESTION_FORM_SELECTOR`), and the toggle in its shell's header. */
+const QUESTION_FORM = "[data-question-form]";
+const INTERACTION_SHELL = 'section[data-testid="plugin-interaction-shell"]';
+const QUESTION_SHELL_TOGGLE = ":scope > div:first-child > button:first-child";
+/** Codex's question (provider-codex), whose short labels are its own "Question <n>". */
+const CODEX_QUESTION_REQUEST = "provider-codex/async-question";
 /** bb's words before a tab's label in its close button's hint, and before a card's title in its fold button's. */
 const CLOSE_LEAD = "Close ";
 const COLLAPSE_LEAD = "Collapse ";
@@ -784,6 +814,19 @@ const BACKGROUND_DESCRIPTION = 'span[class~="truncate"][title], span[class~="fle
  */
 const OUTLINE_PREVIEW = '[data-thread-toc] li span[class~="line-clamp-2"]';
 const OUTLINE_PREVIEW_FALLBACK = /^(?:Message|Image attachment|File attachment|\d+ attachments)$/;
+/**
+ * A workflow's card above the composer (#359, bb 0.52 thread-detail `BX`,
+ * the workflows plugin's `Pr`): the name in its toggle
+ * (`WORKFLOW_TOGGLE_SELECTOR`), the group around the plugin's toggle and
+ * its button that opens the run's panel ("Workflow controls: <name>",
+ * "Open workflow <name> in side panel"), and the card's body, a region
+ * the toggle names, whose fold button says "Collapse workflow <name>".
+ */
+const WORKFLOW_NAME = ':scope > span[class~="flex-1"] > span[title]:first-child';
+const WORKFLOW_GROUP = 'div[role="group"]';
+const WORKFLOW_BODY = 'section[role="region"][id][aria-labelledby]';
+/** What the workflows plugin titles a run's panel tab without a run's name: bb's label. */
+const WORKFLOW_TAB_FALLBACK = "Workflow run";
 /** The thread that sent a message, in the thread's outline (ThreadOutline `S`): its `title` "Thread: <title>". */
 const OUTLINE_SENDER = '[data-thread-toc] li span[title]:has(> span[class~="truncate"]:last-child)';
 /** bb's OptionDisplay and the composer's project button, whose hints may hold a person's project's name (`projectHintName`). */
@@ -838,6 +881,10 @@ const INLINE_CARD = 'section[data-presentation="inline"]';
  * for a card without one (`isBbChildPromptOfAnyKind`).
  */
 const CHILD_QUESTION = 'span[class~="items-baseline"] > span[class~="whitespace-pre"] + span[title][class~="flex-1"]:last-child';
+/** bb's wrapper around a plugin's request (thread-detail `IJ`). */
+const PLUGIN_REQUEST = 'div[data-testid="plugin-request-banner"]';
+/** A child's card in the box bb adds it in, or in bb's wrapper of a plugin's request added in its place. */
+const CHILD_CARD_IN_BOX = `:scope > ${INLINE_CARD}, :scope > ${PLUGIN_REQUEST} > ${INLINE_CARD}`;
 /** The prompt beside it, from the panel around both (`CHILD_PROMPT_SELECTOR`). */
 const CHILD_PROMPT_IN_PANEL = ":scope > div:first-child > p > a + span:last-child";
 /** The pieces of a timeline row read to tell a question's row: the lead, the question, the answer. */
@@ -2203,6 +2250,7 @@ export class Translator {
 
     this.translateAttributes(element);
     this.rereadChildPrompt(element);
+    this.rereadQuestionShell(element);
 
     const walker = element.ownerDocument.createTreeWalker(
       element,
@@ -2985,12 +3033,16 @@ export class Translator {
    * hint with several, in order.
    */
   private namePlace(element: Element, attribute: string, english: string): NamedPlace | null {
-    // The close button of a panel's tab, the fold button of a card, the
-    // answer field of a question and a queued message's sender (#353):
-    // their hints hold the name their place shows beside them.
+    // The close button of a panel's tab and its context menu (#359), the
+    // fold button of a card, the answer field of a question and a queued
+    // message's sender (#353): their hints hold the name their place shows
+    // beside them.
     if (attribute === "aria-label") {
-      const tab = this.panelTabLabel(element, english);
+      const tab = this.panelTabLabel(element, english) ?? this.tabActionsLabel(element, english);
       if (tab !== null) return { place: "panel-tab", names: [tab.name], shown: (name) => this.shownLabel(name, tab.label) };
+      // A tab's context menu whose tab is not on the page: still the
+      // place's, so no other entry reads its hint (`ONLY_NAME_HINTS`).
+      if (english.endsWith(TAB_ACTIONS_SUFFIX) && element.matches(TAB_ACTIONS_MENU)) return { place: "panel-tab", names: [] };
       const card = this.cardTitle(element, english);
       if (card !== null) return { place: "card", names: [card.name], shown: (name) => this.shownLabel(name, card.label) };
       const answer = this.answerFieldLabel(element, english);
@@ -3177,6 +3229,75 @@ export class Translator {
   }
 
   /**
+   * The label of the panel's tab whose context menu is `element` (#359),
+   * when its `aria-label` `english` is bb's "<label> tab actions" around
+   * it, exactly as bb wrote it, and the span that shows it: the tab whose
+   * trigger the menu opened from (`OPEN_TAB_TRIGGER`; the menu is a portal
+   * of its own). `null` for any other element and hint, and while no open
+   * tab's label makes the whole hint.
+   */
+  private tabActionsLabel(element: Element, english: string): { readonly name: string; readonly label: Element } | null {
+    if (!english.endsWith(TAB_ACTIONS_SUFFIX) || !element.matches(TAB_ACTIONS_MENU)) return null;
+    for (const tab of (this.root.ownerDocument ?? document).querySelectorAll(OPEN_TAB_TRIGGER)) {
+      const label = tab.querySelector(PANEL_TAB_LABEL);
+      if (label === null) continue;
+      const name = this.englishTextOf(label, true, NAME_TEXT_LENGTH);
+      if (name.trim().length > 0 && english === `${name}${TAB_ACTIONS_SUFFIX}`) return { name, label };
+    }
+    return null;
+  }
+
+  /**
+   * The name of the workflow whose card above the composer `element` is a
+   * control of (#359): the card's toggle (`WORKFLOW_TOGGLE_SELECTOR`,
+   * "Workflow: <name>"), the workflows plugin's group around it and the
+   * button beside it ("Workflow controls: <name>", "Open workflow <name>
+   * in side panel"), and the button that folds the card's body, a region
+   * the toggle names ("Collapse workflow <name>"), read from the name the
+   * toggle shows (`WORKFLOW_NAME_SELECTOR`), exactly as written; `null` for
+   * any other element.
+   */
+  private workflowName(element: Element): string | null {
+    let toggle: Element | null = null;
+    if (element.matches(WORKFLOW_TOGGLE_SELECTOR)) {
+      toggle = element;
+    } else if (element.matches(WORKFLOW_GROUP) || element.parentElement?.matches(WORKFLOW_GROUP) === true) {
+      const group = element.matches(WORKFLOW_GROUP) ? element : element.parentElement!;
+      toggle = [...group.children].find((child) => child.matches(WORKFLOW_TOGGLE_SELECTOR)) ?? null;
+    } else if (element.matches("button[aria-controls]")) {
+      const body = element.closest(WORKFLOW_BODY);
+      const named =
+        body !== null && body.id === element.getAttribute("aria-controls")
+          ? (this.root.ownerDocument ?? document).getElementById(body.getAttribute("aria-labelledby")!)
+          : null;
+      toggle = named?.matches(WORKFLOW_TOGGLE_SELECTOR) === true && named.getAttribute("aria-controls") === body!.id ? named : null;
+    }
+    const shown = toggle?.querySelector(WORKFLOW_NAME);
+    if (shown == null) return null;
+    const name = this.englishTextOf(shown, true, NAME_TEXT_LENGTH);
+    return name.trim().length === 0 ? null : name;
+  }
+
+  /**
+   * Whether the title of the plugin's request whose shell is `shell`
+   * (`QUESTION_SHELL_SELECTOR`, its `aria-label`) is the plugin's own
+   * "<n> questions" (ask-user-question's and Codex's title of a request of
+   * two or more questions, `SEVERAL_QUESTIONS`), a label translated as one:
+   * the form shows as many tabs, or is not there yet (a plugin's bundle,
+   * it comes after the shell, which is read again then,
+   * `rereadQuestionShell`). One question's short label or title, and a Pi
+   * extension's title, are the agent's and the extension's even where they
+   * read so.
+   */
+  private questionShellByBb(shell: Element | null): boolean {
+    if (shell === null || shell.parentElement?.getAttribute("data-request-kind") === PI_EXTENSION_REQUEST) return false;
+    const count = SEVERAL_QUESTIONS.exec(this.englishAttribute(shell, "aria-label") ?? "");
+    if (count === null || Number(count[1]) < 2) return false;
+    const form = shell.querySelector(QUESTION_FORM);
+    return form === null || form.querySelectorAll(":scope [data-question-tabs] button").length === Number(count[1]);
+  }
+
+  /**
    * The title of the card whose body `element` folds (#353), when its hint
    * `english` is bb's "Collapse <title>" around the title the card's toggle
    * shows, exactly as bb wrote it, and the span that shows it; `null` for
@@ -3204,7 +3325,7 @@ export class Translator {
   private answerFieldLabel(element: Element, english: string): string | null {
     if (!english.endsWith(ANSWER_SUFFIX) || !element.matches(ANSWER_FIELD)) return null;
     const label = english.slice(0, -ANSWER_SUFFIX.length);
-    return label.trim().length === 0 || label === questionTabFallback(questionPosition(element)) ? null : label;
+    return label.trim().length === 0 || this.questionLabelByBb(element, label, questionPosition(element)) ? null : label;
   }
 
   /**
@@ -5063,10 +5184,24 @@ export class Translator {
    * #312), a command's description and argument hint in bb's group of
    * built-in commands (#313), and the subtitle of bb's Tasks provider's
    * item, whose status the translator reads (`mentionTaskSubtitle`).
+   * bb's own words in a place of #359: "No goal objective." for a Codex
+   * goal without one (`GOAL_OBJECTIVE_FALLBACK`), the "<n> questions" a
+   * plugin titles its request with (`questionShellByBb`), and "Workflow
+   * run", the workflows plugin's title of a run's panel tab.
    */
   private namedByBb(element: Element): boolean {
     if (element.matches(MENTION_MENU_SELECTOR)) return this.mentionSlotByBb(element);
     if (element.matches(OUTLINE_PREVIEW)) return OUTLINE_PREVIEW_FALLBACK.test(this.englishTextOf(element, true));
+    // Codex's goal without an objective, a plugin's question shell titled
+    // with its count, a run's panel tab without the run's name (#359).
+    if (element.matches(GOAL_OBJECTIVE_SELECTOR)) return this.englishTextOf(element, true) === GOAL_OBJECTIVE_FALLBACK;
+    if (element.matches(QUESTION_REQUEST_WORDS_SELECTOR)) {
+      return element.localName === "button" && this.questionShellByBb(element.closest(QUESTION_SHELL_SELECTOR));
+    }
+    if (element.matches(WORKFLOW_NAME_SELECTOR)) {
+      const label = element.matches(PANEL_TAB_SELECT) ? element.parentElement!.querySelector(PANEL_TAB_LABEL) : null;
+      return label != null && this.englishTextOf(label, true) === WORKFLOW_TAB_FALLBACK;
+    }
     if (element.matches(PROJECT_CONTROL_LABEL_SELECTOR)) {
       const control = element.closest(PROJECT_CONTROL);
       return control !== null && control.closest(NEW_THREAD_FOOTER) === null && this.projectFilterByBb(control);
@@ -5092,7 +5227,23 @@ export class Translator {
     const tabs = element.closest("[data-question-tabs]");
     if (tab === null || tabs === null) return false;
     const position = [...tabs.querySelectorAll("button")].indexOf(tab) + 1;
-    return position > 0 && this.englishTextOf(element, true) === questionTabFallback(position);
+    return position > 0 && this.questionLabelByBb(element, this.englishTextOf(element, true), position);
+  }
+
+  /**
+   * Whether `label`, the short label of the question at `position` (1 for
+   * the first) in the form that holds `element` (`QUESTION_FORM_SELECTOR`),
+   * is bb's own, "Question <position>" (`questionTabFallback`): in bb's
+   * question card, which writes it for a question the agent gave no short
+   * label, and in Codex's form, which labels every question so (#359,
+   * provider-codex `dr`). ask-user-question's short label is the agent's
+   * header, always; a Pi extension's choice has one question, no tab.
+   */
+  private questionLabelByBb(element: Element, label: string, position: number): boolean {
+    if (label !== questionTabFallback(position)) return false;
+    const form = element.closest(QUESTION_FORM_SELECTOR);
+    if (form === null) return false;
+    return form.matches(QUESTION_CARD_SELECTOR) || form.closest(PLUGIN_REQUEST)?.getAttribute("data-request-kind") === CODEX_QUESTION_REQUEST;
   }
 
   /**
@@ -5115,13 +5266,18 @@ export class Translator {
    * in a question's row of the timeline the question and the answer, in
    * the timeline's other rows of the agent's work the piece after bb's lead
    * (a command, a tool, a path), and the prompt beside a child thread's
-   * card in its parent, but bb's own words for a card without one. Read
-   * exactly as written.
+   * card in its parent, but bb's own words for a card without one; beside
+   * a plugin's request for an agent's question, the request's title, but
+   * the plugin's "<n> questions" (`questionShellByBb`, #359). Read exactly
+   * as written.
    */
   private agentWords(element: Element, english: string): boolean {
     if (element.matches(CHILD_QUESTION)) return !isBbChildPromptOfAnyKind(english);
     if (element.matches(CHILD_PROMPT_SELECTOR)) {
       const card = childCard(element);
+      // Beside a plugin's request for an agent's question bb writes the
+      // request's title (`Fm`), as its shell does (#359).
+      if (card?.matches(QUESTION_SHELL_SELECTOR) === true) return !this.questionShellByBb(card);
       const kind = card === null ? null : childCardKind(card);
       if (card === null || kind === null) return false;
       // A question that reads like bb's prompt ("User answer requested")
@@ -5166,16 +5322,42 @@ export class Translator {
    * kept English beside the card before is translated.
    */
   private rereadChildPrompt(element: Element): void {
-    const card = element.matches(INLINE_CARD)
-      ? element
-      : element.firstElementChild?.matches(INLINE_CARD) === true
-        ? element.firstElementChild
-        : null;
-    const prompt = card?.parentElement?.parentElement?.querySelector(CHILD_PROMPT_IN_PANEL);
+    const card = element.matches(INLINE_CARD) ? element : element.querySelector(CHILD_CARD_IN_BOX);
+    // bb's card sits in a box of the panel; a plugin's request in bb's
+    // wrapper inside the box (#359).
+    let box = card?.parentElement ?? null;
+    if (box?.matches(PLUGIN_REQUEST) === true) box = box.parentElement;
+    const prompt = box?.parentElement?.querySelector(CHILD_PROMPT_IN_PANEL);
     if (prompt == null || !prompt.matches(CHILD_PROMPT_SELECTOR)) return;
     for (const child of prompt.childNodes) {
       if (child.nodeType === Node.TEXT_NODE) this.translateTextNode(child as Text);
     }
+  }
+
+  /**
+   * When `element` is a plugin's question form, or holds one, that bb added
+   * inside the shell of its request after the shell's header
+   * (`QUESTION_SHELL_SELECTOR`, #359: the form is the plugin's bundle, which
+   * comes after its shell): the request's title is read again, as the
+   * form's tabs tell whether "<n> questions" is the plugin's own
+   * (`questionShellByBb`): the section's and the toggle's `aria-label`, the
+   * title in the header and the prompt beside the request in a parent's
+   * panel of its child.
+   */
+  private rereadQuestionShell(element: Element): void {
+    // Only inside a shell that was there before: a shell bb adds with its
+    // form is read whole anyway.
+    const shell = element.parentElement?.closest(INTERACTION_SHELL);
+    if (shell == null || !shell.matches(QUESTION_SHELL_SELECTOR)) return;
+    if (!element.matches(QUESTION_FORM) && element.querySelector(QUESTION_FORM) === null) return;
+    this.translateAttributes(shell);
+    const toggle = shell.querySelector(QUESTION_SHELL_TOGGLE);
+    if (toggle !== null) {
+      for (const holder of [toggle, ...toggle.querySelectorAll("[title]")]) this.translateAttributes(holder);
+      const walker = toggle.ownerDocument.createTreeWalker(toggle, NodeFilter.SHOW_TEXT);
+      for (let text = walker.nextNode(); text !== null; text = walker.nextNode()) this.translateTextNode(text as Text);
+    }
+    if (shell.matches(INLINE_CARD)) this.rereadChildPrompt(shell);
   }
 
   /**
@@ -5221,7 +5403,9 @@ export class Translator {
    * description of the background task whose card's row, toggle, Stop
    * button or details hold it ("Stop background command: <description>",
    * `backgroundTaskName`, #353); the title of the thread that sent a
-   * message, in the thread's outline ("Thread: <title>", #353).
+   * message, in the thread's outline ("Thread: <title>", #353); the name of
+   * the workflow whose card above the composer holds it ("Workflow:
+   * <name>", "Collapse workflow <name>", `workflowName`, #359).
    * `null` elsewhere, and where the name is bb's own ("Unknown machine",
    * "Question 2" on the second question, "No project", Personal).
    */
@@ -5234,13 +5418,15 @@ export class Translator {
     if (title !== null) return title;
     const task = attribute === "aria-label" ? this.backgroundTaskName(element) : null;
     if (task !== null) return task;
+    const workflow = attribute === "aria-label" ? this.workflowName(element) : null;
+    if (workflow !== null) return workflow;
     if (attribute === "title" && element.matches(OUTLINE_SENDER)) {
       const sender = this.englishTextOf(element.querySelector(":scope > span:last-child")!, true, NAME_TEXT_LENGTH);
       return sender.trim().length === 0 ? null : sender;
     }
     if (attribute !== "aria-label" || !english.endsWith(ANSWER_SUFFIX) || !element.matches(ANSWER_FIELD)) return null;
     const label = english.slice(0, -ANSWER_SUFFIX.length);
-    return label.trim().length === 0 || label === questionTabFallback(questionPosition(element)) ? null : label;
+    return label.trim().length === 0 || this.questionLabelByBb(element, label, questionPosition(element)) ? null : label;
   }
 
   /**
@@ -5956,6 +6142,7 @@ export class Translator {
   private keptHint(element: Element, attribute: string, english: string): boolean {
     if (attribute === "aria-label") {
       return (
+        (element.matches(QUESTION_SHELL_SELECTOR) && !this.questionShellByBb(element)) ||
         element.matches(MACHINE_NAME_LABEL_SELECTOR) ||
         element.matches(USAGE_PANEL_ACCOUNT_SELECTOR) ||
         element.matches(USAGE_PROVIDER_TAB_SELECTOR) ||
@@ -7599,10 +7786,11 @@ function machineRowName(element: Element, attribute: string): { readonly name: s
 
 /**
  * Where the question whose answer field is `field` stands among the
- * card's questions: 1 for the first, the pressed tab's place with several.
+ * questions of its card or plugin's form (`QUESTION_FORM_SELECTOR`): 1 for
+ * the first, the pressed tab's place with several.
  */
 function questionPosition(field: Element): number {
-  const tabs = field.closest(QUESTION_CARD_SELECTOR)?.querySelector("[data-question-tabs]");
+  const tabs = field.closest(QUESTION_FORM_SELECTOR)?.querySelector("[data-question-tabs]");
   if (tabs == null) return 1;
   const pressed = [...tabs.querySelectorAll("button")].findIndex((tab) => tab.getAttribute("aria-pressed") === "true");
   return pressed < 0 ? 1 : pressed + 1;
@@ -7613,7 +7801,7 @@ function questionPosition(field: Element): number {
  * (`CHILD_PROMPT_SELECTOR`) that its panel shows; `null` for none.
  */
 function childCard(prompt: Element): Element | null {
-  return prompt.closest(CHILD_PANEL_SELECTOR)?.querySelector(`:scope > div > ${INLINE_CARD}`) ?? null;
+  return prompt.closest(CHILD_PANEL_SELECTOR)?.querySelector(CHILD_CARD_IN_PANEL) ?? null;
 }
 
 /** The kind of a child thread's card shown in line; `null` for a plugin's card. */

@@ -487,7 +487,7 @@
   { "en": "{label}, descending. Sort ascending", "es": "{label}, descendente. Ordenar de forma ascendente" },
   { "en": "Use {name}+Enter to open in split. Use Escape to return to commands.", "es": "Usa {name}+Intro para abrir en división. Usa Escape para volver a los comandos." },
   { "en": "{label} (Esc)", "es": "{label} (Esc)" },
-  { "en": "{name} tab actions", "es": "Acciones de la pestaña «{name}»" },
+  { "en": "{name} tab actions", "es": "Acciones de la pestaña «{name}»", "place": "panel-tab" },
   { "en": "Thread details: {name}", "es": "Detalles del hilo: {name}" },
   { "en": "Thread: {name}", "es": "Hilo: {name}" },
   { "en": "{n}+ results", "es": "{n}+ resultados" },
