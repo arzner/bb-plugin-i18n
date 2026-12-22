@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Couldn't cancel the scheduled bb update. | 無法取消已排程的 bb 更新。 | index (text) | `src/bb-0.51-02.json` |
+| Couldn't change automatic bb updates. | 無法變更 bb 自動更新設定。 | index (text) | `src/bb-0.51-02.json` |
+| Couldn't check for updates | 無法檢查更新 | SettingsView (text) | `src/bb-0.51-02.json` |
+| Couldn't check npm for a newer release. | 無法在 npm 上檢查較新的版本。 | SettingsView (text) | `src/bb-0.51-02.json` |
 | Couldn't check this agent | 無法檢查此代理程式 | OnboardingFirstRun (unknown) | `src/bb-0.51-02.json` |
 | Couldn't check this thread's pull request | 無法檢查此對話的 Pull Request | plugin tasks (title) | `src/bb-0.51-08.json` |
 | Couldn't copy upgrade command | 無法複製升級命令 | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
@@ -394,6 +398,9 @@
 | Enter a variable name. | 請輸入變數名稱。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | 請輸入整數。 | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter 新增追問，在代理程式停止後執行。Command+Enter（Windows 和 Linux 上為 Ctrl+Enter）引導目前執行。 | SettingsView (description) | `src/bb-0.51-02.json` |
+| Enter an absolute path to the project folder. | 輸入專案資料夾的絕對路徑。 |  | `src/bb-0.52-templates.json` |
+| Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo. | 輸入專案資料夾的 Windows 絕對路徑，例如 C:\\Users\\me\\repo。 |  | `src/bb-0.52-templates.json` |
+| Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/... | 輸入專案資料夾的 WSL 絕對路徑，例如 /home/me/repo 或 /mnt/c/... |  | `src/bb-0.52-templates.json` |
 | Enter Anthropic API key | 輸入 Anthropic API 金鑰 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare account ID | 輸入 Cloudflare 帳號 ID | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare AI Gateway ID | 輸入 Cloudflare AI Gateway ID | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -544,11 +551,13 @@
 | Failed to delete skill. | 無法刪除技能。 | plugin skills (text) | `src/bb-0.51-02.json` |
 | Failed to delete thread. | 無法刪除對話。 | index (errorMessage, text) | `src/bb-0.51-02.json` |
 | Failed to delete threads. | 無法刪除對話。 | index (text) | `src/bb-0.51-02.json` |
+| Failed to disable plugin | 停用外掛失敗 |  | `src/bb-0.52-templates.json` |
 | Failed to edit | 編輯失敗 |  | `core.json` |
 | Failed to edit message | 無法編輯訊息 | index (text) | `src/bb-0.51-02.json` |
 | Failed to edit queued message | 無法編輯已排入佇列的訊息 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-02.json` |
 | Failed to edit the message | 無法編輯訊息 | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
 | Failed to edit the message. | 無法編輯訊息。 | thread-and-compose (errorMessage) | `src/bb-0.51-03.json` |
+| Failed to enable plugin | 啟用外掛失敗 |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | 無法結束計畫模式。 | thread-detail (failureMessage) | `src/bb-0.51-03.json` |
 | Failed to fetch | 無法取得 |  | `src/bb-0.52-05.json` |
 | Failed to fork thread. | 無法分叉對話。 | thread-detail (fallbackMessage) | `src/bb-0.51-03.json` |
@@ -1003,14 +1012,5 @@
 | Install a compatible version. | 請安裝相容的版本。 | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | 安裝 bb CLI 技能 | SettingsView (text) | `src/bb-0.51-03.json` |
 | Install date unavailable | 安裝日期無法使用 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from | 安裝來源 | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install from npm, a Git repository, or a local path. | 從 npm、Git 存放庫或本機路徑安裝。 | ToolsView (text) | `src/bb-0.51-03.json` |
-| Install from source | 從來源安裝 | ToolsView (label) | `src/bb-0.51-03.json` |
-| Install link copied | 已複製安裝連結 | plugin connect (successMessage) | `src/bb-0.52-04.json` |
-| Install Tailscale | 安裝 Tailscale | plugin tailscale (title) | `src/bb-0.51-09.json` |
-| Install Tailscale on the machine running this bb server, then sign in. | 在執行此 bb 伺服器的機器上安裝 Tailscale，然後登入。 | plugin tailscale (body) | `src/bb-0.51-09.json` |
-| Install Tailscale on this server's machine to reach bb over your tailnet | 在此伺服器所在的機器上安裝 Tailscale，即可透過 tailnet 連線到 bb | plugin tailscale (message) | `src/bb-0.51-11.json` |
-| Install the bb app on your phone: | 在手機上安裝 bb 應用程式： | plugin connect (text) | `src/bb-0.52-04.json` |
-| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | 安裝 bb CLI 以便在 bb 之外使用。你可以在任何終端機中控制 bb，bb 之外的代理程式（例如 Claude Code 或 Codex）也可以。bb 中的對話已內建它。 | SettingsView (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

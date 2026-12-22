@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Some plugins did not start | 部分插件未能启动 | index (text) | `src/bb-0.51-06.json` |
+| Some terminal output was unavailable after reconnect | 重新连接后，部分终端输出不可用 | ThreadTerminalView (text) | `src/bb-0.51-14.json` |
+| Some threads are limited by a parent thread | 部分对话受父对话限制 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Some ticked models are in no catalogue seen here. They will be saved by name only. | 部分已勾选的模型不在此处已知的任何目录中，将只按名称保存。 |  | `src/bb-0.51-04.json` |
+| Something went wrong. Please close this window and try again. | 出了点问题。请关闭此窗口后重试。 | index (message) | `src/bb-0.51-06.json` |
+| Something went wrong. Try again. | 出了点问题，请重试。 |  | `src/bb-0.51-04.json` |
+| Sonnet 7 day | Sonnet 7 天 | plugin account-pool (sonnet) | `src/bb-0.51-04.json` |
+| Soothing pastel — Latte light, Mocha dark | 舒缓的柔和色调 — Latte 浅色，Mocha 深色 | index (description) | `src/bb-0.51-06.json` |
+| Sort | 排序 | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-14.json` |
+| Sort by | 排序方式 | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-14.json` |
+| Sort field for the chronological organization. | 按时间顺序整理时使用的排序字段。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
+| Sort order for the chronological sidebar organization. | 侧边栏按时间整理时的排序方式。 | index (text) | `src/bb-0.51-06.json` |
+| Sort tasks | 排序任务 | plugin tasks (mobileTitle) | `src/bb-0.51-11.json` |
+| Sort: Automation name, ascending | 排序：自动化名称，升序 |  | `src/bb-0.51-04.json` |
+| Sort: Plugin name, ascending | 排序：插件名称，升序 |  | `src/bb-0.51-04.json` |
+| Source | 来源 | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-14.json` |
 | Source access denied. Check repository permissions. | 无权访问来源。请检查仓库权限。 | ToolsView (text) | `src/bb-0.51-14.json` |
 | Source actions | 源操作 |  | `src/bb-0.51-04.json` |
 | Source checkout | 源工作副本 | SettingsView (text) | `src/bb-0.51-13.json` |
@@ -231,6 +247,8 @@
 | Terminals unavailable. | 终端不可用。 |  | `src/bb-0.51-04.json` |
 | Test | 测试 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-13.json` |
 | Test \& add | 测试并添加 |  | `src/bb-0.51-04.json` |
+| Test commit messages | 测试提交信息 |  | `src/bb-0.52-templates.json` |
+| Test thread titles | 测试对话标题 |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | 已测试 MCP 连接 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight 会安装 bb 应用的新版本。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | 正在测试 MCP 连接 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -432,6 +450,7 @@
 | This composer is not ready yet. | 此输入框尚未就绪。 | thread-and-compose (text) | `src/bb-0.51-08.json` |
 | This composer isn't on screen. | 此输入框不在屏幕上。 | plugin-frontend (text) | `src/bb-0.51-08.json` |
 | This computer | 此计算机 | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | 这台电脑是你的 bb 服务器。添加连接到它并运行智能体的笔记本电脑或云端机器。可随时在“设置 \> 机器”中管理机器。 |  | `src/bb-0.52-templates.json` |
 | This connection method is not installed. Choose another method above. | 此连接方式未安装，请在上方选择其他方式。 |  | `src/bb-0.51-05.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | 这会删除该账号的机密文件。当池中没有其他可用账号时，对话将回退到其机器的登录。 | plugin account-pool (text) | `src/bb-0.51-05.json` |
 | This desktop app | 此桌面应用 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
@@ -989,24 +1008,5 @@
 | Web Push Notify settings | Web Push Notify 设置 |  | `src/bb-0.51-05.json` |
 | web search | 网页搜索 |  | `core.json` |
 | Weekly | 每周 | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.51-09.json` |
-| Weekly limit | 每周限额 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
-| Weekly usage | 每周用量 |  | `core.json` |
-| What bb collects, what stays on your own machines, and what bb connect can see. | bb 收集哪些数据、哪些数据保留在你自己的机器上，以及 bb connect 能看到什么。 |  | `src/bb-0.51-05.json` |
-| What can bb do, and how can you (my agent) interact with it? Summarize bb's capabilities and how you'd use the bb CLI to work with threads and projects. | bb 能做什么？你（我的智能体）如何与它交互？请总结 bb 的功能，以及你会如何使用 bb CLI 处理对话和项目。 |  | `src/bb-0.51-05.json` |
-| What draws New thread, Plugins, Skills, and plugin pages in the sidebar. | 侧边栏中“新建对话”、插件、技能和插件页面由谁绘制。 | PluginChoiceSettings (description) | `src/bb-0.51-11.json` |
-| What Enter does in the prompt box while the thread runs. | 对话运行时在输入框中按 Enter 的作用。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| What is thread storage? | 什么是对话存储？ | plugin storage-retention (aria-label, text) | `src/bb-0.51-10.json` |
-| What new threads in this project start with. bb remembers the last options you used here. | 此项目中新对话的初始设置。bb 会记住你在这里最后使用的选项。 | ProjectDetailSettingsView (text) | `src/bb-0.51-11.json` |
-| What should change? | 需要改什么？ | plugin agent-annotations (text) | `src/bb-0.51-08.json` |
-| What the relay can see. | 中继能看到什么。 |  | `src/bb-0.51-05.json` |
-| What we do not do | 我们不做的事 |  | `src/bb-0.51-05.json` |
-| What you can build with bb plugins | 你可以用 bb 插件构建什么 | ToolsView (ariaLabel) | `src/bb-0.51-14.json` |
-| What's new | 新功能 |  | `src/bb-0.51-05.json` |
-| What's new in bb | bb 新功能 | SettingsView (text) | `src/bb-0.51-13.json` |
-| When | 时间 | QueuedMessagesList, plugin scheduled-send (text) | `src/bb-0.51-12.json` |
-| When a machine's connection to the server drops for under 30 seconds, it picks up where it left off instead of reconnecting from scratch, so its terminals and running requests carry on. Applies from the next drop. | 当机器与服务器的连接中断不到 30 秒时，它会从中断处继续，而不是从头重新连接，因此其终端和正在进行的请求会继续运行。从下一次中断开始生效。 |  | `src/bb-0.51-05.json` |
-| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn a provider off to keep every step of its finished turns visible. | 轮次结束时，将其工作折叠为一行“Worked for”，并保持最终回答可见。对某个提供商关闭此项，可保持其已完成轮次的每个步骤都可见。 |  | `src/bb-0.51-05.json` |
-| When a turn finishes, fold its work into one Worked for row and keep the final answer visible. Turn off collapsing to keep every step of a finished turn visible. | 轮次结束后，将其工作折叠为一行“已工作”，并保持最终回答可见。关闭折叠可让已完成轮次的每一步都保持可见。 | SettingsView (text) | `src/bb-0.51-13.json` |
-| When an idle thread holds at least 100k tokens and its prompt cache has expired, the composer offers to compact before your next send. Works with supported providers (e.g. Claude Code, Pi). | 当空闲对话至少占用 100k 个 token 且其提示词缓存已过期时，输入框会在你下次发送前提议先压缩。适用于受支持的提供商（例如 Claude Code、Pi）。 | SettingsView (description) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

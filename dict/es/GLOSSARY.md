@@ -1000,3 +1000,16 @@ again." after the link "Get a new code" of a rejected pairing.
 | &lt;time&gt; elapsed / &lt;time&gt; total (a run's time in the plugin's panel, bb's "1m 34s" as written) | «1m 34s de ejecución» while it runs (no agreement with the time), «1m 34s en total» once it is over |
 | not started (a phase's count before its first agent) | «sin empezar», lowercase as bb writes it; bb's capitalized «Sin empezar» elsewhere |
 | a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase with agents, is «Otro trabajo» |
+
+## Settings, the Plugins page, machines, the server's move (#273)
+
+| English | es |
+|---|---|
+| cookies (the BB browser's import, with a count) | «{n} cookie|{n} cookies», feminine: «1 cookie importada desde Chrome», «3 omitidas» |
+| old server copy | copia antigua del servidor |
+| switch over / take over (the server's move) | cambiar a, tomar el control: «Todas las máquinas y apps están cambiando a {name}.» |
+| version range | rango de versiones |
+| rolled back | se revirtió: «La actualización a 1.2.0 falló y se revirtió.» |
+| screenshot, avatar | captura de pantalla, avatar |
+| authorization code | código de autorización |
+| log (a provider CLI's setup or update log) | registro de instalación, registro de actualización |

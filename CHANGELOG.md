@@ -3,6 +3,47 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.93 (bb 0.52.0)
+
+- Templates in all nine languages for the labels of Settings, the Plugins
+  page, machines, the server's move and the first-run guide that bb 0.52.0
+  builds around a name or a count (#273, tier 1, part 2): the server's
+  move (its progress, recovery and redirect notices, the old server copy),
+  a machine's settings and its rename and remove dialogs ("Couldn't change
+  the settings for <machine>.", "Revokes <machine>'s access to this
+  server. …"), Settings → Updates (retries, "Updating 2 of 5", "<n> other
+  machines have nothing to update", a provider CLI's log), the cookie
+  import, the bb CLI's install line, the AI services' row description with
+  its test, project variables and the .env import's errors, the project
+  folder and delete dialogs, a renderer's plugin choice, the Plugins page
+  (a plugin's update and rollback, its range offer, its install options,
+  removal and uninstall, its screenshots and avatar, the catalog's
+  category filter) and the first-run guide's sign-in and server line. Names,
+  versions, paths and counts pass through as bb wrote them; bb's own
+  label in a `{label}` slot is translated (a category, a command's name,
+  the AI services' hint, the remove dialog's consequence).
+- Exact entries for the values bb puts in a slot: a plugin's status while
+  its settings are unavailable (starting, error, incompatible, missing), the AI services' test buttons, a plugin's
+  failed switch, "Project name cannot be empty.", "ASAP", and the
+  fallbacks bb writes where a machine's name is missing ("Can't reach this
+  computer. …", "Retrying the update on the requested machine", the
+  project folder dialog's descriptions without a machine, the first-run
+  guide's server line without a name).
+- templates-excluded.json: 201 tier 1 shapes leave "Not looked at yet"
+  (113 covered now, 88 in groups with their reason: an exact entry or a
+  helper's value per template, errors of bb's schemas and of its SDK's
+  thread wait, errors no screen shows, text written into the composer,
+  settings descriptions longer than 240 characters). Labels that wrap a
+  free value in a few common words ("Update <provider> to <version>",
+  "Checking <browser>…", "Starting the server on <machine>…", "Value for
+  <NAME>", "View all <shelf>") stay English in
+  a group of their own until they are read in their places (#375). The
+  other 81 shapes of tier 1 (the composer, the sidebar and bb's toasts,
+  the plugin forms of plugin-frontend, the browser's tab deck) are the
+  next part.
+- Glossaries (cookies, the old server copy, version range, rolled back,
+  screenshot, avatar, authorization code), README ("Known limitations").
+
 ## 0.12.92 (bb 0.52.0)
 
 - A timeline row of one piece keeps an agent's words (#358). The heading

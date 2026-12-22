@@ -1,11 +1,27 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/ja/, build: npm run dict -->
 
-# ja review sheet: page 5 of 5
+# ja review sheet: page 5 of 6
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sign in to Tailscale on the machine running this bb server. | この bb サーバーを実行しているマシンで Tailscale にサインインしてください。 | plugin tailscale (body) | `src/bb-0.51-09.json` |
+| Sign in to this bb | この bb にサインイン | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Sign in to your bb account | bb アカウントにサインイン | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
+| Sign in to your bb account to use bb connect | bb connect を使うには bb アカウントにサインインしてください |  | `src/bb-0.51-11.json` |
+| Sign in with browser (recommended) | ブラウザーでサインイン（推奨） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Sign in with device code (when signing in from another device) | デバイスコードでサインイン（別のデバイスからサインインする場合） | plugin bb-harness (label) | `src/bb-0.52-02.json` |
+| Sign out | サインアウト | SettingsView, plugin bb-account, plugin bb-harness +1 (text) | `src/bb-0.51-09.json` |
+| Sign out of | サインアウト： | plugin bb-harness (text) | `src/bb-0.52-03.json` |
+| Sign out of a connection's server and delete the stored token | 接続先サーバーからサインアウトし、保存されたトークンを削除 | plugin mcp-gateway (summary) | `src/bb-0.52-02.json` |
+| Sign out of your bb account? | bb アカウントからサインアウトしますか？ | plugin bb-account (text) | `src/bb-0.51-09.json` |
+| Sign this bb in to your getbb.app account | この bb を getbb.app のアカウントにサインイン | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Sign-in | サインイン | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
+| Sign-in code | サインインコード | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-09.json` |
+| Sign-in code copied | サインインコードをコピーしました | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Sign-in didn't finish · try again | サインインが完了しませんでした · 再試行 | OnboardingFirstRun (signInFailed) | `src/bb-0.51-05.json` |
+| Sign-in didn't finish. | サインインが完了しませんでした。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-09.json` |
 | Sign-in failed. Try again. | サインインに失敗しました。もう一度お試しください。 | redeem-pairing (text) | `src/bb-0.52-01.json` |
 | Signed in | サインイン済み | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
 | Signed in again to | 再サインインしました： | plugin account-pool (text) | `src/bb-0.52-03.json` |
@@ -234,6 +250,8 @@
 | Terminal received an invalid server message | ターミナルが無効なサーバーメッセージを受信しました | ThreadTerminalView (text) | `src/bb-0.51-05.json` |
 | Terminals | ターミナル | SettingsView (title) | `src/bb-0.51-05.json` |
 | Test | テスト | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-05.json` |
+| Test commit messages | コミットメッセージをテスト |  | `src/bb-0.52-templates.json` |
+| Test thread titles | スレッドタイトルをテスト |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | MCP 接続をテストしました | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight が bb アプリの新しいバージョンをインストールします。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | MCP 接続をテスト中 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -400,6 +418,7 @@
 | This composer is not ready yet. | この入力欄はまだ準備ができていません。 | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | この入力欄は画面に表示されていません。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | このコンピューター | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | このコンピューターが bb サーバーです。ノートPCやクラウドマシンを追加すると、このサーバーに接続してエージェントを実行します。マシンは「設定 \> マシン」でいつでも管理できます。 |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | アカウントのシークレットファイルを削除します。プール内にほかに使えるアカウントがない場合、スレッドはマシンのログインに戻ります。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | This desktop app | このデスクトップアプリ | plugin push-notifications (text) | `src/bb-0.51-09.json` |
 | This device | このデバイス | SettingsSidebar, SettingsView (text, label) | `src/bb-0.51-06.json` |
@@ -989,7 +1008,5 @@
 | ← Issues | ← Issue | plugin github (text) | `src/bb-0.51-09.json` |
 | → compare side by side | → 並べて比較 | ToolsView (text) | `src/bb-0.51-07.json` |
 | → fix thread opened | → 修正用のスレッドを開きました | ToolsView (text) | `src/bb-0.51-07.json` |
-| → rendering first cut | → 初稿をレンダリング中 | ToolsView (text) | `src/bb-0.51-07.json` |
-| ⚡ agent | *kept in English on purpose* | plugin github (text) | `core.json` |
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

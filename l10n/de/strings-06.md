@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sidebar tab groups must map one-to-one to panes | Tab-Gruppen der Seitenleiste müssen eins zu eins den Bereichen zugeordnet sein | ThreadSecondaryPanel (message) | `src/bb-0.50-24.json` |
+| Sidebar thread list | Thread-Liste der Seitenleiste | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.50-21.json` |
+| Sign in | Anmelden | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.50-16.json` |
+| Sign in again | Erneut anmelden | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.50-27.json` |
+| Sign in again from the app | Melde dich in der App erneut an | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Sign in again… | Erneut anmelden… | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Sign in another device | Anderes Gerät anmelden | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
+| Sign in at claude.ai, then paste the code from the final page. | Melde dich bei claude.ai an und füge dann den Code von der letzten Seite ein. | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Sign in other browsers, phones and computers to this bb. | Andere Browser, Handys und Computer bei diesem bb anmelden. | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
+| Sign in to | Anmelden bei | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.50-16.json` |
+| Sign in to bb Connect again… | Erneut bei bb Connect anmelden… | index (unauthorized) | `src/bb-0.51.json` |
+| Sign in to bb Connect… | Bei bb Connect anmelden… | index (no-credential) | `src/bb-0.51.json` |
+| Sign in to Claude | Bei Claude anmelden | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Sign in to Codex | Bei Codex anmelden | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Sign in to link this bb to your getbb.app account. Remote access and hosted services such as title and commit message generation use it. | Melde dich an, um dieses bb mit deinem getbb.app-Konto zu verknüpfen. Fernzugriff und gehostete Dienste wie das Erzeugen von Titeln und Commit-Nachrichten verwenden es. | plugin bb-account (text) | `src/bb-0.50-28.json` |
+| Sign in to Tailscale | Bei Tailscale anmelden | plugin tailscale (title) | `src/bb-0.51.json` |
 | Sign in to Tailscale on the machine running this bb server. | Melde dich auf dem Rechner mit diesem bb-Server bei Tailscale an. | plugin tailscale (body) | `src/bb-0.51.json` |
 | Sign in to this bb | Bei diesem bb anmelden | PairingScreen (text) | `src/bb-0.52-01.json` |
 | Sign in to your bb account | Bei deinem bb-Konto anmelden | plugin bb-account, plugin connect (text) | `src/bb-0.50-28.json` |
@@ -308,6 +324,8 @@
 | Terminals unavailable. | Terminals nicht verfügbar. |  | `src/bb-0.50-14.json` |
 | Test | Testen | SettingsView, plugin mcp-gateway (text) | `src/bb-0.50-21.json` |
 | Test \& add | Testen \& hinzufügen |  | `src/bb-0.50-14.json` |
+| Test commit messages | Commit-Nachrichten testen |  | `src/bb-0.52-templates.json` |
+| Test thread titles | Thread-Titel testen |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | MCP-Verbindung getestet | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight installiert neue Versionen der bb-App. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | Teste MCP-Verbindung | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -511,6 +529,7 @@
 | This composer is not ready yet. | Dieses Eingabefeld ist noch nicht bereit. | thread-and-compose (text) | `src/bb-0.50-17.json` |
 | This composer isn't on screen. | Dieses Eingabefeld ist nicht auf dem Bildschirm. | plugin-frontend (text) | `src/bb-0.50-17.json` |
 | This computer | Dieser Computer | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Dieser Computer ist dein bb-Server. Füge Laptops oder Cloud-Rechner hinzu, die sich mit ihm verbinden und Agents ausführen. Rechner verwaltest du jederzeit unter Einstellungen \> Rechner. |  | `src/bb-0.52-templates.json` |
 | This connection method is not installed. Choose another method above. | Diese Verbindungsart ist nicht installiert. Wähle oben eine andere. |  | `src/bb-0.50-01.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Dadurch wird die Secret-Datei des Kontos gelöscht. Threads greifen auf die Anmeldung ihres Rechners zurück, wenn kein anderes Konto im Pool verfügbar ist. | plugin account-pool (text) | `src/bb-0.50-27.json` |
 | This desktop app | Diese Desktop-App | plugin push-notifications (text) | `src/bb-0.50-32.json` |
@@ -989,24 +1008,5 @@
 | View details for implement | Details zu implement anzeigen |  | `src/bb-0.50-14.json` |
 | View details for prototype | Details zu prototype anzeigen |  | `src/bb-0.50-14.json` |
 | View details for research | Details zu research anzeigen |  | `src/bb-0.50-14.json` |
-| View details for tdd | Details zu tdd anzeigen |  | `src/bb-0.50-14.json` |
-| View details for teach | Details zu teach anzeigen |  | `src/bb-0.50-14.json` |
-| View details for triage | Details zu triage anzeigen |  | `src/bb-0.50-14.json` |
-| View details for wayfinder | Details zu wayfinder anzeigen |  | `src/bb-0.50-14.json` |
-| View details for wizard | Details zu wizard anzeigen |  | `src/bb-0.50-14.json` |
-| View installed plugin | Installiertes Plugin ansehen | ToolsView (label) | `src/bb-0.50-26.json` |
-| View listing | Eintrag ansehen | ToolsView (label) | `src/bb-0.50-26.json` |
-| View log | Protokoll ansehen | SettingsView, root-compose (label, openTooltip) | `src/bb-0.50-21.json` |
-| View on GitHub | Auf GitHub ansehen | SettingsView (openLabel) | `src/bb-0.50-21.json` |
-| view on GitHub ↗ | auf GitHub ansehen ↗ | plugin github (text) | `src/bb-0.50-31.json` |
-| View on X | Auf X ansehen |  | `src/bb-0.50-14.json` |
-| View provider usage in plugin settings and an optional sidebar footer card. | Nutzung der Anbieter in den Plugin-Einstellungen, optional in der Seitenleiste. | marketplace, plugin provider-usage (description, manifest.description) | `src/bb-0.50-27.json` |
-| View review | Review ansehen |  | `src/bb-0.50-14.json` |
-| View the failed bb update | Das fehlgeschlagene bb-Update ansehen | SettingsView (openLabel) | `src/bb-0.50-21.json` |
-| View the source → | Quellcode ansehen → |  | `src/bb-0.50-14.json` |
-| Viewed | Angesehen | plugin git, thread-detail (text) | `src/bb-0.50-18.json` |
-| Viewed files | Angesehene Dateien | plugin git (text) | `src/bb-0.50-30.json` |
-| Viewed image | Bild angesehen | thread-detail (completed) | `src/bb-0.50-36.json` |
-| Viewed image: | Bild angesehen: |  | `src/bb-0.50-24.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

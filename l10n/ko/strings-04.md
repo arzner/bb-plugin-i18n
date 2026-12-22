@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Pick an environment | 환경 선택 | root-compose (label) | `src/bb-0.51-05.json` |
+| Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | 일정 플래그 하나와 실행 모드 하나를 정확히 선택하세요: 에이전트(--prompt) 또는 스크립트(--script 또는 --script-file). --provider와 --model을 생략하면 호출한 스레드, 프로젝트 또는 사용자/공급자 기본값을 이어받습니다. | plugin automations (description) | `src/bb-0.52-02.json` |
+| Pick them. | 직접 선택합니다. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
+| Pin | 고정 | index (label, title) | `src/bb-0.51-05.json` |
+| Pin or unpin the focused thread. | 포커스된 스레드를 고정하거나 고정 해제합니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin or unpin thread | 스레드 고정/고정 해제 | app-command-metadata (text) | `src/bb-0.51-05.json` |
+| Pin thread context | 스레드 컨텍스트 고정 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Pink | 분홍색 | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
+| Pinned | 고정됨 | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
 | Pinned actions | ‘고정됨’ 섹션 작업 |  | `core.json` |
 | Pinned memory | 고정된 메모리 | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 | Pinned threads are never archived, moved to cold storage or deleted. | 고정된 스레드는 보관되거나, 콜드 스토리지로 옮겨지거나, 삭제되지 않습니다. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -126,6 +135,7 @@
 | Project ids whose rows are collapsed. | 행이 접혀 있는 프로젝트 ID입니다. | plugin thread-list (text) | `src/bb-0.51-09.json` |
 | Project information | 프로젝트 정보 | ProjectDetailSettingsView (title) | `src/bb-0.51-05.json` |
 | Project name | 프로젝트 이름 | plugin thread-list (label) | `src/bb-0.51-09.json` |
+| Project name cannot be empty. | 프로젝트 이름은 비워 둘 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Project name: | 프로젝트 이름: | ProjectPathDialog (text) | `src/bb-0.51-05.json` |
 | Project path | 프로젝트 경로 | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.51-05.json` |
 | Project path must be an absolute path. | 프로젝트 경로는 절대 경로여야 합니다. | index (text) | `src/bb-0.51-05.json` |
@@ -487,6 +497,7 @@
 | Retry the uploads below, remove a file to skip it, or skip them all and open the task. | 아래 업로드를 다시 시도하거나, 건너뛸 파일을 제거하거나, 모두 건너뛰고 작업을 여세요. | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Retry turns after transient provider errors and when subscription limits reset. | 일시적인 공급자 오류 후와 구독 한도가 초기화될 때 턴을 다시 시도합니다. | marketplace, plugin provider-retry (description, manifest.description) | `src/bb-0.51-10.json` |
 | Retry update | 업데이트 다시 시도 | MachineRenameDialog, MachineSettingsView, ToolsView (text, label) | `src/bb-0.51-05.json` |
+| Retrying the update on the requested machine | 요청한 머신에서 업데이트를 다시 시도하는 중 |  | `src/bb-0.52-templates.json` |
 | Retrying update… | 업데이트를 다시 시도하는 중… | MachineRenameDialog (label) | `src/bb-0.51-05.json` |
 | Retrying… | 다시 시도하는 중… | MachineSettingsView, SettingsView, plugin-frontend +1 (text) | `src/bb-0.51-05.json` |
 | Return from Settings, Plugins, Skills, or a plugin page with its own sidebar to the app. | 설정, 플러그인, 스킬 또는 자체 사이드바가 있는 플러그인 페이지에서 앱으로 돌아갑니다. | app-command-metadata (text) | `src/bb-0.51-05.json` |
@@ -550,6 +561,7 @@
 | Run the command from a thread, or pass the value with --header or --bearer-stdin. | 스레드에서 명령을 실행하거나 --header 또는 --bearer-stdin으로 값을 전달하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the command with --help for the accepted values. | 허용되는 값은 --help를 붙여 명령을 실행해 확인하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Run the enrollment command shown below | 아래에 표시된 등록 명령을 실행하세요 | server (report.step) | `src/bb-0.52-03.json` |
+| Run this command on the machine to bring it back online. It keeps the machine's projects, environments and history. | 머신에서 이 명령을 실행해 다시 온라인 상태로 만드세요. 머신의 프로젝트, 환경, 기록은 유지됩니다. |  | `src/bb-0.52-templates.json` |
 | Run this command on the machine you want to add. It installs bb and keeps the machine connected to this server. | 추가할 머신에서 이 명령을 실행하세요. bb를 설치하고 머신이 이 서버에 계속 연결되도록 합니다. | AddMachineDialog (text) | `src/bb-0.51-05.json` |
 | Running | 실행 중 | ToolsView, plugin automations, plugin theme-preview +1 (aria-label, text, label) | `src/bb-0.51-05.json` |
 | Running agent | 에이전트 실행 중 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
@@ -811,6 +823,10 @@
 | Setting up workspace... | 작업 영역을 설정하는 중… |  | `src/bb-0.51-06.json` |
 | Setting up... | 설정하는 중… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | 설정 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
+| Settings are unavailable while the plugin is error. | 플러그인에 오류가 있는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is incompatible. | 플러그인이 호환되지 않는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is missing. | 플러그인이 없는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
+| Settings are unavailable while the plugin is starting. | 플러그인이 시작되는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Settings search results | 설정 검색 결과 | SettingsSidebar (aria-label) | `src/bb-0.51-06.json` |
 | Settings… | 설정… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Setup guide | 설정 가이드 | SettingsView, thread-detail (text, label, title) | `src/bb-0.51-06.json` |
@@ -990,21 +1006,5 @@
 | Source access denied. Check repository permissions. | 소스 액세스가 거부되었습니다. 리포지토리 권한을 확인하세요. | ToolsView (text) | `src/bb-0.51-06.json` |
 | Source checkout | 소스 작업 사본 | SettingsView (text) | `src/bb-0.51-06.json` |
 | Source checkout could not be determined | 소스 작업 사본을 확인할 수 없습니다 | plugin storage-retention (description) | `src/bb-0.51-10.json` |
-| Source checkout path | 소스 작업 사본 경로 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
-| Source code | 소스 코드 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
-| Source code, issues, and releases for the bb project. | bb 프로젝트의 소스 코드, 이슈, 릴리스입니다. | SettingsView (description) | `src/bb-0.51-06.json` |
-| Source files in the file preview and plugin views. | 파일 미리 보기와 플러그인 보기에 표시되는 소스 파일입니다. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
-| Source not found. Check the marketplace listing. | 소스를 찾을 수 없습니다. 마켓플레이스 등록 정보를 확인하세요. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Source profile | 원본 프로필 | SettingsView (aria-label) | `src/bb-0.51-06.json` |
-| Source unavailable. Try again. | 소스를 사용할 수 없습니다. 다시 시도하세요. | ToolsView (text) | `src/bb-0.51-06.json` |
-| Spawned agent | 에이전트 생성함 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
-| Spawning agent | 에이전트 생성 중 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
-| Spawns a new worktree | 새 워크트리 생성 | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
-| Speak to check your microphone. | 마이크를 확인하려면 말해 보세요. | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
-| Specific hosts | 특정 호스트 | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
-| Speed | 속도 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
-| Spend control | 지출 관리 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
-| Split | 분할 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
-| Split bottom | 아래쪽으로 분할 |  | `src/bb-0.52-templates.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

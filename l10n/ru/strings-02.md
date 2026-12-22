@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Close voice preferences | Закрыть настройки голоса | plugin-frontend (aria-label) | `src/bb-0.50.json` |
+| CLOSED | ЗАКРЫТ | plugin github (closed) | `src/bb-0.50-plugins.json` |
+| Closed | Закрыт | plugin github-pr-status, plugin github, plugin tasks (text, label) | `src/wave2-08.json` |
+| Closed | Закрыта<br>*only as the word of bb's markup "github-issue-state-choice"* | the GitHub plugin: the choice "Closed" of an issue's state in the menu of the list's state button and in the select on an issue's page, the issue's state like the button's "closed" (github-issue-state) (#235) | `context.json` |
+| closed | закрыт<br>*only as the word of bb's markup "github-pr-state"* | the GitHub plugin: a pull request's state badge (#221); the search suggestion is:closed stays as bb wrote it | `context.json` |
+| closed | закрыта<br>*only as the word of bb's markup "github-issue-state"* | the GitHub plugin: an issue's state in the list of issues, on the button that opens the menu to change it (#221) | `context.json` |
+| Closed agent | Агент закрыт | plugin provider-codex (completed) | `src/bb-0.50-plugins.json` |
 | Closed Pull Request | Закрытый пул-реквест |  | `src/batch2.json` |
 | Closing agent | Закрывает агента | plugin provider-codex (pending) | `src/bb-0.50-plugins.json` |
 | Cloud | Облако | index, plugin-ui, plugin server-switcher (account, cloud, cloud-and-remote) | `src/bb-0.52-02.json` |
@@ -828,6 +835,9 @@
 | Enter a variable name. | Введи имя переменной. | ProjectsSettingsSection (text) | `src/bb-0.50.json` |
 | Enter a whole number. | Введи целое число. | plugin-frontend (text) | `src/bb-0.50-plugins.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter добавляет уточнение — оно запустится, когда агент остановится. Command+Enter (Ctrl+Enter в Windows и Linux) направляет текущий запуск. | SettingsView (description) | `src/bb-0.50.json` |
+| Enter an absolute path to the project folder. | Введи абсолютный путь к папке проекта. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo. | Введи абсолютный путь Windows к папке проекта, например C:\\Users\\me\\repo. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/... | Введи абсолютный путь WSL к папке проекта, например /home/me/repo или /mnt/c/... |  | `src/bb-0.52-templates.json` |
 | Enter Anthropic API key | Введи API-ключ Anthropic | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare account ID | Введи ID аккаунта Cloudflare | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare AI Gateway ID | Введи ID Cloudflare AI Gateway | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -1005,12 +1015,5 @@
 | Failed to delete | Не удалось удалить |  | `core.json` |
 | Failed to delete plugin | Не удалось удалить плагин |  | `src/wave2-08.json` |
 | Failed to delete queued message | Не удалось удалить сообщение из очереди | plugin-sdk-thread-members (fallbackMessage) | `src/wave2-08.json` |
-| Failed to delete queued message. | Не удалось удалить сообщение из очереди. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
-| Failed to delete skill. | Не удалось удалить навык. | plugin skills (text) | `src/wave2-08.json` |
-| Failed to delete thread. | Не удалось удалить тред. | index (errorMessage, text) | `src/wave2-08.json` |
-| Failed to delete threads. | Не удалось удалить треды. | index (text) | `src/bb-0.50.json` |
-| Failed to edit | Не удалось изменить |  | `core.json` |
-| Failed to edit message | Не удалось изменить сообщение | index (text) | `src/wave2-08.json` |
-| Failed to edit queued message | Не удалось изменить сообщение в очереди | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

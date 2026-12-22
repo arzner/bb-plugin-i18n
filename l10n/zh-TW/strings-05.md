@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Source checkout path | 來源工作副本路徑 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Source code | 原始碼 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
+| Source code, issues, and releases for the bb project. | bb 專案的原始碼、Issue 和版本。 | SettingsView (description) | `src/bb-0.51-06.json` |
+| Source files in the file preview and plugin views. | 檔案預覽和外掛檢視中的原始檔。 | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
+| Source not found. Check the marketplace listing. | 找不到來源。請檢查外掛市集中的項目。 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Source profile | 來源設定檔 | SettingsView (aria-label) | `src/bb-0.51-06.json` |
+| Source unavailable. Try again. | 來源無法使用，請重試。 | ToolsView (text) | `src/bb-0.51-06.json` |
+| Spawned agent | 已建立代理程式 | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Spawning agent | 正在建立代理程式 | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Spawns a new worktree | 建立一個新工作樹 | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
+| Speak to check your microphone. | 說話以檢查你的麥克風。 | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
+| Specific hosts | 指定主機 | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
+| Speed | 速度 | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
+| Spend control | 支出控制 | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Split | 分欄檢視 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
+| Split bottom | 向下分割 |  | `src/bb-0.52-templates.json` |
 | Split left | 向左分割 |  | `src/bb-0.52-templates.json` |
 | Split right | 向右分割 |  | `src/bb-0.52-templates.json` |
 | Split sizes must match its child count | 分割畫面尺寸數量必須與其子項數量一致 | index (message) | `src/bb-0.51-06.json` |
@@ -173,6 +189,8 @@
 | Terminal received an invalid server message | 終端機收到了無效的伺服器訊息 | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
 | Terminals | 終端機 | SettingsView (title) | `src/bb-0.51-06.json` |
 | Test | 測試 | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
+| Test commit messages | 測試提交訊息 |  | `src/bb-0.52-templates.json` |
+| Test thread titles | 測試對話標題 |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | 已測試 MCP 連線 | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight 會安裝 bb 應用程式的新版本。 | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | 正在測試 MCP 連線 | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -339,6 +357,7 @@
 | This composer is not ready yet. | 此輸入框尚未就緒。 | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | 此輸入框不在螢幕上。 | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | 此電腦 | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | 這台電腦是你的 bb 伺服器。新增連線到它並執行代理程式的筆電或雲端機器。可隨時在「設定 \> 機器」中管理機器。 |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | 這會刪除該帳號的機密檔案。池中沒有其他可用帳號時，對話會改用其機器的登入。 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | This desktop app | 此桌面應用程式 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | This device | 此裝置 | SettingsSidebar, SettingsView (text, label) | `src/bb-0.51-06.json` |

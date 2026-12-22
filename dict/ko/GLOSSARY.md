@@ -1005,3 +1005,16 @@ again." after the link "Get a new code" of a rejected pairing.
 | &lt;time&gt; elapsed / &lt;time&gt; total (a run's time in the plugin's panel, bb's "1m 34s" as written) | 1m 34s 경과 while it runs, 1m 34s 소요 once it is over |
 | not started (a phase's count before its first agent) | 시작되지 않음 |
 | a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase with agents, is 기타 작업 |
+
+## Settings, the Plugins page, machines, the server's move (#273)
+
+| English | ko |
+|---|---|
+| cookies (the BB browser's import, with a count) | 쿠키 {n}개: “쿠키 {n}개 가져오기”, “{n}개 건너뜀” |
+| old server copy | 이전 서버 사본 |
+| switch over / take over (the server's move) | 전환, 넘겨받다; a machine's name takes 머신 before a particle: “{name} 머신으로의 전환” |
+| version range | 버전 범위 |
+| rolled back | 롤백: “1.2.0 버전으로 업데이트하지 못해 롤백했습니다.” |
+| screenshot, avatar | 스크린샷, 아바타 |
+| authorization code | 인증 코드 |
+| log (a provider CLI's setup or update log) | 설정 로그, 업데이트 로그 |

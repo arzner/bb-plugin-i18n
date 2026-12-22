@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Message | Nachricht | ThreadOutline (text) | `src/bb-0.50-23.json` |
+| Message actions | Nachrichtenaktionen | plugin plugin-api-docs, thread-detail (aria-label, mobileTitle, title) | `src/bb-0.50-18.json` |
+| Message from | Nachricht von | thread-detail (text) | `src/bb-0.50-23.json` |
+| Message from Agent | Nachricht vom Agent |  | `src/bb-0.50-09.json` |
+| Message link copied | Nachrichtenlink kopiert | thread-detail (text) | `src/bb-0.50-23.json` |
+| Message metadata | Metadaten der Nachricht | plugin plugin-api-docs, thread-detail (text, title) | `src/bb-0.50-18.json` |
+| Message not found | Nachricht nicht gefunden | thread-detail (text) | `src/bb-0.50-23.json` |
+| Message queue edge cases: | Randfälle der Nachrichten-Warteschlange: |  | `src/bb-0.50-09.json` |
+| Message this thread | Diesem Thread schreiben |  | `src/bb-0.50-09.json` |
 | Messaged agent | Nachricht an Agent gesendet | plugin provider-claude-code, plugin provider-codex (completed) | `src/bb-0.50-36.json` |
 | Messages | Nachrichten |  | `src/claude-code-context.json` |
 | Messages above send together | Die Nachrichten oben werden zusammen gesendet | QueuedMessagesList (aria-label, text) | `src/bb-0.50-19.json` |
@@ -966,6 +975,7 @@
 | Project ids whose rows are collapsed. | IDs der Projekte, deren Zeilen eingeklappt sind. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Project information | Projektinformationen | ProjectDetailSettingsView (title) | `src/bb-0.50-18.json` |
 | Project name | Projektname | plugin thread-list (label) | `src/bb-0.50-35.json` |
+| Project name cannot be empty. | Der Projektname darf nicht leer sein. |  | `src/bb-0.52-templates.json` |
 | Project name: | Projektname: | ProjectPathDialog (text) | `src/bb-0.50-18.json` |
 | Project path | Projektpfad | ProjectPathDialog, RemotePathBrowser (aria-label) | `src/bb-0.50-18.json` |
 | Project path must be an absolute path. | Der Projektpfad muss ein absoluter Pfad sein. | index (text) | `src/bb-0.50-03.json` |
@@ -1003,15 +1013,5 @@
 | Protocol era to speak: auto probes the server, modern is 2026-07-28, legacy is 2025-11-25 and older | Protokollgeneration: auto prüft den Server, modern ist 2026-07-28, legacy ist 2025-11-25 und älter | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Prototyping lab | Prototyping-Labor | thread-detail (title) | `src/bb-0.50-25.json` |
 | Provider | Anbieter | ProjectDetailSettingsView, index, plugin account-pool +19 (text, label) | `src/bb-0.50-18.json` |
-| Provider authorization failed | Autorisierung beim Anbieter fehlgeschlagen |  | `src/bb-0.50-11.json` |
-| Provider billing issue | Abrechnungsproblem beim Anbieter |  | `src/bb-0.50-11.json` |
-| Provider budget exceeded | Budget des Anbieters überschritten |  | `src/bb-0.50-11.json` |
-| Provider CLI install did not finish | Installation der Anbieter-CLI wurde nicht abgeschlossen | index, root-compose (text) | `src/bb-0.50-03.json` |
-| Provider CLIs | Anbieter-CLIs | MachineSettingsView, SettingsView, thread-detail (text, title) | `src/bb-0.50-15.json` |
-| Provider connection failed | Verbindung zum Anbieter fehlgeschlagen |  | `src/bb-0.50-11.json` |
-| Provider error | Fehler des Anbieters | plugin provider-acp, plugin provider-claude-code, plugin provider-codex +1 (message) | `src/bb-0.50-36.json` |
-| Provider error (error) | Anbieterfehler (Fehler) |  | `src/bb-0.50-11.json` |
-| Provider failed after too many attempts | Anbieter nach zu vielen Versuchen fehlgeschlagen |  | `src/bb-0.50-11.json` |
-| Provider icon | Anbietersymbol |  | `src/bb-0.50-11.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

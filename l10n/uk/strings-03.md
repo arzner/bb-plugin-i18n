@@ -6,6 +6,15 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Install from source | Встановити з вихідного коду | ToolsView (label) | `src/bb-0.51-03.json` |
+| Install link copied | Посилання на встановлення скопійовано | plugin connect (successMessage) | `src/bb-0.52-04.json` |
+| Install Tailscale | Встановити Tailscale | plugin tailscale (title) | `src/bb-0.51-09.json` |
+| Install Tailscale on the machine running this bb server, then sign in. | Встанови Tailscale на машині, де працює цей сервер bb, а потім увійди. | plugin tailscale (body) | `src/bb-0.51-09.json` |
+| Install Tailscale on this server's machine to reach bb over your tailnet | Встанови Tailscale на машині цього сервера, щоб дістатися до bb через tailnet | plugin tailscale (message) | `src/bb-0.51-11.json` |
+| Install the bb app on your phone: | Встанови застосунок bb на телефон: | plugin connect (text) | `src/bb-0.52-04.json` |
+| Install the bb CLI for use outside bb. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. Threads in bb already have it. | Встанови bb CLI, щоб користуватися ним поза bb. Ти зможеш керувати bb з будь-якого термінала, як і агенти поза bb, наприклад Claude Code чи Codex. Треди в bb уже мають його. | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install them into \~/.agents/skills and \~/.claude/skills so agents outside bb can use the bb CLI. | Встанови їх у \~/.agents/skills і \~/.claude/skills, щоб агенти поза bb могли користуватися bb CLI. | SettingsView (text) | `src/bb-0.51-03.json` |
+| Install this plugin, bundled with BB. | Встанови цей плагін, що постачається разом із BB. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Installed | Встановлено | MachineSettingsView, SettingsView, ToolsView +2 (installed, label, labelBadge +2) | `src/bb-0.51-03.json` |
 | Installed by | Ким встановлено | ToolsView (label) | `src/bb-0.52-01.json` |
 | Installed plugins | Встановлені плагіни | index (label) | `src/bb-0.51-03.json` |
@@ -1007,14 +1016,5 @@
 | Pick a time within the next year. | Вибери час у межах наступного року. | QueuedMessagesList, plugin scheduled-send (message) | `src/bb-0.51-05.json` |
 | Pick an environment | Вибери середовище | root-compose (label) | `src/bb-0.51-05.json` |
 | Pick exactly one schedule flag and one execution mode: agent (--prompt) or script (--script or --script-file). Omitted --provider and --model inherit the calling thread, project, or user/provider defaults. | Вибери рівно один прапорець розкладу й один режим виконання: агент (--prompt) або скрипт (--script чи --script-file). Без --provider і --model успадковуються значення треду, що викликає, проєкту або користувача й провайдера. | plugin automations (description) | `src/bb-0.52-02.json` |
-| Pick them. | Вибери їх. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
-| Pin | Закріпити | index (label, title) | `src/bb-0.51-05.json` |
-| Pin or unpin the focused thread. | Закріпити або відкріпити тред у фокусі. | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Pin or unpin thread | Закріпити або відкріпити тред | app-command-metadata (text) | `src/bb-0.51-05.json` |
-| Pin thread context | Закріпити контекст треду | thread-detail (text) | `src/bb-0.51-05.json` |
-| Pink | Рожевий | SettingsView, plugin tasks (label, pink) | `src/bb-0.51-05.json` |
-| Pinned | Закріплені | plugin memory, plugin plugin-api-docs, plugin thread-list (text, label) | `src/bb-0.51-09.json` |
-| Pinned actions | Дії з розділом «Закріплені» |  | `core.json` |
-| Pinned memory | Закріплений спогад | plugin memory (aria-label) | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

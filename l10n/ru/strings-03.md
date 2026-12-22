@@ -6,8 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to delete queued message. | Не удалось удалить сообщение из очереди. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
+| Failed to delete skill. | Не удалось удалить навык. | plugin skills (text) | `src/wave2-08.json` |
+| Failed to delete thread. | Не удалось удалить тред. | index (errorMessage, text) | `src/wave2-08.json` |
+| Failed to delete threads. | Не удалось удалить треды. | index (text) | `src/bb-0.50.json` |
+| Failed to disable plugin | Не удалось отключить плагин |  | `src/bb-0.52-templates.json` |
+| Failed to edit | Не удалось изменить |  | `core.json` |
+| Failed to edit message | Не удалось изменить сообщение | index (text) | `src/wave2-08.json` |
+| Failed to edit queued message | Не удалось изменить сообщение в очереди | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50.json` |
 | Failed to edit the message | Не удалось изменить сообщение | thread-detail (fallbackMessage) | `src/wave2-08.json` |
 | Failed to edit the message. | Не удалось изменить сообщение. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
+| Failed to enable plugin | Не удалось включить плагин |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | Не удалось выйти из режима плана. | thread-detail (failureMessage) | `src/wave2-08.json` |
 | Failed to fetch | Не удалось загрузить |  | `src/wave5.json` |
 | Failed to fork thread. | Не удалось форкнуть тред. | thread-detail (fallbackMessage) | `src/bb-0.50.json` |
@@ -1000,14 +1009,5 @@
 | Machines learn every route in Settings → Machines (such as bb connect, Tailscale, the local network or your own address) and connect over the highest one in your order that answers. Adds Settings → Devices, where you sign in other browsers, phones and computers and can require sign-in, which the Local network route needs. Turning this off also turns off Require sign-in. | Машины узнают все маршруты из «Настройки» → «Машины» (например, bb connect, Tailscale, локальная сеть или свой адрес) и подключаются по первому отвечающему в твоём порядке. Добавляет «Настройки» → «Устройства», где можно выполнить вход в других браузерах, на телефонах и компьютерах и сделать вход обязательным, что нужно маршруту через локальную сеть. Выключение этого параметра выключает и «Требовать вход». | SettingsView (description) | `src/bb-0.52-01.json` |
 | Machines offline | Машины не в сети | sidebar-update-preferences (text) | `src/bb-0.50.json` |
 | macOS or Linux | macOS или Linux | AddMachineDialog (label) | `src/bb-0.50.json` |
-| Main | Основное | plugin-frontend (aria-label) | `src/bb-0.50.json` |
-| Make bb yours | Настрой bb под себя | OnboardingFirstRun (title) | `src/bb-0.50.json` |
-| Make default | Сделать основным | plugin bb-harness (text) | `src/batch3.json` |
-| Make prompt box larger | Увеличить поле ввода |  | `core.json` |
-| Make prompt box smaller | Уменьшить поле ввода |  | `core.json` |
-| Make sure no agent is still working in them. This can’t be undone. | Убедись, что в них не работает ни один агент. Это нельзя отменить. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
-| Make the selected BB guide skills available to agents. | Сделать выбранные навыки BB guide доступными агентам. | plugin bb-guide (description) | `src/bb-0.50-plugins.json` |
-| makeAttachmentsConfig(), \[\]); const history = useMemo | *same as English* |  | `src/wave2-12.json` |
-| Making a code… | Создание кода… | SettingsView (text) | `src/bb-0.52-01.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Collapse parent thread | 收起父对话 | thread-detail (collapseLabel) | `src/bb-0.51-13.json` |
+| Collapse Personal section | 收起“个人”分区 |  | `core.json` |
+| Collapse Pinned section | 收起“已置顶”分区 |  | `core.json` |
+| Collapse prompt box | 收起提示词框 | plugin composer (aria-label) | `src/bb-0.51-08.json` |
 | Collapse provider usage | 收起提供商用量 | plugin provider-usage (aria-label) | `src/bb-0.51-10.json` |
 | Collapse queued messages | 收起排队的消息 | QueuedMessagesList (label) | `src/bb-0.51-12.json` |
 | Collapse thread is archived | 收起“对话已归档” |  | `src/bb-0.52-templates.json` |
@@ -747,6 +751,9 @@
 | Enter a variable name. | 请输入变量名。 | ProjectsSettingsSection (text) | `src/bb-0.51-12.json` |
 | Enter a whole number. | 请输入整数。 | plugin-frontend (text) | `src/bb-0.51-07.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter 添加追问，在智能体停止后运行。Command+Enter（Windows 和 Linux 上为 Ctrl+Enter）引导当前运行。 | SettingsView (description) | `src/bb-0.51-12.json` |
+| Enter an absolute path to the project folder. | 输入项目文件夹的绝对路径。 |  | `src/bb-0.52-templates.json` |
+| Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo. | 输入项目文件夹的 Windows 绝对路径，例如 C:\\Users\\me\\repo。 |  | `src/bb-0.52-templates.json` |
+| Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/... | 输入项目文件夹的 WSL 绝对路径，例如 /home/me/repo 或 /mnt/c/... |  | `src/bb-0.52-templates.json` |
 | Enter Anthropic API key | 输入 Anthropic API 密钥 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare account ID | 输入 Cloudflare 账号 ID | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare AI Gateway ID | 输入 Cloudflare AI Gateway ID | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -924,11 +931,13 @@
 | Failed to delete skill. | 无法删除技能。 | plugin skills (text) | `src/bb-0.51-14.json` |
 | Failed to delete thread. | 无法删除对话。 | index (errorMessage, text) | `src/bb-0.51-06.json` |
 | Failed to delete threads. | 无法删除对话。 | index (text) | `src/bb-0.51-06.json` |
+| Failed to disable plugin | 停用插件失败 |  | `src/bb-0.52-templates.json` |
 | Failed to edit | 编辑失败 |  | `core.json` |
 | Failed to edit message | 无法编辑消息 | index (text) | `src/bb-0.51-06.json` |
 | Failed to edit queued message | 无法编辑排队的消息 | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.51-13.json` |
 | Failed to edit the message | 无法编辑消息 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
 | Failed to edit the message. | 无法编辑消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
+| Failed to enable plugin | 启用插件失败 |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | 无法退出计划模式。 | thread-detail (failureMessage) | `src/bb-0.51-13.json` |
 | Failed to fetch | 获取失败 |  | `src/bb-0.51-02.json` |
 | Failed to fork thread. | 无法分叉对话。 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
@@ -1002,14 +1011,5 @@
 | Failed to run environment action. | 无法运行环境操作。 |  | `src/bb-0.51-02.json` |
 | Failed to send message | 无法发送消息 | index, thread-detail (fallbackMessage, text) | `src/bb-0.51-06.json` |
 | Failed to send message. | 无法发送消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to send queued message | 无法发送排队消息 | index, plugin-sdk-thread-members (fallbackMessage, text) | `src/bb-0.51-06.json` |
-| Failed to send queued message. | 无法发送排队的消息。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to start git action | 无法启动 Git 操作 | plugin git (text) | `src/bb-0.51-02.json` |
-| Failed to start terminal. | 无法启动终端。 | thread-and-compose (errorMessage, fallbackMessage) | `src/bb-0.51-13.json` |
-| Failed to start voice recording | 无法开始语音录制 | thread-and-compose (text) | `src/bb-0.51-07.json` |
-| Failed to stop background task. | 无法停止后台任务。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to stop thread | 无法停止对话 | index (text) | `src/bb-0.51-06.json` |
-| Failed to stop thread. | 无法停止对话。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to submit answer | 无法提交回答 | thread-detail (fallbackMessage) | `src/bb-0.51-13.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

@@ -184,10 +184,15 @@ describe("templates", () => {
     for (const locale of REGISTRY) {
       for (const entry of PATTERNS[locale]) {
         for (const alternative of entry.en.split("|").map((value) => value.trim())) {
-          const sample = alternative
-            .replace(/\{name\d*\}/g, "acme-prod-7")
-            .replace(/\{n\d*\}/g, "3")
-            .replace(/\{list\d*\}/g, "2 files, 1 search");
+          const fill = (name: string) =>
+            alternative
+              .replace(/\{name\d*\}/g, name)
+              .replace(/\{n\d*\}/g, "3")
+              .replace(/\{list\d*\}/g, "2 files, 1 search");
+          // A template that holds a name four times (the old server copy's note, #273) is read up to the
+          // 240 characters of a label: short names fill it there.
+          const long = fill("acme-prod-7");
+          const sample = long.length > 240 ? fill("qa") : long;
           expect(templateOf(sample), alternative).not.toBeNull();
           expect(isTemplate(alternative), alternative).toBe(true);
         }

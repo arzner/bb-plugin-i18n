@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Source unavailable. Try again. | Джерело недоступне. Спробуй ще раз. | ToolsView (text) | `src/bb-0.51-06.json` |
+| Spawned agent | Агента запущено | plugin provider-codex (completed) | `src/bb-0.51-11.json` |
+| Spawning agent | Запускає агента | plugin provider-codex (pending) | `src/bb-0.51-11.json` |
+| Spawns a new worktree | Створює нове робоче дерево | plugin tasks (aria-label, text) | `src/bb-0.51-10.json` |
+| Speak to check your microphone. | Скажи щось, щоб перевірити мікрофон. | MicrophonePreferences (text) | `src/bb-0.51-06.json` |
+| Specific hosts | Окремі хости | plugin keep-awake (aria-label, text) | `src/bb-0.51-10.json` |
+| Speed | Швидкість | ModelReasoningMenu (aria-label, text) | `src/bb-0.51-06.json` |
+| Spend control | Контроль витрат | plugin provider-codex (label) | `src/bb-0.51-11.json` |
+| Split | Розділений | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-04.json` |
+| Split bottom | Розділити: знизу |  | `src/bb-0.52-templates.json` |
+| Split left | Розділити: ліворуч |  | `src/bb-0.52-templates.json` |
+| Split right | Розділити: праворуч |  | `src/bb-0.52-templates.json` |
+| Split sizes must match its child count | Розміри розділення мають відповідати кількості дочірніх елементів | index (message) | `src/bb-0.51-06.json` |
+| Split sizes must sum to 1 | Сума розмірів розділення має дорівнювати 1 | index (message) | `src/bb-0.51-06.json` |
+| Split top | Розділити: зверху |  | `src/bb-0.52-templates.json` |
+| Splits for everyone | Розділення для всіх | SettingsView (headline) | `src/bb-0.51-06.json` |
 | Spread load | Розподіляти | plugin account-pool (spread) | `src/bb-0.52-04.json` |
 | Squash merge | Злиття squash | plugin github-pr-status (label) | `src/bb-0.51-10.json` |
 | Squash merging pull request | Злиття пул-реквесту через squash | plugin github-pr-status (squash) | `src/bb-0.51-10.json` |
@@ -167,6 +183,8 @@
 | Terminal received an invalid server message | Термінал отримав некоректне повідомлення від сервера | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
 | Terminals | Термінали | SettingsView (title) | `src/bb-0.51-06.json` |
 | Test | Перевірити | SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-06.json` |
+| Test commit messages | Перевірити повідомлення комітів |  | `src/bb-0.52-templates.json` |
+| Test thread titles | Перевірити назви тредів |  | `src/bb-0.52-templates.json` |
 | Tested an MCP connection | MCP-підключення перевірено | plugin mcp-gateway (completed) | `src/bb-0.52-02.json` |
 | TestFlight installs new versions of the bb app. | TestFlight встановлює нові версії застосунку bb. | SettingsView (text) | `src/bb-0.52-01.json` |
 | Testing an MCP connection | Перевірка MCP-підключення | plugin mcp-gateway (pending) | `src/bb-0.52-02.json` |
@@ -332,6 +350,7 @@
 | This composer is not ready yet. | Це поле введення ще не готове. | thread-and-compose (text) | `src/bb-0.51-06.json` |
 | This composer isn't on screen. | Цього поля введення немає на екрані. | plugin-frontend (text) | `src/bb-0.51-06.json` |
 | This computer | Цей комп’ютер | OnboardingFirstRun (text) | `src/bb-0.51-06.json` |
+| This computer is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | Цей комп’ютер — твій сервер bb. Додавай ноутбуки чи хмарні машини, які під’єднуються до нього й запускають агентів. Керувати машинами можна будь-коли в «Налаштування \> Машини». |  | `src/bb-0.52-templates.json` |
 | This deletes the account's secret file. Threads fall back to their machine login when no other pooled account is available. | Це видалить файл секрету облікового запису. Треди повернуться до входу своєї машини, якщо в пулі немає іншого доступного облікового запису. | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | This desktop app | Цей застосунок для ПК | plugin push-notifications (text) | `src/bb-0.51-10.json` |
 | This device | Цей пристрій | SettingsSidebar, SettingsView (text, label) | `src/bb-0.51-06.json` |

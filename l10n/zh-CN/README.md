@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6143 |
+| translated | 6162 |
 | kept in English on purpose | 5 |
 | same as English | 28 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 392 |
+| templates | 541 |
 | hints with the name their place shows | 96 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
@@ -68,13 +68,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Collapse prompt box |
-| [2](strings-02.md) | Collapse provider usage | Failed to submit answer |
-| [3](strings-03.md) | Failed to submit response | Model lane headroom: Claude, Codex, Open… |
-| [4](strings-04.md) | Model providers | Queue for after the stop |
-| [5](strings-05.md) | Queue for after the stop (Enter) | Source |
-| [6](strings-06.md) | Source access denied. Check repository p… | When an idle thread holds at least 100k… |
-| [7](strings-07.md) | When stuck | 🧠 Extended |
+| [1](strings-01.md) | % left | Collapse machine status |
+| [2](strings-02.md) | Collapse parent thread | Failed to send message. |
+| [3](strings-03.md) | Failed to send queued message | Modal app name |
+| [4](strings-04.md) | Modal image ID | Question timeout |
+| [5](strings-05.md) | Questions | Some changes could not be saved. Your ed… |
+| [6](strings-06.md) | Some plugins did not start | Weekly |
+| [7](strings-07.md) | Weekly limit | 🧠 Extended |
 
 ## Templates
 
@@ -482,6 +482,155 @@ of the same label. zh-CN has no plural forms: a translation is a single line.
 | Thread details: `{name}` | 对话详情：`{name}` |
 | Thread: `{name}` | 对话：`{name}` |
 | `{n}`+ results | `{n}`+ 个结果 |
+| A compatible update to `{name}` is still available. Retry when you’re ready. | 到 `{name}` 的兼容更新仍然可用。准备好后再重试。 |
+| Abandon only if `{name}` isn't running the server. If it already took over, two servers will run with the same data. | 仅当 `{name}` 上没有运行服务器时才放弃迁移。如果迁移已在那里完成，将有两个服务器使用同一份数据运行。 |
+| Actions for `{n}` threads | `{n}` 个对话的操作 |
+| All `{n}` machines are offline. | 全部 `{n}` 台机器都已离线。 |
+| Allow Full Disk Access for `{name}` | 允许 `{name}` 使用完全磁盘访问权限 |
+| Already installed for use outside bb at `{name}`, by npm. | 已通过 npm 安装在 `{name}`，可在 bb 之外使用。 |
+| Also listed in `{name}` | 也在 `{name}` 中上架 |
+| Also published in `{name}` | 也已发布到 `{name}` |
+| Another bb at `{name}` comes first on your PATH. Remove it to install this one. | `{name}` 中的另一个 bb 在 PATH 中排在前面。移除它才能安装这个。 |
+| Another plugin with the ID “`{name}`” is installed from `{name2}`. Remove it to install this one. | ID 为“`{name}`”的另一个插件已从 `{name2}` 安装。移除它才能安装这个。 |
+| Browse {label} plugins | 浏览“{label}”类别的插件 |
+| Browse to the project folder on `{name}`, or edit the path directly. | 浏览到 `{name}` 上的项目文件夹，或直接编辑路径。 |
+| Can't import from `{name}` | 无法从 `{name}` 导入 |
+| Can't reach `{name}`. Make sure bb is running there, then retry. | 无法连接到 `{name}`。请确认 bb 正在那里运行，然后重试。 |
+| Cancel signing in to `{name}` | 取消登录 `{name}` |
+| Category: {label} | 类别：{label} |
+| Changelog for bb `{name}` | bb `{name}` 的更新日志 |
+| Check `{name}`'s CLIs again | 重新检查 `{name}` 上的 CLI |
+| Chooses `{name}` (from bb). | 选择 `{name}`（来自 bb）。 |
+| Chooses `{name}` (`{name2}`). | 选择 `{name}`（`{name2}`）。 |
+| Chooses `{name}`. | 选择 `{name}`。 |
+| Cleanup retried for `{name}` | 已重试 `{name}` 的清理 |
+| Collapse finished `{name}` turns | 折叠 `{name}` 已完成的轮次 |
+| Copy plugin path: `{name}` | 复制插件路径：`{name}` |
+| Could not read `{name}`'s cookies. | 无法读取 `{name}` 的 Cookie。 |
+| Couldn't change the permission limit for `{name}`. | 无法更改 `{name}` 的权限上限。 |
+| Couldn't change the settings for `{name}`. | 无法更改 `{name}` 的设置。 |
+| Couldn't check `{name}`. | 无法检查 `{name}`。 |
+| Couldn't confirm the switch to `{name}` | 无法确认已切换到 `{name}` |
+| Couldn't delete the old server copy on `{name}`. | 无法删除 `{name}` 上的旧服务器副本。 |
+| Couldn't move the server to `{name}` | 无法将服务器迁移到 `{name}` |
+| Couldn't remove `{name}`. | 无法移除 `{name}`。 |
+| Default shortcut for {label} | “{label}”的默认快捷键 |
+| Default shortcuts for {label} | “{label}”的默认快捷键 |
+| Deleted the old server copy on `{name}` | 已删除 `{name}` 上的旧服务器副本 |
+| Deleting `{name}` removes the project and every thread in it, including archived ones. Checkouts stay on disk. | 删除“`{name}`”会移除该项目及其中的所有对话，包括已归档的对话。工作副本会保留在磁盘上。 |
+| Disabling `{name}` failed | 停用 `{name}` 失败 |
+| Enabling `{name}` failed | 启用 `{name}` 失败 |
+| Enter an absolute WSL path on `{name}` to the project folder, such as /home/me/repo or /mnt/c/... | 输入 `{name}` 上项目文件夹的 WSL 绝对路径，例如 /home/me/repo 或 /mnt/c/... |
+| Enter an absolute Windows path on `{name}` to the project folder, such as C:\\Users\\me\\repo. | 输入 `{name}` 上项目文件夹的 Windows 绝对路径，例如 C:\\Users\\me\\repo。 |
+| Enter an absolute path on `{name}` to the project folder. | 输入 `{name}` 上项目文件夹的绝对路径。 |
+| Every machine and app is switching over to `{name}`. The move can't be cancelled now. | 所有机器和应用正在切换到 `{name}`。现在已无法取消迁移。 |
+| Every thread in `{name}` on `{name2}` can read and write this folder. Pick a folder outside the project's checkout. | `{name2}` 上“`{name}`”中的每个对话都可以读写此文件夹。请选择项目工作副本之外的文件夹。 |
+| Failed to update `{name}`. | 无法更新 `{name}`。 |
+| Files named `{name}` | 名为 `{name}` 的文件 |
+| Filter plugins by category: {label} | 按类别筛选插件：{label} |
+| From the `{name}` plugin. | 来自 `{name}` 插件。 |
+| Global value for `{name}` | `{name}` 的全局值 |
+| Global variable `{name}` | 全局变量 `{name}` |
+| If `{name}` isn't running the server, abandon the move to keep the server here. If this server stops, run bb server unlock on this computer. | 如果 `{name}` 上没有运行服务器，请放弃迁移，将服务器保留在这里。如果此服务器停止，请在这台电脑上运行 bb server unlock。 |
+| Import `{n}` cookie<br>Import `{n}` cookies | 导入 `{n}` 个 Cookie |
+| Imported `{n}` cookie from `{name}`<br>Imported `{n}` cookies from `{name}` | 已从 `{name}` 导入 `{n}` 个 Cookie |
+| Install this `{name}` plugin from its listed npm package. | 从 `{name}` 上架的 npm 包安装此插件。 |
+| Install this `{name}` plugin from its listed source repository. | 从 `{name}` 上架的源代码仓库安装此插件。 |
+| Installed at `{name}`, but its folder is not on your PATH. Add the folder to your PATH to use bb outside bb. | 已安装在 `{name}`，但其文件夹不在你的 PATH 中。请将该文件夹添加到 PATH，以便在 bb 之外使用 bb。 |
+| Installed at `{name}`. You can control bb from any terminal, and so can agents outside bb, such as Claude Code or Codex. | 已安装在 `{name}`。你可以在任何终端中控制 bb，bb 之外的智能体（例如 Claude Code 或 Codex）也可以。 |
+| Installed the bb CLI skills on `{name}` | 已在 `{name}` 上安装 bb CLI 技能 |
+| It isn’t compatible with this bb. `{name}` remains installed. | 它与此 bb 不兼容。`{name}` 仍保持安装。 |
+| Kept as direct installs: `{name}` | 保留为直接安装：`{name}` |
+| Last refresh failed: {message} | 上次刷新失败：{message} |
+| Line `{n}`: expected NAME=value. | 第 `{n}` 行：应为 NAME=value。 |
+| Line `{n}`: unexpected text after closing quote. | 第 `{n}` 行：右引号后有多余的文本。 |
+| Line `{n}`: unterminated " quote. | 第 `{n}` 行：" 引号未闭合。 |
+| Line `{n}`: unterminated ' quote. | 第 `{n}` 行：' 引号未闭合。 |
+| Marketplace to install `{name}` from | 用于安装 `{name}` 的插件市场 |
+| Moving server to `{name}` | 正在将服务器迁移到 `{name}` |
+| Needs version `{name}` or newer | 需要 `{name}` 或更高版本 |
+| No cookies were imported from `{name}` | 未从 `{name}` 导入任何 Cookie |
+| No old server copy was left on `{name}` | `{name}` 上没有留下旧服务器副本 |
+| Nothing to update across `{n}` plugins. | 全部 `{n}` 个插件都无需更新。 |
+| Plugin for {label} | “{label}”的插件 |
+| Remove "`{name}`" and all of its threads? This cannot be undone. | 要移除“`{name}`”及其所有对话吗？此操作无法撤销。 |
+| Remove "`{name}`" from bb and delete its settings, secrets, stored files, and schedules? Its source files stay on disk. To move it to another directory, install the new path instead; that keeps its settings. | 要从 bb 中移除“`{name}`”并删除其设置、机密、存储的文件和计划吗？其源文件会保留在磁盘上。若要将它移到另一个目录，请改为安装新路径，这样可以保留其设置。 |
+| Remove "`{name}`" from this project? This cannot be undone. | 要从此项目中移除“`{name}`”吗？此操作无法撤销。 |
+| Remove `{name}` approval | 移除 `{name}` 的批准 |
+| Retry failed updates on `{name}` | 重试 `{name}` 上失败的更新 |
+| Retry on `{name}` now | 立即在 `{name}` 上重试 |
+| Retry update to `{name}` | 重试更新到 `{name}` |
+| Retry `{name}` update to `{name2}` | 重试将 `{name}` 更新到 `{name2}` |
+| Retrying the update on `{name}` | 正在 `{name}` 上重试更新 |
+| Retrying the update on `{n}` machines | 正在 `{n}` 台机器上重试更新 |
+| Review the update of `{name}` to `{name2}` | 查看将 `{name}` 更新到 `{name2}` |
+| Revokes `{name}`'s access to this server. {label} | 撤销 `{name}` 对此服务器的访问权限。{label} |
+| Run this command on `{name}` to bring it back online. It keeps the machine's projects, environments and history. | 在 `{name}` 上运行此命令，使其重新上线。机器的项目、环境和历史记录会保留。 |
+| Screenshot `{n}` of `{n2}` | 截图 `{n}`/`{n2}` |
+| Server moved to `{name}` | 服务器已迁移到 `{name}` |
+| The bb machine on this computer added a bb at `{name}` that can run an older bb. Install replaces it with this one. | 这台电脑上的 bb 机器在 `{name}` 添加了一个可以运行旧版 bb 的 bb。安装会将其替换为这个。 |
+| The marketplace now lists `{name}`. It may include breaking changes, so bb won’t install it until you review it. | 插件市场现在列出 `{name}`。它可能包含不兼容的更改，因此在你审阅之前 bb 不会安装它。 |
+| The marketplace now lists `{name}`. Review it to change the range and update. | 插件市场现在列出 `{name}`。审阅后即可更改范围并更新。 |
+| The new machine will connect to the bb server on `{name}`. Keep that computer on so the new machine can keep working. | 新机器将连接到 `{name}` 上的 bb 服务器。请保持那台电脑开机，以便新机器能继续工作。 |
+| The server keeps running here. If `{name}` took over anyway, stop the server there. | 服务器继续在这里运行。如果服务器仍在 `{name}` 上启动了，请在那里停止它。 |
+| The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. | 服务器已从 `{name}` 迁移到 `{name2}`。旧的服务器数据仍在 `{name}` 上，并已锁定，以免 bb 用它启动服务器。可以保留它作为备份，或在新服务器正常工作后删除它。 |
+| The server on `{name}` is starting. This page opens `{name2}` as soon as it answers. | `{name}` 上的服务器正在启动。它一响应，此页面就会打开 `{name2}`。 |
+| The server on `{name}` is starting. This page reconnects as soon as it answers. | `{name}` 上的服务器正在启动。它一响应，此页面就会重新连接。 |
+| The server restarted before the move to `{name}` finished, so nothing switched over. | 迁移到 `{name}` 完成之前服务器已重启，因此没有进行任何切换。 |
+| This computer, `{name}`, is your bb server. Add laptops or cloud machines that connect to it and run agents. Manage machines anytime in Settings \> Machines. | 这台电脑（`{name}`）是你的 bb 服务器。添加连接到它并运行智能体的笔记本电脑或云端机器。可随时在“设置 \> 机器”中管理机器。 |
+| Uninstall "`{name}`" and delete its managed files, settings, secrets, stored files, and schedules? | 要卸载“`{name}`”并删除其托管文件、设置、机密、存储的文件和计划吗？ |
+| Update all `{n}` CLI tool<br>Update all `{n}` CLI tools | 更新全部 `{n}` 个 CLI 工具 |
+| Update retry requested for `{name}` | 已请求重试更新 `{name}` |
+| Update to `{name}` failed and was rolled back. | 更新到 `{name}` 失败，已回滚。 |
+| Updating bb on `{name}` | 正在更新 `{name}` 上的 bb |
+| Updating `{n}` of `{n2}` | 正在更新第 `{n}` 个，共 `{n2}` 个 |
+| Value for variable `{n}` | 变量 `{n}` 的值 |
+| Variable name `{n}` | 变量名 `{n}` |
+| View `{name}` update log | 查看 `{name}` 的更新日志 |
+| You, from `{name}` | 你，来自 `{name}` |
+| bb couldn’t activate `{name}` and restored `{name2}`. | bb 无法激活 `{name}`，已恢复 `{name2}`。 |
+| bb `{name}` has no changelog in the app. | bb `{name}` 在应用内没有更新日志。 |
+| {label} Nothing is ready, so bb falls back. | {label} 没有可用的服务，因此 bb 使用后备方案。 |
+| {label} Test failed: {message} | {label} 测试失败：{message} |
+| {label} The `{name}` plugin is not loaded. | {label} 未加载 `{name}` 插件。 |
+| {label} Using `{name}`. | {label} 正在使用 `{name}`。 |
+| {label} Using `{name}`. Test failed: {message} | {label} 正在使用 `{name}`。测试失败：{message} |
+| {message}. The last catalog bb validated is still in use. | {message}。仍在使用 bb 上次验证的目录。 |
+| `{n}` minutes | `{n}` 分钟 |
+| `{n}` new commit on main<br>`{n}` new commits on main | main 上有 `{n}` 个新提交 |
+| `{n}` of `{n2}` machines | `{n}` 台机器（共 `{n2}` 台） |
+| `{n}` other machines have nothing to update | 其他 `{n}` 台机器无需更新 |
+| `{n}` skipped | 已跳过 `{n}` 个 |
+| `{n}` skipped (`{name}`) | 已跳过 `{n}` 个（`{name}`） |
+| `{n}` skipped (`{name}` and `{name2}`) | 已跳过 `{n}` 个（`{name}` 和 `{name2}`） |
+| `{n}` skipped (`{name}` and `{n2}` more) | 已跳过 `{n}` 个（`{name}` 及其他 `{n2}` 个） |
+| `{n}` unarchived threads on this machine: | 这台机器上未归档的对话（`{n}` 个）： |
+| `{n}` variable found.<br>`{n}` variables found. | 找到 `{n}` 个变量。 |
+| `{name}` (from bb) | `{name}`（来自 bb） |
+| `{name}` (listed by the marketplace) | `{name}`（插件市场所列） |
+| `{name}` (tags `{name2}`vX.Y.Z) | `{name}`（标签 `{name2}`vX.Y.Z） |
+| `{name}` authorization code | `{name}` 授权码 |
+| `{name}` didn't confirm that it took over, so this server stays up but read-only. bb keeps checking and finishes the move as soon as `{name}` answers. | `{name}` 未确认已接管，因此此服务器保持运行但为只读。bb 会继续检查，并在 `{name}` 响应后立即完成迁移。 |
+| `{name}` is available outside the version range `{name2}` this plugin follows. | `{name}` 可用，但不在此插件遵循的版本范围 `{name2}` 内。 |
+| `{name}` is switching over to the new server. This page opens it as soon as it's ready. | `{name}` 正在切换到新服务器。准备就绪后，此页面会立即打开它。 |
+| `{name}` isn’t compatible with this bb | `{name}` 与此 bb 不兼容 |
+| `{name}` isn’t compatible with this bb. | `{name}` 与此 bb 不兼容。 |
+| `{name}` screenshot `{n}` | `{name}` 截图 `{n}` |
+| `{name}` setup log copied | 已复制 `{name}` 设置日志 |
+| `{name}` · `{n}` cookie imported<br>`{name}` · `{n}` cookies imported | `{name}` · 已导入 `{n}` 个 Cookie |
+| `{name}` — Previous version and data restored. | `{name}` — 已恢复之前的版本和数据。 |
+| `{name}` — already installed | `{name}` — 已安装 |
+| `{name}`'s GitHub avatar | `{name}` 的 GitHub 头像 |
+| `{name}`'s avatar | `{name}` 的头像 |
+| `{name}`, automatically | `{name}`，自动 |
+| · subdirectory `{name}` | · 子目录 `{name}` |
+| {label} Test: “`{name}`” from `{name2}` in `{n}` ms. | {label} 测试：来自 `{name2}` 的“`{name}`”，用时 `{n}` ms。 |
+| {label} Using `{name}`. Test: “`{name2}`” from `{name3}` in `{n}` ms. | {label} 正在使用 `{name}`。测试：来自 `{name3}` 的“`{name2}`”，用时 `{n}` ms。 |
+| {label} Nothing is ready, so bb falls back. Test failed: {message} | {label} 没有可用的服务，因此 bb 使用后备方案。测试失败：{message} |
+| {label} The `{name}` plugin is not loaded. Test failed: {message} | {label} 未加载 `{name}` 插件。测试失败：{message} |
+| The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | 服务器已从 `{name}` 迁移到 `{name2}`。旧的服务器数据仍在 `{name}` 上，并已锁定，以免 bb 用它启动服务器。可以保留它作为备份，或在新服务器正常工作后删除它。要删除它，`{name}` 必须在线。 |
+| Plugin for `{name}` code blocks | `{name}` 代码块的插件 |
+| Plugin for .`{name}` files | .`{name}` 文件的插件 |
 
 ## Hints with the name their place shows
 

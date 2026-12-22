@@ -6,6 +6,10 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Codex: Loading models... | Codex: Modelle werden geladen… |  | `src/bb-0.50-07.json` |
+| Cold storage | Kaltspeicher | plugin storage-retention (text, title) | `src/bb-0.51.json` |
+| Cold storage moves archived threads out of bb’s database into compressed files. | Der Kaltspeicher verschiebt archivierte Threads aus der Datenbank von bb in komprimierte Dateien. | plugin storage-retention (text) | `src/bb-0.51.json` |
+| Collaborate with agents on editing Markdown docs inline. Edit directly inside threads, approve/reject proposals from an agent, and undo/redo changes. | Bearbeite Markdown-Dokumente direkt im Text zusammen mit Agents. Bearbeite direkt in Threads, nimm Vorschläge eines Agents an oder lehne sie ab und mache Änderungen rückgängig oder wiederhole sie. | marketplace, plugin docs (description, manifest.description) | `src/bb-0.50-26.json` |
 | Collapse | Einklappen | TimelineFileDiffBlock, plugin git, plugin github +2 (text, title) | `src/bb-0.50-24.json` |
 | Collapse all files | Alle Dateien einklappen | plugin git (text) | `src/bb-0.50-30.json` |
 | Collapse background activity | Hintergrundaktivität einklappen |  | `src/bb-0.52-templates.json` |
@@ -778,6 +782,9 @@
 | Enter a variable name. | Gib einen Variablennamen ein. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 | Enter a whole number. | Gib eine ganze Zahl ein. | plugin-frontend (text) | `src/bb-0.50-32.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter fügt eine Nachfrage hinzu, die läuft, sobald der Agent stoppt. Command+Enter (Ctrl+Enter unter Windows und Linux) lenkt den Lauf. | SettingsView (description) | `src/bb-0.50-20.json` |
+| Enter an absolute path to the project folder. | Gib einen absoluten Pfad zum Projektordner ein. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute Windows path to the project folder, such as C:\\Users\\me\\repo. | Gib einen absoluten Windows-Pfad zum Projektordner ein, etwa C:\\Users\\me\\repo. |  | `src/bb-0.52-templates.json` |
+| Enter an absolute WSL path to the project folder, such as /home/me/repo or /mnt/c/... | Gib einen absoluten WSL-Pfad zum Projektordner ein, etwa /home/me/repo oder /mnt/c/... |  | `src/bb-0.52-templates.json` |
 | Enter Anthropic API key | Anthropic-API-Schlüssel eingeben | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare account ID | Cloudflare-Konto-ID eingeben | plugin bb-harness (message) | `src/bb-0.52-02.json` |
 | Enter Cloudflare AI Gateway ID | Cloudflare-AI-Gateway-ID eingeben | plugin bb-harness (message) | `src/bb-0.52-02.json` |
@@ -954,11 +961,13 @@
 | Failed to delete skill. | Skill konnte nicht gelöscht werden. | plugin skills (text) | `src/bb-0.50-25.json` |
 | Failed to delete thread. | Thread konnte nicht gelöscht werden. | index (errorMessage, text) | `src/bb-0.50-02.json` |
 | Failed to delete threads. | Threads konnten nicht gelöscht werden. | index (text) | `src/bb-0.50-02.json` |
+| Failed to disable plugin | Plugin konnte nicht deaktiviert werden |  | `src/bb-0.52-templates.json` |
 | Failed to edit | Bearbeiten fehlgeschlagen |  | `core.json` |
 | Failed to edit message | Nachricht konnte nicht bearbeitet werden | index (text) | `src/bb-0.50-02.json` |
 | Failed to edit queued message | Nachricht in der Warteschlange konnte nicht bearbeitet werden | plugin-sdk-thread-members (fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to edit the message | Die Nachricht konnte nicht bearbeitet werden | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
 | Failed to edit the message. | Die Nachricht konnte nicht bearbeitet werden. | thread-and-compose (errorMessage) | `src/bb-0.50-22.json` |
+| Failed to enable plugin | Plugin konnte nicht aktiviert werden |  | `src/bb-0.52-templates.json` |
 | Failed to exit Plan mode. | Planmodus konnte nicht verlassen werden. | thread-detail (failureMessage) | `src/bb-0.50-22.json` |
 | Failed to fetch | Abruf fehlgeschlagen |  | `src/bb-0.50-08.json` |
 | Failed to fork thread. | Thread konnte nicht geforkt werden. | thread-detail (fallbackMessage) | `src/bb-0.50-22.json` |
@@ -1002,14 +1011,5 @@
 | Failed to move threads. | Threads konnten nicht verschoben werden. | plugin thread-list (text) | `src/bb-0.50-35.json` |
 | Failed to open file externally | Datei konnte nicht extern geöffnet werden | AppFileExternalNavigationDispatcher (text) | `src/bb-0.50-01.json` |
 | Failed to open file locally | Datei konnte nicht lokal geöffnet werden | plugin-frontend, thread-detail (text) | `src/bb-0.50-17.json` |
-| Failed to open terminal | Terminal konnte nicht geöffnet werden | index (text) | `src/bb-0.50-02.json` |
-| Failed to pin thread. | Thread konnte nicht angeheftet werden. | index (fallbackMessage, text) | `src/bb-0.50-02.json` |
-| Failed to pin threads. | Threads konnten nicht angeheftet werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
-| Failed to queue message | Nachricht konnte nicht in die Warteschlange gestellt werden | index, thread-detail (text) | `src/bb-0.50-05.json` |
-| Failed to queue message. | Nachricht konnte nicht in die Warteschlange gestellt werden. |  | `src/bb-0.50-08.json` |
-| Failed to regenerate title. | Titel konnte nicht neu erzeugt werden. | index (fallbackMessage) | `src/bb-0.50-02.json` |
-| Failed to reload plugin | Plugin konnte nicht neu geladen werden | ToolsView (text) | `src/bb-0.50-25.json` |
-| Failed to remove folder. | Ordner konnte nicht entfernt werden. | ProjectsSettingsSection (errorMessage) | `src/bb-0.51.json` |
-| Failed to remove project. | Projekt konnte nicht entfernt werden. | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.50-05.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
