@@ -234,5 +234,105 @@
   {
     "en": "Settings (Ctrl + ,)",
     "ko": "설정(Ctrl + ,)"
+  },
+  {
+    "en": "Last used just now",
+    "ko": "마지막 사용: 방금"
+  },
+  {
+    "en": "Last moved just now",
+    "ko": "마지막 이동: 방금"
+  },
+  {
+    "en": "scanned just now",
+    "ko": "방금 검사함"
+  },
+  {
+    "en": "Offline · last seen just now",
+    "ko": "오프라인 · 마지막 접속: 방금"
+  },
+  {
+    "en": "Active threads",
+    "ko": "활성 스레드"
+  },
+  {
+    "en": "Source checkout path copied",
+    "ko": "소스 작업 사본 경로 복사됨"
+  },
+  {
+    "en": "Dev data path copied",
+    "ko": "개발 데이터 경로 복사됨"
+  },
+  {
+    "en": "Could not copy source checkout path",
+    "ko": "소스 작업 사본 경로를 복사할 수 없음"
+  },
+  {
+    "en": "Could not copy dev data path",
+    "ko": "개발 데이터 경로를 복사할 수 없음"
+  },
+  {
+    "en": "Select all archived threads",
+    "ko": "보관된 스레드 모두 선택"
+  },
+  {
+    "en": "Select all linked threads",
+    "ko": "연결된 스레드 모두 선택"
+  },
+  {
+    "en": "Select all other instances",
+    "ko": "기타 인스턴스 모두 선택"
+  },
+  {
+    "en": "Select all unidentified sources",
+    "ko": "확인되지 않은 소스 모두 선택"
+  },
+  {
+    "en": "Remove all archived threads",
+    "ko": "보관된 스레드 모두 제거"
+  },
+  {
+    "en": "Remove all linked threads",
+    "ko": "연결된 스레드 모두 제거"
+  },
+  {
+    "en": "Remove all other instances",
+    "ko": "기타 인스턴스 모두 제거"
+  },
+  {
+    "en": "Remove all unidentified sources",
+    "ko": "확인되지 않은 소스 모두 제거"
+  },
+  {
+    "en": "No files of 10 MB or more in archived threads.",
+    "ko": "보관된 스레드에 10MB 이상인 파일이 없습니다."
+  },
+  {
+    "en": "Delete thread from cold storage permanently",
+    "ko": "스레드를 콜드 스토리지에서 영구 삭제"
+  },
+  {
+    "en": "Delete their databases, logs, and thread files. Source checkouts are kept. This can’t be undone.",
+    "ko": "데이터베이스, 로그, 스레드 파일을 삭제합니다. 소스 작업 사본은 유지됩니다. 이 작업은 되돌릴 수 없습니다."
+  },
+  {
+    "en": "It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "ko": "커밋하지 않은 변경이 있으며 제거하면 사라집니다. 브랜치는 유지됩니다. 이 작업은 되돌릴 수 없습니다."
+  },
+  {
+    "en": "They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.",
+    "ko": "모두 커밋하지 않은 변경이 있으며 제거하면 사라집니다. 브랜치는 유지됩니다. 이 작업은 되돌릴 수 없습니다."
+  },
+  {
+    "en": "scanning…",
+    "ko": "검사하는 중…"
+  },
+  {
+    "en": "scan failed",
+    "ko": "검사 실패"
+  },
+  {
+    "en": "not scanned",
+    "ko": "검사 안 함"
   }
 ]

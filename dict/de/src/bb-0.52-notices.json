@@ -98,5 +98,69 @@
  {
   "en": "unknown error",
   "de": "unbekannter Fehler"
+ },
+ {
+  "en": "Provider environment resolved",
+  "de": "Umgebung des Anbieters ermittelt"
+ },
+ {
+  "en": "Folders missing on this machine",
+  "de": "Ordner fehlen auf diesem Rechner"
+ },
+ {
+  "en": "Environment directory update completed",
+  "de": "Verzeichnis der Umgebung aktualisiert"
+ },
+ {
+  "en": "Please retry the thread to continue.",
+  "de": "Wiederhole den Thread, um fortzufahren."
+ },
+ {
+  "en": "bb will resume the thread shortly.",
+  "de": "bb setzt den Thread gleich fort."
+ },
+ {
+  "en": "Provider stopped sending progress while the thread was running",
+  "de": "Der Anbieter hat keinen Fortschritt mehr gesendet, während der Thread lief"
+ },
+ {
+  "en": "The work in progress could not be carried on. Send a message to continue.",
+  "de": "Die laufende Arbeit konnte nicht fortgesetzt werden. Sende eine Nachricht, um weiterzumachen."
+ },
+ {
+  "en": "bb lost the answer to the thread start and the machine is not running it. Send a message to try again.",
+  "de": "bb hat die Antwort auf den Start des Threads verloren, und der Rechner führt ihn nicht aus. Sende eine Nachricht, um es erneut zu versuchen."
+ },
+ {
+  "en": "The bb server restarted before the thread started. Send a message to try again.",
+  "de": "Der bb-Server wurde vor dem Start des Threads neu gestartet. Sende eine Nachricht, um es erneut zu versuchen."
+ },
+ {
+  "en": "Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes.",
+  "de": "Das Sichern des Rechners unterbricht diese Runde. Ihr Ergebnis ist kein erfolgreicher Abschluss. Mach in einer neuen Runde weiter, sobald der Rechner wieder läuft."
+ },
+ {
+  "en": "Claude Code failed during execution.",
+  "de": "Claude Code ist bei der Ausführung fehlgeschlagen."
+ },
+ {
+  "en": "Claude Code exceeded the configured budget.",
+  "de": "Claude Code hat das festgelegte Budget überschritten."
+ },
+ {
+  "en": "Claude Code exhausted structured output retries.",
+  "de": "Claude Code hat die Wiederholungen für strukturierte Ausgabe aufgebraucht."
+ },
+ {
+  "en": "Claude Code reached the maximum number of turns.",
+  "de": "Claude Code hat die maximale Anzahl an Runden erreicht."
+ },
+ {
+  "en": "No model is configured",
+  "de": "Kein Modell konfiguriert"
+ },
+ {
+  "en": "The conversation has nothing to answer",
+  "de": "In der Unterhaltung gibt es nichts zu beantworten"
  }
 ]

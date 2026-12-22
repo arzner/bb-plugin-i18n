@@ -732,6 +732,7 @@ the general entry; it needs no entry of its own.
 |---|---|
 | Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline, and "Running &lt;tool&gt;" as the title of the approval card of the tool's call without a reason, #379: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | 「mcp__notes を実行中」「mcp__notes を実行しました」, as 「{name} を実行しました」 before; the tool's name as written |
 | Model fallback: &lt;model&gt; → &lt;model&gt; / Reconnecting... 2/5 / Warning (the title of a warning's or an error's row in the timeline: bb's sentences around a provider's values, the name hints of `notice-row`, #380; the provider's own message there stays as written) | 「フォールバック：a → b」 (short: a phone's row has no room for 「モデルのフォールバック：」 with two models); 「再接続しています… 2/5」; 「警告」; the values as written, a server's name in 「」 |
+| Unhandled &lt;provider&gt; event / Provider "&lt;id&gt;" exited unexpectedly with code 1 / ACP agent "&lt;command&gt;" exited unexpectedly / Skipped MCP server "&lt;name&gt;" from &lt;file&gt;: … (a diagnostic event's row, the host daemon's and ACP's errors, ACP's warnings about an agent's launch and the workspace's MCP servers: the name hints of `notice-row`, #385; an error's body reads the same way) | 「未処理の Codex イベント」; 「プロバイダー「codex」が予期せず終了しました（コード 1）」, the code, the signal or 「状態不明」 in （）; 「ACP エージェント「…」が予期せず終了しました」; 「… の MCP サーバー「notes」をスキップしました：…」; 「既定のレベルで起動します」 for "launching it at its default effort"; the values as written, a reasoning level (xhigh) and a transport (http) too; 「{name}.mcp.json」 keeps the file's name |
 | Permission granted for this turn: / …for this session: | このターンの権限を付与しました： / このセッションの権限を付与しました： |
 | Failed to create / delete / rename / edit (the path after it) | 作成 / 削除 / 名前の変更 / 編集に失敗しました |
 | Interrupted while creating / deleting / renaming / editing | 作成中 / 削除中 / 名前の変更中 / 編集中に中断されました |
@@ -978,3 +979,17 @@ full-width colon above
 | threads with a parent | 親スレッドがあるスレッド |
 | B, KB, MB, GB | as bb writes them, spaced from Japanese text: 「12 MB を解放しました」 |
 | exit code, signal | コード、シグナル |
+
+## Storage & retention (#273, tier 2, part 1)
+
+| English | ja |
+|---|---|
+| B, KB, MB, GB, TB (the plugin's sizes) | as bb writes them, a space after the number: 「空き 40 GB」 |
+| a relative time after a label | after a full-width colon: 「最終使用：5分前」; before a verb with に: 「1日前に移動」 |
+| development instance, dev instance | 開発インスタンス |
+| dev server | 開発サーバー |
+| leftover checkout | 残っている作業コピー |
+| orphaned storage | 孤立したストレージ |
+| uncommitted change, commit on no branch | 未コミットの変更、どのブランチにもないコミット |
+| storage action | ストレージ操作 |
+| a retention policy's option "After 1 week" | 1週間後 (a row) |

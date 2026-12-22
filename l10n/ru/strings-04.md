@@ -6,6 +6,24 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Machine is paused | Машина приостановлена |  | `src/bb-0.52-templates.json` |
+| Machine is pausing… | Машина приостанавливается… |  | `src/bb-0.52-templates.json` |
+| Machine is resuming… | Машина возобновляет работу… |  | `src/bb-0.52-templates.json` |
+| Machine maintenance | Обслуживание машины | MachineSettingsView (aria-label) | `src/bb-0.50.json` |
+| Machine name | Имя машины | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/batch1.json` |
+| Machine name or id (defaults to the server, or first online machine) | Имя или ID машины (по умолчанию сервер или первая машина в сети) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Machine operating system | Операционная система машины | AddMachineDialog (aria-label) | `src/bb-0.50.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Сохранение машины прерывает этот ход. Его результат не считается успешным. Продолжи в новом ходе, когда машина возобновит работу. |  | `src/bb-0.52-notices.json` |
+| Machine removal in progress | Машина удаляется | plugin-frontend (removing, text) | `src/bb-0.50.json` |
+| Machine removed | Машина удалена | plugin-frontend, plugin git (removed, text) | `src/bb-0.50.json` |
+| Machine setup cancelled | Настройка машины отменена | AddMachineDialog (text) | `src/bb-0.50.json` |
+| Machine setup closed | Настройка машины закрыта | AddMachineDialog (text) | `src/bb-0.50.json` |
+| Machine status | Статус машины | thread-detail (ariaLabel) | `src/bb-0.50.json` |
+| Machine storage | Хранилище машины | plugin storage-retention (text, title) | `src/bb-0.50-plugins.json` |
+| Machine suspension was interrupted; recovery will use the last persisted provider resource. | Приостановка машины была прервана; при восстановлении будет использован последний сохранённый ресурс провайдера. | server (statusMessage) | `src/bb-0.52-03.json` |
+| Machine tokens | Токены машины | plugin account-pool (label, title) | `src/bb-0.50-plugins.json` |
+| machine tunnels give up on a stalled handshake, such as after the computer sleeps mid-connect, and reconnect. bb connect next shows a bb page instead of frp's error page. | туннели машин прекращают зависшее рукопожатие — например, после сна компьютера в середине подключения — и переподключаются. bb connect next показывает страницу bb вместо страницы ошибки frp. |  | `src/wave5.json` |
+| Machine type | Тип машины | MachineSettingsView (title) | `src/bb-0.52-01.json` |
 | Machine updates | Обновления машин |  | `src/wave5.json` |
 | Machine whose checkout to set, as \`bb host list\` prints its id; optional when the project has one checkout | Машина, чью рабочую копию настроить, — ID из вывода \`bb host list\`; можно не указывать, если у проекта одна рабочая копия | plugin environment-git-worktree (description) | `src/bb-0.51.json` |
 | Machine: Loading… | Машина: Загрузка… |  | `core.json` |
@@ -379,6 +397,7 @@
 | No files match filter | Нет файлов, подходящих под фильтр | plugin git (collapseAllDisabledReason) | `src/bb-0.50-plugins.json` |
 | No files match search. | Нет файлов, соответствующих поиску. | ThreadInfoEntries (message) | `src/wave2-09.json` |
 | No files match your search. | Нет файлов, подходящих под поиск. | NewTabPage (message) | `src/bb-0.50.json` |
+| No files of 10 MB or more in archived threads. | В тредах из архива нет файлов размером от 10 МБ. |  | `src/bb-0.52-templates.json` |
 | No files yet. | Пока нет файлов. |  | `src/wave2-06.json` |
 | No folder | Без папки | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | No folders yet — create one from the New project dialog. | Папок пока нет — создай папку в окне «Новый проект». | plugin tasks (text) | `src/bb-0.50-plugins.json` |
@@ -427,6 +446,7 @@
 | No microphones are available. Connect a microphone or check microphone access. | Нет доступных микрофонов. Подключи микрофон или проверь доступ к нему. | thread-and-compose (text) | `src/bb-0.50.json` |
 | No microphones found | Микрофоны не найдены | thread-and-compose (text) | `src/wave2-09.json` |
 | No microphones found. | Микрофоны не найдены. |  | `src/wave2-03.json` |
+| No model is configured | Модель не настроена |  | `src/bb-0.52-notices.json` |
 | No models available | Нет доступных моделей | ModelReasoningMenu, thread-and-compose (text) | `src/wave2-06.json` |
 | No models match your search | Модели по запросу не найдены | ModelReasoningMenu (text) | `src/batch3.json` |
 | no models yet | моделей пока нет |  | `src/pi-gateways.json` |
@@ -520,6 +540,7 @@
 | not resolved | не разрешено | ToolsView (label) | `src/batch4.json` |
 | Not reviewed | Не проверено |  | `core.json` |
 | not running | не запущен | ToolsView (text) | `src/batch4.json` |
+| not scanned | не просканировано |  | `src/bb-0.52-templates.json` |
 | Not scheduled | Не запланировано | plugin automations (text) | `src/bb-0.50-plugins.json` |
 | Not sent · a newer message was sent after it | Не отправлено · уже отправлено новое сообщение | thread-detail (text) | `src/bb-0.50.json` |
 | Not set up | Не настроено | plugin tailscale (title) | `src/bb-0.51.json` |
@@ -532,7 +553,7 @@
 | Not started | Не начато | plugin workflows (text) | `src/bb-0.50-plugins.json` |
 | not started | не начато |  | `src/bb-0.52-templates.json` |
 | Not tested | Не проверено | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Not used in | Не используется в | plugin storage-retention (aria-label, text) | `src/bb-0.50-plugins.json` |
+| Not used in | Без использования: | plugin storage-retention (aria-label, text) | `src/bb-0.50-plugins.json` |
 | Note (optional) | Заметка (необязательно) |  | `core.json` |
 | Notes | Заметки | plugin docs (aria-label) | `src/bb-0.50-plugins.json` |
 | Notes on building the IDE that builds itself. | Заметки о создании IDE, которая создаёт саму себя. |  | `src/wave2-09.json` |
@@ -577,6 +598,7 @@
 | Official | Официальные | SettingsView (text) | `src/batch3.json` |
 | Offline | Не в сети | ProjectDetailSettingsView, ProjectPathDialog, SettingsView +8 (text, disabledReason, label +1) | `src/batch2.json` |
 | offline | не в сети |  | `src/wave6.json` |
+| Offline · last seen just now | Не в сети · была в сети только что |  | `src/bb-0.52-templates.json` |
 | Old | Старое | TimelineFileDiffBlock, plugin git (caption) | `src/bb-0.50.json` |
 | Old server copy | Старая копия сервера | MachineSettingsView (title) | `src/bb-0.50.json` |
 | Oldest first | Сначала старые | ToolsView (asc) | `src/bb-0.50.json` |
@@ -973,6 +995,7 @@
 | Plan, track, route, schedule, or automate work. | Планируй, отслеживай, распределяй, расписывай или автоматизируй работу. | index, marketplace (description) | `src/bb-0.50.json` |
 | Plans, mockups, and files you open will show up here. | Здесь появятся планы, макеты и открытые файлы. | NewTabPage (text) | `src/batch3.json` |
 | Please continue. | Пожалуйста, продолжай. |  | `src/wave6.json` |
+| Please retry the thread to continue. | Повтори тред, чтобы продолжить. |  | `src/bb-0.52-notices.json` |
 | Please try again | Пожалуйста, попробуй снова | index (description) | `src/wave2-01.json` |
 | Please try again. | Попробуй ещё раз. | thread-and-compose (description) | `src/wave2-06.json` |
 | Please try opening the link again. | Попробуй открыть ссылку ещё раз. | thread-detail (description) | `src/bb-0.50.json` |
@@ -992,28 +1015,5 @@
 | Plugin install cancelled | Установка плагина отменена | PluginInstallJobsHost (text) | `src/bb-0.50.json` |
 | Plugin installation failed | Не удалось установить плагин | PluginInstallJobsHost (text) | `src/bb-0.50.json` |
 | Plugin installation queued | Установка плагина в очереди | PluginInstallJobsHost (text) | `src/bb-0.50.json` |
-| Plugin installed | Плагин установлен | PluginInstallJobsHost (text) | `src/wave5.json` |
-| Plugin interaction pending | Ожидается взаимодействие с плагином |  | `src/wave2-10.json` |
-| Plugin is up to date | Плагин обновлён до последней версии | PluginUpdateJobsHost (text) | `src/bb-0.50.json` |
-| Plugin marketplaces | Маркетплейсы плагинов | index (label) | `src/batch2.json` |
-| Plugin marketplaces settings | Настройки маркетплейсов плагинов |  | `src/wave6.json` |
-| Plugin name | Название плагина |  | `src/batch2.json` |
-| Plugin not found | Плагин не найден |  | `src/wave2-10.json` |
-| Plugin not found. | Плагин не найден. | ToolsView (message) | `src/wave2-03.json` |
-| Plugin pages | Страницы плагинов | CommandPaletteBody (group) | `src/bb-0.50.json` |
-| Plugin publishing skill | Навык публикации плагинов | plugin bb-guide (label) | `src/bb-0.51.json` |
-| Plugin removal failed | Не удалось удалить плагин | ToolsView (text) | `src/bb-0.50.json` |
-| Plugin removed from bb | Плагин убран из bb | ToolsView (text) | `src/wave2-10.json` |
-| Plugin returned an unexpected createSideChat response. | Плагин вернул неожиданный ответ createSideChat. | plugin side-chat (text) | `src/bb-0.50-plugins.json` |
-| Plugin RPC request failed | Ошибка RPC-запроса плагина | plugin-frontend, plugin git (message) | `src/bb-0.50.json` |
-| Plugin safe mode is off | Безопасный режим плагинов выключен | index (text) | `src/bb-0.50.json` |
-| Plugin safe mode is on | Безопасный режим плагинов включён | index (text) | `src/bb-0.50.json` |
-| Plugin settings | Настройки плагинов | CommandPaletteBody, thread-detail (context, group) | `src/bb-0.50.json` |
-| Plugin settings saved | Настройки плагина сохранены |  | `src/wave2-10.json` |
-| Plugin source | Источник плагина | ToolsView (aria-label) | `src/batch2.json` |
-| Plugin submission skill | Навык публикации плагинов |  | `src/bb-0.50-plugins.json` |
-| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. A plugin key whose plugin is disabled or uninstalled behaves as \_\_automatic\_\_. With no composer plugin enabled, no composer is shown. | Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или \_\_automatic\_\_ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин «Поле ввода». Ключ отключённого или удалённого плагина работает как \_\_automatic\_\_. Если ни один плагин поля ввода не включён, поле ввода не показывается. | index (text) | `src/bb-0.51.json` |
-| Plugin that draws the composer's input box: a plugin key such as bb--composer/composer, or \_\_automatic\_\_ for the first composer from a plugin you installed, then the bundled Composer plugin. With no composer plugin enabled, no composer is shown. | Плагин, который рисует поле ввода: ключ плагина вроде bb--composer/composer или \_\_automatic\_\_ — первое поле ввода из установленного тобой плагина, иначе встроенный плагин Composer. Если ни один плагин поля ввода не включён, поле ввода не показывается. |  | `src/bb-0.50.json` |
-| Plugin that draws the sidebar navigation: navigation/rail (the bundled Navigation plugin's icon rail on the sidebar's left edge), navigation/top-list (its labeled rows above the thread list), another plugin key, or \_\_automatic\_\_ for the first navigation from a plugin other than the bundled one, falling back to navigation/rail. Legacy \_\_builtin\_\_ and navigation/navigation resolve to \_\_automatic\_\_. | Плагин, который рисует навигацию в боковой панели: navigation/rail (полоса иконок встроенного плагина Navigation у левого края боковой панели), navigation/top-list (его подписанные строки над списком тредов), ключ другого плагина или \_\_automatic\_\_ — первая навигация из плагина, кроме встроенного, иначе navigation/rail. Устаревшие \_\_builtin\_\_ и navigation/navigation означают \_\_automatic\_\_. |  | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

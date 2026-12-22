@@ -72,11 +72,12 @@ const COUNTS = [1, 2, 5, 21];
  * «abrió esta pull request», #253) and "min", their own abbreviation of
  * the minutes («hace 5 min», «há 5 min»; the Account Pooler's "used 5 min
  * ago", #306), and "total", a word of their own (a run's «1m 34s en total»,
- * «1m 34s no total», #366).
+ * «1m 34s no total», #366), and "worktree", the Git word both glossaries keep
+ * (Storage & retention's «3 worktrees encontrados», #273).
  */
 const KEPT_ENGLISH: Partial<Record<DictionaryLocale, readonly string[]>> = {
-  "pt-BR": ["branch", "plugin", "issue", "pull", "request", "min", "URL", "Hub", "total"],
-  es: ["plan", "plugin", "pull", "request", "min", "URL", "Hub", "total"],
+  "pt-BR": ["branch", "plugin", "issue", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees"],
+  es: ["plan", "plugin", "pull", "request", "min", "URL", "Hub", "total", "worktree", "worktrees"],
   // Kept as written by the glossary's rule 1 (bb connect's "private URL like …").
   uk: ["URL"],
   // bb connect's "private URL like …" (#330), German's adjective spelled

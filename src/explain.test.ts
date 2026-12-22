@@ -345,6 +345,28 @@ describe.each(REGISTRY)("bb i18n translate and the name hints of %s", (locale) =
     ]);
   });
 
+  it("reads a diagnostic event's title, the host daemon's errors and ACP's warnings as the timeline does (#385)", () => {
+    const notices = (text: string) => explain(locale, text).nameHints?.filter(({ place }) => place === "notice-row") ?? [];
+    expect(notices("Unhandled Claude Code event")).toEqual([
+      {
+        translation: hints.translate("notice-row", "Unhandled Claude Code event", ["Claude Code"]),
+        place: "notice-row",
+        name: "Claude Code",
+        template: "Unhandled {name} event",
+        file,
+      },
+    ]);
+    expect(notices('Provider "codex" exited unexpectedly with code 1').map(({ names }) => names)).toEqual([["codex", "1"]]);
+    expect(notices("Cannot read /work/app/.mcp.json: EACCES: permission denied, open '/work/app/.mcp.json'").map(({ names }) => names)).toEqual([
+      ["/work/app/", "EACCES: permission denied, open '/work/app/.mcp.json'"],
+    ]);
+    expect(notices('Skipped MCP server "notes" from /work/app/.mcp.json: environment variable NOTES_TOKEN is not set').map(({ names }) => names)).toEqual([
+      ["notes", "/work/app/.mcp.json", "NOTES_TOKEN"],
+    ]);
+    // An exact entry first: the server's own sentence there.
+    expect(notices("Provider environment resolved")).toEqual([]);
+  });
+
   it("lists every split the words allow: the place and its name decide", () => {
     const text = "Open Fix (unsubmitted draft)";
     expect(explain(locale, text).nameHints?.map(({ place, name, template }) => [place, template, name])).toEqual([

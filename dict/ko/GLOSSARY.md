@@ -797,6 +797,7 @@ entry; it needs no entry of its own.
 |---|---|
 | Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline, and "Running &lt;tool&gt;" as the title of the approval card of the tool's call without a reason, #379: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | "mcp__notes 실행 중", "mcp__notes 실행함", as "{name} 실행함" before; the tool's name as written |
 | Model fallback: &lt;model&gt; → &lt;model&gt; / Reconnecting... 2/5 / Warning (the title of a warning's or an error's row in the timeline: bb's sentences around a provider's values, the name hints of `notice-row`, #380; the provider's own message there stays as written) | “모델 대체: a → b”, like “모델 대체”; “다시 연결하는 중… 2/5”; “경고”; the values as written; where a particle would follow a value, a colon before it: “에이전트가 적용하지 않음: {name}” |
+| Unhandled &lt;provider&gt; event / Provider "&lt;id&gt;" exited unexpectedly with code 1 / ACP agent "&lt;command&gt;" exited unexpectedly / Skipped MCP server "&lt;name&gt;" from &lt;file&gt;: … (a diagnostic event's row, the host daemon's and ACP's errors, ACP's warnings about an agent's launch and the workspace's MCP servers: the name hints of `notice-row`, #385; an error's body reads the same way) | "처리되지 않은 Codex 이벤트"; "공급자 "codex" 예기치 않게 종료됨(코드 1)", the code, the signal or "알 수 없는 상태" in parentheses; "ACP 에이전트 "…" 예기치 않게 종료됨"; "…의 MCP 서버 "notes" 건너뜀: …"; "기본 수준으로 실행합니다" for "launching it at its default effort"; no particle after a value (rule 4: a quoted name stands before a status word, a colon or a noun); the values as written, a reasoning level (xhigh) and a transport (http) too; "{name}.mcp.json을" keeps the file's name, its particle fixed by "json" |
 | Permission granted for this turn: / …for this session: | 이번 턴 권한 부여됨: / 이번 세션 권한 부여됨: |
 | Failed to create / delete / rename / edit (the path after it) | 생성 / 삭제 / 이름 변경 / 편집 실패 |
 | Interrupted while creating / deleting / renaming / editing | 생성 / 삭제 / 이름 변경 / 편집 중 중단됨 |
@@ -1030,3 +1031,18 @@ again." after the link "Get a new code" of a rejected pairing.
 | threads with a parent | 상위 스레드가 있는 스레드 |
 | B, KB, MB, GB | as bb writes them: “12MB 확보됨” |
 | exit code, signal | 코드, 신호 |
+
+## Storage & retention (#273, tier 2, part 1)
+
+| English | ko |
+|---|---|
+| B, KB, MB, GB, TB (the plugin's sizes) | as bb writes them, no space after the number as in 확보됨: 「40GB 사용 가능」 |
+| a relative time after a label | 「마지막 사용: 5분 전」, 「1일 전 이동됨」 |
+| development instance, dev instance | 개발 인스턴스 |
+| dev server | 개발 서버 |
+| leftover checkout | 남은 작업 사본 |
+| orphaned storage | 분리된 저장 공간 |
+| uncommitted change, commit on no branch | 커밋하지 않은 변경, 브랜치에 없는 커밋 |
+| storage action | 저장 공간 작업 |
+| a retention policy's option "After 1 week" | 1주 후 (a row) |
+| a name in the plugin's sentences | no particle after it (rule 4): «작업 사본 {name} — …», «콜드 스토리지에서 “{name}” 영구 삭제», a size in parentheses after its noun: «저장된 파일({label})을» |

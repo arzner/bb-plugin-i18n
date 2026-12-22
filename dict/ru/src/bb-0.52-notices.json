@@ -98,5 +98,69 @@
  {
   "en": "unknown error",
   "ru": "неизвестная ошибка"
+ },
+ {
+  "en": "Provider environment resolved",
+  "ru": "Окружение провайдера определено"
+ },
+ {
+  "en": "Folders missing on this machine",
+  "ru": "Папки не найдены на этой машине"
+ },
+ {
+  "en": "Environment directory update completed",
+  "ru": "Обновление каталога окружения завершено"
+ },
+ {
+  "en": "Please retry the thread to continue.",
+  "ru": "Повтори тред, чтобы продолжить."
+ },
+ {
+  "en": "bb will resume the thread shortly.",
+  "ru": "bb скоро возобновит тред."
+ },
+ {
+  "en": "Provider stopped sending progress while the thread was running",
+  "ru": "Провайдер перестал сообщать о ходе выполнения, пока тред работал"
+ },
+ {
+  "en": "The work in progress could not be carried on. Send a message to continue.",
+  "ru": "Незавершённую работу не удалось продолжить. Отправь сообщение, чтобы возобновить."
+ },
+ {
+  "en": "bb lost the answer to the thread start and the machine is not running it. Send a message to try again.",
+  "ru": "bb потерял ответ на запуск треда, а машина его не выполняет. Отправь сообщение, чтобы попробовать снова."
+ },
+ {
+  "en": "The bb server restarted before the thread started. Send a message to try again.",
+  "ru": "Сервер bb перезапустился до запуска треда. Отправь сообщение, чтобы попробовать снова."
+ },
+ {
+  "en": "Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes.",
+  "ru": "Сохранение машины прерывает этот ход. Его результат не считается успешным. Продолжи в новом ходе, когда машина возобновит работу."
+ },
+ {
+  "en": "Claude Code failed during execution.",
+  "ru": "Claude Code завершился с ошибкой во время выполнения."
+ },
+ {
+  "en": "Claude Code exceeded the configured budget.",
+  "ru": "Claude Code превысил заданный бюджет."
+ },
+ {
+  "en": "Claude Code exhausted structured output retries.",
+  "ru": "Claude Code исчерпал попытки получить структурированный вывод."
+ },
+ {
+  "en": "Claude Code reached the maximum number of turns.",
+  "ru": "Claude Code достиг максимального числа ходов."
+ },
+ {
+  "en": "No model is configured",
+  "ru": "Модель не настроена"
+ },
+ {
+  "en": "The conversation has nothing to answer",
+  "ru": "В разговоре не на что ответить"
  }
 ]

@@ -3,6 +3,94 @@
 Each release names the bb version its dictionaries were checked against.
 Older bb versions keep working: strings bb removed stay in the dictionaries.
 
+## 0.12.99 (bb 0.52.0)
+
+- Templates in all nine languages for the labels of the Storage &
+  retention plugin that bb 0.52.0 builds around a size, a time, a count or
+  a name (#273, tier 2, part 1): a machine's row ("12 MB in 3 threads",
+  "40 GB free", "scanned 5m ago", "Offline · last seen 3h ago"), the
+  retention policy's last run, cold storage ("Last moved 2d ago · 3
+  moving", "Moved 1d ago · 12 MB", "5 threads · 1.2 GB", a search without
+  results, both short lines spelled per unit of size and time), the cleanup rows and their confirmations ("Delete 21 large
+  files (1.2 GB)?", "Remove 4 worktrees not used in 30 days (2.1 GB)?",
+  "Remove “feat-login” anyway (12 MB)?", the sentences about archived
+  files, dev instances and uncommitted changes), a thread that holds a
+  checkout, the worktree rows ("Last used 5m ago", "2 uncommitted changes
+  · 1 commit on no branch") and the toasts. Short frames spell the
+  helper's value (one template per unit of size or time); a long sentence
+  takes the size or the time as a `{label}`, which the new size templates
+  ("{n} MB", …) and the existing time templates translate. Periods and
+  counts on their own ("30 days", "3 worktrees").
+- Rows for the panel's sentences bb splits into text nodes: "3 worktrees
+  found", "2 checkouts awaiting removal", "Also linked to 2 other
+  threads", "4 instances selected · 1.2 GB" and a retention policy's
+  options ("After 1 week", "After 30 days": «Через 1 неделю», „Nach 30
+  Tagen“); the label beside the worktrees' filter ("Not used in") in
+  every language.
+- The panel keeps a thread's title as written (the list of the threads
+  that use the most storage, a worktree's thread, cold storage's rows):
+  a title "30 days" or "Active threads" is no label there, nor is a dev
+  instance's folder. bb's "Untitled thread" of cold storage stays
+  translated.
+- Exact entries for the values bb puts in the slots: "Active threads", the
+  notices after a path is copied, the dev storage groups' "Select all …"
+  and "Remove all …", the large files' limit, "Last used just now" and
+  the other "just now" forms, and the machine row's scan states.
+- Templates that start with a count are only tried for a label that
+  starts with a digit (src/patterns.ts): a label that starts otherwise
+  skips them. About a quarter less time per label no template reads, more
+  than this release's templates add.
+- templates-excluded.json: tier 2, part 1. 154 shapes leave "Not looked
+  at yet": storage-retention's (14 covered, 37 in groups with their
+  reason: a helper's value per template, an exact entry per value, longer
+  than 240 characters, a detail never shown, and three that stay English
+  in the #375 group) and every tier 2 shape that is no label (the YAML
+  parser's errors, the editor libraries', zod's, Radix's, TanStack Query's,
+  usehooks-ts's and picomatch's, in two new groups; key names, display
+  names, CSS and ids in "Not text"). "Not looked at yet" keeps 525 shapes
+  of tiers 2 to 4.
+- Glossaries, README ("Known limitations").
+
+## 0.12.98 (bb 0.52.0)
+
+- A diagnostic event's row (Settings' "Show diagnostic events") and a
+  generic operation's row in a thread's timeline are told by their ids
+  (#385) and read by exact entries only, no template: bb's "Unhandled
+  <provider> event" («Необработанное событие Codex», a `notice-row` entry
+  of that row, the provider's name as written), "Provider environment
+  resolved", "Folders missing on this machine" with bb's status after it,
+  "Environment directory update completed"; an operation's "<Operation>
+  <status>" that bb builds from a raw name without an entry stays English.
+- bb's own sentences around a provider's values in an error's and a
+  warning's row get `notice-row` entries in all nine languages (#385): the
+  host daemon's "Provider "<id>" exited unexpectedly with code 1" (and
+  with a signal, an unknown status), its turns that did not start, ACP's
+  "ACP agent "<command>" exited unexpectedly (code 1): <stderr>", its
+  warnings about a model's reasoning variant and its launch flag, and
+  about the workspace's `.mcp.json` ("Cannot read …", "Ignored …",
+  "Skipped MCP server "<name>" from <file>: …", five reasons), the
+  server's errors over 80 characters ("The provider did not start the turn
+  within 10 minutes, …", "The server is moving to <machine>, …"), bb
+  harness's errors of a run ("Model <model> is not available", "The run
+  ended without an answer (<reason>)", "The host stopped while the model
+  was answering, on attempt 2") and Claude Code's ("Claude Code exceeded
+  the configured budget.", "Claude Code API retry 1/3 after 1000ms: …").
+  An entry reads the messages of its own row only, and a number only where
+  bb writes one.
+- An error's body, its detail, is read whole (#385), by bb's own details
+  exactly as bb writes them ("Please retry the thread to continue.", "bb
+  will resume the thread shortly.", the details of a lost thread start
+  and of a machine's preservation) and by the error's `notice-row`
+  entries (a title over 80 characters that bb moved there); the
+  provider's detail (stderr, a reconnect's cause, "Permission denied")
+  stays as written, and every other `pre` stays protected.
+- A waiting child's "Running <tool>" in the child threads card's list and
+  in its folded toggle is translated once the child's card in the
+  parent's panel showed that prompt to be the tool's label (#384), by the
+  `tool-row` entry: the list's row by the child's id, the folded toggle by
+  the one row with its title and prompt in the list bb keeps in the card's
+  body. Before that, and for a reason that reads so, it stays as written.
+
 ## 0.12.97 (bb 0.52.0)
 
 - A queued message's row translates bb's status of the message as the

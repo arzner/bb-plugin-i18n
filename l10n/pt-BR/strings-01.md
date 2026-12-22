@@ -1,6 +1,6 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/pt-BR/, build: npm run dict -->
 
-# pt-BR review sheet: page 1 of 5
+# pt-BR review sheet: page 1 of 6
 
 [Index](README.md) · [Page 2 →](strings-02.md)
 
@@ -98,6 +98,7 @@
 | Active | Ativo | ThreadSearchPaletteMode, plugin account-pool, plugin automations +2 (text, label) | `src/bb-0.51-01.json` |
 | Active | Ativa<br>*only as the word of bb's markup "account-active"* | the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account, agreeing with the account («conta», as «usada» in its row); bb's general "Active" («Ativo») names several things in bb's lists and filters (threads, automations, tasks) | `context.json` |
 | Active child threads | Conversas filhas ativas | thread-detail (text) | `src/bb-0.51-01.json` |
+| Active threads | Conversas ativas |  | `src/bb-0.52-templates.json` |
 | Active workflows | Fluxos de trabalho ativos | plugin workflows (aria-label) | `src/bb-0.51-08.json` |
 | Activity | Atividade | plugin tasks (aria-label, text) | `src/bb-0.51-08.json` |
 | Add | Adicionar | AddMachineDialog, SettingsView, plugin provider-acp (text) | `src/bb-0.51-01.json` |
@@ -448,6 +449,7 @@
 | BB is retrying the cleanup | O BB está tentando a limpeza de novo | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | bb keeps the token; the agent never sees it. | O bb guarda o token; o agente nunca o vê. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | bb kept running the version it had before. | O bb continuou rodando a versão que tinha antes. | AppUpdateHostViews (text) | `src/bb-0.51-07.json` |
+| bb lost the answer to the thread start and the machine is not running it. Send a message to try again. | O bb perdeu a resposta ao início da conversa e a máquina não a está executando. Envie uma mensagem para tentar de novo. |  | `src/bb-0.52-notices.json` |
 | bb MCP connections | Conexões MCP do bb | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | bb notifications are working | As notificações do bb estão funcionando | plugin push-notifications (title) | `src/bb-0.51-11.json` |
 | BB Official | *kept in English on purpose* | OnboardingFirstRun, ToolsView, marketplace +3 (text, displayName, label +1) | `src/bb-0.51-01.json` |
@@ -458,6 +460,7 @@
 | BB request timed out after 1 second. | A solicitação ao bb expirou após 1 segundo. |  | `src/bb-0.52-templates.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | O bb salvou o pareamento, mas o getbb.app ainda não retornou sua conta. O bb continua tentando. | plugin bb-account (profile\_unavailable) | `src/bb-0.51-10.json` |
 | bb update | Atualização do bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.51-07.json` |
+| bb will resume the thread shortly. | O bb vai retomar a conversa em instantes. |  | `src/bb-0.52-notices.json` |
 | BB worktrees | Worktrees do BB | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | BB worktrees are the managed checkouts BB tracks. Other worktrees were added to the same repositories outside BB, for example by agents running git worktree add. Projects with a source here are included even when they have no worktrees. These counts are separate from thread files. | Os worktrees do BB são as cópias locais gerenciadas que o BB acompanha. Os outros worktrees foram adicionados aos mesmos repositórios fora do BB, por exemplo por agentes executando git worktree add. Projetos com uma origem aqui entram mesmo sem worktrees. Estas contagens são separadas dos arquivos das conversas. | plugin storage-retention (description) | `src/bb-0.51-08.json` |
 | bb · project | bb · projeto | plugin skills (bb-project) | `src/bb-0.51-07.json` |
@@ -704,11 +707,15 @@
 | Claude Code 1M context setting changed | Ajuste de contexto de 1M do Claude Code alterado | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. | O Claude Code não conseguiu ler o uso do plano desta conta. | plugin provider-claude-code (message) | `src/bb-0.51-11.json` |
 | Claude Code could not read this account's plan usage. Showing last update. | O Claude Code não conseguiu ler o uso do plano desta conta. Mostrando a última atualização. |  | `core.json` |
+| Claude Code exceeded the configured budget. | O Claude Code excedeu o orçamento configurado. |  | `src/bb-0.52-notices.json` |
+| Claude Code exhausted structured output retries. | O Claude Code esgotou as tentativas de saída estruturada. |  | `src/bb-0.52-notices.json` |
+| Claude Code failed during execution. | O Claude Code falhou durante a execução. |  | `src/bb-0.52-notices.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | O Claude Code está conectado com uma chave de API, um provedor de nuvem ou um token de \`claude setup-token\`, o que não permite ler o uso do plano. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | O Claude Code está conectado com uma chave de API, um provedor de nuvem ou um token de \`claude setup-token\`, o que não permite ler o uso do plano. Mostrando a última atualização. |  | `core.json` |
 | Claude Code memory | Memória do Claude Code | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Code permissions changed | Permissões do Claude Code alteradas | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
 | Claude Code provider | Provedor Claude Code | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `src/bb-0.51-08.json` |
+| Claude Code reached the maximum number of turns. | O Claude Code atingiu o número máximo de turnos. |  | `src/bb-0.52-notices.json` |
 | Claude Code sandbox | Sandbox do Claude Code | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
 | Claude Code sandbox turned off | Sandbox do Claude Code desativado | plugin provider-claude-code (reason) | `src/bb-0.52-02.json` |
 | Claude Code subagent setting changed | Ajuste de subagentes do Claude Code alterado | plugin provider-claude-code (reason) | `src/bb-0.51-11.json` |
@@ -995,6 +1002,8 @@
 | Could not check installed browsers. | Não foi possível verificar os navegadores instalados. | SettingsView (message) | `src/bb-0.51-02.json` |
 | Could not check whether the checkout exists | Não foi possível verificar se a cópia local existe | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Could not check which keys to re-enter. | Não foi possível verificar quais chaves digitar de novo. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| Could not copy dev data path | Não foi possível copiar o caminho dos dados de dev |  | `src/bb-0.52-templates.json` |
+| Could not copy source checkout path | Não foi possível copiar o caminho da cópia local de origem |  | `src/bb-0.52-templates.json` |
 | Could not copy the document | Não foi possível copiar o documento | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not copy the link | Não foi possível copiar o link | plugin github (text) | `src/bb-0.51-08.json` |
 | Could not derive a project name from that path. | Não foi possível obter um nome de projeto a partir desse caminho. | ProjectPathDialog (text) | `src/bb-0.51-02.json` |
@@ -1008,14 +1017,5 @@
 | Could not load vaults: | Não foi possível carregar os cofres: | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not load worktrees. Select Existing worktree to retry. | Não foi possível carregar os worktrees. Selecione Worktree existente para tentar de novo. | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
 | Could not load. | Não foi possível carregar. | index (text) | `src/bb-0.51-02.json` |
-| Could not make a pairing code. | Não foi possível criar um código de pareamento. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
-| Could not open Plugin Guide | Não foi possível abrir o Plugin Guide | ToolsView (text) | `src/bb-0.51-02.json` |
-| Could not open this file | Não foi possível abrir este arquivo | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
-| Could not open this link. Try again or decline the request. | Não foi possível abrir este link. Tente de novo ou recuse o pedido. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
-| Could not reach the server. Check that it is running and try again. | Não foi possível acessar o servidor. Verifique se ele está rodando e tente de novo. | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
-| Could not reach this bb. Try again. | Não foi possível alcançar este bb. Tente de novo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
-| Could not read image | Não foi possível ler a imagem | plugin docs (text) | `src/bb-0.51-08.json` |
-| Could not read the folder's branch | Não foi possível ler a branch da pasta | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
-| Could not refresh: | Não foi possível atualizar: | plugin workflows (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

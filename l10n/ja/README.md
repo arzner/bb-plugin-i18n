@@ -50,16 +50,16 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4995 |
-| kept in English on purpose | 52 |
+| translated | 5037 |
+| kept in English on purpose | 51 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 590 |
-| hints with the name their place shows | 105 |
+| templates | 703 |
+| hints with the name their place shows | 136 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 24 |
-| sentences translated as one unit | 104 |
+| sentences translated as one unit | 111 |
 | window titles | 40 |
 
 ## Strings
@@ -68,12 +68,12 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Copy source checkout path |
-| [2](strings-02.md) | Copy the upgrade command | Import from .env |
-| [3](strings-03.md) | Import up to 50 at a time. | Palettes change bb's colors, including s… |
-| [4](strings-04.md) | Pane arrangement | Side chat |
-| [5](strings-05.md) | Sidebar | Written when you use the Commit action. |
-| [6](strings-06.md) | Wrote file | ⚡ agent |
+| [1](strings-01.md) | % left | Copy message |
+| [2](strings-02.md) | Copy notification | I have the app |
+| [3](strings-03.md) | I've quit it | Other machines and your phone connect to… |
+| [4](strings-04.md) | Other machines cannot reach localhost. U… | Show Mermaid source |
+| [5](strings-05.md) | Show messages from before a context clea… | Workflow run |
+| [6](strings-06.md) | Workflow run not found. | ⚡ agent |
 
 ## Templates
 
@@ -679,6 +679,119 @@ of the same label. ja has no plural forms: a translation is a single line.
 | `{n}` updates available | `{n}`件のアップデートがあります |
 | Enter a value of at least -`{n}`. | -`{n}`以上の値を入力してください。 |
 | Enter a value of at most -`{n}`. | -`{n}`以下の値を入力してください。 |
+| Last used `{n}`m ago | 最終使用：`{n}`分前 |
+| Last used `{n}`h ago | 最終使用：`{n}`時間前 |
+| Last used `{n}`d ago | 最終使用：`{n}`日前 |
+| Last moved `{n}`m ago | 最終移動：`{n}`分前 |
+| Last moved `{n}`h ago | 最終移動：`{n}`時間前 |
+| Last moved `{n}`d ago | 最終移動：`{n}`日前 |
+| Last moved `{n}`m ago · `{n2}` moving | 最終移動：`{n}`分前 · 移動中：`{n2}`件 |
+| Last moved `{n}`h ago · `{n2}` moving | 最終移動：`{n}`時間前 · 移動中：`{n2}`件 |
+| Last moved `{n}`d ago · `{n2}` moving | 最終移動：`{n}`日前 · 移動中：`{n2}`件 |
+| scanned `{n}`m ago | `{n}`分前にスキャン済み |
+| scanned `{n}`h ago | `{n}`時間前にスキャン済み |
+| scanned `{n}`d ago | `{n}`日前にスキャン済み |
+| Offline · last seen `{n}`m ago | オフライン · 最終オンライン：`{n}`分前 |
+| Offline · last seen `{n}`h ago | オフライン · 最終オンライン：`{n}`時間前 |
+| Offline · last seen `{n}`d ago | オフライン · 最終オンライン：`{n}`日前 |
+| Last moved just now · `{n}` moving | 最終移動：たった今 · 移動中：`{n}`件 |
+| `{n}` KB | `{n}` KB |
+| `{n}` MB | `{n}` MB |
+| `{n}` GB | `{n}` GB |
+| `{n}` TB | `{n}` TB |
+| `{n}` B free | 空き `{n}` B |
+| `{n}` KB free | 空き `{n}` KB |
+| `{n}` MB free | 空き `{n}` MB |
+| `{n}` GB free | 空き `{n}` GB |
+| `{n}` TB free | 空き `{n}` TB |
+| `{n}` B freed | `{n}` B を解放しました |
+| `{n}` KB freed | `{n}` KB を解放しました |
+| `{n}` MB freed | `{n}` MB を解放しました |
+| `{n}` GB freed | `{n}` GB を解放しました |
+| `{n}` TB freed | `{n}` TB を解放しました |
+| `{n}` B in `{n2}` thread<br>`{n}` B in `{n2}` threads | `{n2}`件のスレッドに `{n}` B |
+| `{n}` KB in `{n2}` thread<br>`{n}` KB in `{n2}` threads | `{n2}`件のスレッドに `{n}` KB |
+| `{n}` MB in `{n2}` thread<br>`{n}` MB in `{n2}` threads | `{n2}`件のスレッドに `{n}` MB |
+| `{n}` GB in `{n2}` thread<br>`{n}` GB in `{n2}` threads | `{n2}`件のスレッドに `{n}` GB |
+| `{n}` TB in `{n2}` thread<br>`{n}` TB in `{n2}` threads | `{n2}`件のスレッドに `{n}` TB |
+| `{n}` B in `{n2}` dev instance<br>`{n}` B in `{n2}` dev instances | `{n2}`個の開発インスタンスに `{n}` B |
+| `{n}` KB in `{n2}` dev instance<br>`{n}` KB in `{n2}` dev instances | `{n2}`個の開発インスタンスに `{n}` KB |
+| `{n}` MB in `{n2}` dev instance<br>`{n}` MB in `{n2}` dev instances | `{n2}`個の開発インスタンスに `{n}` MB |
+| `{n}` GB in `{n2}` dev instance<br>`{n}` GB in `{n2}` dev instances | `{n2}`個の開発インスタンスに `{n}` GB |
+| `{n}` TB in `{n2}` dev instance<br>`{n}` TB in `{n2}` dev instances | `{n2}`個の開発インスタンスに `{n}` TB |
+| Moved `{n}`m ago · `{n2}` B | `{n}`分前に移動 · `{n2}` B |
+| Moved `{n}`h ago · `{n2}` B | `{n}`時間前に移動 · `{n2}` B |
+| Moved `{n}`d ago · `{n2}` B | `{n}`日前に移動 · `{n2}` B |
+| Moved just now · `{n}` B | たった今移動 · `{n}` B |
+| `{n}` thread · `{n2}` B<br>`{n}` threads · `{n2}` B | `{n}`件のスレッド · `{n2}` B |
+| `{n}` match · `{n2}` B<br>`{n}` matches · `{n2}` B | `{n}`件一致 · `{n2}` B |
+| Moved `{n}`m ago · `{n2}` KB | `{n}`分前に移動 · `{n2}` KB |
+| Moved `{n}`h ago · `{n2}` KB | `{n}`時間前に移動 · `{n2}` KB |
+| Moved `{n}`d ago · `{n2}` KB | `{n}`日前に移動 · `{n2}` KB |
+| Moved just now · `{n}` KB | たった今移動 · `{n}` KB |
+| `{n}` thread · `{n2}` KB<br>`{n}` threads · `{n2}` KB | `{n}`件のスレッド · `{n2}` KB |
+| `{n}` match · `{n2}` KB<br>`{n}` matches · `{n2}` KB | `{n}`件一致 · `{n2}` KB |
+| Moved `{n}`m ago · `{n2}` MB | `{n}`分前に移動 · `{n2}` MB |
+| Moved `{n}`h ago · `{n2}` MB | `{n}`時間前に移動 · `{n2}` MB |
+| Moved `{n}`d ago · `{n2}` MB | `{n}`日前に移動 · `{n2}` MB |
+| Moved just now · `{n}` MB | たった今移動 · `{n}` MB |
+| `{n}` thread · `{n2}` MB<br>`{n}` threads · `{n2}` MB | `{n}`件のスレッド · `{n2}` MB |
+| `{n}` match · `{n2}` MB<br>`{n}` matches · `{n2}` MB | `{n}`件一致 · `{n2}` MB |
+| Moved `{n}`m ago · `{n2}` GB | `{n}`分前に移動 · `{n2}` GB |
+| Moved `{n}`h ago · `{n2}` GB | `{n}`時間前に移動 · `{n2}` GB |
+| Moved `{n}`d ago · `{n2}` GB | `{n}`日前に移動 · `{n2}` GB |
+| Moved just now · `{n}` GB | たった今移動 · `{n}` GB |
+| `{n}` thread · `{n2}` GB<br>`{n}` threads · `{n2}` GB | `{n}`件のスレッド · `{n2}` GB |
+| `{n}` match · `{n2}` GB<br>`{n}` matches · `{n2}` GB | `{n}`件一致 · `{n2}` GB |
+| Moved `{n}`m ago · `{n2}` TB | `{n}`分前に移動 · `{n2}` TB |
+| Moved `{n}`h ago · `{n2}` TB | `{n}`時間前に移動 · `{n2}` TB |
+| Moved `{n}`d ago · `{n2}` TB | `{n}`日前に移動 · `{n2}` TB |
+| Moved just now · `{n}` TB | たった今移動 · `{n}` TB |
+| `{n}` thread · `{n2}` TB<br>`{n}` threads · `{n2}` TB | `{n}`件のスレッド · `{n2}` TB |
+| `{n}` match · `{n2}` TB<br>`{n}` matches · `{n2}` TB | `{n}`件一致 · `{n2}` TB |
+| `{n}` day<br>`{n}` days | `{n}`日 |
+| `{n}` week<br>`{n}` weeks | `{n}`週間 |
+| `{n}` year<br>`{n}` years | `{n}`年 |
+| `{n}` worktree<br>`{n}` worktrees | `{n}`個のワークツリー |
+| `{n}` instance<br>`{n}` instances | `{n}`個のインスタンス |
+| `{n}` development instance<br>`{n}` development instances | `{n}`個の開発インスタンス |
+| `{n}` uncommitted change<br>`{n}` uncommitted changes | `{n}`件の未コミットの変更 |
+| `{n}` commit on no branch<br>`{n}` commits on no branch | どのブランチにもないコミット `{n}`件 |
+| `{n}` uncommitted change · `{n2}` commit on no branch<br>`{n}` uncommitted change · `{n2}` commits on no branch<br>`{n}` uncommitted changes · `{n2}` commit on no branch<br>`{n}` uncommitted changes · `{n2}` commits on no branch | 未コミットの変更 `{n}`件 · どのブランチにもないコミット `{n2}`件 |
+| Remove `{n}` checkout<br>Remove `{n}` checkouts | `{n}`個の作業コピーを削除 |
+| Remove `{n}` worktree<br>Remove `{n}` worktrees | `{n}`個のワークツリーを削除 |
+| Remove all `{n}` | `{n}`件すべて削除 |
+| Keep the `{n}` with changes | 変更のある`{n}`件を残す |
+| `{n}` storage action completed<br>`{n}` storage actions completed | `{n}`件のストレージ操作が完了しました |
+| `{n}` instance deleted<br>`{n}` instances deleted | `{n}`個のインスタンスを削除しました |
+| `{n}` instance removed · {label} freed<br>`{n}` instances removed · {label} freed | `{n}`個のインスタンスを削除 · {label} を解放 |
+| Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted | 最終確認：{label} · アーカイブ `{n}`件 · コールドストレージへ移動 `{n2}`件 · 削除 `{n3}`件 |
+| Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted · `{n4}` failed | 最終確認：{label} · アーカイブ `{n}`件 · コールドストレージへ移動 `{n2}`件 · 削除 `{n3}`件 · 失敗 `{n4}`件 |
+| Nothing moved yet · `{n}` moving | まだ何も移動されていません · 移動中：`{n}`件 |
+| Can’t be cleared: its `{name}` checkout belongs to an environment that is being kept open. Delete that environment first. | クリアできません：作業コピー `{name}` は開いたままの環境に属しています。先にその環境を削除してください。 |
+| Can’t be cleared: its `{name}` checkout is still used by “`{name2}`”. Archive or move that work first. | クリアできません：作業コピー `{name}` は「`{name2}`」がまだ使用しています。先にその作業をアーカイブするか移動してください。 |
+| Can’t be cleared: its `{name}` checkout is still used by “`{name2}`” and `{n}` other thread. Archive or move that work first.<br>Can’t be cleared: its `{name}` checkout is still used by “`{name2}`” and `{n}` other threads. Archive or move that work first. | クリアできません：作業コピー `{name}` は「`{name2}`」とほか`{n}`件のスレッドがまだ使用しています。先にその作業をアーカイブするか移動してください。 |
+| Clear stored files of any size from `{n}` archived thread. Pinned and running threads are skipped. Conversations and uploaded attachments are kept.<br>Clear stored files of any size from `{n}` archived threads. Pinned and running threads are skipped. Conversations and uploaded attachments are kept. | アーカイブ済みスレッド`{n}`件から、サイズを問わず保存済みファイルをクリアします。ピン留め中と実行中のスレッドはスキップされます。会話とアップロードした添付ファイルは残ります。 |
+| Delete files of 10 MB or more from `{n}` archived thread. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone.<br>Delete files of 10 MB or more from `{n}` archived threads. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone. | アーカイブ済みスレッド`{n}`件から10 MB以上のファイルを削除します。それより小さいファイルと会話履歴は残ります。ピン留め中のスレッドはスキップされます。この操作は元に戻せません。 |
+| Delete their databases, logs, and thread files. Source checkouts are kept. `{n}` dev server running at the last scan is stopped first. This can’t be undone.<br>Delete their databases, logs, and thread files. Source checkouts are kept. `{n}` dev servers running at the last scan are stopped first. This can’t be undone. | データベース、ログ、スレッドファイルを削除します。ソースの作業コピーは残ります。前回のスキャンで実行中だった開発サーバー`{n}`件を先に停止します。この操作は元に戻せません。 |
+| Delete `{name}` from cold storage permanently | 「`{name}`」をコールドストレージから完全に削除 |
+| Delete `{n}` large file ({label})?<br>Delete `{n}` large files ({label})? | `{n}`個の大きなファイル（{label}）を削除しますか？ |
+| Delete {label} of stored files from `{n}` archived thread on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone.<br>Delete {label} of stored files from `{n}` archived threads on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone. | このマシンのアーカイブ済みスレッド`{n}`件から保存済みファイル {label} を削除します。会話とアップロードした添付ファイルは残ります。ピン留め中と実行中のスレッドはスキップされます。この操作は元に戻せません。 |
+| Free up {label} from archived threads | アーカイブ済みスレッドから {label} を解放 |
+| Kept because it has `{n}` uncommitted change<br>Kept because it has `{n}` uncommitted changes | 未コミットの変更が`{n}`件あるため、残しています |
+| No threads in cold storage match “`{name}`”. | 「`{name}`」に一致するコールドストレージのスレッドはありません。 |
+| Remove `{n}` leftover checkout ({label})?<br>Remove `{n}` leftover checkouts ({label})? | 残っている`{n}`個の作業コピー（{label}）を削除しますか？ |
+| Remove `{n}` development instance ({label})?<br>Remove `{n}` development instances ({label})? | `{n}`個の開発インスタンス（{label}）を削除しますか？ |
+| Remove {label} of orphaned storage? | 孤立したストレージ {label} を削除しますか？ |
+| Remove `{n}` worktree ({label})?<br>Remove `{n}` worktrees ({label})? | `{n}`個のワークツリー（{label}）を削除しますか？ |
+| Remove `{n}` worktree not used in {label} ({label2})?<br>Remove `{n}` worktrees not used in {label} ({label2})? | {label}使われていない`{n}`個のワークツリー（{label2}）を削除しますか？ |
+| Remove “`{name}`” anyway ({label})? | それでも「`{name}`」（{label}）を削除しますか？ |
+| Stop and remove “`{name}`” ({label})? | 「`{name}`」（{label}）を停止して削除しますか？ |
+| `{n}` development instance in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal.<br>`{n}` development instances in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal. | ソースの作業コピーがなくなった \~/.bb-dev の開発インスタンス`{n}`件。そこからまだ実行中のサーバーは削除前に停止されます。 |
+| `{n}` file of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` file of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept. | アーカイブ済みスレッド`{n2}`件に10 MB以上のファイルが`{n}`件あります。それより小さいファイルと会話履歴は残ります。 |
+| `{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected. | アーカイブ済みスレッド`{n2}`件のストレージに10 MB以上のファイルが`{n}`件あります。削除してもレポートなどの小さいファイルは残り、会話履歴にも影響しません。 |
+| `{n}` of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.<br>`{n}` of them have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | そのうち`{n}`件に未コミットの変更があり、削除すると失われます。ブランチは残ります。この操作は元に戻せません。 |
+| · `{n}` with uncommitted changes | · 未コミットの変更あり：`{n}`件 |
 
 ## Hints with the name their place shows
 
@@ -788,15 +901,46 @@ in its place, never for another label of the same shape.
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` が切断されました |
 | Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` を実行中 |
 | Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` を実行しました |
-| Model fallback: `{name}` → `{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | フォールバック：`{name}` → `{name2}` |
-| Reconnecting... `{name}`/`{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | 再接続しています… `{name}`/`{name2}` |
-| `{name}` was denied automatically | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` は自動的に拒否されました |
-| MCP server "`{name}`" needs you to sign in again | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | MCP サーバー「`{name}`」に再度サインインする必要があります |
-| The agent did not apply `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | エージェントは `{name}` を適用しませんでした |
-| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` は前のセッションを復元できませんでした。エージェント内の履歴なしで新しいセッションを続行します。 |
-| `{name}` was not shown to the model | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` はモデルに表示されませんでした |
-| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | UserPromptSubmit フックによってプロンプトがブロックされました：`{name}` |
-| Failed to leave Plan mode: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | プランモードを終了できませんでした：`{name}` |
+| Model fallback: `{name}` → `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | フォールバック：`{name}` → `{name2}` |
+| Reconnecting... `{name}`/`{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 再接続しています… `{name}`/`{name2}` |
+| `{name}` was denied automatically | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` は自動的に拒否されました |
+| MCP server "`{name}`" needs you to sign in again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | MCP サーバー「`{name}`」に再度サインインする必要があります |
+| The agent did not apply `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | エージェントは `{name}` を適用しませんでした |
+| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` は前のセッションを復元できませんでした。エージェント内の履歴なしで新しいセッションを続行します。 |
+| `{name}` was not shown to the model | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` はモデルに表示されませんでした |
+| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | UserPromptSubmit フックによってプロンプトがブロックされました：`{name}` |
+| Failed to leave Plan mode: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | プランモードを終了できませんでした：`{name}` |
+| Unhandled `{name}` event | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 未処理の `{name}` イベント |
+| Provider "`{name}`" exited unexpectedly with code `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | プロバイダー「`{name}`」が予期せず終了しました（コード `{name2}`） |
+| Provider "`{name}`" exited unexpectedly with signal `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | プロバイダー「`{name}`」が予期せず終了しました（シグナル `{name2}`） |
+| Provider "`{name}`" exited unexpectedly with unknown status | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | プロバイダー「`{name}`」が予期せず終了しました（状態不明） |
+| The provider failed to start the turn after its request timed out: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | リクエストがタイムアウトしたため、プロバイダーはターンを開始できませんでした：`{name}` |
+| The provider accepted a turn but did not start it within `{name}`s. The request may be stalled; stopping the thread interrupts it. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | プロバイダーはターンを受け付けましたが、`{name}` 秒以内に開始しませんでした。リクエストが停滞している可能性があります。スレッドを停止すると中断されます。 |
+| ACP agent "`{name}`" exited unexpectedly | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP エージェント「`{name}`」が予期せず終了しました |
+| ACP agent "`{name}`" exited unexpectedly (code `{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP エージェント「`{name}`」が予期せず終了しました（コード `{name2}`） |
+| ACP agent "`{name}`" exited unexpectedly: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP エージェント「`{name}`」が予期せず終了しました：`{name2}` |
+| ACP agent "`{name}`" exited unexpectedly (code `{name2}`): `{name3}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP エージェント「`{name}`」が予期せず終了しました（コード `{name2}`）：`{name3}` |
+| Model "`{name}`" has no `{name2}` reasoning variant; launching it at its default effort. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | モデル「`{name}`」には推論レベル `{name2}` のバリアントがありません。既定のレベルで起動します。 |
+| Reasoning level "`{name}`" is not supported by this ACP agent's launch flag; launching it at its default effort. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 推論レベル「`{name}`」はこの ACP エージェントの起動フラグでサポートされていません。既定のレベルで起動します。 |
+| Cannot read `{name}`.mcp.json: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}`.mcp.json を読み取れません：`{name2}` |
+| Ignored `{name}`.mcp.json: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}`.mcp.json を無視しました：`{name2}` |
+| Skipped MCP server "`{name}`" from `{name2}`: name is reserved by bb | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name2}` の MCP サーバー「`{name}`」をスキップしました：名前は bb が予約しています |
+| Skipped MCP server "`{name}`" from `{name2}`: unsupported configuration | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name2}` の MCP サーバー「`{name}`」をスキップしました：サポートされていない構成です |
+| Skipped MCP server "`{name}`" from `{name2}`: the agent does not advertise http MCP support | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name2}` の MCP サーバー「`{name}`」をスキップしました：エージェントが http の MCP サポートを示していません |
+| Skipped MCP server "`{name}`" from `{name2}`: the agent does not advertise sse MCP support | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name2}` の MCP サーバー「`{name}`」をスキップしました：エージェントが sse の MCP サポートを示していません |
+| Skipped MCP server "`{name}`" from `{name2}`: environment variable `{name3}` is not set | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name2}` の MCP サーバー「`{name}`」をスキップしました：環境変数 `{name3}` が設定されていません |
+| The provider did not start the turn within `{name}` minutes, so bb stopped it. Send a message to try again. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | プロバイダーが `{name}` 分以内にターンを開始しなかったため、bb が停止しました。もう一度試すにはメッセージを送信してください。 |
+| The server is moving to `{name}`, so this turn was stopped. Continue with a new turn after the move. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | サーバーを `{name}` に移行しているため、このターンは停止されました。移行後に新しいターンで続けてください。 |
+| Model `{name}` is not available | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | モデル `{name}` は利用できません |
+| The run ended without an answer (`{name}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 実行は応答なしで終了しました（`{name}`） |
+| The agent's storage failed and could not be reopened: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | エージェントのストレージに障害が発生し、再度開けませんでした：`{name}` |
+| The host stopped while the model was answering, on attempt `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | モデルの応答中にホストが停止しました（試行 `{name}`） |
+| The host stopped while the deferred answer was fetched, on attempt `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 遅延応答の取得中にホストが停止しました（試行 `{name}`） |
+| The generation was interrupted once in its `{name}` phase | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 生成が `{name}` フェーズで 1 回中断されました |
+| The generation was interrupted `{name}` times in a row in its `{name2}` phase | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | 生成が `{name2}` フェーズで `{name}` 回連続して中断されました |
+| Model response ended with stop reason `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | モデルの応答が停止理由 `{name}` で終了しました |
+| Claude Code result failed: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code の結果が失敗しました：`{name}` |
+| Claude Code API retry `{name}`/`{name2}` after `{name3}`ms: `{name4}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code API の再試行 `{name}`/`{name2}`（`{name3}` ms 後）：`{name4}` |
 
 ## The sidebar's usage panel
 
@@ -975,6 +1119,13 @@ Lines of the English column are spellings of the same sentence.
 | `{n}`/`{n2}` agents · │ \[…\] │ elapsed | エージェント `{n}`/`{n2}` · │ \[…\] │ 経過 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
 | `{n}`/`{n2}` agents · │ \[…\] │ total | エージェント `{n}`/`{n2}` · 合計 │ \[…\] │ ∅ | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
 | `{n}`/`{n2}` agents · │ Not started | エージェント `{n}`/`{n2}` · │ 未開始 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
+| `{n}` worktree │ found<br>`{n}` worktrees │ found | 見つかったワークツリー：`{n}`件 │ ∅ | Storage \& retention: the summary of a machine's worktrees created outside BB (\`Xi\`): the count with its noun and " found" as two text nodes (#273) |
+| `{n}` instance │ selected · │ \[…\]<br>`{n}` instances │ selected · │ \[…\] | 選択中のインスタンス：`{n}`件 │ · │ \[…\] | Storage \& retention: the BB development storage list's selection (\`nl\`): the count with its noun, " selected ·", a space and the size (a fixed slot, as bb writes it) as text nodes of one paragraph (#273) |
+| After │ `{n}` day<br>After │ `{n}` days | ∅ │ `{n}`日後 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 day", "30 days") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` week<br>After │ `{n}` weeks | ∅ │ `{n}`週間後 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 week", "30 weeks") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` year<br>After │ `{n}` years | ∅ │ `{n}`年後 | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
+| `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | 削除待ちの作業コピー：`{n}`件 │ ∅ | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
+| Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | ほかに関連するスレッド： │ `{n}`件 | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
 
 ## Window titles
 

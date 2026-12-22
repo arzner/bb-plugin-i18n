@@ -1,11 +1,25 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/ko/, build: npm run dict -->
 
-# ko review sheet: page 3 of 5
+# ko review sheet: page 3 of 6
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Include hosts added in the future. Only macOS and Windows hosts are supported. | 나중에 추가되는 호스트도 포함합니다. macOS와 Windows 호스트만 지원됩니다. | plugin keep-awake (description) | `src/bb-0.51-09.json` |
+| Included | 포함됨 | plugin skills (label) | `src/bb-0.51-03.json` |
+| Included in plugin | 플러그인에 포함됨 | plugin skills (text) | `src/bb-0.51-03.json` |
+| Included plugins cannot be uninstalled. | 포함된 플러그인은 제거할 수 없습니다. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with | 포함 위치: | plugin skills (prefix) | `src/bb-0.51-03.json` |
+| Included with BB | BB에 포함됨 | ToolsView (text) | `src/bb-0.51-03.json` |
+| Included with BB; disable this plugin instead. | BB에 포함되어 있습니다. 대신 이 플러그인을 사용 안 함으로 설정하세요. | ToolsView (text) | `src/bb-0.51-03.json` |
+| Incompatible | 호환되지 않음 | ToolsView (label) | `src/bb-0.51-03.json` |
+| Indigo | 남색 | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Info | 정보 | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
+| Inherited from | 상속 위치: | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
+| Inline code | 인라인 코드 | plugin tasks (label) | `src/bb-0.51-09.json` |
+| Inline visualization page | 인라인 시각화 페이지 | plugin inline-vis (title) | `src/bb-0.51-09.json` |
+| Inline visualizations | 인라인 시각화 | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | HTML 파일의 인라인 시각화는 참조하는 이미지, 스타일시트, 스크립트, 미디어를 함께 가져가므로 bb connect로 bb를 사용할 때도 불러옵니다. 파일이 많거나 큰 페이지는 표시되는 데 시간이 더 걸립니다. | SettingsView (description) | `src/bb-0.52-01.json` |
 | inline-vis code blocks | inline-vis 코드 블록 |  | `src/bb-0.51-12.json` |
 | Input device | 입력 장치 | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
@@ -74,6 +88,7 @@
 | issued just now | 방금 발급 |  | `core.json` |
 | Issues | 이슈 | plugin github (text) | `src/bb-0.51-09.json` |
 | It did not come back to bb | bb로 돌아오지 않은 경우 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | 커밋하지 않은 변경이 있으며 제거하면 사라집니다. 브랜치는 유지됩니다. 이 작업은 되돌릴 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | It is locked, which usually means a tool or agent still relies on it. | 잠겨 있습니다. 보통 도구나 에이전트가 아직 사용 중이라는 뜻입니다. | plugin storage-retention (locked) | `src/bb-0.51-09.json` |
 | It is no longer a worktree of this repository | 더 이상 이 리포지토리의 워크트리가 아닙니다 | plugin storage-retention (notWorktree) | `src/bb-0.51-09.json` |
 | It may have been removed by an edit or hidden by a context clear. | 편집으로 제거되었거나 컨텍스트 지우기로 숨겨졌을 수 있습니다. | thread-detail (description) | `src/bb-0.51-03.json` |
@@ -136,8 +151,10 @@
 | Large files in archived threads | 보관된 스레드의 대용량 파일 | plugin storage-retention (title) | `src/bb-0.51-09.json` |
 | Large-file cleanup started in the background. | 대용량 파일 정리를 백그라운드에서 시작했습니다. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
 | Last active | 마지막 활동 | OnboardingFirstRun (text) | `src/bb-0.51-03.json` |
+| Last moved just now | 마지막 이동: 방금 |  | `src/bb-0.52-templates.json` |
 | Last update failed | 마지막 업데이트 실패 | SettingsView (reason) | `src/bb-0.51-03.json` |
 | Last used | 마지막 사용 | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Last used just now | 마지막 사용: 방금 |  | `src/bb-0.52-templates.json` |
 | Later version | 이후 버전 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | 마지막으로 응답한 에이전트에게 알릴 수 없음 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | Latest unknown | 최신 버전 알 수 없음 | update-state (label) | `src/bb-0.51-03.json` |
@@ -322,6 +339,7 @@
 | Machine name | 머신 이름 | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.51-04.json` |
 | Machine name or id (defaults to the server, or first online machine) | 머신 이름 또는 ID(기본값은 서버 또는 첫 번째 온라인 머신) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | 머신 운영 체제 | AddMachineDialog (aria-label) | `src/bb-0.51-04.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | 머신 보존으로 이번 턴이 중단됩니다. 이 결과는 성공적인 완료가 아닙니다. 머신이 재개되면 새 턴으로 계속하세요. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | 머신 제거 진행 중 | plugin-frontend (removing, text) | `src/bb-0.51-04.json` |
 | Machine removed | 머신 제거됨 | plugin-frontend, plugin git (removed, text) | `src/bb-0.51-04.json` |
 | Machine setup cancelled | 머신 설정 취소됨 | AddMachineDialog (text) | `src/bb-0.51-04.json` |
@@ -632,6 +650,7 @@
 | No files match filter | 필터와 일치하는 파일 없음 | plugin git (collapseAllDisabledReason) | `src/bb-0.52-04.json` |
 | No files match search. | 검색과 일치하는 파일이 없습니다. | ThreadInfoEntries (message) | `src/bb-0.51-04.json` |
 | No files match your search. | 검색과 일치하는 파일이 없습니다. | NewTabPage (message) | `src/bb-0.51-04.json` |
+| No files of 10 MB or more in archived threads. | 보관된 스레드에 10MB 이상인 파일이 없습니다. |  | `src/bb-0.52-templates.json` |
 | No folder | 폴더 없음 | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No folders yet — create one from the New project dialog. | 아직 폴더가 없습니다. 새 프로젝트 대화 상자에서 만드세요. | plugin tasks (text) | `src/bb-0.51-09.json` |
 | No git remote | Git 원격 없음 | ProjectDetailSettingsView, ProjectsSettingsSection (text) | `src/bb-0.51-04.json` |
@@ -674,6 +693,7 @@
 | No microphone was found | 마이크를 찾을 수 없습니다 | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones are available. Connect a microphone or check microphone access. | 사용할 수 있는 마이크가 없습니다. 마이크를 연결하거나 마이크 액세스를 확인하세요. | thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No microphones found | 마이크를 찾을 수 없음 | thread-and-compose (text) | `src/bb-0.51-04.json` |
+| No model is configured | 구성된 모델 없음 |  | `src/bb-0.52-notices.json` |
 | No models available | 사용할 수 있는 모델 없음 | ModelReasoningMenu, thread-and-compose (text) | `src/bb-0.51-04.json` |
 | No models match your search | 검색과 일치하는 모델 없음 | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | No navigation plugin is enabled. | 사용 중인 탐색 플러그인이 없습니다. | index (text) | `src/bb-0.51-04.json` |
@@ -751,6 +771,7 @@
 | Not now | 나중에 | ToolsView, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
 | not resolved | 확인되지 않음 | ToolsView (label) | `src/bb-0.51-07.json` |
 | not running | 실행 중 아님 | ToolsView (text) | `src/bb-0.51-07.json` |
+| not scanned | 검사 안 함 |  | `src/bb-0.52-templates.json` |
 | Not scheduled | 예약 안 됨 | plugin automations (text) | `src/bb-0.52-04.json` |
 | Not sent · a newer message was sent after it | 보내지 않음 · 이후에 더 새로운 메시지가 전송됨 | thread-detail (text) | `src/bb-0.51-04.json` |
 | Not set up | 설정되지 않음 | plugin tailscale (title) | `src/bb-0.51-09.json` |
@@ -763,7 +784,7 @@
 | Not started | 시작되지 않음 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | not started | 시작되지 않음 |  | `src/bb-0.52-templates.json` |
 | Not tested | 테스트 안 함 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Not used in | *kept in English on purpose* | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
+| Not used in | 미사용 기간: | plugin storage-retention (aria-label, text) | `src/bb-0.51-09.json` |
 | Notes | 메모 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Notes sidebar actions | 메모 사이드바 작업 | plugin docs (aria-label) | `src/bb-0.51-09.json` |
 | Nothing bb ships is ready right now. | bb가 제공하는 서비스 중 지금 준비된 것이 없습니다. | SettingsView (description) | `src/bb-0.51-04.json` |
@@ -795,6 +816,7 @@
 | Official | 공식 | SettingsView (text) | `src/bb-0.51-04.json` |
 | Offline | 오프라인 | ProjectDetailSettingsView, ProjectPathDialog, SettingsView +8 (text, disabledReason, label +1) | `src/bb-0.51-04.json` |
 | offline | 오프라인 |  | `src/bb-0.52-04.json` |
+| Offline · last seen just now | 오프라인 · 마지막 접속: 방금 |  | `src/bb-0.52-templates.json` |
 | Old | 이전 | TimelineFileDiffBlock, plugin git (caption) | `src/bb-0.51-04.json` |
 | Old server copy | 이전 서버 사본 | MachineSettingsView (title) | `src/bb-0.51-04.json` |
 | Oldest first | 오래된 순 | ToolsView (asc) | `src/bb-0.51-04.json` |
@@ -994,27 +1016,5 @@
 | Pass --origin with the address you open bb at. | bb를 여는 주소를 --origin으로 전달하세요. | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
 | Passing | 통과 | plugin github-pr-status (text) | `src/bb-0.52-01.json` |
 | Paste | 붙여넣기 | ThreadTerminalView (text, label) | `src/bb-0.51-05.json` |
-| Paste code#state here | 여기에 code#state 붙여넣기 | plugin account-pool (placeholder) | `src/bb-0.52-04.json` |
-| Paste the address the browser ended on | 브라우저가 마지막으로 도착한 주소 붙여넣기 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Paste the code | 코드 붙여넣기 | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code Anthropic shows after you sign in: | 로그인 후 Anthropic이 표시하는 코드를 붙여넣으세요: | plugin bb-harness (message) | `src/bb-0.52-02.json` |
-| Paste the code here | 여기에 코드 붙여넣기 | AddMachineDialog (placeholder) | `src/bb-0.51-05.json` |
-| Paste the contents of a .env file. Existing variables with the same name are replaced; nothing is saved until you save the section. | .env 파일의 내용을 붙여넣으세요. 이름이 같은 기존 변수는 대체되며, 섹션을 저장하기 전까지는 아무것도 저장되지 않습니다. | ProjectsSettingsSection (text) | `src/bb-0.51-05.json` |
-| Paste the key; bb sends it as Bearer | 키를 붙여넣으세요. bb가 Bearer로 보냅니다 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Pause automation | 자동화 일시 중지 | plugin automations (label) | `src/bb-0.52-04.json` |
-| Paused | 일시 중지됨 | plugin-frontend, plugin automations, plugin bb-harness +9 (description, label, text) | `src/bb-0.51-05.json` |
-| Pausing | 일시 중지하는 중 | plugin-frontend, plugin git (text) | `src/bb-0.51-05.json` |
-| Pay as you go | 종량제 | plugin provider-acp (label) | `src/bb-0.51-11.json` |
-| PDF preview | PDF 미리 보기 | marketplace, plugin pdf-preview, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-11.json` |
-| PDF viewer | PDF 뷰어 | plugin pdf-preview (title) | `src/bb-0.51-09.json` |
-| Per-run agent concurrency | 실행당 에이전트 동시 실행 수 | plugin workflows (label) | `src/bb-0.51-11.json` |
-| Permanently delete a thread in cold storage | 콜드 스토리지의 스레드를 영구 삭제 | plugin storage-retention (summary) | `src/bb-0.51-11.json` |
-| Permanently remove files after archiving, including threads that are already archived. Conversations and uploaded attachments are kept. Pinned threads are skipped. | 보관 후 파일을 영구적으로 제거하며, 이미 보관된 스레드도 포함됩니다. 대화와 업로드한 첨부 파일은 유지됩니다. 고정된 스레드는 건너뜁니다. | plugin storage-retention (text) | `src/bb-0.51-09.json` |
-| Permanently, after this long in the archive. | 보관된 지 이 기간이 지나면 영구적으로. | plugin storage-retention (description) | `src/bb-0.51-09.json` |
-| Permission denied | 권한 거부됨 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission denied: | 권한 거부됨: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted | 권한 부여 중단됨 | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission grant interrupted: | 권한 부여 중단됨: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted | 권한 부여됨 | thread-detail (text) | `src/bb-0.51-05.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

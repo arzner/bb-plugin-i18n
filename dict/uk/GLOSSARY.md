@@ -730,6 +730,7 @@ The lead "Delivering answers to" reads «Передавання відповід
 |---|---|
 | Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline, and "Running &lt;tool&gt;" as the title of the approval card of the tool's call without a reason, #379: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | «Запуск: mcp__notes» (short: a phone's row has no room for «Виконується:»), «Виконано: mcp__notes», as «Виконано: {name}» before; the tool's name as written |
 | Model fallback: &lt;model&gt; → &lt;model&gt; / Reconnecting... 2/5 / Warning (the title of a warning's or an error's row in the timeline: bb's sentences around a provider's values, the name hints of `notice-row`, #380; the provider's own message there stays as written) | «Резервна модель: a → b», like «Резервна модель»; «Повторне під’єднання... 2/5»; «Попередження»; the values as written; where a value would need a case, a colon after it: «{name}: не показано моделі» |
+| Unhandled &lt;provider&gt; event / Provider "&lt;id&gt;" exited unexpectedly with code 1 / ACP agent "&lt;command&gt;" exited unexpectedly / Skipped MCP server "&lt;name&gt;" from &lt;file&gt;: … (a diagnostic event's row, the host daemon's and ACP's errors, ACP's warnings about an agent's launch and the workspace's MCP servers: the name hints of `notice-row`, #385; an error's body reads the same way) | «Необроблена подія Codex»; «Провайдер «codex» неочікувано завершив роботу з кодом 1»; «Агент ACP «…» неочікувано завершив роботу», like «Агент ACP завершив роботу»; «MCP-сервер «notes» з … пропущено: …»; «запуск зі стандартним рівнем» for "launching it at its default effort"; the values as written, a reasoning level («xhigh»), a signal and a transport («http») too; «{name}.mcp.json» keeps the file's name |
 | Permission granted for this turn: / …for this session: (a row's lead, the permission after it; without a colon when there is none) | Доступ надано на цей хід: / на цей сеанс: |
 | Failed to create / delete / rename / edit (a file change's lead, the path after it) | Не вдалося створити / видалити / перейменувати / відредагувати |
 | Interrupted while creating / deleting / renaming / editing | Перервано під час створення / видалення / перейменування / редагування |
@@ -1000,3 +1001,18 @@ again." after the link "Get a new code" of a rejected pairing.
 | threads with a parent | дочірні треди |
 | B, KB, MB, GB | Б, КБ, МБ, ГБ after the number: «Звільнено 12 МБ» |
 | exit code, signal | код, сигнал: «Команда завершилася з кодом 127» |
+
+## Storage & retention (#273, tier 2, part 1)
+
+| English | uk |
+|---|---|
+| B, KB, MB, GB, TB (the plugin's sizes) | КБ, МБ, ГБ, ТБ after the number: «Вільно 40 МБ»; a size in bytes stays as bb writes it, «512 B» |
+| a relative time after a label | «Востаннє використано 5 хв тому», «Останнє перенесення: 2 дн. тому»; the row's status in lowercase: «проскановано 3 год тому» |
+| development instance, dev instance | екземпляр розробки |
+| dev server | сервер розробки |
+| leftover checkout | залишена робоча копія |
+| orphaned storage | осиротілі дані |
+| uncommitted change, commit on no branch | незакомічена зміна, коміт поза гілками |
+| storage action | дія зі сховищем |
+| two counts in one sentence | each count after a colon or in parentheses, so no noun agrees with the first: «Файлів від 10 МБ: 5, в архівованих тредах: 1.» |
+| a retention policy's option "After 1 week" | Через 1 тиждень (a row) |

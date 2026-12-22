@@ -1,11 +1,47 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/es/, build: npm run dict -->
 
-# es review sheet: page 5 of 5
+# es review sheet: page 5 of 6
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sign out of your bb account? | ¿Cerrar sesión en tu cuenta de bb? | plugin bb-account (text) | `src/bb-0.51-10.json` |
+| Sign this bb in to your getbb.app account | Iniciar sesión de este bb en tu cuenta de getbb.app | plugin bb-account (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Sign-in | Inicio de sesión | SettingsView, plugin mcp-gateway (text, title) | `src/bb-0.52-01.json` |
+| Sign-in code | Código de inicio de sesión | plugin bb-account, plugin bb-harness, plugin connect (aria-label) | `src/bb-0.51-10.json` |
+| Sign-in code copied | Código de inicio de sesión copiado | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Sign-in didn't finish · try again | El inicio de sesión no terminó · inténtalo de nuevo | OnboardingFirstRun (signInFailed) | `src/bb-0.51-06.json` |
+| Sign-in didn't finish. | El inicio de sesión no terminó. | plugin bb-account, plugin connect (text) | `src/bb-0.51-10.json` |
+| Sign-in failed. Try again. | Error al iniciar sesión. Inténtalo de nuevo. | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Signed in | Sesión iniciada | plugin bb-harness, plugin mcp-gateway (text, title) | `src/bb-0.52-02.json` |
+| Signed in again to | Sesión iniciada de nuevo en | plugin account-pool (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription | Sesión iniciada con una suscripción | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with a subscription, but this provider offers no models for that kind of sign-in | Sesión iniciada con una suscripción, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión |  | `src/bb-0.52-05.json` |
+| Signed in with an API key | Sesión iniciada con una clave de API | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Signed in with an API key, but this provider offers no models for that kind of sign-in | Sesión iniciada con una clave de API, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión |  | `src/bb-0.52-05.json` |
+| Signed in · a tool needs more access | Sesión iniciada · una herramienta necesita más acceso | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in · renews by itself | Sesión iniciada · se renueva sola | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Signed in, but this provider offers no models for that kind of sign-in | Sesión iniciada, pero este proveedor no ofrece modelos para ese tipo de inicio de sesión |  | `src/bb-0.52-05.json` |
+| Signed in. Remote access is starting… | Sesión iniciada. El acceso remoto se está iniciando… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed in. Turning on bb connect… | Sesión iniciada. Activando bb connect… | plugin connect (text) | `src/bb-0.52-04.json` |
+| Signed-in devices | Dispositivos con sesión iniciada | SettingsView, thread-detail (title) | `src/bb-0.52-01.json` |
+| Signing in… | Iniciando sesión… | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Signing out… | Cerrando sesión… | plugin bb-account, plugin mcp-gateway (text) | `src/bb-0.51-10.json` |
+| Signs this bb in to your getbb.app account and holds its server credential for remote access and hosted services. | Inicia sesión de este bb en tu cuenta de getbb.app y guarda su credencial de servidor para el acceso remoto y los servicios alojados. | marketplace, plugin bb-account (description, manifest.description) | `src/bb-0.51-10.json` |
+| Size | Tamaño | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Size preset | Preajuste de tamaño | plugin environment-modal-sandbox (text) | `src/bb-0.51-10.json` |
+| Skill | Habilidad | index, plugin skills (text) | `src/bb-0.51-06.json` |
+| Skill creator skill | Habilidad de creación de habilidades | plugin bb-guide (label) | `src/bb-0.51-11.json` |
+| Skill install did not finish | La instalación de la habilidad no terminó | index (text) | `src/bb-0.51-06.json` |
+| Skill name | Nombre de la habilidad | plugin skills (label) | `src/bb-0.51-06.json` |
+| Skill not found. | Habilidad no encontrada. | plugin skills (message) | `src/bb-0.51-06.json` |
+| Skill this plugin adds to your agents | Habilidad que este plugin añade a tus agentes | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
+| Skills | Habilidades | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
+| Skip | Omitir | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
+| Skip attachments and open task | Omitir adjuntos y abrir tarea | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Skip this version | Omitir esta versión | SettingsView (label) | `src/bb-0.51-06.json` |
+| Skipped | Omitido | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
 | Skipped until a newer version | Omitida hasta una versión más reciente | SettingsView (text) | `src/bb-0.51-06.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Hace una instantánea y detiene un sandbox inactivo tras este tiempo. Usa 0 para mantenerlo en marcha hasta el límite de 24 horas de Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
 | Snapshotting the filesystem… | Creando una instantánea del sistema de archivos… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
@@ -26,6 +62,7 @@
 | Source checkout | Copia del código fuente | SettingsView (text) | `src/bb-0.51-06.json` |
 | Source checkout could not be determined | No se pudo determinar la copia del código fuente | plugin storage-retention (description) | `src/bb-0.51-10.json` |
 | Source checkout path | Ruta de la copia del código fuente | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Source checkout path copied | Ruta de la copia del código fuente copiada |  | `src/bb-0.52-templates.json` |
 | Source code | Código fuente | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-06.json` |
 | Source code, issues, and releases for the bb project. | Código fuente, incidencias y versiones del proyecto bb. | SettingsView (description) | `src/bb-0.51-06.json` |
 | Source files in the file preview and plugin views. | Archivos fuente en la vista previa de archivos y en las vistas de plugins. | PluginChoiceSettings (description) | `src/bb-0.51-06.json` |
@@ -252,6 +289,7 @@
 | The author catalog is not available. | El catálogo de autores no está disponible. | ToolsView (message) | `src/bb-0.51-06.json` |
 | The bb account plugin is off. | El plugin bb account está desactivado. | plugin connect (lead) | `src/bb-0.52-04.json` |
 | The bb account plugin is off. Turn it on under Plugins, then try again. | El plugin bb account está desactivado. Actívalo en Plugins e inténtalo de nuevo. | plugin connect (text) | `src/bb-0.52-04.json` |
+| The bb server restarted before the thread started. Send a message to try again. | El servidor de bb se reinició antes de que empezara el hilo. Envía un mensaje para volver a intentarlo. |  | `src/bb-0.52-notices.json` |
 | The browser cannot convert the clipboard image | El navegador no puede convertir la imagen del portapapeles | index (text) | `src/bb-0.51-06.json` |
 | The browser cannot encode the clipboard image | El navegador no puede codificar la imagen del portapapeles | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | El navegador no pudo cargar esta página. Prueba a recargarla o a abrirla externamente. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
@@ -263,6 +301,7 @@
 | The client ID of an OAuth app you registered with the server's sign-in service, for services that do not let bb register itself | El ID de cliente de una app OAuth que registraste en el servicio de inicio de sesión del servidor, para servicios que no permiten que bb se registre solo | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | The composer couldn't load. | No se pudo cargar el cuadro de mensaje. | index (message) | `src/bb-0.51-06.json` |
 | The compute and its saved snapshots are deleted. Its environments remain as read-only history. | Se eliminan los recursos de cómputo y sus instantáneas guardadas. Sus entornos quedan como historial de solo lectura. | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
+| The conversation has nothing to answer | La conversación no tiene nada que responder |  | `src/bb-0.52-notices.json` |
 | The copied image could not be attached | No se pudo adjuntar la imagen copiada | plugin composer (text) | `src/bb-0.51-10.json` |
 | The current Account Pooler account is temporarily rate limited. | La cuenta actual de Account Pooler tiene temporalmente limitadas las solicitudes. | plugin account-pool (message) | `src/bb-0.51-11.json` |
 | The definition changed or is no longer available. | La definición cambió o ya no está disponible. | plugin mcp-gateway (reason) | `src/bb-0.52-02.json` |
@@ -351,6 +390,7 @@
 | The unified diff, file list and shortstat for one environment and target. | El diff unificado, la lista de archivos y el shortstat de un entorno y destino. | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-06.json` |
 | The update check did not complete. | La búsqueda de actualizaciones no terminó. | SettingsView (text) | `src/bb-0.51-06.json` |
 | The update couldn’t be completed. | No se pudo completar la actualización. | ToolsView (text) | `src/bb-0.51-06.json` |
+| The work in progress could not be carried on. Send a message to continue. | No se pudo retomar el trabajo en curso. Envía un mensaje para continuar. |  | `src/bb-0.52-notices.json` |
 | The worktree has commits that are not on any branch | El worktree tiene commits que no están en ninguna rama | plugin storage-retention (unsavedCommits) | `src/bb-0.51-10.json` |
 | the worktree has no commit | *kept in English on purpose* | plugin environment-git-worktree (reason) | `src/bb-0.51-11.json` |
 | The worktree has uncommitted changes | El worktree tiene cambios sin commit | plugin storage-retention (uncommittedChanges) | `src/bb-0.51-10.json` |
@@ -361,6 +401,7 @@
 | Then reload. | Luego recarga. | ToolsView (text) | `src/bb-0.51-06.json` |
 | There is no new message to schedule or attach data to. | No hay ningún mensaje nuevo que programar ni al que adjuntar datos. | thread-detail (text) | `src/bb-0.51-06.json` |
 | There is nothing to send right now. | Ahora mismo no hay nada que enviar. | thread-detail (text) | `src/bb-0.51-06.json` |
+| They all have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Todas tienen cambios sin commit, que se pierden al quitarlas. Sus ramas se conservan. No se puede deshacer. |  | `src/bb-0.52-templates.json` |
 | Thinking | Pensando | plugin provider-acp, plugin provider-codex (pending) | `src/bb-0.51-11.json` |
 | Thinking… | Pensando… | thread-detail (text) | `src/bb-0.51-06.json` |
 | This action cannot be undone. | Esta acción no se puede deshacer. | ThreadDeleteDialog (text) | `src/bb-0.51-06.json` |
@@ -967,24 +1008,5 @@
 | You’re up to date | Estás al día |  | `src/bb-0.51-07.json` |
 | Zoom | *same as English* | DesktopZoomToolbar (aria-label) | `src/bb-0.51-07.json` |
 | Zoom in | Acercar | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
-| Zoom out | Alejar | DesktopZoomToolbar, thread-detail (aria-label) | `src/bb-0.51-07.json` |
-| · attached | · vinculado | plugin tasks (text) | `src/bb-0.51-11.json` |
-| · forwards to | · reenvía a | plugin tailscale (text) | `src/bb-0.51-11.json` |
-| · locked | · bloqueado | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| · provisioning failed | · falló el aprovisionamiento | ThreadInfoEntries (text) | `src/bb-0.51-07.json` |
-| · prunable | · eliminable | plugin environment-git-worktree (text) | `src/bb-0.51-11.json` |
-| · refreshing… | · actualizando… | plugin account-pool (text) | `src/bb-0.52-04.json` |
-| — bb keeps retrying, and remote access starts once it does. | — bb sigue reintentándolo y el acceso remoto se iniciará en cuanto lo consiga. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — check which account this bb uses under bb account. | — comprueba en bb account qué cuenta usa este bb. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — check your connection, then try again. | — revisa tu conexión e inténtalo de nuevo. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — each code works once. | — cada código funciona una sola vez. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — they only last 10 minutes. | — los códigos solo duran 10 minutos. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — turn bb account on under Plugins, then try again. | — activa bb account en Plugins e inténtalo de nuevo. | plugin connect (tail) | `src/bb-0.52-04.json` |
-| — use the tab's Open with menu to choose another viewer. | : usa el menú Abrir con de la pestaña para elegir otro visor. | plugin docs (errorHint) | `src/bb-0.51-11.json` |
-| ← Issues | ← Incidencias | plugin github (text) | `src/bb-0.51-11.json` |
-| → compare side by side | → comparar lado a lado | ToolsView (text) | `src/bb-0.51-07.json` |
-| → fix thread opened | → hilo de corrección abierto | ToolsView (text) | `src/bb-0.51-07.json` |
-| → rendering first cut | → renderizando el primer corte | ToolsView (text) | `src/bb-0.51-07.json` |
-| ⚡ agent | ⚡ agente | plugin github (text) | `core.json` |
 
-[Index](README.md) · [← Page 4](strings-04.md)
+[Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

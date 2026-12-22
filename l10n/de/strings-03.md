@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Failed to load PDF: | PDF konnte nicht geladen werden: | plugin pdf-preview (text) | `src/bb-0.50-31.json` |
+| Failed to load projects. | Projekte konnten nicht geladen werden. | root-compose (text) | `src/bb-0.50-19.json` |
+| Failed to load remote-access status: | Status des Fernzugriffs konnte nicht geladen werden: | plugin connect (text) | `src/bb-0.50-29.json` |
+| Failed to load subagent activity. | Aktivität des Subagents konnte nicht geladen werden. | thread-detail (label) | `src/bb-0.50-22.json` |
+| Failed to load suggestions | Vorschläge konnten nicht geladen werden | plugin composer (text) | `src/bb-0.50-28.json` |
+| Failed to load Tailscale status: | Tailscale-Status konnte nicht geladen werden: | plugin tailscale (text) | `src/bb-0.51.json` |
+| Failed to load terminals. | Terminals konnten nicht geladen werden. | ThreadTerminalPanel (text) | `src/bb-0.50-24.json` |
+| Failed to load the board: | Board konnte nicht geladen werden: | plugin tasks (text) | `src/bb-0.50-34.json` |
+| Failed to load this file's diff. | Der Diff dieser Datei konnte nicht geladen werden. | plugin git (text) | `src/bb-0.50-30.json` |
+| Failed to load thread storage | Thread-Speicher konnte nicht geladen werden | index, plugin-frontend (fallbackMessage, text) | `src/bb-0.50-05.json` |
+| Failed to load thread. | Thread konnte nicht geladen werden. | thread-detail (text) | `src/bb-0.50-22.json` |
+| Failed to load timeline | Verlauf konnte nicht geladen werden | thread-detail (label) | `src/bb-0.50-22.json` |
+| Failed to load turn details. | Details der Runde konnten nicht geladen werden. | thread-detail (label) | `src/bb-0.50-22.json` |
 | Failed to load turn summary details. | Details der Rundenzusammenfassung konnten nicht geladen werden. | thread-detail (errorMessage) | `src/bb-0.50-02.json` |
 | Failed to load your bb account: | Dein bb-Konto konnte nicht geladen werden: | plugin bb-account (text) | `src/bb-0.50-28.json` |
 | Failed to mark thread read | Thread konnte nicht als gelesen markiert werden | index (fallbackMessage) | `src/bb-0.50-02.json` |
@@ -232,6 +245,7 @@
 | Folder worktrees | Ordner-Worktrees | plugin environment-git-worktree (text) | `src/bb-0.51.json` |
 | Folder worktrees: | Ordner-Worktrees: | plugin environment-git-worktree (label) | `src/bb-0.51.json` |
 | Folders | Ordner | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.50-34.json` |
+| Folders missing on this machine | Ordner fehlen auf diesem Rechner |  | `src/bb-0.52-notices.json` |
 | Follow primary thread | Dem Haupt-Thread folgen |  | `src/bb-0.50-08.json` |
 | Follow-up started | Nachfrage gestartet |  | `src/bb-0.50-08.json` |
 | Footer icons | Symbole der Fußzeile | SidebarFooterCustomize (aria-label) | `src/bb-0.50-22.json` |
@@ -619,6 +633,7 @@
 | issued just now | gerade eben ausgestellt |  | `core.json` |
 | Issues | *same as English* | plugin github (text) | `src/bb-0.50-31.json` |
 | It did not come back to bb | Es kam nicht zu bb zurück | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
+| It has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | Er hat nicht committete Änderungen, die beim Entfernen verloren gehen. Die Branches bleiben erhalten. Das kann nicht rückgängig gemacht werden. |  | `src/bb-0.52-templates.json` |
 | It is locked, which usually means a tool or agent still relies on it. | Er ist gesperrt, was meist bedeutet, dass ein Tool oder Agent noch darauf angewiesen ist. | plugin storage-retention (locked) | `src/bb-0.50-33.json` |
 | It is no longer a worktree of this repository | Er ist kein Worktree dieses Repositorys mehr | plugin storage-retention (notWorktree) | `src/bb-0.50-33.json` |
 | It may have been removed by an edit or hidden by a context clear. | Die Nachricht wurde möglicherweise durch eine Bearbeitung entfernt oder durch das Leeren des Kontexts ausgeblendet. | thread-detail (description) | `src/bb-0.50-23.json` |
@@ -694,9 +709,11 @@
 | Large files in archived threads | Große Dateien in archivierten Threads | plugin storage-retention (title) | `src/bb-0.50-33.json` |
 | Large-file cleanup started in the background. | Bereinigung großer Dateien im Hintergrund gestartet. | plugin storage-retention (text) | `src/bb-0.50-33.json` |
 | Last active | Zuletzt aktiv | OnboardingFirstRun (text) | `src/bb-0.50-16.json` |
+| Last moved just now | Zuletzt verschoben: gerade eben |  | `src/bb-0.52-templates.json` |
 | last seen Yesterday | zuletzt online gestern |  | `core.json` |
 | Last update failed | Letztes Update fehlgeschlagen | SettingsView (reason) | `src/bb-0.50-20.json` |
 | Last used | Zuletzt verwendet | plugin account-pool (text) | `src/bb-0.50-27.json` |
+| Last used just now | Zuletzt verwendet: gerade eben |  | `src/bb-0.52-templates.json` |
 | Later version | Spätere Version | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Latest responding agent can’t be notified | Der zuletzt antwortende Agent kann nicht benachrichtigt werden | plugin tasks (text) | `src/bb-0.50-34.json` |
 | Latest unknown | Neueste Version unbekannt | update-state (label) | `src/bb-0.50-26.json` |
@@ -911,6 +928,7 @@
 | Machine name | Rechnername | MachineRenameDialog, plugin thread-list (aria-label, label) | `src/bb-0.50-15.json` |
 | Machine name or id (defaults to the server, or first online machine) | Name oder ID des Rechners (standardmäßig der Server oder der erste Rechner online) | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
 | Machine operating system | Betriebssystem des Rechners | AddMachineDialog (aria-label) | `src/bb-0.50-01.json` |
+| Machine preservation is interrupting this turn. Its result is not a successful completion. Continue with a new turn after the machine resumes. | Das Sichern des Rechners unterbricht diese Runde. Ihr Ergebnis ist kein erfolgreicher Abschluss. Mach in einer neuen Runde weiter, sobald der Rechner wieder läuft. |  | `src/bb-0.52-notices.json` |
 | Machine removal in progress | Rechner wird entfernt | plugin-frontend (removing, text) | `src/bb-0.50-16.json` |
 | Machine removed | Rechner entfernt | plugin-frontend, plugin git (removed, text) | `src/bb-0.50-16.json` |
 | Machine setup cancelled | Einrichtung des Rechners abgebrochen | AddMachineDialog (text) | `src/bb-0.50-01.json` |
@@ -991,23 +1009,5 @@
 | MCP connections | MCP-Verbindungen | SettingsView, plugin mcp-gateway (label, title) | `src/bb-0.52-01.json` |
 | MCP connections \[Early access\] | MCP-Verbindungen \[Vorabzugang\] | marketplace, plugin mcp-gateway (displayName, manifest.name) | `src/bb-0.52-01.json` |
 | MCP HTTP request failed | MCP-HTTP-Anfrage fehlgeschlagen | plugin provider-acp (message) | `src/bb-0.52-02.json` |
-| MCP in | *same as English* | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| MCP server | MCP-Server | marketplace, plugin mcp, plugin mcp-gateway +2 (detail, displayName, manifest.name) | `src/bb-0.50-27.json` |
-| MCP server · tool call approval | MCP-Server · Freigabe eines Tool-Aufrufs | plugin provider-codex (detail) | `src/bb-0.50-32.json` |
-| MCP server, bb CLI install, and Settings search | MCP-Server, Installation der bb CLI und Suche in den Einstellungen | SettingsView (headline) | `src/bb-0.50-20.json` |
-| MCP tools | MCP-Tools |  | `src/claude-code-context.json` |
-| Med | Mittel | ModelReasoningMenu (text) | `src/bb-0.50-16.json` |
-| Medium | Mittel | plugin bb-harness, plugin provider-claude-code, plugin provider-codex +4 (description, label, medium +1) | `src/bb-0.50-17.json` |
-| Memory | Erinnerungen | marketplace, plugin memory, plugin plugin-api-docs (text, displayName, firstParty +2) | `src/bb-0.50-27.json` |
-| Memory \& Context | Erinnerungen \& Kontext | marketplace (displayName) | `src/bb-0.50-26.json` |
-| Memory (MiB) | Arbeitsspeicher (MiB) | plugin environment-modal-sandbox (text) | `src/bb-0.50-30.json` |
-| Memory details | Details der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Memory files | Erinnerungsdateien |  | `src/bb-0.50-09.json` |
-| Memory importance | Wichtigkeit der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Memory kind | Art der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Memory summary | Zusammenfassung der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Memory tags | Tags der Erinnerung | plugin memory (aria-label) | `src/bb-0.50-31.json` |
-| Mention a task or thread | Eine Aufgabe oder einen Thread erwähnen | plugin tasks (aria-label) | `src/bb-0.50-34.json` |
-| Mention thread | Thread erwähnen | index (label) | `src/bb-0.50-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

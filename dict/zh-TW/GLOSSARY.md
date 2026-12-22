@@ -866,6 +866,7 @@ general entry; it needs no entry of its own.
 |---|---|
 | Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline, and "Running &lt;tool&gt;" as the title of the approval card of the tool's call without a reason, #379: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | 「正在執行 mcp__notes」「已執行 mcp__notes」, as 「已執行 {name}」 before; the tool's name as written |
 | Model fallback: &lt;model&gt; → &lt;model&gt; / Reconnecting... 2/5 / Warning (the title of a warning's or an error's row in the timeline: bb's sentences around a provider's values, the name hints of `notice-row`, #380; the provider's own message there stays as written) | 「備用模型：a → b」, like 「備用模型」; 「正在重新連線… 2/5」; 「警告」; the values as written, a server's name in 「」 |
+| Unhandled &lt;provider&gt; event / Provider "&lt;id&gt;" exited unexpectedly with code 1 / ACP agent "&lt;command&gt;" exited unexpectedly / Skipped MCP server "&lt;name&gt;" from &lt;file&gt;: … (a diagnostic event's row, the host daemon's and ACP's errors, ACP's warnings about an agent's launch and the workspace's MCP servers: the name hints of `notice-row`, #385; an error's body reads the same way) | 「未處理的 Codex 事件」; 「提供者「codex」意外結束，代碼 1」; 「ACP 代理程式「…」意外結束」, like 「ACP 代理程式……結束」; 「已略過 … 中的 MCP 伺服器「notes」：…」; 「將以預設強度啟動」 for "launching it at its default effort", as 推理強度; the values as written, a reasoning level (xhigh) and a transport (http) too; 「{name}.mcp.json」 keeps the file's name |
 | Permission granted for this turn: / …for this session: | 已授予本回合權限： / 已授予本次工作階段權限： |
 | Failed to create / delete / rename / edit (the path after it) | 建立 / 刪除 / 重新命名 / 編輯失敗 |
 | Interrupted while creating / deleting / renaming / editing | 建立 / 刪除 / 重新命名 / 編輯時被中斷 |
@@ -1101,3 +1102,17 @@ otherwise (#102).
 | threads with a parent | 有父對話的對話 |
 | B, KB, MB, GB | as bb writes them, a space after the number: 「已釋放 12 MB」 |
 | exit code, signal | 結束代碼、訊號 |
+
+## Storage & retention (#273, tier 2, part 1)
+
+| English | zh-TW |
+|---|---|
+| B, KB, MB, GB, TB (the plugin's sizes) | as bb writes them, a space after the number: 「可用 40 GB」 |
+| a relative time after a label | after a full-width colon: 「上次使用：5 分鐘前」; before the verb: 「1 天前移動」 |
+| development instance, dev instance | 開發執行個體 |
+| dev server | 開發伺服器 |
+| leftover checkout | 遺留的工作副本 |
+| orphaned storage | 孤立儲存 |
+| uncommitted change, commit on no branch | 未提交的變更、不在任何分支上的提交 |
+| storage action | 儲存操作 |
+| a retention policy's option "After 1 week" | 1 週後 (a row) |

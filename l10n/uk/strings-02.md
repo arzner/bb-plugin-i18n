@@ -1,11 +1,20 @@
 <!-- GENERATED FILE, do not edit by hand. Source: dict/uk/, build: npm run dict -->
 
-# uk review sheet: page 2 of 5
+# uk review sheet: page 2 of 6
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Could not open this file | Не вдалося відкрити цей файл | plugin monaco-editor (message) | `src/bb-0.51-08.json` |
+| Could not open this link. Try again or decline the request. | Не вдалося відкрити це посилання. Спробуй ще раз або відхили запит. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (text) | `src/bb-0.51-08.json` |
+| Could not reach the server. Check that it is running and try again. | Не вдалося зв’язатися із сервером. Перевір, чи він працює, і спробуй ще раз. | index, plugin git, plugin thread-list (text) | `src/bb-0.51-02.json` |
+| Could not reach this bb. Try again. | Не вдалося зв’язатися з цим bb. Спробуй ще раз. | redeem-pairing (text) | `src/bb-0.52-01.json` |
+| Could not read image | Не вдалося прочитати зображення | plugin docs (text) | `src/bb-0.51-08.json` |
+| Could not read the folder's branch | Не вдалося прочитати гілку теки | plugin github-pr-status (message) | `src/bb-0.52-02.json` |
+| Could not refresh: | Не вдалося оновити: | plugin workflows (text) | `src/bb-0.51-08.json` |
+| Could not resume the machine. | Не вдалося відновити машину. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
+| Could not revoke that device. | Не вдалося відкликати цей пристрій. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not save the keys. | Не вдалося зберегти ключі. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not save the name. Try again. | Не вдалося зберегти назву. Спробуй ще раз. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
 | Could not save this setting | Не вдалося зберегти це налаштування | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
@@ -210,8 +219,10 @@
 | Delete skill? | Видалити навичку? | plugin skills (title) | `src/bb-0.51-02.json` |
 | Delete the databases, logs, and thread files of development instances whose source checkout no longer exists. Development servers still running from those checkouts are stopped first. This can’t be undone. | Видалити бази даних, журнали й файли тредів екземплярів розробки, робочих копій вихідного коду яких більше не існує. Сервери розробки, що ще працюють із цих копій, спершу зупиняються. Цю дію не можна скасувати. | plugin storage-retention (detail) | `src/bb-0.51-08.json` |
 | Delete the old server copy? | Видалити стару копію сервера? | MachineSettingsView (text) | `src/bb-0.51-02.json` |
+| Delete their databases, logs, and thread files. Source checkouts are kept. This can’t be undone. | Видалити їхні бази даних, журнали й файли тредів. Робочі копії вихідного коду збережуться. Це не можна скасувати. |  | `src/bb-0.52-templates.json` |
 | Delete these checkouts, including ignored files such as dependencies, build output, and local env files. Branches and commits on branches stay in the repository. | Видалити ці робочі копії, зокрема ігноровані файли, як-от залежності, результати збірки й локальні файли env. Гілки й коміти на гілках лишаються в репозиторії. | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Delete thread | Видалити тред |  | `core.json` |
+| Delete thread from cold storage permanently | Видалити тред з холодного сховища назавжди |  | `src/bb-0.52-templates.json` |
 | Delete thread storage on archive | Видаляти сховище треду під час архівування | plugin storage-retention (aria-label, text, deleteStorageOnArchive) | `src/bb-0.51-08.json` |
 | Delete thread? | Видалити тред? |  | `core.json` |
 | Deleted | Видалено | plugin git, thread-detail (deleted, label, text) | `src/bb-0.51-02.json` |
@@ -254,6 +265,7 @@
 | details ↗ | подробиці ↗ | plugin github (text) | `core.json` |
 | Detecting processors… | Визначення кількості процесорів… | plugin concurrency-limit (meta) | `src/bb-0.51-08.json` |
 | Dev data path | Шлях до даних розробки | plugin storage-retention (text) | `src/bb-0.51-08.json` |
+| Dev data path copied | Шлях до даних розробки скопійовано |  | `src/bb-0.52-templates.json` |
 | Dev server running at last scan | Під час останнього сканування працював сервер розробки | plugin storage-retention (text) | `src/bb-0.51-08.json` |
 | Development data deleted | Дані розробки видалено | plugin storage-retention (completed, development) | `src/bb-0.51-08.json` |
 | Development instances without a checkout | Екземпляри розробки без робочої копії | plugin storage-retention (title) | `src/bb-0.51-08.json` |
@@ -432,6 +444,7 @@
 | Environment actions | Дії із середовищем | plugin thread-list (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
 | Environment cleanup failed | Не вдалося очистити середовище | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | Не вдалося створити середовище | index (text) | `src/bb-0.52-01.json` |
+| Environment directory update completed | Оновлення каталогу середовища завершено |  | `src/bb-0.52-notices.json` |
 | Environment file contents | Вміст файлу середовища | ProjectsSettingsSection (aria-label) | `src/bb-0.51-02.json` |
 | Environment ids whose rows are collapsed. | ID середовищ, рядки яких згорнуто. | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Environment is not available yet. | Середовище ще недоступне. | index (body) | `src/bb-0.52-01.json` |
@@ -797,6 +810,7 @@
 | Folder worktrees | Робочі дерева тек | plugin environment-git-worktree (text) | `src/bb-0.51-09.json` |
 | Folder worktrees: | Робочі дерева тек: | plugin environment-git-worktree (label) | `src/bb-0.51-09.json` |
 | Folders | Теки | ProjectDetailSettingsView, plugin tasks (text, title) | `src/bb-0.51-03.json` |
+| Folders missing on this machine | Теки не знайдено на цій машині |  | `src/bb-0.52-notices.json` |
 | Footer icons | Значки нижньої панелі | SidebarFooterCustomize (aria-label) | `src/bb-0.51-03.json` |
 | Footnotes | Виноски | thread-detail (text) | `src/bb-0.51-03.json` |
 | For child threads you haven't set. A thread's level also limits its child threads. | Для дочірніх тредів, для яких ти нічого не задав. Рівень треду також обмежує його дочірні треди. | plugin push-notifications (description) | `src/bb-0.51-11.json` |
@@ -998,19 +1012,5 @@
 | Include a project directory | Указати каталог проєкту | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Include hosts added in the future. Only macOS and Windows hosts are supported. | Включати хости, додані в майбутньому. Підтримуються лише хости macOS і Windows. | plugin keep-awake (description) | `src/bb-0.51-09.json` |
 | Included | Включено | plugin skills (label) | `src/bb-0.51-03.json` |
-| Included in plugin | Входить до плагіна | plugin skills (text) | `src/bb-0.51-03.json` |
-| Included plugins cannot be uninstalled. | Вбудовані плагіни не можна видалити. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Included with | Входить до | plugin skills (prefix) | `src/bb-0.51-03.json` |
-| Included with BB | Входить до BB | ToolsView (text) | `src/bb-0.51-03.json` |
-| Included with BB; disable this plugin instead. | Входить до BB; натомість вимкни цей плагін. | ToolsView (text) | `src/bb-0.51-03.json` |
-| Incompatible | Несумісний | ToolsView (label) | `src/bb-0.51-03.json` |
-| Indigo | Індиго | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Info | Інфо | index, plugin theme-preview, thread-detail (text, title) | `src/bb-0.51-03.json` |
-| Inherited from | Успадковано від | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Inline code | Вбудований код | plugin tasks (label) | `src/bb-0.51-09.json` |
-| Inline visualization page | Сторінка вбудованої візуалізації | plugin inline-vis (title) | `src/bb-0.51-09.json` |
-| Inline visualizations | Вбудовані візуалізації | marketplace, plugin inline-vis, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
-| Inline visualizations of HTML files carry the images, stylesheets, scripts and media they reference, so those load when you use bb through bb connect. A page with many or large files takes longer to appear. | Вбудовані візуалізації HTML-файлів несуть із собою зображення, стилі, скрипти й медіа, на які посилаються, тож вони завантажуються, коли ти користуєшся bb через bb connect. Сторінка з багатьма або великими файлами з’являється довше. | SettingsView (description) | `src/bb-0.52-01.json` |
-| inline-vis code blocks | Блоки коду inline-vis |  | `src/bb-0.51-12.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

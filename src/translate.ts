@@ -48,7 +48,7 @@ export const PLUGIN_OVERVIEW_SELECTOR = "[data-plugin-overview]";
  * of the message in it is translated all the same (`queuedArea` of
  * queued-status.ts, with `PROTECTED_BESIDES_QUEUED_ROW`, #352).
  */
-const PROTECTED_AREAS = [
+const PROTECTED_AREAS: readonly string[] = [
   "[data-markdown-preview]",
   "[data-message-column]",
   PLUGIN_OVERVIEW_SELECTOR,
@@ -805,6 +805,38 @@ export const NOTICE_ROW_ID = /:(?:op:(?:warning|deprecation)|error):\d+$/;
 
 /** The id's end of an error's or a reconnect's row among them (`NOTICE_ROW_ID`). */
 export const ERROR_ROW_ID = /:error:\d+$/;
+
+/**
+ * A timeline row's id (nearest) of a diagnostic event's row (#385, bb 0.52
+ * server `parseOperationMessage`, shown only with Settings' "Show
+ * diagnostic events"; no icon, `hW`): `<thread>:op:provider-unhandled:<seq>`
+ * ("Unhandled <provider> event", the provider's display name or id) and
+ * `<thread>:op:provider-environment:<seq>` ("Provider environment
+ * resolved"); the detail is the provider's raw event or its environment.
+ */
+export const DIAGNOSTIC_ROW_ID = /:op:provider-(?:unhandled|environment):\d+$/;
+
+/**
+ * A timeline row's id (nearest) of a generic operation's row (#385, bb
+ * 0.52 server `parseOperationMessage`, `operationKindForMessage`
+ * "generic", no icon): `<thread>:op:operation:<seq>` (`system/operation`,
+ * `threadOperationTitle`: "Folders missing on this machine", "Context
+ * cleared", "Ownership change completed", "Operation interrupted", or
+ * "<Operation> <status>" built from an operation's raw name and status,
+ * "Environment directory update completed") and
+ * `<thread>:op:provider-turn-watchdog:<seq>` ("Provider turn stopped
+ * responding"). A parent change's row has the first id too, with an icon
+ * and three pieces.
+ */
+export const OPERATION_ROW_ID = /:op:(?:operation|provider-turn-watchdog):\d+$/;
+
+/**
+ * The detail of a system row in the row's body (bb 0.52 thread-detail
+ * `QU`, in the card `aV`): a `pre`, the detail whole as one text. Protected
+ * like any `pre`, but in an error's row (`ERROR_ROW_ID`), where it is read
+ * as the row's title is (#385, translator.ts `errorDetail`).
+ */
+export const ROW_DETAIL_SELECTOR = 'pre[class~="whitespace-pre-wrap"][class~="font-mono"]';
 
 /**
  * bb's status in a row of a thread's timeline (bb 0.52 thread-detail `yL`,
@@ -1581,6 +1613,41 @@ export const PLUGIN_RESOURCE_NAME_SELECTOR = [
 ].join(",");
 
 /**
+ * A thread's title in the Storage & retention plugin's panel (bb 0.52
+ * `bb--storage-retention`, #273 tier 2 part 1), where the plugin writes it
+ * without bb's ThreadTitle: a thread's button in the list of the threads
+ * that use the most storage and in the BB development storage list (`ta`:
+ * the title, its `title` hint the title again, then the plugin's badges
+ * "pinned", "archived", …), the thread a worktree's row links to (the
+ * row's only button that underlines on hover: the title and " (archived)"),
+ * a BB development instance's folder where no thread is linked to it (`nl`
+ * with `Zi`: the folder's name or the thread id in it, a `p` of its own)
+ * and a row of cold storage (`STORAGE_COLD_TITLE_SELECTOR`). A title reads
+ * like a count as often as like a label ("30 days", "2 weeks", "Active
+ * threads"). Part of `USER_CONTENT_SELECTOR`.
+ */
+export const STORAGE_THREAD_TITLE_SELECTOR = [
+  '[data-bb-plugin="bb--storage-retention"] button.group.break-words[title]',
+  '[data-bb-plugin="bb--storage-retention"] p > button[class="hover:text-foreground hover:underline"]',
+  '[data-bb-plugin="bb--storage-retention"] p[class="truncate text-sm"]',
+  // STORAGE_COLD_TITLE_SELECTOR
+  '[data-bb-plugin="bb--storage-retention"] span.block.truncate.text-sm',
+].join(",");
+
+/**
+ * A thread's title in a row of cold storage (`Ui`: the row's one
+ * `span.block.truncate`), the one place of `STORAGE_THREAD_TITLE_SELECTOR`
+ * where the plugin writes bb's "Untitled thread" for a thread without a
+ * title (`C.title ?? "Untitled thread"`): that is a label there
+ * (`STORAGE_TITLE_FALLBACKS`). The other places get the title as it is, so
+ * a thread titled "Untitled thread" keeps it there.
+ */
+export const STORAGE_COLD_TITLE_SELECTOR = '[data-bb-plugin="bb--storage-retention"] span.block.truncate.text-sm';
+
+/** What the cold storage list writes for a thread without a title (`STORAGE_COLD_TITLE_SELECTOR`): bb's label. */
+export const STORAGE_TITLE_FALLBACKS: readonly string[] = ["Untitled thread"];
+
+/**
  * An account's title in bb harness's list of signed-in accounts (Settings →
  * Plugins → bb harness, bb 0.52 `bb--harness`, #330): with several
  * accounts of one provider, each account's row (bb's settings row `Ae`,
@@ -1990,6 +2057,8 @@ export const USER_CONTENT_SELECTOR = [
   PLUGIN_RESOURCE_NAME_SELECTOR,
   // An account's title in bb harness's list of signed-in accounts (#330).
   HARNESS_ACCOUNT_TITLE_SELECTOR,
+  // A thread's title in the Storage & retention panel (#273).
+  STORAGE_THREAD_TITLE_SELECTOR,
   // A child thread's title above its card in the parent.
   CHILD_TITLE_SELECTOR,
   // A thread's title in a timeline row: a parent change, a child's notice.
@@ -2102,7 +2171,7 @@ export const EDITOR_INSIDE_SELECTOR = ".ProseMirror *,.tiptap *";
  * plugin is installed for ("Search threads", "Reply…"). Only places where an
  * attribute value may be user data are listed here.
  */
-export const ATTRIBUTE_PROTECTED_SELECTOR = [
+const ATTRIBUTE_PROTECTED_AREAS: readonly string[] = [
   "[data-markdown-preview]",
   "[data-message-column]",
   PLUGIN_OVERVIEW_SELECTOR,
@@ -2121,7 +2190,17 @@ export const ATTRIBUTE_PROTECTED_SELECTOR = [
   "script",
   "noscript",
   "template",
-].join(",");
+];
+export const ATTRIBUTE_PROTECTED_SELECTOR = ATTRIBUTE_PROTECTED_AREAS.join(",");
+
+/**
+ * What protects an element besides its being a `pre` (`PROTECTED_SELECTOR`,
+ * `ATTRIBUTE_PROTECTED_SELECTOR` without "pre"): an error's body, a `pre`
+ * read as the one exception (#385, translator.ts `errorDetail`), stays
+ * protected where it carries another mark itself (`data-bb-i18n-skip`,
+ * `contenteditable`).
+ */
+export const PROTECTED_BESIDES_PRE = [...new Set([...PROTECTED_AREAS, ...ATTRIBUTE_PROTECTED_AREAS])].filter((area) => area !== "pre").join(",");
 
 /**
  * Values of the HTML `translate` attribute

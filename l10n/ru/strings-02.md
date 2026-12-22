@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Close panel tab | Закрыть вкладку панели | app-command-metadata (text) | `src/wave2-02.json` |
+| Close popup | Закрыть всплывающее окно | plugin-frontend (text) | `src/bb-0.50.json` |
+| Close search | Закрыть поиск | ThreadInfoEntries, plugin docs (aria-label) | `src/batch1.json` |
+| Close suggestions | Закрыть подсказки | plugin composer (aria-label) | `src/wave6.json` |
+| Close tab | Закрыть вкладку | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
+| Close tabs to the right | Закрыть вкладки справа | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
+| Close terminal find | Закрыть поиск в терминале | ThreadTerminalView (aria-label) | `src/bb-0.50.json` |
 | Close the active panel tab or terminal. | Закрыть активную вкладку панели или терминал. | app-command-metadata (text) | `src/wave2-02.json` |
 | Close the focused chat pane when more than one is open. | Закрыть область чата в фокусе, если открыто больше одной. | app-command-metadata (text) | `src/wave2-02.json` |
 | Close toast | Закрыть уведомление | plugin-frontend (text) | `src/bb-0.50.json` |
@@ -285,6 +292,8 @@
 | Could not check whether the checkout exists | Не удалось проверить, существует ли рабочая копия | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Could not check which keys to re-enter. | Не удалось проверить, какие ключи нужно ввести заново. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not claim that address. Try another. | Не удалось занять этот адрес. Попробуй другой. |  | `src/wave2-08.json` |
+| Could not copy dev data path | Не удалось скопировать путь к данным разработки |  | `src/bb-0.52-templates.json` |
+| Could not copy source checkout path | Не удалось скопировать путь к рабочей копии исходников |  | `src/bb-0.52-templates.json` |
 | Could not copy the document | Не удалось скопировать документ | plugin docs (text) | `src/bb-0.50-plugins.json` |
 | Could not copy the link | Не удалось скопировать ссылку | plugin github (text) | `src/bb-0.50-plugins.json` |
 | Could not derive a project name from that path. | Не удалось получить имя проекта из этого пути. | ProjectPathDialog (text) | `src/wave2-08.json` |
@@ -575,8 +584,10 @@
 | Delete skill? | Удалить навык? | plugin skills (title) | `src/batch3.json` |
 | Delete the databases, logs, and thread files of development instances whose source checkout no longer exists. Development servers still running from those checkouts are stopped first. This can’t be undone. | Удалить базы данных, журналы и файлы тредов экземпляров разработки, у которых больше нет рабочей копии исходников. Серверы разработки, ещё работающие из этих рабочих копий, сначала останавливаются. Это нельзя отменить. | plugin storage-retention (detail) | `src/bb-0.50-plugins.json` |
 | Delete the old server copy? | Удалить старую копию сервера? | MachineSettingsView (text) | `src/bb-0.50.json` |
+| Delete their databases, logs, and thread files. Source checkouts are kept. This can’t be undone. | Удалить их базы данных, журналы и файлы тредов. Рабочие копии исходников сохранятся. Это нельзя отменить. |  | `src/bb-0.52-templates.json` |
 | Delete these checkouts, including ignored files such as dependencies, build output, and local env files. Branches and commits on branches stay in the repository. | Удалить эти рабочие копии, включая игнорируемые файлы вроде зависимостей, результатов сборки и локальных env-файлов. Ветки и коммиты в ветках остаются в репозитории. | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Delete thread | Удалить тред |  | `core.json` |
+| Delete thread from cold storage permanently | Удалить тред из холодного хранилища навсегда |  | `src/bb-0.52-templates.json` |
 | Delete thread storage on archive | Удалять хранилище треда при архивации | plugin storage-retention (aria-label, text, deleteStorageOnArchive) | `src/bb-0.50-plugins.json` |
 | Delete thread? | Удалить тред? |  | `core.json` |
 | Deleted | Удалён | plugin git, thread-detail (deleted, label, text) | `src/bb-0.50.json` |
@@ -623,6 +634,7 @@
 | details ↗ | подробнее ↗ | plugin github (text) | `core.json` |
 | Detecting processors… | Определение числа процессоров… | plugin concurrency-limit (meta) | `src/bb-0.50-plugins.json` |
 | Dev data path | Путь к данным разработки | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Dev data path copied | Путь к данным разработки скопирован |  | `src/bb-0.52-templates.json` |
 | Dev server running at last scan | При последнем сканировании работал сервер разработки | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | Development data deleted | Данные разработки удалены | plugin storage-retention (completed, development) | `src/bb-0.50-plugins.json` |
 | Development instances without a checkout | Экземпляры разработки без рабочей копии | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
@@ -871,6 +883,7 @@
 | Environment archived | Окружение в архиве |  | `src/batch3.json` |
 | Environment cleanup failed | Не удалось очистить окружение | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | Не удалось создать окружение | index (text) | `src/bb-0.52-01.json` |
+| Environment directory update completed | Обновление каталога окружения завершено |  | `src/bb-0.52-notices.json` |
 | Environment file contents | Содержимое файла окружения | ProjectsSettingsSection (aria-label) | `src/bb-0.50.json` |
 | Environment ids whose rows are collapsed. | Свёрнутые строки окружений (id). | plugin thread-list (text) | `src/bb-0.50-plugins.json` |
 | Environment is not available yet. | Окружение ещё недоступно. | index (body) | `src/bb-0.52-01.json` |
@@ -1002,18 +1015,5 @@
 | Failed to change the agent option. | Не удалось изменить параметр агента. | thread-detail (errorMessage) | `src/bb-0.50.json` |
 | Failed to change the bb CLI install. | Не удалось изменить установку bb CLI. | SettingsView (errorMessage) | `src/bb-0.50.json` |
 | Failed to change when the queued message sends | Не удалось изменить время отправки сообщения в очереди | QueuedMessagesList (fallbackMessage) | `src/bb-0.50.json` |
-| Failed to check thread state | Не удалось проверить состояние треда | index (fallbackMessage) | `src/wave2-08.json` |
-| Failed to clean up plugin cache | Не удалось очистить кеш плагинов | index (text) | `src/bb-0.50.json` |
-| Failed to clear Goal. | Не удалось очистить цель. | plugin provider-codex (failureMessage) | `src/wave2-08.json` |
-| Failed to close terminal. | Не удалось закрыть терминал. | thread-and-compose (errorMessage) | `src/wave2-08.json` |
-| Failed to connect to bb on this device | Не удалось подключиться к bb на этом устройстве | SettingsView (fallbackMessage) | `src/bb-0.50.json` |
-| Failed to copy | Не удалось скопировать | ThreadTerminalView, TimelineFileDiffBlock, index +5 (errorMessage, text) | `src/wave2-01.json` |
-| Failed to copy branch name | Не удалось скопировать имя ветки | plugin git, thread-detail (copyErrorMessage) | `src/wave2-08.json` |
-| Failed to copy commit SHA | Не удалось скопировать SHA коммита | plugin git, thread-detail (copyErrorMessage, text) | `src/wave2-05.json` |
-| Failed to copy directory | Не удалось скопировать каталог | ThreadInfoEntries (text) | `src/wave2-08.json` |
-| Failed to copy file contents | Не удалось скопировать содержимое файла | FilePreview (errorMessage) | `src/bb-0.50.json` |
-| Failed to copy file name | Не удалось скопировать имя файла | ExperimentalFileLinkMenu, thread-detail (errorMessage) | `src/wave2-05.json` |
-| Failed to copy file path | Не удалось скопировать путь к файлу | ExperimentalFileLinkMenu, FilePreview, plugin monaco-editor +2 (errorMessage, text) | `src/wave2-03.json` |
-| Failed to copy marketplace link. | Не удалось скопировать ссылку на маркетплейс. | ToolsView (errorMessage) | `src/bb-0.50.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

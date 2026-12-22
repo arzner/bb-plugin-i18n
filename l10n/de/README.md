@@ -50,17 +50,17 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6154 |
+| translated | 6195 |
 | kept in English on purpose | 30 |
 | same as English | 129 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 593 |
-| hints with the name their place shows | 105 |
+| templates | 706 |
+| hints with the name their place shows | 136 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
 | context-dependent translations | 25 |
-| sentences translated as one unit | 109 |
+| sentences translated as one unit | 116 |
 | window titles | 37 |
 
 ## Strings
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Codex token exchange returned an invalid… |
-| [2](strings-02.md) | Codex update available | Failed to load turn details. |
-| [3](strings-03.md) | Failed to load turn summary details. | Mention thread |
-| [4](strings-04.md) | Menu | Projects, sections, and nested threads. |
-| [5](strings-05.md) | Prompt | Side chat and plugin thread chats match… |
-| [6](strings-06.md) | Side chat of | Use this tool only when you are blocked… |
-| [7](strings-07.md) | Use this tool to return your final respo… | 🧠 Extended |
+| [1](strings-01.md) | % left | Codex memory |
+| [2](strings-02.md) | Codex Parent | Failed to load models |
+| [3](strings-03.md) | Failed to load PDF: | MCP HTTP request failed |
+| [4](strings-04.md) | MCP in | Project ids whose rows are collapsed. |
+| [5](strings-05.md) | Project information | Show pull request above the composer |
+| [6](strings-06.md) | Show QR for phone | Usage machine |
+| [7](strings-07.md) | Usage machine: | 🧠 Extended |
 
 ## Templates
 
@@ -686,6 +686,119 @@ examples of the numbers it is used for.
 | `{n}` updates available | **1:** `{n}` Update verfügbar<br>**0, 2, 3:** `{n}` Updates verfügbar |
 | Enter a value of at least -`{n}`. | Gib einen Wert von mindestens -`{n}` ein. |
 | Enter a value of at most -`{n}`. | Gib einen Wert von höchstens -`{n}` ein. |
+| Last used `{n}`m ago | Zuletzt verwendet vor `{n}` Min. |
+| Last used `{n}`h ago | Zuletzt verwendet vor `{n}` Std. |
+| Last used `{n}`d ago | **1:** Zuletzt verwendet vor `{n}` Tag<br>**0, 2, 3:** Zuletzt verwendet vor `{n}` Tagen |
+| Last moved `{n}`m ago | Zuletzt verschoben vor `{n}` Min. |
+| Last moved `{n}`h ago | Zuletzt verschoben vor `{n}` Std. |
+| Last moved `{n}`d ago | **1:** Zuletzt verschoben vor `{n}` Tag<br>**0, 2, 3:** Zuletzt verschoben vor `{n}` Tagen |
+| Last moved `{n}`m ago · `{n2}` moving | Zuletzt verschoben vor `{n}` Min. · wird verschoben: `{n2}` |
+| Last moved `{n}`h ago · `{n2}` moving | Zuletzt verschoben vor `{n}` Std. · wird verschoben: `{n2}` |
+| Last moved `{n}`d ago · `{n2}` moving | **1:** Zuletzt verschoben vor `{n}` Tg. · wird verschoben: `{n2}`<br>**0, 2, 3:** Zuletzt verschoben vor `{n}` Tg. · wird verschoben: `{n2}` |
+| scanned `{n}`m ago | gescannt vor `{n}` Min. |
+| scanned `{n}`h ago | gescannt vor `{n}` Std. |
+| scanned `{n}`d ago | **1:** gescannt vor `{n}` Tag<br>**0, 2, 3:** gescannt vor `{n}` Tagen |
+| Offline · last seen `{n}`m ago | Offline · zuletzt online vor `{n}` Min. |
+| Offline · last seen `{n}`h ago | Offline · zuletzt online vor `{n}` Std. |
+| Offline · last seen `{n}`d ago | **1:** Offline · zuletzt online vor `{n}` Tag<br>**0, 2, 3:** Offline · zuletzt online vor `{n}` Tagen |
+| Last moved just now · `{n}` moving | Zuletzt verschoben: gerade eben · wird verschoben: `{n}` |
+| `{n}` KB | `{n}` KB |
+| `{n}` MB | `{n}` MB |
+| `{n}` GB | `{n}` GB |
+| `{n}` TB | `{n}` TB |
+| `{n}` B free | `{n}` B frei |
+| `{n}` KB free | `{n}` KB frei |
+| `{n}` MB free | `{n}` MB frei |
+| `{n}` GB free | `{n}` GB frei |
+| `{n}` TB free | `{n}` TB frei |
+| `{n}` B freed | `{n}` B freigegeben |
+| `{n}` KB freed | `{n}` KB freigegeben |
+| `{n}` MB freed | `{n}` MB freigegeben |
+| `{n}` GB freed | `{n}` GB freigegeben |
+| `{n}` TB freed | `{n}` TB freigegeben |
+| `{n}` B in `{n2}` thread<br>`{n}` B in `{n2}` threads | **1:** `{n}` B in `{n2}` Thread<br>**0, 2, 3:** `{n}` B in `{n2}` Threads |
+| `{n}` KB in `{n2}` thread<br>`{n}` KB in `{n2}` threads | **1:** `{n}` KB in `{n2}` Thread<br>**0, 2, 3:** `{n}` KB in `{n2}` Threads |
+| `{n}` MB in `{n2}` thread<br>`{n}` MB in `{n2}` threads | **1:** `{n}` MB in `{n2}` Thread<br>**0, 2, 3:** `{n}` MB in `{n2}` Threads |
+| `{n}` GB in `{n2}` thread<br>`{n}` GB in `{n2}` threads | **1:** `{n}` GB in `{n2}` Thread<br>**0, 2, 3:** `{n}` GB in `{n2}` Threads |
+| `{n}` TB in `{n2}` thread<br>`{n}` TB in `{n2}` threads | **1:** `{n}` TB in `{n2}` Thread<br>**0, 2, 3:** `{n}` TB in `{n2}` Threads |
+| `{n}` B in `{n2}` dev instance<br>`{n}` B in `{n2}` dev instances | **1:** `{n}` B in `{n2}` Dev-Instanz<br>**0, 2, 3:** `{n}` B in `{n2}` Dev-Instanzen |
+| `{n}` KB in `{n2}` dev instance<br>`{n}` KB in `{n2}` dev instances | **1:** `{n}` KB in `{n2}` Dev-Instanz<br>**0, 2, 3:** `{n}` KB in `{n2}` Dev-Instanzen |
+| `{n}` MB in `{n2}` dev instance<br>`{n}` MB in `{n2}` dev instances | **1:** `{n}` MB in `{n2}` Dev-Instanz<br>**0, 2, 3:** `{n}` MB in `{n2}` Dev-Instanzen |
+| `{n}` GB in `{n2}` dev instance<br>`{n}` GB in `{n2}` dev instances | **1:** `{n}` GB in `{n2}` Dev-Instanz<br>**0, 2, 3:** `{n}` GB in `{n2}` Dev-Instanzen |
+| `{n}` TB in `{n2}` dev instance<br>`{n}` TB in `{n2}` dev instances | **1:** `{n}` TB in `{n2}` Dev-Instanz<br>**0, 2, 3:** `{n}` TB in `{n2}` Dev-Instanzen |
+| Moved `{n}`m ago · `{n2}` B | Verschoben vor `{n}` Min. · `{n2}` B |
+| Moved `{n}`h ago · `{n2}` B | Verschoben vor `{n}` Std. · `{n2}` B |
+| Moved `{n}`d ago · `{n2}` B | Verschoben vor `{n}` Tg. · `{n2}` B |
+| Moved just now · `{n}` B | Gerade eben verschoben · `{n}` B |
+| `{n}` thread · `{n2}` B<br>`{n}` threads · `{n2}` B | Threads: `{n}` · `{n2}` B |
+| `{n}` match · `{n2}` B<br>`{n}` matches · `{n2}` B | Treffer: `{n}` · `{n2}` B |
+| Moved `{n}`m ago · `{n2}` KB | Verschoben vor `{n}` Min. · `{n2}` KB |
+| Moved `{n}`h ago · `{n2}` KB | Verschoben vor `{n}` Std. · `{n2}` KB |
+| Moved `{n}`d ago · `{n2}` KB | Verschoben vor `{n}` Tg. · `{n2}` KB |
+| Moved just now · `{n}` KB | Gerade eben verschoben · `{n}` KB |
+| `{n}` thread · `{n2}` KB<br>`{n}` threads · `{n2}` KB | Threads: `{n}` · `{n2}` KB |
+| `{n}` match · `{n2}` KB<br>`{n}` matches · `{n2}` KB | Treffer: `{n}` · `{n2}` KB |
+| Moved `{n}`m ago · `{n2}` MB | Verschoben vor `{n}` Min. · `{n2}` MB |
+| Moved `{n}`h ago · `{n2}` MB | Verschoben vor `{n}` Std. · `{n2}` MB |
+| Moved `{n}`d ago · `{n2}` MB | Verschoben vor `{n}` Tg. · `{n2}` MB |
+| Moved just now · `{n}` MB | Gerade eben verschoben · `{n}` MB |
+| `{n}` thread · `{n2}` MB<br>`{n}` threads · `{n2}` MB | Threads: `{n}` · `{n2}` MB |
+| `{n}` match · `{n2}` MB<br>`{n}` matches · `{n2}` MB | Treffer: `{n}` · `{n2}` MB |
+| Moved `{n}`m ago · `{n2}` GB | Verschoben vor `{n}` Min. · `{n2}` GB |
+| Moved `{n}`h ago · `{n2}` GB | Verschoben vor `{n}` Std. · `{n2}` GB |
+| Moved `{n}`d ago · `{n2}` GB | Verschoben vor `{n}` Tg. · `{n2}` GB |
+| Moved just now · `{n}` GB | Gerade eben verschoben · `{n}` GB |
+| `{n}` thread · `{n2}` GB<br>`{n}` threads · `{n2}` GB | Threads: `{n}` · `{n2}` GB |
+| `{n}` match · `{n2}` GB<br>`{n}` matches · `{n2}` GB | Treffer: `{n}` · `{n2}` GB |
+| Moved `{n}`m ago · `{n2}` TB | Verschoben vor `{n}` Min. · `{n2}` TB |
+| Moved `{n}`h ago · `{n2}` TB | Verschoben vor `{n}` Std. · `{n2}` TB |
+| Moved `{n}`d ago · `{n2}` TB | Verschoben vor `{n}` Tg. · `{n2}` TB |
+| Moved just now · `{n}` TB | Gerade eben verschoben · `{n}` TB |
+| `{n}` thread · `{n2}` TB<br>`{n}` threads · `{n2}` TB | Threads: `{n}` · `{n2}` TB |
+| `{n}` match · `{n2}` TB<br>`{n}` matches · `{n2}` TB | Treffer: `{n}` · `{n2}` TB |
+| `{n}` day<br>`{n}` days | **1:** `{n}` Tag<br>**0, 2, 3:** `{n}` Tage |
+| `{n}` week<br>`{n}` weeks | **1:** `{n}` Woche<br>**0, 2, 3:** `{n}` Wochen |
+| `{n}` year<br>`{n}` years | **1:** `{n}` Jahr<br>**0, 2, 3:** `{n}` Jahre |
+| `{n}` worktree<br>`{n}` worktrees | **1:** `{n}` Worktree<br>**0, 2, 3:** `{n}` Worktrees |
+| `{n}` instance<br>`{n}` instances | **1:** `{n}` Instanz<br>**0, 2, 3:** `{n}` Instanzen |
+| `{n}` development instance<br>`{n}` development instances | **1:** `{n}` Entwicklungsinstanz<br>**0, 2, 3:** `{n}` Entwicklungsinstanzen |
+| `{n}` uncommitted change<br>`{n}` uncommitted changes | **1:** `{n}` nicht committete Änderung<br>**0, 2, 3:** `{n}` nicht committete Änderungen |
+| `{n}` commit on no branch<br>`{n}` commits on no branch | **1:** `{n}` Commit auf keinem Branch<br>**0, 2, 3:** `{n}` Commits auf keinem Branch |
+| `{n}` uncommitted change · `{n2}` commit on no branch<br>`{n}` uncommitted change · `{n2}` commits on no branch<br>`{n}` uncommitted changes · `{n2}` commit on no branch<br>`{n}` uncommitted changes · `{n2}` commits on no branch | Nicht committete Änderungen: `{n}` · Commits auf keinem Branch: `{n2}` |
+| Remove `{n}` checkout<br>Remove `{n}` checkouts | **1:** `{n}` Checkout entfernen<br>**0, 2, 3:** `{n}` Checkouts entfernen |
+| Remove `{n}` worktree<br>Remove `{n}` worktrees | **1:** `{n}` Worktree entfernen<br>**0, 2, 3:** `{n}` Worktrees entfernen |
+| Remove all `{n}` | Alle `{n}` entfernen |
+| Keep the `{n}` with changes | Die `{n}` mit Änderungen behalten |
+| `{n}` storage action completed<br>`{n}` storage actions completed | **1:** `{n}` Speicheraktion abgeschlossen<br>**0, 2, 3:** `{n}` Speicheraktionen abgeschlossen |
+| `{n}` instance deleted<br>`{n}` instances deleted | **1:** `{n}` Instanz gelöscht<br>**0, 2, 3:** `{n}` Instanzen gelöscht |
+| `{n}` instance removed · {label} freed<br>`{n}` instances removed · {label} freed | **1:** `{n}` Instanz entfernt · {label} freigegeben<br>**0, 2, 3:** `{n}` Instanzen entfernt · {label} freigegeben |
+| Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted | Zuletzt geprüft: {label} · archiviert: `{n}` · in den Kaltspeicher verschoben: `{n2}` · gelöscht: `{n3}` |
+| Last checked {label} · `{n}` archived · `{n2}` moved to cold storage · `{n3}` deleted · `{n4}` failed | Zuletzt geprüft: {label} · archiviert: `{n}` · in den Kaltspeicher verschoben: `{n2}` · gelöscht: `{n3}` · fehlgeschlagen: `{n4}` |
+| Nothing moved yet · `{n}` moving | Noch nichts verschoben · wird verschoben: `{n}` |
+| Can’t be cleared: its `{name}` checkout belongs to an environment that is being kept open. Delete that environment first. | Kann nicht geleert werden: Der Checkout `{name}` gehört zu einer Umgebung, die offen gehalten wird. Lösche zuerst diese Umgebung. |
+| Can’t be cleared: its `{name}` checkout is still used by “`{name2}`”. Archive or move that work first. | Kann nicht geleert werden: Der Checkout `{name}` wird noch von „`{name2}`“ verwendet. Archiviere oder verschiebe diese Arbeit zuerst. |
+| Can’t be cleared: its `{name}` checkout is still used by “`{name2}`” and `{n}` other thread. Archive or move that work first.<br>Can’t be cleared: its `{name}` checkout is still used by “`{name2}`” and `{n}` other threads. Archive or move that work first. | **1:** Kann nicht geleert werden: Der Checkout `{name}` wird noch von „`{name2}`“ und `{n}` weiteren Thread verwendet. Archiviere oder verschiebe diese Arbeit zuerst.<br>**0, 2, 3:** Kann nicht geleert werden: Der Checkout `{name}` wird noch von „`{name2}`“ und `{n}` weiteren Threads verwendet. Archiviere oder verschiebe diese Arbeit zuerst. |
+| Clear stored files of any size from `{n}` archived thread. Pinned and running threads are skipped. Conversations and uploaded attachments are kept.<br>Clear stored files of any size from `{n}` archived threads. Pinned and running threads are skipped. Conversations and uploaded attachments are kept. | **1:** Gespeicherte Dateien jeder Größe aus `{n}` archivierten Thread leeren. Angeheftete und laufende Threads werden übersprungen. Unterhaltungen und hochgeladene Anhänge bleiben erhalten.<br>**0, 2, 3:** Gespeicherte Dateien jeder Größe aus `{n}` archivierten Threads leeren. Angeheftete und laufende Threads werden übersprungen. Unterhaltungen und hochgeladene Anhänge bleiben erhalten. |
+| Delete files of 10 MB or more from `{n}` archived thread. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone.<br>Delete files of 10 MB or more from `{n}` archived threads. Smaller files and conversation history will be kept. Pinned threads are skipped. This can’t be undone. | **1:** Dateien ab 10 MB aus `{n}` archivierten Thread löschen. Kleinere Dateien und der Gesprächsverlauf bleiben erhalten. Angeheftete Threads werden übersprungen. Das kann nicht rückgängig gemacht werden.<br>**0, 2, 3:** Dateien ab 10 MB aus `{n}` archivierten Threads löschen. Kleinere Dateien und der Gesprächsverlauf bleiben erhalten. Angeheftete Threads werden übersprungen. Das kann nicht rückgängig gemacht werden. |
+| Delete their databases, logs, and thread files. Source checkouts are kept. `{n}` dev server running at the last scan is stopped first. This can’t be undone.<br>Delete their databases, logs, and thread files. Source checkouts are kept. `{n}` dev servers running at the last scan are stopped first. This can’t be undone. | **1:** Ihre Datenbanken, Logs und Thread-Dateien löschen. Quell-Checkouts bleiben erhalten. `{n}` beim letzten Scan laufender Entwicklungsserver wird zuerst gestoppt. Das kann nicht rückgängig gemacht werden.<br>**0, 2, 3:** Ihre Datenbanken, Logs und Thread-Dateien löschen. Quell-Checkouts bleiben erhalten. `{n}` beim letzten Scan laufende Entwicklungsserver werden zuerst gestoppt. Das kann nicht rückgängig gemacht werden. |
+| Delete `{name}` from cold storage permanently | „`{name}`“ endgültig aus dem Kaltspeicher löschen |
+| Delete `{n}` large file ({label})?<br>Delete `{n}` large files ({label})? | **1:** `{n}` große Datei löschen ({label})?<br>**0, 2, 3:** `{n}` große Dateien löschen ({label})? |
+| Delete {label} of stored files from `{n}` archived thread on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone.<br>Delete {label} of stored files from `{n}` archived threads on this machine. Conversations and uploaded attachments are kept. Pinned and running threads are skipped. This can’t be undone. | **1:** {label} gespeicherte Dateien aus `{n}` archivierten Thread auf diesem Rechner löschen. Unterhaltungen und hochgeladene Anhänge bleiben erhalten. Angeheftete und laufende Threads werden übersprungen. Das kann nicht rückgängig gemacht werden.<br>**0, 2, 3:** {label} gespeicherte Dateien aus `{n}` archivierten Threads auf diesem Rechner löschen. Unterhaltungen und hochgeladene Anhänge bleiben erhalten. Angeheftete und laufende Threads werden übersprungen. Das kann nicht rückgängig gemacht werden. |
+| Free up {label} from archived threads | {label} aus archivierten Threads freigeben |
+| Kept because it has `{n}` uncommitted change<br>Kept because it has `{n}` uncommitted changes | **1:** Behalten, weil es `{n}` nicht committete Änderung hat<br>**0, 2, 3:** Behalten, weil es `{n}` nicht committete Änderungen hat |
+| No threads in cold storage match “`{name}`”. | Keine Threads im Kaltspeicher passen zu „`{name}`“. |
+| Remove `{n}` leftover checkout ({label})?<br>Remove `{n}` leftover checkouts ({label})? | **1:** `{n}` übrig gebliebenen Checkout entfernen ({label})?<br>**0, 2, 3:** `{n}` übrig gebliebene Checkouts entfernen ({label})? |
+| Remove `{n}` development instance ({label})?<br>Remove `{n}` development instances ({label})? | **1:** `{n}` Entwicklungsinstanz entfernen ({label})?<br>**0, 2, 3:** `{n}` Entwicklungsinstanzen entfernen ({label})? |
+| Remove {label} of orphaned storage? | {label} verwaisten Speicher entfernen? |
+| Remove `{n}` worktree ({label})?<br>Remove `{n}` worktrees ({label})? | **1:** `{n}` Worktree entfernen ({label})?<br>**0, 2, 3:** `{n}` Worktrees entfernen ({label})? |
+| Remove `{n}` worktree not used in {label} ({label2})?<br>Remove `{n}` worktrees not used in {label} ({label2})? | **1:** `{n}` Worktree entfernen, der {label} lang nicht verwendet wurde ({label2})?<br>**0, 2, 3:** `{n}` Worktrees entfernen, die {label} lang nicht verwendet wurden ({label2})? |
+| Remove “`{name}`” anyway ({label})? | „`{name}`“ trotzdem entfernen ({label})? |
+| Stop and remove “`{name}`” ({label})? | „`{name}`“ stoppen und entfernen ({label})? |
+| `{n}` development instance in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal.<br>`{n}` development instances in \~/.bb-dev whose source checkout no longer exists. Servers still running from them are stopped before removal. | **1:** `{n}` Entwicklungsinstanz in \~/.bb-dev, deren Quell-Checkout nicht mehr existiert. Server, die noch daraus laufen, werden vor dem Entfernen gestoppt.<br>**0, 2, 3:** `{n}` Entwicklungsinstanzen in \~/.bb-dev, deren Quell-Checkout nicht mehr existiert. Server, die noch daraus laufen, werden vor dem Entfernen gestoppt. |
+| `{n}` file of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` file of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived thread. Smaller files and conversation history are kept.<br>`{n}` files of 10 MB or more across `{n2}` archived threads. Smaller files and conversation history are kept. | Dateien ab 10 MB: `{n}`, in archivierten Threads: `{n2}`. Kleinere Dateien und der Gesprächsverlauf bleiben erhalten. |
+| `{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` file of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived thread. Deleting them keeps smaller files like reports, and conversation history isn’t affected.<br>`{n}` files of 10 MB or more sit in the thread storage of `{n2}` archived threads. Deleting them keeps smaller files like reports, and conversation history isn’t affected. | Dateien ab 10 MB im Thread-Speicher archivierter Threads: `{n}` (Threads: `{n2}`). Beim Löschen bleiben kleinere Dateien wie Berichte erhalten, und der Gesprächsverlauf ist nicht betroffen. |
+| `{n}` of them has uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone.<br>`{n}` of them have uncommitted changes, which are lost if removed. Their branches are kept. This can’t be undone. | **1:** `{n}` davon hat nicht committete Änderungen, die beim Entfernen verloren gehen. Ihre Branches bleiben erhalten. Das kann nicht rückgängig gemacht werden.<br>**0, 2, 3:** `{n}` davon haben nicht committete Änderungen, die beim Entfernen verloren gehen. Ihre Branches bleiben erhalten. Das kann nicht rückgängig gemacht werden. |
+| · `{n}` with uncommitted changes | · mit nicht committeten Änderungen: `{n}` |
 
 ## Hints with the name their place shows
 
@@ -795,15 +908,46 @@ in its place, never for another label of the same shape.
 | `{name}` disconnected | the notice at the end of a thread's timeline while its machine is disconnected (the machine's name) | `{name}` getrennt |
 | Running `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` läuft |
 | Ran `{name}` | the label a provider builds from a tool's name in the tool's row of a thread's timeline, and the title of the approval card of the tool's call (the tool's name) | `{name}` ausgeführt |
-| Model fallback: `{name}` → `{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Ersatzmodell: `{name}` → `{name2}` |
-| Reconnecting... `{name}`/`{name2}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Verbindung wird wiederhergestellt... `{name}`/`{name2}` |
-| `{name}` was denied automatically | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` wurde automatisch abgelehnt |
-| MCP server "`{name}`" needs you to sign in again | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | MCP-Server „`{name}`“ erfordert eine erneute Anmeldung |
-| The agent did not apply `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Der Agent hat `{name}` nicht angewendet |
-| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` konnte die vorherige Sitzung nicht wiederherstellen; es geht in einer neuen Sitzung ohne Verlauf im Agenten weiter. |
-| `{name}` was not shown to the model | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | `{name}` wurde dem Modell nicht gezeigt |
-| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Prompt durch einen UserPromptSubmit-Hook blockiert: `{name}` |
-| Failed to leave Plan mode: `{name}` | the title of a warning's or an error's row in a thread's timeline, a sentence around a provider's values (the values, read from the message) | Planmodus konnte nicht verlassen werden: `{name}` |
+| Model fallback: `{name}` → `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Ersatzmodell: `{name}` → `{name2}` |
+| Reconnecting... `{name}`/`{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Verbindung wird wiederhergestellt... `{name}`/`{name2}` |
+| `{name}` was denied automatically | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` wurde automatisch abgelehnt |
+| MCP server "`{name}`" needs you to sign in again | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | MCP-Server „`{name}`“ erfordert eine erneute Anmeldung |
+| The agent did not apply `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Der Agent hat `{name}` nicht angewendet |
+| `{name}` could not restore the previous session; continuing in a fresh session without in-agent history. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` konnte die vorherige Sitzung nicht wiederherstellen; es geht in einer neuen Sitzung ohne Verlauf im Agenten weiter. |
+| `{name}` was not shown to the model | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}` wurde dem Modell nicht gezeigt |
+| Prompt blocked by a UserPromptSubmit hook: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Prompt durch einen UserPromptSubmit-Hook blockiert: `{name}` |
+| Failed to leave Plan mode: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Planmodus konnte nicht verlassen werden: `{name}` |
+| Unhandled `{name}` event | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Unbehandeltes Ereignis von `{name}` |
+| Provider "`{name}`" exited unexpectedly with code `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Anbieter „`{name}`“ unerwartet mit Code `{name2}` beendet |
+| Provider "`{name}`" exited unexpectedly with signal `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Anbieter „`{name}`“ unerwartet mit Signal `{name2}` beendet |
+| Provider "`{name}`" exited unexpectedly with unknown status | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Anbieter „`{name}`“ unerwartet mit unbekanntem Status beendet |
+| The provider failed to start the turn after its request timed out: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Der Anbieter hat die Runde nach einer Zeitüberschreitung der Anfrage nicht gestartet: `{name}` |
+| The provider accepted a turn but did not start it within `{name}`s. The request may be stalled; stopping the thread interrupts it. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Der Anbieter hat eine Runde angenommen, sie aber nicht innerhalb von `{name}` s gestartet. Die Anfrage hängt womöglich; das Stoppen des Threads bricht sie ab. |
+| ACP agent "`{name}`" exited unexpectedly | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP-Agent „`{name}`“ unerwartet beendet |
+| ACP agent "`{name}`" exited unexpectedly (code `{name2}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP-Agent „`{name}`“ unerwartet beendet (Code `{name2}`) |
+| ACP agent "`{name}`" exited unexpectedly: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP-Agent „`{name}`“ unerwartet beendet: `{name2}` |
+| ACP agent "`{name}`" exited unexpectedly (code `{name2}`): `{name3}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | ACP-Agent „`{name}`“ unerwartet beendet (Code `{name2}`): `{name3}` |
+| Model "`{name}`" has no `{name2}` reasoning variant; launching it at its default effort. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Modell „`{name}`“ hat keine Denkaufwand-Variante `{name2}`; es startet mit seinem Standardaufwand. |
+| Reasoning level "`{name}`" is not supported by this ACP agent's launch flag; launching it at its default effort. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Denkaufwand „`{name}`“ wird vom Startflag dieses ACP-Agenten nicht unterstützt; er startet mit seinem Standardaufwand. |
+| Cannot read `{name}`.mcp.json: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}`.mcp.json kann nicht gelesen werden: `{name2}` |
+| Ignored `{name}`.mcp.json: `{name2}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | `{name}`.mcp.json ignoriert: `{name2}` |
+| Skipped MCP server "`{name}`" from `{name2}`: name is reserved by bb | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | MCP-Server „`{name}`“ aus `{name2}` übersprungen: Name ist für bb reserviert |
+| Skipped MCP server "`{name}`" from `{name2}`: unsupported configuration | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | MCP-Server „`{name}`“ aus `{name2}` übersprungen: Konfiguration nicht unterstützt |
+| Skipped MCP server "`{name}`" from `{name2}`: the agent does not advertise http MCP support | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | MCP-Server „`{name}`“ aus `{name2}` übersprungen: Der Agent meldet keine MCP-Unterstützung für http |
+| Skipped MCP server "`{name}`" from `{name2}`: the agent does not advertise sse MCP support | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | MCP-Server „`{name}`“ aus `{name2}` übersprungen: Der Agent meldet keine MCP-Unterstützung für sse |
+| Skipped MCP server "`{name}`" from `{name2}`: environment variable `{name3}` is not set | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | MCP-Server „`{name}`“ aus `{name2}` übersprungen: Umgebungsvariable `{name3}` ist nicht gesetzt |
+| The provider did not start the turn within `{name}` minutes, so bb stopped it. Send a message to try again. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Der Anbieter hat die Runde nicht innerhalb von `{name}` Minuten gestartet, daher hat bb sie gestoppt. Sende eine Nachricht, um es erneut zu versuchen. |
+| The server is moving to `{name}`, so this turn was stopped. Continue with a new turn after the move. | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Der Server zieht auf `{name}` um, daher wurde diese Runde gestoppt. Mach nach dem Umzug in einer neuen Runde weiter. |
+| Model `{name}` is not available | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Modell `{name}` ist nicht verfügbar |
+| The run ended without an answer (`{name}`) | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Der Lauf endete ohne Antwort (`{name}`) |
+| The agent's storage failed and could not be reopened: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Der Speicher des Agenten ist ausgefallen und konnte nicht wieder geöffnet werden: `{name}` |
+| The host stopped while the model was answering, on attempt `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Der Host hat angehalten, während das Modell antwortete, Versuch `{name}` |
+| The host stopped while the deferred answer was fetched, on attempt `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Der Host hat angehalten, während die verzögerte Antwort abgerufen wurde, Versuch `{name}` |
+| The generation was interrupted once in its `{name}` phase | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Die Generierung wurde einmal in ihrer Phase `{name}` unterbrochen |
+| The generation was interrupted `{name}` times in a row in its `{name2}` phase | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Die Generierung wurde `{name}`-mal hintereinander in ihrer Phase `{name2}` unterbrochen |
+| Model response ended with stop reason `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Die Antwort des Modells endete mit dem Stoppgrund `{name}` |
+| Claude Code result failed: `{name}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Ergebnis von Claude Code fehlgeschlagen: `{name}` |
+| Claude Code API retry `{name}`/`{name2}` after `{name3}`ms: `{name4}` | the title of a warning's, an error's or a diagnostic event's row in a thread's timeline, and an error's detail, a sentence around a provider's values (the values, read from the message) | Claude Code API, Wiederholung `{name}`/`{name2}` nach `{name3}` ms: `{name4}` |
 
 ## The sidebar's usage panel
 
@@ -1003,6 +1147,13 @@ Lines of the English column are spellings of the same sentence.
 | `{n}`/`{n2}` agents · │ \[…\] │ elapsed | **1:** `{n}`/`{n2}` Agent · │ \[…\] │ vergangen<br>**0, 2, 3:** `{n}`/`{n2}` Agents · │ \[…\] │ vergangen | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
 | `{n}`/`{n2}` agents · │ \[…\] │ total | **1:** `{n}`/`{n2}` Agent · │ \[…\] │ insgesamt<br>**0, 2, 3:** `{n}`/`{n2}` Agents · │ \[…\] │ insgesamt | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
 | `{n}`/`{n2}` agents · │ Not started | **1:** `{n}`/`{n2}` Agent · │ Nicht gestartet<br>**0, 2, 3:** `{n}`/`{n2}` Agents · │ Nicht gestartet | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
+| `{n}` worktree │ found<br>`{n}` worktrees │ found | Gefundene Worktrees: `{n}` │ ∅ | Storage \& retention: the summary of a machine's worktrees created outside BB (\`Xi\`): the count with its noun and " found" as two text nodes (#273) |
+| `{n}` instance │ selected · │ \[…\]<br>`{n}` instances │ selected · │ \[…\] | Ausgewählte Instanzen: `{n}` │ · │ \[…\] | Storage \& retention: the BB development storage list's selection (\`nl\`): the count with its noun, " selected ·", a space and the size (a fixed slot, as bb writes it) as text nodes of one paragraph (#273) |
+| After │ `{n}` day<br>After │ `{n}` days | **1:** Nach │ `{n}` Tag<br>**0, 2, 3:** Nach │ `{n}` Tagen | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 day", "30 days") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` week<br>After │ `{n}` weeks | **1:** Nach │ `{n}` Woche<br>**0, 2, 3:** Nach │ `{n}` Wochen | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 week", "30 weeks") as two text nodes of the option and of the select's value (#273) |
+| After │ `{n}` year<br>After │ `{n}` years | **1:** Nach │ `{n}` Jahr<br>**0, 2, 3:** Nach │ `{n}` Jahren | Storage \& retention: an option of a retention policy's period (\`ao\`): "After " and the period (\`so\`: "1 year", "30 years") as two text nodes of the option and of the select's value (#273) |
+| `{n}` checkout │ awaiting removal<br>`{n}` checkouts │ awaiting removal | Checkouts, die auf Entfernung warten: `{n}` │ ∅ | Storage \& retention: the summary of a machine's leftover checkouts: the count with its noun, a space and "awaiting removal" as text nodes of one summary (#273) |
+| Also linked to │ `{n}` other thread<br>Also linked to │ `{n}` other threads | Auch verknüpft mit weiteren Threads: │ `{n}` | Storage \& retention: a BB development instance linked to several threads (\`nl\`): "Also linked to", a space and the count of the others as text nodes of one paragraph (#273) |
 
 ## Window titles
 

@@ -661,6 +661,7 @@ The lead "Delivering answers to" reads «Передача ответов на»,
 |---|---|
 | Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline, and "Running &lt;tool&gt;" as the title of the approval card of the tool's call without a reason, #379: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | «Запуск: mcp__notes» (short, as «Запуск инструмента»: a phone's row has no room for «Выполняется:»), «Выполнено: mcp__notes», as «Выполнено: {name}» before; the tool's name as written |
 | Model fallback: &lt;model&gt; → &lt;model&gt; / Reconnecting... 2/5 / Warning (the title of a warning's or an error's row in the timeline: bb's sentences around a provider's values, the name hints of `notice-row`, #380; the provider's own message there stays as written) | «Резервная модель: a → b», like «Резервная модель»; «Переподключение... 2/5»; «Предупреждение»; the values as written; where a value would need a case, a colon after it: «{name}: не показано модели», «MCP-сервер «{name}»: нужно снова войти» |
+| Unhandled &lt;provider&gt; event / Provider "&lt;id&gt;" exited unexpectedly with code 1 / ACP agent "&lt;command&gt;" exited unexpectedly / Skipped MCP server "&lt;name&gt;" from &lt;file&gt;: … (a diagnostic event's row, the host daemon's and ACP's errors, ACP's warnings about an agent's launch and the workspace's MCP servers: the name hints of `notice-row`, #385; an error's body reads the same way) | «Необработанное событие Codex»; «Провайдер «codex» неожиданно завершился с кодом 1»; «ACP-агент «…» неожиданно завершился»; «MCP-сервер «notes» из … пропущен: …»; «запуск с уровнем по умолчанию» for "launching it at its default effort"; the values as written, a reasoning level («xhigh»), a signal and a transport («http») too; «{name}.mcp.json» keeps the file's name |
 | Read (a row's lead before the path of a file the agent has read; a context entry, `timelineRow: lead`; the action "Read" elsewhere stays «Читать») | Прочитано |
 | Permission granted for this turn: / …for this session: (a row's lead, the permission after it; without a colon when there is none) | Доступ выдан на этот ход: / на эту сессию: |
 | Failed to create / delete / rename / edit (a file change's lead, the path after it) | Не удалось создать / удалить / переименовать / изменить |
@@ -909,3 +910,20 @@ again." after the link "Get a new code" of a rejected pairing.
 | threads with a parent | дочерние треды: «Применяется к 3 дочерним тредам» |
 | B, KB, MB, GB (sizes bb writes) | Б, КБ, МБ, ГБ after the number: «Освобождено 12 МБ»; bb's «12MB» gets a space |
 | exit code, signal (a command's end) | код, сигнал: «Команда завершилась с кодом 127», «… по сигналу SIGTERM» |
+
+## Storage & retention (#273, tier 2, part 1)
+
+| English | ru |
+|---|---|
+| B, KB, MB, GB, TB (the plugin's sizes) | КБ, МБ, ГБ, ТБ after the number: «Свободно 40 МБ»; a size in bytes stays as bb writes it, «512 B» (a template needs two letters of English) |
+| a relative time after a label ("Last used 5m ago", "Last moved 2d ago") | after a colon: «Последнее использование: 5 мин назад», «Последний перенос: 2 дн. назад»; the row's status in lowercase: «просканировано 3 ч назад» |
+| development instance, dev instance | экземпляр разработки |
+| dev server | сервер разработки |
+| leftover checkout | оставшаяся рабочая копия |
+| orphaned storage | осиротевшие данные |
+| uncommitted change, commit on no branch | незакоммиченное изменение, коммит вне веток |
+| storage action | действие с хранилищем |
+| two counts in one sentence | each count after a colon or in parentheses, so no noun agrees with the first (the plural form follows the last): «Файлов от 10 МБ: 5, тредов из архива: 1.» |
+| a retention policy's option "After 1 week" | «Через 1 неделю», «Через 30 дней» (a row, the period in the accusative) |
+| a count and a size in one short line (cold storage's badge "5 threads · 1.2 GB") | the count after a colon: «Тредов: 5 · 1.2 ГБ» (the size is the last number) |
+| a period in "not used in {period}" | as the option's name in quotes: «не использовавшиеся дольше срока «1 неделя»» |

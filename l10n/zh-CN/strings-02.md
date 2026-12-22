@@ -6,6 +6,13 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Collapse background activity | 收起后台活动 |  | `src/bb-0.52-templates.json` |
+| Collapse background agents | 收起后台智能体 |  | `src/bb-0.52-templates.json` |
+| Collapse background commands | 收起后台命令 |  | `src/bb-0.52-templates.json` |
+| Collapse background scripts | 收起后台脚本 |  | `src/bb-0.52-templates.json` |
+| Collapse changed files | 折叠已更改的文件 | plugin git (collapseLabel) | `src/bb-0.51-09.json` |
+| Collapse environment unavailable | 收起“环境不可用” |  | `src/bb-0.52-templates.json` |
+| Collapse finished turns | 折叠已完成的轮次 | SettingsView (text) | `src/bb-0.51-12.json` |
 | Collapse machine cleanup failed | 收起“机器清理失败” |  | `src/bb-0.52-templates.json` |
 | Collapse machine removal in progress | 收起“正在移除机器” |  | `src/bb-0.52-templates.json` |
 | Collapse machine removed | 收起“机器已移除” |  | `src/bb-0.52-templates.json` |
@@ -221,6 +228,8 @@
 | Could not check whether the checkout exists | 无法检查工作副本是否存在 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Could not check which keys to re-enter. | 无法检查需要重新输入哪些密钥。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Could not claim that address. Try another. | 无法认领该地址，请换一个。 |  | `src/bb-0.51-01.json` |
+| Could not copy dev data path | 无法复制开发数据路径 |  | `src/bb-0.52-templates.json` |
+| Could not copy source checkout path | 无法复制源工作副本路径 |  | `src/bb-0.52-templates.json` |
 | Could not copy the document | 无法复制文档 | plugin docs (text) | `src/bb-0.51-08.json` |
 | Could not copy the link | 无法复制链接 | plugin github (text) | `src/bb-0.51-09.json` |
 | Could not derive a project name from that path. | 无法从该路径推导出项目名称。 | ProjectPathDialog (text) | `src/bb-0.51-11.json` |
@@ -503,8 +512,10 @@
 | Delete skill? | 删除技能？ | plugin skills (title) | `src/bb-0.51-14.json` |
 | Delete the databases, logs, and thread files of development instances whose source checkout no longer exists. Development servers still running from those checkouts are stopped first. This can’t be undone. | 删除源工作副本已不存在的开发实例的数据库、日志和对话文件。仍从这些工作副本运行的开发服务器会先被停止。此操作无法撤销。 | plugin storage-retention (detail) | `src/bb-0.51-10.json` |
 | Delete the old server copy? | 删除旧的服务器副本？ | MachineSettingsView (text) | `src/bb-0.51-07.json` |
+| Delete their databases, logs, and thread files. Source checkouts are kept. This can’t be undone. | 删除它们的数据库、日志和对话文件。源工作副本会保留。此操作无法撤销。 |  | `src/bb-0.52-templates.json` |
 | Delete these checkouts, including ignored files such as dependencies, build output, and local env files. Branches and commits on branches stay in the repository. | 删除这些工作副本，包括依赖、构建输出和本地 env 文件等被忽略的文件。分支以及分支上的提交会保留在仓库中。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Delete thread | 删除对话 |  | `core.json` |
+| Delete thread from cold storage permanently | 从冷存储中永久删除对话 |  | `src/bb-0.52-templates.json` |
 | Delete thread storage on archive | 归档时删除对话存储 | plugin storage-retention (aria-label, text, deleteStorageOnArchive) | `src/bb-0.51-10.json` |
 | Delete thread? | 删除对话？ |  | `core.json` |
 | Deleted | 已删除 | plugin git, thread-detail (deleted, label, text) | `src/bb-0.51-09.json` |
@@ -551,6 +562,7 @@
 | details ↗ | 详情 ↗ | plugin github (text) | `core.json` |
 | Detecting processors… | 正在检测处理器… | plugin concurrency-limit (meta) | `src/bb-0.51-08.json` |
 | Dev data path | 开发数据路径 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| Dev data path copied | 已复制开发数据路径 |  | `src/bb-0.52-templates.json` |
 | Dev server running at last scan | 上次扫描时开发服务器正在运行 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
 | Development data deleted | 已删除开发数据 | plugin storage-retention (completed, development) | `src/bb-0.51-10.json` |
 | Development instances without a checkout | 没有工作副本的开发实例 | plugin storage-retention (title) | `src/bb-0.51-10.json` |
@@ -787,6 +799,7 @@
 | Environment archived | 环境已归档 |  | `src/bb-0.51-02.json` |
 | Environment cleanup failed | 环境清理失败 | server (statusMessage) | `src/bb-0.52-03.json` |
 | Environment creation failed | 环境创建失败 | index (text) | `src/bb-0.52-01.json` |
+| Environment directory update completed | 环境目录已更新 |  | `src/bb-0.52-notices.json` |
 | Environment file contents | 环境文件内容 | ProjectsSettingsSection (aria-label) | `src/bb-0.51-12.json` |
 | Environment ids whose rows are collapsed. | 已折叠行的环境 ID。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
 | Environment is not available yet. | 环境尚不可用。 | index (body) | `src/bb-0.52-01.json` |
@@ -998,18 +1011,5 @@
 | Failed to pin thread. | 无法置顶对话。 | index (fallbackMessage, text) | `src/bb-0.51-06.json` |
 | Failed to pin threads. | 无法置顶对话。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
 | Failed to queue message | 无法将消息加入队列 | index, thread-detail (text) | `src/bb-0.51-06.json` |
-| Failed to queue message. | 无法将消息加入队列。 |  | `src/bb-0.51-02.json` |
-| Failed to regenerate title. | 无法重新生成标题。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
-| Failed to reload plugin | 无法重新加载插件 | ToolsView (text) | `src/bb-0.51-14.json` |
-| Failed to remove folder. | 无法移除文件夹。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to remove project. | 无法移除项目。 | index, plugin thread-list (errorMessage, fallbackMessage) | `src/bb-0.51-06.json` |
-| Failed to remove section. | 删除分区失败。 | plugin thread-list (text) | `src/bb-0.51-11.json` |
-| Failed to remove source. | 无法移除源。 | ProjectsSettingsSection (errorMessage) | `src/bb-0.51-06.json` |
-| Failed to rename | 重命名失败 |  | `core.json` |
-| Failed to rename section. | 无法重命名分区。 |  | `src/bb-0.51-02.json` |
-| Failed to rename terminal. | 无法重命名终端。 | thread-and-compose (errorMessage) | `src/bb-0.51-13.json` |
-| Failed to rename thread. | 无法重命名对话。 | index (fallbackMessage) | `src/bb-0.51-06.json` |
-| Failed to reorder pinned thread. | 调整置顶对话顺序失败。 | plugin thread-list (fallbackMessage) | `src/bb-0.51-11.json` |
-| Failed to reorder pinned threads. | 无法重新排序置顶对话。 |  | `src/bb-0.51-02.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

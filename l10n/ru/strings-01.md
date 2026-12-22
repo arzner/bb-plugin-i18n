@@ -138,6 +138,7 @@
 | Active | Активен<br>*only as the word of bb's markup "account-active"* | the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account; bb's general "Active" («Активные») names several things in bb's lists and filters (threads, automations, tasks) | `context.json` |
 | Active child thread: | Активный дочерний тред: |  | `src/wave2-01.json` |
 | Active child threads | Активные дочерние треды | thread-detail (text) | `src/bb-0.50.json` |
+| Active threads | Активные треды |  | `src/bb-0.52-templates.json` |
 | Active workflows | Активные воркфлоу | plugin workflows (aria-label) | `src/bb-0.50-plugins.json` |
 | Activity | Активность | plugin tasks (aria-label, text) | `src/bb-0.50-plugins.json` |
 | Adaptive | Адаптивный |  | `src/wave6.json` |
@@ -572,6 +573,7 @@
 | BB is retrying the cleanup | BB повторяет очистку | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | bb keeps the token; the agent never sees it. | Токен хранит bb; агент его никогда не видит. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
 | bb kept running the version it had before. | bb продолжил работать на прежней версии. | AppUpdateHostViews (text) | `src/bb-0.50.json` |
+| bb lost the answer to the thread start and the machine is not running it. Send a message to try again. | bb потерял ответ на запуск треда, а машина его не выполняет. Отправь сообщение, чтобы попробовать снова. |  | `src/bb-0.52-notices.json` |
 | bb MCP connections | MCP-подключения bb | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | bb notifications are working | Уведомления bb работают | plugin push-notifications (title) | `src/bb-0.50-plugins.json` |
 | BB Official | *same as English* | OnboardingFirstRun, ToolsView, marketplace +3 (text, displayName, label +1) | `core.json` |
@@ -592,6 +594,7 @@
 | bb update | Обновление bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.50.json` |
 | bb update available | Доступно обновление bb |  | `src/wave5.json` |
 | bb watches only the threads you're viewing instead of every thread's files, so macOS file watching stays quiet on machines running many agents. | bb следит только за просматриваемыми тредами вместо файлов каждого треда, так что файловое наблюдение macOS остаётся тихим на машинах со множеством агентов. |  | `src/wave5.json` |
+| bb will resume the thread shortly. | bb скоро возобновит тред. |  | `src/bb-0.52-notices.json` |
 | BB worktrees | Рабочие деревья BB | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
 | BB worktrees are the managed checkouts BB tracks. Other worktrees were added to the same repositories outside BB, for example by agents running git worktree add. Projects with a source here are included even when they have no worktrees. These counts are separate from thread files. | Рабочие деревья BB — это управляемые рабочие копии, которые отслеживает BB. Другие рабочие деревья добавлены в те же репозитории вне BB, например агентами через git worktree add. Проекты с источником здесь учитываются, даже если у них нет рабочих деревьев. Эти счётчики не включают файлы тредов. | plugin storage-retention (description) | `src/bb-0.50-plugins.json` |
 | bb · project | bb · проект | plugin skills (bb-project) | `src/bb-0.50.json` |
@@ -907,11 +910,15 @@
 | Claude Code and Pi updates available | Доступны обновления Claude Code и Pi |  | `src/wave6.json` |
 | Claude Code could not read this account's plan usage. | Claude Code не смог прочитать расход по тарифу этого аккаунта. | plugin provider-claude-code (message) | `src/bb-0.50-plugins.json` |
 | Claude Code could not read this account's plan usage. Showing last update. | Claude Code не смог прочитать расход по тарифу этого аккаунта. Показано последнее обновление. |  | `core.json` |
+| Claude Code exceeded the configured budget. | Claude Code превысил заданный бюджет. |  | `src/bb-0.52-notices.json` |
+| Claude Code exhausted structured output retries. | Claude Code исчерпал попытки получить структурированный вывод. |  | `src/bb-0.52-notices.json` |
+| Claude Code failed during execution. | Claude Code завершился с ошибкой во время выполнения. |  | `src/bb-0.52-notices.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. | Claude Code вошёл с API-ключом, через облачного провайдера или с токеном \`claude setup-token\`, а так расход по тарифу прочитать нельзя. | plugin provider-claude-code (message) | `src/bb-0.52-02.json` |
 | Claude Code is signed in with an API key, a cloud provider or a \`claude setup-token\` token, which cannot read plan usage. Showing last update. | Claude Code вошёл с API-ключом, через облачного провайдера или с токеном \`claude setup-token\`, а так расход по тарифу прочитать нельзя. Показано последнее обновление. |  | `core.json` |
 | Claude Code memory | Память Claude Code | plugin provider-claude-code (label) | `src/bb-0.50-plugins.json` |
 | Claude Code permissions changed | Изменились разрешения Claude Code | plugin provider-claude-code (reason) | `src/bb-0.50-plugins.json` |
 | Claude Code provider | Провайдер Claude Code | marketplace, plugin plugin-api-docs, plugin provider-claude-code (displayName, firstParty, manifest.name +1) | `core.json` |
+| Claude Code reached the maximum number of turns. | Claude Code достиг максимального числа ходов. |  | `src/bb-0.52-notices.json` |
 | Claude Code sandbox | Песочница Claude Code | plugin provider-claude-code (label) | `src/bb-0.50-plugins.json` |
 | Claude Code sandbox turned off | Песочница Claude Code выключена | plugin provider-claude-code (reason) | `src/bb-0.52-02.json` |
 | Claude Code subagent setting changed | Изменилась настройка субагентов Claude Code | plugin provider-claude-code (reason) | `src/bb-0.50-plugins.json` |
@@ -1006,12 +1013,5 @@
 | Close issue | Закрыть задачу | plugin github (text) | `src/bb-0.50-plugins.json` |
 | Close other tabs | Закрыть другие вкладки | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
 | Close pane | Закрыть область | thread-detail, workspace-route (aria-label) | `core.json` |
-| Close panel tab | Закрыть вкладку панели | app-command-metadata (text) | `src/wave2-02.json` |
-| Close popup | Закрыть всплывающее окно | plugin-frontend (text) | `src/bb-0.50.json` |
-| Close search | Закрыть поиск | ThreadInfoEntries, plugin docs (aria-label) | `src/batch1.json` |
-| Close suggestions | Закрыть подсказки | plugin composer (aria-label) | `src/wave6.json` |
-| Close tab | Закрыть вкладку | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
-| Close tabs to the right | Закрыть вкладки справа | ThreadSecondaryPanel (text) | `src/bb-0.50.json` |
-| Close terminal find | Закрыть поиск в терминале | ThreadTerminalView (aria-label) | `src/bb-0.50.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

@@ -834,6 +834,7 @@ context entry of its markup; bb's general "Active" of lists and filters stays «
 |---|---|
 | Running &lt;tool&gt; / Ran &lt;tool&gt; (a provider's label built from a tool's name, in the tool's row of the timeline, and "Running &lt;tool&gt;" as the title of the approval card of the tool's call without a reason, #379: the name hints of `tool-row`, #358; bb's own "Running tool", "Ran command" keep their entries) | «Rodando mcp__notes» (short: a phone's row has no room for «Em execução:» or «Executando» beside the provider's title), «Executado: mcp__notes», as «Executado: {name}» before; the tool's name as written |
 | Model fallback: &lt;model&gt; → &lt;model&gt; / Reconnecting... 2/5 / Warning (the title of a warning's or an error's row in the timeline: bb's sentences around a provider's values, the name hints of `notice-row`, #380; the provider's own message there stays as written) | «Modelo alternativo: a → b», like «Modelo alternativo»; «Reconectando... 2/5»; «Aviso»; the values as written, a server's name in “” |
+| Unhandled &lt;provider&gt; event / Provider "&lt;id&gt;" exited unexpectedly with code 1 / ACP agent "&lt;command&gt;" exited unexpectedly / Skipped MCP server "&lt;name&gt;" from &lt;file&gt;: … (a diagnostic event's row, the host daemon's and ACP's errors, ACP's warnings about an agent's launch and the workspace's MCP servers: the name hints of `notice-row`, #385; an error's body reads the same way) | “Evento de Codex não tratado”; “O provedor “codex” saiu inesperadamente com o código 1”; “O agente ACP “…” saiu inesperadamente”, like “O agente ACP saiu”; “Servidor MCP “notes” de … pulado: …”; “iniciando com o esforço padrão” for "launching it at its default effort"; the values as written, a reasoning level (“xhigh”), a signal and a transport (“http”) too; “{name}.mcp.json” keeps the file's name |
 | Permission granted for this turn: / …for this session: | Permissão concedida para este turno: / para esta sessão: |
 | Failed to create / delete / rename / edit (the path after it) | Falha ao criar / excluir / renomear / editar |
 | Interrupted while creating / deleting / renaming / editing | Interrompido ao criar / excluir / renomear / editar |
@@ -1078,3 +1079,18 @@ again." after the link "Get a new code" of a rejected pairing.
 | threads with a parent | conversas com mãe (as «Notificar a mãe») |
 | B, KB, MB, GB | as bb writes them, a space after the number: «12 MB liberados» |
 | exit code, signal | código, sinal |
+
+## Storage & retention (#273, tier 2, part 1)
+
+| English | pt-BR |
+|---|---|
+| B, KB, MB, GB, TB (the plugin's sizes) | as bb writes them: «40 GB livres»; a size in bytes has no template («512 B») |
+| a relative time after a label | «Último uso: há 5 min», «Última movimentação: há 2 d»; the row's status in lowercase: «varrido há 3 h» |
+| development instance, dev instance | instância de desenvolvimento; in a machine's short row of sizes instância de dev («1.2 GB em 2 instâncias de dev») |
+| dev server | servidor de dev |
+| leftover checkout | cópia local restante |
+| orphaned storage | armazenamento órfão |
+| uncommitted change, commit on no branch | alteração sem commit, commit fora de qualquer branch |
+| storage action | ação de armazenamento |
+| a size freed after a count | «espaço liberado: 1.2 GB», no agreement with the count before it |
+| a retention policy's option "After 1 week" | Após 1 semana (a row) |
