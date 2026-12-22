@@ -58,8 +58,8 @@ generated from the dictionary files named in the column File by
 | templates | 391 |
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
-| context-dependent translations | 22 |
-| sentences translated as one unit | 104 |
+| context-dependent translations | 24 |
+| sentences translated as one unit | 102 |
 | window titles | 40 |
 
 ## Strings
@@ -648,6 +648,8 @@ else the string's own row applies.
 | error | as the word of bb's markup "timeline-row-status" | 错误 | bb's status after a single row of an agent's work that failed, in a thread's timeline ("Ran command npm test 3s error", #271); the same word elsewhere (a plugin's state or value) stays as written |
 | interrupted | as the word of bb's markup "timeline-row-status" | 已中断 | bb's status after a single row of an agent's work that was interrupted, in a thread's timeline ("Read file src/app.ts interrupted", #271); the same word elsewhere stays as written |
 | parent | as the word of bb's markup "mention-relation" | 父对话 | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
+| elapsed | as the word of bb's markup "workflow-run-time" | （已运行） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" |
+| total | as the word of bb's markup "workflow-run-time" | （共用时） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 
 ## Sentences translated as one unit
 
@@ -762,8 +764,6 @@ Lines of the English column are spellings of the same sentence.
 | `{n}`/`{n2}` agents · │ \[…\] │ elapsed | `{n}`/`{n2}` 个智能体 · 已运行 │ \[…\] │ ∅ | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
 | `{n}`/`{n2}` agents · │ \[…\] │ total | `{n}`/`{n2}` 个智能体 · 共用时 │ \[…\] │ ∅ | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
 | `{n}`/`{n2}` agents · │ Not started | `{n}`/`{n2}` 个智能体 · │ 未开始 | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
-| \[…\] │ elapsed | \[…\] │ （已运行） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs and has no agents yet: the time (a fixed slot), a space and "elapsed" (#366) |
-| \[…\] │ total | \[…\] │ （共用时） | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once a run without agents is over: the run's whole time (a fixed slot), a space and "total" (#366) |
 
 ## Window titles
 

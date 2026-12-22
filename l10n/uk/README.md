@@ -59,8 +59,8 @@ generated from the dictionary files named in the column File by
 | hints with the name their place shows | 94 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
-| context-dependent translations | 26 |
-| sentences translated as one unit | 107 |
+| context-dependent translations | 28 |
+| sentences translated as one unit | 105 |
 | window titles | 40 |
 
 ## Strings
@@ -667,6 +667,8 @@ else the string's own row applies.
 | parent | as the word of bb's markup "mention-relation" | батьківський тред | a thread's relation badge in the composer's mention menu (\`@\`), the thread being the parent of the one being written, like "child thread", "same parent" (#302); the row's hint "\<title\> · parent" reads it so too. A timeline row's lone "parent" is no badge (rows.json) |
 | Active | as the word of bb's markup "account-active" | Активний | the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account; bb's general "Active" («Активні») names several things in bb's lists and filters (threads, automations, tasks) |
 | Sign in again | next to "Refresh usage" | Увійти | Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161) |
+| elapsed | as the word of bb's markup "workflow-run-time" | від запуску | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" |
+| total | as the word of bb's markup "workflow-run-time" | загалом | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written |
 
 ## Sentences translated as one unit
 
@@ -784,8 +786,6 @@ Lines of the English column are spellings of the same sentence.
 | `{n}`/`{n2}` agents · │ \[…\] │ elapsed | Агенти: `{n}`/`{n2}` · │ \[…\] │ від запуску | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs: the count of its agents and " · " as one text, the time (a fixed slot, as bb writes it: "1m 34s"), a space and "elapsed" (#366) |
 | `{n}`/`{n2}` agents · │ \[…\] │ total | Агенти: `{n}`/`{n2}` · │ \[…\] │ загалом | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once it is over: the count of its agents and " · ", the run's whole time (a fixed slot), a space and "total" (#366) |
 | `{n}`/`{n2}` agents · │ Not started | Агенти: `{n}`/`{n2}` · │ Не почато | the workflows plugin's panel of a run (\`Or\`), the line under the run's name before it starts: the count of its agents and " · ", then bb's "Not started" (#366) |
-| \[…\] │ elapsed | \[…\] │ від запуску | the workflows plugin's panel of a run (\`Or\`), the line under the run's name while it runs and has no agents yet: the time (a fixed slot), a space and "elapsed" (#366) |
-| \[…\] │ total | \[…\] │ загалом | the workflows plugin's panel of a run (\`Or\`), the line under the run's name once a run without agents is over: the run's whole time (a fixed slot), a space and "total" (#366) |
 
 ## Window titles
 

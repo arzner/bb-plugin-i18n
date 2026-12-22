@@ -54,6 +54,8 @@ interface Agent {
   readonly label: string;
   readonly state: AgentState;
   readonly error?: string;
+  /** The agent has a thread to open (`actionable`): its row is a button where the progress opens agents. */
+  readonly actionable?: boolean;
 }
 
 interface Group {
@@ -72,11 +74,16 @@ const stateIcon = (state: AgentState) =>
 
 /**
  * An agent's row (thread-detail `OV`, the plugin's `bt`): its state, its
- * label with its `title`, a failed agent's error after "— ", its metadata
- * and its time. In a phase that folds (`promptStack`) the label takes the
- * state's classes: an active agent's are `font-medium`.
+ * label with its `title`, a failed agent's error after "— " (two texts,
+ * written by `splitErrors`), its metadata and its time. A button where the
+ * progress opens an agent's thread (`opens`: the plugin's panel `Or` and
+ * its card in a message `Er`) and the agent has one, a `div` elsewhere
+ * (thread-detail's `qV`, the plugin's card `_r`). In a phase that folds
+ * (`promptStack`) the label takes the state's classes: an active agent's
+ * are `font-medium`.
  */
-function agentRow(agent: Agent, promptStack: boolean): string {
+function agentRow(agent: Agent, promptStack: boolean, opens: boolean): string {
+  const button = opens && agent.actionable === true;
   const labelClass = promptStack
     ? {
         running: "font-medium text-foreground min-w-0 truncate text-xs no-underline",
@@ -86,10 +93,11 @@ function agentRow(agent: Agent, promptStack: boolean): string {
       }[agent.state]
     : `min-w-0 truncate text-xs ${agent.state === "running" ? "text-foreground" : "text-muted-foreground"}`;
   const rowClass = promptStack
-    ? "rounded-md px-2 py-0.5 flex min-h-7 w-full min-w-0 items-center gap-2 text-left text-xs cursor-pointer hover:bg-state-hover"
-    : "flex min-w-0 items-center gap-2 px-2 py-0.5 text-left w-full cursor-pointer rounded hover:bg-state-hover";
+    ? `rounded-md px-2 py-0.5 flex min-h-7 w-full min-w-0 items-center gap-2 text-left text-xs${button ? " cursor-pointer hover:bg-state-hover" : ""}`
+    : `flex min-w-0 items-center gap-2 px-2 py-0.5 text-left${button ? " w-full cursor-pointer rounded hover:bg-state-hover" : ""}`;
+  const tag = button ? "button" : "div";
   return (
-    `<button type="button" class="${rowClass}">` +
+    `<${tag}${button ? ' type="button"' : ""} class="${rowClass}">` +
     stateIcon(agent.state) +
     `<span id="${agent.id}" class="${labelClass}" title="${escape(agent.label)}">${escape(agent.label)}</span>` +
     (agent.state === "failed" && agent.error !== undefined
@@ -97,16 +105,23 @@ function agentRow(agent: Agent, promptStack: boolean): string {
       : "") +
     `<span class="ml-auto flex shrink-0 items-baseline gap-2">` +
     `<span id="${agent.id}-meta" class="whitespace-nowrap font-mono text-2xs text-subtle-foreground/80" title="claude-code · opus · 12k tok">claude-code · opus · 12k tok</span>` +
-    `<span class="min-w-9 whitespace-nowrap text-right text-xs tabular-nums text-subtle-foreground">1m05s</span></span></button>`
+    `<span class="min-w-9 whitespace-nowrap text-right text-xs tabular-nums text-subtle-foreground">1m05s</span></span></${tag}>`
   );
+}
+
+/** bb writes a failed agent's error as two texts, `["— ", error]`. */
+function splitErrors(): void {
+  for (const error of document.querySelectorAll('span[class~="text-destructive/80"]')) {
+    setTexts(error, ["— ", error.textContent!.slice(2)]);
+  }
 }
 
 const countSpan = (group: Group, extra: string) =>
   `<span id="${group.id}-count" class="text-xs tabular-nums ${extra}">${escape(group.count ?? "not started")}</span>`;
 
 /** A group whose phases fold (thread-detail `LV`, the plugin's `ir`). */
-function foldingGroup(group: Group): string {
-  const rows = group.agents.map((agent) => agentRow(agent, true)).join("");
+function foldingGroup(group: Group, opens: boolean): string {
+  const rows = group.agents.map((agent) => agentRow(agent, true, opens)).join("");
   if (group.title === null) return `<div class="flex min-w-0 flex-col">${rows}</div>`;
   const title = `<span id="${group.id}" class="text-subtle-foreground decoration-subtle-foreground/70 text-xs font-medium no-underline">${escape(group.title)}</span>`;
   if (group.agents.length === 0) {
@@ -127,8 +142,8 @@ function foldingGroup(group: Group): string {
 }
 
 /** A group whose phases do not fold (thread-detail `IV`, the plugin's `sr`). */
-function plainGroup(group: Group): string {
-  const rows = group.agents.map((agent) => agentRow(agent, false)).join("");
+function plainGroup(group: Group, opens: boolean): string {
+  const rows = group.agents.map((agent) => agentRow(agent, false, opens)).join("");
   if (group.title === null) return `<div>${rows}</div>`;
   return (
     `<div><div class="flex items-center gap-2 px-2 py-0.5">` +
@@ -138,11 +153,14 @@ function plainGroup(group: Group): string {
   );
 }
 
-/** The column of a run's progress (`HV`, the plugin's `se`): its groups, then the run's error. */
-function progress(groups: readonly Group[], folding: boolean, error?: string): string {
+/**
+ * The column of a run's progress (`HV`, the plugin's `se`): its groups, then
+ * the run's error; `opens` where it opens an agent's thread (`onAgentActivate`).
+ */
+function progress(groups: readonly Group[], folding: boolean, error?: string, opens = false): string {
   return (
     `<div class="flex flex-col ${folding ? "gap-1.5" : "gap-1 py-1"}">` +
-    groups.map(folding ? foldingGroup : plainGroup).join("") +
+    groups.map((group) => (folding ? foldingGroup : plainGroup)(group, opens)).join("") +
     (error === undefined ? "" : `<div id="run-error" class="px-2 py-0.5 text-xs text-destructive/80">${escape(error)}</div>`) +
     `</div>`
   );
@@ -235,7 +253,7 @@ const pluginPanel = (groups: readonly Group[], error?: string) =>
   `<div class="mt-2 flex items-center gap-2 text-2xs tabular-nums text-subtle-foreground"><span id="panel-line"></span>` +
   `<span class="ml-auto font-mono">a1b2c3d4</span></div>` +
   `<div class="my-4 h-px bg-border-seam"></div><h3 id="panel-phases" class="mb-2 text-xs font-medium text-muted-foreground">Phases</h3>` +
-  `<div class="-mx-2">${progress(groups, true, error)}</div>` +
+  `<div class="-mx-2">${progress(groups, true, error, true)}</div>` +
   `<div class="my-4 h-px bg-border-seam"></div><h3 class="mb-2 text-xs font-medium text-muted-foreground">Run details</h3></div></div></div>`;
 
 /** Writes `pieces` into `element` as separate text nodes, as React renders an array of children. */
@@ -253,8 +271,8 @@ function groupsWith(words: string): Group[] {
       id: "phase-1",
       count: "1/2",
       agents: [
-        { id: "agent-1", label: words, state: "done" },
-        { id: "agent-2", label: words, state: "failed", error: words },
+        { id: "agent-1", label: words, state: "done", actionable: true },
+        { id: "agent-2", label: words, state: "failed", error: words, actionable: true },
       ],
     },
     { title: words, id: "phase-2", count: "0/1", agents: [{ id: "agent-3", label: words, state: "running" }] },
@@ -270,7 +288,7 @@ function expectKept(words: string, ids: readonly string[] = ["phase-1", "phase-2
     expect(document.getElementById(id)!.textContent).toBe(words);
     expect(document.getElementById(id)!.getAttribute("title")).toBe(words);
   }
-  expect(document.getElementById("agent-2-error")!.textContent).toBe(`— ${words}`);
+  expect([...document.getElementById("agent-2-error")!.childNodes].map((node) => node.textContent)).toEqual(["— ", words]);
 }
 
 /**
@@ -301,7 +319,7 @@ const PANEL_LINES: Record<string, { elapsed: string; one: string; total: string;
     total: "エージェント 5/5 · 合計 3m",
     notStarted: "エージェント 0/2 · 未開始",
     alone: "12s 経過",
-    aloneTotal: "2s（合計）",
+    aloneTotal: "2s （合計）",
   },
   ko: {
     elapsed: "에이전트 2/5 · 1m 34s 경과",
@@ -340,16 +358,16 @@ const PANEL_LINES: Record<string, { elapsed: string; one: string; total: string;
     one: "0/1 个智能体 · 已运行 4s",
     total: "5/5 个智能体 · 共用时 3m",
     notStarted: "0/2 个智能体 · 未开始",
-    alone: "12s（已运行）",
-    aloneTotal: "2s（共用时）",
+    alone: "12s （已运行）",
+    aloneTotal: "2s （共用时）",
   },
   "zh-TW": {
     elapsed: "2/5 個代理程式 · 已執行 1m 34s",
     one: "0/1 個代理程式 · 已執行 4s",
     total: "5/5 個代理程式 · 共耗時 3m",
     notStarted: "0/2 個代理程式 · 未開始",
-    alone: "12s（已執行）",
-    aloneTotal: "2s（共耗時）",
+    alone: "12s （已執行）",
+    aloneTotal: "2s （共耗時）",
   },
 };
 
@@ -365,6 +383,7 @@ describe.each(REGISTRY)("a workflow's progress and its count of agents in %s (#3
   function start(markup: string, build?: () => void): Translator {
     translator?.stop();
     document.body.innerHTML = markup;
+    splitErrors();
     build?.();
     translator = new Translator({
       dictionary,
@@ -442,14 +461,32 @@ describe.each(REGISTRY)("a workflow's progress and its count of agents in %s (#3
         expect(byId("phase-2").textContent).toBe(bbLabel("Other work"));
         for (const id of ["agent-1", "agent-2", "agent-3"]) expect(byId(id).textContent).toBe("Other work");
       }
-      // Without agents yet, and folded.
-      start(pluginPanel([{ title: "Build", id: "phase-1", count: "0/1", agents: [] }, { title: "Other work", id: "phase-2", agents: [] }]));
-      expect(byId("phase-2").textContent).toBe(bbLabel("Other work"));
+      // The plugin adds its phase only for calls of no phase, so one without agents is the author's.
+      start(pluginPanel([{ title: "Build", id: "phase-1", count: "1/1", agents: [{ id: "agent-1", label: "Build", state: "done" }] }, { title: "Other work", id: "phase-2", agents: [] }]));
+      expect(byId("phase-2").textContent).toBe("Other work");
       // A provider's workflow: thread-detail's phases are all its author's.
       start(composerCard("release-checks", { progress: progress(groups, true) }));
       expect(byId("phase-2").textContent).toBe("Other work");
       start(timelineRow({ progress: progress(groups, false) }));
       expect(byId("phase-2").textContent).toBe("Other work");
+    });
+
+    it("gives the author's \"Other work\" its English back when bb adds a phase after it", async () => {
+      const groups: Group[] = [
+        { title: "Build", id: "phase-1", count: "1/1", agents: [{ id: "agent-1", label: "Build", state: "done" }] },
+        { title: "Other work", id: "phase-2", count: "0/1", agents: [{ id: "agent-2", label: "Clean up", state: "running" }] },
+      ];
+      for (const markup of [pluginCard("release-checks", groups), pluginPanel(groups)]) {
+        const tr = start(markup);
+        // The last phase with agents reads as the plugin's.
+        expect(byId("phase-2").textContent).toBe(bbLabel("Other work"));
+        // The workflow starts a phase of its own after it (`phase("Review")`).
+        const root = byId("phase-2").closest('[class~="flex-col"][class~="gap-1.5"]')!;
+        root.insertAdjacentHTML("beforeend", foldingGroup({ title: "Review", id: "phase-3", agents: [] }, false));
+        await settle(tr);
+        expect(byId("phase-2").textContent).toBe("Other work");
+        expect(byId("phase-3").textContent).toBe("Review");
+      }
     });
 
     it("gives a label of ours its English back when bb renders it as a phase's title", async () => {
@@ -503,6 +540,16 @@ describe.each(REGISTRY)("a workflow's progress and its count of agents in %s (#3
         await settle(tr);
         expect(line(), texts.join("")).toBe(expected);
       }
+    });
+
+    it("reads \"elapsed\" and \"total\" after a value only on the panel's line (a GitHub login \"@elapsed\")", () => {
+      // bb-account's card of the account (`Fo`): "@", the login, " on GitHub".
+      start(`<div class="min-w-0 flex-1"><p class="truncate text-sm font-semibold">Ada</p><p id="login" class="truncate text-xs text-muted-foreground"></p></div>`, () => {
+        setTexts(byId("login"), ["@", "elapsed", " on GitHub"]);
+      });
+      expect([...byId("login").childNodes].slice(0, 2).map((node) => node.textContent)).toEqual(["@", "elapsed"]);
+      start(`<p id="login" class="truncate text-xs text-muted-foreground"></p>`, () => setTexts(byId("login"), ["@", "total"]));
+      expect(byId("login").textContent).toBe("@total");
     });
 
     it("leaves the count in a message's card of a run as written (`Er`, a message's)", () => {

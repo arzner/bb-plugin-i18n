@@ -1002,4 +1002,4 @@ again." after the link "Get a new code" of a rejected pairing.
 | &lt;n&gt;/&lt;total&gt; agents (the count of a run's agents; the plugin's card writes it in four texts, its panel with " · " before the time) | 에이전트 2/5, as thread-detail's card; the panel 에이전트 2/5 · 1m 34s 경과 |
 | &lt;time&gt; elapsed / &lt;time&gt; total (a run's time in the plugin's panel, bb's "1m 34s" as written) | 1m 34s 경과 while it runs, 1m 34s 소요 once it is over |
 | not started (a phase's count before its first agent) | 시작되지 않음 |
-| a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase, is 기타 작업 |
+| a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase with agents, is 기타 작업 |

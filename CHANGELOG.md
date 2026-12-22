@@ -13,12 +13,17 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   plugin's card and panel of a run. A phase named "Settings" no longer
   reads «Настройки». bb's words there stay translated: a phase's count,
   now also "not started", an agent's time and metadata, and the plugin's
-  own "Other work", its last phase, for calls without a phase.
+  own "Other work" for calls without a phase, its last phase with agents
+  (an author's phase of that name stays theirs while it has no agents or
+  another phase follows, also one the run starts later).
 - The workflows plugin's count of agents is translated in all nine
   languages (#366): in its card, where bb writes it in four text nodes, as
   thread-detail's card shows it ("Агенты: 2/5"), and in its panel of a
   run, as one row with the time and "elapsed" or "total" ("Агенты: 2/5 ·
-  1m 34s с запуска").
+  1m 34s с запуска"); for a run without agents, "elapsed" and "total"
+  after the time by a context entry of that line (`workflow-run-time`), so
+  no other value before such a word (a GitHub login "@elapsed") reads as
+  a run's time.
 - The workflows plugin's hints "Workflow controls: <name>" and "Open
   workflow <name> in side panel" are translated in all nine languages,
   the name kept whole.

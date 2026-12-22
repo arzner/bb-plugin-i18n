@@ -148,5 +148,17 @@
     "pt-BR": "Ativa",
     "markup": "account-active",
     "note": "the Account Pooler's badge on each account selected for new conversations (one badge per account), after the plan's badge in the account's row and in its details dialog (#315), so one account, agreeing with the account («conta», as «usada» in its row); bb's general \"Active\" («Ativo») names several things in bb's lists and filters (threads, automations, tasks)"
+  },
+  {
+    "en": "elapsed",
+    "pt-BR": "de execução",
+    "markup": "workflow-run-time",
+    "note": "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents: bb's time (\"12s\"), a space and \"elapsed\" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login \"@elapsed\""
+  },
+  {
+    "en": "total",
+    "pt-BR": "no total",
+    "markup": "workflow-run-time",
+    "note": "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents, once it is over: bb's time, a space and \"total\" (#366); with agents rows.json reads the line. The same word elsewhere stays as written"
   }
 ]

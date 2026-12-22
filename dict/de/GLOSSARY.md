@@ -856,4 +856,4 @@ again." after the link "Get a new code" of a rejected pairing.
 | &lt;n&gt;/&lt;total&gt; agents (the count of a run's agents; the plugin's card writes it in four texts, its panel with " · " before the time) | „2/5 Agents“, „0/1 Agent“, as thread-detail's card; the panel „2/5 Agents · 1m 34s vergangen“ |
 | &lt;time&gt; elapsed / &lt;time&gt; total (a run's time in the plugin's panel, bb's "1m 34s" as written) | „1m 34s vergangen“ while it runs, „1m 34s insgesamt“ once it is over |
 | not started (a phase's count before its first agent) | „nicht gestartet“, lowercase as bb writes it; bb's capitalized „Nicht gestartet“ elsewhere |
-| a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase, is „Andere Arbeit“ |
+| a phase's title, an agent's label and error, a run's error or summary (#364) | stay as the workflow's author and its agents wrote them, also "Settings"; only the plugin's own "Other work" for calls without a phase, its last phase with agents, is „Andere Arbeit“ |

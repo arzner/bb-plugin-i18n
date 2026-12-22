@@ -1384,6 +1384,11 @@ export const CONTEXT_MARKUP_SELECTORS: Readonly<Record<string, string>> = {
   // account-pool `vl`), right after the plan's badge in the account's row
   // and in its details dialog.
   "account-active": ACCOUNT_ACTIVE_SELECTOR,
+  // The line under a run's name in the workflows plugin's panel of a run
+  // (#366, workflows `Or`): its first span holds the count of agents and
+  // " · " (read by rows.json), the time, a space and "elapsed" or "total",
+  // as text nodes of its own; the run's id follows in a span of its own.
+  "workflow-run-time": '[data-detail-scroll-area="workflow-panel"] > div[class~="mt-2"][class~="tabular-nums"] > span:first-child',
 };
 
 /**
@@ -1609,18 +1614,22 @@ export const PHASE_TITLE_IN_GROUP = PHASE_TITLE_TAILS.map((tail) => `:scope${tai
 
 /**
  * The workflows plugin's title of the phase it gathers a run's calls of no
- * phase in (`de`): its own words, always its last phase. A phase a
- * workflow's author named so reads the same; only the last one is the
- * plugin's (translator.ts `workflowPhaseByBb`).
+ * phase in (`de`): its own words, added only for such calls, so always a
+ * phase with agents, and always its last. A phase a workflow's author
+ * named so reads the same; only a last one with agents is the plugin's
+ * (translator.ts `workflowPhaseByBb`).
  */
 export const WORKFLOW_UNPHASED_TITLE = "Other work";
 
 /** A group of the plugin's progress (`PLUGIN_WORKFLOW_PROGRESS`): a phase, or the agents of none. */
 export const PLUGIN_WORKFLOW_GROUP = PLUGIN_WORKFLOW_PROGRESS.map((root) => `${root} > div`).join(",");
 
-/** A phase's title in the plugin's progress (`PHASE_TITLE_TAILS`). */
-export const PLUGIN_PHASE_TITLE_SELECTOR = PLUGIN_WORKFLOW_PROGRESS.flatMap((root) =>
-  PHASE_TITLE_TAILS.map((tail) => `${root} > div${tail}`),
+/**
+ * The title of a phase with agents in the plugin's progress: in the header
+ * button of a phase that folds (the plugin's phases always do, `ir`).
+ */
+export const PLUGIN_AGENTS_PHASE_TITLE_SELECTOR = PLUGIN_WORKFLOW_PROGRESS.map(
+  (root) => `${root} > div > button[aria-expanded] > span[class~="font-medium"]:not([class~="truncate"])`,
 ).join(",");
 
 /**

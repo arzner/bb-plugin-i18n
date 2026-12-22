@@ -154,5 +154,17 @@
     "uk": "Увійти",
     "siblingText": "Refresh usage",
     "note": "Account Pooler: the details dialog of an account, its footer of buttons (Disable or Enable, Refresh usage, Sign in again, Remove) in one row that does not wrap; the short word keeps the row on a 390 px phone (#161)"
+  },
+  {
+    "en": "elapsed",
+    "uk": "від запуску",
+    "markup": "workflow-run-time",
+    "note": "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents: bb's time (\"12s\"), a space and \"elapsed\" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login \"@elapsed\""
+  },
+  {
+    "en": "total",
+    "uk": "загалом",
+    "markup": "workflow-run-time",
+    "note": "the workflows plugin's panel of a run (`Or`), the line under the run's name of a run without agents, once it is over: bb's time, a space and \"total\" (#366); with agents rows.json reads the line. The same word elsewhere stays as written"
   }
 ]

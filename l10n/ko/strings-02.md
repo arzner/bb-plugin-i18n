@@ -357,6 +357,7 @@
 | Editing notebook | 노트북 편집 중 | plugin provider-claude-code (pending) | `src/bb-0.51-11.json` |
 | Editing… | 편집하는 중… | QueuedMessagesList (text) | `src/bb-0.51-02.json` |
 | Edits | 편집 | thread-and-compose (text) | `core.json` |
+| elapsed | 경과<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents: bb's time ("12s"), a space and "elapsed" while it runs (#366); with agents the count comes first and rows.json reads the line. The same word elsewhere stays as written: a row would also read a GitHub login "@elapsed" | `context.json` |
 | Email | 이메일 | plugin account-pool (text) | `src/bb-0.52-04.json` |
 | Empty | 비어 있음 | plugin thread-list (text) | `src/bb-0.51-08.json` |
 | Empty file. | 빈 파일입니다. | FilePreview (message) | `src/bb-0.51-02.json` |

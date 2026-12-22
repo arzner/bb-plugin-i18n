@@ -34,7 +34,15 @@ function rowOf(english: string, count: number, trailingSibling = false, bare = f
   const slots = splitMarkers(english)!;
   slots.forEach((slot, index) => {
     if (index > 0) row.append(" ");
-    const text =
+    if (bare) {
+      // bb's text nodes of one element, as "Sign out of " and the account's name.
+      row.append(slot.kind === "FIXED" ? "ls -la" : slot.raw.trim());
+      return;
+    }
+    const span = document.createElement("span");
+    span.dataset.kind = slot.kind;
+    if (trailingSibling && index === slots.length - 1) span.dataset.promptMention = "true";
+    span.textContent =
       slot.kind === "FIXED"
         ? "ls -la"
         : slot.raw
@@ -42,15 +50,6 @@ function rowOf(english: string, count: number, trailingSibling = false, bare = f
             .replace(/\{list\d*\}/g, `${count} ${count === 1 ? "file" : "files"}, 1 search`)
             .replace(/\{n\d*\}/g, String(count))
             .replace(/\{name\d*\}/g, "src/app");
-    if (bare) {
-      // bb's text nodes of one element, as "Sign out of " and the account's name.
-      row.append(text);
-      return;
-    }
-    const span = document.createElement("span");
-    span.dataset.kind = slot.kind;
-    if (trailingSibling && index === slots.length - 1) span.dataset.promptMention = "true";
-    span.textContent = text;
     row.append(span);
   });
   return row;
@@ -129,12 +128,8 @@ describe.each(REGISTRY)("row entries of %s", (locale) => {
   for (const entry of entries) {
     it(`${titleOf(entry.en)} fills its slots on bb's DOM and nothing else, and is restored`, () => {
       for (const english of entry.en.split("|")) {
-        // A row with one translated piece is bb's text nodes of one element
-        // ("Sign out of " and a name, a run's time and "elapsed"), as below.
-        const slots = splitMarkers(english)!;
-        const bare = slots.filter((slot) => slot.kind !== "FIXED").length === 1 && entry.trailingSibling !== true;
         for (const count of COUNTS) {
-          const row = rowOf(english, count, entry.trailingSibling === true, bare);
+          const row = rowOf(english, count, entry.trailingSibling === true);
           document.body.replaceChildren(row);
           const before = [...row.childNodes].map((node) => node.textContent);
           const tr = start(locale);
@@ -142,10 +137,9 @@ describe.each(REGISTRY)("row entries of %s", (locale) => {
           const label = `${english} (${count})`;
           expect(row.childNodes.length, label).toBe(before.length);
           expect(row.textContent, label).not.toMatch(/__BB_|_BB_/);
-          // A piece per slot, a space between two.
-          slots.forEach((slot, index) => {
-            const text = row.childNodes[index * 2]!.textContent!;
-            if (slot.kind === "FIXED") {
+          row.querySelectorAll("span").forEach((span, index) => {
+            const text = span.textContent!;
+            if (span.dataset.kind === "FIXED") {
               expect(text, label).toBe("ls -la");
             } else {
               // A translated slot reads no English word of its piece.

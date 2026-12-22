@@ -860,6 +860,7 @@
 | Top-level section order when the sidebar is organized by project. | Порядок разделов верхнего уровня, когда боковая панель упорядочена по проектам. | index (text) | `src/bb-0.50.json` |
 | Top-level section order when the sidebar is organized chronologically. | Порядок разделов верхнего уровня, когда боковая панель упорядочена хронологически. | index (text) | `src/bb-0.50.json` |
 | Total | Всего | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| total | всего<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
 | Total run timeout | Общий тайм-аут запуска | plugin workflows (label) | `src/bb-0.50-plugins.json` |
 | Total run timeout (milliseconds) | Общий тайм-аут запуска (миллисекунды) | plugin workflows (label) | `src/bb-0.50-plugins.json` |
 | Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | Отслеживаемые репозитории берутся из GitHub-ремоутов привязанных проектов и настройки extraRepos. | plugin github (description) | `src/bb-0.50-plugins.json` |

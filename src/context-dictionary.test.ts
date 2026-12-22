@@ -51,8 +51,23 @@ function placeOf(entry: ContextEntry): string {
           ? mentionRelation(escape(entry.en))
           : entry.value === "account-active"
             ? accountActive(escape(entry.en))
-            : githubMarkup(entry.value, escape(entry.en));
+            : entry.value === "workflow-run-time"
+              ? workflowRunTime(escape(entry.en))
+              : githubMarkup(entry.value, escape(entry.en));
   }
+}
+
+/**
+ * The line under a run's name in the workflows plugin's panel of a run (bb
+ * 0.52 workflows `Or`) of a run without agents: the time, a space and bb's
+ * word, text nodes of the line's first span (id "label"), the run's id after.
+ */
+function workflowRunTime(word: string): string {
+  return (
+    `<div data-detail-scroll-area="workflow-panel" class="min-h-0 flex-1 overflow-y-auto p-4">` +
+    `<div class="mt-2 flex items-center gap-2 text-2xs tabular-nums text-subtle-foreground">` +
+    `<span id="label">${word}</span><span class="ml-auto font-mono">a1b2c3d4</span></div></div>`
+  );
 }
 
 /**

@@ -489,6 +489,7 @@
 | Top-level section order when the sidebar is organized by project. | 側邊欄依專案整理時頂層區段的順序。 | index (text) | `src/bb-0.51-07.json` |
 | Top-level section order when the sidebar is organized chronologically. | 側邊欄依時間整理時頂層區段的順序。 | index (text) | `src/bb-0.51-07.json` |
 | Total | 總計 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
+| total | （共耗時）<br>*only as the word of bb's markup "workflow-run-time"* | the workflows plugin's panel of a run (\`Or\`), the line under the run's name of a run without agents, once it is over: bb's time, a space and "total" (#366); with agents rows.json reads the line. The same word elsewhere stays as written | `context.json` |
 | Total run timeout | 執行總逾時 | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Total run timeout (milliseconds) | 執行總逾時（毫秒） | plugin workflows (label) | `src/bb-0.51-11.json` |
 | Tracked repositories come from attached projects' GitHub remotes plus the extraRepos setting. | 追蹤的存放庫來自已關聯專案的 GitHub 遠端以及 extraRepos 設定。 | plugin github (description) | `src/bb-0.51-11.json` |
