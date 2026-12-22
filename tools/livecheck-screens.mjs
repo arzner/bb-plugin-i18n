@@ -552,27 +552,24 @@ const DIGITS = String.raw`\d+`;
  * after a first concept, as the engine's shapes take them; every count is
  * plain digits.
  *
- * Returns `sources`, the translated summary as one node and as such a
- * rest, anchored, for `translatedMatcher`, and `summaries` for
- * `translationMatcher`: the engine's split and shapes as regex sources,
- * `separator`, and per part (`heads`, `rests`, `concepts` after a head,
- * `restConcepts` after a rest) one [English, translated] pair of regex
- * sources per entry, so each part of bb's English is read by an entry
- * whose English reads it. None (`[]`, `null`) for a language without
- * such templates.
+ * Returns the regex sources of the translated summary as one node and as
+ * such a rest, anchored, for `translatedMatcher`: a text that reads as one
+ * counts as translated. None for a language without such templates.
+ * Whether a summary translates the English it replaced is the engine's
+ * to say (`summaryMatcher`).
  */
 export function summarySources({ patterns, rows = [], dictionary = {}, rules }) {
   const bbLists = listSources(patterns, { keep: (spelling) => rules.rest.test(sampleOf(spelling)), number: DIGITS });
-  const anyLists = listSources(patterns, { number: DIGITS });
+  // A later concept after a head counts any noun of one or two words (`SUMMARY_COUNT`).
+  const anyLists = listSources(patterns, {
+    keep: (spelling) => rules.concept.test(`explored ${sampleOf(spelling)}`),
+    number: DIGITS,
+  });
   const parts = { heads: [], rests: [], concepts: [], restConcepts: [] };
-  const anyOf = (sources) => [...new Set(sources)].map((source) => `(?:${source})`).join("|");
-  /** One entry's spellings and forms that read a part, as one [English, translated] pair. */
+  /** The forms of one entry whose spellings read a part. */
   const add = (part, spellings, forms, lists) => {
-    if (spellings.length === 0 || forms.length === 0) return;
-    parts[part].push([
-      anyOf(spellings.map((spelling) => formSource(spelling, lists.en, DIGITS))),
-      anyOf(forms.map((form) => formSource(form, lists.text, DIGITS))),
-    ]);
+    if (spellings.length === 0) return;
+    for (const form of forms) parts[part].push(formSource(form, lists.text, DIGITS));
   };
   for (const { en, text } of patterns) {
     const spellings = en.split("|").map((spelling) => spelling.trim()).filter(countsOnly);
@@ -614,21 +611,75 @@ export function summarySources({ patterns, rows = [], dictionary = {}, rules }) 
     [parts.rests, parts.restConcepts],
   ]) {
     if (firsts.length === 0 || laters.length === 0) continue;
-    const translated = (pairs) => pairs.map(([, text]) => `(?:${text})`).join("|");
-    sources.push(`^(?:${translated(firsts)})(?:${escapeSource(rules.separator)}(?:${translated(laters)}))+$`);
+    const anyOf = (forms) => [...new Set(forms)].map((form) => `(?:${form})`).join("|");
+    sources.push(`^(?:${anyOf(firsts)})(?:${escapeSource(rules.separator)}(?:${anyOf(laters)}))+$`);
   }
-  if (sources.length === 0) return { sources, summaries: null };
-  return {
-    sources,
-    summaries: {
-      next: rules.next.source,
-      head: rules.head.source,
-      rest: rules.rest.source,
-      concept: rules.concept.source,
-      restConcept: rules.restConcept.source,
-      separator: rules.separator,
-      ...parts,
-    },
+  return sources;
+}
+
+/**
+ * In the page: what the plugin writes for a work summary of several
+ * concepts, by the plugin's own engine. `engine` is `{ patterns, rows }`,
+ * the modules src/patterns.ts and src/rows.ts (tools/livecheck-engine.mjs
+ * inlines them in the page), `locale` the language, `templates` and `rows`
+ * its entries (src/dictionaries/<lang>.ts `patterns`, `rows`), `labels`
+ * the exact entries a summary's concept without a count reads ("Updating
+ * plan"). Compiled as the translator compiles them (engine.ts), they read
+ * bb's English as the plugin reads it: a summary is a translation of its
+ * English only where it is what the plugin writes there, as one node or
+ * as a group header's rest, by the templates or by the row of the
+ * header's first concept, whatever bb's verb before it.
+ *
+ * Returns `(before, after)`: null where the plugin reads `before` as no
+ * work summary, else whether `after` is the translation. Uses nothing
+ * outside its arguments.
+ */
+export function summaryMatcher(engine, { locale, templates, rows = [], labels = {} }) {
+  const translateLabel = (label) => labels[label] ?? null;
+  const matcher = engine.patterns.compilePatterns(locale, templates, { workSummaries: true });
+  const rowRules = engine.rows.compileRows(locale, rows, {
+    list: (value) => matcher.translateList(value),
+    summaryTail: (key) => matcher.summaryTail(key, translateLabel),
+  });
+  const squeeze = (text) => text.replace(/\s+/g, " ").trim();
+  // The pieces before the last slot of every row whose last slot may take
+  // a summary (bb's verb, "Explored"), where they are words alone: what
+  // the row lays over a group's header, the rest after them. A fixed
+  // slot's piece is not read.
+  const leads = new Map();
+  for (const { en } of rows) {
+    for (const spelling of en.split("|")) {
+      const slots = engine.rows.splitMarkers(spelling);
+      if (slots === null || slots.length < 2 || slots[slots.length - 1].kind !== "NODE") continue;
+      const words = slots.slice(0, -1).map((slot) => (slot.kind === "FIXED" ? "" : squeeze(slot.raw)));
+      if (words.some((word, index) => slots[index].kind === "NODE" && (word.length === 0 || word.includes("{")))) continue;
+      leads.set(JSON.stringify(words), words);
+    }
+  }
+  /** What the plugin may write over `before`: as one node, and as the rest after each verb; null for no summary. */
+  const translationsOf = (before) => {
+    if (!matcher.isLongSummary(before)) return null;
+    const texts = new Set();
+    const one = matcher.match(before, translateLabel)?.text;
+    if (one) texts.add(one);
+    for (const words of rowRules === null ? [] : leads.values()) {
+      const pieces = [...words, before].map((text) => ({ text, locked: false }));
+      const found = rowRules.match(pieces, words.length);
+      const text = found?.texts[found.texts.length - 1];
+      if (found && !found.pieceWise && found.start === 0 && typeof text === "string") texts.add(squeeze(text));
+    }
+    return texts;
+  };
+  // Some milliseconds per English (every row is tried), so once each.
+  const known = new Map();
+  return (before, after) => {
+    let texts = known.get(before);
+    if (texts === undefined) {
+      texts = translationsOf(before);
+      if (known.size >= 1024) known.clear();
+      known.set(before, texts);
+    }
+    return texts === null ? null : texts.has(after);
   };
 }
 
@@ -675,13 +726,11 @@ export function templatePairSources(patterns, lists = listSources(patterns)) {
  * entries included (a key may appear more than once). A dictionary
  * entry; an entry plus its trailing mark, kept or carried over full-width
  * after Chinese; or both sides of one template with the same numbers.
- * A work summary of several concepts (`summaries` of `summarySources`) is
- * read as the plugin reads it, part by part or not at all: split where the
- * engine splits it, each part translated by an entry whose English reads
- * that part, with that part's numbers, joined with the language's
- * separator.
+ * A work summary of several concepts is read by `summary` (a
+ * `summaryMatcher`) alone: the plugin's own engine says what it writes
+ * there, and no other template stands in for it.
  */
-export function translationMatcher({ entries, punctuation, templatePairs, summaries = null }) {
+export function translationMatcher({ entries, punctuation, templatePairs, summary = null }) {
   // One English key may have several translations: the exact entry and its
   // context entries (dict/<lang>/context.json).
   const dictionary = new Map();
@@ -696,48 +745,14 @@ export function translationMatcher({ entries, punctuation, templatePairs, summar
   // The same numbers, in any order: a translation may put the folder
   // before the query ("src/v2 内の「TODO42」").
   const numbers = (text) => (text.match(/\d+(?:[.,]\d+)*/g) ?? []).sort().join(" ");
-  const pairsOf = (part) => (summaries?.[part] ?? []).map(([en, text]) => [new RegExp(`^(?:${en})$`), text]);
-  const summary = summaries && {
-    next: new RegExp(summaries.next),
-    head: new RegExp(summaries.head),
-    rest: new RegExp(summaries.rest),
-    concept: new RegExp(summaries.concept),
-    restConcept: new RegExp(summaries.restConcept),
-    separator: summaries.separator.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
-    heads: pairsOf("heads"),
-    rests: pairsOf("rests"),
-    concepts: pairsOf("concepts"),
-    restConcepts: pairsOf("restConcepts"),
-  };
-  // bb's English split as the engine splits a summary (src/patterns.ts
-  // `splitSummary`): a first concept and later ones of its shape, or the
-  // rest of a group's header and later concepts of bb's verbs; null for
-  // any other text.
-  const summaryOf = (before) => {
-    if (!summary || !before.includes(", ")) return null;
-    const [first, ...later] = before.split(summary.next);
-    if (later.length === 0) return null;
-    const head = summary.head.test(first);
-    if (!head && !summary.rest.test(first)) return null;
-    if (!later.every((part) => (head ? summary.concept : summary.restConcept).test(part))) return null;
-    return { parts: [first, ...later], firsts: head ? summary.heads : summary.rests, laters: head ? summary.concepts : summary.restConcepts };
-  };
-  const isSummaryTranslation = ({ parts, firsts, laters }, after) => {
-    const groups = parts.map((part, index) =>
-      (index === 0 ? firsts : laters).filter(([en]) => en.test(part)).map(([, text]) => `(?:${text})`),
-    );
-    if (groups.some((group) => group.length === 0)) return false;
-    const found = new RegExp(`^${groups.map((group) => `(${group.join("|")})`).join(summary.separator)}$`).exec(after);
-    return found !== null && parts.every((part, index) => numbers(part) === numbers(found[index + 1]));
-  };
   return (before, after) => {
     if (dictionary.get(before)?.includes(after)) return true;
     const match = rule.exec(before);
     const bases = (match && dictionary.get(match[1])) || [];
     if (bases.some((base) => after === base + match[2] || after === base + wide[match[2]])) return true;
     // A summary is read so or not at all: no other template reads it.
-    const parts = summaryOf(before);
-    if (parts !== null) return isSummaryTranslation(parts, after);
+    const verdict = summary === null ? null : summary(before, after);
+    if (verdict !== null) return verdict;
     return (
       numbers(before) === numbers(after) &&
       pairs.some(([en, text]) => en.test(before) && text.test(after))
@@ -1358,10 +1373,14 @@ export function isClipped({ clientWidth, scrollWidth, clientHeight, scrollHeight
  * templates, row slots (`rowSlotEntries`) and approval card lines
  * (`approvalLineEntries`), a `{list}` with its count templates
  * (`listSources`); and its work summaries (`summarySources`, with
- * `rules`, `workSummaryRules(locale)` of src/patterns.ts). `punctuation`
- * is the source of TRAILING_PUNCTUATION (src/translate.ts).
+ * `rules`, `workSummaryRules(locale)` of src/patterns.ts, and `summary`
+ * for `summaryMatcher`: `engine`, the source of the plugin's engine
+ * (tools/livecheck-engine.mjs `engineSource`), with what it reads,
+ * `locale` among them). `punctuation` is the source of
+ * TRAILING_PUNCTUATION (src/translate.ts). Without `engine` no summary is
+ * read as a translation of its English.
  */
-export function pageInputs({ dictionary, context = [], patterns = [], rows = [], punctuation, rules }) {
+export function pageInputs({ dictionary, context = [], patterns = [], rows = [], punctuation, rules, locale, engine = null }) {
   // Translations of dict/<lang>/context.json count as translations too; an
   // entry that keeps its label English in one place does not, or that label
   // would count as translated everywhere.
@@ -1375,29 +1394,39 @@ export function pageInputs({ dictionary, context = [], patterns = [], rows = [],
   // A work summary of several concepts, translated concept by concept and
   // joined as the language joins them: one node, or a group header's rest.
   const summaries = summarySources({ patterns, rows, dictionary, rules });
+  // bb's English of it is read by the plugin's own engine.
+  const countless = dictionary[rules.countless];
   return {
     list: [...new Set([...Object.values(dictionary), ...contextEntries.map(([, text]) => text)])].filter(Boolean),
     punctuation,
-    sources: [...templateSources([...patterns, ...slots, ...lines], lists.text), ...summaries.sources],
+    sources: [...templateSources([...patterns, ...slots, ...lines], lists.text), ...summaries],
     entries: [...Object.entries(dictionary), ...contextEntries].filter(([english, text]) => text && text !== english),
     templatePairs: templatePairSources([...patterns, ...slots, ...lines], lists),
-    summaries: summaries.summaries,
+    summary:
+      engine === null
+        ? null
+        : { engine, locale, templates: patterns, rows, labels: countless ? { [rules.countless]: countless } : {} },
   };
 }
 
 /**
  * The init script of every checked page: `window.__i18nTranslated`,
- * `window.__i18nEnglish`, `window.__i18nClipped`, `window.__i18nTranslation`,
+ * `window.__i18nEnglish`, `window.__i18nClipped`, `window.__i18nSummary`
+ * (null without `summary`), `window.__i18nTranslation`,
  * `window.__i18nOriginals`, `window.__i18nPlaceholderOriginals`,
  * `window.__i18nPlaceholderBox`, `window.__i18nInEnglish` and
  * `window.__i18nClippedPlaceholder` from the functions above.
  */
-export function pageScript({ list, punctuation, sources, entries = [], templatePairs = [], summaries = null }) {
+export function pageScript({ list, punctuation, sources, entries = [], templatePairs = [], summary = null }) {
+  const reads = summary && { locale: summary.locale, templates: summary.templates, rows: summary.rows, labels: summary.labels };
   return [
     `window.__i18nTranslated = (${translatedMatcher})(${JSON.stringify({ list, punctuation, sources })});`,
     `window.__i18nEnglish = (${countsAsEnglish});`,
     `window.__i18nClipped = (${isClipped});`,
-    `window.__i18nTranslation = (${translationMatcher})(${JSON.stringify({ entries, punctuation, templatePairs, summaries })});`,
+    summary === null
+      ? "window.__i18nSummary = null;"
+      : `window.__i18nSummary = (${summaryMatcher})((${summary.engine})(), ${JSON.stringify(reads)});`,
+    `window.__i18nTranslation = (${translationMatcher})(Object.assign(${JSON.stringify({ entries, punctuation, templatePairs })}, { summary: window.__i18nSummary }));`,
     `window.__i18nOriginals = (${recordOriginals})(window.__i18nTranslation);`,
     `window.__i18nPlaceholderOriginals = (${recordOriginals})(window.__i18nTranslation, "placeholder");`,
     `window.__i18nPlaceholderBox = (${placeholderBox});`,

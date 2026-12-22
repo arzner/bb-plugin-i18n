@@ -170,6 +170,7 @@ import {
   slug,
   pageInputs,
 } from "./livecheck-screens.mjs";
+import { engineSource } from "./livecheck-engine.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -205,8 +206,10 @@ const {
   pathToFileURL(join(root, "src", "translate.ts")).href
 );
 
-// How the engine tells and joins a work summary of several concepts (#280).
+// How the engine tells and joins a work summary of several concepts (#280),
+// and the engine itself, for the page: it reads bb's English of one.
 const { workSummaryRules } = await import(pathToFileURL(join(root, "src", "patterns.ts")).href);
+const engine = engineSource(root);
 
 const locales = selectLocales(values.locale, registryLocales());
 
@@ -227,6 +230,8 @@ for (const code of locales) {
     rows,
     punctuation: TRAILING_PUNCTUATION.source,
     rules: workSummaryRules(code),
+    locale: code,
+    engine,
   });
 }
 

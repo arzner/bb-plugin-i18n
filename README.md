@@ -1682,13 +1682,16 @@ header, with the [status of its steps](#templates-with-numbers-and-names)
 after it where there is one.
 
 The [live check](docs/RELEASE.md) counts such a summary, as one node and as
-a group header's rest, as a translation of its English and checks it for
-clipped labels (#280): `summarySources` in `tools/livecheck-screens.mjs`
-builds its regexes from the language's templates of counts and rows with
-the matcher's own split, shapes of a summary's parts and way of joining
-them (`workSummaryRules` in `src/patterns.ts`), and reads bb's English
-part by part, each part by an entry whose English reads it, with that
-part's numbers.
+a group header's rest, as translated and checks it for clipped labels
+(#280). `summarySources` in `tools/livecheck-screens.mjs` builds the
+regexes that tell a translated summary from the language's templates of
+counts and rows, with the matcher's own split, shapes of a summary's
+parts and way of joining them (`workSummaryRules` in `src/patterns.ts`).
+Whether a summary is the translation of the English it replaced, the
+plugin's own engine says: `tools/livecheck-engine.mjs` inlines
+`src/patterns.ts` and `src/rows.ts` in the checked page, and
+`summaryMatcher` takes for a summary's translation only what they write
+for that English, as one node or after any row's verb.
 
 Use `{name}` sparingly: "On {name}" also turns any unknown "On …" label into
 "Auf …". Prefer a number slot or a longer literal context when there is a

@@ -15,14 +15,19 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   Latin letters (every German, Spanish and Portuguese one; Japanese web
   research, «…1件の Web ページ…»), or read by another template by chance
   ("Ran {name}"). `summarySources` in `tools/livecheck-screens.mjs` builds
-  the regexes from the language's templates of counts, its rows and the
-  entry of "Updating plan", with the matcher's own split, shapes,
-  separator and casing (`workSummaryRules`, now exported by
-  `src/patterns.ts` and read by the matcher too; what it translates does
-  not change). `translationMatcher` reads bb's English part by part, each
-  part by an entry whose English reads it and with that part's numbers,
-  and no other template reads a summary. `pageInputs` builds a language's
-  page script inputs for the live check and its tests alike.
+  the regexes that tell a translated summary from the language's templates
+  of counts, its rows and the entry of "Updating plan", with the matcher's
+  own split, shapes, separator and casing (`workSummaryRules`, now
+  exported by `src/patterns.ts` and read by the matcher too; what it
+  translates does not change). Whether a summary translates the English
+  it replaced, the plugin's own engine says: the new
+  `tools/livecheck-engine.mjs` inlines `src/patterns.ts` and `src/rows.ts`
+  in the checked page (transpiled by TypeScript), and `summaryMatcher`
+  takes only what they write for that English, as one node or as the rest
+  after a row's verb, so another noun, a wrong plural form or a list's
+  numbers swapped do not count. No other template reads a summary.
+  `pageInputs` builds a language's page script inputs for the live check
+  and its tests alike.
 
 ## 0.12.91 (bb 0.52.0)
 
