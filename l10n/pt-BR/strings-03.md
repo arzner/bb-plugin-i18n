@@ -6,6 +6,16 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| inline-vis code blocks | Blocos de código inline-vis |  | `src/bb-0.51-12.json` |
+| Input device | Dispositivo de entrada | MicrophonePreferences (text) | `src/bb-0.51-03.json` |
+| Insert | Inserir | plugin composer, plugin docs, plugin prompt-library +1 (text) | `src/bb-0.51-09.json` |
+| Inspect and change the sidebar thread list's layout preferences | Ver e alterar as preferências de layout da lista de conversas da barra lateral | plugin thread-list (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage an environment's GitHub pull request | Ver e gerenciar o pull request do GitHub de um ambiente | plugin github-pr-status (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage automations (scheduled agent/script runs) | Ver e gerenciar automações (execuções agendadas de agentes ou scripts) | plugin automations (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Inspect and manage BB through the CLI. | Inspecionar e gerenciar o BB pela CLI. | plugin bb-guide (description) | `src/bb-0.51-11.json` |
+| Inspect machine storage and automatically archive, move to cold storage, or delete old threads. | Inspecionar o armazenamento das máquinas e arquivar, mover para o armazenamento frio ou excluir conversas antigas automaticamente. | marketplace, plugin storage-retention (description, manifest.description) | `src/bb-0.51-09.json` |
+| Inspect or control the computers bb runs on. | Inspecionar ou controlar os computadores onde o bb roda. | index, marketplace (description) | `src/bb-0.51-03.json` |
+| Inspect storage and manage thread retention (JSON output) | Inspecionar o armazenamento e gerenciar a retenção de conversas (saída em JSON) | plugin storage-retention (cli.register.summary) | `src/bb-0.52-capabilities.json` |
 | Install | Instalar | OnboardingFirstRun, SettingsView, ToolsView +7 (text, label) | `src/bb-0.51-03.json` |
 | Install a compatible version. | Instale uma versão compatível. | ToolsView (text) | `src/bb-0.51-03.json` |
 | Install bb CLI skills | Instalar habilidades da CLI do bb | SettingsView (text) | `src/bb-0.51-03.json` |
@@ -468,11 +478,14 @@
 | More footer actions | Mais ações do rodapé | index (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More from this author | Mais deste autor | ToolsView (label) | `src/bb-0.51-04.json` |
 | More keys to copy with --apply | Mais chaves para copiar com --apply | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | Opções de mais máquinas |  | `src/bb-0.52-templates.json` |
 | More menu | Menu Mais | SidebarFooterCustomize (label) | `src/bb-0.51-04.json` |
 | More menu items | Itens do menu Mais | SidebarFooterCustomize (aria-label) | `src/bb-0.51-04.json` |
 | More models | Mais modelos | ModelReasoningMenu (text) | `src/bb-0.51-04.json` |
 | More plugin actions | Mais ações do plugin | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-04.json` |
 | More plugins | Mais plugins | index (label) | `src/bb-0.51-04.json` |
+| More projects options | Opções de mais projetos |  | `src/bb-0.52-templates.json` |
+| More sections options | Opções de mais seções |  | `src/bb-0.52-templates.json` |
 | More terminal keys | Mais teclas do terminal | ThreadTerminalView (label) | `src/bb-0.51-04.json` |
 | More update options | Mais opções de atualização | SettingsView (triggerLabel) | `src/bb-0.51-04.json` |
 | Most first | Mais primeiro | ToolsView (desc) | `src/bb-0.51-04.json` |
@@ -1003,18 +1016,5 @@
 | Permission grant interrupted | Concessão de permissão interrompida | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission grant interrupted: | Concessão de permissão interrompida: | thread-detail (text) | `src/bb-0.51-05.json` |
 | Permission granted | Permissão concedida | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission granted for this session | Permissão concedida para esta sessão |  | `core.json` |
-| Permission granted for this turn | Permissão concedida para este turno |  | `core.json` |
-| Permission granted: | Permissão concedida: | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission limit | Limite de permissão | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
-| Permission mode | Modo de permissão | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
-| Permission request | Pedido de permissão | thread-detail (text) | `src/bb-0.51-05.json` |
-| Permission: Network access | Permissão: acesso à rede |  | `core.json` |
-| Permissions | Permissões | plugin tasks (text, label) | `src/bb-0.51-09.json` |
-| Persistent DevBrowser desktop and headless sessions | Sessões persistentes do DevBrowser no desktop e headless | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
-| Personal | Pessoal | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
-| Personal actions | Ações da seção “Pessoal” |  | `core.json` |
-| Personal folder | Pasta pessoal | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
-| Personal workspace | Espaço pessoal |  | `src/bb-0.51-09.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

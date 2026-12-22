@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Skill not found. | 스킬을 찾을 수 없습니다. | plugin skills (message) | `src/bb-0.51-06.json` |
+| Skill this plugin adds to your agents | 이 플러그인이 에이전트에 추가하는 스킬 | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
+| Skills | 스킬 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
+| Skip | 건너뛰기 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
+| Skip attachments and open task | 첨부 파일 건너뛰고 작업 열기 | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Skip this version | 이 버전 건너뛰기 | SettingsView (label) | `src/bb-0.51-06.json` |
+| Skipped | 건너뜀 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
+| Skipped until a newer version | 새 버전이 나올 때까지 건너뜀 | SettingsView (text) | `src/bb-0.51-06.json` |
+| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 유휴 상태가 이 시간만큼 지속되면 샌드박스의 스냅샷을 만들고 중지합니다. 0이면 Modal의 24시간 샌드박스 한도까지 계속 실행합니다. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| Snapshotting the filesystem… | 파일 시스템 스냅샷을 만드는 중… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Some changes could not be saved. Your edits are retained; try saving again. | 일부 변경 사항을 저장하지 못했습니다. 편집한 내용은 유지되니 다시 저장해 보세요. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
+| Some plugins did not start | 일부 플러그인이 시작되지 않았습니다 | index (text) | `src/bb-0.51-06.json` |
+| Some terminal output was unavailable after reconnect | 다시 연결한 후 일부 터미널 출력을 사용할 수 없었습니다 | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
+| Some threads are limited by a parent thread | 일부 스레드가 상위 스레드에 의해 제한됩니다 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Something went wrong. Please close this window and try again. | 문제가 발생했습니다. 이 창을 닫고 다시 시도하세요. | index (message) | `src/bb-0.51-06.json` |
+| Sonnet 7 day | Sonnet 7일 | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
+| Soothing pastel — Latte light, Mocha dark | 부드러운 파스텔 — 라이트는 Latte, 다크는 Mocha | index (description) | `src/bb-0.51-06.json` |
 | Sort | 정렬 | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
 | Sort by | 정렬 기준 | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
 | Sort field for the chronological organization. | 시간순 구성의 정렬 기준 필드입니다. | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -246,6 +263,7 @@
 | The browser cannot encode the clipboard image | 브라우저가 클립보드 이미지를 인코딩할 수 없습니다 | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | 브라우저가 이 페이지를 불러오지 못했습니다. 다시 불러오거나 외부에서 열어 보세요. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
 | The browser could not open the PDF viewer. | 브라우저에서 PDF 뷰어를 열 수 없습니다. | plugin pdf-preview (message) | `src/bb-0.51-10.json` |
+| The browser could not reach this local server. Start the server, then reload. | 브라우저가 이 로컬 서버에 연결하지 못했습니다. 서버를 시작한 다음 다시 불러오세요. |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | 브라우저의 쿠키 데이터베이스를 읽을 수 없습니다. | plugin-frontend (readFailed) | `src/bb-0.51-06.json` |
 | The changelog has no releases | 변경 로그에 릴리스가 없습니다 | SettingsView (text) | `src/bb-0.51-06.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | 무시된 파일을 포함해 작업 사본이 삭제됩니다. 브랜치는 유지됩니다. 이 작업은 되돌릴 수 없습니다. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -484,6 +502,8 @@
 | Thread link copied | 스레드 링크 복사됨 | index (text) | `src/bb-0.51-07.json` |
 | Thread list | 스레드 목록 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | 스레드 목록을 불러올 수 없습니다. | index (message) | `src/bb-0.51-07.json` |
+| Thread list crashed | 스레드 목록이 충돌했습니다 |  | `src/bb-0.52-templates.json` |
+| Thread list stopped working. | 스레드 목록이 작동을 멈췄습니다. |  | `src/bb-0.52-templates.json` |
 | Thread Management | 스레드 관리 | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread name | 스레드 이름 | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
 | Thread needs user input | 사용자 입력이 필요한 스레드 | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |

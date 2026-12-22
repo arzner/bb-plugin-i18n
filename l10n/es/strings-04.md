@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permission limit | Límite de permisos | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
+| Permission mode | Modo de permisos | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
+| Permission request | Solicitud de permiso | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission: Network access | Permiso: acceso a la red |  | `core.json` |
+| Permissions | Permisos | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Persistent DevBrowser desktop and headless sessions | Sesiones persistentes de DevBrowser en el escritorio y headless | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Personal | *same as English* | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
+| Personal actions | Acciones de la sección «Personal» |  | `core.json` |
+| Personal folder | Carpeta personal | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
+| Personal workspace | Espacio personal |  | `src/bb-0.51-09.json` |
+| Personalize how bb looks and feels. | Personaliza el aspecto y la sensación de bb. | index, marketplace (description) | `src/bb-0.51-05.json` |
+| Phases | Fases | plugin workflows (text) | `src/bb-0.51-09.json` |
+| Phone paired | Teléfono vinculado | plugin connect (text) | `src/bb-0.52-04.json` |
 | Pi provider | Proveedor Pi | marketplace, plugin plugin-api-docs, plugin provider-pi (displayName, firstParty, manifest.name) | `src/bb-0.51-09.json` |
 | Pi run failed | Falló la ejecución de Pi |  | `src/bb-0.52-notices.json` |
 | Pi run interrupted unexpectedly; no automatic resume was attempted | La ejecución de Pi se interrumpió inesperadamente; no se intentó reanudarla automáticamente |  | `src/bb-0.52-notices.json` |
@@ -76,6 +89,7 @@
 | Plugin updated | Plugin actualizado | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin updates | Actualizaciones de plugins | SettingsView (label) | `src/bb-0.51-05.json` |
 | Plugins | *same as English* | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
+| Plugins options | Opciones de plugins |  | `src/bb-0.52-templates.json` |
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | Los plugins se ejecutan como código de plena confianza con acceso a tu equipo. Instala solo desde orígenes de confianza. | plugin-ui (text) | `src/bb-0.51-05.json` |
 | Plugins that ship with bb. | Plugins que vienen con bb. | marketplace (description) | `src/bb-0.51-09.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-05.json` |
@@ -695,6 +709,7 @@
 | Search this vault | Buscar en esta bóveda | plugin docs (placeholder) | `src/bb-0.51-10.json` |
 | Search threads | Buscar hilos | CommandPaletteDialog, app-command-metadata, index +2 (aria-label, text, label) | `src/bb-0.51-06.json` |
 | Search threads in the quick palette. | Busca hilos en la paleta rápida. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Search threads options | Opciones de búsqueda de hilos |  | `src/bb-0.52-templates.json` |
 | Search threads… | Buscar hilos… | ThreadInfoEntries, plugin theme-preview (placeholder) | `src/bb-0.51-06.json` |
 | Search title, project, or message… | Busca título, proyecto o mensaje… | CommandPaletteDialog (placeholder) | `src/bb-0.51-06.json` |
 | Search titles | Buscar títulos | plugin storage-retention (placeholder) | `src/bb-0.51-10.json` |
@@ -830,6 +845,8 @@
 | Setting up workspace... | Preparando el espacio de trabajo... |  | `src/bb-0.51-06.json` |
 | Setting up... | Preparando... | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | Ajustes | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
+| Settings (Ctrl + ,) | Ajustes (Ctrl + ,) |  | `src/bb-0.52-templates.json` |
+| Settings (⌘ ,) | Ajustes (⌘ ,) |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | Los ajustes no están disponibles mientras el plugin tiene un error. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | Los ajustes no están disponibles mientras el plugin es incompatible. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | Los ajustes no están disponibles mientras falta el plugin. |  | `src/bb-0.52-templates.json` |
@@ -992,22 +1009,5 @@
 | Skip attachments and open task | Omitir adjuntos y abrir tarea | plugin tasks (text) | `src/bb-0.51-10.json` |
 | Skip this version | Omitir esta versión | SettingsView (label) | `src/bb-0.51-06.json` |
 | Skipped | Omitido | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
-| Skipped until a newer version | Omitida hasta una versión más reciente | SettingsView (text) | `src/bb-0.51-06.json` |
-| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Hace una instantánea y detiene un sandbox inactivo tras este tiempo. Usa 0 para mantenerlo en marcha hasta el límite de 24 horas de Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
-| Snapshotting the filesystem… | Creando una instantánea del sistema de archivos… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
-| Some changes could not be saved. Your edits are retained; try saving again. | Algunos cambios no se pudieron guardar. Tus ediciones se conservan; vuelve a guardar. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
-| Some plugins did not start | Algunos plugins no se iniciaron | index (text) | `src/bb-0.51-06.json` |
-| Some terminal output was unavailable after reconnect | Parte de la salida de la terminal no estaba disponible tras reconectar | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
-| Some threads are limited by a parent thread | Algunos hilos están limitados por un hilo padre | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Something went wrong. Please close this window and try again. | Algo salió mal. Cierra esta ventana y vuelve a intentarlo. | index (message) | `src/bb-0.51-06.json` |
-| Sonnet 7 day | Sonnet 7 días | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
-| Soothing pastel — Latte light, Mocha dark | Pastel relajante: Latte claro, Mocha oscuro | index (description) | `src/bb-0.51-06.json` |
-| Sort | Ordenar | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
-| Sort by | Ordenar por | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
-| Sort field for the chronological organization. | Campo de orden para la organización cronológica. | plugin thread-list (text) | `src/bb-0.51-10.json` |
-| Sort order for the chronological sidebar organization. | Orden de la organización cronológica de la barra lateral. | index (text) | `src/bb-0.51-06.json` |
-| Sort tasks | Ordenar tareas | plugin tasks (mobileTitle) | `src/bb-0.51-10.json` |
-| Source | Origen | ToolsView, plugin provider-usage (text, label) | `src/bb-0.51-06.json` |
-| Source access denied. Check repository permissions. | Acceso al origen denegado. Revisa los permisos del repositorio. | ToolsView (text) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

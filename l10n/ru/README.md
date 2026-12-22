@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6244 |
+| translated | 6260 |
 | kept in English on purpose | 90 |
 | same as English | 186 |
 | not used: sentence fragment | 10 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 540 |
+| templates | 594 |
 | hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,13 +69,13 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Close toast |
-| [2](strings-02.md) | Close video preview | Failed to create thread. |
-| [3](strings-03.md) | Failed to delete | Machines learn every route in Settings →… |
-| [4](strings-04.md) | Machines offline | Plugins that ship with bb. |
-| [5](strings-05.md) | Plugins → connect | Set up remote access first, then come ba… |
-| [6](strings-06.md) | Set up Tailscale Serve for bb in Setting… | Unexpected status payload. |
-| [7](strings-07.md) | Unidentified sources | 🧠 Extended |
+| [1](strings-01.md) | % left | Close terminal find |
+| [2](strings-02.md) | Close the active panel tab or terminal. | Failed to copy marketplace link. |
+| [3](strings-03.md) | Failed to copy message link | Machine type |
+| [4](strings-04.md) | Machine updates | Plugin that draws the sidebar navigation… |
+| [5](strings-05.md) | Plugin that renders the sidebar thread l… | Set due date |
+| [6](strings-06.md) | Set how many warm worktrees a project ke… | Unattributed |
+| [7](strings-07.md) | Unavailable | 🧠 Extended |
 
 ## Templates
 
@@ -633,6 +633,60 @@ examples of the numbers it is used for.
 | The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | Сервер перенесён с `{name}` на `{name2}`. Старые данные сервера остались на `{name}` и заблокированы, чтобы bb не запустил из них сервер. Оставь их как резервную копию или удали, когда новый сервер заработает. Чтобы удалить их, машина `{name}` должна быть в сети. |
 | Plugin for `{name}` code blocks | Плагин для блоков кода `{name}` |
 | Plugin for .`{name}` files | Плагин для файлов .`{name}` |
+| Address and search bar (`{name}`) | Адресная строка и поиск (`{name}`) |
+| Find in page (`{name}`) | Найти на странице (`{name}`) |
+| The browser could not reach `{name}`. Start the server, then reload. | Браузеру не удалось подключиться к `{name}`. Запусти сервер и перезагрузи страницу. |
+| Toggle sidebar (`{name}`) | Показать/скрыть боковую панель (`{name}`) |
+| BB request timed out after `{n}` seconds. | **1, 21, 31:** Время ожидания запроса к bb истекло через `{n}` секунду.<br>**2, 3, 4:** Время ожидания запроса к bb истекло через `{n}` секунды.<br>**0, 5, 6, 0.5:** Время ожидания запроса к bb истекло через `{n}` секунд. |
+| BB request timed out after `{n}` ms. | Время ожидания запроса к bb истекло через `{n}` мс. |
+| Blocked by the "`{name}`" plugin: {message} | Заблокировано плагином «`{name}`»: {message} |
+| {message} Disable that plugin to continue. | {message} Отключи этот плагин, чтобы продолжить. |
+| Deleted `{n}` unused cached plugin version.<br>Deleted `{n}` unused cached plugin versions. | Удалено неиспользуемых версий плагинов из кэша: `{n}`. |
+| Freed `{n}` B | Освобождено `{n}` Б |
+| Freed `{n}` KB | Освобождено `{n}` КБ |
+| Freed `{n}` MB | Освобождено `{n}` МБ |
+| Freed `{n}` GB | Освобождено `{n}` ГБ |
+| Failed to open target: HTTP `{n}` | Не удалось открыть приложение: HTTP `{n}` |
+| Request failed with status `{n}` | Запрос завершился ошибкой, статус `{n}` |
+| The clipboard image request failed with `{n}` | Запрос изображения для буфера обмена завершился ошибкой `{n}` |
+| Name must be `{n}` characters or fewer. | **1, 21, 31:** Название должно быть не длиннее `{n}` символа.<br>**2, 3, 4:** Название должно быть не длиннее `{n}` символов.<br>**0, 5, 6, 0.5:** Название должно быть не длиннее `{n}` символов. |
+| `{name}` (`{n}`MB) is too large to upload over this connection | Файл `{name}` (`{n}` МБ) слишком большой для загрузки через это подключение |
+| `{name}` is `{n}`MB, over the `{n2}`MB attachment limit | Файл `{name}` весит `{n}` МБ — больше лимита вложений в `{n2}` МБ |
+| Applies to `{n}` thread with a parent<br>Applies to `{n}` threads with a parent | **1, 21, 31:** Применяется к `{n}` дочернему треду<br>**2, 3, 4:** Применяется к `{n}` дочерним тредам<br>**0, 5, 6, 0.5:** Применяется к `{n}` дочерним тредам |
+| Updates once no thread has run for `{n}` minute<br>Updates once no thread has run for `{n}` minutes | **1, 21, 31:** Обновление, когда ни один тред не будет выполняться в течение `{n}` минуты<br>**2, 3, 4:** Обновление, когда ни один тред не будет выполняться в течение `{n}` минут<br>**0, 5, 6, 0.5:** Обновление, когда ни один тред не будет выполняться в течение `{n}` минут |
+| Updates once no thread has run for `{n}` minute (`{n2}` running)<br>Updates once no thread has run for `{n}` minutes (`{n2}` running) | Обновление, когда ни один тред не будет выполняться в течение `{n}` мин (выполняется: `{n2}`) |
+| `{n}` threads are running. Updating restarts bb and interrupts them. | **1, 21, 31:** Выполняется `{n}` тред. Обновление перезапустит bb и прервёт их.<br>**2, 3, 4:** Выполняются `{n}` треда. Обновление перезапустит bb и прервёт их.<br>**0, 5, 6, 0.5:** Выполняются `{n}` тредов. Обновление перезапустит bb и прервёт их. |
+| `{n}` threads are running. Updating restarts bb, and they resume after the update. | **1, 21, 31:** Выполняется `{n}` тред. Обновление перезапустит bb, а треды продолжатся после обновления.<br>**2, 3, 4:** Выполняются `{n}` треда. Обновление перезапустит bb, а треды продолжатся после обновления.<br>**0, 5, 6, 0.5:** Выполняются `{n}` тредов. Обновление перезапустит bb, а треды продолжатся после обновления. |
+| `{name}` (`{name2}`) stopped working, so bb drew the {label} header instead. | «`{name}`» (`{name2}`) больше не работает, поэтому bb показал заголовок «{label}». |
+| `{name}` (`{name2}`) stopped working, so bb drew {label} instead. | «`{name}`» (`{name2}`) больше не работает, поэтому bb показал «{label}». |
+| The `{name}` plugin's thread list stopped working. | Список тредов плагина `{name}` перестал работать. |
+| The `{name}` plugin's thread list stopped working; showing {label} until you reload it. | Список тредов плагина `{name}` перестал работать; до перезагрузки показывается «{label}». |
+| The `{name}` plugin's composer stopped working. | Поле ввода плагина `{name}` перестало работать. |
+| The `{name}` plugin's composer stopped working; showing {label} until you reload it. | Поле ввода плагина `{name}` перестало работать; до перезагрузки показывается «{label}». |
+| Command exited with code `{n}` | Команда завершилась с кодом `{n}` |
+| Command exited after signal `{name}` | Команда завершилась по сигналу `{name}` |
+| Couldn't set up `{name}` on `{name2}`. | Не удалось настроить `{name}` на `{name2}`. |
+| That folder no longer exists on `{name}`. | Этой папки больше нет на `{name}`. |
+| Use an existing folder on `{name}` | Использовать существующую папку на `{name}` |
+| `{name}` doesn't have this project yet. Pick how to get it there — this happens once. | На `{name}` ещё нет этого проекта. Выбери, как перенести его туда, — это делается один раз. |
+| `{name}` doesn't have this project yet. Point at the project folder on `{name}` — this happens once. | На `{name}` ещё нет этого проекта. Укажи папку проекта на `{name}` — это делается один раз. |
+| Show threads under `{name}` | Показать треды «`{name}`» |
+| Hide threads under `{name}` | Скрыть треды «`{name}`» |
+| Needs update · daemon protocol `{n}` · server protocol 297 | Нужно обновление · протокол демона `{n}` · протокол сервера 297 |
+| `{name}` has no model to use yet | У `{name}` пока нет модели для работы |
+| `{name}` input control crashed. | Сбой элемента ввода `{name}`. |
+| `{name}` needs its plugin's control | Для `{name}` нужен элемент управления его плагина |
+| `{name}` needs its plugin's control. | Для `{name}` нужен элемент управления его плагина. |
+| Choose at least `{n}` options. | **1, 21, 31:** Выбери хотя бы `{n}` вариант.<br>**2, 3, 4:** Выбери хотя бы `{n}` варианта.<br>**0, 5, 6, 0.5:** Выбери хотя бы `{n}` вариантов. |
+| Choose at most `{n}` options. | **1, 21, 31:** Выбери не больше `{n}` варианта.<br>**2, 3, 4:** Выбери не больше `{n}` вариантов.<br>**0, 5, 6, 0.5:** Выбери не больше `{n}` вариантов. |
+| Enter at least `{n}` characters. | **1, 21, 31:** Введи хотя бы `{n}` символ.<br>**2, 3, 4:** Введи хотя бы `{n}` символа.<br>**0, 5, 6, 0.5:** Введи хотя бы `{n}` символов. |
+| Enter at most `{n}` characters. | **1, 21, 31:** Введи не больше `{n}` символа.<br>**2, 3, 4:** Введи не больше `{n}` символов.<br>**0, 5, 6, 0.5:** Введи не больше `{n}` символов. |
+| Enter a value of at least `{n}`. | Введи значение не меньше `{n}`. |
+| Enter a value of at most `{n}`. | Введи значение не больше `{n}`. |
+| Source: `{n}` selected | Источник: выбрано `{n}` |
+| `{n}` updates available | **1, 21, 31:** Доступно `{n}` обновление<br>**2, 3, 4:** Доступно `{n}` обновления<br>**0, 5, 6, 0.5:** Доступно `{n}` обновлений |
+| Enter a value of at least -`{n}`. | Введи значение не меньше -`{n}`. |
+| Enter a value of at most -`{n}`. | Введи значение не больше -`{n}`. |
 
 ## Hints with the name their place shows
 

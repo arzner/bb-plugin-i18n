@@ -26,6 +26,8 @@
 | 1 plugin isn’t running | 1 plugin no está en ejecución | ToolsView (text) | `src/bb-0.51-01.json` |
 | 1 second | 1 segundo | index (text) | `src/bb-0.51-01.json` |
 | 1 thread | 1 hilo | index, plugin-frontend, plugin bulk-reply (text) | `src/bb-0.51-01.json` |
+| 1 thread is running. Updating restarts bb and interrupts it. | Hay 1 hilo en curso. La actualización reinicia bb y lo interrumpe. |  | `src/bb-0.52-templates.json` |
+| 1 thread is running. Updating restarts bb, and it resumes after the update. | Hay 1 hilo en curso. La actualización reinicia bb y el hilo se reanuda después. |  | `src/bb-0.52-templates.json` |
 | 1 unarchived thread on this machine: | 1 hilo sin archivar en esta máquina: | MachineRenameDialog (text) | `src/bb-0.51-01.json` |
 | 1 update available | 1 actualización disponible | SidebarUpdatesBadge (text) | `src/bb-0.51-01.json` |
 | 1 warm worktree | 1 worktree listo | plugin environment-git-worktree (text) | `src/bb-0.51-07.json` |
@@ -451,6 +453,7 @@
 | bb reads plugin catalogs from these marketplaces. Adding one validates and caches its catalog; it never installs, updates, or runs plugin code. | bb lee catálogos de plugins de estos marketplaces. Al añadir uno se valida y se guarda en caché su catálogo; nunca instala, actualiza ni ejecuta código de plugins. | SettingsView (text) | `src/bb-0.51-07.json` |
 | bb reads this worktree's changes once it is available. | bb leerá los cambios de este worktree en cuanto esté disponible. | plugin git (text) | `src/bb-0.52-04.json` |
 | bb reads this worktree's changes once the machine is resumed. | bb leerá los cambios de este worktree en cuanto se reanude la máquina. | plugin git (text) | `src/bb-0.52-04.json` |
+| BB request timed out after 1 second. | La solicitud a bb agotó el tiempo de espera tras 1 segundo. |  | `src/bb-0.52-templates.json` |
 | bb saved the pairing, but getbb.app didn't return your account yet. bb keeps retrying. | bb guardó la vinculación, pero getbb.app aún no ha devuelto tu cuenta. bb sigue reintentando. | plugin bb-account (profile\_unavailable) | `src/bb-0.51-10.json` |
 | bb update | Actualización de bb | SidebarUpdatesBadge (aria-label) | `src/bb-0.51-07.json` |
 | BB worktrees | Worktrees de BB | plugin storage-retention (text) | `src/bb-0.51-08.json` |
@@ -836,6 +839,7 @@
 | Comma-separated "owner/repo" list to track in addition to repos discovered from BB projects. | Lista de "owner/repo" separada por comas que seguir además de los repos descubiertos en los proyectos de BB. | plugin github (description) | `src/bb-0.51-11.json` |
 | Command | Comando | index (text) | `src/bb-0.51-01.json` |
 | Command descriptions | Descripciones de comandos | plugin provider-claude-code (label) | `src/bb-0.51-11.json` |
+| Command exited after signal unknown | El comando terminó por una señal desconocida |  | `src/bb-0.52-templates.json` |
 | Command expired | El comando caducó | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Command expires in | El comando caduca en | AddMachineDialog (text) | `src/bb-0.51-02.json` |
 | Command finished without reporting success. | El comando terminó sin informar de éxito. | root-compose (text) | `src/bb-0.51-02.json` |
@@ -880,6 +884,8 @@
 | Completed | Completado | plugin automations, plugin plugin-api-docs, plugin tasks (text, label) | `src/bb-0.51-08.json` |
 | Composer | Cuadro de mensaje | PluginChoiceSettings, SettingsSidebar, marketplace +4 (displayName, firstParty, label +3) | `src/bb-0.51-02.json` |
 | Composer and models | Cuadro de mensaje y modelos | app-command-metadata (label) | `src/bb-0.51-02.json` |
+| Composer crashed | Falló el cuadro de mensaje |  | `src/bb-0.52-templates.json` |
+| Composer stopped working. | El cuadro de mensaje dejó de funcionar. |  | `src/bb-0.52-templates.json` |
 | Composer submission listener failed | Falló el listener de envío del cuadro de mensaje | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Concurrency limit | Límite de concurrencia | marketplace, plugin concurrency-limit, plugin plugin-api-docs (displayName, firstParty, manifest.name) | `src/bb-0.51-08.json` |
 | Concurrent workflow runs across the plugin (1-32). | Ejecuciones de flujos de trabajo simultáneas en todo el plugin (1-32). | plugin workflows (description) | `src/bb-0.51-11.json` |
@@ -1011,11 +1017,5 @@
 | Could not refresh: | No se pudo actualizar: | plugin workflows (text) | `src/bb-0.51-08.json` |
 | Could not resume the machine. | No se pudo reanudar la máquina. | thread-detail (fallbackMessage) | `src/bb-0.51-02.json` |
 | Could not revoke that device. | No se pudo revocar ese dispositivo. | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
-| Could not save the keys. | No se pudieron guardar las claves. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not save the name. Try again. | No se pudo guardar el nombre. Inténtalo de nuevo. | index, plugin thread-list (error) | `src/bb-0.51-02.json` |
-| Could not save this setting | No se pudo guardar este ajuste | ToolsView (fallbackMessage) | `src/bb-0.51-02.json` |
-| Could not save — unsaved changes | No se pudo guardar: hay cambios sin guardar | plugin monaco-editor (text) | `src/bb-0.51-08.json` |
-| Could not scan this machine. | No se pudo escanear esta máquina. | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Could not send this response. Try again or stop the turn. | No se pudo enviar esta respuesta. Inténtalo de nuevo o detén el turno. | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex (message) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [Page 2 →](strings-02.md)

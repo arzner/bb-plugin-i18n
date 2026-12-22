@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Skill install did not finish | 技能安装未完成 | index (text) | `src/bb-0.51-06.json` |
+| Skill name | 技能名称 | plugin skills (label) | `src/bb-0.51-14.json` |
+| Skill not found. | 未找到技能。 | plugin skills (message) | `src/bb-0.51-14.json` |
+| Skill this plugin adds to your agents | 此插件为你的智能体添加的技能 | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
+| Skills | 技能 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-13.json` |
+| Skills options | 技能选项 |  | `src/bb-0.51-04.json` |
+| Skip | 跳过 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
+| Skip attachments and open task | 跳过附件并打开任务 | plugin tasks (text) | `src/bb-0.51-11.json` |
+| Skip notifications for the thread you're viewing | 正在查看的对话不发送通知 |  | `src/bb-0.51-04.json` |
+| Skip this version | 跳过此版本 | SettingsView (label) | `src/bb-0.51-13.json` |
+| Skipped | 已跳过 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-12.json` |
+| Skipped until a newer version | 已跳过，直到有更新的版本 | SettingsView (text) | `src/bb-0.51-13.json` |
+| Smart skill index compaction — usage-ranked, budget-capped skill lists. | 智能技能索引压缩 — 按使用频率排序、受预算限制的技能列表。 |  | `src/bb-0.51-04.json` |
 | Snappier UI: | 更灵敏的界面： |  | `src/bb-0.51-04.json` |
 | Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 沙箱空闲达到此时长后创建快照并停止。设为 0 则持续运行，直到达到 Modal 的 24 小时沙箱上限。 | plugin environment-modal-sandbox (description) | `src/bb-0.51-09.json` |
 | Snapshotting the filesystem… | 正在为文件系统创建快照… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
@@ -312,6 +325,7 @@
 | The browser cannot encode the clipboard image | 浏览器无法编码剪贴板中的图片 | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | 浏览器无法加载此页面。请尝试重新加载或在外部打开。 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | The browser could not open the PDF viewer. | 浏览器无法打开 PDF 查看器。 | plugin pdf-preview (message) | `src/bb-0.51-09.json` |
+| The browser could not reach this local server. Start the server, then reload. | 浏览器无法访问此本地服务器。请启动服务器，然后重新加载。 |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | 无法读取浏览器的 Cookie 数据库。 | plugin-frontend (readFailed) | `src/bb-0.51-08.json` |
 | The changelog has no releases | 更新日志中没有发布 | SettingsView (text) | `src/bb-0.51-13.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | 工作副本将被删除，包括被忽略的文件。其分支会保留。此操作无法撤销。 | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -584,7 +598,9 @@
 | Thread link copied | 对话链接已复制 | index (text) | `src/bb-0.51-07.json` |
 | Thread list | 对话列表 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | 无法加载对话列表。 | index (message) | `src/bb-0.51-07.json` |
+| Thread list crashed | 对话列表崩溃 |  | `src/bb-0.52-templates.json` |
 | Thread list plugin crashed | 对话列表插件崩溃 |  | `src/bb-0.51-05.json` |
+| Thread list stopped working. | 对话列表已停止工作。 |  | `src/bb-0.52-templates.json` |
 | Thread Management | 对话管理 | marketplace (displayName) | `src/bb-0.51-07.json` |
 | Thread name | 对话名称 | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
 | Thread needs user input | 对话需要用户输入 | plugin-frontend (waiting-for-input) | `src/bb-0.51-08.json` |
@@ -992,21 +1008,5 @@
 | Waiting for it to connect… this page updates automatically. | 正在等待连接… 此页面会自动更新。 |  | `src/bb-0.51-05.json` |
 | Waiting for machine connection | 正在等待机器连接 | server (report.step) | `src/bb-0.52-03.json` |
 | Waiting for permission | 正在等待权限 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting for permissions | 正在等待权限 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting for reconnection | 正在等待重新连接 |  | `src/bb-0.51-05.json` |
-| Waiting for the machine to connect… | 正在等待机器连接… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
-| Waiting for the machine to reconnect… | 正在等待机器重新连接… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
-| Waiting for the sign-in to finish… | 正在等待登录完成… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
-| Waiting for this computer to connect… | 正在等待此计算机连接… | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
-| Waiting for turn to start | 正在等待轮次开始 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting for workspace | 正在等待工作区 |  | `src/bb-0.51-13.json` |
-| Waiting for you to approve it. You can approve from any device. | 正在等待你批准，你可以在任意设备上批准。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
-| Waiting for you to authorize… expires in | 正在等待你授权… 剩余有效期 | plugin account-pool (text) | `src/bb-0.51-05.json` |
-| Waiting for your reply | 等待你的回复 | thread-detail (text) | `src/bb-0.51-13.json` |
-| Waiting… | 正在等待… | OnboardingFirstRun (busyLabel) | `src/bb-0.51-07.json` |
-| Walk through agent detection and adding projects again. | 重新进行智能体检测和项目添加。 |  | `src/bb-0.51-05.json` |
-| Walk through connecting an agent, adding projects, plugins, and devices again. | 重新走一遍连接智能体、添加项目、插件和设备的流程。 | SettingsView (description) | `src/bb-0.51-13.json` |
-| warm | 已就绪 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
-| Warm retro earth tones | 温暖的复古大地色调 | index (description) | `src/bb-0.51-07.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

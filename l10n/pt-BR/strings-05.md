@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Skill not found. | Habilidade não encontrada. | plugin skills (message) | `src/bb-0.51-06.json` |
+| Skill this plugin adds to your agents | Habilidade que este plugin adiciona aos seus agentes | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
+| Skills | Habilidades | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
+| Skip | Pular | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
+| Skip attachments and open task | Pular anexos e abrir tarefa | plugin tasks (text) | `src/bb-0.51-10.json` |
+| Skip this version | Pular esta versão | SettingsView (label) | `src/bb-0.51-06.json` |
+| Skipped | Pulado | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
+| Skipped until a newer version | Pulada até uma versão mais nova | SettingsView (text) | `src/bb-0.51-06.json` |
+| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Tirar um snapshot e parar um sandbox ocioso depois desse tempo. Use 0 para mantê-lo rodando até o limite de 24 horas de sandbox do Modal. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
+| Snapshotting the filesystem… | Criando um snapshot do sistema de arquivos… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
+| Some changes could not be saved. Your edits are retained; try saving again. | Algumas alterações não puderam ser salvas. Suas edições foram mantidas; tente salvar de novo. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
+| Some plugins did not start | Alguns plugins não iniciaram | index (text) | `src/bb-0.51-06.json` |
+| Some terminal output was unavailable after reconnect | Parte da saída do terminal ficou indisponível após reconectar | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
+| Some threads are limited by a parent thread | Algumas conversas são limitadas por uma conversa mãe | plugin push-notifications (text) | `src/bb-0.51-10.json` |
+| Something went wrong. Please close this window and try again. | Algo deu errado. Feche esta janela e tente de novo. | index (message) | `src/bb-0.51-06.json` |
+| Sonnet 7 day | Sonnet 7 dias | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
+| Soothing pastel — Latte light, Mocha dark | Pastel suave — Latte claro, Mocha escuro | index (description) | `src/bb-0.51-06.json` |
 | Sort | Ordenar | ToolsView, plugin automations, plugin skills +3 (aria-label, text, label +1) | `src/bb-0.51-06.json` |
 | Sort by | Ordenar por | ThreadSearchPaletteMode, plugin thread-list (aria-label, text, label +1) | `src/bb-0.51-06.json` |
 | Sort field for the chronological organization. | Campo de ordenação da organização cronológica. | plugin thread-list (text) | `src/bb-0.51-10.json` |
@@ -246,6 +263,7 @@
 | The browser cannot encode the clipboard image | O navegador não consegue codificar a imagem da área de transferência | index (text) | `src/bb-0.51-06.json` |
 | The browser could not load this page. Try reloading or opening it externally. | O navegador não conseguiu carregar esta página. Tente recarregar ou abrir externamente. | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
 | The browser could not open the PDF viewer. | O navegador não conseguiu abrir o visualizador de PDF. | plugin pdf-preview (message) | `src/bb-0.51-10.json` |
+| The browser could not reach this local server. Start the server, then reload. | O navegador não conseguiu acessar este servidor local. Inicie o servidor e recarregue. |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | Não foi possível ler o banco de cookies do navegador. | plugin-frontend (readFailed) | `src/bb-0.51-06.json` |
 | The changelog has no releases | As novidades não têm nenhuma versão | SettingsView (text) | `src/bb-0.51-06.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | A cópia local é excluída, incluindo os arquivos ignorados. A branch dela é mantida. Isto não pode ser desfeito. | plugin storage-retention (text) | `src/bb-0.51-10.json` |
@@ -484,6 +502,8 @@
 | Thread link copied | Link da conversa copiado | index (text) | `src/bb-0.51-07.json` |
 | Thread list | Lista de conversas | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-07.json` |
 | Thread list couldn't load. | Não foi possível carregar a lista de conversas. | index (message) | `src/bb-0.51-07.json` |
+| Thread list crashed | A lista de conversas travou |  | `src/bb-0.52-templates.json` |
+| Thread list stopped working. | A lista de conversas parou de funcionar. |  | `src/bb-0.52-templates.json` |
 | Thread Management | Gestão de conversas | marketplace (displayName) | `src/bb-0.51-10.json` |
 | Thread name | Nome da conversa | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-07.json` |
 | Thread needs user input | A conversa precisa de uma resposta do usuário | plugin-frontend (waiting-for-input) | `src/bb-0.51-07.json` |

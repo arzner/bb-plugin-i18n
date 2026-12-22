@@ -6,6 +6,17 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Missing from models.json | models.json 中缺失 |  | `src/bb-0.51-03.json` |
+| Missing from models.json. | models.json 中缺失。 |  | `src/bb-0.51-03.json` |
+| missing — assignee, label | 缺少 — assignee、label<br>*only as the word of bb's markup "github-suggestion-hint"* | the GitHub plugin: the hint beside the search qualifier no: under the filter (the values it lists stay as one types them) (#235) | `context.json` |
+| Mixed | 混合 | index, plugin push-notifications, thread-and-compose (detail, text) | `src/bb-0.51-06.json` |
+| Mobile | 移动端 | index (label) | `src/bb-0.51-06.json` |
+| Mobile app | 移动应用 |  | `src/bb-0.51-03.json` |
+| Mobile app downloads | 移动应用下载 | SettingsView (aria-label) | `src/bb-0.51-12.json` |
+| Mobile apps | 移动应用 | index (label) | `src/bb-0.51-12.json` |
+| Mobile bb preview: a prompt asks for a task management system, and the agent builds it as a plugin | 移动版 bb 预览：一条提示词要求创建任务管理系统，智能体将其构建为插件 |  | `src/bb-0.51-03.json` |
+| Mobile notifications | 移动端通知 | plugin push-notifications (label) | `src/bb-0.51-10.json` |
+| Mobile pairing code | 移动设备配对码 | plugin connect (aria-label, label) | `src/bb-0.51-03.json` |
 | Mock CLI Traffic | 模拟 CLI 流量 |  | `src/bb-0.51-03.json` |
 | Modal app name | Modal 应用名称 | plugin environment-modal-sandbox (label) | `src/bb-0.51-09.json` |
 | Modal image ID | Modal 镜像 ID | plugin environment-modal-sandbox (text, label) | `src/bb-0.51-09.json` |
@@ -32,12 +43,15 @@
 | More footer actions | 更多页脚操作 | index (aria-label, mobileTitle) | `src/bb-0.51-06.json` |
 | More from this author | 该作者的更多插件 | ToolsView (label) | `src/bb-0.51-14.json` |
 | More keys to copy with --apply | 要通过 --apply 复制的更多密钥 | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| More machines options | 更多机器选项 |  | `src/bb-0.52-templates.json` |
 | More menu | “更多”菜单 | SidebarFooterCustomize (label) | `src/bb-0.51-13.json` |
 | More menu items | “更多”菜单项 | SidebarFooterCustomize (aria-label) | `src/bb-0.51-13.json` |
 | More models | 更多模型 | ModelReasoningMenu (text) | `src/bb-0.51-07.json` |
 | More pages | 更多页面 |  | `src/bb-0.51-03.json` |
 | More plugin actions | 更多插件操作 | plugin-frontend (aria-label, mobileTitle) | `src/bb-0.51-08.json` |
 | More plugins | 更多插件 | index (label) | `src/bb-0.51-06.json` |
+| More projects options | 更多项目选项 |  | `src/bb-0.52-templates.json` |
+| More sections options | 更多分区选项 |  | `src/bb-0.52-templates.json` |
 | More sidebar navigation | 更多侧边栏导航 |  | `src/bb-0.51-03.json` |
 | More terminal keys | 更多终端按键 | ThreadTerminalView (label) | `src/bb-0.51-14.json` |
 | More update options | 更多更新选项 | SettingsView (triggerLabel) | `src/bb-0.51-12.json` |
@@ -999,18 +1013,5 @@
 | Published | 发布时间 | ToolsView (recently-added) | `src/bb-0.51-14.json` |
 | Pull request | Pull Request | plugin github-pr-status, plugin theme-preview (label, text, title) | `src/bb-0.51-09.json` |
 | Pull request actions | Pull Request 操作 | plugin github-pr-status (aria-label) | `src/bb-0.51-09.json` |
-| Pull request was not merged | Pull Request 未合并 | plugin github-pr-status (fallback) | `src/bb-0.51-09.json` |
-| Pull request was not updated | Pull Request 未更新 | plugin github-pr-status (fallback) | `src/bb-0.51-09.json` |
-| Pull requests | Pull Request | plugin github-pr-status, plugin github (text, label, mobileTitle +1) | `src/bb-0.51-09.json` |
-| Purple | 紫色 | SettingsView, plugin tasks (label, purple) | `src/bb-0.51-12.json` |
-| Push notifications | 推送通知 | marketplace, plugin plugin-api-docs, plugin push-notifications (displayName, firstParty, manifest.name) | `src/bb-0.51-07.json` |
-| Push to your phone via ntfy.sh when a thread needs your attention. | 当对话需要你关注时，通过 ntfy.sh 推送到你的手机。 |  | `src/bb-0.51-03.json` |
-| Pushed the guard and a follow-up. Re-running the suite. | 已推送防护代码和一个追问，正在重新运行测试套件。 |  | `src/bb-0.51-03.json` |
-| Pushed timeline updates | 推送的时间线更新 |  | `src/bb-0.51-03.json` |
-| Put the numbers your team actually checks on the bb homepage. | 把团队真正关注的数据放到 bb 主页上。 | thread-detail (hook) | `src/bb-0.51-14.json` |
-| Put your agents to work. | 让你的智能体开始工作。 |  | `src/bb-0.51-03.json` |
-| QA override for Anthropic traffic. | Anthropic 流量的 QA 覆盖设置。 |  | `src/bb-0.51-03.json` |
-| QA override for ChatGPT Codex traffic. | ChatGPT Codex 流量的 QA 覆盖设置。 |  | `src/bb-0.51-03.json` |
-| QR code to pair the bb mobile app | 用于配对 bb 移动应用的二维码 | plugin connect (alt) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

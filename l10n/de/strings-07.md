@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Use this tool to return your final response in the requested structured format. You MUST call this tool exactly once at the end of your response with {"value": ...} to provide the structured output. | Gibt die endgültige Antwort des Agents im angeforderten strukturierten Format zurück. Der Agent MUSS dieses Tool am Ende seiner Antwort genau einmal mit {"value": ...} aufrufen, um die strukturierte Ausgabe zu liefern. | plugin workflows (registerTool.description) | `src/bb-0.52-extractor.json` |
+| Use uppercase letters, numbers, and underscores; start with a letter or underscore. | Verwende Großbuchstaben, Ziffern und Unterstriche; beginne mit einem Buchstaben oder Unterstrich. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
+| Use your own domain or an address on a shared network. Your devices must be able to reach this address; localhost won’t work. | Verwende deine eigene Domain oder eine Adresse im gemeinsamen Netzwerk. Deine Geräte müssen diese Adresse erreichen können; localhost funktioniert nicht. |  | `src/bb-0.50-01.json` |
+| Use your own OAuth app in Settings | Eigene OAuth-App in den Einstellungen verwenden | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Used by builders at | Genutzt von Entwicklern bei |  | `src/bb-0.50-14.json` |
+| Used for prompt voice input. | Wird für die Spracheingabe von Prompts verwendet. | SettingsView (text) | `src/bb-0.50-21.json` |
+| used just now | gerade eben verwendet |  | `core.json` |
+| User | Nutzer | plugin skills, thread-detail (text) | `src/bb-0.50-26.json` |
+| User answer requested | Antwort des Nutzers angefordert | thread-detail (text) | `src/bb-0.50-23.json` |
+| User commands | Benutzerbefehle | plugin-frontend (user-command) | `src/bb-0.50-17.json` |
+| User decided | Vom Nutzer entschieden |  | `src/bb-0.50-14.json` |
+| User messages | Nachrichten des Nutzers |  | `src/bb-0.50-14.json` |
+| using a terminal? | lieber im Terminal? |  | `src/bb-0.50-14.json` |
+| Using the parent Account Pooler | Übergeordneter Account Pooler wird verwendet | plugin account-pool (label) | `src/bb-0.50-27.json` |
+| Utilities | Hilfsmittel | marketplace (displayName) | `src/bb-0.50-26.json` |
+| Value | Wert | plugin mcp-gateway, plugin provider-claude-code, plugin provider-codex +1 (text, title) | `src/bb-0.50-18.json` |
 | Value copied | Wert kopiert | plugin git, thread-detail (successMessage) | `src/bb-0.50-18.json` |
 | Variable | *same as English* |  | `src/bb-0.50-14.json` |
 | Variable name already exists. | Der Variablenname existiert bereits. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |

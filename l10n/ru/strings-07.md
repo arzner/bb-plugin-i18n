@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Unavailable | Недоступен | MicrophonePreferences, SettingsView, plugin browser-automation +1 (text, unavailable) | `src/pi-gateways.json` |
+| Unavailable for this version of BB. | Недоступно для этой версии BB. | ToolsView (text) | `src/bb-0.50.json` |
+| Unavailable method | Недоступный способ |  | `src/bb-0.50.json` |
+| Unavailable microphone | Недоступный микрофон |  | `src/wave2-07.json` |
+| Unavailable plugin | Недоступный плагин | SettingsView (title) | `src/bb-0.50.json` |
+| Unavailable thread | Недоступный тред | index, root-compose (label, text) | `src/bb-0.50.json` |
+| Unavailable while offline | Недоступно в автономном режиме | MachineSettingsView (text) | `src/batch4.json` |
+| Unavailable — machine removed | Недоступно — машина удалена | plugin-frontend (text) | `src/bb-0.50.json` |
+| Uncommitted | Незакоммиченные | plugin git, plugin plugin-api-docs (anchor, label, uncommitted) | `src/wave5.json` |
+| Uncommitted changes | Незакоммиченные изменения | plugin git (label) | `src/wave2-01.json` |
+| Uncommitted files | Незакоммиченные файлы | plugin git (label) | `src/wave5.json` |
+| Understand or control token, context-window, and provider-quota use. | Разбирайся в расходе токенов, контекстного окна и квот провайдеров и управляй им. | index, marketplace (description) | `src/bb-0.50.json` |
+| Understand, inspect, build, or debug bb and its plugin surfaces. | Изучай, исследуй, создавай и отлаживай bb и его точки расширения для плагинов. | index, marketplace (description) | `src/bb-0.50.json` |
+| Undo | Отменить | index, plugin docs, plugin monaco-editor (text, label) | `src/batch4.json` |
+| Unexpected cleanup result | Неожиданный результат очистки | plugin storage-retention (text) | `src/bb-0.50-plugins.json` |
+| Unexpected status payload. | Неожиданный ответ о статусе. | plugin connect, plugin tailscale (text) | `src/bb-0.50-plugins.json` |
 | Unidentified sources | Нераспознанные источники | plugin storage-retention (title) | `src/bb-0.50-plugins.json` |
 | Unified | Единый | plugin git (text) | `src/bb-0.50-plugins.json` |
 | Unified and split diffs from the bb code theme. | Единые и раздельные диффы из темы кода bb. | PluginChoiceSettings (description) | `src/wave2-11.json` |

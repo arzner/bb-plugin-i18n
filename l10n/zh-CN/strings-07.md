@@ -6,6 +6,22 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Waiting for permissions | 正在等待权限 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Waiting for reconnection | 正在等待重新连接 |  | `src/bb-0.51-05.json` |
+| Waiting for the machine to connect… | 正在等待机器连接… | AddMachineDialog (text) | `src/bb-0.51-05.json` |
+| Waiting for the machine to reconnect… | 正在等待机器重新连接… | MachineRenameDialog (text) | `src/bb-0.51-07.json` |
+| Waiting for the sign-in to finish… | 正在等待登录完成… | plugin bb-harness (text) | `src/bb-0.52-04.json` |
+| Waiting for this computer to connect… | 正在等待此计算机连接… | OnboardingFirstRun (text) | `src/bb-0.51-07.json` |
+| Waiting for turn to start | 正在等待轮次开始 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Waiting for workspace | 正在等待工作区 |  | `src/bb-0.51-13.json` |
+| Waiting for you to approve it. You can approve from any device. | 正在等待你批准，你可以在任意设备上批准。 | plugin bb-account, plugin connect (text) | `src/bb-0.51-08.json` |
+| Waiting for you to authorize… expires in | 正在等待你授权… 剩余有效期 | plugin account-pool (text) | `src/bb-0.51-05.json` |
+| Waiting for your reply | 等待你的回复 | thread-detail (text) | `src/bb-0.51-13.json` |
+| Waiting… | 正在等待… | OnboardingFirstRun (busyLabel) | `src/bb-0.51-07.json` |
+| Walk through agent detection and adding projects again. | 重新进行智能体检测和项目添加。 |  | `src/bb-0.51-05.json` |
+| Walk through connecting an agent, adding projects, plugins, and devices again. | 重新走一遍连接智能体、添加项目、插件和设备的流程。 | SettingsView (description) | `src/bb-0.51-13.json` |
+| warm | 已就绪 | plugin environment-git-worktree (text) | `src/bb-0.51-08.json` |
+| Warm retro earth tones | 温暖的复古大地色调 | index (description) | `src/bb-0.51-07.json` |
 | Warm worktrees | 预热工作树 | plugin environment-git-worktree (label, title) | `src/bb-0.51-08.json` |
 | Warm worktrees, multi-folder projects, and new agents | 预热工作树、多文件夹项目和新的智能体 | SettingsView (headline) | `src/bb-0.51-13.json` |
 | Warn when offline | 离线时提醒 | MachineSettingsView (aria-label, label) | `src/bb-0.52-01.json` |

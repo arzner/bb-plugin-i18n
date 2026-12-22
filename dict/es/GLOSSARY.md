@@ -1014,3 +1014,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | screenshot, avatar | captura de pantalla, avatar |
 | authorization code | código de autorización |
 | log (a provider CLI's setup or update log) | registro de instalación, registro de actualización |
+
+## The composer, bb's toasts, the sidebar and plugin forms (#273, part 3)
+
+| English | es |
+|---|---|
+| crashed / stopped working | falló (as «Falló el plugin de navegación…») / dejó de funcionar |
+| input control | control de entrada |
+| a plugin form's checks | imperative with tú: «Elige al menos 2 opciones.», «Escribe como máximo 80 caracteres.» |
+| threads with a parent | hilos con padre |
+| B, KB, MB, GB | as bb writes them, a space after the number: «12 MB liberados» |
+| exit code, signal | código, señal |

@@ -6,6 +6,12 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Copy the upgrade command | アップグレードコマンドをコピー | SettingsView (actionLabel) | `src/bb-0.51-02.json` |
+| Copy the whole address from the browser's address bar, starting with http. | ブラウザーのアドレスバーから、http で始まるアドレス全体をコピーしてください。 | plugin mcp-gateway (hint) | `src/bb-0.52-02.json` |
+| Copy this key from the scan (repeat or give additional keys) | スキャン結果からこのキーをコピー（繰り返すか、追加のキーを指定） | plugin mcp-gateway (description) | `src/bb-0.52-02.json` |
+| Copy to clipboard | クリップボードにコピー | index, plugin connect, plugin git +2 (text) | `src/bb-0.51-02.json` |
+| Copy update log | 更新ログをコピー | AppUpdateHostViews (label) | `src/bb-0.51-02.json` |
+| Copy URL | URL をコピー | plugin connect (aria-label) | `src/bb-0.52-03.json` |
 | Could not change provider availability. | プロバイダーの利用可否を変更できませんでした。 | SettingsView (errorMessage) | `src/bb-0.51-02.json` |
 | Could not change whether bb requires sign-in. | bb でサインインを必須にするかどうかを変更できませんでした。 | SettingsView (errorMessage) | `src/bb-0.52-01.json` |
 | Could not check installed browsers. | インストール済みのブラウザーを確認できませんでした。 | SettingsView (message) | `src/bb-0.51-02.json` |
@@ -432,7 +438,11 @@
 | Enter a prompt or attach a file. | プロンプトを入力するかファイルを添付してください。 | root-compose (text) | `src/bb-0.51-02.json` |
 | Enter a text value. | テキストを入力してください。 | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter a URL | URL を入力 | BrowserTabDeck (placeholder) | `src/bb-0.51-02.json` |
+| Enter a valid date value. | 有効な日付を入力してください。 |  | `src/bb-0.52-templates.json` |
+| Enter a valid date-time value. | 有効な日時を入力してください。 |  | `src/bb-0.52-templates.json` |
+| Enter a valid email value. | 有効なメールアドレスを入力してください。 |  | `src/bb-0.52-templates.json` |
 | Enter a valid HTTP or HTTPS URL without credentials | 認証情報を含まない有効な HTTP または HTTPS の URL を入力してください | AddMachineDialog (text) | `src/bb-0.51-02.json` |
+| Enter a valid uri value. | 有効な URI を入力してください。 |  | `src/bb-0.52-templates.json` |
 | Enter a variable name. | 変数名を入力してください。 | ProjectsSettingsSection (text) | `src/bb-0.51-02.json` |
 | Enter a whole number. | 整数を入力してください。 | plugin-frontend (text) | `src/bb-0.51-02.json` |
 | Enter adds a follow-up. It runs when the agent stops. Command+Enter (Ctrl+Enter on Windows and Linux) steers the run. | Enter でフォローアップを追加し、エージェントが停止した後に実行します。Command+Enter（Windows と Linux では Ctrl+Enter）で実行中のターンに割り込みます。 | SettingsView (description) | `src/bb-0.51-02.json` |
@@ -1001,15 +1011,5 @@
 | Import | インポート | ProjectsSettingsSection, SettingsView, plugin mcp-gateway (text) | `src/bb-0.51-03.json` |
 | Import failed. | インポートに失敗しました。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
 | Import from .env | .env からインポート | ProjectsSettingsSection (text) | `src/bb-0.51-03.json` |
-| Import up to 50 at a time. | 一度に50件までインポートできます。 | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Importance | 重要度 | plugin memory (text) | `src/bb-0.51-08.json` |
-| Imported | インポート済み | plugin skills (label) | `src/bb-0.51-03.json` |
-| Importing from this browser isn't possible on this platform. | このプラットフォームでは、このブラウザーからインポートできません。 | plugin-frontend (unsupportedPlatform) | `src/bb-0.51-03.json` |
-| Importing… | インポート中… | plugin mcp-gateway (text) | `src/bb-0.52-01.json` |
-| Import… | インポート… | SettingsView (actionLabel) | `src/bb-0.51-03.json` |
-| In 1 hour | 1時間後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 10 minutes | 10分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 2 hours | 2時間後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
-| In 30 minutes | 30分後 | QueuedMessagesList, plugin scheduled-send (label) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

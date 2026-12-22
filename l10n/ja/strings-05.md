@@ -6,6 +6,23 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Sidebar | サイドバー | index, plugin plugin-api-docs, sidebar-mobile (aria-label, text, title) | `src/bb-0.51-05.json` |
+| Sidebar footer | サイドバーフッター | SettingsView, thread-detail (label, title) | `src/bb-0.51-05.json` |
+| Sidebar footer actions moved into the More menu. | サイドバーのフッターの操作は「その他」メニューに移動しました。 | index (text) | `src/bb-0.51-05.json` |
+| Sidebar header plugin crashed | サイドバーのヘッダーのプラグインがクラッシュしました | index (text) | `src/bb-0.51-05.json` |
+| Sidebar navigation | サイドバーナビゲーション | SidebarNavigationCustomize, index, plugin plugin-api-docs (aria-label, listLabel, title) | `src/bb-0.51-05.json` |
+| Sidebar navigation plugin crashed | サイドバーのナビゲーションのプラグインがクラッシュしました | index (text) | `src/bb-0.51-05.json` |
+| Sidebar pagination | サイドバーのページ分割 | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
+| Sidebar pane IDs must be unique | サイドバーのペイン ID は重複できません | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
+| Sidebar split sizes must be normalized | サイドバーの分割サイズは正規化されている必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
+| Sidebar tab group keys must match their IDs | サイドバーのタブグループのキーは ID と一致する必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
+| Sidebar tab groups must map one-to-one to panes | サイドバーのタブグループはペインと1対1で対応する必要があります | ThreadSecondaryPanel (message) | `src/bb-0.51-05.json` |
+| Sidebar thread list | サイドバーのスレッド一覧 | PluginChoiceSettings, SettingsSidebar, thread-detail (label, text, title) | `src/bb-0.51-05.json` |
+| Sign in | サインイン | OnboardingFirstRun, PairingScreen, plugin bb-account +2 (text) | `src/bb-0.51-05.json` |
+| Sign in again | もう一度サインイン | plugin account-pool, plugin bb-harness, plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| Sign in again from the app | アプリからもう一度サインインしてください | PairingScreen (text) | `src/bb-0.52-01.json` |
+| Sign in again… | 再度サインイン… | plugin account-pool (text) | `src/bb-0.52-03.json` |
+| Sign in another device | 他のデバイスをサインイン | SettingsView, thread-detail (label, title) | `src/bb-0.52-01.json` |
 | Sign in at claude.ai, then paste the code from the final page. | claude.ai でサインインし、最後のページに表示されたコードを貼り付けてください。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
 | Sign in other browsers, phones and computers to this bb. | 他のブラウザー、スマートフォン、コンピューターをこの bb にサインインさせます。 | ProjectsSettingsSection (devices) | `src/bb-0.52-01.json` |
 | Sign in to | サインイン先： | OnboardingFirstRun, plugin account-pool (text) | `src/bb-0.51-05.json` |
@@ -307,6 +324,7 @@
 | The browser cannot encode the clipboard image | ブラウザーがクリップボードの画像をエンコードできません | index (text) | `src/bb-0.51-05.json` |
 | The browser could not load this page. Try reloading or opening it externally. | ブラウザーがこのページを読み込めませんでした。再読み込みするか、外部で開いてみてください。 | BrowserTabDeck (text) | `src/bb-0.51-05.json` |
 | The browser could not open the PDF viewer. | ブラウザーで PDF ビューアーを開けませんでした。 | plugin pdf-preview (message) | `src/bb-0.51-09.json` |
+| The browser could not reach this local server. Start the server, then reload. | ブラウザーがこのローカルサーバーに接続できませんでした。サーバーを起動してから再読み込みしてください。 |  | `src/bb-0.52-templates.json` |
 | The browser's cookie database could not be read. | ブラウザーの Cookie データベースを読み取れませんでした。 | plugin-frontend (readFailed) | `src/bb-0.51-05.json` |
 | The changelog has no releases | 変更履歴にリリースがありません | SettingsView (text) | `src/bb-0.51-05.json` |
 | The checkout is deleted, including ignored files. Its branch is kept. This can’t be undone. | 作業コピーは、無視されたファイルも含めて削除されます。ブランチは残ります。この操作は元に戻せません。 | plugin storage-retention (text) | `src/bb-0.51-09.json` |
@@ -545,6 +563,8 @@
 | Thread link copied | スレッドのリンクをコピーしました | index (text) | `src/bb-0.51-06.json` |
 | Thread list | スレッド一覧 | index, marketplace, plugin plugin-api-docs +1 (displayName, firstParty, manifest.name +2) | `src/bb-0.51-06.json` |
 | Thread list couldn't load. | スレッド一覧を読み込めませんでした。 | index (message) | `src/bb-0.51-06.json` |
+| Thread list crashed | スレッド一覧がクラッシュしました |  | `src/bb-0.52-templates.json` |
+| Thread list stopped working. | スレッド一覧が動作しなくなりました。 |  | `src/bb-0.52-templates.json` |
 | Thread Management | スレッドの管理 | marketplace (displayName) | `src/bb-0.51-09.json` |
 | Thread name | スレッド名 | index, plugin thread-list, thread-detail (label) | `src/bb-0.51-06.json` |
 | Thread needs user input | ユーザーの入力が必要なスレッド | plugin-frontend (waiting-for-input) | `src/bb-0.51-06.json` |
@@ -988,25 +1008,5 @@
 | Writing plan | プランを作成中 | plugin provider-codex (pending) | `src/bb-0.51-10.json` |
 | Writing visualization… | 可視化を作成しています… | plugin inline-vis (text) | `src/bb-0.51-09.json` |
 | Written when you use the Commit action. | 「コミット」操作を使ったときに書き込まれます。 | SettingsView (hint) | `src/bb-0.51-06.json` |
-| Wrote file | ファイルに書き込みました | plugin provider-acp, plugin provider-claude-code (completed) | `src/bb-0.51-10.json` |
-| Wrote files | ファイルに書き込みました | plugin provider-acp (completed) | `src/bb-0.51-10.json` |
-| Wrote plan | プランを作成しました | plugin provider-codex (completed) | `src/bb-0.51-10.json` |
-| xAI (Grok/X subscription) | xAI（Grok/X サブスクリプション） | plugin bb-harness (name) | `src/bb-0.52-extractor.json` |
-| XHigh | 最高 | ModelReasoningMenu (text) | `src/bb-0.51-06.json` |
-| Yellow | 黄 | SettingsView, plugin tasks (label, yellow) | `src/bb-0.51-06.json` |
-| Yes | はい | plugin mcp-gateway, plugin provider-acp, plugin provider-claude-code +3 (text, label) | `src/bb-0.51-06.json` |
-| Yesterday | 昨日 | plugin-frontend, plugin theme-preview (text) | `src/bb-0.51-06.json` |
-| You | 自分 | plugin tasks, plugin theme-preview (authorName, text) | `src/bb-0.51-09.json` |
-| You can close this window. | このウィンドウは閉じてかまいません。 | index (message) | `src/bb-0.51-06.json` |
-| You do not have permission to rename this item. | この項目の名前を変更する権限がありません。 | index, plugin thread-list (error) | `src/bb-0.51-06.json` |
-| Your bb will be reachable again at: | bb には再び次のアドレスで接続できます： | plugin connect (text) | `src/bb-0.52-03.json` |
-| Your browser blocked access to bb on this device. Allow local network access for this site in browser settings, then reload bb. | ブラウザーがこのデバイス上の bb へのアクセスをブロックしました。ブラウザーの設定でこのサイトにローカルネットワークへのアクセスを許可してから、bb を再読み込みしてください。 | SettingsView (text) | `src/bb-0.51-06.json` |
-| Your browser blocked copying. The code is selected; copy it manually. | ブラウザーがコピーをブロックしました。コードを選択済みなので、手動でコピーしてください。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Your browser blocked copying. The URL is selected; copy it manually. | ブラウザーがコピーをブロックしました。URL を選択済みなので、手動でコピーしてください。 | plugin account-pool (text) | `src/bb-0.52-03.json` |
-| Your Codex session expired. Run \`codex login\` on the primary machine to sign in | Codex のセッションが期限切れになりました。サインインするには、メインのマシンで \`codex login\` を実行してください | plugin provider-codex (message) | `src/bb-0.52-02.json` |
-| Your devices must be able to reach this address; localhost won’t work. | デバイスからこのアドレスに到達できる必要があります。localhost は使用できません。 | AddMachineDialog (text) | `src/bb-0.51-06.json` |
-| Your enabled plugins are running again. | 有効にしたプラグインが再び実行されています。 | index (description) | `src/bb-0.51-06.json` |
-| Your message edit is in the composer | メッセージの編集内容は入力欄にあります | thread-detail (text) | `src/bb-0.51-06.json` |
-| Your messages | 自分のメッセージ | ThreadOutline (label) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

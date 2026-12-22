@@ -1019,3 +1019,14 @@ again." after the link "Get a new code" of a rejected pairing.
 | screenshot, avatar | 스크린샷, 아바타 |
 | authorization code | 인증 코드 |
 | log (a provider CLI's setup or update log) | 설정 로그, 업데이트 로그 |
+
+## The composer, bb's toasts, the sidebar and plugin forms (#273, part 3)
+
+| English | ko |
+|---|---|
+| crashed / stopped working | 충돌했습니다 / 작동을 멈췄습니다 |
+| input control | 입력 컨트롤 |
+| a plugin form's checks | …하세요: “옵션을 2개 이상 선택하세요.”, “80자 이하로 입력하세요.” |
+| threads with a parent | 상위 스레드가 있는 스레드 |
+| B, KB, MB, GB | as bb writes them: “12MB 확보됨” |
+| exit code, signal | 코드, 신호 |

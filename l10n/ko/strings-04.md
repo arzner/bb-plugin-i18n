@@ -6,6 +6,19 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
+| Permission granted for this session | 이번 세션 권한 부여됨 |  | `core.json` |
+| Permission granted for this turn | 이번 턴 권한 부여됨 |  | `core.json` |
+| Permission granted: | 권한 부여됨: | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission limit | 권한 한도 | MachineSettingsView (aria-label, title) | `src/bb-0.51-05.json` |
+| Permission mode | 권한 모드 | ProjectDetailSettingsView, thread-and-compose (label) | `src/bb-0.51-05.json` |
+| Permission request | 권한 요청 | thread-detail (text) | `src/bb-0.51-05.json` |
+| Permission: Network access | 권한: 네트워크 액세스 |  | `core.json` |
+| Permissions | 권한 | plugin tasks (text, label) | `src/bb-0.51-09.json` |
+| Persistent DevBrowser desktop and headless sessions | 지속되는 DevBrowser 데스크톱 및 헤드리스 세션 | plugin browser-automation (cli.register.summary) | `src/bb-0.52-capabilities.json` |
+| Personal | 개인 | plugin automations, plugin docs (placeholder, text) | `src/bb-0.51-09.json` |
+| Personal actions | ‘개인’ 섹션 작업 |  | `core.json` |
+| Personal folder | 개인 폴더 | marketplace, plugin automations, plugin environment-personal-workspace +1 (displayName, firstParty, manifest.name +1) | `src/bb-0.52-01.json` |
+| Personal workspace | 개인 작업 영역 |  | `src/bb-0.51-09.json` |
 | Personalize how bb looks and feels. | bb의 모양과 느낌을 내 취향에 맞춥니다. | index, marketplace (description) | `src/bb-0.51-05.json` |
 | Phases | 단계 | plugin workflows (text) | `src/bb-0.51-09.json` |
 | Phone paired | 휴대폰 페어링됨 | plugin connect (text) | `src/bb-0.52-04.json` |
@@ -79,6 +92,7 @@
 | Plugin updated | 플러그인 업데이트됨 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
 | Plugin updates | 플러그인 업데이트 | SettingsView (label) | `src/bb-0.51-05.json` |
 | Plugins | 플러그인 | CommandPaletteBody, OnboardingFirstRun, SettingsSidebar +4 (bucket, text, headline +3) | `src/bb-0.51-05.json` |
+| Plugins options | 플러그인 옵션 |  | `src/bb-0.52-templates.json` |
 | Plugins run as full-trust code with access to your computer. Only install from sources you trust. | 플러그인은 컴퓨터에 접근할 수 있는 완전히 신뢰된 코드로 실행됩니다. 신뢰하는 소스에서만 설치하세요. | plugin-ui (text) | `src/bb-0.51-05.json` |
 | Plugins that ship with bb. | bb와 함께 제공되는 플러그인입니다. | marketplace (description) | `src/bb-0.51-09.json` |
 | Plus | *kept in English on purpose* | settings-section (text) | `src/bb-0.51-05.json` |
@@ -696,6 +710,7 @@
 | Search this vault | 이 보관소 검색 | plugin docs (placeholder) | `src/bb-0.51-10.json` |
 | Search threads | 스레드 검색 | CommandPaletteDialog, app-command-metadata, index +2 (aria-label, text, label) | `src/bb-0.51-06.json` |
 | Search threads in the quick palette. | 빠른 팔레트에서 스레드를 검색합니다. | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Search threads options | 스레드 검색 옵션 |  | `src/bb-0.52-templates.json` |
 | Search threads… | 스레드 검색… | ThreadInfoEntries, plugin theme-preview (placeholder) | `src/bb-0.51-06.json` |
 | Search title, project, or message… | 제목, 프로젝트 또는 메시지 검색… | CommandPaletteDialog (placeholder) | `src/bb-0.51-06.json` |
 | Search titles | 제목 검색 | plugin storage-retention (placeholder) | `src/bb-0.51-10.json` |
@@ -832,6 +847,8 @@
 | Setting up workspace... | 작업 영역을 설정하는 중… |  | `src/bb-0.51-06.json` |
 | Setting up... | 설정하는 중… | thread-detail (text) | `src/bb-0.51-06.json` |
 | Settings | 설정 | CommandPaletteBody, SettingsPageTitlePublisher, SettingsSidebar +4 (ariaLabel, bucket, text +5) | `src/bb-0.51-06.json` |
+| Settings (Ctrl + ,) | 설정(Ctrl + ,) |  | `src/bb-0.52-templates.json` |
+| Settings (⌘ ,) | 설정(⌘ ,) |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is error. | 플러그인에 오류가 있는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is incompatible. | 플러그인이 호환되지 않는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
 | Settings are unavailable while the plugin is missing. | 플러그인이 없는 동안에는 설정을 사용할 수 없습니다. |  | `src/bb-0.52-templates.json` |
@@ -989,22 +1006,5 @@
 | Skill creator skill | 스킬 작성 스킬 | plugin bb-guide (label) | `src/bb-0.51-11.json` |
 | Skill install did not finish | 스킬 설치가 끝나지 않았습니다 | index (text) | `src/bb-0.51-06.json` |
 | Skill name | 스킬 이름 | plugin skills (label) | `src/bb-0.51-06.json` |
-| Skill not found. | 스킬을 찾을 수 없습니다. | plugin skills (message) | `src/bb-0.51-06.json` |
-| Skill this plugin adds to your agents | 이 플러그인이 에이전트에 추가하는 스킬 | server (capabilitySummary.detail) | `src/bb-0.52-capabilities.json` |
-| Skills | 스킬 | SettingsView, marketplace, plugin-frontend +3 (text, displayName, firstParty +4) | `src/bb-0.51-06.json` |
-| Skip | 건너뛰기 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
-| Skip attachments and open task | 첨부 파일 건너뛰고 작업 열기 | plugin tasks (text) | `src/bb-0.51-10.json` |
-| Skip this version | 이 버전 건너뛰기 | SettingsView (label) | `src/bb-0.51-06.json` |
-| Skipped | 건너뜀 | ServerMoveOverlayController, plugin automations (text, label) | `src/bb-0.51-06.json` |
-| Skipped until a newer version | 새 버전이 나올 때까지 건너뜀 | SettingsView (text) | `src/bb-0.51-06.json` |
-| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | 유휴 상태가 이 시간만큼 지속되면 샌드박스의 스냅샷을 만들고 중지합니다. 0이면 Modal의 24시간 샌드박스 한도까지 계속 실행합니다. | plugin environment-modal-sandbox (description) | `src/bb-0.51-11.json` |
-| Snapshotting the filesystem… | 파일 시스템 스냅샷을 만드는 중… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
-| Some changes could not be saved. Your edits are retained; try saving again. | 일부 변경 사항을 저장하지 못했습니다. 편집한 내용은 유지되니 다시 저장해 보세요. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
-| Some plugins did not start | 일부 플러그인이 시작되지 않았습니다 | index (text) | `src/bb-0.51-06.json` |
-| Some terminal output was unavailable after reconnect | 다시 연결한 후 일부 터미널 출력을 사용할 수 없었습니다 | ThreadTerminalView (text) | `src/bb-0.51-06.json` |
-| Some threads are limited by a parent thread | 일부 스레드가 상위 스레드에 의해 제한됩니다 | plugin push-notifications (text) | `src/bb-0.51-10.json` |
-| Something went wrong. Please close this window and try again. | 문제가 발생했습니다. 이 창을 닫고 다시 시도하세요. | index (message) | `src/bb-0.51-06.json` |
-| Sonnet 7 day | Sonnet 7일 | plugin account-pool (sonnet) | `src/bb-0.52-04.json` |
-| Soothing pastel — Latte light, Mocha dark | 부드러운 파스텔 — 라이트는 Latte, 다크는 Mocha | index (description) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)

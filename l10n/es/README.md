@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4862 |
+| translated | 4882 |
 | kept in English on purpose | 58 |
 | same as English | 38 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 544 |
+| templates | 598 |
 | hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -69,11 +69,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not send this response. Try again… |
-| [2](strings-02.md) | Could not start the download. | Install a compatible version. |
-| [3](strings-03.md) | Install bb CLI skills | Phone paired |
-| [4](strings-04.md) | Pi provider | Source access denied. Check repository p… |
-| [5](strings-05.md) | Source checkout | ⚡ agent |
+| [1](strings-01.md) | % left | Could not revoke that device. |
+| [2](strings-02.md) | Could not save the keys. | Input device |
+| [3](strings-03.md) | Insert | Permission granted: |
+| [4](strings-04.md) | Permission limit | Skipped |
+| [5](strings-05.md) | Skipped until a newer version | ⚡ agent |
 
 ## Templates
 
@@ -635,6 +635,60 @@ examples of the numbers it is used for.
 | The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | El servidor se trasladó de `{name}` a `{name2}`. Los datos antiguos del servidor siguen en `{name}`, bloqueados para que bb no inicie un servidor desde ellos. Consérvalos como copia de seguridad o elimínalos cuando el nuevo servidor funcione. Para eliminarlos, `{name}` tiene que estar en línea. |
 | Plugin for `{name}` code blocks | Plugin para bloques de código `{name}` |
 | Plugin for .`{name}` files | Plugin para archivos .`{name}` |
+| Address and search bar (`{name}`) | Barra de direcciones y búsqueda (`{name}`) |
+| Find in page (`{name}`) | Buscar en la página (`{name}`) |
+| The browser could not reach `{name}`. Start the server, then reload. | El navegador no pudo acceder a `{name}`. Inicia el servidor y vuelve a cargar. |
+| Toggle sidebar (`{name}`) | Mostrar/ocultar barra lateral (`{name}`) |
+| BB request timed out after `{n}` seconds. | **1:** La solicitud a bb agotó el tiempo de espera tras `{n}` segundo.<br>**1000000, 0, 2, 3:** La solicitud a bb agotó el tiempo de espera tras `{n}` segundos. |
+| BB request timed out after `{n}` ms. | La solicitud a bb agotó el tiempo de espera tras `{n}` ms. |
+| Blocked by the "`{name}`" plugin: {message} | Bloqueado por el plugin «`{name}`»: {message} |
+| {message} Disable that plugin to continue. | {message} Desactiva ese plugin para continuar. |
+| Deleted `{n}` unused cached plugin version.<br>Deleted `{n}` unused cached plugin versions. | **1:** Se eliminó `{n}` versión de plugin en caché sin usar.<br>**1000000, 0, 2, 3:** Se eliminaron `{n}` versiones de plugins en caché sin usar. |
+| Freed `{n}` B | **1:** `{n}` B liberado<br>**1000000, 0, 2, 3:** `{n}` B liberados |
+| Freed `{n}` KB | **1:** `{n}` KB liberado<br>**1000000, 0, 2, 3:** `{n}` KB liberados |
+| Freed `{n}` MB | **1:** `{n}` MB liberado<br>**1000000, 0, 2, 3:** `{n}` MB liberados |
+| Freed `{n}` GB | **1:** `{n}` GB liberado<br>**1000000, 0, 2, 3:** `{n}` GB liberados |
+| Failed to open target: HTTP `{n}` | No se pudo abrir la aplicación: HTTP `{n}` |
+| Request failed with status `{n}` | La solicitud falló con el estado `{n}` |
+| The clipboard image request failed with `{n}` | La solicitud de la imagen del portapapeles falló con `{n}` |
+| Name must be `{n}` characters or fewer. | **1:** El nombre debe tener `{n}` carácter o menos.<br>**1000000, 0, 2, 3:** El nombre debe tener `{n}` caracteres o menos. |
+| `{name}` (`{n}`MB) is too large to upload over this connection | `{name}` (`{n}` MB) es demasiado grande para subirlo con esta conexión |
+| `{name}` is `{n}`MB, over the `{n2}`MB attachment limit | `{name}` ocupa `{n}` MB y supera el límite de adjuntos de `{n2}` MB |
+| Applies to `{n}` thread with a parent<br>Applies to `{n}` threads with a parent | **1:** Se aplica a `{n}` hilo con padre<br>**1000000, 0, 2, 3:** Se aplica a `{n}` hilos con padre |
+| Updates once no thread has run for `{n}` minute<br>Updates once no thread has run for `{n}` minutes | **1:** Se actualiza cuando ningún hilo se haya ejecutado durante `{n}` minuto<br>**1000000, 0, 2, 3:** Se actualiza cuando ningún hilo se haya ejecutado durante `{n}` minutos |
+| Updates once no thread has run for `{n}` minute (`{n2}` running)<br>Updates once no thread has run for `{n}` minutes (`{n2}` running) | Se actualiza cuando ningún hilo se haya ejecutado durante `{n}` min (`{n2}` en curso) |
+| `{n}` threads are running. Updating restarts bb and interrupts them. | **1:** Hay `{n}` hilo en curso. La actualización reinicia bb y lo interrumpe.<br>**1000000, 0, 2, 3:** Hay `{n}` hilos en curso. La actualización reinicia bb y los interrumpe. |
+| `{n}` threads are running. Updating restarts bb, and they resume after the update. | **1:** Hay `{n}` hilo en curso. La actualización reinicia bb y el hilo se reanuda después.<br>**1000000, 0, 2, 3:** Hay `{n}` hilos en curso. La actualización reinicia bb y los hilos se reanudan después. |
+| `{name}` (`{name2}`) stopped working, so bb drew the {label} header instead. | `{name}` (`{name2}`) dejó de funcionar, así que bb mostró en su lugar la cabecera «{label}». |
+| `{name}` (`{name2}`) stopped working, so bb drew {label} instead. | `{name}` (`{name2}`) dejó de funcionar, así que bb mostró «{label}» en su lugar. |
+| The `{name}` plugin's thread list stopped working. | La lista de hilos del plugin `{name}` dejó de funcionar. |
+| The `{name}` plugin's thread list stopped working; showing {label} until you reload it. | La lista de hilos del plugin `{name}` dejó de funcionar; se muestra «{label}» hasta que la recargues. |
+| The `{name}` plugin's composer stopped working. | El cuadro de mensaje del plugin `{name}` dejó de funcionar. |
+| The `{name}` plugin's composer stopped working; showing {label} until you reload it. | El cuadro de mensaje del plugin `{name}` dejó de funcionar; se muestra «{label}» hasta que lo recargues. |
+| Command exited with code `{n}` | El comando terminó con el código `{n}` |
+| Command exited after signal `{name}` | El comando terminó por la señal `{name}` |
+| Couldn't set up `{name}` on `{name2}`. | No se pudo configurar `{name}` en `{name2}`. |
+| That folder no longer exists on `{name}`. | Esa carpeta ya no existe en `{name}`. |
+| Use an existing folder on `{name}` | Usar una carpeta existente en `{name}` |
+| `{name}` doesn't have this project yet. Pick how to get it there — this happens once. | `{name}` aún no tiene este proyecto. Elige cómo llevarlo allí; solo se hace una vez. |
+| `{name}` doesn't have this project yet. Point at the project folder on `{name}` — this happens once. | `{name}` aún no tiene este proyecto. Indica la carpeta del proyecto en `{name}`; solo se hace una vez. |
+| Show threads under `{name}` | Mostrar los hilos de «`{name}`» |
+| Hide threads under `{name}` | Ocultar los hilos de «`{name}`» |
+| Needs update · daemon protocol `{n}` · server protocol 297 | Requiere actualización · protocolo del daemon `{n}` · protocolo del servidor 297 |
+| `{name}` has no model to use yet | `{name}` aún no tiene ningún modelo que usar |
+| `{name}` input control crashed. | Falló el control de entrada de `{name}`. |
+| `{name}` needs its plugin's control | `{name}` necesita el control de su plugin |
+| `{name}` needs its plugin's control. | `{name}` necesita el control de su plugin. |
+| Choose at least `{n}` options. | **1:** Elige al menos `{n}` opción.<br>**1000000, 0, 2, 3:** Elige al menos `{n}` opciones. |
+| Choose at most `{n}` options. | **1:** Elige como máximo `{n}` opción.<br>**1000000, 0, 2, 3:** Elige como máximo `{n}` opciones. |
+| Enter at least `{n}` characters. | **1:** Escribe al menos `{n}` carácter.<br>**1000000, 0, 2, 3:** Escribe al menos `{n}` caracteres. |
+| Enter at most `{n}` characters. | **1:** Escribe como máximo `{n}` carácter.<br>**1000000, 0, 2, 3:** Escribe como máximo `{n}` caracteres. |
+| Enter a value of at least `{n}`. | Escribe un valor de al menos `{n}`. |
+| Enter a value of at most `{n}`. | Escribe un valor de como máximo `{n}`. |
+| Source: `{n}` selected | **1:** Origen: `{n}` seleccionado<br>**1000000, 0, 2, 3:** Origen: `{n}` seleccionados |
+| `{n}` updates available | **1:** `{n}` actualización disponible<br>**1000000, 0, 2, 3:** `{n}` actualizaciones disponibles |
+| Enter a value of at least -`{n}`. | Escribe un valor de al menos -`{n}`. |
+| Enter a value of at most -`{n}`. | Escribe un valor de como máximo -`{n}`. |
 
 ## Hints with the name their place shows
 

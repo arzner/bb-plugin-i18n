@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 4914 |
+| translated | 4934 |
 | kept in English on purpose | 52 |
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 541 |
+| templates | 595 |
 | hints with the name their place shows | 105 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 25 |
@@ -68,11 +68,11 @@ In alphabetical order of the English text.
 
 | Page | From | To |
 |---|---|---|
-| [1](strings-01.md) | % left | Could not save — unsaved changes |
-| [2](strings-02.md) | Could not scan this machine. | Inspect or control the computers bb runs… |
-| [3](strings-03.md) | Inspect storage and manage thread retent… | Personal workspace |
-| [4](strings-04.md) | Personalize how bb looks and feels. | Soothing pastel — Latte light, Mocha dar… |
-| [5](strings-05.md) | Sort | ⚡ agent |
+| [1](strings-01.md) | % left | Could not refresh: |
+| [2](strings-02.md) | Could not resume the machine. | Inline visualizations |
+| [3](strings-03.md) | Inline visualizations of HTML files carr… | Permission granted |
+| [4](strings-04.md) | Permission granted for this session | Skill name |
+| [5](strings-05.md) | Skill not found. | ⚡ agent |
 
 ## Templates
 
@@ -629,6 +629,60 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | The server moved from `{name}` to `{name2}`. The old server data is still on `{name}`, locked so bb won't start a server from it. Keep it as a backup, or delete it once the new server works. `{name}` has to be online to delete it. | 伺服器已從 `{name}` 遷移到 `{name2}`。舊的伺服器資料仍在 `{name}` 上，並已鎖定，以免 bb 用它啟動伺服器。可以保留它作為備份，或在新伺服器正常運作後刪除它。要刪除它，`{name}` 必須在線上。 |
 | Plugin for `{name}` code blocks | `{name}` 程式碼區塊的外掛 |
 | Plugin for .`{name}` files | .`{name}` 檔案的外掛 |
+| Address and search bar (`{name}`) | 網址列和搜尋列（`{name}`） |
+| Find in page (`{name}`) | 在頁面中尋找（`{name}`） |
+| The browser could not reach `{name}`. Start the server, then reload. | 瀏覽器無法連線到 `{name}`。請啟動伺服器，然後重新載入。 |
+| Toggle sidebar (`{name}`) | 切換側邊欄（`{name}`） |
+| BB request timed out after `{n}` seconds. | bb 請求在 `{n}` 秒後逾時。 |
+| BB request timed out after `{n}` ms. | bb 請求在 `{n}` 毫秒後逾時。 |
+| Blocked by the "`{name}`" plugin: {message} | 已被外掛「`{name}`」封鎖：{message} |
+| {message} Disable that plugin to continue. | {message} 請停用該外掛以繼續。 |
+| Deleted `{n}` unused cached plugin version.<br>Deleted `{n}` unused cached plugin versions. | 已刪除 `{n}` 個未使用的外掛快取版本。 |
+| Freed `{n}` B | 已釋放 `{n}` B |
+| Freed `{n}` KB | 已釋放 `{n}` KB |
+| Freed `{n}` MB | 已釋放 `{n}` MB |
+| Freed `{n}` GB | 已釋放 `{n}` GB |
+| Failed to open target: HTTP `{n}` | 無法開啟目標應用程式：HTTP `{n}` |
+| Request failed with status `{n}` | 請求失敗，狀態碼 `{n}` |
+| The clipboard image request failed with `{n}` | 剪貼簿圖片請求失敗：`{n}` |
+| Name must be `{n}` characters or fewer. | 名稱不能超過 `{n}` 個字元。 |
+| `{name}` (`{n}`MB) is too large to upload over this connection | `{name}`（`{n}` MB）太大，無法透過此連線上傳 |
+| `{name}` is `{n}`MB, over the `{n2}`MB attachment limit | `{name}` 為 `{n}` MB，超過了 `{n2}` MB 的附件限制 |
+| Applies to `{n}` thread with a parent<br>Applies to `{n}` threads with a parent | 適用於 `{n}` 個有父對話的對話 |
+| Updates once no thread has run for `{n}` minute<br>Updates once no thread has run for `{n}` minutes | 在 `{n}` 分鐘內沒有對話執行後更新 |
+| Updates once no thread has run for `{n}` minute (`{n2}` running)<br>Updates once no thread has run for `{n}` minutes (`{n2}` running) | 在 `{n}` 分鐘內沒有對話執行後更新（`{n2}` 個執行中） |
+| `{n}` threads are running. Updating restarts bb and interrupts them. | 有 `{n}` 個對話正在執行。更新會重新啟動 bb 並中斷它們。 |
+| `{n}` threads are running. Updating restarts bb, and they resume after the update. | 有 `{n}` 個對話正在執行。更新會重新啟動 bb，更新後它們會繼續執行。 |
+| `{name}` (`{name2}`) stopped working, so bb drew the {label} header instead. | `{name}`（`{name2}`）已停止運作，因此 bb 改為顯示「{label}」標題。 |
+| `{name}` (`{name2}`) stopped working, so bb drew {label} instead. | `{name}`（`{name2}`）已停止運作，因此 bb 改為顯示「{label}」。 |
+| The `{name}` plugin's thread list stopped working. | 外掛 `{name}` 的對話清單已停止運作。 |
+| The `{name}` plugin's thread list stopped working; showing {label} until you reload it. | 外掛 `{name}` 的對話清單已停止運作；重新載入前將顯示「{label}」。 |
+| The `{name}` plugin's composer stopped working. | 外掛 `{name}` 的輸入框已停止運作。 |
+| The `{name}` plugin's composer stopped working; showing {label} until you reload it. | 外掛 `{name}` 的輸入框已停止運作；重新載入前將顯示「{label}」。 |
+| Command exited with code `{n}` | 命令已結束，結束代碼 `{n}` |
+| Command exited after signal `{name}` | 命令因訊號 `{name}` 結束 |
+| Couldn't set up `{name}` on `{name2}`. | 無法在 `{name2}` 上設定 `{name}`。 |
+| That folder no longer exists on `{name}`. | 該資料夾在 `{name}` 上已不存在。 |
+| Use an existing folder on `{name}` | 使用 `{name}` 上的現有資料夾 |
+| `{name}` doesn't have this project yet. Pick how to get it there — this happens once. | `{name}` 上還沒有這個專案。請選擇如何將它放到那裡——只需一次。 |
+| `{name}` doesn't have this project yet. Point at the project folder on `{name}` — this happens once. | `{name}` 上還沒有這個專案。請指定 `{name}` 上的專案資料夾——只需一次。 |
+| Show threads under `{name}` | 顯示「`{name}`」的對話 |
+| Hide threads under `{name}` | 隱藏「`{name}`」的對話 |
+| Needs update · daemon protocol `{n}` · server protocol 297 | 需要更新 · 常駐程式協定 `{n}` · 伺服器協定 297 |
+| `{name}` has no model to use yet | `{name}` 還沒有可用的模型 |
+| `{name}` input control crashed. | `{name}` 的輸入控制項當掉了。 |
+| `{name}` needs its plugin's control | `{name}` 需要其外掛的控制項 |
+| `{name}` needs its plugin's control. | `{name}` 需要其外掛的控制項。 |
+| Choose at least `{n}` options. | 請至少選擇 `{n}` 個選項。 |
+| Choose at most `{n}` options. | 最多選擇 `{n}` 個選項。 |
+| Enter at least `{n}` characters. | 請至少輸入 `{n}` 個字元。 |
+| Enter at most `{n}` characters. | 最多輸入 `{n}` 個字元。 |
+| Enter a value of at least `{n}`. | 請輸入不小於 `{n}` 的值。 |
+| Enter a value of at most `{n}`. | 請輸入不大於 `{n}` 的值。 |
+| Source: `{n}` selected | 來源：已選擇 `{n}` 個 |
+| `{n}` updates available | `{n}` 個可用更新 |
+| Enter a value of at least -`{n}`. | 請輸入不小於 -`{n}` 的值。 |
+| Enter a value of at most -`{n}`. | 請輸入不大於 -`{n}` 的值。 |
 
 ## Hints with the name their place shows
 
