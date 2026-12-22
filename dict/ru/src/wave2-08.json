@@ -340,11 +340,6 @@
   "context": "components/pickers/BranchPicker.tsx"
  },
  {
-  "en": "Current: master",
-  "ru": "Текущая: master",
-  "context": "видно в интерфейсе (собрано копилкой)"
- },
- {
   "en": "Data held by the bb apps is yours. Deleting the iOS app removes its profiles, preferences, and drafts from the device.",
   "ru": "Данные приложений bb принадлежат тебе. Удаление приложения для iOS стирает с устройства его профили, настройки и черновики.",
   "context": "routes/privacy.tsx"

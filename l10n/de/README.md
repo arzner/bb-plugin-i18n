@@ -50,12 +50,12 @@ generated from the dictionary files named in the column File by
 
 | Strings | Count |
 |---|---|
-| translated | 6043 |
+| translated | 6039 |
 | kept in English on purpose | 27 |
 | same as English | 131 |
 | not used: sentence fragment | 1 |
 | no translation of its own, but shown through a related entry or a template | 1 |
-| templates | 251 |
+| templates | 269 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -70,12 +70,12 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Collapse provider usage |
-| [2](strings-02.md) | Collapse queued messages | Failed to send queued message |
-| [3](strings-03.md) | Failed to send queued message. | Modal token id |
-| [4](strings-04.md) | Modal token secret | Pull request was not updated |
-| [5](strings-05.md) | Pull requests | slash command and skill lists come from… |
-| [6](strings-06.md) | Smart skill index compaction — usage-ran… | We'll show the next bb release here. |
-| [7](strings-07.md) | Web | 🧠 Extended |
+| [2](strings-02.md) | Collapse queued messages | Failed to stop background task. |
+| [3](strings-03.md) | Failed to stop thread | Model lane headroom: Claude, Codex, Open… |
+| [4](strings-04.md) | Model providers | Pushed the guard and a follow-up. Re-run… |
+| [5](strings-05.md) | Pushed timeline updates | Some changes could not be saved. Your ed… |
+| [6](strings-06.md) | Some plugins did not start | Web Push Notify settings |
+| [7](strings-07.md) | web search | 🧠 Extended |
 
 ## Templates
 
@@ -187,6 +187,24 @@ examples of the numbers it is used for.
 | GitHub pull requests: `{name}` | GitHub-Pull-Requests: `{name}` |
 | Environment: `{name}` | Umgebung: `{name}` |
 | Nothing to update on `{name}`. | Nichts zu aktualisieren auf `{name}`. |
+| Copy branch name: `{name}` | Branch-Namen kopieren: `{name}` |
+| Detached HEAD: `{name}` | Detached HEAD: `{name}` |
+| Empty branch: `{name}` | Leerer Branch: `{name}` |
+| Current: `{name}` | Aktuell: `{name}` |
+| Checkout branch: `{name}` | Branch auschecken: `{name}` |
+| Create a new branch from `{name}` | Neuen Branch von `{name}` erstellen |
+| Even with `{name}` | Gleichauf mit `{name}` |
+| `{n}` ahead of `{name}` | `{n}` vor `{name}` |
+| `{n}` behind `{name}` | `{n}` hinter `{name}` |
+| `{n}` ahead, `{n2}` behind `{name}` | `{n}` vor, `{n2}` hinter `{name}` |
+| `{n}` ahead, `{n2}` behind relative to `{name}` | `{n}` vor, `{n2}` hinter `{name}` |
+| `{n}` ahead | `{n}` voraus |
+| `{n}` behind | `{n}` zurück |
+| `{n}` ahead, `{n2}` behind | `{n}` voraus, `{n2}` zurück |
+| `{name}` is offline | Rechner „`{name}`“ ist offline |
+| `{name}` cleanup failed | Aufräumen von Rechner „`{name}`“ fehlgeschlagen |
+| `{name}` is offline. | `{name}` ist offline. |
+| The skills go in \~/.agents/skills and \~/.claude/skills on `{name}`, replacing any copy already there. | Die Skills kommen auf `{name}` in \~/.agents/skills und \~/.claude/skills; vorhandene Kopien werden ersetzt. |
 | Nothing to update on all `{n}` machines. | Nichts zu aktualisieren auf allen `{n}` Rechnern. |
 | `{name}` thread limit | Limit für Threads auf `{name}` |
 | Create a worktree from `{name}` | Worktree aus `{name}` erstellen |

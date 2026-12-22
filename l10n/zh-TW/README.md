@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 253 |
+| templates | 271 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | context-dependent translations | 23 |
@@ -69,10 +69,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Couldn't load the changelog. |
-| [2](strings-02.md) | Couldn't load the installed plugin. | Invalid Docs link. Expected a vault and… |
-| [3](strings-03.md) | Invalid git branch name | Plugin that renders the sidebar thread l… |
-| [4](strings-04.md) | Plugin uninstall failed | Stop |
-| [5](strings-05.md) | Stop agents that have been idle this lon… | ⚡ agent |
+| [2](strings-02.md) | Couldn't load the installed plugin. | Invalid git branch name |
+| [3](strings-03.md) | Invalid parent directory. | Plugin uninstall failed |
+| [4](strings-04.md) | Plugin uninstalled | Stop agents that have been idle this lon… |
+| [5](strings-05.md) | Stop all and move | ⚡ agent |
 
 ## Templates
 
@@ -189,6 +189,24 @@ of the same label. zh-TW has no plural forms: a translation is a single line.
 | GitHub pull requests: `{name}` | GitHub Pull Request：`{name}` |
 | Environment: `{name}` | 環境：`{name}` |
 | Nothing to update on `{name}`. | `{name}` 上沒有需要更新的項目。 |
+| Copy branch name: `{name}` | 複製分支名稱：`{name}` |
+| Detached HEAD: `{name}` | 分離的 HEAD：`{name}` |
+| Empty branch: `{name}` | 空分支：`{name}` |
+| Current: `{name}` | 目前：`{name}` |
+| Checkout branch: `{name}` | 簽出分支：`{name}` |
+| Create a new branch from `{name}` | 從 `{name}` 建立新分支 |
+| Even with `{name}` | 與 `{name}` 一致 |
+| `{n}` ahead of `{name}` | 領先 `{name}` `{n}` 個提交 |
+| `{n}` behind `{name}` | 落後 `{name}` `{n}` 個提交 |
+| `{n}` ahead, `{n2}` behind `{name}` | 領先 `{name}` `{n}` 個、落後 `{n2}` 個提交 |
+| `{n}` ahead, `{n2}` behind relative to `{name}` | 領先 `{name}` `{n}` 個、落後 `{n2}` 個提交 |
+| `{n}` ahead | 領先 `{n}` 個提交 |
+| `{n}` behind | 落後 `{n}` 個提交 |
+| `{n}` ahead, `{n2}` behind | 領先 `{n}` 個、落後 `{n2}` 個提交 |
+| `{name}` is offline | 機器「`{name}`」已離線 |
+| `{name}` cleanup failed | 機器「`{name}`」清理失敗 |
+| `{name}` is offline. | `{name}` 已離線。 |
+| The skills go in \~/.agents/skills and \~/.claude/skills on `{name}`, replacing any copy already there. | 技能會安裝到 `{name}` 上的 \~/.agents/skills 和 \~/.claude/skills 中，並取代已有的副本。 |
 | Nothing to update on all `{n}` machines. | 所有 `{n}` 台機器上都沒有需要更新的項目。 |
 | `{name}` thread limit | `{name}` 上的對話上限 |
 | Create a worktree from `{name}` | 從 `{name}` 建立工作樹 |

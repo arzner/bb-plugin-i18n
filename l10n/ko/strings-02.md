@@ -410,7 +410,6 @@
 | Error details | 오류 세부 정보 | index (text) | `src/bb-0.51-02.json` |
 | Error event | 오류 이벤트 |  | `src/bb-0.52-04.json` |
 | Estimated context | 예상 컨텍스트 | thread-detail (text) | `src/bb-0.51-02.json` |
-| Even with main | main과 같음 |  | `src/bb-0.51-11.json` |
 | Every agent, in every project. | 모든 프로젝트의 모든 에이전트. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Every finished turn, failure, and blocker | 완료된 모든 턴, 실패, 차단 요인 | ThreadInfoEntries (description) | `src/bb-0.51-02.json` |
 | Every linked thread is archived | 연결된 모든 스레드가 보관됨 | plugin storage-retention (description) | `src/bb-0.51-08.json` |
@@ -1012,5 +1011,6 @@
 | Invalid custom theme name | 잘못된 사용자 지정 테마 이름 | index (text) | `src/bb-0.51-03.json` |
 | Invalid diff target | 잘못된 diff 비교 대상 | index (text) | `src/bb-0.51-03.json` |
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | 잘못된 문서 링크입니다. 보관소와 Markdown 또는 HTML 경로가 필요합니다. | plugin docs (text) | `src/bb-0.51-09.json` |
+| Invalid git branch name | 잘못된 Git 브랜치 이름 | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

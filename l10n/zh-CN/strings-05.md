@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Rate limited | 已触发速率限制 | plugin provider-retry (reason) | `src/bb-0.51-10.json` |
-| Raw | 原始 | FilePreview (text) | `src/bb-0.51-05.json` |
-| Re-check the environment's pull request on GitHub now, whatever the age of the saved row, and resolve once the row is current. | 立即在 GitHub 上重新检查环境的 Pull Request（无论已保存记录有多旧），记录更新后完成。 | plugin-frontend, plugin github-pr-status (experimental\_description) | `src/bb-0.51-08.json` |
-| Re-checked the stack trace | 已重新检查堆栈跟踪 |  | `src/bb-0.51-04.json` |
-| Re-pair | 重新配对 |  | `src/bb-0.51-04.json` |
 | Reach machines over several routes | 通过多条路由连接机器 |  | `src/bb-0.51-12.json` |
 | Reach this bb at its next address (beta) | 通过 next 地址访问此 bb（Beta） |  | `src/bb-0.51-04.json` |
 | Reach this bb privately at https://\<machine\>.\<tailnet\>.ts.net through Tailscale Serve, set up in one click. | 通过 Tailscale Serve 在 https://\<machine\>.\<tailnet\>.ts.net 私密访问此 bb，一键完成设置。 | marketplace, plugin tailscale (description, manifest.description) | `src/bb-0.51-07.json` |
@@ -1006,5 +1001,10 @@
 | Start a background fetch of origin, or of the only remote when there is no origin, for an environment's repository, at most once every 30 seconds per repository. Refreshed branches arrive through branches. | 在后台为环境的仓库获取 origin（没有 origin 时获取唯一的远程仓库），每个仓库每 30 秒最多一次。刷新后的分支通过 branches 提供。 | plugin git, thread-detail (experimental\_description) | `src/bb-0.51-13.json` |
 | Start a corrective turn now, or it will be shared with the agent on your next message. | 立即开始一个纠正轮次，否则它会随你的下一条消息一起发送给智能体。 |  | `src/bb-0.51-04.json` |
 | Start a new conversation | 开始新对话 |  | `src/bb-0.51-04.json` |
+| Start a new thread | 开始新对话 |  | `src/bb-0.51-04.json` |
+| Start a task at your desk, then check on it from anywhere. Change these later in Settings. | 在办公桌前开始任务，然后随时随地查看进度。稍后可在设置中更改。 | OnboardingFirstRun (description) | `src/bb-0.51-06.json` |
+| Start a thread in the active project. | 在活动项目中开始一个对话。 | app-command-metadata (text) | `src/bb-0.51-06.json` |
+| Start again | 重新开始 | plugin account-pool, plugin mcp-gateway (text) | `src/bb-0.51-04.json` |
+| Start Claude Code with the Claude in Chrome browser tools. Needs the Chrome extension and a claude.ai login on the host. | 启动 Claude Code 时附带 Claude in Chrome 浏览器工具。需要在主机上安装 Chrome 扩展并登录 claude.ai。 | plugin provider-claude-code (description) | `src/bb-0.51-10.json` |
 
 [Index](README.md) · [← Page 4](strings-04.md) · [Page 6 →](strings-06.md)

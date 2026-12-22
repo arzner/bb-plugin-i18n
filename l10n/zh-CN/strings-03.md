@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to update Viewed. | 无法更新“已查看”。 | plugin git (text) | `src/bb-0.51-02.json` |
-| Failed to upload attachment. | 无法上传附件。 | index (errorMessage) | `src/bb-0.51-06.json` |
-| Failed tool: | 工具失败： | thread-detail (text) | `src/bb-0.52-01.json` |
-| Failed turn | 失败的轮次 | thread-detail (ariaLabel) | `src/bb-0.52-01.json` |
-| Failed workflow: | 工作流失败： | thread-detail (text) | `src/bb-0.51-13.json` |
 | Failed · try again | 失败 · 重试 | SidebarUpdatesBadge (text) | `src/bb-0.51-06.json` |
 | Fast | 快速 | plugin provider-acp, plugin provider-claude-code, plugin provider-codex (label) | `src/bb-0.51-09.json` |
 | Fast mode | 快速模式 |  | `src/bb-0.51-02.json` |
@@ -1011,5 +1006,10 @@
 | Move to project | 移到项目 | plugin tasks (aria-label, text) | `src/bb-0.51-11.json` |
 | Move to project… | 移到项目… | plugin tasks (placeholder) | `src/bb-0.51-11.json` |
 | Move to section | 移到分区 | plugin thread-list (label, title) | `src/bb-0.51-11.json` |
+| Move to top level | 移到顶层 | plugin docs (text) | `src/bb-0.51-08.json` |
+| Move top | 移到顶部 | workspace-route (label) | `src/bb-0.51-15.json` |
+| Move your server — experimental. | 迁移你的服务器 — 实验性。 |  | `src/bb-0.51-03.json` |
+| Moved file | 已移动文件 | plugin provider-acp (completed) | `src/bb-0.51-09.json` |
+| Moving attachments to the selected project... | 正在将附件移至所选项目… | root-compose (text) | `src/bb-0.51-08.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

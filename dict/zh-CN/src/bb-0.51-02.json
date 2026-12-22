@@ -68,16 +68,8 @@
   "zh-CN": "凭据被拒绝"
  },
  {
-  "en": "Current (main)",
-  "zh-CN": "当前（main）"
- },
- {
   "en": "Current checkout",
   "zh-CN": "当前工作副本"
- },
- {
-  "en": "Current: master",
-  "zh-CN": "当前：master"
  },
  {
   "en": "Custom endpoint",
@@ -542,14 +534,6 @@
  {
   "en": "Error event",
   "zh-CN": "错误事件"
- },
- {
-  "en": "Even with main",
-  "zh-CN": "与 main 同步"
- },
- {
-  "en": "Even with master",
-  "zh-CN": "与 master 同步"
  },
  {
   "en": "Every 10 min",

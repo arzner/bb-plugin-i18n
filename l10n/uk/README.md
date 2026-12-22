@@ -55,7 +55,7 @@ generated from the dictionary files named in the column File by
 | same as English | 0 |
 | not used: sentence fragment | 0 |
 | no translation of its own, but shown through a related entry or a template | 0 |
-| templates | 252 |
+| templates | 270 |
 | hints with the name their place shows | 85 |
 | texts and hints of the sidebar's usage panel | 11 |
 | short times of the GitHub plugin's list | 3 |
@@ -70,10 +70,10 @@ In alphabetical order of the English text.
 | Page | From | To |
 |---|---|---|
 | [1](strings-01.md) | % left | Couldn't load this project. |
-| [2](strings-02.md) | Couldn't load this task | Invalid parent directory. |
-| [3](strings-03.md) | Invalid root directory. | Plugin uninstalled |
-| [4](strings-04.md) | Plugin update failed | Stop annotating |
-| [5](strings-05.md) | Stop editing queued message | ⚡ agent |
+| [2](strings-02.md) | Couldn't load this task | Invalid root directory. |
+| [3](strings-03.md) | Invalid source. Check the marketplace li… | Plugin update failed |
+| [4](strings-04.md) | Plugin update queued | Stop editing queued message |
+| [5](strings-05.md) | Stop editing sent message | ⚡ agent |
 
 ## Templates
 
@@ -186,6 +186,24 @@ examples of the numbers it is used for.
 | GitHub pull requests: `{name}` | Пул-реквести GitHub: `{name}` |
 | Environment: `{name}` | Середовище: `{name}` |
 | Nothing to update on `{name}`. | На `{name}` нічого оновлювати. |
+| Copy branch name: `{name}` | Копіювати назву гілки: `{name}` |
+| Detached HEAD: `{name}` | Від’єднаний HEAD: `{name}` |
+| Empty branch: `{name}` | Порожня гілка: `{name}` |
+| Current: `{name}` | Поточна: `{name}` |
+| Checkout branch: `{name}` | Перейти на гілку `{name}` |
+| Create a new branch from `{name}` | Створити нову гілку від `{name}` |
+| Even with `{name}` | На рівні з `{name}` |
+| `{n}` ahead of `{name}` | Попереду `{name}` на `{n}` |
+| `{n}` behind `{name}` | Позаду `{name}` на `{n}` |
+| `{n}` ahead, `{n2}` behind `{name}` | Попереду `{name}` на `{n}`, позаду на `{n2}` |
+| `{n}` ahead, `{n2}` behind relative to `{name}` | Попереду `{name}` на `{n}`, позаду на `{n2}` |
+| `{n}` ahead | Попереду на `{n}` |
+| `{n}` behind | Позаду на `{n}` |
+| `{n}` ahead, `{n2}` behind | Попереду на `{n}`, позаду на `{n2}` |
+| `{name}` is offline | Машина «`{name}`» не в мережі |
+| `{name}` cleanup failed | Машина «`{name}`»: не вдалося очистити |
+| `{name}` is offline. | `{name}` не в мережі. |
+| The skills go in \~/.agents/skills and \~/.claude/skills on `{name}`, replacing any copy already there. | Навички з’являться в \~/.agents/skills і \~/.claude/skills на `{name}` із заміною наявних копій. |
 | Nothing to update on all `{n}` machines. | На всіх машинах (`{n}`) нічого оновлювати. |
 | `{name}` thread limit | Ліміт тредів на `{name}` |
 | Create a worktree from `{name}` | Створити робоче дерево з `{name}` |

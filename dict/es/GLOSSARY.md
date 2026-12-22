@@ -925,7 +925,7 @@ shared chunks.
 | expose (a port, a dev server) | exponer: «Exponer un puerto»; «Puertos compartidos» |
 | run (an automation's run) / Run now | ejecución / Ejecutar ahora |
 | schedule (an automation's) | programación: «Programación personalizada», «Sin programar» |
-| Ahead / Behind (a branch against its merge base) | Por delante / Por detrás |
+| Ahead / Behind (a branch against its merge base); even with | Por delante / Por detrás; in the Git status row of the thread details «2 por delante de main», «2 por delante, 1 por detrás de main», «Al día con main» |
 | Untracked (a file) | Sin seguimiento |
 | Committed / committed changes | Con commit / cambios con commit (like «sin commit») |
 | Unified / Split (the diff view) | Unificado / Dividido |

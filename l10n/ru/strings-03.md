@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Failed to load subagent activity. | Не удалось загрузить активность субагента. | thread-detail (label) | `src/bb-0.50.json` |
-| Failed to load suggestions | Не удалось загрузить подсказки | plugin composer (text) | `src/wave2-08.json` |
-| Failed to load Tailscale status: | Не удалось загрузить статус Tailscale: | plugin tailscale (text) | `src/bb-0.51.json` |
-| Failed to load terminals. | Не удалось загрузить терминалы. | ThreadTerminalPanel (text) | `src/batch3.json` |
-| Failed to load the board: | Не удалось загрузить доску: | plugin tasks (text) | `src/bb-0.50-plugins.json` |
 | Failed to load this file's diff. | Не удалось загрузить дифф этого файла. | plugin git (text) | `src/wave2-08.json` |
 | Failed to load thread storage | Не удалось загрузить хранилище треда | index, plugin-frontend (fallbackMessage, text) | `src/wave2-05.json` |
 | Failed to load thread. | Не удалось загрузить тред. | thread-detail (text) | `src/wave2-08.json` |
@@ -1009,5 +1004,10 @@
 | Match case | Учитывать регистр | ThreadTerminalView (aria-label) | `src/bb-0.50.json` |
 | Math.abs(dx) \|\| chromeRect === null \|\| y | *kept in English on purpose* |  | `src/wave2-09.json` |
 | Math.abs(previous - nextMargin) | *kept in English on purpose* |  | `src/wave2-09.json` |
+| Max | Максимальное | plugin account-pool, plugin bb-harness, plugin provider-claude-code +3 (label, max) | `core.json` |
+| Max effort plus automatic task delegation. | Максимальные усилия плюс автоматическое делегирование задач. | plugin provider-codex (description) | `src/bb-0.50-plugins.json` |
+| max-h-\[240px\] | *kept in English on purpose* | thread-detail (summary) | `src/wave3.json` |
+| Maximize pane | Развернуть область | workspace-route (text) | `src/wave5.json` |
+| Maximize the focused chat pane or restore its split layout. | Развернуть активную область чата или восстановить её разделение. | app-command-metadata (text) | `src/wave2-03.json` |
 
 [Index](README.md) · [← Page 2](strings-02.md) · [Page 4 →](strings-04.md)

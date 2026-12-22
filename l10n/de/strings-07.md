@@ -6,10 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Web | *same as English* | SettingsView (label) | `src/bb-0.50-21.json` |
-| Web notifications | Web-Benachrichtigungen | plugin push-notifications (label) | `src/bb-0.50-37.json` |
-| Web Push Notify | *same as English* |  | `src/bb-0.50-15.json` |
-| Web Push Notify settings | Einstellungen von Web Push Notify |  | `src/bb-0.50-15.json` |
 | web search | Websuche |  | `core.json` |
 | Weekly | Wöchentlich | plugin account-pool, plugin provider-acp (label, text) | `src/bb-0.50-27.json` |
 | Weekly limit | Wochenlimit | plugin provider-codex (label) | `src/bb-0.50-36.json` |

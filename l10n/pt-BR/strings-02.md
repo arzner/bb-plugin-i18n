@@ -409,7 +409,6 @@
 | Error details | Detalhes do erro | index (text) | `src/bb-0.51-02.json` |
 | Error event | Evento de erro |  | `src/bb-0.52-04.json` |
 | Estimated context | Contexto estimado | thread-detail (text) | `src/bb-0.51-02.json` |
-| Even with main | Em dia com a main |  | `src/bb-0.51-11.json` |
 | Every agent, in every project. | Qualquer agente, em qualquer projeto. | plugin mcp-gateway (detail) | `src/bb-0.52-01.json` |
 | Every finished turn, failure, and blocker | Cada turno concluído, falha e bloqueio | ThreadInfoEntries (description) | `src/bb-0.51-02.json` |
 | Every linked thread is archived | Todas as conversas vinculadas estão arquivadas | plugin storage-retention (description) | `src/bb-0.51-08.json` |
@@ -1012,5 +1011,6 @@
 | Invalid diff target | Destino de diff inválido | index (text) | `src/bb-0.51-03.json` |
 | Invalid Docs link. Expected a vault and a Markdown or HTML path. | Link de Documentos inválido. Esperado um cofre e um caminho Markdown ou HTML. | plugin docs (text) | `src/bb-0.51-09.json` |
 | Invalid git branch name | Nome de branch Git inválido | index, plugin git, thread-detail (message) | `src/bb-0.51-03.json` |
+| Invalid parent directory. | Diretório superior inválido. | RemotePathBrowser (text) | `src/bb-0.51-03.json` |
 
 [Index](README.md) · [← Page 1](strings-01.md) · [Page 3 →](strings-03.md)

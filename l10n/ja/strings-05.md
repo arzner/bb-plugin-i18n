@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Spend control | 支出の管理 | plugin provider-codex (label) | `src/bb-0.51-10.json` |
 | Split | 分割 | plugin git, plugin theme-preview (text, label) | `src/bb-0.52-03.json` |
 | Split sizes must match its child count | 分割サイズの数は子の数と一致する必要があります | index (message) | `src/bb-0.51-05.json` |
 | Split sizes must sum to 1 | 分割サイズの合計は1である必要があります | index (message) | `src/bb-0.51-05.json` |
@@ -279,6 +278,7 @@
 | The sign-in did not finish | サインインが完了しませんでした | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | The sign-in did not finish. | サインインが完了しませんでした。 | plugin bb-harness (text) | `src/bb-0.52-03.json` |
 | The sign-in ended. Sign in again. | サインインが終了しました。もう一度サインインしてください。 | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| The skills go in \~/.agents/skills and \~/.claude/skills on the selected machine, replacing any copy already there. | スキルは選択したマシンの \~/.agents/skills と \~/.claude/skills に配置され、既存のコピーは置き換えられます。 |  | `src/bb-0.52-names.json` |
 | The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb. | この bb ホスト上のスキルです。自分のスキル、プロバイダーのスキル、プラグインに同梱のスキルがあり、bb で使うすべてのエージェントで動作します。 | plugin skills (text) | `src/bb-0.51-06.json` |
 | The source does not include SKILL.md content. | ソースに SKILL.md の内容が含まれていません。 | plugin skills (message) | `src/bb-0.51-06.json` |
 | The standard bb look | 標準の bb の外観 | index (description) | `src/bb-0.51-06.json` |

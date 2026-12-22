@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Stop editing queued message | Завершити редагування повідомлення в черзі | QueuedMessagesList (cancelLabel) | `src/bb-0.51-06.json` |
 | Stop editing sent message | Завершити редагування надісланого повідомлення | thread-detail (cancelLabel) | `src/bb-0.51-06.json` |
 | Stop every plugin you installed, keeping each plugin's enabled setting. Plugins included with bb keep running. | Зупинити всі встановлені тобою плагіни, зберігши налаштування ввімкнення кожного. Плагіни, що входять до bb, працюють далі. | app-command-metadata (text) | `src/bb-0.51-06.json` |
 | Stop loading | Зупинити завантаження | BrowserTabDeck (text) | `src/bb-0.51-06.json` |
@@ -210,6 +209,7 @@
 | The server’s GitHub login will be used after saving. | Після збереження використовуватиметься вхід сервера в GitHub. | ProjectsSettingsSection (text) | `src/bb-0.51-06.json` |
 | The sign-in did not finish | Вхід не завершився | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | The sign-in ended. Sign in again. | Сеанс входу завершився. Увійди знову. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| The skills go in \~/.agents/skills and \~/.claude/skills on the selected machine, replacing any copy already there. | Навички з’являться в \~/.agents/skills і \~/.claude/skills на вибраній машині із заміною наявних копій. |  | `src/bb-0.52-names.json` |
 | The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb. | Навички на цьому хості bb — твої, твоїх провайдерів і ті, що постачаються з плагінами. Вони працюють з усіма агентами, якими ти користуєшся в bb. | plugin skills (text) | `src/bb-0.51-06.json` |
 | The source does not include SKILL.md content. | Джерело не містить вмісту SKILL.md. | plugin skills (message) | `src/bb-0.51-06.json` |
 | The standard bb look | Стандартний вигляд bb | index (description) | `src/bb-0.51-06.json` |

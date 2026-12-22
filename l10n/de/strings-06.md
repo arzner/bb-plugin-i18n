@@ -6,11 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Smart skill index compaction — usage-ranked, budget-capped skill lists. | Intelligente Komprimierung des Skill-Index – nach Nutzung sortierte Skill-Listen mit Budgetgrenze. |  | `src/bb-0.50-13.json` |
-| Snappier UI: | Flottere Oberfläche: |  | `src/bb-0.50-13.json` |
-| Snapshot and stop an idle sandbox after this long. Use 0 to keep it running until Modal's 24-hour sandbox limit. | Eine untätige Sandbox nach dieser Zeit per Snapshot sichern und stoppen. Mit 0 läuft sie bis zum 24-Stunden-Limit für Sandboxes von Modal weiter. | plugin environment-modal-sandbox (description) | `src/bb-0.50-35.json` |
-| Snapshotting the filesystem… | Snapshot des Dateisystems wird erstellt… | plugin environment-modal-sandbox (report.step) | `src/bb-0.52-03.json` |
-| Some changes could not be saved. Your edits are retained; try saving again. | Einige Änderungen konnten nicht gespeichert werden. Deine Eingaben bleiben erhalten; versuche erneut zu speichern. | ProjectsSettingsSection (text) | `src/bb-0.50-18.json` |
 | Some plugins did not start | Einige Plugins wurden nicht gestartet | index (text) | `src/bb-0.50-04.json` |
 | Some terminal output was unavailable after reconnect | Ein Teil der Terminalausgabe war nach dem erneuten Verbinden nicht verfügbar | ThreadTerminalView (text) | `src/bb-0.50-24.json` |
 | Some threads are limited by a parent thread | Einige Threads sind durch einen übergeordneten Thread eingeschränkt | plugin push-notifications (text) | `src/bb-0.50-32.json` |
@@ -388,6 +383,7 @@
 | The sign-in did not finish | Die Anmeldung wurde nicht abgeschlossen | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | The sign-in did not finish. | Die Anmeldung wurde nicht abgeschlossen. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | The sign-in ended. Sign in again. | Die Anmeldung ist abgelaufen. Melde dich erneut an. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| The skills go in \~/.agents/skills and \~/.claude/skills on the selected machine, replacing any copy already there. | Die Skills kommen auf dem ausgewählten Rechner in \~/.agents/skills und \~/.claude/skills; vorhandene Kopien werden ersetzt. |  | `src/bb-0.52-names.json` |
 | The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb. | Die Skills auf diesem bb-Host – deine, die deiner Anbieter und die in Plugins enthaltenen. Diese funktionieren mit jedem Agent, den du in bb verwendest. | plugin skills (text) | `src/bb-0.50-26.json` |
 | The source does not include SKILL.md content. | Die Quelle enthält keinen Inhalt für SKILL.md. | plugin skills (message) | `src/bb-0.50-26.json` |
 | The standard bb look | Das Standard-Aussehen von bb | index (description) | `src/bb-0.50-04.json` |
@@ -1007,5 +1003,9 @@
 | We do not share it with advertisers. | Wir geben sie nicht an Werbetreibende weiter. |  | `src/bb-0.50-15.json` |
 | We will update this page when the product changes, and we will move the date at the top. bb is open source, so you can also read the history of this page in the repository. | Wir aktualisieren diese Seite, wenn sich das Produkt ändert, und passen das Datum oben an. bb ist Open Source, du kannst den Verlauf dieser Seite also auch im Repository nachlesen. |  | `src/bb-0.50-15.json` |
 | We'll show the next bb release here. | Hier zeigen wir das nächste bb-Release an. |  | `src/bb-0.50-15.json` |
+| Web | *same as English* | SettingsView (label) | `src/bb-0.50-21.json` |
+| Web notifications | Web-Benachrichtigungen | plugin push-notifications (label) | `src/bb-0.50-37.json` |
+| Web Push Notify | *same as English* |  | `src/bb-0.50-15.json` |
+| Web Push Notify settings | Einstellungen von Web Push Notify |  | `src/bb-0.50-15.json` |
 
 [Index](README.md) · [← Page 5](strings-05.md) · [Page 7 →](strings-07.md)

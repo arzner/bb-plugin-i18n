@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 이 시간 동안 유휴 상태였던 에이전트를 중지해 메모리를 확보합니다. 스레드는 기록을 유지하며 다음 메시지에서 이어집니다. 5분마다 확인합니다. | SettingsView (description) | `src/bb-0.51-06.json` |
 | Stop all and move | 모두 중지하고 이전 | MachineRenameDialog (text) | `src/bb-0.51-06.json` |
 | Stop and add text | 중지하고 텍스트 추가 | plugin-sdk-thread-members (aria-label) | `src/bb-0.51-06.json` |
 | Stop and add to draft | 중지하고 임시 메시지에 추가 | plugin-frontend (text) | `src/bb-0.51-06.json` |
@@ -217,6 +216,7 @@
 | The sign-in did not finish | 로그인이 완료되지 않음 | plugin mcp-gateway (title) | `src/bb-0.52-02.json` |
 | The sign-in did not finish. | 로그인이 완료되지 않았습니다. | plugin bb-harness (text) | `src/bb-0.52-04.json` |
 | The sign-in ended. Sign in again. | 로그인이 종료되었습니다. 다시 로그인하세요. | plugin mcp-gateway (text) | `src/bb-0.52-02.json` |
+| The skills go in \~/.agents/skills and \~/.claude/skills on the selected machine, replacing any copy already there. | 스킬은 선택한 머신의 \~/.agents/skills와 \~/.claude/skills에 설치되며, 이미 있는 사본은 대체됩니다. |  | `src/bb-0.52-names.json` |
 | The skills on this bb host — yours, your providers', and those bundled with plugins. They work with every agent you use in bb. | 이 bb 호스트의 스킬입니다. 내 스킬, 공급자의 스킬, 플러그인에 포함된 스킬이 있으며 bb에서 사용하는 모든 에이전트와 함께 작동합니다. | plugin skills (text) | `src/bb-0.51-06.json` |
 | The source does not include SKILL.md content. | 소스에 SKILL.md 내용이 없습니다. | plugin skills (message) | `src/bb-0.51-06.json` |
 | The standard bb look | 표준 bb 모양 | index (description) | `src/bb-0.51-06.json` |

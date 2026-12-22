@@ -6,7 +6,6 @@
 
 | English | Translation | Where in bb | File |
 |---|---|---|---|
-| Plugin uninstall failed | 解除安裝外掛失敗 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin uninstalled | 已解除安裝外掛 | ToolsView (text) | `src/bb-0.51-05.json` |
 | Plugin update failed | 外掛更新失敗 | PluginUpdateJobsHost, ToolsView, sidebar-update-preferences (text) | `src/bb-0.51-05.json` |
 | Plugin update queued | 外掛更新已排入佇列 | PluginUpdateJobsHost (text) | `src/bb-0.51-05.json` |
@@ -1007,5 +1006,6 @@
 | Steer when ready | 就緒時引導 | QueuedMessagesList (text) | `src/bb-0.51-06.json` |
 | Steer when ready (Enter) | 就緒時引導（Enter） |  | `core.json` |
 | Stop | 停止 | BrowserTabDeck, thread-detail (text) | `src/bb-0.51-06.json` |
+| Stop agents that have been idle this long to free memory. Threads keep their history and pick up on your next message. Checked every 5 minutes. | 停止閒置達到此時長的代理程式以釋放記憶體。對話會保留歷史，並在你傳送下一則訊息時繼續。每 5 分鐘檢查一次。 | SettingsView (description) | `src/bb-0.51-06.json` |
 
 [Index](README.md) · [← Page 3](strings-03.md) · [Page 5 →](strings-05.md)
