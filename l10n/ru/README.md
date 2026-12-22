@@ -438,8 +438,8 @@ examples of the numbers it is used for.
 | `{n}`/`{n2}` complete | Выполнено: `{n}`/`{n2}` |
 | `{n}`/`{n2}` steps done | Выполнено шагов: `{n}`/`{n2}` |
 | Retry failed turn from {label} | Повторить сбойный ход ({label}) |
-| Scheduled for {label} | Отправка в {label} |
-| Scheduled for Tomorrow `{name}` | Отправка завтра в `{name}` |
+| Scheduled for {label} | Отправка: {label} |
+| Scheduled for Tomorrow `{name}` | Отправка: завтра, `{name}` |
 | Held by `{name}` · {message} | Удерживает `{name}` · {message} |
 | Waiting for `{name}` to be ready | Ожидание готовности `{name}` |
 | Ownership changed for `{n}` thread<br>Ownership changed for `{n}` threads | Владелец изменён у тредов: `{n}` |
@@ -915,10 +915,10 @@ in its place, never for another label of the same shape.
 | in `{name}`h | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | через `{name}` ч |
 | in `{name}`d | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | через `{name}` дн. |
 | attempt `{name}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | попытка `{name}` |
-| retrying at `{name}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | повтор в `{name}` |
-| retrying at Tomorrow `{name}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | повтор завтра в `{name}` |
-| resuming at `{name}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | продолжение в `{name}` |
-| resuming at Tomorrow `{name}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | продолжение завтра в `{name}` |
+| retrying at `{name}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | повтор: `{name}` |
+| retrying at Tomorrow `{name}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | повтор: завтра, `{name}` |
+| resuming at `{name}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | продолжение: `{name}` |
+| resuming at Tomorrow `{name}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | продолжение: завтра, `{name}` |
 | held by `{name}` · `{name2}` | a queued message's wait, in its row and above the queue: the countdown after a scheduled send (the number) and bb's words of a retry's status (the plugin, its reason, the time), the failed turn's reason as written | удерживает `{name}` · `{name2}` |
 | `{name}` answer | the answer field of an agent's question (the question's short label, the agent's) | Ответ на вопрос «`{name}`» |
 | Open in `{name}` | the label of a menu's item or a palette's option that names an app, a viewer or a server | Открыть в `{name}` |

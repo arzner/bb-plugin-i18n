@@ -21,23 +21,28 @@ Older bb versions keep working: strings bb removed stay in the dictionaries.
   of `queued-wait`: "in 5m" («через 5 мин»; bound to the wait's countdown,
   no other "in 5m" of bb's reads it), "attempt 2", "retrying at 17:30",
   "resuming at Tomorrow 9:00", "held by <plugin> · <reason>". A retry's
-  status is read from its end (`readRetryStatus`): the failed turn's
-  reason, the plugin's name, its reason and the time stay as written;
-  where the reason and a plugin's hold do not split one way, all before
-  the time stays as written. Above the queue bb's retry icon and the
-  retry's shape tell one; a plugin's hold with the same icon stays a
-  label.
+  status is read from its end (`readRetryStatus`): "attempt 2", the time
+  before it where it holds a clock and the verb of the retry's kind (the
+  row's retry cell tells it); a plugin's hold only after bb restarted,
+  where no failed turn's reason comes first. The failed turn's reason,
+  the plugin's name, its reason and the time stay as written. Above the
+  queue bb's retry icon and the retry's shape tell one; a plugin's hold
+  with the same icon stays a label, and one of a retry's shape stays as
+  written.
 - Statuses of a queued message that were cut beside a sender at its 40%
   width at 390px, where the English fits, are shorter (#399), measured in
   bb's CSS and font at 11px: «После остановки треда», „Versand bei
   Thread-Stopp", «Se enviará al parar el hilo», «Envio ao parar a
   conversa», «Після зупинки треду»; «Esperando el inicio del turno»;
-  «bb 업데이트 후 전송»; "Scheduled for <time>" as «Отправка в …», «Envío:
-  …», «Envio: …», «Надсилання о …»; the sender's lead and hint in Russian
+  «bb 업데이트 후 전송»; "Scheduled for <time>" as «Отправка: …», «Envío:
+  …», «Envio: …», «Надсилання: …» (a date reads too, «Отправка: 28 дек.
+  17:30»), and the retry's times so; the sender's lead and hint in Russian
   and Ukrainian «От: …», «Від: …» (were «Отправитель: …», «Відправник:
-  …»), the Ukrainian countdown «за 5 хв». Still cut beside the countdown
-  and a sender at its full width: Russian and Ukrainian "Scheduled for
-  5:30 PM" (an English browser's time; for native review).
+  …»), the Ukrainian countdown «за 5 хв». Still cut beside a sender at
+  its full width, for native review: «Отправка: 5:30 PM» beside «через 5
+  мин» and «Надсилання: 5:30 PM» beside «за 1 год» (an English browser's
+  time), and Spanish «Esperando a que studio-mac esté listo» beside a
+  sender "Reviewer".
 - The live check queues two scheduled messages on a thread of its own and
   checks the queue folded and open, desktop and 390px, in every language
   CI checks (#393, screens `queue` and `queue-open`), and measures each of

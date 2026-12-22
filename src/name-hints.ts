@@ -200,9 +200,10 @@
  *   ("in 5m", `{name}` the number) and the parts of a retry's status
  *   ("held by <plugin> · <reason>", "retrying at <time>", "resuming at
  *   Tomorrow <time>", "attempt <n>"), each read from the status by bb's
- *   shape (queued-status.ts `readRetryStatus`); the failed turn's reason
- *   before them stays as written, and so do the plugin's name and its
- *   reason (`{name}`, `{name2}`) and the time.
+ *   shape (queued-status.ts `readRetryStatus`, a hold only after bb
+ *   restarted); the failed turn's reason before them stays as written,
+ *   and so do the plugin's name and its reason (`{name}`, `{name2}`) and
+ *   the time.
  *
  * In the places of a machine's token, a checkout, an account, a connection, a skill, an
  * automation, a CSV table, a marketplace, a provider's notice, a panel's

@@ -1729,7 +1729,56 @@ describe("the queue's screens (#393)", () => {
     expect(document.getElementById("status").textContent).toBe("Geplant für 5:30 PM");
     expect(document.getElementById("countdown").style.display).toBe("");
     expect(document.querySelectorAll("[data-queued-message-metadata]")).toHaveLength(1);
-    expect(runInNewContext(`(${queuedStatusClips})([], document)`, { document: new JSDOM("<p></p>").window.document })).toEqual([]);
+    // Nothing to measure is an error, not a pass.
+    const empty = new JSDOM("<p></p>").window;
+    expect(() => runInNewContext(`(${queuedStatusClips})([], document)`, { document: empty.document, window: empty })).toThrow(/no queued row/);
+    const bare = new JSDOM(
+      `<ul><li data-queued-message-row=""><div data-queued-message-metadata=""><span data-queued-message-wait=""><span class="truncate">Geplant</span></span></div></li></ul>`,
+    ).window;
+    expect(() =>
+      runInNewContext(`(${queuedStatusClips})(statuses, document)`, { statuses, document: bare.document, window: bare }),
+    ).toThrow(/no countdown/);
+  });
+
+  it("measure bb's English beside bb's English countdown", () => {
+    const { window } = new JSDOM(
+      `<!doctype html><body><ul><li data-queued-message-row=""><div><div class="min-w-0 flex-1">` +
+        `<div data-queued-message-metadata=""><span data-queued-message-wait=""><span class="min-w-0 truncate">Отправка: 5:30 PM</span>` +
+        `<span class="shrink-0 tabular-nums">· <!---->через 1 ч</span></span></div></div></div></li></ul></body>`,
+    );
+    const { document } = window;
+    const real = document.querySelector(".tabular-nums").lastChild;
+    const originals = new WeakMap([[real, { original: "in 1h", written: "через 1 ч" }]]);
+    // The status's room: 30 characters less the countdown's.
+    const widths = [];
+    for (const name of ["clientWidth", "scrollWidth"]) {
+      Object.defineProperty(window.HTMLElement.prototype, name, {
+        configurable: true,
+        get() {
+          if (!this.classList.contains("truncate")) return 0;
+          const countdown = this.parentElement.querySelector(".tabular-nums");
+          if (name === "scrollWidth") return this.textContent.length;
+          widths.push(countdown.textContent);
+          return 30 - countdown.textContent.length;
+        },
+      });
+    }
+    window.__i18nClipped = (box) => box.scrollWidth > box.clientWidth;
+    window.__i18nClipSize = (box) => ({ width: box.clientWidth, needed: box.scrollWidth });
+    window.getComputedStyle = () => ({ overflowX: "hidden", textOverflow: "ellipsis", overflowY: "visible" });
+    const statuses = [{ english: "Scheduled for 5:30 PM", text: "Запланировано на 5:30 PM", countdown: true }];
+    const clipped = runInNewContext(`(${queuedStatusClips})(statuses, document, originals)`, {
+      statuses,
+      document,
+      originals,
+      window,
+      getComputedStyle: window.getComputedStyle,
+    });
+    // Beside "· in 1h" (7) the English (21) fits 23; the translation (24) does not fit 19 beside "· через 1 ч".
+    expect(widths).toContain("· in 1h");
+    expect(widths).toContain("· через 1 ч");
+    expect(clipped).toEqual([{ text: "Запланировано на 5:30 PM", english: "Scheduled for 5:30 PM", width: 19, needed: 24 }]);
+    expect(real.data).toBe("через 1 ч");
   });
 
   it("measure every wait status of bb's, scheduled ones beside the countdown", () => {

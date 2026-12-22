@@ -223,7 +223,7 @@ describe.each(REGISTRY)("bb's status of a queued message in its row in %s (#352)
   it("reads bb's words of a retry's status in the row and keeps the failed turn's reason (#390)", () => {
     const status = "Waiting for your reply · retrying at 5:30 PM · attempt 2";
     start(
-      `<ul>${queuedRow(0, retryCell("retry", "Resume after bb restarted"), wait("retry-wait", status, { icon: "RotateCcw" }))}</ul>`,
+      `<ul>${queuedRow(0, retryCell("retry", "Retry failed turn from 5:00 PM"), wait("retry-wait", status, { icon: "RotateCcw" }))}</ul>`,
     );
     expect(byId("retry-wait").textContent).toBe(
       ["Waiting for your reply", waitWords("retrying at 5:30 PM", "5:30 PM"), waitWords("attempt 2", "2")].join(" · "),

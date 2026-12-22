@@ -166,7 +166,7 @@ const EXPECTED: Record<DictionaryLocale, Record<string, string>> = {
     "Compact 48k": "Сжать 48k",
     "Show 12 more lines": "Показать ещё 12 строк",
     "Show 22 more lines": "Показать ещё 22 строки",
-    "Scheduled for Tomorrow 5:30 PM": "Отправка завтра в 5:30 PM",
+    "Scheduled for Tomorrow 5:30 PM": "Отправка: завтра, 5:30 PM",
     "Sending tomorrow at 17:30": "Отправится завтра в 17:30",
     "Question 2 answer": "Ответ на вопрос 2",
     "Collapse machine cleanup failed": "Свернуть: не удалось очистить машину",

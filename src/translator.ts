@@ -57,11 +57,14 @@ import {
   QUEUED_NOTICE,
   QUEUED_ROW,
   QUEUED_WAIT,
+  QUEUED_RETRY_CELL,
   queuedArea,
   queuedNotice,
-  queuedPlace,
+  queuedReading,
   readRetryStatus,
   RETRY_HOLD,
+  type QueuedPlace,
+  type QueuedReading,
   type RetryStatus,
 } from "./queued-status.js";
 import {
@@ -830,10 +833,13 @@ const COUNTDOWN_DOT = "· ";
 const RETRY_SEPARATOR = " · ";
 /** bb's day before a time tomorrow ("Tomorrow 5:30 PM", plugin-frontend `a_`). */
 const TOMORROW = "Tomorrow ";
-/** A queued message's row and a wait above the queue: where an element tells what a text of ours is (#352, #389, #390). */
-const QUEUED_AREA = `${QUEUED_ROW}, ${QUEUED_ANY_WAIT}`;
-/** Whether the text `node` is in a queued message's row or a wait above the queue (`QUEUED_AREA`). */
-const inQueuedArea = (node: Node): boolean => node.parentElement?.closest(QUEUED_AREA) != null;
+/** bb's own words before a plugin's name where a wait is a plugin's hold (`MZ`), no retry's ("held by "). */
+const PLUGIN_HOLD = "Held by ";
+/** bb's retry cell's sentence after bb restarted (`jZ`), and the start of one after a failed turn. */
+const RESUME_SENTENCE = "Resume after bb restarted";
+const RETRY_SENTENCE = "Retry failed turn from ";
+/** A wait above the queue or a system notice, whose element bb may change in place (#389, #390). */
+const QUEUED_CHANGES = `${QUEUED_ANY_WAIT}, ${QUEUED_NOTICE}`;
 /**
  * The body of a card that folds (bb 0.52 plugin-frontend `p3`, #353): a
  * region named by its toggle, the button that folds it at its end (`m3`,
@@ -1754,6 +1760,14 @@ export class Translator {
   /** Texts a name hint translated (a tooltip, a sheet's title): read again wherever they go. */
   private readonly placedTexts = new WeakSet<Text>();
   /**
+   * The texts of bb's words in a queued message's row or wait, the ones
+   * read as labels too (#352, #389, #390): looked at again wherever bb
+   * moves them or changes what tells them (a retry's cell, an icon).
+   */
+  private readonly queuedTexts = new WeakSet<Text>();
+  /** The system notices whose `title` the plugin read (#389): moved out of one, it is read again. */
+  private readonly noticeHinted = new WeakSet<Element>();
+  /**
    * Texts that read a time the GitHub plugin's column "Updated" shortens,
    * wherever they are (`listTime`): one bb moves into the column or out of
    * it is read again for where it is now.
@@ -1963,8 +1977,9 @@ export class Translator {
           if (control !== null) this.queue.add(control);
           else if (!this.queueIconRow(target)) this.queueMentionRow(target);
           this.queueQueuedWait(target.parentElement);
-          // Above the queue a retry's wait is told by its icon (#390).
-          if (target.parentElement?.matches(QUEUED_ANY_WAIT) === true) this.queue.add(target.parentElement);
+          // Above the queue a retry's wait is told by its icon (#390), and a
+          // system notice's kind anywhere (#389).
+          if (target.parentElement?.matches(QUEUED_CHANGES) === true) this.queue.add(target.parentElement);
           continue;
         }
         // A link got or lost its address, an element a control's role: the
@@ -2064,6 +2079,7 @@ export class Translator {
         if (record.target.nodeType === Node.ELEMENT_NODE) {
           this.touch(record.target as Element, true);
           this.queueQueuedWait(record.target as Element);
+          this.queueQueuedChange(record.target as Element);
         }
       }
     }
@@ -2606,11 +2622,15 @@ export class Translator {
     // answer) gives back what the row's other pieces took of ours before
     // they turned out to be the agent's.
     this.releaseAgentPieces(node);
+    // Whether a protected area holds the text, and which of bb's words of a
+    // queued row or wait it is (#352, #389, #390): read once.
+    let reading: QueuedReading | null = null;
+    const readingOf = (): QueuedReading => (reading ??= queuedReading(node.parentElement!, PROTECTED_AREAS));
     if (
       this.keptAsWritten(node.parentElement) ||
       isMarketplaceTitle(node) ||
       sentence?.names[sentence.at] === true ||
-      (tracked && inProtectedArea(node.parentElement)) ||
+      (tracked && readingOf().protected) ||
       this.providerTitle(node.parentElement, english) ||
       this.agentWords(node.parentElement, english)
     ) {
@@ -2695,21 +2715,24 @@ export class Translator {
       // #378, #380, #385).
       this.onePiece(node.parentElement) === null &&
       !this.mayBeNamedText(english) &&
-      // And one in a queued message's row or wait, where its element tells
-      // what it is (#352, #389, #390): a retry's wait by its row's cell
-      // and its icon, a notice by its icon.
-      !inQueuedArea(node)
+      // And one of bb's words in a queued message's row or wait, where its
+      // element tells what it is (#352, #389, #390): a retry's wait by its
+      // row's cell or its icon, a notice by its icon.
+      !this.queuedTexts.has(node)
     ) {
       return;
     }
     // A node the plugin tracks was found outside a protected area above.
     // bb's status of a queued message in its protected row is read (#352).
-    if (!tracked && inProtectedArea(node.parentElement)) return;
+    if (!tracked && readingOf().protected) return;
+    const { place } = readingOf();
+    if (place === null) this.queuedTexts.delete(node);
+    else this.queuedTexts.add(node);
     // bb's words in a queued message's row and wait that only their place
     // reads (#389, #390): a system notice, the sender's "From" and "Agent",
     // the countdown, a retry's status. Looked at again wherever bb moves
     // them.
-    const queued = this.queuedText(node, english);
+    const queued = place === null ? undefined : this.queuedText(node, english, place);
     if (queued !== undefined) {
       const next = queued ?? (ours ? english : null);
       if (next !== null) this.writeTranslation(node, english, next);
@@ -2934,8 +2957,8 @@ export class Translator {
         // one, the hint is read again.
         !(attribute === "title" && (this.onePieceRow(element) !== null || this.rowHinted.has(element))) &&
         // So is a queued message's system notice: its `title` reads as its
-        // text, by its icon (#389).
-        !(attribute === "title" && element.matches(QUEUED_NOTICE))
+        // text, by its icon (#389), and moved out of one it is bb's again.
+        !(attribute === "title" && (this.noticeHinted.has(element) || element.matches(QUEUED_NOTICE)))
       ) {
         continue;
       }
@@ -2946,6 +2969,10 @@ export class Translator {
       // A queued message's system notice: its `title` reads as its text
       // (#389, `queuedHint`).
       const queued = this.queuedHint(element, attribute, english);
+      if (attribute === "title") {
+        if (queued === undefined) this.noticeHinted.delete(element);
+        else this.noticeHinted.add(element);
+      }
       const usage = queued !== undefined ? undefined : this.usageHint(element, attribute, english);
       const mention = queued !== undefined || usage !== undefined ? undefined : this.mentionRowHint(element, attribute, english);
       let placed =
@@ -3905,7 +3932,7 @@ export class Translator {
     const name = english.slice(QUEUED_SENDER_LEAD.length);
     const last = element.lastElementChild;
     if (name.trim().length === 0 || last === null || last === element.firstElementChild) return null;
-    if (normalizeKey(last.textContent ?? "") !== normalizeKey(name)) return null;
+    if (normalizeKey(this.englishTextOf(last, true, NAME_TEXT_LENGTH)) !== normalizeKey(name)) return null;
     if (last.querySelector(MENTION) !== null) return { name };
     return { name, shown: (value) => resolveValue(this.dictionary, value, null).output ?? value };
   }
@@ -3932,11 +3959,9 @@ export class Translator {
    * above the queue), and for one the user's own entries translate as a
    * whole.
    */
-  private queuedText(node: Text, english: string): string | null | undefined {
+  private queuedText(node: Text, english: string, place: QueuedPlace): string | null | undefined {
     const parent = node.parentElement;
-    if (parent === null) return undefined;
-    const place = queuedPlace(parent);
-    if (place === null || place === "status" || this.userLabel(node, parent, english)) return undefined;
+    if (parent === null || place === "status" || this.userLabel(node, parent, english)) return undefined;
     const core = english.trim();
     const edge = (output: string | null) =>
       output === null ? null : english.slice(0, english.indexOf(core)) + output + english.slice(english.indexOf(core) + core.length);
@@ -3958,14 +3983,30 @@ export class Translator {
         return edge(output === null ? null : dot + output);
       }
       case "retry": {
-        // Above the queue only bb's icon tells a retry, which a plugin's
-        // hold may show as its own: a status of another shape is a label
-        // there. In a row the retry's cell tells it.
-        const status = readRetryStatus(core);
-        if (status === null) return parent.closest(QUEUED_ROW) === null ? undefined : null;
-        return edge(this.retryText(status));
+        // In a row the retry's cell tells a retry, and its kind (after bb
+        // restarted or a failed turn). Above the queue only bb's icon does,
+        // which a plugin's hold may show as its own: a status of another
+        // shape is a label there, and a plugin's hold ("Held by …") of a
+        // retry's shape does not tell (a failed turn's reason may read so).
+        const row = parent.closest(QUEUED_ROW);
+        const status = readRetryStatus(core, row === null ? null : this.retryRestarted(row));
+        if (row === null && (status === null || core.startsWith(PLUGIN_HOLD))) return status === null ? undefined : null;
+        return status === null ? null : edge(this.retryText(status));
       }
     }
+  }
+
+  /**
+   * Whether the retry in the queued row `row` resumes after bb restarted
+   * (its cell's sentence, `At` with `jZ`: "Resume after bb restarted") or
+   * retries a failed turn ("Retry failed turn from …"), as bb wrote the
+   * cell's `title`; `null` where the row tells neither.
+   */
+  private retryRestarted(row: Element): boolean | null {
+    const cell = row.querySelector(QUEUED_RETRY_CELL);
+    const sentence = cell === null ? null : this.englishAttribute(cell, "title");
+    if (sentence === RESUME_SENTENCE) return true;
+    return sentence?.startsWith(RETRY_SENTENCE) === true ? false : null;
   }
 
   /**
@@ -6471,6 +6512,15 @@ export class Translator {
     // bb 0.52.0's row (`Ut`) has one wait (`Pt`).
     const wait = element?.closest(QUEUED_ROW)?.querySelector(QUEUED_WAIT);
     if (wait != null) this.queue.add(wait);
+  }
+
+  /**
+   * bb replaced or added an element in a wait above the queue or in a
+   * system notice (its icon): the wait or the notice is read again, as the
+   * icon tells a retry's wait there and a notice's kind (#389, #390).
+   */
+  private queueQueuedChange(element: Element): void {
+    if (element.matches(QUEUED_CHANGES)) this.queue.add(element);
   }
 
   private queueMentionRow(node: Node): void {

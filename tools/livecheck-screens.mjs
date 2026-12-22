@@ -401,16 +401,22 @@ export const QUEUE_STATUSES = Object.freeze([
  * English, what the plugin writes for it, whether bb shows it beside the
  * countdown) in the status span of the first queued row's wait, measured
  * as the clipped-label check measures a label: clipped with the
- * translation and not with the English. Measured in a copy of the row's
+ * translation and not with the English, the English beside bb's English
+ * countdown (the plugin's records of the row's countdown, `originals`,
+ * `window.__i18nOriginals` in the page). Measured in a copy of the row's
  * line under it, hidden, for one synchronous step each, so the row, the
  * plugin's records and the check's own stay as they are. The copy keeps
- * the countdown where bb shows one and drops it elsewhere. `[]` without
- * such a row; else what is clipped, as `{ text, english, …clipSize }`.
+ * the countdown where bb shows one and drops it elsewhere. Throws where
+ * the row has no wait with a status, or no countdown for a status bb shows
+ * beside one: the check would measure nothing, or not bb's line. What is
+ * clipped, as `{ text, english, …clipSize }`.
  */
-export function queuedStatusClips(statuses, root = document) {
+export function queuedStatusClips(statuses, root = document, originals = window.__i18nOriginals) {
   const status = root.querySelector('[data-queued-message-row] [data-queued-message-wait] > span[class~="truncate"]');
   const line = status?.closest("[data-queued-message-metadata]");
-  if (!status || !line) return [];
+  if (!status || !line) throw new Error("no queued row with a wait's status to measure");
+  const real = status.parentElement.querySelector(':scope > span[class~="tabular-nums"]');
+  if (!real && statuses.some(({ countdown }) => countdown)) throw new Error("no countdown in the queued row to measure beside");
   const copy = line.cloneNode(true);
   copy.style.visibility = "hidden";
   copy.setAttribute("aria-hidden", "true");
@@ -420,6 +426,15 @@ export function queuedStatusClips(statuses, root = document) {
   try {
     const span = copy.querySelector('[data-queued-message-wait] > span[class~="truncate"]');
     const countdown = copy.querySelector('[data-queued-message-wait] > span[class~="tabular-nums"]');
+    // The countdown's texts in the copy, with bb's English of each (the
+    // plugin writes "через 1 ч" over "in 1h").
+    const times = countdown
+      ? [...countdown.childNodes].map((node, index) => {
+          const record = originals?.get(real.childNodes[index]);
+          const english = record && record.written === real.childNodes[index].data ? record.original : node.data;
+          return { node, written: node.data, english };
+        })
+      : [];
     const box = () => {
       const style = getComputedStyle(span);
       return {
@@ -435,9 +450,11 @@ export function queuedStatusClips(statuses, root = document) {
     const clipped = [];
     for (const { english, text, countdown: beside } of statuses) {
       if (countdown) countdown.style.display = beside ? "" : "none";
+      for (const time of times) time.node.data = time.written;
       span.textContent = text;
       const translated = box();
       if (!window.__i18nClipped(translated)) continue;
+      for (const time of times) time.node.data = time.english;
       span.textContent = english;
       if (window.__i18nClipped(box())) continue;
       clipped.push({ text, english, ...window.__i18nClipSize(translated) });

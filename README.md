@@ -1872,10 +1872,10 @@ lists the places):
   {name}m", `{name}` the number) and the parts of a retry's status
   ("attempt {name}", "retrying at {name}", "resuming at Tomorrow {name}",
   "held by {name} · {name2}"), read from the status by bb's shape
-  (`readRetryStatus` in `src/queued-status.ts`): the failed turn's reason
-  before them, the plugin's name, its reason and the time stay as
-  written. A hold whose plugin and reason split two ways is read where
-  every split gives one translation.
+  (`readRetryStatus` in `src/queued-status.ts`, the hold only after bb
+  restarted): the failed turn's reason before them, the plugin's name,
+  its reason and the time stay as written. A hold whose plugin and reason
+  split two ways is read where every split gives one translation.
 
 An entry holds when its English with the place's names in place of
 `{name}` (`{name2}`, …) is the whole hint, character for character, as bb
@@ -2956,14 +2956,19 @@ section.
   (#353). In a queued message's row, whose text is protected, bb's status
   is translated as above the queue (#352), but a failed turn's reason stays
   as written there (above the queue it is read like a label). bb's words
-  of a retry's status are read from its end, by bb's shape (#390): where a
-  failed turn's reason holds a part that starts with "held by " and a
-  plugin holds the retry too, the two "held by" do not tell which is bb's,
-  and all before the time stays as written; above the queue only bb's
-  retry icon tells a retry, which a plugin's hold may show as its own,
-  so a plugin's reason that ends in "· attempt 2" there reads as a retry's
-  status. A retry's status counts as English left in the live check where
-  its reason is English (the provider's). The skills
+  of a retry's status are read from its end, by bb's shape (#390): "attempt
+  2", and the time before it where it holds a clock's digits and the verb
+  of the retry's kind. A plugin's hold ("held by <plugin> · <reason>") is
+  read only after bb restarted, where no failed turn's reason comes first
+  (the row's retry cell says so, or bb's "resuming at"); after a failed
+  turn the reason, a provider's error that may hold "· held by …" itself,
+  does not split from a hold one way, and all before the time stays as
+  written, bb's "held by" too. Above the queue only bb's retry icon tells
+  a retry, which a plugin's hold may show as its own: a status there that
+  starts with "Held by " reads as the plugin's hold, and one of that start
+  that ends in "· attempt 2" stays as written (a retry whose reason starts
+  so, or a plugin's reason "attempt 2"). A retry's status counts as English
+  left in the live check where its reason is English (the provider's). The skills
   registry's descriptions are skills.sh's: each skill's author wrote it,
   bb fetches it at run time and its strings do not carry it, so no
   dictionary has an entry for one (#382); one that equals a label of bb's

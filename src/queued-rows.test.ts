@@ -234,6 +234,26 @@ describe.each(REGISTRY)("bb's words in a queued message's row and wait in %s (#3
       expect(cell.getAttribute("title")).toBe("Review failed");
     });
 
+    it("gives the English back where the icon turns to another kind's and the text stays (the review of #406)", async () => {
+      start(`<ul>${queuedRow(0, notice("n", "Review finished", "CircleCheck"))}</ul>`);
+      expect(byId("n-text").textContent).toBe(placed("queued-notice", "Review finished", "Review"));
+      byId("n").firstElementChild!.setAttribute("data-icon", "CircleX");
+      await flushed();
+      expect(byId("n-text").textContent).toBe("Review finished");
+      expect(byId("n").getAttribute("title")).toBe("Review finished");
+    });
+
+    it("gives the hint's English back where the cell is no notice any more and leaves the row", async () => {
+      start(`<ul>${queuedRow(0, notice("n", "Review finished", "CircleCheck"))}</ul><div id="elsewhere"></div>`);
+      const cell = byId("n");
+      expect(cell.getAttribute("title")).toBe(placed("queued-notice", "Review finished", "Review"));
+      cell.removeAttribute("data-queued-message-system-notice");
+      byId("elsewhere").append(cell);
+      await flushed();
+      expect(cell.getAttribute("title")).toBe("Review finished");
+      expect(byId("n-text").textContent).toBe("Review finished");
+    });
+
     it("keeps a notice where a skip marker holds its row", () => {
       start(`<ul>${queuedRow(0, notice("n", "Review finished", "CircleCheck"), "", ' data-bb-i18n-skip=""')}</ul>`);
       expect(byId("n-text").textContent).toBe("Review finished");
@@ -265,6 +285,16 @@ describe.each(REGISTRY)("bb's words in a queued message's row and wait in %s (#3
       expect(byId("from").textContent).toBe(lead!.text);
       expect(byId("agent").textContent).toBe(agent);
       expect(byId("sender").getAttribute("title")).toBe(hint.text.replace("{name}", agent));
+    });
+
+    it("keeps the line's hint where bb moves the row (the review of #406)", async () => {
+      start(`<ul id="list">${queuedRow(0, messageCell("m", "Deploy"), sender("Agent", false) + wait("s", "Scheduled"))}</ul>`);
+      const title = byId("sender").getAttribute("title");
+      expect(title).toBe(hint.text.replace("{name}", translate("Agent") ?? "Agent"));
+      byId("list").append(byId("list").firstElementChild!);
+      await flushed();
+      expect(byId("sender").getAttribute("title")).toBe(title);
+      expect(byId("agent").textContent).toBe(translate("Agent") ?? "Agent");
     });
 
     it("keeps any other name in the Agent's place, and From outside a row", () => {
@@ -320,41 +350,61 @@ describe.each(REGISTRY)("bb's words in a queued message's row and wait in %s (#3
   });
 
   describe("a retry's status (#390)", () => {
-    const retryRow = (status: string, iconName: string | null = "RotateCcw") =>
-      `<ul>${queuedRow(0, retryCell("cell", "Retry failed turn from 5:30 PM"), wait("s", status, { icon: iconName }))}</ul>`;
+    /** A retry's row (`At`, `Pt`): its cell's sentence tells a failed turn's retry or bb's restart. */
+    const retryRow = (status: string, sentence = "Retry failed turn from 5:30 PM", iconName: string | null = "RotateCcw") =>
+      `<ul>${queuedRow(0, retryCell("cell", sentence), wait("s", status, { icon: iconName }))}</ul>`;
+    const restartRow = (status: string) => retryRow(status, "Resume after bb restarted");
     const attempt = (n: string) => placed("queued-wait", `attempt ${n}`, n);
     const hold = (plugin: string, reason: string) => placed("queued-wait", `held by ${plugin} · ${reason}`, plugin, reason);
+    const time = (english: string, name: string) => placed("queued-wait", english, name);
+
+    it.each([
+      ["Rate limit reached · attempt 2", () => `Rate limit reached · ${attempt("2")}`],
+      ["Rate limit reached · retrying at 5:30 PM · attempt 2", () => `Rate limit reached · ${time("retrying at 5:30 PM", "5:30 PM")} · ${attempt("2")}`],
+      [
+        "Rate limit reached · retrying at Tomorrow 9:00 AM · attempt 3",
+        () => `Rate limit reached · ${time("retrying at Tomorrow 9:00 AM", "9:00 AM")} · ${attempt("3")}`,
+      ],
+      // A plugin's hold after a failed turn's reason does not split from it one way: as written.
+      [
+        "Overloaded · held by Tasks · Waiting for a reviewer · retrying at 5:30 PM · attempt 4",
+        () => `Overloaded · held by Tasks · Waiting for a reviewer · ${time("retrying at 5:30 PM", "5:30 PM")} · ${attempt("4")}`,
+      ],
+      // A reason that reads like bb's words (the review of #406).
+      ["Error · held by proxy · upstream timeout · retrying at 5:30 PM · attempt 2", () => `Error · held by proxy · upstream timeout · ${time("retrying at 5:30 PM", "5:30 PM")} · ${attempt("2")}`],
+      ["Server busy · retrying at next window · attempt 3", () => `Server busy · retrying at next window · ${attempt("3")}`],
+      ["Held by proxy · retrying at 5:30 PM · attempt 3", () => `Held by proxy · ${time("retrying at 5:30 PM", "5:30 PM")} · ${attempt("3")}`],
+      // "resuming" is bb's after bb restarted only.
+      ["Overloaded · resuming at 5:30 PM · attempt 2", () => `Overloaded · resuming at 5:30 PM · ${attempt("2")}`],
+    ] as const)("reads %j after a failed turn, its reason as written", (status, expected) => {
+      start(retryRow(status));
+      expect(byId("s").textContent).toBe(expected());
+    });
 
     it.each([
       ["attempt 1", () => attempt("1")],
-      ["Rate limit reached · attempt 2", () => `Rate limit reached · ${attempt("2")}`],
-      [
-        "Rate limit reached · retrying at 5:30 PM · attempt 2",
-        () => `Rate limit reached · ${placed("queued-wait", "retrying at 5:30 PM", "5:30 PM")} · ${attempt("2")}`,
-      ],
-      [
-        "Rate limit reached · retrying at Tomorrow 9:00 AM · attempt 3",
-        () => `Rate limit reached · ${placed("queued-wait", "retrying at Tomorrow 9:00 AM", "9:00 AM")} · ${attempt("3")}`,
-      ],
-      ["resuming at 5:30 PM · attempt 1", () => `${placed("queued-wait", "resuming at 5:30 PM", "5:30 PM")} · ${attempt("1")}`],
+      ["resuming at 5:30 PM · attempt 1", () => `${time("resuming at 5:30 PM", "5:30 PM")} · ${attempt("1")}`],
+      ["held by Tasks · Waiting for a reviewer · attempt 2", () => `${hold("Tasks", "Waiting for a reviewer")} · ${attempt("2")}`],
       [
         "held by Tasks · Waiting for a reviewer · resuming at Dec 5 5:30 PM · attempt 1",
-        () => `${hold("Tasks", "Waiting for a reviewer")} · ${placed("queued-wait", "resuming at Dec 5 5:30 PM", "Dec 5 5:30 PM")} · ${attempt("1")}`,
+        () => `${hold("Tasks", "Waiting for a reviewer")} · ${time("resuming at Dec 5 5:30 PM", "Dec 5 5:30 PM")} · ${attempt("1")}`,
       ],
-      [
-        "Error · overloaded · held by Tasks · Waiting for a reviewer · retrying at 5:30 PM · attempt 4",
-        () =>
-          `Error · overloaded · ${hold("Tasks", "Waiting for a reviewer")} · ${placed("queued-wait", "retrying at 5:30 PM", "5:30 PM")} · ${attempt("4")}`,
-      ],
-    ] as const)("reads %j in the row, the reason, the plugin and its reason as written", (status, expected) => {
-      start(retryRow(status));
+      // A plugin's reason that reads like bb's time but holds no clock.
+      ["held by Tasks · retrying at capacity · attempt 2", () => `${hold("Tasks", "retrying at capacity")} · ${attempt("2")}`],
+    ] as const)("reads %j after bb restarted, the plugin and its reason as written", (status, expected) => {
+      start(restartRow(status));
       expect(byId("s").textContent).toBe(expected());
+    });
+
+    it("keeps a status of no shape of bb's after bb restarted", () => {
+      start(restartRow("Overloaded · attempt 2"));
+      expect(byId("s").textContent).toBe("Overloaded · attempt 2");
     });
 
     it("reads the same status above the queue, by bb's retry icon", () => {
       const status = "Waiting for your reply · retrying at 5:30 PM · attempt 2";
       start(header(wait("h", status, { icon: "RotateCcw" })) + retryRow(status));
-      const expected = `Waiting for your reply · ${placed("queued-wait", "retrying at 5:30 PM", "5:30 PM")} · ${attempt("2")}`;
+      const expected = `Waiting for your reply · ${time("retrying at 5:30 PM", "5:30 PM")} · ${attempt("2")}`;
       expect(byId("h").textContent).toBe(expected);
       expect(byId("s").textContent).toBe(expected);
     });
@@ -370,27 +420,16 @@ describe.each(REGISTRY)("bb's words in a queued message's row and wait in %s (#3
       // "Loop · ssh" held for "exited 1", or "Loop" for "ssh · exited 1".
       const status = "held by Loop · ssh · exited 1 · attempt 2";
       const ways = [hold("Loop", "ssh · exited 1"), hold("Loop · ssh", "exited 1")];
-      start(retryRow(status));
+      start(restartRow(status));
       expect(byId("s").textContent).toBe(ways[0] === ways[1] ? `${ways[0]} · ${attempt("2")}` : `held by Loop · ssh · exited 1 · ${attempt("2")}`);
     });
 
-    it("keeps what follows the reason as written where two parts read like bb's hold", () => {
-      const status = "Proxy error · held by gateway · held by Tasks · Waiting · retrying at 5:30 PM · attempt 2";
-      start(retryRow(status));
-      expect(byId("s").textContent).toBe(
-        `Proxy error · held by gateway · held by Tasks · Waiting · ${placed("queued-wait", "retrying at 5:30 PM", "5:30 PM")} · ${attempt("2")}`,
-      );
-      // bb's words inside one part of the reason are the reason's.
-      document.body.innerHTML = "";
-      translator!.stop();
-      start(retryRow("Proxy said: held by gateway · held by Tasks · Waiting · attempt 2"));
-      expect(byId("s").textContent).toBe(`Proxy said: held by gateway · ${hold("Tasks", "Waiting")} · ${attempt("2")}`);
-    });
-
-    it("reads a plugin's hold above the queue with bb's retry icon as its own as a label", () => {
+    it("reads a plugin's hold above the queue with bb's retry icon as its own as a label, and keeps one of a retry's shape", () => {
       const status = "Held by Tasks · Waiting for a reviewer";
-      start(header(wait("h", status, { icon: "RotateCcw" })));
+      start(header(wait("h", status, { icon: "RotateCcw" })) + header(wait("h2", "Held by Tasks · attempt 2", { icon: "RotateCcw" })));
       expect(byId("h").textContent).toBe(translate(status));
+      // A plugin's reason "attempt 2", or a retry whose reason is "Held by Tasks": the header does not tell.
+      expect(byId("h2").textContent).toBe("Held by Tasks · attempt 2");
     });
 
     it("keeps a failed turn's reason, a retry's too, in the row", () => {
@@ -410,14 +449,19 @@ describe.each(REGISTRY)("bb's words in a queued message's row and wait in %s (#3
       expect(status.textContent).toBe("Overloaded · attempt 2");
     });
 
-    it("reads a wait above the queue again where its icon turns into bb's retry icon", async () => {
-      const status = "Overloaded · attempt 2";
-      start(header(wait("h", status, { icon: "TimeSchedule" })));
-      expect(byId("h").textContent).toBe(translate(status) ?? status);
-      byId("h").previousElementSibling!.setAttribute("data-icon", "RotateCcw");
-      await flushed();
-      expect(byId("h").textContent).toBe(`Overloaded · ${attempt("2")}`);
-    });
+    it.each(["in place", "by another element"])(
+      "reads a wait above the queue again where its icon turns into bb's retry icon %s",
+      async (how) => {
+        const status = "Overloaded · attempt 2";
+        start(header(wait("h", status, { icon: "Folder" })));
+        expect(byId("h").textContent).toBe(translate(status) ?? status);
+        const old = byId("h").previousElementSibling!;
+        if (how === "in place") old.setAttribute("data-icon", "RotateCcw");
+        else old.replaceWith(document.createRange().createContextualFragment(icon("RotateCcw")));
+        await flushed();
+        expect(byId("h").textContent).toBe(`Overloaded · ${attempt("2")}`);
+      },
+    );
 
     it("gives the English back to a retry's status bb moves into the message's cell", async () => {
       start(retryRow("Overloaded · attempt 1") + `<ul>${queuedRow(1, messageCell("m", "Deploy"))}</ul>`);
@@ -431,31 +475,36 @@ describe.each(REGISTRY)("bb's words in a queued message's row and wait in %s (#3
 
 describe("the readings of queued-status.ts (#389, #390)", () => {
   it.each([
-    ["attempt 1", { head: null, hold: null, time: null, attempt: "1" }],
-    ["Overloaded · attempt 12", { head: "Overloaded", hold: null, time: null, attempt: "12" }],
-    ["a · b · retrying at 5:30 PM · attempt 2", { head: "a · b", hold: null, time: { resuming: false, at: "5:30 PM" }, attempt: "2" }],
-    ["resuming at Tomorrow 9:00 · attempt 1", { head: null, hold: null, time: { resuming: true, at: "Tomorrow 9:00" }, attempt: "1" }],
-    ["held by A · B · C · resuming at 9:00 · attempt 1", { head: null, hold: "A · B · C", time: { resuming: true, at: "9:00" }, attempt: "1" }],
-    ["held by A · B · attempt 1", { head: null, hold: "A · B", time: null, attempt: "1" }],
-    ["x · held by A · B · retrying at 9:00 · attempt 1", { head: "x", hold: "A · B", time: { resuming: false, at: "9:00" }, attempt: "1" }],
-    // Two parts that read like bb's hold: the reason's or the hold's, the text does not tell.
-    ["x · held by A · held by B · C · attempt 1", { head: "x · held by A · held by B · C", hold: null, time: null, attempt: "1" }],
+    ["attempt 1", null, { head: null, hold: null, time: null, attempt: "1" }],
+    ["Overloaded · attempt 12", null, { head: "Overloaded", hold: null, time: null, attempt: "12" }],
+    ["a · b · retrying at 5:30 PM · attempt 2", null, { head: "a · b", hold: null, time: { resuming: false, at: "5:30 PM" }, attempt: "2" }],
+    ["resuming at Tomorrow 9:00 · attempt 1", null, { head: null, hold: null, time: { resuming: true, at: "Tomorrow 9:00" }, attempt: "1" }],
+    // "resuming" tells bb restarted: no reason, a plugin's hold first.
+    ["held by A · B · C · resuming at 9:00 · attempt 1", null, { head: null, hold: "A · B · C", time: { resuming: true, at: "9:00" }, attempt: "1" }],
+    ["held by A · B · attempt 1", true, { head: null, hold: "A · B", time: null, attempt: "1" }],
+    // Nothing tells whether a reason comes first: as written.
+    ["held by A · B · attempt 1", null, { head: "held by A · B", hold: null, time: null, attempt: "1" }],
+    // After a failed turn the reason and a hold do not split one way.
+    ["x · held by A · B · retrying at 9:00 · attempt 1", false, { head: "x · held by A · B", hold: null, time: { resuming: false, at: "9:00" }, attempt: "1" }],
+    ["Held by Tasks · Waiting · attempt 1", false, { head: "Held by Tasks · Waiting", hold: null, time: null, attempt: "1" }],
+    // No time of bb's: no clock, or the other kind's verb.
+    ["Overloaded · retrying at capacity · attempt 1", null, { head: "Overloaded · retrying at capacity", hold: null, time: null, attempt: "1" }],
+    ["Overloaded · resuming at 9:00 · attempt 1", false, { head: "Overloaded · resuming at 9:00", hold: null, time: null, attempt: "1" }],
     // An empty reason: bb joins it all the same.
-    [" · retrying at 9:00 · attempt 1", { head: "", hold: null, time: { resuming: false, at: "9:00" }, attempt: "1" }],
-  ] as const)("reads the retry's status %j", (text, expected) => {
-    expect(readRetryStatus(text)).toEqual(expected);
+    [" · retrying at 9:00 · attempt 1", false, { head: "", hold: null, time: { resuming: false, at: "9:00" }, attempt: "1" }],
+  ] as const)("reads the retry's status %j (bb restarted: %s)", (text, restarted, expected) => {
+    expect(readRetryStatus(text, restarted)).toEqual(expected);
   });
 
   it.each([
-    "attempt",
-    "attempt two",
-    "Overloaded",
-    "attempt 1 · Overloaded",
-    "Held by Tasks · Waiting · attempt 1",
-    "retrying at 9:00 · attempt 1",
-    "Overloaded · resuming at 9:00 · attempt 1",
-  ])("reads %j as no retry's status of bb's", (text) => {
-    expect(readRetryStatus(text)).toBeNull();
+    ["attempt", null],
+    ["attempt two", null],
+    ["Overloaded", null],
+    ["attempt 1 · Overloaded", null],
+    ["Overloaded · resuming at 9:00 · attempt 1", null],
+    ["Overloaded · attempt 1", true],
+  ] as const)("reads %j as no retry's status of bb's (bb restarted: %s)", (text, restarted) => {
+    expect(readRetryStatus(text, restarted)).toBeNull();
   });
 
   it("reads bb's countdowns only", () => {

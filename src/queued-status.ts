@@ -26,10 +26,12 @@
  *   turn's reason, then bb's words, "held by <plugin> · <reason>",
  *   "retrying at <time>" or "resuming at <time>", "attempt <n>", joined with
  *   " · " (`readRetryStatus`). Only bb's words are translated, by the
- *   entries of the place `queued-wait`; the failed turn's reason, the
- *   plugin's name and its reason stay as written. In a row it is told by
- *   the row's retry cell; above the queue, where there is none, by bb's
- *   retry icon (`AZ`: `RotateCcw`) and its shape.
+ *   entries of the place `queued-wait`, and only where the status splits
+ *   one way; the failed turn's reason, the plugin's name and its reason
+ *   stay as written. In a row it is told by the row's retry cell, whose
+ *   sentence tells its kind too (after bb restarted, or a failed turn);
+ *   above the queue, where there is none, by bb's retry icon (`AZ`:
+ *   `RotateCcw`) and its shape.
  * - `countdown`, the countdown after a scheduled send (`DZ`, in a span of
  *   its own after the status, "· " and "in 5m", two texts in bb's DOM), in
  *   a row and above the queue: by the entries of `queued-wait` only, which
@@ -70,7 +72,7 @@ const WAIT_STATUS = `${WAIT} > span[class~="truncate"]`;
 /** The countdown after a scheduled send's status (`DZ`). */
 const COUNTDOWN = `${WAIT} > span[class~="tabular-nums"]`;
 /** The cell of a retry (`At`): bb's sentence in a span with its `title`, none on the cell. */
-const QUEUED_RETRY_CELL = 'div[class~="overflow-hidden"][class~="text-foreground"]:not([title]) > span[title]:only-child';
+export const QUEUED_RETRY_CELL = 'div[class~="overflow-hidden"][class~="text-foreground"]:not([title]) > span[title]:only-child';
 /** The label while bb sends, edits or deletes a message (`Ht`). */
 const PROCESSING = '[data-queued-message-processing] > span[class~="truncate"]';
 /** A system notice's cell (`Mt`): the kind's icon, then the notice's text in a span; its `title` the same text. */
@@ -90,6 +92,8 @@ export const QUEUED_STATUS_SELECTOR = [WAIT_STATUS, COUNTDOWN, QUEUED_RETRY_CELL
 export const QUEUED_WAIT = `${QUEUED_ROW} ${WAIT}`;
 /** A wait, in a row or above the queue. */
 export const QUEUED_ANY_WAIT = WAIT;
+/** What of a wait above the queue may be bb's words read by their place: its status and its countdown. */
+const WAIT_TEXT = `${WAIT} > span`;
 /** The icon of a message bb no longer sends (thread-detail `AZ`): a failed turn's or a superseded one's. */
 const QUEUED_NOT_SENT_ICON = '[data-icon="AlertCircle"]';
 /** The icon of a retry's wait (`AZ`). */
@@ -100,19 +104,18 @@ export type QueuedPlace = "status" | "retry" | "countdown" | "notice" | "sender-
 
 /**
  * Which of bb's words a text right inside `element` is (see above): in a
- * queued message's row, or a wait's countdown or a retry's status above
- * the queue; `null` for any other text, the rest of the row too. A retry
- * is told by its row, which holds a retry's cell (`At`), not by the wait's
- * `RotateCcw` icon: a plugin's hold shows the plugin's own icon, which may
- * be that one too. In a retry's row only a superseded wait is bb's own
- * sentence (thread-detail `MZ`: "Not sent · a newer message was sent
- * after it", its icon `AlertCircle`). Above the queue there is no cell:
- * there bb's retry icon tells it, and the retry's shape (`readRetryStatus`)
- * where it is read.
+ * queued message's row (`row`, the row around `element` or `null`), or a
+ * wait's countdown or a retry's status above the queue; `null` for any
+ * other text, the rest of the row too. A retry is told by its row, which
+ * holds a retry's cell (`At`), not by the wait's `RotateCcw` icon: a
+ * plugin's hold shows the plugin's own icon, which may be that one too. In
+ * a retry's row only a superseded wait is bb's own sentence (thread-detail
+ * `MZ`: "Not sent · a newer message was sent after it", its icon
+ * `AlertCircle`). Above the queue there is no cell: there bb's retry icon
+ * tells it, and the retry's shape (`readRetryStatus`) where it is read.
  */
-export function queuedPlace(element: Element): QueuedPlace | null {
+export function queuedPlace(element: Element, row: Element | null = element.closest(QUEUED_ROW)): QueuedPlace | null {
   if (element.matches(COUNTDOWN)) return "countdown";
-  const row = element.closest(QUEUED_ROW);
   if (element.matches(WAIT_STATUS)) {
     if (element.parentElement!.hasAttribute("data-queued-message-failed")) return null;
     if (row === null) return element.previousElementSibling?.matches(RETRY_ICON) === true ? "retry" : null;
@@ -142,19 +145,42 @@ export interface ProtectedAreas {
   readonly others: string;
 }
 
+/** How a text right inside an element reads (`queuedReading`). */
+export interface QueuedReading {
+  /** Whether a protected area holds it (`queuedArea`). */
+  readonly protected: boolean;
+  /** Which of bb's words of a queued row or wait it is (`queuedPlace`), `null` where it is protected or none. */
+  readonly place: QueuedPlace | null;
+}
+
+const PROTECTED: QueuedReading = Object.freeze({ protected: true, place: null });
+const UNPLACED: QueuedReading = Object.freeze({ protected: false, place: null });
+
 /**
- * Whether a text right inside `element` is in a protected area: in one of
- * `areas.others`, or in a queued message's row outside bb's words
- * (`queuedStatus`). So another protection holds bb's words in a row too:
- * a `data-bb-i18n-skip` on the row or around it. One `closest` where no
- * row is the nearest area, as for any text.
+ * How a text right inside `element` reads, in one pass: whether it is in a
+ * protected area (in one of `areas.others`, or in a queued message's row
+ * outside bb's words, so another protection holds bb's words in a row
+ * too: a `data-bb-i18n-skip` on the row or around it), and which of bb's
+ * words of a queued row or wait it is. Outside any protected area one
+ * `closest`, as for any text, and one `matches` (a wait above the queue);
+ * in a row the place's own (`queuedPlace`, the row given).
  */
-export function queuedArea(element: Element, areas: ProtectedAreas): boolean {
+export function queuedReading(element: Element, areas: ProtectedAreas): QueuedReading {
   const area = element.closest(areas.all);
-  if (area === null) return false;
-  if (!area.matches(QUEUED_ROW) || area.matches(areas.others)) return true;
-  if (area.parentElement?.closest(areas.others) != null) return true;
-  return !queuedStatus(element);
+  if (area === null) {
+    if (!element.matches(WAIT_TEXT)) return UNPLACED;
+    const place = queuedPlace(element, null);
+    return place === null ? UNPLACED : { protected: false, place };
+  }
+  if (!area.matches(QUEUED_ROW) || area.matches(areas.others)) return PROTECTED;
+  if (area.parentElement?.closest(areas.others) != null) return PROTECTED;
+  const place = queuedPlace(element, area);
+  return place === null ? PROTECTED : { protected: false, place };
+}
+
+/** Whether a text right inside `element` is in a protected area (`queuedReading`). */
+export function queuedArea(element: Element, areas: ProtectedAreas): boolean {
+  return queuedReading(element, areas).protected;
 }
 
 /** What bb joins the parts of a wait's status with (`MZ`). */
@@ -162,7 +188,13 @@ const SEPARATOR = " · ";
 /** bb's words before a plugin's name in a retry's status (`MZ`; a wait that is no retry's says "Held by "). */
 export const RETRY_HOLD = "held by ";
 const RETRY_ATTEMPT = /^attempt (\d+)$/;
-const RETRY_TIME = /^(resuming|retrying) at (\S(?:.*\S)?)$/;
+/**
+ * bb's time of a retry (plugin-frontend `a_`): the browser's time, after
+ * "Tomorrow " or a date where it is a later day; a clock's digits in any
+ * case, so "retrying at capacity" is no time of bb's.
+ */
+const RETRY_TIME = /^(resuming|retrying) at (\S.{0,38}\S)$/;
+const CLOCK = /\d{1,2}[:.]\d{2}/;
 
 /**
  * A retry's status as bb builds it (`MZ`), from its end: the parts, each
@@ -171,9 +203,8 @@ const RETRY_TIME = /^(resuming|retrying) at (\S(?:.*\S)?)$/;
 export interface RetryStatus {
   /**
    * What comes before bb's words: the failed turn's reason, a provider's
-   * error (it may hold " · " itself); `null` where there is none (after
-   * "bb restarted"). Where the reason and a plugin's hold do not split
-   * one way, the hold is part of it, as written.
+   * error (it may hold " · " and bb's words itself), with a plugin's hold
+   * after it where there is one, as written; `null` where there is none.
    */
   readonly head: string | null;
   /** After "held by ": the plugin's name and its reason, " · " between (either may hold one too). */
@@ -186,40 +217,44 @@ export interface RetryStatus {
 
 /**
  * `text` read as a retry's status (thread-detail `MZ` for a retry), or
- * `null` where it is none: `[<reason>] · [held by <plugin> · <reason>] ·
- * [resuming|retrying at <time>] · attempt <n>`. It ends in "attempt <n>",
- * and the time is the part before it; "resuming" has no reason before
- * it, so what is left starts with the hold or is empty; with "retrying"
- * there is a reason, so the hold is one part after it that starts with
- * bb's "held by ". Two such parts do not tell which one is bb's: what is
- * left stays as written then (`head`). A status that starts with "Held by "
- * is a plugin's hold of a message that is no retry (above the queue).
+ * `null` where it is none of bb's: `[<reason>] · [held by <plugin> ·
+ * <reason>] · [resuming|retrying at <time>] · attempt <n>`, every part but
+ * the last one there or not. `restarted`: whether the retry resumes after
+ * bb restarted (bb's reason "bb restarted", which bb leaves out), as the
+ * row's retry cell says ("Resume after bb restarted", or "Retry failed
+ * turn from …"); `null` where nothing tells (above the queue).
+ *
+ * It ends in "attempt <n>"; the part before it is bb's time where it reads
+ * "resuming at" or "retrying at" and a time of bb's, with the verb of the
+ * retry's kind ("resuming" after bb restarted). Then: after bb restarted
+ * there is no reason, so what is left is a plugin's hold ("held by …") or
+ * nothing; after a failed turn its reason comes first, and a hold after
+ * it does not split from it one way (a reason may hold "· held by …"
+ * too), so all of it stays as written (`head`). Where nothing tells the
+ * kind and there is no time, the same: all before "attempt <n>" is `head`.
  */
-export function readRetryStatus(text: string): RetryStatus | null {
+export function readRetryStatus(text: string, restarted: boolean | null = null): RetryStatus | null {
   const parts = text.split(SEPARATOR);
   const attempt = RETRY_ATTEMPT.exec(parts.pop()!);
   if (attempt === null) return null;
   const at = parts.length > 0 ? RETRY_TIME.exec(parts[parts.length - 1]!) : null;
-  if (at !== null) parts.pop();
-  const time = at === null ? null : { resuming: at[1] === "resuming", at: at[2]! };
-  if (parts.length > 0 && parts[0]!.startsWith("Held by ")) return null;
-  const holds = parts.flatMap((part, index) => (part.startsWith(RETRY_HOLD) ? [index] : []));
+  const time =
+    at !== null && CLOCK.test(at[2]!) && (restarted === null || restarted === (at[1] === "resuming"))
+      ? { resuming: at[1] === "resuming", at: at[2]! }
+      : null;
+  if (time !== null) parts.pop();
   const status = (head: readonly string[], hold: readonly string[]): RetryStatus => ({
     head: head.length === 0 ? null : head.join(SEPARATOR),
     hold: hold.length === 0 ? null : hold.join(SEPARATOR).slice(RETRY_HOLD.length),
     time,
     attempt: attempt[1]!,
   });
-  if (time?.resuming === true) {
+  if ((restarted ?? time?.resuming) === true) {
     // After bb restarted: no reason, only a plugin's hold may come first.
-    if (parts.length > 0 && holds[0] !== 0) return null;
+    if (parts.length > 0 && !parts[0]!.startsWith(RETRY_HOLD)) return null;
     return status([], parts);
   }
-  // A retry at a time has a reason first; without a time it may have none.
-  const after = holds.filter((index) => (time === null ? index >= 0 : index > 0));
-  if (time !== null && parts.length === 0) return null;
-  if (after.length !== 1) return status(parts, []);
-  return status(parts.slice(0, after[0]), parts.slice(after[0]));
+  return status(parts, []);
 }
 
 /** bb's countdown after a scheduled send (`DZ`): "in 5s", "in 5m", "in 3h", "in 2d". */
